@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+
+<document>  
+  <properties>  
+    <author email="roque@dees.ufmg.br">
+      Roque Luiz da Silva Pitangueira
+    </author> 
+    <title>Insane Project</title>
+  </properties>
+  <meta name="keyword" content="insane, elementos finitos"/>
+  <body>
+    <section name="Sobre o Insane Project">
+      <p>
+        A pesquisa na área de métodos computacionais para modelos 
+        discretos de análise estrutural procura um aprimoramento das 
+        hipóteses simplificadoras dos mesmos.
+
+        Softwares acadêmicos para dar suporte a esta tarefa apresentam-se 
+        dependentes de sistema operacional, pouco amigáveis, escritos em 
+        linguagens de programação não apropriadas, de expansão, distribuição 
+        e manutenção difíceis, desenvolvidos por equipes fechadas, com 
+        documentação deficiente, entre outras limitações.
+
+        Esta constatação confronta-se com o surgimento e aprimoramento 
+        de soluções tecnológicas para desenvolvimento de software, como 
+        programação orientada a objetos, linguagem Java, XML, padrões de 
+        projeto de software, entre outras.
+
+        O INSANE (“Interactive Structural Analysis Environment”) é um 
+        projeto de software livre que objetiva o domínio destas tecnologias 
+        para aprimoramento da agilidade e criatividade da pesquisa na área, 
+        através do desenvolvimento colaborativo de um sistema segmentado, 
+        amigável a mudanças e escalável em complexidade.
+
+        O sistema possui três grandes segmentos: pré-processador, processador 
+        e pós-processador. Os pré e pós-processadores são aplicações gráficas 
+        interativas, implementadas em Java, que disponibilizam recursos 
+        diversos para diferentes modelos discretos de análise estrutural. 
+        O processador é uma aplicação, também implementada em Java, que 
+        representa o núcleo numérico do sistema. A persistência dos dados 
+        compartilhados pelas três aplicações é baseada em arquivos XML e/ou 
+        objetos Java.
+
+        Cada um dos três segmentos da aplicação adota a combinação de 
+        arquitetura em camadas e padrões de projeto de software mostrado 
+        na figura abaixo. Três das camadas lógicas do sistema foram definidas 
+        utilizando-se o padrão Modelo-Vista-Controlador (MVC). A Quarta camada 
+        lógica é a camada de persistência.O inter-relacionamento entre as 
+        camadas é conseguido através do padrão Comando.
+
+        Em termos físicos, o INSANE possui atualmente somente duas camadas: 
+        uma aplicação na memória do computador e arquivos textos e/ou 
+        binários persistidos em disco.
+      </p>
+   </section>
+ </body> 
+</document>
+

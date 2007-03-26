@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Insane xmlns="http://www.dees.ufmg.br" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.dees.ufmg.br insane.xsd">
+    <Solution class="SteadyState"/>
+    <Model class="FemModel">
+        <ProblemDriver>FrameProblemDriver</ProblemDriver>
+        <GlobalAnalysisModel>Grid</GlobalAnalysisModel>
+        <MaterialList>
+            <Material class="LinearElasticIsotropic" label="material1">
+                <Elasticity>3.0E7</Elasticity>
+                <Poisson>0.2</Poisson>
+                <ShearModulus>2000000.0</ShearModulus>
+                <ThermalCoeff>0.0</ThermalCoeff>
+            </Material>
+        </MaterialList>
+        <DegenerationList>
+            <Degeneration class="PrescribedDegeneration" label="secao1">
+                <Area>1.000</Area>
+                <Ix>5.000E02</Ix>
+                <Iy>1.000E00</Iy>
+                <Iz>1.000E03</Iz>
+                <Height>1.000</Height>
+                <CSMaterial>material1</CSMaterial>
+                <Thickness>1.000</Thickness>
+                <FormFactorY>0.000</FormFactorY>
+                <FormFactorZ>0.000</FormFactorZ>
+            </Degeneration>
+        </DegenerationList>
+        <NodeList>
+            <Node label="1">
+                <Coord>0.000E00 0.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dy Rx Rz</DOFLabels>
+                    <Restraints>true true true</Restraints>
+                    <Displacements>0.000E00 0.000E00 0.000E00</Displacements>
+                    <Reactions>1.100E01 -5.323E-01 3.247E01</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="2">
+                <Coord>3.000E00 0.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dy Rx Rz</DOFLabels>
+                    <Displacements>-3.220E-09 1.597E-09 -1.597E-09</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="3">
+                <Coord>3.000E00 0.000E00 -3.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dy Rx Rz</DOFLabels>
+                    <Restraints>true true true</Restraints>
+                    <Displacements>0.000E00 0.000E00 0.000E00</Displacements>
+                    <Reactions>1.100E01 -3.247E01 5.323E-01</Reactions>
+                </NodeValues>
+            </Node>
+        </NodeList>
+        <ElementList>
+            <Element class="FrameElement.Cubic1DCart" label="1">
+                <Incidence>1 2</Incidence>
+                <AnalysisModel>Grid</AnalysisModel>
+                <ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+                <ElmDegenerations>secao1</ElmDegenerations>
+                <IntVarLabels>GAMAy PSIx Kz</IntVarLabels>
+                <DualIntVarLabels>Vy Tx Mz</DualIntVarLabels>
+                <ElmDegenerationList/>
+            </Element>
+            <Element class="FrameElement.Cubic1DCart" label="2">
+                <Incidence>2 3</Incidence>
+                <AnalysisModel>Grid</AnalysisModel>
+                <ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+                <ElmDegenerations>secao1</ElmDegenerations>
+                <IntVarLabels>GAMAy PSIx Kz</IntVarLabels>
+                <DualIntVarLabels>Vy Tx Mz</DualIntVarLabels>
+                <ElmDegenerationList/>
+            </Element>
+        </ElementList>
+    </Model>
+    <LoadingList>
+        <Loading label="1">
+            <NodeLoad node="2">-22.000 0.000 0.000</NodeLoad>
+        </Loading>
+    </LoadingList>
+    <LoadCombinations>
+        <LoadCombination label="1">
+            <LoadCase factor="1.000E00" inc="true" loading="1"/>
+        </LoadCombination>
+    </LoadCombinations>
+</Insane>

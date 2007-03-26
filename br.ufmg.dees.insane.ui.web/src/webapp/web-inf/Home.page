@@ -1,0 +1,147 @@
+<?xml version="1.0"?>
+<!DOCTYPE page-specification PUBLIC
+"-//Apache Software Foundation//Tapestry Specification 4.0//EN"
+"http://jakarta.apache.org/tapestry/dtd/Tapestry_4_0.dtd">
+
+<page-specification >
+
+<inject property="resultPage" type="page" object="Result"/>
+
+<bean name="delegate" class="org.apache.tapestry.valid.ValidationDelegate"/>
+
+<bean name="restricaoValidator" class="br.ufmg.dees.insane.ui.web.RestricaoValidator">
+ <set name="restricoesValidas" value="ognl:restricoesValidas"/>
+</bean>
+
+<property name="currentFieldTracking"/>
+
+<component id="errors" type="For">
+ <binding name="source" value="beans.delegate.fieldTracking"/>
+ <binding name="value" value="currentFieldTracking"/>
+</component>
+
+<component id="error" type="Delegator">
+ <binding name="delegate" value="currentFieldTracking.errorRenderer"/>
+</component>
+
+<component id="isInError" type="If">
+ <binding name="condition" value="currentFieldTracking.inError"/>
+</component>
+
+<component id="insaneForm" type="Form">
+	<binding name="listener" value="listener:onOk"/>
+  <binding name="delegate" value="beans.delegate"/>
+  <binding name="clientValidationEnabled" value="true"/>
+</component>
+
+<component id="nomeEst" type="TextField">
+	<binding name="value" value="nomeEst"/>
+  <binding name="validators" value="validators:required[Valor do {0} não fornecido!]"/>
+  <binding name="displayName" value="literal:Nome da Estrutura"/>
+</component>
+
+<component id="nomeEstLabel" type="FieldLabel">
+ <binding name="field" value="component:nomeEst"/>
+</component>
+
+<component id="cx1" type="TextField">
+ <binding name="value" value="cx1"/>
+ <binding name="translator" value="translator:number,pattern=#.#"/>
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!]"/>
+ <binding name="displayName" value="literal:CoordX no1"/>
+</component>
+
+<component id="restdz1" type="TextField">
+ <binding name="value" value="restdz1"/>
+ <binding name="validators" value="bean:restricaoValidator"/>
+</component>
+
+<component id="restry1" type="TextField">
+ <binding name="value" value="restry1"/>
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!]"/>
+ <binding name="displayName" value="literal:restry1"/>
+</component>
+
+<component id="nfz1" type="TextField">
+ <binding name="value" value="nfz1"/>
+ <binding name="translator" value="translator:number,pattern=#.#"/> 
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!]"/>
+ <binding name="displayName" value="literal:Fz1"/>
+</component>
+
+<component id="nmy1" type="TextField">
+ <binding name="value" value="nmy1"/>
+ <binding name="translator" value="translator:number,pattern=#.#"/> 
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!]"/>
+ <binding name="displayName" value="literal:My1"/>
+</component>
+
+<component id="cx2" type="TextField">
+ <binding name="value" value="cx2"/>
+ <binding name="translator" value="translator:number,pattern=#.#"/>
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!]"/>
+ <binding name="displayName" value="literal:CoordX no2"/>
+</component>
+
+<component id="restdz2" type="TextField">
+ <binding name="value" value="restdz2"/>
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!]"/>
+ <binding name="displayName" value="literal:restdz2"/>
+</component>
+
+<component id="restry2" type="TextField">
+ <binding name="value" value="restry2"/>
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!]"/>
+ <binding name="displayName" value="literal:restry2"/>
+</component>
+
+<component id="nfz2" type="TextField">
+ <binding name="value" value="nfz2"/>
+ <binding name="translator" value="translator:number,pattern=#.#"/> 
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!]"/>
+ <binding name="displayName" value="literal:Fz2"/>
+</component>
+
+<component id="nmy2" type="TextField">
+ <binding name="value" value="nmy2"/>
+ <binding name="translator" value="translator:number,pattern=#.#"/> 
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!]"/>
+ <binding name="displayName" value="literal:My2"/>
+</component>
+
+<component id="base" type="TextField">
+ <binding name="value" value="base"/>
+ <binding name="translator" value="translator:number,pattern=#.#"/> 
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!],min=0"/>
+ <binding name="displayName" value="literal:base"/>
+</component>
+
+<component id="altura" type="TextField">
+ <binding name="value" value="altura"/>
+ <binding name="translator" value="translator:number,pattern=#.#"/> 
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!],min=0"/>
+ <binding name="displayName" value="literal:altura"/>
+</component>
+
+<component id="elasti" type="TextField">
+ <binding name="value" value="elasti"/>
+ <binding name="translator" value="translator:number,pattern=#.#"/> 
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!],min=0"/>
+ <binding name="displayName" value="literal:módulo de Elasticidade"/>
+</component>
+
+<component id="elastG" type="TextField">
+ <binding name="value" value="elastG"/>
+ <binding name="translator" value="translator:number,pattern=#.#"/> 
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!],min=0"/>
+ <binding name="displayName" value="literal:módulo de Elasticidade Transversal"/>
+</component>
+
+<component id="poisson" type="TextField">
+ <binding name="value" value="poisson"/>
+ <binding name="translator" value="translator:number,pattern=#.#"/> 
+ <binding name="validators" value="validators:required[Valor da {0} não fornecido!],min=0"/>
+ <binding name="displayName" value="literal:Coeficiente de Poisson"/>
+</component>
+
+</page-specification>

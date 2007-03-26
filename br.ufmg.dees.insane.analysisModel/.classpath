@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry path="src/test" kind="src"/>
+	<classpathentry path="src/main/java" kind="src"/>
+	<classpathentry path="org.eclipse.jdt.launching.JRE_CONTAINER" kind="con"/>
+	<classpathentry path="MAVEN_REPO/br/ufmg/dees/insane/util/1.0-SNAPSHOT/util-1.0-SNAPSHOT.jar" kind="var"/>
+	<classpathentry path="MAVEN_REPO/junit/junit/3.8.1/junit-3.8.1.jar" kind="var"/>
+	<classpathentry path="target/classes" kind="output"/>
+</classpath>

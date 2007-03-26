@@ -1,0 +1,235 @@
+/*
+* INSANE - Interactive Structural Analysis Environment
+*
+* Copyright (C) 2003-2005
+* Universidade Federal de Minas Gerais
+* Escola de Engenharia
+* Departamento de Engenharia de Estruturas
+* 
+* Author's email :    insane@dees.ufmg.br
+* Author's website :  http://www.dees.ufmg.br/insane
+* 
+* This program is free software; you can redistribute it and/or
+* modify it under the terms of the GNU General Public License
+* as published by the Free Software Foundation; either version 2
+* of the License, or any later version.
+* 
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+* 
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+*/
+
+package br.ufmg.dees.insane.analysisModel;
+
+import java.util.ArrayList;
+
+import junit.framework.TestCase;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometricProperties.PrescribedGeometricProperties;
+
+/** A test of class KirchhoffPlate.
+ * @author Samir
+ * @since 16/10/2006
+ */
+public class KirchhoffPlateTest extends TestCase {
+
+	private KirchhoffPlate kP;
+    private IMatrix e;
+    private IMatrix d;  private IMatrix d2;  private IVector n;  private IMatrix c;
+
+    private IVector iV = new IVector(5);
+    private IVector a = new IVector(6);
+    private IMatrix A;
+    
+    
+    /*
+     * @see TestCase#setUp()
+     */
+    protected void setUp() throws Exception {
+        kP = new MZCKirchhoffPlate();
+        
+        e = new IMatrix(6,6);
+        e.setZero();
+        e.setElement(0,0,1092000);  e.setElement(0,1,0.3);  
+        e.setElement(1,0,0.3);      e.setElement(1,1,1092000);
+                                                                e.setElement(2,2,1092000);
+        e.setElement(3,3,420000);   e.setElement(4,4,420000);   e.setElement(5,5,420000);  
+ 
+        d = new IMatrix(2,4);
+        d.setZero();
+        d.setElement(0,0,-0.25);  d.setElement(0,1,0.25);  d.setElement(0,2,0.25);  d.setElement(0,3,-0.25);
+        d.setElement(1,0,-0.25);  d.setElement(1,1,-0.25); d.setElement(1,2,0.25);  d.setElement(1,3,0.25);
+
+        d2 = new IMatrix(3,12);
+        d2.setZero();
+        d2.setElement(0,1,-0.1);  d2.setElement(0,4,0.1);   d2.setElement(0,7,0.1);    d2.setElement(0,10,-0.1);
+        d2.setElement(1,2,-0.1);  d2.setElement(1,5,-0.1);  d2.setElement(1,8,0.1);    d2.setElement(1,11,0.1);
+        d2.setElement(2,0,0.08);  d2.setElement(2,1,0.05);  d2.setElement(2,2,0.05);   d2.setElement(2,3,-0.08);
+        d2.setElement(2,4,0.05);  d2.setElement(2,5,-0.05); d2.setElement(2,6,0.08);   d2.setElement(2,7,-0.05);
+        d2.setElement(2,8,-0.05); d2.setElement(2,9,-0.08); d2.setElement(2,10,-0.05); d2.setElement(2,11,0.05);
+        
+        n = new IVector(12);
+        n.setElement(0,0.25);     n.setElement(3,0.25);    n.setElement(6,0.25);    n.setElement(9,0.25);
+        
+        c = new IMatrix(4,2);
+        c.setZero();
+        c.setElement(0,0,0);      c.setElement(1,0,5);     c.setElement(2,0,5);     c.setElement(3,0,0);
+        c.setElement(0,1,0);      c.setElement(1,1,0);     c.setElement(2,1,5);     c.setElement(3,1,5);
+        
+        iV.setElement(0,1);  iV.setElement(1,2);  iV.setElement(2,3);  iV.setElement(3,4);  iV.setElement(4,5);
+        
+        a.setElement(0,1);  a.setElement(1,2);  a.setElement(2,3);  
+        a.setElement(3,4);  a.setElement(4,5);  a.setElement(5,0);
+        
+        A  = new IMatrix(3,3);
+        A.setZero();
+        A.setElement(0,0,1);  A.setElement(0,1,3);  A.setElement(0,2,4);
+        A.setElement(1,0,3);  A.setElement(1,1,2);  A.setElement(1,2,5);
+        A.setElement(2,0,4);  A.setElement(2,1,5);  
+        
+    }
+    
+    public void testGetInternalVariableOperator(){
+    	IMatrix b = new IMatrix(3,12);
+    	b.setZero();
+    	
+    	b.setElement(0,1,0.1);   b.setElement(0,4,-0.1); b.setElement(0,7,-0.1);  b.setElement(0,10,0.1);
+    	b.setElement(1,2,0.1);   b.setElement(1,5,0.1);  b.setElement(1,8,-0.1);  b.setElement(1,11,-0.1);
+    	b.setElement(2,0,-0.16); b.setElement(2,1,-0.1); b.setElement(2,2,-0.1);  b.setElement(2,3,0.16);
+    	b.setElement(2,4,-0.1);  b.setElement(2,5,0.1);  b.setElement(2,6,-0.16); b.setElement(2,7,0.1);
+    	b.setElement(2,8,0.1);   b.setElement(2,9,0.16); b.setElement(2,10,0.1);  b.setElement(2,11,-0.1);
+    	
+		assertEquals(b, kP.getInternalVariableOperator(null,d2,n,c)); 
+    }
+    
+    public void testGetStateVariableOperator(){
+    	IMatrix N = new IMatrix(1,12);
+    	N.setZero();
+    	
+    	N.setElement(0,0,0.25);  N.setElement(0,3,0.25);  N.setElement(0,6,0.25);  N.setElement(0,9,0.25);
+    	
+    	assertEquals(N, kP.getStateVariableOperator(null,n,c));
+    }
+    
+    public void testGetGeometricOperator() {
+    	IMatrix N = new IMatrix(3,8);
+    	N.setZero();
+    	
+    	N.setElement(0,0,0.25);  N.setElement(0,2,0.25);  N.setElement(0,4,0.25);  N.setElement(0,6,0.25);
+    	N.setElement(1,1,0.25);  N.setElement(1,3,0.25);  N.setElement(1,5,0.25);  N.setElement(1,7,0.25);
+    	
+    	assertEquals(N, kP.getGeometricOperator(n));
+    }
+    
+    public void testGetDualInternalVariableOperator(){
+    	IMatrix D = new IMatrix(3,3);
+		D.setZero();
+		
+		double E = 1092000;  double v = 0.3;  double G = 420000;  double cte = 1/(1-v*v);
+		
+		D.setElement(0,0,(E*cte));    D.setElement(0,1,(E*v*cte));
+		D.setElement(1,0,(E*v*cte));  D.setElement(1,1,(E*cte));
+		D.setElement(2,2,G);
+		
+		for(int i = 0; i < D.getNumRow(); i++ ){
+			for (int j = 0; j < D.getNumCol(); j++) {
+				assertEquals("error", D.getElement(i,j), kP.getDualInternalVariableOperator(e).getElement(i,j), 0.001); 
+			}
+		}
+    }
+
+	public void testModifyDualInternalVariableOperator(){
+		IMatrix DM = new IMatrix(3,3);
+		DM.setZero();
+		
+		double E = 1092000;  double v = 0.3;  double G = 420000;  double cte = 1/(1-v*v);
+		double t = 0.1;    double cf = t*t*t/12;
+		
+		ArrayList<Double> a = new ArrayList<Double>(5);
+        a.add(0,0.0);
+        a.add(1,0.0);
+        a.add(2,0.0);
+        a.add(3,0.0);
+        a.add(4,t);
+        PrescribedGeometricProperties gps = new PrescribedGeometricProperties(a);
+		
+		DM.setElement(0,0,(cf*E*cte));    DM.setElement(0,1,(cf*E*v*cte));
+		DM.setElement(1,0,(cf*E*v*cte));  DM.setElement(1,1,(cf*E*cte));
+		DM.setElement(2,2,cf*G);
+		
+		for(int i = 0; i < DM.getNumRow(); i++ ){
+			for (int j = 0; j < DM.getNumCol(); j++) {
+				assertEquals("error", DM.getElement(i,j), kP.modifyDualInternalVariableOperator(kP.getDualInternalVariableOperator(e),gps).getElement(i,j), 0.001); 
+			}
+		}
+	}
+	
+    public void testGetNumberOfInternalVariables() {
+        assertEquals("error", 3, kP.getNumberOfInternalVariables(),0);
+    }
+
+    public void testGetNumberOfDualInternalVariables() {
+        assertEquals("error", 3, kP.getNumberOfDualInternalVariables(),0);
+    }
+
+	
+    public void testGetJacobianTransformation(){
+    	double detJ = 6.25;    	
+    	
+    	assertEquals(detJ, kP.getJacobianTransformation(d, c));
+    }
+    
+    public void testGetTransformationMatrix(){
+    	IMatrix t = new IMatrix(12,12);
+    	t.setZero();
+    	
+    	for(int i = 0; i < 12; i++){
+    		for(int j = 0; j < 12; j++){
+    			if(i == j)
+    				t.setElement(i, j, 1);
+    		}
+    	}
+    	
+    	assertEquals(t, kP.getTransformationMatrix(d, c));
+    }
+    
+    public void testExpandVector(){
+    	IVector v = new IVector(6);
+
+    	v.setElement(0,1);  v.setElement(1,2);  v.setElement(2,3); 
+    	
+    	assertEquals(v, kP.expandVector(iV));
+    }
+	
+    public void testExpandTensor(){
+    	IMatrix m = new IMatrix(3,3);
+    	m.setZero();
+    	
+    	m.setElement(0,0,1);  m.setElement(0,1,3);
+    	m.setElement(1,0,3);  m.setElement(1,1,2);
+    	
+    	assertEquals(m, kP.expandTensor(iV));
+    }
+    
+    public void testReduceVector(){
+    	IVector v = new IVector(3);
+    	
+    	v.setElement(0,1);  v.setElement(1,2);  v.setElement(2,3);
+    
+    	assertEquals(v, kP.reduceVector(a));
+    }
+    
+    public void testReduceTensor(){
+    	IVector v = new IVector(3);
+    	
+    	v.setElement(0,1);  v.setElement(1,2);  v.setElement(2,3);
+    
+    	assertEquals(v, kP.reduceTensor(A));
+    }
+}

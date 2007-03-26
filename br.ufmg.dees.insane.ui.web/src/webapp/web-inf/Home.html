@@ -1,0 +1,52 @@
+<html>
+<head>
+<title>InsaneWeb</title>
+</head>
+<span jwcid="errors">
+  <span jwcid="isInError" style="color: red">
+    <li><span jwcid="error"/></li>
+  </span>
+</span>
+<body jwcid="@Body">
+<form jwcid="insaneForm">
+  <h1>Dados de Entrada para viga bi-apoiada:</h1>
+  
+  <h2><span jwcid="nomeEstLabel">Nome da Estrutura</span>: </h2>
+  <input type="text" jwcid="nomeEst" value="viga1"/>
+  
+  <h2> Dados dos n&oacute;s:</h2>
+  <table border="1">    
+    <tr>
+    <td>N�</td><td>Coord X</td><td>Rest.Dz</td><td> Rest.Ry</td><td>Fz</td><td>My</td></tr>
+    <tr>
+    <td>no1</td>
+    <td><input type="text" jwcid="cx1"/></td>
+    <td><input type="text" jwcid="restdz1"/></td>
+    <td><input type="text" jwcid="restry1"/></td>
+    <td><input type="text" jwcid="nfz1"/></td>
+    <td><input type="text" jwcid="nmy1"/></td>
+    </tr>
+    <tr>
+    <td>no2</td>
+    <td><input type="text" jwcid="cx2"/></td>
+    <td><input type="text" jwcid="restdz2"/></td>
+    <td><input type="text" jwcid="restry2"/></td>
+    <td><input type="text" jwcid="nfz2"/></td>
+    <td><input type="text" jwcid="nmy2"/></td>
+    </tr>
+  </table>  
+  
+  <h2> Dados da barra:</h2>
+  <h3>
+  Se��o: base= <input type="text" jwcid="base"/> 
+   altura= <input type="text" jwcid="altura"/><br/></h3>
+  <h2> Dados do material:</h2>
+  <h3>
+  M�dulo de elasticidade= <input type="text" jwcid="elasti"/> 
+  M�dulo de elasticidade Transversal= <input type="text" jwcid="elastG"/>
+  Coeficiente de Poisson= <input type="text" jwcid="poisson"/><br/>  
+  </h3> 
+  <input type="submit" value="Ok" />
+</form>
+</body>
+</html>

@@ -1,0 +1,1540 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Insane xmlns="http://www.dees.ufmg.br" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.dees.ufmg.br insane.xsd">
+    <Solution class="EquilibriumPath">
+        <NumMaxSteps>10</NumMaxSteps>
+        <Step class="StandardNewtonRapson">
+            <NumMaxIterations>10</NumMaxIterations>
+            <Tolerance>1.0E-4</Tolerance>
+            <ConvergenceType>1</ConvergenceType>
+        </Step>
+        <IteractiveStrategyList>
+            <IteractiveStrategy LoadFactor="0.1" class="LoadControl"/>
+        </IteractiveStrategyList>
+        <ChangeLoadFactor>1.000E-01</ChangeLoadFactor>
+        <ChangeTolerance>1.000E-04</ChangeTolerance>
+        <ChangeNumMaxIterations>10</ChangeNumMaxIterations>
+        <StepNumber>7</StepNumber>
+        <FinalLoadFactor>7.000E-01</FinalLoadFactor>
+    </Solution>
+    <Model class="FemModel">
+        <ProblemDriver>ParametricPhysicallyNonLinearSolidMech</ProblemDriver>
+        <GlobalAnalysisModel>PolarPlaneStress</GlobalAnalysisModel>
+        <MaterialList>
+            <Material class="PolarLinearElasticIsotropic" label="PolarElastic">
+                <Elasticity>1.0</Elasticity>
+                <Poisson>0.3</Poisson>
+                <LengthBending>0.658280588604</LengthBending>
+                <LengthTorsion>0.0</LengthTorsion>
+                <Alpha>1.0</Alpha>
+                <Eta>0.0</Eta>
+            </Material>
+        </MaterialList>
+        <DegenerationList>
+            <Degeneration class="Degeneration" label="section1">
+                <DegenerationPoint SectionCoord="0.000E00 7.500E-01" label="1">
+                    <PointMaterial>PolarElastic</PointMaterial>
+                    <PointAnalysisModel>PolarPlaneStressPoint</PointAnalysisModel>
+                    <PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+                    <Area>0.000E00 7.500E-01</Area>
+                </DegenerationPoint>
+                <DegenerationPoint SectionCoord="0.000E00 -7.500E-01" label="2">
+                    <PointMaterial>PolarElastic</PointMaterial>
+                    <PointAnalysisModel>PolarPlaneStressPoint</PointAnalysisModel>
+                    <PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+                    <Area>0.000E00 7.500E-01</Area>
+                </DegenerationPoint>
+                <GeometricProperties>
+                    <SectionThickness>1.500E00</SectionThickness>
+                </GeometricProperties>
+            </Degeneration>
+        </DegenerationList>
+        <NodeList>
+            <Node label="1">
+                <Coord>-5.000E00 -1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-2.226E00 1.010E-01 -2.049E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="2">
+                <Coord>-4.375E00 -1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-1.878E00 -1.103E00 -1.828E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="3">
+                <Coord>-3.750E00 -1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-1.597E00 -2.173E00 -1.581E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="4">
+                <Coord>-3.125E00 -1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-1.325E00 -3.079E00 -1.321E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="5">
+                <Coord>-2.500E00 -1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-1.059E00 -3.822E00 -1.058E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="6">
+                <Coord>-1.875E00 -1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-7.938E-01 -4.400E00 -7.934E-01</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="7">
+                <Coord>-1.250E00 -1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-5.292E-01 -4.814E00 -5.290E-01</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="8">
+                <Coord>-6.250E-01 -1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-2.646E-01 -5.062E00 -2.645E-01</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="9">
+                <Coord>0.000E00 -1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Restraints>true false true</Restraints>
+                    <Displacements>0.000E00 -5.144E00 0.000E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="10">
+                <Coord>-5.000E00 -5.000E-01 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-1.137E00 2.840E-02 -2.058E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="11">
+                <Coord>-3.750E00 -5.000E-01 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-8.003E-01 -2.222E00 -1.582E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="12">
+                <Coord>-2.500E00 -5.000E-01 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-5.297E-01 -3.870E00 -1.058E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="13">
+                <Coord>-1.250E00 -5.000E-01 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-2.646E-01 -4.861E00 -5.290E-01</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="14">
+                <Coord>0.000E00 -5.000E-01 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Restraints>true false true</Restraints>
+                    <Displacements>0.000E00 -5.192E00 0.000E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="15">
+                <Coord>-5.000E00 0.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Restraints>true true false</Restraints>
+                    <Displacements>0.000E00 0.000E00 -2.067E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="16">
+                <Coord>-4.375E00 0.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-1.839E-17 -1.180E00 -1.839E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="17">
+                <Coord>-3.750E00 0.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>5.015E-17 -2.239E00 -1.584E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="18">
+                <Coord>-3.125E00 0.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>2.263E-17 -3.143E00 -1.322E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="19">
+                <Coord>-2.500E00 0.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>8.092E-17 -3.886E00 -1.058E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="20">
+                <Coord>-1.875E00 0.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>3.361E-17 -4.464E00 -7.935E-01</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="21">
+                <Coord>-1.250E00 0.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>6.842E-17 -4.877E00 -5.290E-01</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="22">
+                <Coord>-6.250E-01 0.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>-3.294E-17 -5.125E00 -2.645E-01</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="23">
+                <Coord>0.000E00 0.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Restraints>true false true</Restraints>
+                    <Displacements>0.000E00 -5.208E00 0.000E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="24">
+                <Coord>-5.000E00 5.000E-01 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>1.137E00 2.840E-02 -2.058E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="25">
+                <Coord>-3.750E00 5.000E-01 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>8.003E-01 -2.222E00 -1.582E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="26">
+                <Coord>-2.500E00 5.000E-01 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>5.297E-01 -3.870E00 -1.058E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="27">
+                <Coord>-1.250E00 5.000E-01 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>2.646E-01 -4.861E00 -5.290E-01</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="28">
+                <Coord>0.000E00 5.000E-01 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Restraints>true false true</Restraints>
+                    <Displacements>0.000E00 -5.192E00 0.000E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="29">
+                <Coord>-5.000E00 1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>2.226E00 1.010E-01 -2.049E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="30">
+                <Coord>-4.375E00 1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>1.878E00 -1.103E00 -1.828E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="31">
+                <Coord>-3.750E00 1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>1.597E00 -2.173E00 -1.581E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="32">
+                <Coord>-3.125E00 1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>1.325E00 -3.079E00 -1.321E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="33">
+                <Coord>-2.500E00 1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>1.059E00 -3.822E00 -1.058E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="34">
+                <Coord>-1.875E00 1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>7.938E-01 -4.400E00 -7.934E-01</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="35">
+                <Coord>-1.250E00 1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>5.292E-01 -4.814E00 -5.290E-01</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="36">
+                <Coord>-6.250E-01 1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Displacements>2.646E-01 -5.062E00 -2.645E-01</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+            <Node label="37">
+                <Coord>0.000E00 1.000E00 0.000E00</Coord>
+                <NodeValues>
+                    <DOFLabels>Dx Dy MRz</DOFLabels>
+                    <Restraints>true false true</Restraints>
+                    <Displacements>0.000E00 -5.144E00 0.000E00</Displacements>
+                    <Reactions>0.000E00 0.000E00 0.000E00</Reactions>
+                </NodeValues>
+            </Node>
+        </NodeList>
+        <ElementList>
+            <Element class="ParametricElement.Quadrilateral.Q8" label="1">
+                <Incidence>1 2 3 11 17 16 15 10</Incidence>
+                <AnalysisModel>PolarPlaneStress</AnalysisModel>
+                <IntegrationOrder>3 3 1</IntegrationOrder>
+                <ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+                <ElmDegenerations>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmDegenerations>
+                <IntVarLabels>GAMAxx GAMAxy GAMAyx GAMAyy KxzLf KyzLf</IntVarLabels>
+                <DualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf</DualIntVarLabels>
+                <ElmDegenerationList>
+                    <ElmDegeneration label="IP-1">
+                        <IPCoord>-4.859E00 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>5.277E-01 2.447E-02 7.210E-02 -1.607E-01 3.447E-01 -1.596E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>7.903E-01 -1.574E-02 1.272E-01 -3.907E-03 3.977E-01 -1.841E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>5.277E-01 2.447E-02 7.210E-02 -1.607E-01 3.447E-01 -1.596E-02 </Strains>
+                            <Stresses>5.269E-01 -1.049E-02 8.478E-02 -2.604E-03 2.651E-01 -1.228E-02 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>5.277E-01 2.447E-02 7.210E-02 -1.607E-01 3.447E-01 -1.596E-02 </Strains>
+                            <Stresses>5.269E-01 -1.049E-02 8.478E-02 -2.604E-03 2.651E-01 -1.228E-02 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-2">
+                        <IPCoord>-4.859E00 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>3.112E-01 5.129E-02 1.322E-01 -9.429E-02 3.486E-01 -1.667E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>4.663E-01 -1.550E-02 2.272E-01 -1.556E-03 4.022E-01 -1.923E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>3.112E-01 5.129E-02 1.322E-01 -9.429E-02 3.486E-01 -1.667E-02 </Strains>
+                            <Stresses>3.109E-01 -1.034E-02 1.515E-01 -1.037E-03 2.682E-01 -1.282E-02 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>3.112E-01 5.129E-02 1.322E-01 -9.429E-02 3.486E-01 -1.667E-02 </Strains>
+                            <Stresses>3.109E-01 -1.034E-02 1.515E-01 -1.037E-03 2.682E-01 -1.282E-02 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-3">
+                        <IPCoord>-4.859E00 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>7.325E-02 7.244E-02 1.920E-01 -2.792E-02 3.527E-01 -1.738E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>1.069E-01 -2.678E-02 3.319E-01 -9.792E-03 4.069E-01 -2.005E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>7.325E-02 7.244E-02 1.920E-01 -2.792E-02 3.527E-01 -1.738E-02 </Strains>
+                            <Stresses>7.130E-02 -1.785E-02 2.213E-01 -6.528E-03 2.713E-01 -1.337E-02 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>7.325E-02 7.244E-02 1.920E-01 -2.792E-02 3.527E-01 -1.738E-02 </Strains>
+                            <Stresses>7.130E-02 -1.785E-02 2.213E-01 -6.528E-03 2.713E-01 -1.337E-02 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-4">
+                        <IPCoord>-4.375E00 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>4.536E-01 1.487E-02 9.554E-03 -1.356E-01 3.762E-01 -1.069E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>6.807E-01 2.206E-02 6.120E-03 8.232E-04 4.341E-01 -1.234E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>4.536E-01 1.487E-02 9.554E-03 -1.356E-01 3.762E-01 -1.069E-02 </Strains>
+                            <Stresses>4.538E-01 1.471E-02 4.080E-03 5.488E-04 2.894E-01 -8.224E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>4.536E-01 1.487E-02 9.554E-03 -1.356E-01 3.762E-01 -1.069E-02 </Strains>
+                            <Stresses>4.538E-01 1.471E-02 4.080E-03 5.488E-04 2.894E-01 -8.224E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-5">
+                        <IPCoord>-4.375E00 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>2.694E-01 3.281E-02 4.496E-02 -7.663E-02 3.809E-01 -1.121E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>4.062E-01 2.663E-02 6.309E-02 6.922E-03 4.395E-01 -1.294E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>2.694E-01 3.281E-02 4.496E-02 -7.663E-02 3.809E-01 -1.121E-02 </Strains>
+                            <Stresses>2.708E-01 1.776E-02 4.206E-02 4.615E-03 2.930E-01 -8.625E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>2.694E-01 3.281E-02 4.496E-02 -7.663E-02 3.809E-01 -1.121E-02 </Strains>
+                            <Stresses>2.708E-01 1.776E-02 4.206E-02 4.615E-03 2.930E-01 -8.625E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-6">
+                        <IPCoord>-4.375E00 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>6.385E-02 4.501E-02 8.016E-02 -1.768E-02 3.857E-01 -1.173E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>9.650E-02 1.948E-02 1.249E-01 2.434E-03 4.450E-01 -1.354E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>6.385E-02 4.501E-02 8.016E-02 -1.768E-02 3.857E-01 -1.173E-02 </Strains>
+                            <Stresses>6.433E-02 1.299E-02 8.330E-02 1.623E-03 2.967E-01 -9.026E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>6.385E-02 4.501E-02 8.016E-02 -1.768E-02 3.857E-01 -1.173E-02 </Strains>
+                            <Stresses>6.433E-02 1.299E-02 8.330E-02 1.623E-03 2.967E-01 -9.026E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-7">
+                        <IPCoord>-3.891E00 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>3.796E-01 -9.997E-03 2.679E-03 -1.190E-01 4.078E-01 -4.508E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>5.668E-01 -2.324E-02 1.479E-02 -8.468E-03 4.705E-01 -5.201E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>3.796E-01 -9.997E-03 2.679E-03 -1.190E-01 4.078E-01 -4.508E-03 </Strains>
+                            <Stresses>3.779E-01 -1.549E-02 9.861E-03 -5.645E-03 3.137E-01 -3.467E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>3.796E-01 -9.997E-03 2.679E-03 -1.190E-01 4.078E-01 -4.508E-03 </Strains>
+                            <Stresses>3.779E-01 -1.549E-02 9.861E-03 -5.645E-03 3.137E-01 -3.467E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-8">
+                        <IPCoord>-3.891E00 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>2.277E-01 -1.294E-03 1.375E-02 -6.748E-02 4.131E-01 -4.843E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>3.420E-01 -1.538E-02 2.976E-02 1.379E-03 4.767E-01 -5.588E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>2.277E-01 -1.294E-03 1.375E-02 -6.748E-02 4.131E-01 -4.843E-03 </Strains>
+                            <Stresses>2.280E-01 -1.026E-02 1.984E-02 9.194E-04 3.178E-01 -3.725E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>2.277E-01 -1.294E-03 1.375E-02 -6.748E-02 4.131E-01 -4.843E-03 </Strains>
+                            <Stresses>2.280E-01 -1.026E-02 1.984E-02 9.194E-04 3.178E-01 -3.725E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-9">
+                        <IPCoord>-3.891E00 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>5.444E-02 1.601E-03 2.470E-02 -1.594E-02 4.187E-01 -5.178E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>8.185E-02 -1.948E-02 4.982E-02 6.393E-04 4.831E-01 -5.975E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>5.444E-02 1.601E-03 2.470E-02 -1.594E-02 4.187E-01 -5.178E-03 </Strains>
+                            <Stresses>5.457E-02 -1.298E-02 3.321E-02 4.262E-04 3.221E-01 -3.983E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>5.444E-02 1.601E-03 2.470E-02 -1.594E-02 4.187E-01 -5.178E-03 </Strains>
+                            <Stresses>5.457E-02 -1.298E-02 3.321E-02 4.262E-04 3.221E-01 -3.983E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                </ElmDegenerationList>
+            </Element>
+            <Element class="ParametricElement.Quadrilateral.Q8" label="2">
+                <Incidence>3 4 5 12 19 18 17 11</Incidence>
+                <AnalysisModel>PolarPlaneStress</AnalysisModel>
+                <IntegrationOrder>3 3 1</IntegrationOrder>
+                <ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+                <ElmDegenerations>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmDegenerations>
+                <IntVarLabels>GAMAxx GAMAxy GAMAyx GAMAyy KxzLf KyzLf</IntVarLabels>
+                <DualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf</DualIntVarLabels>
+                <ElmDegenerationList>
+                    <ElmDegeneration label="IP-1">
+                        <IPCoord>-3.609E00 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>3.891E-01 2.572E-03 8.190E-03 -1.154E-01 4.152E-01 -2.019E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>5.843E-01 -2.219E-03 1.464E-02 2.192E-03 4.791E-01 -2.330E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>3.891E-01 2.572E-03 8.190E-03 -1.154E-01 4.152E-01 -2.019E-03 </Strains>
+                            <Stresses>3.895E-01 -1.479E-03 9.758E-03 1.461E-03 3.194E-01 -1.553E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>3.891E-01 2.572E-03 8.190E-03 -1.154E-01 4.152E-01 -2.019E-03 </Strains>
+                            <Stresses>3.895E-01 -1.479E-03 9.758E-03 1.461E-03 3.194E-01 -1.553E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-2">
+                        <IPCoord>-3.609E00 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>2.201E-01 4.462E-03 1.197E-02 -6.600E-02 4.166E-01 -2.261E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>3.302E-01 -1.784E-03 2.075E-02 5.919E-05 4.807E-01 -2.609E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>2.201E-01 4.462E-03 1.197E-02 -6.600E-02 4.166E-01 -2.261E-03 </Strains>
+                            <Stresses>2.201E-01 -1.190E-03 1.383E-02 3.946E-05 3.204E-01 -1.740E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>2.201E-01 4.462E-03 1.197E-02 -6.600E-02 4.166E-01 -2.261E-03 </Strains>
+                            <Stresses>2.201E-01 -1.190E-03 1.383E-02 3.946E-05 3.204E-01 -1.740E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-3">
+                        <IPCoord>-3.609E00 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>4.981E-02 6.507E-03 1.566E-02 -1.660E-02 4.181E-01 -2.504E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>7.389E-02 -9.392E-04 2.652E-02 -2.738E-03 4.824E-01 -2.889E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>4.981E-02 6.507E-03 1.566E-02 -1.660E-02 4.181E-01 -2.504E-03 </Strains>
+                            <Stresses>4.926E-02 -6.261E-04 1.768E-02 -1.826E-03 3.216E-01 -1.926E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>4.981E-02 6.507E-03 1.566E-02 -1.660E-02 4.181E-01 -2.504E-03 </Strains>
+                            <Stresses>4.926E-02 -6.261E-04 1.768E-02 -1.826E-03 3.216E-01 -1.926E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-4">
+                        <IPCoord>-3.125E00 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>3.826E-01 1.667E-03 1.480E-03 -1.143E-01 4.188E-01 -7.788E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>5.741E-01 2.095E-03 1.536E-03 8.297E-04 4.832E-01 -8.986E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>3.826E-01 1.667E-03 1.480E-03 -1.143E-01 4.188E-01 -7.788E-04 </Strains>
+                            <Stresses>3.827E-01 1.397E-03 1.024E-03 5.531E-04 3.221E-01 -5.991E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>3.826E-01 1.667E-03 1.480E-03 -1.143E-01 4.188E-01 -7.788E-04 </Strains>
+                            <Stresses>3.827E-01 1.397E-03 1.024E-03 5.531E-04 3.221E-01 -5.991E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-5">
+                        <IPCoord>-3.125E00 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>2.164E-01 2.788E-03 4.087E-03 -6.480E-02 4.195E-01 -8.875E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>3.247E-01 2.017E-03 5.915E-03 2.277E-04 4.840E-01 -1.024E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>2.164E-01 2.788E-03 4.087E-03 -6.480E-02 4.195E-01 -8.875E-04 </Strains>
+                            <Stresses>2.165E-01 1.345E-03 3.944E-03 1.518E-04 3.227E-01 -6.827E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>2.164E-01 2.788E-03 4.087E-03 -6.480E-02 4.195E-01 -8.875E-04 </Strains>
+                            <Stresses>2.165E-01 1.345E-03 3.944E-03 1.518E-04 3.227E-01 -6.827E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-6">
+                        <IPCoord>-3.125E00 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>4.898E-02 4.013E-03 6.652E-03 -1.533E-02 4.203E-01 -9.963E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>7.316E-02 2.194E-03 1.011E-02 -1.039E-03 4.850E-01 -1.150E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>4.898E-02 4.013E-03 6.652E-03 -1.533E-02 4.203E-01 -9.963E-04 </Strains>
+                            <Stresses>4.878E-02 1.463E-03 6.741E-03 -6.928E-04 3.233E-01 -7.664E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>4.898E-02 4.013E-03 6.652E-03 -1.533E-02 4.203E-01 -9.963E-04 </Strains>
+                            <Stresses>4.878E-02 1.463E-03 6.741E-03 -6.928E-04 3.233E-01 -7.664E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-7">
+                        <IPCoord>-2.641E00 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>3.761E-01 -9.758E-04 5.291E-05 -1.135E-01 4.224E-01 -3.721E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>5.638E-01 -2.076E-03 1.011E-03 -1.073E-03 4.874E-01 -4.293E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>3.761E-01 -9.758E-04 5.291E-05 -1.135E-01 4.224E-01 -3.721E-04 </Strains>
+                            <Stresses>3.759E-01 -1.384E-03 6.738E-04 -7.157E-04 3.249E-01 -2.862E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>3.761E-01 -9.758E-04 5.291E-05 -1.135E-01 4.224E-01 -3.721E-04 </Strains>
+                            <Stresses>3.759E-01 -1.384E-03 6.738E-04 -7.157E-04 3.249E-01 -2.862E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-8">
+                        <IPCoord>-2.641E00 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>2.128E-01 -3.010E-04 1.162E-03 -6.392E-02 4.224E-01 -3.473E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>3.191E-01 -1.698E-03 2.692E-03 -1.449E-04 4.874E-01 -4.008E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>2.128E-01 -3.010E-04 1.162E-03 -6.392E-02 4.224E-01 -3.473E-04 </Strains>
+                            <Stresses>2.128E-01 -1.132E-03 1.795E-03 -9.658E-05 3.249E-01 -2.672E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>2.128E-01 -3.010E-04 1.162E-03 -6.392E-02 4.224E-01 -3.473E-04 </Strains>
+                            <Stresses>2.128E-01 -1.132E-03 1.795E-03 -9.658E-05 3.249E-01 -2.672E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-9">
+                        <IPCoord>-2.641E00 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>4.816E-02 4.265E-04 2.282E-03 -1.438E-02 4.226E-01 -3.226E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>7.227E-02 -1.220E-03 4.345E-03 1.189E-04 4.876E-01 -3.722E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>4.816E-02 4.265E-04 2.282E-03 -1.438E-02 4.226E-01 -3.226E-04 </Strains>
+                            <Stresses>4.818E-02 -8.135E-04 2.897E-03 7.929E-05 3.251E-01 -2.481E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>4.816E-02 4.265E-04 2.282E-03 -1.438E-02 4.226E-01 -3.226E-04 </Strains>
+                            <Stresses>4.818E-02 -8.135E-04 2.897E-03 7.929E-05 3.251E-01 -2.481E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                </ElmDegenerationList>
+            </Element>
+            <Element class="ParametricElement.Quadrilateral.Q8" label="3">
+                <Incidence>5 6 7 13 21 20 19 12</Incidence>
+                <AnalysisModel>PolarPlaneStress</AnalysisModel>
+                <IntegrationOrder>3 3 1</IntegrationOrder>
+                <ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+                <ElmDegenerations>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmDegenerations>
+                <IntVarLabels>GAMAxx GAMAxy GAMAyx GAMAyy KxzLf KyzLf</IntVarLabels>
+                <DualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf</DualIntVarLabels>
+                <ElmDegenerationList>
+                    <ElmDegeneration label="IP-1">
+                        <IPCoord>-2.359E00 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>3.767E-01 1.232E-04 4.217E-04 -1.132E-01 4.225E-01 -3.416E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>5.650E-01 -1.335E-04 7.622E-04 -3.345E-04 4.875E-01 -3.941E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>3.767E-01 1.232E-04 4.217E-04 -1.132E-01 4.225E-01 -3.416E-04 </Strains>
+                            <Stresses>3.766E-01 -8.899E-05 5.081E-04 -2.230E-04 3.250E-01 -2.627E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>3.767E-01 1.232E-04 4.217E-04 -1.132E-01 4.225E-01 -3.416E-04 </Strains>
+                            <Stresses>3.766E-01 -8.899E-05 5.081E-04 -2.230E-04 3.250E-01 -2.627E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-2">
+                        <IPCoord>-2.359E00 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>2.124E-01 4.133E-04 9.755E-04 -6.369E-02 4.227E-01 -2.877E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>3.187E-01 -4.210E-05 1.645E-03 5.476E-05 4.877E-01 -3.320E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>2.124E-01 4.133E-04 9.755E-04 -6.369E-02 4.227E-01 -2.877E-04 </Strains>
+                            <Stresses>2.124E-01 -2.807E-05 1.096E-03 3.651E-05 3.252E-01 -2.213E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>2.124E-01 4.133E-04 9.755E-04 -6.369E-02 4.227E-01 -2.877E-04 </Strains>
+                            <Stresses>2.124E-01 -2.807E-05 1.096E-03 3.651E-05 3.252E-01 -2.213E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-3">
+                        <IPCoord>-2.359E00 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>4.792E-02 5.418E-04 1.550E-03 -1.417E-02 4.228E-01 -2.339E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>7.197E-02 -3.056E-04 2.719E-03 3.295E-04 4.879E-01 -2.699E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>4.792E-02 5.418E-04 1.550E-03 -1.417E-02 4.228E-01 -2.339E-04 </Strains>
+                            <Stresses>4.798E-02 -2.037E-04 1.813E-03 2.197E-04 3.253E-01 -1.799E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>4.792E-02 5.418E-04 1.550E-03 -1.417E-02 4.228E-01 -2.339E-04 </Strains>
+                            <Stresses>4.798E-02 -2.037E-04 1.813E-03 2.197E-04 3.253E-01 -1.799E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-4">
+                        <IPCoord>-1.875E00 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>3.761E-01 7.943E-05 -1.968E-06 -1.129E-01 4.228E-01 -1.493E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>5.642E-01 1.668E-04 -7.740E-05 -1.515E-04 4.879E-01 -1.722E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>3.761E-01 7.943E-05 -1.968E-06 -1.129E-01 4.228E-01 -1.493E-04 </Strains>
+                            <Stresses>3.761E-01 1.112E-04 -5.160E-05 -1.010E-04 3.252E-01 -1.148E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>3.761E-01 7.943E-05 -1.968E-06 -1.129E-01 4.228E-01 -1.493E-04 </Strains>
+                            <Stresses>3.761E-01 1.112E-04 -5.160E-05 -1.010E-04 3.252E-01 -1.148E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-5">
+                        <IPCoord>-1.875E00 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>2.121E-01 2.738E-04 3.304E-04 -6.359E-02 4.229E-01 -1.289E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>3.182E-01 2.636E-04 4.335E-04 6.997E-05 4.880E-01 -1.488E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>2.121E-01 2.738E-04 3.304E-04 -6.359E-02 4.229E-01 -1.289E-04 </Strains>
+                            <Stresses>2.121E-01 1.758E-04 2.890E-04 4.665E-05 3.253E-01 -9.917E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>2.121E-01 2.738E-04 3.304E-04 -6.359E-02 4.229E-01 -1.289E-04 </Strains>
+                            <Stresses>2.121E-01 1.758E-04 2.890E-04 4.665E-05 3.253E-01 -9.917E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-6">
+                        <IPCoord>-1.875E00 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>4.784E-02 3.195E-04 6.706E-04 -1.425E-02 4.230E-01 -1.086E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>7.182E-02 4.450E-05 1.098E-03 1.769E-04 4.881E-01 -1.253E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>4.784E-02 3.195E-04 6.706E-04 -1.425E-02 4.230E-01 -1.086E-04 </Strains>
+                            <Stresses>4.788E-02 2.966E-05 7.320E-04 1.179E-04 3.254E-01 -8.352E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>4.784E-02 3.195E-04 6.706E-04 -1.425E-02 4.230E-01 -1.086E-04 </Strains>
+                            <Stresses>4.788E-02 2.966E-05 7.320E-04 1.179E-04 3.254E-01 -8.352E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-7">
+                        <IPCoord>-1.391E00 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>3.756E-01 -1.066E-04 2.566E-05 -1.127E-01 4.231E-01 -2.496E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>5.634E-01 -2.450E-04 1.517E-04 -2.571E-05 4.882E-01 -2.880E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>3.756E-01 -1.066E-04 2.566E-05 -1.127E-01 4.231E-01 -2.496E-05 </Strains>
+                            <Stresses>3.756E-01 -1.634E-04 1.011E-04 -1.714E-05 3.255E-01 -1.920E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>3.756E-01 -1.066E-04 2.566E-05 -1.127E-01 4.231E-01 -2.496E-05 </Strains>
+                            <Stresses>3.756E-01 -1.634E-04 1.011E-04 -1.714E-05 3.255E-01 -1.920E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-8">
+                        <IPCoord>-1.391E00 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>2.118E-01 1.835E-05 1.103E-04 -6.352E-02 4.232E-01 -3.811E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>3.177E-01 -6.372E-05 2.122E-04 2.795E-05 4.883E-01 -4.397E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>2.118E-01 1.835E-05 1.103E-04 -6.352E-02 4.232E-01 -3.811E-05 </Strains>
+                            <Stresses>2.118E-01 -4.248E-05 1.415E-04 1.863E-05 3.255E-01 -2.931E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>2.118E-01 1.835E-05 1.103E-04 -6.352E-02 4.232E-01 -3.811E-05 </Strains>
+                            <Stresses>2.118E-01 -4.248E-05 1.415E-04 1.863E-05 3.255E-01 -2.931E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-9">
+                        <IPCoord>-1.391E00 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>4.777E-02 7.595E-06 1.899E-04 -1.435E-02 4.232E-01 -5.125E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>7.165E-02 -1.595E-04 3.873E-04 -3.288E-05 4.883E-01 -5.914E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>4.777E-02 7.595E-06 1.899E-04 -1.435E-02 4.232E-01 -5.125E-05 </Strains>
+                            <Stresses>4.777E-02 -1.063E-04 2.582E-04 -2.192E-05 3.255E-01 -3.943E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>4.777E-02 7.595E-06 1.899E-04 -1.435E-02 4.232E-01 -5.125E-05 </Strains>
+                            <Stresses>4.777E-02 -1.063E-04 2.582E-04 -2.192E-05 3.255E-01 -3.943E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                </ElmDegenerationList>
+            </Element>
+            <Element class="ParametricElement.Quadrilateral.Q8" label="4">
+                <Incidence>7 8 9 14 23 22 21 13</Incidence>
+                <AnalysisModel>PolarPlaneStress</AnalysisModel>
+                <IntegrationOrder>3 3 1</IntegrationOrder>
+                <ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+                <ElmDegenerations>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmDegenerations>
+                <IntVarLabels>GAMAxx GAMAxy GAMAyx GAMAyy KxzLf KyzLf</IntVarLabels>
+                <DualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf</DualIntVarLabels>
+                <ElmDegenerationList>
+                    <ElmDegeneration label="IP-1">
+                        <IPCoord>-1.109E00 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>3.757E-01 3.612E-05 9.183E-05 -1.126E-01 4.232E-01 2.766E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>5.635E-01 -9.751E-06 1.574E-04 1.071E-04 4.883E-01 3.191E-06 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>3.757E-01 3.612E-05 9.183E-05 -1.126E-01 4.232E-01 2.766E-06 </Strains>
+                            <Stresses>3.757E-01 -6.500E-06 1.049E-04 7.142E-05 3.255E-01 2.127E-06 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>3.757E-01 3.612E-05 9.183E-05 -1.126E-01 4.232E-01 2.766E-06 </Strains>
+                            <Stresses>3.757E-01 -6.500E-06 1.049E-04 7.142E-05 3.255E-01 2.127E-06 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-2">
+                        <IPCoord>-1.109E00 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>2.117E-01 2.729E-05 1.002E-04 -6.350E-02 4.232E-01 -1.755E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>3.175E-01 -3.581E-05 1.829E-04 3.236E-06 4.883E-01 -2.025E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>2.117E-01 2.729E-05 1.002E-04 -6.350E-02 4.232E-01 -1.755E-05 </Strains>
+                            <Stresses>2.117E-01 -2.387E-05 1.219E-04 2.157E-06 3.255E-01 -1.350E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>2.117E-01 2.729E-05 1.002E-04 -6.350E-02 4.232E-01 -1.755E-05 </Strains>
+                            <Stresses>2.117E-01 -2.387E-05 1.219E-04 2.157E-06 3.255E-01 -1.350E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-3">
+                        <IPCoord>-1.109E00 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>4.772E-02 5.561E-05 1.007E-04 -1.438E-02 4.232E-01 -3.786E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>7.154E-02 2.254E-05 1.578E-04 -1.026E-04 4.883E-01 -4.369E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>4.772E-02 5.561E-05 1.007E-04 -1.438E-02 4.232E-01 -3.786E-05 </Strains>
+                            <Stresses>4.770E-02 1.503E-05 1.052E-04 -6.840E-05 3.256E-01 -2.913E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>4.772E-02 5.561E-05 1.007E-04 -1.438E-02 4.232E-01 -3.786E-05 </Strains>
+                            <Stresses>4.770E-02 1.503E-05 1.052E-04 -6.840E-05 3.256E-01 -2.913E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-4">
+                        <IPCoord>-6.250E-01 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>3.756E-01 2.456E-05 2.601E-05 -1.127E-01 4.232E-01 9.582E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>5.634E-01 2.699E-05 3.136E-05 3.250E-05 4.883E-01 1.106E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>3.756E-01 2.456E-05 2.601E-05 -1.127E-01 4.232E-01 9.582E-06 </Strains>
+                            <Stresses>3.756E-01 1.800E-05 2.090E-05 2.167E-05 3.256E-01 7.371E-06 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>3.756E-01 2.456E-05 2.601E-05 -1.127E-01 4.232E-01 9.582E-06 </Strains>
+                            <Stresses>3.756E-01 1.800E-05 2.090E-05 2.167E-05 3.256E-01 7.371E-06 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-5">
+                        <IPCoord>-6.250E-01 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>2.117E-01 1.257E-05 3.383E-05 -6.350E-02 4.232E-01 -1.866E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>3.175E-01 -5.130E-06 5.867E-05 -1.648E-06 4.883E-01 -2.153E-06 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>2.117E-01 1.257E-05 3.383E-05 -6.350E-02 4.232E-01 -1.866E-06 </Strains>
+                            <Stresses>2.117E-01 -3.420E-06 3.911E-05 -1.099E-06 3.256E-01 -1.435E-06 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>2.117E-01 1.257E-05 3.383E-05 -6.350E-02 4.232E-01 -1.866E-06 </Strains>
+                            <Stresses>2.117E-01 -3.420E-06 3.911E-05 -1.099E-06 3.256E-01 -1.435E-06 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-6">
+                        <IPCoord>-6.250E-01 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>4.771E-02 3.428E-05 3.722E-05 -1.434E-02 4.232E-01 -1.331E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>7.155E-02 3.684E-05 4.566E-05 -3.774E-05 4.883E-01 -1.536E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>4.771E-02 3.428E-05 3.722E-05 -1.434E-02 4.232E-01 -1.331E-05 </Strains>
+                            <Stresses>4.770E-02 2.456E-05 3.044E-05 -2.516E-05 3.256E-01 -1.024E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>4.771E-02 3.428E-05 3.722E-05 -1.434E-02 4.232E-01 -1.331E-05 </Strains>
+                            <Stresses>4.770E-02 2.456E-05 3.044E-05 -2.516E-05 3.256E-01 -1.024E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-7">
+                        <IPCoord>-1.409E-01 -8.873E-01 </IPCoord>
+                        <GeneralizedStrains>3.756E-01 -3.022E-06 6.169E-08 -1.127E-01 4.233E-01 3.968E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>5.633E-01 -6.333E-06 2.917E-06 -3.968E-05 4.884E-01 4.579E-06 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>3.756E-01 -3.022E-06 6.169E-08 -1.127E-01 4.233E-01 3.968E-06 </Strains>
+                            <Stresses>3.756E-01 -4.222E-06 1.945E-06 -2.645E-05 3.256E-01 3.053E-06 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>3.756E-01 -3.022E-06 6.169E-08 -1.127E-01 4.233E-01 3.968E-06 </Strains>
+                            <Stresses>3.756E-01 -4.222E-06 1.945E-06 -2.645E-05 3.256E-01 3.053E-06 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-8">
+                        <IPCoord>-1.409E-01 -5.000E-01 </IPCoord>
+                        <GeneralizedStrains>2.116E-01 -1.336E-05 2.525E-06 -6.349E-02 4.232E-01 1.388E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>3.175E-01 -3.008E-05 1.758E-05 -4.073E-06 4.884E-01 1.602E-06 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>2.116E-01 -1.336E-05 2.525E-06 -6.349E-02 4.232E-01 1.388E-06 </Strains>
+                            <Stresses>2.116E-01 -2.005E-05 1.172E-05 -2.716E-06 3.256E-01 1.068E-06 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>2.116E-01 -1.336E-05 2.525E-06 -6.349E-02 4.232E-01 1.388E-06 </Strains>
+                            <Stresses>2.116E-01 -2.005E-05 1.172E-05 -2.716E-06 3.256E-01 1.068E-06 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-9">
+                        <IPCoord>-1.409E-01 -1.127E-01 </IPCoord>
+                        <GeneralizedStrains>4.770E-02 6.570E-06 3.989E-06 -1.429E-02 4.232E-01 -1.192E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>7.157E-02 9.962E-06 2.221E-06 2.959E-05 4.884E-01 -1.376E-06 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>4.770E-02 6.570E-06 3.989E-06 -1.429E-02 4.232E-01 -1.192E-06 </Strains>
+                            <Stresses>4.771E-02 6.642E-06 1.481E-06 1.973E-05 3.256E-01 -9.172E-07 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>4.770E-02 6.570E-06 3.989E-06 -1.429E-02 4.232E-01 -1.192E-06 </Strains>
+                            <Stresses>4.771E-02 6.642E-06 1.481E-06 1.973E-05 3.256E-01 -9.172E-07 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                </ElmDegenerationList>
+            </Element>
+            <Element class="ParametricElement.Quadrilateral.Q8" label="5">
+                <Incidence>15 16 17 25 31 30 29 24</Incidence>
+                <AnalysisModel>PolarPlaneStress</AnalysisModel>
+                <IntegrationOrder>3 3 1</IntegrationOrder>
+                <ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+                <ElmDegenerations>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmDegenerations>
+                <IntVarLabels>GAMAxx GAMAxy GAMAyx GAMAyy KxzLf KyzLf</IntVarLabels>
+                <DualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf</DualIntVarLabels>
+                <ElmDegenerationList>
+                    <ElmDegeneration label="IP-1">
+                        <IPCoord>-4.859E00 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-7.325E-02 7.244E-02 1.920E-01 2.792E-02 3.527E-01 1.738E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>-1.069E-01 -2.678E-02 3.319E-01 9.792E-03 4.069E-01 2.005E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-7.325E-02 7.244E-02 1.920E-01 2.792E-02 3.527E-01 1.738E-02 </Strains>
+                            <Stresses>-7.130E-02 -1.785E-02 2.213E-01 6.528E-03 2.713E-01 1.337E-02 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-7.325E-02 7.244E-02 1.920E-01 2.792E-02 3.527E-01 1.738E-02 </Strains>
+                            <Stresses>-7.130E-02 -1.785E-02 2.213E-01 6.528E-03 2.713E-01 1.337E-02 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-2">
+                        <IPCoord>-4.859E00 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-3.112E-01 5.129E-02 1.322E-01 9.429E-02 3.486E-01 1.667E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>-4.663E-01 -1.550E-02 2.272E-01 1.556E-03 4.022E-01 1.923E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-3.112E-01 5.129E-02 1.322E-01 9.429E-02 3.486E-01 1.667E-02 </Strains>
+                            <Stresses>-3.109E-01 -1.034E-02 1.515E-01 1.037E-03 2.682E-01 1.282E-02 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-3.112E-01 5.129E-02 1.322E-01 9.429E-02 3.486E-01 1.667E-02 </Strains>
+                            <Stresses>-3.109E-01 -1.034E-02 1.515E-01 1.037E-03 2.682E-01 1.282E-02 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-3">
+                        <IPCoord>-4.859E00 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-5.277E-01 2.447E-02 7.210E-02 1.607E-01 3.447E-01 1.596E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>-7.903E-01 -1.574E-02 1.272E-01 3.907E-03 3.977E-01 1.841E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-5.277E-01 2.447E-02 7.210E-02 1.607E-01 3.447E-01 1.596E-02 </Strains>
+                            <Stresses>-5.269E-01 -1.049E-02 8.478E-02 2.604E-03 2.651E-01 1.228E-02 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-5.277E-01 2.447E-02 7.210E-02 1.607E-01 3.447E-01 1.596E-02 </Strains>
+                            <Stresses>-5.269E-01 -1.049E-02 8.478E-02 2.604E-03 2.651E-01 1.228E-02 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-4">
+                        <IPCoord>-4.375E00 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-6.385E-02 4.501E-02 8.016E-02 1.768E-02 3.857E-01 1.173E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>-9.650E-02 1.948E-02 1.249E-01 -2.434E-03 4.450E-01 1.354E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-6.385E-02 4.501E-02 8.016E-02 1.768E-02 3.857E-01 1.173E-02 </Strains>
+                            <Stresses>-6.433E-02 1.299E-02 8.330E-02 -1.623E-03 2.967E-01 9.026E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-6.385E-02 4.501E-02 8.016E-02 1.768E-02 3.857E-01 1.173E-02 </Strains>
+                            <Stresses>-6.433E-02 1.299E-02 8.330E-02 -1.623E-03 2.967E-01 9.026E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-5">
+                        <IPCoord>-4.375E00 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-2.694E-01 3.281E-02 4.496E-02 7.663E-02 3.809E-01 1.121E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>-4.062E-01 2.663E-02 6.309E-02 -6.922E-03 4.395E-01 1.294E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-2.694E-01 3.281E-02 4.496E-02 7.663E-02 3.809E-01 1.121E-02 </Strains>
+                            <Stresses>-2.708E-01 1.776E-02 4.206E-02 -4.615E-03 2.930E-01 8.625E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-2.694E-01 3.281E-02 4.496E-02 7.663E-02 3.809E-01 1.121E-02 </Strains>
+                            <Stresses>-2.708E-01 1.776E-02 4.206E-02 -4.615E-03 2.930E-01 8.625E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-6">
+                        <IPCoord>-4.375E00 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-4.536E-01 1.487E-02 9.554E-03 1.356E-01 3.762E-01 1.069E-02 </GeneralizedStrains>
+                        <GeneralizedStresses>-6.807E-01 2.206E-02 6.120E-03 -8.232E-04 4.341E-01 1.234E-02 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-4.536E-01 1.487E-02 9.554E-03 1.356E-01 3.762E-01 1.069E-02 </Strains>
+                            <Stresses>-4.538E-01 1.471E-02 4.080E-03 -5.488E-04 2.894E-01 8.224E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-4.536E-01 1.487E-02 9.554E-03 1.356E-01 3.762E-01 1.069E-02 </Strains>
+                            <Stresses>-4.538E-01 1.471E-02 4.080E-03 -5.488E-04 2.894E-01 8.224E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-7">
+                        <IPCoord>-3.891E00 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-5.444E-02 1.601E-03 2.470E-02 1.594E-02 4.187E-01 5.178E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>-8.185E-02 -1.948E-02 4.982E-02 -6.393E-04 4.831E-01 5.975E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-5.444E-02 1.601E-03 2.470E-02 1.594E-02 4.187E-01 5.178E-03 </Strains>
+                            <Stresses>-5.457E-02 -1.298E-02 3.321E-02 -4.262E-04 3.221E-01 3.983E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-5.444E-02 1.601E-03 2.470E-02 1.594E-02 4.187E-01 5.178E-03 </Strains>
+                            <Stresses>-5.457E-02 -1.298E-02 3.321E-02 -4.262E-04 3.221E-01 3.983E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-8">
+                        <IPCoord>-3.891E00 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-2.277E-01 -1.294E-03 1.375E-02 6.748E-02 4.131E-01 4.843E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>-3.420E-01 -1.538E-02 2.976E-02 -1.379E-03 4.767E-01 5.588E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-2.277E-01 -1.294E-03 1.375E-02 6.748E-02 4.131E-01 4.843E-03 </Strains>
+                            <Stresses>-2.280E-01 -1.026E-02 1.984E-02 -9.194E-04 3.178E-01 3.725E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-2.277E-01 -1.294E-03 1.375E-02 6.748E-02 4.131E-01 4.843E-03 </Strains>
+                            <Stresses>-2.280E-01 -1.026E-02 1.984E-02 -9.194E-04 3.178E-01 3.725E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-9">
+                        <IPCoord>-3.891E00 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-3.796E-01 -9.997E-03 2.679E-03 1.190E-01 4.078E-01 4.508E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>-5.668E-01 -2.324E-02 1.479E-02 8.468E-03 4.705E-01 5.201E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-3.796E-01 -9.997E-03 2.679E-03 1.190E-01 4.078E-01 4.508E-03 </Strains>
+                            <Stresses>-3.779E-01 -1.549E-02 9.861E-03 5.645E-03 3.137E-01 3.467E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-3.796E-01 -9.997E-03 2.679E-03 1.190E-01 4.078E-01 4.508E-03 </Strains>
+                            <Stresses>-3.779E-01 -1.549E-02 9.861E-03 5.645E-03 3.137E-01 3.467E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                </ElmDegenerationList>
+            </Element>
+            <Element class="ParametricElement.Quadrilateral.Q8" label="6">
+                <Incidence>17 18 19 26 33 32 31 25</Incidence>
+                <AnalysisModel>PolarPlaneStress</AnalysisModel>
+                <IntegrationOrder>3 3 1</IntegrationOrder>
+                <ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+                <ElmDegenerations>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmDegenerations>
+                <IntVarLabels>GAMAxx GAMAxy GAMAyx GAMAyy KxzLf KyzLf</IntVarLabels>
+                <DualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf</DualIntVarLabels>
+                <ElmDegenerationList>
+                    <ElmDegeneration label="IP-1">
+                        <IPCoord>-3.609E00 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-4.981E-02 6.507E-03 1.566E-02 1.660E-02 4.181E-01 2.504E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>-7.389E-02 -9.392E-04 2.652E-02 2.738E-03 4.824E-01 2.889E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-4.981E-02 6.507E-03 1.566E-02 1.660E-02 4.181E-01 2.504E-03 </Strains>
+                            <Stresses>-4.926E-02 -6.261E-04 1.768E-02 1.826E-03 3.216E-01 1.926E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-4.981E-02 6.507E-03 1.566E-02 1.660E-02 4.181E-01 2.504E-03 </Strains>
+                            <Stresses>-4.926E-02 -6.261E-04 1.768E-02 1.826E-03 3.216E-01 1.926E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-2">
+                        <IPCoord>-3.609E00 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-2.201E-01 4.462E-03 1.197E-02 6.600E-02 4.166E-01 2.261E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>-3.302E-01 -1.784E-03 2.075E-02 -5.919E-05 4.807E-01 2.609E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-2.201E-01 4.462E-03 1.197E-02 6.600E-02 4.166E-01 2.261E-03 </Strains>
+                            <Stresses>-2.201E-01 -1.190E-03 1.383E-02 -3.946E-05 3.204E-01 1.740E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-2.201E-01 4.462E-03 1.197E-02 6.600E-02 4.166E-01 2.261E-03 </Strains>
+                            <Stresses>-2.201E-01 -1.190E-03 1.383E-02 -3.946E-05 3.204E-01 1.740E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-3">
+                        <IPCoord>-3.609E00 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-3.891E-01 2.572E-03 8.190E-03 1.154E-01 4.152E-01 2.019E-03 </GeneralizedStrains>
+                        <GeneralizedStresses>-5.843E-01 -2.219E-03 1.464E-02 -2.192E-03 4.791E-01 2.330E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-3.891E-01 2.572E-03 8.190E-03 1.154E-01 4.152E-01 2.019E-03 </Strains>
+                            <Stresses>-3.895E-01 -1.479E-03 9.758E-03 -1.461E-03 3.194E-01 1.553E-03 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-3.891E-01 2.572E-03 8.190E-03 1.154E-01 4.152E-01 2.019E-03 </Strains>
+                            <Stresses>-3.895E-01 -1.479E-03 9.758E-03 -1.461E-03 3.194E-01 1.553E-03 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-4">
+                        <IPCoord>-3.125E00 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-4.898E-02 4.013E-03 6.652E-03 1.533E-02 4.203E-01 9.963E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-7.316E-02 2.194E-03 1.011E-02 1.039E-03 4.850E-01 1.150E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-4.898E-02 4.013E-03 6.652E-03 1.533E-02 4.203E-01 9.963E-04 </Strains>
+                            <Stresses>-4.878E-02 1.463E-03 6.741E-03 6.928E-04 3.233E-01 7.664E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-4.898E-02 4.013E-03 6.652E-03 1.533E-02 4.203E-01 9.963E-04 </Strains>
+                            <Stresses>-4.878E-02 1.463E-03 6.741E-03 6.928E-04 3.233E-01 7.664E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-5">
+                        <IPCoord>-3.125E00 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-2.164E-01 2.788E-03 4.087E-03 6.480E-02 4.195E-01 8.875E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-3.247E-01 2.017E-03 5.915E-03 -2.277E-04 4.840E-01 1.024E-03 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-2.164E-01 2.788E-03 4.087E-03 6.480E-02 4.195E-01 8.875E-04 </Strains>
+                            <Stresses>-2.165E-01 1.345E-03 3.944E-03 -1.518E-04 3.227E-01 6.827E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-2.164E-01 2.788E-03 4.087E-03 6.480E-02 4.195E-01 8.875E-04 </Strains>
+                            <Stresses>-2.165E-01 1.345E-03 3.944E-03 -1.518E-04 3.227E-01 6.827E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-6">
+                        <IPCoord>-3.125E00 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-3.826E-01 1.667E-03 1.480E-03 1.143E-01 4.188E-01 7.788E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-5.741E-01 2.095E-03 1.536E-03 -8.297E-04 4.832E-01 8.986E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-3.826E-01 1.667E-03 1.480E-03 1.143E-01 4.188E-01 7.788E-04 </Strains>
+                            <Stresses>-3.827E-01 1.397E-03 1.024E-03 -5.531E-04 3.221E-01 5.991E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-3.826E-01 1.667E-03 1.480E-03 1.143E-01 4.188E-01 7.788E-04 </Strains>
+                            <Stresses>-3.827E-01 1.397E-03 1.024E-03 -5.531E-04 3.221E-01 5.991E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-7">
+                        <IPCoord>-2.641E00 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-4.816E-02 4.265E-04 2.282E-03 1.438E-02 4.226E-01 3.226E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-7.227E-02 -1.220E-03 4.345E-03 -1.189E-04 4.876E-01 3.722E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-4.816E-02 4.265E-04 2.282E-03 1.438E-02 4.226E-01 3.226E-04 </Strains>
+                            <Stresses>-4.818E-02 -8.135E-04 2.897E-03 -7.929E-05 3.251E-01 2.481E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-4.816E-02 4.265E-04 2.282E-03 1.438E-02 4.226E-01 3.226E-04 </Strains>
+                            <Stresses>-4.818E-02 -8.135E-04 2.897E-03 -7.929E-05 3.251E-01 2.481E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-8">
+                        <IPCoord>-2.641E00 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-2.128E-01 -3.010E-04 1.162E-03 6.392E-02 4.224E-01 3.473E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-3.191E-01 -1.698E-03 2.692E-03 1.449E-04 4.874E-01 4.008E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-2.128E-01 -3.010E-04 1.162E-03 6.392E-02 4.224E-01 3.473E-04 </Strains>
+                            <Stresses>-2.128E-01 -1.132E-03 1.795E-03 9.658E-05 3.249E-01 2.672E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-2.128E-01 -3.010E-04 1.162E-03 6.392E-02 4.224E-01 3.473E-04 </Strains>
+                            <Stresses>-2.128E-01 -1.132E-03 1.795E-03 9.658E-05 3.249E-01 2.672E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-9">
+                        <IPCoord>-2.641E00 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-3.761E-01 -9.758E-04 5.291E-05 1.135E-01 4.224E-01 3.721E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-5.638E-01 -2.076E-03 1.011E-03 1.073E-03 4.874E-01 4.293E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-3.761E-01 -9.758E-04 5.291E-05 1.135E-01 4.224E-01 3.721E-04 </Strains>
+                            <Stresses>-3.759E-01 -1.384E-03 6.738E-04 7.157E-04 3.249E-01 2.862E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-3.761E-01 -9.758E-04 5.291E-05 1.135E-01 4.224E-01 3.721E-04 </Strains>
+                            <Stresses>-3.759E-01 -1.384E-03 6.738E-04 7.157E-04 3.249E-01 2.862E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                </ElmDegenerationList>
+            </Element>
+            <Element class="ParametricElement.Quadrilateral.Q8" label="7">
+                <Incidence>19 20 21 27 35 34 33 26</Incidence>
+                <AnalysisModel>PolarPlaneStress</AnalysisModel>
+                <IntegrationOrder>3 3 1</IntegrationOrder>
+                <ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+                <ElmDegenerations>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmDegenerations>
+                <IntVarLabels>GAMAxx GAMAxy GAMAyx GAMAyy KxzLf KyzLf</IntVarLabels>
+                <DualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf</DualIntVarLabels>
+                <ElmDegenerationList>
+                    <ElmDegeneration label="IP-1">
+                        <IPCoord>-2.359E00 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-4.792E-02 5.418E-04 1.550E-03 1.417E-02 4.228E-01 2.339E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-7.197E-02 -3.056E-04 2.719E-03 -3.295E-04 4.879E-01 2.699E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-4.792E-02 5.418E-04 1.550E-03 1.417E-02 4.228E-01 2.339E-04 </Strains>
+                            <Stresses>-4.798E-02 -2.037E-04 1.813E-03 -2.197E-04 3.253E-01 1.799E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-4.792E-02 5.418E-04 1.550E-03 1.417E-02 4.228E-01 2.339E-04 </Strains>
+                            <Stresses>-4.798E-02 -2.037E-04 1.813E-03 -2.197E-04 3.253E-01 1.799E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-2">
+                        <IPCoord>-2.359E00 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-2.124E-01 4.133E-04 9.755E-04 6.369E-02 4.227E-01 2.877E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-3.187E-01 -4.210E-05 1.645E-03 -5.476E-05 4.877E-01 3.320E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-2.124E-01 4.133E-04 9.755E-04 6.369E-02 4.227E-01 2.877E-04 </Strains>
+                            <Stresses>-2.124E-01 -2.807E-05 1.096E-03 -3.651E-05 3.252E-01 2.213E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-2.124E-01 4.133E-04 9.755E-04 6.369E-02 4.227E-01 2.877E-04 </Strains>
+                            <Stresses>-2.124E-01 -2.807E-05 1.096E-03 -3.651E-05 3.252E-01 2.213E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-3">
+                        <IPCoord>-2.359E00 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-3.767E-01 1.232E-04 4.217E-04 1.132E-01 4.225E-01 3.416E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-5.650E-01 -1.335E-04 7.622E-04 3.345E-04 4.875E-01 3.941E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-3.767E-01 1.232E-04 4.217E-04 1.132E-01 4.225E-01 3.416E-04 </Strains>
+                            <Stresses>-3.766E-01 -8.899E-05 5.081E-04 2.230E-04 3.250E-01 2.627E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-3.767E-01 1.232E-04 4.217E-04 1.132E-01 4.225E-01 3.416E-04 </Strains>
+                            <Stresses>-3.766E-01 -8.899E-05 5.081E-04 2.230E-04 3.250E-01 2.627E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-4">
+                        <IPCoord>-1.875E00 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-4.784E-02 3.195E-04 6.706E-04 1.425E-02 4.230E-01 1.086E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-7.182E-02 4.450E-05 1.098E-03 -1.769E-04 4.881E-01 1.253E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-4.784E-02 3.195E-04 6.706E-04 1.425E-02 4.230E-01 1.086E-04 </Strains>
+                            <Stresses>-4.788E-02 2.966E-05 7.320E-04 -1.179E-04 3.254E-01 8.352E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-4.784E-02 3.195E-04 6.706E-04 1.425E-02 4.230E-01 1.086E-04 </Strains>
+                            <Stresses>-4.788E-02 2.966E-05 7.320E-04 -1.179E-04 3.254E-01 8.352E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-5">
+                        <IPCoord>-1.875E00 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-2.121E-01 2.738E-04 3.304E-04 6.359E-02 4.229E-01 1.289E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-3.182E-01 2.636E-04 4.335E-04 -6.997E-05 4.880E-01 1.488E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-2.121E-01 2.738E-04 3.304E-04 6.359E-02 4.229E-01 1.289E-04 </Strains>
+                            <Stresses>-2.121E-01 1.758E-04 2.890E-04 -4.665E-05 3.253E-01 9.917E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-2.121E-01 2.738E-04 3.304E-04 6.359E-02 4.229E-01 1.289E-04 </Strains>
+                            <Stresses>-2.121E-01 1.758E-04 2.890E-04 -4.665E-05 3.253E-01 9.917E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-6">
+                        <IPCoord>-1.875E00 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-3.761E-01 7.943E-05 -1.968E-06 1.129E-01 4.228E-01 1.493E-04 </GeneralizedStrains>
+                        <GeneralizedStresses>-5.642E-01 1.668E-04 -7.740E-05 1.515E-04 4.879E-01 1.722E-04 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-3.761E-01 7.943E-05 -1.968E-06 1.129E-01 4.228E-01 1.493E-04 </Strains>
+                            <Stresses>-3.761E-01 1.112E-04 -5.160E-05 1.010E-04 3.252E-01 1.148E-04 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-3.761E-01 7.943E-05 -1.968E-06 1.129E-01 4.228E-01 1.493E-04 </Strains>
+                            <Stresses>-3.761E-01 1.112E-04 -5.160E-05 1.010E-04 3.252E-01 1.148E-04 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-7">
+                        <IPCoord>-1.391E00 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-4.777E-02 7.595E-06 1.899E-04 1.435E-02 4.232E-01 5.125E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>-7.165E-02 -1.595E-04 3.873E-04 3.288E-05 4.883E-01 5.914E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-4.777E-02 7.595E-06 1.899E-04 1.435E-02 4.232E-01 5.125E-05 </Strains>
+                            <Stresses>-4.777E-02 -1.063E-04 2.582E-04 2.192E-05 3.255E-01 3.943E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-4.777E-02 7.595E-06 1.899E-04 1.435E-02 4.232E-01 5.125E-05 </Strains>
+                            <Stresses>-4.777E-02 -1.063E-04 2.582E-04 2.192E-05 3.255E-01 3.943E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-8">
+                        <IPCoord>-1.391E00 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-2.118E-01 1.835E-05 1.103E-04 6.352E-02 4.232E-01 3.811E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>-3.177E-01 -6.372E-05 2.122E-04 -2.795E-05 4.883E-01 4.397E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-2.118E-01 1.835E-05 1.103E-04 6.352E-02 4.232E-01 3.811E-05 </Strains>
+                            <Stresses>-2.118E-01 -4.248E-05 1.415E-04 -1.863E-05 3.255E-01 2.931E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-2.118E-01 1.835E-05 1.103E-04 6.352E-02 4.232E-01 3.811E-05 </Strains>
+                            <Stresses>-2.118E-01 -4.248E-05 1.415E-04 -1.863E-05 3.255E-01 2.931E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-9">
+                        <IPCoord>-1.391E00 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-3.756E-01 -1.066E-04 2.566E-05 1.127E-01 4.231E-01 2.496E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>-5.634E-01 -2.450E-04 1.517E-04 2.571E-05 4.882E-01 2.880E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-3.756E-01 -1.066E-04 2.566E-05 1.127E-01 4.231E-01 2.496E-05 </Strains>
+                            <Stresses>-3.756E-01 -1.634E-04 1.011E-04 1.714E-05 3.255E-01 1.920E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-3.756E-01 -1.066E-04 2.566E-05 1.127E-01 4.231E-01 2.496E-05 </Strains>
+                            <Stresses>-3.756E-01 -1.634E-04 1.011E-04 1.714E-05 3.255E-01 1.920E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                </ElmDegenerationList>
+            </Element>
+            <Element class="ParametricElement.Quadrilateral.Q8" label="8">
+                <Incidence>21 22 23 28 37 36 35 27</Incidence>
+                <AnalysisModel>PolarPlaneStress</AnalysisModel>
+                <IntegrationOrder>3 3 1</IntegrationOrder>
+                <ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+                <ElmDegenerations>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmDegenerations>
+                <IntVarLabels>GAMAxx GAMAxy GAMAyx GAMAyy KxzLf KyzLf</IntVarLabels>
+                <DualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf</DualIntVarLabels>
+                <ElmDegenerationList>
+                    <ElmDegeneration label="IP-1">
+                        <IPCoord>-1.109E00 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-4.772E-02 5.561E-05 1.007E-04 1.438E-02 4.232E-01 3.786E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>-7.154E-02 2.254E-05 1.578E-04 1.026E-04 4.883E-01 4.369E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-4.772E-02 5.561E-05 1.007E-04 1.438E-02 4.232E-01 3.786E-05 </Strains>
+                            <Stresses>-4.770E-02 1.503E-05 1.052E-04 6.840E-05 3.256E-01 2.913E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-4.772E-02 5.561E-05 1.007E-04 1.438E-02 4.232E-01 3.786E-05 </Strains>
+                            <Stresses>-4.770E-02 1.503E-05 1.052E-04 6.840E-05 3.256E-01 2.913E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-2">
+                        <IPCoord>-1.109E00 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-2.117E-01 2.729E-05 1.002E-04 6.350E-02 4.232E-01 1.755E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>-3.175E-01 -3.581E-05 1.829E-04 -3.236E-06 4.883E-01 2.025E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-2.117E-01 2.729E-05 1.002E-04 6.350E-02 4.232E-01 1.755E-05 </Strains>
+                            <Stresses>-2.117E-01 -2.387E-05 1.219E-04 -2.157E-06 3.255E-01 1.350E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-2.117E-01 2.729E-05 1.002E-04 6.350E-02 4.232E-01 1.755E-05 </Strains>
+                            <Stresses>-2.117E-01 -2.387E-05 1.219E-04 -2.157E-06 3.255E-01 1.350E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-3">
+                        <IPCoord>-1.109E00 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-3.757E-01 3.612E-05 9.183E-05 1.126E-01 4.232E-01 -2.766E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>-5.635E-01 -9.751E-06 1.574E-04 -1.071E-04 4.883E-01 -3.191E-06 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-3.757E-01 3.612E-05 9.183E-05 1.126E-01 4.232E-01 -2.766E-06 </Strains>
+                            <Stresses>-3.757E-01 -6.500E-06 1.049E-04 -7.142E-05 3.255E-01 -2.127E-06 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-3.757E-01 3.612E-05 9.183E-05 1.126E-01 4.232E-01 -2.766E-06 </Strains>
+                            <Stresses>-3.757E-01 -6.500E-06 1.049E-04 -7.142E-05 3.255E-01 -2.127E-06 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-4">
+                        <IPCoord>-6.250E-01 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-4.771E-02 3.428E-05 3.722E-05 1.434E-02 4.232E-01 1.331E-05 </GeneralizedStrains>
+                        <GeneralizedStresses>-7.155E-02 3.684E-05 4.566E-05 3.774E-05 4.883E-01 1.536E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-4.771E-02 3.428E-05 3.722E-05 1.434E-02 4.232E-01 1.331E-05 </Strains>
+                            <Stresses>-4.770E-02 2.456E-05 3.044E-05 2.516E-05 3.256E-01 1.024E-05 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-4.771E-02 3.428E-05 3.722E-05 1.434E-02 4.232E-01 1.331E-05 </Strains>
+                            <Stresses>-4.770E-02 2.456E-05 3.044E-05 2.516E-05 3.256E-01 1.024E-05 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-5">
+                        <IPCoord>-6.250E-01 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-2.117E-01 1.257E-05 3.383E-05 6.350E-02 4.232E-01 1.866E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>-3.175E-01 -5.130E-06 5.867E-05 1.648E-06 4.883E-01 2.153E-06 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-2.117E-01 1.257E-05 3.383E-05 6.350E-02 4.232E-01 1.866E-06 </Strains>
+                            <Stresses>-2.117E-01 -3.420E-06 3.911E-05 1.099E-06 3.256E-01 1.435E-06 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-2.117E-01 1.257E-05 3.383E-05 6.350E-02 4.232E-01 1.866E-06 </Strains>
+                            <Stresses>-2.117E-01 -3.420E-06 3.911E-05 1.099E-06 3.256E-01 1.435E-06 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-6">
+                        <IPCoord>-6.250E-01 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-3.756E-01 2.456E-05 2.601E-05 1.127E-01 4.232E-01 -9.582E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>-5.634E-01 2.699E-05 3.136E-05 -3.250E-05 4.883E-01 -1.106E-05 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-3.756E-01 2.456E-05 2.601E-05 1.127E-01 4.232E-01 -9.582E-06 </Strains>
+                            <Stresses>-3.756E-01 1.800E-05 2.090E-05 -2.167E-05 3.256E-01 -7.371E-06 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-3.756E-01 2.456E-05 2.601E-05 1.127E-01 4.232E-01 -9.582E-06 </Strains>
+                            <Stresses>-3.756E-01 1.800E-05 2.090E-05 -2.167E-05 3.256E-01 -7.371E-06 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-7">
+                        <IPCoord>-1.409E-01 1.127E-01 </IPCoord>
+                        <GeneralizedStrains>-4.770E-02 6.570E-06 3.989E-06 1.429E-02 4.232E-01 1.192E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>-7.157E-02 9.962E-06 2.221E-06 -2.959E-05 4.884E-01 1.376E-06 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-4.770E-02 6.570E-06 3.989E-06 1.429E-02 4.232E-01 1.192E-06 </Strains>
+                            <Stresses>-4.771E-02 6.642E-06 1.481E-06 -1.973E-05 3.256E-01 9.172E-07 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-4.770E-02 6.570E-06 3.989E-06 1.429E-02 4.232E-01 1.192E-06 </Strains>
+                            <Stresses>-4.771E-02 6.642E-06 1.481E-06 -1.973E-05 3.256E-01 9.172E-07 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-8">
+                        <IPCoord>-1.409E-01 5.000E-01 </IPCoord>
+                        <GeneralizedStrains>-2.116E-01 -1.336E-05 2.525E-06 6.349E-02 4.232E-01 -1.388E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>-3.175E-01 -3.008E-05 1.758E-05 4.073E-06 4.884E-01 -1.602E-06 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-2.116E-01 -1.336E-05 2.525E-06 6.349E-02 4.232E-01 -1.388E-06 </Strains>
+                            <Stresses>-2.116E-01 -2.005E-05 1.172E-05 2.716E-06 3.256E-01 -1.068E-06 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-2.116E-01 -1.336E-05 2.525E-06 6.349E-02 4.232E-01 -1.388E-06 </Strains>
+                            <Stresses>-2.116E-01 -2.005E-05 1.172E-05 2.716E-06 3.256E-01 -1.068E-06 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                    <ElmDegeneration label="IP-9">
+                        <IPCoord>-1.409E-01 8.873E-01 </IPCoord>
+                        <GeneralizedStrains>-3.756E-01 -3.022E-06 6.169E-08 1.127E-01 4.233E-01 -3.968E-06 </GeneralizedStrains>
+                        <GeneralizedStresses>-5.633E-01 -6.333E-06 2.917E-06 3.968E-05 4.884E-01 -4.579E-06 </GeneralizedStresses>
+                        <MPIntVarLabels>GAMAxx  GAMAxy  GAMAyx  GAMAyy  KxzLf  KyzLf  </MPIntVarLabels>
+                        <MPDualIntVarLabels>SIGMAxx SIGMAxy SIGMAyx SIGMAyy MIxz/Lf MIyz/Lf </MPDualIntVarLabels>
+                        <SectionPoint label="MP-01">
+                            <Strains>-3.756E-01 -3.022E-06 6.169E-08 1.127E-01 4.233E-01 -3.968E-06 </Strains>
+                            <Stresses>-3.756E-01 -4.222E-06 1.945E-06 2.645E-05 3.256E-01 -3.053E-06 </Stresses>
+                        </SectionPoint>
+                        <SectionPoint label="MP-02">
+                            <Strains>-3.756E-01 -3.022E-06 6.169E-08 1.127E-01 4.233E-01 -3.968E-06 </Strains>
+                            <Stresses>-3.756E-01 -4.222E-06 1.945E-06 2.645E-05 3.256E-01 -3.053E-06 </Stresses>
+                        </SectionPoint>
+                    </ElmDegeneration>
+                </ElmDegenerationList>
+            </Element>
+        </ElementList>
+    </Model>
+    <LoadingList>
+        <Loading label="1">
+            <NodeLoad node="1">-0.250 0.000 -0.083</NodeLoad>
+            <NodeLoad node="10">-0.500 0.000 -0.333</NodeLoad>
+            <NodeLoad node="15">0.000 0.000 -0.167</NodeLoad>
+            <NodeLoad node="24">0.500 0.000 -0.333</NodeLoad>
+            <NodeLoad node="29">0.250 0.000 -0.083</NodeLoad>
+        </Loading>
+    </LoadingList>
+    <LoadCombinations>
+        <LoadCombination label="1">
+            <LoadCase factor="1.000E00" inc="true" loading="1"/>
+        </LoadCombination>
+    </LoadCombinations>
+</Insane>

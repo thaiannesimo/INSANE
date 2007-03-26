@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Insane xmlns="http://www.dees.ufmg.br" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.dees.ufmg.br insane.xsd">
+
+<Solution class="SteadyState"/>
+
+<Model class="FemModel">
+
+	<ProblemDriver>FrameProblemDriver</ProblemDriver>
+	<GlobalAnalysisModel>PlaneFrame</GlobalAnalysisModel>
+	
+	<MaterialList>
+			<Material class="LinearElasticIsotropic" label="material1">
+				<Elasticity>300000</Elasticity>
+				<Poisson>0.2</Poisson>
+			</Material>
+	</MaterialList>
+	
+	<CrossSectionList>
+			<CrossSection class="PrescribedDegeneration" label="secao1">
+				<Area>10</Area>
+				<Ix>1</Ix>
+				<Iy>1</Iy>
+				<Iz>1000</Iz>
+				<Height>1</Height>
+				<CSMaterial>material1</CSMaterial>
+				<FormFactorY>0</FormFactorY>
+				<FormFactorZ>0</FormFactorZ>
+			</CrossSection>
+	</CrossSectionList>
+	
+	<NodeList>
+		<Node label="1">
+			<Coord>0.0 0.0 0.0</Coord>
+			<NodeValues>						
+				<Restraints>true true true</Restraints>
+			</NodeValues>
+		</Node>
+		<Node label="2">
+			<Coord>0.0 10.0 0.0</Coord>
+		</Node>
+		<Node label="3">
+			<Coord>5.0 10.0 0.0</Coord>			
+		</Node>
+		<Node label="4">
+			<Coord>10.0 10.0 0.0</Coord>
+		</Node>
+		<Node label="5">
+			<Coord>10.0 0.0 0.0</Coord>
+			<NodeValues>						
+				<Restraints>true true true</Restraints>
+			</NodeValues>
+		</Node>
+	</NodeList>
+				
+	<ElementList>
+	
+		<Element class="FrameElement.LinearCubic1DCart" label="1">
+			<Incidence>1 2</Incidence>
+			<AnalysisModel>PlaneFrame</AnalysisModel>
+			<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+			<ElmCrossSections>secao1</ElmCrossSections>										
+		</Element>
+		
+		<Element class="FrameElement.LinearCubic1DCart" label="2">
+			<Incidence>2 3</Incidence>
+			<AnalysisModel>PlaneFrame</AnalysisModel>
+			<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+			<ElmCrossSections>secao1</ElmCrossSections>										
+		</Element>
+		
+		<Element class="FrameElement.LinearCubic1DCart" label="3">
+			<Incidence>3 4</Incidence>
+			<AnalysisModel>PlaneFrame</AnalysisModel>
+			<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+			<ElmCrossSections>secao1</ElmCrossSections>										
+		</Element>
+		
+		<Element class="FrameElement.LinearCubic1DCart" label="4">
+			<Incidence>4 5</Incidence>
+			<AnalysisModel>PlaneFrame</AnalysisModel>
+			<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+			<ElmCrossSections>secao1</ElmCrossSections>										
+		</Element>
+	
+	</ElementList>
+
+</Model>
+
+<LoadingList>
+	<Loading label="1">
+		<NodeLoad node="3">0 0 20</NodeLoad>
+	</Loading>
+</LoadingList>
+		
+<LoadCombinations>
+	<LoadCombination label="1">
+		<LoadCase loading="1" inc="true" factor="1.0"></LoadCase>
+	</LoadCombination>
+</LoadCombinations>
+	
+</Insane>

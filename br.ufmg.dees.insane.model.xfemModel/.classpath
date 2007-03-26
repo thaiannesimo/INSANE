@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="src" path="src/test"/>
+	<classpathentry kind="src" path="src/main/java"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="var" path="MAVEN_REPO/junit/junit/3.8.1/junit-3.8.1.jar"/>
+	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/util/1.0-SNAPSHOT/util-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/analysisModel/1.0-SNAPSHOT/analysisModel-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/materialMedia/1.0-SNAPSHOT/materialMedia-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/shape/1.0-SNAPSHOT/shape-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="src" path="/br.ufmg.dees.insane.shape"/>
+	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/continuousPointModel/1.0-SNAPSHOT/continuousPointModel-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/model.xfemModel/1.0-SNAPSHOT/model.xfemModel-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/model.femModel/1.0-SNAPSHOT/model.femModel-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="output" path="target/classes"/>
+</classpath>

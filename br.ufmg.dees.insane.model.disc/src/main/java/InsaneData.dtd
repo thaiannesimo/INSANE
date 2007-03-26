@@ -1,0 +1,272 @@
+<!--
+* INSANE - Interactive Structural Analysis Environment
+*
+* Copyright (C) 2003-2005
+* Universidade Federal de Minas Gerais
+* Escola de Engenharia
+* Departamento de Engenharia de Estruturas
+* 
+* Author's email :    insane@dees.ufmg.br
+* Author's website :  http://www.dees.ufmg.br/insane
+* 
+* This program is free software; you can redistribute it and/or
+* modify it under the terms of the GNU General Public License
+* as published by the Free Software Foundation; either version 2
+* of the License, or any later version.
+* 
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+* 
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+*
+-->
+
+<!-- The Driver constains one Solution and one Model -->
+<!-- The Driver's attribute is its class -->
+<!ELEMENT Driver (Solution, Model)>
+<!ATTLIST Driver class CDATA #REQUIRED>
+
+<!-- The Solution is an empty element -->
+<!-- The Solution's attribute is its class -->
+<!ELEMENT Solution (EMPTY)>
+<!ATTLIST Solution class CDATA #REQUIRED>
+
+<!-- The Model contains one of each: NumberOfEquations, NumberOfRestraints, NodeList, MaterialList, CrossSectionList, ElementList, GlobalAnalysisModel, Message -->
+<!-- The Model's attribute is its class -->
+<!ELEMENT Model (NumberOfEquations?, NumberOfRestraints?, NodeList, MaterialList, CrossSectionList, ElementList, GlobalAnalysisModel?, Message?)>
+
+<!-- NumberOfEquations contains data -->
+<!ELEMENT NumberOfEquations (#PCDATA)>
+
+<!-- NumberOfEquations contains data -->
+<!ELEMENT NumberOfRestraints (#PCDATA)>
+
+<!-- The NodeList contains many Nodes -->
+<!ELEMENT NodeList (Node)+>
+
+<!-- The MaterialList contains many Materials -->
+<!ELEMENT MaterialList (Material)+>
+
+<!-- The CrossSectionList contains many CrossSections -->
+<!ELEMENT CrossSectionList (CrossSection)+>
+
+<!-- The ElementList contains many Elements -->
+<!ELEMENT ElementList (Element)+>
+
+<!-- The Node contains its Coord-->
+<!-- It may contain: Restraints, Load, PreDisplacements, mySpring, Angle, Displacements, Reactions  -->
+<!-- The Node's attribute is its label -->
+<!ELEMENT Node (Coord, Restraints?, Displacements?, Load?, PreDisplacements?, mySpring?, Angle?, ForceOnSpring?, Reactions?)>
+<!ATTLIST Node label CDATA #REQUIRED>
+
+<!-- The Material may contain: Elasticity, Poisson, ThermalCoeff and/or G -->
+<!-- The Material may contain: Stiffness -->
+<!-- The Material's attributes are its class and label -->
+<!ELEMENT Material (Elasticity?, Poisson?, ThermalCoeff?, G?, Stiffness?)>
+<!ATTLIST Material class CDATA #REQUIRED label CDATA #REQUIRED>
+
+<!-- The CrossSection may contain: Ix, Iy, Iz, Height and/or Area-->
+<!-- The CrossSection's attribute is its label -->
+<!ELEMENT CrossSection (Ix?, Iy?, Iz?, Height?, Area?)>
+<!ATTLIST CrossSection label CDATA #REQUIRED>
+
+<!-- The GlobalAnalysisModel contains the label of the refered AnalysiModel -->
+<!ELEMENT GlobalAnalysisModel (#PCDATA)>
+
+<!-- The Message contains text -->
+<!ELEMENT Message (#PCDATA)>
+
+<!-- The Element contains: Incidence -->
+<!-- The Element may contain: MyMaterial, MyCrossSection, Liberations, DeltaTemp,  ElmPreDisplacement, InitialNodalForce, MyAnalysisModel, ActionsAtExtremities -->
+<!-- The Element may contain many: MyElmPointForce, MyElementForce -->
+<!-- The Element's attributes are its class and label -->
+<!ELEMENT Element (Incidence, MyMaterial?, MyCrossSection?, MyAnalysisModel?, Liberations?, DeltaTemp?, ElmPreDisplacement?, InitialNodalForce?, MyElmPointForce*, MyLineForce*, MySurfaceForce*, MyVolumeForce*, ActionsAtExtremities?, GaussPointList?, NodalStressesAndStrains?)>
+<!ATTLIST Element class CDATA #REQUIRED label CDATA #REQUIRED>
+
+<!-- MyElmPointForce may contain many ElmPointForce-->
+<!ELEMENT MyElmPointForce (ElmPointForce)*>
+
+<!-- MyLineForce may contain many LineElementForce-->
+<!ELEMENT MyLineForce (LineElementForce)*>
+
+<!-- MySurfaceForce may contain many SurfaceElementForce-->
+<!ELEMENT MySurfaceForce (SurfaceElementForce)*>
+
+<!-- MyVolumeForce may contain many VolumeElementForce-->
+<!ELEMENT MyVolumeForce (VolumeElementForce)*>
+
+<!-- ElmPointForce contains many PointForce-->
+<!ELEMENT ElmPointForce (PointForce)*>
+
+<!-- LineElementForce contains many PointForce -->
+<!ELEMENT LineElementForce (PointForce)*>
+
+<!-- SurfaceElementForce contains many PointForce -->
+<!ELEMENT SurfaceElementForce (PointForce)*>
+
+<!-- VolumeElementForce contains many PointForce -->
+<!ELEMENT VolumeElementForce (PointForce)*>
+
+<!-- Coord contains data -->
+<!ELEMENT Coord (#PCDATA)>
+
+<!-- Restraints contains data -->
+<!ELEMENT Restraints (#PCDATA)>
+
+<!-- Displacements contains data -->
+<!ELEMENT Displacements (#PCDATA)>
+
+<!-- ForceOnSpring contains data -->
+<!ELEMENT ForceOnSpring (#PCDATA)>
+
+<!-- Load contains data -->
+<!ELEMENT Load (#PCDATA)>
+
+<!-- PreDisplacements contains data -->
+<!ELEMENT PreDisplacements (#PCDATA)>
+
+<!-- mySpring contains data -->
+<!ELEMENT mySpring (#PCDATA)>
+
+<!-- Angle contains data -->
+<!ELEMENT Angle (#PCDATA)>
+
+<!-- Reactions contains data -->
+<!ELEMENT Reactions (#PCDATA)>
+
+<!-- Elasticity contains data -->
+<!ELEMENT Elasticity (#PCDATA)>
+
+<!-- Poisson contains data -->
+<!ELEMENT Poisson (#PCDATA)>
+
+<!-- G contains data -->
+<!ELEMENT G (#PCDATA)>
+
+<!-- ThermalCoeff contains data -->
+<!ELEMENT ThermalCoeff (#PCDATA)>
+
+<!-- Stiffness contains data -->
+<!ELEMENT Stiffness (#PCDATA)>
+
+<!-- Ix contains data -->
+<!ELEMENT Ix (#PCDATA)>
+
+<!-- Iy contains data -->
+<!ELEMENT Iy (#PCDATA)>
+
+<!-- Iz contains data -->
+<!ELEMENT Iz (#PCDATA)>
+
+<!-- Height contains data -->
+<!ELEMENT Height (#PCDATA)>
+
+<!-- Area contains data -->
+<!ELEMENT Area (#PCDATA)>
+
+<!-- Incidence contains data -->
+<!ELEMENT Incidence (#PCDATA)>
+
+<!-- Lenght contains data -->
+<!ELEMENT Lenght (#PCDATA)>
+
+<!-- MyMaterial contains data -->
+<!ELEMENT MyMaterial (#PCDATA)>
+
+<!-- MyCrossSection contains data -->
+<!ELEMENT MyCrossSection (#PCDATA)>
+
+<!-- MyAnalysisModel contains data -->
+<!ELEMENT MyAnalysisModel (#PCDATA)>
+
+<!-- Liberations contains data -->
+<!ELEMENT Liberations (#PCDATA)>
+
+<!-- DeltaTemp contains data -->
+<!ELEMENT DeltaTemp (#PCDATA)>
+
+<!-- ElmPreDisplacement contains data -->
+<!ELEMENT ElmPreDisplacement (#PCDATA)>
+
+<!-- InitialNodalForce contains data -->
+<!ELEMENT InitialNodalForce (#PCDATA)>
+
+<!-- ActionsAtExtremities contains data -->
+<!ELEMENT ActionsAtExtremities (#PCDATA)>
+
+<!-- GaussPointList contains GaussPointResults and many GaussPoint -->
+<!ELEMENT GaussPointList (GaussPointResults, GaussPoint*)>
+
+<!-- NodalStressesAndStrains contains NodeResults and many ElmNode -->
+<!ELEMENT NodalStressesAndStrains (NodeResults, ElmNode*)>
+
+<!-- GaussPointResults contains GPCoords, GPStrains and GPStresses -->
+<!ELEMENT GaussPointResults (GPCoords, GPStrains, GPStresses)>
+
+<!-- GaussPoint contains GPCoord, GPStrain and GPStress -->
+<!-- The GaussPoint's attribute is its label -->
+<!ELEMENT GaussPoint (GPCoord, GPStrain, GPStress)>
+<!ATTLIST GaussPoint label CDATA #REQUIRED>
+
+<!-- ElmNodeResults contains NodeCoords, NodeStrains and NodeStresses -->
+<!ELEMENT ElmNodeResults (NodeCoords, NodeStrains, NodeStresses)>
+
+<!-- ElmNode contains NodeCoord, NodeStrain and NodeStress -->
+<!-- The ElmNode's attribute is its label -->
+<!ELEMENT ElmNode (NodeCoord, NodeStrain, NodeStress)>
+<!ATTLIST ElmNode label CDATA #REQUIRED>
+
+<!-- GPCoords contains data -->
+<!ELEMENT GPCoords (#PCDATA)>
+
+<!-- GPStrains contains data -->
+<!ELEMENT GPStrains (#PCDATA)>
+
+<!-- GPStresses contains data -->
+<!ELEMENT GPStresses (#PCDATA)>
+
+<!-- GPCoord contains data -->
+<!ELEMENT GPCoord (#PCDATA)>
+
+<!-- GPStrain contains data -->
+<!ELEMENT GPStrain (#PCDATA)>
+
+<!-- GPStress contains data -->
+<!ELEMENT GPStress (#PCDATA)>
+
+<!-- NodeCoords contains data -->
+<!ELEMENT NodeCoords (#PCDATA)>
+
+<!-- NodeStrains contains data -->
+<!ELEMENT NodeStrains (#PCDATA)>
+
+<!-- NodeStresses contains data -->
+<!ELEMENT NodeStresses (#PCDATA)>
+
+<!-- NodeCoord contains data -->
+<!ELEMENT NodeCoord (#PCDATA)>
+
+<!-- NodeStrain contains data -->
+<!ELEMENT NodeStrain (#PCDATA)>
+
+<!-- NodeStress contains data -->
+<!ELEMENT NodeStress (#PCDATA)>
+
+<!-- Force contains data -->
+<!ELEMENT Force (#PCDATA)>
+
+<!-- Point contains data -->
+<!ELEMENT Point (#PCDATA)>
+
+<!-- PointForce contains one PoinForceCoords and one PointForceLoad -->
+<!ELEMENT PointForce (PointForceCoords, PointForceLoad)>
+
+<!-- PointForceCoords contains data -->
+<!ELEMENT PointForceCoords (#PCDATA)>
+
+<!-- PointForceLoad contains data -->
+<!ELEMENT PointForceLoad (#PCDATA)>

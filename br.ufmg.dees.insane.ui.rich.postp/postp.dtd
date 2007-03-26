@@ -1,0 +1,126 @@
+<!--
+* INSANE - Interactive Structural Analysis Environment
+* Copyright (C) 2003-2005
+* Universidade Federal de Minas Gerais
+* Escola de Engenharia
+* Departamento de Engenharia de Estruturas
+* 
+* Author's email :    insane@dees.ufmg.br
+* Author's website :  http://www.dees.ufmg.br/insane
+* 
+* This program is free software; you can redistribute it and/or
+* modify it under the terms of the GNU General Public License
+* as published by the Free Software Foundation; either version 2
+* of the License, or any later version.
+* 
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!-- The postp contain: a Step -->
+<!ELEMENT PostpData (Step)>
+
+<!-- The Step contains: GeoPostpModelList and StepAttributes-->
+<!ELEMENT Step (GeoPostpModelList, StepAttributes*)>
+<!ATTLIST Step label CDATA #REQUIRED>
+
+<!-- The GeoPostpModelList contains: GeoPostpModel -->
+<!ELEMENT GeoPostpModelList (GeoPostpModel*)> 
+
+<!-- StepAttributes contains data -->
+<!ELEMENT StepAttributes (#PCDATA)>
+
+<!-- The GeoPostpModel contains: PointsList, PatchesList, BoundariesList -->
+<!ELEMENT GeoPostpModel (PointsList, PatchesList*, BoundariesList*)> 
+<!ATTLIST GeoPostpModel label CDATA #REQUIRED>
+
+<!-- The PointsList contains many PointModels -->
+<!ELEMENT PointsList (PointModel)+>
+
+<!-- The PatchesList contains many Patches -->
+<!ELEMENT PatchesList (Patch)*>
+
+<!-- The BoundariesList contains many Boundary -->
+<!ELEMENT BoundariesList (Boundary)*>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- The PointModel contains its coord-->
+<!-- It may contain: many Key/Values -->
+<!ELEMENT PointModel (Coord, Value*)>
+<!ATTLIST PointModel label CDATA #REQUIRED>
+
+<!-- coord contains data -->
+<!ELEMENT Coord (#PCDATA)>
+
+<!-- values contains data -->
+<!ELEMENT Value (#PCDATA)>
+
+<!-- The Patch contains its label-->
+<!ELEMENT Patch (PatchPointsLabels)>
+<!ATTLIST Patch label CDATA #REQUIRED>
+
+<!-- values contains data -->
+<!ELEMENT PatchPointsLabels (#PCDATA)>
+
+<!-- The Patch contains its label-->
+<!ELEMENT Boundary (BoundLabel, BoundPointsLabels)>
+<!ATTLIST Boundary label CDATA #REQUIRED>
+
+<!-- values contains data -->
+<!ELEMENT BoundPointsLabels (#PCDATA)>
+
+

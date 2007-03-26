@@ -1,0 +1,84 @@
+/*
+* INSANE - Interactive Structural Analysis Environment
+*
+* Copyright (C) 2003-2005
+* Universidade Federal de Minas Gerais
+* Escola de Engenharia
+* Departamento de Engenharia de Estruturas
+* 
+* Author's email :    insane@dees.ufmg.br
+* Author's website :  http://www.dees.ufmg.br/insane
+* 
+* This program is free software; you can redistribute it and/or
+* modify it under the terms of the GNU General Public License
+* as published by the Free Software Foundation; either version 2
+* of the License, or any later version.
+* 
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+* 
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+*/
+package br.ufmg.dees.insane.ui.rich.full.command;
+
+import java.util.ListIterator;
+
+import javax.swing.JInternalFrame;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.model.disc.fem.FemModel;
+import br.ufmg.dees.insane.model.disc.node.Node;
+import br.ufmg.dees.insane.ui.rich.full.InsaneInternalInterface;
+
+/**
+ *
+ * @author Fonseca, Flavio & Pitangueira, Roque
+ * @since June 2004
+ */
+public class XY2XZCommand implements Command {
+    
+    private InsaneInternalInterface parent;
+	
+//*****************************************************************************
+	
+    /** Creates new XY2XZCommand */
+    public XY2XZCommand(JInternalFrame parent) {
+        this.parent = (InsaneInternalInterface)parent;
+    }
+    
+//*****************************************************************************
+	
+	/** Execute method. */
+	public void execute() {
+		
+		FemModel fmodel = parent.getModel().getDiscreteModel();
+		
+		ListIterator i = fmodel.getNodesList().listIterator();
+		while (i.hasNext()) {
+			Node no = (Node)i.next();
+			no.getCoord().z = no.getCoord().y;
+			no.getCoord().y = 0;
+		}
+		
+	}
+    
+//*****************************************************************************
+	
+    /**
+     * Impossible to undo - not implemented.
+     */
+    public void undo() {}
+    
+//*****************************************************************************
+	
+    /**
+     * Impossible to redo - not implemented.
+     */
+    public void redo() {}
+    
+//*****************************************************************************
+}

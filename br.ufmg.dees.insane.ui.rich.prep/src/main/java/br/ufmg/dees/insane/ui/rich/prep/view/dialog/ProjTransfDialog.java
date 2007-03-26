@@ -1,0 +1,669 @@
+package br.ufmg.dees.insane.ui.rich.prep.view.dialog;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.border.TitledBorder;
+
+import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
+import br.ufmg.dees.insane.ui.rich.prep.view.DesktopPrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
+import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+
+public class ProjTransfDialog extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+
+	private JPanel paneMain = null;
+
+	private JPanel panelProjections = null;
+	private JPanel panelRotations = null;
+
+	private JButton btnNW = null;
+	private JButton btnZX = null;
+	private JButton btnNE = null;
+	private JButton btnMYZ = null;
+	private JButton btnXY = null;
+	private JButton btnYZ = null;
+	private JButton btnSW = null;
+	private JButton btnMZX = null;
+	private JButton btnSE = null;
+	
+	private JButton btnRotMinusX = null;
+	private JButton btnRotPlusX = null;
+	private JButton btnRotMinusY = null;
+	private JButton btnRotPlusY = null;
+	private JButton btnRotMinusZ = null;
+	private JButton btnRotPlusZ = null;
+
+	private JTextField txtfRotX = null;
+	private JTextField txtfRotY = null;
+	private JTextField txtfRotZ = null;
+	
+	private InterfacePrep intFrame;
+	private DesktopPrep desktop;
+	private GeometricTransformation geoTransform;
+	
+	private String message;
+	private int transfType;
+	
+//  ****************************************************************************
+	/**
+	 * This is the default constructor
+	 */
+	public ProjTransfDialog(DesktopPrep parent) {
+		super();
+		this.desktop = parent;
+		initialize();
+	}
+
+//  ****************************************************************************	
+	/**
+	 * This method initializes this
+	 * 
+	 * @return void
+	 */
+	private void initialize() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+		this.setTitle("Transform");
+		this.setSize(190, 250);
+		this.setMinimumSize(new Dimension(190, 250));
+		this.setMaximumSize(new Dimension(190, 250));
+		this.setResizable(false);
+		this.setPreferredSize(new Dimension(190, 250));
+		this.setContentPane(getPaneMain());
+		this.setLocationRelativeTo(desktop);
+		this.setAlwaysOnTop(true);
+
+	}
+
+//  ****************************************************************************	
+	/**
+	 * This method initializes paneMain
+	 * 
+	 * @return javax.swing.JPanel
+	 */
+	private JPanel getPaneMain() {
+		if (paneMain == null) {
+			paneMain = new JPanel();
+			paneMain.setLayout(new BorderLayout());
+			paneMain.add(getPanelProjections(), BorderLayout.NORTH);
+			paneMain.add(getPanelRotations(), BorderLayout.CENTER);
+		}
+		return paneMain;
+	}
+
+//  ****************************************************************************	
+	/**
+	 * This method initializes panelProjections	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelProjections() {
+		if (panelProjections == null) {
+			GridLayout gridLayout = new GridLayout();
+			gridLayout.setRows(3);
+			gridLayout.setHgap(3);
+			gridLayout.setVgap(3);
+			gridLayout.setColumns(3);
+			panelProjections = new JPanel();
+			panelProjections.setBorder(BorderFactory.createTitledBorder(null, "Projections", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+			panelProjections.setPreferredSize(new Dimension(100, 110));
+			panelProjections.setLayout(gridLayout);
+			panelProjections.add(getBtnNW(), null);
+			panelProjections.add(getBtnZX(), null);
+			panelProjections.add(getBtnNE(), null);
+			panelProjections.add(getBtnMYZ(), null);
+			panelProjections.add(getBtnXY(), null);
+			panelProjections.add(getBtnYZ(), null);
+			panelProjections.add(getBtnSW(), null);
+			panelProjections.add(getBtnMZX(), null);
+			panelProjections.add(getBtnSE(), null);
+		}
+		return panelProjections;
+	}	
+
+//  ****************************************************************************
+	/**
+	 * This method initializes btnNW	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnNW() {
+		if (btnNW == null) {
+			btnNW = new JButton();
+			btnNW.setPreferredSize(new Dimension(30, 30));
+			btnNW.setText("NW");
+			btnNW.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ projectNW();} }); 
+		}
+		return btnNW;
+	}
+
+//  ****************************************************************************	
+	/**
+	 * This method initializes btnZX	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnZX() {
+		if (btnZX == null) {
+			btnZX = new JButton();
+			btnZX.setPreferredSize(new Dimension(30, 30));
+			btnZX.setText("ZX");
+			btnZX.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ projectZX();} }); 
+		}
+		return btnZX;
+	}
+
+//  ****************************************************************************	
+	/**
+	 * This method initializes btnNE	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnNE() {
+		if (btnNE == null) {
+			btnNE = new JButton();
+			btnNE.setPreferredSize(new Dimension(30, 30));
+			btnNE.setText("NE");
+			btnNE.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ projectNE();} }); 
+		}
+		return btnNE;
+	}
+
+//  ****************************************************************************	
+	/**
+	 * This method initializes btnMYZ	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnMYZ() {
+		if (btnMYZ == null) {
+			btnMYZ = new JButton();
+			btnMYZ.setPreferredSize(new Dimension(30, 30));
+			btnMYZ.setText("-YZ");
+			btnMYZ.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ projectMYZ();} }); 
+		}
+		return btnMYZ;
+	}
+
+//  ****************************************************************************	
+	/**
+	 * This method initializes btnXY	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnXY() {
+		if (btnXY == null) {
+			btnXY = new JButton();
+			btnXY.setPreferredSize(new Dimension(30, 30));
+			btnXY.setText("XY");
+			btnXY.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ projectXY();} }); 
+		}
+		return btnXY;
+	}
+
+//  ****************************************************************************	
+	/**
+	 * This method initializes btnYZ	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnYZ() {
+		if (btnYZ == null) {
+			btnYZ = new JButton();
+			btnYZ.setPreferredSize(new Dimension(30, 30));
+			btnYZ.setText("YZ");
+			btnYZ.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ projectYZ();} }); 
+		}
+		return btnYZ;
+	}
+
+//  ****************************************************************************	
+	/**
+	 * This method initializes btnSW	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnSW() {
+		if (btnSW == null) {
+			btnSW = new JButton();
+			btnSW.setPreferredSize(new Dimension(30, 30));
+			btnSW.setText("SW");
+			btnSW.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ projectSW();} }); 
+		}
+		return btnSW;
+	}
+
+//  ****************************************************************************	
+	/**
+	 * This method initializes btnMZX	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnMZX() {
+		if (btnMZX == null) {
+			btnMZX = new JButton();
+			btnMZX.setPreferredSize(new Dimension(30, 30));
+			btnMZX.setText("-ZX");
+			btnMZX.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ projectMXZ();} });
+		}
+		return btnMZX;
+	}
+	
+//  ****************************************************************************
+	/**
+	 * This method initializes btnSE	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnSE() {
+		if (btnSE == null) {
+			btnSE = new JButton();
+			btnSE.setPreferredSize(new Dimension(30, 30));
+			btnSE.setText("SE");
+			btnSE.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ projectSE();} }); 
+		}
+		return btnSE;
+	}
+
+//  ****************************************************************************
+	/**
+	 * This method initializes panelRotations	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelRotations() {
+		if (panelRotations == null) {
+			GridLayout gridLayout1 = new GridLayout();
+			gridLayout1.setRows(3);
+			gridLayout1.setVgap(3);
+			gridLayout1.setHgap(3);
+			gridLayout1.setColumns(3);
+			panelRotations = new JPanel();
+			panelRotations.setBorder(BorderFactory.createTitledBorder(null, "Rotations", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+			panelRotations.setPreferredSize(new Dimension(100, 110));
+			panelRotations.setLayout(gridLayout1);
+			panelRotations.add(getBtnRotMinusX(), null);
+			panelRotations.add(getBtnRotPlusX(), null);
+			panelRotations.add(getTxtfRotX(), null);
+			panelRotations.add(getBtnRotMinusY(), null);
+			panelRotations.add(getBtnRotPlusY(), null);
+			panelRotations.add(getTxtfRotY(), null);
+			panelRotations.add(getBtnRotPlusZ(), null);
+			panelRotations.add(getBtnRotMinusZ(), null);
+			panelRotations.add(getTxtfRotZ(), null);
+		}
+		return panelRotations;
+	}
+
+//  ****************************************************************************
+	/**
+	 * This method initializes btnRotPlusX	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnRotPlusX() {
+		if (btnRotPlusX == null) {
+			btnRotPlusX = new JButton();
+			btnRotPlusX.setText("+ X");
+			btnRotPlusX.setPreferredSize(new Dimension(30, 30));
+			btnRotPlusX.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ RotateInX(1);} });
+		}
+		return btnRotPlusX;
+	}	
+
+//  ****************************************************************************	
+	/**
+	 * This method initializes btnRotMinusX	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnRotMinusX() {
+		if (btnRotMinusX == null) {
+			btnRotMinusX = new JButton();
+			btnRotMinusX.setText("- X");
+			btnRotMinusX.setPreferredSize(new Dimension(30, 30));
+			btnRotMinusX.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ RotateInX(-1);} });
+		}
+		return btnRotMinusX;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * This method initializes btnRotPlusY	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnRotPlusY() {
+		if (btnRotPlusY == null) {
+			btnRotPlusY = new JButton();
+			btnRotPlusY.setPreferredSize(new Dimension(30, 30));
+			btnRotPlusY.setText("+ Y");
+			btnRotPlusY.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ RotateInY(1);} });
+		}
+		return btnRotPlusY;
+	}
+	
+//  ****************************************************************************
+	/**
+	 * This method initializes btnRotMinusY	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnRotMinusY() {
+		if (btnRotMinusY == null) {
+			btnRotMinusY = new JButton();
+			btnRotMinusY.setPreferredSize(new Dimension(30, 30));
+			btnRotMinusY.setText("- Y");
+			btnRotMinusY.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ RotateInY(-1);} });
+		}
+		return btnRotMinusY;
+	}
+
+//  ****************************************************************************	
+	
+	/**
+	 * This method initializes btnRotPlusZ	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnRotPlusZ() {
+		if (btnRotPlusZ == null) {
+			btnRotPlusZ = new JButton();
+			btnRotPlusZ.setPreferredSize(new Dimension(30, 30));
+			btnRotPlusZ.setText("- Z");
+			btnRotPlusZ.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ RotateInZ(1);} });
+		}
+		return btnRotPlusZ;
+	}
+	
+
+	/**
+	 * This method initializes btnRotMinusZ	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnRotMinusZ() {
+		if (btnRotMinusZ == null) {
+			btnRotMinusZ = new JButton();
+			btnRotMinusZ.setPreferredSize(new Dimension(30, 30));
+			btnRotMinusZ.setText("+ Z");
+			btnRotMinusZ.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ RotateInZ(-1);} });
+		}
+		return btnRotMinusZ;
+	}	
+
+//  ****************************************************************************
+	/**
+	 * This method initializes txtfRotX	
+	 * 	
+	 * @return javax.swing.JTextField	
+	 */
+	private JTextField getTxtfRotX() {
+		if (txtfRotX == null) {
+			txtfRotX = new JTextField();
+			txtfRotX.setPreferredSize(new Dimension(30, 30));
+			txtfRotX.setHorizontalAlignment(JTextField.CENTER);
+			txtfRotX.setText("5");
+		}
+		return txtfRotX;
+	}
+
+	/**
+	 * This method initializes txtfRotZ	
+	 * 	
+	 * @return javax.swing.JTextField	
+	 */
+	private JTextField getTxtfRotZ() {
+		if (txtfRotZ == null) {
+			txtfRotZ = new JTextField();
+			txtfRotZ.setPreferredSize(new Dimension(30, 30));
+			txtfRotZ.setHorizontalAlignment(JTextField.CENTER);
+			txtfRotZ.setText("5");
+		}
+		return txtfRotZ;
+	}
+
+	/**
+	 * This method initializes txtfRotY	
+	 * 	
+	 * @return javax.swing.JTextField	
+	 */
+	private JTextField getTxtfRotY() {
+		if (txtfRotY == null) {
+			txtfRotY = new JTextField();
+			txtfRotY.setPreferredSize(new Dimension(30, 30));
+			txtfRotY.setHorizontalAlignment(JTextField.CENTER);
+			txtfRotY.setText("5");
+		}
+		return txtfRotY;
+	}
+	
+//  ****************************************************************************
+//  Projeções
+// 	****************************************************************************
+	
+	private void projectXY()
+	{	
+		this.transfType = 0;
+		this.getCurrentFrame();
+		geoTransform.clearTransformation();
+		geoTransform.addTransformation(new Axonometric(0,0));
+		message = "Projection [ XY ] defined.";
+		updateView();
+	}
+	
+	
+	private void projectZX()
+	{	
+		this.transfType = 1;
+		this.getCurrentFrame();
+		geoTransform.clearTransformation();
+		geoTransform.addTransformation(new Axonometric(0,0));
+		geoTransform.addTransformation(new RotationInX(90));
+		message = "Projection [ XZ ] defined.";
+		updateView();		
+	}
+	
+	
+	private void projectYZ()
+	{	
+		this.transfType = 3;
+		this.getCurrentFrame();
+		geoTransform.clearTransformation();
+		geoTransform.addTransformation(new Axonometric(0,0));
+		geoTransform.addTransformation(new RotationInY(90));
+		message = "Projection [ YZ ] defined.";
+		updateView();	
+	}	
+	
+	
+	private void projectMYZ()
+	{	
+		this.transfType = 4;
+		this.getCurrentFrame();
+		geoTransform.clearTransformation();
+		geoTransform.addTransformation(new Axonometric(0,0));
+		geoTransform.addTransformation(new RotationInY(-90));
+		message = "Projection [ -YZ ] defined.";
+		updateView();	
+	}
+	
+	
+	private void projectMXZ()
+	{	
+		this.transfType = 5;
+		this.getCurrentFrame();
+		geoTransform.clearTransformation();
+		geoTransform.addTransformation(new Axonometric(0,0));
+		geoTransform.addTransformation(new RotationInX(-90));
+		message = "Projection [ -XZ ] defined.";
+		updateView();	
+	}	
+	
+	
+	private void projectNE()
+	{
+		this.transfType = 6;
+		this.getCurrentFrame();
+		geoTransform.clearTransformation();
+		geoTransform.addTransformation(new Axonometric(135,35.26));
+    	message = "Projection [ NE ] defined.";
+    	updateView();
+	}
+	
+	
+	private void projectNW()
+	{
+		this.transfType = 7;
+		this.getCurrentFrame();
+		geoTransform.clearTransformation();
+		geoTransform.addTransformation(new Axonometric(-135,35.3));
+		message = "Projection [ NW ] defined.";
+    	updateView();
+	}	
+	
+	
+	private void projectSE()
+	{
+		this.transfType = 8;
+		this.getCurrentFrame();
+		geoTransform.clearTransformation();
+		geoTransform.addTransformation(new Axonometric(-45,35.26));
+		message = "Projection [ SE ] defined.";
+    	updateView();
+	}
+	
+	
+	private void projectSW()
+	{
+		this.transfType = 9;
+		this.getCurrentFrame();
+		geoTransform.clearTransformation();
+		geoTransform.addTransformation(new Axonometric(45,35.3));
+		message = "Projection [ SW ] defined.";
+    	updateView();
+	}
+	
+	
+//  ****************************************************************************
+//   Rotações
+// 	****************************************************************************
+	
+	private void RotateInX(int cod)
+	{
+		this.transfType = 10;
+		this.getCurrentFrame();
+		double angle = cod * Double.valueOf(txtfRotX.getText());
+        geoTransform.addTransformation(new RotationInX(angle));
+        message = "Rotation in X axis.";
+        updateView();
+	}
+	
+	
+	private void RotateInY(int cod)
+	{
+		this.transfType = 11;
+		this.getCurrentFrame();
+		double angle = cod * Double.valueOf(txtfRotY.getText());
+        geoTransform.addTransformation(new RotationInY(angle));
+        message = "Rotation in Y axis.";
+        updateView();
+	}
+	
+	
+	private void RotateInZ(int cod)
+	{
+		this.transfType = 12;
+		this.getCurrentFrame();
+		double angle = cod * Double.valueOf(txtfRotZ.getText());
+        geoTransform.addTransformation(new RotationInZ(angle));
+        message = "Rotation in Z axis.";
+        updateView();
+	}
+	
+// 	****************************************************************************
+	
+	private void updateView()
+	{
+		
+    	intFrame.getView().getController().compose();
+    	intFrame.getView().getController().fit();
+    	desktop.getDesktopTextArea().addText(message);
+	}	
+	
+	
+	private InterfacePrep getCurrentFrame()
+	{
+		intFrame = (InterfacePrep)this.desktop.getDesktop().getSelectedFrame(); 
+		geoTransform = ((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform();
+		
+		if (this.transfType == 0)
+		{
+			intFrame.getView().getViewState().setSnap(true);
+    		intFrame.getView().getDrawingArea().setSnap(true);
+        	intFrame.getView().getViewState().setGrid(true);
+        	intFrame.getView().getDrawingArea().setGrid(true);
+		}
+		else
+		{
+			intFrame.getView().getViewState().setSnap(false);
+    		intFrame.getView().getDrawingArea().setSnap(false);
+        	intFrame.getView().getViewState().setGrid(false);
+        	intFrame.getView().getDrawingArea().setGrid(false);
+		}
+		
+		desktop.setStateButtons();
+		return intFrame;
+	}
+	
+//  ****************************************************************************	
+}//  @jve:decl-index=0:visual-constraint="115,11"

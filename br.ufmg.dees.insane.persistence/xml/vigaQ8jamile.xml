@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="ISO8859-1" ?>
+<!DOCTYPE Insane SYSTEM "insane.dtd">
+<Insane>
+<Solution class="SteadyState">
+</Solution>
+<Model class="FemModel">
+	<ProblemDriver>ParametricPhysicallyNonLinearSolidMech</ProblemDriver>
+	<GlobalAnalysisModel>PolarPlaneStress</GlobalAnalysisModel>
+		<MaterialList>
+			<Material class="PolarLinearElasticIsotropic" label="PolarElastic">
+				<Elasticity>1</Elasticity>
+				<Poisson>0.3</Poisson>
+				<LengthBending>0.658280588604</LengthBending>
+				<Alpha>1</Alpha>				
+				<LengthTorsion>0</LengthTorsion>
+				<Eta>0</Eta>				
+			</Material>
+		</MaterialList>
+		<CrossSectionList>
+			<CrossSection class="PrescribedDegeneration" label="section1">
+				<Thickness>1.5</Thickness>
+				<CSMaterial>PolarElastic</CSMaterial>
+			</CrossSection>		
+		</CrossSectionList>
+			<NodeList>
+				<Node label="1">
+					<Coord>-5.0 -1.0 0.0</Coord>
+				</Node>
+				<Node label="2">
+					<Coord>-3.75 -1.0 0.0</Coord>
+				</Node>
+				<Node label="3">
+					<Coord>-2.5 -1.0 0.0</Coord>					
+				</Node>
+				<Node label="4">
+					<Coord>-1.25 -1.0 0.0</Coord>
+				</Node>
+				<Node label="5">
+					<Coord>0.0 -1.0 0.0</Coord>					
+				</Node>
+				<Node label="6">
+					<Coord>1.25 -1.0 0.0</Coord>					
+				</Node>
+				<Node label="7">
+					<Coord>2.5 -1.0 0.0</Coord>					
+				</Node>
+				<Node label="8">
+					<Coord>3.75 -1.0 0.0</Coord>
+				</Node>
+				<Node label="9">
+					<Coord>5.0 -1.0 0.0</Coord>
+				</Node>
+				<Node label="10">
+					<Coord>-5.0 0.0 0.0</Coord>	
+					<NodeValues>
+						<Restraints>true true false</Restraints>
+					</NodeValues>				
+				</Node>					
+				<Node label="11">
+					<Coord>-2.5 0.0 0.0</Coord>					
+				</Node>				
+				<Node label="12">
+					<Coord>0.0 0.0 0.0</Coord>					
+				</Node>				
+				<Node label="13">
+					<Coord>2.5 0.0 0.0</Coord>					
+				</Node>				
+				<Node label="14">
+					<Coord>5.0 0.0 0.0</Coord>
+					<NodeValues>						
+						<Restraints>false true false</Restraints>
+					</NodeValues>					
+				</Node>	
+				<Node label="15">
+					<Coord>-5.0 1.0 0.0</Coord>
+				</Node>
+				<Node label="16">
+					<Coord>-3.75 1.0 0.0</Coord>					
+				</Node>
+				<Node label="17">
+					<Coord>-2.5 1.0 0.0</Coord>					
+				</Node>
+				<Node label="18">
+					<Coord>-1.25 1.0 0.0</Coord>					
+				</Node>
+				<Node label="19">
+					<Coord>0.0 1.0 0.0</Coord>					
+				</Node>
+				<Node label="20">
+					<Coord>1.25 1.0 0.0</Coord>					
+				</Node>	
+				<Node label="21">
+					<Coord>2.5 1.0 0.0</Coord>					
+				</Node>	
+				<Node label="22">
+					<Coord>3.75 1.0 0.0</Coord>					
+				</Node>
+				<Node label="23">
+					<Coord>5.0 1.0 0.0</Coord>
+				</Node>				
+			</NodeList>
+			<ElementList>
+				<Element class="ParametricElement.Quadrilateral.Q8" label="1">
+					<Incidence>1 2 3 11 17 16 15 10</Incidence>
+					<IntegrationOrder>3 3 1</IntegrationOrder>
+					<AnalysisModel>PolarPlaneStress</AnalysisModel>
+					<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+					<ElmCrossSections>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmCrossSections>										
+				</Element>
+				<Element class="ParametricElement.Quadrilateral.Q8" label="2">
+					<Incidence>3 4 5 12 19 18 17 11</Incidence>
+					<IntegrationOrder>3 3 1</IntegrationOrder>
+					<AnalysisModel>PolarPlaneStress</AnalysisModel>
+					<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+					<ElmCrossSections>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmCrossSections>										
+				</Element>
+				<Element class="ParametricElement.Quadrilateral.Q8" label="3">
+					<Incidence>5 6 7 13 21 20 19 12</Incidence>
+					<IntegrationOrder>3 3 1</IntegrationOrder>
+					<AnalysisModel>PolarPlaneStress</AnalysisModel>
+					<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+					<ElmCrossSections>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmCrossSections>										
+				</Element>
+				<Element class="ParametricElement.Quadrilateral.Q8" label="4">
+					<Incidence>7 8 9 14 23 22 21 13</Incidence>
+					<IntegrationOrder>3 3 1</IntegrationOrder>
+					<AnalysisModel>PolarPlaneStress</AnalysisModel>
+					<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+					<ElmCrossSections>section1 section1 section1 section1 section1 section1 section1 section1 section1</ElmCrossSections>					
+				</Element>
+			</ElementList>
+</Model>
+<LoadingList>
+	<Loading label="1">
+		<NodeLoad node="1">-0.5 0 -0.1666666666666</NodeLoad>
+		<NodeLoad node="9">0.5 0 0.1666666666666</NodeLoad>
+		<NodeLoad node="10">0 0 -0.666666666666</NodeLoad>
+		<NodeLoad node="14">0 0 0.666666666666</NodeLoad>
+		<NodeLoad node="15">0.5 0 -0.1666666666666</NodeLoad>
+		<NodeLoad node="23">-0.5 0 0.1666666666666</NodeLoad>
+	</Loading>
+</LoadingList>
+<LoadCombinations>
+	<LoadCombination label="1">
+		<LoadCase loading="1" inc="true" factor="1.0"></LoadCase>
+	</LoadCombination>
+</LoadCombinations>	
+</Insane>

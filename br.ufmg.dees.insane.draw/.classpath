@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry path="src/test" kind="src"/>
+	<classpathentry excluding="src/main/java/|src/test/" path="" kind="src"/>
+	<classpathentry path="src/main/java" kind="src"/>
+	<classpathentry path="MAVEN_REPO/junit/junit/3.8.1/junit-3.8.1.jar" kind="var"/>
+	<classpathentry path="org.eclipse.jdt.launching.JRE_CONTAINER" kind="con"/>
+	<classpathentry path="MAVEN_REPO/br/ufmg/dees/insane/model/1.0-SNAPSHOT/model-1.0-SNAPSHOT.jar" kind="var"/>
+	<classpathentry path="MAVEN_REPO/br/ufmg/dees/insane/commons/1.0-SNAPSHOT/commons-1.0-SNAPSHOT.jar" kind="var"/>
+	<classpathentry path="/br.ufmg.dees.insane.model.geo" kind="src"/>
+	<classpathentry path="/br.ufmg.dees.insane.prep" kind="src"/>
+	<classpathentry path="/br.ufmg.dees.insane.util" kind="src"/>
+	<classpathentry path="/br.ufmg.dees.insane.model.disc" kind="src"/>
+	<classpathentry path="MAVEN_REPO/br/ufmg/dees/insane/util/1.0-SNAPSHOT/util-1.0-SNAPSHOT.jar" kind="var"/>
+	<classpathentry path="MAVEN_REPO/br/ufmg/dees/insane/prep/1.0-SNAPSHOT/prep-1.0-SNAPSHOT.jar" kind="var"/>
+	<classpathentry path="target/classes" kind="output"/>
+</classpath>
