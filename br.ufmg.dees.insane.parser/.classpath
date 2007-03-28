@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <classpath>
 	<classpathentry kind="src" path="src/main/java"/>
-	<classpathentry kind="var" path="MAVEN_REPO/junit/junit/3.8.1/junit-3.8.1.jar"/>
+	<classpathentry kind="var" path="M2_REPO/junit/junit/3.8.1/junit-3.8.1.jar"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/draw/1.0-SNAPSHOT/draw-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/xyplot/1.0-SNAPSHOT/xyplot-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/images/1.0-SNAPSHOT/images-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/util/1.0-SNAPSHOT/util-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/model.geo/1.0-SNAPSHOT/model.geo-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/shape/1.0-SNAPSHOT/shape-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/materialMedia/1.0-SNAPSHOT/materialMedia-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/analysisModel/1.0-SNAPSHOT/analysisModel-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/solution/1.0-SNAPSHOT/solution-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/model.femModel/1.0-SNAPSHOT/model.femModel-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/assembler/1.0-SNAPSHOT/assembler-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="MAVEN_REPO/br/ufmg/dees/insane/model.postp/1.0-SNAPSHOT/model.postp-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/draw/1.0-SNAPSHOT/draw-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/xyplot/1.0-SNAPSHOT/xyplot-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/images/1.0-SNAPSHOT/images-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/util/1.0-SNAPSHOT/util-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.geo/1.0-SNAPSHOT/model.geo-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/shape/1.0-SNAPSHOT/shape-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/materialMedia/1.0-SNAPSHOT/materialMedia-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/analysisModel/1.0-SNAPSHOT/analysisModel-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/solution/1.0-SNAPSHOT/solution-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.femModel/1.0-SNAPSHOT/model.femModel-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/assembler/1.0-SNAPSHOT/assembler-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.postp/1.0-SNAPSHOT/model.postp-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>
