@@ -32,7 +32,7 @@ package br.ufmg.dees.insane.solution;
  * @author Fuina, Jamile & Pitangueira, Roque
  * @since March 2005
  */
-public interface IteractiveStrategy{
+public interface IterativeStrategy{
     
     /**
      * @return the first iteractive load factor
