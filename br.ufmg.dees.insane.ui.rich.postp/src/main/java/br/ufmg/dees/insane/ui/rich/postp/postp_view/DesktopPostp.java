@@ -326,7 +326,7 @@ public class DesktopPostp extends JFrame implements ActionListener {
 	
 	private JToolBar vToolBar = new JToolBar();
 	
-	private CmdButton upButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/UP.gif")));
+	private CmdButton upButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/up.gif")));
 	private CmdButton leftButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Left.gif")));
 	private CmdButton rightButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Right.gif")));
 	private CmdButton downButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Down.gif")));

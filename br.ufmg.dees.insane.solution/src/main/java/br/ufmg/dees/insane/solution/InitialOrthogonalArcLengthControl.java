@@ -44,7 +44,7 @@ public class InitialOrthogonalArcLengthControl extends ArcLengthControl {
 	}
 
 	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getCorrector()
+	 * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
 	 */
 	public double getCorrector() {
 		lambda = - incXinicial.dot(step.getUnbalancedX()) / incXinicial.dot(step.getXP());

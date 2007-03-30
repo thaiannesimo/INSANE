@@ -63,9 +63,9 @@ public interface Step{
     
     public void execute();
     
-    public void setIteractiveStrategy(IteractiveStrategy itestr);
+    public void setIterativeStrategy(IterativeStrategy itestr);
     
-    public IteractiveStrategy getIteractiveStrategy( );
+    public IterativeStrategy getIterativeStrategy( );
     
     public void setAssembler(Assembler ass);
     

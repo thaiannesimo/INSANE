@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author jamile
  *
  */
-public class GeneralizedDisplacementControl implements IteractiveStrategy {    
+public class GeneralizedDisplacementControl implements IterativeStrategy {    
     private Step step;
     private double loadFactor;
     private double lambda;
@@ -59,7 +59,7 @@ public class GeneralizedDisplacementControl implements IteractiveStrategy {
 	}  
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getPredictor()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getPredictor()
      */
     public double getPredictor(){
     	if(q == 1){
@@ -86,7 +86,7 @@ public class GeneralizedDisplacementControl implements IteractiveStrategy {
     }	
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getCorrector()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
      */
     public double getCorrector(){
     	IVector unbalancedX = this.step.getUnbalancedX();
@@ -101,35 +101,35 @@ public class GeneralizedDisplacementControl implements IteractiveStrategy {
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getLoadFactor()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getLoadFactor()
      */
     public double getLoadFactor() {
         return loadFactor;
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#setLoadFactor(double)
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setLoadFactor(double)
      */
     public void setLoadFactor(double lf){
     	this.loadFactor = lf;
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getLambda()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getLambda()
      */
     public double getLambda() {
         return lambda;
     }
     
      /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#setStep(Step)
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setStep(Step)
      */
     public void setStep(Step sp){
     	this.step = sp;
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getStep()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getStep()
      */
     public Step getStep(){
     	return step;

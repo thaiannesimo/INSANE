@@ -65,7 +65,7 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
     protected double initialLoadFactor;
     protected int numEq;
     protected double tolerance;
-    protected IteractiveStrategy is;
+    protected IterativeStrategy is;
     protected boolean convResult;
     protected byte convType;
     private int label;
@@ -169,11 +169,11 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
 	tolerance = tol;
     }    
 
-    public void setIteractiveStrategy(IteractiveStrategy itestr){
+    public void setIterativeStrategy(IterativeStrategy itestr){
 	is = itestr;
     }
 
-    public IteractiveStrategy getIteractiveStrategy( ){
+    public IterativeStrategy getIterativeStrategy( ){
 	return this.is;
     }
     public void execute(){

@@ -30,8 +30,8 @@
 
 <!-- ******SOLUTION******-->
 
-<!-- The Solution contains: NumMaxSteps, Step, IteractiveStrategyList, ChangeLoadFactor, ChangeTolerance, ChangeNumMaxIterations -->
-<!ELEMENT Solution (NumMaxSteps?, Step?, IteractiveStrategyList?, ChangeLoadFactor?, ChangeTolerance?, ChangeNumMaxIterations?)>
+<!-- The Solution contains: NumMaxSteps, Step, IterativeStrategyList, ChangeLoadFactor, ChangeTolerance, ChangeNumMaxIterations -->
+<!ELEMENT Solution (NumMaxSteps?, Step?, IterativeStrategyList?, ChangeLoadFactor?, ChangeTolerance?, ChangeNumMaxIterations?)>
 <!ATTLIST Solution class CDATA #REQUIRED>
 
 <!-- NumMaxSteps contains data -->
@@ -62,13 +62,13 @@
 <!-- DisplacementMax contains data -->
 <!ELEMENT DisplacementMax (#PCDATA)>
 
-<!-- The IteractiveStrategyList contains many IteractiveStrategy -->
-<!ELEMENT IteractiveStrategyList (IteractiveStrategy)+>
+<!-- The IterativeStrategyList contains many IterativeStrategy -->
+<!ELEMENT IterativeStrategyList (IterativeStrategy)+>
 
-<!-- The IteractiveStrategy contains: NodeControl,  DirectionControl-->
-<!-- The IteractiveStrategy's attribute is its class, LoadFactor -->
-<!ELEMENT IteractiveStrategy (NodeControl?, DirectionControl?)>
-<!ATTLIST IteractiveStrategy class CDATA #REQUIRED LoadFactor CDATA #REQUIRED>
+<!-- The IterativeStrategy contains: NodeControl,  DirectionControl-->
+<!-- The IterativeStrategy's attribute is its class, LoadFactor -->
+<!ELEMENT IterativeStrategy (NodeControl?, DirectionControl?)>
+<!ATTLIST IterativeStrategy class CDATA #REQUIRED LoadFactor CDATA #REQUIRED>
 
 <!-- NodeControl contains data -->
 <!ELEMENT NodeControl (#PCDATA)>

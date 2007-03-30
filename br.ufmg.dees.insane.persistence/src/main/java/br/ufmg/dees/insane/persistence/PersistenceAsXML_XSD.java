@@ -172,7 +172,7 @@ import br.ufmg.dees.insane.solution.DisplacementControl;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GeneralizedDisplacementControl;
 import br.ufmg.dees.insane.solution.InitialOrthogonalArcLengthControl;
-import br.ufmg.dees.insane.solution.IteractiveStrategy;
+import br.ufmg.dees.insane.solution.IterativeStrategy;
 import br.ufmg.dees.insane.solution.LoadControl;
 import br.ufmg.dees.insane.solution.OrthogonalResidueControl;
 import br.ufmg.dees.insane.solution.OrthogonalResidueStandardNewtonRapson;
@@ -315,11 +315,11 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 
 					Step step;
 
-					IteractiveStrategy is;
+					IterativeStrategy is;
 
-					IteractiveStrategy[] isVector;
+					IterativeStrategy[] isVector;
 
-					ArrayList<IteractiveStrategy> isList;
+					ArrayList<IterativeStrategy> isList;
 
 					Loading loading;
 
@@ -398,13 +398,13 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						else if ("DisplacementMax".equals(qName)) {
 						}
 						
-						// Read "<IteractiveStrategyList ...>"
-						else if ("IteractiveStrategyList".equals(qName)) {
-							isList = new ArrayList<IteractiveStrategy>();
+						// Read "<IterativeStrategyList ...>"
+						else if ("IterativeStrategyList".equals(qName)) {
+							isList = new ArrayList<IterativeStrategy>();
 						}
 						
-						// Read "<IteractiveStrategy ...>"
-						else if ("IteractiveStrategy".equals(qName)) {
+						// Read "<IterativeStrategy ...>"
+						else if ("IterativeStrategy".equals(qName)) {
 
 							if (attributes.getValue("class").equals("CilindricalArcLengthControl")) {
 								is = new CilindricalArcLengthControl();
@@ -1178,17 +1178,17 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 							((OrthogonalResidueStandardNewtonRapson) step).setDXmax(Double.parseDouble(content.toString()));
 						}
 						
-						// Read "</IteractiveStrategyList>"
-						else if ("IteractiveStrategyList".equals(qName)) {
-							isVector = new IteractiveStrategy[isList.size()];
+						// Read "</IterativeStrategyList>"
+						else if ("IterativeStrategyList".equals(qName)) {
+							isVector = new IterativeStrategy[isList.size()];
 							for (int i = 0; i < isList.size(); i++) {
-								isVector[i] = (IteractiveStrategy) isList.get(i);
+								isVector[i] = (IterativeStrategy) isList.get(i);
 							}
-							((EquilibriumPath) solution).setIteractiveStrategy(isVector);
+							((EquilibriumPath) solution).setIterativeStrategy(isVector);
 						}
 						
-						// Read "</IteractiveStrategy>"
-						else if ("IteractiveStrategy".equals(qName)) {
+						// Read "</IterativeStrategy>"
+						else if ("IterativeStrategy".equals(qName)) {
 						}
 						
 						// Read "</NodeControl>"
@@ -2168,28 +2168,28 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 				elmConvergenceType.appendChild(doc.createTextNode(String.valueOf(((EquilibriumPath) solution).getStep().getConvType())));
 				elmStep.appendChild(elmConvergenceType);
 
-				// Creating DOM element "IteractiveStrategyList"
-				org.w3c.dom.Element elmIteractiveStrategyList = doc.createElement("IteractiveStrategyList");
-				elmSolution.appendChild(elmIteractiveStrategyList);
+				// Creating DOM element "IterativeStrategyList"
+				org.w3c.dom.Element elmIterativeStrategyList = doc.createElement("IterativeStrategyList");
+				elmSolution.appendChild(elmIterativeStrategyList);
 
-				// Creating DOM elements "IteractiveStrategy"
-				for (int i = 0; i < ((EquilibriumPath) solution).getIteracStrategy().length; i++) {
-					org.w3c.dom.Element elmIteractiveStrategy = doc.createElement("IteractiveStrategy");
-					elmIteractiveStrategy.setAttribute("class", "" + ((EquilibriumPath) solution).getIteracStrategy()[i].getClass().getSimpleName());
-					elmIteractiveStrategy.setAttribute("LoadFactor", "" + ((EquilibriumPath) solution).getIteracStrategy()[i].getLoadFactor());
-					elmIteractiveStrategyList.appendChild(elmIteractiveStrategy);
+				// Creating DOM elements "IterativeStrategy"
+				for (int i = 0; i < ((EquilibriumPath) solution).getIteraStrategy().length; i++) {
+					org.w3c.dom.Element elmIterativeStrategy = doc.createElement("IterativeStrategy");
+					elmIterativeStrategy.setAttribute("class", "" + ((EquilibriumPath) solution).getIteraStrategy()[i].getClass().getSimpleName());
+					elmIterativeStrategy.setAttribute("LoadFactor", "" + ((EquilibriumPath) solution).getIteraStrategy()[i].getLoadFactor());
+					elmIterativeStrategyList.appendChild(elmIterativeStrategy);
 
-					if (((EquilibriumPath) solution).getIteracStrategy()[i].getClass().getSimpleName().equals("DisplacementControl")) {
+					if (((EquilibriumPath) solution).getIteraStrategy()[i].getClass().getSimpleName().equals("DisplacementControl")) {
 
 						// Creating DOM element "NodeControl"
 						org.w3c.dom.Element elmNodeControl = doc.createElement("NodeControl");
-						elmNodeControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((EquilibriumPath) solution).getIteracStrategy()[i]).getNodeControl())));
-						elmIteractiveStrategy.appendChild(elmNodeControl);
+						elmNodeControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((EquilibriumPath) solution).getIteraStrategy()[i]).getNodeControl())));
+						elmIterativeStrategy.appendChild(elmNodeControl);
 
 						// Creating DOM element "DirectionControl"
 						org.w3c.dom.Element elmDirectionControl = doc.createElement("DirectionControl");
-						elmDirectionControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((EquilibriumPath) solution).getIteracStrategy()[i]).getDirectionControl())));
-						elmIteractiveStrategy.appendChild(elmDirectionControl);
+						elmDirectionControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((EquilibriumPath) solution).getIteraStrategy()[i]).getDirectionControl())));
+						elmIterativeStrategy.appendChild(elmDirectionControl);
 
 					}
 				}

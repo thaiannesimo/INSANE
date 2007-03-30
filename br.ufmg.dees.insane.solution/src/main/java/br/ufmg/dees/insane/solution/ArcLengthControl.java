@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author jamile
  *
  */
-public abstract class ArcLengthControl implements IteractiveStrategy {
+public abstract class ArcLengthControl implements IterativeStrategy {
     
 	protected Step step;
     private double loadFactor;
@@ -59,7 +59,7 @@ public abstract class ArcLengthControl implements IteractiveStrategy {
 	}  
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getPredictor()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getPredictor()
      */
     public double getPredictor(){
         incXinicial = new IVector (this.step.getAssembler().getSizeOfXu());
@@ -78,40 +78,40 @@ public abstract class ArcLengthControl implements IteractiveStrategy {
     }	
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getCorrector()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
      */
     public abstract double getCorrector();		
     	
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getLoadFactor()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getLoadFactor()
      */
     public double getLoadFactor() {
         return loadFactor;
     }
     	
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#setLoadFactor(double)
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setLoadFactor(double)
      */
     public void setLoadFactor(double lf){
     	this.loadFactor = lf;
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getLambda()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getLambda()
      */
     public double getLambda() {
         return lambda;
     }
            
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#setStep(Step)
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setStep(Step)
      */
     public void setStep(Step sp){
     	this.step = sp;
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getStep()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getStep()
      */
     public Step getStep(){
     	return step;

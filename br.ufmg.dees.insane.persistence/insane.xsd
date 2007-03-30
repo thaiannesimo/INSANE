@@ -19,7 +19,7 @@
 	            <xs:sequence>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
-                	<xs:element minOccurs="0" ref="IteractiveStrategyList"/>
+                	<xs:element minOccurs="0" ref="IterativeStrategyList"/>
                 	<xs:element minOccurs="0" ref="ChangeLoadFactor"/>
                 	<xs:element minOccurs="0" ref="ChangeTolerance"/>
                 	<xs:element minOccurs="0" ref="ChangeNumMaxIterations"/>
@@ -43,14 +43,14 @@
 	    <xs:element name="NumMaxIterations" type="xs:integer"/>
 	    <xs:element name="Tolerance" type="xs:double"/>
 	    <xs:element name="ConvergenceType" type="xs:integer"/>
-	    <xs:element name="IteractiveStrategyList">
+	    <xs:element name="IterativeStrategyList">
 	        <xs:complexType>
 	            <xs:sequence>
-	                <xs:element maxOccurs="unbounded" ref="IteractiveStrategy"/>
+	                <xs:element maxOccurs="unbounded" ref="IterativeStrategy"/>
 	            </xs:sequence>
 	        </xs:complexType>
 	    </xs:element>
-	    <xs:element name="IteractiveStrategy">
+	    <xs:element name="IterativeStrategy">
 	        <xs:complexType>
 	            <xs:sequence>
 	                <xs:element minOccurs="0" ref="NodeControl"/>

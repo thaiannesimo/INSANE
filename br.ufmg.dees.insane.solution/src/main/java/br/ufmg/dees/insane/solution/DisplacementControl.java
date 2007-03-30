@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author jamile
  *
  */
-public class DisplacementControl implements IteractiveStrategy, Serializable{
+public class DisplacementControl implements IterativeStrategy, Serializable{
     
 	private static final long serialVersionUID = 1L;    
 	
@@ -65,7 +65,7 @@ public class DisplacementControl implements IteractiveStrategy, Serializable{
 	}  
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getPredictor()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getPredictor()
      */
     public double getPredictor(){
         eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(this.step.getAssembler().getModel().getNode(nodeControl).EQUATIONS).getIntPointValue(directionControl-1);
@@ -103,7 +103,7 @@ public class DisplacementControl implements IteractiveStrategy, Serializable{
     }	
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getCorrector()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
      */
     public double getCorrector(){
         eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(this.step.getAssembler().getModel().getNode(nodeControl).EQUATIONS).getIntPointValue(directionControl-1);
@@ -112,21 +112,21 @@ public class DisplacementControl implements IteractiveStrategy, Serializable{
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getLoadFactor()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getLoadFactor()
      */
     public double getLoadFactor() {
         return loadFactor;
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#setLoadFactor(double)
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setLoadFactor(double)
      */
     public void setLoadFactor(double lf){
     	this.loadFactor = lf;
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getLambda()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getLambda()
      */
     public double getLambda() {
         return lambda;
@@ -140,7 +140,7 @@ public class DisplacementControl implements IteractiveStrategy, Serializable{
 	}
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#setNodeControl(String)
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setNodeControl(String)
      */
     public void setNodeControl(String no){
     	this.nodeControl = no;
@@ -154,7 +154,7 @@ public class DisplacementControl implements IteractiveStrategy, Serializable{
 	}
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#setDirectionControl(int)
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setDirectionControl(int)
      */
     public void setDirectionControl(int dir){
     	this.directionControl = dir;
@@ -162,14 +162,14 @@ public class DisplacementControl implements IteractiveStrategy, Serializable{
     
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#setStep(Step)
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setStep(Step)
      */
     public void setStep(Step sp){
     	this.step = sp;
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IteractiveStrategy#getStep()
+     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getStep()
      */
     public Step getStep(){
     	return step;

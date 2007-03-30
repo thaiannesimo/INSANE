@@ -43,7 +43,7 @@ public class EquilibriumPath extends Observable implements Solution, Observer, S
 	private static final long serialVersionUID = 1L;
 	private int numMaxSteps;    
     private Step step;
-    private IteractiveStrategy[] iteracStrategy;
+    private IterativeStrategy[] iteraStrategy;
     protected double changeLoadFactor;
     protected double changeTolerance;
     protected int changeNumMaxIterations;
@@ -78,10 +78,10 @@ public class EquilibriumPath extends Observable implements Solution, Observer, S
 	 * @param loadFactor the specified first load factor
 	 * @param tolerance the tolerance to check the convergence
 	 */
-	public EquilibriumPath(int numMaxSteps, Step sp, IteractiveStrategy[] is, double clf, double ctol, int cnmi) {
+	public EquilibriumPath(int numMaxSteps, Step sp, IterativeStrategy[] is, double clf, double ctol, int cnmi) {
 		this.numMaxSteps = numMaxSteps;
 		this.step = sp;
-		this.iteracStrategy = is;
+		this.iteraStrategy = is;
 		this.changeLoadFactor = clf;
 		this.changeTolerance = ctol;
 		this.changeNumMaxIterations = cnmi;
@@ -133,12 +133,12 @@ public class EquilibriumPath extends Observable implements Solution, Observer, S
     	numMaxSteps = numMS;
     }
  
-    public IteractiveStrategy[] getIteracStrategy() {
-        return iteracStrategy;
+    public IterativeStrategy[] getIteraStrategy() {
+        return iteraStrategy;
     }
     
-    public void setIteractiveStrategy(IteractiveStrategy[] itestr){
-    	iteracStrategy = itestr;
+    public void setIterativeStrategy(IterativeStrategy[] itestr){
+    	iteraStrategy = itestr;
     }
     
     public void setNumMaxInterations(int nmi){
@@ -162,15 +162,15 @@ public class EquilibriumPath extends Observable implements Solution, Observer, S
     	currentStep = 1;
         step.getAssembler().init();
         step.addObserver(this);
-    	step.setIteractiveStrategy(iteracStrategy[cont]);
+    	step.setIterativeStrategy(iteraStrategy[cont]);
     	do{
-    	    iteracStrategy[cont].setStep(step);
+    	    iteraStrategy[cont].setStep(step);
     	    step.setLabel(this.currentStep);
     		step.execute();
     		if (!(step.getConvergence())){
-    			if(cont < (iteracStrategy.length)-1){
+    			if(cont < (iteraStrategy.length)-1){
                     cont++;
-                    step.setIteractiveStrategy(iteracStrategy[cont]);
+                    step.setIterativeStrategy(iteraStrategy[cont]);
                 }
 //    			step.getIteractiveStrategy().setLoadFactor(this.changeLoadFactor);
     			step.setNumMaxIterations(this.changeNumMaxIterations);
