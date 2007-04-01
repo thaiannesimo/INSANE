@@ -775,10 +775,10 @@ public class DesktopPostp extends JFrame implements ActionListener {
 		planBar.setFloatable(true);
 		planBar.setRollover(true);
 		
-		planBar.setSize(325,30);
-		planBar.setMinimumSize(new Dimension(325,30));
-		planBar.setMaximumSize(new Dimension(325,30));
-		planBar.setPreferredSize(new Dimension(325,30));
+		planBar.setSize(200,30);
+		planBar.setMinimumSize(new Dimension(200,30));
+		planBar.setMaximumSize(new Dimension(200,30));
+		planBar.setPreferredSize(new Dimension(200,30));
 		
 		planBar.add(xyPlanButton);
 		xyPlanButton.setToolTipText("XY");
