@@ -139,7 +139,7 @@ public class InsaneInterface extends Interface{
 		
 		toolPanel.setLayout(new BoxLayout(toolPanel, BoxLayout.LINE_AXIS));
 		this.getContentPane().add(toolPanel, BorderLayout.NORTH);
-		this.getContentPane().add(desktop);
+		this.getContentPane().add(desktopPane);
 		
 		
 		//Setting Menus
@@ -249,11 +249,11 @@ public class InsaneInterface extends Interface{
 		this.getJMenuBar().updateUI();
 		this.repaint();
 	 
-		desktop.removeAll();
-		//desktop.setBackground(Color.GRAY);
-		desktop.setBackground(Color.LIGHT_GRAY);
-		desktop.repaint();
-		desktop.updateUI();
+		desktopPane.removeAll();
+		//desktopPane.setBackground(Color.GRAY);
+		desktopPane.setBackground(Color.LIGHT_GRAY);
+		desktopPane.repaint();
+		desktopPane.updateUI();
 		
 		toolPanel.removeAll();
 	    
