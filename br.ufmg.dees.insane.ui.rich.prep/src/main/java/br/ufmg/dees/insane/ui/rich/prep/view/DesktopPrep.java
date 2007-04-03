@@ -74,27 +74,31 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.CmdToggleButton;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.BreakFrameCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.BreakAtCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.CascadeViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.CloseCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.CopyFrameCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DeleteCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DistanceCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DistortCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.DivideFrameCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawAreaCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.FitCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawFrameCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.GridCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.HelpCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.InquiryCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.JoinFramesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.KeyboardCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.LastZoomCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.LineCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.ListOfNodesCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.MergeFramesCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.ListElementsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.MoveFramesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.MoveNodesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.NewModelCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.PointCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.RedoCommand;
@@ -103,6 +107,8 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveOnExitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllEdgesCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllVertexCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectObjCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetPerspectiveCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetPlanXYCommand;
@@ -111,9 +117,13 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.SetPlanYZCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetRotationZCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.SettingsCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.ShowAllCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.ShowOnlyCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SnapCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.TileViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.TransformCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.UnSelectAllCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.UndoCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ZoomAllCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ZoomCommand;
@@ -151,9 +161,10 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	private Command cmdCascadeView = new CascadeViewCommand(this);
 	private Command cmdHelp = new HelpCommand(this);
     private Command cmdModelView = new ModelSelectionCommand(this);
-    private Command cmdModelListNodes = new ListOfNodesCommand(this);
+    private Command cmdListElements = new ListElementsCommand(this);
     private Command cmdTransform = new TransformCommand(this);
-
+    private Command cmdAddView = new NewViewCommand(this);
+    
     
     // Commands that act on the selected internal frame
 	private Command cmdZoom = new ZoomCommand();
@@ -172,6 +183,8 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	private Command cmdPerspective = new SetPerspectiveCommand();
     private Command cmdLine = new LineCommand();
     private Command cmdPoint = new PointCommand();
+    private Command cmdDrawArea = new DrawAreaCommand();
+    private Command cmdDrawFrame = new DrawFrameCommand();
 	private Command cmdGrid = new GridCommand();
     private Command cmdSnap = new SnapCommand();
     private Command cmdDistort = new DistortCommand();
@@ -179,6 +192,9 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	private Command cmdDelete = new DeleteCommand();
 	private Command cmdSelectObj = new SelectObjCommand();
 	private Command cmdSelectAll = new SelectAllCommand();
+	private Command cmdSelectAllEdges = new SelectAllEdgesCommand();
+	private Command cmdSelectAllVertex = new SelectAllVertexCommand();
+	private Command cmdUnSelectAll = new UnSelectAllCommand();
     private UndoCommand cmdUndo = new UndoCommand();
     private RedoCommand cmdRedo = new RedoCommand(); 
     private Command cmdInquiry = new InquiryCommand();
@@ -186,10 +202,14 @@ public class DesktopPrep extends JFrame implements ActionListener {
     private CopyFrameCommand cmdCopyFrames = new CopyFrameCommand();
     private MoveFramesCommand cmdMoveFrames = new MoveFramesCommand();
     private MoveNodesCommand cmdMoveNodes = new MoveNodesCommand();
-    private BreakFrameCommand cmdBreakFrame = new BreakFrameCommand();
-    private MergeFramesCommand cmdMergeFrame = new MergeFramesCommand();
-	
+    private BreakAtCommand cmdBreakFrame = new BreakAtCommand();
+    private JoinFramesCommand cmdJoinFrames = new JoinFramesCommand();
+    private DivideFrameCommand cmdDivideFrames = new DivideFrameCommand();
+    private ShowOnlyCommand cmdShowOnly = new ShowOnlyCommand();
+    private ShowAllCommand cmdShowAll = new ShowAllCommand();
+    private Command cmdSettings = new SettingsCommand();
     
+	
 	// Menus
 	private JMenuBar menuBar = new JMenuBar();
 	
@@ -208,16 +228,17 @@ public class DesktopPrep extends JFrame implements ActionListener {
     // Menu Model
 	private JMenu menuModels = new JMenu("Model");
 	private CmdMenu itemModelSelection = new CmdMenu("Models and Views...");
-	private CmdMenu itemCopyFrames = new CmdMenu("Copy Frames...");
+	private CmdMenu itemCopyFrames = new CmdMenu("Parallel Copies...");
 	private CmdMenu itemMoveFrames = new CmdMenu("Move Frames...");
 	private CmdMenu itemMoveNodes = new CmdMenu("Move Nodes...");
-	private CmdMenu itemBreakFrame = new CmdMenu("Break Frame at");
-	private CmdMenu itemMergeFrame = new CmdMenu("Merge Frames");
+	private CmdMenu itemBreakFrame = new CmdMenu("Break Frame at...");
+	private CmdMenu itemJoinFrames = new CmdMenu("Join Two Frames");
+	private CmdMenu itemDivideFrames = new CmdMenu("Divide Frame...");
 	
 	private JMenu menuInquiry = new JMenu("Inquiry");
-	private CmdMenu itemListOfNodes = new CmdMenu("List of Nodes");
-	private CmdMenu itemInquiry = new CmdMenu("Element");
+	private CmdMenu itemInquiry = new CmdMenu("Selected Element");
 	private CmdMenu itemDist = new CmdMenu("Distance");
+	private CmdMenu itemListElements = new CmdMenu("Planar Subdivision...");
 
 	
 	// Menu Window
@@ -230,13 +251,19 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	private JMenu menuSettings = new JMenu("Settings");
     private CmdMenu itemToolBars = new CmdMenu("ToolBars");
     private CmdMenu itemGrid = new CmdMenu("Grid Spacing");
-    private CmdMenu itemLimits = new CmdMenu("Limits");
+    private CmdMenu itemLimits = new CmdMenu("Drawing Area...");
+    private CmdMenu itemLabels = new CmdMenu("Elements...");
     
     
     // Menu Draw
 	private JMenu menuDraw = new JMenu("Draw");
-	private CmdMenu itemPoint = new CmdMenu("Point");
-	private CmdMenu itemLine = new CmdMenu("Line");
+    private CmdMenu itemPoint = new CmdMenu("Point", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
+    private CmdMenu itemLine = new CmdMenu("Line", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
+    private CmdMenu itemDrawArea = new CmdMenu("Area");    
+	private CmdMenu itemPolyline = new CmdMenu("Polyline", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
+	private CmdMenu itemQuad = new CmdMenu("Quadratic Curve", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
+	private CmdMenu itemCubic = new CmdMenu("Cubic Curve", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
+	private CmdMenu itemDrawFrame = new CmdMenu("Frame..."); 
 
 	
 	// Menu Edit
@@ -246,14 +273,23 @@ public class DesktopPrep extends JFrame implements ActionListener {
     private CmdMenu itemCut = new CmdMenu("Cut", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
     private CmdMenu itemCopy = new CmdMenu("Copy", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
     private CmdMenu itemPaste = new CmdMenu("Paste", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
-    private CmdMenu itemSelect = new CmdMenu("Select", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
-    private CmdMenu itemSelectAll = new CmdMenu("Select All");
     private CmdMenu itemDelete = new CmdMenu("Erase Element", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
     
+    
+    // Menu Select
+	private JMenu menuSelect = new JMenu("Select");
+	private CmdMenu itemSelect = new CmdMenu("Select", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
+	private CmdMenu itemSelAllEdges = new CmdMenu("Select All Edges");
+	private CmdMenu itemSelAllVertex = new CmdMenu("Select All Vertex");
+	private CmdMenu itemSelectAll = new CmdMenu("Select All");
+	private CmdMenu itemUnSelectAll = new CmdMenu("Unselect All");
    
     
     // Menu View
 	private JMenu menuView = new JMenu("View");
+	private CmdMenu itemAddView = new CmdMenu("Add View");
+	private CmdMenu itemShowOnly = new CmdMenu("Show Selected");
+	private CmdMenu itemShowAll = new CmdMenu("Show All");
 	private CmdMenu itemWindow = new CmdMenu("Window", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
 	private CmdMenu itemZoomIn = new CmdMenu("In", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
 	private CmdMenu itemZoomOut = new CmdMenu("Out", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
@@ -264,11 +300,11 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	private CmdMenu itemXYPlan = new CmdMenu("Projection in XY plane");
 	private CmdMenu itemXZPlan = new CmdMenu("Projection XZ");
 	private CmdMenu itemYZPlan = new CmdMenu("Projection YZ");
-	private CmdMenu itemPerspect = new CmdMenu("Perspective"); 
+	private CmdMenu itemPerspect = new CmdMenu("Isometric View"); 
 	private CmdMenu itemRotationX = new CmdMenu("Rotate in X axis");
 	private CmdMenu itemRotationY = new CmdMenu("Rotate in  Y axis");
 	private CmdMenu itemRotationZ = new CmdMenu("Rotate in  Z axis");
-	private CmdMenu itemTransform = new CmdMenu("Transformations");
+	private CmdMenu itemTransform = new CmdMenu("Transformations...");
    
 	
 	// Menu Help
@@ -287,14 +323,10 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	private CmdButton btnSave = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private CmdButton btnSaveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 	
-	
-	// ToolBar Model
-	private JToolBar modelToolBar = new JToolBar("Model");
-	private CmdButton btnMdlViews = new CmdButton("MV");
-	
+
 	
 	// ToolBar Zoom	
-	private JToolBar zoomToolBar = new JToolBar("View");
+	private JToolBar zoomToolBar = new JToolBar("Zoom");
 	private CmdButton btnZoomFit = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
 	private CmdButton btnZoom = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
 	private CmdButton btnZoomIn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
@@ -302,15 +334,17 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	private CmdButton btnZoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
 	private CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
     private CmdButton btnRedraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
+
 	
-	
-	// ToolBar Projections/Transform
-	private JToolBar planToolBar = new JToolBar("Projections");
-	private CmdButton btnTransform = new CmdButton("Transf");
-	private CmdButton btnXY = new CmdButton(" XY ");
-	private CmdButton btnXZ = new CmdButton(" XZ ");
-	private CmdButton btnYZ = new CmdButton(" YZ ");
-	private CmdButton btnPerspective = new CmdButton(" 3D ");
+	// ToolBar View
+	private JToolBar viewToolBar = new JToolBar("View");
+	private CmdButton btnTransform = new CmdButton("VT");
+    private CmdButton btnAddView = new CmdButton("+V");
+	private CmdButton btnMdlViews = new CmdButton("Md");
+	private CmdButton btnXY = new CmdButton("XY");
+	private CmdButton btnXZ = new CmdButton("XZ");
+	private CmdButton btnYZ = new CmdButton("YZ");
+	private CmdButton btn3D = new CmdButton("3D");
 	private CmdButton btnRotationX = new CmdButton(" Rot X ");
 	private CmdButton btnRotationY = new CmdButton(" Rot Y ");
 	private CmdButton btnRotationZ = new CmdButton(" Rot Z ");
@@ -434,10 +468,10 @@ public class DesktopPrep extends JFrame implements ActionListener {
         toolPanel.removeAll();
 		toolPanel.setLayout(new BoxLayout(toolPanel, BoxLayout.LINE_AXIS));
         toolPanel.add(getToolBarFile());
-        toolPanel.add(getToolBarGeoTransform());
         toolPanel.add(getToolBarDraw());
         toolPanel.add(getToolBarEdit());
         toolPanel.add(getToolBarZoom());
+        toolPanel.add(getToolBarView());
         
         
 		// Makes the panelStatusBar
@@ -484,7 +518,6 @@ public class DesktopPrep extends JFrame implements ActionListener {
 		this.menuView.setEnabled(st);
 		this.menuDraw.setEnabled(st);
 		this.menuModels.setEnabled(st);
-		//this.menuInquiry.setEnabled(st);
 		this.menuSettings.setEnabled(st);
 		this.menuWindow.setEnabled(st);
 		this.itemClose.setEnabled(st);
@@ -492,9 +525,8 @@ public class DesktopPrep extends JFrame implements ActionListener {
 		this.itemSaveAs.setEnabled(st);
 		
 		// Toolbars
-	    this.modelToolBar.setVisible(st);
 	    this.zoomToolBar.setVisible(st);
-	    this.planToolBar.setVisible(st);
+	    this.viewToolBar.setVisible(st);
 	    this.drawToolBar.setVisible(st);
 	    this.editToolBar.setVisible(st);	
 	}
@@ -582,11 +614,11 @@ public class DesktopPrep extends JFrame implements ActionListener {
 			e.printStackTrace();
 		}
 		
-		try {
-			intFrame.setMaximum(true);
-		} catch (PropertyVetoException e) {
-			e.printStackTrace();
-		}
+//		try {
+//			intFrame.setMaximum(true);
+//		} catch (PropertyVetoException e) {
+//			e.printStackTrace();
+//		}
 		
 	    this.setStateButtons();
 		
@@ -750,15 +782,22 @@ public class DesktopPrep extends JFrame implements ActionListener {
 
 	    ((LineCommand)this.cmdLine).setParent(intFrame, this);
 	    ((PointCommand)this.cmdPoint).setParent(intFrame, this);
+	    ((DrawAreaCommand)this.cmdDrawArea).setParent(intFrame, this);
+	    ((DrawFrameCommand)this.cmdDrawFrame).setParent(intFrame, this);
 
 		((DeleteCommand)this.cmdDelete).setParent(intFrame, this);
 		((CopyFrameCommand)this.cmdCopyFrames).setParent(intFrame, this);
 		((MoveFramesCommand)this.cmdMoveFrames).setParent(intFrame, this);
 		((MoveNodesCommand)this.cmdMoveNodes).setParent(intFrame, this);
-		((BreakFrameCommand)this.cmdBreakFrame).setParent(intFrame, this);
-		((MergeFramesCommand)this.cmdMergeFrame).setParent(intFrame, this);
+		((BreakAtCommand)this.cmdBreakFrame).setParent(intFrame, this);
+		((JoinFramesCommand)this.cmdJoinFrames).setParent(intFrame, this);
+		((DivideFrameCommand)this.cmdDivideFrames).setParent(intFrame, this);
+		
 		((SelectObjCommand)this.cmdSelectObj).setParent(intFrame, this);
 		((SelectAllCommand)this.cmdSelectAll).setParent(intFrame, this);
+		((SelectAllEdgesCommand)this.cmdSelectAllEdges).setParent(intFrame, this);
+		((SelectAllVertexCommand)this.cmdSelectAllVertex).setParent(intFrame, this);
+		((UnSelectAllCommand)this.cmdUnSelectAll).setParent(intFrame, this);
 		
 		((GridCommand)this.cmdGrid).setParent(intFrame, this);
 		((SnapCommand)this.cmdSnap).setParent(intFrame, this);
@@ -786,6 +825,11 @@ public class DesktopPrep extends JFrame implements ActionListener {
 		
 		((UndoCommand)this.cmdUndo).setParent(intFrame, this);
 		((RedoCommand)this.cmdRedo).setParent(intFrame, this);
+		
+		((ShowOnlyCommand)this.cmdShowOnly).setParent(intFrame, this);
+		((ShowAllCommand)this.cmdShowAll).setParent(intFrame, this);
+		
+		((SettingsCommand)this.cmdSettings).setParent(intFrame, this);
 		
 	}
 	
@@ -1095,23 +1139,23 @@ public class DesktopPrep extends JFrame implements ActionListener {
   	private JMenu getMenuInquiry()
   	{  	
   		menuInquiry.setMnemonic(KeyEvent.VK_T);
-  		menuInquiry.add(itemDist);
-        itemDist.setCommand(cmdDistance); 
-        itemDist.addActionListener(this);
-        itemDist.setMnemonic(KeyEvent.VK_D);
-        itemDist.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_D, ActionEvent.CTRL_MASK));
-    		
-        menuInquiry.add(itemListOfNodes);         	
-    		itemListOfNodes.setCommand(cmdModelListNodes); 
-    		itemListOfNodes.addActionListener(this);
-    		itemListOfNodes.setMnemonic(KeyEvent.VK_L);
-    		itemListOfNodes.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.CTRL_MASK));
-    		
     	menuInquiry.add(itemInquiry);
-        itemInquiry.setCommand(cmdInquiry); 
-        itemInquiry.addActionListener(this);
-        itemInquiry.setMnemonic(KeyEvent.VK_I);
-        itemInquiry.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_I, ActionEvent.CTRL_MASK));
+    		itemInquiry.setCommand(cmdInquiry); 
+    		itemInquiry.addActionListener(this);
+    		itemInquiry.setMnemonic(KeyEvent.VK_I);
+    		itemInquiry.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_I, ActionEvent.CTRL_MASK));  		
+  		
+    	menuInquiry.add(itemDist);
+  			itemDist.setCommand(cmdDistance); 
+  			itemDist.addActionListener(this);
+  			itemDist.setMnemonic(KeyEvent.VK_D);
+  			itemDist.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_D, ActionEvent.CTRL_MASK));
+    		
+        menuInquiry.add(itemListElements);         	
+    		itemListElements.setCommand(cmdListElements); 
+    		itemListElements.addActionListener(this);
+    		itemListElements.setMnemonic(KeyEvent.VK_L);
+    		itemListElements.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.CTRL_MASK));
         
   		return menuInquiry;
   	}
@@ -1121,17 +1165,9 @@ public class DesktopPrep extends JFrame implements ActionListener {
   	/** Makes the Models menu with its components. */
   	private JMenu getMenuModels()
   	{
-        menuModels.setMnemonic(KeyEvent.VK_M);        	
-        menuModels.add(itemModelSelection);   
-            itemModelSelection.setToolTipText("Manager Models and Views.");
-    		itemModelSelection.setCommand(cmdModelView); 
-    		itemModelSelection.addActionListener(this);
-    		itemModelSelection.setMnemonic(KeyEvent.VK_S);
-    		itemModelSelection.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.CTRL_MASK));
-
-    	menuModels.addSeparator();	
-    		
-         menuModels.add(itemCopyFrames);  
+        menuModels.setMnemonic(KeyEvent.VK_V);        	
+        
+        menuModels.add(itemCopyFrames);  
             itemCopyFrames.setToolTipText("Make parallel copies.");
          	itemCopyFrames.setCommand(cmdCopyFrames); 
          	itemCopyFrames.addActionListener(this);
@@ -1157,20 +1193,28 @@ public class DesktopPrep extends JFrame implements ActionListener {
          menuModels.addSeparator();
          
          menuModels.add(itemBreakFrame);  
-         	itemBreakFrame.setToolTipText("Break a frame at the intersection with a node.");
+         	itemBreakFrame.setToolTipText("Break a frame at a specified position.");
          	itemBreakFrame.setCommand(cmdBreakFrame); 
          	itemBreakFrame.addActionListener(this);
-         	itemBreakFrame.setMnemonic(KeyEvent.VK_F);
-         	itemBreakFrame.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F, ActionEvent.CTRL_MASK));
+         	itemBreakFrame.setMnemonic(KeyEvent.VK_B);
+         	itemBreakFrame.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_B, ActionEvent.CTRL_MASK));
+
+         menuModels.add(itemDivideFrames);  
+         	itemDivideFrames.setToolTipText("Divide a frame in n parts.");
+         	itemDivideFrames.setCommand(cmdDivideFrames); 
+         	itemDivideFrames.addActionListener(this);
+         	itemDivideFrames.setMnemonic(KeyEvent.VK_D);
+         	itemDivideFrames.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_D, ActionEvent.CTRL_MASK));         	
          	
-         menuModels.add(itemMergeFrame);  
-         	itemMergeFrame.setToolTipText("Break a frame at the intersection with a node.");
-         	itemMergeFrame.setCommand(cmdMergeFrame); 
-         	itemMergeFrame.addActionListener(this);
-         	itemMergeFrame.setMnemonic(KeyEvent.VK_F);
-         	itemMergeFrame.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F, ActionEvent.CTRL_MASK));         	
-         	
+         menuModels.addSeparator(); 
          
+         menuModels.add(itemJoinFrames);  
+         	itemJoinFrames.setToolTipText("Join two frames.");
+         	itemJoinFrames.setCommand(cmdJoinFrames); 
+         	itemJoinFrames.addActionListener(this);
+         	itemJoinFrames.setMnemonic(KeyEvent.VK_M);
+         	itemJoinFrames.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_M, ActionEvent.CTRL_MASK));         	
+ 
          menuModels.addSeparator();          	
          	
          menuModels.add(getMenuInquiry());         	
@@ -1212,13 +1256,17 @@ public class DesktopPrep extends JFrame implements ActionListener {
       	     	
           menuSettings.add(itemGrid);
           	itemGrid.setEnabled(false);
-             	itemGrid.setCommand(null);
-             	itemGrid.addActionListener(this);
+             itemGrid.setCommand(null);
+             itemGrid.addActionListener(this);
              		
           menuSettings.add(itemLimits);
           	itemLimits.setEnabled(false);
-         		itemLimits.setCommand(null);
-         		itemLimits.addActionListener(this);
+         	itemLimits.setCommand(null);
+         	itemLimits.addActionListener(this);
+
+          menuSettings.add(itemLabels);
+          	itemLabels.setCommand(cmdSettings);
+          	itemLabels.addActionListener(this);         		
          		
     	  return menuSettings;
       }
@@ -1228,23 +1276,39 @@ public class DesktopPrep extends JFrame implements ActionListener {
   	private JMenu getMenuView()
   	{
   		menuView.setMnemonic(KeyEvent.VK_V);
+  		
+  		menuView.add(itemAddView);
+  			itemAddView.setCommand(cmdAddView);
+  			itemAddView.addActionListener(this);
+  			itemAddView.setMnemonic(KeyEvent.VK_D);
+  			itemAddView.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_D, ActionEvent.SHIFT_MASK));
+  			
+  		menuView.add(itemModelSelection);   
+            itemModelSelection.setToolTipText("Manager Models and Views.");
+    		itemModelSelection.setCommand(cmdModelView); 
+    		itemModelSelection.addActionListener(this);
+    		itemModelSelection.setMnemonic(KeyEvent.VK_M);
+    		itemModelSelection.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_M, ActionEvent.CTRL_MASK));  			
+  			
+  		menuView.addSeparator();
+  		
   		menuView.add(itemWindow);
   			itemWindow.setCommand(cmdZoom);
   			itemWindow.addActionListener(this);
   			itemWindow.setMnemonic(KeyEvent.VK_W);
-  			itemWindow.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Z, ActionEvent.SHIFT_MASK));
+  			itemWindow.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_W, ActionEvent.SHIFT_MASK));
   		
   		menuView.add(itemZoomIn);
   			itemZoomIn.setCommand(cmdZoomIn);
   			itemZoomIn.addActionListener(this);
   			itemZoomIn.setMnemonic(KeyEvent.VK_I);
-  			itemZoomIn.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_EQUALS, ActionEvent.SHIFT_MASK));
+  			itemZoomIn.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_I, ActionEvent.SHIFT_MASK));
   		
   		menuView.add(itemZoomOut);
   			itemZoomOut.setCommand(cmdZoomOut);
   			itemZoomOut.addActionListener(this);
   			itemZoomOut.setMnemonic(KeyEvent.VK_O);
-  			itemZoomOut.setAccelerator(KeyStroke.getKeyStroke("MINUS"));
+  			itemZoomOut.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, ActionEvent.SHIFT_MASK));
   		
   		menuView.add(itemAll);
   			itemAll.setCommand(cmdZoomAll);
@@ -1270,6 +1334,20 @@ public class DesktopPrep extends JFrame implements ActionListener {
   			itemRedraw.setMnemonic(KeyEvent.VK_R);
   			itemRedraw.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.SHIFT_MASK));
   			
+  	  	menuView.addSeparator();  	  	  		
+  	  	
+  	  	menuView.add(itemShowOnly);
+  	  			itemShowOnly.setCommand(cmdShowOnly);
+  	  			itemShowOnly.addActionListener(this);
+  	  			itemShowOnly.setMnemonic(KeyEvent.VK_S);
+  	  			itemShowOnly.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.SHIFT_MASK));  		
+  	  		
+  	  	menuView.add(itemShowAll);
+  	  		itemShowAll.setCommand(cmdShowAll);
+  	  		itemShowAll.addActionListener(this);
+  	  		itemShowAll.setMnemonic(KeyEvent.VK_H);
+  	  		itemShowAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_H, ActionEvent.SHIFT_MASK)); 
+  	  		
   	   menuView.addSeparator();
   			
   		menuView.add(itemXYPlan);
@@ -1321,7 +1399,33 @@ public class DesktopPrep extends JFrame implements ActionListener {
   		
   		menuDraw.add(itemLine);
   			itemLine.setCommand(cmdLine);
-  			itemLine.addActionListener(this);	
+  			itemLine.addActionListener(this);
+  			
+  	  	menuDraw.add(itemDrawArea);
+  	  		itemDrawArea.setCommand(cmdDrawArea);
+  	  		itemDrawArea.addActionListener(this);  			
+  			
+  	    menuDraw.add(itemPolyline);
+  	        itemPolyline.setCommand(null);//(polylineCmd);
+  	        itemPolyline.setEnabled(false);
+  			//itemPolyline.addActionListener(this);
+  			
+  		menuDraw.add(itemQuad);
+  	        itemQuad.setCommand(null);//(quadCmd);
+  	        itemQuad.setEnabled(false);
+  			//itemQuad.addActionListener(this);
+  			
+  		menuDraw.add(itemCubic);
+  	        itemCubic.setCommand(null);//(cubicCmd);
+  	        itemCubic.setEnabled(false);
+  			//itemCubic.addActionListener(this);  		
+  	        
+  	    menuDraw.addSeparator();
+  	    
+  	  	menuDraw.add(itemDrawFrame);
+  	  		itemDrawFrame.setCommand(cmdDrawFrame);
+  	  		itemDrawFrame.setEnabled(true);
+  	  		itemDrawFrame.addActionListener(this);   	        
   			
   	    return menuDraw;	
   	}
@@ -1362,27 +1466,55 @@ public class DesktopPrep extends JFrame implements ActionListener {
           	itemPaste.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_V, ActionEvent.CTRL_MASK));
           
           menuEdit.addSeparator();
-          
-          menuEdit.add(itemSelect);
-        	itemSelect.setCommand(cmdSelectObj);
-        	itemSelect.addActionListener(this);
-        	itemSelect.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.CTRL_MASK));
-          
-          menuEdit.add(itemSelectAll);
-          	itemSelectAll.setCommand(cmdSelectAll);
-          	itemSelectAll.addActionListener(this);
-          	itemSelectAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.CTRL_MASK));
-          	
-          menuEdit.addSeparator();	
-    		
+          menuEdit.add(getMenuSelect());
+          menuEdit.addSeparator();
+	
           menuEdit.add(itemDelete);
       		itemDelete.setCommand(cmdDelete);
       		itemDelete.addActionListener(this);           	
   		
   	    return menuEdit;	
-  	}	      
+  	}
+  	
+//  **************************************************************************** 
+  	
+  	/** Makes the Select menu. */
+  	private JMenu getMenuSelect()
+  	{
+  		menuSelect.setMnemonic(KeyEvent.VK_S);
+  		menuSelect.add(itemSelect);
+  			itemSelect.setCommand(cmdSelectObj);
+  			itemSelect.addActionListener(this);
+  			itemSelect.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.CTRL_MASK));
+  			
+  		menuSelect.addSeparator();
+  		
+      	menuSelect.add(itemSelectAll);
+  		itemSelectAll.setCommand(cmdSelectAll);
+  		itemSelectAll.addActionListener(this);
+  		itemSelectAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.CTRL_MASK));
+  			
+  		menuSelect.add(itemSelAllEdges);
+      		itemSelAllEdges.setCommand(cmdSelectAllEdges);
+      		itemSelAllEdges.addActionListener(this);
+      		itemSelAllEdges.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, ActionEvent.CTRL_MASK));
+      		
+      	menuSelect.add(itemSelAllVertex);
+      		itemSelAllVertex.setCommand(cmdSelectAllVertex);
+      		itemSelAllVertex.addActionListener(this);
+      		itemSelAllVertex.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_V, ActionEvent.CTRL_MASK));
+      		
+      	menuSelect.addSeparator();
+      	
+        menuSelect.add(itemUnSelectAll);
+      		itemUnSelectAll.setCommand(cmdUnSelectAll);
+      		itemUnSelectAll.addActionListener(this);
+      		itemUnSelectAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_U, ActionEvent.CTRL_MASK));      		
+      		
+  		return menuSelect;
+  	}
             
-//    ***************************************************************************  	 
+//  ****************************************************************************  	 
     	
       /** Makes the Help menu with its components. */
       private JMenu getMenuHelp()
@@ -1467,67 +1599,74 @@ public class DesktopPrep extends JFrame implements ActionListener {
 			btnZoomPrevious.setToolTipText("Zoom Last");
 			btnZoomPrevious.setCommand(cmdLastZoom);
 			btnZoomPrevious.addActionListener(this);
-			
+
 		return zoomToolBar;
 	}  	
   	
 //  ****************************************************************************  	
 	
 	/** Makes the ToolBar GeoTransform with its components. */
-	private JToolBar getToolBarGeoTransform()
+	private JToolBar getToolBarView()
 	{	
-		planToolBar.setFloatable(true);
-		planToolBar.setRollover(true);
+		viewToolBar.setFloatable(true);
+		viewToolBar.setRollover(true);
+
+		viewToolBar.add(btnMdlViews);
+			btnMdlViews.setToolTipText("Models and Views");
+			btnMdlViews.setCommand(cmdModelView);
+			btnMdlViews.addActionListener(this);	
+			
+		viewToolBar.add(btnAddView);
+			btnAddView.setToolTipText("Add a View");
+			btnAddView.setCommand(cmdAddView);
+			btnAddView.addActionListener(this);	
+			
+		viewToolBar.addSeparator();	
 	
-		planToolBar.add(btnXY);
+		viewToolBar.add(btnXY);
 			btnXY.setToolTipText("Projection XY");
 			btnXY.setCommand(cmdSetPlanXY);
 			btnXY.addActionListener(this);
 			
-		planToolBar.add(btnPerspective);
-			btnPerspective.setToolTipText("Perspective");
-			btnPerspective.setCommand(cmdPerspective);
-			btnPerspective.addActionListener(this);
+		viewToolBar.add(btn3D);
+			btn3D.setToolTipText("Isometric View");
+			btn3D.setCommand(cmdPerspective);
+			btn3D.addActionListener(this);
 			
-		planToolBar.add(btnMdlViews);
-	        btnMdlViews.setToolTipText("Model Selection");
-	        btnMdlViews.setCommand(cmdModelView);
-	        btnMdlViews.addActionListener(this);			
-			
-		planToolBar.add(btnTransform);
-			btnTransform.setToolTipText("Tranformations");
+		viewToolBar.add(btnTransform);
+			btnTransform.setToolTipText("View Transform");
 			btnTransform.setCommand(cmdTransform);
-			btnTransform.addActionListener(this);
-		
-		//planToolBar.add(btnXZ);
+			btnTransform.addActionListener(this);			
+								
+		//viewToolBar.add(btnXZ);
 			btnXZ.setToolTipText("Projection XZ");
 			btnXZ.setCommand(cmdSetPlanXZ);
 			btnXZ.addActionListener(this);
 		
-		//planToolBar.add(btnYZ);
+		//viewToolBar.add(btnYZ);
 			btnYZ.setToolTipText("Projection YZ");
 			btnYZ.setCommand(cmdSetPlanYZ);
 			btnYZ.addActionListener(this);
 
 		
-		//planToolBar.add(new JLabel(" "));
+		//viewToolBar.add(new JLabel(" "));
 		
-		//planToolBar.add(btnRotationX);
+		//viewToolBar.add(btnRotationX);
 			btnRotationX.setToolTipText("Rotation in X");
 			btnRotationX.setCommand(cmdRotationX);
 			btnRotationX.addActionListener(this);
 		
-		//planToolBar.add(btnRotationY);
+		//viewToolBar.add(btnRotationY);
 			btnRotationY.setToolTipText("Rotation in Y");
 			btnRotationY.setCommand(cmdRotationY);
 			btnRotationY.addActionListener(this);
 		
-		//planToolBar.add(btnRotationZ);
+		//viewToolBar.add(btnRotationZ);
 			btnRotationZ.setToolTipText("Rotation in Z");
 			btnRotationZ.setCommand(cmdRotationZ);
 			btnRotationZ.addActionListener(this);
 			
-		return planToolBar;
+		return viewToolBar;
 	} 
 	
 	

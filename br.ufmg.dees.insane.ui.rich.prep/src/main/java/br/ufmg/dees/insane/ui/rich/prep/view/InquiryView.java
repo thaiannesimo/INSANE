@@ -16,7 +16,7 @@ public class InquiryView {
 	/** Returns a string with the vertex coordinates. */
 	public static String getCoordsStr(Vertex v)
 	{
-		String strP3d = "( " + v.getCoords().x + " , "
+		String strP3d = "Vertex " + v.getId() + " ( " + v.getCoords().x + " , "
       		  + v.getCoords().y + " , " + v.getCoords().z + " )";
 		return strP3d;
 	}
@@ -29,7 +29,8 @@ public class InquiryView {
 		String vS, vF, strEdge;
 		vS = InquiryView.getCoordsStr(edge.getVStart());
 		vF = InquiryView.getCoordsStr(edge.getVEnd());
-		strEdge = " [ vi: " + vS + "  vf: " + vF + " ] ";
+		strEdge = "Edge " + edge.getId() + 
+		          " [  " + vS + "  |  " + vF + "  ] ";
 		return strEdge;
 	}	
 	

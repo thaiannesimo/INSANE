@@ -47,15 +47,17 @@ public class PrepViewState extends ViewState implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private GeoTransformViewState GeoTransformViewState = new GeoTransformViewState();
-    private PointsViewState pointsViewState = new PointsViewState(); 
+    private VertexViewState vertexViewState = new VertexViewState(); 
+    private EdgeViewState edgeViewState = new EdgeViewState();
+    private FaceViewState faceViewState = new FaceViewState();
 
 //  ****************************************************************************	
     /**
      * The class constructor 
      */
     public PrepViewState() {   
-        super.bgcolor = Color.WHITE;
-        super.gridColor = Color.GRAY;
+        super.bgcolor = Color.BLACK;
+        super.gridColor = Color.WHITE;
         super.setGridIncrements(1.0,1.0);
         super.setSnap(true);
         super.setGrid(true);
@@ -65,34 +67,98 @@ public class PrepViewState extends ViewState implements Serializable {
 
 //  ****************************************************************************
 	
-	public GeoTransformViewState getGeoTransformViewState() {
+    /** Return the Geometric Tranform View State. */
+	public GeoTransformViewState getGeoTransformViewState()
+	{
 		return GeoTransformViewState;
 	}
 //  ****************************************************************************
 	
-	public void setGeoTransformViewState(GeoTransformViewState geoTransformViewState) {
+	/** RSets the Geometric Tranform View State. */
+	public void setGeoTransformViewState(GeoTransformViewState geoTransformViewState)
+	{
 		GeoTransformViewState = geoTransformViewState;
 	}    
     
 //  ****************************************************************************
 	
-    public PointsViewState getPointsViewState() {
-        return pointsViewState;
+	/** Return the Vertex View State.  */
+    public VertexViewState getVertexViewState()
+    {
+        return vertexViewState;
     }
     
- 
 //  ****************************************************************************   
     
-    public void setPointsViewState(PointsViewState pointsViewState) {
-        this.pointsViewState = pointsViewState;
+    /** Sets the Vertex View State. */
+    public void setVertexViewState(VertexViewState vertexViewState)
+    {
+        this.vertexViewState = vertexViewState;
     }
-    
     
 //  ****************************************************************************
 	
-    public PointsViewState getLinesViewState() {
-        return null;
-    }       
+    /** Return the Edge View State.  */
+    public EdgeViewState getEdgeViewState()
+    {
+        return this.edgeViewState;
+    } 
+    
+//  ****************************************************************************   
+    
+    /** Sets the Edge View State. */
+    public void setEdgeViewState(EdgeViewState edgeViewState)
+    {
+        this.edgeViewState = edgeViewState;
+    } 
+    
+//  ****************************************************************************
+	
+    /** Return the Face View State.  */
+    public FaceViewState getFaceViewState()
+    {
+        return this.faceViewState;
+    } 
+    
+//  ****************************************************************************   
+    
+    /** Sets the Face View State. */
+    public void setFaceViewState(FaceViewState faceViewState)
+    {
+        this.faceViewState = faceViewState;
+    }     
+    
+//  ****************************************************************************
+    
+    /** Return the background color. */
+    public Color getBackGroundColor()
+    {
+    	return this.bgcolor;
+    }
+    
+//  ****************************************************************************
+    
+    /** Sets the background color. */
+    public void setBackGroundColor(Color c)
+    {
+    	this.bgcolor = c;
+    }
+    
+//  ****************************************************************************
+    
+    /** Return the grid's color. */
+    public Color getGridColor()
+    {
+    	return this.gridColor;
+    }    
+    
+//  ****************************************************************************
+    
+    /** Sets the grid's color. */
+    public void setGridColor(Color c)
+    {
+    	this.gridColor = c;
+    }    
     
 //  ****************************************************************************    
 }   // end of this class
