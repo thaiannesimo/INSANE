@@ -5,7 +5,6 @@ import java.io.Serializable;
 
 public class Edge implements Serializable{
 
-	/**   */
 	private static final long serialVersionUID = 1L;
 	
 	private String id;
@@ -13,11 +12,13 @@ public class Edge implements Serializable{
 	private HalfEdge leftHalfEdge;
 	private Vertex vStart;
 	private Vertex vEnd;
+	private HalfEdgeState visibility = new HalfEdgeState();
 	
 	/** The constructor
 	 * 
 	 */
-	public Edge() {
+	public Edge()
+	{
 	}
 	
 	/** The constructor
@@ -40,6 +41,12 @@ public class Edge implements Serializable{
 		this.vEnd = v2;
 		this.rightHalfEdge = new HalfEdge(v1,this);
 		this.leftHalfEdge = new HalfEdge(v2,this);
+	}
+	
+	
+	public HalfEdgeState getState()
+	{
+		return this.visibility;
 	}
 
 	
@@ -87,14 +94,7 @@ public boolean compareEdges(Edge edge){
 	}
 	return compare;
 }	
-	
-	
-	
-	
-	
-	
-	
-	
+
 	/**
 	 * @return Returns the leftHalfEdge.
 	 */
@@ -165,4 +165,5 @@ public boolean compareEdges(Edge edge){
 		this.id = id;
 	}
 	
+
 }
