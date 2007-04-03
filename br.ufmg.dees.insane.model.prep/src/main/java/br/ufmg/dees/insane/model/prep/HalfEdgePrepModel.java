@@ -238,19 +238,40 @@ public class HalfEdgePrepModel implements Serializable{
 //  ****************************************************************************
 	
 	/** Returns one vertice by an ID. */
-	public String getVertexResume() 
+	public String getResume() 
 	{
-		String res = "\nVertex of the model.";
-		Vertex v = new Vertex();
-		for(int i =0;i<this.getNumberOfVertex();i++)
+		String resume = "\n Planar Subdivision:";
+		
+		resume += "\n Vertex: " + this.planarSub.getVertexList().size();
+		resume += "\n Edges:  "  + this.planarSub.getEdgeList().size();
+		resume += "\n Faces:  "  + this.planarSub.getFaceList().size();
+		
+		resume += "\n";
+		resume += "\n The Vertex: ";
+		
+		Vertex v;
+		for(int i=0; i<this.getNumberOfVertex(); i++)
 		{
 			v = ((Vertex)this.planarSub.getVertexList().get(i));
-			res += "\nVertex: " + i + " ( " 
-			                     + v.getCoords().x + " , " 
-			                     + v.getCoords().y + " , " 
-			                     + v.getCoords().z + " )";
+			resume += "\n Vertex " + v.getId() + " ( " + v.getCoords().x + " , "
+     		                 + v.getCoords().y + " , " + v.getCoords().z + " )";
 		}
-		return res;
+		
+		resume += "\n";
+		resume += "\n The Edges: ";
+		
+		Edge ed;
+		for(int j =0; j<this.getNumberOfEdge(); j++)
+		{
+			ed = ((Edge)this.planarSub.getEdgeList().get(j));
+			resume += "\n Edge " + ed.getId() + 
+	                  "  [ v" + ed.getVStart().getId() + 
+	                  "  v" + ed.getVEnd().getId() + " ] ";
+		}
+		
+		resume += "\n";
+		resume += "\n The Faces: ";
+		return resume;
 	}	
 
 //  ****************************************************************************
