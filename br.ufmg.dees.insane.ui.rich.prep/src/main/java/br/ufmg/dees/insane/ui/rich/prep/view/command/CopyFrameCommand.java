@@ -60,11 +60,11 @@ public class CopyFrameCommand implements Command, Cloneable {
     private PrepControllerHE controller;
     private HalfEdgePrepModel modelHE;
     private ArrayList selected = new ArrayList();
-    private Vertex newV1, newV2;;
+    private Vertex newV1, newV2;
     private Edge newEdge;
     private ArrayList<Vertex> vertexToRemove = new ArrayList<Vertex>();
     private TextAreaPanel DesktopTextArea;
-    private int nCopy, contOverhead;
+    private int copyNun, contOverhead;
     private String AxisDir;
     private double dist, dx, dy, dz;
     
@@ -78,40 +78,51 @@ public class CopyFrameCommand implements Command, Cloneable {
     /** Make copies of the selected edges. */
     public void execute()
     {
-    	String msg1 = "";
+    	String msg1;
     	Object obj;
+    	int totalCopies;
+    	
         this.controller = (PrepControllerHE)this.intFrame.getView().getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
         this.DesktopTextArea = this.desktop.getDesktopTextArea();
         this.contOverhead = 0;
         this.vertexToRemove.clear();
-
+        
 		// percorre todos os elementos selecionados para copiar...
     	if (!selected.isEmpty())
     	{	
-    		// abre o diálogo para definições.
     		CopyFrameDialog dlg = new CopyFrameDialog(intFrame);
-    		this.nCopy   = dlg.getNumCopies();
-    		this.dist    = dlg.getDistance();
-    		this.AxisDir = dlg.getAxisDirecion();
-    		msg1 = "Copy Frame:  Axis [ " + AxisDir + " ]  /  Distance [ " + dist + " ]"; 
-    		DesktopTextArea.addText(msg1);
+			if (dlg.getOptionButton() == 0 )
+			{
+				totalCopies = dlg.getNumCopies();
+				this.dist    = dlg.getDistance();
+				this.AxisDir = dlg.getAxisDirecion();
+				msg1 = "Copy Frame:  Axis [ " + AxisDir + " ]  /  Distance [ " + dist + " ]"; 
+				DesktopTextArea.addText(msg1);
+				
+				copyNun = 1;
     		
-    		while (nCopy != 0)
-    		{
-    			for (int i=0; i<selected.size(); i++)
-    			{
-    				obj = (Object)selected.get(i);
-    				if (obj instanceof Edge)
-    				{
-    					Edge edge = (Edge)obj;
-    					this.copyEdge(edge);
-    				}
-    			}// for i
-    		nCopy--;	
-    		}// while
-    	}// if
+				while (copyNun <= totalCopies)
+				{
+					for (int i=0; i<selected.size(); i++)
+					{
+						obj = (Object)selected.get(i);
+						if (obj instanceof Edge)
+						{
+							Edge edge = (Edge)obj;
+							this.copyEdge(edge);
+						}
+					}// for i
+					copyNun++;	
+				}
+				controller.compose();
+				controller.getModel().update();
+				desktop.addToUndo((Command)this.clone());
+				selected.clear();
+				this.checkVertexOverlap();
+			}// if 2
+    	}// if 1
     	else
     	{
     		msg1 = "First, is necessary to select any edges.";
@@ -119,17 +130,7 @@ public class CopyFrameCommand implements Command, Cloneable {
 			JOptionPane.showMessageDialog(desktop, msg1,
 					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
     	}
-		selected.clear();
-		
-		if (contOverhead != 0)
-		{
-			Toolkit.getDefaultToolkit().beep();
-			msg1 = "[ " + contOverhead + " ] objects couldn't be copied." +
-					" To pay attention to the overcome!";
-			DesktopTextArea.addText(msg1);
-		}
-		
-		desktop.addToUndo((Command)this.clone());
+
     }
     
 //  ****************************************************************************
@@ -145,13 +146,13 @@ public class CopyFrameCommand implements Command, Cloneable {
     	dx = 0; dy = 0; dz = 0;
     	
     	if (AxisDir == "X")// eixo x
-    		dx = (nCopy * dist);
+    		dx = (copyNun * dist);
     	
     	if (AxisDir == "Y")// eixo Y
-    		dy = (nCopy * dist);
+    		dy = (copyNun * dist);
     	
     	if (AxisDir == "Z")// Eixo z
-    		dz = (nCopy * dist);
+    		dz = (copyNun * dist);
 
     	
     	// obtem as coordenadas dos vértices da aresta corrente
@@ -167,61 +168,60 @@ public class CopyFrameCommand implements Command, Cloneable {
 		// Verifica se pn1 representa um vértice
 		p = InquiryView.getPointTransformed(intFrame, p1n);
 		obj = (Object)controller.getRepresents(p);
-		newV1 = this.checkPoint(obj, p1n);
+		newV1 = this.verifyVertex(obj, p1n);
 		
 		
 		// Verifica se pn2 representa um vértice
 		p = InquiryView.getPointTransformed(intFrame, p2n);
 		obj = (Object)controller.getRepresents(p);
-		newV2 = this.checkPoint(obj, p2n);
+		newV2 = this.verifyVertex(obj, p2n);
 
 
 		// cria a aresta
-		if ((newV1 != null) && (newV2 != null))
+		OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
+		newEdge = EulerOperator.makeEdge(newV1, newV2);
+		
+		if (!controller.contains(newEdge))
 		{
-			OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
-			newEdge = EulerOperator.makeEdge(newV1, newV2);
-			if (!controller.contains(newEdge))
-			{
-				controller.add(newEdge);
-				controller.compose();
-				controller.fit();
-				controller.getModel().update();
-			}
-			else
-			{
-				Toolkit.getDefaultToolkit().beep();
-				msg2 = "The edge " + InquiryView.getEdgeInfo(edge) + 
-			       " can't be copied because exist another at the new position.";
-				DesktopTextArea.addText(msg2);
-			}
-		}// if
+			controller.add(newEdge);
+			controller.renumElements();
+			controller.compose();
+			controller.fit();
+		}
+		else
+		{
+			Toolkit.getDefaultToolkit().beep();
+			msg2 = "The edge " + InquiryView.getEdgeInfo(edge) + 
+			      " can't be copied because exist another at the new position.";
+			DesktopTextArea.addText(msg2);
+		}
     }
 
 //  ****************************************************************************
     
-    /** Make a vertex with the point modified. */
-    private Vertex checkPoint(Object obj, IPoint3d p3d)
+    /** Verify if the vertex exist. */
+    private Vertex verifyVertex(Object obj, IPoint3d pt)
     {
     	Vertex v = null;
     	
-    	if ((obj != null) && (obj instanceof Edge) && (this.AxisDir == "Y"))
-    	{
-    		v = null;
-    		contOverhead ++;	
-    	}
-    	else if ((obj != null) && (obj instanceof Vertex))
-		{
+    	// Verifica se o ponto (pt) é um objeto do tipo Vertex.
+    	if ((obj != null) && (obj instanceof Vertex))
 			v = (Vertex)obj;
-		}
+
+    	// Caso não seja, cria um novo vértice com as coordenadas de pt.
 		else
 		{
-			OpEulerMVFS op1 = new OpEulerMVFS(modelHE, p3d);
-			op1.execute();
-			v = op1.getNewVertex();
+			OpEulerMVFS op1 = new OpEulerMVFS(modelHE);
+			v = op1.makeVertex(pt);
 			vertexToRemove.add(v);
 			controller.add(v);
 		}  
+    	
+    	// Caso o ponto (pt) esteja sobre uma aresta, armazena o quantidade
+    	// de sopreposições.
+    	if ((obj != null) && (obj instanceof Edge))
+    		contOverhead ++;	
+
 		return v;
     }
   
@@ -236,6 +236,7 @@ public class CopyFrameCommand implements Command, Cloneable {
 		{
 			controller.remove(vertexToRemove.get(j));		
 		}
+		controller.renumElements();
 		controller.compose();
 		controller.fit();
 		controller.getModel().update();	
@@ -256,7 +257,23 @@ public class CopyFrameCommand implements Command, Cloneable {
     {
     	IPoint3d pChanged = new IPoint3d(p3d.x + dx, p3d.y + dy, p3d.z + dz);
     	return pChanged;
-    }  
+    }
+    
+//  ****************************************************************************
+    
+    /** Verify if exist elements overlap*/
+    private void checkVertexOverlap()
+    {
+    	String msg = "";
+		if (contOverhead != 0)
+		{
+			Toolkit.getDefaultToolkit().beep();
+			msg = "Verify the copy. [ " + contOverhead + " ] vertex overlap edges.";
+			DesktopTextArea.addText(msg);
+			JOptionPane.showMessageDialog(desktop, msg,
+					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+		}// if 3
+    }
     
 //  ****************************************************************************    
     

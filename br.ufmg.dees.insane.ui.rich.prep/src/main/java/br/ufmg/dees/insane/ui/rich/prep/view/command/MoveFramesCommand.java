@@ -29,6 +29,7 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.awt.Point;
 import java.util.ArrayList;
 
 import javax.swing.JOptionPane;
@@ -38,6 +39,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
 import br.ufmg.dees.insane.ui.rich.prep.view.DesktopPrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.TextAreaPanel;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.MoveNodeOrFrameDialog;
@@ -80,35 +82,36 @@ public class MoveFramesCommand implements Command, Cloneable {
 
     	if (!selected.isEmpty())
     	{	
-    		// abre o diálogo para definições.
     		MoveNodeOrFrameDialog dlg = new MoveNodeOrFrameDialog("Move Frame", intFrame);
-    		this.deltaX  = dlg.getDeltaX();
-    		this.deltaY  = dlg.getDeltaY();
-    		this.deltaZ  = dlg.getDeltaZ();
-    		
-    		msg1 = "Moving Frames:  dx = " + deltaX + "  | dy = " + deltaY + "  | dz = " + deltaZ;
-    		DesktopTextArea.addText(msg1);
-    		
-    		// guarda os vértices selecionados em uma lista.
-    		for (int i=0; i<selected.size(); i++)
+    		if (dlg.getOptionButton() == 0 )
     		{
-    			obj = (Object)selected.get(i);
-    			if (obj instanceof Edge)
-    			{
-    				edge = (Edge)obj;
-    		    	v1 = edge.getVStart();
-    		    	if (!vertexToMove.contains(v1))
-    		    		vertexToMove.add(v1);
-    		    	
-    		    	v2 = edge.getVEnd();
-    		    	if (!vertexToMove.contains(v2))
-    		    		vertexToMove.add(v2);
-    			}
-    		}
+    			this.deltaX  = dlg.getDeltaX();
+    			this.deltaY  = dlg.getDeltaY();
+    			this.deltaZ  = dlg.getDeltaZ();
+    			msg1 = "Moving Frames:  dx = " + deltaX + "  | dy = " + deltaY + "  | dz = " + deltaZ;
+    			DesktopTextArea.addText(msg1);
     		
-    		// move as arestas concorrentes no vértices
-			this.moveEdges();	
-    	}
+    			// guarda os vértices selecionados em uma lista.
+    			for (int i=0; i<selected.size(); i++)
+    			{
+    				obj = (Object)selected.get(i);
+    				if (obj instanceof Edge)
+    				{
+    					edge = (Edge)obj;
+    					v1 = edge.getVStart();
+    					if (!vertexToMove.contains(v1))
+    						vertexToMove.add(v1);
+    		    	
+    					v2 = edge.getVEnd();
+    					if (!vertexToMove.contains(v2))
+    						vertexToMove.add(v2);
+    				}
+    			}
+    			this.moveEdges();	
+    			this.vertexToMove.clear();
+    			this.selected.clear();
+    		}// if 2
+    	}// if 1
     	else
     	{
     		msg1 = "First, is necessary to select any edges.";
@@ -117,15 +120,10 @@ public class MoveFramesCommand implements Command, Cloneable {
 					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
     	}
     	
-    	// limpa as lista
-    	vertexToMove.clear();
-		selected.clear();
-		
 		// atualiza o modelo
 		controller.compose();
 		controller.fit();
 		controller.getModel().update();
-		
 		desktop.addToUndo((Command)this.clone());
     }
     
@@ -133,8 +131,11 @@ public class MoveFramesCommand implements Command, Cloneable {
     
     private void moveEdges()
     {
+    	Point p;
     	IPoint3d pIni, pNew;
+    	Object obj = null;
     	Vertex v;
+    	String msg = "";
     	
     	// move cada vertice e consequentemente as aresta concorrentes. 
     	for (int j=0; j<this.vertexToMove.size(); j++)
@@ -142,10 +143,24 @@ public class MoveFramesCommand implements Command, Cloneable {
     		v = vertexToMove.get(j);
     		pIni = v.getCoords();
     		pNew = this.changePointCoords(pIni);
-    		v.setCoords(pNew);
-    		vertexMoved.add(v);
+    		
+    		// verifica se existe outro vértice na nova posição.
+    		p = InquiryView.getPointTransformed(intFrame, pNew);
+    		obj = (Object)controller.getRepresents(p);
+        	if ((obj != null) && (obj instanceof Vertex))
+        	{
+    			msg = "The vertex " + InquiryView.getCoordsStr(v) + 
+    			      " can't be moved. Exist another at " + 
+    			      InquiryView.getCoordsStr((Vertex)obj);
+    			DesktopTextArea.addText(msg);
+        	}
+        	else
+        	{
+        		v.setCoords(pNew);
+        		vertexMoved.add(v);
+        	}
     	}
-    }    	
+    }    
 
 //  ****************************************************************************
 
@@ -170,7 +185,7 @@ public class MoveFramesCommand implements Command, Cloneable {
 		controller.compose();
 		controller.fit();
 		controller.getModel().update();	
-		msg = "[Undo] The frames gone back to the original position.";
+		msg = "[Undo] The frames came back to the original position.";
 		DesktopTextArea.addText(msg);
     }
 

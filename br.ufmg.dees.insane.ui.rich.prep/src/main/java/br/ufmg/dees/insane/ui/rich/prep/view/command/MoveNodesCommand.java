@@ -77,24 +77,31 @@ public class MoveNodesCommand implements Command, Cloneable {
         this.selected = controller.getSelection();
         this.DesktopTextArea = this.desktop.getDesktopTextArea();
         this.vertexMoved.clear();
-        		
+                		
     	if (!selected.isEmpty())
     	{	
-    		// abre o diálogo para definições.
     		MoveNodeOrFrameDialog dlg = new MoveNodeOrFrameDialog("Move Node", intFrame);
-    		this.deltaX  = dlg.getDeltaX();
-    		this.deltaY  = dlg.getDeltaY();
-    		this.deltaZ  = dlg.getDeltaZ();
-    		msg1 = "Moving Nodes:  increments >>  dx = " + deltaX + "  | dy = " + deltaY + "  | dz = " + deltaZ;
-    		DesktopTextArea.addText(msg1);
-    		
-    		for (int i=0; i<selected.size(); i++)
+    		if (dlg.getOptionButton() == 0 )
     		{
-    			obj = (Object)selected.get(i);
-    			if (obj instanceof Vertex)
-    				this.moveVertex((Vertex)obj);
-    		}
-    	}
+    			this.deltaX  = dlg.getDeltaX();
+    			this.deltaY  = dlg.getDeltaY();
+    			this.deltaZ  = dlg.getDeltaZ();
+    			msg1 = "Moving Nodes:  increments >>  dx = " + deltaX + "  | dy = " + deltaY + "  | dz = " + deltaZ;
+    			DesktopTextArea.addText(msg1);
+    		
+    			for (int i=0; i<selected.size(); i++)
+    			{
+    				obj = (Object)selected.get(i);
+    				if (obj instanceof Vertex)
+    					this.moveVertex((Vertex)obj);
+    			}
+    			controller.compose();
+    			controller.fit();
+    			controller.getModel().update();
+    			desktop.addToUndo((Command)this.clone());
+    			selected.clear();
+    		}// if 2
+    	}// if 1
     	else
     	{
     		msg1 = "First, is necessary to select any node.";
@@ -102,12 +109,7 @@ public class MoveNodesCommand implements Command, Cloneable {
 			JOptionPane.showMessageDialog(desktop, msg1,
 					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
     	}
-    	// limpa as listas
-		selected.clear();
-		controller.compose();
-		controller.fit();
-		controller.getModel().update();
-		desktop.addToUndo((Command)this.clone());
+    
     }
     
 //  ****************************************************************************

@@ -74,9 +74,8 @@ public class AddPointDialogCommand implements Command, Cloneable {
     {
 		if (!controller.contains(p3d))
 		{
-            OpEulerMVFS op = new OpEulerMVFS(this.modelHE, p3d);
-            op.execute();
-            newVertex = op.getNewVertex();
+            OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
+            newVertex = op.makeVertex(p3d);
     		controller.add(newVertex);
     		//controller.add(op.getNewFace());
     		controller.compose();

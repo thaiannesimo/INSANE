@@ -1,0 +1,177 @@
+/*
+* INSANE - Interactive Structural Analysis Environment
+*
+* Copyright (C) 2003-2005
+* Universidade Federal de Minas Gerais
+* Escola de Engenharia
+* Departamento de Engenharia de Estruturas
+* 
+* Author's email :    insane@dees.ufmg.br
+* Author's website :  http://www.dees.ufmg.br/insane
+* 
+* This program is free software; you can redistribute it and/or
+* modify it under the terms of the GNU General Public License
+* as published by the Free Software Foundation; either version 2
+* of the License, or any later version.
+* 
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+* 
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+*/
+package br.ufmg.dees.insane.ui.rich.prep.view.command;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.view.DesktopPrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
+
+/** This command turns to true the state of visibility of the selected elements.
+ *
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 16/03/2007
+ */
+public class ShowOnlyCommand implements Command {
+	
+    private InterfacePrep intFrame;
+    private DesktopPrep desktop;
+    private DrawingArea da;
+    private PrepControllerHE controller;
+    private HalfEdgePrepModel modelHE;
+    private ArrayList selected = new ArrayList();
+    private ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+   
+// *****************************************************************************
+    
+    /**The default constructor */
+    public ShowOnlyCommand() {}
+	
+    /** This constructor receives an internal frame. */
+    public ShowOnlyCommand(InterfacePrep parent)
+    {
+    	this.intFrame = parent;
+    	this.desktop = intFrame.getDesktopFrame();
+    }
+    
+//*****************************************************************************
+	
+	/** The execute method. */
+    public void execute()
+    {
+    	Object obj;
+    	Edge edge;
+    	Vertex v;
+    	
+    	this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+    	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.da = this.intFrame.getView().getDrawingArea();
+        this.selected = controller.getSelection();
+        this.vertexList.clear();
+        
+        if (!selected.isEmpty())
+        {
+        	this.turnAllInvisible();
+        	
+        	for (int i=0; i<selected.size(); i++)
+        	{
+        		obj = (Object)selected.get(i);
+        		if (obj instanceof Edge)
+        		{
+        			edge = (Edge)obj;
+        			edge.getState().setVisibility(true);
+        			this.vertexFilter(edge);
+        		}
+        		if (obj instanceof Vertex)
+        		{
+        			v = (Vertex)obj;
+        			v.getState().setVisibility(true);
+        		}
+        	}
+        	
+        	for (int j=0; j<vertexList.size(); j++)
+        	{
+        		v = vertexList.get(j);
+        		v.getState().setVisibility(true);
+        	}
+    		controller.unSelectAll();
+    		controller.getModel().update();
+    		da.repaint();
+    		selected.clear();
+    		desktop.getDesktopTextArea().addText("\nSome elements are invisible.");
+     	}
+        else
+        	desktop.getDesktopTextArea().addText("\nSelect some elements.");
+	}
+    
+//  ****************************************************************************    
+    
+    /** Stores the vertex of the selected edge in a list. */
+    private void vertexFilter(Edge edge)
+    {
+    	Vertex v1, v2;
+    	
+		v1 = edge.getVStart();
+		if (!vertexList.contains(v1))
+			vertexList.add(v1);
+	
+		v2 = edge.getVEnd();
+		if (!vertexList.contains(v2))
+			vertexList.add(v2);	
+    }		
+    
+//  *****************************************************************************		
+		
+    private void turnAllInvisible()
+    {
+    	Edge edge;
+		ListIterator itre = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		while (itre.hasNext())
+		{
+			edge = (Edge)itre.next();
+			edge.getState().setVisibility(false);
+		}
+    	
+		Vertex v;
+		ListIterator itrv = modelHE.getPlanarSubdivision().getVertexList().listIterator();
+		while (itrv.hasNext())
+		{
+			v = (Vertex)itrv.next();
+			v.getState().setVisibility(false);
+		}
+		da.repaint();
+    }
+	
+// *****************************************************************************
+	
+	/** Impossible to redo - Not implemented */
+    public void redo() {
+    }
+    
+//*****************************************************************************
+	
+	/** Impossible to undo - Not implemented */
+    public void undo() {
+    }
+    
+//  ****************************************************************************    
+    
+    /** Set the current internalFrame */
+	public void setParent(InterfacePrep currentIntFrame, DesktopPrep dsk)
+	{
+		this.intFrame = currentIntFrame;
+		this.desktop = (DesktopPrep)dsk;
+	}  
+//  **************************************************************************** 	
+}

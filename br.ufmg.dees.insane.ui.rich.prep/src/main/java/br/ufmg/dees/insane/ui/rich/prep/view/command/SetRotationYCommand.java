@@ -68,7 +68,7 @@ public class SetRotationYCommand implements Command {
      * Closes the model and exits the system.
      */
     public void execute() {
-        this.rotation = new RotationInY(((PrepViewState)this.intFrame.getView().getViewState()).getGeoTransformViewState().getAngleStep());
+        this.rotation = new RotationInY(5);
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation);
     	intFrame.getView().getController().compose();
     	intFrame.getView().getController().fit();

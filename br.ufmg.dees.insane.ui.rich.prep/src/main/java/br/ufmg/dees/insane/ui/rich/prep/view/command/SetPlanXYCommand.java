@@ -75,12 +75,13 @@ public class SetPlanXYCommand implements Command {
     public void execute() {
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
-    	intFrame.getView().getController().compose();
-    	intFrame.getView().getController().fit();
+		intFrame.getView().getController().compose();
+    	intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
 		intFrame.getView().getViewState().setSnap(true);
 		intFrame.getView().getDrawingArea().setSnap(true);
     	intFrame.getView().getViewState().setGrid(true);
     	intFrame.getView().getDrawingArea().setGrid(true);
+    	intFrame.getView().getDrawingArea().repaint();
     	desktop.setStateButtons();
     	desktop.getDesktopTextArea().addText("Projection in XY plane.");
      }

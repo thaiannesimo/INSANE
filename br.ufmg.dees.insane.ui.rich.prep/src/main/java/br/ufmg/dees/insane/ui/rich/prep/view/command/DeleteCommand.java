@@ -65,6 +65,7 @@ public class DeleteCommand implements Command, Cloneable {
         if (controller.isSelected()) {
             shps = (ArrayList)controller.removeSelection();
             intFrame.getView().getDrawingArea().repaint();
+            controller.renumElements();
             controller.getModel().update();
             desktop.addToUndo((Command)this.clone());
             desktop.getDesktopTextArea().addText("\nObjects was deleted.");

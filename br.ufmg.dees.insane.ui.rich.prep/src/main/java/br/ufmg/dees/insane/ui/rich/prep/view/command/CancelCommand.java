@@ -63,6 +63,9 @@ public class CancelCommand implements Command {
     	
     	if (lastCmd instanceof AddPointMouseCommand)
     		repeatCmd = new PointCommand(desktop, intFrame);
+    	
+    	if (lastCmd instanceof AddAreaMouseCommand)
+    		repeatCmd = new DrawAreaCommand(desktop, intFrame);
     	    
         intFrame.getView().getController().compose();
 		intFrame.getView().getDrawingArea().removeAllCommands();

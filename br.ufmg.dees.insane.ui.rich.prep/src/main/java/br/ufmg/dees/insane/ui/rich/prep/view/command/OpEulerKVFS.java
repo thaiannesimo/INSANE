@@ -3,7 +3,6 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 
@@ -15,7 +14,6 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 public class OpEulerKVFS {
 	
 	private HalfEdgePrepModel modelHE;
-	private PlanarSubdivision plnSub;
 
 //  ****************************************************************************
 //  Constructor(s)
@@ -27,7 +25,6 @@ public class OpEulerKVFS {
 	public OpEulerKVFS(HalfEdgePrepModel mdlHE)
 	{
 		this.modelHE = mdlHE;
-		this.plnSub = modelHE.getPlanarSubdivision();
 	}
 
 //  ****************************************************************************
@@ -37,7 +34,7 @@ public class OpEulerKVFS {
 	{
 		// verifica se alguma aresta contém esse vértice
 		Edge edge;
-		ListIterator itr = plnSub.getEdgeList().listIterator();
+		ListIterator itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext())
 		{
 			edge = (Edge)itr.next();
@@ -46,8 +43,7 @@ public class OpEulerKVFS {
 				itr.remove();
 			}
 		}
-		
-		plnSub.getVertexList().remove(v);
+		modelHE.removeVertexList(v);
 	}
 
 //  ****************************************************************************

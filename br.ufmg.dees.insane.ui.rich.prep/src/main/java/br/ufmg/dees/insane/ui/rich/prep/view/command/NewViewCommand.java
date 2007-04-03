@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import javax.swing.JFrame;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -41,18 +40,15 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
 
 public class NewViewCommand implements Command {
     
-    private DesktopPrep parent;
+    private DesktopPrep desktop;
 	
 //*****************************************************************************
 	
-    /**
-     * Creates new NewViewCommand
-     *
-     * @see gui.command.AAAcommand#execute()
-     * @param parent The JFrame parent.
-     */
-    public NewViewCommand(JFrame parent) {
-        this.parent = (DesktopPrep)parent;
+    /** Creates new NewViewCommand */
+
+    public NewViewCommand(JFrame parent)
+    {
+        this.desktop = (DesktopPrep)parent;
     }
 	
 //*****************************************************************************
@@ -63,16 +59,32 @@ public class NewViewCommand implements Command {
     public void execute()
     {
     	// Gets de current model
-    	GeoPrepModel mdl_atual = ((InterfacePrep)parent.getDesktop().getSelectedFrame()).getModel();
+    	GeoPrepModel mdl_atual = ((InterfacePrep)desktop.getDesktop().getSelectedFrame()).getModel();
+    	int nViews = mdl_atual.countObservers();
 		String mdl_name = mdl_atual.getName();
- 	    String view_name = JOptionPane.showInputDialog(mdl_name + "  >>  type a View Name");
+ 	    String view_name = "v" + (nViews+1);
  	   
  	    // Makes a new view for the current model
     	InterfacePrep intFrame = new InterfacePrep();
 		intFrame.setModel(mdl_atual);
 		intFrame.setTitle(mdl_name + " - " + view_name);
+		intFrame.setName(view_name);
 		mdl_atual.addObserver(intFrame);
-		parent.addInternalFrame(intFrame);
+		desktop.addInternalFrame(intFrame);
+		
+		// Organize the windows
+		int nIntFrames = desktop.getDesktop().getAllFrames().length;
+		
+		if (nIntFrames <= 6)
+		{
+			TileViewCommand cmd = new TileViewCommand(desktop);
+			cmd.execute();
+		}
+		else
+		{
+			CascadeViewCommand cmd = new CascadeViewCommand(desktop);
+			cmd.execute();
+		}
      }
 	
 //*****************************************************************************

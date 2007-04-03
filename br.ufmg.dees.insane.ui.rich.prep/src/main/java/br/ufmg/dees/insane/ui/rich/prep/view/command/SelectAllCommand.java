@@ -55,7 +55,7 @@ public class SelectAllCommand implements Command {
     public void execute() {
     	intFrame.getView().getController().selectAll();
     	intFrame.getView().getDrawingArea().repaint();
-    	desktop.getDesktopTextArea().addText("Select all...");
+    	desktop.getDesktopTextArea().addText("All elements was selected.");
     }
 	
 //*****************************************************************************

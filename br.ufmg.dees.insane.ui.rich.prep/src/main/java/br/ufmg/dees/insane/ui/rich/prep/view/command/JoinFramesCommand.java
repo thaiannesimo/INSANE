@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.TextAreaPanel;
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 05/03/2007
  */
-public class MergeFramesCommand implements Command, Cloneable {
+public class JoinFramesCommand implements Command, Cloneable {
 	
     private InterfacePrep intFrame;
     private DesktopPrep desktop;
@@ -58,11 +58,12 @@ public class MergeFramesCommand implements Command, Cloneable {
     private TextAreaPanel DesktopTextArea;
     private HalfEdgePrepModel modelHE;
     private Edge edge1, edge2, newEdge;
+    private Vertex vertexRemoved;
     
 //  ****************************************************************************
 	
     /** This command break a frame at a especified node. */
-    public MergeFramesCommand() {}  
+    public JoinFramesCommand() {}  
     
 //  ****************************************************************************
 	
@@ -106,6 +107,7 @@ public class MergeFramesCommand implements Command, Cloneable {
     	}
     	// limpa as listas
 		selected.clear();
+		controller.renumElements();
 		controller.compose();
 		controller.getModel().update();
 		desktop.addToUndo((Command)this.clone());
@@ -129,18 +131,22 @@ public class MergeFramesCommand implements Command, Cloneable {
     	if ( e1Vi.equals(e2Vi) )
     	{
     		newEdge = op.makeEdge(e1Vf, e2Vf);
+    		vertexRemoved = e1Vi;
     	}
     	else if ( e1Vf.equals(e2Vi))
     	{
     		newEdge = op.makeEdge(e1Vi, e2Vf);
+    		vertexRemoved = e1Vf;
     	}
     	else if ( e1Vi.equals(e2Vf))
     	{
     		newEdge = op.makeEdge(e1Vf, e2Vi);
+    		vertexRemoved = e1Vi;
     	}
     	else if ( e1Vf.equals(e2Vf))
     	{
     		newEdge = op.makeEdge(e1Vi, e2Vi);
+    		vertexRemoved = e1Vf;
     	}
     	else
     	{
@@ -150,9 +156,10 @@ public class MergeFramesCommand implements Command, Cloneable {
 			JOptionPane.showMessageDialog(desktop, msg,
 					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
     	}
-		controller.add(newEdge);
 		controller.remove(edge1);
 		controller.remove(edge2);
+		controller.remove(vertexRemoved);
+		controller.add(newEdge);
     }
         
 //  ****************************************************************************
@@ -164,6 +171,8 @@ public class MergeFramesCommand implements Command, Cloneable {
 		controller.remove(newEdge);
 		controller.add(edge1);
 		controller.add(edge2);
+		controller.add(vertexRemoved);
+		controller.renumElements();
 		controller.compose();
 		controller.getModel().update();
 		msg = "[Undo] The frames was separated again. ";
@@ -183,7 +192,7 @@ public class MergeFramesCommand implements Command, Cloneable {
     /** Clone this command. */
 	public Object clone() {
         try {
-        	MergeFramesCommand cmd = (MergeFramesCommand)super.clone();
+        	JoinFramesCommand cmd = (JoinFramesCommand)super.clone();
             return cmd;
         } catch (CloneNotSupportedException e) {
             throw new Error("Clonning ERROR - This should never happen!");

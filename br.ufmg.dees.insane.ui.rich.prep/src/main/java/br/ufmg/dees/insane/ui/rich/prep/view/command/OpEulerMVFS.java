@@ -5,7 +5,6 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -31,22 +30,26 @@ public class OpEulerMVFS {
 	 * @param mdlHE: the half-edge data structure of the model.
 	 * @param pt: the 3d point that will compose the vertex.
 	 */
-	public OpEulerMVFS(HalfEdgePrepModel mdlHE, Object pt)
+	public OpEulerMVFS(HalfEdgePrepModel mdlHE)
 	{
-		if (pt instanceof IPoint3d)
-			this.p3d = (IPoint3d)pt;
-		else
-			this.p3d = new IPoint3d((Point2D)pt);
-		
 		this.modelHE = mdlHE;
 	}
 
 //  ****************************************************************************
 	
-	public void execute()
+	/** Makes a new vertex from the coords of a point. */
+	public Vertex makeVertex(Object pt)
 	{
+		// verifica se o parâmetro pt é do tipo IPoint3d ou Point2D.
+		if (pt instanceof IPoint3d)
+			this.p3d = (IPoint3d)pt;
+		else
+			this.p3d = new IPoint3d((Point2D)pt);
+		
+		
         // cria um vértice, um loop vazio e uma face
-        vert = new Vertex("",p3d);
+		int numV = modelHE.getNumberOfVertex();
+        vert = new Vertex( ((numV + 1) + ""),p3d);
 		
         Loop loop = new Loop();
         face = new Face();
@@ -60,31 +63,10 @@ public class OpEulerMVFS {
 		
 		// adiciona informações à face
 		face.setLoopList(loList);
-		// face.setPlanarSubdivision(modelHE.getPlanarSubdivision());
-	}
-	
-//  ****************************************************************************
-	
-	public Vertex getNewVertex()
-	{
-		return this.vert;
-	}
-	
-//  ****************************************************************************
-	
-	public Face getNewFace()
-	{
-		return this.face;
-	}
-	
-//  ****************************************************************************
-	
-	/** Add the vertex in the Planar Subdivision. */
-	public void addVertex(Vertex v)
-	{
-		PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-		plnSub.getVertexList().add(v);
-	}	
 
+		
+		return vert;
+	}
+	
 //  ****************************************************************************
 } // end of the class

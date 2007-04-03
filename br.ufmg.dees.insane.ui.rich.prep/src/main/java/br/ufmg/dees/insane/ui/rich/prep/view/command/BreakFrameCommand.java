@@ -40,9 +40,9 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
 import br.ufmg.dees.insane.ui.rich.prep.view.DesktopPrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.TextAreaPanel;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 
 /**
  *
@@ -69,8 +69,8 @@ public class BreakFrameCommand implements Command, Cloneable {
     /** The execute method. */
     public void execute()
     {
-    	String msg = "";
-    	Vertex vn;
+    	Vertex vn = null;
+    	Edge ed = null;
     	
         this.controller = (PrepControllerHE)this.intFrame.getView().getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
@@ -79,37 +79,47 @@ public class BreakFrameCommand implements Command, Cloneable {
         
     	if ((!selected.isEmpty()) && (selected.size() == 2))
     	{	    		
-    		if ((Object)selected.get(0) instanceof Vertex)
+    		if ( ((Object)selected.get(0) instanceof Vertex) &&
+    		     ((Object)selected.get(1) instanceof Edge) ) 
     		{
     			vn = (Vertex)selected.get(0);
-    			oldEdge = (Edge)selected.get(1);
+    			ed = (Edge)selected.get(1);
+    			this.breakEdge(ed, vn);
     		}
-    		else
+    		else if ( ((Object)selected.get(1) instanceof Vertex) &&
+       		          ((Object)selected.get(0) instanceof Edge) ) 
     		{
     			vn = (Vertex)selected.get(1);
-    			oldEdge = (Edge)selected.get(0);
+    			ed = (Edge)selected.get(0);
+    			this.breakEdge(ed, vn);
     		}
-    		this.breakEdge(oldEdge, vn);
-    		msg = "The frame was broken at node " + InquiryView.getCoordsStr(vn);
-    		DesktopTextArea.addText(msg);
+    		else
+        		this.alertMessage();
     	}
     	else
-    	{
-    		msg = "It's necessary to select only one frame and one node.";
-    		desktop.getDesktopTextArea().addText(msg);
-			JOptionPane.showMessageDialog(desktop, msg,
-					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
-    	}
-    	// limpa as listas
-		selected.clear();
-		controller.compose();
+    		this.alertMessage();
+		
+    	controller.compose();
 		controller.getModel().update();
-		desktop.addToUndo((Command)this.clone());
-    }   
+		selected.clear();
+    }
     
 //  ****************************************************************************
     
-    private void breakEdge(Edge edge, Vertex vn)
+    /** Show an alert message. */
+    private void alertMessage()
+    {
+		String msg = "It's necessary to select only one frame and one node.";
+		desktop.getDesktopTextArea().addText(msg);
+		JOptionPane.showMessageDialog(desktop, msg,
+				"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    }
+    
+    
+//  ****************************************************************************
+    
+    /** Break de edge at vertex intersection. */
+    public void breakEdge(Edge edge, Vertex vn)
     {
     	Vertex eV1, eV2;
     	
@@ -120,9 +130,16 @@ public class BreakFrameCommand implements Command, Cloneable {
 		newEdge1 = op.makeEdge(eV1, vn);
 		newEdge2 = op.makeEdge(vn, eV2);
 		
-		controller.remove(oldEdge);
+		oldEdge = edge;
+		
+		controller.remove(edge);
 		controller.add(newEdge1);
 		controller.add(newEdge2);
+	
+		desktop.addToUndo((Command)this.clone());
+
+		String msg = "The frame was broken at node " + InquiryView.getCoordsStr(vn);
+		DesktopTextArea.addText(msg);
     }
         
 //  ****************************************************************************

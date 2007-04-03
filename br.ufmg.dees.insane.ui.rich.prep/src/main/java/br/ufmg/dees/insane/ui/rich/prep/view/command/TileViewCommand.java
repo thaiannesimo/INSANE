@@ -25,8 +25,11 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.beans.PropertyVetoException;
+
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.prep.view.DesktopPrep;
@@ -61,6 +64,15 @@ public class TileViewCommand implements Command {
     
     public void execute() {
     	   JInternalFrame intFrames[] = mainFrame.getDesktop().getAllFrames();
+    	   
+    	   for (int i=0; i<intFrames.length; i++)
+    	   {
+    		   try {
+    			   intFrames[i].setIcon(false);
+    		   } catch (PropertyVetoException e) {
+    			   e.printStackTrace();
+    		   }
+    	   }
     	   
     	   int h1, h2, h3, h4, h5, w, h;
     	   h1 = mainFrame.getHeight();
@@ -109,7 +121,9 @@ public class TileViewCommand implements Command {
     	   }   
     	   else
     	   {
-    		   mainFrame.getDesktopTextArea().addText("Tile command is possible only for 2 or 6 views.");
+    		   String msg = "Tile command is possible only for 2 or 6 views.";
+    		   mainFrame.getDesktopTextArea().addText(msg);
+        	   JOptionPane.showMessageDialog(null, msg, "Alert Message", JOptionPane.INFORMATION_MESSAGE);
     	   }
     	   mainFrame.getDesktopTextArea().addText("Views in a tile form.");
      }

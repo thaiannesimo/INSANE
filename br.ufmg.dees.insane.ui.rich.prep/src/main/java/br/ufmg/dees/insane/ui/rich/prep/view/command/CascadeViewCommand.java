@@ -25,6 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.beans.PropertyVetoException;
+
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 
@@ -68,6 +70,11 @@ public class CascadeViewCommand implements Command {
     	   
     	   for (int i=nf; i>0; i--)
     	   {
+    		   try {
+    			   intFrames[i-1].setIcon(false);
+    		   } catch (PropertyVetoException e) {
+    			   e.printStackTrace();
+    		   }
     		   intFrames[i-1].reshape(x,y,w/2,h/2);
     		   x = x + 50;
     		   y = y + 30;

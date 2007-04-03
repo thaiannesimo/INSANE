@@ -59,12 +59,12 @@ public class SetPerspectiveCommand implements Command {
      */
     public SetPerspectiveCommand(JInternalFrame parent) {
         this.intFrame = (InterfacePrep)parent;
-        this.projection = new Axonometric(-30,30);
+        this.projection = new Axonometric(-45,35.26);
     }
     
     public SetPerspectiveCommand()
     {
-    	this.projection = new Axonometric(-30,30);
+    	this.projection = new Axonometric(-45,35.26);
     }
 	
 //  ****************************************************************************

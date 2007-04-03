@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
+import java.text.NumberFormat;
 
 import javax.swing.JInternalFrame;
 
@@ -100,7 +101,7 @@ public class DistanceMouseCommand implements Command, Cloneable {
 				da.setMovedCommand(null);
 				da.setRepainting(false);
 				da.setShape(null);
-				DesktopTextArea.addText("The Distance is: " + p3d.distance(last));
+				DesktopTextArea.addText(this.getGeoInfo(last, p3d));
 				DesktopTextArea.addText("Distance >> Especify the first point...");
 			}
 			else
@@ -137,6 +138,27 @@ public class DistanceMouseCommand implements Command, Cloneable {
     }
     
 //  ****************************************************************************
+    
+    private String getGeoInfo(IPoint3d p1, IPoint3d p2)
+    {
+    	String info = "";
+    	double deltaX, deltaY, deltaZ;
+		NumberFormat nf = NumberFormat.getNumberInstance();
+		nf.setMinimumFractionDigits(3);
+    	
+    	deltaX = p2.x - p1.x;
+    	deltaY = p2.y - p1.y;
+    	deltaZ = p2.z - p1.z;
+    	
+    	info += "\nDistance = " + nf.format(p1.distance(p2));
+    	info += "   |   Delta X = " + nf.format(deltaX) + 
+    	        "    Delta Y = " + nf.format(deltaY) + 
+    	        "    Delta Z = " + nf.format(deltaZ);
+
+    	return info;
+    }
+    
+//  ****************************************************************************    
 	
     /**
      * Impossible to undo - Not implemented.

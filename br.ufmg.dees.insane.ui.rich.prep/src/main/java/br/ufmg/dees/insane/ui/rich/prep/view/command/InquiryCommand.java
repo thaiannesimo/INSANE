@@ -52,7 +52,6 @@ public class InquiryCommand implements Command {
     private DesktopPrep desktop;
     private InterfacePrep intFrame;
     private PrepControllerHE controller;
-    //private JTextArea results;
     
 //  ****************************************************************************
 	
@@ -71,7 +70,7 @@ public class InquiryCommand implements Command {
     public void execute()
     {
     	String msg = "";
-    	Vertex v1, v2;
+    	Vertex v;
     	Object obj;
         controller = (PrepControllerHE)this.intFrame.getView().getController();
         ArrayList selections = new ArrayList();
@@ -88,23 +87,19 @@ public class InquiryCommand implements Command {
     		
     			if (obj instanceof Vertex)
     			{
-    				v1 = (Vertex)obj;
-    				msg = "[" + (i+1) + "] node " + InquiryView.getCoordsStr(v1);	
+    				v = (Vertex)obj;
+    				msg = InquiryView.getCoordsStr(v);	
     			}
     		
     			if (obj instanceof Edge)
     			{
     				Edge edge = (Edge)obj;
-    				v1 = edge.getVStart();
-    				v2 = edge.getVEnd();
-    				msg = "[" + (i+1) + "] bar  [ vStart: " + InquiryView.getCoordsStr(v1) +
-    			                 "   vEnd: " + InquiryView.getCoordsStr(v2) + " ]";
+    				msg = InquiryView.getEdgeInfo(edge);
+
     			}
     	    	desktop.getDesktopTextArea().addText(msg);
 
     		}// for
-            //this.results = desktop.getDesktopTextArea().getTextArea();
-	    	//new TextAreaDialog(desktop, "Commands History", true, results);
     	}// if
     	else
     	{

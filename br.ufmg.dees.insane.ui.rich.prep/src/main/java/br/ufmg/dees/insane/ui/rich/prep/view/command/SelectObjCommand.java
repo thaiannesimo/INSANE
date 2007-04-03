@@ -68,7 +68,6 @@ public class SelectObjCommand implements Command {
     	}
     	
     	intFrame.getView().getDrawingArea().setClickedCommand(new SelectCommand(intFrame));
-    	//intFrame.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new InquiryCommand(desktop, intFrame));
     	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     	intFrame.getView().getDrawingArea().setShape(null);

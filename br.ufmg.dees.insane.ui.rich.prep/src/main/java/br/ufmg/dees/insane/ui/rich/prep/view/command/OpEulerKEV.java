@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 
 /**
@@ -31,12 +30,9 @@ public class OpEulerKEV {
 	/** Removes the vertex from the Planar Subdivision. */
 	public void removeEdge(Edge ed)
 	{
-		this.edge = ed;
-		
-        // remove o vértice da subdivisão planar
-		PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-		plnSub.getEdgeList().remove(edge);
+		edge = ed;
+		modelHE.removeEdgeList(edge);
 	}
-	
+
 //  ****************************************************************************
 } // end of the class

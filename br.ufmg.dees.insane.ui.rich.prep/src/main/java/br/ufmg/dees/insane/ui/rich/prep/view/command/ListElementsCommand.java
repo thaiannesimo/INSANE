@@ -37,14 +37,14 @@ import br.ufmg.dees.insane.ui.rich.prep.view.DesktopPrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.TextAreaDialog;
 
-public class ListOfNodesCommand implements Command {
+public class ListElementsCommand implements Command {
 	 
 	private DesktopPrep desktop;
 	private InterfacePrep intFrame;
 	private JTextArea results;
 	
 	/** This command prints in the desktop's message field the list of nodes. */
-	public ListOfNodesCommand(JFrame parent) {
+	public ListElementsCommand(JFrame parent) {
 		this.desktop = (DesktopPrep)parent;
 	}
 
@@ -53,7 +53,7 @@ public class ListOfNodesCommand implements Command {
 	public void execute()
 	{
 		this.intFrame = (InterfacePrep)desktop.getDesktop().getSelectedFrame();
-		String listVertex = this.intFrame.getModel().getDataStructure().getVertexResume();
+		String listVertex = this.intFrame.getModel().getDataStructure().getResume();
 		
 		this.desktop.getDesktopTextArea().setText(listVertex);
 		this.results = desktop.getDesktopTextArea().getTextArea();

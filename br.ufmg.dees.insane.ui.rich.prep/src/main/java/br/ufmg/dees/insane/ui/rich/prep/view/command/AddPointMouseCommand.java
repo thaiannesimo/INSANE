@@ -74,9 +74,8 @@ public class AddPointMouseCommand implements Command, Cloneable {
     	
         if (!controller.contains(p2d))
         {
-            OpEulerMVFS op = new OpEulerMVFS(this.modelHE, p2d);
-            op.execute();
-            newVertex = op.getNewVertex();
+            OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
+            newVertex = op.makeVertex(p2d);
     		controller.add(newVertex);
     		//controller.add(op.getNewFace());
     		controller.compose();
