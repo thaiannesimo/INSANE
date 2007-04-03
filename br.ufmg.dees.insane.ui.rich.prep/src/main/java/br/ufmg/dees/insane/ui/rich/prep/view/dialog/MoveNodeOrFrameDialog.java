@@ -22,9 +22,15 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
 
+/**
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 08/03/2007
+ */
 public class MoveNodeOrFrameDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
+    public static final int CANCEL_OPTION = 1;
 
 	private JPanel panelIncrements = null;
 
@@ -41,14 +47,15 @@ public class MoveNodeOrFrameDialog extends JDialog implements ActionListener {
 	
 	private JButton btnOk = null;
 	private JButton btnCancel = null;
+	private int option_Button = CANCEL_OPTION;
 	
 	private double deltaX, deltaY, deltaZ;
 	
 	private InterfacePrep intFrame;
 
-	/**
-	 * This is the default constructor
-	 */
+//  ****************************************************************************	
+	
+	/** The default constructor. */
 	public MoveNodeOrFrameDialog(String title, InterfacePrep parent) 
 	{
 		this.setTitle(title);
@@ -233,6 +240,7 @@ public class MoveNodeOrFrameDialog extends JDialog implements ActionListener {
     			deltaX = Double.valueOf(this.txtfDeltaX.getText());
     			deltaY = Double.valueOf(this.txtfDeltaY.getText());
     			deltaZ = Double.valueOf(this.txtfDeltaZ.getText());
+    			this.option_Button = OK_OPTION;
     			this.setVisible(false);
     		}
     		catch (Exception exc) 
@@ -245,9 +253,18 @@ public class MoveNodeOrFrameDialog extends JDialog implements ActionListener {
         }
         else
         {
+        	this.option_Button = CANCEL_OPTION;
         	this.setVisible(false);
         }
-    }	
+    }
+	
+//	****************************************************************************
+	
+	/** Return the button (Ok or Cancel) that was pressed. */
+    public int getOptionButton()
+    {
+    	return this.option_Button;
+    }		
 	
 //  ****************************************************************************	
 	

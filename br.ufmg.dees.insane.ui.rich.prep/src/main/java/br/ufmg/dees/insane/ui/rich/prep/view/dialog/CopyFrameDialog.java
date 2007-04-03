@@ -7,6 +7,7 @@ import java.awt.GridLayout;
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowEvent;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -23,9 +24,15 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
 
+/**
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 08/03/2007
+ */ 
 public class CopyFrameDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
+    public static final int CANCEL_OPTION = 1;
 
 	private JPanel paneMain = null;
 	private JPanel paneRadioBtn = null;
@@ -41,6 +48,7 @@ public class CopyFrameDialog extends JDialog implements ActionListener {
 
 	private JButton btnOk = null;
 	private JButton btnCancel = null;
+	private int option_Button = CANCEL_OPTION;
 	
 	private JLabel lblNumCopy = null;
 	private JLabel lblDistance = null;
@@ -53,12 +61,12 @@ public class CopyFrameDialog extends JDialog implements ActionListener {
 
 
 //  ****************************************************************************
-	/**
-	 * @param owner
-	 */
+	
+	/** The default constructor. */
 	public CopyFrameDialog(InterfacePrep parent)
 	{
 		this.intFrame = parent;
+		this.axisDir = "Z";
 		initialize();
 	}
 
@@ -157,7 +165,6 @@ public class CopyFrameDialog extends JDialog implements ActionListener {
 			rbtnAxisZ.setText("Z");
 			rbtnAxisZ.addActionListener(this);
 			rbtnAxisZ.setSelected(true);
-			axisDir = "Z";
 		}
 		return rbtnAxisZ;
 	}
@@ -256,7 +263,6 @@ public class CopyFrameDialog extends JDialog implements ActionListener {
 			btnCancel.setText("Cancel");
 			btnCancel.setPreferredSize(new Dimension(80, 25));
 			btnCancel.addActionListener(this);
-
 		}
 		return btnCancel;
 	}
@@ -284,6 +290,7 @@ public class CopyFrameDialog extends JDialog implements ActionListener {
     		{
     			ncopy = Integer.valueOf(this.txtfNumCopies.getText());
     			dist = Double.valueOf(this.txtfDistance.getText());
+    			this.option_Button = OK_OPTION;
     			this.setVisible(false);
     		}
     		catch (Exception exc) 
@@ -308,22 +315,46 @@ public class CopyFrameDialog extends JDialog implements ActionListener {
         }
         else
         {
+        	this.option_Button = CANCEL_OPTION;
+        	this.ncopy = 0;
+        	this.dist = 0;
         	this.setVisible(false);
         }
     }
 	
+//	****************************************************************************
+	
+	/** Return the button (Ok or Cancel) that was pressed. */
+    public int getOptionButton()
+    {
+    	return this.option_Button;
+    }	
+	
+//	**************************************************************************** 
+    
+	/** Closes the dialog. */
+    public void windowClosing (WindowEvent e)
+    { 
+    	System.exit(0); 
+    } 
+
 //  ****************************************************************************	
 	
+	/** Return the number of copies. */
 	public int getNumCopies()
 	{
 		return this.ncopy;
 	}
 	
+	
+	/** Return the distance between the copies. */
 	public double getDistance()
 	{
 		return this.dist;
 	}
 	
+	
+	/** Return the axis direction of the copie. */
 	public String getAxisDirecion()
 	{
 		return this.axisDir;

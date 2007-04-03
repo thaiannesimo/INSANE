@@ -66,7 +66,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         
         int n_mdl = desktop.getModelList().size() + 1;
         txtf_Model = new JTextField("Model "+n_mdl,15);
-        txtf_View = new JTextField("XY",15);
+        txtf_View = new JTextField("V1",15);
         
         // Button
         btn_Ok = new JButton("Ok");

@@ -20,11 +20,16 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonom
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.ui.rich.prep.view.DesktopPrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
+/**
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 08/03/2007
+ */
 public class ProjTransfDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -33,6 +38,7 @@ public class ProjTransfDialog extends JFrame {
 
 	private JPanel panelProjections = null;
 	private JPanel panelRotations = null;
+	private JPanel panelTranslations = null;
 
 	private JButton btnNW = null;
 	private JButton btnZX = null;
@@ -50,10 +56,17 @@ public class ProjTransfDialog extends JFrame {
 	private JButton btnRotPlusY = null;
 	private JButton btnRotMinusZ = null;
 	private JButton btnRotPlusZ = null;
+	
+	private JButton btnLeft = null;
+	private JButton btnRight = null;
+	private JButton btnUp = null;
+	private JButton btnDown = null;
 
 	private JTextField txtfRotX = null;
 	private JTextField txtfRotY = null;
 	private JTextField txtfRotZ = null;
+	private JTextField txtfTransH = null;
+	private JTextField txtfTransV = null;
 	
 	private InterfacePrep intFrame;
 	private DesktopPrep desktop;
@@ -62,10 +75,9 @@ public class ProjTransfDialog extends JFrame {
 	private String message;
 	private int transfType;
 	
-//  ****************************************************************************
-	/**
-	 * This is the default constructor
-	 */
+//  ****************************************************************************	
+	
+	/** The default constructor. */
 	public ProjTransfDialog(DesktopPrep parent) {
 		super();
 		this.desktop = parent;
@@ -81,12 +93,12 @@ public class ProjTransfDialog extends JFrame {
 	private void initialize() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		this.setTitle("Transform");
-		this.setSize(190, 250);
-		this.setMinimumSize(new Dimension(190, 250));
-		this.setMaximumSize(new Dimension(190, 250));
+		this.setTitle("View");
+		this.setSize(230, 330);
+		this.setMinimumSize(new Dimension(230, 330));
+		this.setMaximumSize(new Dimension(230, 330));
 		this.setResizable(false);
-		this.setPreferredSize(new Dimension(190, 250));
+		this.setPreferredSize(new Dimension(230, 330));
 		this.setContentPane(getPaneMain());
 		this.setLocationRelativeTo(desktop);
 		this.setAlwaysOnTop(true);
@@ -105,6 +117,7 @@ public class ProjTransfDialog extends JFrame {
 			paneMain.setLayout(new BorderLayout());
 			paneMain.add(getPanelProjections(), BorderLayout.NORTH);
 			paneMain.add(getPanelRotations(), BorderLayout.CENTER);
+			paneMain.add(getPanelTranslations(), BorderLayout.SOUTH);
 		}
 		return paneMain;
 	}
@@ -139,6 +152,109 @@ public class ProjTransfDialog extends JFrame {
 		return panelProjections;
 	}	
 
+//  ****************************************************************************	
+	/**
+	 * This method initializes btnLeft	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnLeft() {
+		if (btnLeft == null) {
+			btnLeft = new JButton();
+			btnLeft.setPreferredSize(new Dimension(30, 30));
+			btnLeft.setText("Left");
+			btnLeft.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ TranslationLeft();} });
+		}
+		return btnLeft;
+	}	
+	
+	
+	/**
+	 * This method initializes btnRight	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnRight() {
+		if (btnRight == null) {
+			btnRight = new JButton();
+			btnRight.setPreferredSize(new Dimension(30, 30));
+			btnRight.setText("Right");
+			btnRight.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ TranslationRight();} });
+		}
+		return btnRight;
+	}
+	
+	
+	/**
+	 * This method initializes btnUp	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getbtnUp() {
+		if (btnUp == null) {
+			btnUp = new JButton();
+			btnUp.setPreferredSize(new Dimension(30, 30));
+			btnUp.setText("Up");
+			btnUp.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ TranslationUp();} });
+		}
+		return btnUp;
+	}
+	
+	
+	/**
+	 * This method initializes btnDown	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnDown() {
+		if (btnDown == null) {
+			btnDown = new JButton();
+			btnDown.setText("Down");
+			btnDown.setPreferredSize(new Dimension(30, 30));
+			btnDown.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent event)
+				{ TranslationDown();} });
+		}
+		return btnDown;
+	}
+	
+	
+	/**
+	 * This method initializes txtfTransH	
+	 * 	
+	 * @return javax.swing.JTextField	
+	 */
+	private JTextField getTxtfTransH() {
+		if (txtfTransH == null) {
+			txtfTransH = new JTextField();
+			txtfTransH.setPreferredSize(new Dimension(10, 10));
+			txtfTransH.setHorizontalAlignment(JTextField.CENTER);
+			txtfTransH.setText("1.0");
+		}
+		return txtfTransH;
+	}
+	
+	/**
+	 * This method initializes txtfTransV	
+	 * 	
+	 * @return javax.swing.JTextField	
+	 */
+	private JTextField getTxtfTransV() {
+		if (txtfTransV == null) {
+			txtfTransV = new JTextField();
+			txtfTransV.setPreferredSize(new Dimension(10, 10));
+			txtfTransV.setHorizontalAlignment(JTextField.CENTER);
+			txtfTransV.setText("1.0");
+		}
+		return txtfTransV;
+	}	
+
 //  ****************************************************************************
 	/**
 	 * This method initializes btnNW	
@@ -149,7 +265,7 @@ public class ProjTransfDialog extends JFrame {
 		if (btnNW == null) {
 			btnNW = new JButton();
 			btnNW.setPreferredSize(new Dimension(30, 30));
-			btnNW.setText("NW");
+			btnNW.setText("L1");
 			btnNW.addActionListener(new ActionListener(){
 				public void actionPerformed(ActionEvent event)
 				{ projectNW();} }); 
@@ -185,7 +301,7 @@ public class ProjTransfDialog extends JFrame {
 		if (btnNE == null) {
 			btnNE = new JButton();
 			btnNE.setPreferredSize(new Dimension(30, 30));
-			btnNE.setText("NE");
+			btnNE.setText("R1");
 			btnNE.addActionListener(new ActionListener(){
 				public void actionPerformed(ActionEvent event)
 				{ projectNE();} }); 
@@ -300,6 +416,33 @@ public class ProjTransfDialog extends JFrame {
 		}
 		return btnSE;
 	}
+	
+//  ****************************************************************************	
+	/**
+	 * This method initializes panelTranslations	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelTranslations() {
+		if (panelTranslations == null) {
+			GridLayout gridLayout2 = new GridLayout();
+			gridLayout2.setRows(2);
+			gridLayout2.setHgap(3);
+			gridLayout2.setVgap(3);
+			gridLayout2.setColumns(3);
+			panelTranslations = new JPanel();
+			panelTranslations.setBorder(BorderFactory.createTitledBorder(null, "Translation", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+			panelTranslations.setPreferredSize(new Dimension(100, 80));
+			panelTranslations.setLayout(gridLayout2);
+			panelTranslations.add(getBtnLeft(), null);
+			panelTranslations.add(getBtnRight(), null);
+			panelTranslations.add(getTxtfTransH(), null);
+			panelTranslations.add(getbtnUp(), null);
+			panelTranslations.add(getBtnDown(), null);
+			panelTranslations.add(getTxtfTransV(), null);
+		}
+		return panelTranslations;
+	}	
 
 //  ****************************************************************************
 	/**
@@ -316,7 +459,7 @@ public class ProjTransfDialog extends JFrame {
 			gridLayout1.setColumns(3);
 			panelRotations = new JPanel();
 			panelRotations.setBorder(BorderFactory.createTitledBorder(null, "Rotations", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
-			panelRotations.setPreferredSize(new Dimension(100, 110));
+			panelRotations.setPreferredSize(new Dimension(100, 120));
 			panelRotations.setLayout(gridLayout1);
 			panelRotations.add(getBtnRotMinusX(), null);
 			panelRotations.add(getBtnRotPlusX(), null);
@@ -498,7 +641,9 @@ public class ProjTransfDialog extends JFrame {
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new Axonometric(0,0));
 		message = "Projection [ XY ] defined.";
-		updateView();
+		intFrame.getView().getController().compose();
+    	intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
+    	intFrame.getView().getDrawingArea().repaint();
 	}
 	
 	
@@ -555,8 +700,8 @@ public class ProjTransfDialog extends JFrame {
 		this.transfType = 6;
 		this.getCurrentFrame();
 		geoTransform.clearTransformation();
-		geoTransform.addTransformation(new Axonometric(135,35.26));
-    	message = "Projection [ NE ] defined.";
+		geoTransform.addTransformation(new Axonometric(-45,20));
+    	message = "Projection [ R1 ] defined.";
     	updateView();
 	}
 	
@@ -566,8 +711,8 @@ public class ProjTransfDialog extends JFrame {
 		this.transfType = 7;
 		this.getCurrentFrame();
 		geoTransform.clearTransformation();
-		geoTransform.addTransformation(new Axonometric(-135,35.3));
-		message = "Projection [ NW ] defined.";
+		geoTransform.addTransformation(new Axonometric(45,20));
+		message = "Projection [ L1 ] defined.";
     	updateView();
 	}	
 	
@@ -578,7 +723,7 @@ public class ProjTransfDialog extends JFrame {
 		this.getCurrentFrame();
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new Axonometric(-45,35.26));
-		message = "Projection [ SE ] defined.";
+		message = "Projection [ R2 ] defined.";
     	updateView();
 	}
 	
@@ -588,8 +733,8 @@ public class ProjTransfDialog extends JFrame {
 		this.transfType = 9;
 		this.getCurrentFrame();
 		geoTransform.clearTransformation();
-		geoTransform.addTransformation(new Axonometric(45,35.3));
-		message = "Projection [ SW ] defined.";
+		geoTransform.addTransformation(new Axonometric(45,35.26));
+		message = "Projection [ L2 ] defined.";
     	updateView();
 	}
 	
@@ -628,6 +773,48 @@ public class ProjTransfDialog extends JFrame {
         geoTransform.addTransformation(new RotationInZ(angle));
         message = "Rotation in Z axis.";
         updateView();
+	}
+	
+	
+//  ****************************************************************************
+//  Translações
+//	****************************************************************************
+	
+	private void TranslationRight()
+	{
+		this.transfType = 13;
+		this.getCurrentFrame();
+		double Th = Double.valueOf(txtfTransH.getText());
+		geoTransform.addTransformation(new Translation(Th,0,0));
+        intFrame.getView().getController().compose();
+	
+	}
+	
+	private void TranslationLeft()
+	{
+		this.transfType = 14;
+		this.getCurrentFrame();
+		double Th = Double.valueOf(txtfTransH.getText());
+		geoTransform.addTransformation(new Translation(-Th,0,0));
+        intFrame.getView().getController().compose();
+	}
+	
+	private void TranslationUp()
+	{
+		this.transfType = 15;
+		this.getCurrentFrame();
+		double Tv = Double.valueOf(txtfTransV.getText());
+		geoTransform.addTransformation(new Translation(0,Tv,0));
+        intFrame.getView().getController().compose();
+	}
+	
+	private void TranslationDown()
+	{
+		this.transfType = 16;
+		this.getCurrentFrame();
+		double Tv = Double.valueOf(txtfTransV.getText());
+		geoTransform.addTransformation(new Translation(0,-Tv,0));
+        intFrame.getView().getController().compose();
 	}
 	
 // 	****************************************************************************

@@ -1,0 +1,577 @@
+package br.ufmg.dees.insane.ui.rich.prep.view.dialog;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.ComponentOrientation;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.border.TitledBorder;
+
+import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
+
+public class InsertNodeDialog extends JDialog implements ActionListener {
+
+	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
+    public static final int CANCEL_OPTION = 1;
+
+	private JPanel mainPanel = null;
+	private JPanel panelBarInfo = null;
+	private JPanel panelFeatures = null;
+	private JPanel panelButtons = null;
+	private JPanel panelInfo1 = null;
+	private JPanel panelInfo2 = null;
+	private JPanel panelInfo3 = null;
+	private JPanel panelDistance = null;
+	private JPanel panelRelative = null;
+	private JPanel panelBreak = null;
+	
+	private JButton btnOk = null;
+	private JButton btnCancel = null;
+	
+	private int option_Button = CANCEL_OPTION;
+
+	private JLabel lblLenght = null;
+	private JLabel lblStart = null;
+	private JLabel lblEnd = null;
+	private JLabel lblDistance = null;
+	private JLabel lblRelative = null;
+	private JLabel lblBreak = null;
+
+	private JTextField txtfLenght = null;
+	private JTextField txtfStart = null;
+	private JTextField txtfEnd = null;
+	private JTextField txtfDistance = null;
+	
+	private JCheckBox chkBreak = null;
+	private JCheckBox chkMidPoint = null;
+
+	private JRadioButton rdbVStart = null;
+	private JRadioButton rdbVEnd = null;
+	
+	private InterfacePrep intFrame;
+	
+	private int vertexReference = 1;
+	
+	private double dist;
+	
+	/**
+	 * @param owner
+	 */
+	public InsertNodeDialog(InterfacePrep parent)
+	{
+		this.intFrame = parent;
+		initialize();
+		txtfDistance.requestFocus();
+	}
+
+	/**
+	 * This method initializes this
+	 * 
+	 * @return void
+	 */
+	private void initialize() {
+		this.setSize(300, 305);
+		this.setModal(true);
+		this.setPreferredSize(new Dimension(300, 305));
+		this.setMinimumSize(new Dimension(300, 305));
+		this.setMaximumSize(new Dimension(300, 305));
+		this.setTitle("Insert");
+		this.setContentPane(getMainPanel());
+		this.setLocationRelativeTo(intFrame);
+		this.validate();
+	}
+
+	/**
+	 * This method initializes mainPanel
+	 * 
+	 * @return javax.swing.JPanel
+	 */
+	private JPanel getMainPanel() {
+		if (mainPanel == null) {
+			mainPanel = new JPanel();
+			mainPanel.setLayout(new BorderLayout());
+			mainPanel.add(getPanelBarInfo(), BorderLayout.NORTH);
+			mainPanel.add(getPanelFeatures(), BorderLayout.CENTER);
+			mainPanel.add(getPanelButtons(), BorderLayout.SOUTH);
+		}
+		return mainPanel;
+	}
+
+	/**
+	 * This method initializes panelBarInfo	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelBarInfo() {
+		if (panelBarInfo == null) {
+			panelBarInfo = new JPanel();
+			panelBarInfo.setLayout(new BoxLayout(getPanelBarInfo(), BoxLayout.Y_AXIS));
+			panelBarInfo.setPreferredSize(new Dimension(300, 115));
+			panelBarInfo.setBorder(BorderFactory.createTitledBorder(null, "Edge info", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+			panelBarInfo.add(getPanelInfo1(), null);
+			panelBarInfo.add(getPanelInfo2(), null);
+			panelBarInfo.add(getPanelInfo3(), null);
+		}
+		return panelBarInfo;
+	}
+
+	/**
+	 * This method initializes panelFeatures	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelFeatures() {
+		if (panelFeatures == null) {
+			panelFeatures = new JPanel();
+			panelFeatures.setLayout(new BoxLayout(getPanelFeatures(), BoxLayout.Y_AXIS));
+			panelFeatures.setPreferredSize(new Dimension(300, 120));
+			panelFeatures.setBorder(BorderFactory.createTitledBorder(null, "Features", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+			panelFeatures.add(getPanelDistance(), null);
+			panelFeatures.add(getPanelRelative(), null);
+			panelFeatures.add(getPanelBreak(), null);
+		}
+		return panelFeatures;
+	}
+
+	/**
+	 * This method initializes panelButtons	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelButtons() {
+		if (panelButtons == null) {
+			FlowLayout flowLayout = new FlowLayout();
+			flowLayout.setHgap(15);
+			panelButtons = new JPanel();
+			panelButtons.setLayout(flowLayout);
+			panelButtons.setPreferredSize(new Dimension(300, 35));
+			panelButtons.add(getBtnOk(), null);
+			panelButtons.add(getBtnCancel(), null);
+		}
+		return panelButtons;
+	}
+
+	/**
+	 * This method initializes btnOk	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnOk() {
+		if (btnOk == null) {
+			btnOk = new JButton();
+			btnOk.setPreferredSize(new Dimension(75, 25));
+			btnOk.setText("Ok");
+			btnOk.addActionListener(this);
+	        getRootPane().setDefaultButton(btnOk);
+		}
+		return btnOk;
+	}
+
+	/**
+	 * This method initializes btnCancel	
+	 * 	
+	 * @return javax.swing.JButton	
+	 */
+	private JButton getBtnCancel() {
+		if (btnCancel == null) {
+			btnCancel = new JButton();
+			btnCancel.setPreferredSize(new Dimension(75, 25));
+			btnCancel.setText("Cancel");
+			btnCancel.addActionListener(this);
+		}
+		return btnCancel;
+	}
+
+	/**
+	 * This method initializes panelInfo1	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelInfo1() {
+		if (panelInfo1 == null) {
+			FlowLayout flowLayout1 = new FlowLayout();
+			flowLayout1.setAlignment(FlowLayout.LEFT);
+			lblLenght = new JLabel();
+			lblLenght.setText("Lenght");
+			lblLenght.setPreferredSize(new Dimension(60, 20));
+			lblLenght.setHorizontalAlignment(SwingConstants.LEFT);
+			panelInfo1 = new JPanel();
+			panelInfo1.setLayout(flowLayout1);
+			panelInfo1.setPreferredSize(new Dimension(300, 30));
+			panelInfo1.add(lblLenght, null);
+			panelInfo1.add(getTxtfLenght(), null);
+		}
+		return panelInfo1;
+	}
+
+	/**
+	 * This method initializes panelInfo2	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelInfo2() {
+		if (panelInfo2 == null) {
+			FlowLayout flowLayout2 = new FlowLayout();
+			flowLayout2.setAlignment(FlowLayout.LEFT);
+			lblStart = new JLabel();
+			lblStart.setText("Start at");
+			lblStart.setPreferredSize(new Dimension(60, 20));
+			lblStart.setHorizontalAlignment(SwingConstants.LEFT);
+			panelInfo2 = new JPanel();
+			panelInfo2.setLayout(flowLayout2);
+			panelInfo2.setPreferredSize(new Dimension(300, 30));
+			panelInfo2.add(lblStart, null);
+			panelInfo2.add(getTxtfStart(), null);
+		}
+		return panelInfo2;
+	}
+
+	/**
+	 * This method initializes panelInfo3	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelInfo3() {
+		if (panelInfo3 == null) {
+			FlowLayout flowLayout3 = new FlowLayout();
+			flowLayout3.setAlignment(FlowLayout.LEFT);
+			lblEnd = new JLabel();
+			lblEnd.setText("End at");
+			lblEnd.setPreferredSize(new Dimension(60, 20));
+			lblEnd.setHorizontalAlignment(SwingConstants.LEFT);
+			panelInfo3 = new JPanel();
+			panelInfo3.setLayout(flowLayout3);
+			panelInfo3.setPreferredSize(new Dimension(300, 30));
+			panelInfo3.add(lblEnd, null);
+			panelInfo3.add(getTxtfEnd(), null);
+		}
+		return panelInfo3;
+	}
+
+	/**
+	 * This method initializes panelDistance	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelDistance() {
+		if (panelDistance == null) {
+			lblDistance = new JLabel();
+			lblDistance.setText("Distance");
+			lblDistance.setPreferredSize(new Dimension(60, 20));
+			FlowLayout flowLayout4 = new FlowLayout();
+			flowLayout4.setAlignment(FlowLayout.LEFT);
+			flowLayout4.setVgap(5);
+			panelDistance = new JPanel();
+			panelDistance.setLayout(flowLayout4);
+			panelDistance.setPreferredSize(new Dimension(300, 30));
+			panelDistance.add(lblDistance, null);
+			panelDistance.add(getTxtfDistance(), null);
+			panelDistance.add(getChkMidPoint(), null);
+		}
+		return panelDistance;
+	}
+
+	/**
+	 * This method initializes panelRelative	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelRelative() {
+		if (panelRelative == null) {
+			FlowLayout flowLayout5 = new FlowLayout();
+			flowLayout5.setAlignment(FlowLayout.LEFT);
+			lblRelative = new JLabel();
+			lblRelative.setText("Relative to");
+			lblRelative.setPreferredSize(new Dimension(70, 20));
+			panelRelative = new JPanel();
+			panelRelative.setLayout(flowLayout5);
+			panelRelative.setPreferredSize(new Dimension(300, 30));
+			panelRelative.add(lblRelative, null);
+	        ButtonGroup btn_grupo = new ButtonGroup();
+            btn_grupo.add(getRdbVStart());
+            btn_grupo.add(getRdbVEnd());
+			panelRelative.add(getRdbVStart(), null);
+			panelRelative.add(getRdbVEnd(), null);
+		}
+		return panelRelative;
+	}
+
+	/**
+	 * This method initializes panelBreak	
+	 * 	
+	 * @return javax.swing.JPanel	
+	 */
+	private JPanel getPanelBreak() {
+		if (panelBreak == null) {
+			lblBreak = new JLabel();
+			lblBreak.setText("Break this edge at intersection.");
+			lblBreak.setPreferredSize(new Dimension(200, 20));
+			FlowLayout flowLayout6 = new FlowLayout();
+			flowLayout6.setAlignment(FlowLayout.LEFT);
+			flowLayout6.setHgap(5);
+			panelBreak = new JPanel();
+			panelBreak.setLayout(flowLayout6);
+			panelBreak.setPreferredSize(new Dimension(300, 30));
+			panelBreak.add(getChkBreak(), null);
+			panelBreak.add(lblBreak, null);
+		}
+		return panelBreak;
+	}
+
+	/**
+	 * This method initializes txtfLenght	
+	 * 	
+	 * @return javax.swing.JTextField	
+	 */
+	private JTextField getTxtfLenght() {
+		if (txtfLenght == null) {
+			txtfLenght = new JTextField();
+			txtfLenght.setPreferredSize(new Dimension(200, 20));
+			txtfLenght.setHorizontalAlignment(JTextField.LEFT);
+			txtfLenght.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+			txtfLenght.setEditable(false);
+		}
+		return txtfLenght;
+	}
+
+	/**
+	 * This method initializes txtfStart	
+	 * 	
+	 * @return javax.swing.JTextField	
+	 */
+	private JTextField getTxtfStart() {
+		if (txtfStart == null) {
+			txtfStart = new JTextField();
+			txtfStart.setPreferredSize(new Dimension(200, 20));
+			txtfStart.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+			txtfStart.setEditable(false);
+		}
+		return txtfStart;
+	}
+
+	/**
+	 * This method initializes txtfEnd	
+	 * 	
+	 * @return javax.swing.JTextField	
+	 */
+	private JTextField getTxtfEnd() {
+		if (txtfEnd == null) {
+			txtfEnd = new JTextField();
+			txtfEnd.setPreferredSize(new Dimension(200, 20));
+			txtfEnd.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+			txtfEnd.setEditable(false);
+		}
+		return txtfEnd;
+	}
+
+	/**
+	 * This method initializes txtfDistance	
+	 * 	
+	 * @return javax.swing.JTextField	
+	 */
+	private JTextField getTxtfDistance() {
+		if (txtfDistance == null) {
+			txtfDistance = new JTextField();
+			txtfDistance.setPreferredSize(new Dimension(80, 20));
+			txtfDistance.setHorizontalAlignment(JTextField.LEFT);
+			txtfDistance.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+			txtfDistance.setText("1.0");
+		}
+		return txtfDistance;
+	}
+
+	/**
+	 * This method initializes chkBreak	
+	 * 	
+	 * @return javax.swing.JCheckBox	
+	 */
+	private JCheckBox getChkBreak() {
+		if (chkBreak == null) {
+			chkBreak = new JCheckBox();
+			chkBreak.setPreferredSize(new Dimension(25, 20));
+			chkBreak.setText("");
+			chkBreak.setMnemonic(KeyEvent.VK_UNDEFINED);
+			chkBreak.setSelected(true);
+		}
+		return chkBreak;
+	}
+	
+	
+	/**
+	 * This method initializes chkMidPoint
+	 * 	
+	 * @return javax.swing.JCheckBox	
+	 */
+	private JCheckBox getChkMidPoint() {
+		if (chkMidPoint == null) {
+			chkMidPoint = new JCheckBox();
+			chkMidPoint.setPreferredSize(new Dimension(100, 20));
+			chkMidPoint.setText("Half");
+			chkMidPoint.setMnemonic(KeyEvent.VK_UNDEFINED);
+			chkMidPoint.setSelected(false);
+			chkMidPoint.addActionListener(this);
+		}
+		return chkMidPoint;
+	}	
+
+	/**
+	 * This method initializes rdbVStart	
+	 * 	
+	 * @return javax.swing.JRadioButton	
+	 */
+	private JRadioButton getRdbVStart() {
+		if (rdbVStart == null) {
+			rdbVStart = new JRadioButton();
+			rdbVStart.setText("Start Vertex");
+			rdbVStart.setSelected(true);
+			rdbVStart.addActionListener(this);
+		}
+		return rdbVStart;
+	}
+
+	/**
+	 * This method initializes rdbVEnd	
+	 * 	
+	 * @return javax.swing.JRadioButton	
+	 */
+	private JRadioButton getRdbVEnd() {
+		if (rdbVEnd == null) {
+			rdbVEnd = new JRadioButton();
+			rdbVEnd.setText("End Vertex");
+			rdbVEnd.addActionListener(this);
+		}
+		return rdbVEnd;
+	}
+	
+//  ****************************************************************************	
+    
+	public void actionPerformed(ActionEvent e) {
+        
+        if(e.getSource() == btnOk)
+        {
+    		try 
+    		{
+    			dist = Double.valueOf(this.txtfDistance.getText());
+    			double max = Double.valueOf(this.txtfLenght.getText());
+    			if (dist > max)
+    			{
+    				this.setVisible(true);
+        			String msg = "The relative distance > edge's lenght.";
+        			JOptionPane.showMessageDialog(this, msg,
+        					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    				txtfDistance.requestFocus();
+    			}
+    			else
+    			{
+					this.option_Button = OK_OPTION;
+    				this.setVisible(false);
+    			}
+    			
+    		}
+    		catch (Exception exc) 
+    		{
+    			String msg = "The value is not valid. Verify !";
+    			JOptionPane.showMessageDialog(this, msg,
+    					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    			txtfDistance.requestFocus();
+    		}
+        }
+        else if (e.getSource() == rdbVStart)
+        {
+        	this.vertexReference = 1;
+        }
+        else if (e.getSource() == rdbVEnd)
+        {
+        	this.vertexReference = 2;
+        }
+        else if (e.getSource() == chkMidPoint)
+        {
+        	if (chkMidPoint.isSelected())
+        	{
+        		double mid = Double.valueOf(this.txtfLenght.getText()) / 2;
+        		txtfDistance.setText(Double.toString(mid));
+        	}
+        	else
+        	{
+        		txtfDistance.setText("1.0");
+        	}
+        }
+        else
+        {
+        	this.option_Button = CANCEL_OPTION;
+        	this.setVisible(false);
+        }
+    }	
+	
+//  ****************************************************************************
+
+	/** Return the relative distance. */
+	public double getRelativeDistance()
+	{
+		return this.dist;
+	}
+	
+//  ****************************************************************************
+
+	/** Return the reference vertex option. */
+	public int getReferenceVertex()
+	{
+		return this.vertexReference;
+	}	
+	
+//	****************************************************************************
+	
+	/** Return the button (Ok or Cancel) that was pressed. */
+    public int getOptionButton()
+    {
+    	return this.option_Button;
+    }
+    
+//	****************************************************************************
+	
+	/** Return the break option. */
+    public JCheckBox getBreakOption()
+    {
+    	return this.chkBreak;
+    }
+    
+//	****************************************************************************
+    
+    public void setEdgeLenght(String len)
+    {
+    	this.txtfLenght.setText(len);
+    }
+    
+//	****************************************************************************
+    
+    public void setEdgeVStart(String vS)
+    {
+    	this.txtfStart.setText(vS);
+    }
+    
+//	****************************************************************************    
+	
+    public void setEdgeVEnd(String vE)
+    {
+    	this.txtfEnd.setText(vE);
+    }
+    
+//  ****************************************************************************	    
+}
