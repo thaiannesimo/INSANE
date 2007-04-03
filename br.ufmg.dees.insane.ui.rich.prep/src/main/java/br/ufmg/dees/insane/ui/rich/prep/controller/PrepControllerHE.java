@@ -29,7 +29,6 @@
 package br.ufmg.dees.insane.ui.rich.prep.controller;
 
 import java.awt.BasicStroke;
-import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
@@ -45,6 +44,7 @@ import br.ufmg.dees.insane.draw.AxisDrawPerspective;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.PointDraw;
+import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
@@ -68,11 +68,12 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class PrepControllerHE implements Controller {
     private IView view;
     private GeoPrepModel model;
-    private ArrayList<PointDraw> pointsDrawList;
-    private ArrayList<LineDraw> linesDrawList;
+    private ArrayList<Draw> pointsDrawList;
+    private ArrayList<Draw> linesDrawList;
     private ArrayList<Object> selections;
     private PrepViewState state;
     private GeometricTransformation geoTransform;
+    
     
 //  ****************************************************************************
     
@@ -83,25 +84,28 @@ public class PrepControllerHE implements Controller {
      */
     public PrepControllerHE(IView vs) {
         this.view = vs;
-        this.pointsDrawList  = new ArrayList<PointDraw>();
-        this.linesDrawList = new ArrayList<LineDraw>();
+        this.pointsDrawList  = new ArrayList<Draw>();
+        this.linesDrawList = new ArrayList<Draw>();
         this.selections  = new ArrayList<Object>();
-        this.state = ((PrepViewState)this.view.getViewState());
-        geoTransform = (((PrepViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+        this.state = (PrepViewState)this.view.getViewState();
+        geoTransform = this.state.getGeoTransformViewState().getGeoTransform();
         
     }
    
 //  ****************************************************************************
     
+    /** Draw objects. */
     public void draw(Graphics2D g) {
     	
     	Draw drawObj;
+    	Draw drawLbl;
+        StringDraw label;
+    	
     	DrawingArea da = this.view.getDrawingArea();
     	
     	da.setBackground(this.view.getViewState().bgcolor);
     	da.setGridColor(this.view.getViewState().gridColor);
     	
-
     	// Draw the Axis
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
    	 	drawObj = new AxisDrawPerspective();
@@ -114,28 +118,77 @@ public class PrepControllerHE implements Controller {
 	 	
 	 	
 	 	//Draws the Lines
-        g.setColor(Color.black);
+	 	Object obj;
+	 	Edge edge;
+        
         g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         ListIterator lns = linesDrawList.listIterator();
         while(lns.hasNext())
         {
             drawObj = (Draw)lns.next();
-            drawObj.draw(g);
+            obj = (Object)drawObj.getRepresents();
+            edge = (Edge)obj;
+            if (edge.getState().isVisible() == true)
+            {
+            	g.setColor(this.state.getEdgeViewState().getLineColor());
+            	drawObj.draw(g);
+            	if (this.state.getEdgeViewState().isLabelOn())
+            	{
+            		g.setColor(this.state.getEdgeViewState().getLabelColor());
+            		label = new StringDraw();
+            		label.setString(edge.getId());
+            		label.setFontSize(state.getEdgeViewState().getTextSize());
+            		Point p1 = this.getPointTransformed(edge.getVStart().getCoords());
+            		Point p2 = this.getPointTransformed(edge.getVEnd().getCoords());
+            		Point cen = new Point( ((p2.x + p1.x)/ 2), ((p2.y + p1.y)/ 2) );
+            		label.setCentre(cen);
+            		label.setLocation(new Point(cen.x+10, cen.y-5));
+            		drawLbl = (Draw)label;
+            		drawLbl.draw(g);
+            	}
+            }
         }
 
         
 	 	// Draws the Points
-        g.setColor(this.state.getPointsViewState().getMarkColor());
+        Vertex vert;
         g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         ListIterator pts = pointsDrawList.listIterator();
-        while(pts.hasNext()) {
+        while(pts.hasNext())
+        {
             drawObj = (Draw)pts.next();
-            drawObj.setScale(5);
-            drawObj.draw(g);
+            obj = (Object)drawObj.getRepresents();
+            vert = (Vertex)obj;
+
+            if (vert.getState().isVisible() == true)
+            {
+            	g.setColor(this.state.getVertexViewState().getMarkColor());
+            	drawObj.setScale(5);
+            	drawObj.draw(g);
+            	if (this.state.getVertexViewState().isLabelOn())
+            	{
+            		g.setColor(this.state.getVertexViewState().getLabelColor());
+            		label = new StringDraw();
+            		if (this.state.getVertexViewState().isCoordsOn())
+            		{
+            			IPoint3d p3d = vert.getCoords();
+            			label.setString(vert.getId() + " (" + p3d.x + "," + p3d.y  + "," + p3d.z + ")");
+            		}
+            		else
+            		{
+            			label.setString(vert.getId());
+            		}
+            		label.setFontSize(state.getVertexViewState().getTextSize());
+            		label.setCentre(drawObj.getLocation());
+            		label.setLocation(new Point(drawObj.getLocation().x+7, drawObj.getLocation().y-7));
+            		drawLbl = (Draw)label;
+            		drawLbl.draw(g);
+            	}
+            }
         }
 
     } // end Draw
-    
+   
 //  ****************************************************************************
     
     /** Adds objects in the half-edge model and in a list of drawings */
@@ -178,73 +231,60 @@ public class PrepControllerHE implements Controller {
     public void compose()
     {
       PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-      DrawingArea da = this.view.getDrawingArea();
-      IMatrix matTransf = geoTransform.getMatrix();
       
       // Vertices
-      pointsDrawList = new ArrayList<PointDraw>(); 
+      pointsDrawList = new ArrayList<Draw>(); 
       Vertex vert;
       Point p;
       
       ListIterator itr_vert = plnSub.getVertexList().listIterator();
-      while (itr_vert.hasNext()) {
-           IMatrix matPt = new IMatrix(1,4);
-           double x, y;
-          
-           vert = (Vertex)itr_vert.next();
-           matPt.setElement(0,0,vert.getCoords().x);
-           matPt.setElement(0,1,vert.getCoords().y);
-           matPt.setElement(0,2,vert.getCoords().z);
-           matPt.setElement(0,3,1);
-           matPt.mul(matTransf);
-           
-           x = matPt.getElement(0,0);
-           y = matPt.getElement(0,1);
-           p = da.getViewPoint(x,y);
-           
-           pointsDrawList.add(new PointDraw(p, vert));  
+      while (itr_vert.hasNext())
+      {
+    	  vert = (Vertex)itr_vert.next();
+    	  p = this.getPointTransformed(vert.getCoords());
+    	  pointsDrawList.add(new PointDraw(p, vert));  
       }
       
       
       // Edges
-      linesDrawList = new ArrayList<LineDraw>();
+      linesDrawList = new ArrayList<Draw>();
       Edge edge;
 	  Point p1, p2;
 	  ListIterator itr_edge = plnSub.getEdgeList().listIterator();
 	  while (itr_edge.hasNext())
 	  {
-			edge = (Edge)itr_edge.next();
-            IMatrix matP1 = new IMatrix(1,4);
-            IMatrix matP2 = new IMatrix(1,4);
-            double x1, y1, x2, y2;
-     		    
-            matP1.setElement(0,0,edge.getVStart().getCoords().x);
-            matP1.setElement(0,1,edge.getVStart().getCoords().y);
-            matP1.setElement(0,2,edge.getVStart().getCoords().z);
-            matP1.setElement(0,3,1);
-            matP1.mul(matTransf);
-            
-            matP2.setElement(0,0,edge.getVEnd().getCoords().x);
-            matP2.setElement(0,1,edge.getVEnd().getCoords().y);
-            matP2.setElement(0,2,edge.getVEnd().getCoords().z);
-            matP2.setElement(0,3,1);
-            matP2.mul(matTransf);
-            
-            x1 = matP1.getElement(0,0);
-            y1 = matP1.getElement(0,1);
-            
-            x2 = matP2.getElement(0,0);
-            y2 = matP2.getElement(0,1);
-            
-	        p1 = da.getViewPoint(x1, y1);
-	        p2 = da.getViewPoint(x2, y2);
-			linesDrawList.add(new LineDraw(p1, p2, edge));
+		  edge = (Edge)itr_edge.next();
+		  p1 = this.getPointTransformed(edge.getVStart().getCoords());
+		  p2 = this.getPointTransformed(edge.getVEnd().getCoords());
+		  linesDrawList.add(new LineDraw(p1, p2, edge));
 	  }
         
     }// end Compose
     
+    
+//  ****************************************************************************    
+    
+    /** Return a point of the view in the current transformed. */
+    private Point getPointTransformed(IPoint3d p3d)
+    {
+    	Point p;
+		IMatrix matPt = new IMatrix(1,4);
+		IMatrix matTransf = this.getCurrentTransform().getMatrix();
+        matPt.setElement(0,0,p3d.x);
+        matPt.setElement(0,1,p3d.y);
+        matPt.setElement(0,2,p3d.z);
+        matPt.setElement(0,3,1);
+        matPt.mul(matTransf);  
+        double x = matPt.getElement(0,0);
+        double y = matPt.getElement(0,1);
+        p = this.view.getDrawingArea().getViewPoint(x,y);
+        
+        return p;
+    }    
+    
 //  ****************************************************************************
     
+    /** Sets the model. */
     public void setModel(GeoPrepModel mdl)
     {
         this.model = mdl;	
@@ -252,14 +292,88 @@ public class PrepControllerHE implements Controller {
     
 //  ****************************************************************************
     
+    /** Return the model. */
     public GeoPrepModel getModel()
     {
         return this.model;	
+    }
+    
+//  ****************************************************************************
+    
+    /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
+    public void renumElements()
+    {
+    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
+    	int cont;
+    	
+    	
+    	// Renumerate Vertex
+    	Vertex v;
+    	cont = 1;
+    	ListIterator itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+    	while (itrV.hasNext())
+    	{
+    		v = (Vertex)itrV.next();
+    		v.setId("" + cont);
+    		cont++;
+    	}
+    		
+    	
+    	// Renumerate Edges
+    	Edge edge;
+    	cont = 1;
+    	ListIterator itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+    	while (itrE.hasNext())
+    	{
+    		edge = (Edge)itrE.next();
+    		edge.setId("" + cont);
+    		cont++;
+    	}
     }    
+    
+//  ****************************************************************************
+    
+    /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
+    public void renumerate(Object obj)
+    {
+    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
+    	int cont;
+    	
+    	
+    	// Renumerate Vertex
+    	if (obj instanceof Vertex)
+    	{
+    		Vertex v;
+    		cont = 1;
+    		ListIterator itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+    		while (itrV.hasNext())
+    		{
+    			v = (Vertex)itrV.next();
+    			v.setId("" + cont);
+    			cont++;
+    		}
+    	}
+    		
+    	
+    	// Renumerate Edges
+    	if (obj instanceof Edge)
+    	{
+    		Edge edge;
+    		cont = 1;
+    		ListIterator itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+    		while (itrE.hasNext())
+    		{
+    			edge = (Edge)itrE.next();
+    			edge.setId("" + cont);
+    			cont++;
+    		}
+    	}
+
+    }
     
 //  ****************************************************************************  
     
-    /** Remove the object */
+    /** Remove an especified object. */
     public void remove(Object obj)
     {
         HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
@@ -268,6 +382,7 @@ public class PrepControllerHE implements Controller {
     	{
     		OpEulerKVFS Op1 = new OpEulerKVFS(mdlDataStructure);
         	Op1.removeVertex((Vertex)obj);
+        	
     	}  
     	
     	if (obj instanceof Edge)
@@ -276,11 +391,14 @@ public class PrepControllerHE implements Controller {
         	Op2.removeEdge((Edge)obj);
     	}
     	
+    	this.renumerate(obj);
     	this.compose();
+
     }
     
 //  ****************************************************************************
     
+    /** Remove all draw elements. */
     public void removeAll()
     {
     	pointsDrawList.clear();
@@ -296,6 +414,7 @@ public class PrepControllerHE implements Controller {
         HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
         OpEulerKVFS Op1 = new OpEulerKVFS(mdlDataStructure);
         OpEulerKEV  Op2 = new OpEulerKEV(mdlDataStructure);
+        Object obj = null;
                 
         PointDraw pd;
         LineDraw ld;
@@ -312,6 +431,7 @@ public class PrepControllerHE implements Controller {
 				selections.remove(index);
 				Op1.removeVertex(vert);
                 sel.add(vert);
+                obj = vert;
             }
         }     
         
@@ -326,9 +446,11 @@ public class PrepControllerHE implements Controller {
 				selections.remove(index);
 				Op2.removeEdge(edge);
 				sel.add(edge);
+				obj = edge;
 			}
 		}        
 
+		this.renumerate(obj);
 		this.compose();
 		return sel;
     }
@@ -410,8 +532,10 @@ public class PrepControllerHE implements Controller {
    
 //  ****************************************************************************
     
-    public Point pick(Point p) {
-        return p;
+   /** Without code: this method implements the Interface Controller */
+    public Point pick(Point p)
+    {
+        return null;
     }
     
 //  ****************************************************************************
@@ -446,6 +570,7 @@ public class PrepControllerHE implements Controller {
     
 //  **************************************************************************** 
     
+    /** Select the draw objects in the drawing area. */
     public void select(Point p)
     {
     	
@@ -496,15 +621,14 @@ public class PrepControllerHE implements Controller {
 				}
 			}
 		}
-
-        
     }
    
     
 //  ****************************************************************************
        
-    public void selectAll() {
-    	
+    /** All objects are selected. */
+    public void selectAll()
+    {
     	Draw draw;
     	ListIterator pts = pointsDrawList.listIterator();
 		while(pts.hasNext())
@@ -514,15 +638,44 @@ public class PrepControllerHE implements Controller {
 			selections.add(draw.getRepresents());
 		}  
 		
-		
 		ListIterator lns = linesDrawList.listIterator();
-		while(lns.hasNext()) {
+		while(lns.hasNext())
+		{
 			draw = (Draw)lns.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
-		
     }
+    
+//  ****************************************************************************
+    
+    /** Select only all edges. */
+    public void selectAllEdges()
+    {
+    	Draw draw;
+		ListIterator lns = linesDrawList.listIterator();
+		while(lns.hasNext())
+		{
+			draw = (Draw)lns.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}
+    } 
+    
+//  ****************************************************************************
+    
+    /** Select only all vertex. */
+    public void selectAllVertex()
+    {
+    	Draw draw;
+    	ListIterator pts = pointsDrawList.listIterator();
+		while(pts.hasNext())
+		{
+			draw = (Draw)pts.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}  
+    }    
 
 //  ****************************************************************************
     
@@ -531,7 +684,8 @@ public class PrepControllerHE implements Controller {
     {
     	Draw draw;
     	ListIterator pts = pointsDrawList.listIterator();
-		while(pts.hasNext()) {
+		while(pts.hasNext())
+		{
 			draw = (Draw)pts.next();
 			draw.setSelected(false);
 		} 
@@ -541,11 +695,12 @@ public class PrepControllerHE implements Controller {
 			draw = (Draw)lns.next();
 			draw.setSelected(false);
 		}
-		
+		selections.clear();
     }
 
 //  ****************************************************************************
     
+    /** Return the selection list. */
     public ArrayList getSelection()
     {
     	return selections;
@@ -588,6 +743,7 @@ public class PrepControllerHE implements Controller {
     
 //  ****************************************************************************
     
+    /** Return the current geometric transform. */
     public GeometricTransformation getCurrentTransform()
     {
     	return this.geoTransform;
@@ -595,12 +751,29 @@ public class PrepControllerHE implements Controller {
     
 //  ****************************************************************************
     
+    /** Without code: this method implements the Interface Controller */
     public Object get(Point2D po)
     {
     	return null;
     }
+    
+//  ****************************************************************************
+    
+    /** Return the list of the line draw */
+    public ArrayList<Draw> getLinesDraw()
+    {
+    	return this.linesDrawList;
+    }
+    
+//  ****************************************************************************
+    
+    /** Return the list of the point draw */
+    public ArrayList getPointsDraw()
+    {
+    	return this.pointsDrawList;
+    }    
 	
-//	************************************************************************************** 
+//	**************************************************************************** 
 	
 	/** 
 	 * The method find the max and minimum to x and y coordinates of the draw's points
@@ -674,6 +847,7 @@ public class PrepControllerHE implements Controller {
 		
 //  ****************************************************************************    
     
+	/** Extends all the drawings in the drawing area. */
     public void fit()
     {
         //Calculating bounds
