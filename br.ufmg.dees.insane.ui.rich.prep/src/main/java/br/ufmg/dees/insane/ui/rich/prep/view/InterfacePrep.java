@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view;
 
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -101,6 +102,7 @@ public class InterfacePrep extends JInternalFrame implements ActionListener, Obs
         
 		// Updates the DrawingArea
 		DrawingArea da = ((PrepView)this.view).getDrawingArea();
+		da.setBackground(Color.black);
         da.removeAllCommands();
         da.setCursor();
         da.setClickedCommand(null);

@@ -265,7 +265,7 @@ public class ProjTransfDialog extends JFrame {
 		if (btnNW == null) {
 			btnNW = new JButton();
 			btnNW.setPreferredSize(new Dimension(30, 30));
-			btnNW.setText("L1");
+			btnNW.setText("NW");
 			btnNW.addActionListener(new ActionListener(){
 				public void actionPerformed(ActionEvent event)
 				{ projectNW();} }); 
@@ -301,7 +301,7 @@ public class ProjTransfDialog extends JFrame {
 		if (btnNE == null) {
 			btnNE = new JButton();
 			btnNE.setPreferredSize(new Dimension(30, 30));
-			btnNE.setText("R1");
+			btnNE.setText("NE");
 			btnNE.addActionListener(new ActionListener(){
 				public void actionPerformed(ActionEvent event)
 				{ projectNE();} }); 
@@ -561,7 +561,7 @@ public class ProjTransfDialog extends JFrame {
 			btnRotPlusZ.setText("- Z");
 			btnRotPlusZ.addActionListener(new ActionListener(){
 				public void actionPerformed(ActionEvent event)
-				{ RotateInZ(1);} });
+				{ RotateInZ(-1);} });
 		}
 		return btnRotPlusZ;
 	}
@@ -579,7 +579,7 @@ public class ProjTransfDialog extends JFrame {
 			btnRotMinusZ.setText("+ Z");
 			btnRotMinusZ.addActionListener(new ActionListener(){
 				public void actionPerformed(ActionEvent event)
-				{ RotateInZ(-1);} });
+				{ RotateInZ(1);} });
 		}
 		return btnRotMinusZ;
 	}	
@@ -631,7 +631,7 @@ public class ProjTransfDialog extends JFrame {
 	}
 	
 //  ****************************************************************************
-//  Projeções
+//  Projeï¿½ï¿½es
 // 	****************************************************************************
 	
 	private void projectXY()
@@ -700,8 +700,9 @@ public class ProjTransfDialog extends JFrame {
 		this.transfType = 6;
 		this.getCurrentFrame();
 		geoTransform.clearTransformation();
-		geoTransform.addTransformation(new Axonometric(-45,20));
-    	message = "Projection [ R1 ] defined.";
+		geoTransform.addTransformation(new RotationInY(-45));
+		geoTransform.addTransformation(new Axonometric(-45,35.26));
+    	message = "Projection [ NE ] defined.";
     	updateView();
 	}
 	
@@ -711,8 +712,9 @@ public class ProjTransfDialog extends JFrame {
 		this.transfType = 7;
 		this.getCurrentFrame();
 		geoTransform.clearTransformation();
-		geoTransform.addTransformation(new Axonometric(45,20));
-		message = "Projection [ L1 ] defined.";
+		geoTransform.addTransformation(new RotationInY(45));
+		geoTransform.addTransformation(new Axonometric(45,35.26));
+		message = "Projection [ NW ] defined.";
     	updateView();
 	}	
 	
@@ -740,7 +742,7 @@ public class ProjTransfDialog extends JFrame {
 	
 	
 //  ****************************************************************************
-//   Rotações
+//   Rotaï¿½ï¿½es
 // 	****************************************************************************
 	
 	private void RotateInX(int cod)
@@ -777,7 +779,7 @@ public class ProjTransfDialog extends JFrame {
 	
 	
 //  ****************************************************************************
-//  Translações
+//  Translaï¿½ï¿½es
 //	****************************************************************************
 	
 	private void TranslationRight()
