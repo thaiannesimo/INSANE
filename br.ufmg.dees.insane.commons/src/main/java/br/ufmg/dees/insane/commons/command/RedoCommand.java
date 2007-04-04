@@ -27,9 +27,9 @@ package br.ufmg.dees.insane.commons.command;
 
 import java.util.Vector;
 
-import javax.swing.JInternalFrame;
+import javax.swing.JFrame;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.Interface;
 
 /** The redo command.
  *
@@ -39,13 +39,13 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class RedoCommand implements Command {
 	
     private Vector<Command> redoList = new Vector<Command>();
-    private InternalInterface parent;
+    private Interface parent;
     
 //*****************************************************************************
 	
     /** Constructor method. */
-    public RedoCommand(JInternalFrame parent) {
-        this.parent = (InternalInterface)parent;
+    public RedoCommand(JFrame parent) {
+        this.parent = (Interface)parent;
     }
 	
 //*****************************************************************************
@@ -76,7 +76,7 @@ public class RedoCommand implements Command {
             parent.addToUndo(cmd);
             cmd.redo();
             redoList.remove(index);
-            parent.getDrawing().repaint();
+            parent.repaint();
         }
         else {
 			parent.addOutputText("Nothing to redo.");

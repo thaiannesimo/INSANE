@@ -27,9 +27,9 @@ package br.ufmg.dees.insane.commons.command;
 
 import java.util.Vector;
 
-import javax.swing.JInternalFrame;
+import javax.swing.JFrame;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.Interface;
 
 /** The undo command.
  *
@@ -39,13 +39,13 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class UndoCommand implements Command {
     
     private Vector<Command> undoList = new Vector<Command>();
-    private InternalInterface parent;
+    private Interface parent;
     
 //*****************************************************************************
 	
     /** Creates new UndoCommand */
-    public UndoCommand(JInternalFrame parent) {
-        this.parent = (InternalInterface)parent;
+    public UndoCommand(JFrame parent) {
+        this.parent = (Interface)parent;
     }
     
 //*****************************************************************************
@@ -76,7 +76,7 @@ public class UndoCommand implements Command {
             parent.addToRedo(cmd);
             cmd.undo();
             undoList.remove(index);
-            parent.getDrawing().repaint();
+            parent.repaint();
         }
 		else {
 			parent.addOutputText("Nothing to undo.");

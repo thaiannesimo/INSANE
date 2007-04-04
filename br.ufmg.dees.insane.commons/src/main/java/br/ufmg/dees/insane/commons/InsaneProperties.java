@@ -35,7 +35,7 @@ import java.util.ResourceBundle;
  * A class containing the properties of INSANE
  * 
  * @author Fonseca, Flavio & Pitangueira, Roque
- * @since August 2004
+ * @since August 2004 - Last Modified: April 2007 
  */
 public class InsaneProperties {
 	
@@ -79,6 +79,7 @@ public class InsaneProperties {
 		aboutText += "Marco Ant\u00F4nio Brugiolo" + "||";
 		aboutText += "Marcos Torres da Fonseca" + "||";
 		aboutText += "Rafaela Ferraz" + "||";
+		aboutText += "Reginaldo Lopes Ferreira" + "||";
 		aboutText += "Renata Nicoliello Moreira" + "||";
 		aboutText += "Roque Luiz Pitangueira" + "||";
 		aboutText += "Samir Silva Saliba" + "||";
@@ -107,7 +108,7 @@ public class InsaneProperties {
 	* @return The version of INSANE.
 	*/
 	public String getVersion(){
-		String version = "1.2";
+		String version = "2.0 BETA";
 		return version;
 	}
 	
@@ -117,7 +118,7 @@ public class InsaneProperties {
 	* @return The date of INSANE.
 	*/
 	public String getDate(){
-		String date = bundle.getString("month8") + " 2006";
+		String date = bundle.getString("month4") + " 2007";
 		return date;
 	}
 	

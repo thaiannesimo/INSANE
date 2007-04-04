@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.commons.view.ModelList;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.full_old.command.AboutCommand;
 import br.ufmg.dees.insane.ui.rich.full_old.command.BugReportCommand;
@@ -96,7 +96,7 @@ public class InsaneInterface extends Interface{
 	public InsaneInterface(Locale locale) {
 		Insane.advanceSplashProgress();
 		currentLocale = locale;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack", currentLocale);
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPackOLD", currentLocale);
 		try {
 	    	this.setFonts();
 	    	init();
@@ -137,9 +137,9 @@ public class InsaneInterface extends Interface{
 		
 		this.setJMenuBar(menuBar);
 		
-		toolPanel.setLayout(new BoxLayout(toolPanel, BoxLayout.LINE_AXIS));
-		this.getContentPane().add(toolPanel, BorderLayout.NORTH);
-		this.getContentPane().add(desktopPane);
+		toolPanelN.setLayout(new BoxLayout(toolPanelN, BoxLayout.LINE_AXIS));
+		this.getContentPane().add(toolPanelN, BorderLayout.NORTH);
+		this.getContentPane().add(desktop);
 		
 		
 		//Setting Menus
@@ -249,13 +249,13 @@ public class InsaneInterface extends Interface{
 		this.getJMenuBar().updateUI();
 		this.repaint();
 	 
-		desktopPane.removeAll();
+		desktop.removeAll();
 		//desktopPane.setBackground(Color.GRAY);
-		desktopPane.setBackground(Color.LIGHT_GRAY);
-		desktopPane.repaint();
-		desktopPane.updateUI();
+		desktop.setBackground(Color.LIGHT_GRAY);
+		desktop.repaint();
+		desktop.updateUI();
 		
-		toolPanel.removeAll();
+		toolPanelN.removeAll();
 	    
 		this.repaint();
 	}
@@ -313,22 +313,6 @@ public class InsaneInterface extends Interface{
 		this.views = views;
 	}
 	
-	/**
-	 * The method return the modelList.
-	 * @return Returns The modelList.
-	 */
-	public ModelList getModelList() {
-		return modelList;
-	}
-	
-	/**
-	 * The method set the field modelList from the parameter modelList.
-	 * @param modelList The modelList to set.
-	 */
-	public void setModelList(ModelList modelList) {
-		this.modelList = modelList;
-	}
-
 	/**
 	 * The method return the itemHelp.
 	 * @return Returns The itemHelp.
@@ -403,4 +387,16 @@ public class InsaneInterface extends Interface{
   		itemAbout.setMnemonic(Integer.parseInt(bundle.getString("mneAbout")));
   		itemAbout.setText(bundle.getString("mAbout"));
   	}
+
+	@Override
+	public void addOutputText(String arg0) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public InternalInterface getActiveInternalFrame() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

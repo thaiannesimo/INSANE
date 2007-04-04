@@ -34,7 +34,8 @@
 	<module>br.ufmg.dees.insane.reports</module>
 	<module>br.ufmg.dees.insane.shape</module>
 	<module>br.ufmg.dees.insane.solution</module>
-        <module>br.ufmg.dees.insane.ui.rich.full_old</module>
+    <module>br.ufmg.dees.insane.ui.rich.full</module>
+	<module>br.ufmg.dees.insane.ui.rich.full_old</module>
 	<module>br.ufmg.dees.insane.ui.rich.insaneSolver</module>
 	<module>br.ufmg.dees.insane.ui.rich.learn</module>
 	<module>br.ufmg.dees.insane.ui.rich.postp</module>

@@ -200,6 +200,7 @@ public class InsaneInternalInterface extends InternalInterface implements TreeSe
     private InsaneView view = new InsaneView(this);
     private DrawingArea drawingArea = new DrawingArea(view);
     private InsaneProperties properties;
+	private ResourceBundle bundle;
 	
     //Main panels
     private JPanel drawArea = new JPanel();
@@ -275,8 +276,8 @@ public class InsaneInternalInterface extends InternalInterface implements TreeSe
 	private Command elmPreStrainsCmd = new ElmPreStrainsCommand(this);
 	private Command elmIniEqNodalForcesCmd = new ElmIniEqNodalForcesCommand(this);
 	private Command elmGaussPointCmd = new ElmGaussPointCommand(this);
-	private UndoCommand undoCmd = new UndoCommand(this);
-    private RedoCommand redoCmd = new RedoCommand(this);
+	private UndoCommand undoCmd;
+    private RedoCommand redoCmd;
 	private Command partPrimitCmd = new PartPrimitCommand(this);
 	private Command partAllPrimitCmd = new PartAllPrimitCommand(this);
 	private Command meshCmd = new MeshCommand(this);
@@ -521,8 +522,11 @@ public class InsaneInternalInterface extends InternalInterface implements TreeSe
      * The constructor method. <br>
      * Calls the init() method throwing an exception.
      */
-    public InsaneInternalInterface(ResourceBundle bundle) {
-		super(bundle);
+    public InsaneInternalInterface(InsaneInterface owner) {
+		super();
+		undoCmd = new UndoCommand(owner);
+	    redoCmd = new RedoCommand(owner);
+		bundle = owner.getResourceBundle(); 
         try {
             init();
         } catch (Exception e) {
@@ -2903,7 +2907,7 @@ public class InsaneInternalInterface extends InternalInterface implements TreeSe
 	*/
 /*	public void setLocale(Locale loc){
 		currentLocale = loc;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack", currentLocale);
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPackOLD", currentLocale);
 		properties = new InsaneProperties(bundle);
 	}
 */	

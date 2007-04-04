@@ -62,7 +62,7 @@ public class Insane {
         frame.setLocale(getLocale());
         frame.validate();
         
-        frame.addInternalFrame(new InsaneInternalInterface(frame.getResourceBundle()));
+        frame.addInternalFrame(new InsaneInternalInterface(frame));
         
 		//Centers the window
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();

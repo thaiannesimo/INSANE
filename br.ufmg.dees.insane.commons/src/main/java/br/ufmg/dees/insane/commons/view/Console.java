@@ -59,7 +59,7 @@ public class Console extends JPanel {
 		history = new ArrayList<String>(20);
 		lastPoint = new Point2D.Double(0,0);
 		
-		label = new JLabel(parent.getResourceBundle().getString("gPrompt") + ": ");
+		label = new JLabel(parent.getOwner().getResourceBundle().getString("gPrompt") + ": ");
 		this.add(BorderLayout.WEST, label);
 		
 		prompt = new JTextField();
@@ -161,7 +161,7 @@ public class Console extends JPanel {
 //*****************************************************************************
 	
 	public void setAllLabels() {
-		label.setText(parent.getResourceBundle().getString("gPrompt") + ": ");
+		label.setText(parent.getOwner().getResourceBundle().getString("gPrompt") + ": ");
 	}
 	
 //*****************************************************************************

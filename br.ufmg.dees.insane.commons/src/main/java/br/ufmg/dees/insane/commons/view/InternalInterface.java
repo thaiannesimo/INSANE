@@ -30,46 +30,37 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Observable;
 import java.util.Observer;
-import java.util.ResourceBundle;
 
 import javax.swing.JInternalFrame;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.plaf.FontUIResource;
 
-import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.RedoCommand;
-import br.ufmg.dees.insane.commons.command.UndoCommand;
-import br.ufmg.dees.insane.commons.controller.Controller;
 
 /**
  * A class representing an Internal Interface shown in an Interface 
  * 
  * @author Samuel Penna, Flavio Fonseca
- * @since September 2006
+ * @since September 2006 - Modified April 2007
  */
 public abstract class InternalInterface extends JInternalFrame implements ActionListener, Observer {
 	
 	protected Interface owner;
 	protected IView view;
 	protected JPanel drawArea = new JPanel();
-	protected Controller controller;
-	protected ResourceBundle bundle;
-	
-	protected UndoCommand undoCmd = new UndoCommand(this);
-	protected RedoCommand redoCmd = new RedoCommand(this);
+	private boolean keyboard_state = false;
 	
 	/**
 	 * The constructor method. <br>
 	 * Calls the init() method throwing an exception.
 	 */
-	public InternalInterface(ResourceBundle bundle) {
-		this.bundle = bundle;
+	public InternalInterface() {
 	}
 
-	/**Sets the fonts used by this InternalInterface
-	*/
+	/**
+	 * Sets the fonts used by this InternalInterface
+	 */
 	public void setFonts() {
 		
 		try {
@@ -118,116 +109,61 @@ public abstract class InternalInterface extends JInternalFrame implements Action
         catch (Exception e){}
 	}
 
-	/** Returns the current view.
-	*  @return The current view.
-	*/
+	/**
+	 * Returns the current view.
+	 * @return The current view.
+	 */
 	public IView getView() {
 		return this.view;
 	}
 	
-	/** Sets the initial Interface. */
-	public abstract void setInitialInterface();
-
-
-	/** Adds a Command to the undoList.
-	 * @param cmd a the desired command
-	 **/
-	public void addToUndo(Command cmd) {
-		
-	}
-
-	/** Adds a Command to the redoList.
-	 * @param cmd a the desired command
+	/** 
+	 * Sets the initial Interface.
 	 */
-	public void addToRedo(Command cmd) {
+	public abstract void setInitialInterface();
 	
-	}
-
-	/** Disables the redo command.*/
-	public void nothingToRedo() {
-		
-	}
-
-	/** Disables the undo command.*/
-	public void nothingToUndo() {
-		
-	}
-
-	/** Method which executes the desired action to each command.*/
+	/**
+	 * Method which executes the desired action to each command.
+	 * */
 	public void actionPerformed(ActionEvent evt) {
 		CommandHolder obj = (CommandHolder)evt.getSource();
 		obj.getCommand().execute();
 	}
 	
-	/**Updates this InternalInterface
-	*/
+	/**
+	 * Updates this InternalInterface
+	 */
 	public void update(Observable arg0, Object arg1) {}
 	
-	/**Returns this InternalInterface's parent
-	*@return This InternalInterface's parent
-	*/
+	/**
+	 * Returns this InternalInterface's parent
+	 * @return This InternalInterface's parent
+	 */
 	public Interface getOwner() {
 		return owner;
 	}
 	
-	/**Set this InternalInterface's owner
-	*@param parent This InternalInterface's owner
-	*/
+	/**
+	 * Set this InternalInterface's owner
+	 * @param parent This InternalInterface's owner
+	 */
 	public void setOwner(Interface owner) {
 		this.owner = owner;
 	}
 	
-	/**Set this InternalInterface's Controller
-	*@param controller This InternalInterface's Controller
-	*/
-	public void setController(Controller controller){
-		this.controller = controller;
-	}
-	
-	/**Returns this InternalInterface's Controller
-	*@return This InternalInterface's Controller
-	*/
-	public Controller getController(){
-		return controller;
-	}
-	
-	/**Returns this InternalInterface's ResourceBundle
-	*@return This InternalInterface's ResourceBundle
-	*/
-	public ResourceBundle getResourceBundle(){
-		return bundle;
-	}
-	
-	/**Set this InternalInterface's ResourceBundle
-	*@param bundle This InternalInterface's ResourceBundle
-	*/
-	public void setResourceBundle(ResourceBundle bundle){
-		this.bundle = bundle;
+	/**
+	 * Set this InternalInterface's keyboard_state
+	 * @param state This InternalInterface's keyboard_state
+	 */
+	public void setKeyboardState(boolean state) {
+		this.keyboard_state = state;
 	}
 	
 	/**
-	 * Writes the message in this InternalInterface output
-	 * @param message The message to be written
+	 * Returns this InternalInterface's keyboard_state
+	 * @return This InternalInterface's keyboard_state
 	 */
-	public abstract void addOutputText(String message);
-	
-	/**
-	 * Returns this InternalInterface's DrawingArea
-	 * @return this InternalInterface's DrawingArea
-	 */
-	public abstract DrawingArea getDrawing();
-	
-	/** Returns the UndoCommand of this InternalInterface.
-	*@return The UndoCommand of this InternalInterface.
-	*/
-	public UndoCommand getUndoCommand() {
-		return undoCmd;
-	}
-	
-	/** Returns the RedoCommand of this InternalInterface.
-	*@return The RedoCommand of this InternalInterface.
-	*/
-	public RedoCommand getRedoCommand() {
-		return redoCmd;
-	}
+	public boolean isKeyboardOn() {
+		return this.keyboard_state;
+	}	
 }

@@ -1,7 +1,7 @@
 /*
 * INSANE - Interactive Structural Analysis Environment
 *
-* Copyright (C) 2003-2006
+* Copyright (C) 2003-2007
 * Universidade Federal de Minas Gerais
 * Escola de Engenharia
 * Departamento de Engenharia de Estruturas
@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.commons.view;
 
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -37,6 +38,8 @@ import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 import javax.swing.JMenuBar;
 import javax.swing.JPanel;
+import javax.swing.UIManager;
+import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -54,15 +57,22 @@ import br.ufmg.dees.insane.commons.command.CommandHolder;
 public abstract class Interface extends JFrame implements ActionListener {
     
 	protected static final long serialVersionUID = 1L;
+	
+	protected static final int NORTH = 1;
+	protected static final int EAST = 2;
+	protected static final int WEST = 3;
+	
 	protected InsaneProperties properties;
 	
 	protected JDesktopPane desktop = new JDesktopPane();
 	protected JMenuBar menuBar = new JMenuBar();
-	protected JPanel toolPanel = new JPanel();
+	protected JPanel toolPanelN = new JPanel();
+	protected JPanel toolPanelE = new JPanel();
+	protected JPanel toolPanelW = new JPanel();
 	
 	protected ArrayList views = new ArrayList();
     protected int internalFramesCount = 0;
-    protected ModelList modelList = new ModelList();
+    protected ArrayList<InterfaceComponent> interfaceComponents = new ArrayList<InterfaceComponent>();
     
 	//  For internationalization
 	protected Locale currentLocale;
@@ -75,7 +85,7 @@ public abstract class Interface extends JFrame implements ActionListener {
     	currentLocale = getLocale();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack", currentLocale);
     	desktop.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
-    };
+    }
     
     /**
      * The constructor method.
@@ -84,14 +94,59 @@ public abstract class Interface extends JFrame implements ActionListener {
     	currentLocale = locale;
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack", currentLocale);
     	desktop.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
-    };
+    }
 	
+    protected void setFonts() {
+		try {
+            UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+            Font fontCurrent = UIManager.getFont("Courier");
+            String name = fontCurrent.getName();
+            
+            //Creates similar font with the specified style and size
+            FontUIResource fontResourceNew  = new FontUIResource(name, Font.PLAIN, 12);
+            
+            //Sets all items fonts
+            UIManager.put("Button.font", fontResourceNew);
+            UIManager.put("CheckBox.font", fontResourceNew);
+            UIManager.put("CheckBoxMenuItem.font", fontResourceNew);
+            UIManager.put("ColorChooser.font", fontResourceNew);
+            UIManager.put("ComboBox.font", fontResourceNew);
+            UIManager.put("DesktopIcon.font", fontResourceNew);
+            UIManager.put("EditorPane.font", fontResourceNew);
+            UIManager.put("InternalFrame.font", fontResourceNew);
+            UIManager.put("Label.font", fontResourceNew);
+            UIManager.put("List.font", fontResourceNew);
+            UIManager.put("MenuBar.font", fontResourceNew);
+            UIManager.put("Menu.font", fontResourceNew);
+            UIManager.put("MenuItem.font", fontResourceNew);
+            UIManager.put("OptionPane.font", fontResourceNew);
+            UIManager.put("PasswordField.font", fontResourceNew);
+            UIManager.put("PopupMenu.font", fontResourceNew);
+            UIManager.put("ProgressBar.font", fontResourceNew);
+            UIManager.put("RadioButton.font", fontResourceNew);
+            UIManager.put("RadioButtonMenuItem.font", fontResourceNew);
+            UIManager.put("ScrollPane.font", fontResourceNew);
+            UIManager.put("TabbedPane.font", fontResourceNew);
+            UIManager.put("TableHeader.font", fontResourceNew);
+            UIManager.put("TextArea.font", fontResourceNew);
+            UIManager.put("TextField.font", fontResourceNew);
+            UIManager.put("TextPane.font", fontResourceNew);
+            UIManager.put("TitledBorder.font", fontResourceNew);
+            UIManager.put("ToggleButton.font", fontResourceNew);
+            UIManager.put("ToolBar.font", fontResourceNew);
+            UIManager.put("ToolTip.font", fontResourceNew);
+            UIManager.put("Tree.font", fontResourceNew);
+            UIManager.put("Viewport.font", fontResourceNew);
+        }
+        catch (Exception e){}
+	}
+    
     /** Returns the properties.
 	*@return The properties.
 	*/
     public InsaneProperties getProperties(){
     	return properties;
-    };
+    }
     
     /** Sets the initial Interface. */
     public abstract void setInitialInterface();
@@ -108,6 +163,9 @@ public abstract class Interface extends JFrame implements ActionListener {
     /** Disables the undo command.*/
     public abstract void nothingToUndo();
     
+    /** Updates all labels to current locale ones.*/
+	public abstract void setAllLabels();
+    
     /**
      * Sets the Status Bar message.
      * @param str The text to be shown
@@ -118,7 +176,10 @@ public abstract class Interface extends JFrame implements ActionListener {
      * Appends a message to the output panel.
      * @param str The message to be appended.
      */
-    public void addOutputText(String str) {}
+    public abstract void addOutputText(String str);
+    
+    /** Sets the initial Interface. */
+    public abstract InternalInterface getActiveInternalFrame();
     
     /** Method which executes the desired action to each command.*/
     public void actionPerformed(ActionEvent evt) {
@@ -148,23 +209,14 @@ public abstract class Interface extends JFrame implements ActionListener {
 	public Locale getLocale(){
 		return currentLocale;
 	}
-	
+
 	/**
-	 * The method return the modelList.
-	 * @return Returns The modelList.
+	 * Returns the JDesktopPane of this Interface.
+	 * @return The JDesktopPane of this Interface.
 	 */
-	public ModelList getModelList() {
-		return modelList;
+	public JDesktopPane getDesktop(){
+		return desktop;	
 	}
-	/**
-	 * The method set the field modelList from the parameter modelList.
-	 * @param modelList The modelList to set.
-	 */
-	public void setModelList(ModelList modelList) {
-		this.modelList = modelList;
-	}
-	/** Updates all labels to current locale ones.*/
-	public void setAllLabels(){};
 	
 	/** Adds a Command to the undoList.
 	 * @param cmd a the desired command
@@ -175,7 +227,7 @@ public abstract class Interface extends JFrame implements ActionListener {
 		F.setVisible(true);
 		F.setIconifiable(true);
 		F.setPreferredSize(new Dimension(desktop.getWidth(),desktop.getHeight()));
-		F.setSize(this.getWidth()/2-5,this.getHeight()/2-this.menuBar.getHeight()-(int)(this.toolPanel.getHeight()/1.5));
+		F.setSize(this.getWidth()/2-5,this.getHeight()/2-this.menuBar.getHeight()-(int)(this.toolPanelN.getHeight()/1.5));
 		F.setLocation(0,0);
 		
 		if(internalFramesCount==0){
@@ -185,10 +237,10 @@ public abstract class Interface extends JFrame implements ActionListener {
 			F.setLocation(this.getWidth()/2-5,0);
 			internalFramesCount++;
 		}else if(internalFramesCount==2){
-			F.setLocation(0,this.getHeight()/2-this.menuBar.getHeight()-(int)(this.toolPanel.getHeight()/1.5));
+			F.setLocation(0,this.getHeight()/2-this.menuBar.getHeight()-(int)(this.toolPanelN.getHeight()/1.5));
 			internalFramesCount++;
 		}else if(internalFramesCount==3){
-			F.setLocation(this.getWidth()/2-5,this.getHeight()/2-this.menuBar.getHeight()-(int)(this.toolPanel.getHeight()/1.5));
+			F.setLocation(this.getWidth()/2-5,this.getHeight()/2-this.menuBar.getHeight()-(int)(this.toolPanelN.getHeight()/1.5));
 			internalFramesCount = 0;
 		}
 		
@@ -206,11 +258,18 @@ public abstract class Interface extends JFrame implements ActionListener {
 	}
 	
 	/**
-	 * Returns the JDesktopPane of this Interface.
-	 * @return The JDesktopPane of this Interface.
+	 * Returns the tool panel related to the specified position.
+	 * @param position The position desired. Options: Inteface.NORTH, Inteface.EAST and Inteface.WEST 
+	 * @return The tool panel related to the specified position.
 	 */
-	public JDesktopPane getDesktop(){
-		return desktop;	
+	protected JPanel getToolPane(int position){
+		if (position == Interface.NORTH) {
+			return this.toolPanelN;
+		}else if (position == Interface.EAST) {
+			return this.toolPanelE;
+		}else if (position == Interface.WEST) {
+			return this.toolPanelW;
+		}
+		return null;
 	}
-	
 }
