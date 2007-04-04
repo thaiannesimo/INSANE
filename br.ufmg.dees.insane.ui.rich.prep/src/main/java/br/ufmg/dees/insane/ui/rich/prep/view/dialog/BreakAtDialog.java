@@ -93,6 +93,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 		this.setContentPane(getMainPanel());
 		this.setLocationRelativeTo(intFrame);
 		this.validate();
+		this.setAlwaysOnTop(true);
 	}
 
 	/**

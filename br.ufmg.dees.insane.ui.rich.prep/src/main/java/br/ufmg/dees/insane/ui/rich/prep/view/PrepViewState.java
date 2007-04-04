@@ -50,6 +50,7 @@ public class PrepViewState extends ViewState implements Serializable {
     private VertexViewState vertexViewState = new VertexViewState(); 
     private EdgeViewState edgeViewState = new EdgeViewState();
     private FaceViewState faceViewState = new FaceViewState();
+    private String lastTransform = "";
 
 //  ****************************************************************************	
     /**
@@ -78,7 +79,21 @@ public class PrepViewState extends ViewState implements Serializable {
 	public void setGeoTransformViewState(GeoTransformViewState geoTransformViewState)
 	{
 		GeoTransformViewState = geoTransformViewState;
-	}    
+	} 
+	
+//  ****************************************************************************
+	
+	public void setIdLastTransform(String msg)
+	{
+		this.lastTransform = msg;
+	}
+	
+//  ****************************************************************************
+	
+	public String getIdLastTransform()
+	{
+		return this.lastTransform;
+	}	
     
 //  ****************************************************************************
 	

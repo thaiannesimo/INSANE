@@ -58,6 +58,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
         this.setResizable(false);
         this.setModal(true);
         this.validate();
+        this.setAlwaysOnTop(true);
 	}
     
 //	****************************************************************************     

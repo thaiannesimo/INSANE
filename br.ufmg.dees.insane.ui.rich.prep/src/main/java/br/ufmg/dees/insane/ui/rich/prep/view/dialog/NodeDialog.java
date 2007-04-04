@@ -104,12 +104,13 @@ public class NodeDialog extends JDialog implements ActionListener {
         
         
         // Properties
-        setTitle("Points");
-    	setSize(155, 220);
-        setLocationRelativeTo(this.parent);
-        setVisible(true);  
-        setResizable(false);
-        setModal(true);
+        this.setTitle("Points");
+        this.setSize(155, 220);
+        this.setLocationRelativeTo(this.parent);
+        this.setVisible(true);  
+        this.setResizable(false);
+        this.setModal(true);
+		this.setAlwaysOnTop(true);
     }
     
 //  ****************************************************************************

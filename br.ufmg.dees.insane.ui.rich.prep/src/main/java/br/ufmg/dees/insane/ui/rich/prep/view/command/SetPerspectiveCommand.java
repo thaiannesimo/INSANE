@@ -82,6 +82,7 @@ public class SetPerspectiveCommand implements Command {
 		intFrame.getView().getDrawingArea().setSnap(false);
     	intFrame.getView().getViewState().setGrid(false);
     	intFrame.getView().getDrawingArea().setGrid(false);
+    	((PrepViewState)intFrame.getView().getViewState()).setIdLastTransform(" Last transform: Projection [ SE ].");
     	desktop.setStateButtons();
     	desktop.getDesktopTextArea().addText("Perspective defined.");
      }

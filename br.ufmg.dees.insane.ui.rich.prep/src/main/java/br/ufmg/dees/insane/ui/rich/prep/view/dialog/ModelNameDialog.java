@@ -7,6 +7,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.dialog;
 
 import java.awt.BorderLayout;
 import java.awt.Container;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -39,75 +40,105 @@ public class ModelNameDialog extends JDialog implements ActionListener{
 	private static final long serialVersionUID = 1L;
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
+    
+    private static Dimension dimDialog  = new Dimension(275,140);
+    private static Dimension dimPanel 	= new Dimension(275,30);
+    private static Dimension dimButtons = new Dimension(75,25);
+    private static Dimension dimlabels 	= new Dimension(75,20);
    
     private JButton btn_Ok, btn_Cancel;
     private boolean existModel;
     private int option_Button = CANCEL_OPTION;
     private JTextField txtf_Model, txtf_View;
-    private Container tela;
+    private Container container;
     private DesktopPrep desktop;
     
-  
 //-----------------------------------------------------------------------------
 //Construtor
 //-----------------------------------------------------------------------------
+    
     public ModelNameDialog(JFrame owner)
     {
         super(owner, "New  Model", true);
-        
         this.desktop = (DesktopPrep)owner;
-        tela = getContentPane();
+        initialize();
+        this.setSize(dimDialog);
+        this.setPreferredSize(dimDialog);
+		this.setMinimumSize(dimDialog);
+		this.setMaximumSize(dimDialog);
+      	this.setLocationRelativeTo(null);
+      	this.setVisible(true);
+    }
+    
+//  ****************************************************************************     
+        
+    /** Initializes the components of the dialog. */
+    public void initialize()
+    {   
 
-        BorderLayout layout = new BorderLayout();
-        tela.setLayout(layout);
-        
-        JLabel lblModel = new JLabel("Model  name ");
-        JLabel lblView  = new JLabel("View   name  ");
-        
         int n_mdl = desktop.getModelList().size() + 1;
+        
+        // TextFields
         txtf_Model = new JTextField("Model "+n_mdl,15);
         txtf_View = new JTextField("V1",15);
         
-        // Button
+        
+        // Labels
+        JLabel lblModel = new JLabel("Model  name ");
+        lblModel.setMinimumSize(dimlabels);
+        lblModel.setPreferredSize(dimlabels);
+        
+        JLabel lblView  = new JLabel("View   name  ");
+        lblView.setMinimumSize(dimlabels);
+        lblView.setPreferredSize(dimlabels);
+        
+        //----------------------------------------------------------------------
+        // Buttons
         btn_Ok = new JButton("Ok");
+        btn_Ok.setPreferredSize(dimButtons);
         btn_Ok.addActionListener(this);
 
         btn_Cancel = new JButton("Cancel");
+        btn_Cancel.setPreferredSize(dimButtons);
         btn_Cancel.addActionListener(this);
-        
         getRootPane().setDefaultButton(btn_Cancel);
         
+        //----------------------------------------------------------------------
         // Panels
         JPanel panel1 = new JPanel();
         panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+        panel1.setMinimumSize(dimPanel);
+        panel1.setMaximumSize(dimPanel);
+        panel1.setPreferredSize(dimPanel);
         panel1.add(lblModel);
         panel1.add(txtf_Model);
         
         JPanel panel2 = new JPanel();
         panel2.setLayout(new FlowLayout(FlowLayout.LEFT));
+        panel2.setMinimumSize(new Dimension(dimPanel));
+        panel2.setMaximumSize(new Dimension(dimPanel));
+        panel2.setPreferredSize(new Dimension(dimPanel));
         panel2.add(lblView);
         panel2.add(txtf_View);
         
-        JPanel mainPanel = new JPanel(); 
-        //String titulo = "Dados do modelo:";
-        Border borda = BorderFactory.createTitledBorder(
-        		       BorderFactory.createEtchedBorder());
-        mainPanel.setBorder(borda);
-        mainPanel.setLayout(new BorderLayout());
-        mainPanel.add(panel1, BorderLayout.NORTH);
-        mainPanel.add(panel2, BorderLayout.SOUTH);
+        JPanel panelMain = new JPanel(); 
+        Border borda = BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder());
+        panelMain.setBorder(borda);
+        panelMain.setLayout(new BorderLayout());
+        panelMain.add(panel1, BorderLayout.NORTH);
+        panelMain.add(panel2, BorderLayout.SOUTH);
         
-        JPanel inferior = new JPanel();
-        inferior.setLayout(new FlowLayout(FlowLayout.CENTER));
-        inferior.add(btn_Ok);
-        inferior.add(btn_Cancel);
-          
-        tela.add(BorderLayout.CENTER, mainPanel);
-        tela.add(BorderLayout.SOUTH,  inferior);
-          
-      	setSize(275, 140);
-        setLocationRelativeTo(null);
-        setVisible(true);
+        JPanel panelButtons = new JPanel();
+        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER));
+        panelButtons.add(btn_Ok);
+        panelButtons.add(btn_Cancel);
+        
+        
+        // The Container
+        container = getContentPane();
+        container.setLayout(new BorderLayout());
+        container.add(BorderLayout.CENTER, panelMain);
+        container.add(BorderLayout.SOUTH,  panelButtons);
     }
     
 //  ****************************************************************************
@@ -179,6 +210,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
 
     }// end modelNameExist()
     
+  
 //  ****************************************************************************    
 } //end       
         

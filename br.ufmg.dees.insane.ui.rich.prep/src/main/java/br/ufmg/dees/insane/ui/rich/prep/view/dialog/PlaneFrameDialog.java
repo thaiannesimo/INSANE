@@ -64,10 +64,12 @@ public class PlaneFrameDialog extends JDialog implements ActionListener {
         this.setResizable(false);
         this.setModal(true);
         this.validate();
+        this.setAlwaysOnTop(true);
 	}
     
 //	****************************************************************************     
     
+    /** Initializes the components of the dialog. */
     public void initialize()
     {    	
         //----------------------------------------------------------------------
@@ -116,16 +118,19 @@ public class PlaneFrameDialog extends JDialog implements ActionListener {
         
 		lblX = new JLabel();
 		lblX.setText("X=");
+		lblX.setMinimumSize(new Dimension(lblW3, lblH3));
 		lblX.setPreferredSize(new Dimension(lblW3, lblH3));
 		lblX.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		lblY = new JLabel();
 		lblY.setText(" Y=");
+		lblY.setMinimumSize(new Dimension(lblW3, lblH3));
 		lblY.setPreferredSize(new Dimension(lblW3, lblH3));
 		lblY.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		lblZ = new JLabel();
 		lblZ.setText(" Z=");
+		lblZ.setMinimumSize(new Dimension(lblW3, lblH3));
 		lblZ.setPreferredSize(new Dimension(lblW3, lblH3));
 		lblZ.setHorizontalAlignment(SwingConstants.LEFT);
 		

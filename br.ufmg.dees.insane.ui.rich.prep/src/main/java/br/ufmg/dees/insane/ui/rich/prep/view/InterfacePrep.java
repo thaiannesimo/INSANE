@@ -193,48 +193,6 @@ public class InterfacePrep extends JInternalFrame implements ActionListener, Obs
 		return this.view;
 	}
 	
-////  ****************************************************************************
-//
-//	/** Adds a Command to the undoList.
-//	 * @param cmd a the desired command
-//	 **/
-//	public void addToUndo(Command cmd) {
-//        undoCmd.add(cmd);
-//        itemUndo.setEnabled(true);
-//        undo.setEnabled(true);	
-//	}
-//
-////  ****************************************************************************
-//
-//	/** Adds a Command to the redoList.
-//	 * @param cmd a the desired command
-//	 */
-//	public void addToRedo(Command cmd) {
-//        if (!(cmd instanceof DeleteCommand)){
-//            redoCmd.add(cmd);
-//            itemRedo.setEnabled(true);
-//            redo.setEnabled(true);
-//        }	
-//	}
-//
-////  ****************************************************************************
-//
-//	/** Disables the redo command.*/
-//	public void nothingToRedo() {
-//        redoCmd.clear();
-//        itemRedo.setEnabled(false);
-//        redo.setEnabled(false);		
-//	}
-//
-////  ****************************************************************************
-//
-//	/** Disables the undo command.*/
-//	public void nothingToUndo() {
-//        undoCmd.clear();
-//        itemUndo.setEnabled(false);
-//        undo.setEnabled(false);		
-//	}
-
 //  ****************************************************************************
 
 	/**
@@ -381,8 +339,9 @@ public class InterfacePrep extends JInternalFrame implements ActionListener, Obs
 		public void internalFrameActivated(InternalFrameEvent e)
 		{	
 			getDesktopFrame().setStateButtons();
-			String cv = " Current view >>   " + getIntFrameName();
-			getDesktopFrame().getMsgField().setText(cv);
+			String ct = ((PrepViewState)view.getViewState()).getIdLastTransform();
+			String msg = "  View [ " + getIntFrameName() + " ] " + ct;
+			getDesktopFrame().getMsgField().setText(msg);
 		}
 
 		public void internalFrameDeactivated(InternalFrameEvent e) {}

@@ -87,6 +87,7 @@ public class CopyFrameDialog extends JDialog implements ActionListener {
 		this.setLocationRelativeTo(intFrame);
 		this.validate();
 		this.setVisible(true);
+		this.setAlwaysOnTop(true);
 	}
 
 	/**

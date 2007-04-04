@@ -631,7 +631,7 @@ public class ProjTransfDialog extends JFrame {
 	}
 	
 //  ****************************************************************************
-//  Proje��es
+//  Projections
 // 	****************************************************************************
 	
 	private void projectXY()
@@ -640,7 +640,8 @@ public class ProjTransfDialog extends JFrame {
 		this.getCurrentFrame();
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new Axonometric(0,0));
-		message = "Projection [ XY ] defined.";
+		message = " Last transform: Projection [ XY ].";
+    	((PrepViewState)intFrame.getView().getViewState()).setIdLastTransform(message);
 		intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
     	intFrame.getView().getDrawingArea().repaint();
@@ -654,7 +655,7 @@ public class ProjTransfDialog extends JFrame {
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new Axonometric(0,0));
 		geoTransform.addTransformation(new RotationInX(90));
-		message = "Projection [ XZ ] defined.";
+		message = " Last transform: Projection [ XZ ].";
 		updateView();		
 	}
 	
@@ -666,7 +667,7 @@ public class ProjTransfDialog extends JFrame {
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new Axonometric(0,0));
 		geoTransform.addTransformation(new RotationInY(90));
-		message = "Projection [ YZ ] defined.";
+		message = " Last transform: Projection [ YZ ].";
 		updateView();	
 	}	
 	
@@ -678,7 +679,7 @@ public class ProjTransfDialog extends JFrame {
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new Axonometric(0,0));
 		geoTransform.addTransformation(new RotationInY(-90));
-		message = "Projection [ -YZ ] defined.";
+		message = " Last transform: Projection [ -YZ ].";
 		updateView();	
 	}
 	
@@ -690,7 +691,7 @@ public class ProjTransfDialog extends JFrame {
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new Axonometric(0,0));
 		geoTransform.addTransformation(new RotationInX(-90));
-		message = "Projection [ -XZ ] defined.";
+		message = " Last transform: Projection [ -XZ ].";
 		updateView();	
 	}	
 	
@@ -702,7 +703,7 @@ public class ProjTransfDialog extends JFrame {
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new RotationInY(-45));
 		geoTransform.addTransformation(new Axonometric(-45,35.26));
-    	message = "Projection [ NE ] defined.";
+    	message = " Last transform: Projection [ NE ].";
     	updateView();
 	}
 	
@@ -714,7 +715,7 @@ public class ProjTransfDialog extends JFrame {
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new RotationInY(45));
 		geoTransform.addTransformation(new Axonometric(45,35.26));
-		message = "Projection [ NW ] defined.";
+		message = " Last transform: Projection [ NW ].";
     	updateView();
 	}	
 	
@@ -725,7 +726,7 @@ public class ProjTransfDialog extends JFrame {
 		this.getCurrentFrame();
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new Axonometric(-45,35.26));
-		message = "Projection [ R2 ] defined.";
+		message = " Last transform: Projection [ SE ].";
     	updateView();
 	}
 	
@@ -736,13 +737,13 @@ public class ProjTransfDialog extends JFrame {
 		this.getCurrentFrame();
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new Axonometric(45,35.26));
-		message = "Projection [ L2 ] defined.";
+		message = " Last transform: Projection [ SW ].";
     	updateView();
 	}
 	
 	
 //  ****************************************************************************
-//   Rota��es
+//   Rotations
 // 	****************************************************************************
 	
 	private void RotateInX(int cod)
@@ -751,7 +752,7 @@ public class ProjTransfDialog extends JFrame {
 		this.getCurrentFrame();
 		double angle = cod * Double.valueOf(txtfRotX.getText());
         geoTransform.addTransformation(new RotationInX(angle));
-        message = "Rotation in X axis.";
+        message = " Last transform: Rotation in X axis.";
         updateView();
 	}
 	
@@ -762,7 +763,7 @@ public class ProjTransfDialog extends JFrame {
 		this.getCurrentFrame();
 		double angle = cod * Double.valueOf(txtfRotY.getText());
         geoTransform.addTransformation(new RotationInY(angle));
-        message = "Rotation in Y axis.";
+        message = " Last transform: Rotation in Y axis.";
         updateView();
 	}
 	
@@ -773,13 +774,13 @@ public class ProjTransfDialog extends JFrame {
 		this.getCurrentFrame();
 		double angle = cod * Double.valueOf(txtfRotZ.getText());
         geoTransform.addTransformation(new RotationInZ(angle));
-        message = "Rotation in Z axis.";
+        message = " Last transform: Rotation in Z axis.";
         updateView();
 	}
 	
 	
 //  ****************************************************************************
-//  Transla��es
+//  Translations
 //	****************************************************************************
 	
 	private void TranslationRight()
@@ -826,13 +827,14 @@ public class ProjTransfDialog extends JFrame {
 		
     	intFrame.getView().getController().compose();
     	intFrame.getView().getController().fit();
+    	((PrepViewState)intFrame.getView().getViewState()).setIdLastTransform(message);
     	desktop.getDesktopTextArea().addText(message);
 	}	
 	
 	
 	private InterfacePrep getCurrentFrame()
 	{
-		intFrame = (InterfacePrep)this.desktop.getDesktop().getSelectedFrame(); 
+		intFrame = (InterfacePrep)this.desktop.getDesktop().getSelectedFrame();
 		geoTransform = ((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform();
 		
 		if (this.transfType == 0)

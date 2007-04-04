@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
 import br.ufmg.dees.insane.ui.rich.prep.view.DesktopPrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.TextAreaPanel;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.PlaneFrameDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -67,6 +68,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     private Vertex newV;
     private Vertex[][] arrayVertex;
     private int interferences;
+    private PrepViewState state;
     
 //  ****************************************************************************
     
@@ -81,6 +83,7 @@ public class DrawFrameCommand implements Command, Cloneable {
         this.controller = (PrepControllerHE)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.state = (PrepViewState)this.intFrame.getView().getViewState();
         this.DesktopTextArea = this.desktop.getDesktopTextArea();
         this.vertexList.clear();
         this.edgeBroken.clear();
@@ -121,6 +124,11 @@ public class DrawFrameCommand implements Command, Cloneable {
         	}
         	this.drawEdges();
      
+			if (!state.getEdgeViewState().isLabelOn())
+			{
+				state.getEdgeViewState().setLabelOn(true);
+				da.repaint();
+			}
         	controller.compose();
         	controller.renumElements();
         	da.repaint();
