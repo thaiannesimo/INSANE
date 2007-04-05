@@ -26,6 +26,7 @@
 */
 package br.ufmg.dees.insane.model.xfemModel.enrichmentDetector;
 
+import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 
 /**
@@ -46,6 +47,6 @@ public abstract class PolyLineDetector extends EnrichmentDetector {
 	 * @see br.ufmg.dees.insane.model.xfemModel.enrichmentDetector.EnrichmentDetector#setEnrichedNodes(br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem)
 	 */
 	@Override
-	public abstract void setEnrichedNodes(EnrichmentItem enrItem);
+	public abstract void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model);
 
 }

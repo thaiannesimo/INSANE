@@ -26,6 +26,7 @@
 */
 package br.ufmg.dees.insane.model.xfemModel.enrichmentDetector;
 
+import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 
 /**
@@ -51,7 +52,7 @@ public class BallAroundPointDetect extends PointDetector {
 	 * @see br.ufmg.dees.insane.model.xfemModel.enrichmentDetector.PointDetector#setEnrichedNodes(br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem)
 	 */
 	@Override
-	public void setEnrichedNodes(EnrichmentItem enrItem) {
+	public void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model) {
 		// TODO Auto-generated method stub
 
 	}

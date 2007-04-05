@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.xfemModel.enrichmentDetector;
 import java.util.Iterator;
 import java.util.List;
 
+import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 
@@ -55,14 +56,14 @@ public class SplitElementDetect extends PolyLineDetector {
 	 * @see br.ufmg.dees.insane.model.xfemModel.enrichmentDetector.PolyLineDetector#setEnrichedNodes(br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem)
 	 */
 	@Override
-	public void setEnrichedNodes(EnrichmentItem enrItem) {
+	public void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model) {
 		// TODO Auto-generated method stub
 		// enrItem must be CrackInterior!!!
 		List<XFEMElement> elemList = (List<XFEMElement>) enrItem.getInteractedElements();
 		Iterator itElem = elemList.listIterator();
 		while(itElem.hasNext()){
 			XFEMElement elem = (XFEMElement) itElem.next();
-			elem.setEnrichmentForMyNodes(enrItem);
+			elem.setEnrichmentForMyNodes(enrItem,model);
 		}
 	}
 
