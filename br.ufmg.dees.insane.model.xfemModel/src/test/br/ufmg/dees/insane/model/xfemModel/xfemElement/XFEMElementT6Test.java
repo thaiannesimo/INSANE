@@ -12,7 +12,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.xfemModel.xfemelementNode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.shape.T6;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
