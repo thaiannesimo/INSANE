@@ -145,6 +145,8 @@ import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.NonLocalPrinc
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.BoundaryElementIncrement;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.CrackGrowthIncrementLaw;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.FixedIncrement;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentFunction.DiscontinuousFunction;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentFunction.EnrichmentFunction;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
@@ -158,7 +160,7 @@ import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropag
 import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.PhenomenaDetector;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElementT6;
-import br.ufmg.dees.insane.model.xfemModel.xfemelementNode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.shape.BFS;
 import br.ufmg.dees.insane.shape.CKZ;
 import br.ufmg.dees.insane.shape.Cowper;
@@ -356,7 +358,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					
 					Vertex geoEntityVertex;
 					
-//					EnrichmentFunction enrFunction;
+					EnrichmentFunction enrFunction;
 					
 					EnrichmentItem enrItem;
 					
@@ -1184,6 +1186,21 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if("GeoDescription".equals(qName)){
 						}
 						
+						//***TAGS FOR ENRICHMENT_FUNCTION_LIST DATA INPUT***
+						
+						// Read "<EnrichmentFunctionList ...>"
+						else if("EnrichmentFunctionList".equals(qName)){
+						}
+						
+						// Read "<DiscontinuousFunction ...>"
+						else if("DiscontinuousFunction".equals(qName)){
+							if (attributes.getValue("class").equals("EnrichmentFunction.DiscontinuousFunction")
+									|| attributes.getValue("class").equals("DiscontinuousFunction")){
+								enrFunction = new DiscontinuousFunction();
+								((EnrichmentFunction)enrFunction).setLabel(attributes.getValue("label"));
+							}
+						}
+						
 						//***TAGS FOR ENRICHMENT_ITEM_LIST DATA INPUT***
 						
 						// Read "<EnrichmentItemList ...>"
@@ -1207,6 +1224,10 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if("GEVertex".equals(qName)){
 						}
 						
+						// Read "<CTEnrichFns ...>"
+						else if("CTEnrichFns".equals(qName)){
+						}
+						
 						// Read "<CrackInterior ...>"
 						else if("CrackInterior".equals(qName)){
 							if (attributes.getValue("class").equals("EnrichmentItem.CrackInterior")
@@ -1224,8 +1245,12 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if("Tips".equals(qName)){
 						}
 						
-						// Read "<Tips ...>"
+						// Read "<InteractedElm ...>"
 						else if("InteractedElm".equals(qName)){
+						}
+						
+						// Read "<CIEnrichFns ...>"
+						else if("CIEnrichFns".equals(qName)){
 						}
 						
 						//***TAGS FOR CRACK_GROWTH_DIRECTION_LAW DATA INPUT***
@@ -2031,7 +2056,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							while (stk.hasMoreTokens()) {
 //XFEM -->
 								if(model instanceof XFemModel){
-									((XFEMElement)elm).addXFEMElmNode((XFEMElementNode)((XFemModel)model).getXFEMElmLabel(stk.nextToken()));
+									((XFEMElement)elm).addXFEMElmNode((XFEMElementNode)((XFemModel)model).getXFEMElmNodeLabel(stk.nextToken()));
 								}
 								else if(model instanceof FemModel){
 									elm.addNode(model.getNode(stk.nextToken()));
@@ -2295,6 +2320,17 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							}
 						}
 						
+						//***TAGS FOR ENRICHMENT_FUNCTION_LIST DATA INPUT***
+						
+						// Read "<EnrichmentFunctionList ...>"
+						else if("EnrichmentFunctionList".equals(qName)){
+						}
+						
+						// Read "<DiscontinuousFunction ...>"
+						else if("DiscontinuousFunction".equals(qName)){
+							((XFemModel)model).setEnrichmentFunction(enrFunction);
+						}
+						
 						//***TAGS FOR ENRICHMENT_ITEM_LIST DATA INPUT***
 						
 						// Read "<EnrichmentItemList ...>"
@@ -2314,6 +2350,16 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if("GEVertex".equals(qName)){
 							if(enrItem instanceof CrackTip){
 								((EnrichmentItem)enrItem).setMyGeometry(((XFemModel)model).getGeoEntity(content.toString()));
+							}
+						}
+						
+						// Read "<CTEnrichFns ...>"
+						else if("CTEnrichFns".equals(qName)){
+							if(enrItem instanceof CrackTip){
+								StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+								while (stk.hasMoreTokens()){
+									((EnrichmentItem)enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
+								}
 							}
 						}
 						
@@ -2343,6 +2389,16 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if("InteractedElm".equals(qName)){
 							if(enrItem instanceof CrackInterior){
 								((CrackInterior)enrItem).setInteractedElements((XFEMElement)((XFemModel)model).getElement(content.toString()));
+							}
+						}
+						
+						// Read "<CIEnrichFns ...>"
+						else if("CIEnrichFns".equals(qName)){
+							if(enrItem instanceof CrackInterior){
+								StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+								while (stk.hasMoreTokens()){
+									((EnrichmentItem)enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
+								}
 							}
 						}
 						
@@ -3098,6 +3154,33 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					}
 					elmNodeValues.appendChild(elmReactions);
 				}
+//XFEM
+				if(model instanceof XFemModel){
+					
+					XFEMElementNode xfemElmNode = ((XFemModel)model).getXFEMElmNodeLabel(node.getLabel());
+					
+					// Creating DOM elements "IsEnriched"
+					org.w3c.dom.Element elmIsEnriched = doc.createElement("IsEnriched");
+					elmIsEnriched.appendChild(doc.createTextNode(String.valueOf(xfemElmNode.getIsEnriched())));
+					elmNode.appendChild(elmIsEnriched);
+					
+					if(xfemElmNode.getIsEnriched() == 1){
+						
+						// Creating DOM elements "IsEnrichedWith"
+						org.w3c.dom.Element elmIsEnrichedWith = doc.createElement("IsEnrichedWith");
+						elmIsEnrichedWith.appendChild(doc.createTextNode(" "));
+						ListIterator enrItemsOfNode = xfemElmNode.getEnrichmentItemListOfNode().listIterator();
+						while(enrItemsOfNode.hasNext()){
+							EnrichmentItem eItem = (EnrichmentItem) enrItemsOfNode.next();
+							elmIsEnrichedWith.appendChild(doc.createTextNode(String.valueOf(eItem.getLabel())));
+							elmIsEnrichedWith.appendChild(doc.createTextNode(" "));
+						}
+						elmNode.appendChild(elmIsEnrichedWith);
+					}
+					
+				}
+				
+//XFEM
 			}
 			// End of creating DOM element "Node"
 
@@ -3423,6 +3506,16 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						elmTipSegment.appendChild(doc.createTextNode(" "));
 						elmTipSegment.appendChild(doc.createTextNode(String.valueOf(fmt.format(((CrackTip)enrItem).getTipSegment().getSecondPoint().getY()))));
 						elmEnrichmentItem.appendChild(elmTipSegment);
+						
+						//Creating DOM elements "IsOnElementEdge"
+						org.w3c.dom.Element elmIsOnElementEdge = doc.createElement("IsOnElementEdge");
+						elmIsOnElementEdge.appendChild(doc.createTextNode(String.valueOf(((CrackTip)enrItem).isOnElementEdge())));
+						elmEnrichmentItem.appendChild(elmIsOnElementEdge);
+						
+						//Creating DOM elements "IsOnNode"
+						org.w3c.dom.Element elmIsOnNode = doc.createElement("IsOnNode");
+						elmIsOnNode.appendChild(doc.createTextNode(String.valueOf(((CrackTip)enrItem).isOnNode())));
+						elmEnrichmentItem.appendChild(elmIsOnNode);
 					}
 				}
 				
@@ -3467,6 +3560,18 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmTensileStrength.appendChild(doc.createTextNode(String.valueOf(fmt.format(((CohesiveCrackPropagation)crackPropag).getTensileStrength()))));
 					elmCrackPropagation.appendChild(elmTensileStrength);
 				}
+				
+				// Creating DOM element "EnrichedNodesList"
+				org.w3c.dom.Element elmEnrichedNodesList = doc.createElement("EnrichedNodesList");
+				elmEnrichedNodesList.appendChild(doc.createTextNode(" "));
+				ListIterator enrichedNds = ((XFemModel)model).getEnrichedNodesList().listIterator();
+				while(enrichedNds.hasNext()){
+					XFEMElementNode nd = (XFEMElementNode) enrichedNds.next();
+					elmEnrichedNodesList.appendChild(doc.createTextNode(String.valueOf(nd.getLabel())));
+					elmEnrichedNodesList.appendChild(doc.createTextNode(" "));
+				}
+				elmModel.appendChild(elmEnrichedNodesList);
+				
 			}
 //XFEM <--
 
