@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.xfemModel.geometryEntity.GeometryEntity;
 import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropagation;
 import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.PhenomenaDetector;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemModel.xfemelementNode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -62,6 +62,7 @@ public class XFemModel extends FemModel {
 	private GeometryDescription geoDescription;
 	private List<EnrichmentItem> enrichmentItemList;
 	private List<EnrichmentFunction> enrichmentFunctionList;
+	private List<XFEMElementNode> enrichedNodesList;
 	private CrackGrowthDirectionLaw directionLaw;
 	private CrackGrowthIncrementLaw incrementLaw;
 	private List<XFEMElementNode> xfemElmNodesList;
@@ -78,6 +79,7 @@ public class XFemModel extends FemModel {
 		enrichmentItemList = new ArrayList<EnrichmentItem>();
 		enrichmentFunctionList = new ArrayList<EnrichmentFunction>();
 		xfemElmNodesList = new ArrayList<XFEMElementNode>();
+		enrichedNodesList = new ArrayList<XFEMElementNode>();
 		nStep = 0;
 	}
 
@@ -108,6 +110,25 @@ public class XFemModel extends FemModel {
 	public void setEnrichmentFunctionList(
 			List<EnrichmentFunction> enrichmentFunctionList) {
 		this.enrichmentFunctionList = enrichmentFunctionList;
+	}
+	
+	/**
+	 * @param enrichFunction The EnrichmentFunction to set.
+	 */
+	public void setEnrichmentFunction(EnrichmentFunction enrichFunction) {
+		if(!this.enrichmentFunctionList.contains(enrichFunction))
+			this.enrichmentFunctionList.add(enrichFunction);
+	}
+	
+	public EnrichmentFunction getEnrichmentFunctionLabel(String label){
+		ListIterator enrFns = this.getEnrichmentFunctionList().listIterator();
+		while(enrFns.hasNext()){
+			EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
+			if(enrFn.getLabel().equals(label)){
+				return (enrFn);
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -285,7 +306,7 @@ public class XFemModel extends FemModel {
 		if(this.nStep == 1){
 			this.treatMeshGeoInteractionPhase1();
 			this.treatMeshGeoInteractionPhase2();
-//			this.treatEnrichment();
+			this.treatEnrichment();
 //			this.resolveConflictsInEnrichment();
 //			this.resolveLinearDependencyForEnrichment();
 		}
@@ -326,7 +347,7 @@ public class XFemModel extends FemModel {
 		ListIterator enrItems = this.getEnrichmentItemList().listIterator();
 		while(enrItems.hasNext()){
 			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
-			enrItem.treatEnrichment();
+			enrItem.treatEnrichment(this);
 		}
 	}
 	
@@ -409,7 +430,7 @@ public class XFemModel extends FemModel {
 	 * @param label
 	 * @return
 	 */
-	public XFEMElementNode getXFEMElmLabel(String label){
+	public XFEMElementNode getXFEMElmNodeLabel(String label){
 		ListIterator elmNodes = this.getXFEMElmNodesList().listIterator();
 		while(elmNodes.hasNext()){
 			XFEMElementNode elmNode = (XFEMElementNode) elmNodes.next();
@@ -433,6 +454,41 @@ public class XFemModel extends FemModel {
 	 */
 	public void setXFEMElmNodesList(XFEMElementNode xfemElmNode){
 		this.xfemElmNodesList.add(xfemElmNode);
+	}
+
+	/**
+	 * @param enrichedNodesList The enrichedNodesList to set.
+	 */
+	public void setEnrichedNodesList(List<XFEMElementNode> enrichedNodesList) {
+		this.enrichedNodesList = enrichedNodesList;
+	}
+	
+	/**
+	 * Adds the provided XFEMElementNode enrichedNode to the
+	 * enrichedNodesList member.
+	 * @param enrichedNode The enriched node to set.
+	 */
+	public void setEnrichedNodesList(XFEMElementNode enrichedNode) {
+		if(!(this.enrichedNodesList.contains(enrichedNode))){
+			this.enrichedNodesList.add(enrichedNode);
+		}
+	}
+	
+	/**
+	 * @return Returns the enrichedNodesList.
+	 */
+	public List<XFEMElementNode> getEnrichedNodesList() {
+		return enrichedNodesList;
+	}
+
+	/**
+	 * Removes the provided XFEMElementNode aNode from 
+	 * enrichedNodesList member.
+	 * @param aNode The provided XFEMElementNode.
+	 */
+	public void removeNodeFromEnrichedNodesList(XFEMElementNode aNode){
+		while(this.enrichedNodesList.contains(aNode))
+			this.enrichedNodesList.remove(aNode);
 	}
 
 	/**
