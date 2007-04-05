@@ -26,12 +26,14 @@
 */
 package br.ufmg.dees.insane.model.xfemModel.enrichmentFunction;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemModel.xfemelementNode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 
 /**
  * @author Kelson Wolff
@@ -44,7 +46,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	protected int number;
+	protected String label;
 	protected List<EnrichmentItem> myEnrItems;
 	EnrichmentItem activeEnrItem;
 	
@@ -54,9 +56,27 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	 */
 	public EnrichmentFunction() {
 		super();
-		// TODO Auto-generated constructor stub
+		this.label = null;
+		this.myEnrItems = new ArrayList<EnrichmentItem>();
+		this.activeEnrItem = null;
 	}
 	
+
+	/**
+	 * @return Returns the label.
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+
+	/**
+	 * @param label The label to set.
+	 */
+	public void setLabel(String label) {
+		this.label = label;
+	}
+
 
 	/**
 	 * @return Returns the activeEnrItem.
@@ -94,7 +114,22 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	 * @param enrItem The enrichment item to set.
 	 */
 	public void setMyEnrItem(EnrichmentItem enrItem){
-		this.getMyEnrItems().add(enrItem);
+		if(!this.myEnrItems.contains(enrItem)){
+			this.getMyEnrItems().add(enrItem);
+		}
+	}
+	
+	/**
+	 * If the myEnrItems List parameter contains the provided enrItem, then
+	 * sets the provided EnrichmentItem enrItem to the activeEnrItem parameter.
+	 */
+	public void findActiveEnrichmentItem(EnrichmentItem enrItem){
+		ListIterator enrItemsList = this.myEnrItems.listIterator();
+		while(enrItemsList.hasNext()){
+			EnrichmentItem enrichItem = (EnrichmentItem) enrItemsList.next();
+			if(enrichItem.equals(enrItem))
+				this.setActiveEnrItem(enrichItem);
+		}
 	}
 	
 	
