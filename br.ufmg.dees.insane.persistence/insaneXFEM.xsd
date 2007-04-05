@@ -19,7 +19,7 @@
 	            <xs:sequence>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
-                	<xs:element minOccurs="0" ref="IterativeStrategyList"/>
+                	<xs:element minOccurs="0" ref="IteractiveStrategyList"/>
                 	<xs:element minOccurs="0" ref="ChangeLoadFactor"/>
                 	<xs:element minOccurs="0" ref="ChangeTolerance"/>
                 	<xs:element minOccurs="0" ref="ChangeNumMaxIterations"/>
@@ -43,14 +43,14 @@
 	    <xs:element name="NumMaxIterations" type="xs:integer"/>
 	    <xs:element name="Tolerance" type="xs:double"/>
 	    <xs:element name="ConvergenceType" type="xs:integer"/>
-	    <xs:element name="IterativeStrategyList">
+	    <xs:element name="IteractiveStrategyList">
 	        <xs:complexType>
 	            <xs:sequence>
-	                <xs:element maxOccurs="unbounded" ref="IterativeStrategy"/>
+	                <xs:element maxOccurs="unbounded" ref="IteractiveStrategy"/>
 	            </xs:sequence>
 	        </xs:complexType>
 	    </xs:element>
-	    <xs:element name="IterativeStrategy">
+	    <xs:element name="IteractiveStrategy">
 	        <xs:complexType>
 	            <xs:sequence>
 	                <xs:element minOccurs="0" ref="NodeControl"/>
@@ -81,6 +81,7 @@
                 <xs:element ref="ElementList"/>
                 <xs:element minOccurs="0" ref="GeometryDescription"/>
                 <xs:element minOccurs="0" ref="GeometryEntityList"/>
+                <xs:element minOccurs="0" ref="EnrichmentFunctionList"/>
                 <xs:element minOccurs="0" ref="EnrichmentItemList"/>
                 <xs:element minOccurs="0" ref="CrackGrowthDirectionLaw"/>
                 <xs:element minOccurs="0" ref="CrackGrowthIncrementLaw"/>
@@ -398,6 +399,21 @@
     <xs:element name="Vertices" type="xs:string"/>
     <xs:element name="GeoDescription" type="xs:NCName"/>
 
+<!-- XML Schema for ENRICHMENT_FUNCTION_LIST -->
+
+	<xs:element name="EnrichmentFunctionList">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="1" ref="DiscontinuousFunction"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="DiscontinuousFunction">
+        <xs:complexType>
+            <xs:attribute name="class" type="xs:NCName" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
 
 <!-- XML Schema for ENRICHMENT_ITEM_LIST -->
 
@@ -420,18 +436,21 @@
         <xs:complexType>
             <xs:sequence>
                 <xs:element ref="GEVertex"/>
+                <xs:element minOccurs="0" ref="CTEnrichFns"/>
             </xs:sequence>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
     <xs:element name="GEVertex" type="xs:string"/>
+    <xs:element name="CTEnrichFns" type="xs:string"/>
     <xs:element name="CrackInterior">
         <xs:complexType>
             <xs:sequence>
                 <xs:element ref="GELinear"/>
                 <xs:element ref="Tips"/>
                 <xs:element ref="InteractedElm"/>
+                <xs:element minOccurs="0" ref="CIEnrichFns"/>
             </xs:sequence>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
@@ -440,7 +459,8 @@
     <xs:element name="GELinear" type="xs:string"/>
     <xs:element name="Tips" type="xs:string"/>
     <xs:element name="InteractedElm" type="xs:string"/>
-
+    <xs:element name="CIEnrichFns" type="xs:string"/>
+    
 <!-- XML Schema for CRACK_GROWTH_DIRECTION_LAW -->
 	
 	<xs:element name="CrackGrowthDirectionLaw">
