@@ -27,13 +27,15 @@
 package br.ufmg.dees.insane.model.xfemModel.xfemElement;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
-import br.ufmg.dees.insane.model.xfemModel.xfemelementNode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * @author Kelson Wolff
@@ -233,6 +235,35 @@ public class XFEMElementT6 extends XFEMTriangular {
 		clone.setElementValues(this.getElementValues());
 		
 		return clone;
+	}
+	
+	@Override
+	public List<Segment> getSegmentedEdgesCorners(){
+		List<Segment> segments = new ArrayList<Segment>();
+		
+		List<IPoint3d> pts = new ArrayList<IPoint3d>();
+		for(int i=0; i<3; i++){
+			XFEMElementNode node = (XFEMElementNode)this.getIncidence().get(2*i);
+			IPoint3d point = new IPoint3d(node.getX(),node.getY());
+			pts.add(point);
+		}
+		
+		for(int i=0; i<pts.size(); i++){
+			Segment s = new Segment();
+			if(i<(pts.size()-1)){
+				s.setFirstPoint((IPoint3d)pts.get(i));
+				s.setSecondPoint((IPoint3d)pts.get(i+1));
+			}
+			if(i == (pts.size()-1)){
+				s.setFirstPoint((IPoint3d)pts.get(i));
+				s.setSecondPoint((IPoint3d)pts.get(0));	
+			}
+			double x = s.getSecondPoint().getX()-s.getFirstPoint().getX();
+			double y = s.getSecondPoint().getY()-s.getFirstPoint().getY();
+			s.setVector(new IPoint3d(x,y));
+			segments.add(s);
+		}
+		return segments;
 	}
 
 }

@@ -37,9 +37,11 @@ import java.util.Map;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
+import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
-import br.ufmg.dees.insane.model.xfemModel.xfemelementNode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.xfem.Line;
@@ -256,7 +258,7 @@ public abstract class XFEMElement extends ParametricElement {
 		ListIterator nodes = incid.listIterator();
 		while(nodes.hasNext()){
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
-			labels.add(node.getLabel());
+			labels.add(node.getNode().getLabel());
 		}
 		String[] faceLabels = new String[this.getNbNodesFace()];
 		ListIterator lbls = labels.listIterator();
@@ -284,7 +286,7 @@ public abstract class XFEMElement extends ParametricElement {
 		ListIterator nodes = incid.listIterator();
 		while(nodes.hasNext()){
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
-			labels.add(node.getLabel());
+			labels.add(node.getNode().getLabel());
 		}
 		ListIterator lbls = labels.listIterator();
 		for(int i=0; i<this.getNbFaces(); i++){
@@ -403,10 +405,14 @@ public abstract class XFEMElement extends ParametricElement {
 	}
 
 	/**
-	 * 
-	 * @param enrItem
+	 * Gets the incidence member and enriches each node that belongs
+	 * to this XFEMElement. If a node is located on an edge that holds
+	 * the crack tip, so this node isn't enriched. Sets the enriched
+	 * nodes to enrichedNodesList member of provided XFemModel model.
+	 * @param enrItem The provided EnrichmentItem.
+	 * @param model The provided XFemModel.
 	 */
-	public abstract void setEnrichmentForMyNodes(EnrichmentItem enrItem);
+	public abstract void setEnrichmentForMyNodes(EnrichmentItem enrItem, XFemModel model);
 	
 	/**
 	 * Returns true if provided point testPoint is on any edge of this
@@ -624,6 +630,88 @@ public abstract class XFEMElement extends ParametricElement {
 	public void update() {
 		// TODO Auto-generated method stub
 		super.update();
+	}
+	
+	/**
+	 * Makes segments from the edges of this XFEMElement and
+	 * returns a List holding these segments. The segments are
+	 * defined by each node from incidence and its next neighbor
+	 * computed in ccw direction.
+	 * @return A List holding segments created from the edges
+	 * of this XFEMElement.
+	 */
+	public List<Segment> getSegmentedEdges(){
+		List<Segment> segments = new ArrayList<Segment>();
+		
+		List<IPoint3d> pts = new ArrayList<IPoint3d>();
+		ListIterator incid = this.getIncidence().listIterator();
+		while(incid.hasNext()){
+			XFEMElementNode node = (XFEMElementNode) incid.next();
+			IPoint3d point = new IPoint3d(node.getX(),node.getY());
+			pts.add(point);
+		}
+		
+		for(int i=0; i<pts.size(); i++){
+			Segment s = new Segment();
+			if(i<(pts.size()-1)){
+				s.setFirstPoint((IPoint3d)pts.get(i));
+				s.setSecondPoint((IPoint3d)pts.get(i+1));
+			}
+			if(i == (pts.size()-1)){
+				s.setFirstPoint((IPoint3d)pts.get(i));
+				s.setSecondPoint((IPoint3d)pts.get(0));	
+			}
+			double x = s.getSecondPoint().getX()-s.getFirstPoint().getX();
+			double y = s.getSecondPoint().getY()-s.getFirstPoint().getY();
+			s.setVector(new IPoint3d(x,y));
+			segments.add(s);
+		}
+		return segments;
+	}
+	
+	/**
+	 * Makes segments from the edges of this XFEMElement and
+	 * returns a List holding these segments. The segments are
+	 * defined by each corner node from incidence and next corner
+	 * node computed in ccw direction.
+	 * @return A List holding segments created from the edges
+	 * of this XFEMElement.
+	 */
+	public abstract List<Segment> getSegmentedEdgesCorners();
+	
+	/**
+	 * Gets the edge's incidence in which is located the provided
+	 * crack tip.
+	 * @param cTip The provided crack tip.
+	 * @return A list holding the nodes that composes the element 
+	 * edge on which is located the provided crack tip. 
+	 */
+	public List<XFEMElementNode> getTipEdgeIncidence(CrackTip cTip) {
+		List<XFEMElementNode> nodesList = new ArrayList<XFEMElementNode>();
+		IPoint3d cTipPoint = new IPoint3d(cTip.getTip().getCoordinates(0),cTip.getTip().getCoordinates(1));
+		int i = 0;
+		int index = 0;
+		boolean found = false;
+		ListIterator segs = this.getSegmentedEdgesCorners().listIterator();
+		while(segs.hasNext() && !found){
+			i = i + 1;
+			Segment seg = (Segment) segs.next();
+			if(seg.on(cTipPoint)){
+				index = i;
+				found = true;
+			}
+		}	
+		String[][] nodeLabels = this.getFacesIncidenceArray();
+		for(int j=0; j<nodeLabels.length; j++){
+			String labelNode = nodeLabels[index - 1][j];
+			ListIterator nodes = this.getIncidence().listIterator();
+			while(nodes.hasNext()){
+				XFEMElementNode node = (XFEMElementNode) nodes.next();	
+				if(labelNode.equals(node.getNode().getLabel()))
+					nodesList.add(node);
+			}
+		}
+		return nodesList;
 	}
 
 }

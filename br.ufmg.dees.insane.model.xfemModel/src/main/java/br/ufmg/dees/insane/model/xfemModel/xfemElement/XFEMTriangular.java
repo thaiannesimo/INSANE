@@ -28,13 +28,19 @@ package br.ufmg.dees.insane.model.xfemModel.xfemElement;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.model.xfemModel.XFemModel;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
+import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropagation;
+import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -42,6 +48,7 @@ import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.extrapolation.TriangularLagrangeanExtrapolation2D;
 import br.ufmg.dees.insane.util.numericalIntegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * @author Kelson Wolff
@@ -185,9 +192,57 @@ public abstract class XFEMTriangular extends XFEMElement {
 	 * @see br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement#setEnrichmentForMyNodes(br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem)
 	 */
 	@Override
-	public void setEnrichmentForMyNodes(EnrichmentItem enrItem) {
+	public void setEnrichmentForMyNodes(EnrichmentItem enrItem, XFemModel model) {
 		// TODO Auto-generated method stub
-		
+		if(model.getCrackPropagation() instanceof CohesiveCrackPropagation){
+			if(enrItem instanceof CrackInterior){
+				ListIterator tips = ((CrackInterior)enrItem).getMyTips().listIterator();
+				while(tips.hasNext()){
+					CrackTip tip = (CrackTip) tips.next();
+					if(!tip.isStillInTipElement() && tip.isOnElementEdge()){
+						// Enriches all non-conflicting nodes that belongs to this XFEMElement
+						ListIterator nodes = this.getIncidence().listIterator();
+						List<XFEMElementNode> tipEdgeNodes = this.getTipEdgeIncidence(tip);
+						while(nodes.hasNext()){
+							XFEMElementNode node = (XFEMElementNode) nodes.next();
+							if(!tipEdgeNodes.contains(node))
+								node.isEnrichedWith(enrItem, model);
+						}
+					}	
+				}
+			}
+		}
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//		if(model.getCrackPropagation() instanceof CohesiveCrackPropagation){
+//			List<CrackTip> interactedTips = new ArrayList<CrackTip>();
+//			List<XFEMElementNode> tipEdgeNodes = new ArrayList<XFEMElementNode>();
+//			ListIterator enrItems = model.getEnrichmentItemList().listIterator();
+//			while(enrItems.hasNext()){
+//				EnrichmentItem enrichItem = (EnrichmentItem) enrItems.next();
+//				if(enrichItem instanceof CrackTip){
+//					CrackTip cTip = (CrackTip)enrichItem;
+//					IPoint3d tipPoint = new IPoint3d(cTip.getTip().getCoordinates(0),cTip.getTip().getCoordinates(1));
+//					if(this.isOnEdge(tipPoint)){
+//						interactedTips.add(cTip);
+//						tipEdgeNodes.addAll(this.getTipEdgeIncidence(cTip));
+//					}	
+//				}
+//			}
+//			ListIterator interTips = interactedTips.listIterator();
+//			while(interTips.hasNext()){
+//				CrackTip crTip = (CrackTip) interTips.next();
+//				ListIterator nodes = this.getIncidence().listIterator();
+//				while(nodes.hasNext()){
+//					XFEMElementNode node = (XFEMElementNode) nodes.next();
+//					if(!tipEdgeNodes.contains(node))
+//						node.isEnrichedWith(crTip.getMyCrackInterior(),model);
+//				}
+//			}
+//		}
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	}
+	
+	@Override
+	public abstract List<Segment> getSegmentedEdgesCorners();
 
 }
