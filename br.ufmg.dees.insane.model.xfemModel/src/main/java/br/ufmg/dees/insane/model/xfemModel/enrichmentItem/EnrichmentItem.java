@@ -168,6 +168,16 @@ public abstract class EnrichmentItem implements java.io.Serializable{
 			enrFn.setMyEnrItem(this);
 		}
 	}
+	
+	/**
+	 * @param myEnrichFn The EnrichmentFunction to set.
+	 */
+	public void setMyEnrichFn(EnrichmentFunction myEnrichFn) {
+		if(!this.getMyEnrichFns().contains(myEnrichFn)){
+			this.myEnrichFns.add(myEnrichFn);
+			myEnrichFn.setMyEnrItem(this);
+		}
+	}
 
 
 	/**
@@ -180,10 +190,13 @@ public abstract class EnrichmentItem implements java.io.Serializable{
 	
 	/**
 	 * Gets the enrichment detector that belongs to this
-	 * enrichment item and it sets enriched nodes.
+	 * enrichment item and it sets enriched nodes. Then, 
+	 * adds the enriched nodes to enrichedNodesList member
+	 * of provided XFemModel model.
+	 * @param model The provided XFemModel.
 	 */
-	public void treatEnrichment(){
-		this.getMyEnrDetector().setEnrichedNodes(this);
+	public void treatEnrichment(XFemModel model){
+		this.getMyEnrDetector().setEnrichedNodes(this,model);
 	}
 	
 	

@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.xfemModel.enrichmentDetector.ElementAroundPoint
 import br.ufmg.dees.insane.model.xfemModel.geometryEntity.PiecewiseLinear;
 import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertex;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemModel.xfemelementNode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.xfem.Line;
@@ -306,7 +306,7 @@ public class CrackTip extends EnrichmentItem {
 		if(this.isStillInTipElement()){
 			currentTipElement.setStateOfElement();
 			this.myCrackInterior.updateMyGeometry();
-			this.setStillInTipElement(false);
+			//this.setStillInTipElement(false);
 		}
 		else{
 			// The tip left old tip element !!!
@@ -314,10 +314,13 @@ public class CrackTip extends EnrichmentItem {
 			// erase enrichment items of old tip-element before updating
 			currentTipElement.eraseListOfEnrichmentItems();
 			// erase enrichment items of old tip-element's nodes before updating
-			for(int i=0; i<currentTipElement.getNbNodes(); i++){
-				XFEMElementNode elmNode = (XFEMElementNode)currentTipElement.getIncidence().get(i);
-				elmNode.eraseListOfEnrichmentItems();
+			if(!(dirLaw instanceof NonLocalPrincipalStressDirection) && !(incLaw instanceof BoundaryElementIncrement)){
+				for(int i=0; i<currentTipElement.getNbNodes(); i++){
+					XFEMElementNode elmNode = (XFEMElementNode)currentTipElement.getIncidence().get(i);
+					elmNode.eraseListOfEnrichmentItems();
+				}
 			}
+
 			List<XFEMElement> elems;
 			if((dirLaw instanceof NonLocalPrincipalStressDirection) && (incLaw instanceof BoundaryElementIncrement)){
 				elems = this.defineNewTipElements();
@@ -419,7 +422,7 @@ public class CrackTip extends EnrichmentItem {
 			this.interactedElements.clear();
 			this.setInteractedElements(newTipElem);
 			// ATTENTION, FIXED ENRICHMENT AREA !!!
-			newTipElem.setEnrichmentForMyNodes(this);
+			newTipElem.setEnrichmentForMyNodes(this,model);
 			
 			// 2. Enrich new split-elements with the tip's associated CrackInterior
 			ListIterator i = newSplitElems.listIterator();
@@ -427,9 +430,24 @@ public class CrackTip extends EnrichmentItem {
 				XFEMElement e = (XFEMElement) i.next();
 				e.isEnrichedWith(this.getMyCrackInterior());
 				this.myCrackInterior.setInteractedElements(e);
-				e.setEnrichmentForMyNodes(this.getMyCrackInterior());
 			}
 			
+			if((dirLaw instanceof NonLocalPrincipalStressDirection) && (incLaw instanceof BoundaryElementIncrement)){
+				int index = this.getMyCrackInterior().getInteractedElements().size();
+				if(index >= 2){
+					XFEMElement currentSplitedElm = this.getMyCrackInterior().getInteractedElements().get(index - 2);
+					currentSplitedElm.setEnrichmentForMyNodes(this.getMyCrackInterior(),model);
+				}
+			}
+			else{
+				i = newSplitElems.listIterator();
+				while(i.hasNext()){
+					XFEMElement e = (XFEMElement) i.next();
+					e.setEnrichmentForMyNodes(this.getMyCrackInterior(),model);
+				}
+			}
+			
+
 			// ***********************************************************************
 			// *****             Resolve conflicts in enrichment                  ****
 			// ***********************************************************************

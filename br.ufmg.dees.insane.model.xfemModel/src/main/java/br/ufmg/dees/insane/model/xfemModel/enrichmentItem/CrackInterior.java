@@ -303,13 +303,14 @@ public class CrackInterior extends EnrichmentItem {
 	 * @param e The provided XFEMElement e.
 	 */
 	public void treatMeshGeoInteraction(XFEMElement e){
-		if(this.interactsWith(e)){
-			e.isEnrichedWith(this);
-			this.setInteractedElements(e);
-			ListIterator tips = this.getMyTips().listIterator();
-			while(tips.hasNext()){
-				CrackTip tip = (CrackTip) tips.next();
-				tip.setInteractedElements(e);
+		ListIterator cTips = this.getMyTips().listIterator();
+		while(cTips.hasNext()){
+			CrackTip cTip = (CrackTip) cTips.next();
+			Vertex tip = cTip.getTip();
+			if(this.interactsWith(e) && tip.isInside(e)){
+				e.isEnrichedWith(this);
+				this.setInteractedElements(e);
+				cTip.setInteractedElements(e);
 			}
 		}
 	}
