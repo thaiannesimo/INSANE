@@ -24,7 +24,7 @@
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 *
 */
-package br.ufmg.dees.insane.model.xfemModel.xfemelementNode;
+package br.ufmg.dees.insane.model.xfemModel.xfemElementNode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +32,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
@@ -68,7 +69,6 @@ public class XFEMElementNode extends ElementNode {
 		super(n);
 		// TODO Auto-generated constructor stub
 		this.elementsThatIbelongTo = new ArrayList<XFEMElement>();
-		this.label = n.getLabel();
 		this.isEnriched = 0;
 		this.isUpdated = false;
 		this.enrichmentItemListOfNode = new ArrayList<EnrichmentItem>();
@@ -198,23 +198,29 @@ public class XFEMElementNode extends ElementNode {
 	}
 	
 	/**
-	 * If this XFEMElementNode is enriched with Enrichment Item enrItem, 
-	 * then insert enrItem into the list of Enrichment Items.
-	 * Also sets member isEnriched equals to 1.
+	 * If this XFEMElementNode is enriched with EnrichmentItem enrItem, 
+	 * then insert enrItem into the list of Enrichment Items and insert
+	 * this XFEMElementNode into the list of enriched nodes belonging to
+	 * provided XFemModel model. Also sets member isEnriched equals to 1.
 	 * @param enrItem The provided Enrichment Item.
+	 * @param model The provided XFemModel.
 	 */
-	public void isEnrichedWith(EnrichmentItem enrItem){
-		if(this.enrichmentItemListOfNode == null){
-			this.enrichmentItemListOfNode = new ArrayList<EnrichmentItem>();
-		}
-		ListIterator liEnrItem = this.getEnrichmentItemListOfNode().listIterator(this.getEnrichmentItemListOfNode().indexOf(enrItem));
-		ListIterator liEnd = this.getEnrichmentItemListOfNode().listIterator(this.getEnrichmentItemListOfNode().size() - 1);
-		if(liEnrItem == liEnd){
+	public void isEnrichedWith(EnrichmentItem enrItem, XFemModel model){
+		if(!(this.enrichmentItemListOfNode.contains(enrItem))){
 			this.enrichmentItemListOfNode.add(enrItem);
 		}
 		this.setIsEnriched(1);
 		
-		//this->domain->setEnrichedNodesList(this);
+		model.setEnrichedNodesList(this);
+	}
+	
+	/**
+	 * Removes the provided EnrichmentItem enrItem from
+	 * enrichmentItemListOfNode member.
+	 * @param enrItem The provided Enrichment Item.
+	 */
+	public void deleteEnrichmentItem(EnrichmentItem enrItem){
+		this.enrichmentItemListOfNode.remove(enrItem);
 	}
 	
 	/**
@@ -280,6 +286,20 @@ public class XFEMElementNode extends ElementNode {
 //		00555   // ----------------------------------------------------------------------------
 //		00556   */
 //		00557 }
+	}
+	
+	/**
+	 * Compares the provided label with label of this
+	 * XFEMElementNode. If it matches, returns this
+	 * XFEMElementNode, else returns null.
+	 * @param label The provided label.
+	 * @return This XFEMElementNode if its label matches
+	 * with provided label or null if it don't matches.
+	 */
+	public XFEMElementNode getNode(String label){
+		if(this.getLabel().equals(label))
+			return this;
+		return null;
 	}
 
 }
