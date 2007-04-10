@@ -29,14 +29,11 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.awt.Point;
 import java.util.ArrayList;
-
-import javax.swing.JInternalFrame;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
@@ -54,95 +51,167 @@ public class AddAreaMouseCommand implements Command, Cloneable {
 	
     private InterfacePrep intFrame;
     private DesktopPrep desktop;
-    private DrawingArea da;
+    @SuppressWarnings("unused")
+	private DrawingArea da;
     private PrepControllerHE controller;
     private ArrayList selected = new ArrayList();
+    private ArrayList<Vertex> vertexFace = new ArrayList<Vertex>();
+    private ArrayList<Edge> edgeList = new ArrayList<Edge>();
     private TextAreaPanel DesktopTextArea;
-    @SuppressWarnings("unused")
+	@SuppressWarnings("unused")
 	private HalfEdgePrepModel modelHE;
-    @SuppressWarnings("unused")
+	@SuppressWarnings("unused")
 	private Vertex vStart, vEnd;
-    private int clicks = 0;
-    private Point pView;
+    private String msg = "";
     
 //  ****************************************************************************
 	
-    /** This command break a frame at a especified node. */
-    public AddAreaMouseCommand(JInternalFrame parent)
-    {
-    	this.intFrame = (InterfacePrep)parent;
-        this.controller = (PrepControllerHE)this.intFrame.getView().getController();
-        this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
-        this.desktop = this.intFrame.getDesktopFrame();
-        this.DesktopTextArea = this.desktop.getDesktopTextArea();
-    }  
+    /** The defalut Constructor */
+    public AddAreaMouseCommand() {}  
     
 //  ****************************************************************************
 	
     /** The execute method. */
     public void execute()
     {
-        // Obtem os segmentos dos contorno
-        this.getLinesSegments();
-        
-        String msg = "\nCliques = " + clicks;
-        DesktopTextArea.addText(msg);
-        
+        this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+        this.selected = controller.getSelection();
+        this.da = this.intFrame.getView().getDrawingArea();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.DesktopTextArea = this.desktop.getDesktopTextArea();
+        this.vertexFace.clear();
+        this.edgeList.clear();
 
-    	// limpa as listas
-		selected.clear();
-		controller.renumElements();
-		controller.compose();
-		controller.getModel().update();
-		desktop.addToUndo((Command)this.clone());
-    }   
+    	if (!selected.isEmpty())
+    	{	
+    		makeListOfEdges();
+    		
+    		//makeListOfVertex();
+    		
+    		setOrientation();
+    		
+    		updateModel();
+    		
+    		selected.clear();
+    		
+    		desktop.addToUndo((Command)this.clone());
+    	}
+    }  
     
 //  ****************************************************************************
     
-    private void getLinesSegments()
+    /** Makes a list with the selected edges. */
+    private void makeListOfEdges()
     {
-    	pView = da.getViewPoint();
-    	Object obj = (Object)controller.getRepresents(pView);
+    	Object obj;
     	
-    	if (vStart == null)
-    	{
-    		if (obj instanceof Vertex)
-    		{
-    			vStart = (Vertex)obj;
-    			PreviewLineCommand pl = new PreviewLineCommand(intFrame);
-    			pl.setInitialPoint(pView);
-    			da.setMovedCommand(pl);
-    			da.setRepainting(true);
-    			DesktopTextArea.addText("Especify the second point: ");
-    			clicks++;
-    		}
-    		else
-    		{
-    			String msg = "You must select the initial vertex.";
-    			JOptionPane.showMessageDialog(null, msg,
-    					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
-    		}
-    	}
-    	else
-    	{
-        	if (obj instanceof Vertex)
-        	{
-        		vEnd = (Vertex)obj;
-    			PreviewLineCommand pl = new PreviewLineCommand(intFrame);
-    			pl.setInitialPoint(pView);
-    			da.setMovedCommand(pl);
-    			da.setRepainting(true);
-    			DesktopTextArea.addText("Especify the second point: ");
-        		clicks++;
-        	}
-        	else
-        	{
-            	String msg = "You must select the final vertex.";
-            	JOptionPane.showMessageDialog(null, msg,
-    				"Alert Message", JOptionPane.INFORMATION_MESSAGE);
-        	}
-    	}
+		for (int i=0; i<selected.size(); i++)
+		{
+			obj = (Object)selected.get(i);
+			if (obj instanceof Edge)
+			{
+				edgeList.add((Edge)obj);
+			}
+		}
+    }
+    
+//  ****************************************************************************
+    
+    /** Makes a list with the vertex of the selected edges. */
+    @SuppressWarnings("unused")
+	private void makeListOfVertex()
+    {
+    	Object obj;
+    	Edge edge;
+    	Vertex v1, v2;
+		for (int i=0; i<selected.size(); i++)
+		{
+			obj = (Object)selected.get(i);
+			if (obj instanceof Edge)
+			{
+				edge = (Edge)obj;
+				v1 = edge.getVStart();
+				if (!vertexFace.contains(v1))
+					vertexFace.add(v1);
+	    	
+				v2 = edge.getVEnd();
+				if (!vertexFace.contains(v2))
+					vertexFace.add(v2);
+			}
+		}
+		
+		msg = "The vertex in the area are: ";
+		for (int i=0; i<vertexFace.size(); i++)
+		{
+			msg += "v " + vertexFace.get(i).getId() + "  |  ";
+		}
+		DesktopTextArea.addText(msg);
+    }
+    
+    
+//  ****************************************************************************
+    
+    /** Makes a list with the vertex of the selected edges. */
+    private void setOrientation()
+    {
+    	//Object obj;
+    	Edge edgeNext, edgePrev;
+    	Vertex e1Vi, e1Vf, e2Vi, e2Vf;
+    	
+		for (int i=0; i<edgeList.size(); i++)
+		{
+			edgePrev = edgeList.get(i);
+			
+			if (i == edgeList.size()-1)
+			{
+				edgeNext = edgeList.get(0);
+			}
+			else
+			{
+				edgeNext = edgeList.get(i+1);
+			}
+			
+			e1Vi = edgePrev.getVStart();
+			e1Vf = edgePrev.getVEnd();
+			
+			e2Vi = edgeNext.getVStart();
+			e2Vf = edgeNext.getVEnd();
+			
+			// case 1
+			if ( e2Vi.equals(e1Vi) );
+			{
+				edgePrev.setVStart(e1Vf);
+				edgePrev.setVEnd(e1Vi);
+			}
+			
+			// case 2
+			if ( e2Vf.equals(e1Vi) );
+			{
+				edgePrev.setVStart(e1Vf);
+				edgePrev.setVEnd(e1Vi);
+				
+				edgeNext.setVStart(e2Vf);
+				edgeNext.setVEnd(e2Vi);
+			}
+			
+			// case 3
+			if ( e2Vf.equals(e1Vf) );
+			{
+				edgeNext.setVStart(e2Vf);
+				edgeNext.setVEnd(e2Vi);
+			}
+		}
+		DesktopTextArea.addText("\nVerifique as arestas");
+    }
+    
+//  ****************************************************************************    
+    
+    /** Updates de model and drawing area. */
+    private void updateModel()
+    {    
+		controller.renumElements();
+		controller.compose();
+		controller.getModel().update();
     }
 
 //  ****************************************************************************

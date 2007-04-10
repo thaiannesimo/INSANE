@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.AxisDrawPerspective;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
+import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.PointDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
@@ -151,20 +152,20 @@ public class PrepControllerHE implements Controller {
 
         
 	 	// Draws the Points
+        MarkDraw markVertex = null;
         Vertex vert;
-        g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         ListIterator pts = pointsDrawList.listIterator();
         while(pts.hasNext())
         {
-            drawObj = (Draw)pts.next();
-            obj = (Object)drawObj.getRepresents();
+        	markVertex = (MarkDraw)pts.next();
+            obj = (Object)markVertex.getRepresents();
             vert = (Vertex)obj;
 
             if (vert.getState().isVisible() == true)
             {
             	g.setColor(this.state.getVertexViewState().getMarkColor());
-            	drawObj.setScale(5);
-            	drawObj.draw(g);
+            	markVertex.draw(g);
             	if (this.state.getVertexViewState().isLabelOn())
             	{
             		g.setColor(this.state.getVertexViewState().getLabelColor());
@@ -179,8 +180,8 @@ public class PrepControllerHE implements Controller {
             			label.setString(vert.getId());
             		}
             		label.setFontSize(state.getVertexViewState().getTextSize());
-            		label.setCentre(drawObj.getLocation());
-            		label.setLocation(new Point(drawObj.getLocation().x+7, drawObj.getLocation().y-7));
+            		label.setCentre(markVertex.getLocation());
+            		label.setLocation(new Point(markVertex.getLocation().x+7, markVertex.getLocation().y-7));
             		drawLbl = (Draw)label;
             		drawLbl.draw(g);
             	}
@@ -200,10 +201,12 @@ public class PrepControllerHE implements Controller {
     	// add the vertex
         if (obj instanceof Vertex)
         {
-        	Vertex vertice = (Vertex)obj;
-            p = da.getViewPoint(vertice.getCoords().x,vertice.getCoords().y);
-            model.getDataStructure().addVertexInPSList(vertice);
-            pointsDrawList.add(new PointDraw(p, vertice));
+        	Vertex vert = (Vertex)obj;
+            p = da.getViewPoint(vert.getCoords().x,vert.getCoords().y);
+            model.getDataStructure().addVertexInPSList(vert);
+            int size =  this.state.getVertexViewState().getMarkType();
+            byte type = this.state.getVertexViewState().getMarkType();
+            pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,vert));
         }
         
         // add the edge
@@ -242,7 +245,9 @@ public class PrepControllerHE implements Controller {
       {
     	  vert = (Vertex)itr_vert.next();
     	  p = this.getPointTransformed(vert.getCoords());
-    	  pointsDrawList.add(new PointDraw(p, vert));  
+          int size =  this.state.getVertexViewState().getMarkType();
+          byte type = this.state.getVertexViewState().getMarkType();
+    	  pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,vert));
       }
       
       
@@ -854,17 +859,17 @@ public class PrepControllerHE implements Controller {
         if (pointsDrawList.size() >= 2){
             Point leftUp = new Point();
             Point rightDown = new Point();
-            PointDraw po;
+            MarkDraw po;
             
             ListIterator pts = pointsDrawList.listIterator();
-            po = (PointDraw)pts.next();
+            po = (MarkDraw)pts.next();
             leftUp.x = po.getLocation().x;
             leftUp.y = po.getLocation().y;
             rightDown.x = po.getLocation().x;
             rightDown.y = po.getLocation().y;
             
             while (pts.hasNext()){
-                po = (PointDraw)pts.next();
+                po = (MarkDraw)pts.next();
                 
                 if (po.getLocation().x < leftUp.x){
                     leftUp.x = po.getLocation().x;

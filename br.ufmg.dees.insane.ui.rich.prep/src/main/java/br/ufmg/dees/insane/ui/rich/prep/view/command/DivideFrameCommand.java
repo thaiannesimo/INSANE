@@ -212,7 +212,7 @@ public class DivideFrameCommand implements Command, Cloneable {
 			// Verifica se p3d já representa um vértice
 			p = InquiryView.getPointTransformed(intFrame, p3d);
 			obj = (Object)controller.getRepresents(p);
-			newV = this.verifyVertex(obj, p3d);
+			newV = this.getObjectAtPoint(obj, p3d);
 	    	
 			// adiciona a aresta no modelo.
 			newEdge = mev.makeEdge(lastV, newV);
@@ -227,8 +227,8 @@ public class DivideFrameCommand implements Command, Cloneable {
     
 //  ****************************************************************************
     
-    /** Verify if the vertex exist. */
-    private Vertex verifyVertex(Object obj, IPoint3d pt)
+    /** Verify the kind of object that are under the 3d point. */
+    private Vertex getObjectAtPoint(Object obj, IPoint3d pt)
     {
     	Vertex v = null;
     	

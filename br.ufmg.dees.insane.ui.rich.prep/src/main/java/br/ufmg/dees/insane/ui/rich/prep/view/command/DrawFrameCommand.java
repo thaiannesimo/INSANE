@@ -117,7 +117,7 @@ public class DrawFrameCommand implements Command, Cloneable {
         			p3d = new IPoint3d( (x0 + c*lx), (y0 + l*ly), z0);
         			p = InquiryView.getPointTransformed(intFrame, p3d);
         			obj = (Object)controller.getRepresents(p);
-        			newV = this.verifyVertex(obj, p3d);
+        			newV = this.getObjectAtPoint(obj, p3d);
         			arrayVertex[l][c] = newV;
         			vertexList.add(newV);
         		}		
@@ -187,19 +187,19 @@ public class DrawFrameCommand implements Command, Cloneable {
 //  ****************************************************************************
     
     /** Verify if the vertex exist. */
-    private Vertex verifyVertex(Object obj, IPoint3d pt)
+    private Vertex getObjectAtPoint(Object obj, IPoint3d pt)
     {
     	Vertex v = null;
     	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
     	
-    	// Verifica se o ponto (pt) está sobre uma aresta.
+    	// Se o ponto está sobre uma aresta...
     	if ((obj != null) && (obj instanceof Edge))
     	{
 			v = opMVFS.makeVertex(pt);
 			controller.add(v);
 			this.breakAtIntersection( (Edge)obj, v);
     	}
-    	// Verifica se o ponto (pt) está sobre um vértice existente.
+    	// Se o ponto (pt) é um vértice existente...
     	else if ((obj != null) && (obj instanceof Vertex))
     	{
 			v = (Vertex)obj;
@@ -217,7 +217,7 @@ public class DrawFrameCommand implements Command, Cloneable {
 //  ****************************************************************************
     
     /** Break de edge at vertex intersection. */
-    public void breakAtIntersection(Edge edge, Vertex vn)
+    private void breakAtIntersection(Edge edge, Vertex vn)
     {
     	Vertex eV1, eV2;
     	Edge newEdge1, newEdge2;
@@ -253,9 +253,8 @@ public class DrawFrameCommand implements Command, Cloneable {
     	{
     		controller.add(edgeBroken.get(j));
     	}
-    	
+		controller.renumElements();	
 		controller.compose();
-		controller.renumElements();
 		da.repaint();
 		controller.getModel().update();
     }

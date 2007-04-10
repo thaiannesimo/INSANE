@@ -58,8 +58,8 @@ public class VertexViewState implements Serializable {
 	private String 	textFont 	= "Arial";
 	private byte 	textStyle 	= Font.PLAIN;
 	
-	private int 	markSize 	= 10;
-	private byte 	markType 	= MarkDraw.CIRC;
+	private int 	markSize 	= 4;
+	private byte 	markType 	= MarkDraw.SQUARE;
 	
 	private double  labelXCenter 	= 2.0;
 	private double  labelYCenter 	= 2.0;

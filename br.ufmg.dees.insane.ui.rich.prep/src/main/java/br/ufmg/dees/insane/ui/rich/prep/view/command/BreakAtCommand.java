@@ -169,7 +169,7 @@ public class BreakAtCommand implements Command, Cloneable {
 //  ****************************************************************************
     
     /** Break de edge at vertex intersection. */
-    public void breakAtIntersection(Edge edge, Vertex vn)
+    private void breakAtIntersection(Edge edge, Vertex vn)
     {
     	Vertex eV1, eV2;
     	
