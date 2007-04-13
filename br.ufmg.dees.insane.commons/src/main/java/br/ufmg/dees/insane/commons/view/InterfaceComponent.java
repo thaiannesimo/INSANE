@@ -25,10 +25,10 @@
 */
 package br.ufmg.dees.insane.commons.view;
 
-import java.util.ResourceBundle;
+import java.util.Locale;
 
 public interface InterfaceComponent {
 	
-	public void setAllLabels(ResourceBundle bundle);
+	public void setAllLabels(Locale currentLocale);
 	
 }

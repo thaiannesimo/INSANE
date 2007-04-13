@@ -31,7 +31,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Locale;
-import java.util.ResourceBundle;
 
 import javax.swing.JDesktopPane;
 import javax.swing.JFrame;
@@ -62,7 +61,7 @@ public abstract class Interface extends JFrame implements ActionListener {
 	protected static final int EAST = 2;
 	protected static final int WEST = 3;
 	
-	protected InsaneProperties properties;
+	protected InsaneProperties properties = new InsaneProperties();
 	
 	protected JDesktopPane desktop = new JDesktopPane();
 	protected JMenuBar menuBar = new JMenuBar();
@@ -76,14 +75,13 @@ public abstract class Interface extends JFrame implements ActionListener {
     
 	//  For internationalization
 	protected Locale currentLocale;
-	protected ResourceBundle bundle;
 	
     /**
      * The constructor method.
      */
     public Interface(){
     	currentLocale = getLocale();
-    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack", currentLocale);
+    	//bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack", currentLocale);
     	desktop.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
     }
     
@@ -92,7 +90,6 @@ public abstract class Interface extends JFrame implements ActionListener {
      */
     public Interface(Locale locale){
     	currentLocale = locale;
-    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack", currentLocale);
     	desktop.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
     }
 	
@@ -187,20 +184,11 @@ public abstract class Interface extends JFrame implements ActionListener {
 		obj.getCommand().execute();
     }
 	
-	/**Returns this interface's ResourceBundle
-	*@return This interface's ResourceBundle
-	*/
-	public ResourceBundle getResourceBundle(){
-		return bundle;
-	}
-
 	/**Sets this interface's Locale
 	*@param loc The Locale to be set
 	*/
 	public void setLocale(Locale loc){
 		currentLocale = loc;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack", currentLocale);
-		properties = new InsaneProperties(bundle);
 	}
 	
 	/**Gets this interface's Locale

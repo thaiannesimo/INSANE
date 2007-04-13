@@ -24,13 +24,15 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  *
  */
- 
+
 package br.ufmg.dees.insane.ui.rich.full.view.command;
 
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Locale;
 import java.util.Properties;
+import java.util.ResourceBundle;
 
 import javax.swing.JFrame;
 import javax.swing.UIManager;
@@ -45,36 +47,36 @@ import br.ufmg.dees.insane.ui.rich.full.view.InsaneInterface;
  */
 public class SetToEnglishCommand implements Command {
 	
-    private InsaneInterface parent;
-    
-//*****************************************************************************
+	private InsaneInterface parent;
 	
-    /** Creates new settingCommand */
-    public SetToEnglishCommand(JFrame parent) {
-        this.parent = (InsaneInterface)parent;
-    }
-    
-//*****************************************************************************
+//	*****************************************************************************
 	
-    public void execute() {
-        parent.setLocale(new Locale("", "", ""));
+	/** Creates new settingCommand */
+	public SetToEnglishCommand(JFrame parent) {
+		this.parent = (InsaneInterface)parent;
+	}
+	
+//	*****************************************************************************
+	
+	public void execute() {
+		parent.setLocale(new Locale("", "", ""));
 		parent.setAllLabels();
 		this.updateUI();
 		this.savePropertiesFile();
 		parent.addOutputText("Language changed to English.");
-    }
+	}
 	
-//*****************************************************************************
+//	*****************************************************************************
 	
-    public void undo() {
-    }
-    
-//*****************************************************************************
+	public void undo() {
+	}
 	
-    public void redo() {
-    }
-    
-//*****************************************************************************
+//	*****************************************************************************
+	
+	public void redo() {
+	}
+	
+//	*****************************************************************************
 	
 	public void updateUI(){
 		
@@ -124,17 +126,23 @@ public class SetToEnglishCommand implements Command {
 		
 	}
 	
-//*****************************************************************************
+//	*****************************************************************************
 	
 	public void savePropertiesFile() {
 		try { 
-         Properties properties = new Properties();
-		 properties.setProperty("language", "english");
-		 properties.store(new FileOutputStream("lib/Insane.properties"), "#Insane properties file");
+			String userPath = System.getProperty("user.home");
+			File insanePath = new File(userPath, ".insane");
+			if (!insanePath.exists())
+				insanePath.mkdir();
+			Properties properties = new Properties();
+			properties.setProperty("language", "english");
+			File propertiesFile = new File(insanePath, "Insane.properties");
+			properties.store(new FileOutputStream(propertiesFile), "#Insane properties file");
 		} catch (IOException e) {
-			parent.addOutputText("Erro gravando arquivo");
+			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", parent.getLocale());
+			parent.addOutputText(bundle.getString("cmSavingFile"));
 		}
 	}
 	
-//*****************************************************************************
+//	*****************************************************************************
 }

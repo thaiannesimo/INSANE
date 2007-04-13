@@ -32,6 +32,7 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
@@ -62,8 +63,11 @@ public class AboutDialog extends EnhancedDialog {
 	/**Constructor*/
 	public AboutDialog(InsaneInterface parent) {
 		
-		super(parent,parent.getResourceBundle().getString("aboutTitle"),true);
+		super(parent, "", true);
 		
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", parent.getLocale());
+		
+		this.setTitle(bundle.getString("aboutTitle"));
 		JPanel content = new JPanel(new BorderLayout());
 		content.setBorder(new EmptyBorder(12,12,12,12));
 		setContentPane(content);
@@ -75,7 +79,7 @@ public class AboutDialog extends EnhancedDialog {
 		buttonPanel.setBorder(new EmptyBorder(12,0,0,0));
 		
 		buttonPanel.add(Box.createGlue());
-		close = new JButton(parent.getResourceBundle().getString("aboutClose"));
+		close = new JButton(bundle.getString("aboutClose"));
 		close.addActionListener(new ActionHandler());
 		getRootPane().setDefaultButton(close);
 		buttonPanel.add(close);
@@ -143,7 +147,7 @@ public class AboutDialog extends EnhancedDialog {
 			
 			text = new Vector<String>(50);
 			
-			String str = this.parent.getProperties().getAboutText();
+			String str = this.parent.getProperties().getAboutText(parent.getLocale());
 			StringTokenizer st = new StringTokenizer(str,"||");
 			while(st.hasMoreTokens()) {
 				String line = st.nextToken();

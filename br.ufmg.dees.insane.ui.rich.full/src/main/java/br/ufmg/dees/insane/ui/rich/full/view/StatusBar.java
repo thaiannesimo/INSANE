@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.full.view;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -104,7 +105,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		statusBar.add(state);
 		statusBar.add(messageField);
 		
-		this.setAllLabels(parent.getResourceBundle());
+		this.setAllLabels(parent.getLocale());
 		
 		this.add(BorderLayout.SOUTH, statusBar);
 		this.add(BorderLayout.NORTH, textArea);
@@ -113,13 +114,14 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.InterfaceComponent#setAllLabels(java.util.ResourceBundle)
 	 */
-	public void setAllLabels(ResourceBundle bundle){
+	public void setAllLabels(Locale currentLocale){
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", currentLocale);
 		grid.setText(bundle.getString("gGrid"));
 		snap.setText(bundle.getString("gSnap"));
 		kbd.setText(bundle.getString("gKeyboard"));
 		coordField.setText(bundle.getString("gCoords") + " :");
 		
-		this.textArea.setAllLabels(bundle);
+		this.textArea.setAllLabels(currentLocale);
 	}
 	
 	/** 
@@ -158,7 +160,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
      * @param y The second "Y" coordinate.
      */
 	public void setCoord(String x, String y) {
-		this.coordField.setText(parent.getResourceBundle().getString("gCoords") + ": " + x + ", " + y);
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", parent.getLocale());
+		this.coordField.setText(bundle.getString("gCoords") + ": " + x + ", " + y);
 	}
 	
 	 /**

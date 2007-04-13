@@ -56,9 +56,7 @@ public class SplashScreen extends Window {
      */
     private static final long serialVersionUID = 1L;
     
-    //  To internationalize "loading" message
 	private Locale currentLocale;
-	private ResourceBundle bundle;
 	
     // Message to be show with the image
     private String message;
@@ -102,7 +100,7 @@ public class SplashScreen extends Window {
      * Method initSplash.
      */
     private void initSplash() {
-    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack", currentLocale);
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-commons", currentLocale);
 		message = bundle.getString("gLoading") + " INSANE";
 		
 		setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));

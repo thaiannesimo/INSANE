@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.commons.view;
 import java.awt.BorderLayout;
 import java.awt.Container;
 import java.awt.event.WindowEvent;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JDialog;
@@ -52,12 +53,14 @@ public class TextAreaDialog extends JDialog {
 	
 //*****************************************************************************
 	
-	public TextAreaDialog(Interface owner, String title, boolean modal, JTextArea ta)
+	public TextAreaDialog(Interface owner, boolean modal, JTextArea ta)
 	{
-		super(owner, title, modal);
+		super(owner, modal);
 		
 		parent = owner;
 		
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-commons", parent.getLocale());
+		this.setTitle(bundle.getString("gCmdHistory"));
 		output = new JTextArea(25, 100);
 		output.setEditable(true);
 		output.setLineWrap(true);

@@ -29,6 +29,7 @@
 
 package br.ufmg.dees.insane.commons;
 
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 /**
@@ -39,20 +40,10 @@ import java.util.ResourceBundle;
  */
 public class InsaneProperties {
 	
-	private ResourceBundle bundle;
-	
 //*****************************************************************************
 	
 	/** Constructor */
 	public InsaneProperties() {
-		this.bundle = null;
-	}
-	
-//	*****************************************************************************	
-	
-	/** Constructor */
-	public InsaneProperties(ResourceBundle bundle) {
-		this.bundle = bundle;
 	}
 	
 //*****************************************************************************
@@ -60,7 +51,9 @@ public class InsaneProperties {
 	/** Returns the about text.
 	* @return The aboutText.
 	*/
-	public String getAboutText() {
+	public String getAboutText(Locale currentLocale) {
+		
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-commons", currentLocale);
 		
 		//"||" is the line separator which may be used by a StringTokenizer object
 		String aboutText;
@@ -98,7 +91,7 @@ public class InsaneProperties {
 		aboutText += bundle.getString("about7") + "||";
 		aboutText += " || || ||";
 		aboutText += "Belo Horizonte, Minas Gerais, "+ bundle.getString("about8") + "||";
-		aboutText += this.getDate() + "||";
+		aboutText += this.getDate(currentLocale) + "||";
 		return aboutText;
 	}
 	
@@ -117,7 +110,8 @@ public class InsaneProperties {
 	/** Returns the date of INSANE.
 	* @return The date of INSANE.
 	*/
-	public String getDate(){
+	public String getDate(Locale currentLocale){
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-commons", currentLocale);
 		String date = bundle.getString("month4") + " 2007";
 		return date;
 	}

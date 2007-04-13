@@ -30,6 +30,7 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -59,14 +60,14 @@ public class TextAreaPanel extends JPanel implements InterfaceComponent{
 		
 		super(new BorderLayout(5, 1));
 		parent = par;
-
-        // Buttons
+		
+		// Buttons
 		editBtn = new JButton();
 		editBtn.setPreferredSize(new Dimension(85,15));
 		editBtn.addActionListener(new ActionListener(){
 		     public void actionPerformed(ActionEvent event)
 			 { 
-		    	 new TextAreaDialog(parent, parent.getResourceBundle().getString("gCmdHistory"), true, textArea);
+		    	 new TextAreaDialog(parent, true, textArea);
 		     }
 			}); 
 
@@ -90,7 +91,7 @@ public class TextAreaPanel extends JPanel implements InterfaceComponent{
 		
 		JScrollPane scroller = new JScrollPane(textArea, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 		
-		this.setAllLabels(parent.getResourceBundle());
+		this.setAllLabels(parent.getLocale());
 		this.add( scroller, BorderLayout.CENTER);
 		this.add( buttonPanel, BorderLayout.EAST);
 		this.setBorder(BorderFactory.createEmptyBorder(3,5,1,5));
@@ -129,7 +130,8 @@ public class TextAreaPanel extends JPanel implements InterfaceComponent{
 	
 //  ****************************************************************************
 	
-	public void setAllLabels(ResourceBundle bundle) {
+	public void setAllLabels(Locale currentLocale) {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-commons", currentLocale);
 		editBtn.setText(bundle.getString("gHistory"));
 		clearBtn.setText(bundle.getString("gClear"));
 	}

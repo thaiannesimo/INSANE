@@ -60,7 +60,7 @@ public class Insane {
     Insane() {
 		
         InsaneInterface frame = new InsaneInterface(getLocale());
-        frame.setLocale(getLocale());
+        //frame.setLocale(getLocale());
         frame.validate();
         
         //frame.addInternalFrame(new InsaneInternalInterface(frame.getResourceBundle()));
@@ -193,7 +193,11 @@ public class Insane {
 	public static Locale getLocale() {
 		Locale locale = Locale.getDefault();
 		try {
-			FileInputStream in = new FileInputStream(new File("lib/Insane.properties"));
+			String userPath = System.getProperty("user.home");
+			File insanePath = new File(userPath, ".insane");
+			if (!insanePath.exists())
+				 insanePath.mkdir();
+			FileInputStream in = new FileInputStream(new File(insanePath, "Insane.properties"));
 			Properties p = new Properties();
 			p.load(in);
 			String lang = p.getProperty("language");

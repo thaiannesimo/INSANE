@@ -67,6 +67,7 @@ public class InsaneInterface extends Interface {
 
 	private static final long serialVersionUID = 1L;
 	private InternalInterface activeFrame; 
+	//private ResourceBundle bundle;
 	
 	//Commands
 	private Command englishCmd = new SetToEnglishCommand(this);
@@ -127,7 +128,7 @@ public class InsaneInterface extends Interface {
 	public InsaneInterface(Locale locale) {
 		Insane.advanceSplashProgress();
 		currentLocale = locale;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack", currentLocale);
+		//bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", currentLocale);
 		try {
 			this.setFonts();
 			init();
@@ -331,8 +332,10 @@ public class InsaneInterface extends Interface {
 	public void setAllLabels(){
 		
 		for (InterfaceComponent ic : interfaceComponents) {
-			ic.setAllLabels(this.getResourceBundle());
+			ic.setAllLabels(this.currentLocale);
 		}
+		
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", currentLocale);
 		
 		// Menu itens
 		menuFile.setText(bundle.getString("mFile"));
