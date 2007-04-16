@@ -47,6 +47,7 @@ import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
+import javax.swing.UIManager;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
@@ -60,18 +61,19 @@ import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.full.Insane;
 import br.ufmg.dees.insane.ui.rich.full.view.command.AboutCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.BugReportCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.HelpTopicsCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.SetToEnglishCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.SetToPortugueseCommand;
 
 public class InsaneInterface extends Interface {
 
 	private static final long serialVersionUID = 1L;
-	private InternalInterface activeFrame; 
-	//private ResourceBundle bundle;
+	private InternalInterface activeFrame;
 	
 	//Commands
 	private Command englishCmd = new SetToEnglishCommand(this);
 	private Command portugueseCmd = new SetToPortugueseCommand(this);
+	private Command helpTopicsCmd = new HelpTopicsCommand(this);
 	private Command bugReportCmd = new BugReportCommand(this);
 	private Command aboutCmd = new AboutCommand(this);
 
@@ -110,7 +112,7 @@ public class InsaneInterface extends Interface {
 
 	// Componentes JavaHelp
 	private HelpSet helpset;
-	private HelpBroker helpbroker;
+	private HelpBroker helpBroker;
 	
 	//Status bar
 	private StatusBar status = new StatusBar(this);
@@ -128,7 +130,6 @@ public class InsaneInterface extends Interface {
 	public InsaneInterface(Locale locale) {
 		Insane.advanceSplashProgress();
 		currentLocale = locale;
-		//bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", currentLocale);
 		try {
 			this.setFonts();
 			init();
@@ -143,9 +144,6 @@ public class InsaneInterface extends Interface {
 	 *  Sets Panels, components and provides a window listener.
 	 */
 	private void init() throws Exception {
-
-		addHelp("br/ufmg/dees/insane/help/postp/helpset.hs");
-		linkHelp();
 
 		this.setFonts();
 		this.setTitle("INSANE " + this.getProperties().getVersion());
@@ -185,7 +183,6 @@ public class InsaneInterface extends Interface {
 		
 		this.setAllLabels();
 		this.setInitialInterface();
-
 	}
 
 	/** Returns the properties.
@@ -299,37 +296,36 @@ public class InsaneInterface extends Interface {
 		return this.status;
 	}
 	
-	/**
-	 * The method set the field menuHelp from the parameter menuHelp.
-	 * @param menuHelp The menuHelp to set.
-	 */
-	public void setMenuHelp(JMenu menuHelp) {
-		this.menuHelp = menuHelp;
-	}
-
-	public void addHelp(String nomeHelpSet) {
-		// Finds the HelpSet file and creates HelpBroker
+	public void setHelp(String helpSetName) {
+		// Finds the HelpSet file
 		ClassLoader loader = InsaneInterface.class.getClassLoader();
 		try {
-			URL url = HelpSet.findHelpSet(loader, nomeHelpSet);
+			URL url = HelpSet.findHelpSet(loader, helpSetName, currentLocale);
 			helpset = new HelpSet(loader, url);
-			helpbroker = helpset.createHelpBroker();
+			
 		} catch (Exception e) {
-			/* Treat */
+			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", currentLocale);
+			this.addOutputText("HelpSet " + helpSetName + " " + bundle.getString("gNotFound"));
 		}
+		// Creates HelpBroker
+		helpBroker = helpset.createHelpBroker();
+		// Sets the font and size
+		helpBroker.setFont(UIManager.getFont("Courier"));
 	}
-
-	public void linkHelp() {
-		// Associates the topic 'index' to clicking menu Help/Contents
-		helpbroker.enableHelpOnButton(itemHelpTopics, "indiceINSANE", helpset);
-		// Associates the topic 'topico1' to pressing key F1 in main panel
-		helpbroker.enableHelpKey(this.getRootPane(), "indiceINSANE", helpset);
-	}   
-
+	
+	/**
+	 * Shows its InsaneInterface's help
+	 */
+	public void showHelp(){
+		helpBroker.setDisplayed(true);
+	}
+	
 	/**
 	 *  Updates all labels to current locale ones.
 	 */
 	public void setAllLabels(){
+		
+		this.setHelp("br/ufmg/dees/insane/help/helpset.hs");
 		
 		for (InterfaceComponent ic : interfaceComponents) {
 			ic.setAllLabels(this.currentLocale);
@@ -481,6 +477,8 @@ public class InsaneInterface extends Interface {
 	/** Makes the Help menu with its components. */
 	private JMenu getMenuHelp() {	
 		menuHelp.add(itemHelpTopics);
+		itemHelpTopics.setCommand(helpTopicsCmd);
+		itemHelpTopics.addActionListener(this);
 		itemHelpTopics.setAccelerator(KeyStroke.getKeyStroke("F1"));
 
 		menuHelp.addSeparator();

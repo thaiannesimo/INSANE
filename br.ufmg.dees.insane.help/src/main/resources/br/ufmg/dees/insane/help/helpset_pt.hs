@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
 <!DOCTYPE helpset 
   PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp HelpSet Version 1.0//EN" 
-         "http://java.sun.com/products/javahelp/helpset_1_0.dtd">
-<helpset version="1.0">
-  <!-- O title será exibido na barra de título -->
-  <title>INSANE</title>
+         "http://java.sun.com/products/javahelp/helpset_2_0.dtd">
+<helpset version="2.0" xml:lang="pt">
+  <!-- Title will be shown in title bar -->
+  <title>Ajuda INSANE</title>
   <!-- 
-   O <homeID> define o nome do tópico default que será exibido. 
-   O <mapref>, define o nome do arquivo de mapeamento.
+   <homeID> defines the name for default topic to be shown. 
+   <mapref> defines the map file.
    -->
   <maps>
-    <homeID>indiceINSANE</homeID>
-    <mapref location="map.xml"/>
+    <homeID>index</homeID>
+    <mapref location="pt/map.jhm"/>
   </maps>
   <!-- 
-   Cada elemento <view> corresponde a uma tab no painel de navegação.
-   <name>  Nome da view 
-   <label> Texto ou ToolTip do botão
-   <type>  Por padrão, pode ser:
+   Each <view> element corresponds to one tab in navigation pane.
+   <name>  view name
+   <label> Button text or tooltip
+   <type>  By default, it can be:
            javax.help.TOCView
            javax.help.IndexView
            javax.help.SearchView
            javax.help.GlossaryView
            javax.help.FavoritiesView
-   <data>  Aponta para o arquivo de dados correspondente
-   <image> Atributo opcional que, se fornecido, substitui o ícone default para a tab.
+   <data>  Points to the corresponding data file
+   <image> Optional attribute that, if used, substitutes the default icon to the tab.
    -->
   <view>
-    <name>viewConteudo</name>
+    <name>viewContents</name>
     <label>Contéudo</label>
     <type>javax.help.TOCView</type>
-    <data>toc.xml</data>
+    <data>pt/toc.xml</data>
   </view>
   <view>
-    <name>viewIndice</name>
+    <name>viewIndex</name>
     <label>Índice</label>
     <type>javax.help.IndexView</type>
-    <data>index.xml</data>
+    <data>pt/index.xml</data>
   </view>
   <view>
-    <name>viewPesquisar</name>
+    <name>viewSearch</name>
     <label>Pesquisar</label>
     <type>javax.help.SearchView</type>
     <data engine="com.sun.java.help.search.DefaultSearchEngine">JavaHelpSearch</data>
-    <image>ico_procurar</image>
+    <image>ico_search</image>
   </view>
   <presentation default="true" displayviewimages="true">
-    <name>ajudaPrincipal</name>
-    <size width="640" height="480" />
-    <location x="100" y="100" />
-    <title>INSANE Help</title>
-    <image>ico_ajuda</image>
+    <name>mainHelp</name>
+    <size width="800" height="600" />
+	<location x="0" y="0" />
+    <title>Ajuda INSANE</title>
+    <image>ico_help</image>
     <toolbar>
       <helpaction>javax.help.BackAction</helpaction>
       <helpaction>javax.help.ForwardAction</helpaction>
@@ -63,4 +63,3 @@
     </toolbar>
   </presentation>
 </helpset>
- 

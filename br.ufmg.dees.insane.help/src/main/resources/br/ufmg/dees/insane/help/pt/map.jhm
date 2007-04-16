@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+<!DOCTYPE map 
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Map Version 2.0//EN" 
+         "http://java.sun.com/products/javahelp/map_2_0.dtd">
+  <map version="2.0">
+  
+  	<mapID target="index" url="index.html"/>
+    <mapID target="preprocessor" url="preprocessor/preprocessor.html"/>
+    <mapID target="preprocessor.attributes" url="preprocessor/attributes/attributes.html"/>
+    <mapID target="processor" url="processor/processor.html"/>
+    <mapID target="postprocessor" url="postprocessor/postprocessor.html"/>
+    
+    <!-- Images -->
+    <mapID target="ico_help" url="../icons/help.gif"/>
+    <mapID target="ico_topic" url="../icons/topic.gif"/>
+    <mapID target="ico_search" url="../icons/search.gif"/>
+    <mapID target="ico_popup" url="../icons/popup.gif"/>
+
+  </map>

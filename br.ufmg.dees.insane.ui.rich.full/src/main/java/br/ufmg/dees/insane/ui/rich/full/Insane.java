@@ -57,10 +57,9 @@ public class Insane {
      * Constructor method. <br>
      * Validates and centers interface
      */
-    Insane() {
+    Insane(Locale currentLocale) {
 		
-        InsaneInterface frame = new InsaneInterface(getLocale());
-        //frame.setLocale(getLocale());
+        InsaneInterface frame = new InsaneInterface(currentLocale);
         frame.validate();
         
         //frame.addInternalFrame(new InsaneInternalInterface(frame.getResourceBundle()));
@@ -83,9 +82,8 @@ public class Insane {
      * Starts Aplication
      */
     public static void main(String[] args ) {
-		try {
-			Locale currentLocale = getLocale();
-			
+    	Locale currentLocale = getLocale();
+    	try {
 			splash = SplashScreen.getInstance();
 			splash.setLocale(currentLocale);
 			splash.openSplash();
@@ -132,7 +130,7 @@ public class Insane {
             UIManager.put("Tree.font", fontResourceNew);
             UIManager.put("Viewport.font", fontResourceNew);
             
-//          Internationalizing Swing Elements for portuguese
+            //Internationalizing Swing Elements for portuguese
 			if (currentLocale.getLanguage().equals(new Locale("pt", "", "").getLanguage())) {
 				//ColorChooser
 				UIManager.put("ColorChooser.sampleText","Texto Exemplo");
@@ -181,7 +179,7 @@ public class Insane {
 			}
         }
         catch (Exception e){}
-        new Insane();
+        new Insane(currentLocale);
     }
 	
 //*****************************************************************************
@@ -205,7 +203,7 @@ public class Insane {
 				locale = Locale.getDefault();
 			}
 			if (lang.equals("english")) {
-				locale = new Locale("en", "", "");
+				locale = new Locale("", "", "");
 			}
 			if (lang.equals("portuguese")) {
 				locale = new Locale("pt", "", "");
