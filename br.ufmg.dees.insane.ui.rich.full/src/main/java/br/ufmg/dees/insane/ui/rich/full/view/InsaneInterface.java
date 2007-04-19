@@ -50,13 +50,12 @@ import javax.swing.KeyStroke;
 import javax.swing.UIManager;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.commons.view.InterfaceComponent;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.full.Insane;
 import br.ufmg.dees.insane.ui.rich.full.view.command.AboutCommand;
@@ -64,12 +63,13 @@ import br.ufmg.dees.insane.ui.rich.full.view.command.BugReportCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.HelpTopicsCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.SetToEnglishCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.SetToPortugueseCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.TestInternalInterface2Command;
+import br.ufmg.dees.insane.ui.rich.full.view.command.TestInternalInterfaceCommand;
 
 public class InsaneInterface extends Interface {
 
 	private static final long serialVersionUID = 1L;
-	private InternalInterface activeFrame;
-	
+		
 	//Commands
 	private Command englishCmd = new SetToEnglishCommand(this);
 	private Command portugueseCmd = new SetToPortugueseCommand(this);
@@ -122,6 +122,8 @@ public class InsaneInterface extends Interface {
 	private CmdButton btnTestE = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Temp16.gif")));
 	private JToolBar testToolBarW = new JToolBar(JToolBar.VERTICAL);
 	private CmdButton btnTestW = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Temp16.gif")));
+	private Command testCmd = new TestInternalInterfaceCommand(this);
+	private Command test2Cmd = new TestInternalInterface2Command(this);
 	
 	/**
 	 * The constructor method. <br>
@@ -179,17 +181,10 @@ public class InsaneInterface extends Interface {
 		
 		this.getContentPane().add(desktop, BorderLayout.CENTER);
 		
-		this.interfaceComponents.add(status);
+		this.addInterfaceComponent(status);
 		
 		this.setAllLabels();
 		this.setInitialInterface();
-	}
-
-	/** Returns the properties.
-	 *@return The properties.
-	 */
-	public InsaneProperties getProperties() {
-		return properties;
 	}
 
 	/**
@@ -202,22 +197,24 @@ public class InsaneInterface extends Interface {
 		menuBar.setBackground(Color.WHITE);
 		menuBar.setForeground(Color.BLACK);
 		menuBar.removeAll();
-		menuBar.add(getMenuFile());
-		menuBar.add(getMenuSettings());
-		menuBar.add(getMenuHelp());
+		menuBar.add(initMenuFile());
+		menuBar.add(initMenuSettings());
+		menuBar.add(initMenuHelp());
 
 		// Makes the North ToolBar
 		toolPanelN.removeAll();
 		toolPanelN.setLayout(new BoxLayout(toolPanelN, BoxLayout.LINE_AXIS));
-		toolPanelN.add(getToolBarFile());
-
+		toolPanelN.add(initToolBarFile());
+		
+		// Makes the East Toolbar
         toolPanelE.removeAll();
 		toolPanelE.setLayout(new BoxLayout(toolPanelE, BoxLayout.Y_AXIS));
-        toolPanelE.add(getTestToolBarE());
-
+        toolPanelE.add(initTestToolBarE());
+        
+        // Makes the West Toolbar
         toolPanelW.removeAll();
 		toolPanelW.setLayout(new BoxLayout(toolPanelW, BoxLayout.Y_AXIS));
-        toolPanelW.add(getTestToolBarW());
+        toolPanelW.add(initTestToolBarW());
 
 		// Updates the desktop
 		desktop.removeAll();
@@ -256,29 +253,10 @@ public class InsaneInterface extends Interface {
 	 * Sets the Status Bar coord text.
 	 * @param x The first "X" coordinate.
 	 * @param y The second "Y" coordinate.
+	 * @param z The second "Z" coordinate.
 	 */
-	public void setCoord(String x, String y) {
-	}
-
-	/**
-	 * Sets the Status Bar message.
-	 * @param str The text to be shown
-	 */
-	public void setMessage(String str) {
-	}
-
-	/**
-	 * @return Returns the views.
-	 */
-	public ArrayList getViews() {
-		return views;
-	}
-
-	/**
-	 * @param views The views to set.
-	 */
-	public void setViews(ArrayList views) {
-		this.views = views;
+	public void setCoord(String x, String y, String z) {
+		this.status.setCoord(x, y, z);
 	}
 
 	/* (non-Javadoc)
@@ -294,6 +272,101 @@ public class InsaneInterface extends Interface {
 	 */
 	public StatusBar getStatusBar() {
 		return this.status;
+	}
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.view.Interface#addMenu(java.util.ArrayList)
+	 */
+	public void addMenu(ArrayList<JMenu> menus) {
+		menuBar.setBackground(Color.WHITE);
+		menuBar.setForeground(Color.BLACK);
+		menuBar.removeAll();
+		
+		menuBar.add(getMenuFile());
+		for (JMenu menu : menus) {
+			menuBar.add(menu);
+		}
+		menuBar.add(getMenuSettings());
+		menuBar.add(getMenuHelp());
+		
+		this.repaint();
+	}
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.view.Interface#addMenu(javax.swing.JMenu)
+	 */
+	public void addMenu(JMenu menu) {
+		menuBar.add(menu);
+		this.repaint();
+	}
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(java.util.ArrayList)
+	 */
+	public void addToolbar(ArrayList<JToolBar> tbs) {
+		toolPanelN.removeAll();
+		toolPanelN.setLayout(new BoxLayout(toolPanelN, BoxLayout.LINE_AXIS));
+		toolPanelN.add(getToolBarFile());
+		for (JToolBar tb : tbs) {
+			tb.setOrientation(JToolBar.HORIZONTAL);
+			toolPanelN.add(tb);
+		}
+		this.repaint();
+	}
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(javax.swing.JToolBar)
+	 */
+	public void addToolbar(JToolBar tb) {
+		tb.setOrientation(JToolBar.HORIZONTAL);
+		toolPanelN.add(tb);
+		this.repaint();
+	}
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(java.util.ArrayList, int)
+	 */
+	public void addToolbar(ArrayList<JToolBar> tbs, int position) {
+		if (position == InsaneConstants.TOOLBAR_NORTH) {
+			this.addToolbar(tbs);
+		}
+		else if (position == InsaneConstants.TOOLBAR_EAST) {
+			toolPanelE.removeAll();
+			toolPanelE.setLayout(new BoxLayout(toolPanelE, BoxLayout.Y_AXIS));
+	        toolPanelE.add(getTestToolBarE());
+	        for (JToolBar tb : tbs) {
+	        	tb.setOrientation(JToolBar.VERTICAL);
+				toolPanelE.add(tb);
+			}
+		}
+		else if (position == InsaneConstants.TOOLBAR_WEST) {
+			toolPanelW.removeAll();
+			toolPanelW.setLayout(new BoxLayout(toolPanelW, BoxLayout.Y_AXIS));
+	        toolPanelW.add(getTestToolBarW());
+	        for (JToolBar tb : tbs) {
+	        	tb.setOrientation(JToolBar.VERTICAL);
+	        	toolPanelW.add(tb);
+			}
+		}
+		this.repaint();
+	}
+    
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(javax.swing.JToolBar, int)
+	 */
+	public void addToolbar(JToolBar tb, int position) {
+		if (position == InsaneConstants.TOOLBAR_NORTH) {
+			this.addToolbar(tb);
+		}
+		else if (position == InsaneConstants.TOOLBAR_EAST) {
+			tb.setOrientation(JToolBar.VERTICAL);
+			toolPanelE.add(tb);
+		}
+		else if (position == InsaneConstants.TOOLBAR_WEST) {
+			tb.setOrientation(JToolBar.VERTICAL);
+	        toolPanelW.add(tb);
+		}
+		this.repaint();
 	}
 	
 	public void setHelp(String helpSetName) {
@@ -320,14 +393,14 @@ public class InsaneInterface extends Interface {
 		helpBroker.setDisplayed(true);
 	}
 	
-	/**
-	 *  Updates all labels to current locale ones.
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.view.Interface#setAllLabels()
 	 */
 	public void setAllLabels(){
 		
 		this.setHelp("br/ufmg/dees/insane/help/helpset.hs");
 		
-		for (InterfaceComponent ic : interfaceComponents) {
+		for (InterfaceComponent ic : this.getInterfaceComponents()) {
 			ic.setAllLabels(this.currentLocale);
 		}
 		
@@ -373,11 +446,15 @@ public class InsaneInterface extends Interface {
 		btnSave.setToolTipText(bundle.getString("tSave"));
 		btnSaveAs.setToolTipText(bundle.getString("tSaveAs"));
 		btnPrint.setToolTipText(bundle.getString("tPrint"));
+		
+		this.repaint();
 	}
 
-	/** Makes the File menu with its components. */
-	private JMenu getMenuFile()
-	{
+	/** 
+	 * Makes the File menu with its components.
+	 * @return The File menu
+	 */
+	private JMenu initMenuFile() {
 		menuFile.setMnemonic(KeyEvent.VK_F);
 		menuFile.add(itemNew);	    
 //		itemNew.setCommand(cmdNewModel);
@@ -430,8 +507,11 @@ public class InsaneInterface extends Interface {
 		return menuFile;
 	}
 
-	/** Makes the ToolBar File with its components. */
-	private JToolBar getToolBarFile() {   
+	/** 
+	 * Makes the ToolBar File with its components.
+	 * @return The File toolbar
+	 */
+	private JToolBar initToolBarFile() {   
 		fileToolBar.setFloatable(false);
 		
 		fileToolBar.add(btnNew);
@@ -453,8 +533,11 @@ public class InsaneInterface extends Interface {
 		return fileToolBar;
 	}
 
-	/** Makes the Settings menu with its components. */
-	private JMenu getMenuSettings() {	
+	/** 
+	 * Makes the Settings menu with its components.
+	 * @return The Settings menu
+	 */
+	private JMenu initMenuSettings() {
 		menuSettings.add(itemSettings);
 //		itemSettings.setCommand(settingsCmd);
 		itemSettings.addActionListener(this);
@@ -474,8 +557,11 @@ public class InsaneInterface extends Interface {
 		return menuSettings;
 	}
 
-	/** Makes the Help menu with its components. */
-	private JMenu getMenuHelp() {	
+	/** 
+	 * Makes the Help menu with its components.
+	 * @return The Help menu 
+	 */
+	private JMenu initMenuHelp() {
 		menuHelp.add(itemHelpTopics);
 		itemHelpTopics.setCommand(helpTopicsCmd);
 		itemHelpTopics.addActionListener(this);
@@ -494,25 +580,76 @@ public class InsaneInterface extends Interface {
 		return menuHelp;
 	}
 	
-	/** 
-	 * Makes the ToolBar File with its components. 
+	/**
+	 * Test Method - TO BE DELETED
+	 * @return a test toolbar
 	 */
-	private JToolBar getTestToolBarE() {   
+	private JToolBar initTestToolBarE() {   
 		testToolBarE.setFloatable(true);
+		btnTestE.setCommand(testCmd);
+		btnTestE.addActionListener(this);
 		testToolBarE.add(btnTestE);
 		return testToolBarE;
 	}
-	private JToolBar getTestToolBarW() {   
+	
+	/**
+	 * Test Method - TO BE DELETED
+	 * @return a test toolbar
+	 */
+	private JToolBar initTestToolBarW() {
 		testToolBarW.setFloatable(true);
+		btnTestW.setCommand(test2Cmd);
+		btnTestW.addActionListener(this);
 		testToolBarW.add(btnTestW);
 		return testToolBarW;
 	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.view.Interface#getActiveInternalFrame()
+	
+	/**
+	 * Returns the File menu
+	 * @return the File menu
 	 */
-	public InternalInterface getActiveInternalFrame() {
-		return this.activeFrame;
+	private JMenu getMenuFile(){
+		return menuFile;
+	}
+	
+	/**
+	 * Returns the Settings menu
+	 * @return the Settings menu
+	 */
+	private JMenu getMenuSettings(){
+		return menuSettings;
+	}
+	
+	/**
+	 * Returns the Help menu
+	 * @return the Help menu
+	 */
+	private JMenu getMenuHelp(){
+		return menuHelp;
+	}
+	
+	/**
+	 * Returns the File toolbar
+	 * @return the File toolbar
+	 */
+	private JToolBar getToolBarFile(){
+		return fileToolBar;
+	}
+	
+	/**
+	 * TEST METHOD - TO BE DELETE
+	 * @return the File toolbar
+	 */
+	private JToolBar getTestToolBarE(){
+		return testToolBarE;
+	}
+	
+	/**
+	 * TEST METHOD - TO BE DELETE
+	 * @return the File toolbar
+	 */
+	private JToolBar getTestToolBarW(){
+		return testToolBarW;
 	}
 	
 }

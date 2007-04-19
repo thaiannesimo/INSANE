@@ -26,23 +26,30 @@
 package br.ufmg.dees.insane.ui.rich.full.view;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Insets;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.CmdToggleButton;
 import br.ufmg.dees.insane.commons.view.InterfaceComponent;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.TextAreaPanel;
+import br.ufmg.dees.insane.ui.rich.full.view.command.GeometryCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.GridCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.KeyboardCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.MeshCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.PostProcessorCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.ProcessorCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.SnapCommand;
 
 public class StatusBar extends JPanel implements InterfaceComponent {
@@ -52,13 +59,23 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 	private CmdToggleButton grid = new CmdToggleButton();
 	private CmdToggleButton snap = new CmdToggleButton();
 	private CmdToggleButton kbd = new CmdToggleButton();
-	private JTextField messageField = new JTextField(21);
+	
+	private CmdToggleButton geom = new CmdToggleButton();
+	private CmdToggleButton mesh = new CmdToggleButton();
+	private CmdToggleButton proc = new CmdToggleButton();
+	private CmdToggleButton post = new CmdToggleButton();
+	
 	private JTextField coordField = new JTextField(1);
 	private TextAreaPanel textArea;
 	
 	private Command gridCmd;
 	private Command snapCmd;
 	private Command kbdCmd;
+	
+	private Command modGeomCmd;
+	private Command modMeshCmd;
+	private Command modProcCmd;
+	private Command modPostCmd;
 	
 	/**
 	 * Constructor for the StatusBar
@@ -71,41 +88,74 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		this.parent = parent;
 		JPanel statusBar = new JPanel();
 		JPanel state = new JPanel();
+		JPanel modules = new JPanel();
 
 		textArea = new TextAreaPanel(parent);
 
 		statusBar.setLayout(new BoxLayout(statusBar, BoxLayout.X_AXIS));
 
-		messageField.setEditable(false);
-		messageField.setBorder(BorderFactory.createEmptyBorder(2,3,1,3));
 		coordField.setEditable(false);
 		coordField.setBorder(BorderFactory.createEmptyBorder(2,3,1,3));
+		
 		state.setLayout(new GridLayout(1,3,1,1));
+		modules.setLayout(new GridLayout(1,4,1,1));
 
 		gridCmd = new GridCommand(parent);
 		snapCmd = new SnapCommand(parent);
 		kbdCmd = new KeyboardCommand(parent);
 		
+		modGeomCmd = new GeometryCommand(parent);
+		modMeshCmd = new MeshCommand(parent);
+		modProcCmd = new ProcessorCommand(parent);
+		modPostCmd = new PostProcessorCommand(parent);
+				
 		grid.setMargin(new Insets(0,1,0,1));
+		grid.setPreferredSize(new Dimension(95,22));
 		grid.setCommand(gridCmd);
 		grid.addActionListener(parent);
 		state.add(grid);
 
 		snap.setMargin(new Insets(0,1,0,1));
+		snap.setPreferredSize(new Dimension(95,22));
 		snap.setCommand(snapCmd);
 		snap.addActionListener(parent);
 		state.add(snap);
 
 		kbd.setMargin(new Insets(0,1,0,1));
+		kbd.setPreferredSize(new Dimension(95,22));
 		kbd.setCommand(kbdCmd);
 		kbd.addActionListener(parent);
 		state.add(kbd);
-
+		
+		geom.setMargin(new Insets(0,1,0,1));
+		geom.setCommand(modGeomCmd);
+		geom.addActionListener(parent);
+		modules.add(geom);
+		
+		mesh.setMargin(new Insets(0,1,0,1));
+		mesh.setCommand(modMeshCmd);
+		mesh.addActionListener(parent);
+		modules.add(mesh);
+		
+		proc.setMargin(new Insets(0,1,0,1));
+		proc.setCommand(modProcCmd);
+		proc.addActionListener(parent);
+		modules.add(proc);
+		
+		post.setMargin(new Insets(0,1,0,1));
+		post.setCommand(modPostCmd);
+		post.addActionListener(parent);
+		modules.add(post);
+		
 		statusBar.add(coordField);
 		statusBar.add(state);
-		statusBar.add(messageField);
+		statusBar.add(Box.createRigidArea(new Dimension(100,0)));
+		statusBar.add(modules);
+		statusBar.add(Box.createRigidArea(new Dimension(95,0)));
 		
 		this.setAllLabels(parent.getLocale());
+		this.setModuleButtons(InsaneConstants.MODULE_NONE);
+		this.disableStateButtons();
 		
 		this.add(BorderLayout.SOUTH, statusBar);
 		this.add(BorderLayout.NORTH, textArea);
@@ -120,6 +170,11 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		snap.setText(bundle.getString("gSnap"));
 		kbd.setText(bundle.getString("gKeyboard"));
 		coordField.setText(bundle.getString("gCoords") + " :");
+		
+		geom.setText(bundle.getString("modGeometry"));
+		mesh.setText(bundle.getString("modMesh"));
+		proc.setText(bundle.getString("modProcessor"));
+		post.setText(bundle.getString("modPostProcessor"));
 		
 		this.textArea.setAllLabels(currentLocale);
 	}
@@ -154,22 +209,82 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		
 	}
 	
+	/** 
+	 * Disables all StateButtons of this StatusBar. 
+	 */
+	public void disableStateButtons() {
+		grid.setEnabled(false);
+		snap.setEnabled(false);
+		kbd.setEnabled(false);
+	}
+	
 	/**
      * Sets the Status Bar coord text.
      * @param x The first "X" coordinate.
      * @param y The second "Y" coordinate.
+     * @param z The third "Z" coordinate.
      */
-	public void setCoord(String x, String y) {
+	public void setCoord(String x, String y, String z) {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", parent.getLocale());
-		this.coordField.setText(bundle.getString("gCoords") + ": " + x + ", " + y);
+		this.coordField.setText(bundle.getString("gCoords") + ": " + x + ", " + y + ", " + z);
 	}
 	
-	 /**
-     * Sets the Status Bar message.
-     * @param str The text to be shown
-     */
-    public void setMessage(String str) {
-        this.messageField.setText(str);
+	/** 
+	 * Sets the ModuleButtons of this StatusBar. 
+	 */
+	public void setModuleButtons(int module) {
+		
+		if(module == InsaneConstants.MODULE_NONE){
+			this.geom.setEnabled(false);
+			this.geom.setSelected(false);
+			this.mesh.setEnabled(false);
+			this.mesh.setSelected(false);
+			this.proc.setEnabled(false);
+			this.proc.setSelected(false);
+			this.post.setEnabled(false);
+			this.post.setSelected(false);
+		}
+		else if(module == InsaneConstants.MODULE_GEOMETRY){
+			this.geom.setEnabled(true);
+			this.geom.setSelected(true);
+			this.mesh.setEnabled(true);
+			this.mesh.setSelected(false);
+			this.proc.setEnabled(false);
+			this.proc.setSelected(false);
+			this.post.setEnabled(false);
+			this.post.setSelected(false);
+		} 
+		else if(module == InsaneConstants.MODULE_MESH){
+			this.geom.setEnabled(false);
+			this.geom.setSelected(false);
+			this.mesh.setEnabled(true);
+			this.mesh.setSelected(true);
+			this.proc.setEnabled(true);
+			this.proc.setSelected(false);
+			this.post.setEnabled(false);
+			this.post.setSelected(false);
+		}
+		else if (module == InsaneConstants.MODULE_PROCESSOR){
+			this.geom.setEnabled(false);
+			this.geom.setSelected(false);
+			this.mesh.setEnabled(false);
+			this.mesh.setSelected(false);
+			this.proc.setEnabled(true);
+			this.proc.setSelected(true);
+			this.post.setEnabled(true);
+			this.post.setSelected(false);
+		}  
+		else if (module == InsaneConstants.MODULE_POSTPROCESSOR){
+			this.geom.setEnabled(false);
+			this.geom.setSelected(false);
+			this.mesh.setEnabled(false);
+			this.mesh.setSelected(false);
+			this.proc.setEnabled(false);
+			this.proc.setSelected(false);
+			this.post.setEnabled(true);
+			this.post.setSelected(true);
+		}
+		
 	}
-    
+	
 }

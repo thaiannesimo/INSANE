@@ -28,14 +28,18 @@ package br.ufmg.dees.insane.commons.view;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
 import javax.swing.JInternalFrame;
+import javax.swing.JMenu;
 import javax.swing.JPanel;
+import javax.swing.JToolBar;
 import javax.swing.UIManager;
 import javax.swing.plaf.FontUIResource;
 
+import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 
 /**
@@ -44,7 +48,7 @@ import br.ufmg.dees.insane.commons.command.CommandHolder;
  * @author Samuel Penna, Flavio Fonseca
  * @since September 2006 - Modified April 2007
  */
-public abstract class InternalInterface extends JInternalFrame implements ActionListener, Observer {
+public abstract class InternalInterface extends JInternalFrame implements ActionListener, Observer, InterfaceComponent {
 	
 	protected Interface owner;
 	protected IView view;
@@ -70,7 +74,7 @@ public abstract class InternalInterface extends JInternalFrame implements Action
             String name = fontCurrent.getName();
             
             //Creates similar font with the specified style and size
-            FontUIResource fontResourceNew  = new FontUIResource(name, Font.PLAIN, 12);
+            FontUIResource fontResourceNew = new FontUIResource(name, Font.PLAIN, 12);
             
             //Sets all items fonts
             UIManager.put("Button.font", fontResourceNew);
@@ -165,5 +169,42 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 	 */
 	public boolean isKeyboardOn() {
 		return this.keyboard_state;
-	}	
+	}
+	
+	/**
+	 * Updates this InternalInterface's owner. <br>
+	 * This method is called by the event handler when 
+	 * a internalFrameActivated event happens.
+	 */
+	public void updateOwner() {
+		owner.addMenu(this.getMenuList());
+		owner.addToolbar(this.getNorthToolBarList(), InsaneConstants.TOOLBAR_NORTH);
+		owner.addToolbar(this.getEastToolBarList(), InsaneConstants.TOOLBAR_EAST);
+		owner.addToolbar(this.getWestToolBarList(), InsaneConstants.TOOLBAR_WEST);
+		owner.repaint();
+	}
+	
+	/**
+	 * Returns the JMenus to be added to its owner
+	 * @return The JMenus to be added to its owner
+	 */
+	public abstract ArrayList<JMenu> getMenuList();
+	
+	/**
+	 * Return the JToolBars to be added to its owner in North ToolBar
+	 * @return The JToolBars to be added to its owner in North ToolBar
+	 */
+	public abstract ArrayList<JToolBar> getNorthToolBarList();
+	
+	/**
+	 * Return the JToolBars to be added to its owner in East ToolBar
+	 * @return The JToolBars to be added to its owner in East ToolBar
+	 */
+	public abstract ArrayList<JToolBar> getEastToolBarList();
+	
+	/**
+	 * Return the JToolBars to be added to its owner in West ToolBar
+	 * @return The JToolBars to be added to its owner in West ToolBar
+	 */
+	public abstract ArrayList<JToolBar> getWestToolBarList();
 }
