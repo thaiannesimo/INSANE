@@ -34,9 +34,9 @@ import java.awt.Font;
 import java.io.Serializable;
 
 /**
- * A class representing the state of the model.
+ * A class representing the state of the face's model.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
- * @since   31/03/2007
+ * @since   11/04/2007
  */
 public class FaceViewState implements Serializable {
 
@@ -45,14 +45,19 @@ public class FaceViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private Color 	fillColor 		= Color.LIGHT_GRAY;
-	private Color 	labelColor 		= Color.GREEN;
-	private boolean isLabelOn 		= true;
-	private String  fillType        = "NONE";
+	private Color 	fillColor 	= new Color(204,255,0);
+	private String 	fillType 	= "Transparent";
+	private float 	intensity 	= 0.5f;
 	
-	private int 	textSize 	= 10;
+	private Color 	fillStateColor 	= Color.LIGHT_GRAY;
+	private String 	fillStateType 	= "NONE";
+	private float 	intensityState 	= 0.5f;
+	
+	private Color 	labelColor 	= Color.GREEN;
+	private int 	textSize 	= 12;
 	private String 	textFont 	= "Arial";
 	private byte 	textStyle 	= Font.PLAIN;
+	private boolean isLabelOn 	= true;
 	
 	private double  labelXCenter 	= 2.0;
 	private double  labelYCenter 	= 2.0;
@@ -222,6 +227,38 @@ public class FaceViewState implements Serializable {
 	 */
 	public void setFillType(String fillType) {
 		this.fillType = fillType;
+	}
+
+	public Color getFillStateColor() {
+		return fillStateColor;
+	}
+
+	public void setFillStateColor(Color fillStateColor) {
+		this.fillStateColor = fillStateColor;
+	}
+
+	public String getFillStateType() {
+		return fillStateType;
+	}
+
+	public void setFillStateType(String fillStateType) {
+		this.fillStateType = fillStateType;
+	}
+
+	public float getIntensity() {
+		return intensity;
+	}
+
+	public void setIntensity(float intensity) {
+		this.intensity = intensity;
+	}
+
+	public float getIntensityState() {
+		return intensityState;
+	}
+
+	public void setIntensityState(float intensityState) {
+		this.intensityState = intensityState;
 	}
 
 //***********************************************************************    

@@ -1,10 +1,15 @@
 package br.ufmg.dees.insane.ui.rich.prep.view;
 
 import java.awt.Point;
+import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -27,11 +32,47 @@ public class InquiryView {
 	public static String getEdgeInfo(Edge edge)
 	{
 		String vS, vF, strEdge;
-		vS = InquiryView.getCoordsStr(edge.getVStart());
-		vF = InquiryView.getCoordsStr(edge.getVEnd());
-		strEdge = "Edge " + edge.getId() + 
-		          " [  " + vS + "  |  " + vF + "  ] ";
+		double length;
+		
+		Vertex v1 = edge.getVStart();
+		Vertex v2 = edge.getVEnd();
+		HalfEdge heL = edge.getLeftHalfEdge();
+		HalfEdge heR = edge.getRightHalfEdge();
+		vS = InquiryView.getCoordsStr(v1);
+		vF = InquiryView.getCoordsStr(v2);
+		length = v1.getCoords().distance(v2.getCoords());
+		strEdge = "Edge " + edge.getId() +  
+		          " [  " + vS + "  ,  " + vF + "  ]    Half-Edges: " +
+		          heL.getId() + " (" + heL.getVertex().getId() + ") , " + 
+		          heR.getId() + " (" + heR.getVertex().getId() + ")   |   " +
+		          "Length = " + length;
 		return strEdge;
+	}
+	
+//  ****************************************************************************	
+	
+	/** Returns a string with the face information. */
+	public static String getFaceInfo(Face face, HalfEdgePrepModel modelHE)
+	{
+		String msg;
+		HalfEdge he;
+		LinkedList<HalfEdge> heList = modelHE.getFaceHalfEdges(face);
+		LinkedList<Loop> loopList = face.getLoopList();
+		
+		msg = "Face " + face.getId() + " >> ";
+		
+    	for (int i=0; i<loopList.size(); i++)
+    	{
+    		msg += "loop " + loopList.get(i).getId() + " [   ";
+        	for (int j=0; j<heList.size(); j++)
+        	{
+        		he = heList.get(j);
+        		msg += he.getId() + " (v" + he.getVertex().getId() + ")   ";
+        	}
+        	msg += "]";
+    	}
+    	
+		return msg;
 	}	
 	
 	

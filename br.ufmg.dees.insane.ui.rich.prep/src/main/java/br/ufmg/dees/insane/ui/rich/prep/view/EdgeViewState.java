@@ -49,7 +49,10 @@ public class EdgeViewState implements Serializable {
 	
 	private Color 	lineColor 		= Color.WHITE;
 	private Color 	labelColor 		= Color.WHITE;
-	private boolean isLabelOn 		= false;
+	private boolean isLabelOn 		= true;
+	
+	private float 	lineWindth      = 4.0f;
+	private float 	lineStateWindth = 1.0f;
 	
 	private int 	textSize 	= 10;
 	private String 	textFont 	= "Arial";
@@ -225,6 +228,40 @@ public class EdgeViewState implements Serializable {
 	public void setTextStyle(byte textStyle) {
 		this.textStyle = textStyle;
 	}
+	
+//  ****************************************************************************	
+	
+	/**
+	 * The method return the lineWindth.
+	 * @return Returns The lineWindth.
+	 */
+	public float getLineWindth() {
+		return lineWindth;
+	}
+
+//  ****************************************************************************	
+	
+	/**
+	 * The method set the field lineWindth from the parameter lineWindth.
+	 * @param lineWindth The lineWindth to set.
+	 */
+	public void setLineWindth(float lineWindth) {
+		this.lineWindth = lineWindth;
+	}	
+	
+//  ****************************************************************************	
+	
+	public float getLineStateWindth()
+	{
+		return lineStateWindth;
+	}
+
+//  ****************************************************************************	
+	
+	public void setLineStateWindth(float lineStateWindth)
+	{
+		this.lineStateWindth = lineStateWindth;
+	}	
 
 //  ****************************************************************************  
 }

@@ -25,7 +25,7 @@ public class HalfEdgePrepModel implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
 	
-    private PlanarSubdivision planarSub = new PlanarSubdivision();
+    private PlanarSubdivision planarSub = new PlanarSubdivision("PS1");
     private String id = new String();
 
 //  ****************************************************************************
@@ -257,20 +257,53 @@ public class HalfEdgePrepModel implements Serializable{
      		                 + v.getCoords().y + " , " + v.getCoords().z + " )";
 		}
 		
+		//----------------------------------------------------------------------
+		// Resume Edges
 		resume += "\n";
 		resume += "\n The Edges: ";
 		
 		Edge ed;
-		for(int j =0; j<this.getNumberOfEdge(); j++)
+		Vertex vI, vF;
+		for(int j=0; j<this.getNumberOfEdge(); j++)
 		{
 			ed = ((Edge)this.planarSub.getEdgeList().get(j));
+			vI = ed.getVStart();
+			vF = ed.getVEnd();
 			resume += "\n Edge " + ed.getId() + 
-	                  "  [ v" + ed.getVStart().getId() + 
-	                  "  v" + ed.getVEnd().getId() + " ] ";
+	                  "  [ v" + vI.getId() + " ( " + vI.getCoords().x + " , " + vI.getCoords().y + " , " + vI.getCoords().z + " )" +
+	                    "  v" + vF.getId() + " ( " + vF.getCoords().x + " , " + vF.getCoords().y + " , " + vF.getCoords().z + " ) ] ";
 		}
 		
+		//----------------------------------------------------------------------
+		// Resuke Faces
 		resume += "\n";
 		resume += "\n The Faces: ";
+
+		Face fc;
+		HalfEdge he;
+		LinkedList<HalfEdge> heList;
+		LinkedList<Loop> loopList;
+		
+		for(int k=0; k<this.getNumberOfFaces(); k++)
+		{
+			fc = ((Face)this.planarSub.getFaceList().get(k));
+			resume += "\n Face " + fc.getId(); 
+			
+			heList = getFaceHalfEdges(fc);
+			loopList = fc.getLoopList();
+			
+	    	for (int i=0; i<loopList.size(); i++)
+	    	{
+	    		resume += "\n\tLoop " + loopList.get(i).getId() + "  [   ";
+	        	for (int j=0; j<heList.size(); j++)
+	        	{
+	        		he = heList.get(j);
+	        		resume += he.getId() + " (v" + he.getVertex().getId() + ")   ";
+	        	}
+	        	resume += "]";
+	    	}
+		}
+
 		return resume;
 	}	
 
@@ -298,21 +331,5 @@ public class HalfEdgePrepModel implements Serializable{
 		this.id = id;
 	}	
 	
-//  ****************************************************************************	
-	
-	/** Prints the number of elementos in the half-edge data structure. */
-	public String toString()
-	{
-		int F = this.getNumberOfFaces();
-		int E = this.getNumberOfEdge();
-		int V = this.getNumberOfVertex();
-		
-		String msg = "";
-		msg += "Current Half-Edge data structure: ";
-		msg += "Faces <" + F + "> | Edges <" + E + "> | Vertices <" + V + ">";
-
-		return msg;
-	}	
-
 //	****************************************************************************	
 }// end of the class

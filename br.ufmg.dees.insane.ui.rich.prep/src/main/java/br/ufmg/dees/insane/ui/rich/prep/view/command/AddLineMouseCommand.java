@@ -96,7 +96,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     {
     	// contador de cliques do mouse
         clicks++;
-        
+       
         // captura um ponto da área de desenho
         controller.unSelectAll();
         da.repaint();
@@ -161,11 +161,11 @@ public class AddLineMouseCommand implements Command, Cloneable {
     			double deltaX = v2.getCoords().x - v1.getCoords().x;
     			double deltaY = v2.getCoords().y - v1.getCoords().y;
     			double deltaZ = v2.getCoords().z - v1.getCoords().z;
-    			double lenght = v1.getCoords().distance(v2.getCoords());
+    			double length = v1.getCoords().distance(v2.getCoords());
     			
-    			double px = deltaX / lenght;
-    			double py = deltaY / lenght;
-    			double pz = deltaZ / lenght;
+    			double px = deltaX / length;
+    			double py = deltaY / length;
+    			double pz = deltaZ / length;
 
     			if (!state.getVertexViewState().isLabelOn())
     			{
@@ -175,7 +175,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     			
     			InsertNodeDialog dlg = new InsertNodeDialog(intFrame);
     			dlg.setTitle("Insert vertex at edge " + edge.getId());
-    			dlg.setEdgeLenght(""+lenght);
+    			dlg.setEdgeLength(""+length);
     			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1));
     			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2));
     			dlg.setVisible(true);

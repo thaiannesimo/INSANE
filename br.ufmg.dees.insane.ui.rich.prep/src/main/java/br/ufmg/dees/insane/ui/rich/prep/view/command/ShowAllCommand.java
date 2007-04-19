@@ -30,6 +30,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
@@ -71,7 +72,16 @@ public class ShowAllCommand implements Command {
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.controller = (PrepControllerHE)this.intFrame.getView().getController();
         
-        // arestas visíveis
+        // Show all Faces
+        Face face;
+		ListIterator itrf = modelHE.getPlanarSubdivision().getFaceList().listIterator();
+		while (itrf.hasNext())
+		{
+			face = (Face)itrf.next();
+			face.getState().setVisibility(true);
+		}
+        
+        // Show all Edges
         Edge edge;
 		ListIterator itre = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itre.hasNext())
@@ -80,7 +90,7 @@ public class ShowAllCommand implements Command {
 			edge.getState().setVisibility(true);
 		}
 		
-		// vértices visíveis
+		// Show all Vertex
 		Vertex vert;
 		ListIterator itrv = modelHE.getPlanarSubdivision().getVertexList().listIterator();
 		while (itrv.hasNext())

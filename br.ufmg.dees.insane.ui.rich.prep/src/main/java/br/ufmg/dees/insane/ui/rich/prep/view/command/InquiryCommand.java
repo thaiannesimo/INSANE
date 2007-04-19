@@ -36,7 +36,10 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
 import br.ufmg.dees.insane.ui.rich.prep.view.DesktopPrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -52,6 +55,7 @@ public class InquiryCommand implements Command {
     private DesktopPrep desktop;
     private InterfacePrep intFrame;
     private PrepControllerHE controller;
+    private HalfEdgePrepModel modelHE;
     
 //  ****************************************************************************
 	
@@ -72,7 +76,8 @@ public class InquiryCommand implements Command {
     	String msg = "";
     	Vertex v;
     	Object obj;
-        controller = (PrepControllerHE)this.intFrame.getView().getController();
+        this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         ArrayList selections = new ArrayList();
         selections = controller.getSelection();
     	
@@ -95,6 +100,13 @@ public class InquiryCommand implements Command {
     			{
     				Edge edge = (Edge)obj;
     				msg = InquiryView.getEdgeInfo(edge);
+
+    			}
+    			
+    			if (obj instanceof Face)
+    			{
+    				Face face = (Face)obj;
+    				msg = InquiryView.getFaceInfo(face,modelHE);
 
     			}
     	    	desktop.getDesktopTextArea().addText(msg);

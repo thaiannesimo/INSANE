@@ -34,6 +34,8 @@ import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 
@@ -42,12 +44,14 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.AxisDrawPerspective;
 import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.draw.FaceDraw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.MarkDraw;
-import br.ufmg.dees.insane.draw.PointDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -56,6 +60,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpEulerKEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.OpEulerKF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpEulerKVFS;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -71,6 +76,7 @@ public class PrepControllerHE implements Controller {
     private GeoPrepModel model;
     private ArrayList<Draw> pointsDrawList;
     private ArrayList<Draw> linesDrawList;
+    private ArrayList<Draw> facesDrawList;
     private ArrayList<Object> selections;
     private PrepViewState state;
     private GeometricTransformation geoTransform;
@@ -87,6 +93,7 @@ public class PrepControllerHE implements Controller {
         this.view = vs;
         this.pointsDrawList  = new ArrayList<Draw>();
         this.linesDrawList = new ArrayList<Draw>();
+        this.facesDrawList = new ArrayList<Draw>();
         this.selections  = new ArrayList<Object>();
         this.state = (PrepViewState)this.view.getViewState();
         geoTransform = this.state.getGeoTransformViewState().getGeoTransform();
@@ -101,6 +108,7 @@ public class PrepControllerHE implements Controller {
     	Draw drawObj;
     	Draw drawLbl;
         StringDraw label;
+        Object obj;
     	
     	DrawingArea da = this.view.getDrawingArea();
     	
@@ -118,21 +126,71 @@ public class PrepControllerHE implements Controller {
 	 	drawObj.draw(g);
 	 	
 	 	
-	 	//Draws the Lines
-	 	Object obj;
-	 	Edge edge;
+	 	//----------------------------------------------------------------------
+		//Drawing the faces
+	 	Face face;
+	 	FaceDraw faceDraw;
+        ListIterator fcs = facesDrawList.listIterator();
+        while(fcs.hasNext())
+        {
+        	faceDraw = (FaceDraw)fcs.next();
+            obj = (Object)faceDraw.getRepresents();
+            face = (Face)obj;
+            faceDraw.setFaceColor(state.getEdgeViewState().getLineColor());
+            faceDraw.setFillColor(state.getFaceViewState().getFillColor());
+            faceDraw.setLineWidth(0.0f);
+
+			if(state.getFaceViewState().getFillType().equals("None"))
+			{
+				faceDraw.setFillType((byte)1);
+				faceDraw.setLineWidth(state.getEdgeViewState().getLineWindth());
+				faceDraw.setFaceColor(state.getFaceViewState().getLabelColor());
+			}
+			if(state.getFaceViewState().getFillType().equals("Transparent"))
+			{
+				faceDraw.setFillType((byte)2);
+				faceDraw.setIntensity(state.getFaceViewState().getIntensity());
+			}
+			if(state.getFaceViewState().getFillType().equals("Opaque"))
+			{
+				faceDraw.setFillType((byte)3);
+			}
+			
+           if (face.getState().isVisible() == true)
+           {
+            	faceDraw.draw(g);
+
+            	if (this.state.getFaceViewState().isLabelOn())
+            	{
+            		g.setColor(this.state.getFaceViewState().getLabelColor());
+            		label = new StringDraw();
+            		label.setString(face.getId());
+            		label.setFontSize(state.getFaceViewState().getTextSize());
+            		Point cen = da.getViewPoint(this.centerFace(face)[0],this.centerFace(face)[1]);
+            		label.setCentre(cen);
+            		label.setLocation(new Point(cen.x, cen.y));
+            		drawLbl = (Draw)label;
+            		drawLbl.draw(g);
+            	}
+           }
+		}  	 	
+	 	
         
+	 	//----------------------------------------------------------------------
+	 	//Draw the Lines
+	 	Edge edge;
+        LineDraw drawLine;
         g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         ListIterator lns = linesDrawList.listIterator();
         while(lns.hasNext())
         {
-            drawObj = (Draw)lns.next();
-            obj = (Object)drawObj.getRepresents();
+        	drawLine = (LineDraw)lns.next();
+            obj = (Object)drawLine.getRepresents();
             edge = (Edge)obj;
             if (edge.getState().isVisible() == true)
             {
             	g.setColor(this.state.getEdgeViewState().getLineColor());
-            	drawObj.draw(g);
+            	drawLine.draw(g);
             	if (this.state.getEdgeViewState().isLabelOn())
             	{
             		g.setColor(this.state.getEdgeViewState().getLabelColor());
@@ -151,7 +209,8 @@ public class PrepControllerHE implements Controller {
         }
 
         
-	 	// Draws the Points
+	 	//----------------------------------------------------------------------
+	 	// Draw the Points
         MarkDraw markVertex = null;
         Vertex vert;
         g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -187,7 +246,8 @@ public class PrepControllerHE implements Controller {
             	}
             }
         }
-
+        
+       
     } // end Draw
    
 //  ****************************************************************************
@@ -220,10 +280,15 @@ public class PrepControllerHE implements Controller {
 		}
 		
 		// add the face
+		LinkedList<Vertex> verticesFace = new LinkedList<Vertex>();
+		ArrayList<Point> faceViewPoints = new ArrayList<Point>();
 		if (obj instanceof Face)
 		{
 			Face face = (Face)obj;
+			verticesFace = this.getFaceVertices(face);
+			faceViewPoints = getFaceViewPoints(verticesFace);
             model.getDataStructure().addFaceInPSList(face);
+            facesDrawList.add(new FaceDraw(faceViewPoints,face));
 		}
 		
     }// end Add
@@ -263,6 +328,28 @@ public class PrepControllerHE implements Controller {
 		  p2 = this.getPointTransformed(edge.getVEnd().getCoords());
 		  linesDrawList.add(new LineDraw(p1, p2, edge));
 	  }
+	  
+	  
+	  // Faces
+      facesDrawList = new ArrayList<Draw>();
+      
+      LinkedList<Vertex> verticesFace;
+      ArrayList<Point> faceViewPoints;
+      Face face;
+      Point pf;
+      ListIterator itr_face = plnSub.getFaceList().listIterator();
+      while (itr_face.hasNext())
+		{
+			face = (Face)itr_face.next();
+			verticesFace = this.getFaceVertices(face);
+			faceViewPoints = new ArrayList<Point>();
+			for (int i=0; i<verticesFace.size(); i++)
+			{
+				pf = getPointTransformed(verticesFace.get(i).getCoords());
+				faceViewPoints.add(pf);
+			}
+			facesDrawList.add(new FaceDraw(faceViewPoints,face));
+		}
         
     }// end Compose
     
@@ -285,7 +372,76 @@ public class PrepControllerHE implements Controller {
         p = this.view.getDrawingArea().getViewPoint(x,y);
         
         return p;
+    }
+    
+//	****************************************************************************
+
+	/** Return the face's list of vertices. */
+	private LinkedList<Vertex> getFaceVertices(Face face)
+	{
+		Loop loop = new Loop();
+		LinkedList<Vertex> verticesFace = new LinkedList<Vertex>();
+		Iterator itr1 = face.getLoopList().iterator();
+		while(itr1.hasNext())
+		{
+			loop =(Loop)itr1.next();
+			Iterator itr2 = (loop.getHalfEdgeList()).iterator(); 
+			while(itr2.hasNext())
+			{
+				verticesFace.add(((HalfEdge)itr2.next()).getVertex());
+			}
+		}
+		return	verticesFace;
+	}	    
+    	
+//	****************************************************************************     
+		
+    /** Return a list with the view points of a face. */
+    private ArrayList<Point> getFaceViewPoints(LinkedList<Vertex> verticesFace)
+    {		
+
+    	DrawingArea da = this.view.getDrawingArea();
+    	ArrayList<Point> faceViewPoints = new ArrayList<Point>();
+    	Vertex v;
+    	Point p;
+    	for (int i=0; i<verticesFace.size(); i++)
+    	{
+    		v = verticesFace.get(i);
+    		p = da.getViewPoint(v.getCoords().x,v.getCoords().y);
+    		faceViewPoints.add(p);
+    	}
+    	return	faceViewPoints;
     }    
+ 
+//	**************************************************************************** 
+    
+    /** Return the coordinates of the face´s center. */
+	private double[] centerFace(Face f)
+	{
+		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		verticesList = getFaceVertices(f);
+		double x=0;
+		double y=0;
+		double z=0;
+		for(int i=0;i<verticesList.size();i++)
+		{
+			IMatrix matPt = new IMatrix(4,4);
+			IMatrix matTransf = this.getCurrentTransform().getMatrix();
+			matPt.setElement(0,0,((Vertex)verticesList.get(i)).getCoords().x);
+			matPt.setElement(0,1,((Vertex)verticesList.get(i)).getCoords().y);
+			matPt.setElement(0,2,((Vertex)verticesList.get(i)).getCoords().z);
+			matPt.setElement(0,3,1);
+			matPt.mul(matTransf);
+			x+= matPt.getElement(0,0);
+			y+= matPt.getElement(0,1);
+			z+= matPt.getElement(0,2);
+		}
+		double[] d = new double[2];
+		d[0] = x/verticesList.size();
+		d[1] = y/verticesList.size();
+		
+		return d;
+	}    
     
 //  ****************************************************************************
     
@@ -334,6 +490,17 @@ public class PrepControllerHE implements Controller {
     		edge.setId("" + cont);
     		cont++;
     	}
+    	
+    	// Renumerate Faces
+    	Face face;
+    	cont = 1;
+    	ListIterator itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+    	while (itrF.hasNext())
+    	{
+    		face = (Face)itrF.next();
+    		face.setIndex("F" + cont);
+    		cont++;
+    	}    	
     }    
     
 //  ****************************************************************************
@@ -373,6 +540,20 @@ public class PrepControllerHE implements Controller {
     			cont++;
     		}
     	}
+    	
+    	// Renumerate Face
+    	if (obj instanceof Face)
+    	{
+    		Face face;
+    		cont = 1;
+    		ListIterator itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+    		while (itrF.hasNext())
+    		{
+    			face = (Face)itrF.next();
+    			face.setIndex("F" + cont);
+    			cont++;
+    		}
+    	}    	
 
     }
     
@@ -396,6 +577,12 @@ public class PrepControllerHE implements Controller {
         	Op2.removeEdge((Edge)obj);
     	}
     	
+    	if (obj instanceof Face)
+    	{
+    		OpEulerKF  Op3 = new OpEulerKF(mdlDataStructure); 
+        	Op3.removeFace((Face)obj);
+    	}
+    	
     	this.renumerate(obj);
     	this.compose();
 
@@ -408,6 +595,7 @@ public class PrepControllerHE implements Controller {
     {
     	pointsDrawList.clear();
     	linesDrawList.clear();
+    	facesDrawList.clear();
     }    
 
 //  ****************************************************************************
@@ -417,24 +605,26 @@ public class PrepControllerHE implements Controller {
     {
         ArrayList<Object> sel = new ArrayList<Object>();
         HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
-        OpEulerKVFS Op1 = new OpEulerKVFS(mdlDataStructure);
-        OpEulerKEV  Op2 = new OpEulerKEV(mdlDataStructure);
+        OpEulerKVFS opKVFS = new OpEulerKVFS(mdlDataStructure);
+        OpEulerKEV  opKEV= new OpEulerKEV(mdlDataStructure);
+        OpEulerKF   opKF = new OpEulerKF(mdlDataStructure);
         Object obj = null;
                 
-        PointDraw pd;
+        MarkDraw pd;
         LineDraw ld;
+        FaceDraw fd;
         int index;
         
         ListIterator itr = pointsDrawList.listIterator();
         while(itr.hasNext())
         {
-            pd = (PointDraw)itr.next();
+            pd = (MarkDraw)itr.next();
             if (pd.isSelected())
             {
             	Vertex vert = (Vertex)pd.getRepresents();
 				index = selections.indexOf(pd.getRepresents());
 				selections.remove(index);
-				Op1.removeVertex(vert);
+				opKVFS.removeVertex(vert);
                 sel.add(vert);
                 obj = vert;
             }
@@ -449,11 +639,26 @@ public class PrepControllerHE implements Controller {
 				Edge edge = (Edge)ld.getRepresents();
 				index = selections.indexOf(ld.getRepresents());
 				selections.remove(index);
-				Op2.removeEdge(edge);
+				opKEV.removeEdge(edge);
 				sel.add(edge);
 				obj = edge;
 			}
-		}        
+		}
+		
+		ListIterator fcs = facesDrawList.listIterator();
+		while(fcs.hasNext())
+		{
+			fd = (FaceDraw)fcs.next();
+			if (fd.isSelected())
+			{
+				Face face = (Face)fd.getRepresents();
+				index = selections.indexOf(fd.getRepresents());
+				selections.remove(index);
+				opKF.removeFace(face);
+				sel.add(face);
+				obj = face;
+			}
+		} 		
 
 		this.renumerate(obj);
 		this.compose();
@@ -486,8 +691,40 @@ public class PrepControllerHE implements Controller {
             }
         }
         
+        ListIterator fcs = facesDrawList.listIterator();
+        while(fcs.hasNext()) {
+            draw = (Draw)fcs.next();
+            if (draw.contains(p))
+            {
+                return true;
+            }
+        }        
+        
 		return false;
     }
+    
+//  ****************************************************************************
+    
+    /** Verify if the model already contains one face. */
+    public boolean contains(Face newFace)
+    {
+    	Face face;
+    	String idf = newFace.getLoopList().getFirst().getId();
+    	String id;
+        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+        ListIterator itr = plnSub.getFaceList().listIterator();
+        while(itr.hasNext())
+        {
+            face = (Face)itr.next();
+            id = face.getLoopList().getFirst().getId();
+            if (idf.equals(id))
+            {	
+            	return true;
+            }
+        }
+        return false;    	
+    	
+    }    
 
 //  ****************************************************************************
     
@@ -570,6 +807,15 @@ public class PrepControllerHE implements Controller {
 			}
 		}
 		
+		
+		ListIterator fcs = facesDrawList.listIterator();
+		while(fcs.hasNext()) {
+			draw = (Draw)fcs.next();
+			if (draw.isSelected()) {
+				return true;
+			}
+		}		
+		
 		return false;
     }    
     
@@ -626,9 +872,32 @@ public class PrepControllerHE implements Controller {
 				}
 			}
 		}
+		
+		
+		ListIterator fcs = facesDrawList.listIterator();
+		while(fcs.hasNext())
+		{
+			draw = (Draw)fcs.next();
+			if (draw.contains(p))
+			{
+				if (draw.isSelected())
+				{
+					draw.setSelected(false);
+					index = selections.indexOf(draw.getRepresents());
+					selections.remove(index);
+					return;
+				}
+				else
+				{
+					draw.setSelected(true);
+					selections.add(draw.getRepresents());
+					return;
+				}
+			}
+		}			
+		
     }
    
-    
 //  ****************************************************************************
        
     /** All objects are selected. */
@@ -650,6 +919,14 @@ public class PrepControllerHE implements Controller {
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
+		
+		ListIterator fcs = facesDrawList.listIterator();
+		while(fcs.hasNext())
+		{
+			draw = (Draw)fcs.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}		
     }
     
 //  ****************************************************************************
@@ -680,7 +957,22 @@ public class PrepControllerHE implements Controller {
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}  
-    }    
+    } 
+    
+//  ****************************************************************************
+    
+    /** Select only all faces. */
+    public void selectAllFaces()
+    {
+    	Draw draw;
+    	ListIterator fcs = facesDrawList.listIterator();
+		while(fcs.hasNext())
+		{
+			draw = (Draw)fcs.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}  
+    }        
 
 //  ****************************************************************************
     
@@ -700,6 +992,13 @@ public class PrepControllerHE implements Controller {
 			draw = (Draw)lns.next();
 			draw.setSelected(false);
 		}
+		
+		ListIterator fcs = facesDrawList.listIterator();
+		while(fcs.hasNext()) {
+			draw = (Draw)fcs.next();
+			draw.setSelected(false);
+		}		
+		
 		selections.clear();
     }
 
@@ -742,6 +1041,18 @@ public class PrepControllerHE implements Controller {
 			}
 		}
 		
+		// Faces
+		ListIterator fcs = this.facesDrawList.listIterator();
+		while(fcs.hasNext())
+		{
+			drawObj = (Draw)fcs.next();
+			if (drawObj.contains(pView))
+			{
+				drawObj.setSelected(true);
+				return drawObj.getRepresents();
+			}
+		}
+		
 		return null;
 
     }
@@ -761,6 +1072,14 @@ public class PrepControllerHE implements Controller {
     {
     	return null;
     }
+    
+//  ****************************************************************************
+    
+    /** Return the list of the faces draw */
+    public ArrayList<Draw> getFacesDraw()
+    {
+    	return this.facesDrawList;
+    }    
     
 //  ****************************************************************************
     

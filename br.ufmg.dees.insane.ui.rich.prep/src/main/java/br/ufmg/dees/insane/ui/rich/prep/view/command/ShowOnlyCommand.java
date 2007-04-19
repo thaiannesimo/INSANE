@@ -31,6 +31,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
@@ -71,6 +72,7 @@ public class ShowOnlyCommand implements Command {
     public void execute()
     {
     	Object obj;
+    	Face face;
     	Edge edge;
     	Vertex v;
     	
@@ -87,6 +89,12 @@ public class ShowOnlyCommand implements Command {
         	for (int i=0; i<selected.size(); i++)
         	{
         		obj = (Object)selected.get(i);
+        		
+        		if (obj instanceof Face)
+        		{
+        			face = (Face)obj;
+        			face.getState().setVisibility(true);
+        		}
         		if (obj instanceof Edge)
         		{
         			edge = (Edge)obj;
@@ -105,6 +113,7 @@ public class ShowOnlyCommand implements Command {
         		v = vertexList.get(j);
         		v.getState().setVisibility(true);
         	}
+        	
     		controller.unSelectAll();
     		controller.getModel().update();
     		da.repaint();
@@ -135,6 +144,15 @@ public class ShowOnlyCommand implements Command {
 		
     private void turnAllInvisible()
     {
+    	Face face;
+		ListIterator itrf = modelHE.getPlanarSubdivision().getFaceList().listIterator();
+		while (itrf.hasNext())
+		{
+			face = (Face)itrf.next();
+			face.getState().setVisibility(false);
+		}
+    	
+    	
     	Edge edge;
 		ListIterator itre = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itre.hasNext())
@@ -143,6 +161,7 @@ public class ShowOnlyCommand implements Command {
 			edge.getState().setVisibility(false);
 		}
     	
+		
 		Vertex v;
 		ListIterator itrv = modelHE.getPlanarSubdivision().getVertexList().listIterator();
 		while (itrv.hasNext())

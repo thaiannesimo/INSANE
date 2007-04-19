@@ -17,7 +17,7 @@ public class OpEulerKEV {
 //  Constructor(s)
 //  ****************************************************************************
 
-	/** This operator remove one edge of the model.
+	/** This operator removes one edge of the model.
 	 * @param mdlHE: the half-edge data structure of the model.
 	 */
 	public OpEulerKEV(HalfEdgePrepModel mdlHE)

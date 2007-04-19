@@ -49,7 +49,7 @@ public class VertexViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private Color 	markColor 		= Color.YELLOW;
+	private Color 	markColor 		= Color.WHITE;
 	private Color 	labelColor 		= Color.YELLOW;
 	private boolean isLabelOn 		= true;
 	private boolean isCoordsOn 		= false;

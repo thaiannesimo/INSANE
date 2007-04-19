@@ -54,7 +54,7 @@ public class InsertNodeDialog extends JDialog implements ActionListener {
 	private JLabel lblRelative = null;
 	private JLabel lblBreak = null;
 
-	private JTextField txtfLenght = null;
+	private JTextField txtfLength = null;
 	private JTextField txtfStart = null;
 	private JTextField txtfEnd = null;
 	private JTextField txtfDistance = null;
@@ -217,7 +217,7 @@ public class InsertNodeDialog extends JDialog implements ActionListener {
 			panelInfo1.setLayout(flowLayout1);
 			panelInfo1.setPreferredSize(new Dimension(300, 30));
 			panelInfo1.add(lblLenght, null);
-			panelInfo1.add(getTxtfLenght(), null);
+			panelInfo1.add(gettxtfLength(), null);
 		}
 		return panelInfo1;
 	}
@@ -337,19 +337,19 @@ public class InsertNodeDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfLenght	
+	 * This method initializes txtfLength	
 	 * 	
 	 * @return javax.swing.JTextField	
 	 */
-	private JTextField getTxtfLenght() {
-		if (txtfLenght == null) {
-			txtfLenght = new JTextField();
-			txtfLenght.setPreferredSize(new Dimension(200, 20));
-			txtfLenght.setHorizontalAlignment(JTextField.LEFT);
-			txtfLenght.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
-			txtfLenght.setEditable(false);
+	private JTextField gettxtfLength() {
+		if (txtfLength == null) {
+			txtfLength = new JTextField();
+			txtfLength.setPreferredSize(new Dimension(200, 20));
+			txtfLength.setHorizontalAlignment(JTextField.LEFT);
+			txtfLength.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+			txtfLength.setEditable(false);
 		}
-		return txtfLenght;
+		return txtfLength;
 	}
 
 	/**
@@ -470,7 +470,7 @@ public class InsertNodeDialog extends JDialog implements ActionListener {
     		try 
     		{
     			dist = Double.valueOf(this.txtfDistance.getText());
-    			double max = Double.valueOf(this.txtfLenght.getText());
+    			double max = Double.valueOf(this.txtfLength.getText());
     			if (dist > max)
     			{
     				this.setVisible(true);
@@ -506,7 +506,7 @@ public class InsertNodeDialog extends JDialog implements ActionListener {
         {
         	if (chkMidPoint.isSelected())
         	{
-        		double mid = Double.valueOf(this.txtfLenght.getText()) / 2;
+        		double mid = Double.valueOf(this.txtfLength.getText()) / 2;
         		txtfDistance.setText(Double.toString(mid));
         	}
         	else
@@ -555,9 +555,9 @@ public class InsertNodeDialog extends JDialog implements ActionListener {
     
 //	****************************************************************************
     
-    public void setEdgeLenght(String len)
+    public void setEdgeLength(String len)
     {
-    	this.txtfLenght.setText(len);
+    	this.txtfLength.setText(len);
     }
     
 //	****************************************************************************

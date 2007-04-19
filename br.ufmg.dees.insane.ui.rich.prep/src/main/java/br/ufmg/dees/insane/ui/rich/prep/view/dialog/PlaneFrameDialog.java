@@ -34,7 +34,7 @@ public class PlaneFrameDialog extends JDialog implements ActionListener {
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
     
-    private JButton btnCancel, btnOk;
+    private JButton btnCancel, btnOk, btnInfo;
     private JTextField txtfColumns, txtfLevels, txtfWidth, txtfHeight;
     private JTextField txtfX, txtfY, txtfZ;
     private JLabel lblColumns, lblLevels, lblWidth, lblHeight;
@@ -82,6 +82,10 @@ public class PlaneFrameDialog extends JDialog implements ActionListener {
         btnCancel = new JButton("Cancel");
         btnCancel.setPreferredSize(new Dimension(75, 25));
         btnCancel.addActionListener(this);
+        
+        btnInfo = new JButton("Sketch");
+        btnInfo.setPreferredSize(new Dimension(75, 25));
+        btnInfo.addActionListener(this);
         
         //----------------------------------------------------------------------
         // Labels 
@@ -199,6 +203,7 @@ public class PlaneFrameDialog extends JDialog implements ActionListener {
         panelButtons.setLayout(flow);
         panelButtons.add(btnOk);
         panelButtons.add(btnCancel);
+        panelButtons.add(btnInfo);
         
     	return panelButtons;
     }
@@ -291,6 +296,12 @@ public class PlaneFrameDialog extends JDialog implements ActionListener {
         			JOptionPane.showMessageDialog(this, msg,
         					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
         	}
+        }
+        else if (e.getSource() == btnInfo)
+        {
+	    	String titulo = "Frame Sketch";
+	    	String fig    = "Frame1.gif";
+	    	new ShowImageDialog(this, titulo, fig);
         }
         else
         {

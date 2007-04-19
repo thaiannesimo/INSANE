@@ -15,9 +15,8 @@ public class OpEulerMEV {
 	
 	@SuppressWarnings("unused")
 	private HalfEdgePrepModel modelHE;
-	@SuppressWarnings("unused")
-	private Vertex vStart, vEnd;
 	private Edge edge;
+	private HalfEdge leftHe, rightHe;
 	private int numE;
 
 //  ****************************************************************************
@@ -38,20 +37,54 @@ public class OpEulerMEV {
 	/** Make an new edge using two vertex that already exist. */
 	public Edge makeEdge(Vertex v1, Vertex v2)
 	{
-		edge = new Edge(v1, v2);
+		// Make the edge
+		edge = new Edge();
 		edge.setId("" + (numE + 1));
+		edge.setVStart(v1);
+		edge.setVEnd(v2);
+		
+		
+		// Make the half-edges
+		leftHe = new HalfEdge(v1, edge);
+		leftHe.setId("he" + edge.getId() + "L");
+		rightHe = new HalfEdge(v2, edge);
+		rightHe.setId("he" + edge.getId() + "R");
+		
+		
+		// Set the half-edges to the edge.
+		edge.setLeftHalfEdge(leftHe);
+		edge.setRightHalfEdge(rightHe);
+		
 		return this.edge;
 	}
-	
 	
 //  ****************************************************************************
 	
 	/** Make an new edge using one vertex that already exist and a new point. */
-	public Edge makeEdge(Vertex vStart, IPoint3d p3d)
+	public Edge makeEdge(Vertex v1, IPoint3d p3d)
 	{
-		vEnd = new Vertex("",p3d);
-		edge = new Edge(vStart, vEnd);
+		// Make the end vertex
+		Vertex v2 = new Vertex("",p3d);
+		
+		
+		// Make the edge
+		edge = new Edge();
 		edge.setId("" + (numE + 1));
+		edge.setVStart(v1);
+		edge.setVEnd(v2);
+		
+		
+		// Make the half-edges
+		leftHe = new HalfEdge(v1, edge);
+		leftHe.setId("he" + edge.getId() + "L");
+		rightHe = new HalfEdge(v2, edge);
+		rightHe.setId("he" + edge.getId() + "R");
+		
+		
+		// Set the half-edges to the edge.
+		edge.setLeftHalfEdge(leftHe);
+		edge.setRightHalfEdge(rightHe);		
+		
 		return this.edge;
 	}
 	
@@ -60,24 +93,31 @@ public class OpEulerMEV {
 	/** Make a new edge and two new vertex using 3d points. */
 	public Edge makeEdge(IPoint3d p3dStart, IPoint3d p3dEnd)
 	{
-		vStart = new Vertex("",p3dStart);
-		vEnd   = new Vertex("",p3dEnd);
-		edge.setId("" + (numE + 1));
-		edge = new Edge(vStart, vEnd);
+		// Make the vertex.
+		Vertex v1 = new Vertex("",p3dStart);
+		Vertex v2 = new Vertex("",p3dEnd);
 		
+		
+		// Make the edge
+		edge = new Edge();
+		edge.setId("" + (numE + 1));
+		edge.setVStart(v1);
+		edge.setVEnd(v2);
+		
+		
+		// Make the half-edges
+		leftHe = new HalfEdge(v1, edge);
+		leftHe.setId("he" + edge.getId() + "L");
+		rightHe = new HalfEdge(v2, edge);
+		rightHe.setId("he" + edge.getId() + "R");
+		
+		
+		// Set the half-edges to the edge.
+		edge.setLeftHalfEdge(leftHe);
+		edge.setRightHalfEdge(rightHe);	
+	
 		return this.edge;
 	}	
-	
-//  ****************************************************************************
-	
-	/** Make an new edge using two half-edges that already exist. */
-	public Edge makeEdge(HalfEdge heR, HalfEdge heL)
-	{
-		edge = new Edge(heR, heL);
-		edge.setId("" + (numE + 1));
-		return this.edge;
-	}
-
 	
 //  ****************************************************************************
 } // end of the class

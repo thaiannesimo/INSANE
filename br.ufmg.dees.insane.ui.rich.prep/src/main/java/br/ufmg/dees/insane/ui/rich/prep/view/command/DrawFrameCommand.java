@@ -154,6 +154,7 @@ public class DrawFrameCommand implements Command, Cloneable {
 		{
 			for (int c=0; c<columns-1; c++)
 			{
+				newEdge = new Edge();
 				newEdge = opMEV.makeEdge(arrayVertex[l][c],arrayVertex[l][c+1]);
 				if (!controller.contains(newEdge))
 					controller.add(newEdge);
@@ -167,6 +168,7 @@ public class DrawFrameCommand implements Command, Cloneable {
 		{
 			for (int c=0; c<columns; c++)
 			{
+				newEdge = new Edge();
 				newEdge = opMEV.makeEdge(arrayVertex[l][c],arrayVertex[l+1][c]);
 				if (!controller.contains(newEdge))
 					controller.add(newEdge);

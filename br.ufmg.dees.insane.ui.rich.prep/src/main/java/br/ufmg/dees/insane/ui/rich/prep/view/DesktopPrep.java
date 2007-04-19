@@ -46,8 +46,8 @@ import java.beans.PropertyVetoException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ListIterator;
+import java.util.Locale;
 
-import javax.help.HelpBroker;
 import javax.help.HelpSet;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -74,7 +74,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.CmdToggleButton;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.AddAreaMouseCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.AddFaceMouseCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.BreakAtCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.CascadeViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.CloseCommand;
@@ -87,7 +87,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawFrameCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.FitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.GridCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.HelpCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.JoinFramesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.KeyboardCommand;
@@ -108,6 +107,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveOnExitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllEdgesCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllVertexCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectObjCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetPerspectiveCommand;
@@ -143,6 +143,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
     private ArrayList views = new ArrayList();
 	private ArrayList<GeoPrepModel> modelList = new ArrayList<GeoPrepModel>();
     private InsaneProperties  properties = new InsaneProperties();
+    private Locale currentLocale;
 
     // Main panel
 	private JDesktopPane desktopPane = new JDesktopPane();
@@ -159,7 +160,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	private Command cmdNewModel = new NewModelCommand(this);
 	private Command cmdTileView = new TileViewCommand(this);
 	private Command cmdCascadeView = new CascadeViewCommand(this);
-	private Command cmdHelp = new HelpCommand(this);
+	//private Command cmdHelp = new HelpCommand(this);
     private Command cmdModelView = new ModelSelectionCommand(this);
     private Command cmdListElements = new ListElementsCommand(this);
     private Command cmdTransform = new TransformCommand(this);
@@ -181,9 +182,9 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	private Command cmdRotationY = new SetRotationYCommand();
 	private Command cmdRotationZ = new SetRotationZCommand();
 	private Command cmdPerspective = new SetPerspectiveCommand();
-    private Command cmdLine = new LineCommand();
-    private Command cmdPoint = new PointCommand();
-    private Command cmdDrawArea = new AddAreaMouseCommand();
+    private Command cmdEdge = new LineCommand();
+    private Command cmdVertex = new PointCommand();
+    private Command cmdFace = new AddFaceMouseCommand();
     private Command cmdDrawFrame = new DrawFrameCommand();
 	private Command cmdGrid = new GridCommand();
     private Command cmdSnap = new SnapCommand();
@@ -192,6 +193,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	private Command cmdDelete = new DeleteCommand();
 	private Command cmdSelectObj = new SelectObjCommand();
 	private Command cmdSelectAll = new SelectAllCommand();
+	private Command cmdSelectAllFaces = new SelectAllFacesCommand();
 	private Command cmdSelectAllEdges = new SelectAllEdgesCommand();
 	private Command cmdSelectAllVertex = new SelectAllVertexCommand();
 	private Command cmdUnSelectAll = new UnSelectAllCommand();
@@ -256,13 +258,13 @@ public class DesktopPrep extends JFrame implements ActionListener {
     
     // Menu Draw
 	private JMenu menuDraw = new JMenu("Draw");
-    private CmdMenu itemPoint = new CmdMenu("Point", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
-    private CmdMenu itemLine = new CmdMenu("Line", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
-    private CmdMenu itemDrawArea = new CmdMenu("Area");    
+    private CmdMenu itemDrawVertex = new CmdMenu("Vertex", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
+    private CmdMenu itemDrawEdge = new CmdMenu("Edge", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
+    private CmdMenu itemDrawFace = new CmdMenu("Face", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face16.gif")));    
 	private CmdMenu itemPolyline = new CmdMenu("Polyline", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
 	private CmdMenu itemQuad = new CmdMenu("Quadratic Curve", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
 	private CmdMenu itemCubic = new CmdMenu("Cubic Curve", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
-	private CmdMenu itemDrawFrame = new CmdMenu("Frame..."); 
+	private CmdMenu itemDrawFrame = new CmdMenu("Frame...", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame16.gif")));
 
 	
 	// Menu Edit
@@ -278,6 +280,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
     // Menu Select
 	private JMenu menuSelect = new JMenu("Select");
 	private CmdMenu itemSelect = new CmdMenu("Select", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
+	private CmdMenu itemSelAllFaces = new CmdMenu("Select All Faces");
 	private CmdMenu itemSelAllEdges = new CmdMenu("Select All Edges");
 	private CmdMenu itemSelAllVertex = new CmdMenu("Select All Vertex");
 	private CmdMenu itemSelectAll = new CmdMenu("Select All");
@@ -309,7 +312,10 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	
 	// Menu Help
     private JMenu menuHelp = new JMenu("Help");
-    private CmdMenu itemHelp = new CmdMenu("Open", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
+    //private CmdMenu itemHelp = new CmdMenu("Open", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
+	private CmdMenu itemHelpTopics = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
+	private CmdMenu itemBugReport = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bug16.gif")));
+	private CmdMenu itemAbout = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
 	
     
 	// Tools
@@ -352,9 +358,9 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	
 	// ToolBar Draw	
     private JToolBar drawToolBar = new JToolBar("Draw");
-    private CmdButton btnPoint = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
-    private CmdButton btnLine = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
-
+    private CmdButton btnVertex = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
+    private CmdButton btnEdge = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
+    private CmdButton btnFace = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face16.gif")));
     
 	// ToolBar Edit
     private JToolBar editToolBar = new JToolBar("Modify");
@@ -368,8 +374,8 @@ public class DesktopPrep extends JFrame implements ActionListener {
 
     
 	// Componentes JavaHelp
-	private HelpSet helpset;
-    private HelpBroker helpbroker;
+	//private HelpSet helpset;
+    //private HelpBroker helpBroker;
     
     
     // TextArea
@@ -409,8 +415,8 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	 */
 	private void init() throws Exception {
 		
-		addHelp("br/ufmg/dees/insane/help/postp/helpset.hs");  // ???
-        linkHelp();
+		setHelp("br/ufmg/dees/insane/help/helpset.hs");
+        //linkHelp();
         
         this.setFonts();
 
@@ -780,9 +786,9 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	{
 		InterfacePrep intFrame = (InterfacePrep)desktopPane.getSelectedFrame();
 
-	    ((LineCommand)this.cmdLine).setParent(intFrame, this);
-	    ((PointCommand)this.cmdPoint).setParent(intFrame, this);
-	    ((AddAreaMouseCommand)this.cmdDrawArea).setParent(intFrame, this);
+	    ((LineCommand)this.cmdEdge).setParent(intFrame, this);
+	    ((PointCommand)this.cmdVertex).setParent(intFrame, this);
+	    ((AddFaceMouseCommand)this.cmdFace).setParent(intFrame, this);
 	    ((DrawFrameCommand)this.cmdDrawFrame).setParent(intFrame, this);
 
 		((DeleteCommand)this.cmdDelete).setParent(intFrame, this);
@@ -795,6 +801,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
 		
 		((SelectObjCommand)this.cmdSelectObj).setParent(intFrame, this);
 		((SelectAllCommand)this.cmdSelectAll).setParent(intFrame, this);
+		((SelectAllFacesCommand)this.cmdSelectAllFaces).setParent(intFrame, this);
 		((SelectAllEdgesCommand)this.cmdSelectAllEdges).setParent(intFrame, this);
 		((SelectAllVertexCommand)this.cmdSelectAllVertex).setParent(intFrame, this);
 		((UnSelectAllCommand)this.cmdUnSelectAll).setParent(intFrame, this);
@@ -928,7 +935,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	 * @return Returns The itemHelp.
 	 */
 	public CmdMenu getItemHelp() {
-		return itemHelp;
+		return null;//itemHelp;
 	}
 	
 //  ****************************************************************************
@@ -939,7 +946,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	 */
 
 	public void setItemHelp(CmdMenu itemHelp) {
-		this.itemHelp = itemHelp;
+		//this.itemHelp = itemHelp;
 	}
 	
 //  ****************************************************************************
@@ -1029,27 +1036,25 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	
 //  ****************************************************************************
 	
-	public void addHelp(String nomeHelpSet) {
+	public void setHelp(String helpSetName)
+	{
         // Encontra o arquivo HelpSet e cria o HelpBroker
         ClassLoader loader = DesktopPrep.class.getClassLoader();
         try {
-          URL url = HelpSet.findHelpSet(loader, nomeHelpSet);
-          helpset = new HelpSet(loader, url);
-          helpbroker = helpset.createHelpBroker();
-        } catch (Exception e) {
-          /* Tratar */
-        }
+          @SuppressWarnings("unused")
+		URL url = HelpSet.findHelpSet(loader, helpSetName, currentLocale);
+          //helpset = new HelpSet(loader, url);
+          //helpBroker = helpset.createHelpBroker();
+		} catch (Exception e) {
+			//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", currentLocale);
+			//this.getDesktopTextArea().addText("HelpSet " + helpSetName + " " + bundle.getString("gNotFound"));
+		}
+		// Creates HelpBroker
+		//helpBroker = helpset.createHelpBroker();
+		// Sets the font and size
+		//helpBroker.setFont(UIManager.getFont("Courier"));
       }
 	      
-//  ****************************************************************************
-	
-      public void linkHelp() {
-        // Associa o tópico 'indice' ao clique do menu Ajuda/Conteúdo
-        helpbroker.enableHelpOnButton(itemHelp, "indiceINSANE", helpset);
-        // Associa o tópico 'topico1' ao pressionamento da tecla F1 no painel principal
-        helpbroker.enableHelpKey(this.getRootPane(), "indiceINSANE", helpset);
-        
-      } 
 
 //  **************************************************************************** 
       
@@ -1393,18 +1398,19 @@ public class DesktopPrep extends JFrame implements ActionListener {
   	private JMenu getMenuDraw()
   	{
   		menuDraw.setMnemonic(KeyEvent.VK_D);
-  		menuDraw.add(itemPoint);
-  			itemPoint.setCommand(cmdPoint);
-  			itemPoint.addActionListener(this);
+  		menuDraw.add(itemDrawVertex);
+  			itemDrawVertex.setCommand(cmdVertex);
+  			itemDrawVertex.addActionListener(this);
   		
-  		menuDraw.add(itemLine);
-  			itemLine.setCommand(cmdLine);
-  			itemLine.addActionListener(this);
+  		menuDraw.add(itemDrawEdge);
+  			itemDrawEdge.setCommand(cmdEdge);
+  			itemDrawEdge.addActionListener(this);
   			
-  	  	menuDraw.add(itemDrawArea);
-  	  		itemDrawArea.setCommand(cmdDrawArea);
-  	  	    itemDrawArea.setEnabled(false);
-  	  		itemDrawArea.addActionListener(this);  			
+  	  	menuDraw.add(itemDrawFace);
+  	  		itemDrawFace.setCommand(cmdFace);
+  	  		itemDrawFace.addActionListener(this); 
+  	  		
+  	  	menuDraw.addSeparator();
   			
   	    menuDraw.add(itemPolyline);
   	        itemPolyline.setCommand(null);//(polylineCmd);
@@ -1495,6 +1501,11 @@ public class DesktopPrep extends JFrame implements ActionListener {
   		itemSelectAll.addActionListener(this);
   		itemSelectAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.CTRL_MASK));
   			
+  		menuSelect.add(itemSelAllFaces);
+  			itemSelAllFaces.setCommand(cmdSelectAllFaces);
+  			itemSelAllFaces.addActionListener(this);
+  			itemSelAllFaces.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F, ActionEvent.CTRL_MASK));  		
+  		
   		menuSelect.add(itemSelAllEdges);
       		itemSelAllEdges.setCommand(cmdSelectAllEdges);
       		itemSelAllEdges.addActionListener(this);
@@ -1520,10 +1531,14 @@ public class DesktopPrep extends JFrame implements ActionListener {
       /** Makes the Help menu with its components. */
       private JMenu getMenuHelp()
       {	
-        menuHelp.setMnemonic(KeyEvent.VK_H);	
-	    menuHelp.add(itemHelp);
-	     	itemHelp.setCommand(cmdHelp);
-	     	itemHelp.addActionListener(this);
+        menuHelp.setMnemonic(KeyEvent.VK_H);   
+	    menuHelp.add(itemHelpTopics);
+    		itemHelpTopics.setCommand(null);
+    		//itemHelpTopics.addActionListener(this);
+    		
+        menuHelp.add(itemBugReport);   
+        
+        menuHelp.add(itemAbout);
 		
 	    return menuHelp;
       }
@@ -1678,15 +1693,21 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	{
 		drawToolBar.setFloatable(true);
 		
-        drawToolBar.add(btnPoint);
-        	btnPoint.setToolTipText("Draw Point");
-        	btnPoint.setCommand(cmdPoint);
-        	btnPoint.addActionListener(this);
+        drawToolBar.add(btnVertex);
+        	btnVertex.setToolTipText("Draw Vertex");
+        	btnVertex.setCommand(cmdVertex);
+        	btnVertex.addActionListener(this);
     
-    	drawToolBar.add(btnLine);
-    		btnLine.setToolTipText("Draw Line");
-    		btnLine.setCommand(cmdLine);
-    		btnLine.addActionListener(this);
+    	drawToolBar.add(btnEdge);
+    		btnEdge.setToolTipText("Draw Edge");
+    		btnEdge.setCommand(cmdEdge);
+    		btnEdge.addActionListener(this);
+    		
+        drawToolBar.add(btnFace);
+    		btnFace.setToolTipText("Draw Face");
+    		btnFace.setCommand(cmdFace);
+    		btnFace.addActionListener(this);  
+    		
 		return drawToolBar;
 	}	
 	
@@ -1697,16 +1718,16 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	{
 		editToolBar.setFloatable(true);
 		
+		editToolBar.add(btnSelect);
+		btnSelect.setToolTipText("Select Element");
+		btnSelect.setCommand(cmdSelectObj);
+		btnSelect.addActionListener(this);
+		
 		editToolBar.add(btnDelete);
 			btnDelete.setToolTipText("Delete");
 			btnDelete.setCommand(cmdDelete);
 			btnDelete.addActionListener(this);
-		
-		editToolBar.add(btnSelect);
-			btnSelect.setToolTipText("Select Element");
-			btnSelect.setCommand(cmdSelectObj);
-			btnSelect.addActionListener(this);		
-			
+
 		return editToolBar;
 	}	
   
