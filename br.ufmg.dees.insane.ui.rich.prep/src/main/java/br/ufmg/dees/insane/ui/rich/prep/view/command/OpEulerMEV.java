@@ -13,8 +13,8 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class OpEulerMEV {
 	
-	@SuppressWarnings("unused")
-	private HalfEdgePrepModel modelHE;
+	//@SuppressWarnings("unused")
+	//private HalfEdgePrepModel modelHE;
 	private Edge edge;
 	private HalfEdge leftHe, rightHe;
 	private int numE;
@@ -28,8 +28,8 @@ public class OpEulerMEV {
 	 */
 	public OpEulerMEV(HalfEdgePrepModel mdlHE)
 	{
-		this.modelHE = mdlHE;
-		this.numE = modelHE.getNumberOfEdge();
+		//this.modelHE = mdlHE;
+		this.numE = mdlHE.getNumberOfEdge();
 	}
 	
 //  ****************************************************************************

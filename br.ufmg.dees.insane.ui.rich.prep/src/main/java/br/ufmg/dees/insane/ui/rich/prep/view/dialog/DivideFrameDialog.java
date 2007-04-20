@@ -163,7 +163,7 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 			lblSegments.setPreferredSize(new Dimension(60, 20));
 			lblDivide = new JLabel();
 			lblDivide.setText("Divide into");
-			lblDivide.setPreferredSize(new Dimension(60, 20));
+			lblDivide.setPreferredSize(new Dimension(65, 20));
 			panelFeatures = new JPanel();
 			panelFeatures.setPreferredSize(new Dimension(150, 170));
 			panelFeatures.setBorder(BorderFactory.createTitledBorder(null, "Features", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));

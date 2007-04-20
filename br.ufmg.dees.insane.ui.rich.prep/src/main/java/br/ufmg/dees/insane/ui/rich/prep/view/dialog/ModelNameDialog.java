@@ -1,5 +1,6 @@
 /**
- * Modificado em 14/07/2005
+ * Criado em 14/07/2005
+ * Revisado em 20/04/2007
  * @author Reginaldo Lopes Ferreira
  */
 
@@ -41,10 +42,11 @@ public class ModelNameDialog extends JDialog implements ActionListener{
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
     
-    private static Dimension dimDialog  = new Dimension(275,140);
-    private static Dimension dimPanel 	= new Dimension(275,30);
-    private static Dimension dimButtons = new Dimension(75,25);
-    private static Dimension dimlabels 	= new Dimension(75,20);
+    private static Dimension dimDialog  	= new Dimension(285,140);
+    private static Dimension dimPanel 		= new Dimension(285,30);
+    private static Dimension dimButtons 	= new Dimension(75,25);
+    private static Dimension dimLabels 		= new Dimension(80,20);
+    private static Dimension dimTxtFields 	= new Dimension(30,20);
    
     private JButton btn_Ok, btn_Cancel;
     private boolean existModel;
@@ -63,9 +65,9 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         this.desktop = (DesktopPrep)owner;
         initialize();
         this.setSize(dimDialog);
-        this.setPreferredSize(dimDialog);
 		this.setMinimumSize(dimDialog);
 		this.setMaximumSize(dimDialog);
+        this.setPreferredSize(dimDialog);
       	this.setLocationRelativeTo(null);
       	this.setVisible(true);
     }
@@ -75,22 +77,33 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     /** Initializes the components of the dialog. */
     public void initialize()
     {   
-
         int n_mdl = desktop.getModelList().size() + 1;
         
+        //----------------------------------------------------------------------
         // TextFields
         txtf_Model = new JTextField("Model "+n_mdl,15);
+        txtf_Model.setSize(dimTxtFields);
+        txtf_Model.setMinimumSize(dimTxtFields);
+        txtf_Model.setMaximumSize(dimTxtFields);
+        txtf_Model.setPreferredSize(dimTxtFields);
+       
         txtf_View = new JTextField("V1",15);
+        txtf_View.setSize(dimTxtFields);
+        txtf_View.setMinimumSize(dimTxtFields);
+        txtf_View.setMaximumSize(dimTxtFields);
+        txtf_View.setPreferredSize(dimTxtFields);
         
-        
+        //----------------------------------------------------------------------
         // Labels
         JLabel lblModel = new JLabel("Model  name ");
-        lblModel.setMinimumSize(dimlabels);
-        lblModel.setPreferredSize(dimlabels);
+        lblModel.setSize(dimLabels);
+        lblModel.setMinimumSize(dimLabels);
+        lblModel.setMaximumSize(dimLabels);
+        lblModel.setPreferredSize(dimLabels);
         
         JLabel lblView  = new JLabel("View   name  ");
-        lblView.setMinimumSize(dimlabels);
-        lblView.setPreferredSize(dimlabels);
+        lblView.setMinimumSize(dimLabels);
+        lblView.setPreferredSize(dimLabels);
         
         //----------------------------------------------------------------------
         // Buttons
@@ -107,6 +120,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         // Panels
         JPanel panel1 = new JPanel();
         panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+        panel1.setSize(dimPanel);
         panel1.setMinimumSize(dimPanel);
         panel1.setMaximumSize(dimPanel);
         panel1.setPreferredSize(dimPanel);
@@ -115,6 +129,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         
         JPanel panel2 = new JPanel();
         panel2.setLayout(new FlowLayout(FlowLayout.LEFT));
+        panel2.setSize(new Dimension(dimPanel));
         panel2.setMinimumSize(new Dimension(dimPanel));
         panel2.setMaximumSize(new Dimension(dimPanel));
         panel2.setPreferredSize(new Dimension(dimPanel));
@@ -181,7 +196,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         	this.setVisible(false);
         	this.option_Button = CANCEL_OPTION;
         }  
-    }// fim do método actionPerformed
+    }// fim do mï¿½todo actionPerformed
     
     
 //  **************************************************************************** 

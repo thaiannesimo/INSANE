@@ -31,8 +31,6 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
 
 import javax.swing.JOptionPane;
 
@@ -54,6 +52,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.TextAreaPanel;
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 11/04/2007
  */
+@SuppressWarnings("unused")
 public class AddFaceMouseCommand implements Command, Cloneable {
 	
     private InterfacePrep intFrame;
@@ -183,20 +182,20 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 			
 			OpEulerMF opMF = new OpEulerMF(modelHE);
 			face = opMF.makeFace(heList);
-			if (!controller.contains(face))
-			{
+			//if (!controller.contains(face))
+			//{
 				controller.add(face);
 				this.printFaceHalfEdge(heList);
 				updateModel();
 				controller.unSelectAll();
 				selected.clear();
 				desktop.addToUndo((Command)this.clone());
-			}
-			else
-			{
-				String msg = "Aleady exist a face in this place.";
-				this.printMessage(msg);
-			}	
+			//}
+			//else
+			//{
+			//	String msg = "Aleady exist a face in this place.";
+			//	this.printMessage(msg);
+			//}	
 		}
 		else
 		{
@@ -289,74 +288,38 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 	private LinkedList<HalfEdge> getHalfEdgeList()
 	{
 		HalfEdge heL, heR;
-		HalfEdge heToBeUsed = null;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-		Vertex vStart, vEnd;
-		String msg = "\nMaking Face >> sequence of vertex:\n";
-
-		for (int i=0; i<edgeList.size(); i++)
-		{
-			msg += "Edge: " + edgeList.get(i).getId() + "  (v" + vertexList.get(i).getId() + ")  |  ";
-			vStart = edgeList.get(i).getVStart();
-			vEnd   = edgeList.get(i).getVEnd();
-			heL = edgeList.get(i).getLeftHalfEdge();
-			heR = edgeList.get(i).getRightHalfEdge();
-			
-			Boolean isInAnotherFace = checkHalfEdgesInFaces(heL);
-			if (isInAnotherFace == true)
-			{
-				heToBeUsed = heR;
-			}
-			else
-			{
-				if (vertexList.get(i).equals(vStart))
-				{
-					if( vertexList.get(i).equals(heL.getVertex()) ) 
-					{ 
-						heToBeUsed = heL;
-						//if (i == 0) { heToBeUsed = heR; }
-					}
-					if( vertexList.get(i).equals(heR.getVertex()) )  { heToBeUsed = heR; }
-				}
-				if (vertexList.get(i).equals(vEnd))
-				{
-					if( vertexList.get(i).equals(heL.getVertex()) )  { heToBeUsed = heR; }
-					if( vertexList.get(i).equals(heR.getVertex()) )  { heToBeUsed = heL; }
-				}
-			}
-			heList.add(heToBeUsed);
-		}
-		DesktopTextArea.addText(msg);
+		Vertex vI, vF;
+		Edge edge;
 		
+		for (int i=0; i<vertexList.size()-1; i++)
+		{
+			vI 	 = vertexList.get(i);
+			vF   = vertexList.get(i+1);
+			for (int j=0; j<edgeList.size(); j++)
+			{
+				edge = edgeList.get(j);
+				heL = edge.getLeftHalfEdge();
+				heR = edge.getRightHalfEdge();
+				if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) )// || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
+				{
+					if (heL.getVertex().equals(vI))
+						{ heList.add(heL); }
+					else
+						{ heList.add(heR); }
+				}
+				if ( edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
+				{
+					if (heL.getVertex().equals(vF))
+						{ heList.add(heL); }
+					else
+						{ heList.add(heR); }
+				}
+			}
+		}
+	
 		return heList;
 	}	
-	
-//  ****************************************************************************
-	
-	/** Verify if the half-edges are in any face. */
-	private Boolean checkHalfEdgesInFaces(HalfEdge he)
-	{
-		Face face;
-		HalfEdge halfEdge;
-		List<Face> listFace = modelHE.getPlanarSubdivision().getFaceList();
-		
-		for (int i=0; i<listFace.size(); i++)
-		{
-			face = listFace.get(i);
-			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>();
-			halfEdgesFace = modelHE.getFaceHalfEdges(face);
-	        ListIterator itr = halfEdgesFace.listIterator();
-	        while(itr.hasNext())
-	        {
-	        	halfEdge = (HalfEdge)itr.next();
-	        	if (halfEdge.equals(he))
-	        	{
-	        		return true;
-	        	}
-	        }
-		}
-		return false;
-	}
 	
 //  ****************************************************************************
 	
@@ -439,72 +402,24 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 
 //------------------------------------------------------------------------------
 //
-//      NÃO APAGAR, POR ENQUANTO. (FASE DE TESTES)
+//      Nï¿½O APAGAR, POR ENQUANTO. (FASE DE TESTES)
 //
 //------------------------------------------------------------------------------
-////if (orientedArea > 0)
-////{
-//	if (vertexList.get(i).equals(edgeList.get(i).getVStart()) )
-//		{ heList.add(heL); }
-//	if (vertexList.get(i).equals(edgeList.get(i).getVEnd()))
-//		{ heList.add(heR); }
-////}
-////else
-////{
-////	if (vertexList.get(i).equals(heL.getVertex()) )
-////		{ heList.add(heL); }
-////	if (vertexList.get(i).equals(heR.getVertex()) )
-////		{ heList.add(heR); }
-////}
-
-
-
-
-//if (vertexList.get(i).equals(edgeList.get(i).getVStart()) )
+//for (int i=0; i<vertexList.size()-1; i++)
 //{
-//	Boolean chk = checkHalfEdgesInFaces(heL);
-//	if (chk == false)
-//		heList.add(heL);
-//	else
-//		heList.add(heR);
-//}
-//if (vertexList.get(i).equals(edgeList.get(i).getVEnd()))
-//{ 
-//	Boolean chk = checkHalfEdgesInFaces(heR);
-//	if (chk == false)
-//		heList.add(heR);
-//	else
-//		heList.add(heL);
-//}				
-//}
-
-//int cont = 0;
-//for (int j=0; j<heList.size(); j++)
-//{
-//if(!heList.get(j).getVertex().equals(vertexList.get(j)))
-//	cont ++; 
-//}
-//
-//if (cont > 0)
-//heList.clear();
-
-
-
-//if( vertexList.get(i).equals(heR.getVertex()) )
-//{
-//	heToBeUsed = heL;
-//}
-//else
-//{
-//	if( vertexList.get(i).equals(heL.getVertex()) )
+//	vI 	 = vertexList.get(i);
+//	vF   = vertexList.get(i+1);
+//	for (int j=0; j<edgeList.size(); j++)
 //	{
-//		heToBeUsed = heL;
+//		edge = edgeList.get(j);
+//		if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF)  || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
+//		{
+//			heL = edge.getLeftHalfEdge();
+//			heR = edge.getRightHalfEdge();
+//			if (heL.getVertex().equals(vI))
+//				{ heList.add(heL); }
+//			else
+//				{ heList.add(heR); }
+//		}
 //	}
-//	else
-//	{
-//		heToBeUsed = heL;
-//	}
-//}
-//}
-//heList.add(heToBeUsed);
-//vLast = vertexList.get(i);
+//}	

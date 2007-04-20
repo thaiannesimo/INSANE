@@ -117,23 +117,29 @@ public class PlaneFrameDialog extends JDialog implements ActionListener {
 		lblHeight.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		
-        int lblW3 = 20;
+        int lblW3 = 25;
         int lblH3 = 20;
         
 		lblX = new JLabel();
 		lblX.setText("X=");
+		lblX.setSize(new Dimension(lblW3, lblH3));
+		lblX.setMaximumSize(new Dimension(lblW3, lblH3));
 		lblX.setMinimumSize(new Dimension(lblW3, lblH3));
 		lblX.setPreferredSize(new Dimension(lblW3, lblH3));
 		lblX.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		lblY = new JLabel();
 		lblY.setText(" Y=");
+		lblY.setSize(new Dimension(lblW3, lblH3));
+		lblY.setMaximumSize(new Dimension(lblW3, lblH3));
 		lblY.setMinimumSize(new Dimension(lblW3, lblH3));
 		lblY.setPreferredSize(new Dimension(lblW3, lblH3));
 		lblY.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		lblZ = new JLabel();
 		lblZ.setText(" Z=");
+		lblZ.setSize(new Dimension(lblW3, lblH3));
+		lblZ.setMaximumSize(new Dimension(lblW3, lblH3));
 		lblZ.setMinimumSize(new Dimension(lblW3, lblH3));
 		lblZ.setPreferredSize(new Dimension(lblW3, lblH3));
 		lblZ.setHorizontalAlignment(SwingConstants.LEFT);
@@ -308,7 +314,7 @@ public class PlaneFrameDialog extends JDialog implements ActionListener {
         	this.option_Button = CANCEL_OPTION;
         	this.setVisible(false);
         }  
-    }// fim do método actionPerformed
+    }// fim do mï¿½todo actionPerformed
     
     
 //	****************************************************************************
