@@ -36,6 +36,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
@@ -291,6 +292,15 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		Vertex vI, vF;
 		Edge edge;
+		Vertex v1, v2, v3;
+		double deter;
+		
+		v1 = vertexList.get(0);
+		v2 = vertexList.get(1);
+		v3 = vertexList.get(2);
+		
+		deter = ComputationalGeometry.crossProduct(v1,v2,v3);
+		
 		
 		for (int i=0; i<vertexList.size()-1; i++)
 		{
@@ -301,19 +311,22 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 				edge = edgeList.get(j);
 				heL = edge.getLeftHalfEdge();
 				heR = edge.getRightHalfEdge();
-				if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) )// || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
+				if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
 				{
-					if (heL.getVertex().equals(vI))
+					if (deter > 0)
+					{
+						if (heL.getVertex().equals(vI))
 						{ heList.add(heL); }
-					else
+						else
 						{ heList.add(heR); }
-				}
-				if ( edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
-				{
-					if (heL.getVertex().equals(vF))
-						{ heList.add(heL); }
+					}
 					else
-						{ heList.add(heR); }
+					{
+						if (heL.getVertex().equals(vI))
+							{ heList.add(heR); }
+						else
+							{ heList.add(heL); }	
+					}
 				}
 			}
 		}
