@@ -23,7 +23,7 @@ public class LoadImage extends Canvas {
 	public LoadImage(String imgNome)
 	{
 		URLClassLoader urlLoader = (URLClassLoader)this.getClass().getClassLoader();
-		URL fileLoc = urlLoader.findResource("br/ufmg/dees/insane/ui/rich/prep/view/images/" + imgNome);
+		URL fileLoc = urlLoader.findResource("br/ufmg/dees/insane/images/" + imgNome);
 		image = Toolkit.getDefaultToolkit().getImage(fileLoc);
 
 		MediaTracker traker = new MediaTracker(this);

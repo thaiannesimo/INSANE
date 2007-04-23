@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
 import br.ufmg.dees.insane.ui.rich.prep.view.DesktopPrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.TextAreaPanel;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
 
 /**
  *

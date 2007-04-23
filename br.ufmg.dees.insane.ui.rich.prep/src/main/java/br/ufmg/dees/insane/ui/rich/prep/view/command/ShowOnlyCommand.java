@@ -26,12 +26,14 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
@@ -51,8 +53,10 @@ public class ShowOnlyCommand implements Command {
     private DrawingArea da;
     private PrepControllerHE controller;
     private HalfEdgePrepModel modelHE;
-    private ArrayList selected = new ArrayList();
-    private ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+    private ArrayList selected;
+    private ArrayList<Vertex> vertexList;
+    private ArrayList<Edge> edgeList;
+    private LinkedList<HalfEdge> halfEdgesList;
    
 // *****************************************************************************
     
@@ -75,12 +79,15 @@ public class ShowOnlyCommand implements Command {
     	Face face;
     	Edge edge;
     	Vertex v;
+        selected = new ArrayList();
+        vertexList = new ArrayList<Vertex>();
+        edgeList = new ArrayList<Edge>();
+        halfEdgesList = new LinkedList<HalfEdge>();
     	
     	this.controller = (PrepControllerHE)this.intFrame.getView().getController();
     	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.da = this.intFrame.getView().getDrawingArea();
         this.selected = controller.getSelection();
-        this.vertexList.clear();
         
         if (!selected.isEmpty())
         {
@@ -94,26 +101,48 @@ public class ShowOnlyCommand implements Command {
         		{
         			face = (Face)obj;
         			face.getState().setVisibility(true);
+        			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(modelHE.getFaceHalfEdges(face));
+        			for (int j=0; j<halfEdgesFace.size(); j++)
+        			{
+        				halfEdgesList.add(halfEdgesFace.get(j));
+        			}
         		}
+        		
         		if (obj instanceof Edge)
         		{
         			edge = (Edge)obj;
         			edge.getState().setVisibility(true);
         			this.vertexFilter(edge);
         		}
+        		
         		if (obj instanceof Vertex)
         		{
         			v = (Vertex)obj;
         			v.getState().setVisibility(true);
         		}
+        	}// end for i
+        	
+        	
+        	//------------------------------------------------------------------
+        	// Show the edges of all faces selected.
+        	this.edgeFilter();
+        	
+        	for (int k=0; k<edgeList.size(); k++)
+        	{
+        		edge = edgeList.get(k);
+        		edge.getState().setVisibility(true);
         	}
         	
-        	for (int j=0; j<vertexList.size(); j++)
+        	
+        	//------------------------------------------------------------------
+        	// Show the vertex of all edges selected.
+        	for (int l=0; l<vertexList.size(); l++)
         	{
-        		v = vertexList.get(j);
+        		v = vertexList.get(l);
         		v.getState().setVisibility(true);
         	}
         	
+        	//------------------------------------------------------------------
     		controller.unSelectAll();
     		controller.getModel().update();
     		da.repaint();
@@ -138,7 +167,25 @@ public class ShowOnlyCommand implements Command {
 		v2 = edge.getVEnd();
 		if (!vertexList.contains(v2))
 			vertexList.add(v2);	
-    }		
+    }
+    
+//  ****************************************************************************    
+    
+    /** Stores the edges of the selected face in a list. */
+    private void edgeFilter()
+    {
+		Edge edge;
+		
+    	for (int i=0; i<halfEdgesList.size(); i++)
+    	{
+    		edge = halfEdgesList.get(i).getEdge();
+    		if (!edgeList.contains(edge))
+    		{
+    			edgeList.add(edge);
+    			this.vertexFilter(edge);
+    		}
+    	}
+    }    
     
 //  *****************************************************************************		
 		

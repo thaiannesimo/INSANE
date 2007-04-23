@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
 import br.ufmg.dees.insane.ui.rich.prep.view.DesktopPrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.TextAreaPanel;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMF;
 
 /**
  *
@@ -60,7 +61,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     private DesktopPrep desktop;
     private PrepControllerHE controller;
     private ArrayList selected;
-    private ArrayList<Vertex> vertexList;
+    private LinkedList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     private LinkedList<HalfEdge> heList;
     private TextAreaPanel DesktopTextArea;
@@ -89,7 +90,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.DesktopTextArea = this.desktop.getDesktopTextArea();
         
-        this.vertexList = new ArrayList<Vertex>();
+        this.vertexList = new LinkedList<Vertex>();
         this.edgeList = new ArrayList<Edge>();
         this.heList = new LinkedList<HalfEdge>();
         
@@ -180,11 +181,14 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 		if (edgesConected == true)
 		{
 			this.heList = this.getHalfEdgeList();
+			LinkedList<Vertex> tempList = new LinkedList<Vertex>();
+			tempList = vertexList;
+			tempList.remove(tempList.size()-1);
 			
-			OpEulerMF opMF = new OpEulerMF(modelHE);
-			face = opMF.makeFace(heList);
-			//if (!controller.contains(face))
+			//if (!controller.contains(tempList))
 			//{
+				OpEulerMF opMF = new OpEulerMF(modelHE);
+				face = opMF.makeFace(heList);
 				controller.add(face);
 				this.printFaceHalfEdge(heList);
 				updateModel();
@@ -192,11 +196,13 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 				selected.clear();
 				desktop.addToUndo((Command)this.clone());
 			//}
-			//else
-			//{
-			//	String msg = "Aleady exist a face in this place.";
-			//	this.printMessage(msg);
-			//}	
+//			else
+//			{
+//				String msg = "Already exist a face here.";
+//				this.printMessage(msg);
+//				controller.unSelectAll();
+//				da.repaint();
+//			}	
 		}
 		else
 		{
@@ -211,13 +217,13 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** Return the face's vertex by the selection sequence. */
-	private ArrayList<Vertex> getVertexList(ArrayList<Edge> edgeList)
+	private LinkedList<Vertex> getVertexList(ArrayList<Edge> edgeList)
 	{
         this.edgesConected = true;
 		Vertex vFirst = null;
 		Vertex vLast = null;
 		Vertex vi, vf;
-		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+		LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
 		
 		vFirst = edgeList.get(0).getVStart();
 		vLast  = edgeList.get(0).getVEnd();

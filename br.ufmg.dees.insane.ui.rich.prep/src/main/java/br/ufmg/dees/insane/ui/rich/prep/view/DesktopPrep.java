@@ -87,6 +87,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawFrameCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.FitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.GridCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.JoinFramesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.KeyboardCommand;
@@ -208,6 +209,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
     private JoinFramesCommand cmdJoinFrames = new JoinFramesCommand();
     private DivideFrameCommand cmdDivideFrames = new DivideFrameCommand();
     private ShowOnlyCommand cmdShowOnly = new ShowOnlyCommand();
+    private HideSelectedCommand cmdHideSelected = new HideSelectedCommand();
     private ShowAllCommand cmdShowAll = new ShowAllCommand();
     private Command cmdSettings = new SettingsCommand();
     
@@ -253,7 +255,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
     private CmdMenu itemToolBars = new CmdMenu("ToolBars");
     private CmdMenu itemGrid = new CmdMenu("Grid Spacing");
     private CmdMenu itemLimits = new CmdMenu("Drawing Area...");
-    private CmdMenu itemLabels = new CmdMenu("Elements...");
+    private CmdMenu itemVEF = new CmdMenu("Vertex / Edge / Face...");
     
     
     // Menu Draw
@@ -292,6 +294,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	private CmdMenu itemAddView = new CmdMenu("Add View");
 	private CmdMenu itemViews = new CmdMenu("Models and Views...");
 	private CmdMenu itemShowOnly = new CmdMenu("Show Selected");
+	private CmdMenu itemHideSelected = new CmdMenu("Hide Selected");
 	private CmdMenu itemShowAll = new CmdMenu("Show All");
 	private CmdMenu itemWindow = new CmdMenu("Window", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
 	private CmdMenu itemZoomIn = new CmdMenu("In", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
@@ -361,6 +364,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
     private CmdButton btnVertex = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
     private CmdButton btnEdge = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
     private CmdButton btnFace = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face16.gif")));
+    private CmdButton btnHeSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsPr16.gif")));
     
 	// ToolBar Edit
     private JToolBar editToolBar = new JToolBar("Modify");
@@ -462,6 +466,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
 		menuBar.removeAll();
 		menuBar.add(getMenuFile());
 		menuBar.add(getMenuEdit());
+		menuBar.add(getMenuSelect());
 		menuBar.add(getMenuView());	
 		menuBar.add(getMenuDraw());
 		menuBar.add(getmenuGeometry());
@@ -521,6 +526,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
 	{
 		// Menus
 		this.menuEdit.setEnabled(st);
+		this.menuSelect.setEnabled(st);
 		this.menuView.setEnabled(st);
 		this.menuDraw.setEnabled(st);
 		this.menuGeometry.setEnabled(st);
@@ -834,6 +840,7 @@ public class DesktopPrep extends JFrame implements ActionListener {
 		((RedoCommand)this.cmdRedo).setParent(intFrame, this);
 		
 		((ShowOnlyCommand)this.cmdShowOnly).setParent(intFrame, this);
+		((HideSelectedCommand)this.cmdHideSelected).setParent(intFrame, this);
 		((ShowAllCommand)this.cmdShowAll).setParent(intFrame, this);
 		
 		((SettingsCommand)this.cmdSettings).setParent(intFrame, this);
@@ -1269,9 +1276,9 @@ public class DesktopPrep extends JFrame implements ActionListener {
          	itemLimits.setCommand(null);
          	itemLimits.addActionListener(this);
 
-          menuSettings.add(itemLabels);
-          	itemLabels.setCommand(cmdSettings);
-          	itemLabels.addActionListener(this);         		
+          menuSettings.add(itemVEF);
+          	itemVEF.setCommand(cmdSettings);
+          	itemVEF.addActionListener(this);         		
          		
     	  return menuSettings;
       }
@@ -1345,7 +1352,13 @@ public class DesktopPrep extends JFrame implements ActionListener {
   	  			itemShowOnly.setCommand(cmdShowOnly);
   	  			itemShowOnly.addActionListener(this);
   	  			itemShowOnly.setMnemonic(KeyEvent.VK_S);
-  	  			itemShowOnly.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.SHIFT_MASK));  		
+  	  			itemShowOnly.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.SHIFT_MASK));
+  	  			
+  	    menuView.add(itemHideSelected);
+  	    		itemHideSelected.setCommand(cmdHideSelected);
+  	    		itemHideSelected.addActionListener(this);
+  	    		itemHideSelected.setMnemonic(KeyEvent.VK_T);
+  	    		itemHideSelected.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_T, ActionEvent.SHIFT_MASK));  	  			
   	  		
   	  	menuView.add(itemShowAll);
   	  		itemShowAll.setCommand(cmdShowAll);
@@ -1472,8 +1485,6 @@ public class DesktopPrep extends JFrame implements ActionListener {
           	itemPaste.addActionListener(this);
           	itemPaste.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_V, ActionEvent.CTRL_MASK));
           
-          menuEdit.addSeparator();
-          menuEdit.add(getMenuSelect());
           menuEdit.addSeparator();
 	
           menuEdit.add(itemDelete);
@@ -1706,7 +1717,14 @@ public class DesktopPrep extends JFrame implements ActionListener {
         drawToolBar.add(btnFace);
     		btnFace.setToolTipText("Draw Face");
     		btnFace.setCommand(cmdFace);
-    		btnFace.addActionListener(this);  
+    		btnFace.addActionListener(this);
+    		
+    	drawToolBar.addSeparator();
+    		
+    	drawToolBar.add(btnHeSettings);
+    		btnHeSettings.setToolTipText("Half-edge Settings");
+    		btnHeSettings.setCommand(cmdSettings);
+    		btnHeSettings.addActionListener(this);  
     		
 		return drawToolBar;
 	}	

@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
 import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.TextAreaPanel;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**

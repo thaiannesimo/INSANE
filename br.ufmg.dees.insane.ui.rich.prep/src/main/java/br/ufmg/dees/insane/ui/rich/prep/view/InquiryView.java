@@ -63,7 +63,7 @@ public class InquiryView {
 		
     	for (int i=0; i<loopList.size(); i++)
     	{
-    		msg += "loop " + loopList.get(i).getId() + " [   ";
+    		msg += loopList.get(i).getId() + " [   ";
         	for (int j=0; j<heList.size(); j++)
         	{
         		he = heList.get(j);

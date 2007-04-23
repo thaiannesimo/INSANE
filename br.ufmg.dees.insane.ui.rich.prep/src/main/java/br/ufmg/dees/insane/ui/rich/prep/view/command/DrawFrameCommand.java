@@ -46,6 +46,8 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.TextAreaPanel;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.PlaneFrameDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -293,21 +295,3 @@ public class DrawFrameCommand implements Command, Cloneable {
 	
 //	****************************************************************************  
 }
-
-
-
-
-
-////Verifica se o ponto (pt) é um objeto do tipo Vertex.
-//if ((obj != null) && (obj instanceof Vertex))
-//{
-//	v = (Vertex)obj;
-//}
-////Caso não seja, cria um novo vértice com as coordenadas de pt.
-//else
-//{
-//	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-//	v = opMVFS.makeVertex(pt);
-//	controller.add(v);
-//}  
-//return v;

@@ -45,7 +45,7 @@ public class FaceViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private Color 	fillColor 	= new Color(204,255,0);
+	private Color 	fillColor 	= new Color(204,204,204);
 	private String 	fillType 	= "Transparent";
 	private float 	intensity 	= 0.5f;
 	

@@ -59,9 +59,9 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.OpEulerKEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.OpEulerKF;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.OpEulerKVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerKEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerKF;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -705,25 +705,24 @@ public class PrepControllerHE implements Controller {
     
 //  ****************************************************************************
     
-    /** Verify if the model already contains one face. */
-    public boolean contains(Face newFace)
+    /** Verify if the model already contains a face. */
+    public boolean contains(LinkedList<Vertex> listVertex)
     {
     	Face face;
-    	String idf = newFace.getLoopList().getFirst().getId();
-    	String id;
-        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-        ListIterator itr = plnSub.getFaceList().listIterator();
+    	
+        LinkedList<Vertex> verticesFace = new LinkedList<Vertex>();
+        HalfEdgePrepModel modelHE = model.getDataStructure();
+        ListIterator itr = modelHE.getPlanarSubdivision().getFaceList().listIterator();
         while(itr.hasNext())
         {
             face = (Face)itr.next();
-            id = face.getLoopList().getFirst().getId();
-            if (idf.equals(id))
-            {	
-            	return true;
-            }
+            verticesFace = modelHE.getFaceVertices(face);
+        	if (verticesFace.containsAll(listVertex));
+        	{
+        		return true;
+        	}
         }
-        return false;    	
-    	
+        return false;    		
     }    
 
 //  ****************************************************************************
@@ -1041,17 +1040,17 @@ public class PrepControllerHE implements Controller {
 			}
 		}
 		
-		// Faces
-		ListIterator fcs = this.facesDrawList.listIterator();
-		while(fcs.hasNext())
-		{
-			drawObj = (Draw)fcs.next();
-			if (drawObj.contains(pView))
-			{
-				drawObj.setSelected(true);
-				return drawObj.getRepresents();
-			}
-		}
+//		// Faces
+//		ListIterator fcs = this.facesDrawList.listIterator();
+//		while(fcs.hasNext())
+//		{
+//			drawObj = (Draw)fcs.next();
+//			if (drawObj.contains(pView))
+//			{
+//				drawObj.setSelected(true);
+//				return drawObj.getRepresents();
+//			}
+//		}
 		
 		return null;
 
