@@ -43,13 +43,12 @@ import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropag
 import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.PhenomenaDetector;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
-import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * @author Kelson Wolff
  *
  */
-public class XFemModel extends FemModel {
+public class XFemModel extends FemModel { 
 	
 	/**
 	 * Comment for <code>serialVersionUID</code>
@@ -65,7 +64,7 @@ public class XFemModel extends FemModel {
 	private List<XFEMElementNode> enrichedNodesList;
 	private CrackGrowthDirectionLaw directionLaw;
 	private CrackGrowthIncrementLaw incrementLaw;
-	private List<XFEMElementNode> xfemElmNodesList;
+//	private List<XFEMElementNode> xfemElmNodesList;
 	private PhenomenaDetector crackPropagation;
 	private int nStep;
 	
@@ -78,7 +77,7 @@ public class XFemModel extends FemModel {
 		geoEntityList = new ArrayList<GeometryEntity>();
 		enrichmentItemList = new ArrayList<EnrichmentItem>();
 		enrichmentFunctionList = new ArrayList<EnrichmentFunction>();
-		xfemElmNodesList = new ArrayList<XFEMElementNode>();
+//		xfemElmNodesList = new ArrayList<XFEMElementNode>();
 		enrichedNodesList = new ArrayList<XFEMElementNode>();
 		nStep = 0;
 	}
@@ -383,26 +382,11 @@ public class XFemModel extends FemModel {
 				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
 				if(enrItem instanceof CrackTip){
 					int lastIndex = ((CrackTip)enrItem).getInteractedElements().size() - 1;
-					currentTipElm = ((CrackTip)enrItem).getInteractedElements().get(lastIndex);
-					
-					boolean propagation = false;
-					ListIterator tipElmNeighbors = currentTipElm.getMyNeighbors().listIterator();
-					while(tipElmNeighbors.hasNext() && !propagation){
-						XFEMElement currentElmNeighbor = (XFEMElement) tipElmNeighbors.next();
-						// Conditional test for crack propagation. If test result is true, the neighbor element reached tensile strength.
-						if(crackPropagation.verifyPhenomenonOccurrence(currentElmNeighbor) == true){
-							// Tests if neighbor element holds the current crack tip on any of its edges...
-							double x = ((CrackTip)enrItem).getTip().getCoordinates(0);
-							double y = ((CrackTip)enrItem).getTip().getCoordinates(1);
-							IPoint3d tip = new IPoint3d(x,y);
-							// ...if the crack tip is on any of edges of neighbor element, the crack is allowed to propagate.
-							// or if the crack tip is inside current tip element, crack needs propagate to element edge(for step 1).
-							if(currentElmNeighbor.isOnEdge(tip) || ((CrackTip)enrItem).getTip().interactsWith(currentTipElm)){
-								enrItem.updateEnrichment(this);
-								propagation = true;
-							}
-						}
-					}
+					currentTipElm = ((CrackTip)enrItem).getInteractedElements().get(lastIndex);	
+					// Conditional test for crack propagation. If test result is true, the neighbor element reached 
+					// tensile strength and the crack is allowed to propagate.
+					if(crackPropagation.verifyPhenomenonOccurrence(currentTipElm) == true)
+						((CrackTip)enrItem).updateMyGeometry(this);
 				}	
 			}	 
 		}
@@ -417,44 +401,112 @@ public class XFemModel extends FemModel {
 			}
 		}	
 	}
+	
+//	public void terminate(){
+//		if(this.crackPropagation instanceof CohesiveCrackPropagation){
+//			
+//			CohesiveCrackPropagation crackPropagation = (CohesiveCrackPropagation)this.getCrackPropagation();
+//			
+//			XFEMElement currentTipElm = null;
+//			ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+//			while(enrItems.hasNext()){
+//				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+//				if(enrItem instanceof CrackTip){
+//					int lastIndex = ((CrackTip)enrItem).getInteractedElements().size() - 1;
+//					currentTipElm = ((CrackTip)enrItem).getInteractedElements().get(lastIndex);
+//					
+//					boolean propagation = false;
+//					ListIterator tipElmNeighbors = currentTipElm.getMyNeighbors().listIterator();
+//					while(tipElmNeighbors.hasNext() && !propagation){
+//						XFEMElement currentElmNeighbor = (XFEMElement) tipElmNeighbors.next();
+//						// Conditional test for crack propagation. If test result is true, the neighbor element reached tensile strength.
+//						if(crackPropagation.verifyPhenomenonOccurrence(currentElmNeighbor) == true){
+//							// Tests if neighbor element holds the current crack tip on any of its edges...
+//							double x = ((CrackTip)enrItem).getTip().getCoordinates(0);
+//							double y = ((CrackTip)enrItem).getTip().getCoordinates(1);
+//							IPoint3d tip = new IPoint3d(x,y);
+//							// ...if the crack tip is on any of edges of neighbor element, the crack is allowed to propagate.
+//							// or if the crack tip is inside current tip element, crack needs propagate to element edge(for step 1).
+//							if(currentElmNeighbor.isOnEdge(tip) || ((CrackTip)enrItem).getTip().interactsWith(currentTipElm)){
+//								enrItem.updateEnrichment(this);
+//								propagation = true;
+//							}
+//						}
+//					}
+//				}	
+//			}	 
+//		}
+//		else{
+//			// Compute Stress Intensity Factor... and
+//			
+//			// ...Update Enrichment
+//			ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+//			while(enrItems.hasNext()){
+//				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+//				enrItem.updateEnrichment(this);
+//			}
+//		}	
+//	}
 
 	/**
 	 * @return Returns the xfemElmNodesList.
 	 */
-	public List<XFEMElementNode> getXFEMElmNodesList() {
-		return this.xfemElmNodesList;
-	}
+//	public List<XFEMElementNode> getXFEMElmNodesList() {
+//		return this.xfemElmNodesList;
+//	}
 	
 	/**
 	 * 
 	 * @param label
 	 * @return
 	 */
+/*	@SuppressWarnings("unchecked")
 	public XFEMElementNode getXFEMElmNodeLabel(String label){
-		ListIterator elmNodes = this.getXFEMElmNodesList().listIterator();
-		while(elmNodes.hasNext()){
-			XFEMElementNode elmNode = (XFEMElementNode) elmNodes.next();
-			if(elmNode.getLabel().equals(label)){
-				return (elmNode);
+//		ListIterator elmNodes = this.getXFEMElmNodesList().listIterator();
+//		while(elmNodes.hasNext()){
+//			XFEMElementNode elmNode = (XFEMElementNode) elmNodes.next();
+//			if(elmNode.getLabel().equals(label)){
+//				return (elmNode);
+//			}
+//		}
+//		return null;
+		
+		ListIterator nds = this.getNodesList().listIterator();
+		while(nds.hasNext()){
+			Node nd = (Node) nds.next();
+			if(nd.getLabel().equals(label)){
+				HashMap hm1 = nd.getNodeValues();
+				HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+				ArrayList<XFEMElement> value = (ArrayList<XFEMElement>) hm2.get("ELEMENTS_THAT_I_BELONG_TO");
+				ListIterator elms = value.listIterator();
+				while(elms.hasNext()){
+					XFEMElement elm = (XFEMElement) elms.next();
+					ListIterator xfemNds = elm.getIncidence().listIterator();
+					while(xfemNds.hasNext()){
+						XFEMElementNode xfemNd = (XFEMElementNode) xfemNds.next();
+						if(xfemNd.getLabel().equals(label))
+							return xfemNd;
+					}
+				}
 			}
 		}
 		return null;
-	}
+	}*/
 
 	/**
 	 * @param xfemElmNodesList The xfemElmNodesList to set.
 	 */
-	public void setXFEMElmNodesList(List<XFEMElementNode> xfemElmNodesList) {
-		this.xfemElmNodesList = xfemElmNodesList;
-	}
+//	public void setXFEMElmNodesList(List<XFEMElementNode> xfemElmNodesList) {
+//		this.xfemElmNodesList = xfemElmNodesList;
+//	}
 	
 	/**
 	 * 
 	 * @param xfemElmNode
 	 */
-	public void setXFEMElmNodesList(XFEMElementNode xfemElmNode){
-		this.xfemElmNodesList.add(xfemElmNode);
-	}
+//	public void setXFEMElmNodesList(XFEMElementNode xfemElmNode){
+//		this.xfemElmNodesList.add(xfemElmNode);
+//	}
 
 	/**
 	 * @param enrichedNodesList The enrichedNodesList to set.

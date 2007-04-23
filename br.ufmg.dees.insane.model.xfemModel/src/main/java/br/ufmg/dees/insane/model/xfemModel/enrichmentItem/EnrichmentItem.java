@@ -39,6 +39,8 @@ import br.ufmg.dees.insane.model.xfemModel.enrichmentDetector.EnrichmentDetector
 import br.ufmg.dees.insane.model.xfemModel.enrichmentFunction.EnrichmentFunction;
 import br.ufmg.dees.insane.model.xfemModel.geometryEntity.GeometryEntity;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * @author Kelson Wolff
@@ -52,7 +54,7 @@ public abstract class EnrichmentItem implements java.io.Serializable{
 	private static final long serialVersionUID = 1L;
 	
 	protected GeometryEntity myGeometry;
-	protected List<EnrichmentFunction> myEnrichFns;
+	protected List<EnrichmentFunction> myEnrichFns; 
 	protected EnrichmentDetector myEnrDetector;
 	protected List<XFEMElement> interactedElements;
 	protected int[] numDofOnWhichEnrichFnsAct;
@@ -150,6 +152,7 @@ public abstract class EnrichmentItem implements java.io.Serializable{
 
 
 	/**
+	 * Gets the myEnrichFns List member.
 	 * @return Returns the myEnrichFns.
 	 */
 	public List<EnrichmentFunction> getMyEnrichFns() {
@@ -158,7 +161,9 @@ public abstract class EnrichmentItem implements java.io.Serializable{
 
 	
 	/**
-	 * @param myEnrichFns The myEnrichFns to set.
+	 * Sets the provided Enrichment Function List
+	 * myEnrichFns to the myEnrichFns List member.
+	 * @param myEnrichFns The EnrichmentFunction List to set.
 	 */
 	public void setMyEnrichFns(List<EnrichmentFunction> myEnrichFns) {
 		this.myEnrichFns = myEnrichFns;
@@ -170,6 +175,8 @@ public abstract class EnrichmentItem implements java.io.Serializable{
 	}
 	
 	/**
+	 * Adds the provided Enrichment Function
+	 * myEnrichFn to the myEnrichFns List member.
 	 * @param myEnrichFn The EnrichmentFunction to set.
 	 */
 	public void setMyEnrichFn(EnrichmentFunction myEnrichFn) {
@@ -273,6 +280,32 @@ public abstract class EnrichmentItem implements java.io.Serializable{
 	 */
 	public int getTotalNumberOfEnrDofsPerNode(){
 		return 0;
+	}
+	
+	/**
+	 * Gets the DOFs(Degrees of Freedom) labels 
+	 * enriched by each EnrichmentFunction that
+	 * belongs to myEnrichFns List member. The
+	 * object returned is a StringPointValues 
+	 * that holds the enriched DOF labels of the
+	 * Enrichment Functions properly concatenated 
+	 * with this Enrichment Item label.
+	 * @return
+	 */
+	public PointValues getMyEnrichedDofLabels(){
+		PointValues myEnrichedDofLabels = new StringPointValues();
+		ListIterator enrFns = this.getMyEnrichFns().listIterator();
+		while(enrFns.hasNext()){
+			EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
+			ListIterator enrFnDofLbls = enrFn.getEnrichedDofLabels().getStringPointValue().listIterator();
+			while(enrFnDofLbls.hasNext()){
+				String enrFnDofLbl = (String) enrFnDofLbls.next();
+				String myEnrDofLbl = new String();
+				myEnrDofLbl = myEnrDofLbl.concat(enrFnDofLbl).concat(" ").concat(this.getLabel());
+				myEnrichedDofLabels.addPointValue(myEnrDofLbl);
+			}
+		}
+		return myEnrichedDofLabels;
 	}
 	
 }

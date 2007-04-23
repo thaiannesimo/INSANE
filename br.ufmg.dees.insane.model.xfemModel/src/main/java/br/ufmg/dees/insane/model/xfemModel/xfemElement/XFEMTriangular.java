@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @author Kelson Wolff
  *
  */
-public abstract class XFEMTriangular extends XFEMElement {
+public abstract class XFEMTriangular extends XFEMElement { 
 	
 	/**
 	 * Comment for <code>serialVersionUID</code>
@@ -199,7 +199,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 				ListIterator tips = ((CrackInterior)enrItem).getMyTips().listIterator();
 				while(tips.hasNext()){
 					CrackTip tip = (CrackTip) tips.next();
-					if(!tip.isStillInTipElement() && tip.isOnElementEdge()){
+					if(!tip.isStillInTipElement() && (tip.isOnElementEdge() || tip.isOnNode())){
 						// Enriches all non-conflicting nodes that belongs to this XFEMElement
 						ListIterator nodes = this.getIncidence().listIterator();
 						List<XFEMElementNode> tipEdgeNodes = this.getTipEdgeIncidence(tip);

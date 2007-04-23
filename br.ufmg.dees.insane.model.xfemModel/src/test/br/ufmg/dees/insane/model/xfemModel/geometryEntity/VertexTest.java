@@ -10,7 +10,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 
 public class VertexTest extends TestCase {
 	
-	protected XFEMElementT6 element;
+	protected XFEMElementT6 element; 
 	protected Vertex vertex1;
 	protected Vertex vertex2;
 	protected Vertex vertex3;

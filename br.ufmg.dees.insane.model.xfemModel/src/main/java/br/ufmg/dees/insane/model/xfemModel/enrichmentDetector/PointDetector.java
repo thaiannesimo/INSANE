@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
  */
 public abstract class PointDetector extends EnrichmentDetector {
 
-	/**
+	/** 
 	 * 
 	 */
 	public PointDetector() {

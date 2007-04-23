@@ -37,6 +37,7 @@ import java.util.Map;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
@@ -51,7 +52,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @author Kelson Wolff
  *
  */
-public abstract class XFEMElement extends ParametricElement {
+public abstract class XFEMElement extends ParametricElement { 
 
 	/**
 	 * A marker to know this XFEMElement is needed to recompute its
@@ -141,10 +142,10 @@ public abstract class XFEMElement extends ParametricElement {
 	 * Element's incidence.
 	 * @param a The provided XFEMElementNode.
 	 */
-	public void addXFEMElmNode(XFEMElementNode a) {
-		a.setElementsThatIbelongTo(this);
-		incidence.add((XFEMElementNode)a);
-	}
+//	public void addXFEMElmNode(XFEMElementNode a) {
+//		a.setElementsThatIbelongTo(this);
+//		incidence.add(a);
+//	}
 
 	/**
 	 * Gets all neighbors elements around this Element, excluding himself.
@@ -712,6 +713,21 @@ public abstract class XFEMElement extends ParametricElement {
 			}
 		}
 		return nodesList;
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.femModel.element.Element#addNode(br.ufmg.dees.insane.model.femModel.node.Node)
+	 */
+	@SuppressWarnings("unchecked")
+	@Override
+	public void addNode(Node a) {
+		// TODO Auto-generated method stub
+		HashMap hm1 = a.getNodeValues();
+		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		ArrayList<XFEMElement> value = (ArrayList<XFEMElement>) hm2.get("ELEMENTS_THAT_I_BELONG_TO");
+		value.add(this);
+		XFEMElementNode nd = new XFEMElementNode(a);
+		incidence.add(nd);
 	}
 
 }

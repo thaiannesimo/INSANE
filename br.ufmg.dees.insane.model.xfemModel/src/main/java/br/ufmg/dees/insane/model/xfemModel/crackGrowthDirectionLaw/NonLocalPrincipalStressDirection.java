@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.xfem.IEigenvalueDecomposition;
 
 /**
- * @author Kelson Wolff
+ * @author Kelson Wolff 
  *
  */
 public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{

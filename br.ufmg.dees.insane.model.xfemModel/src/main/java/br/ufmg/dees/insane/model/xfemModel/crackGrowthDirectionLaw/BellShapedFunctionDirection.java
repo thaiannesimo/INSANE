@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * @author Kelson Wolff
+ * @author Kelson Wolff 
  *
  */
 public class BellShapedFunctionDirection extends NonLocalPrincipalStressDirection {

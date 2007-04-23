@@ -43,7 +43,7 @@ public class StandardDescription extends GeometryDescription {
 	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
-	private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L; 
 
 	/**
 	 * 

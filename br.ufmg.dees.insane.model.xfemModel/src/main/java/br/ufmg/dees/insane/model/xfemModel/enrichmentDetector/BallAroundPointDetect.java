@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 
 /**
  * @author Kelson Wolff
- *
+ * 
  */
 public class BallAroundPointDetect extends PointDetector {
 	

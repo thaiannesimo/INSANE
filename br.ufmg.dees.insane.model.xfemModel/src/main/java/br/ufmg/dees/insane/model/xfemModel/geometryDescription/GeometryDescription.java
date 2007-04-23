@@ -40,7 +40,7 @@ public abstract class GeometryDescription implements java.io.Serializable{
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-
+ 
 	/**
 	 * 
 	 */

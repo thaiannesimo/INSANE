@@ -17,7 +17,7 @@ import br.ufmg.dees.insane.shape.T6;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
 
-public class XFEMElementT6Test extends TestCase {
+public class XFEMElementT6Test extends TestCase { 
 
 	protected XFEMElementT6 element;
 	protected String getccwNodeLabels;

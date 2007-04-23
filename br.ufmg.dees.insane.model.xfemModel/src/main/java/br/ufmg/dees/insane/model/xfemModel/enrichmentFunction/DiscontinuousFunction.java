@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 
 /**
- * @author Kelson Wolff
+ * @author Kelson Wolff 
  *
  */
 public class DiscontinuousFunction extends EnrichmentFunction {

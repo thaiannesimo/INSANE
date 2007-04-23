@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 
 /**
- * @author Kelson Wolff
+ * @author Kelson Wolff 
  *
  */
 public class SplitElementDetect extends PolyLineDetector {

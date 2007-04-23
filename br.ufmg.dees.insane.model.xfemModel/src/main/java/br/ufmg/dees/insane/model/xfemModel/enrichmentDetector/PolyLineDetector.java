@@ -38,7 +38,7 @@ public abstract class PolyLineDetector extends EnrichmentDetector {
 	/**
 	 * 
 	 */
-	public PolyLineDetector() {
+	public PolyLineDetector() { 
 		super();
 		// TODO Auto-generated constructor stub
 	}

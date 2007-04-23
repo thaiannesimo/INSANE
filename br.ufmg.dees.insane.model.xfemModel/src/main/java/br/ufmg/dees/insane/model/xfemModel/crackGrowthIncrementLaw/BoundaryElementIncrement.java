@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.xfem.Line;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
- * @author Kelson Wolff
+ * @author Kelson Wolff 
  *
  */
 public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
@@ -134,27 +134,19 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 	 * crack tip point is computed in provided direction crackDirection.
 	 * @param tipElement The element that contains the actual crack tip.
 	 * @param direction The crack direction for new crack position.
+	 * @param cTip The actual crack tip.
 	 * @return The new position (point) of the crack tip that cross the 
 	 * provided XFEMElement tipElement in provided direction crackDirection.
 	 */
-	public IPoint3d getCrackTip(XFEMElement tipElement, IVector crackDirection){
-		double xOrigin = 0.0;
-		double yOrigin = 0.0;
-		IPoint3d oldTip = null;
-		IPoint3d actualTip = null;
-		ListIterator enrItems = tipElement.getEnrichmentItemList().listIterator();
-		while(enrItems.hasNext()){
-			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
-			if(enrItem instanceof CrackTip){
-				CrackTip cTip = (CrackTip) enrItem;
-				xOrigin = cTip.getTip().getCoordinates(0);
-				yOrigin = cTip.getTip().getCoordinates(1);
-				actualTip = new IPoint3d(xOrigin,yOrigin);
-				double xOldTip = cTip.getTipSegment().getFirstPoint().getX();
-				double yOldTip = cTip.getTipSegment().getFirstPoint().getY();
-				oldTip = new IPoint3d(xOldTip,yOldTip);
-			}
-		}
+	public IPoint3d getCrackTip(XFEMElement tipElement, IVector crackDirection, CrackTip cTip){
+				
+		double xOrigin = cTip.getTip().getCoordinates(0);
+		double yOrigin = cTip.getTip().getCoordinates(1);
+		IPoint3d actualTip = new IPoint3d(xOrigin,yOrigin);
+		double xOldTip = cTip.getTipSegment().getFirstPoint().getX();
+		double yOldTip = cTip.getTipSegment().getFirstPoint().getY();
+		IPoint3d oldTip = new IPoint3d(xOldTip,yOldTip);
+			
 		IPoint3d origin = new IPoint3d(xOrigin,yOrigin);
 		IPoint3d vector = new IPoint3d(crackDirection.getElement(0),crackDirection.getElement(1));
 		Line crackLine = new Line(origin,vector);
@@ -191,7 +183,6 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 			i++;
 		}
 		
-		double tolerance = 1e-6;
 		List<IPoint3d> intersections2 = new ArrayList<IPoint3d>();
 		Segment s1 = new Segment(actualTip,oldTip);
 		Segment s2 = null;
@@ -200,7 +191,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 			IPoint3d intersecPoint = (IPoint3d) intersects.next();
 			s2 = new Segment(actualTip,intersecPoint);
 			double dotProduct = s2.getVector().getX()*s1.getVector().getX() + s2.getVector().getY()*s1.getVector().getY();
-			if(dotProduct < 0 && dotProduct < -tolerance){
+			if(dotProduct <= 0){
 				intersections2.add(intersecPoint);
 			}
 		}

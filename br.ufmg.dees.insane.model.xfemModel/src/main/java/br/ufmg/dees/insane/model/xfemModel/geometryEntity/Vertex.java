@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @author Kelson Wolff
  *
  */
-public class Vertex extends GeometryEntity {
+public class Vertex extends GeometryEntity { 
 	
 	/**
 	 * Comment for <code>serialVersionUID</code>

@@ -29,7 +29,7 @@ public class NonLocalPrincipalStressDirectionTest extends TestCase {
 	IVector normalDirection;
 	double declineL;
 
-	protected void setUp() throws Exception {
+	protected void setUp() throws Exception { 
 		super.setUp();
 		
 		IPoint3d n1 = new IPoint3d(0.0, 4.0, 0.0);

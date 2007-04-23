@@ -47,7 +47,7 @@ public class LevelSetDescription extends GeometryDescription {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-
+ 
 	@Override
 	/**
 	 * 

@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 
 /**
- * @author Kelson Wolff
+ * @author Kelson Wolff 
  *
  */
 public class MaxEnergyReleaseRate extends CrackGrowthDirectionLaw {

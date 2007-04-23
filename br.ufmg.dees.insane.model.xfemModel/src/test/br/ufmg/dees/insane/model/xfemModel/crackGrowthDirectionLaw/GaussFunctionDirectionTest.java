@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw;
 
 public class GaussFunctionDirectionTest extends
-		NonLocalPrincipalStressDirectionTest {
+		NonLocalPrincipalStressDirectionTest { 
 
 //	protected void setUp() throws Exception {
 //		super.setUp();

@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw;
+package br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw; 
 
 public class BellShapedFunctionDirectionTest extends
 		NonLocalPrincipalStressDirectionTest {

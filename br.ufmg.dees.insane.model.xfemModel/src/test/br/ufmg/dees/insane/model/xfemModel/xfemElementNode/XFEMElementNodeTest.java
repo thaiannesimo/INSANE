@@ -12,7 +12,7 @@ public class XFEMElementNodeTest extends TestCase {
 	private CrackTip cTip;
 	private CrackInterior cInt;
 	private XFEMElementNode node;
-	private String result;
+	private String result; 
 
 	protected void setUp() throws Exception {
 		super.setUp();

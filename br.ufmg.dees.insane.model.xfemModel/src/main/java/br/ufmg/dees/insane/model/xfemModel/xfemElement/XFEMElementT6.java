@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @author Kelson Wolff
  *
  */
-public class XFEMElementT6 extends XFEMTriangular {
+public class XFEMElementT6 extends XFEMTriangular { 
 	
 	/**
 	 * Comment for <code>serialVersionUID</code>

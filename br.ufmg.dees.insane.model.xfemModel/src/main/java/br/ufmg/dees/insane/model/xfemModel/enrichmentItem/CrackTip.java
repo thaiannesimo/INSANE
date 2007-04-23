@@ -27,8 +27,6 @@
 package br.ufmg.dees.insane.model.xfemModel.enrichmentItem;
 
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
 import java.util.List;
 import java.util.ListIterator;
 
@@ -41,18 +39,18 @@ import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.CrackGrowthIn
 import br.ufmg.dees.insane.model.xfemModel.enrichmentDetector.ElementAroundPointDetect;
 import br.ufmg.dees.insane.model.xfemModel.geometryEntity.PiecewiseLinear;
 import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertex;
+import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropagation;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.xfem.Line;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * @author Kelson Wolff
  *
  */
-public class CrackTip extends EnrichmentItem {
+public class CrackTip extends EnrichmentItem { 
 	
 	/**
 	 * Comment for <code>serialVersionUID</code>
@@ -226,21 +224,21 @@ public class CrackTip extends EnrichmentItem {
 		XFEMElement currentTipElement = this.getInteractedElements().get(lastIndex);
 		IPoint3d currentCrackTipPoint = new IPoint3d(this.getTip().getCoordinates(0),this.getTip().getCoordinates(1));
 		
-		XFEMElement updatedTipElement = currentTipElement.cloneMyself();
-		
-		if(this.getTip().isInside(currentTipElement) || this.getTip().isOnEdge(currentTipElement)){
-			updatedTipElement = currentTipElement;
-		}
-		else{
-			List<XFEMElement> myNeighbors = currentTipElement.getMyNeighbors();
-			ListIterator neighbors = myNeighbors.listIterator();
-			while(neighbors.hasNext()){
-				XFEMElement currentNeighbor = (XFEMElement) neighbors.next();
-				if(this.getTip().isOnEdge(currentNeighbor) || this.getTip().isInside(currentNeighbor)){
-					updatedTipElement = currentNeighbor;
-				}
-			}
-		}
+//		XFEMElement updatedTipElement = null;
+//		
+//		if(this.getTip().isInside(currentTipElement)){
+//			updatedTipElement = currentTipElement;
+//		}
+//		else{
+//			List<XFEMElement> myNeighbors = currentTipElement.getMyNeighbors();
+//			ListIterator neighbors = myNeighbors.listIterator();
+//			while(neighbors.hasNext()){
+//				XFEMElement currentNeighbor = (XFEMElement) neighbors.next();
+//				if(this.getTip().isOnEdge(currentNeighbor) || this.getTip().isInside(currentNeighbor)){
+//					updatedTipElement = currentNeighbor;
+//				}
+//			}
+//		}
 		
 		IVector normalDirection = dirLaw.getDirection(currentTipElement,currentCrackTipPoint);
 		IVector tgDirection1 = new IVector(3);
@@ -248,7 +246,7 @@ public class CrackTip extends EnrichmentItem {
 		tgDirection1.setElement(1,-normalDirection.getElement(0));
 		tgDirection1.setElement(2,0.0);
 		
-		IPoint3d updatedCrackTipPoint = incLaw.getCrackTip(updatedTipElement,tgDirection1);
+		IPoint3d updatedCrackTipPoint = incLaw.getCrackTip(currentTipElement,tgDirection1,this);
 		
 		Vertex updatedTip = new Vertex();
 		updatedTip = (Vertex) this.getMyGeometry();
@@ -272,11 +270,352 @@ public class CrackTip extends EnrichmentItem {
 		// TODO Auto-generated method stub
 		
 	}
+	
+	public void updateMyGeometry(XFemModel model) {
+		// TODO Auto-generated method stub
+		int lastIndex = this.getInteractedElements().size() - 1;
+		XFEMElement currentTipElement = this.getInteractedElements().get(lastIndex);
+		IPoint3d currentCrackTipPoint = new IPoint3d(this.getTip().getCoordinates(0),this.getTip().getCoordinates(1));
+		
+		XFEMElement effectiveTipElement = null;
+		
+		if(this.getTip().isInside(currentTipElement)){
+			effectiveTipElement = currentTipElement;
+			this.setOnElementEdge(false);
+			this.setOnNode(false);
+		}
+		else{
+			List<XFEMElement> tipElems = this.defineNewTipElements();	
+			if(tipElems.size() == 1){
+				this.setOnElementEdge(true);
+				this.setOnNode(false);
+				effectiveTipElement = currentTipElement;
+			}
+			else if(tipElems.size() > 1){ 
+				this.setOnNode(true);
+				this.setOnElementEdge(false);
+				
+				ListIterator tipElms = tipElems.listIterator();
+				while(tipElms.hasNext()){
+					XFEMElement currentTipElm = (XFEMElement) tipElms.next();
+					CohesiveCrackPropagation crackPropagation = (CohesiveCrackPropagation)model.getCrackPropagation();
+					if(crackPropagation.verifyPhenomenonOccurrence(currentTipElm) == true){
+						IVector normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(currentTipElm,currentCrackTipPoint);
+						IVector tgDirection1 = new IVector(3);
+						tgDirection1.setElement(0,normalDirection.getElement(1));
+						tgDirection1.setElement(1,-normalDirection.getElement(0));
+						tgDirection1.setElement(2,0.0);
+						IPoint3d updatedCrackTipPoint = ((BoundaryElementIncrement)model.getIncrementLaw()).getCrackTip(currentTipElm,tgDirection1,this);
+						double crackSegmentLength = updatedCrackTipPoint.distance(currentCrackTipPoint);
+						if(crackSegmentLength > 0)
+							effectiveTipElement = currentTipElm;
+						else if(this.getInteractedElements().contains(currentTipElm))
+							this.interactedElements.remove(currentTipElm);
+					}
+				}
+			}
+		}
+		
+		if(effectiveTipElement == null){
+			effectiveTipElement = currentTipElement;
+		}
+		
+		IVector normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(effectiveTipElement,currentCrackTipPoint);
+		IVector tgDirection1 = new IVector(3);
+		tgDirection1.setElement(0,normalDirection.getElement(1));
+		tgDirection1.setElement(1,-normalDirection.getElement(0));
+		tgDirection1.setElement(2,0.0);
+		
+		IPoint3d updatedCrackTipPoint = ((BoundaryElementIncrement)model.getIncrementLaw()).getCrackTip(effectiveTipElement,tgDirection1,this);
+		
+		double crackSegmentLength = updatedCrackTipPoint.distance(currentCrackTipPoint);
+		if(crackSegmentLength > 0){
+			Vertex updatedTip = new Vertex();
+			updatedTip = (Vertex) this.getMyGeometry();
+			updatedTip.setCoordinates(updatedCrackTipPoint.getX(),updatedCrackTipPoint.getY());
+			this.setMyGeometry(updatedTip);
+			
+			Segment s = new Segment(currentCrackTipPoint,updatedCrackTipPoint);
+			this.setTipSegment(s);
+			
+			int k = this.getInteractedElements().size() - 1;
+			XFEMElement tipE = this.getInteractedElements().get(k);
+			if( ((Vertex)this.getMyGeometry()).interactsWith(tipE) ){
+				this.setStillInTipElement(true);
+			}
+			else
+				this.setStillInTipElement(false);
+			
+			this.updateEnrichment(model);
+		}
+	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem#updateEnrichment()
-	 */
-	@Override
+//	/* (non-Javadoc)
+//	 * @see br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem#updateEnrichment()
+//	 */
+//	@Override
+//	public void updateEnrichment(XFemModel model) {
+//		// TODO Auto-generated method stub
+//		
+//		ListIterator elements = model.getElementsList().listIterator();
+//		while(elements.hasNext()){
+//			XFEMElement element = (XFEMElement) elements.next();
+//			element.reinitializeStateOfElement();
+//		}
+//		
+//		//get the old tip element
+//		int k = this.getInteractedElements().size() - 1;
+//		XFEMElement currentTipElement = this.getInteractedElements().get(k);
+//		
+//		//update the crack tip's geometry
+//		CrackGrowthDirectionLaw dirLaw = model.getDirectionLaw(); 
+//		CrackGrowthIncrementLaw incLaw = model.getIncrementLaw();
+//		if((dirLaw instanceof NonLocalPrincipalStressDirection) && (incLaw instanceof BoundaryElementIncrement)){
+//			this.updateMyGeometry((NonLocalPrincipalStressDirection)dirLaw,(BoundaryElementIncrement)incLaw);
+//		}
+//		else
+//			this.updateMyGeometry(dirLaw,incLaw);
+//		
+//		// ***********************************************************************
+//		// *****            Update the geo-mesh interaction                   ****
+//		// ***********************************************************************
+//		
+//		if(this.isStillInTipElement()){
+//			currentTipElement.setStateOfElement();
+//			this.myCrackInterior.updateMyGeometry();
+//			//this.setStillInTipElement(false);
+//		}
+//		else{
+//			// The tip left old tip element !!!
+//			
+//			// erase enrichment items of old tip-element before updating
+//			currentTipElement.eraseListOfEnrichmentItems();
+//			// erase enrichment items of old tip-element's nodes before updating
+//			if(!(dirLaw instanceof NonLocalPrincipalStressDirection) && !(incLaw instanceof BoundaryElementIncrement)){
+//				for(int i=0; i<currentTipElement.getNbNodes(); i++){
+//					XFEMElementNode elmNode = (XFEMElementNode)currentTipElement.getIncidence().get(i);
+//					elmNode.eraseListOfEnrichmentItems();
+//				}
+//			}
+//
+//			List<XFEMElement> elems;
+//			if((dirLaw instanceof NonLocalPrincipalStressDirection) && (incLaw instanceof BoundaryElementIncrement)){
+//				elems = this.defineNewTipElements();
+//				if(elems.size() > 1){
+//					this.setOnNode(true);
+//					this.setOnElementEdge(false);
+//				}	
+//				else if(elems.size() == 1){
+//					this.setOnElementEdge(true);
+//					this.setOnNode(false);
+//				}
+//					
+//			}
+//			else{
+//				elems = this.defineUpdatedElements();
+//			}
+//			
+//			// 1. FIND ELEMENTS INTERSECT WITH THE CRACK ADVANCE
+//			IPoint3d o = this.getTipSegment().getFirstPoint();
+//			IPoint3d v = this.getTipSegment().getVector();
+//			Line l = new Line(o,v);
+//			List<XFEMElement> newSplitElems = new ArrayList<XFEMElement>();
+//			ListIterator iterator = elems.listIterator();
+//			while(iterator.hasNext()){
+//				XFEMElement e = (XFEMElement) iterator.next();
+//				if(e.intersects(l))
+//					newSplitElems.add(e);
+//			}
+//			
+//			// 2. FIND NEW TIP-ELEMENT
+//			// 2.1. The tip falls within element
+//			XFEMElement newTipElem = null; 
+//			ListIterator ci = newSplitElems.listIterator();
+//			boolean found = false;
+//			while(ci.hasNext() && !found){
+//				XFEMElement e = (XFEMElement) ci.next();
+//				if(((Vertex)this.getMyGeometry()).interactsWith(e)){
+//					newTipElem = e;
+//					found = true;
+//				}
+//			}
+//			
+//			// 2.2 if the circle used to do the update is too small, i.e., 
+//			// the crack advance is small, the code maybe did not find out the new tip element yet.
+//			if(newTipElem == null){
+//				List<XFEMElement> supOfOldTipElem = currentTipElement.getMyNeighbors();
+//				ci = supOfOldTipElem.listIterator();
+//				while(ci.hasNext() && !found){
+//					XFEMElement e = (XFEMElement) ci.next();
+//					if(((Vertex)this.getMyGeometry()).interactsWith(e)){
+//						newTipElem = e;
+//						found = true;
+//					}
+//				}
+//			}
+//			
+//			// 2.3 Tip touches element edge or goes through node !!!
+//			// for some cases (new tip touches element edge or goes through a node), 
+//			// do not find out new tip element yet.
+//			if(newTipElem == null){
+//				if(this.isOnElementEdge == true){
+//					double x = this.getTip().getCoordinates(0);
+//					double y = this.getTip().getCoordinates(1);
+//
+//					IPoint3d p = new IPoint3d( Math.floor(x*1e6+0.5)/1e6 , Math.floor(y*1e6+0.5)/1e6 );
+//					
+//					ListIterator i = newSplitElems.listIterator();
+//					found = false;
+//					while((!found) && (i.hasNext())){
+//						XFEMElement e = (XFEMElement) i.next();
+//						if(e.isOnEdge(p)){
+//							newTipElem = e;
+//							found = true;
+//						}
+//					}
+//				}
+//				else if(this.isOnNode == true){
+//					newTipElem = this.resolveConflictOnNode(newSplitElems,(NonLocalPrincipalStressDirection)dirLaw);
+//				}
+//				
+//				
+////				List<XFEMElement> supportOfTipElem = newTipElem.getMyNeighbors();
+////				ListIterator j = supportOfTipElem.listIterator();
+////				found = false;
+////				while((!found) && (j.hasNext())){
+////					XFEMElement e = (XFEMElement) j.next();
+////					if(e.isOnEdge(p)){
+////						newTipElem = e;
+////						found = true;
+////					}
+////				}
+//				
+//				if(newTipElem == null)
+//					assert(false);
+//			}
+//			
+//			// ***********************************************************************
+//			// *****                Update the enrichment                         ****
+//			// ***********************************************************************
+//			
+//			// 1. Enrich this new tip-element with the updated CrackTip
+//			newTipElem.isEnrichedWith(this);
+//			// the tip did not interact with old tip-element anymore.
+//			this.interactedElements.clear();
+//			this.setInteractedElements(newTipElem);
+//			// ATTENTION, FIXED ENRICHMENT AREA !!!
+//			newTipElem.setEnrichmentForMyNodes(this,model);
+//			
+//			// 2. Enrich new split-elements with the tip's associated CrackInterior
+//			ListIterator i = newSplitElems.listIterator();
+//			while(i.hasNext()){
+//				XFEMElement e = (XFEMElement) i.next();
+//				e.isEnrichedWith(this.getMyCrackInterior());
+//				this.myCrackInterior.setInteractedElements(e);
+//			}
+//			
+//			if((dirLaw instanceof NonLocalPrincipalStressDirection) && (incLaw instanceof BoundaryElementIncrement)){
+//					currentTipElement.setEnrichmentForMyNodes(this.getMyCrackInterior(),model);
+//			}
+//			else{
+//				i = newSplitElems.listIterator();
+//				while(i.hasNext()){
+//					XFEMElement e = (XFEMElement) i.next();
+//					e.setEnrichmentForMyNodes(this.getMyCrackInterior(),model);
+//				}
+//			}
+//			
+//			// Update geometry of associated CrackInterior
+//			this.myCrackInterior.updateMyGeometry();
+//			
+//			// ***********************************************************************
+//			// *****             Resolve conflicts in enrichment                  ****
+//			// ***********************************************************************
+//			if(!(model.getDirectionLaw() instanceof NonLocalPrincipalStressDirection)
+//					&& !(model.getIncrementLaw() instanceof BoundaryElementIncrement)){
+//				ListIterator nodes = newTipElem.getIncidence().listIterator();
+//				while(nodes.hasNext()){
+//					XFEMElementNode node = (XFEMElementNode) nodes.next();
+//					node.resolveConflictsInEnrichment();
+//				}
+//			}
+//			
+//			// ***********************************************************************
+//			// *****         Resolve linear dependency in enrichment              ****
+//			// ***********************************************************************
+//			// RESOLVE LINEAR DEPENDENCY FOR NEW STEP ENRICHED NODES ...
+//			XFEMElementNode aNode = null;
+//			List<XFEMElementNode> StepEnrichedNodes = new ArrayList<XFEMElementNode>();
+//			i = newSplitElems.listIterator();
+//			while(i.hasNext()){
+//				XFEMElement e = (XFEMElement) i.next();
+//				for(int j=0; j<e.getNbNodes(); j++){
+//					aNode = (XFEMElementNode) e.getIncidence().get(j);
+//					if(!StepEnrichedNodes.contains(aNode))
+//						StepEnrichedNodes.add(aNode);
+//				}
+//			}
+//			
+//			
+//			
+////			ListIterator liK = StepEnrichedNodes.listIterator();
+////			while(liK.hasNext()){
+////				XFEMElementNode node = (XFEMElementNode) liK.next();
+////				if(node.isStepEnriched()){
+////					node.resolveLinearDependency(this.getMyCrackInterior());
+////				}
+////			}
+//			
+//			// Find out set of elements whose stiffness matrices need to be recomputed 
+//			// Also mark new enriched nodes so that the code can update DOFs...
+//			// Steps :
+//			//   1. Find nodes of elements intersecting with the  crack advance
+//			//   2. Find the nodal support of these newEnrichedNodes
+//			
+//			if(!(dirLaw instanceof NonLocalPrincipalStressDirection) && !(incLaw instanceof BoundaryElementIncrement)){
+//				if(!newSplitElems.contains(newTipElem))
+//					newSplitElems.add(newTipElem);
+//				
+//				List<XFEMElementNode> newEnrichedNodes = new ArrayList<XFEMElementNode>();
+//				i = newSplitElems.listIterator();
+//				while(i.hasNext()){
+//					XFEMElement e = (XFEMElement) i.next();
+//					for(int j=0; j<e.getNbNodes(); j++){
+//						aNode = (XFEMElementNode) e.getIncidence().get(j);
+//						if(!newEnrichedNodes.contains(aNode))
+//							newEnrichedNodes.add(aNode);	
+//					}
+//				}
+//				
+//				List<XFEMElement> updElements = new ArrayList<XFEMElement>();
+//				for(int j=0; j<newEnrichedNodes.size(); j++){
+//					XFEMElementNode n = newEnrichedNodes.get(j);
+//					updElements.addAll(n.getElementsThatIbelongTo());
+//				}
+//				
+//				// removing the redundancies in updated elements list
+//				Collection<XFEMElement> updtElements = new HashSet<XFEMElement>(updElements);
+//				List<XFEMElement> updatedElements = new ArrayList<XFEMElement>(updtElements);
+//				
+//				// 3. Mark these elements so that their stiffness matrices are recomputed
+//				ListIterator liUpElms = updatedElements.listIterator();
+//				while(liUpElms.hasNext()){
+//					XFEMElement e = (XFEMElement) liUpElms.next();
+//					e.setStateOfElement();
+//				}
+//				
+//				// 4. Mark new enriched nodes
+//				for(int j=0; j<newEnrichedNodes.size(); j++){
+//					if(((XFEMElementNode)newEnrichedNodes.get(j)).getIsEnriched() == true){
+//						((XFEMElementNode)newEnrichedNodes.get(j)).setIsUpdated();
+//					}
+//				}
+//			}
+//			
+//			
+//		}
+//	}
+	
 	public void updateEnrichment(XFemModel model) {
 		// TODO Auto-generated method stub
 		
@@ -290,15 +629,6 @@ public class CrackTip extends EnrichmentItem {
 		int k = this.getInteractedElements().size() - 1;
 		XFEMElement currentTipElement = this.getInteractedElements().get(k);
 		
-		//update the crack tip's geometry
-		CrackGrowthDirectionLaw dirLaw = model.getDirectionLaw(); 
-		CrackGrowthIncrementLaw incLaw = model.getIncrementLaw();
-		if((dirLaw instanceof NonLocalPrincipalStressDirection) && (incLaw instanceof BoundaryElementIncrement)){
-			this.updateMyGeometry((NonLocalPrincipalStressDirection)dirLaw,(BoundaryElementIncrement)incLaw);
-		}
-		else
-			this.updateMyGeometry(dirLaw,incLaw);
-		
 		// ***********************************************************************
 		// *****            Update the geo-mesh interaction                   ****
 		// ***********************************************************************
@@ -306,230 +636,90 @@ public class CrackTip extends EnrichmentItem {
 		if(this.isStillInTipElement()){
 			currentTipElement.setStateOfElement();
 			this.myCrackInterior.updateMyGeometry();
-			//this.setStillInTipElement(false);
 		}
 		else{
 			// The tip left old tip element !!!
 			
-			// erase enrichment items of old tip-element before updating
-			currentTipElement.eraseListOfEnrichmentItems();
-			// erase enrichment items of old tip-element's nodes before updating
-			if(!(dirLaw instanceof NonLocalPrincipalStressDirection) && !(incLaw instanceof BoundaryElementIncrement)){
-				for(int i=0; i<currentTipElement.getNbNodes(); i++){
-					XFEMElementNode elmNode = (XFEMElementNode)currentTipElement.getIncidence().get(i);
-					elmNode.eraseListOfEnrichmentItems();
-				}
-			}
-
-			List<XFEMElement> elems;
-			if((dirLaw instanceof NonLocalPrincipalStressDirection) && (incLaw instanceof BoundaryElementIncrement)){
-				elems = this.defineNewTipElements();
-				if(elems.size() > 1)
-					this.setOnNode(true);
-				else
-					this.setOnElementEdge(true);
-			}
-			else{
-				elems = this.defineUpdatedElements();
-			}
-			
 			// 1. FIND ELEMENTS INTERSECT WITH THE CRACK ADVANCE
-			IPoint3d o = this.getTipSegment().getFirstPoint();
-			IPoint3d v = this.getTipSegment().getVector();
-			Line l = new Line(o,v);
-			List<XFEMElement> newSplitElems = new ArrayList<XFEMElement>();
-			ListIterator iterator = elems.listIterator();
-			while(iterator.hasNext()){
-				XFEMElement e = (XFEMElement) iterator.next();
-				if(e.intersects(l))
-					newSplitElems.add(e);
+			List<XFEMElement> newSplitElems = this.defineNewTipElements();
+			if(newSplitElems.size() > 1){
+				this.setOnNode(true);
+				this.setOnElementEdge(false);
+			}	
+			else if(newSplitElems.size() == 1){
+				this.setOnElementEdge(true);
+				this.setOnNode(false);
 			}
+					
+			
+//			IPoint3d o = this.getTipSegment().getFirstPoint();
+//			IPoint3d v = this.getTipSegment().getVector();
+//			Line l = new Line(o,v);
+//			List<XFEMElement> newSplitElems = new ArrayList<XFEMElement>();
+//			ListIterator iterator = elems.listIterator();
+//			while(iterator.hasNext()){
+//				XFEMElement e = (XFEMElement) iterator.next();
+//				if(e.intersects(l))
+//					newSplitElems.add(e);
+//			}
 			
 			// 2. FIND NEW TIP-ELEMENT
-			// 2.1. The tip falls within element
 			XFEMElement newTipElem = null; 
-			ListIterator ci = newSplitElems.listIterator();
 			boolean found = false;
-			while(ci.hasNext() && !found){
-				XFEMElement e = (XFEMElement) ci.next();
-				if(((Vertex)this.getMyGeometry()).interactsWith(e)){
-					newTipElem = e;
-					found = true;
-				}
-			}
-			
-			// 2.2 if the circle used to do the update is too small, i.e., 
-			// the crack advance is small, the code maybe did not find out the new tip element yet.
-			if(newTipElem == null){
-				List<XFEMElement> supOfOldTipElem = currentTipElement.getMyNeighbors();
-				ci = supOfOldTipElem.listIterator();
-				while(ci.hasNext() && !found){
-					XFEMElement e = (XFEMElement) ci.next();
-					if(((Vertex)this.getMyGeometry()).interactsWith(e)){
+
+			// Tip touches element edge or goes through node !!!
+			if(this.isOnElementEdge == true){
+				double x = this.getTip().getCoordinates(0);
+				double y = this.getTip().getCoordinates(1);
+
+				IPoint3d p = new IPoint3d( Math.floor(x*1e6+0.5)/1e6 , Math.floor(y*1e6+0.5)/1e6 );
+
+				ListIterator i = newSplitElems.listIterator();
+				found = false;
+				while((!found) && (i.hasNext())){
+					XFEMElement e = (XFEMElement) i.next();
+					if(e.isOnEdge(p)){
 						newTipElem = e;
 						found = true;
 					}
 				}
-			}
-			
-			// 2.3 Tip touches element edge or goes through node !!!
-			// for some cases (new tip touches element edge or goes through a node), 
-			// do not find out new tip element yet.
-			if(newTipElem == null){
-				if(this.isOnElementEdge == true){
-					double x = this.getTip().getCoordinates(0);
-					double y = this.getTip().getCoordinates(1);
-
-					IPoint3d p = new IPoint3d( Math.floor(x*1e6+0.5)/1e6 , Math.floor(y*1e6+0.5)/1e6 );
-					
-					ListIterator i = newSplitElems.listIterator();
-					found = false;
-					while((!found) && (i.hasNext())){
-						XFEMElement e = (XFEMElement) i.next();
-						if(e.isOnEdge(p)){
-							newTipElem = e;
-							found = true;
-						}
-					}
-				}
-				else if(this.isOnNode == true){
-					newTipElem = this.resolveConflictOnNode(newSplitElems,(NonLocalPrincipalStressDirection)dirLaw);
-				}
+				// ***********************************************************************
+				// *****                Update the enrichment                         ****
+				// ***********************************************************************
 				
+				// 1. Enrich this new tip-element with the updated CrackTip
+				newTipElem.isEnrichedWith(this);
+				// the tip did not interact with old tip-element anymore.
+				this.interactedElements.clear();
+				this.setInteractedElements(newTipElem);
+				// ATTENTION, FIXED ENRICHMENT AREA !!!
+				newTipElem.setEnrichmentForMyNodes(this,model);
 				
-//				List<XFEMElement> supportOfTipElem = newTipElem.getMyNeighbors();
-//				ListIterator j = supportOfTipElem.listIterator();
-//				found = false;
-//				while((!found) && (j.hasNext())){
-//					XFEMElement e = (XFEMElement) j.next();
-//					if(e.isOnEdge(p)){
-//						newTipElem = e;
-//						found = true;
-//					}
-//				}
-				
-				if(newTipElem == null)
-					assert(false);
-			}
-			
-			// ***********************************************************************
-			// *****                Update the enrichment                         ****
-			// ***********************************************************************
-			
-			// 1. Enrich this new tip-element with the updated CrackTip
-			newTipElem.isEnrichedWith(this);
-			// the tip did not interact with old tip-element anymore.
-			this.interactedElements.clear();
-			this.setInteractedElements(newTipElem);
-			// ATTENTION, FIXED ENRICHMENT AREA !!!
-			newTipElem.setEnrichmentForMyNodes(this,model);
-			
-			// 2. Enrich new split-elements with the tip's associated CrackInterior
-			ListIterator i = newSplitElems.listIterator();
-			while(i.hasNext()){
-				XFEMElement e = (XFEMElement) i.next();
-				e.isEnrichedWith(this.getMyCrackInterior());
-				this.myCrackInterior.setInteractedElements(e);
-			}
-			
-			if((dirLaw instanceof NonLocalPrincipalStressDirection) && (incLaw instanceof BoundaryElementIncrement)){
-				int index = this.getMyCrackInterior().getInteractedElements().size();
-				if(index >= 2){
-					XFEMElement currentSplitedElm = this.getMyCrackInterior().getInteractedElements().get(index - 2);
-					currentSplitedElm.setEnrichmentForMyNodes(this.getMyCrackInterior(),model);
-				}
-			}
-			else{
+				// 2. Enrich new split-elements with the tip's associated CrackInterior
 				i = newSplitElems.listIterator();
 				while(i.hasNext()){
 					XFEMElement e = (XFEMElement) i.next();
-					e.setEnrichmentForMyNodes(this.getMyCrackInterior(),model);
+					e.isEnrichedWith(this.getMyCrackInterior());
+					this.myCrackInterior.setInteractedElements(e);
 				}
+				
+				// 3. Enrich the old tip element nodes
+				currentTipElement.setEnrichmentForMyNodes(this.getMyCrackInterior(),model);
+				
+				// 4. Update geometry of associated CrackInterior
+				this.myCrackInterior.updateMyGeometry();
 			}
-			
-
+			else if(this.isOnNode == true){
+				// Enrich the old tip element nodes
+				currentTipElement.setEnrichmentForMyNodes(this.getMyCrackInterior(),model);
+			}
 			// ***********************************************************************
 			// *****             Resolve conflicts in enrichment                  ****
 			// ***********************************************************************
-			if(!(model.getDirectionLaw() instanceof NonLocalPrincipalStressDirection)
-					&& !(model.getIncrementLaw() instanceof BoundaryElementIncrement)){
-				ListIterator nodes = newTipElem.getIncidence().listIterator();
-				while(nodes.hasNext()){
-					XFEMElementNode node = (XFEMElementNode) nodes.next();
-					node.resolveConflictsInEnrichment();
-				}
-			}
 			
 			// ***********************************************************************
 			// *****         Resolve linear dependency in enrichment              ****
-			// ***********************************************************************
-			// RESOLVE LINEAR DEPENDENCY FOR NEW STEP ENRICHED NODES ...
-			XFEMElementNode aNode = null;
-			List<XFEMElementNode> StepEnrichedNodes = new ArrayList<XFEMElementNode>();
-			i = newSplitElems.listIterator();
-			while(i.hasNext()){
-				XFEMElement e = (XFEMElement) i.next();
-				for(int j=0; j<e.getNbNodes(); j++){
-					aNode = (XFEMElementNode) e.getIncidence().get(j);
-					if(!StepEnrichedNodes.contains(aNode))
-						StepEnrichedNodes.add(aNode);
-				}
-			}
-			
-			// Update geometry of associated CrackInterior
-			this.myCrackInterior.updateMyGeometry();
-			
-//			ListIterator liK = StepEnrichedNodes.listIterator();
-//			while(liK.hasNext()){
-//				XFEMElementNode node = (XFEMElementNode) liK.next();
-//				if(node.isStepEnriched()){
-//					node.resolveLinearDependency(this.getMyCrackInterior());
-//				}
-//			}
-			
-			// Find out set of elements whose stiffness matrices need to be recomputed 
-			// Also mark new enriched nodes so that the code can update DOFs...
-			// Steps :
-			//   1. Find nodes of elements intersecting with the  crack advance
-			//   2. Find the nodal support of these newEnrichedNodes
-			
-			if(!newSplitElems.contains(newTipElem))
-				newSplitElems.add(newTipElem);
-			
-			List<XFEMElementNode> newEnrichedNodes = new ArrayList<XFEMElementNode>();
-			i = newSplitElems.listIterator();
-			while(i.hasNext()){
-				XFEMElement e = (XFEMElement) i.next();
-				for(int j=0; j<e.getNbNodes(); j++){
-					aNode = (XFEMElementNode) e.getIncidence().get(j);
-					if(!newEnrichedNodes.contains(aNode))
-						newEnrichedNodes.add(aNode);
-				}
-			}
-			
-			List<XFEMElement> updElements = new ArrayList<XFEMElement>();
-			for(int j=0; j<newEnrichedNodes.size(); j++){
-				XFEMElementNode n = newEnrichedNodes.get(j);
-				updElements.addAll(n.getElementsThatIbelongTo());
-			}
-			
-			// removing the redundancies in updated elements list
-			Collection<XFEMElement> updtElements = new HashSet<XFEMElement>(updElements);
-			List<XFEMElement> updatedElements = new ArrayList<XFEMElement>(updtElements);
-			
-			// 3. Mark these elements so that their stiffness matrices are recomputed
-			ListIterator liUpElms = updatedElements.listIterator();
-			while(liUpElms.hasNext()){
-				XFEMElement e = (XFEMElement) liUpElms.next();
-				e.setStateOfElement();
-			}
-			
-			// 4. Mark new enriched nodes
-			for(int j=0; j<newEnrichedNodes.size(); j++){
-				if(((XFEMElementNode)newEnrichedNodes.get(j)).getIsEnriched() == 1){
-					((XFEMElementNode)newEnrichedNodes.get(j)).setIsUpdated();
-				}
-			}
+			// ***********************************************************************		
 		}
 	}
 	
@@ -653,7 +843,7 @@ public class CrackTip extends EnrichmentItem {
 			double dotProduct = currentTgDirection.getX()*previousTgDirection.getX() + currentTgDirection.getY()*previousTgDirection.getY();
 			double angle = Math.acos(dotProduct/(lengthPTgDir * lengthCTgDir));
 			
-			if(angle > majorAngle){
+			if(angle >= majorAngle){
 				selectedElm = candidateElm;
 				majorAngle = angle;
 			}

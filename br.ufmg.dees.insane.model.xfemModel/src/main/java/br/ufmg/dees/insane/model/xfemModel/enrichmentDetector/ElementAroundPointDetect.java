@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 
 /**
- * @author Kelson Wolff
+ * @author Kelson Wolff 
  *
  */
 public class ElementAroundPointDetect extends PointDetector {

@@ -34,9 +34,11 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
- * @author Kelson Wolff
+ * @author Kelson Wolff 
  *
  */
 public abstract class EnrichmentFunction implements java.io.Serializable{
@@ -48,8 +50,8 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	
 	protected String label;
 	protected List<EnrichmentItem> myEnrItems;
-	EnrichmentItem activeEnrItem;
-	
+	protected EnrichmentItem activeEnrItem;
+	protected PointValues enrichedDofLabels;
 
 	/**
 	 * 
@@ -59,6 +61,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 		this.label = null;
 		this.myEnrItems = new ArrayList<EnrichmentItem>();
 		this.activeEnrItem = null;
+		this.enrichedDofLabels = new StringPointValues();
 	}
 	
 
@@ -133,6 +136,38 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	}
 	
 	
+	/**
+	 * Gets the DOFs(Degrees of Freedom) labels 
+	 * enriched by this Enrichment Function. The
+	 * object returned is a StringPointValues 
+	 * that holds the enriched DOF labels of this
+	 * EnrichmentFunction properly concatenated 
+	 * with this EnrichmentFunction label. 
+	 * @return the enrichedDofLabels
+	 */
+	public PointValues getEnrichedDofLabels() {
+		PointValues enrDofLbls = new StringPointValues();
+		ListIterator enrDofLabels = this.enrichedDofLabels.getStringPointValue().listIterator();
+		while(enrDofLabels.hasNext()){
+			String enrDofLabel = (String) enrDofLabels.next();
+			String enrDofLbl = new String();
+			enrDofLbl = enrDofLbl.concat(enrDofLabel).concat(" ").concat(this.getLabel());
+			enrDofLbls.addPointValue(enrDofLbl);
+		}
+		return enrDofLbls;
+	}
+
+
+	/**
+	 * Sets the provided DOFs(Degrees of Freedom) labels that 
+	 * must be enriched by this Enrichment Function.
+	 * @param enrichedDofLabels the enrichedDofLabels to set
+	 */
+	public void setEnrichedDofLabels(PointValues enrichedDofLabels) {
+		this.enrichedDofLabels = enrichedDofLabels;
+	}
+
+
 	/**
 	 * 
 	 */

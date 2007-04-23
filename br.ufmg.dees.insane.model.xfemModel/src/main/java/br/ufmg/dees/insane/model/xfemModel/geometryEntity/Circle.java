@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @author Kelson Wolff
  *
  */
-public class Circle extends GeometryEntity {
+public class Circle extends GeometryEntity { 
 	
 	/**
 	 * Comment for <code>serialVersionUID</code>

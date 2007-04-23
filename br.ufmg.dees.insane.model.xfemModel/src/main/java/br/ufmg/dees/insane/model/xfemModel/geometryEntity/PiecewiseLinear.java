@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  *
  */
 public class PiecewiseLinear extends GeometryEntity {
-	
+	 
 	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
