@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 *                                   C + +   C O D E
 *                                   ---------------
 *
-* Purpose
+* Purpose 
 * =======
 * Partition a 2-dimensional finite element (triangle or quadrilateral) by a segment that
 * is given by a point on it and its bi-normal (m) [t x m is a vector in the z-direction,

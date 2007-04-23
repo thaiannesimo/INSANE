@@ -40,7 +40,7 @@ public class Line {
 	/**
 	 * The origin of this Line
 	 */
-	protected IPoint3d origin; 
+	protected IPoint3d origin;  
 	
 	/**
 	 * The vector of orientation associated with this Line
@@ -209,9 +209,18 @@ public class Line {
 			H = (Math.abs(P) * normS)/(Math.abs(Q) + Math.abs(P));
 		if((P<0 && Q<0)||(P>0 && Q>0))
 			H = -(Math.abs(P) * normS)/(Math.abs(Q) - Math.abs(P));
-		
-		xI = s.getFirstPoint().getX() + (H * vectorU1.getX());
-		yI = s.getFirstPoint().getY() + (H * vectorU1.getY());
+		if(P==0){
+			xI = s.getFirstPoint().getX() + (H * vectorU1.getX());
+			yI = s.getFirstPoint().getY() + (H * vectorU1.getY());
+		}
+		else if(Q==0){
+			xI = s.getSecondPoint().getX() + (H * vectorU1.getX());
+			yI = s.getSecondPoint().getY() + (H * vectorU1.getY());
+		}
+		else{
+			xI = s.getFirstPoint().getX() + (H * vectorU1.getX());
+			yI = s.getFirstPoint().getY() + (H * vectorU1.getY());
+		}
 		
 		IPoint3d intersection = new IPoint3d(xI,yI);
 		

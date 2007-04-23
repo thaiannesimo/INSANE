@@ -4,7 +4,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.xfem.IEigenvalueDecomposition;
 import junit.framework.TestCase;
 
-public class IEigenvalueDecompositionTest extends TestCase {
+public class IEigenvalueDecompositionTest extends TestCase { 
 	
 	private IMatrix matA, eigenvaluesA, eigenvaluesAa, eigenvectorsA, eigenvectorsAa; 
 	private IMatrix matB, eigenvaluesB, eigenvaluesBb, eigenvectorsB, eigenvectorsBb;

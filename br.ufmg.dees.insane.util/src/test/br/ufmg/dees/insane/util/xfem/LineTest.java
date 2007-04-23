@@ -3,7 +3,7 @@ package br.ufmg.dees.insane.util.xfem;
 import br.ufmg.dees.insane.util.IPoint3d;
 import junit.framework.TestCase;
 
-public class LineTest extends TestCase {
+public class LineTest extends TestCase { 
 	
 	protected Line l1;
 	protected Line l2;
@@ -13,6 +13,7 @@ public class LineTest extends TestCase {
 	protected Line l6;
 	protected Line l7;
 	protected Line l8;
+	protected Line l9;
 	protected Segment s1;
 	protected Segment s2;
 	protected Segment s3;
@@ -21,6 +22,7 @@ public class LineTest extends TestCase {
 	protected Segment s6;
 	protected Segment s7;
 	protected Segment s8;
+	protected Segment s9;
 	protected IPoint3d intersectionPoint1;
 	protected IPoint3d intersectionPoint2;
 	protected IPoint3d intersectionPoint3;
@@ -29,6 +31,7 @@ public class LineTest extends TestCase {
 	protected IPoint3d intersectionPoint6;
 	protected IPoint3d intersectionPoint7;
 	protected IPoint3d intersectionPoint8;
+	protected IPoint3d intersectionPoint9;
 
 	protected void setUp() throws Exception {
 		super.setUp();
@@ -89,16 +92,24 @@ public class LineTest extends TestCase {
 		IPoint3d sp8 = new IPoint3d(3.0,1.0);
 		s8 = new Segment(fp8,sp8);
 		this.intersectionPoint8 = l8.intersection(s8);
+		
+		IPoint3d o9 = new IPoint3d(2.0,0.0);
+		IPoint3d v9 = new IPoint3d(0.0,1.0);
+		l9 = new Line(o9,v9);
+		IPoint3d fp9 = new IPoint3d(1.0,1.0);
+		IPoint3d sp9 = new IPoint3d(2.0,2.0);
+		s9 = new Segment(fp9,sp9);
+		this.intersectionPoint9 = l9.intersection(s9);
 	}
 
 	protected void tearDown() throws Exception {
 		super.tearDown();
 		System.out.println("Intersection Point is: ");
-		System.out.print(this.intersectionPoint8.getX());
+		System.out.print(this.intersectionPoint9.getX());
 		System.out.print("  ");
-		System.out.print(this.intersectionPoint8.getY());
+		System.out.print(this.intersectionPoint9.getY());
 		System.out.print("  ");
-		System.out.print(this.intersectionPoint8.getZ());
+		System.out.print(this.intersectionPoint9.getZ());
 		System.out.println();
 	}
 

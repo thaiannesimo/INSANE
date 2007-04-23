@@ -3,7 +3,7 @@ package br.ufmg.dees.insane.util.xfem;
 import br.ufmg.dees.insane.util.IPoint3d;
 import junit.framework.TestCase;
 
-public class SegmentTest extends TestCase {
+public class SegmentTest extends TestCase { 
 	
 	protected Segment s1,s2;
 	protected Line l1;

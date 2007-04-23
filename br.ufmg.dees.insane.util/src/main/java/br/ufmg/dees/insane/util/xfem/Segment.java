@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Kelson Wolff
  *
  */
-public class Segment implements java.io.Serializable{
+public class Segment implements java.io.Serializable{ 
 	
 	private static final long serialVersionUID = 1L;
 	

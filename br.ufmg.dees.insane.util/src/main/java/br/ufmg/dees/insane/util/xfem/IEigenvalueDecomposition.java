@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.IMatrix;
  * @author http://math.nist.gov/javanumerics/jama/
  *
  */
-public class IEigenvalueDecomposition implements java.io.Serializable{
+public class IEigenvalueDecomposition implements java.io.Serializable{ 
 	
 	private static final long serialVersionUID = 1L;
 
