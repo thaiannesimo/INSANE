@@ -31,6 +31,7 @@ import java.io.IOException;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
@@ -224,7 +225,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  *@since      21/07/2006
  */
 
-public class PersistenceAsXML_XFEM implements Persistence, Observer {
+public class PersistenceAsXML_XFEM implements Persistence, Observer { 
 
 	private final static long serialVersionUID = 1L;
 
@@ -350,7 +351,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
 					LoadCase loadCas;
 //XFEM -->			
-					XFEMElementNode xfemElmNode;
+//					XFEMElementNode xfemElmNode;
 					
 					GeometryDescription geoDescription;
 					
@@ -534,9 +535,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							node = new Node();	
 							node.setLabel(attributes.getValue("label"));
 //XFEM -->
-							if(model instanceof XFemModel){
-								xfemElmNode = new XFEMElementNode(node);
-							}
+//							if(model instanceof XFemModel){
+//								xfemElmNode = new XFEMElementNode(node);
+//							}
 //XFEM <--
 						}
 						
@@ -1192,13 +1193,18 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if("EnrichmentFunctionList".equals(qName)){
 						}
 						
-						// Read "<DiscontinuousFunction ...>"
-						else if("DiscontinuousFunction".equals(qName)){
+						// Read "<EnrichmentFunction ...>"
+						else if("EnrichmentFunction".equals(qName)){
 							if (attributes.getValue("class").equals("EnrichmentFunction.DiscontinuousFunction")
 									|| attributes.getValue("class").equals("DiscontinuousFunction")){
 								enrFunction = new DiscontinuousFunction();
 								((EnrichmentFunction)enrFunction).setLabel(attributes.getValue("label"));
 							}
+						}
+						
+						// Read "<EnrichedDofLabels ...>"
+						else if("EnrichedDofLabels".equals(qName)){
+							
 						}
 						
 						//***TAGS FOR ENRICHMENT_ITEM_LIST DATA INPUT***
@@ -1645,7 +1651,12 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							model.add(node);
 //XFEM -->							
 							if(model instanceof XFemModel){
-								((XFemModel)model).setXFEMElmNodesList(xfemElmNode);
+								HashMap<String,Object> xfemNodeValues = new HashMap<String,Object>();
+								xfemNodeValues.put("ELEMENTS_THAT_I_BELONG_TO", new ArrayList<XFEMElement>());
+								xfemNodeValues.put("ENRICHMENT_ITEM_LIST_OF_NODE", new ArrayList<EnrichmentItem>());
+								xfemNodeValues.put("IS_ENRICHED", false);
+								xfemNodeValues.put("IS_UPDATED", false);
+								node.setNodeValues("XFEM_NODE_VALUES", xfemNodeValues);
 							}
 //XFEM <--
 						}
@@ -2054,13 +2065,16 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if ("Incidence".equals(qName)) {
 							StringTokenizer stk = new StringTokenizer(content.toString(), " ");
 							while (stk.hasMoreTokens()) {
+								elm.addNode(model.getNode(stk.nextToken()));
 //XFEM -->
-								if(model instanceof XFemModel){
-									((XFEMElement)elm).addXFEMElmNode((XFEMElementNode)((XFemModel)model).getXFEMElmNodeLabel(stk.nextToken()));
-								}
-								else if(model instanceof FemModel){
-									elm.addNode(model.getNode(stk.nextToken()));
-								}
+//								if(model instanceof XFemModel){
+//									XFEMElementNode xfemNode = (XFEMElementNode)((XFemModel)model).getXFEMElmNodeLabel(stk.nextToken());
+//									xfemNode.setNode(model.getNode(xfemNode.getLabel()));
+//									((XFEMElement)elm).addXFEMElmNode(xfemNode);
+//								}
+//								else if(model instanceof FemModel){
+//									elm.addNode(model.getNode(stk.nextToken()));
+//								}
 //XFEM <--								
 							}
 						}
@@ -2326,9 +2340,21 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if("EnrichmentFunctionList".equals(qName)){
 						}
 						
-						// Read "<DiscontinuousFunction ...>"
-						else if("DiscontinuousFunction".equals(qName)){
+						// Read "<EnrichmentFunction ...>"
+						else if("EnrichmentFunction".equals(qName)){
 							((XFemModel)model).setEnrichmentFunction(enrFunction);
+						}
+						
+						// Read "<EnrichedDofLabels ...>"
+						else if("EnrichedDofLabels".equals(qName)){
+							PointValues spv = new StringPointValues();
+							StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+							int cont = stk.countTokens();
+							for (int i = 0; i < cont; i++) {
+								String s = stk.nextToken();
+								spv.addPointValue(s);
+							}
+							enrFunction.setEnrichedDofLabels(spv);
 						}
 						
 						//***TAGS FOR ENRICHMENT_ITEM_LIST DATA INPUT***
@@ -2519,6 +2545,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 	 *  (non-Javadoc)
 	 *  @see br.ufmg.dees.insane.persistence.Persistence#fillFileFromModel(java.lang.String)
 	 */
+	@SuppressWarnings("unchecked")
 	public void fillFileFromModel() {
 
 		try {
@@ -3157,19 +3184,25 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 //XFEM
 				if(model instanceof XFemModel){
 					
-					XFEMElementNode xfemElmNode = ((XFemModel)model).getXFEMElmNodeLabel(node.getLabel());
+					//XFEMElementNode xfemElmNode = ((XFemModel)model).getXFEMElmNodeLabel(node.getLabel());
+					HashMap hm1 = node.getNodeValues();
+					HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+					Boolean value1 = (Boolean) hm2.get("IS_ENRICHED");
 					
 					// Creating DOM elements "IsEnriched"
 					org.w3c.dom.Element elmIsEnriched = doc.createElement("IsEnriched");
-					elmIsEnriched.appendChild(doc.createTextNode(String.valueOf(xfemElmNode.getIsEnriched())));
+					elmIsEnriched.appendChild(doc.createTextNode(String.valueOf(value1)));
 					elmNode.appendChild(elmIsEnriched);
 					
-					if(xfemElmNode.getIsEnriched() == 1){
+					if(value1 == true){
 						
 						// Creating DOM elements "IsEnrichedWith"
 						org.w3c.dom.Element elmIsEnrichedWith = doc.createElement("IsEnrichedWith");
 						elmIsEnrichedWith.appendChild(doc.createTextNode(" "));
-						ListIterator enrItemsOfNode = xfemElmNode.getEnrichmentItemListOfNode().listIterator();
+						HashMap hm3 = node.getNodeValues();
+						HashMap hm4 = (HashMap) hm3.get("XFEM_NODE_VALUES");
+						ArrayList<EnrichmentItem> value2 = (ArrayList<EnrichmentItem>) hm4.get("ENRICHMENT_ITEM_LIST_OF_NODE");
+						ListIterator enrItemsOfNode = value2.listIterator();
 						while(enrItemsOfNode.hasNext()){
 							EnrichmentItem eItem = (EnrichmentItem) enrItemsOfNode.next();
 							elmIsEnrichedWith.appendChild(doc.createTextNode(String.valueOf(eItem.getLabel())));

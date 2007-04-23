@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.assembler.FemAssembler;
  * @author CENOURA!!!
  * @since 14/08/2005
  */
-public class Solver_XFEM {
+public class Solver_XFEM { 
     
 	static long startTime = System.currentTimeMillis();
 	static long endTime = System.currentTimeMillis();

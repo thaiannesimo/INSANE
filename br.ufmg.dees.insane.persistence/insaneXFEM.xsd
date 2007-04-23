@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns="http://www.dees.ufmg.br" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.dees.ufmg.br">
 
-    <xs:element name="Insane">
+    <xs:element name="Insane"> 
         <xs:complexType>
             <xs:sequence>
                 <xs:element ref="Solution"/>
@@ -404,16 +404,20 @@
 	<xs:element name="EnrichmentFunctionList">
         <xs:complexType>
             <xs:sequence>
-                <xs:element maxOccurs="1" ref="DiscontinuousFunction"/>
+                <xs:element maxOccurs="unbounded" ref="EnrichmentFunction"/>
             </xs:sequence>
         </xs:complexType>
     </xs:element>
-    <xs:element name="DiscontinuousFunction">
+    <xs:element name="EnrichmentFunction">
         <xs:complexType>
+        	<xs:sequence>
+                <xs:element ref="EnrichedDofLabels"/>
+            </xs:sequence>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
+    <xs:element name="EnrichedDofLabels" type="xs:string"/>
 
 <!-- XML Schema for ENRICHMENT_ITEM_LIST -->
 
