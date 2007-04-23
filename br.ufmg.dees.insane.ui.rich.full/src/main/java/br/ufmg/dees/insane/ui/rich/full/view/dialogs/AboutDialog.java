@@ -65,7 +65,7 @@ public class AboutDialog extends EnhancedDialog {
 		
 		super(parent, "", true);
 		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", parent.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
 		
 		this.setTitle(bundle.getString("aboutTitle"));
 		JPanel content = new JPanel(new BorderLayout());

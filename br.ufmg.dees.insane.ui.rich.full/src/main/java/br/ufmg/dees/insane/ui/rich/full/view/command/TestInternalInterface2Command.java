@@ -43,7 +43,7 @@ public class TestInternalInterface2Command implements Command {
 	}  
 		
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", parent.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
 		TestInternalInterface2 tii = new TestInternalInterface2();
 		tii.setTitle(bundle.getString("uiTest18") + " A" + ++count);
 		parent.addInternalFrame(tii);

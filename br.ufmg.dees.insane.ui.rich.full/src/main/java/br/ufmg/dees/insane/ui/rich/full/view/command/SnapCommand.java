@@ -57,7 +57,7 @@ public class SnapCommand implements Command {
 	/** Execute method. */
     public void execute()
     {	
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", parent.getLocale());
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
     	intFrame = parent.getActiveInternalFrame();
     	
 		if (intFrame != null) {

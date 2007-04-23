@@ -100,7 +100,7 @@ public class SplashScreen extends Window {
      * Method initSplash.
      */
     private void initSplash() {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-commons", currentLocale);
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
 		message = bundle.getString("gLoading") + " INSANE";
 		
 		setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));

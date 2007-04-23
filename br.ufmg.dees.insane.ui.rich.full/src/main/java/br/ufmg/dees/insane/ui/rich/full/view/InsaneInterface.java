@@ -377,7 +377,7 @@ public class InsaneInterface extends Interface {
 			helpset = new HelpSet(loader, url);
 			
 		} catch (Exception e) {
-			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", currentLocale);
+			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", currentLocale);
 			this.addOutputText("HelpSet " + helpSetName + " " + bundle.getString("gNotFound"));
 		}
 		// Creates HelpBroker
@@ -404,7 +404,7 @@ public class InsaneInterface extends Interface {
 			ic.setAllLabels(this.currentLocale);
 		}
 		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", currentLocale);
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", currentLocale);
 		
 		// Menu itens
 		menuFile.setText(bundle.getString("mFile"));

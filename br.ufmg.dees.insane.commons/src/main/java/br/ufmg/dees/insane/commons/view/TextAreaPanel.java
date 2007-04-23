@@ -131,7 +131,7 @@ public class TextAreaPanel extends JPanel implements InterfaceComponent{
 //  ****************************************************************************
 	
 	public void setAllLabels(Locale currentLocale) {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-commons", currentLocale);
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
 		editBtn.setText(bundle.getString("gHistory"));
 		clearBtn.setText(bundle.getString("gClear"));
 	}

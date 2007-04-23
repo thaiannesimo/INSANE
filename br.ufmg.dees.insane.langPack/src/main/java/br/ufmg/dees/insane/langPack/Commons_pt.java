@@ -1,0 +1,82 @@
+/*
+* INSANE - Interactive Structural Analysis Environment
+*
+* Copyright (C) 2003-2007
+* Universidade Federal de Minas Gerais
+* Escola de Engenharia
+* Departamento de Engenharia de Estruturas
+* 
+* Author's email :    insane@dees.ufmg.br
+* Author's website :  http://www.dees.ufmg.br/insane
+* 
+* This program is free software; you can redistribute it and/or
+* modify it under the terms of the GNU General Public License
+* as published by the Free Software Foundation; either version 2
+* of the License, or any later version.
+* 
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+* 
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+*/
+package br.ufmg.dees.insane.langPack;
+
+import java.util.ListResourceBundle;
+
+/**
+ * Class containig localized settings for package br.dees.ufmg.insane.commons<br>
+ * Default (english) version.
+ * 
+ * @author Flavio
+ * @since April 2007
+ */
+public class Commons_pt extends ListResourceBundle {
+	
+	/* (non-Javadoc)
+	 * @see java.util.ListResourceBundle#getContents()
+	 */
+	protected Object[][] getContents() {
+		return contents;
+	}
+	
+	static final Object[][] contents = {
+		
+		// Insert key/value pairs here
+		
+		//GUI
+		{"gLoading", "Carregando"},
+		{"gClear", "Limpar"},
+		{"gHistory", "Hist\u00f3rico"},
+		{"gCmdHistory", "Hist\u00f3rico de Comandos"},
+
+		//About text
+		{"about1", "INSANE \u00e9 oferecido para voc\u00ea por"},
+		{"about2", "A equipe INSANE"},
+		{"about3", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros,"},
+		{"about4", "por favor envie um e-mail para"},
+		{"about5", "Pelo apoio financeiro, gostar\u00edamos de agradecer a"},
+		{"about6", "Gostar\u00edamos tamb\u00e9m de agradecer aos usu\u00e1rios pela"},
+		{"about7", "ajuda em testar e desenvolver este programa."},
+		{"about8", "Brasil"},
+		
+		//Months names
+		{"month1", "Janeiro"},
+		{"month2", "Fevereiro"},
+		{"month3", "Mar\u00e7o"},
+		{"month4", "Abril"},
+		{"month5", "Maio"},
+		{"month6", "Junho"},
+		{"month7", "Julho"},
+		{"month8", "Agosto"},
+		{"month9", "Setembro"},
+		{"month10", "Outubro"},
+		{"month11", "Novembro"},
+		{"month12", "Dezembro"},
+				
+		// END OF LOCALIZED KEY/VALUE PAIRS
+	};
+}

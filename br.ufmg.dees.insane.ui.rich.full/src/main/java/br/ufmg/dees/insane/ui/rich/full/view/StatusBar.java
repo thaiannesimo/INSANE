@@ -165,7 +165,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 	 * @see br.ufmg.dees.insane.commons.view.InterfaceComponent#setAllLabels(java.util.ResourceBundle)
 	 */
 	public void setAllLabels(Locale currentLocale){
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", currentLocale);
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", currentLocale);
 		grid.setText(bundle.getString("gGrid"));
 		snap.setText(bundle.getString("gSnap"));
 		kbd.setText(bundle.getString("gKeyboard"));
@@ -225,7 +225,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
      * @param z The third "Z" coordinate.
      */
 	public void setCoord(String x, String y, String z) {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", parent.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
 		this.coordField.setText(bundle.getString("gCoords") + ": " + x + ", " + y + ", " + z);
 	}
 	

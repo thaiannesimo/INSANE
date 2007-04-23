@@ -109,7 +109,7 @@ public class TestInternalInterface2 extends InsaneInternalInterface{
 	 * @see br.ufmg.dees.insane.commons.view.InterfaceComponent#setAllLabels(java.util.Locale)
 	 */
 	public void setAllLabels(Locale currentLocale) {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.InsaneLangPack-ui-rich-full", currentLocale);
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", currentLocale);
 		
 		menuTest2a.setText(bundle.getString("uiTest11"));
 		menuTest2b.setText(bundle.getString("uiTest12"));
