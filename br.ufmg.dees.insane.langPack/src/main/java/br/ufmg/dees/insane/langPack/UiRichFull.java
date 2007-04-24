@@ -47,52 +47,19 @@ public class UiRichFull extends ListResourceBundle {
 		
 		// Insert key/value pairs here
 		
-		//Menu File
-		{"mFile", "File"},
-		{"mNew", "New"},
-		{"mOpen", "Open"},
-		{"mSave", "Save"},
-		{"mSaveAs", "Save As"},
-		{"mClose", "Close"},
-		{"mPrint", "Print"},
-		{"mExit", "Exit"},
-	    
-		//File menu mnemonics
-		{"mneFile", "70"},
-		{"mneNew", "78"},
-		{"mneOpen", "79"},
-		{"mneSave", "83"},
-		{"mneSaveAs", "65"},
-		{"mneClose", "67"},
-		{"mnePrint", "80"},
-		{"mneExit", "88"},
-
-		//Menu Settings
-		{"mSettings", "Settings"},
-		{"mLanguageS", "Language"},
-
-		//Menu Settings menmonics
-		{"mneSettings", "83"},
-		{"mneLanguageS", "76"},
-
 		//Menu Help
 		{"mHelp", "Help"},
 		{"mHelpTopics", "Help Topics"},
+		{"mLanguageS", "Language"},
 		{"mBugReport", "Bug Report"},
 		{"mAbout", "About"},
 
 		//Menu Help mnemonics
 		{"mneHelp", "72"},
 		{"mneHelpTopics", "72"},
+		{"mneLanguageS", "76"},
 		{"mneBugReport", "66"},
 		{"mneAbout", "65"},
-
-		//File Toolbar
-		{"tNew", "New Model"},
-		{"tOpen", "Open Model"},
-		{"tSave", "Save Model"},
-		{"tSaveAs", "Save Model As"},
-		{"tPrint", "Print the Canvas"},
 
 		//GUI
 		{"gCoords", "Coordinates"},

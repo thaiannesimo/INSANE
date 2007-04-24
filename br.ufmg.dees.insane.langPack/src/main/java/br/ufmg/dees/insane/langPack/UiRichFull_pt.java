@@ -46,53 +46,20 @@ public class UiRichFull_pt extends ListResourceBundle {
 	static final Object[][] contents = {
 		
 		// Insert key/value pairs here
-		
-		//Menu File
-		{"mFile", "Arquivo"},
-		{"mNew", "Novo"},
-		{"mOpen", "Abrir"},
-		{"mSave", "Salvar"},
-		{"mSaveAs", "Salvar Como"},
-		{"mClose", "Fechar"},
-		{"mPrint", "Imprimir"},
-		{"mExit", "Sair"},
-	    		
-		//File menu mnemonics
-		{"mneFile", "65"},
-		{"mneNew", "78"},
-		{"mneOpen", "65"},
-		{"mneSave", "83"},
-		{"mneSaveAs", "67"},
-		{"mneClose", "70"},
-		{"mnePrint", "73"},
-		{"mneExit", "82"},
-		
-		//Menu Settings
-		{"mSettings", "Configurar"},
-		{"mLanguageS", "Idioma"},
-
-		//Menu Settings menmonics
-		{"mneSettings", "67"},
-		{"mneLanguageS", "73"},
 
 		//Menu Help
 		{"mHelp", "Ajuda"},
 		{"mHelpTopics", "T\u00f3picos da Ajuda"},
+		{"mLanguageS", "Idioma"},
 		{"mBugReport", "Relatar Erro"},
 		{"mAbout", "Sobre"},
 
 		//Menu Help mnemonics
 		{"mneHelp", "65"},
 		{"mneHelpTopics", "84"},
+		{"mneLanguageS", "73"},
 		{"mneBugReport", "82"},
 		{"mneAbout", "83"},
-
-		//File Toolbar
-		{"tNew", "Novo Modelo"},
-		{"tOpen", "Abrir Modelo"},
-		{"tSave", "Salvar Modelo"},
-		{"tSaveAs", "Salvar Modelo Como"},
-		{"tPrint", "Imprimir a \u00c1rea de Desenho"},
 
 		//GUI
 		{"gCoords", "Coordenadas"},

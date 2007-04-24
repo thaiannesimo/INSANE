@@ -30,7 +30,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -78,38 +77,18 @@ public class InsaneInterface extends Interface {
 	private Command aboutCmd = new AboutCommand(this);
 
 	// Menus
-	// Menu File
-	private JMenu menuFile = new JMenu();
-	private CmdMenu itemNew = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
-	private CmdMenu itemOpen = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
-	private CmdMenu itemSave = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
-	private CmdMenu itemSaveAs = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
-	private CmdMenu itemClose = new CmdMenu();
-	private CmdMenu itemPrint = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Print16.gif")));
-	private CmdMenu itemExit = new CmdMenu();
-
-	// Menu Settings
-	private JMenu menuSettings = new JMenu();
-	private CmdMenu itemSettings = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
+	// Menu Help
+	private JMenu menuHelp = new JMenu();
 	private JMenu menuLanguages = new JMenu();
 	private CmdMenu itemEnglish = new CmdMenu("English", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/en.gif")));
 	private CmdMenu itemPortuguese = new CmdMenu("Portugu\u00eas", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pt.gif")));
-
-	// Menu Help
-	private JMenu menuHelp = new JMenu();
 	private CmdMenu itemHelpTopics = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
 	private CmdMenu itemBugReport = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bug16.gif")));
 	private CmdMenu itemAbout = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
 
 	// ToolBars
-	// ToolBar File
-	private JToolBar fileToolBar = new JToolBar();
-	private CmdButton btnNew = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
-	private CmdButton btnOpen = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
-	private CmdButton btnSave = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
-	private CmdButton btnSaveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
-	private CmdButton btnPrint = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
-
+	//Add toolbars here
+	
 	// Componentes JavaHelp
 	private HelpSet helpset;
 	private HelpBroker helpBroker;
@@ -118,6 +97,8 @@ public class InsaneInterface extends Interface {
 	private StatusBar status = new StatusBar(this);
 	
 	//Test ToolBar - DELETE
+	private JToolBar testToolBarN = new JToolBar(JToolBar.VERTICAL);
+	private CmdButton btnTestN = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Temp16.gif")));
 	private JToolBar testToolBarE = new JToolBar(JToolBar.VERTICAL);
 	private CmdButton btnTestE = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Temp16.gif")));
 	private JToolBar testToolBarW = new JToolBar(JToolBar.VERTICAL);
@@ -197,14 +178,12 @@ public class InsaneInterface extends Interface {
 		menuBar.setBackground(Color.WHITE);
 		menuBar.setForeground(Color.BLACK);
 		menuBar.removeAll();
-		menuBar.add(initMenuFile());
-		menuBar.add(initMenuSettings());
 		menuBar.add(initMenuHelp());
 
 		// Makes the North ToolBar
 		toolPanelN.removeAll();
 		toolPanelN.setLayout(new BoxLayout(toolPanelN, BoxLayout.LINE_AXIS));
-		toolPanelN.add(initToolBarFile());
+		toolPanelN.add(initTestToolBarN());
 		
 		// Makes the East Toolbar
         toolPanelE.removeAll();
@@ -282,11 +261,9 @@ public class InsaneInterface extends Interface {
 		menuBar.setForeground(Color.BLACK);
 		menuBar.removeAll();
 		
-		menuBar.add(getMenuFile());
 		for (JMenu menu : menus) {
 			menuBar.add(menu);
 		}
-		menuBar.add(getMenuSettings());
 		menuBar.add(getMenuHelp());
 		
 		this.repaint();
@@ -306,7 +283,7 @@ public class InsaneInterface extends Interface {
 	public void addToolbar(ArrayList<JToolBar> tbs) {
 		toolPanelN.removeAll();
 		toolPanelN.setLayout(new BoxLayout(toolPanelN, BoxLayout.LINE_AXIS));
-		toolPanelN.add(getToolBarFile());
+		toolPanelN.add(getTestToolBarN());
 		for (JToolBar tb : tbs) {
 			tb.setOrientation(JToolBar.HORIZONTAL);
 			toolPanelN.add(tb);
@@ -319,6 +296,7 @@ public class InsaneInterface extends Interface {
 	 */
 	public void addToolbar(JToolBar tb) {
 		tb.setOrientation(JToolBar.HORIZONTAL);
+		toolPanelN.add(getTestToolBarN());
 		toolPanelN.add(tb);
 		this.repaint();
 	}
@@ -407,27 +385,6 @@ public class InsaneInterface extends Interface {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", currentLocale);
 		
 		// Menu itens
-		menuFile.setText(bundle.getString("mFile"));
-		menuFile.setMnemonic(Integer.parseInt(bundle.getString("mneFile")));
-		itemNew.setText(bundle.getString("mNew"));
-		itemNew.setMnemonic(Integer.parseInt(bundle.getString("mneNew")));
-		itemOpen.setText(bundle.getString("mOpen"));
-		itemOpen.setMnemonic(Integer.parseInt(bundle.getString("mneOpen")));
-		itemSave.setText(bundle.getString("mSave"));
-		itemSave.setMnemonic(Integer.parseInt(bundle.getString("mneSave")));
-		itemSaveAs.setText(bundle.getString("mSaveAs"));
-		itemSaveAs.setMnemonic(Integer.parseInt(bundle.getString("mneSaveAs")));
-		itemClose.setText(bundle.getString("mClose"));
-		itemClose.setMnemonic(Integer.parseInt(bundle.getString("mneClose")));
-		itemPrint.setText(bundle.getString("mPrint"));
-		itemPrint.setMnemonic(Integer.parseInt(bundle.getString("mnePrint")));
-		itemExit.setText(bundle.getString("mExit"));
-		itemExit.setMnemonic(Integer.parseInt(bundle.getString("mneExit")));
-
-		menuSettings.setMnemonic(Integer.parseInt(bundle.getString("mneSettings")));
-		menuSettings.setText(bundle.getString("mSettings"));
-		itemSettings.setMnemonic(Integer.parseInt(bundle.getString("mneSettings")));
-		itemSettings.setText(bundle.getString("mSettings"));
 		menuLanguages.setMnemonic(Integer.parseInt(bundle.getString("mneLanguageS")));
 		menuLanguages.setText(bundle.getString("mLanguageS"));
 
@@ -440,107 +397,21 @@ public class InsaneInterface extends Interface {
 		itemAbout.setMnemonic(Integer.parseInt(bundle.getString("mneAbout")));
 		itemAbout.setText(bundle.getString("mAbout"));
 
-		// Toolbar
-		btnNew.setToolTipText(bundle.getString("tNew"));
-		btnOpen.setToolTipText(bundle.getString("tOpen"));
-		btnSave.setToolTipText(bundle.getString("tSave"));
-		btnSaveAs.setToolTipText(bundle.getString("tSaveAs"));
-		btnPrint.setToolTipText(bundle.getString("tPrint"));
-		
 		this.repaint();
 	}
 
 	/** 
-	 * Makes the File menu with its components.
-	 * @return The File menu
+	 * Makes the Help menu with its components.
+	 * @return The Help menu 
 	 */
-	private JMenu initMenuFile() {
-		menuFile.setMnemonic(KeyEvent.VK_F);
-		menuFile.add(itemNew);	    
-//		itemNew.setCommand(cmdNewModel);
-		itemNew.addActionListener(this);
-		itemNew.setMnemonic(KeyEvent.VK_N);
-		itemNew.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_N, ActionEvent.CTRL_MASK));    
-
-		menuFile.add(itemOpen);
-//		itemOpen.setCommand(cmdOpen);
-		itemOpen.addActionListener(this);
-		itemOpen.setMnemonic(KeyEvent.VK_O);
-		itemOpen.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, ActionEvent.CTRL_MASK));
-
-		menuFile.add(itemSave);
-//		itemSave.setCommand(cmdSaveFile);
-		itemSave.addActionListener(this);
-		itemSave.setMnemonic(KeyEvent.VK_S);
-		itemSave.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.CTRL_MASK));
-
-		menuFile.add(itemSaveAs);
-//		itemSaveAs.setCommand(cmdSaveFileAs);
-		itemSaveAs.addActionListener(this);
-		itemSaveAs.setMnemonic(KeyEvent.VK_A);
-		itemSaveAs.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.SHIFT_MASK));
-
-		menuFile.addSeparator(); 	
-
-		menuFile.add(itemClose);
-//		itemClose.setCommand(cmdClose);
-		itemClose.addActionListener(this);
-		itemClose.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_W, ActionEvent.CTRL_MASK));        	
-
-		menuFile.addSeparator();
-
-		menuFile.add(itemPrint);
-		//itemPrint.setCommand(printCmd);
-		itemPrint.setEnabled(false);
-		itemPrint.addActionListener(this);
-		itemPrint.setMnemonic(KeyEvent.VK_P);
-		itemPrint.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_P, ActionEvent.CTRL_MASK));
-
-		menuFile.addSeparator();
-
-		menuFile.add(itemExit);
-//		itemExit.setCommand(cmdExit);
-		itemExit.addActionListener(this);
-		itemExit.setMnemonic(KeyEvent.VK_X);
-		itemPrint.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Q, ActionEvent.CTRL_MASK));
-
-		return menuFile;
-	}
-
-	/** 
-	 * Makes the ToolBar File with its components.
-	 * @return The File toolbar
-	 */
-	private JToolBar initToolBarFile() {   
-		fileToolBar.setFloatable(false);
+	private JMenu initMenuHelp() {
 		
-		fileToolBar.add(btnNew);
-//		btnNew.setCommand(cmdNewModel);
-		btnNew.addActionListener(this);    	  
+		menuHelp.add(itemHelpTopics);
+		itemHelpTopics.setCommand(helpTopicsCmd);
+		itemHelpTopics.addActionListener(this);
+		itemHelpTopics.setAccelerator(KeyStroke.getKeyStroke("F1"));
 
-		fileToolBar.add(btnOpen);
-//		btnOpen.setCommand(cmdOpen);
-		btnOpen.addActionListener(this);
-
-		fileToolBar.add(btnSave);
-//		btnSave.setCommand(cmdSaveFile);
-		btnSave.addActionListener(this);
-
-		fileToolBar.add(btnSaveAs);
-//		btnSaveAs.setCommand(cmdSaveFileAs);
-		btnSaveAs.addActionListener(this);
-
-		return fileToolBar;
-	}
-
-	/** 
-	 * Makes the Settings menu with its components.
-	 * @return The Settings menu
-	 */
-	private JMenu initMenuSettings() {
-		menuSettings.add(itemSettings);
-//		itemSettings.setCommand(settingsCmd);
-		itemSettings.addActionListener(this);
+		menuHelp.addSeparator();
 
 		itemEnglish.setCommand(englishCmd);
 		itemEnglish.addActionListener(this);
@@ -552,23 +423,10 @@ public class InsaneInterface extends Interface {
 		itemEnglish.setMnemonic(KeyEvent.VK_P);
 		menuLanguages.add(itemPortuguese);
 
-		menuSettings.add(menuLanguages);
-
-		return menuSettings;
-	}
-
-	/** 
-	 * Makes the Help menu with its components.
-	 * @return The Help menu 
-	 */
-	private JMenu initMenuHelp() {
-		menuHelp.add(itemHelpTopics);
-		itemHelpTopics.setCommand(helpTopicsCmd);
-		itemHelpTopics.addActionListener(this);
-		itemHelpTopics.setAccelerator(KeyStroke.getKeyStroke("F1"));
-
+		menuHelp.add(menuLanguages);
+		
 		menuHelp.addSeparator();
-
+		
 		menuHelp.add(itemBugReport);
 		itemBugReport.setCommand(bugReportCmd);
 		itemBugReport.addActionListener(this);
@@ -578,6 +436,18 @@ public class InsaneInterface extends Interface {
 		itemAbout.addActionListener(this);
 
 		return menuHelp;
+	}
+	
+	/**
+	 * Test Method - TO BE DELETED
+	 * @return a test toolbar
+	 */
+	private JToolBar initTestToolBarN() {   
+		testToolBarN.setFloatable(true);
+		btnTestN.setCommand(testCmd);
+		btnTestN.addActionListener(this);
+		testToolBarN.add(btnTestN);
+		return testToolBarN;
 	}
 	
 	/**
@@ -605,22 +475,6 @@ public class InsaneInterface extends Interface {
 	}
 	
 	/**
-	 * Returns the File menu
-	 * @return the File menu
-	 */
-	private JMenu getMenuFile(){
-		return menuFile;
-	}
-	
-	/**
-	 * Returns the Settings menu
-	 * @return the Settings menu
-	 */
-	private JMenu getMenuSettings(){
-		return menuSettings;
-	}
-	
-	/**
 	 * Returns the Help menu
 	 * @return the Help menu
 	 */
@@ -629,11 +483,11 @@ public class InsaneInterface extends Interface {
 	}
 	
 	/**
-	 * Returns the File toolbar
+	 * TEST METHOD - TO BE DELETE
 	 * @return the File toolbar
 	 */
-	private JToolBar getToolBarFile(){
-		return fileToolBar;
+	private JToolBar getTestToolBarN(){
+		return testToolBarN;
 	}
 	
 	/**
