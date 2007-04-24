@@ -39,14 +39,11 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.beans.PropertyVetoException;
-import java.net.URL;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
 
-import javax.help.HelpBroker;
-import javax.help.HelpSet;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JDesktopPane;
@@ -351,8 +348,8 @@ public class DesktopPostp extends JFrame implements ActionListener {
 	private CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 	
 	// Componentes JavaHelp
-	private HelpSet helpset;
-	private HelpBroker helpbroker;
+	//private HelpSet helpset;
+	//private HelpBroker helpbroker;
 	
 	private NumberFormat numberFormat;
 	
@@ -376,8 +373,8 @@ public class DesktopPostp extends JFrame implements ActionListener {
 	 */
 	private void init() throws Exception {
 		
-		addHelp("br/ufmg/dees/insane/help/postp/helpset.hs");
-		linkHelp();
+		//addHelp("br/ufmg/dees/insane/help/postp/helpset.hs");
+		//linkHelp();
 		
 		this.setFonts();
 		this.setTitle("INSANE POSTP " + this.getProperties().getVersion());
@@ -1489,11 +1486,11 @@ public class DesktopPostp extends JFrame implements ActionListener {
 	
 	public void addHelp(String nomeHelpSet) {
 		// Encontra o arquivo HelpSet e cria o HelpBroker
-		ClassLoader loader = DesktopPostp.class.getClassLoader();
+		//ClassLoader loader = DesktopPostp.class.getClassLoader();
 		try {
-			URL url = HelpSet.findHelpSet(loader, nomeHelpSet);
-			helpset = new HelpSet(loader, url);
-			helpbroker = helpset.createHelpBroker();
+		//	URL url = HelpSet.findHelpSet(loader, nomeHelpSet);
+		//	helpset = new HelpSet(loader, url);
+		//	helpbroker = helpset.createHelpBroker();
 		} catch (Exception e) {
 			/* Tratar */
 		}
@@ -1501,9 +1498,9 @@ public class DesktopPostp extends JFrame implements ActionListener {
 	
 	public void linkHelp() {
 		// Associa o t�pico 'indice' ao clique do menu Ajuda/Conte�do
-		helpbroker.enableHelpOnButton(itemHelp, "indiceINSANE", helpset);
+		//helpbroker.enableHelpOnButton(itemHelp, "indiceINSANE", helpset);
 		// Associa o t�pico 'topico1' ao pressionamento da tecla F1 no painel principal
-		helpbroker.enableHelpKey(this.getRootPane(), "indiceINSANE", helpset);
+		//helpbroker.enableHelpKey(this.getRootPane(), "indiceINSANE", helpset);
 		
 	}
 
