@@ -29,11 +29,6 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import java.net.URL;
-
-import javax.help.HelpBroker;
-import javax.help.HelpSet;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
 
@@ -44,40 +39,23 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
  */
 public class HelpCommand implements Command {
 	    
-//  Componentes JavaHelp
-    HelpSet helpset;
-    HelpBroker helpbroker;
+	private DesktopPostp parent;
+	
 //*****************************************************************************
 	
     /** Creates new GridCommand */
     public HelpCommand(DesktopPostp parent) {
+    	this.parent = parent;
     }
 	
 //*****************************************************************************
 	
     public void execute() {
-    	
+    	parent.showHelp();
     }
     
 //*****************************************************************************
 	
-    public void adicionaHelp(String nomeHelpSet) {
-        // Encontra o arquivo HelpSet e cria o HelpBroker
-        ClassLoader loader = DesktopPostp.class.getClassLoader();
-        try {
-          URL url = HelpSet.findHelpSet(loader, nomeHelpSet);
-          helpset = new HelpSet(loader, url);
-          helpbroker = helpset.createHelpBroker();
-        } catch (Exception e) {
-          /* Tratar */
-        }
-      }
-      
-      public void associaHelp() {
-       
-        
-      }       
-    
     public void undo() {
     }
 	

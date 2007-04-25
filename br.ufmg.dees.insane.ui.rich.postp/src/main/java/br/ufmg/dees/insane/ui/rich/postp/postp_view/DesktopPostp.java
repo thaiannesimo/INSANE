@@ -39,11 +39,14 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.beans.PropertyVetoException;
+import java.net.URL;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
 
+import javax.help.HelpBroker;
+import javax.help.HelpSet;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JDesktopPane;
@@ -348,8 +351,8 @@ public class DesktopPostp extends JFrame implements ActionListener {
 	private CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 	
 	// Componentes JavaHelp
-	//private HelpSet helpset;
-	//private HelpBroker helpbroker;
+	private HelpSet helpset;
+	private HelpBroker helpBroker;
 	
 	private NumberFormat numberFormat;
 	
@@ -373,8 +376,7 @@ public class DesktopPostp extends JFrame implements ActionListener {
 	 */
 	private void init() throws Exception {
 		
-		//addHelp("br/ufmg/dees/insane/help/postp/helpset.hs");
-		//linkHelp();
+		this.setHelp("br/ufmg/dees/insane/help/helpset.hs");
 		
 		this.setFonts();
 		this.setTitle("INSANE POSTP " + this.getProperties().getVersion());
@@ -1246,7 +1248,33 @@ public class DesktopPostp extends JFrame implements ActionListener {
 		
 		
 	}
-//	*****************************************************************************
+	
+//*****************************************************************************
+	
+	public void setHelp(String helpSetName) {
+		// Finds the HelpSet file
+		ClassLoader loader = DesktopPostp.class.getClassLoader();
+		try {
+			URL url = HelpSet.findHelpSet(loader, helpSetName, Locale.getDefault());
+			helpset = new HelpSet(loader, url);
+			
+		} catch (Exception e) {
+			System.out.println("HelpSet Not Found");
+		}
+		// Creates HelpBroker
+		helpBroker = helpset.createHelpBroker();
+		// Sets the font and size
+		helpBroker.setFont(UIManager.getFont("Courier"));
+	}
+	
+	/**
+	 * Shows its InsaneInterface's help
+	 */
+	public void showHelp(){
+		helpBroker.setDisplayed(true);
+	}
+
+//*****************************************************************************
 	
 	/** Adds a Command to the undoList.
 	 * @param cmd a the desired command
