@@ -388,11 +388,6 @@ public class DesktopPostp extends JFrame implements ActionListener {
 		this.getContentPane().setLayout(new BorderLayout());
 		
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-//		this.addWindowListener(new WindowAdapter() {
-//		public void windowClosing(WindowEvent e) {
-//		this.DISPOSE_ON_CLOSE;
-//		}
-//		} );
 		
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
