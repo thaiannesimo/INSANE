@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.full.view.command;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.full.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.full.view.TestInternalInterface;
 
 

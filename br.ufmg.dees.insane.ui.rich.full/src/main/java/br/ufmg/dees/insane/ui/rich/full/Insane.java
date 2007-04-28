@@ -36,8 +36,8 @@ import java.util.Properties;
 import javax.swing.UIManager;
 import javax.swing.plaf.FontUIResource;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
-import br.ufmg.dees.insane.ui.rich.full.view.InsaneInterface;
 
 /**
  * This is the main class of INSANE.
