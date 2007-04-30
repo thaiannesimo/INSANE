@@ -101,13 +101,13 @@ public class VonMises implements Material, Serializable {
 	      materialValues.put(key, od);
 	  }
       
-      /** Returns the shear modulus of this Material.
-       * @return The shear modulus.
-       */
-      protected double getShearModulus(){
-          double shearModulus = this.getMaterialValues(this.ELASTICITY).doubleValue() / 2*(1 + this.getMaterialValues(this.POISSON).doubleValue());
-          return shearModulus;
-      }
+	/** Returns the shear modulus of this Material.
+     * @return The shear modulus.
+     */
+    protected double getShearModulus(){
+        double shearModulus = this.getMaterialValues(this.ELASTICITY).doubleValue() / (2.0 *(1.0 + this.getMaterialValues(this.POISSON).doubleValue()));
+        return shearModulus;
+    }
 	
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt()

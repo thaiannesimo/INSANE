@@ -54,7 +54,7 @@ public class PolarVonMises extends VonMises {
 	public PolarVonMises()
 	{
 		label = "PolarVonMises";
-		this.materialValues = new HashMap<String, Double>(8);	// Qual o tamanho do mapa?
+		this.materialValues = new HashMap<String, Double>(8);	
 	}
 	
 	/**Constructs a Von Mises Material and sets its type to "VonMises", its elasticity modulus to elast, its poisson ratio to ni and its hardening modulus to hardening.*/

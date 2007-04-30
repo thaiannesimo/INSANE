@@ -92,6 +92,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
             return (am.getDualInternalVariableOperator(mat.getPt()));
         }
         IMatrix Ct = new IMatrix(am.getNumberOfDualInternalVariables(),am.getNumberOfDualInternalVariables());
+        Ct.setZero();
         IVector aux = new IVector(am.getNumberOfDualInternalVariables());
         aux.mul((IMatrix)hm.get(this.ALGORIT_MOD), (IVector)hm.get(this.dFdSIG));
         for(int i=0; i<am.getNumberOfDualInternalVariables(); i++)
@@ -111,19 +112,19 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp) {
+    public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, HashMap<Object, Object> previous) {
     	this.check(am,mat);
         IMatrix aux1 = am.getDualInternalVariableOperator(mat.getPs());
         
         IMatrix aux2 = aux1.inverse();
         IVector stress= new IVector(am.getNumberOfDualInternalVariables());
         try{
-            this.ClosestPoint(e,aux1,aux2, am, mat, mp, stress);
+            this.ClosestPoint(e,aux1,aux2, am, mat, mp, stress, previous);
         }
         catch(ReturnNotAchieved exc){
             System.out.println(exc.getMessage() + "to try with cutting-plane");
             try{
-                this.CuttingPlane(e,aux1, am, mat, mp, stress);  
+                this.CuttingPlane(e,aux1, am, mat, mp, stress, previous);  
             }
             catch(ReturnNotAchieved ex){
                 System.out.println(ex.getMessage() + "the system exit"); 
@@ -188,14 +189,14 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
      * @param c1  The inverse of elastic constitutive matrix.
      * @return Returns the stress vector.
      */
-    private boolean ClosestPoint (IVector et, IMatrix c, IMatrix c1, AnalysisModel am, Material mat, HashMap<Object, Object> hm, IVector stress) throws ReturnNotAchieved
+    private boolean ClosestPoint (IVector et, IMatrix c, IMatrix c1, AnalysisModel am, Material mat, HashMap<Object, Object> hm, IVector stress, HashMap<Object, Object> previous ) throws ReturnNotAchieved
     {
         boolean conv = true;
         IVector ee = new IVector(am.getNumberOfDualInternalVariables());
         IVector r = new IVector(this.dimA);
         IVector v = new IVector(this.dimA);
-        IVector ep0 = ((IVector)hm.get(this.ITE_PLASTIC_DEFORM));
-        IVector alpha0 = this.getInternalVar(mat, hm);
+        IVector ep0 = ((IVector)previous.get(this.PLASTIC_DEFORM));
+        IVector alpha0 = this.getInternalVar(mat, previous);
         IVector ep = ep0;
         IVector alpha = alpha0;
         LinearEquationSystems sel = new LinearEquationSystems();
@@ -205,8 +206,8 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
           stress.mul(c,ee);
           IVector q = internalVarStress(alpha, mat);
           double f = this.yieldFunction(stress,q,am,mat);
-          hm.put(this.dFdSIG,yieldGradStress (stress,q,am,hm));
-          hm.put(this.dFdq ,yieldGradIntVar (stress,q,mat,hm));
+          this.yieldGradStress(stress,q,am,hm);
+          this.yieldGradIntVar(stress,q,mat,hm);
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++)               
               r.setElement(i,-ep.getElement(i) + ep0.getElement(i) + ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()*((IVector)hm.get(this.dFdSIG)).getElement(i));          
           for(int i=0; i<this.getNumInternalVar(mat); i++)             
@@ -221,14 +222,14 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
           }
           IMatrix D = plasticModuli(alpha, mat);
           IMatrix D1 = D.inverse();
-          IMatrix A = yieldHessian(stress,q,am);
+          IMatrix A = yieldHessian(stress,q,am); 
           A.scale(((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue());      
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++){
               for(int j=0; j<am.getNumberOfDualInternalVariables(); j++){
                  A.setElement(i,j, A.getElement(i,j) + c1.getElement(i,j));
-                 hm.put(this.ALGORIT_MOD,A);
               }
           }
+          hm.put(this.ALGORIT_MOD,A);
           for(int i=0; i<this.getNumInternalVar(mat); i++)
               for(int j=0; j<this.getNumInternalVar(mat); j++)
                  A.setElement(i + am.getNumberOfDualInternalVariables(),j + am.getNumberOfDualInternalVariables(), A.getElement(i + am.getNumberOfDualInternalVariables(),j + am.getNumberOfDualInternalVariables()) + D1.getElement(i,j));
@@ -280,15 +281,14 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
      * @param c1  The inverse of elastic constitutive matrix.
      * @return Returns the stress vector.
      */
-    private boolean CuttingPlane (IVector et, IMatrix c, AnalysisModel am, Material mat, HashMap<Object, Object> hm, IVector stress) throws ReturnNotAchieved
+    private boolean CuttingPlane (IVector et, IMatrix c, AnalysisModel am, Material mat, HashMap<Object, Object> hm, IVector stress, HashMap<Object, Object> previous) throws ReturnNotAchieved
     {
         boolean conv = true;
-        this.dimA = am.getNumberOfDualInternalVariables() + this.getNumInternalVar(mat);        
         IVector ee = new IVector(am.getNumberOfDualInternalVariables());        
         IVector w = new IVector(this.dimA);
         IVector v = new IVector(am.getNumberOfDualInternalVariables());
-        IVector ep0 = ((IVector)hm.get(this.ITE_PLASTIC_DEFORM));
-        IVector alpha0 = this.getInternalVar(mat, hm);
+        IVector ep0 = ((IVector)previous.get(this.PLASTIC_DEFORM));
+        IVector alpha0 = this.getInternalVar(mat, previous);
         IVector ep = ep0;
         IVector alpha = alpha0;        
         int k = 0;
@@ -298,19 +298,16 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
           IVector q = internalVarStress(alpha,mat);
           double f = this.yieldFunction(stress,q, am, mat);
           if(f <= EP_TOL){
-              conv = false;
-              if(!conv) throw new ReturnNotAchieved("cutting-plane");
-              break;
+        	  break;            
           }   
           if(k > EP_MAX_ITE){
               conv = false;
-              if(!conv) throw new ReturnNotAchieved("cutting-plane");
-              break;
+              throw new ReturnNotAchieved("cutting-plane");              
           }
           
           IMatrix D = plasticModuli(alpha, mat);
-          hm.put(this.dFdSIG,yieldGradStress (stress,q,am,hm));
-          hm.put(this.dFdq ,yieldGradIntVar (stress,q,mat,hm));
+          this.yieldGradStress(stress,q,am,hm);
+          this.yieldGradIntVar(stress,q,mat,hm);
           v.mul(c,(IVector)hm.get(this.dFdSIG));          
           w.mul(D,(IVector)hm.get(this.dFdq));          
           Double denom = new Double(v.dot((IVector)hm.get(this.dFdSIG)) + w.dot((IVector)hm.get(this.dFdq)));
@@ -319,7 +316,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
           IVector dep = new IVector(am.getNumberOfDualInternalVariables());
           dep.scale(ddg,(IVector)hm.get(this.dFdSIG));
           ep.add(ep,dep);
-          IVector dalpha = new IVector(this.getNumInternalVar(mat));
+          IVector dalpha = new IVector(this.dimA);
           dalpha.scale(ddg,(IVector)hm.get(this.dFdq));
           alpha.add(alpha,dalpha);
           Double inc = new Double(((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()+ ddg);
@@ -372,12 +369,12 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /** Returns the gradient of yield surface w.r.t. internal variables in stress space. 
      *@return The gradient of yield surface w.r.t. internal variables in stress space.
      */
-    public abstract IVector yieldGradIntVar(IVector s, IVector q, Material mat, HashMap<Object, Object> hm);       
+    public abstract void yieldGradIntVar(IVector s, IVector q, Material mat, HashMap<Object, Object> hm);       
     
     /** Returns the gradient of yield surface w.r.t. the stress components. 
      *@return The gradient of yield surface w.r.t. the stress components.
      */
-    public abstract IVector yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm);
+    public abstract void yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm);
        
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfVariables()

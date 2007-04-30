@@ -95,9 +95,10 @@ public interface ConstitutiveModel {
 	* @param am The analysis model of the constitutiveModel owner.
     * @param mat The material of the constitutiveModel owner.
     * @param cv A HashMap with constitutive variables of the constitutiveModel owner. 
+    * @param previous A HashMap with constitutive variables that must be stored.
 	* @return The matrix of the dual internal variable for the informed internal variable.
 	*/
-    public abstract IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv);
+    public abstract IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
     
     /** Mounts the matrix of the dual internal variable for the informed internal variable.
 	* @param e A vector representing the material point internal variable.

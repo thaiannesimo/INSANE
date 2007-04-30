@@ -47,7 +47,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.EnhancedDialog;
-import br.ufmg.dees.insane.ui.rich.full.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque

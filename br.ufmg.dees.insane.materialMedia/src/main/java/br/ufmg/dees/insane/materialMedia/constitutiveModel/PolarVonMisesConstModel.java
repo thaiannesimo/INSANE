@@ -113,7 +113,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector mountDualInternalVariableVector(IVector et, AnalysisModel am, Material mat, HashMap<Object, Object> mp) {
+    public IVector mountDualInternalVariableVector(IVector et, AnalysisModel am, Material mat, HashMap<Object, Object> mp, HashMap<Object, Object> previous) {
     	this.check(am,mat);    	
     	IVector ep = ((IVector)mp.get(this.PLASTIC_DEFORM));       	
         IVector stress = new IVector(am.getNumberOfDualInternalVariables());

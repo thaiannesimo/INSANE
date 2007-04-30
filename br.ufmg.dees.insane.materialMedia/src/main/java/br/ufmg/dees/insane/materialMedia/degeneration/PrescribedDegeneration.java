@@ -230,7 +230,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	public IVector mountDualInternalVariableVector(IVector v) {
 		 Representation repr = this.getRepresentation();
 		 AnalysisModel am = repr.getAnalysisModel();
-	 	IVector aux = repr.getCm().mountDualInternalVariableVector(v, am,this.getMaterial(), repr.getConstitutiveVariables());
+	 	IVector aux = repr.getCm().mountDualInternalVariableVector(v, am,this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
 	 	return am.modifyDualInternalVariableVector(aux, this.getGeometricProperties());
     }
  

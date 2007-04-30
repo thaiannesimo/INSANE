@@ -69,7 +69,7 @@ public abstract class CrackingConstModel implements ConstitutiveModel {
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am,
-			Material mat, HashMap cv) {
+			Material mat, HashMap cv, HashMap pr) {
 		// TODO Auto-generated method stub
 		return null;
 	}

@@ -797,8 +797,8 @@ public class PolarLinearElasticIsotropic extends LinearElasticIsotropic {
     /** Returns the shear modulus of this Material.
      * @return The shear modulus.
      */
-    public double getShearModulus(){
-        double shearModulus = this.getMaterialValues(this.ELASTICITY).doubleValue() / (2*(1 + this.getMaterialValues(this.POISSON).doubleValue()));
+    protected double getShearModulus(){
+        double shearModulus = this.getMaterialValues(this.ELASTICITY).doubleValue() / (2.0 *(1.0 + this.getMaterialValues(this.POISSON).doubleValue()));
         return shearModulus;
     }
 }

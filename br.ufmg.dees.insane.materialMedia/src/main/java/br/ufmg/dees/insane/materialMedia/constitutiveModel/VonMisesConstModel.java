@@ -76,11 +76,15 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
         double seq = Math.sqrt(3.0 * J2);
         double seq3 = seq*seq*seq;
         IMatrix A = new IMatrix(6,6);
+        A.setZero();
         IMatrix B = new IMatrix(6,6);
+        B.setZero();
         IMatrix H = new IMatrix(this.dimA,this.dimA);
+        H.setZero();
         IVector ai = new IVector(6);
-        IMatrix t = new IMatrix(am.getNumberOfDualInternalVariables(),am.getNumberOfDualInternalVariables()); 
-        t.vecTensor3D(am.expandVector(s));
+        IMatrix t = new IMatrix(3,3); 
+        t.setZero();
+        t = t.vecTensor3D(am.expandVector(s));
         A.setElement(0,0,-Math.pow(2.0*t.getElement(0,0)-t.getElement(1,1)-t.getElement(2,2),2.0)/(4.0*seq3)+1.0/seq);
         A.setElement(1,0,-(2.0*t.getElement(0,0)-t.getElement(1,1)-t.getElement(2,2))*(2.0*t.getElement(1,1)-t.getElement(0,0)-t.getElement(2,2))/(4.0*seq3)-1.0/(2.0*seq));
         A.setElement(2,0,-(2.0*t.getElement(0,0)-t.getElement(1,1)-t.getElement(2,2))*(2.0*t.getElement(2,2)-t.getElement(0,0)-t.getElement(1,1))/(4.0*seq3)-1.0/(2.0*seq));
@@ -107,7 +111,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
         for(int i=0; i<6; i++){
             A.getRow(i,ai);
             IMatrix rowt = new IMatrix(3,3);
-            rowt.vecTensor3D(ai);
+            rowt.setZero();
+            rowt = rowt.vecTensor3D(ai);
             IVector rowv = am.reduceTensor(rowt);
             for(int j=0; j<am.getNumberOfDualInternalVariables(); j++)
                 B.setElement(i,j,rowv.getElement(j));
@@ -117,7 +122,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
         for(int i=0; i<6; i++){
             A.getRow(i,ai);
             IMatrix rowt = new IMatrix(3,3);
-            rowt.vecTensor3D(ai);
+            rowt.setZero();
+            rowt = rowt.vecTensor3D(ai);
             IVector rowv = am.reduceTensor(rowt);
             for(int j=0; j<am.getNumberOfDualInternalVariables(); j++)
                 B.setElement(i,j,rowv.getElement(j));
@@ -131,22 +137,20 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#yieldGradStress(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, java.util.HashMap)
      */
-    public IVector yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm) {        
+    public void yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm) {        
         IVector dJ2dSIG = am.getdJ2dSIG(s);     
         double J2 = am.getJ2(s);     
         double dFdJ2 = 0.5 * Math.sqrt(3.0 / J2);
         dJ2dSIG.scale(dFdJ2);
-        hm.put(this.dFdSIG,dJ2dSIG);   
-        return ((IVector)(hm.get(this.dFdSIG)));
+        hm.put(this.dFdSIG,dJ2dSIG);
     }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#yieldGradIntVar(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector yieldGradIntVar(IVector s, IVector q, Material mat, HashMap hm) {
+    public void yieldGradIntVar(IVector s, IVector q, Material mat, HashMap hm) {
         if(this.getNumInternalVar(mat) > 0)
-            ((IVector)(hm.get(this.dFdq))).setElement(0,1.0);              
-        return ((IVector)(hm.get(this.dFdq)));
+            ((IVector)(hm.get(this.dFdq))).setElement(0,1.0);
     }
     
     /* (non-Javadoc)
@@ -161,29 +165,22 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
      */
     public int getNumberOfPreviousVariables(){
         return 2;
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
-     */
-    public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-        previous.put(this.PLASTIC_DEFORM, cv.get(this.ITE_PLASTIC_DEFORM));
-        previous.put(this.ALPHA, cv.get(this.ITE_ALPHA));
-    }
+    }     
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
      */
     public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     	this.dimA = am.getNumberOfDualInternalVariables() + this.getNumInternalVar(mat);
-    	previous.put(this.PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
-        cv.put(this.ITE_PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
+    	previous.put(this.PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables())); 
         previous.put(this.ALPHA, new IVector(this.dimA));
+        cv.put(this.ITE_PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
         cv.put(this.ITE_ALPHA, new IVector(this.dimA));
         cv.put(this.PLASTIC_MULTIPLIER, new Double(0.0));
         cv.put(this.ALGORIT_MOD, new IMatrix(am.getNumberOfDualInternalVariables(),am.getNumberOfDualInternalVariables()));
+        ((IMatrix)cv.get(this.ALGORIT_MOD)).setZero();
         cv.put(this.dFdSIG, new IVector(am.getNumberOfDualInternalVariables()));
-        cv.put(this.dFdq, new IVector(this.getNumInternalVar(mat)));
+        cv.put(this.dFdq, new IVector(this.dimA));
         cv.put(this.DENOM, new Double(0.0)); 
     }
     
@@ -192,8 +189,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
      */
     public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
         previous.put(this.PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
-        cv.put(this.ITE_PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
         previous.put(this.ALPHA, new IVector(this.dimA));
+        cv.put(this.ITE_PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
         cv.put(this.ITE_ALPHA, new IVector(this.dimA));
         cv.put(this.PLASTIC_MULTIPLIER, new Double(0.0));
         cv.put(this.ALGORIT_MOD, new IMatrix(am.getNumberOfDualInternalVariables(),am.getNumberOfDualInternalVariables()));
@@ -205,9 +202,12 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#getInternalVar(br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector getInternalVar(Material mat, HashMap hm){
-        if (this.getNumInternalVar(mat) == 0) return null;
-        return ((IVector)hm.get(this.ITE_ALPHA));
+    public IVector getInternalVar(Material mat, HashMap previous){
+        if (this.getNumInternalVar(mat) == 0) {
+        	IVector alpha = new IVector(dimA);
+        	return alpha;
+        }
+        return ((IVector)previous.get(this.ALPHA));
     }
     
     /* (non-Javadoc)
@@ -238,7 +238,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     public IMatrix plasticModuli(IVector alpha, Material mat){
         if(this.getNumInternalVar(mat) == 0){
         	IMatrix D = new IMatrix(dimA, dimA);
-        	D.setZero();
+        	D.setZero(); 
         	return D;
         }
         double H = mat.getMaterialValues(((VonMises)(mat)).HARDENING_MODULUS).doubleValue();
@@ -254,6 +254,14 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
         hm.put(hm.get(this.ITE_PLASTIC_DEFORM),ep);
         if(this.getNumInternalVar(mat) == 0) return;
         hm.put(hm.get(this.ITE_ALPHA),alpha);        
+    }
+    
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
+     */
+    public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+        previous.put(this.PLASTIC_DEFORM, cv.get(this.ITE_PLASTIC_DEFORM));
+        previous.put(this.ALPHA, cv.get(this.ITE_ALPHA));
     }
 
 }

@@ -235,7 +235,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 		return null;
 	}
 
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap cv) {
+	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap cv, HashMap pr) {
 		// TODO Auto-generated method stub
 		return null;
 	}
