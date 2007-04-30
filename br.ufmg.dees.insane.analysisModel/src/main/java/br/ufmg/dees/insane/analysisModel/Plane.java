@@ -47,23 +47,7 @@ public abstract class Plane implements AnalysisModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-        int nNos = d.getNumCol();
-        IMatrix dG = new IMatrix(2,d.getNumCol());
-        IMatrix b = new IMatrix(3,(2*nNos));
-        dG.setZero();
-        b.setZero();
-        IMatrix J1 = this.invertJacobian(this.getJacobian(d, c));
-        dG.mul(J1,d);
-        for(int i=0; i<nNos; i++) 
-        {
-            b.setElement(0,(2*i),dG.getElement(0,i));
-            b.setElement(1,((2*i)+1),dG.getElement(1,i));
-            b.setElement(2,(2*i),dG.getElement(1,i));
-            b.setElement(2,((2*i)+1),dG.getElement(0,i));
-        }
-        return(b);
-    }
+    public abstract IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c); 
 
     /* (non-Javadoc)
      * @see lr.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVarialleOperator(lr.ufmg.dees.insane.util.IMatrix, lr.ufmg.dees.insane.util.IVector, lr.ufmg.dees.insane.util.IMatrix, lr.ufmg.dees.insane.util.IMatrix)
@@ -138,19 +122,15 @@ public abstract class Plane implements AnalysisModel {
 		return s;
 	}
 	
-    /* (non-Javadoc)
+	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfInternalVariables()
      */
-    public int getNumberOfInternalVariables(){
-		return 3;
-    }
+    public abstract int getNumberOfInternalVariables();
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfDualInternalVariables()
      */
-    public int getNumberOfDualInternalVariables(){
-		return 3;
-    }
+    public abstract int getNumberOfDualInternalVariables();
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
@@ -162,21 +142,14 @@ public abstract class Plane implements AnalysisModel {
      */
     public abstract IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b);
 
-	 /* (non-Javadoc)
+    /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
      */
-    public String[] getInternalVariablesLabels(){
-    	 String[] Dlabels = {"EpsilonXX", "EpsilonYY", "GamaXY"};
-         return Dlabels;
-    }
-
+    public abstract String[] getInternalVariablesLabels();
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalDualVariablesDirLabels()
      */
-    public String[] getDualInternalVariablesLabels(){
-    	String[] Dlabels = {"SigmaXX", "SigmaYY", "TauXY"};
-        return Dlabels;
-    }
+    public abstract String[] getDualInternalVariablesLabels();
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandVector(br.ufmg.dees.insane.util.IVector)
      */
@@ -205,7 +178,7 @@ public abstract class Plane implements AnalysisModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDeviatoricInternalVariable(br.ufmg.dees.insane.util.IMatrix)
      */
-    public abstract IVector getDeviatoricInternalVariable(IVector e);
+    public abstract IVector getDeviatoricInternalVariable(IVector e, IMatrix b);
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJ2(br.ufmg.dees.insane.util.IMatrix)
@@ -274,7 +247,7 @@ public abstract class Plane implements AnalysisModel {
 	*@param cN The matrix of nodal coordinates.
 	*@return dl * cN The jacobian matrix.
 	*/
-	private IMatrix getJacobian(IMatrix dl, IMatrix cN)
+    public IMatrix getJacobian(IMatrix dl, IMatrix cN)
 	{
 		IMatrix jacobian = new IMatrix(this.getDominion(),this.getDominion());
 		jacobian.setZero();
@@ -286,7 +259,7 @@ public abstract class Plane implements AnalysisModel {
     *@param a The jacobian matrix.
     *@return the inverse of jacobian matrix.
     */
-    private IMatrix invertJacobian(IMatrix a)
+    public IMatrix invertJacobian(IMatrix a)
     {
         IMatrix b = new IMatrix(2,2);
         b.setZero();

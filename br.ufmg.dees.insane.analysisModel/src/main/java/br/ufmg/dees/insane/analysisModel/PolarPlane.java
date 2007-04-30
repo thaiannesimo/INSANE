@@ -71,7 +71,7 @@ public abstract class PolarPlane implements AnalysisModel {
 	        b.setElement(1,0,((-1)*(a.getElement(0,1))));
 	        b.setElement(1,1,a.getElement(0,0));
 	        b.transpose();
-	        b.setScale(1/a.determinantLU());
+	        b.setScale(1.0/a.determinantLU());
 	        return (b);
 	    }
 	    

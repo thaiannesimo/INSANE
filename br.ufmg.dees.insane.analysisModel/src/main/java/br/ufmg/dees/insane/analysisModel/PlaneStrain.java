@@ -56,20 +56,27 @@ public class PlaneStrain extends Plane implements Serializable{
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
      */
     public IMatrix getDualInternalVariableOperator(IMatrix e){
-    	IMatrix d = new IMatrix(3,3);
+    	IMatrix d = new IMatrix(4,4);
 		d.setZero();
 		double elast = e.getElement(0,0);
 		double ni = e.getElement(2,0);
-		double k = ((elast)/(1+ni)*(1-2*ni));
-		d.setElement(0,0,(1-ni)*k);
+		double k = ((elast)/((1.0 + ni)*(1.0 -2.0*ni)));
+		d.setElement(0,0,(1.0 - ni)*k);
 		d.setElement(0,1,(ni*k));
 		d.setElement(0,2,0);
+		d.setElement(0,3,(ni*k));
 		d.setElement(1,0,(ni*k));
-		d.setElement(1,1,(1-ni)*k);
+		d.setElement(1,1,(1.0 - ni)*k);
 		d.setElement(1,2,0);
+		d.setElement(1,3,(ni*k));
 		d.setElement(2,0,0);
 		d.setElement(2,1,0);
-		d.setElement(2,2,(((1-2*ni)/2)*k));
+		d.setElement(2,2,(((1.0 - 2.0*ni)/2.0)*k));
+		d.setElement(2,3,0);
+		d.setElement(3,0,(ni*k));
+		d.setElement(3,1,(ni*k));
+		d.setElement(3,2,0);
+		d.setElement(3,3,(1.0 - ni)*k);
 		return(d);
     }
 
@@ -84,13 +91,7 @@ public class PlaneStrain extends Plane implements Serializable{
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalDualVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
     public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b){
-        IMatrix Tensor = new IMatrix(3,3);
-        Tensor.setElement(0,0,a.getElement(0));
-        Tensor.setElement(0,1,a.getElement(2));
-        Tensor.setElement(1,1,a.getElement(1));
-        Tensor.setElement(1,0,a.getElement(2));
-        Tensor.setElement(2,2,b.getElement(2,0)*(a.getElement(0)+a.getElement(1)));
-        return Tensor;   
+        return expandTensor(a);   
     }
 
     /* (non-Javadoc)
@@ -101,6 +102,7 @@ public class PlaneStrain extends Plane implements Serializable{
         Vector.setElement(0,a.getElement(0));
         Vector.setElement(1,a.getElement(1));
         Vector.setElement(3,a.getElement(2));
+        Vector.setElement(2,a.getElement(3));
         return Vector;
     }
 
@@ -113,6 +115,7 @@ public class PlaneStrain extends Plane implements Serializable{
         Tensor.setElement(0,1,a.getElement(2));
         Tensor.setElement(1,1,a.getElement(1));
         Tensor.setElement(1,0,a.getElement(2));
+        Tensor.setElement(2,2,a.getElement(3));
         return Tensor;
     }
 
@@ -120,10 +123,11 @@ public class PlaneStrain extends Plane implements Serializable{
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
      */
     public IVector reduceVector(IVector a){
-    	IVector Vector = new IVector(3);
+    	IVector Vector = new IVector(4);
         Vector.setElement(0,a.getElement(0));
         Vector.setElement(1,a.getElement(1));
         Vector.setElement(2,a.getElement(3));
+        Vector.setElement(3,a.getElement(2));
         return Vector;
     }
     
@@ -131,10 +135,11 @@ public class PlaneStrain extends Plane implements Serializable{
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
      */
     public IVector reduceTensor(IMatrix a){
-    	IVector Vector = new IVector(3);
+    	IVector Vector = new IVector(4);
         Vector.setElement(0,a.getElement(0,0));
         Vector.setElement(1,a.getElement(1,1));
         Vector.setElement(2,a.getElement(0,1));
+        Vector.setElement(3,a.getElement(2,2));
         return Vector;
     }
     
@@ -142,25 +147,25 @@ public class PlaneStrain extends Plane implements Serializable{
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDeviatoricDualInternalVariable(br.ufmg.dees.insane.util.IMatrix)
      */
     public IVector getDeviatoricDualInternalVariable(IVector s){
-        IVector deviatoric = new IVector(4);            // cuidado, aqui o parametro � o vetor de tensoes completo
-        double p = (s.getElement(0) + s.getElement(1) + s.getElement(2))/3.0;
+        IVector deviatoric = new IVector(4);            
+        double p = (s.getElement(0) + s.getElement(1) + s.getElement(3))/3.0;
         deviatoric.setElement(0,s.getElement(0)- p);
         deviatoric.setElement(1,s.getElement(1)- p);
-        deviatoric.setElement(2,s.getElement(2)- p);
-        deviatoric.setElement(3,s.getElement(3));
+        deviatoric.setElement(2,s.getElement(2));    
+        deviatoric.setElement(3,s.getElement(3)- p);
         return deviatoric;
     }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDeviatoricInternalVariable(br.ufmg.dees.insane.util.IMatrix)
      */
-    public IVector getDeviatoricInternalVariable(IVector e){	
+    public IVector getDeviatoricInternalVariable(IVector e,IMatrix b){	
         IVector deviatoric = new IVector(4);
         double p = (e.getElement(0) + e.getElement(1))/3.0;
         deviatoric.setElement(0,e.getElement(0)- p);
         deviatoric.setElement(1,e.getElement(1)- p);
-        deviatoric.setElement(2,-p);
-        deviatoric.setElement(3,e.getElement(2));
+        deviatoric.setElement(2,e.getElement(2));
+        deviatoric.setElement(3,-p);
         return deviatoric;
     }
     
@@ -169,7 +174,7 @@ public class PlaneStrain extends Plane implements Serializable{
      */
     public double getJ2(IVector s){
     	IVector dev = this.getDeviatoricDualInternalVariable(s);
-        double J2  = (dev.getElement(0)* dev.getElement(0)+dev.getElement(1)* dev.getElement(1)+dev.getElement(2)* dev.getElement(2))/2.0 + dev.getElement(3)* dev.getElement(3);
+        double J2  = (dev.getElement(0)* dev.getElement(0)+ dev.getElement(1)* dev.getElement(1)+ dev.getElement(3)* dev.getElement(3))/2.0 + dev.getElement(2)* dev.getElement(2);
         return(J2);
     }
     
@@ -177,11 +182,11 @@ public class PlaneStrain extends Plane implements Serializable{
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdJ2dSIG(br.ufmg.dees.insane.util.IMatrix)
      */
     public IVector getdJ2dSIG (IVector s){
-    	IVector derivate = new IVector(3);
-        derivate.setElement(0,(2.0*s.getElement(0)-s.getElement(1)-s.getElement(2))/3.0);
-        derivate.setElement(1,(2.0*s.getElement(1)-s.getElement(0)-s.getElement(2))/3.0);
-        derivate.setElement(2,(2.0*s.getElement(2)-s.getElement(0)-s.getElement(1))/3.0);
-        derivate.setElement(3,(2.0*s.getElement(3)));
+    	IVector derivate = new IVector(4);
+        derivate.setElement(0,(2.0*s.getElement(0)-s.getElement(1)-s.getElement(3))/3.0);
+        derivate.setElement(1,(2.0*s.getElement(1)-s.getElement(0)-s.getElement(3))/3.0);        
+        derivate.setElement(2,(2.0*s.getElement(2)));
+        derivate.setElement(3,(2.0*s.getElement(3)-s.getElement(1)-s.getElement(0))/3.0);
         return derivate;
     }
     
@@ -284,5 +289,56 @@ public class PlaneStrain extends Plane implements Serializable{
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	/* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfInternalVariables()
+     */
+    public int getNumberOfInternalVariables(){
+		return 4;
+    }
+
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfDualInternalVariables()
+     */
+    public int getNumberOfDualInternalVariables(){
+		return 4;
+    }
+    
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
+     */
+    public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+        int nNos = d.getNumCol();
+        IMatrix dG = new IMatrix(2,d.getNumCol());
+        IMatrix b = new IMatrix(4,(2*nNos));
+        dG.setZero();
+        b.setZero();
+        IMatrix J1 = this.invertJacobian(this.getJacobian(d, c));
+        dG.mul(J1,d);
+        for(int i=0; i<nNos; i++) 
+        {
+            b.setElement(0,(2*i),dG.getElement(0,i));
+            b.setElement(1,((2*i)+1),dG.getElement(1,i));
+            b.setElement(2,(2*i),dG.getElement(1,i));
+            b.setElement(2,((2*i)+1),dG.getElement(0,i));
+        }
+        return(b);
+    }
+    
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
+     */
+    public String[] getInternalVariablesLabels(){
+    	 String[] Dlabels = {"EpsilonXX", "EpsilonYY", "GamaXY", "EpsilonZZ"};
+         return Dlabels;
+    }
+
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalDualVariablesDirLabels()
+     */
+    public String[] getDualInternalVariablesLabels(){
+    	String[] Dlabels = {"SigmaXX", "SigmaYY", "TauXY", "SigmaZZ"};
+        return Dlabels;
+    }
 	
 }
