@@ -83,6 +83,12 @@ public class CmdButton extends JButton implements CommandHolder {
     public Command getCommand() {
         return command;
     }
+    
+    public void removeListeners(){
+    	for(int i = 0;i<this.getActionListeners().length;i++){
+    		this.removeActionListener(this.getActionListeners()[i]);
+    	}
+    }
 
     // *****************************************************************************
 }
