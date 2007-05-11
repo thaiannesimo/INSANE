@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 
 /**
- * @author Fonseca, Flavio Pitangueira, Roque
+ * @author Fonseca, Flavio Pitangueira, Roque & Penna, Samuel
  * @since January 2004
  */
 public class CmdButton extends JButton implements CommandHolder {

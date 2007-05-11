@@ -118,6 +118,12 @@ public class DecimalField extends JTextField {
         setText(format.format(value));
     }
 	
+    
+    public void removeListeners(){
+    	for(int i = 0;i<this.getActionListeners().length;i++){
+    		this.removeActionListener(this.getActionListeners()[i]);
+    	}
+    }
 //*****************************************************************************
 }
 

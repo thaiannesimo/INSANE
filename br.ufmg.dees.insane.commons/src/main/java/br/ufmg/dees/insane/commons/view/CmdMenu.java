@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 
 /**
- * @author Fonseca,Flavio & Pitangueira, Roque
+ * @author Fonseca,Flavio & Pitangueira, Roque & Penna, Samuel
  */
 public class CmdMenu extends JMenuItem implements CommandHolder {
 
@@ -83,5 +83,11 @@ public class CmdMenu extends JMenuItem implements CommandHolder {
         return command;
     }
 
+    public void removeListeners(){
+    	for(int i = 0;i<this.getActionListeners().length;i++){
+    		this.removeActionListener(this.getActionListeners()[i]);
+    	}
+    }
+    
     // *****************************************************************************
 }
