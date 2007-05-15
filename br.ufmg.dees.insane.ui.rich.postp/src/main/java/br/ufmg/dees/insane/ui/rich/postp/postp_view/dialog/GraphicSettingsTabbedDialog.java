@@ -45,14 +45,12 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JColorChooser;
 import javax.swing.JComboBox;
-import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.xyplot.xyplot_view.dialog.DecimalField;
 
 /**
@@ -66,9 +64,8 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog {
 	/**   */
 	private static final long serialVersionUID = 1L;
 	
-	private DesktopPostp desktop;
+	//private InternalInterfacePostp intFrame;
 	//private InterfacePostp parent;
-	private JInternalFrame intFrame;
 	//private PostpViewState state;
 	//private PostpModel postpModel;
 	//private StepPostp stepPostp;
@@ -170,8 +167,8 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog {
     
     
 	
-	public GraphicSettingsTabbedDialog(InterfacePostp parent,ViewState vs){
-		//super("General Settings");
+	public GraphicSettingsTabbedDialog(InternalInterfacePostp parent,ViewState vs){
+		//super("Graphic Settings");
 		//this.parent = parent;
 		//this.state = (PostpViewState)vs;
 		init();
@@ -1005,38 +1002,7 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog {
         numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(3);
     }
-
-	/**
-	 * The method return the desktop.
-	 * @return Returns The desktop.
-	 */
-	public DesktopPostp getDesktop() {
-		return desktop;
-	}
-
-	/**
-	 * The method set the field desktop from the parameter desktop.
-	 * @param desktop The desktop to set.
-	 */
-	public void setDesktop(DesktopPostp desktop) {
-		this.desktop = desktop;
-	}
-
-	/**
-	 * The method return the intFrame.
-	 * @return Returns The intFrame.
-	 */
-	public JInternalFrame getIntFrame() {
-		return intFrame;
-	}
-
-	/**
-	 * The method set the field intFrame from the parameter intFrame.
-	 * @param intFrame The intFrame to set.
-	 */
-	public void setIntFrame(JInternalFrame intFrame) {
-		this.intFrame = intFrame;
-	}
+	
 	
 //*********************************************************************************
 }

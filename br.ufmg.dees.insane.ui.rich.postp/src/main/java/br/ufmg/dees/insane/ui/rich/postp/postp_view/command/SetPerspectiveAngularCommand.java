@@ -25,12 +25,10 @@
 */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -44,23 +42,19 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class SetPerspectiveAngularCommand implements Command {
     
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     private Projection projection;
     
-//*****************************************************************************
-	
     /**
      * Creates new ExitCommand
      *
      * @see gui.command.Command#execute()
      * @param parent The JFrame parent.
      */
-    public SetPerspectiveAngularCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+    public SetPerspectiveAngularCommand(InternalInterfacePostp parent) {
+        this.parent = parent;
         this.projection = new Axonometric(45,45);
     }
-	
-//*****************************************************************************
 	
     /**
      * Closes the model and exits the system.
@@ -71,15 +65,11 @@ public class SetPerspectiveAngularCommand implements Command {
     	parent.getView().getDrawingArea().repaint();
      }
 	
-//*****************************************************************************
-	
     /**
      * Impossible to undo - Not implemented.
      */
     public void undo() {
     }
-	
-//*****************************************************************************
 	
     /**
      * Impossible to redo - Not implemented.

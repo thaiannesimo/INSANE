@@ -34,10 +34,9 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view;
 
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 
 /**
@@ -47,29 +46,25 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
  */
 public class PostpView extends IView{
 	
-	private InterfacePostp parent; 
+	private InternalInterfacePostp parent; 
 	
-	public PostpView(InterfacePostp parent){
+	public PostpView(InternalInterfacePostp parent){
 		this.parent = parent;
 		super.setViewState(new PostpViewState());
 		super.setDrawingArea(new DrawingArea((IView)this));
 		super.setController(new PostpController(this));
 	}
 
-	public  JInternalFrame getInterface(){
-    	return this.parent;
-    }
-    
-    public void setInterface(JInternalFrame par){
-    	this.parent = (InterfacePostp)par;
-    }
-
-    public void setCoord(String x, String y){
+	public void setCoord(String x, String y){
     	this.parent.setCoord(x, y);
     }
-    
-    public void setMessage(String m){
-    	this.parent.setMessage(m);
-    }
+
+	public InternalInterfacePostp getParent2() {
+		return parent;
+	}
+
+	public void setParent(InternalInterfacePostp parent2) {
+		this.parent = parent2;
+	}
 
 }

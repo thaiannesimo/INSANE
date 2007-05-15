@@ -31,14 +31,13 @@ import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
+import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
 
@@ -55,7 +54,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  */
 public class SaveFileCommand implements Command {
     
-    private DesktopPostp parent;
+    private JInternalFrame parent;
     private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
 	private boolean validFile;
@@ -68,8 +67,8 @@ public class SaveFileCommand implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public SaveFileCommand(JFrame parent) {
-        this.parent = (DesktopPostp)parent;
+    public SaveFileCommand(JInternalFrame parent) {
+        this.parent = parent;
         fileChooser.setFileFilter(filter);
     }
 	
@@ -83,9 +82,9 @@ public class SaveFileCommand implements Command {
      * @see gui.command.Command#execute()
      */ 
     public void execute() {
-    	if(parent.getDesktop().getSelectedFrame() instanceof InterfacePostp){
-    		if (((InterfacePostp)parent.getDesktop().getSelectedFrame()).getPostpModel() != null) {
-    			if (((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getViewState().getName().equals("untitled.ipp")){
+    	if(this.parent instanceof InternalInterfacePostp){
+    		if (((InternalInterfacePostp)this.parent).getPostpModel()!= null) {
+    			if (((InternalInterfacePostp)this.parent).getView().getViewState().getName().equals("untitled.ipp")){
     				
     				validFile = false;
     				while (!validFile) {
@@ -129,21 +128,21 @@ public class SaveFileCommand implements Command {
     				}
     				
     				
-    				((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
-    				((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
+    				((InternalInterfacePostp)this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
+    				((InternalInterfacePostp)this.parent).getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
     				save();
     				
     			}else {
-    				fileChooser.setSelectedFile(new File(((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getViewState().getPath()));
+    				fileChooser.setSelectedFile(new File(((InternalInterfacePostp)this.parent).getView().getViewState().getPath()));
     				save();
     			}
     			
-    			((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+    			((InternalInterfacePostp)this.parent).getView().getDrawingArea().repaint();
     		}
     	
-    	}else if(parent.getDesktop().getSelectedFrame() instanceof InterfaceXYPlot){
-    		if (((InterfaceXYPlot)parent.getDesktop().getSelectedFrame()).getModel() != null) {
-    			if (((InterfaceXYPlot)parent.getDesktop().getSelectedFrame()).getView().getViewState().getName().equals("untitled.ipp")){
+    	}else if(this.parent instanceof InterfaceXYPlot){
+    		if (((InterfaceXYPlot)this.parent).getModel() != null) {
+    			if (((InterfaceXYPlot)parent).getView().getViewState().getName().equals("untitled.ipp")){
     				
     				validFile = false;
     				while (!validFile) {
@@ -187,16 +186,16 @@ public class SaveFileCommand implements Command {
     				}
     				
     				
-    				((InterfaceXYPlot)parent.getDesktop().getSelectedFrame()).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
-    				((InterfaceXYPlot)parent.getDesktop().getSelectedFrame()).getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
+    				((InterfaceXYPlot)this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
+    				((InterfaceXYPlot)this.parent).getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
     				save();
     				
     			}else {
-    				fileChooser.setSelectedFile(new File(((InterfaceXYPlot)parent.getDesktop().getSelectedFrame()).getView().getViewState().getPath()));
+    				fileChooser.setSelectedFile(new File(((InterfaceXYPlot)this.parent).getView().getViewState().getPath()));
     				save();
     			}
     			
-    			((InterfaceXYPlot)parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+    			((InterfaceXYPlot)this.parent).getView().getDrawingArea().repaint();
     		}
     	
     	}
@@ -209,28 +208,28 @@ public class SaveFileCommand implements Command {
      * an ObjectOutputStream.
      */
     private void save() {
-    	if(parent.getDesktop().getSelectedFrame() instanceof InterfacePostp){
+    	if(parent instanceof InternalInterfacePostp){
     		try{
-    			((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getViewState().setCurrentZoom(
-    					((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().getCurrentZoom());
+    			((InternalInterfacePostp)this.parent).getView().getViewState().setCurrentZoom(
+    					((InternalInterfacePostp)this.parent).getView().getDrawingArea().getCurrentZoom());
                 FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
                 ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-                stream.writeObject((PostpModel)((InterfacePostp)parent.getDesktop().getSelectedFrame()).getPostpModel());
+                stream.writeObject((PostpModel)((InternalInterfacePostp)this.parent).getPostpModel());
                 serialStream.flush();
-    			parent.setTitle("INSANE " + parent.getProperties().getVersion() + " - " +((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getViewState().getName());
+    			parent.setTitle("INSANE " + ((InternalInterfacePostp)this.parent).getProperties().getVersion() + " - " +((InternalInterfacePostp)this.parent).getView().getViewState().getName());
     		}catch (Exception exc){
                 Toolkit.getDefaultToolkit().beep();
                 JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
             }
-    	}else if(parent.getDesktop().getSelectedFrame()instanceof InterfaceXYPlot){
+    	}else if(parent instanceof InterfaceXYPlot){
     		try{
-    			((InterfaceXYPlot)parent.getDesktop().getSelectedFrame()).getView().getViewState().setCurrentZoom(
-    					((InterfaceXYPlot)parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().getCurrentZoom());
+    			((InterfaceXYPlot)this.parent).getView().getViewState().setCurrentZoom(
+    					((InterfaceXYPlot)this.parent).getView().getDrawingArea().getCurrentZoom());
                 FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
                 ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-                stream.writeObject((XYPlot)((InterfaceXYPlot)parent.getDesktop().getSelectedFrame()).getModel());
+                stream.writeObject((XYPlot)((InterfaceXYPlot)this.parent).getModel());
                 serialStream.flush();
-    			parent.setTitle("INSANE " + parent.getProperties().getVersion() + " - " +((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getViewState().getName());
+    			parent.setTitle("INSANE " + ((InterfaceXYPlot)this.parent).getProperties().getVersion() + " - " +((InterfaceXYPlot)this.parent).getView().getViewState().getName());
     		}catch (Exception exc){
                 Toolkit.getDefaultToolkit().beep();
                 JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);

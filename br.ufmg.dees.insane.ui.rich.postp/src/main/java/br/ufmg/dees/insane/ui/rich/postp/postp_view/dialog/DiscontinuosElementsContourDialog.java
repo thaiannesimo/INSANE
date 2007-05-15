@@ -54,12 +54,10 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 public class DiscontinuosElementsContourDialog extends JFrame {
@@ -67,8 +65,7 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 	/**   */
 	private static final long serialVersionUID = 1L;
 	
-	private DesktopPostp desktop;
-	private InterfacePostp intFrame;
+	private InternalInterfacePostp intFrame;
 	private PostpViewState state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
@@ -89,13 +86,14 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 	
 	private DiscontinuosElementsContourDialog thisDlg;
 	
-	public DiscontinuosElementsContourDialog(String[] keys, ViewState vs){
+	public DiscontinuosElementsContourDialog(InternalInterfacePostp parent, String[] keys){
 		this.keysList = new String[keys.length+1];
 		for (int i = 0; i < this.keysList.length-1; i++) {
 			this.keysList[i] = keys[i];
 		}
 		this.keysList[keysList.length-1] = ""; 
-		this.state = (PostpViewState)vs;
+		this.intFrame = parent;
+		this.state = (PostpViewState)this.intFrame.getView().getViewState();
 		new Thread(new Runnable(){
 			public void run() {
 				init();
@@ -160,8 +158,8 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 	    setColorsButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
-						//ColorsPaleteChoserDialog dlg = new ColorsPaleteChoserDialog((InterfacePostp)intFrame,state);
-						new ColorsPalete32ChooserDialog((InterfacePostp)intFrame,state);
+						//ColorsPaleteChoserDialog dlg = new ColorsPaleteChoserDialog((InternalInterfacePostp)intFrame,state);
+						new ColorsPalete32ChooserDialog((InternalInterfacePostp)intFrame,state);
 					}
 				});
 	    
@@ -243,14 +241,14 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 	public void view(ActionEvent event){
         this.state.setDeformedOn(true);
         if(this.openNewWindowCheckBox.isSelected()){
-            InterfacePostp intFrame = new InterfacePostp();
+            InternalInterfacePostp intFrame = new InternalInterfacePostp();
             intFrame.validate();
             intFrame.setPostpModel(this.postpModel);
             intFrame.setModel(this.stepPostp);
             intFrame.setTitle(postpModel.getLabel());
-            ((DesktopPostp)this.desktop).addInternalFrame(intFrame);
+            this.intFrame.getOwner().addInternalFrame(intFrame);
             intFrame.toFront();
-            this.state = (PostpViewState)((InterfacePostp)intFrame).getView().getViewState();
+            this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
             this.state.getEdgeViewState().setLineColor(Color.WHITE);
             this.state.getEdgeViewState().setLineWindth(0.5f);
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
@@ -261,10 +259,10 @@ public class DiscontinuosElementsContourDialog extends JFrame {
             this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
             this.state.setFracDigits(this.precision.getSelectedIndex());
             this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-            ((PostpController)((InterfacePostp)this.intFrame).getView().getController()).width = 2; 
+            ((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
             (intFrame).getView().getDrawingArea().repaint();    
         }else{
-        	 this.state = (PostpViewState)((InterfacePostp)intFrame).getView().getViewState();
+        	 this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
              this.state.getEdgeViewState().setLineColor(Color.WHITE);
              this.state.getEdgeViewState().setLineWindth(0.5f);
              this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
@@ -275,7 +273,7 @@ public class DiscontinuosElementsContourDialog extends JFrame {
              this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
              this.state.setFracDigits(this.precision.getSelectedIndex());
              this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-             ((PostpController)((InterfacePostp)this.intFrame).getView().getController()).width = 2; 
+             ((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
              (intFrame).getView().getDrawingArea().repaint();    
         }
     }
@@ -296,25 +294,8 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 	 * The method set the field intFrame from the parameter intFrame.
 	 * @param intFrame The intFrame to set.
 	 */
-	public void setIntFrame(InterfacePostp intFrame) {
+	public void setIntFrame(InternalInterfacePostp intFrame) {
 		this.intFrame = intFrame;
-	}
-
-	/**
-	 * The method return the parent.
-	 * @return Returns The parent.
-	 */
-	public DesktopPostp getDesktop() {
-		return desktop;
-	}
-
-	/**
-	 * The method set the field desktop from the parameter desktop.
-	 * @param desktop The desktop to set.
-	 */
-	public void setDesktop(DesktopPostp desktop) {
-		this.desktop = desktop;
-		this.intFrame = (InterfacePostp)this.desktop.getDesktop().getSelectedFrame();
 	}
 	
 	/**

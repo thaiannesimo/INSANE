@@ -29,10 +29,8 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  *
@@ -40,31 +38,23 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
  */
 public class SelectAllCommand implements Command {
 	
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     
-//*****************************************************************************
-	
     /** Creates new SelectAllCommand */
-    public SelectAllCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+    public SelectAllCommand(InternalInterfacePostp parent) {
+        this.parent = parent;
     }
     
-//*****************************************************************************
-	
     public void execute() {
         parent.getView().getController().selectAll();
         parent.getView().getDrawingArea().repaint();
     }
-	
-//*****************************************************************************
 	
     public void undo() {
         parent.getView().getController().unSelectAll();
         parent.getView().getDrawingArea().repaint();
     }
     
-//*****************************************************************************
-	
     public void redo() {
 		this.execute();
     }

@@ -25,10 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.LoadPostpXMLFileDialog;
 
 /**
@@ -43,8 +41,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.LoadPostpXMLFileDialo
  */
 public class LoadPostpXMLCommand implements Command {
     
-    private DesktopPostp parent;
-//*****************************************************************************
+    private InsaneInterface parent;
 	
     /**
      * Creates new OpenCommand
@@ -52,11 +49,9 @@ public class LoadPostpXMLCommand implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public LoadPostpXMLCommand(JFrame parent) {
-        this.parent = (DesktopPostp)parent;
+    public LoadPostpXMLCommand(InsaneInterface parent) {
+        this.parent = parent;
     }
-    
-//*****************************************************************************
 	
     /**
      * Calls the file chooser and opens a stored model.
@@ -67,20 +62,17 @@ public class LoadPostpXMLCommand implements Command {
     	new Thread(new Action(this.parent)).start();
 	}
     
-//*****************************************************************************
-
-    
     private class Action implements Runnable {
     	
-    	private DesktopPostp parent;
+    	private InsaneInterface parent;
     	
-    	 public Action(DesktopPostp parent) {
-    		 this.parent = (DesktopPostp)parent;
+    	 public Action(InsaneInterface parent) {
+    		 this.parent = parent;
     	 }
     	
     	public void run() {
-        	LoadPostpXMLFileDialog dlg = new LoadPostpXMLFileDialog();
-            dlg.setParent(this.parent);
+        	LoadPostpXMLFileDialog dlg = new LoadPostpXMLFileDialog(this.parent);
+            dlg.setVisible(true);
     	}
     }
     
@@ -89,8 +81,6 @@ public class LoadPostpXMLCommand implements Command {
      */
     public void undo() {}
     
-//*****************************************************************************
-	
     /**
      * Impossible to redo - not implemented.
      */

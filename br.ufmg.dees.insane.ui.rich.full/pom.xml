@@ -37,6 +37,18 @@
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>draw</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>parser</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
       <artifactId>langPack</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
@@ -44,6 +56,96 @@
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
       <artifactId>help</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+     <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>model.geo</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>model.postp</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>model.prep</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>ui.rich.postp</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>ui.rich.prep</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>util</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>xyPlot</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>solution</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>assembler</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>model.femModel</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>analysisModel</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>continuousPointModel</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>materialMedia</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>shape</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>persistence</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>

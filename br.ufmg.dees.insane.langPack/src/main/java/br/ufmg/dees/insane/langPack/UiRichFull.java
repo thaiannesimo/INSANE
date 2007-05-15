@@ -47,6 +47,28 @@ public class UiRichFull extends ListResourceBundle {
 		
 		// Insert key/value pairs here
 		
+		//Menu File
+		{"mFile", "File"},
+		{"itmNew", "New"},
+		{"mOpen", "Open"},
+		{"itmOpenGeometry", "Open Geometry"},
+		{"itmOpenMesh", "Open Mesh"},
+		{"itmOpenSolution", "Open Solution"},
+		{"itmOpenResults", "Open Results"},
+		{"itmSave", "Save"},
+		{"itmSaveAs", "Save as"},
+		{"mImport", "Import"},
+		{"itmFemBinFiles", "Import FEM File"},
+		{"itmPostpXMLFiles", "Import Postp XML"},
+		{"mLoad", "Load"},
+		{"itmLoadFemBinFiles", "Load FEM Files"},
+		{"itmLoadPostpXMLFiles", "Load Postp XML"},
+		{"itmClose", "Close"},
+		{"itmExits", "Exit"},
+		
+		//Menu File mnemonics
+		
+		
 		//Menu Help
 		{"mHelp", "Help"},
 		{"mHelpTopics", "Help Topics"},

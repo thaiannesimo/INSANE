@@ -25,10 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.LoadFemModelBinFileDialog;
 
 /**
@@ -43,8 +41,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.LoadFemModelBinFileDi
  */
 public class LoadFemModelBinCommand implements Command {
     
-    private DesktopPostp parent;
-//*****************************************************************************
+    private InsaneInterface parent;
 	
     /**
      * Creates new OpenCommand
@@ -52,41 +49,30 @@ public class LoadFemModelBinCommand implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public LoadFemModelBinCommand(JFrame parent) {
-        this.parent = (DesktopPostp)parent;
+    public LoadFemModelBinCommand(InsaneInterface parent) {
+        this.parent = parent;
     }
     
-//*****************************************************************************
-	
     /**
      * Calls the file chooser and opens a stored model.
      *
      * @see gui.command.Command#execute()
      */
     public void execute() {
-        LoadFemModelBinFileDialog dlg = new LoadFemModelBinFileDialog();
-        dlg.setParent(this.parent);
+        LoadFemModelBinFileDialog dlg = new LoadFemModelBinFileDialog(this.parent);
+        dlg.setVisible(true);
 	}
     
-//*****************************************************************************
-	
     /**
      * Impossible to undo - not implemented.
      */
     public void undo() {}
     
-//*****************************************************************************
-	
     /**
      * Impossible to redo - not implemented.
      */
     public void redo() {}
 
-	/**
-	 * The method return the vs.
-	 * @return Returns The vs.
-	 */
-	
 //*****************************************************************************
 }
 

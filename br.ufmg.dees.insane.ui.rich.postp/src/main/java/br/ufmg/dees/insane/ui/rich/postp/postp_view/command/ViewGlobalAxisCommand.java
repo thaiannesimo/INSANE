@@ -26,8 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -41,7 +40,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class ViewGlobalAxisCommand implements Command {
     
-    private DesktopPostp parent;
+    private InternalInterfacePostp intFrame;
 //*****************************************************************************
 	
     /**
@@ -50,8 +49,8 @@ public class ViewGlobalAxisCommand implements Command {
      * @see gui.command.Command#execute()
      * @param parent The JFrame parent.
      */
-    public ViewGlobalAxisCommand(DesktopPostp parent) {
-        this.parent = parent;
+    public ViewGlobalAxisCommand(InternalInterfacePostp parent) {
+        this.intFrame = parent;
     }
 	
 //*****************************************************************************
@@ -60,13 +59,13 @@ public class ViewGlobalAxisCommand implements Command {
      * Closes the model and exits the system.
      */
     public void execute() {
-    	PostpViewState state = ((PostpViewState)((InterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getViewState());
+    	PostpViewState state = ((PostpViewState)this.intFrame.getView().getViewState());
     	if (state.isGlobalAxisOn()) {
     		state.setGlobalAxisOn(false);
         } else {
         	state.setGlobalAxisOn(true);
         }
-    	((InterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+    	this.intFrame.getView().getDrawingArea().repaint();
      }
 	
 //*****************************************************************************

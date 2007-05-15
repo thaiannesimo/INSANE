@@ -29,28 +29,22 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since January 2005
  */
 public class GridCommand implements Command {
 	
-    private InterfacePostp parent;
-    
-//*****************************************************************************
+    private InternalInterfacePostp parent;
 	
     /** Creates new GridCommand */
-    public GridCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+    public GridCommand(InternalInterfacePostp parent) {
+        this.parent = parent;
     }
-	
-//*****************************************************************************
 	
     public void execute() {
         if (parent.getView().getViewState().isGridOn()) {
@@ -64,13 +58,9 @@ public class GridCommand implements Command {
        parent.getView().getDrawingArea().repaint();
        
     }
-    
-//*****************************************************************************
 	
     public void undo() {
     }
-	
-//*****************************************************************************
 	
     public void redo() {
     }

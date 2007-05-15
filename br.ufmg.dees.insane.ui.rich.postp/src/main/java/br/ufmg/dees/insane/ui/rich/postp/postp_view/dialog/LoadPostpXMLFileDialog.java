@@ -54,14 +54,15 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.persistence.PostpPersistence.PostpPersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadingSplashScreen;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -76,7 +77,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private DesktopPostp parent;
+	private InsaneInterface owner;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
 	
@@ -106,9 +107,11 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 	
 	private int step;
 	
-//	*****************************************************************************
-	
-	public LoadPostpXMLFileDialog() {
+	/**Construtor
+	 * @param parent
+	 */
+	public LoadPostpXMLFileDialog(InsaneInterface parent){
+		this.owner = parent;
 		viewState = new LoadViewState();
 		fileChooser.setFileFilter(filter);
 		this.init();
@@ -272,7 +275,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 								message += "Couldn't open file!\n";
 								message += "There are no STEPS to load!\n";
 								message += "Use ''import command'' or set STEPS files!";
-								JOptionPane.showMessageDialog(parent, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+								JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
 								close(event);
 							}
 						}
@@ -372,15 +375,6 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		}    
 	}
 	
-	
-	/**
-	 * The method set the field parent from the parameter parent.
-	 * @param parent The parent to set.
-	 */
-	public void setParent(DesktopPostp parent) {
-		this.parent = parent;
-	}
-	
 	/**
 	 * The method return the state.
 	 * @return Returns The state.
@@ -403,12 +397,10 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		LoadingDialog loadDialog;
 		
 		public void run() {
-			
 			if(memoryCheckBox.isSelected()){
-				loadDialog = new LoadingDialog(parent);
+				loadDialog = new LoadingDialog(owner);
 				loadDialog.setVisible(true);
 			}
-			
 			//boolean isValid = true;
 			PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 			
@@ -420,7 +412,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 			int loadCont = Integer.parseInt(name.substring(name.indexOf("STEP-")+5,name.indexOf("STEP-")+8));
 			postpModel = new PostpModel();
 			postpModel.setLabel(name.replaceAll("-STEP-"+fmt.format(indexName)+".xml",""));  
-			parent.setInterface();
+			owner.setInitialInterface();
 			
 			int contFiles = 0;
 			
@@ -429,14 +421,13 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 			
 			if(memoryCheckBox.isSelected()){
 				
-				InterfacePostp intFrame;
+				InternalInterfacePostp intFrame;
 				String aux = name;
 				
 				file = fileChooser.getSelectedFile();
 				loadFile = fileChooser.getSelectedFile();
 				
-				if(((DesktopPostp)parent).getModelList().getModelList().containsKey(postpModel.getLabel())){
-					
+				if(ModelList.modelList.containsKey(postpModel.getLabel())){
 					while(fileChooser.getSelectedFile().exists()){
 						file = new File(path+File.separator+aux);
 						fileChooser.setSelectedFile(file);
@@ -447,7 +438,6 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 							contFiles++;
 							cont+=(int)stepField.getValue();
 						}	
-						
 						aux = name.replaceAll(fmt.format(indexName)+"",""+fmt.format(cont));
 					}
 					
@@ -474,15 +464,15 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 					postpModel.setLabel(name.replaceAll("-STEP-"+fmt.format(indexName)+".xml",""));
 					LoadingSplashScreen.getInstance().finish();
 					
-					((DesktopPostp)parent).getModelList().removeModel(postpModel.getLabel());
-					((DesktopPostp)parent).getModelList().putModel(postpModel.getLabel(),postpModel);
+					ModelList.modelList.remove(postpModel.getLabel());
+					ModelList.modelList.put(postpModel.getLabel(),postpModel);
 					
-					intFrame = new InterfacePostp();
+					intFrame = new InternalInterfacePostp();
 					intFrame.validate();
 					intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
 					intFrame.setPostpModel(postpModel);
 					intFrame.setTitle(postpModel.getLabel());
-					(parent).addInternalFrame(intFrame);
+					owner.addInternalFrame(intFrame);
 					intFrame.toFront();
 					
 					loadDialog.dispose();
@@ -498,7 +488,6 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 							contFiles++;
 							cont+=(int)stepField.getValue();
 						}	
-						
 						aux = name.replaceAll(fmt.format(indexName)+"",""+fmt.format(cont));
 					}
 					
@@ -524,17 +513,16 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 					}
 					postpModel.setLabel(name.replaceAll("-STEP-"+fmt.format(indexName)+".xml",""));
 					LoadingSplashScreen.getInstance().finish();
-					intFrame = new InterfacePostp();
+					intFrame = new InternalInterfacePostp();
 					intFrame.validate();
 					intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
 					intFrame.setPostpModel(postpModel);
 					intFrame.setTitle(postpModel.getLabel());
-					(parent).addInternalFrame(intFrame);
+					owner.addInternalFrame(intFrame);
 					intFrame.toFront();
-					((DesktopPostp)parent).getModelList().putModel(postpModel.getLabel(),postpModel);
+					ModelList.modelList.put(postpModel.getLabel(),postpModel);
 					
 					loadDialog.dispose();
-					
 				}
 				
 				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setPath(fileChooser.getSelectedFile().getPath());
@@ -543,8 +531,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setStepGap((int)stepField.getValue());
 				
 			}else{
-				
-				InterfacePostp intFrame = new InterfacePostp();
+				InternalInterfacePostp intFrame = new InternalInterfacePostp();
 				
 				String aux = contName;
 				file = fileChooser.getSelectedFile();
@@ -562,12 +549,11 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 					file = new File(contPath+File.separator+aux);
 				}
 				
-				
 				postpModel.setLabel(name.replaceAll("-STEP-"+fmt.format(indexName)+".xml",""));
 				
-				if(((DesktopPostp)parent).getModelList().getModelList().containsKey(postpModel.getLabel())){
-					((DesktopPostp)parent).getModelList().removeModel(postpModel.getLabel());
-					((DesktopPostp)parent).getModelList().putModel(postpModel.getLabel(),postpModel);
+				if(ModelList.modelList.containsKey(postpModel.getLabel())){
+					ModelList.modelList.remove(postpModel.getLabel());
+					ModelList.modelList.put(postpModel.getLabel(),postpModel);
 					p.fillInsaneFromFile(loadFile.getPath());
 					stepPostp = new StepPostp();
 					stepPostp = p.getStep();
@@ -576,11 +562,11 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 					intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
 					intFrame.setPostpModel(postpModel);
 					intFrame.setTitle(postpModel.getLabel());
-					(parent).addInternalFrame(intFrame);
+					owner.addInternalFrame(intFrame);
 					intFrame.toFront();
 					
 					String message = "A model with same name was found and overrided!"; 
-					JOptionPane.showMessageDialog(parent, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 					
 				}else{
 					p.fillInsaneFromFile(loadFile.getPath());
@@ -591,9 +577,9 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 					intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
 					intFrame.setPostpModel(postpModel);
 					intFrame.setTitle(postpModel.getLabel());
-					(parent).addInternalFrame(intFrame);
+					owner.addInternalFrame(intFrame);
 					intFrame.toFront();
-					((DesktopPostp)parent).getModelList().putModel(postpModel.getLabel(),postpModel);
+					ModelList.modelList.put(postpModel.getLabel(),postpModel);
 				}
 				
 				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setPath(name);
@@ -602,16 +588,13 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setOnMemoryOpt(false);
 				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setAllStepsOpt(allStepsCheckBox.isSelected());
 				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setStepGap((int)stepField.getValue());
-				
 			}
-			
 		}
 		
 		public void advanceSplashProgress() {
 			if(loadDialog.getLoadBar() != null)
 				loadDialog.getLoadBar().advance();
 		}
-		
 	}
 	
 //	*****************************************************************************

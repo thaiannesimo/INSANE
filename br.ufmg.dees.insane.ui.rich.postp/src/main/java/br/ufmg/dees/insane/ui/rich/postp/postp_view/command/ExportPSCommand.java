@@ -40,13 +40,12 @@ import javax.print.attribute.HashPrintRequestAttributeSet;
 import javax.print.attribute.PrintRequestAttributeSet;
 import javax.print.attribute.standard.OrientationRequested;
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
+import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
 
 /**
@@ -61,12 +60,10 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  */
 public class ExportPSCommand implements Command {
     
-    private DesktopPostp parent;
+    private JInternalFrame parent;
     private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter("ps", "PostScript Files");
     private boolean validFile;
-	
-//*****************************************************************************
 	
     /**
      * Creates new ExportPSCommand
@@ -74,23 +71,19 @@ public class ExportPSCommand implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public ExportPSCommand(JFrame parent) {
-        this.parent = (DesktopPostp)parent;
+    public ExportPSCommand(JInternalFrame parent) {
+        this.parent = parent;
         fileChooser.setFileFilter(filter);
     }
     
-//*****************************************************************************
-	
     /**
      * Calls the file chooser an encode the drawing as an image JPEG.
      *
      * @see gui.command.Command#execute()
      */
     public void execute() {
-        
 		validFile = false;
 		while (!validFile) {
-			
 			fileChooser.setDialogTitle("Export PostScript");
 			int retVal = fileChooser.showDialog(parent, "Export");
 			if (retVal == JFileChooser.APPROVE_OPTION) {
@@ -153,34 +146,25 @@ public class ExportPSCommand implements Command {
 			PrintRequestAttributeSet aset = new HashPrintRequestAttributeSet();
 			aset.add(OrientationRequested.LANDSCAPE);
 			Doc doc;
-			if((((DesktopPostp)parent).getDesktop()).getSelectedFrame()instanceof InterfacePostp){
-				doc = new SimpleDoc(((InterfacePostp)(((DesktopPostp)parent).getDesktop()).getSelectedFrame()).getView().getDrawingArea(), flavor, null);
+			if( parent instanceof InternalInterfacePostp){
+				doc = new SimpleDoc(((InternalInterfacePostp)parent).getView().getDrawingArea(), flavor, null);
 			}else{
-				doc = new SimpleDoc(((InterfaceXYPlot)(((DesktopPostp)parent).getDesktop()).getSelectedFrame()).getView().getDrawingArea(), flavor, null);	
+				doc = new SimpleDoc(((InterfaceXYPlot)parent).getView().getDrawingArea(), flavor, null);	
 			}
-			
-
-			
 			pj.print(doc, aset);
 			fos.close();
-			
 		} catch (PrintException pe) {
 			System.err.println(pe);
 		} catch (IOException ie) {
 			System.err.println(ie);
 		}
-		
 	}
-    
-//*****************************************************************************
 	
     /**
      * Impossible to undo - not implemented.
      */
     public void undo() {}
     
-//*****************************************************************************
-	
     /**
      * Impossible to redo - not implemented.
      */

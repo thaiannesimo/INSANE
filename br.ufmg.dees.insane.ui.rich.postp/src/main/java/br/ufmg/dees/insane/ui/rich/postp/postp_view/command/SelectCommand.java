@@ -34,7 +34,7 @@ import java.awt.Point;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * This class ia an implementation of Command interface.
@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
  */
 public class SelectCommand implements Command {
     
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     
 //*****************************************************************************
 	
@@ -66,8 +66,8 @@ public class SelectCommand implements Command {
      * @param   parent The parent JFrame
      * @see    Interface#getDrawing
      */
-    public SelectCommand(InterfacePostp parent) {
-        this.parent = (InterfacePostp)parent;
+    public SelectCommand(InternalInterfacePostp parent) {
+        this.parent = (InternalInterfacePostp)parent;
     }
 	
     /**

@@ -35,9 +35,8 @@ import javax.swing.JToolBar;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 
-public class TestInternalInterface extends InsaneInternalInterface {
+public class TestInternalInterface extends InsaneInternalInterface2 {
 	
 	private static final long serialVersionUID = 1L;
 
@@ -80,7 +79,6 @@ public class TestInternalInterface extends InsaneInternalInterface {
 	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-		
 		testToolBar.add(btnTestA);
 		testToolBar.add(btnTestB);
 		tbs.add(testToolBar);

@@ -52,13 +52,11 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -72,8 +70,7 @@ public class VectorResultsElementsDialog extends javax.swing.JFrame {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private DesktopPostp desktop;
-	private InterfacePostp intFrame;
+	private InternalInterfacePostp intFrame;
 	private PostpModel postpModel;
 	private PostpViewState state;
 	
@@ -114,16 +111,16 @@ public class VectorResultsElementsDialog extends javax.swing.JFrame {
 	}
 	
 	/** Creates new form NewJFrame */
-	public VectorResultsElementsDialog(DesktopPostp desktop, ViewState vs, String[] keys) {
-		this.desktop = desktop;
-		this.intFrame = (InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame();
-		this.state = (PostpViewState)vs;
+	public VectorResultsElementsDialog(InternalInterfacePostp parent, String[] keys) {
+		this.intFrame = parent;
+		this.state = (PostpViewState)this.intFrame.getView().getViewState();
 		this.keysValues = new String[keys.length+1];
 		for (int i = 0; i < this.keysValues.length-1; i++) {
 			this.keysValues[i] = keys[i];
 		}
 		this.keysValues[keysValues.length-1] = ""; 
 		vectorDataValues = new Vector<String>();
+		
 		initComponents();
 	}
 	
@@ -144,7 +141,7 @@ public class VectorResultsElementsDialog extends javax.swing.JFrame {
 		this.setPreferredSize(new Dimension(675,345));
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
-		this.setLocationRelativeTo(this.desktop);
+		this.setLocationRelativeTo(this.intFrame.getOwner());
 		
 		keyValuesScrollPane = new JScrollPane();
 		keyValuesList = new JList();
@@ -366,7 +363,7 @@ public class VectorResultsElementsDialog extends javax.swing.JFrame {
 	}
 	
 	private void addValues(){
-		PostpModel postp = ((InterfacePostp)this.intFrame).getPostpModel();
+		PostpModel postp = ((InternalInterfacePostp)this.intFrame).getPostpModel();
 		for(int i=0;i<postp.getStepList().size();i++){
 			StepPostp step = postp.getStepList().get(i);
 			ArrayList<PointModel> points = step.getGeoPostpModelList().get(1).getPoints();
@@ -418,14 +415,14 @@ public class VectorResultsElementsDialog extends javax.swing.JFrame {
 	public void view(ActionEvent event){
 		this.state.setDeformedOn(true);
 		if(this.openInANewWindowCheckBox.isSelected()){
-			InterfacePostp intFrame = new InterfacePostp();
+			InternalInterfacePostp intFrame = new InternalInterfacePostp();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
 			intFrame.setModel(this.postpModel.getStepList().get(0));
 			intFrame.setTitle(this.postpModel.getLabel());
-			((DesktopPostp)this.desktop).addInternalFrame(intFrame);
+			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
-			this.state = (PostpViewState)((InterfacePostp)intFrame).getView().getViewState();
+			this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
 			this.state.getEdgeViewState().setLineColor(Color.WHITE);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(true);
@@ -445,10 +442,10 @@ public class VectorResultsElementsDialog extends javax.swing.JFrame {
 				this.state.getElementsPlotContoursViewState().setOnMesh(true);
 			}
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			((PostpController)((InterfacePostp)this.intFrame).getView().getController()).width = 2; 
+			((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
 			(intFrame).getView().getDrawingArea().repaint();    
 		}else{
-			this.state = (PostpViewState)((InterfacePostp)intFrame).getView().getViewState();
+			this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
 			this.state.getEdgeViewState().setLineColor(Color.WHITE);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(true);
@@ -468,8 +465,8 @@ public class VectorResultsElementsDialog extends javax.swing.JFrame {
 				this.state.getElementsPlotContoursViewState().setOnMesh(true);
 			}
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			((PostpController)((InterfacePostp)this.intFrame).getView().getController()).width = 2; 
-			((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+			((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
+			this.intFrame.getView().getDrawingArea().repaint();
 		}
 	}
 	

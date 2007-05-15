@@ -31,8 +31,6 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import java.util.ArrayList;
 
-import javax.swing.JDesktopPane;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -42,30 +40,29 @@ import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.AddGraphicDialog;
 
 public class GraphicCommand implements Command {
 	 
-	private DesktopPostp parent;
+	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
 	private ViewState vs;
 	
 	/** Creates new MeshStateListCommand */
-	public GraphicCommand(JFrame parent) {
-		this.parent = (DesktopPostp)parent;
+	public GraphicCommand(InternalInterfacePostp parent) {
+		this.intFrame = parent;
 	}
 
 //	************************************************************************************************************************	
 	
 	public void execute() {
-		if(((InterfacePostp)((JDesktopPane)this.parent.getDesktop()).getSelectedFrame())!=null){
+		if(this.intFrame!=null){
 			ArrayList<String> keys = new ArrayList<String>();
-			this.vs = ((InterfacePostp)((JDesktopPane)this.parent.getDesktop()).getSelectedFrame()).getView().getViewState();
-			this.model = ((InterfacePostp)((JDesktopPane)this.parent.getDesktop()).getSelectedFrame()).getModel();
-			this.postpModel = ((InterfacePostp)((JDesktopPane)this.parent.getDesktop()).getSelectedFrame()).getPostpModel();
+			this.vs = this.intFrame.getView().getViewState();
+			this.model = this.intFrame.getModel();
+			this.postpModel = this.intFrame.getPostpModel();
 			for(int i =0;i<((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().size();i++){
                 PointModel p = ((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
 				for(int j=0;j<p.getKeys().size();j++){
@@ -84,9 +81,9 @@ public class GraphicCommand implements Command {
 			}
 			keysString[keys.size()]="FinalLoadFactor";
 		
-			this.vs = ((InterfacePostp)((JDesktopPane)this.parent.getDesktop()).getSelectedFrame()).getView().getViewState();
+			this.vs = this.intFrame.getView().getViewState();
 			
-			ArrayList aux = ((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getController().getSelection();
+			ArrayList aux = this.intFrame.getView().getController().getSelection();
 
 			ArrayList<Vertex> selection = new ArrayList<Vertex>();
 			for(int i=0;i<aux.size();i++){
@@ -94,16 +91,15 @@ public class GraphicCommand implements Command {
 					selection.add((Vertex)aux.get(i));
 				}
 			}
-			AddGraphicDialog dlg = new AddGraphicDialog(this.parent,this.vs);
+			AddGraphicDialog dlg = new AddGraphicDialog(this.intFrame,this.vs);
 			dlg.setPostpModel(this.postpModel);
 			dlg.setKeysValues(keysString);
-			dlg.setDesktop(this.parent);
 			dlg.setSelection(selection);
 			dlg.init();
 			
 		}else{
 			String message = "Select a Frame!";
-			JOptionPane.showMessageDialog(this.parent.getDesktop(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this.intFrame.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 		
 	}

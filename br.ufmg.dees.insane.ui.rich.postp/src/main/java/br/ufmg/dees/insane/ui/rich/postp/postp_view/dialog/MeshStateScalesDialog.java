@@ -46,9 +46,9 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshStateViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_view.dialog.DecimalField;
@@ -64,7 +64,7 @@ public final class MeshStateScalesDialog extends JFrame {
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private DesktopPostp parent;
+	private InsaneInterface parent;
 	private JPanel mainPane = new JPanel();
 	
 	private DecimalField xScaleField;
@@ -87,7 +87,7 @@ public final class MeshStateScalesDialog extends JFrame {
 	 * @param parent The parent of the class.
 	 * @see gui.Interface
 	 */
-	public MeshStateScalesDialog(DesktopPostp parent, ViewState vs) {
+	public MeshStateScalesDialog(InsaneInterface parent, ViewState vs) {
     	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		
@@ -206,8 +206,8 @@ public final class MeshStateScalesDialog extends JFrame {
 		((MeshStateViewState)state).setXScale(this.xScaleField.getValue());
 		((MeshStateViewState)state).setYScale(this.yScaleField.getValue());
 		((MeshStateViewState)state).setZScale(this.zScaleField.getValue());
-		((InterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getController().compose();
-		((InterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getController().compose();
+		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 	}
 	
 	public void Reset(ActionEvent event){
@@ -217,8 +217,8 @@ public final class MeshStateScalesDialog extends JFrame {
 		((MeshStateViewState)state).setXScale(1);
 		((MeshStateViewState)state).setYScale(1);
 		((MeshStateViewState)state).setZScale(1);
-		((InterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getController().compose();
-		((InterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getController().compose();
+		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 	}
 	
 	/**
@@ -230,7 +230,7 @@ public final class MeshStateScalesDialog extends JFrame {
 			((MeshStateViewState)state).setXScale(this.xScaleField.getValue());
 			((MeshStateViewState)state).setYScale(this.yScaleField.getValue());
 			((MeshStateViewState)state).setZScale(this.zScaleField.getValue());
-			((InterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+			((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 		} catch (Exception err) {
 			Toolkit.getDefaultToolkit().beep();
 			this.setVisible(false);

@@ -25,10 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JDesktopPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.TranslationDialog;
 
 /**
@@ -42,8 +40,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.TranslationDialog;
  */
 public class MoveCommand implements Command {
     
-    private DesktopPostp parent;
-//*****************************************************************************
+    private InternalInterfacePostp intFrame;
 	
     /**
      * Creates new ExitCommand
@@ -51,30 +48,24 @@ public class MoveCommand implements Command {
      * @see gui.command.Command#execute()
      * @param parent The JFrame parent.
      */
-    public MoveCommand(DesktopPostp parent) {
-        this.parent = parent;
+    public MoveCommand(InternalInterfacePostp parent) {
+        this.intFrame = parent;
     }
-	
-//*****************************************************************************
 	
     /**
      * Closes the model and exits the system.
      */
     public void execute() {
-		TranslationDialog dlg = new TranslationDialog(((JDesktopPane)parent.getDesktop()).getSelectedFrame());
+		TranslationDialog dlg = new TranslationDialog(intFrame);
 		dlg.setVisible(true);
     	
      }
-	
-//*****************************************************************************
 	
     /**
      * Impossible to undo - Not implemented.
      */
     public void undo() {
     }
-	
-//*****************************************************************************
 	
     /**
      * Impossible to redo - Not implemented.

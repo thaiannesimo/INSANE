@@ -29,28 +29,22 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since January 2005
  */
 public class SnapCommand implements Command {
 	
-    private InterfacePostp parent;
-    
-//*****************************************************************************
+    private InternalInterfacePostp parent;
 	
     /** Creates new SnapCommand */
-    public SnapCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+    public SnapCommand(InternalInterfacePostp parent) {
+        this.parent = parent;
     }
-	
-//*****************************************************************************
 	
 	/** Execute method. */
     public void execute() {
@@ -67,13 +61,9 @@ public class SnapCommand implements Command {
 		
     }
 	
-//*****************************************************************************
-	
 	/** Impossible to undo - Not implemented. */
     public void redo() {}
     
-//*****************************************************************************
-	
 	/** Impossible to redo - Not implemented. */
     public void undo() {}
     

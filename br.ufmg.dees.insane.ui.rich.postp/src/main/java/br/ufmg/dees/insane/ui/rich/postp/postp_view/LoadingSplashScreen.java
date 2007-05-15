@@ -60,7 +60,7 @@ public class LoadingSplashScreen extends JProgressBar  {
 	private Image offscreenImg;
 	private Graphics offscreenGfx;
 	private FontMetrics fm;
-	private static DesktopPostp desktop;
+	//private static DesktopPostp desktop;
 	private int progressCont = 100;
 	
 	//Singleton to guaratee that there will be only one instace in memory
@@ -175,22 +175,6 @@ public class LoadingSplashScreen extends JProgressBar  {
 		
 		notify();
 		
-	}
-
-	/**
-	 * The method return the desktop.
-	 * @return Returns The desktop.
-	 */
-	public DesktopPostp getDesktop() {
-		return desktop;
-	}
-
-	/**
-	 * The method set the field desktop from the parameter desktop.
-	 * @param desktop The desktop to set.
-	 */
-	public static  void setDesktop(DesktopPostp desk) {
-		desktop = desk;
 	}
 
 	/**

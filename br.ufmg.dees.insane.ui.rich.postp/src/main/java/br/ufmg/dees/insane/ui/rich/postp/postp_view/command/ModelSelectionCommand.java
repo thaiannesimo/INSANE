@@ -31,31 +31,25 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import java.util.ArrayList;
 
-import javax.swing.JFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.ModelSelectionDialog;
 
 public class ModelSelectionCommand implements Command {
 	 
-	private DesktopPostp parent;
+	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
-	private ViewState vs;
 	
 	/** Creates new MeshStateListCommand */
-	public ModelSelectionCommand(JFrame parent) {
-		this.parent = (DesktopPostp)parent;
+	public ModelSelectionCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
 	}
 
-//	************************************************************************************************************************	
-	
 	public void execute() {
-		ModelSelectionDialog dlg = new ModelSelectionDialog(parent,vs);
+		ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
 		dlg.showDialog();
 	}
 	
@@ -68,7 +62,6 @@ public class ModelSelectionCommand implements Command {
 		return false;
 	}
 	
-//************************************************************************************************************************	
 	public void undo() {
 	}
 	
@@ -108,7 +101,6 @@ public class ModelSelectionCommand implements Command {
 	}
 	
 //*************************************************************************************************************************	
-
 }
 
 

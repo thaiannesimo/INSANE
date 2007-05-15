@@ -57,6 +57,12 @@ import br.ufmg.dees.insane.commons.command.HelpTopicsCommand;
 import br.ufmg.dees.insane.commons.command.SetToEnglishCommand;
 import br.ufmg.dees.insane.commons.command.SetToPortugueseCommand;
 
+/**
+ * This class makes an Interface for the INSANE
+ * @author INSANE Team
+ * @since April 2007
+ * @version 08/05/2007 (RLF)
+ */
 public class InsaneInterface extends Interface {
 
 	private static final long serialVersionUID = 1L;
@@ -69,6 +75,23 @@ public class InsaneInterface extends Interface {
 	private Command aboutCmd = new AboutCommand(this);
 
 	// Menus
+	private JMenu menuFile = new JMenu("File");
+	private JMenu menuOpen = new JMenu("Open");
+	private CmdMenu itemNew = new CmdMenu("New", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
+	private CmdMenu itemOpenGeometry = new CmdMenu("Geometry");
+	private CmdMenu itemOpenMesh = new CmdMenu("Mesh");
+	private CmdMenu itemOpenSolution = new CmdMenu("Solution");
+	private CmdMenu itemOpenResults = new CmdMenu("Results");
+	private CmdMenu itemSave = new CmdMenu("Save", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
+	private CmdMenu itemSaveAs = new CmdMenu("Save as", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
+	private JMenu menuImport = new JMenu("Import");
+	private static CmdMenu itemFemBinaryFiles = new CmdMenu("Fem Model Binary File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+	private static CmdMenu itemPostpXMLFiles = new CmdMenu("Postp Model XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+	private JMenu menuLoad = new JMenu("Load Data");
+	private static CmdMenu itemLoadFemBinFiles = new CmdMenu("...  Fem Model Binary Files", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+	private static CmdMenu itemLoadPostpXMLFile = new CmdMenu("...  Postp Model XML Files", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+	private CmdMenu itemClose = new CmdMenu("Close");
+	private CmdMenu itemExit = new CmdMenu("Exit");
 	// Menu Help
 	private JMenu menuHelp = new JMenu();
 	private JMenu menuLanguages = new JMenu();
@@ -87,15 +110,6 @@ public class InsaneInterface extends Interface {
 	
 	//Status bar
 	private StatusBar status = new StatusBar(this);
-	
-	//Test ToolBar - DELETE
-	private JToolBar testToolBarN = new JToolBar(JToolBar.VERTICAL);
-	private CmdButton btnTestN = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Temp16.gif")));
-	private JToolBar testToolBarE = new JToolBar(JToolBar.VERTICAL);
-	private CmdButton btnTestE = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Temp16.gif")));
-	private JToolBar testToolBarW = new JToolBar(JToolBar.VERTICAL);
-	private CmdButton btnTestW = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Temp16.gif")));
-
 	
 	/**
 	 * The constructor method. <br>
@@ -156,7 +170,7 @@ public class InsaneInterface extends Interface {
 		this.addInterfaceComponent(status);
 		
 		this.setAllLabels();
-		this.setInitialInterface();
+		//this.setInitialInterface();
 	}
 
 	/**
@@ -169,29 +183,26 @@ public class InsaneInterface extends Interface {
 		menuBar.setBackground(Color.WHITE);
 		menuBar.setForeground(Color.BLACK);
 		menuBar.removeAll();
+		menuBar.add(initMenuFile());
 		menuBar.add(initMenuHelp());
 
 		// Makes the North ToolBar
 		toolPanelN.removeAll();
 		toolPanelN.setLayout(new BoxLayout(toolPanelN, BoxLayout.LINE_AXIS));
-		toolPanelN.add(initTestToolBarN());
 		
 		// Makes the East Toolbar
         toolPanelE.removeAll();
 		toolPanelE.setLayout(new BoxLayout(toolPanelE, BoxLayout.Y_AXIS));
-        toolPanelE.add(initTestToolBarE());
         
         // Makes the West Toolbar
         toolPanelW.removeAll();
 		toolPanelW.setLayout(new BoxLayout(toolPanelW, BoxLayout.Y_AXIS));
-        toolPanelW.add(initTestToolBarW());
 
 		// Updates the desktop
 		desktop.removeAll();
 		desktop.setBackground(Color.LIGHT_GRAY);
 		desktop.repaint();
 		desktop.updateUI();
-
 		this.repaint();
 	}
 	
@@ -258,7 +269,7 @@ public class InsaneInterface extends Interface {
 		menuBar.setBackground(Color.WHITE);
 		menuBar.setForeground(Color.BLACK);
 		menuBar.removeAll();
-		
+		menuBar.add(menuFile);
 		for (JMenu menu : menus) {
 			menuBar.add(menu);
 		}
@@ -281,7 +292,6 @@ public class InsaneInterface extends Interface {
 	public void addToolbar(ArrayList<JToolBar> tbs) {
 		toolPanelN.removeAll();
 		toolPanelN.setLayout(new BoxLayout(toolPanelN, BoxLayout.LINE_AXIS));
-		toolPanelN.add(getTestToolBarN());
 		for (JToolBar tb : tbs) {
 			tb.setOrientation(JToolBar.HORIZONTAL);
 			toolPanelN.add(tb);
@@ -294,7 +304,6 @@ public class InsaneInterface extends Interface {
 	 */
 	public void addToolbar(JToolBar tb) {
 		tb.setOrientation(JToolBar.HORIZONTAL);
-		toolPanelN.add(getTestToolBarN());
 		toolPanelN.add(tb);
 		this.repaint();
 	}
@@ -304,12 +313,12 @@ public class InsaneInterface extends Interface {
 	 */
 	public void addToolbar(ArrayList<JToolBar> tbs, int position) {
 		if (position == InsaneConstants.TOOLBAR_NORTH) {
+			toolPanelN.removeAll();
 			this.addToolbar(tbs);
 		}
 		else if (position == InsaneConstants.TOOLBAR_EAST) {
 			toolPanelE.removeAll();
 			toolPanelE.setLayout(new BoxLayout(toolPanelE, BoxLayout.Y_AXIS));
-	        toolPanelE.add(getTestToolBarE());
 	        for (JToolBar tb : tbs) {
 	        	tb.setOrientation(JToolBar.VERTICAL);
 				toolPanelE.add(tb);
@@ -318,7 +327,6 @@ public class InsaneInterface extends Interface {
 		else if (position == InsaneConstants.TOOLBAR_WEST) {
 			toolPanelW.removeAll();
 			toolPanelW.setLayout(new BoxLayout(toolPanelW, BoxLayout.Y_AXIS));
-	        toolPanelW.add(getTestToolBarW());
 	        for (JToolBar tb : tbs) {
 	        	tb.setOrientation(JToolBar.VERTICAL);
 	        	toolPanelW.add(tb);
@@ -386,6 +394,23 @@ public class InsaneInterface extends Interface {
 		menuLanguages.setMnemonic(Integer.parseInt(bundle.getString("mneLanguageS")));
 		menuLanguages.setText(bundle.getString("mLanguageS"));
 
+		menuFile.setText(bundle.getString("mFile"));
+		menuOpen.setText(bundle.getString("mOpen"));
+		menuImport.setText(bundle.getString("mImport"));
+		menuLoad.setText(bundle.getString("mLoad"));
+		itemNew.setText(bundle.getString("itmNew"));
+		itemOpenGeometry.setText(bundle.getString("itmOpenGeometry"));
+		itemOpenMesh.setText(bundle.getString("itmOpenMesh"));
+		itemOpenSolution.setText(bundle.getString("itmOpenSolution"));
+		itemOpenResults.setText(bundle.getString("itmOpenResults"));
+		itemSave.setText(bundle.getString("itmSave"));
+		itemSaveAs.setText(bundle.getString("itmSaveAs"));
+		itemFemBinaryFiles.setText(bundle.getString("itmFemBinFiles"));
+		itemPostpXMLFiles.setText(bundle.getString("itmPostpXMLFiles"));
+		itemLoadFemBinFiles.setText(bundle.getString("itmLoadFemBinFiles"));
+		itemLoadPostpXMLFile.setText(bundle.getString("itmLoadPostpXMLFiles"));
+		itemClose.setText(bundle.getString("itmClose"));
+		itemExit.setText(bundle.getString("itmExits"));
 		menuHelp.setMnemonic(Integer.parseInt(bundle.getString("mneHelp")));
 		menuHelp.setText(bundle.getString("mHelp"));
 		itemHelpTopics.setMnemonic(Integer.parseInt(bundle.getString("mneHelpTopics")));
@@ -397,7 +422,92 @@ public class InsaneInterface extends Interface {
 
 		this.repaint();
 	}
-
+	
+	/** 
+	 * Makes the Help menu with its components.
+	 * @return The Help menu 
+	 */
+	private JMenu initMenuFile() {
+		
+		menuFile.removeAll();
+		
+		menuFile.add(itemNew);
+		menuFile.addActionListener(this);
+		menuFile.setMnemonic(KeyEvent.VK_F);
+		
+		itemNew.addActionListener(this);
+		itemNew.setMnemonic(KeyEvent.VK_N);
+		
+		//Setting menu Open
+		menuOpen.add(itemOpenGeometry);
+		itemOpenGeometry.addActionListener(this);
+		itemOpenGeometry.setMnemonic(KeyEvent.VK_G);
+		
+		menuOpen.add(itemOpenMesh);
+		itemOpenMesh.addActionListener(this);
+		itemOpenMesh.setMnemonic(KeyEvent.VK_M);
+		
+		menuOpen.add(itemOpenSolution);
+		itemOpenSolution.addActionListener(this);
+		itemOpenSolution.setMnemonic(KeyEvent.VK_T);
+		
+		menuOpen.add(itemOpenResults);
+		itemOpenResults.addActionListener(this);
+		itemOpenResults.setMnemonic(KeyEvent.VK_R);
+		
+		menuFile.add(menuOpen);
+		menuOpen.addActionListener(this);
+		menuOpen.setMnemonic(KeyEvent.VK_O);
+		
+		menuFile.add(itemSave);
+		itemSave.addActionListener(this);
+		itemSave.setMnemonic(KeyEvent.VK_S);
+		
+		menuFile.add(itemSaveAs);
+		itemSaveAs.addActionListener(this);
+		itemSaveAs.setMnemonic(KeyEvent.VK_A);
+		
+		menuFile.addSeparator();
+		
+		menuImport.add(itemFemBinaryFiles);
+		itemFemBinaryFiles.addActionListener(this);
+		itemFemBinaryFiles.setMnemonic(KeyEvent.VK_F);
+		
+		menuImport.add(itemPostpXMLFiles);
+		itemPostpXMLFiles.addActionListener(this);
+		itemPostpXMLFiles.setMnemonic(KeyEvent.VK_P);
+		
+		menuLoad.add(itemLoadFemBinFiles);
+		itemLoadFemBinFiles.addActionListener(this);
+		itemLoadFemBinFiles.setMnemonic(KeyEvent.VK_T);
+		
+		menuLoad.add(itemLoadPostpXMLFile);
+		itemLoadPostpXMLFile.addActionListener(this);
+		itemLoadPostpXMLFile.setMnemonic(KeyEvent.VK_U);
+		
+		menuFile.add(menuImport);
+		menuFile.addActionListener(this);
+		menuFile.setMnemonic(KeyEvent.VK_I);
+		
+		menuFile.add(menuLoad);
+		menuFile.addActionListener(this);
+		menuFile.setMnemonic(KeyEvent.VK_L);
+		
+		menuFile.addSeparator();
+		
+		menuFile.add(itemClose);
+		itemClose.addActionListener(this);
+		itemClose.setMnemonic(KeyEvent.VK_W);
+		
+		menuFile.addSeparator();
+		
+		menuFile.add(itemExit);
+		itemExit.addActionListener(this);
+		itemExit.setMnemonic(KeyEvent.VK_X);
+		
+		return menuFile;
+	}
+	
 	/** 
 	 * Makes the Help menu with its components.
 	 * @return The Help menu 
@@ -435,43 +545,7 @@ public class InsaneInterface extends Interface {
 
 		return menuHelp;
 	}
-	
-	/**
-	 * Test Method - TO BE DELETED
-	 * @return a test toolbar
-	 */
-	private JToolBar initTestToolBarN() {   
-		testToolBarN.setFloatable(true);
-		btnTestN.setCommand(null);
-		//btnTestN.addActionListener(this);
-		testToolBarN.add(btnTestN);
-		return testToolBarN;
-	}
-	
-	/**
-	 * Test Method - TO BE DELETED
-	 * @return a test toolbar
-	 */
-	private JToolBar initTestToolBarE() {   
-		testToolBarE.setFloatable(true);
-		btnTestE.setCommand(null);
-		//btnTestE.addActionListener(this);
-		testToolBarE.add(btnTestE);
-		return testToolBarE;
-	}
-	
-	/**
-	 * Test Method - TO BE DELETED
-	 * @return a test toolbar
-	 */
-	private JToolBar initTestToolBarW() {
-		testToolBarW.setFloatable(true);
-		btnTestW.setCommand(null);
-		//btnTestW.addActionListener(this);
-		testToolBarW.add(btnTestW);
-		return testToolBarW;
-	}
-	
+		
 	/**
 	 * Returns the Help menu
 	 * @return the Help menu
@@ -479,29 +553,126 @@ public class InsaneInterface extends Interface {
 	private JMenu getMenuHelp(){
 		return menuHelp;
 	}
-	
+
 	/**
-	 * TEST METHOD - TO BE DELETE
-	 * @return the File toolbar
+	 * Returns the File menu
+	 * @return the File menu
 	 */
-	private JToolBar getTestToolBarN(){
-		return testToolBarN;
+	public JMenu getMenuFile() {
+		return menuFile;
+	}
+
+	/**
+	 * Returns the Open menu
+	 * @return the Open menu
+	 */
+	public JMenu getMenuOpen() {
+		return menuOpen;
 	}
 	
 	/**
-	 * TEST METHOD - TO BE DELETE
-	 * @return the File toolbar
+	 * Returns the itemClose CmdMenu
+	 * @return the itemClose CmdMenu
 	 */
-	private JToolBar getTestToolBarE(){
-		return testToolBarE;
+	public CmdMenu getItemClose() {
+		return itemClose;
 	}
-	
+
 	/**
-	 * TEST METHOD - TO BE DELETE
-	 * @return the File toolbar
+	 * Returns the itemExit CmdMenu
+	 * @return the itemExit CmdMenu
 	 */
-	private JToolBar getTestToolBarW(){
-		return testToolBarW;
+	public CmdMenu getItemExit() {
+		return itemExit;
+	}
+
+	/**
+	 * Returns the itemNew CmdMenu
+	 * @return the itemNew CmdMenu
+	 */
+	public CmdMenu getItemNew() {
+		return itemNew;
+	}
+
+	/**
+	 * Returns the itemNew CmdMenu
+	 * @return the itemNew CmdMenu
+	 */
+	public CmdMenu getItemOpenGeometry() {
+		return itemOpenGeometry;
+	}
+
+	/**
+	 * Returns the itemOpenMesh CmdMenu
+	 * @return the itemOpenMesh CmdMenu
+	 */
+	public CmdMenu getItemOpenMesh() {
+		return itemOpenMesh;
+	}
+
+	/**
+	 * Returns the itemOpenResults CmdMenu
+	 * @return the itemOpenResults CmdMenu
+	 */
+	public CmdMenu getItemOpenResults() {
+		return itemOpenResults;
+	}
+
+	/**
+	 * Returns the itemOpenSolution CmdMenu
+	 * @return the itemOpenSolution CmdMenu
+	 */
+	public CmdMenu getItemOpenSolution() {
+		return itemOpenSolution;
+	}
+
+	/**
+	 * Returns the itemSave CmdMenu
+	 * @return the itemSave CmdMenu
+	 */
+	public CmdMenu getItemSave() {
+		return itemSave;
+	}
+
+	/**
+	 * Returns the itemSaveAs CmdMenu
+	 * @return the itemSaveAs CmdMenu
+	 */
+	public CmdMenu getItemSaveAs() {
+		return itemSaveAs;
+	}
+
+	public CmdMenu getItemFemBinaryFiles() {
+		return itemFemBinaryFiles;
+	}
+
+	public void setItemFemBinaryFiles(CmdMenu itemFemBinaryFiles) {
+		InsaneInterface.itemFemBinaryFiles = itemFemBinaryFiles;
+	}
+
+	public CmdMenu getItemLoadFemBinFiles() {
+		return itemLoadFemBinFiles;
+	}
+
+	public void setItemLoadFemBinFiles(CmdMenu itemLoadFemBinFiles) {
+		InsaneInterface.itemLoadFemBinFiles = itemLoadFemBinFiles;
+	}
+
+	public CmdMenu getItemLoadPostpXMLFile() {
+		return itemLoadPostpXMLFile;
+	}
+
+	public void setItemLoadPostpXMLFile(CmdMenu itemLoadPostpXMLFile) {
+		InsaneInterface.itemLoadPostpXMLFile = itemLoadPostpXMLFile;
+	}
+
+	public CmdMenu getItemPostpXMLFiles() {
+		return itemPostpXMLFiles;
+	}
+
+	public void setItemPostpXMLFiles(CmdMenu itemPostpXMLFiles) {
+		InsaneInterface.itemPostpXMLFiles = itemPostpXMLFiles;
 	}
 	
-}
+//  ****************************************************************************	
+}// end class

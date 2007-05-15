@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog;
 
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.Frame;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -45,9 +44,7 @@ import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.VertexViewState;
 
@@ -92,7 +89,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
     private JTextField fontColorField;
     // End of variables declaration                   
 	
-    private DesktopPostp desktop;
+    private InternalInterfacePostp intFrame;
 	private PostpViewState state;
     
     /**
@@ -106,9 +103,10 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
     }
     
     /** Creates new form FaceSettingsDialog */
-	public VerticesSettingsDialog(ViewState vs,Frame parent, boolean modal) {
-		super(parent, modal);
-		this.state = (PostpViewState)vs;
+	public VerticesSettingsDialog(InternalInterfacePostp parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		this.intFrame = parent;
+		this.state = (PostpViewState)this.intFrame.getView().getViewState();
 		initComponents();
 	}
     
@@ -126,9 +124,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 		
 		this.setResizable(false);
 		this.setTitle("Vertices Settings Dialogs");
-		this.setLocationRelativeTo(this.desktop);
-		//Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		//this.setIconImage(ico);
+		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     	
         labelSettingsPanel = new JPanel();
@@ -504,9 +500,9 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 	
 	private void approvedPerform(){
 		if(allWindowsCheckBox.isSelected()){
-			for(int i=0;i<this.desktop.getDesktop().getAllFrames().length;i++){
-				if(this.desktop.getDesktop().getAllFrames()[i] instanceof InterfacePostp){
-					VertexViewState vertexState = ((PostpViewState)((InterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getViewState()).getVertexViewState();
+			for(int i=0;i<(this.intFrame.getOwner().getDesktop()).getAllFrames().length;i++){
+				if((this.intFrame.getOwner().getDesktop()).getAllFrames()[i] instanceof InternalInterfacePostp){
+					VertexViewState vertexState = ((PostpViewState)((InternalInterfacePostp)(this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView().getViewState()).getVertexViewState();
 					vertexState.setTextFont((String)this.fontComboBox.getSelectedItem());
 					vertexState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 					if(plainRadioButton.isSelected()){
@@ -534,14 +530,14 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 					vertexState.setMarkStateSize(Integer.parseInt(this.markStateSizeTextField.getText()));
 					vertexState.setMarkStateColor(this.verticesStateColorField.getBackground());
 					
-					((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getAllFrames()[i]).getView().getDrawingArea().repaint();
-					this.desktop.repaint();
+					((InternalInterfacePostp)(this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView().getDrawingArea().repaint();
+					this.intFrame.repaint();
 					
 				}
 			}
 			
 		}else if(selectedWindowCheckBox.isSelected()){
-			VertexViewState vertexState = ((PostpViewState)((InterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getViewState()).getVertexViewState();
+			VertexViewState vertexState = ((PostpViewState)this.intFrame.getView().getViewState()).getVertexViewState();
 			vertexState.setTextFont((String)this.fontComboBox.getSelectedItem());
 			vertexState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 			if(plainRadioButton.isSelected()){
@@ -568,9 +564,8 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 			vertexState.setMarkStateSize(Integer.parseInt(this.markStateSizeTextField.getText()));
 			vertexState.setMarkStateColor(this.verticesStateColorField.getBackground());
 		
-			((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
-			this.desktop.repaint();
-			
+			this.intFrame.getView().getDrawingArea().repaint();
+			this.intFrame.repaint();
 		}
 		
 	}
@@ -597,15 +592,6 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
             }
         });
     }
-
-	public DesktopPostp getDesktop() {
-		return desktop;
-	}
-
-	public void setDesktop(DesktopPostp desktop) {
-		this.desktop = desktop;
-	}
-    
     
 //************************************************************************************************************************
 }//end of this class

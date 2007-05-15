@@ -32,7 +32,7 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  *
@@ -40,13 +40,13 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
  */
 public class ZoomAllCommand implements Command {
 	
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     
 //*****************************************************************************
 	
     /** Creates new ZoomAllCommand */
     public ZoomAllCommand(JInternalFrame parent) {
-        this.parent =(InterfacePostp)parent;
+        this.parent =(InternalInterfacePostp)parent;
     }
     
     /** Creates new ZoomAllCommand */
@@ -68,11 +68,11 @@ public class ZoomAllCommand implements Command {
 	
     public void undo() {}
 
-	public InterfacePostp getParent() {
+	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
-	public void setParent(InterfacePostp parent) {
+	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
     

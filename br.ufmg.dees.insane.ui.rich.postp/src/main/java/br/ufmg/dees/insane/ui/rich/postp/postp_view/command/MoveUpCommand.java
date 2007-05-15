@@ -27,8 +27,7 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -42,11 +41,8 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class MoveUpCommand implements Command {
 	
-	private DesktopPostp parent;
-	private InterfacePostp intFrame;
+	private InternalInterfacePostp parent;
 	private Translation translation;
-    
-//*****************************************************************************
 	
     /**
      * Creates new ExitCommand
@@ -54,26 +50,26 @@ public class MoveUpCommand implements Command {
      * @see gui.command.Command#execute()
      * @param parent The JFrame parent.
      */
-    public MoveUpCommand(DesktopPostp parent) {
+    public MoveUpCommand(InternalInterfacePostp parent) {
         this.parent = parent;
-        this.translation = new Translation(0,parent.getSetMoveStepField().getValue(),0);
+        this.translation = new Translation(0,InternalInterfacePostp.getSetMoveStepField().getValue(),0);
     }
     
     public MoveUpCommand() {
         this.translation = new Translation(0,1,0);
     }
 	
-   
-//*****************************************************************************
-	
     /**
      * Closes the model and exits the system.
      */
     public void execute() {
-    	 this.translation = new Translation(0,((DesktopPostp)((InterfacePostp)this.intFrame).getDesktop()).getSetMoveStepField().getValue(),0);
-		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
-		intFrame.getView().getController().compose();
-		intFrame.getView().getDrawingArea().repaint();
+    	
+    	System.out.print("sdgfaela");
+    	
+    	this.translation = new Translation(0,InternalInterfacePostp.getSetMoveStepField().getValue(),0);
+		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
+		parent.getView().getController().compose();
+		parent.getView().getDrawingArea().repaint();
      }
 	
 //*****************************************************************************
@@ -92,22 +88,15 @@ public class MoveUpCommand implements Command {
     public void redo() {
     }
 
-	public DesktopPostp getParent() {
+	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
-	public void setParent(DesktopPostp parent) {
+	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
-	public InterfacePostp getIntFrame() {
-		return intFrame;
-	}
-
-	public void setIntFrame(InterfacePostp intFrame) {
-		this.intFrame = intFrame;
-	}
+	
     
 //*****************************************************************************
 }
-

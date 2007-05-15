@@ -32,8 +32,7 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 import java.awt.Color;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -43,13 +42,13 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class NodesSelectionCommand implements Command {
 	
-	private DesktopPostp parent;
+	private InternalInterfacePostp parent;
 	private PostpViewState state;
     
 //*****************************************************************************
 	
     /** Creates new GridCommand */
-    public NodesSelectionCommand(DesktopPostp parent) {
+    public NodesSelectionCommand(InternalInterfacePostp parent) {
     	this.parent = parent;
     }
     
@@ -62,13 +61,13 @@ public class NodesSelectionCommand implements Command {
 	
     public void execute() {
     	Color c = new Color(238,238,238);
-        this.state = (PostpViewState)((InterfacePostp)((DesktopPostp)parent).getDesktop().getSelectedFrame()).getView().getViewState();
+        this.state = (PostpViewState)(parent.getView().getViewState());
     	if(this.state.getSelectionViewState().isNodesSelected()){
      	   this.state.getSelectionViewState().setNodesSelected(false); 
-     	  ((DesktopPostp)parent).getNodalSelectionButton().setBackground(c);
+     	  InternalInterfacePostp.getNodalSelectionButton().setBackground(c);
         }else{
      	   this.state.getSelectionViewState().setNodesSelected(true); 
-     	  ((DesktopPostp)parent).getNodalSelectionButton().setBackground(Color.cyan);
+     	  InternalInterfacePostp.getNodalSelectionButton().setBackground(Color.cyan);
         }
        
     }
@@ -82,6 +81,14 @@ public class NodesSelectionCommand implements Command {
 	
     public void redo() {
     }
+
+	public InternalInterfacePostp getParent() {
+		return parent;
+	}
+
+	public void setParent(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
 	
     
 //*****************************************************************************

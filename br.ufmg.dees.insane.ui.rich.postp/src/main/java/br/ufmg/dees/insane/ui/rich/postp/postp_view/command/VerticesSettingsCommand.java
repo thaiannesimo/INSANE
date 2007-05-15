@@ -29,40 +29,28 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.VerticesSettingsDialog;
 
 public class VerticesSettingsCommand implements Command {
 	 
-	private DesktopPostp parent;
+	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
-	private ViewState vs;
 	
 	/** Creates new MeshStateListCommand */
-	public VerticesSettingsCommand(DesktopPostp parent) {
-		this.parent = (DesktopPostp)parent;
-		this.vs = ((DesktopPostp)parent).getView().getViewState();
+	public VerticesSettingsCommand(InternalInterfacePostp parent) {
+		this.intFrame = parent;
 	}
 
-//	************************************************************************************************************************	
-	
 	public void execute() {
-		this.vs = (PostpViewState)((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getViewState();
-		VerticesSettingsDialog dlg = new VerticesSettingsDialog(this.vs,new JFrame(), true);
-		dlg.setDesktop(this.parent);
+		VerticesSettingsDialog dlg = new VerticesSettingsDialog(intFrame, true);
 		dlg.setVisible(true);
 	}
 	
-//************************************************************************************************************************	
 	public void undo() {
 	}
 	
@@ -102,8 +90,4 @@ public class VerticesSettingsCommand implements Command {
 	}
 	
 //*************************************************************************************************************************	
-
 }
-
-
-

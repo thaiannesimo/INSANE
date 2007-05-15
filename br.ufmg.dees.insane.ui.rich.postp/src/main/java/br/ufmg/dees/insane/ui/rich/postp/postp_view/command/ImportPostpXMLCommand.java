@@ -28,17 +28,16 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 import java.io.File;
 
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.view.ModelList;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.persistence.PostpPersistence.PostpPersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 
 /**
  * This class is an implementation of the interface Command.
@@ -52,7 +51,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
  */
 public class ImportPostpXMLCommand implements Command {
     
-    private DesktopPostp parent;
+    private InsaneInterface owner;
     private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "XML Files");
     private PostpModel postpModel;
@@ -65,8 +64,8 @@ public class ImportPostpXMLCommand implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public ImportPostpXMLCommand(JFrame parent) {
-        this.parent = (DesktopPostp)parent;
+    public ImportPostpXMLCommand(InsaneInterface parent) {
+        this.owner = parent;
         fileChooser.setFileFilter(filter);
     }
     
@@ -79,7 +78,7 @@ public class ImportPostpXMLCommand implements Command {
      */
     public void execute() {
 		fileChooser.setDialogTitle("Import XML");
-		int retVal = fileChooser.showDialog(parent, "Import");
+		int retVal = fileChooser.showDialog(owner, "Import");
         if (retVal == JFileChooser.APPROVE_OPTION) {
         	//Getting the file name
             String s = fileChooser.getSelectedFile().getName();
@@ -100,7 +99,7 @@ public class ImportPostpXMLCommand implements Command {
                 fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
             }
             
-            parent.setInterface();
+            owner.setInitialInterface();
 
 	            PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 	            p.fillInsaneFromFile(fileChooser.getSelectedFile()+"");
@@ -112,32 +111,32 @@ public class ImportPostpXMLCommand implements Command {
 	            postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".xml",""));
 	            postpModel.addStep(step);
 				
-	         if(((ModelList)this.parent.getModelList()).getModelList().containsKey(postpModel.getLabel())){
+	         if(ModelList.modelList.containsKey(postpModel.getLabel())){
 	          
-	        	((DesktopPostp)this.parent).getModelList().removeModel(postpModel.getLabel());
-	            ((DesktopPostp)this.parent).getModelList().putModel(postpModel.getLabel(),postpModel);
+	        	 ModelList.modelList.remove(postpModel.getLabel());
+	        	 ModelList.modelList.put(postpModel.getLabel(),postpModel);
 	            
-	            InterfacePostp intFrame = new InterfacePostp();
+	            InternalInterfacePostp intFrame = new InternalInterfacePostp();
 	            intFrame.validate();
 	            intFrame.setPostpModel(postpModel);
 	            intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
 	            intFrame.setTitle(postpModel.getLabel());
-	            (this.parent).addInternalFrame(intFrame);
+	            this.owner.addInternalFrame(intFrame);
 	            intFrame.toFront();
 	            
 			 	String message = "A model with same name was found and overrided!"; 
-				JOptionPane.showMessageDialog(parent, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 	            
 			}else{
 	           
-				((DesktopPostp)this.parent).getModelList().putModel(postpModel.getLabel(),postpModel);
+				ModelList.modelList.put(postpModel.getLabel(),postpModel);
 	            
-	            InterfacePostp intFrame = new InterfacePostp();
+				InternalInterfacePostp intFrame = new InternalInterfacePostp();
 	            intFrame.validate();
 	            intFrame.setPostpModel(postpModel);
 	            intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
 	            intFrame.setTitle(postpModel.getLabel());
-	            (this.parent).addInternalFrame(intFrame);
+	            this.owner.addInternalFrame(intFrame);
 	            intFrame.toFront();
 			}
 		 	

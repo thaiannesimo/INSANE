@@ -28,14 +28,14 @@
 
 package br.ufmg.dees.insane.ui.rich.insaneSolver;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 
@@ -46,12 +46,12 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 public class ShowMeshState implements Runnable{
 	private FemModelToPostpModel parser;
 	private StepPostp postpStep;
-	private DesktopPostp parent;
+	private InsaneInterface parent;
 	private PersistenceAsXML p;
 	private SynchronizedSettings synchSettings;
 	private String modelLabel;
 	
-	public ShowMeshState(DesktopPostp parent, PersistenceAsXML p,PersistenceAsInsane o){
+	public ShowMeshState(InsaneInterface parent, PersistenceAsXML p,PersistenceAsInsane o){
 		this.parent = parent;
 		this.p = p;
 	}
@@ -64,7 +64,7 @@ public class ShowMeshState implements Runnable{
 			(p.getModel()).addObserver(parser);
 			postpStep = parser.getStepPostp(); 
 			postpStep.setLabel("Model");
-			InterfacePostp intFrame = new InterfacePostp();
+			InternalInterfacePostp intFrame = new InternalInterfacePostp();
 			intFrame.setTitle("Model");
 			intFrame.validate();
 			
@@ -84,7 +84,7 @@ public class ShowMeshState implements Runnable{
 			(this.parent).addInternalFrame(intFrame);
 			intFrame.toFront();	
 			
-			this.parent.setInterface();
+			//this.parent.setInterface();
 			parser.addObserver(intFrame);
 			
 		}catch (Exception e){

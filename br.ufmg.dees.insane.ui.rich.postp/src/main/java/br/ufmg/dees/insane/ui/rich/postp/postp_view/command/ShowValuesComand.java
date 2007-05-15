@@ -32,13 +32,12 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 import java.awt.Point;
 import java.awt.Toolkit;
 
-import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * This class ia an implementation of Command interface.
@@ -54,12 +53,12 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
  * drawingArea.setClickedCommand(selectCmd);
  *</pre>
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque
  * @see    DrawingArea#getViewPoint
  */
 public class ShowValuesComand implements Command {
     
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
 	
     /**
      * Creates new SelectCommand and gets the
@@ -68,10 +67,9 @@ public class ShowValuesComand implements Command {
      * @param   parent The parent JFrame
      * @see    Interface#getDrawing
      */
-    public ShowValuesComand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+    public ShowValuesComand(InternalInterfacePostp parent) {
+        this.parent = parent;
     }
-    
 	
     /**
      * Gets the DrawingArea current view point and calls
@@ -92,15 +90,11 @@ public class ShowValuesComand implements Command {
         }
     }
     
-//*****************************************************************************
-	
     /**
      * Impossible to undo - not implemented.
      */
     public void undo() {}
     
-//*****************************************************************************
-	
     /**
      * Impossible to redo - not implemented.
      */

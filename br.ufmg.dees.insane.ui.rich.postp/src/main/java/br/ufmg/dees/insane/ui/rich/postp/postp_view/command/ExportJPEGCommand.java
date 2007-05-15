@@ -33,13 +33,12 @@ import javax.imageio.ImageIO;
 import javax.imageio.ImageWriter;
 import javax.imageio.stream.ImageOutputStream;
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
+import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
 
 /**
@@ -53,12 +52,10 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  */
 public class ExportJPEGCommand implements Command {
     
-    private DesktopPostp parent;
+    private JInternalFrame parent;
     private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"jpg", "jpeg"}, "JPEG Files");
 	private boolean validFile;
-    
-//*****************************************************************************
 	
     /**
      * Creates new ExportJPEGCommand
@@ -66,12 +63,10 @@ public class ExportJPEGCommand implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public ExportJPEGCommand(JFrame parent) {
-        this.parent = (DesktopPostp)parent;
+    public ExportJPEGCommand(JInternalFrame parent) {
+        this.parent = parent;
         fileChooser.setFileFilter(filter);
     }
-    
-//*****************************************************************************
 	
     /**
      * Calls the file chooser an encode the drawing as a JPEG image.
@@ -126,13 +121,11 @@ public class ExportJPEGCommand implements Command {
 			ImageOutputStream ios = ImageIO.createImageOutputStream(fileChooser.getSelectedFile());
 			writer.setOutput(ios);
 			//getting and writing the buffered image in the output stream
-			
-			if((((DesktopPostp)parent).getDesktop()).getSelectedFrame()instanceof InterfacePostp){
-				writer.write(((InterfacePostp)(((DesktopPostp)parent).getDesktop()).getSelectedFrame()).getView().getDrawingArea().getImage());
-			}else if((((DesktopPostp)parent).getDesktop()).getSelectedFrame()instanceof InterfaceXYPlot){
-				writer.write(((InterfaceXYPlot)(((DesktopPostp)parent).getDesktop()).getSelectedFrame()).getView().getDrawingArea().getImage());	
+			if(this.parent instanceof InternalInterfacePostp){
+				writer.write(((InternalInterfacePostp)this.parent).getView().getDrawingArea().getImage());
+			}else if(parent instanceof InterfaceXYPlot){
+				writer.write(((InterfaceXYPlot)parent).getView().getDrawingArea().getImage());	
 			}
-
 			writer.reset();
 		} catch (IllegalArgumentException e) {
 			System.out.println("One of the arguments to write image is null");
@@ -141,17 +134,12 @@ public class ExportJPEGCommand implements Command {
 			System.out.println("Exception occured in I/O");
 			ie.printStackTrace();
 		}
-		
     }
     
-//*****************************************************************************
-	
     /**
      * Impossible to undo - not implemented.
      */
     public void undo() {}
-    
-//*****************************************************************************
 	
     /**
      * Impossible to redo - not implemented.

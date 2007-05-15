@@ -25,11 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.DisplayDialog;
 
 /**
@@ -43,9 +40,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.DisplayDialog;
  */
 public class DisplayCommand implements Command {
     
-    private DesktopPostp parent;
-	
-//*****************************************************************************
+    private InternalInterfacePostp intFrame;
 	
     /**
      * Creates new ExitCommand
@@ -53,30 +48,23 @@ public class DisplayCommand implements Command {
      * @see gui.command.Command#execute()
      * @param parent The JFrame parent.
      */
-    public DisplayCommand(JFrame parent) {
-        this.parent = (DesktopPostp)parent;
+    public DisplayCommand(InternalInterfacePostp parent) {
+        this.intFrame = parent;
     }
-	
-//*****************************************************************************
 	
     /**
      * Closes the model and exits the system.
      */
     public void execute() {
-    	
-    	DisplayDialog dlg = new DisplayDialog(parent,((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getViewState());
+    	DisplayDialog dlg = new DisplayDialog(intFrame);
     	dlg.setVisible(true);
      }
-	
-//*****************************************************************************
 	
     /**
      * Impossible to undo - Not implemented.
      */
     public void undo() {
     }
-	
-//*****************************************************************************
 	
     /**
      * Impossible to redo - Not implemented.

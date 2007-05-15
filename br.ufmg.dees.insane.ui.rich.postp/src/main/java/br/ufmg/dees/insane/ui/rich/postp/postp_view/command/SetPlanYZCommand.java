@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class SetPlanYZCommand implements Command {
     
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     private Projection projection;
     private RotationInY rotY;
     
@@ -58,7 +58,7 @@ public class SetPlanYZCommand implements Command {
      * @param parent The JFrame parent.
      */
     public SetPlanYZCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+        this.parent = (InternalInterfacePostp)parent;
         this.projection = new Axonometric(0,0);
         rotY = new RotationInY(90);
     }
@@ -98,11 +98,11 @@ public class SetPlanYZCommand implements Command {
     public void redo() {
     }
 
-	public InterfacePostp getParent() {
+	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
-	public void setParent(InterfacePostp parent) {
+	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
     

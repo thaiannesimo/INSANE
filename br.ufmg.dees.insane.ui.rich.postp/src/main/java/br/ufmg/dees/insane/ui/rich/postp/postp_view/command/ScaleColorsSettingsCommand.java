@@ -29,30 +29,24 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JDesktopPane;
-import javax.swing.JFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.ScaleColorsSettingsDialog;
 
 public class ScaleColorsSettingsCommand implements Command {
 	 
-	private DesktopPostp parent;
+	private InternalInterfacePostp intFrame;
 	
 	/** Creates new MeshStateListCommand */
-	public ScaleColorsSettingsCommand(JFrame parent) {
-		this.parent = (DesktopPostp)parent;
+	public ScaleColorsSettingsCommand(InternalInterfacePostp parent) {
+		this.intFrame = parent;
 	}
-
-//	************************************************************************************************************************	
 	
 	public void execute() {
-		ScaleColorsSettingsDialog dlg = new ScaleColorsSettingsDialog(((JDesktopPane)parent.getDesktop()).getSelectedFrame());
+		ScaleColorsSettingsDialog dlg = new ScaleColorsSettingsDialog(this.intFrame);
 		dlg.setVisible(true);
 	}
-	
-//************************************************************************************************************************	
+
 	public void undo() {
 	}
 	
@@ -60,7 +54,6 @@ public class ScaleColorsSettingsCommand implements Command {
 	}
 	
 //*************************************************************************************************************************	
-
 }
 
 

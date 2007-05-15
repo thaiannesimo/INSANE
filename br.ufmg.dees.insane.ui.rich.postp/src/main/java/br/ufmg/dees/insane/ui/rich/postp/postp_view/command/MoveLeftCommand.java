@@ -27,8 +27,7 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -42,8 +41,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class MoveLeftCommand implements Command {
     
-	private DesktopPostp parent;
-	private InterfacePostp intFrame;
+	private InternalInterfacePostp parent;
 	private Translation translation;
 //*****************************************************************************
 	
@@ -51,9 +49,9 @@ public class MoveLeftCommand implements Command {
      * @see gui.command.Command#execute()
      * @param parent The JFrame parent.
      */
-    public MoveLeftCommand(DesktopPostp parent) {
+    public MoveLeftCommand(InternalInterfacePostp parent) {
         this.parent = parent;
-        this.translation = new Translation(0,parent.getSetMoveStepField().getValue(),0);
+        this.translation = new Translation(0,InternalInterfacePostp.getSetMoveStepField().getValue(),0);
     }
     
     public MoveLeftCommand() {
@@ -66,10 +64,10 @@ public class MoveLeftCommand implements Command {
      * Closes the model and exits the system.
      */
     public void execute() {
-		this.translation = new Translation(-((DesktopPostp)((InterfacePostp)this.intFrame).getDesktop()).getSetMoveStepField().getValue(),0,0);
-		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
-		intFrame.getView().getController().compose();
-		intFrame.getView().getDrawingArea().repaint();
+		this.translation = new Translation(-InternalInterfacePostp.getSetMoveStepField().getValue(),0,0);
+		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
+		parent.getView().getController().compose();
+		parent.getView().getDrawingArea().repaint();
      }
 	
 //*****************************************************************************
@@ -88,21 +86,15 @@ public class MoveLeftCommand implements Command {
     public void redo() {
     }
 
-	public InterfacePostp getIntFrame() {
-		return intFrame;
-	}
-
-	public void setIntFrame(InterfacePostp intFrame) {
-		this.intFrame = intFrame;
-	}
-
-	public DesktopPostp getParent() {
+	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
-	public void setParent(DesktopPostp parent) {
+	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
+
+	
     
 //*****************************************************************************
 }

@@ -29,8 +29,7 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -44,7 +43,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class SetRotationZCommand implements Command {
     
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     private RotationInZ rotation;
     
 //*****************************************************************************
@@ -56,7 +55,7 @@ public class SetRotationZCommand implements Command {
      * @param parent The JFrame parent.
      */
     public SetRotationZCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+        this.parent = (InternalInterfacePostp)parent;
         //this.rotation = new RotationInZ(((PostpViewState)this.parent.getView().getViewState()).getGeoTransformViewState().getAngleStep());
     }
     
@@ -69,7 +68,7 @@ public class SetRotationZCommand implements Command {
      * Closes the model and exits the system.
      */
     public void execute() {
-        this.rotation = new RotationInZ( ((DesktopPostp)((InterfacePostp)this.parent).getDesktop()).getSetAngleStepField().getValue());
+        this.rotation = new RotationInZ(InternalInterfacePostp.getSetAngleStepField().getValue());
     	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation);
     	if(this.parent.getView().getViewState().isDistort()){
     		parent.getView().getController().fit();
@@ -97,11 +96,11 @@ public class SetRotationZCommand implements Command {
     public void redo() {
     }
 
-	public InterfacePostp getParent() {
+	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
-	public void setParent(InterfacePostp parent) {
+	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
     

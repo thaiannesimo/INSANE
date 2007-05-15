@@ -29,33 +29,32 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.GeneralSettingsDialog;
 
 public class GeneralSettingsCommand implements Command {
 	 
-	private DesktopPostp parent;
+	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
 	private ViewState vs;
 	
 	/** Creates new MeshStateListCommand */
-	public GeneralSettingsCommand(JFrame parent) {
-		this.parent = (DesktopPostp)parent;
-		this.vs = ((DesktopPostp)parent).getView().getViewState();
+	public GeneralSettingsCommand(InternalInterfacePostp parent) {
+		this.parent = (InternalInterfacePostp)parent;
+		this.vs = parent.getView().getViewState();
 	}
 
 //	************************************************************************************************************************	
 	
 	public void execute() {
 		GeneralSettingsDialog dlg = new GeneralSettingsDialog(this.vs);
-		dlg.setDesktop(this.parent);
+		dlg.setDesktop((InsaneInterface)this.parent.getOwner());
 	}
 	
 //************************************************************************************************************************	

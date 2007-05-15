@@ -29,33 +29,26 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since December 2006
  */
 public class GaussMeshCommand implements Command {
 	
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     
-//*****************************************************************************
-	
     /** Creates new GridCommand */
-    public GaussMeshCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+    public GaussMeshCommand(InternalInterfacePostp parent) {
+        this.parent = parent;
     }
 	
-//*****************************************************************************
-	
     public void execute() {
-            
         if (((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().isGaussMeshOn()) {
             ((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussMeshOn(false);
             parent.getView().getDrawingArea().setRepainting(false);
@@ -71,12 +64,8 @@ public class GaussMeshCommand implements Command {
          
     }
     
-//*****************************************************************************
-	
     public void undo() {
     }
-	
-//*****************************************************************************
 	
     public void redo() {
     }

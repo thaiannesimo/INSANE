@@ -29,10 +29,8 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -42,28 +40,20 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class SetAngleStepCommand implements Command {
 	
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     
-//*****************************************************************************
-	
     /** Creates new GridCommand */
-    public SetAngleStepCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+    public SetAngleStepCommand(InternalInterfacePostp parent) {
+        this.parent = parent;
     }
 	
-//*****************************************************************************
-	
     public void execute() {
-    	((PostpViewState)this.parent.getView().getViewState()).getGeoTransformViewState().setAngleStep(this.parent.getDesktop().getSetAngleStepField().getValue());
+    	((PostpViewState)this.parent.getView().getViewState()).getGeoTransformViewState().setAngleStep(InternalInterfacePostp.getSetAngleStepField().getValue());
  		this.parent.getView().getDrawingArea().repaint();
     }
     
-//*****************************************************************************
-	
     public void undo() {
     }
-	
-//*****************************************************************************
 	
     public void redo() {
     }

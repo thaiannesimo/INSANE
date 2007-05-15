@@ -47,7 +47,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LastZoomCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ZoomAllCommand;
@@ -67,7 +67,7 @@ public final class StateSettingsDialog extends TabbedDialog {
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private InterfacePostp parent;
+	private InternalInterfacePostp parent;
     private JPanel generalPane = new JPanel();
     private JPanel limitsPane = new JPanel();
     private JPanel gridPane = new JPanel();
@@ -116,14 +116,14 @@ public final class StateSettingsDialog extends TabbedDialog {
      * @param parent The parent of the class.
      * @see xyplot_view.DesktopPostp
      */
-    public StateSettingsDialog(InterfacePostp  parent, PostpViewState s) {
+    public StateSettingsDialog(InternalInterfacePostp  parent) {
         this.parent = parent;
-        state = s;
+        this.state = (PostpViewState)this.parent.getView().getViewState();
 		
-		svdX = s.getLimits().x;
-		svdY = s.getLimits().y;
-		svdW = s.getLimits().width;
-		svdH = s.getLimits().height;
+		svdX = this.state.getLimits().x;
+		svdY = this.state.getLimits().y;
+		svdW = this.state.getLimits().width;
+		svdH = this.state.getLimits().height;
 		
         setUpFormat();
 		

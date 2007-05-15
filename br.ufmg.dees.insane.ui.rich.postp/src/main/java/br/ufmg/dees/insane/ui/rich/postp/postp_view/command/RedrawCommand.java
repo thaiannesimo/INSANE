@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /** The redraw command.
  *
@@ -37,13 +37,13 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
  */
 public class RedrawCommand implements Command {
 	
-	private InterfacePostp parent;
+	private InternalInterfacePostp parent;
     
 //*****************************************************************************
 	
     /** Constructor method */
     public RedrawCommand(JInternalFrame parent) {
-    	this.parent = (InterfacePostp)parent;
+    	this.parent = (InternalInterfacePostp)parent;
     }
     
     /** Constructor method */
@@ -57,8 +57,8 @@ public class RedrawCommand implements Command {
     public void execute() {
         parent.getView().getController().compose();
 		parent.getView().getDrawingArea().removeAllCommands();
-		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
-		parent.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(parent));
+		//parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
+		//parent.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(parent));
 		parent.getView().getDrawingArea().repaint();
 		parent.getView().getDrawingArea().setCursor();
 	}
@@ -75,11 +75,11 @@ public class RedrawCommand implements Command {
     public void undo() {
     }
 
-	public InterfacePostp getParent() {
+	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
-	public void setParent(InterfacePostp parent) {
+	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
     

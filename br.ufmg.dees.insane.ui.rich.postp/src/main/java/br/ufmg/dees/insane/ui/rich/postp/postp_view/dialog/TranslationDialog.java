@@ -43,7 +43,6 @@ import java.util.Locale;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
@@ -51,7 +50,7 @@ import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.ScaleTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 
@@ -81,14 +80,14 @@ public class TranslationDialog extends JFrame {
 	private JSeparator jSeparator2;
 	// End of variables declaration                   
 	
-	private InterfacePostp parent;
+	private InternalInterfacePostp intFrame;
 	private Translation translation;
 	
 	private NumberFormat numberFormat;
 	
 	/** Creates new form TraslationDialog */
-	public TranslationDialog(JInternalFrame parent) {
-		this.parent = (InterfacePostp)parent;
+	public TranslationDialog(InternalInterfacePostp parent) {
+		this.intFrame = parent;
 		this.translation = new Translation(1,1,0);
 		initComponents();
 	}
@@ -113,7 +112,7 @@ public class TranslationDialog extends JFrame {
 		this.setMaximumSize(new Dimension(400,200));
 		this.setPreferredSize(new Dimension(400,200));
 		this.setResizable(false);
-		this.setLocationRelativeTo(parent.getDesktop());
+		this.setLocationRelativeTo(intFrame.getOwner());
 		this.setAlwaysOnTop(true);
 		setUpFormat();
 		
@@ -278,43 +277,43 @@ public class TranslationDialog extends JFrame {
 	
 	public void up(){
 		this.translation = new Translation(0,this.stepTextField.getValue(),0);
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
+		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
+		intFrame.getView().getController().compose();
+		intFrame.getView().getDrawingArea().repaint();
 	}
 	
 	public void down(){
 		this.translation = new Translation(0,-this.stepTextField.getValue(),0);
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
+		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
+		intFrame.getView().getController().compose();
+		intFrame.getView().getDrawingArea().repaint();
 	}
 	
 	public void left(){
 		this.translation = new Translation(-this.stepTextField.getValue(),0,0);
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
+		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
+		intFrame.getView().getController().compose();
+		intFrame.getView().getDrawingArea().repaint();
 	}
 	
 	public void right(){
 		this.translation = new Translation(this.stepTextField.getValue(),0,0);
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
+		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
+		intFrame.getView().getController().compose();
+		intFrame.getView().getDrawingArea().repaint();
 	}
 	
 	public void center(){
-		parent.getView().getController().fit();
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
+		intFrame.getView().getController().fit();
+		intFrame.getView().getController().compose();
+		intFrame.getView().getDrawingArea().repaint();
 	}
 	
 	public void scale(){
 		ScaleTransform scale = new ScaleTransform(this.scaleTextField.getValue(),this.scaleTextField.getValue(),this.scaleTextField.getValue());
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(scale);
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
+		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(scale);
+		intFrame.getView().getController().compose();
+		intFrame.getView().getDrawingArea().repaint();
 	}
 	
 	/**
@@ -337,8 +336,8 @@ public class TranslationDialog extends JFrame {
 //	}
 //	});
 //	}
-//	
 	
-}
+//************************************************************************************************	
+}//endo of this class
 
 

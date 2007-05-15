@@ -54,9 +54,9 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
 
 public class SolverInterface extends JFrame{
 	
@@ -522,7 +522,7 @@ public class SolverInterface extends JFrame{
 	}
 	
 	public void executeSynchronized() {
-		DesktopPostp frame = new DesktopPostp();
+		InsaneInterface frame = new InsaneInterface(null);
 		frame.validate();
 		//Centers the window
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();

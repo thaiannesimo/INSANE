@@ -45,8 +45,8 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.ColorsPalette;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -60,7 +60,7 @@ public final class ColorsPalete8ChooserDialog extends JFrame {
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private InterfacePostp parent;
+	private InternalInterfacePostp parent;
 	private JPanel contentPane; 
 	private JButton okButton;
 	private JButton cancelButton;
@@ -77,7 +77,7 @@ public final class ColorsPalete8ChooserDialog extends JFrame {
 	 * @param parent The parent of the class.
 	 * @see gui.Interface
 	 */
-	public ColorsPalete8ChooserDialog(InterfacePostp parent, ViewState vs) {
+	public ColorsPalete8ChooserDialog(InternalInterfacePostp parent, ViewState vs) {
 		this.parent = parent;
 		this.state = vs;
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));

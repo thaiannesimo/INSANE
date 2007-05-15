@@ -35,15 +35,15 @@ import java.io.ObjectInputStream;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.view.ModelList;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.StepModel;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 
 /**
  * This Class loads the insane postprocessor
@@ -62,7 +62,7 @@ public class LoadPostp implements Runnable{
 	
 	public void run() {
 	    try{
-	        DesktopPostp frame = new DesktopPostp();
+	    	InsaneInterface frame = new InsaneInterface(null);
 	        frame.validate();
 	        //Centers the window
 	        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -91,17 +91,17 @@ public class LoadPostp implements Runnable{
 	                    PostpModel postpModelMesh = new PostpModel();
 	                    postpModelMesh.addStep(parserPostpModel.getStepPostp());
 	                    postpModelMesh.setLabel(aux);
-	                    ((ModelList)frame.getModelList()).removeModel(postpModelMesh.getLabel());
-	                    ((ModelList)frame.getModelList()).putModel(postpModelMesh.getLabel(),postpModelMesh);
+	                    ModelList.modelList.remove(postpModelMesh.getLabel());
+	                    ModelList.modelList.put(postpModelMesh.getLabel(),postpModelMesh);
 	                    
-	                    InterfacePostp intFrame = new InterfacePostp();
+	                    InternalInterfacePostp intFrame = new InternalInterfacePostp();
 	                    intFrame.validate();
 	                    intFrame.setPostpModel(postpModelMesh);
 	                    intFrame.setModel((StepPostp)postpModelMesh.getStepList().get(0));
 	                    intFrame.setTitle(postpModelMesh.getLabel());
 	                    frame.addInternalFrame(intFrame);
 	                    intFrame.toFront();
-                        frame.setInterface();
+	                    intFrame.setInitialInterface();
 	                }else{
 	                    JOptionPane.showMessageDialog(frame, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 	                }

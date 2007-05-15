@@ -42,7 +42,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LastZoomCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ZoomAllCommand;
 
@@ -59,7 +59,7 @@ public final class LimitsSettingsDialog extends SimpleDialog {
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private InterfacePostp parent;
+	private InternalInterfacePostp parent;
     private JPanel limitsPane = new JPanel();
     
 	private double svdX;
@@ -84,14 +84,14 @@ public final class LimitsSettingsDialog extends SimpleDialog {
      * @param parent The parent of the class.
      * @see gui.Interface
      */
-    public LimitsSettingsDialog(InterfacePostp parent, ViewState s) {
+    public LimitsSettingsDialog(InternalInterfacePostp parent) {
         this.parent = parent;
-        state = s;
+        this.state = this.parent.getView().getViewState();
 		
-		svdX = s.getLimits().x;
-		svdY = s.getLimits().y;
-		svdW = s.getLimits().width;
-		svdH = s.getLimits().height;
+		svdX = this.state.getLimits().x;
+		svdY = this.state.getLimits().y;
+		svdW = this.state.getLimits().width;
+		svdH = this.state.getLimits().height;
 		
         setUpFormat();
 		

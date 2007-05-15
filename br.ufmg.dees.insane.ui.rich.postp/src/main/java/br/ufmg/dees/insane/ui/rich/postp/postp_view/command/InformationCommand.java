@@ -31,39 +31,33 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import java.util.ArrayList;
 
-import javax.swing.JFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.InformationDialog;
 
 public class InformationCommand implements Command {
 	 
-	private DesktopPostp parent;
+	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
-	private ViewState vs;
 	
 	/** Creates new MeshStateListCommand */
-	public InformationCommand(JFrame parent) {
-		this.parent = (DesktopPostp)parent;
+	public InformationCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
 	}
 
 //	************************************************************************************************************************	
 	
 	public void execute() {
 		
-		InterfacePostp intFrame = (InterfacePostp)parent.getDesktop().getSelectedFrame();
-		vs = intFrame.getView().getViewState();
+		InternalInterfacePostp intFrame = parent;
 		
-		ArrayList selection = ((InterfacePostp)parent.getDesktop().getSelectedFrame()).getView().getController().getSelection();
+		ArrayList selection = intFrame.getView().getController().getSelection();
 	
-		InformationDialog dlg = new InformationDialog(intFrame,vs,selection);
-		dlg.setDesktop(this.parent);
+		InformationDialog dlg = new InformationDialog(intFrame,selection);
+		dlg.setVisible(true);
 	
 	}
 	

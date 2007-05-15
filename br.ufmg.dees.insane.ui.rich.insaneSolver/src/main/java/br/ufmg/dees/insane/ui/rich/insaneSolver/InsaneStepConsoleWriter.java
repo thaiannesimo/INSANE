@@ -46,7 +46,6 @@ import br.ufmg.dees.insane.solution.EquilibriumPath;
 public class InsaneStepConsoleWriter extends JFrame implements Observer {
 	 
 	/**
-	 * 
 	 */
 	private static final long serialVersionUID = 1L;
 	// Variables declaration - do not modify

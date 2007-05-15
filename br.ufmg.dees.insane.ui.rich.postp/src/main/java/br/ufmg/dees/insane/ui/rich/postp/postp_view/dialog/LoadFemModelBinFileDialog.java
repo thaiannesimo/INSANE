@@ -57,16 +57,17 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadingSplashScreen;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_view.dialog.DecimalField;
 
@@ -83,7 +84,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
      */
     private static final long serialVersionUID = 1L;
     
-    private DesktopPostp parent;
+    private InsaneInterface owner;
     private PostpModel postpModel;
     private StepPostp stepPostp;
     
@@ -115,7 +116,8 @@ public final class LoadFemModelBinFileDialog extends JFrame {
     
 //*****************************************************************************
     
-    public LoadFemModelBinFileDialog() {
+    public LoadFemModelBinFileDialog(InsaneInterface parent) {
+    	this.owner = parent;
         viewState = new LoadViewState();
         fileChooser.setFileFilter(filter);
         this.init();
@@ -282,7 +284,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
                                 message += "Couldn't open file!\n";
                                 message += "There are no STPES to load!\n";
                                 message += "Use ''import command'' or set STEPS files!";
-                                JOptionPane.showMessageDialog(parent, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+                                JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
                                 close(event);
                             }
                         }
@@ -385,14 +387,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
     }
 
     /**
-     * The method set the field parent from the parameter parent.
-     * @param parent The parent to set.
-     */
-    public void setParent(DesktopPostp parent) {
-        this.parent = parent;
-    }
-
-    /**
      * The method return the state.
      * @return Returns The state.
      */
@@ -415,7 +409,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
         public void run() {
             
             if(memoryCheckBox.isSelected()){
-                 loadDialog = new LoadingDialog(parent);
+                 loadDialog = new LoadingDialog(owner);
                  loadDialog.setVisible(true);
              }
             
@@ -429,7 +423,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
             int loadCont = Integer.parseInt(name.substring(name.indexOf("STEP-")+5,name.indexOf("STEP-")+8));
             postpModel = new PostpModel();
             postpModel.setLabel(name.replaceAll("-STEP-"+fmt.format(indexName),""));
-            parent.setInterface();
+            //((InternalInterfacePostp)owner.getDesktop().getSelectedFrame()).setInitialInterface();
             
             int contFiles = 0;
             
@@ -440,13 +434,13 @@ public final class LoadFemModelBinFileDialog extends JFrame {
             
             if(memoryCheckBox.isSelected()){
                 
-                InterfacePostp intFrame;
+            	InternalInterfacePostp intFrame;
                 
                 String aux = name;
                 
                 file = fileChooser.getSelectedFile();
                  
-                if(((DesktopPostp)parent).getModelList().getModelList().containsKey(postpModel.getLabel())){
+                if(ModelList.modelList.containsKey(postpModel.getLabel())){
                     while(fileChooser.getSelectedFile().exists()){
                         file = new File(path+File.separator+aux);
                         fileChooser.setSelectedFile(file);
@@ -496,16 +490,16 @@ public final class LoadFemModelBinFileDialog extends JFrame {
                     }
                     
                     postpModel.setLabel(name.replaceAll("-STEP-"+fmt.format(indexName),""));
-                    ((DesktopPostp)parent).getModelList().removeModel(postpModel.getLabel());
-                    ((DesktopPostp)parent).getModelList().putModel(postpModel.getLabel(),postpModel);
+                    ModelList.modelList.remove(postpModel.getLabel());
+                    ModelList.modelList.put(postpModel.getLabel(),postpModel);
                     LoadingSplashScreen.getInstance().finish();
-                    intFrame = new InterfacePostp();
+                    intFrame = new InternalInterfacePostp();
                     intFrame.validate();
                     intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
                     intFrame.setPostpModel(postpModel);
                   
                     intFrame.setTitle(postpModel.getLabel());
-                    (parent).addInternalFrame(intFrame);
+                    owner.addInternalFrame(intFrame);
                     intFrame.toFront();
                     
                     loadDialog.dispose();
@@ -516,7 +510,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
                     ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setAllStepsOpt(allStepsCheckBox.isSelected());
              
                     String message = "A model with same name was found and overrided!"; 
-                    JOptionPane.showMessageDialog(parent, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
                     
                  }else{
                      
@@ -569,14 +563,14 @@ public final class LoadFemModelBinFileDialog extends JFrame {
                         }
                         postpModel.setLabel(name.replaceAll("-STEP-"+fmt.format(indexName),""));
                         LoadingSplashScreen.getInstance().finish();
-                        intFrame = new InterfacePostp();
+                        intFrame = new InternalInterfacePostp();
                         intFrame.validate();
                         intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
                         intFrame.setPostpModel(postpModel);
                         intFrame.setTitle(postpModel.getLabel());
-                        (parent).addInternalFrame(intFrame);
+                        owner.addInternalFrame(intFrame);
                         intFrame.toFront();
-                        ((DesktopPostp)parent).getModelList().putModel(postpModel.getLabel(),postpModel);
+                        ModelList.modelList.put(postpModel.getLabel(),postpModel);
                         
                         loadDialog.dispose();
 
@@ -589,7 +583,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
                 
             }else{
                 
-                InterfacePostp intFrame = new InterfacePostp();
+            	InternalInterfacePostp intFrame = new InternalInterfacePostp();
                  
                 String aux = contName;
                 file = fileChooser.getSelectedFile();

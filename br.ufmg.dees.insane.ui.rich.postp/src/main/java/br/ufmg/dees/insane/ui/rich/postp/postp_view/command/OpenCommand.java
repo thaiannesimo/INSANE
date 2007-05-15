@@ -31,16 +31,14 @@ import java.io.FileInputStream;
 import java.io.ObjectInputStream;
 
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
 
@@ -56,12 +54,10 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  */
 public class OpenCommand implements Command {
     
-    private DesktopPostp parent;
+    private InternalInterfacePostp parent;
     private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
     private boolean validFile;
-	
-//*****************************************************************************
 	
     /**
      * Creates new OpenCommand
@@ -69,13 +65,11 @@ public class OpenCommand implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public OpenCommand(JFrame parent) {
-        this.parent = (DesktopPostp)parent;
+    public OpenCommand(InternalInterfacePostp parent) {
+        this.parent = parent;
         fileChooser.setFileFilter(filter);
     }
     
-//*****************************************************************************
-	
     /**
      * Calls the file chooser and opens a stored model.
      *
@@ -84,7 +78,6 @@ public class OpenCommand implements Command {
     public void execute() {
     		validFile = false;
 			while (!validFile) {
-				
 				int retVal = fileChooser.showOpenDialog(parent);
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					//Checks if the file exists and is readable
@@ -98,7 +91,6 @@ public class OpenCommand implements Command {
 				}
 				else return;
 			}
-			
 			Object objAux = new Object();
 			try{
 				ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
@@ -108,53 +100,49 @@ public class OpenCommand implements Command {
 				JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
 			
-			this.parent.setInterface();
-			
 			if(objAux instanceof PostpModel){
 				PostpModel postpModel = (PostpModel)objAux;
 				postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp",""));
 				
-				if(((ModelList)this.parent.getModelList()).getModelList().containsKey(postpModel.getLabel())){
-					
-					((ModelList)this.parent.getModelList()).removeModel(postpModel.getLabel());
-				 	((ModelList)this.parent.getModelList()).putModel(postpModel.getLabel(),postpModel);
-					InterfacePostp intFrame = new InterfacePostp();
-				 	intFrame.validate();
-				 	intFrame.setPostpModel(postpModel);
-				 	intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
-				 	intFrame.setTitle(postpModel.getLabel());
-				 	(this.parent).addInternalFrame(intFrame);
+				if(ModelList.modelList.containsKey(postpModel.getLabel())){
+					ModelList.modelList.remove(postpModel.getLabel());
+					ModelList.modelList.put(postpModel.getLabel(),postpModel);
+					InternalInterfacePostp intFrame = new InternalInterfacePostp();
+					intFrame.validate();
+					intFrame.setPostpModel(postpModel);
+					intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+					intFrame.setTitle(postpModel.getLabel());
+				 	parent.getOwner().addInternalFrame(intFrame);
 				 	intFrame.toFront();
 				
-				 //	String message = "A model with same name was found and overrided!"; 
-				//	JOptionPane.showMessageDialog(parent, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+				 	String message = "A model with same name was found and overrided!"; 
+					JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 			
 				}else{
 					postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp",""));
-				 	((ModelList)this.parent.getModelList()).putModel(postpModel.getLabel(),postpModel);
-					InterfacePostp intFrame = new InterfacePostp();
-				 	intFrame.validate();
-				 	intFrame.setPostpModel(postpModel);
-				 	intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
-				 	intFrame.setTitle(postpModel.getLabel());
-				 	(this.parent).addInternalFrame(intFrame);
+					ModelList.modelList.put(postpModel.getLabel(),postpModel);
+					InternalInterfacePostp intFrame = new InternalInterfacePostp();
+					intFrame.validate();
+					intFrame.setPostpModel(postpModel);
+					intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+					intFrame.setTitle(postpModel.getLabel());
+				 	parent.getOwner().addInternalFrame(intFrame);
 				 	intFrame.toFront();
 				}
 			 	
-				}else if(objAux instanceof XYPlot){
+				}
+			else if(objAux instanceof XYPlot){
 					XYPlot xyPlot = (XYPlot)objAux;
 					InterfaceXYPlot intFrame = new InterfaceXYPlot();
 					intFrame.validate();
 					intFrame.setModel(xyPlot);
 					intFrame.setTitle(xyPlot.getTitle());
-					(this.parent).addInternalFrame(intFrame);
+					parent.getOwner().addInternalFrame(intFrame);
 					intFrame.toFront();
 				}
-			this.parent.setInterface();
+			
 	}
             
-//*****************************************************************************
-	
     /**
      * Impossible to undo - not implemented.
      */

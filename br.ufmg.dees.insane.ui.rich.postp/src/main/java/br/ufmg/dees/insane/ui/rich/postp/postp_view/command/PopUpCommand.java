@@ -39,16 +39,15 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 public class PopUpCommand implements Command {
 
-	private InterfacePostp parent;
+	private InternalInterfacePostp parent;
 	
 	/** Creates new MeshStateListCommand */
-	public PopUpCommand(InterfacePostp parent) {
-		this.parent = (InterfacePostp)parent;
+	public PopUpCommand(InternalInterfacePostp parent) {
+		this.parent = (InternalInterfacePostp)parent;
 		PopupMenu demo = new PopupMenu();
 		demo.createPopupMenu();
        
@@ -81,7 +80,7 @@ public class PopUpCommand implements Command {
 	        menuItem1.addActionListener(
 					new ActionListener(){
 						public void actionPerformed(ActionEvent event){
-							InformationCommand cmd = new InformationCommand(((DesktopPostp)parent.getDesktop()));
+							InformationCommand cmd = new InformationCommand((parent));
 					    	cmd.execute();
 						}
 					});

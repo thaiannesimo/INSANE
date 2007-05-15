@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.persistence.PostpPersistence.PostpPersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class BackwardStepCommand implements Command {
 	
-	private InterfacePostp parent;
+	private InternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private ArrayList steps;
@@ -57,7 +57,7 @@ public class BackwardStepCommand implements Command {
 	
 	/** Creates new GridCommand */
 	public BackwardStepCommand(JInternalFrame parent) {
-		this.parent = (InterfacePostp)parent;
+		this.parent = (InternalInterfacePostp)parent;
 	}
 	
 	/** Creates new GridCommand */
@@ -72,15 +72,15 @@ public class BackwardStepCommand implements Command {
 			if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
 				StepPostp current = ((StepPostp)this.parent.getModel()); 
 				int index = this.parent.getPostpModel().getStepList().indexOf(current);
-				int cont = (int)this.parent.getDesktop().getCurrentStepField().getValue();
+				int cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
 				if(cont==1){
 					index = this.parent.getPostpModel().getStepList().size()-1;
 					cont = this.parent.getPostpModel().getStepList().size();
-					this.parent.getDesktop().getCurrentStepField().setValue(cont);
+					InternalInterfacePostp.getCurrentStepField().setValue(cont);
 					this.parent.setStep((StepPostp)(this.parent.getPostpModel().getStepList().get(index)));
 				}else{
 					cont-=1;
-					this.parent.getDesktop().getCurrentStepField().setValue(cont);
+					InternalInterfacePostp.getCurrentStepField().setValue(cont);
 					this.parent.setStep((StepPostp)(this.parent.getPostpModel().getStepList().get(index-1)));
 				}
 				
@@ -88,10 +88,10 @@ public class BackwardStepCommand implements Command {
 				//Funcionando somente para postpXML
 				
 				steps =((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
-				int currentStep = (int)this.parent.getDesktop().getCurrentStepField().getValue();
+				int currentStep = (int)InternalInterfacePostp.getCurrentStepField().getValue();
 				if(currentStep==1){
 					currentStep = steps.size();
-					this.parent.getDesktop().getCurrentStepField().setValue(currentStep);
+					InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 					PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 					p.fillInsaneFromFile((String)steps.get(currentStep-1));
 					stepPostp = new StepPostp();
@@ -103,7 +103,7 @@ public class BackwardStepCommand implements Command {
 					parent.toFront();
 				}else{
 					currentStep--;
-					this.parent.getDesktop().getCurrentStepField().setValue(currentStep);
+					InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 					PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 					p.fillInsaneFromFile((String)steps.get(currentStep-1));
 					stepPostp = new StepPostp();
@@ -119,7 +119,7 @@ public class BackwardStepCommand implements Command {
 			this.parent.getView().getDrawingArea().repaint();
 		}else{
 			String message = "You must set Deformed shape!";
-			JOptionPane.showMessageDialog(this.parent.getDesktop(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 		
 	}
@@ -134,11 +134,11 @@ public class BackwardStepCommand implements Command {
 	public void redo() {
 	}
 	
-	public InterfacePostp getParent() {
+	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 	
-	public void setParent(InterfacePostp parent) {
+	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 	

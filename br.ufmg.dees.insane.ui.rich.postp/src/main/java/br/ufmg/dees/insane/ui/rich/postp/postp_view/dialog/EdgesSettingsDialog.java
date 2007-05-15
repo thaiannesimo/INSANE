@@ -25,21 +25,88 @@
 */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog;
 
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JColorChooser;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JTextField;
+import javax.swing.WindowConstants;
+import javax.swing.border.TitledBorder;
+
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.EdgeViewState;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
+
 /**
  *
  * @author  Samuel Silva Penna
  */
-public class EdgesSettingsDialog extends javax.swing.JDialog {
+public class EdgesSettingsDialog extends JDialog {
+    
+//	 Variables declaration - do not modify                     
+    private JButton edgeColorChooseButton;
+    private JButton stateEdgeColorChooseButton;
+    private JButton viewButton;
+    private JButton cancelButton;
+    private JButton okButton;
+    private JButton labelChooseColorButton;
+    private JCheckBox labelOnCheckBox;
+    private JCheckBox labelOffCheckBox;
+    private JCheckBox allWindowsCheckBox;
+    private JCheckBox selectedWindowsCheckBox;
+    private JComboBox fontComboBox;
+    private JComboBox fontSizeComboBox;
+    private JLabel jLabel1;
+    private JLabel jLabel2;
+    private JLabel jLabel4;
+    private JLabel jLabel5;
+    private JLabel jLabel7;
+    private JLabel jLabel8;
+    private JLabel jLabel9;
+    private JPanel labelSettingsPanel;
+    private JPanel edgesSettingsPanel;
+    private JPanel stateEdgesSettingsPanel;
+    private JRadioButton plainRadioButton;
+    private JRadioButton italicRadioButton;
+    private JRadioButton boldRadioButton;
+    private JTextField edgeLineWidthTextField;
+    private JTextField edgeColorField;
+    private JTextField stateEdgeLineWidthTextField;
+    private JTextField stateEdgeColorField;
+    private JTextField labelSettingsColorField;
+    // End of variables declaration             
+
+	private InternalInterfacePostp intFrame;
+	private PostpViewState state;
     
     /**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	/** Creates new form EdgesSettingsDialog */
+	
+	/** Creates new form VerticesSettingsDialog */
     public EdgesSettingsDialog(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
     }
+    
+    /** Creates new form FaceSettingsDialog */
+	public EdgesSettingsDialog(InternalInterfacePostp parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		this.intFrame = parent;
+		this.state = (PostpViewState)this.intFrame.getView().getViewState();
+		initComponents();
+	}
     
     /** This method is called from within the constructor to
      * initialize the form.
@@ -48,225 +115,425 @@ public class EdgesSettingsDialog extends javax.swing.JDialog {
      */
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">                          
     private void initComponents() {
-        jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox();
-        jComboBox2 = new javax.swing.JComboBox();
-        jRadioButton1 = new javax.swing.JRadioButton();
-        jRadioButton2 = new javax.swing.JRadioButton();
-        jRadioButton3 = new javax.swing.JRadioButton();
-        jCheckBox1 = new javax.swing.JCheckBox();
-        jCheckBox2 = new javax.swing.JCheckBox();
-        jTextField5 = new javax.swing.JTextField();
-        jButton6 = new javax.swing.JButton();
-        jLabel9 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jTextField2 = new javax.swing.JTextField();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jButton2 = new javax.swing.JButton();
-        jTextField4 = new javax.swing.JTextField();
-        jCheckBox3 = new javax.swing.JCheckBox();
-        jCheckBox4 = new javax.swing.JCheckBox();
-        jButton5 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+    	this.setSize(new Dimension(486,290));
+		this.setPreferredSize(new Dimension(486,290));
+		this.setMaximumSize(new Dimension(486,290));
+		this.setMinimumSize(new Dimension(486,290));
+		this.setAlwaysOnTop(true);
+		this.setResizable(false);
+		this.setTitle("Edges Settings Dialogs");
+		this.setLocationRelativeTo(this.intFrame.getOwner());
+		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    	
+        labelSettingsPanel = new JPanel();
+        jLabel1 = new JLabel();
+        jLabel2 = new JLabel();
+        fontComboBox = new JComboBox();
+        fontSizeComboBox = new JComboBox();
+        plainRadioButton = new JRadioButton();
+        italicRadioButton = new JRadioButton();
+        boldRadioButton = new JRadioButton();
+        labelOnCheckBox = new JCheckBox();
+        labelOffCheckBox = new JCheckBox();
+        labelSettingsColorField = new JTextField();
+        labelChooseColorButton = new JButton();
+        jLabel9 = new JLabel();
+        edgesSettingsPanel = new JPanel();
+        jLabel4 = new JLabel();
+        jLabel5 = new JLabel();
+        edgeLineWidthTextField = new JTextField();
+        edgeColorChooseButton = new JButton();
+        edgeColorField = new JTextField();
+        stateEdgesSettingsPanel = new JPanel();
+        jLabel7 = new JLabel();
+        jLabel8 = new JLabel();
+        stateEdgeLineWidthTextField = new JTextField();
+        stateEdgeColorChooseButton = new JButton();
+        stateEdgeColorField = new JTextField();
+        allWindowsCheckBox = new JCheckBox();
+        selectedWindowsCheckBox = new JCheckBox();
+        okButton = new JButton();
+        cancelButton = new JButton();
+        viewButton = new JButton();
 
         getContentPane().setLayout(null);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        jPanel1.setLayout(null);
+        labelSettingsPanel.setLayout(null);
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Label Settings", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 11)));
+        labelSettingsPanel.setBorder(BorderFactory.createTitledBorder(null, "Label Settings", TitledBorder.DEFAULT_JUSTIFICATION, 
+        		TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+        
         jLabel1.setText("Font");
-        jPanel1.add(jLabel1);
+        jLabel1.setFont(new Font("Arial", Font.PLAIN, 11));
+        labelSettingsPanel.add(jLabel1);
         jLabel1.setBounds(10, 20, 22, 20);
 
         jLabel2.setText("Size");
-        jPanel1.add(jLabel2);
-        jLabel2.setBounds(200, 20, 20, 20);
+        jLabel2.setFont(new Font("Arial", Font.PLAIN, 11));
+        labelSettingsPanel.add(jLabel2);
+        jLabel2.setBounds(200, 20, 30, 20);
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel1.add(jComboBox1);
-        jComboBox1.setBounds(40, 20, 140, 20);
+        fontComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
+        fontComboBox.setSelectedItem(this.state.getEdgeViewState().getTextFont());
+        fontComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
+        labelSettingsPanel.add(fontComboBox);
+        fontComboBox.setBounds(40, 20, 140, 20);
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel1.add(jComboBox2);
-        jComboBox2.setBounds(230, 20, 80, 20);
+        fontSizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] {"2","4","6","8","10","12","16","18"}));
+        fontSizeComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
+        fontSizeComboBox.setSelectedItem(this.state.getEdgeViewState().getTextSize()+"");
+        fontSizeComboBox.setEditable(true);
+        labelSettingsPanel.add(fontSizeComboBox);
+        fontSizeComboBox.setBounds(230, 20, 80, 20);
 
-        jRadioButton1.setText("Plain");
-        jRadioButton1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        jRadioButton1.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        jPanel1.add(jRadioButton1);
-        jRadioButton1.setBounds(10, 60, 39, 15);
+        plainRadioButton.setText("Plain");
+        plainRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+        plainRadioButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        plainRadioButton.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        plainRadioButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if(plainRadioButton.isSelected()){
+					boldRadioButton.setSelected(false);
+				}else{
+					boldRadioButton.setSelected(true);
+				}
+			}
+		} );
+        labelSettingsPanel.add(plainRadioButton);
+        plainRadioButton.setBounds(10, 60, 39, 15);
 
-        jRadioButton2.setText("Italic");
-        jRadioButton2.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        jRadioButton2.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        jPanel1.add(jRadioButton2);
-        jRadioButton2.setBounds(60, 60, 50, 15);
+        italicRadioButton.setText("Italic");
+        italicRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+        italicRadioButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        italicRadioButton.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        labelSettingsPanel.add(italicRadioButton);
+        italicRadioButton.setBounds(60, 60, 50, 15);
 
-        jRadioButton3.setText("Bold");
-        jRadioButton3.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        jRadioButton3.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        jPanel1.add(jRadioButton3);
-        jRadioButton3.setBounds(120, 60, 40, 15);
+        boldRadioButton.setText("Bold");
+        boldRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+        boldRadioButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        boldRadioButton.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        boldRadioButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if(boldRadioButton.isSelected()){
+					plainRadioButton.setSelected(false);
+				}else{
+					plainRadioButton.setSelected(true);
+				}
+			}
+		} );
+        labelSettingsPanel.add(boldRadioButton);
+        boldRadioButton.setBounds(120, 60, 40, 15);
+        
+        if(this.state.getEdgeViewState().getTextStyle()==0){
+			plainRadioButton.setSelected(true);
+			boldRadioButton.setSelected(false);
+			italicRadioButton.setSelected(false);
+		}
+		if(this.state.getEdgeViewState().getTextStyle()==1){
+			plainRadioButton.setSelected(false);
+			boldRadioButton.setSelected(true);
+			italicRadioButton.setSelected(false);
+		}
+		if(this.state.getEdgeViewState().getTextStyle()==2){
+			plainRadioButton.setSelected(true);
+			boldRadioButton.setSelected(false);
+			italicRadioButton.setSelected(true);
+		}
+		if(this.state.getEdgeViewState().getTextStyle()==3){
+			plainRadioButton.setSelected(false);
+			boldRadioButton.setSelected(true);
+			italicRadioButton.setSelected(true);
+		}
 
-        jCheckBox1.setText("Label On");
-        jCheckBox1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        jCheckBox1.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        jPanel1.add(jCheckBox1);
-        jCheckBox1.setBounds(330, 20, 59, 20);
+        labelOnCheckBox.setText("Label On");
+        labelOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+        labelOnCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        labelOnCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        labelSettingsPanel.add(labelOnCheckBox);
+        labelOnCheckBox.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if(labelOnCheckBox.isSelected()){
+					labelOffCheckBox.setSelected(false);
+				}else{
+					labelOffCheckBox.setSelected(true);
+				}
+			}
+		} );
+        labelOnCheckBox.setBounds(330, 20, 65, 20);
 
-        jCheckBox2.setText("Label Off");
-        jCheckBox2.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        jCheckBox2.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        jPanel1.add(jCheckBox2);
-        jCheckBox2.setBounds(400, 20, 61, 20);
+        labelOffCheckBox.setText("Label Off");
+        labelOffCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+        labelOffCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        labelOffCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        labelSettingsPanel.add(labelOffCheckBox);
+        labelOffCheckBox.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if(labelOffCheckBox.isSelected()){
+					labelOnCheckBox.setSelected(false);
+				}else{
+					labelOnCheckBox.setSelected(true);
+				}
+			}
+		} );
+        labelOffCheckBox.setBounds(400, 20, 65, 20);
 
-        jTextField5.setText("jTextField2");
-        jPanel1.add(jTextField5);
-        jTextField5.setBounds(350, 50, 80, 30);
+        labelSettingsColorField.setText("");
+        labelSettingsColorField.setEditable(false);
+        labelSettingsColorField.setFont(new Font("Arial", Font.PLAIN, 11));
+        labelSettingsColorField.setBackground(this.state.getEdgeViewState().getLabelColor());
+        labelSettingsPanel.add(labelSettingsColorField);
+        labelSettingsColorField.setBounds(350, 50, 80, 30);
 
-        jButton6.setText("Choose");
-        jPanel1.add(jButton6);
-        jButton6.setBounds(270, 50, 73, 30);
+        labelChooseColorButton.setText("Choose");
+        labelChooseColorButton.setFont(new Font("Arial", Font.PLAIN, 11));
+        labelSettingsPanel.add(labelChooseColorButton);
+        labelChooseColorButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				labelColorActionPerformed(e);
+			}
+		} );
+        labelChooseColorButton.setBounds(270, 50, 73, 30);
 
         jLabel9.setText("Label Color");
-        jPanel1.add(jLabel9);
+        jLabel9.setFont(new Font("Arial", Font.PLAIN, 11));
+        labelSettingsPanel.add(jLabel9);
         jLabel9.setBounds(210, 50, 60, 30);
 
-        getContentPane().add(jPanel1);
-        jPanel1.setBounds(0, 0, 480, 90);
+        getContentPane().add(labelSettingsPanel);
+        labelSettingsPanel.setBounds(0, 0, 480, 90);
 
-        jPanel2.setLayout(null);
-
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Edges Settings", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 11)));
-        jLabel4.setText("Face Color");
-        jPanel2.add(jLabel4);
+        //EdgesPanel
+        edgesSettingsPanel.setLayout(null);
+        edgesSettingsPanel.setBorder(BorderFactory.createTitledBorder(null, "Edges Settings", TitledBorder.DEFAULT_JUSTIFICATION,
+        		TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+        
+        jLabel4.setText("Edge Color");
+        jLabel4.setFont(new Font("Arial", 0, 11));
+        edgesSettingsPanel.add(jLabel4);
         jLabel4.setBounds(10, 60, 60, 30);
 
         jLabel5.setText("Line Width");
-        jPanel2.add(jLabel5);
-        jLabel5.setBounds(10, 20, 50, 20);
+        jLabel5.setFont(new Font("Arial", 0, 11));
+        edgesSettingsPanel.add(jLabel5);
+        jLabel5.setBounds(10, 20, 50, 25);
 
-        jTextField1.setText("jTextField1");
-        jPanel2.add(jTextField1);
-        jTextField1.setBounds(70, 20, 80, 20);
+        edgeLineWidthTextField.setText(this.state.getEdgeViewState().getLineWindth()+"");
+        edgeLineWidthTextField.setFont(new Font("Arial", Font.PLAIN, 11));
+        edgesSettingsPanel.add(edgeLineWidthTextField);
+        edgeLineWidthTextField.setBounds(70, 20, 80, 25);
 
-        jButton1.setText("Choose");
-        jPanel2.add(jButton1);
-        jButton1.setBounds(70, 60, 73, 30);
+        edgeColorChooseButton.setText("Choose");
+        edgeColorChooseButton.setFont(new Font("Arial", Font.PLAIN, 11));
+        edgesSettingsPanel.add(edgeColorChooseButton);
+        edgeColorChooseButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				edgeColorActionPerformed(e);
+			}
+		} );
+        edgeColorChooseButton.setBounds(70, 60, 73, 30);
+        
+        edgeColorField.setText("");
+        edgeColorField.setEditable(false);
+        edgeColorField.setFont(new Font("Arial", Font.PLAIN, 11));
+        edgeColorField.setBackground(this.state.getEdgeViewState().getLineColor());
+        edgesSettingsPanel.add(edgeColorField);
+        edgeColorField.setBounds(150, 60, 80, 30);
 
-        jTextField2.setText("jTextField2");
-        jPanel2.add(jTextField2);
-        jTextField2.setBounds(150, 60, 80, 30);
+        getContentPane().add(edgesSettingsPanel);
+        edgesSettingsPanel.setBounds(0, 90, 240, 100);
 
-        getContentPane().add(jPanel2);
-        jPanel2.setBounds(0, 90, 240, 100);
-
-        jPanel3.setLayout(null);
-
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "State Settings", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 11)));
-        jLabel7.setText("Face Color");
-        jPanel3.add(jLabel7);
+        //EdgesStatePanel
+        stateEdgesSettingsPanel.setLayout(null);
+        stateEdgesSettingsPanel.setBorder(BorderFactory.createTitledBorder(null, "State Settings",
+        		TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 11)));
+        
+        jLabel7.setText("State Color");
+        jLabel7.setFont(new Font("Arial", Font.PLAIN, 11));
+        stateEdgesSettingsPanel.add(jLabel7);
         jLabel7.setBounds(10, 60, 60, 30);
 
         jLabel8.setText("Line Width");
-        jPanel3.add(jLabel8);
-        jLabel8.setBounds(10, 20, 50, 20);
+        jLabel8.setFont(new Font("Arial", Font.PLAIN, 11));
+        stateEdgesSettingsPanel.add(jLabel8);
+        jLabel8.setBounds(10, 20, 55, 25);
+        
+        stateEdgeLineWidthTextField.setText(this.state.getEdgeViewState().getLineStateWindth()+"");
+        stateEdgeLineWidthTextField.setFont(new Font("Arial", Font.PLAIN, 11));
+        stateEdgesSettingsPanel.add(stateEdgeLineWidthTextField);
+        stateEdgeLineWidthTextField.setBounds(70, 20, 80, 25);
 
-        jTextField3.setText("jTextField1");
-        jPanel3.add(jTextField3);
-        jTextField3.setBounds(70, 20, 80, 20);
+        stateEdgeColorChooseButton.setText("Choose");
+        stateEdgeColorChooseButton.setFont(new Font("Arial", Font.PLAIN, 11));
+        stateEdgesSettingsPanel.add(stateEdgeColorChooseButton);
+        stateEdgeColorChooseButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				edgeStateColorActionPerformed(e);
+			}
+		} );
+        stateEdgeColorChooseButton.setBounds(70, 60, 73, 30);
 
-        jButton2.setText("Choose");
-        jPanel3.add(jButton2);
-        jButton2.setBounds(70, 60, 73, 30);
+        stateEdgeColorField.setText("");
+        stateEdgeColorField.setEditable(false);
+        stateEdgeColorField.setFont(new Font("Arial", Font.PLAIN, 11));
+        stateEdgeColorField.setBackground(this.state.getEdgeViewState().getLineStateColor());
+        stateEdgesSettingsPanel.add(stateEdgeColorField);
+        stateEdgeColorField.setBounds(150, 60, 80, 30);
 
-        jTextField4.setText("jTextField2");
-        jPanel3.add(jTextField4);
-        jTextField4.setBounds(150, 60, 80, 30);
+        getContentPane().add(stateEdgesSettingsPanel);
+        stateEdgesSettingsPanel.setBounds(240, 90, 240, 100);
 
-        getContentPane().add(jPanel3);
-        jPanel3.setBounds(240, 90, 240, 100);
+        allWindowsCheckBox.setText("Modify all windows");
+        allWindowsCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+        allWindowsCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        allWindowsCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        getContentPane().add(allWindowsCheckBox);
+        allWindowsCheckBox.setBounds(10, 190, 130, 20);
 
-        jCheckBox3.setText("Modify all windows");
-        jCheckBox3.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        jCheckBox3.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        getContentPane().add(jCheckBox3);
-        jCheckBox3.setBounds(10, 190, 120, 20);
+        selectedWindowsCheckBox.setText("Modify selected window");
+        selectedWindowsCheckBox.setSelected(true);
+        selectedWindowsCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+        selectedWindowsCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        selectedWindowsCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        getContentPane().add(selectedWindowsCheckBox);
+        selectedWindowsCheckBox.setBounds(140, 190, 145, 20);
 
-        jCheckBox4.setText("Modify selected window");
-        jCheckBox4.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        jCheckBox4.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        getContentPane().add(jCheckBox4);
-        jCheckBox4.setBounds(140, 190, 140, 20);
+        okButton.setText("Ok");
+        okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+        getContentPane().add(okButton);
+        okButton.setBounds(327, 230, 70, 25);
 
-        jButton5.setText("Ok");
-        getContentPane().add(jButton5);
-        jButton5.setBounds(340, 230, 60, 23);
+        cancelButton.setText("Cancel");
+        cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
+        getContentPane().add(cancelButton);
+        cancelButton.setBounds(400, 230, 70, 25);
 
-        jButton4.setText("Cancel");
-        getContentPane().add(jButton4);
-        jButton4.setBounds(410, 230, 65, 23);
+        viewButton.setText("View");
+        viewButton.setFont(new Font("Arial", Font.PLAIN, 11));
+        getContentPane().add(viewButton);
+        viewButton.setBounds(10, 230, 70, 25);
 
-        jButton3.setText("View");
-        getContentPane().add(jButton3);
-        jButton3.setBounds(10, 230, 70, 23);
 
-        pack();
+        viewButton.addActionListener(
+				new ActionListener(){
+					public void actionPerformed(ActionEvent event){
+						approvedPerform();
+					}
+				});
+		
+		okButton.addActionListener(
+				new ActionListener(){
+					public void actionPerformed(ActionEvent event){
+						approvedPerform();
+						close();
+					}
+				});
+		
+		cancelButton.addActionListener(
+				new ActionListener(){
+					public void actionPerformed(ActionEvent event){
+						close();
+					}
+				});
+        
     }// </editor-fold>                        
     
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new EdgesSettingsDialog(new javax.swing.JFrame(), true).setVisible(true);
-            }
-        });
-    }
+    private void close(){
+		this.dispose();
+	}
+	
+	private void approvedPerform(){
+		if(allWindowsCheckBox.isSelected()){
+			for(int i=0;i<this.intFrame.getOwner().getDesktop().getAllFrames().length;i++){
+				if(this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof InternalInterfacePostp){
+					EdgeViewState edgeState = ((PostpViewState)((InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getViewState()).getEdgeViewState();
+					edgeState.setTextFont((String)this.fontComboBox.getSelectedItem());
+					edgeState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
+					if(plainRadioButton.isSelected()){
+						edgeState.setTextStyle((byte)(Font.PLAIN));
+					}
+					if(boldRadioButton.isSelected()){
+						edgeState.setTextStyle((byte)(Font.BOLD));
+					}
+					if(italicRadioButton.isSelected()){
+						edgeState.setTextStyle((byte)(Font.ITALIC));
+					}
+					if(boldRadioButton.isSelected()&&italicRadioButton.isSelected()){
+						edgeState.setTextStyle((byte)(Font.BOLD+Font.ITALIC));
+					}
+					edgeState.setLabelColor(this.labelSettingsColorField.getBackground());
+					edgeState.setIslabelOn(this.labelOnCheckBox.isSelected());
+					edgeState.setIslabelOn(!this.labelOffCheckBox.isSelected());
+					
+					float aux = Float.parseFloat(edgeLineWidthTextField.getText());
+					edgeState.setLineWindth(aux);
+					aux = Float.parseFloat(stateEdgeLineWidthTextField.getText());
+					edgeState.setLineStateWindth(aux);
+					
+					edgeState.setLineColor(this.edgeColorField.getBackground());
+					edgeState.setLineStateColor(this.stateEdgeColorField.getBackground());
+					
+					((InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getDrawingArea().repaint();
+				}
+			}
+		}else if(selectedWindowsCheckBox.isSelected()){
+			EdgeViewState edgeState = ((PostpViewState)this.intFrame.getView().getViewState()).getEdgeViewState();
+			edgeState.setTextFont((String)this.fontComboBox.getSelectedItem());
+			edgeState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
+			if(plainRadioButton.isSelected()){
+				edgeState.setTextStyle((byte)(Font.PLAIN));
+			}
+			if(boldRadioButton.isSelected()){
+				edgeState.setTextStyle((byte)(Font.BOLD));
+			}
+			if(italicRadioButton.isSelected()){
+				edgeState.setTextStyle((byte)(Font.ITALIC));
+			}
+			if(boldRadioButton.isSelected()&&italicRadioButton.isSelected()){
+				edgeState.setTextStyle((byte)(Font.BOLD+Font.ITALIC));
+			}
+			edgeState.setLabelColor(this.labelSettingsColorField.getBackground());
+			edgeState.setIslabelOn(this.labelOnCheckBox.isSelected());
+			edgeState.setIslabelOn(!this.labelOffCheckBox.isSelected());
+			
+			float aux = Float.parseFloat(edgeLineWidthTextField.getText());
+			edgeState.setLineWindth(aux);
+			aux = Float.parseFloat(stateEdgeLineWidthTextField.getText());
+			edgeState.setLineStateWindth(aux);
+			
+			edgeState.setLineColor(this.edgeColorField.getBackground());
+			edgeState.setLineStateColor(this.stateEdgeColorField.getBackground());
+			
+			this.intFrame.getView().getDrawingArea().repaint();
+			this.intFrame.repaint();
+		}
+		
+	}
     
-    // Variables declaration - do not modify                     
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JCheckBox jCheckBox1;
-    private javax.swing.JCheckBox jCheckBox2;
-    private javax.swing.JCheckBox jCheckBox3;
-    private javax.swing.JCheckBox jCheckBox4;
-    private javax.swing.JComboBox jComboBox1;
-    private javax.swing.JComboBox jComboBox2;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JRadioButton jRadioButton1;
-    private javax.swing.JRadioButton jRadioButton2;
-    private javax.swing.JRadioButton jRadioButton3;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    // End of variables declaration                   
     
-}
+    private void labelColorActionPerformed(ActionEvent e) {
+		labelSettingsColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", labelSettingsColorField.getBackground()));
+	}
+    
+	private void edgeColorActionPerformed(ActionEvent e) {
+		edgeColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", edgeColorField.getBackground()));
+	}
+
+	private void edgeStateColorActionPerformed(ActionEvent e) {
+		stateEdgeColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", stateEdgeColorField.getBackground()));
+	}
+    
+//    /**
+//     * @param args the command line arguments
+//     */
+//    public static void main(String args[]) {
+//        java.awt.EventQueue.invokeLater(new Runnable() {
+//            public void run() {
+//                new EdgesSettingsDialog(new javax.swing.JFrame()).setVisible(true);
+//            }
+//        });
+//    }
+          
+//***************************************************************************************************    
+}//end of this class

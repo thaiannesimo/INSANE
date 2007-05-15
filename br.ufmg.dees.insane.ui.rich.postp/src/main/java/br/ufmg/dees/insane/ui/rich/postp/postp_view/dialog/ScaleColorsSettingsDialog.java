@@ -40,12 +40,11 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -90,11 +89,11 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
 //    private JTextField yLocInfoTextField;
     // End of variables declaration
 	
-    private InterfacePostp parent;
+    private InternalInterfacePostp intFrame;
 	
     /** Creates new form TraslationDialog */
-	public ScaleColorsSettingsDialog(JInternalFrame parent) {
-		this.parent = (InterfacePostp)parent;
+	public ScaleColorsSettingsDialog(InternalInterfacePostp parent) {
+		this.intFrame = parent;
 		initComponents();
 	}
     
@@ -118,7 +117,7 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
 		this.setMaximumSize(new Dimension(447,240));
 		this.setPreferredSize(new Dimension(447,240));
 		this.setResizable(false);
-		this.setLocationRelativeTo(parent.getDesktop());
+		this.setLocationRelativeTo(intFrame.getOwner());
 		this.setAlwaysOnTop(true);
        
 		jPanel1 = new JPanel();
@@ -238,14 +237,14 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
        choose32Button.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
-						new ColorsPalete32ChooserDialog(parent,parent.getView().getViewState());
+						new ColorsPalete32ChooserDialog(intFrame,intFrame.getView().getViewState());
 					}
 				});
         
         choose8Button.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
-						new ColorsPalete8ChooserDialog((InterfacePostp)parent,parent.getView().getViewState());
+						new ColorsPalete8ChooserDialog((InternalInterfacePostp)intFrame,intFrame.getView().getViewState());
 					}
 				});
         
@@ -279,35 +278,34 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
 	}
     
     private void setUp(){
-    	this.scalePositionComboBox.setSelectedItem(((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().getScalePosition());
-    	this.infoPositionComboBox.setSelectedItem(((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().getInfoPosition());
-    	this.scaleOnOffCheckBox.setSelected(((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().isScaleContoursOnOff());
-    	this.backGroundOnOffCheckBox.setSelected(((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().isBackgroundOnOff());
-    	this.boundOnOffCheckBox.setSelected(((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().isBoundaryOnOff());
+    	this.scalePositionComboBox.setSelectedItem(((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().getScalePosition());
+    	this.infoPositionComboBox.setSelectedItem(((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().getInfoPosition());
+    	this.scaleOnOffCheckBox.setSelected(((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().isScaleContoursOnOff());
+    	this.backGroundOnOffCheckBox.setSelected(((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().isBackgroundOnOff());
+    	this.boundOnOffCheckBox.setSelected(((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().isBoundaryOnOff());
     }
     
     private void view(){
-    	((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScalePosition((String)this.scalePositionComboBox.getSelectedItem());
-    	((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setInfoPosition((String)this.infoPositionComboBox.getSelectedItem());
-    	((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(this.scaleOnOffCheckBox.isSelected());
-    	((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setBackgroundOnOff(this.backGroundOnOffCheckBox.isSelected());
-    	((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setBoundaryOnOff(this.boundOnOffCheckBox.isSelected());
-    	parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
+    	((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().setScalePosition((String)this.scalePositionComboBox.getSelectedItem());
+    	((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().setInfoPosition((String)this.infoPositionComboBox.getSelectedItem());
+    	((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(this.scaleOnOffCheckBox.isSelected());
+    	((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().setBackgroundOnOff(this.backGroundOnOffCheckBox.isSelected());
+    	((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().setBoundaryOnOff(this.boundOnOffCheckBox.isSelected());
+    	intFrame.getView().getController().compose();
+		intFrame.getView().getDrawingArea().repaint();
     }
     
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new ScaleColorsSettingsDialog().setVisible(true);
-            }
-        });
-    }
-    
+//    /**
+//     * @param args the command line arguments
+//     */
+//    public static void main(String args[]) {
+//        java.awt.EventQueue.invokeLater(new Runnable() {
+//            public void run() {
+//                new ScaleColorsSettingsDialog().setVisible(true);
+//            }
+//        });
+//    }
    
-    
-}
+//*********************************************************************************************************************************    
+}//end of this class
 

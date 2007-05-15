@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.persistence.PostpPersistence.PostpPersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class SetStepCommand implements Command {
 	
-	private InterfacePostp parent;
+	private InternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private ArrayList steps;
@@ -57,7 +57,7 @@ public class SetStepCommand implements Command {
 	
 	/** Creates new GridCommand */
 	public SetStepCommand(JInternalFrame parent) {
-		this.parent = (InterfacePostp)parent;
+		this.parent = (InternalInterfacePostp)parent;
 	}
 	
 	/** Creates new GridCommand */
@@ -70,24 +70,24 @@ public class SetStepCommand implements Command {
 	public void execute() {
 		
 		if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
-			if(this.parent.getDesktop().getSetStepField().getValue()<=0){
+			if(InternalInterfacePostp.getSetStepField().getValue()<=0){
 				StepPostp current = ((StepPostp)(this.parent.getPostpModel().getStepList().get(0)));
 				this.parent.setStep(current);
-				this.parent.getDesktop().getSetStepField().setValue(1);
-				this.parent.getDesktop().getCurrentStepField().setValue(1);
-			}else if(this.parent.getDesktop().getSetStepField().getValue()<=this.parent.getPostpModel().getStepList().size()){
-				StepPostp current = ((StepPostp)(this.parent.getPostpModel().getStepList().get((int)(this.parent.getDesktop().getSetStepField().getValue()-1))));
+				InternalInterfacePostp.getSetStepField().setValue(1);
+				InternalInterfacePostp.getCurrentStepField().setValue(1);
+			}else if(InternalInterfacePostp.getSetStepField().getValue()<=this.parent.getPostpModel().getStepList().size()){
+				StepPostp current = ((StepPostp)(this.parent.getPostpModel().getStepList().get((int)(InternalInterfacePostp.getSetStepField().getValue()-1))));
 				this.parent.setStep(current);
-				this.parent.getDesktop().getCurrentStepField().setValue(this.parent.getDesktop().getSetStepField().getValue());
-			}else if(this.parent.getDesktop().getSetStepField().getValue()>this.parent.getPostpModel().getStepList().size()){
+				InternalInterfacePostp.getCurrentStepField().setValue(InternalInterfacePostp.getSetStepField().getValue());
+			}else if(InternalInterfacePostp.getSetStepField().getValue()>this.parent.getPostpModel().getStepList().size()){
 				StepPostp current = ((StepPostp)(this.parent.getPostpModel().getStepList().get((int)(this.parent.getPostpModel().getStepList().size()-1))));
 				this.parent.setStep(current);
-				this.parent.getDesktop().getSetStepField().setValue(this.parent.getPostpModel().getStepList().size());
-				this.parent.getDesktop().getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
+				InternalInterfacePostp.getSetStepField().setValue(this.parent.getPostpModel().getStepList().size());
+				InternalInterfacePostp.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
 			}
 		}else if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
 			steps =((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
-			int currentStep = (int)this.parent.getDesktop().getSetStepField().getValue();
+			int currentStep = (int)InternalInterfacePostp.getSetStepField().getValue();
 			if(currentStep<=0){
 				currentStep = 1;
 				PostpPersistenceAsXML p = new PostpPersistenceAsXML();
@@ -100,8 +100,8 @@ public class SetStepCommand implements Command {
 				parent.setStep((StepPostp)postpModel.getStepList().get(0));
 				parent.setPostpModel(postpModel);
 				parent.toFront();
-				this.parent.getDesktop().getCurrentStepField().setValue(currentStep);
-				this.parent.getDesktop().getSetStepField().setValue(currentStep);
+				InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
+				InternalInterfacePostp.getSetStepField().setValue(currentStep);
 			}else if(currentStep<=steps.size()){
 				PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 				p.fillInsaneFromFile((String)steps.get(currentStep-1));
@@ -113,7 +113,7 @@ public class SetStepCommand implements Command {
 				parent.setStep((StepPostp)postpModel.getStepList().get(0));
 				parent.setPostpModel(postpModel);
 				parent.toFront();
-				this.parent.getDesktop().getCurrentStepField().setValue(currentStep);
+				InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 			}else if(currentStep>steps.size()){
 				currentStep = steps.size();
 				PostpPersistenceAsXML p = new PostpPersistenceAsXML();
@@ -126,8 +126,8 @@ public class SetStepCommand implements Command {
 				parent.setStep((StepPostp)postpModel.getStepList().get(0));
 				parent.setPostpModel(postpModel);
 				parent.toFront();
-				this.parent.getDesktop().getCurrentStepField().setValue(currentStep);
-				this.parent.getDesktop().getSetStepField().setValue(currentStep);
+				InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
+				InternalInterfacePostp.getSetStepField().setValue(currentStep);
 			}
 		}
 		
@@ -145,11 +145,11 @@ public class SetStepCommand implements Command {
 	public void redo() {
 	}
 	
-	public InterfacePostp getParent() {
+	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 	
-	public void setParent(InterfacePostp parent) {
+	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 	

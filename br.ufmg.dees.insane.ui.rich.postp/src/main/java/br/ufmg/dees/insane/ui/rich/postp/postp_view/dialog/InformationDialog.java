@@ -41,19 +41,16 @@ import java.util.ArrayList;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JInternalFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
 
-import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -66,10 +63,7 @@ public class InformationDialog extends JFrame {
 	/**   */
 	private static final long serialVersionUID = 1L;
 	
-	private DesktopPostp desktop;
-	private InterfacePostp parent;
-	private JInternalFrame intFrame;
-	//private ViewState state;
+	private InternalInterfacePostp intFrame;
 	
 	private ArrayList selection;
 	
@@ -84,9 +78,9 @@ public class InformationDialog extends JFrame {
 	private JButton closeButton;
 	
 	
-	public InformationDialog(InterfacePostp parent,ViewState vs, ArrayList selection){
+	public InformationDialog(InternalInterfacePostp parent, ArrayList selection){
 		super("Information");
-		this.parent = parent;
+		this.intFrame = parent;
 		this.selection = selection;
 		init(); 
 		this.setVisible(true); 
@@ -150,7 +144,7 @@ public class InformationDialog extends JFrame {
 		this.setTitle("Information"); 
 		this.setAlwaysOnTop(true);
 		this.setResizable(false);
-		this.setLocation(350,300); 
+		this.setLocationRelativeTo(this.intFrame.getOwner()); 
 		this.setSize(new Dimension(400, 350)); 
 	}
 	
@@ -270,25 +264,9 @@ public class InformationDialog extends JFrame {
 	} 
 	
 	public void close(ActionEvent e){
-		((InterfacePostp)this.parent).getView().getController().getSelection().clear();
-		((InterfacePostp)this.parent).getView().getController().compose();
+		((InternalInterfacePostp)this.intFrame).getView().getController().getSelection().clear();
+		((InternalInterfacePostp)this.intFrame).getView().getController().compose();
 		this.dispose();
-	}
-	
-	public DesktopPostp getDesktop() {
-		return desktop;
-	}
-	
-	public void setDesktop(DesktopPostp desktop) {
-		this.desktop = desktop;
-	}
-	
-	public JInternalFrame getIntFrame() {
-		return intFrame;
-	}
-	
-	public void setIntFrame(JInternalFrame intFrame) {
-		this.intFrame = intFrame;
 	}
 	
 	public ArrayList getSelection() {
@@ -299,4 +277,14 @@ public class InformationDialog extends JFrame {
 		this.selection = selection;
 	} 
 //	***********************************************************************************	
+
+
+	public InternalInterfacePostp getIntFrame() {
+		return intFrame;
+	}
+
+
+	public void setIntFrame(InternalInterfacePostp intFrame) {
+		this.intFrame = intFrame;
+	}
 }//

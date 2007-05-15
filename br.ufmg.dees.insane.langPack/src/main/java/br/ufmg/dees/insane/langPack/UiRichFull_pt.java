@@ -47,6 +47,28 @@ public class UiRichFull_pt extends ListResourceBundle {
 		
 		// Insert key/value pairs here
 
+		//Menu File
+		{"mFile", "Arquivo"},
+		{"itmNew", "Novo"},
+		{"mOpen", "Abrir"},
+		{"itmOpenGeometry", "Abrir Geometria"},
+		{"itmOpenMesh", "Abrir Malha"},
+		{"itmOpenSolution", "Abrir Solução"},
+		{"itmOpenResults", "Abrir Resultados"},
+		{"itmSave", "Salvar"},
+		{"itmSaveAs", "Salvar como"},
+		{"mImport", "Importar"},
+		{"itmFemBinFiles", "Importar FEM arquivos"},
+		{"itmPostpXMLFiles", "Importar Postp XML"},
+		{"mLoad", "Carregar"},
+		{"itmLoadFemBinFiles", "Carregar FEM arquivos"},
+		{"itmLoadPostpXMLFiles", "Carregar Postp XML"},
+		{"itmClose", "Fechar"},
+		{"itmExits", "Sair"},
+		
+		//Menu File mnemonics
+		
+		
 		//Menu Help
 		{"mHelp", "Ajuda"},
 		{"mHelpTopics", "T\u00f3picos da Ajuda"},

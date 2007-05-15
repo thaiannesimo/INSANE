@@ -33,7 +33,6 @@ import java.text.DecimalFormatSymbols;
 import java.util.ListIterator;
 
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -54,8 +53,7 @@ import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.Patch;
 import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 
 /**
@@ -70,7 +68,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
  */
 public class ExportXMLCommand implements Command {
 	
-	private DesktopPostp parent;
+	private InternalInterfacePostp parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "XML Files");
 	private boolean validFile;
@@ -86,8 +84,8 @@ public class ExportXMLCommand implements Command {
 	 *
 	 * @param parent The JFrame parent.
 	 */
-	public ExportXMLCommand(JFrame parent) {
-		this.parent = (DesktopPostp)parent;
+	public ExportXMLCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
 	
@@ -144,7 +142,7 @@ public class ExportXMLCommand implements Command {
 		}
 		try {
 			
-			stepPostp = ((InterfacePostp)parent.getDesktop().getSelectedFrame()).getModel();
+			stepPostp = parent.getModel();
 			fillFileFromModel();
 			serializeDOMTreeIntoXMLDocument(fileChooser.getSelectedFile()+"");
 		} catch (NullPointerException e) {

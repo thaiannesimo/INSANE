@@ -30,41 +30,34 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import java.util.ArrayList;
 
-import javax.swing.JDesktopPane;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.VectorResultsNodalsDialog;
 
 public class VectorResultsNodalsCommand implements Command {
 	
-	private DesktopPostp parent;
+	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
-	private ViewState vs;
 	
 	/** Creates new MeshStateListCommand */
-	public VectorResultsNodalsCommand(JFrame parent) {
-		this.parent = (DesktopPostp)parent;
-		this.vs = this.parent.getView().getViewState();
+	public VectorResultsNodalsCommand(InternalInterfacePostp parent) {
+		this.parent = (InternalInterfacePostp)parent;
 	}
 	
 //	************************************************************************************************************************	
 	
 	public void execute() {
-		if(((InterfacePostp)((JDesktopPane)this.parent.getDesktop()).getSelectedFrame())!=null){
+		if(parent!=null){
 			ArrayList<String> keys = new ArrayList<String>();
-			this.vs = ((InterfacePostp)((JDesktopPane)this.parent.getDesktop()).getSelectedFrame()).getView().getViewState();
-			this.model = ((InterfacePostp)((JDesktopPane)this.parent.getDesktop()).getSelectedFrame()).getModel();
-			this.postpModel = ((InterfacePostp)((JDesktopPane)this.parent.getDesktop()).getSelectedFrame()).getPostpModel();
+			this.model = this.parent.getModel();
+			this.postpModel = this.parent.getPostpModel();
 			for(int i =0;i<((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().size();i++){
                 PointModel p = ((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
 				for(int j=0;j<p.getKeys().size();j++){
@@ -81,11 +74,12 @@ public class VectorResultsNodalsCommand implements Command {
 			for(int k=0;k<keys.size();k++){
 				keysString[k]=(String)keys.get(k);
 			}
-			VectorResultsNodalsDialog dlg = new VectorResultsNodalsDialog(parent,this.vs,keysString);
+			VectorResultsNodalsDialog dlg = new VectorResultsNodalsDialog(parent,keysString);
+			dlg.setIntFrame(parent);
 			dlg.setVisible(true);
 		}else{
 			String message = "Select a Frame!";
-			JOptionPane.showMessageDialog(this.parent.getDesktop(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 	}
 	

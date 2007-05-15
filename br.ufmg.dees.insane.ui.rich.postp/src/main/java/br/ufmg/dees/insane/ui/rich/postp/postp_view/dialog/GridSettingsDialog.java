@@ -47,7 +47,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LastZoomCommand;
 
 /**
@@ -61,7 +61,7 @@ public final class GridSettingsDialog extends SimpleDialog {
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private InterfacePostp parent;
+	private InternalInterfacePostp parent;
     private JPanel gridPane = new JPanel();
     
 	//private DecimalField xField;
@@ -91,9 +91,9 @@ public final class GridSettingsDialog extends SimpleDialog {
      * @param parent The parent of the class.
      * @see gui.Interface
      */
-    public GridSettingsDialog(InterfacePostp parent, ViewState s) {
+    public GridSettingsDialog(InternalInterfacePostp parent) {
         this.parent = parent;
-        state = s;
+        this.state = this.parent.getView().getViewState();
 		
         setUpFormat();
 		

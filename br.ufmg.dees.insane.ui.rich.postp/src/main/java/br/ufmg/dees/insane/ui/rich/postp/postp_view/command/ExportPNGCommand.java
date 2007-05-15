@@ -33,13 +33,12 @@ import javax.imageio.ImageIO;
 import javax.imageio.ImageWriter;
 import javax.imageio.stream.ImageOutputStream;
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
+import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
 
 /**
@@ -53,36 +52,30 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  */
 public class ExportPNGCommand implements Command {
     
-    private DesktopPostp parent;
+    private JInternalFrame parent;
     private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"png"}, "PNG Files");
 	private boolean validFile;
     
-//*****************************************************************************
-	
     /**
      * Creates new ExportJPEGCommand
      * and sets the FileFilter of FileChooser.
      *
      * @param parent The JFrame parent.
      */
-    public ExportPNGCommand(JFrame parent) {
-        this.parent = (DesktopPostp)parent;
+    public ExportPNGCommand(JInternalFrame parent) {
+        this.parent = parent;
         fileChooser.setFileFilter(filter);
     }
     
-//*****************************************************************************
-	
     /**
      * Calls the file chooser an encode the drawing as a JPEG image.
      *
      * @see gui.command.Command#execute()
      */
     public void execute() {
-		
 		validFile = false;
 		while (!validFile) {
-			
 			fileChooser.setDialogTitle("Export PNG");
 			int retVal = fileChooser.showDialog(parent, "Export");
 			if (retVal == JFileChooser.APPROVE_OPTION) {
@@ -101,7 +94,6 @@ public class ExportPNGCommand implements Command {
 					//Changing the file in case of no good extensions
 					fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
 				}
-				
 				//Checks if the file exists
 				if (fileChooser.getSelectedFile().exists()){
 					int value = 10;
@@ -126,10 +118,10 @@ public class ExportPNGCommand implements Command {
 			ImageOutputStream ios = ImageIO.createImageOutputStream(fileChooser.getSelectedFile());
 			writer.setOutput(ios);
 			//getting and writing the buffered image in the output stream
-			if((((DesktopPostp)parent).getDesktop()).getSelectedFrame()instanceof InterfacePostp){
-				writer.write(((InterfacePostp)(((DesktopPostp)parent).getDesktop()).getSelectedFrame()).getView().getDrawingArea().getImage());
-			}else if((((DesktopPostp)parent).getDesktop()).getSelectedFrame()instanceof InterfaceXYPlot){
-				writer.write(((InterfaceXYPlot)(((DesktopPostp)parent).getDesktop()).getSelectedFrame()).getView().getDrawingArea().getImage());	
+			if( parent instanceof InternalInterfacePostp){
+				writer.write(((InternalInterfacePostp)parent).getView().getDrawingArea().getImage());
+			}else if( parent instanceof InterfaceXYPlot){
+				writer.write(((InterfaceXYPlot)parent).getView().getDrawingArea().getImage());	
 			}
 			writer.reset();
 		} catch (IllegalArgumentException e) {
@@ -141,16 +133,12 @@ public class ExportPNGCommand implements Command {
 		}
 		
     }
-    
-//*****************************************************************************
 	
     /**
      * Impossible to undo - not implemented.
      */
     public void undo() {}
     
-//*****************************************************************************
-	
     /**
      * Impossible to redo - not implemented.
      */

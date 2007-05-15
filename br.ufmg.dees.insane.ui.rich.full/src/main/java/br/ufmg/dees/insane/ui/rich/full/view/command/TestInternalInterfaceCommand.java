@@ -28,17 +28,17 @@ package br.ufmg.dees.insane.ui.rich.full.view.command;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.ui.rich.full.view.InsaneInterface2;
 import br.ufmg.dees.insane.ui.rich.full.view.TestInternalInterface;
 
 
 public class TestInternalInterfaceCommand implements Command {
 	
 	private int count = 0;
-	private InsaneInterface parent;
+	private InsaneInterface2 parent;
 
 	/** Creates new TestInternalInterfaceCommand */
-	public TestInternalInterfaceCommand(InsaneInterface parent) {
+	public TestInternalInterfaceCommand(InsaneInterface2 parent) {
 		this.parent = parent;
 	}  
 		

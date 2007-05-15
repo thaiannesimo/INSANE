@@ -40,14 +40,11 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
-import javax.swing.JInternalFrame;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.LineBorder;
 
-import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -59,8 +56,7 @@ public class DisplayDialog extends JFrame {
 	/**   */
 	private static final long serialVersionUID = 1L;
 	
-	private DesktopPostp desktop;
-	private JInternalFrame intFrame;
+	private InternalInterfacePostp intFrame;
 	private PostpViewState state;
     private JButton viewButton;
     private JButton okButton;
@@ -88,10 +84,9 @@ public class DisplayDialog extends JFrame {
     private JPanel attributesPanel;
 	
 	
-    public DisplayDialog(DesktopPostp desktop,ViewState view) {
-    	this.desktop = desktop;
-    	this.intFrame = (InterfacePostp)this.desktop.getDesktop().getSelectedFrame();
-    	this.state = (PostpViewState)view;
+    public DisplayDialog(InternalInterfacePostp parent) {
+    	this.intFrame = parent;
+    	this.state = (PostpViewState)this.intFrame.getView().getViewState();
         initComponents();
     }
     
@@ -111,8 +106,8 @@ public class DisplayDialog extends JFrame {
     	this.setMaximumSize(new Dimension(385,410));
     	this.setMinimumSize(new Dimension(385,410));
     	this.setResizable(false);
-    	this.setTitle("Display "+((InterfacePostp)this.intFrame).getPostpModel().getLabel());
-    	this.setLocationRelativeTo(this.desktop);
+    	this.setTitle("Display "+this.intFrame.getPostpModel().getLabel());
+    	this.setLocationRelativeTo(this.intFrame.getOwner());
     	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
     	getContentPane().setLayout(null);
@@ -330,9 +325,8 @@ public class DisplayDialog extends JFrame {
 		}
 		
 		//Setar os atributos nodais
-		
-		((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).getView().getDrawingArea().recompose();
-		((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+		this.intFrame.getView().getDrawingArea().recompose();
+		this.intFrame.getView().getDrawingArea().repaint();
 		
 	}
          

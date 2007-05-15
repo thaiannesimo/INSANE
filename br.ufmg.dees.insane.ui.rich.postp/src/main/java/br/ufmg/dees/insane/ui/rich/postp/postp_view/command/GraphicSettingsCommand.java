@@ -29,34 +29,29 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JDesktopPane;
-import javax.swing.JFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.GraphicSettingsTabbedDialog;
 
 public class GraphicSettingsCommand implements Command {
 	 
-	private DesktopPostp parent;
+	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
 	private ViewState vs;
 	
 	/** Creates new MeshStateListCommand */
-	public GraphicSettingsCommand(JFrame parent) {
-		this.parent = (DesktopPostp)parent;
+	public GraphicSettingsCommand(InternalInterfacePostp parent) {
+		this.intFrame = (InternalInterfacePostp)parent;
 	}
 
 //	************************************************************************************************************************	
 	public void execute() {
-		GraphicSettingsTabbedDialog dlg = new GraphicSettingsTabbedDialog( ((InterfacePostp)((JDesktopPane)this.parent.getDesktop()).getSelectedFrame()),this.vs);
-		dlg.setDesktop(this.parent);
-		dlg.showDialog(((InterfacePostp)((JDesktopPane)this.parent.getDesktop()).getSelectedFrame()),"");
+		GraphicSettingsTabbedDialog dlg = new GraphicSettingsTabbedDialog(this.intFrame,this.vs);
+		dlg.showDialog(this.intFrame,"");
 	}
 
 //************************************************************************************************************************	

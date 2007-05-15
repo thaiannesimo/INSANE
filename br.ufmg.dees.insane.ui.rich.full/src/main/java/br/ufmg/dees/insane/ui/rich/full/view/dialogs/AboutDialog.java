@@ -47,7 +47,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.EnhancedDialog;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.ui.rich.full.view.InsaneInterface2;
 
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque
@@ -61,7 +61,7 @@ public class AboutDialog extends EnhancedDialog {
 //*****************************************************************************
 	
 	/**Constructor*/
-	public AboutDialog(InsaneInterface parent) {
+	public AboutDialog(InsaneInterface2 parent) {
 		
 		super(parent, "", true);
 		
@@ -122,7 +122,7 @@ public class AboutDialog extends EnhancedDialog {
 		
 		private static final long serialVersionUID = 1L;
 		
-		InsaneInterface parent;
+		InsaneInterface2 parent;
 		ImageIcon image;
 		Vector<String> text;
 		int scrollPosition;
@@ -135,7 +135,7 @@ public class AboutDialog extends EnhancedDialog {
 		
 	//*****************************************************************************
 		
-		AboutPanel(InsaneInterface parent) {
+		AboutPanel(InsaneInterface2 parent) {
 			this.parent = parent;
 			setFont(UIManager.getFont("Label.font"));
 			fm = getFontMetrics(getFont());

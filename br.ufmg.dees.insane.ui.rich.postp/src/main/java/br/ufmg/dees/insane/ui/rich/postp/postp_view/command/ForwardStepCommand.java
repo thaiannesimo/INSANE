@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.persistence.PostpPersistence.PostpPersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class ForwardStepCommand implements Command {
 	
-	private InterfacePostp parent;
+	private InternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private ArrayList steps;
@@ -56,7 +56,7 @@ public class ForwardStepCommand implements Command {
 //	*****************************************************************************
 	/** Creates new GridCommand */
 	public ForwardStepCommand(JInternalFrame parent) {
-		this.parent = (InterfacePostp)parent;
+		this.parent = (InternalInterfacePostp)parent;
 		
 	}
 	
@@ -72,23 +72,23 @@ public class ForwardStepCommand implements Command {
 			if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
 				StepPostp current = ((StepPostp)this.parent.getModel()); 
 				int index = this.parent.getPostpModel().getStepList().indexOf(current);
-				int cont = (int)this.parent.getDesktop().getCurrentStepField().getValue();
-				this.parent.getDesktop().getCurrentStepField().setValue(cont);
+				int cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
+				InternalInterfacePostp.getCurrentStepField().setValue(cont);
 				if(index==this.parent.getPostpModel().getStepList().size()-1){
 					index = 0;
 					cont=1;
-					this.parent.getDesktop().getCurrentStepField().setValue(cont);
+					InternalInterfacePostp.getCurrentStepField().setValue(cont);
 					this.parent.setStep((StepPostp)(this.parent.getPostpModel().getStepList().get(index)));
 				}else{
 					cont+=1;
-					this.parent.getDesktop().getCurrentStepField().setValue(cont);
+					InternalInterfacePostp.getCurrentStepField().setValue(cont);
 					this.parent.setStep((StepPostp)(this.parent.getPostpModel().getStepList().get(index+1)));
 				}
 				
 			}else if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
 				steps =((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
-				int currentStep = (int)this.parent.getDesktop().getCurrentStepField().getValue();
-				if(this.parent.getDesktop().getCurrentStepField().getValue()>=steps.size()){
+				int currentStep = (int)InternalInterfacePostp.getCurrentStepField().getValue();
+				if(InternalInterfacePostp.getCurrentStepField().getValue()>=steps.size()){
 					currentStep = 1;
 					PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 					p.fillInsaneFromFile((String)steps.get(currentStep-1));
@@ -99,7 +99,7 @@ public class ForwardStepCommand implements Command {
 					parent.setStep((StepPostp)postpModel.getStepList().get(0));
 					parent.setPostpModel(postpModel);
 					parent.toFront();
-					this.parent.getDesktop().getCurrentStepField().setValue(currentStep);
+					InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 				}else{
 					PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 					p.fillInsaneFromFile((String)steps.get(currentStep));
@@ -110,13 +110,13 @@ public class ForwardStepCommand implements Command {
 					parent.setStep((StepPostp)postpModel.getStepList().get(0));
 					parent.setPostpModel(postpModel);
 					parent.toFront();
-					this.parent.getDesktop().getCurrentStepField().setValue((int)this.parent.getDesktop().getCurrentStepField().getValue()+1);
+					InternalInterfacePostp.getCurrentStepField().setValue((int)InternalInterfacePostp.getCurrentStepField().getValue()+1);
 				}
 			}
 			this.parent.getView().getDrawingArea().repaint();
 		}else{
 			String message = "You must set Deformed shape!";
-			JOptionPane.showMessageDialog(this.parent.getDesktop(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 		
 	}
@@ -130,10 +130,10 @@ public class ForwardStepCommand implements Command {
 	
 	public void redo() {
 	}
-	public InterfacePostp getParent() {
+	public InternalInterfacePostp getParent() {
 		return parent;
 	}
-	public void setParent(InterfacePostp parent) {
+	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 	

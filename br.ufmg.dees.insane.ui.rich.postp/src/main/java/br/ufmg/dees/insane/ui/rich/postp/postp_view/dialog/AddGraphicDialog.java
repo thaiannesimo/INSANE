@@ -64,8 +64,7 @@ import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.persistence.PostpPersistence.PostpPersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.xyplot.xyplot_model.Axis;
@@ -85,8 +84,7 @@ public class AddGraphicDialog extends JFrame {
 	/**   */
 	private static final long serialVersionUID = 1L;
 	
-	private DesktopPostp desktop;
-	private InterfacePostp postpIntFrame;
+	private InternalInterfacePostp intFrame;
 	private XYPlotViewState xyPlotViewState;
 	private PostpModel postpModel;
 	private JList createdSequencesList;
@@ -114,15 +112,14 @@ public class AddGraphicDialog extends JFrame {
 	private Axis xAxis;
 	private Axis yAxis;
 	
-	public AddGraphicDialog(DesktopPostp desktop, ViewState vs){
+	public AddGraphicDialog(InternalInterfacePostp parent, ViewState vs){
 		super("Add Graphics");
-		this.desktop = desktop;
-		this.postpIntFrame = (InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame();
+		this.intFrame = parent;
 		this.xyPlotViewState = new XYPlotViewState();
 	}
 	
 	public void init(){
-		this.setTitle("Add Graphics"+" - "+this.postpIntFrame.getPostpModel().getLabel());
+		this.setTitle("Add Graphics"+" - "+this.intFrame.getPostpModel().getLabel());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		
@@ -340,13 +337,11 @@ public class AddGraphicDialog extends JFrame {
 	} 	
 	
 	private void setUpDialogValues(){
-		
 		if(xyPlotViewState.getSequencesViewList().size()!=0){
 			for(int i =0;i<xyPlotViewState.getSequencesViewList().size();i++){
 				//sequences.add(((SequenceViewState)xyPlotViewState.getSequencesViewList().get(i)).getLabel());
 			}
 		}
-		
 	}
 	
 	public boolean createSequence(){
@@ -358,9 +353,9 @@ public class AddGraphicDialog extends JFrame {
 		
 		boolean pointExist = true;
 		
-		if(((PostpViewState)postpIntFrame.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
+		if(((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
 			
-			this.postpModel = this.postpIntFrame.getPostpModel();
+			this.postpModel = this.intFrame.getPostpModel();
 			for(int i =0;i<this.postpModel.getStepList().size();i++){
 				step = (StepPostp)this.postpModel.getStepList().get(i);
 				if(((GeoPostpModel)step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText())!=null){
@@ -418,10 +413,10 @@ public class AddGraphicDialog extends JFrame {
 				sequence = new ISequence(sequenceTitleField.getText(),pointList, inf,sup);
 			}
 			
-		}else if(((PostpViewState)postpIntFrame.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
+		}else if(((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
 			
-			File file = new File(((PostpViewState)postpIntFrame.getView().getViewState()).getLoadViewState().getPath());
-			File loadFile = new File(((PostpViewState)postpIntFrame.getView().getViewState()).getLoadViewState().getPath());
+			File file = new File(((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getPath());
+			File loadFile = new File(((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getPath());
 			String aux = loadFile.getName();
 			String contPath = loadFile.getParent();
 			String name = loadFile.getName();
@@ -439,16 +434,16 @@ public class AddGraphicDialog extends JFrame {
 			int indexName = Integer.parseInt(name.substring(name.indexOf("STEP-")+5,name.indexOf("STEP-")+8));
 			cont = Integer.parseInt(name.substring(name.indexOf("STEP-")+5,name.indexOf("STEP-")+8));
 			//int loadCont = Integer.parseInt(name.substring(name.indexOf("STEP-")+5,name.indexOf("STEP-")+8));
-			this.postpModel = this.postpIntFrame.getPostpModel();
+			this.postpModel = this.intFrame.getPostpModel();
 			
 			while(file.exists()){
-				((PostpViewState)postpIntFrame.getView().getViewState()).getLoadViewState().getStepLoaded().add(contPath+File.separator+aux);
-				if(((PostpViewState)postpIntFrame.getView().getViewState()).getLoadViewState().getStepGap()==1){
+				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getStepLoaded().add(contPath+File.separator+aux);
+				if(((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getStepGap()==1){
 					contFiles++;
 					cont++;
 				}else{
 					contFiles++;
-					cont+=(int)((PostpViewState)postpIntFrame.getView().getViewState()).getLoadViewState().getStepGap();
+					cont+=(int)((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getStepGap();
 				}
 				p.fillInsaneFromFile(file.getPath());
 				
@@ -567,7 +562,7 @@ public class AddGraphicDialog extends JFrame {
 			xyPlotIntFrame.show();
 			xyPlotIntFrame.setModel(graphicTest);
 			
-			desktop.addInternalFrame(xyPlotIntFrame);
+			this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
 		}
 		
 	}
@@ -620,7 +615,7 @@ public class AddGraphicDialog extends JFrame {
 		xyPlotIntFrame.validate();
 		xyPlotIntFrame.show();
 		xyPlotIntFrame.setModel(graphicTest);
-		desktop.addInternalFrame(xyPlotIntFrame);
+		this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
 		
 	}
 	
@@ -693,22 +688,6 @@ public class AddGraphicDialog extends JFrame {
 			}
 		}
 		return	null;
-	}
-	
-	/**
-	 * The method return the desktop.
-	 * @return Returns The desktop.
-	 */
-	public DesktopPostp getDesktop() {
-		return desktop;
-	}
-	
-	/**
-	 * The method set the field desktop from the parameter desktop.
-	 * @param desktop The desktop to set.
-	 */
-	public void setDesktop(DesktopPostp desktop) {
-		this.desktop = desktop;
 	}
 	
 	public String[] getKeysValues() {

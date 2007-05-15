@@ -51,12 +51,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 
-import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 public class MeshStateListDialog extends JFrame {
@@ -64,8 +62,7 @@ public class MeshStateListDialog extends JFrame {
 	/**   */
 	private static final long serialVersionUID = 1L;
 	
-	private DesktopPostp desktop;
-	private JInternalFrame intFrame;
+	private InternalInterfacePostp intFrame;
 	private PostpViewState state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
@@ -98,12 +95,13 @@ public class MeshStateListDialog extends JFrame {
 	
 	private JScrollPane scroll;
 	
-	public MeshStateListDialog(String[] keys, ViewState vs){
+	public MeshStateListDialog(InternalInterfacePostp parent, String[] keys){
 		super("Mesh State");
+		this.intFrame = parent;
 		this.keysList = new String[keys.length+1];
 		this.keysList = keys;
 		this.keysList[keysList.length-1] = "";
-		this.state = (PostpViewState)vs;
+		this.state = (PostpViewState)this.intFrame.getView().getViewState();
 		new Thread(new Runnable(){
 			public void run() {
 				init();
@@ -272,7 +270,7 @@ public class MeshStateListDialog extends JFrame {
 		setScalesButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
-						new MeshStateScalesDialog(desktop,state);
+						new MeshStateScalesDialog((InsaneInterface)intFrame.getOwner(),state);
 					}
 				});
 		
@@ -344,8 +342,8 @@ public class MeshStateListDialog extends JFrame {
 		this.state.getMeshStateViewState().setXKey(this.textField1.getText());
 		this.state.getMeshStateViewState().setYKey(this.textField2.getText());
 		this.state.getMeshStateViewState().setZKey(this.textField3.getText());
-		((PostpController)((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).getView().getController()).compose();
-		((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+		this.intFrame.getView().getController().compose();
+		this.intFrame.getView().getDrawingArea().repaint();
 		//	((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).setMeshStateCheckBoxes();
 	}
 	
@@ -356,14 +354,14 @@ public class MeshStateListDialog extends JFrame {
 	public void approvedPerform(){
 		this.state.setDeformedOn(true);
 		if(this.openNewWindowCheckBox.isSelected()){
-			InterfacePostp intFrame = new InterfacePostp();
+			InternalInterfacePostp intFrame = new InternalInterfacePostp();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
 			intFrame.setModel(this.stepPostp);
 			intFrame.setTitle(postpModel.getLabel());
-			((DesktopPostp)this.desktop).addInternalFrame(intFrame);
+			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
-			this.state = (PostpViewState)((InterfacePostp)intFrame).getView().getViewState();
+			this.state = (PostpViewState)this.intFrame.getView().getViewState();
 			this.state.getMeshStateViewState().setMeshStateOnOff(true);
 			this.state.getMeshStateViewState().setXKey(this.textField1.getText());
 			this.state.getMeshStateViewState().setYKey(this.textField2.getText());
@@ -375,8 +373,8 @@ public class MeshStateListDialog extends JFrame {
 			this.state.getMeshStateViewState().setXKey(this.textField1.getText());
 			this.state.getMeshStateViewState().setYKey(this.textField2.getText());
 			this.state.getMeshStateViewState().setZKey(this.textField3.getText());
-			((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).getView().getController().compose();
-			((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+			this.intFrame.getView().getController().compose();
+			this.intFrame.getView().getDrawingArea().repaint();
 		}
 		//((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).setMeshStateCheckBoxes();
 	}
@@ -387,30 +385,6 @@ public class MeshStateListDialog extends JFrame {
 	 */
 	public JInternalFrame getIntFrame() {
 		return intFrame;
-	}
-	
-	/**
-	 * The method set the field intFrame from the parameter intFrame.
-	 * @param intFrame The intFrame to set.
-	 */
-	public void setIntFrame(JInternalFrame intFrame) {
-		this.intFrame = intFrame;
-	}
-	
-	/**
-	 * The method return the parent.
-	 * @return Returns The parent.
-	 */
-	public DesktopPostp getDesktop() {
-		return desktop;
-	}
-	
-	/**
-	 * The method set the field desktop from the parameter desktop.
-	 * @param desktop The desktop to set.
-	 */
-	public void setDesktop(DesktopPostp desktop) {
-		this.desktop = desktop;
 	}
 	
 	/**

@@ -29,10 +29,8 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.GridSettingsDialog;
 
 /**
@@ -42,28 +40,22 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.GridSettingsDialog;
  */
 public class GridSettingsCommand implements Command {
 	
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     
-//*****************************************************************************
-	
     /** Creates new GridSettingsCommand */
-    public GridSettingsCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+    public GridSettingsCommand(InternalInterfacePostp parent) {
+        this.parent = parent;
     }
     
-//*****************************************************************************
-	
     public void execute() {
-        GridSettingsDialog dlg = new GridSettingsDialog(parent, parent.getView().getViewState());
+        GridSettingsDialog dlg = new GridSettingsDialog(parent);
         dlg.showDialog();
     }
 	
-//*****************************************************************************
 	
     public void undo() {
     }
     
-//*****************************************************************************
 	
     public void redo() {
     }

@@ -33,13 +33,12 @@ import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
 
-import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * This class ia an implementation of Command interface.
@@ -68,7 +67,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
  */
 public class PreviewZoomCommand implements Command {
     
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     private Point init;
     
 //*****************************************************************************
@@ -80,8 +79,8 @@ public class PreviewZoomCommand implements Command {
      * @param   parent The parent JFrame
      * @see   Interface#getDrawing
      */
-    public PreviewZoomCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+    public PreviewZoomCommand(InternalInterfacePostp parent) {
+        this.parent = parent;
     }
     
 //*****************************************************************************

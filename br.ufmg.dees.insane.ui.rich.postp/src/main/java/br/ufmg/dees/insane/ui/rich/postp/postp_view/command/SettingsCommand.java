@@ -29,11 +29,8 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.StateSettingsDialog;
 
 /**
@@ -43,29 +40,21 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.StateSettingsDialog;
  */
 public class SettingsCommand implements Command {
 	
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     
-//*****************************************************************************
-	
     /** Creates new settingCommand */
-    public SettingsCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+    public SettingsCommand(InternalInterfacePostp parent) {
+        this.parent = parent;
     }
     
-//*****************************************************************************
-	
     public void execute() {
-        StateSettingsDialog dlg = new StateSettingsDialog(parent, (PostpViewState)parent.getView().getViewState());
+        StateSettingsDialog dlg = new StateSettingsDialog(parent);
         dlg.showDialog();
     }
-	
-//*****************************************************************************
 	
     public void undo() {
     }
     
-//*****************************************************************************
-	
     public void redo() {
     }
     

@@ -296,11 +296,16 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		f.setClosable(true);
 		
 		desktop.add(f);
-		if(f instanceof InternalInterface){
+		if(f instanceof InternalInterface)
+		{
 			((InternalInterface)f).setOwner(this);
 			this.addInterfaceComponent((InternalInterface)f);
 			((InternalInterface)f).setAllLabels(currentLocale);
 		}
+		
+		f.setPreferredSize(new Dimension(desktop.getWidth(),desktop.getHeight()));
+		f.setSize(desktop.getWidth()/2, desktop.getHeight()/2);
+		
 		desktop.setVisible(true);
 		desktop.repaint();
 		desktop.updateUI();

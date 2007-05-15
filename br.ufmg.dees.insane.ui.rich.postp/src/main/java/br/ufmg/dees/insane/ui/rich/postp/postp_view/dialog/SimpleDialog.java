@@ -41,14 +41,14 @@ import javax.swing.JDialog;
 import javax.swing.JInternalFrame;
 import javax.swing.JPanel;
 
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque
  * @see gui.Interface
- * @since April 2004
+ * @since April 2006
  */
 public abstract class SimpleDialog extends JComponent implements ActionListener {
 	
@@ -61,8 +61,6 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
 	private JPanel confirmationPane = new JPanel();
     private JButton ok = new JButton("OK");
     private JButton cancel = new JButton("Cancel");
-	
-//*****************************************************************************
 	
 	/** Shows this dialog.
 	* @param parent This dialog's parent
@@ -95,8 +93,8 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
         return command;
     }
 	
-	public int showDialog(DesktopPostp parent, String title) {
-		dlg = new JDialog(parent, title, true);
+	public int showDialog(InternalInterfacePostp parent, String title) {
+		dlg = new JDialog(parent.getOwner(), title, true);
 		dlg.setSize(new Dimension(300, 200));
 		dlg.setLocationRelativeTo(parent);
 		dlg.setResizable(false);
@@ -118,8 +116,6 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
         return command;
     }
 	
-//*****************************************************************************
-	
 	/** Implements method actionPerformed(ActionEvent e) of ActionListener class.
 	* @see ActionListener
 	*/
@@ -134,18 +130,12 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
         dlg.setVisible(false);
     }
 	
-//*****************************************************************************
-	
 	/** Does something when OK button is pressed. */
     public abstract void approvedPerform();
-	
-//*****************************************************************************
 	
 	public void setPane(JPanel pane) {
 		mainPane = pane;
 	}
-	
-//*****************************************************************************
 	
 	public void setButtonsEnabled(boolean val) {
 		ok.setEnabled(val);

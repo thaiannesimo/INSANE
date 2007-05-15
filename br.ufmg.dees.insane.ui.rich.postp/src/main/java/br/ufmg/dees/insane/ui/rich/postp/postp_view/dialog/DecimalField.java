@@ -71,6 +71,9 @@ public class DecimalField extends JTextField {
         setValue(value);
     }
 	
+    public DecimalField(){
+    	
+    }
 //*****************************************************************************
 	
     /**
@@ -122,6 +125,20 @@ public class DecimalField extends JTextField {
      */
     public void setValue(double value) {
         setText(format.format(value));
+    }
+
+	public NumberFormat getFormat() {
+		return format;
+	}
+
+	public void setFormat(NumberFormat format) {
+		this.format = format;
+	}
+	
+	public void removeListeners(){
+    	for(int i = 0;i<this.getActionListeners().length;i++){
+    		this.removeActionListener(this.getActionListeners()[i]);
+    	}
     }
 	
 //*****************************************************************************

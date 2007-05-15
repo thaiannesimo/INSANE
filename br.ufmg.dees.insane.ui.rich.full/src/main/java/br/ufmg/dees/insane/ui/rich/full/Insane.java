@@ -38,12 +38,17 @@ import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportFemBinCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadFemModelBinCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.OpenResultsCommand;
 
 /**
  * This is the main class of INSANE.
  * Sets Look and Feel, validates and centers interface.
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Fonseca, Flavio, Pitangueira, Roque & Penna, Samuel
  * @version 1.0
  * @since November 2003
  */
@@ -60,6 +65,10 @@ public class Insane {
     Insane(Locale currentLocale) {
 		
         InsaneInterface frame = new InsaneInterface(currentLocale);
+        initMenuFileCommands(frame);
+        frame.setAllLabels();
+        frame.setInitialInterface();
+        
         frame.validate();
         
         //frame.addInternalFrame(new InsaneInternalInterface(frame.getResourceBundle()));
@@ -74,6 +83,18 @@ public class Insane {
         frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
       	frame.setVisible(true);
     }
+   
+	private void initMenuFileCommands(InsaneInterface frame){
+    	frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
+    	frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
+    	frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommand(frame));
+    	
+    	frame.getItemLoadFemBinFiles().setCommand(new LoadFemModelBinCommand(frame));
+    	frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
+    	
+    }
+    
+   
     
 //*****************************************************************************
 	

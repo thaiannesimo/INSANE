@@ -32,8 +32,7 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 import java.awt.Color;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -43,13 +42,13 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class GaussSelectionCommand implements Command {
 	
-	private DesktopPostp parent;
+	private InternalInterfacePostp parent;
 	private PostpViewState state;
 	
 //	*****************************************************************************
 	
 	/** Creates new GridCommand */
-	public GaussSelectionCommand(DesktopPostp parent) {
+	public GaussSelectionCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 	
@@ -62,13 +61,13 @@ public class GaussSelectionCommand implements Command {
 	
 	public void execute() {
 		Color c = new Color(238,238,238);
-        this.state = (PostpViewState)((InterfacePostp)((DesktopPostp)parent).getDesktop().getSelectedFrame()).getView().getViewState();
+        this.state = (PostpViewState)(parent.getView().getViewState());
 		if(this.state.getSelectionViewState().isGaussSelected()){
 			this.state.getSelectionViewState().setGaussSelected(false); 
-			((DesktopPostp)parent).getGaussSelectionButton().setBackground(c);
+			InternalInterfacePostp.getGaussSelectionButton().setBackground(c);
 		}else{
 			this.state.getSelectionViewState().setGaussSelected(true); 
-			((DesktopPostp)parent).getGaussSelectionButton().setBackground(Color.cyan);
+			InternalInterfacePostp.getGaussSelectionButton().setBackground(Color.cyan);
 		}
 		
 	}
@@ -81,6 +80,14 @@ public class GaussSelectionCommand implements Command {
 //	*****************************************************************************
 	
 	public void redo() {
+	}
+
+	public InternalInterfacePostp getParent() {
+		return parent;
+	}
+
+	public void setParent(InternalInterfacePostp parent) {
+		this.parent = parent;
 	}
 	
 	

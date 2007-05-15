@@ -44,10 +44,8 @@ import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.FaceViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -97,7 +95,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog {
 	private JTextField labelColorTextField;
 	// End of variables declaration    
 	
-	private DesktopPostp desktop;
+	private InternalInterfacePostp intFrame;
 	private PostpViewState state;
 	
 	/** Creates new form FaceSettingsDialog */
@@ -107,9 +105,10 @@ public class FaceSettingsDialog extends javax.swing.JDialog {
 	}
 	
 	/** Creates new form FaceSettingsDialog */
-	public FaceSettingsDialog(ViewState vs,Frame parent, boolean modal) {
-		super(parent, modal);
-		this.state = (PostpViewState)vs;
+	public FaceSettingsDialog(InternalInterfacePostp parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		this.intFrame = parent;
+		this.state = (PostpViewState)this.intFrame.getView().getViewState();
 		initComponents();
 	}
 	
@@ -127,9 +126,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog {
 		
 		this.setResizable(false);
 		this.setTitle("Faces Settings Dialogs");
-		this.setLocationRelativeTo(this.desktop);
-		//Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		//this.setIconImage(ico);
+		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		
 		labelPanel = new JPanel();
@@ -525,9 +522,9 @@ public class FaceSettingsDialog extends javax.swing.JDialog {
 	
 	private void approvedPerform(){
 		if(modifyAllCheckBox.isSelected()){
-			for(int i=0;i<this.desktop.getDesktop().getAllFrames().length;i++){
-				if(this.desktop.getDesktop().getAllFrames()[i] instanceof InterfacePostp){
-					FaceViewState faceState = ((PostpViewState)((InterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getViewState()).getFaceViewState();
+			for(int i=0;i<this.intFrame.getOwner().getDesktop().getAllFrames().length;i++){
+				if(this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof InternalInterfacePostp){
+					FaceViewState faceState = ((PostpViewState)((InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getViewState()).getFaceViewState();
 					faceState.setTextFont((String)this.fontComboBox.getSelectedItem());
 					faceState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 					if(plainRadioButton.isSelected()){
@@ -565,12 +562,12 @@ public class FaceSettingsDialog extends javax.swing.JDialog {
 					}
 					faceState.setIntensityState(aux);
 					
-					((InterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().repaint();
+					((InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getDrawingArea().repaint();
 				}
 			}
 			
 		}else if(modifySelectedCheckBox.isSelected()){
-			FaceViewState faceState = ((PostpViewState)((InterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getViewState()).getFaceViewState();
+			FaceViewState faceState = ((PostpViewState)this.intFrame.getView().getViewState()).getFaceViewState();
 			faceState.setTextFont((String)this.fontComboBox.getSelectedItem());
 			faceState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 			if(plainRadioButton.isSelected()){
@@ -608,8 +605,8 @@ public class FaceSettingsDialog extends javax.swing.JDialog {
 			}
 			faceState.setIntensityState(aux);
 			
-			this.desktop.repaint();
-			((InterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+			this.intFrame.repaint();
+			this.intFrame.getView().getDrawingArea().repaint();
 		}
 		
 	}
@@ -628,26 +625,6 @@ public class FaceSettingsDialog extends javax.swing.JDialog {
 		faceStateColorTextField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", faceStateColorTextField.getBackground()));
 	}
 	
-	
-	/**
-	 * @param args the command line arguments
-	 */
-	public static void main(String args[]) {
-		java.awt.EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				new FaceSettingsDialog(new javax.swing.JFrame(), true).setVisible(true);
-			}
-		});
-	}
-	
-	public DesktopPostp getDesktop() {
-		return desktop;
-	}
-	
-	public void setDesktop(DesktopPostp desktop) {
-		this.desktop = desktop;
-	}
-	
 	public PostpViewState getState() {
 		return state;
 	}
@@ -655,7 +632,6 @@ public class FaceSettingsDialog extends javax.swing.JDialog {
 	public void setState(PostpViewState state) {
 		this.state = state;
 	}
-	
 	
 //	************************************************************************************************* 
 }//end of this class

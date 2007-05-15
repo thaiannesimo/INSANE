@@ -28,20 +28,20 @@
 
 package br.ufmg.dees.insane.ui.rich.insaneSolver;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.ConsolePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
 
 /**
  * @author Penna, S. S., Pitangueira, Roque
  * @since 14/12/2006
  */
 class IConsoleWriter implements Runnable{
-	private DesktopPostp parent;
+	private InsaneInterface parent;
 	private PersistenceAsXML p;
 	
-	public IConsoleWriter(DesktopPostp parent, PersistenceAsXML p,PersistenceAsInsane o){
+	public IConsoleWriter(InsaneInterface parent, PersistenceAsXML p,PersistenceAsInsane o){
 		this.parent = parent;
 		this.p = p;
 	}

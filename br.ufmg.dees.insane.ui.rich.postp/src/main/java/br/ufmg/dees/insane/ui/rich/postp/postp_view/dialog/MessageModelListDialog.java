@@ -51,8 +51,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 
-import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * @author  Samuel Silva Penna  TODO To change the template for this generated type comment go to  Window - Preferences - Java - Code Style - Code Templates
@@ -62,7 +61,7 @@ public class MessageModelListDialog extends JFrame {
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private DesktopPostp parent;
+	private InternalInterfacePostp parent;
 	
 	private JTextArea messageField = new JTextArea();
 	
@@ -81,7 +80,7 @@ public class MessageModelListDialog extends JFrame {
 	 * @param parent The parent of the class.
 	 * @see gui.Interface
 	 */
-	public MessageModelListDialog(DesktopPostp parent, ViewState s) {
+	public MessageModelListDialog(InternalInterfacePostp parent) {
     	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.parent = parent;
@@ -112,13 +111,11 @@ public class MessageModelListDialog extends JFrame {
 		
 		messagePane.add(messageField);
 		
-		
 		buttonsPane = new JPanel();
 		buttonsPane.setLayout(new GridLayout(1,3,2,2));          
 		buttonsPane.setPreferredSize(new Dimension(125,100));
 		buttonsPane.setMaximumSize(new Dimension(125,100));
 		buttonsPane.setLayout(new BoxLayout(buttonsPane,BoxLayout.LINE_AXIS));
-		
 		
 		yesButton = new JButton("Yes");
 		noButton = new JButton("No");
@@ -128,7 +125,6 @@ public class MessageModelListDialog extends JFrame {
 		buttonsPane.add(new JLabel("      "));
 		buttonsPane.add(noButton);
 //		buttonsPane.add(new JLabel("          "));
-		
 		
 		yesButton.addActionListener(
 				new ActionListener(){
@@ -159,12 +155,9 @@ public class MessageModelListDialog extends JFrame {
 		this.setVisible(true);
 	}
 	
-//	*****************************************************************************
-	
 	public void close(ActionEvent event){
 		this.dispose();
 	}
-	
 	
 	/**
 	 * This method is executed on OK button click.

@@ -35,7 +35,7 @@ import java.awt.geom.Rectangle2D;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /** The SetZoom command.
  *
@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.InterfacePostp;
  */
 public class SetZoomCommand implements Command {
     
-    private InterfacePostp parent;
+    private InternalInterfacePostp parent;
     private int click = 0;
     private Point2D po;
     
@@ -52,7 +52,7 @@ public class SetZoomCommand implements Command {
 	
     /** Constructor method. */
     public SetZoomCommand(JInternalFrame parent) {
-        this.parent = (InterfacePostp)parent;
+        this.parent = (InternalInterfacePostp)parent;
     }
     
 //*****************************************************************************
@@ -77,7 +77,7 @@ public class SetZoomCommand implements Command {
 				Math.max(po.getX(), point.getX()),
 				Math.max(po.getY(), point.getY())
 				));            
-			//parent.getView().getController().compose();
+			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().removeAllCommands();
 			parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
 			parent.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(parent));

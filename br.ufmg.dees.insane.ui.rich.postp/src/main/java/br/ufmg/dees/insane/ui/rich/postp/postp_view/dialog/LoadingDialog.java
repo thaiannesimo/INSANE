@@ -43,7 +43,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadingSplashScreen;
 
 /**
@@ -65,7 +65,7 @@ public final class LoadingDialog extends JFrame {
 	
 //*****************************************************************************
 	
-    public LoadingDialog(DesktopPostp parent) {
+    public LoadingDialog(InsaneInterface owner) {
     	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
     	//this.parent = parent;
@@ -74,7 +74,7 @@ public final class LoadingDialog extends JFrame {
     	this.setLocation(200,200);
     	this.setResizable(false);
     	this.setAlwaysOnTop(true);
-        LoadingSplashScreen.setDesktop(parent);
+       // LoadingSplashScreen.setDesktop(parent.getOwner());
         loadBar = LoadingSplashScreen.getInstance();
         loadBar.openSplash();
     	

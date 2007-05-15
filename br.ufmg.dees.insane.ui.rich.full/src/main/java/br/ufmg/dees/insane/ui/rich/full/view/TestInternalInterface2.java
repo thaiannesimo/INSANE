@@ -35,9 +35,8 @@ import javax.swing.JToolBar;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 
-public class TestInternalInterface2 extends InsaneInternalInterface{
+public class TestInternalInterface2 extends InsaneInternalInterface2{
 	
 	private static final long serialVersionUID = 1L;
 	private static JMenu menuTest2a = new JMenu();
