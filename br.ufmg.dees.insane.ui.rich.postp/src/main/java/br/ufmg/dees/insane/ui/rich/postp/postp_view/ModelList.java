@@ -27,42 +27,25 @@
  *
  */
 
-package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
+package br.ufmg.dees.insane.ui.rich.postp.postp_view;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.DesktopPostp;
+import java.io.Serializable;
+import java.util.HashMap;
+
 
 /**
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * The class represents a StepList, that is composed of many steps
+ * @author Samuel Silva Penna
+ * @since 13/06/2006
  */
-public class HelpCommand implements Command {
-	    
-	private DesktopPostp parent;
+public class ModelList implements Serializable{
+
+	/**   */
+	private static final long serialVersionUID = 1L;
+ 
+	/** The list of steps */
+	public static HashMap<String, Object> modelList = new HashMap<String, Object>();;
 	
-//*****************************************************************************
-	
-    /** Creates new GridCommand */
-    public HelpCommand(DesktopPostp parent) {
-    	this.parent = parent;
-    }
-	
-//*****************************************************************************
-	
-    public void execute() {
-    	parent.showHelp();
-    }
-    
-//*****************************************************************************
-	
-    public void undo() {
-    }
-	
-//*****************************************************************************
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
-}
+
+//******************************************************************************************
+}//end of this class
