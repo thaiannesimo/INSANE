@@ -175,6 +175,14 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		this.textArea.setAllLabels(currentLocale);
 	}
 	
+	/**
+	 * @return the TextArea;
+	 */
+	public TextAreaPanel getTextArea()
+	{
+		return this.textArea;
+	}
+	
 	/** 
 	 * Appends a text to the TextAreaPanel.
 	 * @param str The text to append. 

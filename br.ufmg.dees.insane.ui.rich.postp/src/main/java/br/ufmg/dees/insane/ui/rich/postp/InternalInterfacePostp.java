@@ -172,10 +172,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private Command moveDownCmd = new MoveDownCommand();
 	
 	//Menu View
-	private JMenu menuView = new JMenu("View");
+	private static JMenu menuView = new JMenu("View");
 	private static CmdMenu itemModelsSelection = new CmdMenu("Model Selection");
 	private static CmdMenu itemDisplay = new CmdMenu("Display");
-	private JMenu menuZoom = new JMenu("Zoom");
+	private static JMenu menuZoom = new JMenu("Zoom");
     private static CmdMenu itemWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
     private static CmdMenu itemZoomIn = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
     private static CmdMenu itemZoomOut = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
@@ -183,8 +183,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
     private static CmdMenu itemAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
     private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	private static CmdMenu itemRedraw = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
-	//private CmdMenu itemProjections = new CmdMenu("Projections");
-	//private CmdMenu itemRotation = new CmdMenu("Rotation");
+	//private static CmdMenu itemProjections = new CmdMenu("Projections");
+	//private static CmdMenu itemRotation = new CmdMenu("Rotation");
 	private static CmdMenu itemMove = new CmdMenu("Move");
 	private static CmdCheckBoxMenu itemViewGlobalAxis = new CmdCheckBoxMenu("View Global Axis");
 	//private CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu();
@@ -217,7 +217,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private static CmdMenu itemInformation = new CmdMenu("Information");
 	
 	//Menu Report
-	private JMenu menuReport = new JMenu("Report");
+	private static JMenu menuReport = new JMenu("Report");
 	private static CmdMenu itemJPEG = new CmdMenu("JPEG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
 	private static CmdMenu itemPNG = new CmdMenu("PNG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
 	private static CmdMenu itemPS = new CmdMenu("PostScript", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
@@ -671,10 +671,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		planBar.removeAll();
 		planBar.setFloatable(true);
 		planBar.setRollover(true);
-		planBar.setSize(200,30);
-		planBar.setMinimumSize(new Dimension(200,30));
-		planBar.setMaximumSize(new Dimension(200,30));
-		planBar.setPreferredSize(new Dimension(200,30));
+		planBar.setSize(new Dimension(375,35));
+		planBar.setMaximumSize(new Dimension(375,35));
+		planBar.setMinimumSize(new Dimension(375,35));
+		planBar.setPreferredSize(new Dimension(375,35));
 		
 		planBar.add(xyPlanButton);
 		xyPlanButton.setToolTipText("XY");
@@ -701,10 +701,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		perspectiveButton.addActionListener(this);
 		
 		planBar.add(new JLabel(" "));
-		planBar.setSize(new Dimension(360,35));
-		planBar.setMaximumSize(new Dimension(360,35));
-		planBar.setMinimumSize(new Dimension(360,35));
-		planBar.setPreferredSize(new Dimension(360,35));
 		
 		planBar.add(xRotationButton);
 		xRotationButton.setToolTipText("Rotation in X");
@@ -745,10 +741,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		//Setting stepModeBar tool bar
 		stepModeBar.removeAll();
 		stepModeBar.setFloatable(true);
-		stepModeBar.setSize(new Dimension(480,35));
-		stepModeBar.setMaximumSize(new Dimension(480,35));
-		stepModeBar.setMinimumSize(new Dimension(480,35));
-		stepModeBar.setPreferredSize(new Dimension(480,35));
+		stepModeBar.setSize(new Dimension(525,35));
+		stepModeBar.setMaximumSize(new Dimension(525,35));
+		stepModeBar.setMinimumSize(new Dimension(525,35));
+		stepModeBar.setPreferredSize(new Dimension(525,35));
 		
 		stepModeBar.add(backwardButton);
 		backwardButton.setToolTipText("<< - step");

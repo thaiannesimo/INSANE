@@ -87,6 +87,14 @@ public class RedoCommand implements Command {
         }
     }
     
+//  ****************************************************************************
+    
+    /** Returns the undoList. */
+    public Vector<Command> getRedoList()
+    {
+    	return this.redoList;
+    }    
+    
 //*****************************************************************************
 	
 	/** Impossible to undo - not implemented. */

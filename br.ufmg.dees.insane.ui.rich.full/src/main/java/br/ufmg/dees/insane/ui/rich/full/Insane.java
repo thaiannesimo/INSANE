@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportPostpXMLComman
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadFemModelBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.OpenResultsCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.NewModelCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenGeometryCommand;
 
 /**
  * This is the main class of INSANE.
@@ -85,7 +87,10 @@ public class Insane {
     }
    
 	private void initMenuFileCommands(InsaneInterface frame){
+		frame.getItemNew().setCommand(new NewModelCommand(frame));
     	frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
+    	frame.getItemOpenGeometry().setCommand(new OpenGeometryCommand(frame));
+    	
     	frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
     	frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommand(frame));
     	

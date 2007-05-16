@@ -143,7 +143,6 @@ public class ImportFemBinCommand implements Command {
                 intFrame.setModel((StepPostp)postpModelMesh.getStepList().get(0));
                 intFrame.setTitle(postpModelMesh.getLabel());
                 this.owner.addInternalFrame(intFrame);
-                System.out.println("Passou 4!");
                 intFrame.toFront();
             }
             

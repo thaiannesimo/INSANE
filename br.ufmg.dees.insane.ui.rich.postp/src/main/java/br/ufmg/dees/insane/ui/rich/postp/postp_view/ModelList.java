@@ -44,7 +44,7 @@ public class ModelList implements Serializable{
 	private static final long serialVersionUID = 1L;
  
 	/** The list of steps */
-	public static HashMap<String, Object> modelList = new HashMap<String, Object>();;
+	public static HashMap<String, Object> modelList = new HashMap<String, Object>();
 	
 
 //******************************************************************************************

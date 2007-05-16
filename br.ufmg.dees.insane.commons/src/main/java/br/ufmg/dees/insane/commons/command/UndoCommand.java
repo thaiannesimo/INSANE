@@ -33,22 +33,23 @@ import br.ufmg.dees.insane.commons.view.Interface;
 
 /** The undo command.
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Fonseca, Flavio & Pitangueira, Roque, Ferreira, Reginaldo
  * @since February 2004
+ * @version 15/05/2007
  */
 public class UndoCommand implements Command {
     
     private Vector<Command> undoList = new Vector<Command>();
     private Interface parent;
     
-//*****************************************************************************
+//  ****************************************************************************
 	
     /** Creates new UndoCommand */
     public UndoCommand(JFrame parent) {
         this.parent = (Interface)parent;
     }
     
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/** Adds a command to the undo list.
 	*@param cmd The command to be added.
@@ -59,14 +60,14 @@ public class UndoCommand implements Command {
         }
     }
     
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/** Clears the undo list.*/
     public void clear() {
         undoList.clear();
     }
     
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/** Execute method. */
     public void execute() {
@@ -87,18 +88,34 @@ public class UndoCommand implements Command {
         }
     }
     
-//*****************************************************************************
+//  ****************************************************************************
+    
+    /** Return the last command included at the list. */
+    public Command getLast()
+    {
+    	return this.undoList.lastElement();
+    }
+    
+//  ****************************************************************************
+    
+    /** Returns the undoList. */
+    public Vector<Command> getUndoList()
+    {
+    	return this.undoList;
+    }
+    
+//  ****************************************************************************
 	
 	/** Impossible to undo - not implemented. */
     public void undo() {
     }
     
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/** Impossible to redo - not implemented. */
     public void redo() {
     }
     
-//*****************************************************************************
+//  ****************************************************************************
 }
 

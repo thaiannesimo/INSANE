@@ -54,8 +54,10 @@ import br.ufmg.dees.insane.commons.command.AboutCommand;
 import br.ufmg.dees.insane.commons.command.BugReportCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.HelpTopicsCommand;
+import br.ufmg.dees.insane.commons.command.RedoCommand;
 import br.ufmg.dees.insane.commons.command.SetToEnglishCommand;
 import br.ufmg.dees.insane.commons.command.SetToPortugueseCommand;
+import br.ufmg.dees.insane.commons.command.UndoCommand;
 
 /**
  * This class makes an Interface for the INSANE
@@ -73,6 +75,8 @@ public class InsaneInterface extends Interface {
 	private Command helpTopicsCmd = new HelpTopicsCommand(this);
 	private Command bugReportCmd = new BugReportCommand(this);
 	private Command aboutCmd = new AboutCommand(this);
+	private UndoCommand cmdUndo = new UndoCommand(this);
+	private RedoCommand cmdRedo = new RedoCommand(this);
 
 	// Menus
 	private JMenu menuFile = new JMenu("File");
@@ -206,36 +210,56 @@ public class InsaneInterface extends Interface {
 		this.repaint();
 	}
 	
+	/** Returns the cmdUndo. */
+	public UndoCommand getUndoCmd()
+	{
+		return this.cmdUndo;
+	}
+	
+	/** Returns the cmdRedo. */
+	public RedoCommand getRedoCmd()
+	{
+		return this.cmdRedo;
+	}
+	
 	/** Return the last command executed. */
 	public Command getLastCommand()
 	{
-		return null;
+		return this.cmdUndo.getLast();
 	}	
 
 	/** Adds a Command to the undoList.
 	 * @param cmd a the desired command
 	 **/
-	public void addToUndo(Command cmd) {
-
+	public void addToUndo(Command cmd)
+	{
+        cmdUndo.add(cmd);
 	}
 
 	/** Adds a Command to the redoList.
 	 * @param cmd a the desired command
 	 */
-	public void addToRedo(Command cmd) {
-
+	public void addToRedo(Command cmd)
+	{
+		cmdRedo.add(cmd);
 	}
 
 	/** Disables the redo command.*/
-	public void nothingToRedo() {
-
+	public void nothingToRedo() 
+	{
+		cmdRedo.clear();
 	}
 
 	/** Disables the undo command.*/
-	public void nothingToUndo() {
-
+	public void nothingToUndo()
+	{
+		cmdUndo.clear();
 	}
 
+	
+	
+	
+	
 	/**
 	 * Sets the Status Bar coord text.
 	 * @param x The first "X" coordinate.
