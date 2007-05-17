@@ -35,38 +35,31 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class ZoomAllCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-    
-//*****************************************************************************
-	
-    /** Creates new ZoomAllCommand */
-    public ZoomAllCommand(JInternalFrame parent) {
-        this.parent =(InternalInterfacePostp)parent;
-    }
-    
-    /** Creates new ZoomAllCommand */
-    public ZoomAllCommand() {
-    }
-    
-//*****************************************************************************
-	
-    public void execute() {
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new ZoomAllCommand */
+	public ZoomAllCommand(JInternalFrame parent) {
+		this.parent =(InternalInterfacePostp)parent;
+	}
+
+	/** Creates new ZoomAllCommand */
+	public ZoomAllCommand() {
+	}
+
+	public void execute() {
 		parent.getView().getDrawingArea().setZoom(parent.getView().getViewState().getLimits());
-        parent.getView().getDrawingArea().repaint();
-    }
-	
-//*****************************************************************************
-	
-    public void redo() {}
-    
-//*****************************************************************************
-	
-    public void undo() {}
+		parent.getView().getDrawingArea().repaint();
+	}
+
+	public void redo() {}
+
+	public void undo() {}
 
 	public InternalInterfacePostp getParent() {
 		return parent;
@@ -75,6 +68,6 @@ public class ZoomAllCommand implements Command {
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-    
-//*****************************************************************************
+
+//	*****************************************************************************
 }

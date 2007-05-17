@@ -37,31 +37,27 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since January 2005
  */
 public class GaussSelectionCommand implements Command {
-	
+
 	private InternalInterfacePostp parent;
 	private PostpViewState state;
-	
-//	*****************************************************************************
-	
+
 	/** Creates new GridCommand */
 	public GaussSelectionCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
+
 	/** Creates new GridCommand */
 	public GaussSelectionCommand() {
-		
+
 	}
-	
-//	*****************************************************************************
-	
+
 	public void execute() {
 		Color c = new Color(238,238,238);
-        this.state = (PostpViewState)(parent.getView().getViewState());
+		this.state = (PostpViewState)(parent.getView().getViewState());
 		if(this.state.getSelectionViewState().isGaussSelected()){
 			this.state.getSelectionViewState().setGaussSelected(false); 
 			InternalInterfacePostp.getGaussSelectionButton().setBackground(c);
@@ -69,16 +65,12 @@ public class GaussSelectionCommand implements Command {
 			this.state.getSelectionViewState().setGaussSelected(true); 
 			InternalInterfacePostp.getGaussSelectionButton().setBackground(Color.cyan);
 		}
-		
+
 	}
-	
-//	*****************************************************************************
-	
+
 	public void undo() {
 	}
-	
-//	*****************************************************************************
-	
+
 	public void redo() {
 	}
 
@@ -89,8 +81,6 @@ public class GaussSelectionCommand implements Command {
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
-	
-	
+
 //	*****************************************************************************
 }

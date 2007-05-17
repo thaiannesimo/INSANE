@@ -35,70 +35,43 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.DrawingArea;
-import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
- * This class ia an implementation of Command interface.
- * Its "execute" method gets the current point of DrawingArea
- * and calls the "select" method of Controller.
- *
- * It does exists to be set as a command of the DrawingArea to do
- * selection on runtime.
- *
- * <br>Example:<br>
- * <pre>
- * SelectCommand selectCmd = new SelectCommandCommand(parent);
- * drawingArea.setClickedCommand(selectCmd);
- *</pre>
- *
+ * This class is a implementation of the interface Command.
  * @author Penna, Samuel & Pitangueira, Roque
- * @see    DrawingArea#getViewPoint
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class ShowValuesComand implements Command {
-    
-    private InternalInterfacePostp parent;
-	
-    /**
-     * Creates new SelectCommand and gets the
-     * DrawingArea from parent.
-     *
-     * @param   parent The parent JFrame
-     * @see    Interface#getDrawing
-     */
-    public ShowValuesComand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-	
-    /**
-     * Gets the DrawingArea current view point and calls
-     * the "select" method on Controller.
-     * Repaints drawing in order to color selection.
-     *
-     * @see    Interface#getController
-     */
-    public void execute() {
-        try{
-            Point p = parent.getView().getDrawingArea().getViewPoint();
-            parent.getView().getController().select(p);
-            parent.repaint();
-        }catch (Exception e) {
-            Toolkit.getDefaultToolkit().beep();
-            System.out.print(e.toString());
-            JOptionPane.showMessageDialog(parent, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-    
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
-    
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
-    
-//*****************************************************************************
+
+	private InternalInterfacePostp parent;
+
+	public ShowValuesComand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+
+	public void execute() {
+		try{
+			Point p = parent.getView().getDrawingArea().getViewPoint();
+			parent.getView().getController().select(p);
+			parent.repaint();
+		}catch (Exception e) {
+			Toolkit.getDefaultToolkit().beep();
+			System.out.print(e.toString());
+			JOptionPane.showMessageDialog(parent, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {}
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {}
+
+//	*****************************************************************************
 }

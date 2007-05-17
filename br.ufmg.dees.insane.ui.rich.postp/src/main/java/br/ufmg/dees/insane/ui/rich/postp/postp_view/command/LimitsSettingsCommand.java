@@ -39,32 +39,24 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.LimitsSettingsDialog;
  * @since July 2005
  */
 public class LimitsSettingsCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-    
-//*****************************************************************************
-	
-    /** Creates new LimitsSettingsCommand */
-    public LimitsSettingsCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-    
-//*****************************************************************************
-	
-    public void execute() {
-        LimitsSettingsDialog dlg = new LimitsSettingsDialog(parent);
-        dlg.showDialog();
-    }
-	
-//*****************************************************************************
-	
-    public void undo() {
-    }
-    
-//*****************************************************************************
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new LimitsSettingsCommand */
+	public LimitsSettingsCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public void execute() {
+		LimitsSettingsDialog dlg = new LimitsSettingsDialog(parent);
+		dlg.showDialog();
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
+
+//	*****************************************************************************
 }

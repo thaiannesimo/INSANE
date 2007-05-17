@@ -34,37 +34,36 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
+ * This class is a implementation of the interface Command.
  * @author Penna, Samuel & Pitangueira, Roque
- * @since January 2006
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class VertexCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-    
-    /** Creates new GridCommand */
-    public VertexCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-	
-    public void execute() {
-        
-        if (((PostpViewState)parent.getView().getViewState()).getVertexViewState().isVertexOnOff()) {
-            ((PostpViewState)parent.getView().getViewState()).getVertexViewState().setVertexOnOff(false);
-            parent.getView().getDrawingArea().setRepainting(false);
-        } else {
-            ((PostpViewState)parent.getView().getViewState()).getVertexViewState().setVertexOnOff(true);
-            parent.getView().getDrawingArea().setRepainting(true);
-            parent.getView().getDrawingArea().repaint();
-        }
-        parent.getView().getDrawingArea().repaint();    
-    }
-    
-    public void undo() {
-    }
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new GridCommand */
+	public VertexCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public void execute() {
+		if (((PostpViewState)parent.getView().getViewState()).getVertexViewState().isVertexOnOff()) {
+			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setVertexOnOff(false);
+			parent.getView().getDrawingArea().setRepainting(false);
+		} else {
+			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setVertexOnOff(true);
+			parent.getView().getDrawingArea().setRepainting(true);
+			parent.getView().getDrawingArea().repaint();
+		}
+		parent.getView().getDrawingArea().repaint();    
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
+
+//	*****************************************************************************
 }

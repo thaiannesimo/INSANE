@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import java.io.File;
@@ -47,33 +47,33 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  * its "execute" method encodes the current drawing image as
  * a JPEG image in a given file.
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
  * @see gui.command.Command
  */
 public class ExportPNGCommand implements Command {
-    
-    private JInternalFrame parent;
-    private JFileChooser fileChooser = new JFileChooser();
-    private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"png"}, "PNG Files");
+
+	private JInternalFrame parent;
+	private JFileChooser fileChooser = new JFileChooser();
+	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"png"}, "PNG Files");
 	private boolean validFile;
-    
-    /**
-     * Creates new ExportJPEGCommand
-     * and sets the FileFilter of FileChooser.
-     *
-     * @param parent The JFrame parent.
-     */
-    public ExportPNGCommand(JInternalFrame parent) {
-        this.parent = parent;
-        fileChooser.setFileFilter(filter);
-    }
-    
-    /**
-     * Calls the file chooser an encode the drawing as a JPEG image.
-     *
-     * @see gui.command.Command#execute()
-     */
-    public void execute() {
+
+	/**
+	 * Creates new ExportJPEGCommand
+	 * and sets the FileFilter of FileChooser.
+	 *
+	 * @param parent The JFrame parent.
+	 */
+	public ExportPNGCommand(JInternalFrame parent) {
+		this.parent = parent;
+		fileChooser.setFileFilter(filter);
+	}
+
+	/**
+	 * Calls the file chooser an encode the drawing as a JPEG image.
+	 *
+	 * @see gui.command.Command#execute()
+	 */
+	public void execute() {
 		validFile = false;
 		while (!validFile) {
 			fileChooser.setDialogTitle("Export PNG");
@@ -98,8 +98,8 @@ public class ExportPNGCommand implements Command {
 				if (fileChooser.getSelectedFile().exists()){
 					int value = 10;
 					value = JOptionPane.showConfirmDialog(parent, 
-					"File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?",
-					"Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+							"File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?",
+							"Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 					if (value == JOptionPane.YES_OPTION){
 						validFile = true;
 					}
@@ -110,10 +110,10 @@ public class ExportPNGCommand implements Command {
 			}
 			else return;
 		}
-        
+
 		Iterator writers = ImageIO.getImageWritersByFormatName("PNG");
 		ImageWriter writer = (ImageWriter)writers.next();
-		
+
 		try{
 			ImageOutputStream ios = ImageIO.createImageOutputStream(fileChooser.getSelectedFile());
 			writer.setOutput(ios);
@@ -131,19 +131,18 @@ public class ExportPNGCommand implements Command {
 			System.out.println("Exception occured in I/O");
 			ie.printStackTrace();
 		}
-		
-    }
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
-    
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
-    
-//*****************************************************************************
-}
 
+	}
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {}
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {}
+
+//	*****************************************************************************
+}

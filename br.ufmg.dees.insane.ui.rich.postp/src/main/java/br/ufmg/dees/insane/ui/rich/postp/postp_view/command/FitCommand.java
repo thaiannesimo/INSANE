@@ -36,40 +36,32 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
  */
 public class FitCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-    
-//*****************************************************************************
-	
-    /** Creates new FitCommand */
-    public FitCommand(JInternalFrame parent) {
-        this.parent = (InternalInterfacePostp)parent;
-    }
-    
-    /** Creates new FitCommand */
-    public FitCommand() {
-       
-    }
-    
-//*****************************************************************************
-	
-    public void execute() {
-        parent.getView().getController().fit();
-        parent.getView().getDrawingArea().repaint();
-    }
-	
-//*****************************************************************************
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
-	
-    public void undo() {
-    }
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new FitCommand */
+	public FitCommand(JInternalFrame parent) {
+		this.parent = (InternalInterfacePostp)parent;
+	}
+
+	/** Creates new FitCommand */
+	public FitCommand() {
+
+	}
+
+	public void execute() {
+		parent.getView().getController().fit();
+		parent.getView().getDrawingArea().repaint();
+	}
+
+	public void redo() {
+	}
+
+	public void undo() {
+	}
 
 	public InternalInterfacePostp getParent() {
 		return parent;
@@ -78,6 +70,6 @@ public class FitCommand implements Command {
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-    
-//*****************************************************************************
+
+//	*****************************************************************************
 }

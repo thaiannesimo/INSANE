@@ -37,16 +37,14 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since January 2005
  */
 public class ElementsSelectionCommand implements Command {
 	
     private InternalInterfacePostp parent;
     private PostpViewState state;
     
-//*****************************************************************************
-	
     /** Creates new GridCommand */
     public ElementsSelectionCommand(InternalInterfacePostp parent) {
         this.parent = parent;
@@ -56,8 +54,6 @@ public class ElementsSelectionCommand implements Command {
        
     }
     
-//*****************************************************************************
-	
     public void execute() {
     	Color c = new Color(238,238,238);
         this.state = (PostpViewState)(parent.getView().getViewState());
@@ -72,12 +68,8 @@ public class ElementsSelectionCommand implements Command {
        
     }
     
-//*****************************************************************************
-	
     public void undo() {
     }
-	
-//*****************************************************************************
 	
     public void redo() {
     }
@@ -89,22 +81,6 @@ public class ElementsSelectionCommand implements Command {
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-
-//	public InterfacePostp getParent() {
-//		return parent;
-//	}
-//
-//	public void setParent(InterfacePostp parent) {
-//		this.parent = parent;
-//	}
-//
-//	public PostpViewState getState() {
-//		return state;
-//	}
-//
-//	public void setState(PostpViewState state) {
-//		this.state = state;
-//	}
 
 //*****************************************************************************
 }

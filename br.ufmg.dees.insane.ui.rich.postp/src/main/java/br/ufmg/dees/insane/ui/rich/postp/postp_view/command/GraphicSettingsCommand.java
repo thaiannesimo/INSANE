@@ -37,27 +37,25 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.GraphicSettingsTabbedDialog;
 
 public class GraphicSettingsCommand implements Command {
-	 
+
 	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
 	private ViewState vs;
-	
+
 	/** Creates new MeshStateListCommand */
 	public GraphicSettingsCommand(InternalInterfacePostp parent) {
 		this.intFrame = (InternalInterfacePostp)parent;
 	}
 
-//	************************************************************************************************************************	
 	public void execute() {
 		GraphicSettingsTabbedDialog dlg = new GraphicSettingsTabbedDialog(this.intFrame,this.vs);
 		dlg.showDialog(this.intFrame,"");
 	}
 
-//************************************************************************************************************************	
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
 
@@ -92,10 +90,6 @@ public class GraphicSettingsCommand implements Command {
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
-	
-//*************************************************************************************************************************	
 
+//	******************************************************************************************************
 }
-
-
-

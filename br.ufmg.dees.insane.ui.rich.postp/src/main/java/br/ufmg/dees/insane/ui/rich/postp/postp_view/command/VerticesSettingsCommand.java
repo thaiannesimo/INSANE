@@ -35,12 +35,17 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.VerticesSettingsDialog;
 
+/**
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
+ */
 public class VerticesSettingsCommand implements Command {
-	 
+
 	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
-	
+
 	/** Creates new MeshStateListCommand */
 	public VerticesSettingsCommand(InternalInterfacePostp parent) {
 		this.intFrame = parent;
@@ -50,10 +55,10 @@ public class VerticesSettingsCommand implements Command {
 		VerticesSettingsDialog dlg = new VerticesSettingsDialog(intFrame, true);
 		dlg.setVisible(true);
 	}
-	
+
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
 
@@ -88,6 +93,6 @@ public class VerticesSettingsCommand implements Command {
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
-	
-//*************************************************************************************************************************	
+
+//	*************************************************************************************************************************	
 }

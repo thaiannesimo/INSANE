@@ -34,14 +34,14 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.ScaleColorsSettingsDialog;
 
 public class ScaleColorsSettingsCommand implements Command {
-	 
+
 	private InternalInterfacePostp intFrame;
-	
+
 	/** Creates new MeshStateListCommand */
 	public ScaleColorsSettingsCommand(InternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
-	
+
 	public void execute() {
 		ScaleColorsSettingsDialog dlg = new ScaleColorsSettingsDialog(this.intFrame);
 		dlg.setVisible(true);
@@ -49,12 +49,9 @@ public class ScaleColorsSettingsCommand implements Command {
 
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
-	
-//*************************************************************************************************************************	
+
+//	*************************************************************************************************************************	
 }
-
-
-

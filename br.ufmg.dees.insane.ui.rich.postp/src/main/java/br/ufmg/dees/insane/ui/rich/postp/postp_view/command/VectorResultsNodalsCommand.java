@@ -40,34 +40,37 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.VectorResultsNodalsDialog;
 
+/**
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
+ */
 public class VectorResultsNodalsCommand implements Command {
-	
+
 	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
-	
+
 	/** Creates new MeshStateListCommand */
 	public VectorResultsNodalsCommand(InternalInterfacePostp parent) {
 		this.parent = (InternalInterfacePostp)parent;
 	}
-	
-//	************************************************************************************************************************	
-	
+
 	public void execute() {
 		if(parent!=null){
 			ArrayList<String> keys = new ArrayList<String>();
 			this.model = this.parent.getModel();
 			this.postpModel = this.parent.getPostpModel();
 			for(int i =0;i<((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().size();i++){
-                PointModel p = ((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
+				PointModel p = ((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
 				for(int j=0;j<p.getKeys().size();j++){
-                    String key = (String)((PointModel)p).getKeys().get(j);
-                    if(p.getValue(key)instanceof Double){
-                        //add the keys if only the keys wasn't add yet.
-                        if(!this.checkKey(keys,key)){
-                            keys.add(key);
-                        }
-                    }
+					String key = (String)((PointModel)p).getKeys().get(j);
+					if(p.getValue(key)instanceof Double){
+						//add the keys if only the keys wasn't add yet.
+						if(!this.checkKey(keys,key)){
+							keys.add(key);
+						}
+					}
 				}
 			}
 			String[] keysString = new String[keys.size()];
@@ -82,7 +85,7 @@ public class VectorResultsNodalsCommand implements Command {
 			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 	}
-	
+
 	public boolean checkKey(ArrayList list,String s){
 		for(int i=0;i<list.size();i++){
 			if(((String)list.get(i)).equals(s)){
@@ -91,14 +94,13 @@ public class VectorResultsNodalsCommand implements Command {
 		}
 		return false;
 	}
-	
-//	************************************************************************************************************************	
+
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
-	
+
 	/**
 	 * The method return the model.
 	 * @return Returns The model.
@@ -106,7 +108,7 @@ public class VectorResultsNodalsCommand implements Command {
 	public StepPostp getModel() {
 		return model;
 	}
-	
+
 	/**
 	 * The method set the field model from the parameter model.
 	 * @param model The model to set.
@@ -114,7 +116,7 @@ public class VectorResultsNodalsCommand implements Command {
 	public void setModel(StepPostp model) {
 		this.model = model;
 	}
-	
+
 	/**
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
@@ -122,7 +124,7 @@ public class VectorResultsNodalsCommand implements Command {
 	public PostpModel getPostpModel() {
 		return postpModel;
 	}
-	
+
 	/**
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
@@ -130,10 +132,6 @@ public class VectorResultsNodalsCommand implements Command {
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
-	
-//	*************************************************************************************************************************	
-	
+
+//	*************************************************************************************************************************		
 }
-
-
-

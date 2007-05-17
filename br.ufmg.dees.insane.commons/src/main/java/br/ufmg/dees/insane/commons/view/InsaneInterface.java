@@ -293,12 +293,13 @@ public class InsaneInterface extends Interface {
 		menuBar.setBackground(Color.WHITE);
 		menuBar.setForeground(Color.BLACK);
 		menuBar.removeAll();
-		menuBar.add(menuFile);
+		menuBar.add(getMenuFile());
 		for (JMenu menu : menus) {
 			menuBar.add(menu);
 		}
 		menuBar.add(getMenuHelp());
-		
+		menuBar.updateUI();
+		menuBar.repaint();
 		this.repaint();
 	}
 	
@@ -307,6 +308,7 @@ public class InsaneInterface extends Interface {
 	 */
 	public void addMenu(JMenu menu) {
 		menuBar.add(menu);
+		menuBar.repaint();
 		this.repaint();
 	}
 	
@@ -320,6 +322,8 @@ public class InsaneInterface extends Interface {
 			tb.setOrientation(JToolBar.HORIZONTAL);
 			toolPanelN.add(tb);
 		}
+		toolPanelN.updateUI();
+		toolPanelN.repaint();
 		this.repaint();
 	}
 	
@@ -347,6 +351,8 @@ public class InsaneInterface extends Interface {
 	        	tb.setOrientation(JToolBar.VERTICAL);
 				toolPanelE.add(tb);
 			}
+	        toolPanelE.updateUI();
+	        toolPanelE.repaint();
 		}
 		else if (position == InsaneConstants.TOOLBAR_WEST) {
 			toolPanelW.removeAll();
@@ -355,6 +361,8 @@ public class InsaneInterface extends Interface {
 	        	tb.setOrientation(JToolBar.VERTICAL);
 	        	toolPanelW.add(tb);
 			}
+	        toolPanelW.updateUI();
+	        toolPanelW.repaint();
 		}
 		this.repaint();
 	}

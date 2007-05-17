@@ -236,19 +236,19 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	private static CmdButton redraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 	private static JToolBar planBar = new JToolBar();
-	private static CmdButton xyPlanButton = new CmdButton(" XY ");
-	private static CmdButton xzPlanButton = new CmdButton(" XZ ");
-	private static CmdButton yzPlanButton = new CmdButton(" YZ ");
-	private static CmdButton perspectiveButton = new CmdButton("  P  ");
-	private static CmdButton xRotationButton = new CmdButton(" RotX ");
-	private static CmdButton yRotationButton = new CmdButton(" RotY ");
-	private static CmdButton zRotationButton = new CmdButton(" RotZ ");
+	private static CmdButton xyPlanButton = new CmdButton("XY");
+	private static CmdButton xzPlanButton = new CmdButton("XZ");
+	private static CmdButton yzPlanButton = new CmdButton("YZ");
+	private static CmdButton perspectiveButton = new CmdButton("P");
+	private static CmdButton xRotationButton = new CmdButton("RotX");
+	private static CmdButton yRotationButton = new CmdButton("RotY");
+	private static CmdButton zRotationButton = new CmdButton("RotZ");
 	private static DecimalField setAngleStepField = new DecimalField();
 	private static DecimalField setMoveStepField = new DecimalField();
 	private static JToolBar stepModeBar = new JToolBar();
-	private static CmdButton forwardButton = new CmdButton("Step + >>");
+	private static CmdButton forwardButton = new CmdButton("Step+>>");
 	private static DecimalField currentStepField = new DecimalField();
-	private static CmdButton backwardButton = new CmdButton("<< - Step");
+	private static CmdButton backwardButton = new CmdButton("<<-Step");
 	private static CmdButton goToStepButton = new CmdButton("Set Step");
 	private static DecimalField setStepField = new DecimalField();
 	private static CmdButton startButton = new CmdButton("Start Animation");
@@ -364,7 +364,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	public ArrayList<JMenu> getMenuList() {
 		//Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-
+		
 		//Setting menu View
 		menuView.removeAll();
 		menuView.setMnemonic(KeyEvent.VK_M);
@@ -604,11 +604,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		menuReport.add(itemPNG);
 		itemPNG.setCommand(exportPNGCmd);
 		itemPNG.setMnemonic(KeyEvent.VK_J);
+		itemPNG.removeListeners();
 		itemPNG.addActionListener(this);
 		
 		menuReport.add(itemJPEG);
 		itemJPEG.setCommand(exportJPEGCmd);
 		itemJPEG.setMnemonic(KeyEvent.VK_J);
+		itemJPEG.removeListeners();
 		itemJPEG.addActionListener(this);
 		
 	/*  menuExport.add(itemPDF);
@@ -619,6 +621,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		menuReport.add(itemPS);
 		itemPS.setCommand(exportPSCmd);
 		itemPS.setMnemonic(KeyEvent.VK_P);
+		itemPS.removeListeners();
 		itemPS.addActionListener(this);
 		
 		menuReport.addSeparator();
@@ -626,6 +629,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		menuReport.add(itemXML);
 		itemXML.setCommand(exportXMLCmd);
 		itemXML.setMnemonic(KeyEvent.VK_X);
+		itemXML.removeListeners();
 		itemXML.addActionListener(this);
 		
 		menus.add(menuView);
@@ -677,24 +681,28 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		planBar.setPreferredSize(new Dimension(375,35));
 		
 		planBar.add(xyPlanButton);
+		setDimensionButtons(xyPlanButton);
 		xyPlanButton.setToolTipText("XY");
 		xyPlanButton.setCommand(setPlanXYCmd);
 		xyPlanButton.removeListeners();
 		xyPlanButton.addActionListener(this);
 		
 		planBar.add(xzPlanButton);
+		setDimensionButtons(xzPlanButton);
 		xzPlanButton.setToolTipText("XZ");
 		xzPlanButton.setCommand(setPlanXZCmd);
 		xzPlanButton.removeListeners();
 		xzPlanButton.addActionListener(this);
 		
 		planBar.add(yzPlanButton);
+		setDimensionButtons(yzPlanButton);
 		yzPlanButton.setToolTipText("YZ");
 		yzPlanButton.setCommand(setPlanYZCmd);
 		yzPlanButton.removeListeners();
 		yzPlanButton.addActionListener(this);
 		
 		planBar.add(perspectiveButton);
+		setDimensionButtons(perspectiveButton);
 		perspectiveButton.setToolTipText("Perspective");
 		perspectiveButton.setCommand(setPerspectiveCmd);
 		perspectiveButton.removeListeners();
@@ -703,18 +711,21 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		planBar.add(new JLabel(" "));
 		
 		planBar.add(xRotationButton);
+		setDimensionButtons(xRotationButton);
 		xRotationButton.setToolTipText("Rotation in X");
 		xRotationButton.setCommand(setRotationXCmd);
 		xRotationButton.removeListeners();
 		xRotationButton.addActionListener(this);
 		
 		planBar.add(yRotationButton);
+		setDimensionButtons(yRotationButton);
 		yRotationButton.setToolTipText("Rotation in Y");
 		yRotationButton.setCommand(setRotationYCmd);
 		yRotationButton.removeListeners();
 		yRotationButton.addActionListener(this);
 		
 		planBar.add(zRotationButton);
+		setDimensionButtons(zRotationButton);
 		zRotationButton.setToolTipText("Rotation in Z");
 		zRotationButton.setCommand(setRotationZCmd);
 		zRotationButton.removeListeners();
@@ -722,14 +733,20 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		
 		planBar.add(new JLabel("  "));
 		
-		planBar.add(new JLabel("Angle: "));
+		JLabel angle = new JLabel("Angle: ");
+		angle.setSize(40,30);
+		angle.setMinimumSize(new Dimension(40,30));
+		angle.setMaximumSize(new Dimension(40,30));
+		angle.setPreferredSize(new Dimension(40,30));
+		
+		planBar.add(angle);
 		setAngleStepField.setFormat(numberFormat);
 		setAngleStepField.setColumns(10);
 		setAngleStepField.setValue(((PostpViewState)this.view.getViewState()).getGeoTransformViewState().getAngleStep());
-		setAngleStepField.setSize(30,35);
-		setAngleStepField.setMinimumSize(new Dimension(30,35));
-		setAngleStepField.setMaximumSize(new Dimension(30,35));
-		setAngleStepField.setPreferredSize(new Dimension(30,35));
+		setAngleStepField.setSize(30,30);
+		setAngleStepField.setMinimumSize(new Dimension(30,30));
+		setAngleStepField.setMaximumSize(new Dimension(30,30));
+		setAngleStepField.setPreferredSize(new Dimension(30,30));
 		setAngleStepField.setEditable(true);
 		setAngleStepField.setBackground(Color.WHITE);
 		setAngleStepField.setHorizontalAlignment(JTextField.CENTER);
@@ -1205,6 +1222,14 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	public void setAxisCheckBoxes(){
 		itemViewGlobalAxis.setSelected(((PostpViewState)view.getViewState()).isGlobalAxisOn());
 	}
+	
+	private void setDimensionButtons(CmdButton btn){
+  		Dimension dim = new Dimension(40,30);
+  		btn.setSize(dim);
+  		btn.setPreferredSize(dim);
+  		btn.setMinimumSize(dim);
+  		btn.setMaximumSize(dim);
+  	}
 	
 	public void update(Observable arg0, Object arg1) {
 		try{

@@ -40,35 +40,32 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @since December 2006
  */
 public class GaussMeshCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-    
-    /** Creates new GridCommand */
-    public GaussMeshCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-	
-    public void execute() {
-        if (((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().isGaussMeshOn()) {
-            ((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussMeshOn(false);
-            parent.getView().getDrawingArea().setRepainting(false);
-        } else {
-            ((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussMeshOn(true);
-            parent.getView().getDrawingArea().setRepainting(true);
-            parent.getView().getDrawingArea().repaint();
-        }
-        ((PostpController)parent.getView().getController()).triangulate();
-        //((PostpController)parent.getView().getController()).triangulateNodalPoints();
-        //((PostpController)parent.getView().getController()).triangulateGaussPoints();
-        parent.getView().getDrawingArea().repaint();
-         
-    }
-    
-    public void undo() {
-    }
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new GridCommand */
+	public GaussMeshCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public void execute() {
+		if (((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().isGaussMeshOn()) {
+			((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussMeshOn(false);
+			parent.getView().getDrawingArea().setRepainting(false);
+		} else {
+			((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussMeshOn(true);
+			parent.getView().getDrawingArea().setRepainting(true);
+			parent.getView().getDrawingArea().repaint();
+		}
+		((PostpController)parent.getView().getController()).triangulate();
+		parent.getView().getDrawingArea().repaint();
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
+
+//	*****************************************************************************
 }

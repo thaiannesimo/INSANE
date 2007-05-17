@@ -37,53 +37,45 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since January 2006
  */
 public class DistortCommand implements Command {
-	
+
 	private InternalInterfacePostp parent;
-    private PostpViewState state;
-    
-//*****************************************************************************
-	
-    /** Creates new GridCommand */
-    public DistortCommand(InternalInterfacePostp parent) {
-    	this.parent = parent;
-    }
-    
-    /** Creates new GridCommand */
-    public DistortCommand() {
-    }
-	
-//*****************************************************************************
-	
-    public void execute() {
-    	Color c = new Color(238,238,238);
-        state = (PostpViewState)parent.getView().getViewState();
-        if (((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().isDistort()) {
-        	((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().setDistort(false);
-        	((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().setDistort(false);
-        	((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getController().fit();
-        	InternalInterfacePostp.getDistortButton().setBackground(c);
-        } else {
-        	((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().setDistort(true);
-        	((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().setDistort(true);
-        	((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getController().fit();
-        	InternalInterfacePostp.getDistortButton().setBackground(Color.cyan);
-        }
-        ((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
-    }
-    
-//*****************************************************************************
-	
-    public void undo() {
-    }
-	
-//*****************************************************************************
-	
-    public void redo() {
-    }
+	private PostpViewState state;
+
+	/** Creates new GridCommand */
+	public DistortCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	/** Creates new GridCommand */
+	public DistortCommand() {
+	}
+
+	public void execute() {
+		Color c = new Color(238,238,238);
+		state = (PostpViewState)parent.getView().getViewState();
+		if (((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().isDistort()) {
+			((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().setDistort(false);
+			((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().setDistort(false);
+			((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getController().fit();
+			InternalInterfacePostp.getDistortButton().setBackground(c);
+		} else {
+			((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().setDistort(true);
+			((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().setDistort(true);
+			((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getController().fit();
+			InternalInterfacePostp.getDistortButton().setBackground(Color.cyan);
+		}
+		((InternalInterfacePostp)((InternalInterfacePostp)parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
 
 	public InternalInterfacePostp getParent() {
 		return parent;
@@ -100,6 +92,6 @@ public class DistortCommand implements Command {
 	public void setState(PostpViewState state) {
 		this.state = state;
 	}
-    
-//*****************************************************************************
+
+//	*****************************************************************************
 }

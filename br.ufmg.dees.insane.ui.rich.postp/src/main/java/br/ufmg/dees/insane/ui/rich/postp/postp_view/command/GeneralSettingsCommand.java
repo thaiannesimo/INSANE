@@ -38,29 +38,26 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.GeneralSettingsDialog;
 
 public class GeneralSettingsCommand implements Command {
-	 
+
 	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
 	private ViewState vs;
-	
+
 	/** Creates new MeshStateListCommand */
 	public GeneralSettingsCommand(InternalInterfacePostp parent) {
 		this.parent = (InternalInterfacePostp)parent;
 		this.vs = parent.getView().getViewState();
 	}
 
-//	************************************************************************************************************************	
-	
 	public void execute() {
 		GeneralSettingsDialog dlg = new GeneralSettingsDialog(this.vs);
 		dlg.setDesktop((InsaneInterface)this.parent.getOwner());
 	}
-	
-//************************************************************************************************************************	
+
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
 
@@ -95,10 +92,6 @@ public class GeneralSettingsCommand implements Command {
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
-	
-//*************************************************************************************************************************	
 
+//	*************************************************************************************************************************	
 }
-
-
-

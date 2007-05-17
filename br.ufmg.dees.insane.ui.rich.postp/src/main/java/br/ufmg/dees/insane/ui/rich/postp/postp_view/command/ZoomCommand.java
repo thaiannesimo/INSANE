@@ -38,55 +38,47 @@ import javax.swing.JInternalFrame;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
-/** The Zoom command.
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since February 2004
+/**
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class ZoomCommand implements Command {
-    
-    private InternalInterfacePostp parent;
-	
-//*****************************************************************************
-	
-    /** Constructor method. */
-    public ZoomCommand(JInternalFrame parent) {
-        this.parent = (InternalInterfacePostp)parent;
-    }
-    
-    /** Constructor method. */
-    public ZoomCommand() {
 
-    }
-	
-//*****************************************************************************
-	
+	private InternalInterfacePostp parent;
+
+	/** Constructor method. */
+	public ZoomCommand(JInternalFrame parent) {
+		this.parent = (InternalInterfacePostp)parent;
+	}
+
+	/** Constructor method. */
+	public ZoomCommand() {
+
+	}
+
 	/** Execute method. */
-    public void execute() {
-        parent.getView().getDrawingArea().setClickedCommand(new SetZoomCommand(parent));
-        parent.getView().getDrawingArea().setRightClickedCommand(new LastZoomCommand(parent));
-        Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
-        try{
-            parent.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-        }catch(IndexOutOfBoundsException obe){
-            System.out.println(obe.toString());
-        }
-        
-    }
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
+	public void execute() {
+		parent.getView().getDrawingArea().setClickedCommand(new SetZoomCommand(parent));
+		parent.getView().getDrawingArea().setRightClickedCommand(new LastZoomCommand(parent));
+		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
+		try{
+			parent.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+		}catch(IndexOutOfBoundsException obe){
+			System.out.println(obe.toString());
+		}
+
+	}
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {}
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {}
 
 	public InternalInterfacePostp getParent() {
 		return parent;
@@ -95,6 +87,6 @@ public class ZoomCommand implements Command {
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
-//*****************************************************************************
+
+//	*****************************************************************************
 }

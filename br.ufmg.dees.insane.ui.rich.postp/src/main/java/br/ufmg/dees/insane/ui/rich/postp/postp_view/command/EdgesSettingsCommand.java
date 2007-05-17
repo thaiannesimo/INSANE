@@ -36,24 +36,24 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.EdgesSettingsDialog;
 
 public class EdgesSettingsCommand implements Command {
-	 
+
 	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
-	
+
 	/** Creates new MeshStateListCommand */
 	public EdgesSettingsCommand(InternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
-	
+
 	public void execute() {
 		EdgesSettingsDialog dlg = new EdgesSettingsDialog(this.intFrame,true);
 		dlg.setVisible(true);
 	}
-	
+
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
 
@@ -88,6 +88,6 @@ public class EdgesSettingsCommand implements Command {
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
-	
-//*************************************************************************************************************************	
+
+//	*************************************************************************************************************************	
 }

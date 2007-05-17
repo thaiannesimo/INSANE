@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import java.io.File;
@@ -54,34 +54,34 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  * its "execute" method encodes the current drawing image as
  * a postscript in a given file.
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
  * @since February 2004
  * @see gui.command.Command
  */
 public class ExportPSCommand implements Command {
-    
-    private JInternalFrame parent;
-    private JFileChooser fileChooser = new JFileChooser();
-    private ExtensionFileFilter filter = new ExtensionFileFilter("ps", "PostScript Files");
-    private boolean validFile;
-	
-    /**
-     * Creates new ExportPSCommand
-     * and sets the FileFilter do FileChooser.
-     *
-     * @param parent The JFrame parent.
-     */
-    public ExportPSCommand(JInternalFrame parent) {
-        this.parent = parent;
-        fileChooser.setFileFilter(filter);
-    }
-    
-    /**
-     * Calls the file chooser an encode the drawing as an image JPEG.
-     *
-     * @see gui.command.Command#execute()
-     */
-    public void execute() {
+
+	private JInternalFrame parent;
+	private JFileChooser fileChooser = new JFileChooser();
+	private ExtensionFileFilter filter = new ExtensionFileFilter("ps", "PostScript Files");
+	private boolean validFile;
+
+	/**
+	 * Creates new ExportPSCommand
+	 * and sets the FileFilter do FileChooser.
+	 *
+	 * @param parent The JFrame parent.
+	 */
+	public ExportPSCommand(JInternalFrame parent) {
+		this.parent = parent;
+		fileChooser.setFileFilter(filter);
+	}
+
+	/**
+	 * Calls the file chooser an encode the drawing as an image JPEG.
+	 *
+	 * @see gui.command.Command#execute()
+	 */
+	public void execute() {
 		validFile = false;
 		while (!validFile) {
 			fileChooser.setDialogTitle("Export PostScript");
@@ -106,8 +106,8 @@ public class ExportPSCommand implements Command {
 				if (fileChooser.getSelectedFile().exists()){
 					int value = 10;
 					value = JOptionPane.showConfirmDialog(parent, 
-					"File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?",
-					"Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+							"File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?",
+							"Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 					if (value == JOptionPane.YES_OPTION){
 						validFile = true;
 					}
@@ -118,29 +118,29 @@ public class ExportPSCommand implements Command {
 			}
 			else return;
 		}
-		
+
 		/* Use the pre-defined flavor for a Printable from an InputStream */
 		DocFlavor flavor = DocFlavor.SERVICE_FORMATTED.PRINTABLE;
-		
+
 		/* Specify the type of the output stream */
 		String psMimeType = DocFlavor.BYTE_ARRAY.POSTSCRIPT.getMimeType();
-		
+
 		/* Locate factory which can export a GIF image stream as Postscript */
 		StreamPrintServiceFactory[] factories =
-		StreamPrintServiceFactory.lookupStreamPrintServiceFactories(
-		flavor, psMimeType);
+			StreamPrintServiceFactory.lookupStreamPrintServiceFactories(
+					flavor, psMimeType);
 		if (factories.length == 0) {
 			System.err.println("No suitable factories");
 			return;
 		}
-		
+
 		try {
 			/* Create a file for the exported postscript */
 			FileOutputStream fos = new FileOutputStream(fileChooser.getSelectedFile().getPath());
-			
+
 			/* Create a Stream printer for Postscript */
 			StreamPrintService sps = factories[0].getPrintService(fos);
-			
+
 			/* Create and call a Print Job */
 			DocPrintJob pj = sps.createPrintJob();
 			PrintRequestAttributeSet aset = new HashPrintRequestAttributeSet();
@@ -159,17 +159,16 @@ public class ExportPSCommand implements Command {
 			System.err.println(ie);
 		}
 	}
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
-    
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
-    
-//*****************************************************************************
-}
 
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {}
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {}
+
+//	*****************************************************************************
+}

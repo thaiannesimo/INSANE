@@ -44,19 +44,17 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.AddGraphicDialog;
 
 public class GraphicCommand implements Command {
-	 
+
 	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
 	private ViewState vs;
-	
+
 	/** Creates new MeshStateListCommand */
 	public GraphicCommand(InternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
 
-//	************************************************************************************************************************	
-	
 	public void execute() {
 		if(this.intFrame!=null){
 			ArrayList<String> keys = new ArrayList<String>();
@@ -64,15 +62,15 @@ public class GraphicCommand implements Command {
 			this.model = this.intFrame.getModel();
 			this.postpModel = this.intFrame.getPostpModel();
 			for(int i =0;i<((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().size();i++){
-                PointModel p = ((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
+				PointModel p = ((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
 				for(int j=0;j<p.getKeys().size();j++){
-                    String key = (String)((PointModel)p).getKeys().get(j);
-                    if(p.getValue(key)instanceof Double){
-                        //add the keys if only the keys wasn't add yet.
-                        if(!this.checkKey(keys,key)){
-                            keys.add(key);
-                        }
-                    }
+					String key = (String)((PointModel)p).getKeys().get(j);
+					if(p.getValue(key)instanceof Double){
+						//add the keys if only the keys wasn't add yet.
+						if(!this.checkKey(keys,key)){
+							keys.add(key);
+						}
+					}
 				}
 			}
 			String[] keysString = new String[keys.size()+1];
@@ -80,9 +78,9 @@ public class GraphicCommand implements Command {
 				keysString[k]=(String)keys.get(k);
 			}
 			keysString[keys.size()]="FinalLoadFactor";
-		
+
 			this.vs = this.intFrame.getView().getViewState();
-			
+
 			ArrayList aux = this.intFrame.getView().getController().getSelection();
 
 			ArrayList<Vertex> selection = new ArrayList<Vertex>();
@@ -96,14 +94,14 @@ public class GraphicCommand implements Command {
 			dlg.setKeysValues(keysString);
 			dlg.setSelection(selection);
 			dlg.init();
-			
+
 		}else{
 			String message = "Select a Frame!";
 			JOptionPane.showMessageDialog(this.intFrame.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
-		
+
 	}
-	
+
 	public boolean checkKey(ArrayList list,String s){
 		for(int i=0;i<list.size();i++){
 			if(((String)list.get(i)).equals(s)){
@@ -113,10 +111,9 @@ public class GraphicCommand implements Command {
 		return false;
 	}
 
-//************************************************************************************************************************	
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
 
@@ -151,10 +148,6 @@ public class GraphicCommand implements Command {
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
-	
-//*************************************************************************************************************************	
 
+//	*************************************************************************************************************
 }
-
-
-

@@ -36,24 +36,24 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.FaceSettingsDialog;
 
 public class FaceSettingsCommand implements Command {
-	 
+
 	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
-	
+
 	/** Creates new MeshStateListCommand */
 	public FaceSettingsCommand(InternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
-	
+
 	public void execute() {
 		FaceSettingsDialog dlg = new FaceSettingsDialog(this.intFrame,true);
 		dlg.setVisible(true);
 	}
-	
+
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
 
@@ -88,10 +88,6 @@ public class FaceSettingsCommand implements Command {
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
-	
-//*************************************************************************************************************************	
 
+//	*************************************************************************************************************************	
 }
-
-
-

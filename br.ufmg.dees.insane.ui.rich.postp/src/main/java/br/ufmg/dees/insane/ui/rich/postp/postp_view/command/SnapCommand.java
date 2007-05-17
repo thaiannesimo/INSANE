@@ -33,39 +33,39 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
- *
+ * This class is a implementation of the interface Command.
  * @author Penna, Samuel & Pitangueira, Roque
- * @since January 2005
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SnapCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-	
-    /** Creates new SnapCommand */
-    public SnapCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-	
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new SnapCommand */
+	public SnapCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
 	/** Execute method. */
-    public void execute() {
-        if (parent.getView().getViewState().isSnapOn()) {
-        	parent.getView().getViewState().setSnap(false);
-        	parent.getView().getDrawingArea().setRepainting(false);
-        	parent.getView().getDrawingArea().setSnap(false);
-        } else {
-        	parent.getView().getViewState().setSnap(true);
-        	parent.getView().getDrawingArea().setSnap(true);
-        }
-        parent.setStateButtons();
-        parent.getView().getDrawingArea().repaint();
-		
-    }
-	
+	public void execute() {
+		if (parent.getView().getViewState().isSnapOn()) {
+			parent.getView().getViewState().setSnap(false);
+			parent.getView().getDrawingArea().setRepainting(false);
+			parent.getView().getDrawingArea().setSnap(false);
+		} else {
+			parent.getView().getViewState().setSnap(true);
+			parent.getView().getDrawingArea().setSnap(true);
+		}
+		parent.setStateButtons();
+		parent.getView().getDrawingArea().repaint();
+
+	}
+
 	/** Impossible to undo - Not implemented. */
-    public void redo() {}
-    
+	public void redo() {}
+
 	/** Impossible to redo - Not implemented. */
-    public void undo() {}
-    
-//*****************************************************************************
+	public void undo() {}
+
+//	*****************************************************************************
 }

@@ -30,17 +30,15 @@ import javax.swing.JInternalFrame;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
-/** The redraw command.
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+/**
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class RedrawCommand implements Command {
 	
 	private InternalInterfacePostp parent;
     
-//*****************************************************************************
-	
     /** Constructor method */
     public RedrawCommand(JInternalFrame parent) {
     	this.parent = (InternalInterfacePostp)parent;
@@ -50,28 +48,18 @@ public class RedrawCommand implements Command {
     public RedrawCommand() {
     	
     }
-    
-//*****************************************************************************
 	
 	/** The execute method. */
     public void execute() {
         parent.getView().getController().compose();
 		parent.getView().getDrawingArea().removeAllCommands();
-		//parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
-		//parent.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(parent));
 		parent.getView().getDrawingArea().repaint();
 		parent.getView().getDrawingArea().setCursor();
 	}
 	
-//*****************************************************************************
-	
-	/** Impossible to redo - Not implemented */
     public void redo() {
     }
-    
-//*****************************************************************************
 	
-	/** Impossible to undo - Not implemented */
     public void undo() {
     }
 
@@ -85,4 +73,3 @@ public class RedrawCommand implements Command {
     
 //*****************************************************************************
 }
-

@@ -42,33 +42,28 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SetStepCommand implements Command {
-	
+
 	private InternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private ArrayList steps;
-	
-//	*****************************************************************************
-	
+
 	/** Creates new GridCommand */
 	public SetStepCommand(JInternalFrame parent) {
 		this.parent = (InternalInterfacePostp)parent;
 	}
-	
+
 	/** Creates new GridCommand */
 	public SetStepCommand() {
-		
+
 	}
-	
-//	*****************************************************************************
-	
+
 	public void execute() {
-		
 		if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
 			if(InternalInterfacePostp.getSetStepField().getValue()<=0){
 				StepPostp current = ((StepPostp)(this.parent.getPostpModel().getStepList().get(0)));
@@ -130,28 +125,24 @@ public class SetStepCommand implements Command {
 				InternalInterfacePostp.getSetStepField().setValue(currentStep);
 			}
 		}
-		
 		this.parent.getView().getDrawingArea().repaint();
-		
 	}
-	
-//	*****************************************************************************
-	
+
 	public void undo() {
+
 	}
-	
-//	*****************************************************************************
-	
+
 	public void redo() {
+
 	}
-	
+
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
-	
+
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
+
 //	*****************************************************************************
 }

@@ -35,36 +35,36 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since January 2005
  */
 public class MeshStateCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-    
-    /** Creates new GridCommand */
-    public MeshStateCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-	
-    public synchronized void execute() {
-        
-        if (((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().isMeshStateOnOff()) {
-            ((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().setMeshStateOnOff(false);
-            parent.getView().getDrawingArea().setRepainting(false);
-        } else {
-            ((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().setMeshStateOnOff(true);
-            parent.getView().getDrawingArea().setRepainting(true);
-            parent.getView().getDrawingArea().repaint();
-        }
-        parent.getView().getDrawingArea().repaint();    
-    }
-    
-    public void undo() {
-    }
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new GridCommand */
+	public MeshStateCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public synchronized void execute() {
+
+		if (((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().isMeshStateOnOff()) {
+			((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().setMeshStateOnOff(false);
+			parent.getView().getDrawingArea().setRepainting(false);
+		} else {
+			((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().setMeshStateOnOff(true);
+			parent.getView().getDrawingArea().setRepainting(true);
+			parent.getView().getDrawingArea().repaint();
+		}
+		parent.getView().getDrawingArea().repaint();    
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
+
+//	*****************************************************************************
 }

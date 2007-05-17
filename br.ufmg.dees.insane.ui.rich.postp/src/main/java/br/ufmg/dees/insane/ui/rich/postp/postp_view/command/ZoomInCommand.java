@@ -37,49 +37,41 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
- *
- * @author 	Fonseca, Flavio & Pitangueira, Roque
- * @since 	January 2004
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class ZoomInCommand implements Command {
-    
-    private InternalInterfacePostp parent;
-    
-//*****************************************************************************
-	
-    /** Creates new ZoomInCommand */
-    public ZoomInCommand(JInternalFrame parent) {
-        this.parent = (InternalInterfacePostp)parent;
-    }
-    
-    /** Creates new ZoomInCommand */
-    public ZoomInCommand() {
-       
-    }
-    
-//*****************************************************************************
-	
-    public void execute() {
-        Rectangle2D curr = parent.getView().getDrawingArea().getCurrentZoom();
-        double w = (curr.getWidth() - curr.getX())/4;
-        double h = (curr.getHeight() - curr.getY())/4;
-        curr = new Rectangle2D.Double(curr.getX() + w, curr.getY() + h, curr.getWidth() - w, curr.getHeight() - h);
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new ZoomInCommand */
+	public ZoomInCommand(JInternalFrame parent) {
+		this.parent = (InternalInterfacePostp)parent;
+	}
+
+	/** Creates new ZoomInCommand */
+	public ZoomInCommand() {
+
+	}
+
+	public void execute() {
+		Rectangle2D curr = parent.getView().getDrawingArea().getCurrentZoom();
+		double w = (curr.getWidth() - curr.getX())/4;
+		double h = (curr.getHeight() - curr.getY())/4;
+		curr = new Rectangle2D.Double(curr.getX() + w, curr.getY() + h, curr.getWidth() - w, curr.getHeight() - h);
 		parent.getView().getDrawingArea().setZoom(curr);
-    }
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
+	}
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {}
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {}
 
 	public InternalInterfacePostp getParent() {
 		return parent;
@@ -88,6 +80,6 @@ public class ZoomInCommand implements Command {
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
-//*****************************************************************************
+
+//	*****************************************************************************
 }

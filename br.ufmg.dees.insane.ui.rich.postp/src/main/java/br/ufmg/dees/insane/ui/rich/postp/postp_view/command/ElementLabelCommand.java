@@ -39,32 +39,32 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @since December 2006
  */
 public class ElementLabelCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-	
-    /** Creates new GridCommand */
-    public ElementLabelCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-	
-    public void execute() {
-        
-        if (((PostpViewState)parent.getView().getViewState()).getFaceViewState().isLabelOn()) {
-            ((PostpViewState)parent.getView().getViewState()).getFaceViewState().setLabelOn(false);
-            parent.getView().getDrawingArea().setRepainting(false);
-        } else {
-            ((PostpViewState)parent.getView().getViewState()).getFaceViewState().setLabelOn(true);
-            parent.getView().getDrawingArea().setRepainting(true);
-            parent.getView().getDrawingArea().repaint();
-        }
-        parent.getView().getDrawingArea().repaint();    
-    }
-    
-    public void undo() {
-    }
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new GridCommand */
+	public ElementLabelCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public void execute() {
+
+		if (((PostpViewState)parent.getView().getViewState()).getFaceViewState().isLabelOn()) {
+			((PostpViewState)parent.getView().getViewState()).getFaceViewState().setLabelOn(false);
+			parent.getView().getDrawingArea().setRepainting(false);
+		} else {
+			((PostpViewState)parent.getView().getViewState()).getFaceViewState().setLabelOn(true);
+			parent.getView().getDrawingArea().setRepainting(true);
+			parent.getView().getDrawingArea().repaint();
+		}
+		parent.getView().getDrawingArea().repaint();    
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
+
+//	*****************************************************************************
 }

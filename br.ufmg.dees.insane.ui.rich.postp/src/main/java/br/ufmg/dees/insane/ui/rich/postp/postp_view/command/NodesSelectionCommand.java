@@ -37,50 +37,42 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque
  * @since January 2004
  */
 public class NodesSelectionCommand implements Command {
-	
+
 	private InternalInterfacePostp parent;
 	private PostpViewState state;
-    
-//*****************************************************************************
-	
-    /** Creates new GridCommand */
-    public NodesSelectionCommand(InternalInterfacePostp parent) {
-    	this.parent = parent;
-    }
-    
-    /** Creates new GridCommand */
-    public NodesSelectionCommand() {
 
-    }
-	
-//*****************************************************************************
-	
-    public void execute() {
-    	Color c = new Color(238,238,238);
-        this.state = (PostpViewState)(parent.getView().getViewState());
-    	if(this.state.getSelectionViewState().isNodesSelected()){
-     	   this.state.getSelectionViewState().setNodesSelected(false); 
-     	  InternalInterfacePostp.getNodalSelectionButton().setBackground(c);
-        }else{
-     	   this.state.getSelectionViewState().setNodesSelected(true); 
-     	  InternalInterfacePostp.getNodalSelectionButton().setBackground(Color.cyan);
-        }
-       
-    }
-    
-//*****************************************************************************
-	
-    public void undo() {
-    }
-	
-//*****************************************************************************
-	
-    public void redo() {
-    }
+	/** Creates new GridCommand */
+	public NodesSelectionCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	/** Creates new GridCommand */
+	public NodesSelectionCommand() {
+
+	}
+
+	public void execute() {
+		Color c = new Color(238,238,238);
+		this.state = (PostpViewState)(parent.getView().getViewState());
+		if(this.state.getSelectionViewState().isNodesSelected()){
+			this.state.getSelectionViewState().setNodesSelected(false); 
+			InternalInterfacePostp.getNodalSelectionButton().setBackground(c);
+		}else{
+			this.state.getSelectionViewState().setNodesSelected(true); 
+			InternalInterfacePostp.getNodalSelectionButton().setBackground(Color.cyan);
+		}
+
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
 
 	public InternalInterfacePostp getParent() {
 		return parent;
@@ -89,7 +81,6 @@ public class NodesSelectionCommand implements Command {
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
-    
-//*****************************************************************************
+
+//	*****************************************************************************
 }

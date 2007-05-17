@@ -34,40 +34,39 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class VertexCoordsCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-    
-    /** Creates new GridCommand */
-    public VertexCoordsCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-	
-    public void execute() {
-        
-        if (((PostpViewState)parent.getView().getViewState()).getVertexViewState().isCoordsOn()) {
-            ((PostpViewState)parent.getView().getViewState()).getVertexViewState().setCoordsOn(false);
-            parent.getView().getDrawingArea().setRepainting(false);
-            parent.getView().getController().compose();
-            parent.getView().getDrawingArea().repaint(); 
-        } else {
-            ((PostpViewState)parent.getView().getViewState()).getVertexViewState().setCoordsOn(true);
-            parent.getView().getDrawingArea().setRepainting(true);
-            parent.getView().getController().compose();
-            parent.getView().getDrawingArea().repaint();
-        }
-        parent.getView().getDrawingArea().repaint();    
-    }
-    
-    public void undo() {
-    }
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new GridCommand */
+	public VertexCoordsCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public void execute() {
+		if (((PostpViewState)parent.getView().getViewState()).getVertexViewState().isCoordsOn()) {
+			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setCoordsOn(false);
+			parent.getView().getDrawingArea().setRepainting(false);
+			parent.getView().getController().compose();
+			parent.getView().getDrawingArea().repaint(); 
+		} else {
+			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setCoordsOn(true);
+			parent.getView().getDrawingArea().setRepainting(true);
+			parent.getView().getController().compose();
+			parent.getView().getDrawingArea().repaint();
+		}
+		parent.getView().getDrawingArea().repaint();    
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
+
+//	*****************************************************************************
 }

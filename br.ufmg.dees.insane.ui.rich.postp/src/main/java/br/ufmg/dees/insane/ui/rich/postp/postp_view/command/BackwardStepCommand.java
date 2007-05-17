@@ -43,31 +43,28 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since January 2005
  */
 public class BackwardStepCommand implements Command {
-	
+
 	private InternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private ArrayList steps;
-	
-//	*****************************************************************************
-	
+
 	/** Creates new GridCommand */
 	public BackwardStepCommand(JInternalFrame parent) {
 		this.parent = (InternalInterfacePostp)parent;
 	}
-	
+
 	/** Creates new GridCommand */
 	public BackwardStepCommand() {
-		
+
 	}
-	
-//	*****************************************************************************
+
 	public void execute() {
-		
+
 		if(((PostpViewState)this.parent.getView().getViewState()).isDeformedOn()){
 			if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
 				StepPostp current = ((StepPostp)this.parent.getModel()); 
@@ -83,10 +80,10 @@ public class BackwardStepCommand implements Command {
 					InternalInterfacePostp.getCurrentStepField().setValue(cont);
 					this.parent.setStep((StepPostp)(this.parent.getPostpModel().getStepList().get(index-1)));
 				}
-				
+
 			}else if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
 				//Funcionando somente para postpXML
-				
+
 				steps =((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
 				int currentStep = (int)InternalInterfacePostp.getCurrentStepField().getValue();
 				if(currentStep==1){
@@ -115,32 +112,29 @@ public class BackwardStepCommand implements Command {
 					parent.toFront();
 				}
 			}
-			
+
 			this.parent.getView().getDrawingArea().repaint();
 		}else{
 			String message = "You must set Deformed shape!";
 			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
-		
+
 	}
-	
-//	*****************************************************************************
-	
+
+
 	public void undo() {
 	}
-	
-//	*****************************************************************************
-	
+
 	public void redo() {
 	}
-	
+
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
-	
+
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
+
 //	*****************************************************************************
 }

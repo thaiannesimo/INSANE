@@ -1130,7 +1130,7 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</NumMaxSteps>"
 						else if ("NumMaxSteps".equals(qName)) {
-							((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(content.toString()));
+							((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(content.toString().trim()));
 						}
 						
 						// Read "</FinalLoadFactor>"
@@ -1150,7 +1150,7 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</ChangeNumMaxIterations>"
 						else if ("ChangeNumMaxIterations".equals(qName)) {
-							((EquilibriumPath) solution).setchangeNumMaxIterations(Integer.parseInt(content.toString()));
+							((EquilibriumPath) solution).setchangeNumMaxIterations(Integer.parseInt(content.toString().trim()));
 						}
 						
 						// Read "</Step>"
@@ -1160,22 +1160,22 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</NumMaxIterations>"
 						else if ("NumMaxIterations".equals(qName)) {
-							step.setNumMaxIterations(Integer.parseInt(content.toString()));
+							step.setNumMaxIterations(Integer.parseInt(content.toString().trim()));
 						}
 						
 						// Read "</Tolerance>"
 						else if ("Tolerance".equals(qName)) {
-							step.setTolerance(Double.parseDouble(content.toString()));
+							step.setTolerance(Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</ConvergenceType>"
 						else if ("ConvergenceType".equals(qName)) {
-							step.setConvType(Byte.parseByte(content.toString()));
+							step.setConvType(Byte.parseByte(content.toString().trim()));
 						}
 						
 						// Read "</DisplacementMax>"
 						else if ("DisplacementMax".equals(qName)) {
-							((OrthogonalResidueStandardNewtonRapson) step).setDXmax(Double.parseDouble(content.toString()));
+							((OrthogonalResidueStandardNewtonRapson) step).setDXmax(Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</IterativeStrategyList>"
@@ -1193,12 +1193,12 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</NodeControl>"
 						else if ("NodeControl".equals(qName)) {
-							((DisplacementControl) is).setNodeControl(content.toString());
+							((DisplacementControl) is).setNodeControl(content.toString().trim());
 						}
 						
 						// Read "</DirectionControl>"
 						else if ("DirectionControl".equals(qName)) {
-							((DisplacementControl) is).setDirectionControl(Integer.parseInt(content.toString()));
+							((DisplacementControl) is).setDirectionControl(Integer.parseInt(content.toString().trim()));
 						}
 						
 						// ***TAGS FOR MODEL DATA INPUT***
@@ -1209,40 +1209,40 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</ProblemDriver>"
 						else if ("ProblemDriver".equals(qName)) {
-							if (content.toString().equals("ParametricPhysicallyNonLinearSolidMech")) {
+							if (content.toString().trim().equals("ParametricPhysicallyNonLinearSolidMech")) {
 								probDriver = new ParametricPhysicallyNonLinearSolidMech();
 							}
-							else if (content.toString().equals("ReissnerMindlinThinPlate")) {
+							else if (content.toString().trim().equals("ReissnerMindlinThinPlate")) {
 								probDriver = new ReissnerMindlinThinPlate();
 							}
-							else if (content.toString().equals("RMThinPlateSubstituteShearStrain")) {
+							else if (content.toString().trim().equals("RMThinPlateSubstituteShearStrain")) {
 								probDriver = new RMThinPlateSubstituteShearStrain();
 							}
-							else if (content.toString().equals("MZCProblemDriver")) {
+							else if (content.toString().trim().equals("MZCProblemDriver")) {
 								probDriver = new MZCProblemDriver();
 							}
-							else if (content.toString().equals("BFSProblemDriver")) {
+							else if (content.toString().trim().equals("BFSProblemDriver")) {
 								probDriver = new BFSProblemDriver();
 							}
-							else if (content.toString().equals("CKZProblemDriver")) {
+							else if (content.toString().trim().equals("CKZProblemDriver")) {
 								probDriver = new CKZProblemDriver();
 							}
-							else if (content.toString().equals("CowperProblemDriver")) {
+							else if (content.toString().trim().equals("CowperProblemDriver")) {
 								probDriver = new CowperProblemDriver();
 							}
-							else if (content.toString().equals("HCTKirchhoffThinPlate")) {
+							else if (content.toString().trim().equals("HCTKirchhoffThinPlate")) {
 								probDriver = new HCTKirchhoffThinPlate();
 							}
-							else if (content.toString().equals("HCTProblemDriver")) {
+							else if (content.toString().trim().equals("HCTProblemDriver")) {
 								probDriver = new HCTProblemDriver();
 							}
-							else if (content.toString().equals("VeubekeProblemDriver")) {
+							else if (content.toString().trim().equals("VeubekeProblemDriver")) {
 								probDriver = new VeubekeProblemDriver();
 							}
-							else if (content.toString().equals("FrameProblemDriver")) {
+							else if (content.toString().trim().equals("FrameProblemDriver")) {
 								probDriver = new FrameProblemDriver();
 							}
-							else if (content.toString().equals("GeometricallyNonLinearSolidMech")) {
+							else if (content.toString().trim().equals("GeometricallyNonLinearSolidMech")) {
 								probDriver = new GeometricallyNonLinearSolidMech();
 							}
 							model.setProblemDriver(probDriver);
@@ -1250,157 +1250,157 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</GlobalAnalysisModel>"
 						else if ("GlobalAnalysisModel".equals(qName)) {
-							if (content.toString().equals("ReissnerMindlinPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							if (content.toString().trim().equals("ReissnerMindlinPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new ReissnerMindlinPlate();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("Axisymmetric")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Axisymmetric")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new Axisymmetric();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("Line_1D")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Line_1D")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new Line_1D();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("Line_2D")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Line_2D")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new Line_2D();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("Line_3D")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Line_3D")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new Line_3D();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("Heterosis")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Heterosis")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new Heterosis();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("MZCKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("MZCKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new MZCKirchhoffPlate();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("BFSKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("BFSKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new BFSKirchhoffPlate();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("CKZKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("CKZKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new CKZKirchhoffPlate();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("CowperKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("CowperKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new CowperKirchhoffPlate();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("HCTKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("HCTKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new HCTKirchhoffPlate();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("VeubekeKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("VeubekeKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new VeubekeKirchhoffPlate();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("TimoshenkoSpaceFrame")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("TimoshenkoSpaceFrame")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new TimoSpaceFrame();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("EulerSpaceFrame")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("EulerSpaceFrame")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new EulerSpaceFrame();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("PolarPlaneStrain")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PolarPlaneStrain")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new PolarPlaneStrain();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("PolarPlaneStress")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PolarPlaneStress")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new PolarPlaneStress();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("PlaneStrain")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PlaneStrain")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new PlaneStrain();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("PlaneStress")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PlaneStress")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new PlaneStress();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("PlaneTruss")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PlaneTruss")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new PlaneTruss();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("Beam")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Beam")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new Beam();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("Grid")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Grid")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new Grid();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("PlaneFrame")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PlaneFrame")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new PlaneFrame();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("SpaceTruss")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("SpaceTruss")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new SpaceTruss();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("SpaceFrame")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("SpaceFrame")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new SpaceFrame();
 									model.add(globAnl);
 								}
 							}
-							else if (content.toString().equals("Solid")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Solid")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									globAnl = new Solid();
 									model.add(globAnl);
 								}
 							}
-							globAnl = model.getAnalysisModel(content.toString());
+							globAnl = model.getAnalysisModel(content.toString().trim());
 							model.setGlobalAnalysisModel(globAnl);
 						}
 						
@@ -1417,7 +1417,7 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</Coord>"
 						else if ("Coord".equals(qName)) {
-							StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 							coord.x = Double.parseDouble(stk.nextToken());
 							coord.y = Double.parseDouble(stk.nextToken());
 							if (stk.hasMoreTokens()) {
@@ -1430,7 +1430,7 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						else if ("DOFLabels".equals(qName)) {
 
 							StringPointValues spv = new StringPointValues();
-							StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 							int cont = stk.countTokens();
 							for (int i = 0; i < cont; i++) {
 								String s = stk.nextToken();
@@ -1443,7 +1443,7 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						// Read "</Displacements>"
 						else if ("Displacements".equals(qName)) {
 							DoublePointValues dpv = new DoublePointValues();
-							StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 							int cont = stk.countTokens();
 							for (int i = 0; i < cont; i++) {
 								String s = stk.nextToken();
@@ -1459,7 +1459,7 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						// Read "</Restraints>"
 						else if ("Restraints".equals(qName)) {
 							BooleanPointValues bpv = new BooleanPointValues();
-							StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 							int cont = stk.countTokens();
 							for (int i = 0; i < cont; i++) {
 								if (stk.nextToken().toLowerCase().equals("true")) {
@@ -1474,7 +1474,7 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						// Read "</PreDisplacements>"
 						else if ("PreDisplacements".equals(qName)) {
 							DoublePointValues dpv = new DoublePointValues();
-							StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 							int cont = stk.countTokens();
 							for (int i = 0; i < cont; i++) {
 								dpv.setPointValueAsDouble(i, Double.parseDouble(stk.nextToken()));
@@ -1485,7 +1485,7 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						// Read "</Coeficients>"
 						else if ("Coeficients".equals(qName)) {
 							DoublePointValues dpv = new DoublePointValues();
-							StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 							int cont = stk.countTokens();
 							for (int i = 0; i < cont; i++) {
 								dpv.setPointValueAsDouble(i, Double.parseDouble(stk.nextToken()));
@@ -1506,142 +1506,142 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</Elasticity>"
 						else if ("Elasticity".equals(qName)) {
-							mat.setMaterialValues("ELASTICITY", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("ELASTICITY", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Elasticity2>"
 						else if ("Elasticity2".equals(qName)) {
-							mat.setMaterialValues("ELASTICITY2", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("ELASTICITY2", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Elasticity11>"
 						else if ("Elasticity11".equals(qName)) {
-							mat.setMaterialValues("ELASTICITY11", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("ELASTICITY11", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Elasticity22>"
 						else if ("Elasticity22".equals(qName)) {
-							mat.setMaterialValues("ELASTICITY22", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("ELASTICITY22", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Elasticity33>"
 						else if ("Elasticity33".equals(qName)) {
-							mat.setMaterialValues("ELASTICITY33", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("ELASTICITY33", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Poisson>"
 						else if ("Poisson".equals(qName)) {
-							mat.setMaterialValues("POISSON", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("POISSON", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Poisson12>"
 						else if ("Poisson12".equals(qName)) {
-							mat.setMaterialValues("POISSON12", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("POISSON12", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Poisson13>"
 						else if ("Poisson13".equals(qName)) {
-							mat.setMaterialValues("POISSON13", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("POISSON13", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Poisson23>"
 						else if ("Poisson23".equals(qName)) {
-							mat.setMaterialValues("POISSON23", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("POISSON23", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</ThermalCoeff>"
 						else if ("ThermalCoeff".equals(qName)) {
-							mat.setMaterialValues("THERMAL_COEFF", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("THERMAL_COEFF", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Ec0>"
 						else if ("Ec0".equals(qName)) {
-							mat.setMaterialValues("Ec0", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("Ec0", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Ecm>"
 						else if ("Ecm".equals(qName)) {
-							mat.setMaterialValues("Ecm", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("Ecm", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Fcm>"
 						else if ("Fcm".equals(qName)) {
-							mat.setMaterialValues("Fcm", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("Fcm", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Dc1>"
 						else if ("Dc1".equals(qName)) {
-							mat.setMaterialValues("Dc1", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("Dc1", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Dcu>"
 						else if ("Dcu".equals(qName)) {
-							mat.setMaterialValues("Dcu", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("Dcu", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</ShearModulus>"
 						else if ("ShearModulus".equals(qName)) {
-							mat.setMaterialValues("SHEAR_MODULUS", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("SHEAR_MODULUS", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Yielding>"
 						else if ("Yielding".equals(qName)) {
-							mat.setMaterialValues("YIELDING", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("YIELDING", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</HardeningModulus>"
 						else if ("HardeningModulus".equals(qName)) {
-							mat.setMaterialValues("HARDENING_MODULUS", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("HARDENING_MODULUS", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Fck>"
 						else if ("Fck".equals(qName)) {
-							mat.setMaterialValues("Fck", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("Fck", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Fc>"
 						else if ("Fc".equals(qName)) {
-							mat.setMaterialValues("Fc", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("Fc", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Ft>"
 						else if ("Ft".equals(qName)) {
-							mat.setMaterialValues("Ft", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("Ft", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</ec>"
 						else if ("ec".equals(qName)) {
-							mat.setMaterialValues("ec", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("ec", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</et>"
 						else if ("et".equals(qName)) {
-							mat.setMaterialValues("et", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("et", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</E0>"
 						else if ("E0".equals(qName)) {
-							mat.setMaterialValues("E0", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("E0", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Alpha>"
 						else if ("Alpha".equals(qName)) {
-							mat.setMaterialValues("ALPHA", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("ALPHA", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</Eta>"
 						else if ("Eta".equals(qName)) {
-							mat.setMaterialValues("ETA", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("ETA", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</LengthBending>"
 						else if ("LengthBending".equals(qName)) {
-							mat.setMaterialValues("LENGTH_BENDING", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("LENGTH_BENDING", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// Read "</LengthTorsion>"
 						else if ("LengthTorsion".equals(qName)) {
-							mat.setMaterialValues("LENGTH_TORSION", Double.parseDouble(content.toString()));
+							mat.setMaterialValues("LENGTH_TORSION", Double.parseDouble(content.toString().trim()));
 						}
 						
 						// ***TAGS FOR DEGENERATIONS DATA INPUT***
@@ -1662,85 +1662,85 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</PointConstitutiveModel>"
 						else if ("PointConstitutiveModel".equals(qName)) {
-							if (content.toString().equals("LinearElasticConstModel")) {
-								if (model.getConstitutiveModel(content.toString()) == null) {
+							if (content.toString().trim().equals("LinearElasticConstModel")) {
+								if (model.getConstitutiveModel(content.toString().trim()) == null) {
 									cm = new LinearElasticConstModel();
 									model.add(cm);
 								}
 							}
-							else if (content.toString().equals("OnePointConstModel")) {
-								if (model.getConstitutiveModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("OnePointConstModel")) {
+								if (model.getConstitutiveModel(content.toString().trim()) == null) {
 									cm = new OnePointConstModel();
 									model.add(cm);
 								}
 							}
-							else if (content.toString().equals("VonMisesConstModel")) {
-								if (model.getConstitutiveModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("VonMisesConstModel")) {
+								if (model.getConstitutiveModel(content.toString().trim()) == null) {
 									cm = new VonMisesConstModel();
 									model.add(cm);
 								}
 							}
-							degenerationPoint.setCm(model.getConstitutiveModel(content.toString()));
+							degenerationPoint.setCm(model.getConstitutiveModel(content.toString().trim()));
 						}
 						
 						// Read "</PointAnalysisModel>"
 						else if ("PointAnalysisModel".equals(qName)) {
-							if (content.toString().equals("TimoshenkoPoint")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							if (content.toString().trim().equals("TimoshenkoPoint")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									cpm = new TimoPoint();
 									model.add(cpm);
 								}
 							}
-							else if (content.toString().equals("EulerPoint")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("EulerPoint")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									cpm = new EulerPoint();
 									model.add(cpm);
 								}
 							}
-							else if (content.toString().equals("PlaneStressPoint")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PlaneStressPoint")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									cpm = new PlaneStressPoint();
 									model.add(cpm);
 								}
 							}
-//						else if (content.toString().equals("PlaneStrainPoint")) {
-//							if (model.getAnalysisModel(content.toString()) == null) {
+//						else if (content.toString().trim().equals("PlaneStrainPoint")) {
+//							if (model.getAnalysisModel(content.toString().trim()) == null) {
 //								cpm = new PlaneStrainPoint();
 //								model.add(cpm);
 //							}
 //						}
-							else if (content.toString().equals("PolarPlaneStressPoint")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PolarPlaneStressPoint")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									cpm = new PolarPlaneStressPoint();
 									model.add(cpm);
 								}
 							}
-							else if (content.toString().equals("ReissnerMindlinPlatePoint")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("ReissnerMindlinPlatePoint")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									cpm = new ReissnerMindlinPlatePoint();
 									model.add(cpm);
 								}
 							}
-							else if (content.toString().equals("KirchhoffPlatePoint")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("KirchhoffPlatePoint")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									cpm = new KirchhoffPlatePoint();
 									model.add(cpm);
 								}
 							}
-							degenerationPoint.setContinuousPointModel((ContinuousPointModel) model.getContinuousPointModel(content.toString()));
+							degenerationPoint.setContinuousPointModel((ContinuousPointModel) model.getContinuousPointModel(content.toString().trim()));
 						}
 						
 						// Read "</PointMaterial>"
 						else if ("PointMaterial".equals(qName)) {
-						    	degenerationPoint.setMaterial(model.getMaterial(content.toString()));
+						    	degenerationPoint.setMaterial(model.getMaterial(content.toString().trim()));
 						}
 						
 						// Read "</Area>"
 						else if ("Area".equals(qName)) {
 							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setArea(Double.parseDouble(content.toString()));
+								((PrescribedDegeneration) dg).setArea(Double.parseDouble(content.toString().trim()));
 							} else {
-								StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+								StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 								double dy = Double.parseDouble(stk.nextToken());
 								double dz = Double.parseDouble(stk.nextToken());
 								area = new IVolume(dy, dz);
@@ -1751,56 +1751,56 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						// Read "</Ix ...>"
 						else if ("Ix".equals(qName)) {
 							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setIx(Double.parseDouble(content.toString()));
+								((PrescribedDegeneration) dg).setIx(Double.parseDouble(content.toString().trim()));
 							}
 						}
 						
 						// Read "</Iy ...>"
 						else if ("Iy".equals(qName)) {
 							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setIy(Double.parseDouble(content.toString()));
+								((PrescribedDegeneration) dg).setIy(Double.parseDouble(content.toString().trim()));
 							}
 						}
 						
 						// Read "</Iz ...>"
 						else if ("Iz".equals(qName)) {
 							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setIz(Double.parseDouble(content.toString()));
+								((PrescribedDegeneration) dg).setIz(Double.parseDouble(content.toString().trim()));
 							}
 						}
 						
 						// Read "</Height ...>"
 						else if ("Height".equals(qName)) {
 							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setHeight(Double.parseDouble(content.toString()));
+								((PrescribedDegeneration) dg).setHeight(Double.parseDouble(content.toString().trim()));
 							}
 						}
 						
 						// Read "</FormFactorY ...>"
 						else if ("FormFactorY".equals(qName)) {
 							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(content.toString()));
+								((PrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(content.toString().trim()));
 							}
 						}
 						
 						//Read "</FormFactorZ ...>"
 						else if ("FormFactorZ".equals(qName)) {
 							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(content.toString()));
+								((PrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(content.toString().trim()));
 							}
 						}
 						
 						// Read "</Thickness ...>"
 						else if ("Thickness".equals(qName)) {
 							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setThickness(Double.parseDouble(content.toString()));
+								((PrescribedDegeneration) dg).setThickness(Double.parseDouble(content.toString().trim()));
 							}
 						}
 						
 						// Read "</CSMaterial ...>"
 						else if ("CSMaterial".equals(qName)) {
 							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setMaterial(model.getMaterial(content.toString()));
+								((PrescribedDegeneration) dg).setMaterial(model.getMaterial(content.toString().trim()));
 							}
 						}
 						
@@ -1817,7 +1817,7 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</Incidence>"
 						else if ("Incidence".equals(qName)) {
-							StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 							while (stk.hasMoreTokens()) {
 								elm.addNode(model.getNode(stk.nextToken()));
 							}
@@ -1825,42 +1825,42 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</IntegrationOrder>"
 						else if ("IntegrationOrder".equals(qName)) {
-							if (model.getIntegrationOrder(content.toString()) == null) {
-								StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+							if (model.getIntegrationOrder(content.toString().trim()) == null) {
+								StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 								intOr = new IntegrationOrder((int) (Double.parseDouble(stk.nextToken())), (int) (Double.parseDouble(stk.nextToken())), (int) (Double.parseDouble(stk.nextToken())));
 								model.add(intOr);
 
 							}
-							((ParametricElement) elm).setIntegrationOrder(model.getIntegrationOrder(content.toString()));
+							((ParametricElement) elm).setIntegrationOrder(model.getIntegrationOrder(content.toString().trim()));
 						}
 						
 						// Read "<ConstitutiveModel>"
 						else if ("ConstitutiveModel".equals(qName)) {
-							if (content.toString().equals("LinearElasticConstModel")) {
-								if (model.getConstitutiveModel(content.toString()) == null) {
+							if (content.toString().trim().equals("LinearElasticConstModel")) {
+								if (model.getConstitutiveModel(content.toString().trim()) == null) {
 									cm = new LinearElasticConstModel();
 									model.add(cm);
 								}
 							}
-							else if (content.toString().equals("VonMisesConstModel")) {
-								if (model.getConstitutiveModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("VonMisesConstModel")) {
+								if (model.getConstitutiveModel(content.toString().trim()) == null) {
 									cm = new VonMisesConstModel();
 									model.add(cm);
 								}
 							}
-							else if (content.toString().equals("PolarVonMisesConstModel")) {
-								if (model.getConstitutiveModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PolarVonMisesConstModel")) {
+								if (model.getConstitutiveModel(content.toString().trim()) == null) {
 									cm = new PolarVonMisesConstModel();
 									model.add(cm);
 								}
 							}
-							cm = model.getConstitutiveModel(content.toString());
+							cm = model.getConstitutiveModel(content.toString().trim());
 							elm.setConstitutiveModel(cm);
 						}
 						
 						// Read "</ElmDegenerations>"
 						else if ("ElmDegenerations".equals(qName)) {
-							StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 							while (stk.hasMoreTokens()) {
 								elm.addDegeneration(model.getDegeneration(stk.nextToken()));
 							}
@@ -1868,166 +1868,166 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</AnalysisModel>"
 						else if ("AnalysisModel".equals(qName)) {
-							if (content.toString().equals("TimoshenkoSpaceFrame")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							if (content.toString().trim().equals("TimoshenkoSpaceFrame")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new TimoSpaceFrame();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("EulerSpaceFrame")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("EulerSpaceFrame")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new EulerSpaceFrame();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("Axisymmetric")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Axisymmetric")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new Axisymmetric();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("PlaneStress")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PlaneStress")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new PlaneStress();
 									model.add(anl);
 								}
 							}
 
-							else if (content.toString().equals("PlaneStrain")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PlaneStrain")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new PlaneStrain();
 									model.add(anl);
 								}
 							}
 
-							else if (content.toString().equals("ReissnerMindlinPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("ReissnerMindlinPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new ReissnerMindlinPlate();
 									model.add(anl);
 								}
 							}
 
-							else if (content.toString().equals("Heterosis")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Heterosis")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new Heterosis();
 									model.add(anl);
 								}
 							}
 
-							else if (content.toString().equals("MZCKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("MZCKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new MZCKirchhoffPlate();
 									model.add(anl);
 								}
 							}
 
-							else if (content.toString().equals("BFSKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("BFSKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new BFSKirchhoffPlate();
 									model.add(anl);
 								}
 							}
 
-							else if (content.toString().equals("CKZKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("CKZKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new CKZKirchhoffPlate();
 									model.add(anl);
 								}
 							}
 
-							else if (content.toString().equals("CowperKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("CowperKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new CowperKirchhoffPlate();
 									model.add(anl);
 								}
 							}
 
-							else if (content.toString().equals("HCTKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("HCTKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new HCTKirchhoffPlate();
 									model.add(anl);
 								}
 							}
 
-							else if (content.toString().equals("VeubekeKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("VeubekeKirchhoffPlate")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new VeubekeKirchhoffPlate();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("PolarPlaneStrain")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PolarPlaneStrain")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new PolarPlaneStrain();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("PolarPlaneStress")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PolarPlaneStress")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new PolarPlaneStress();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("PlaneTruss")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PlaneTruss")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new PlaneTruss();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("Beam")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Beam")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new Beam();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("Grid")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Grid")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new Grid();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("PlaneFrame")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("PlaneFrame")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new PlaneFrame();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("SpaceTruss")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("SpaceTruss")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new SpaceTruss();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("SpaceFrame")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("SpaceFrame")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new SpaceFrame();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("Solid")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Solid")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new Solid();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("Line_1D")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Line_1D")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new Line_1D();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("Line_2D")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Line_2D")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new Line_2D();
 									model.add(anl);
 								}
 							}
-							else if (content.toString().equals("Line_3D")) {
-								if (model.getAnalysisModel(content.toString()) == null) {
+							else if (content.toString().trim().equals("Line_3D")) {
+								if (model.getAnalysisModel(content.toString().trim()) == null) {
 									anl = new Line_3D();
 									model.add(anl);
 								}
 							}
-							elm.setAnalysisModel(model.getAnalysisModel(content.toString()));
+							elm.setAnalysisModel(model.getAnalysisModel(content.toString().trim()));
 						}
 						
 						//***TAGS FOR LOADING DATA INPUT***
@@ -2043,7 +2043,7 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 						
 						// Read "</NodeLoad>"
 						else if ("NodeLoad".equals(qName)) {
-							StringTokenizer stk = new StringTokenizer(content.toString(), " ");
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 							DoublePointValues dpv = new DoublePointValues();
 							int cont = stk.countTokens();
 							for (int i = 0; i < cont; i++) {

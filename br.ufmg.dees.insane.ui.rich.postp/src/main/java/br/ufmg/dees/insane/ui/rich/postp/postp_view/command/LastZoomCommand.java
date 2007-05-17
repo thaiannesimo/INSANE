@@ -35,44 +35,35 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque
  */
 public class LastZoomCommand implements Command {
-    
-    private InternalInterfacePostp parent;
-	
-//*****************************************************************************
-	
-    /** Creates new LastZoomCommand */
-    public LastZoomCommand(JInternalFrame parent) {
-        this.parent = (InternalInterfacePostp)parent;
-    }
-    
-    /** Creates new LastZoomCommand */
-    public LastZoomCommand() {
-        
-    }
-	
-//*****************************************************************************
-	
-    public void execute() {
-        parent.getView().getDrawingArea().lastZoom();
-    }
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new LastZoomCommand */
+	public LastZoomCommand(JInternalFrame parent) {
+		this.parent = (InternalInterfacePostp)parent;
+	}
+
+	/** Creates new LastZoomCommand */
+	public LastZoomCommand() {
+
+	}
+
+	public void execute() {
+		parent.getView().getDrawingArea().lastZoom();
+	}
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {}
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {}
 
 	public InternalInterfacePostp getParent() {
 		return parent;
@@ -81,6 +72,6 @@ public class LastZoomCommand implements Command {
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
-//*****************************************************************************
+
+//	*****************************************************************************
 }

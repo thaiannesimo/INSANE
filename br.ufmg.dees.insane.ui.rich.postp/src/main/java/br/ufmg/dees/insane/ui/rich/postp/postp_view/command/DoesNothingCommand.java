@@ -34,35 +34,30 @@ import javax.swing.JInternalFrame;
 import br.ufmg.dees.insane.commons.command.Command;
 
 /**
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
+ * @since January 2005
  * @see gui.command.Command
  */
 public class DoesNothingCommand implements Command {
-    
-	
-//*****************************************************************************
-	
-    /**
-     * Creates new DoesNothingCommand
-     *
-     * @see gui.command.Command#execute()
-     * @param parent The JFrame parent.
-     */
-    public DoesNothingCommand(JInternalFrame parent) {
-    }
-	
-//*****************************************************************************
-	
-    public void execute() {}
-	
-//*****************************************************************************
-	
-    public void undo() {}
-	
-//*****************************************************************************
-	
-    public void redo() {}
-    
-//*****************************************************************************
+
+
+	/**
+	 * Creates new DoesNothingCommand
+	 *
+	 * @see gui.command.Command#execute()
+	 * @param parent The JFrame parent.
+	 */
+	public DoesNothingCommand(JInternalFrame parent) {
+	}
+
+
+	public void execute() {}
+
+
+	public void undo() {}
+
+
+	public void redo() {}
+
+//	*****************************************************************************
 }

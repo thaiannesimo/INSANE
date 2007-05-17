@@ -41,93 +41,87 @@ import javax.swing.JPopupMenu;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
+/**
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
+ */
 public class PopUpCommand implements Command {
 
 	private InternalInterfacePostp parent;
-	
+
 	/** Creates new MeshStateListCommand */
 	public PopUpCommand(InternalInterfacePostp parent) {
 		this.parent = (InternalInterfacePostp)parent;
 		PopupMenu demo = new PopupMenu();
 		demo.createPopupMenu();
-       
+
 	}
 
-//	************************************************************************************************************************	
-	
 	public void execute() {
-		
-		
-		
+
 	}
 
-//************************************************************************************************************************	
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
-//	************************************************************************************************************************		
+
 	public class PopupMenu {
-	   
-	    JMenuItem menuItem1;
-	    JMenuItem menuItem2;
-	    
-	    public void createPopupMenu() {
-	        //Create the popup menu.
-	        JPopupMenu popup = new JPopupMenu();
-	        menuItem1 = new JMenuItem("Information");
-	        menuItem1.addActionListener(
+		JMenuItem menuItem1;
+		JMenuItem menuItem2;
+
+		public void createPopupMenu() {
+			//Create the popup menu.
+			JPopupMenu popup = new JPopupMenu();
+			menuItem1 = new JMenuItem("Information");
+			menuItem1.addActionListener(
 					new ActionListener(){
 						public void actionPerformed(ActionEvent event){
 							InformationCommand cmd = new InformationCommand((parent));
-					    	cmd.execute();
+							cmd.execute();
 						}
 					});
-	        
-	        popup.add(menuItem1);
-	        
-//	        menuItem2 = new JMenuItem("Another popup menu item");
-//	        menuItem2.addActionListener(
-//					new ActionListener(){
-//						public void actionPerformed(ActionEvent event){
-//
-//						
-//						}
-//					});
-//	        popup.add(menuItem2);
-	        
-	        MouseListener popupListener = new PopupListener(popup);
-	        parent.getView().getDrawingArea().addMouseListener(popupListener);
-	    }
-	   
-	    class PopupListener extends MouseAdapter {
-	        JPopupMenu popup;
-	        
-	        PopupListener(JPopupMenu popupMenu) {
-	            popup = popupMenu;
-	        }
 
-	        public void mousePressed(MouseEvent e) {
-	            maybeShowPopup(e);
-	        }
+			popup.add(menuItem1);
 
-	        public void mouseReleased(MouseEvent e) {
-	            maybeShowPopup(e);
-	        }
+//			menuItem2 = new JMenuItem("Another popup menu item");
+//			menuItem2.addActionListener(
+//			new ActionListener(){
+//			public void actionPerformed(ActionEvent event){
+//			}
+//			});
+//			popup.add(menuItem2);
 
-	        private void maybeShowPopup(MouseEvent e) {
-	            if (e.isPopupTrigger()) {
-	                popup.show(e.getComponent(),
-	                           e.getX()+5, e.getY()-15);
-	            }
-	        }
-	    }
-	    
+			MouseListener popupListener = new PopupListener(popup);
+			parent.getView().getDrawingArea().addMouseListener(popupListener);
+		}
+
+		class PopupListener extends MouseAdapter {
+			JPopupMenu popup;
+
+			PopupListener(JPopupMenu popupMenu) {
+				popup = popupMenu;
+			}
+
+			public void mousePressed(MouseEvent e) {
+				maybeShowPopup(e);
+			}
+
+			public void mouseReleased(MouseEvent e) {
+				maybeShowPopup(e);
+			}
+
+			private void maybeShowPopup(MouseEvent e) {
+				if (e.isPopupTrigger()) {
+					popup.show(e.getComponent(),
+							e.getX()+5, e.getY()-15);
+				}
+			}
+		}
+
 	}//end of this internal class
-	
-//*****************************************************************************
+
+//	*****************************************************************************
 }//end of this command
-
-
-

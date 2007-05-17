@@ -37,52 +37,52 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class ScaleContourCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-	
-    /** Creates new GridCommand */
-    public ScaleContourCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-	
-    public void execute() {
-        
-        if (((PostpViewState)parent.getView().getViewState()).getElementsPlotContoursViewState().isContourOnOff()||
-                ((PostpViewState)parent.getView().getViewState()).getNodalsPlotContoursViewState().isContourOnOff()){
-        	if(((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().isScaleContoursOnOff()){
-                ((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(false);
-                ((PostpController)parent.getView().getController()).width = 0;
-                ((PostpController)parent.getView().getController()).fit();
-               // parent.getView().getDrawingArea().setRepainting(false);
-                parent.getView().getDrawingArea().repaint();
-            } else {
-            	((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(true);
-                ((PostpController)parent.getView().getController()).width = 2;
-                ((PostpController)parent.getView().getController()).fit();
-                parent.getView().getDrawingArea().setRepainting(true);
-                parent.getView().getDrawingArea().repaint();
-            }
-        }else{
-		 	String message = "You must show the contours results first!"; 
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new GridCommand */
+	public ScaleContourCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public void execute() {
+
+		if (((PostpViewState)parent.getView().getViewState()).getElementsPlotContoursViewState().isContourOnOff()||
+				((PostpViewState)parent.getView().getViewState()).getNodalsPlotContoursViewState().isContourOnOff()){
+			if(((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().isScaleContoursOnOff()){
+				((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(false);
+				((PostpController)parent.getView().getController()).width = 0;
+				((PostpController)parent.getView().getController()).fit();
+				// parent.getView().getDrawingArea().setRepainting(false);
+				parent.getView().getDrawingArea().repaint();
+			} else {
+				((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(true);
+				((PostpController)parent.getView().getController()).width = 2;
+				((PostpController)parent.getView().getController()).fit();
+				parent.getView().getDrawingArea().setRepainting(true);
+				parent.getView().getDrawingArea().repaint();
+			}
+		}else{
+			String message = "You must show the contours results first!"; 
 			JOptionPane.showMessageDialog(parent, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 			((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(false);
-        //	parent.setScaleContoursCheckBoxes();
-        }
-        		
-        		
-        parent.getView().getDrawingArea().repaint();    
-    }
-    
-    public void undo() {
-    }
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
+			//	parent.setScaleContoursCheckBoxes();
+		}
+
+
+		parent.getView().getDrawingArea().repaint();    
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
+
+//	*****************************************************************************
 }

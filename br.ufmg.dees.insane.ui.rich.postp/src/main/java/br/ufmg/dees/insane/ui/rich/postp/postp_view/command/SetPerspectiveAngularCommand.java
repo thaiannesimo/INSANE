@@ -33,12 +33,8 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  * This class is a implementation of the interface Command.
- * its unabled to undo or redo.
- * its "execute" method simple closes the current model and
- * exits the system by calling <pre>System.exit(0);</pre>
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @see gui.command.Command
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SetPerspectiveAngularCommand implements Command {
     
@@ -46,8 +42,6 @@ public class SetPerspectiveAngularCommand implements Command {
     private Projection projection;
     
     /**
-     * Creates new ExitCommand
-     *
      * @see gui.command.Command#execute()
      * @param parent The JFrame parent.
      */
@@ -56,27 +50,17 @@ public class SetPerspectiveAngularCommand implements Command {
         this.projection = new Axonometric(45,45);
     }
 	
-    /**
-     * Closes the model and exits the system.
-     */
     public void execute() {
     	((PostpViewState)parent.getView().getViewState()).setProjection(projection);
     	parent.getView().getController().fit();
     	parent.getView().getDrawingArea().repaint();
      }
 	
-    /**
-     * Impossible to undo - Not implemented.
-     */
     public void undo() {
     }
 	
-    /**
-     * Impossible to redo - Not implemented.
-     */
     public void redo() {
     }
     
 //*****************************************************************************
 }
-

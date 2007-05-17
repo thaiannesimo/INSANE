@@ -34,29 +34,29 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SetAngleStepCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-    
-    /** Creates new GridCommand */
-    public SetAngleStepCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-	
-    public void execute() {
-    	((PostpViewState)this.parent.getView().getViewState()).getGeoTransformViewState().setAngleStep(InternalInterfacePostp.getSetAngleStepField().getValue());
- 		this.parent.getView().getDrawingArea().repaint();
-    }
-    
-    public void undo() {
-    }
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new GridCommand */
+	public SetAngleStepCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public void execute() {
+		((PostpViewState)this.parent.getView().getViewState()).getGeoTransformViewState().setAngleStep(InternalInterfacePostp.getSetAngleStepField().getValue());
+		this.parent.getView().getDrawingArea().repaint();
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
+
+//	*****************************************************************************
 }

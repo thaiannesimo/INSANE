@@ -38,29 +38,27 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.InformationDialog;
 
 public class InformationCommand implements Command {
-	 
+
 	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
-	
+
 	/** Creates new MeshStateListCommand */
 	public InformationCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
-//	************************************************************************************************************************	
-	
 	public void execute() {
-		
+
 		InternalInterfacePostp intFrame = parent;
-		
+
 		ArrayList selection = intFrame.getView().getController().getSelection();
-	
+
 		InformationDialog dlg = new InformationDialog(intFrame,selection);
 		dlg.setVisible(true);
-	
+
 	}
-	
+
 	public boolean checkKey(ArrayList list,String s){
 		for(int i=0;i<list.size();i++){
 			if(((String)list.get(i)).equals(s)){
@@ -70,10 +68,9 @@ public class InformationCommand implements Command {
 		return false;
 	}
 
-//************************************************************************************************************************	
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
 
@@ -108,10 +105,6 @@ public class InformationCommand implements Command {
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
-	
-//*************************************************************************************************************************	
 
+//	*************************************************************************************************************************	
 }
-
-
-

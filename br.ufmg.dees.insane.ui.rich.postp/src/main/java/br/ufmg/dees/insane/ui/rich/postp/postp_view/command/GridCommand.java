@@ -38,32 +38,32 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
  * @since January 2005
  */
 public class GridCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-	
-    /** Creates new GridCommand */
-    public GridCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-	
-    public void execute() {
-        if (parent.getView().getViewState().isGridOn()) {
-        	parent.getView().getViewState().setGrid(false);
-        	parent.getView().getDrawingArea().setGrid(false);
-        } else {
-        	parent.getView().getViewState().setGrid(true);
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new GridCommand */
+	public GridCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public void execute() {
+		if (parent.getView().getViewState().isGridOn()) {
+			parent.getView().getViewState().setGrid(false);
+			parent.getView().getDrawingArea().setGrid(false);
+		} else {
+			parent.getView().getViewState().setGrid(true);
 			parent.getView().getDrawingArea().setGrid(true);
-        }
-       parent.setStateButtons();
-       parent.getView().getDrawingArea().repaint();
-       
-    }
-	
-    public void undo() {
-    }
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
+		}
+		parent.setStateButtons();
+		parent.getView().getDrawingArea().repaint();
+
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
+
+//	*****************************************************************************
 }

@@ -37,73 +37,68 @@ import javax.swing.JInternalFrame;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
-/** The SetZoom command.
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since February 2004
+/**
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SetZoomCommand implements Command {
-    
-    private InternalInterfacePostp parent;
-    private int click = 0;
-    private Point2D po;
-    
-//*****************************************************************************
-	
-    /** Constructor method. */
-    public SetZoomCommand(JInternalFrame parent) {
-        this.parent = (InternalInterfacePostp)parent;
-    }
-    
-//*****************************************************************************
-	
-	/** Execute method. */
-    public void execute() {
-        
-        Point2D point = parent.getView().getDrawingArea().getWorldPoint();
-        
-        click ++;
-        
-        if (click % 2 != 0){
-            po = point;
-            PreviewZoomCommand pz = new PreviewZoomCommand(parent);
-            pz.setInitialPoint(parent.getView().getDrawingArea().getViewPoint());
-            parent.getView().getDrawingArea().setMovedCommand(pz);
-            parent.getView().getDrawingArea().setRepainting(true);
-            
-        }else{
-        	parent.getView().getDrawingArea().setZoom(new Rectangle2D.Double(Math.min(po.getX(), point.getX()),
-				Math.min(po.getY(), point.getY()),
-				Math.max(po.getX(), point.getX()),
-				Math.max(po.getY(), point.getY())
-				));            
+
+	private InternalInterfacePostp parent;
+	private int click = 0;
+	private Point2D po;
+
+	/** 
+	 * Constructor method. 
+	 */
+	public SetZoomCommand(JInternalFrame parent) {
+		this.parent = (InternalInterfacePostp)parent;
+	}
+
+	/** 
+	 * Execute method. 
+	 */
+	public void execute() {
+		Point2D point = parent.getView().getDrawingArea().getWorldPoint();
+		click ++;
+		if (click % 2 != 0){
+			po = point;
+			PreviewZoomCommand pz = new PreviewZoomCommand(parent);
+			pz.setInitialPoint(parent.getView().getDrawingArea().getViewPoint());
+			parent.getView().getDrawingArea().setMovedCommand(pz);
+			parent.getView().getDrawingArea().setRepainting(true);
+		}else{
+			parent.getView().getDrawingArea().setZoom(new Rectangle2D.Double(Math.min(po.getX(), point.getX()),
+					Math.min(po.getY(), point.getY()),
+					Math.max(po.getX(), point.getX()),
+					Math.max(po.getY(), point.getY())
+			));            
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().removeAllCommands();
 			parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
 			parent.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(parent));
 			parent.getView().getDrawingArea().setCursor();
-			
+
 			parent.getView().getDrawingArea().setMovedCommand(null);
 			parent.getView().getDrawingArea().setRepainting(false);
 			parent.getView().getDrawingArea().setShape(null);
 			parent.getView().getDrawingArea().repaint();
-        }
-                
-    }
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
-	
-//*****************************************************************************
+		}
+	}
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo(){
+
+	}
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo(){
+
+	}
+
+//	*****************************************************************************
 }

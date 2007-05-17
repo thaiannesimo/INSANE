@@ -35,30 +35,30 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.GridSettingsDialog;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
  * @since July 2004
  */
 public class GridSettingsCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-    
-    /** Creates new GridSettingsCommand */
-    public GridSettingsCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-    
-    public void execute() {
-        GridSettingsDialog dlg = new GridSettingsDialog(parent);
-        dlg.showDialog();
-    }
-	
-	
-    public void undo() {
-    }
-    
-	
-    public void redo() {
-    }
-    
-//*****************************************************************************
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new GridSettingsCommand */
+	public GridSettingsCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public void execute() {
+		GridSettingsDialog dlg = new GridSettingsDialog(parent);
+		dlg.showDialog();
+	}
+
+
+	public void undo() {
+	}
+
+
+	public void redo() {
+	}
+
+//	*****************************************************************************
 }

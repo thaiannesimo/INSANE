@@ -34,29 +34,29 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.StateSettingsDialog;
 
 /**
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SettingsCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-    
-    /** Creates new settingCommand */
-    public SettingsCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-    
-    public void execute() {
-        StateSettingsDialog dlg = new StateSettingsDialog(parent);
-        dlg.showDialog();
-    }
-	
-    public void undo() {
-    }
-    
-    public void redo() {
-    }
-    
-//*****************************************************************************
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new settingCommand */
+	public SettingsCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public void execute() {
+		StateSettingsDialog dlg = new StateSettingsDialog(parent);
+		dlg.showDialog();
+	}
+
+	public void undo() {
+	}
+
+	public void redo() {
+	}
+
+//	*****************************************************************************
 }

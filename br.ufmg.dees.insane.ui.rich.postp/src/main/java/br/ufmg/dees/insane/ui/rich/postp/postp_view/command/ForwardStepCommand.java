@@ -43,31 +43,29 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since January 2005
  */
 public class ForwardStepCommand implements Command {
-	
+
 	private InternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private ArrayList steps;
-	
-//	*****************************************************************************
+
 	/** Creates new GridCommand */
 	public ForwardStepCommand(JInternalFrame parent) {
 		this.parent = (InternalInterfacePostp)parent;
-		
+
 	}
-	
+
 	/** Creates new GridCommand */
 	public ForwardStepCommand() {
-		
+
 	}
-//	*****************************************************************************
-	
+
 	public void execute() {
-		
+
 		if(((PostpViewState)this.parent.getView().getViewState()).isDeformedOn()){
 			if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
 				StepPostp current = ((StepPostp)this.parent.getModel()); 
@@ -84,7 +82,7 @@ public class ForwardStepCommand implements Command {
 					InternalInterfacePostp.getCurrentStepField().setValue(cont);
 					this.parent.setStep((StepPostp)(this.parent.getPostpModel().getStepList().get(index+1)));
 				}
-				
+
 			}else if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
 				steps =((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
 				int currentStep = (int)InternalInterfacePostp.getCurrentStepField().getValue();
@@ -118,16 +116,12 @@ public class ForwardStepCommand implements Command {
 			String message = "You must set Deformed shape!";
 			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
-		
+
 	}
-	
-//	*****************************************************************************
-	
+
 	public void undo() {
 	}
-	
-//	*****************************************************************************
-	
+
 	public void redo() {
 	}
 	public InternalInterfacePostp getParent() {
@@ -136,6 +130,6 @@ public class ForwardStepCommand implements Command {
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
+
 //	*****************************************************************************
 }

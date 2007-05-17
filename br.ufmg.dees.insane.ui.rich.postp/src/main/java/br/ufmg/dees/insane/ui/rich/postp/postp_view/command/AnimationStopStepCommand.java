@@ -37,47 +37,40 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque
  * @since January 2004
  */
 public class AnimationStopStepCommand implements Command {
-	
+
 	private InternalInterfacePostp parent;
-//	*****************************************************************************
-	
+
 	/** Creates new GridCommand */
 	public AnimationStopStepCommand(JInternalFrame parent) {
 		this.parent = (InternalInterfacePostp)parent;
 	}
-	
+
 	/** Creates new GridCommand */
 	public AnimationStopStepCommand() {
-		
+
 	}
-	
-//	*****************************************************************************
-	
+
 	public void execute() {
 		((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(false);
 	}
-	
-//	*****************************************************************************
-	
+
 	public void undo() {
 	}
-	
-//	*****************************************************************************
-	
+
 	public void redo() {
 	}
-	
+
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
-	
+
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
+
 //	*****************************************************************************
 }

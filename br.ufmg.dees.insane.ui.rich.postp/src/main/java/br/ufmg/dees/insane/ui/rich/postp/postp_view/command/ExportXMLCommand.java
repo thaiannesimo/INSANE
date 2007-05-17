@@ -67,15 +67,15 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
  * @see gui.command.Command
  */
 public class ExportXMLCommand implements Command {
-	
+
 	private InternalInterfacePostp parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "XML Files");
 	private boolean validFile;
-	
+
 	/** The Model of this persistence. */
 	protected static StepPostp stepPostp;
-	
+
 	/** The Object which will be serialized. */
 	protected static Object docOutput;
 	/**
@@ -88,42 +88,33 @@ public class ExportXMLCommand implements Command {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
-	
-//	*****************************************************************************
-	
+
 	/**
 	 * Calls the file chooser an encode the fem model as a XML file.
 	 *
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		
 		validFile = false;
 		while (!validFile) {
-			
 			fileChooser.setDialogTitle("Export XML");
 			int retVal = fileChooser.showDialog(parent, "Export");
 			if (retVal == JFileChooser.APPROVE_OPTION) {
-				
 				//Getting the file name
 				String s = fileChooser.getSelectedFile().getName();
-				
 				//Getting the file extension
 				String ext = new String();
 				int i = s.lastIndexOf('.');
 				if (i > 0 &&  i < s.length() - 1) {
 					ext = s.substring(i+1).toLowerCase();
 				}
-				
 				//Comparing the extension
 				if (!ext.equals("xml")) {
 					s = s + ".xml";
 					File file = fileChooser.getSelectedFile();
-					
 					//Changing the file in case of no good extensions
 					fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
 				}
-				
 				//Checks if the file exists
 				if (fileChooser.getSelectedFile().exists()){
 					int value = 10;
@@ -141,34 +132,27 @@ public class ExportXMLCommand implements Command {
 			else return;
 		}
 		try {
-			
 			stepPostp = parent.getModel();
 			fillFileFromModel();
 			serializeDOMTreeIntoXMLDocument(fileChooser.getSelectedFile()+"");
 		} catch (NullPointerException e) {
-			
+
 		} catch (Exception e) {
-			
+
 		}
 		validFile = false;
 	}
-	
-//	*****************************************************************************
-	
+
 	/**
 	 * Impossible to undo - not implemented.
 	 */
 	public void undo() {}
-	
-//	*****************************************************************************
-	
+
 	/**
 	 * Impossible to redo - not implemented.
 	 */
 	public void redo() {}
-	
-	
-//	*****************************************************************************
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.persistence.Persistence#fillFileFromModel(java.lang.String)
 	 */
@@ -177,59 +161,59 @@ public class ExportXMLCommand implements Command {
 		try{
 			builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
 		}catch(ParserConfigurationException pce){
-			
+
 		}
-		
+
 		Document doc = builder.newDocument();
-		
+
 		//Creating formator
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 		fsym.setDecimalSeparator('.');
 		fmt.setDecimalFormatSymbols(fsym);
-		
+
 		//All the classes which will be instantiated are declared here
 		PointModel point;
 		Boundary boundary;
 		Patch patch;
-		
+
 		//Creating root DOM element "PostpData"
 		org.w3c.dom.Element root = doc.createElement("PostpData");
 		doc.appendChild(root);
-		
+
 		//Creating DOM element "Step"
 		org.w3c.dom.Element elemStep = doc.createElement("Step");
 		elemStep.setAttribute("label", "" + stepPostp.getLabel());
 		root.appendChild(elemStep);
-		
+
 		//Creating DOM element "GeoPostpModelList"
 		org.w3c.dom.Element elemGeoPostpModelList = doc.createElement("GeoPostpModelList");
 		elemStep.appendChild(elemGeoPostpModelList);
-		
+
 		//Creating DOM elements "GeoPostpModel"
 		ListIterator geoPostpModelIT = stepPostp.getGeoPostpModelList().listIterator();
-		
+
 		while (geoPostpModelIT.hasNext()){
 			GeoPostpModel geoPostpModel = (GeoPostpModel)geoPostpModelIT.next();
-			
+
 			//Creating DOM element "GeoPostpModel"
 			org.w3c.dom.Element elemGeoPostpModel = doc.createElement("GeoPostpModel");
 			elemGeoPostpModel.setAttribute("label", "" + geoPostpModel.getLabel());
 			elemGeoPostpModelList.appendChild(elemGeoPostpModel);
-			
+
 			//Creating DOM element "PointsList"
 			org.w3c.dom.Element elemPointsList = doc.createElement("PointsList");
 			elemGeoPostpModel.appendChild(elemPointsList);
-			
+
 			//Creating DOM elements "PointModel"
 			ListIterator pointsIT = geoPostpModel.getPoints().listIterator();
 			while (pointsIT.hasNext()){
 				point = (PointModel)pointsIT.next();
-				
+
 				org.w3c.dom.Element elemPointModel = doc.createElement("PointModel");
 				elemPointModel.setAttribute("label", "" + point.getLabel());
 				elemPointsList.appendChild(elemPointModel);
-				
+
 				//Creating DOM elements "Coord"
 				org.w3c.dom.Element elemCoord = doc.createElement("Coord");
 				fmt.applyPattern("0.0000E00");
@@ -239,7 +223,7 @@ public class ExportXMLCommand implements Command {
 				elemCoord.appendChild(doc.createTextNode(" "));
 				elemCoord.appendChild(doc.createTextNode(String.valueOf(fmt.format(point.getZ()))));
 				elemPointModel.appendChild(elemCoord);
-				
+
 				//Creating DOM elements "value"
 				for(int j=0;j<point.getValues().keySet().size();j++){
 					org.w3c.dom.Element elemValue = doc.createElement("Value");
@@ -250,11 +234,11 @@ public class ExportXMLCommand implements Command {
 					elemPointModel.appendChild(elemValue);
 				}
 			}
-			
+
 			//Creating DOM element "PointsList"
 			org.w3c.dom.Element elemPatchesList = doc.createElement("PatchesList");
 			elemGeoPostpModel.appendChild(elemPatchesList);
-			
+
 			//Creating DOM elements "Patch"
 			ListIterator patchesIT = geoPostpModel.getPatches().listIterator();
 			while (patchesIT.hasNext()){
@@ -262,7 +246,7 @@ public class ExportXMLCommand implements Command {
 				org.w3c.dom.Element elemPatch = doc.createElement("Patch");
 				elemPatch.setAttribute("label", "" + patch.getLabel());
 				elemPatchesList.appendChild(elemPatch);
-				
+
 				//Creating DOM elements "patchPointsLabels"
 				org.w3c.dom.Element elemPatchPointsLabels = doc.createElement("PatchPointsLabels");
 				for(int i=0;i<patch.getPointsLabels().length;i++){
@@ -270,13 +254,13 @@ public class ExportXMLCommand implements Command {
 					elemPatchPointsLabels.appendChild(doc.createTextNode(" "));
 					elemPatch.appendChild(elemPatchPointsLabels);
 				}
-				
+
 			}//End of creating DOM element "Patch"
-			
+
 			//Creating DOM element "BoundariesList"
 			org.w3c.dom.Element elemBoundariesList = doc.createElement("BoundariesList");
 			elemGeoPostpModel.appendChild(elemBoundariesList);
-			
+
 			//Creating DOM elements "Boundary"
 			ListIterator boundariesIT = geoPostpModel.getBoundaries().listIterator();
 			while (boundariesIT.hasNext()){
@@ -285,7 +269,7 @@ public class ExportXMLCommand implements Command {
 				org.w3c.dom.Element elemBoundary = doc.createElement("Boundary");
 				elemBoundary.setAttribute("label", "" + boundary.getLabel());
 				elemBoundariesList.appendChild(elemBoundary);
-				
+
 				//Creating DOM elements "BoundPointsLabels"
 				org.w3c.dom.Element elemBoundPointsLabels = doc.createElement("BoundPointsLabels");
 				for(int i=0;i<boundary.getPointsLabels().length;i++){
@@ -293,11 +277,11 @@ public class ExportXMLCommand implements Command {
 					elemBoundPointsLabels.appendChild(doc.createTextNode(" "));
 					elemBoundary.appendChild(elemBoundPointsLabels);
 				}
-				
+
 			}//End of creating DOM element "Boundary"
-			
+
 		}
-		
+
 //		Creating DOM elements "stepAttributes"
 		for(int j=0;j<stepPostp.getKeys().size();j++){
 			org.w3c.dom.Element elemStepAttributes = doc.createElement("stepAttributes");
@@ -307,19 +291,19 @@ public class ExportXMLCommand implements Command {
 			elemStepAttributes.appendChild(doc.createTextNode(" "));
 			elemStep.appendChild(elemStepAttributes);
 		}
-		
+
 		docOutput = doc;
 		// } //end of try 
-		
+
 //		catch (ParserConfigurationException pce){
 //		System.out.println("Could not create DOM parser.");
 //		System.out.println(pce.getMessage());
 //		System.exit(4);
 //		}
-		
+
 	}
-	
-	
+
+
 	public void serializeDOMTreeIntoXMLDocument(String resultFile) {
 		try {
 			TransformerFactory tf = TransformerFactory.newInstance();
@@ -339,26 +323,26 @@ public class ExportXMLCommand implements Command {
 			System.exit(1);
 		}
 	}
-	
+
 //	/** Serializes the DOM tree into a XML file.
-//	 *@param resultFile The name of the output file.
-//	 */
+//	*@param resultFile The name of the output file.
+//	*/
 //	public void serializeDOMTreeIntoXMLDocument(String resultFile)
 //	{
-//		try
-//		{
-//			Transformer trans = TransformerFactory.newInstance().newTransformer();
-//			trans.setOutputProperty(OutputKeys.DOCTYPE_SYSTEM, "postp.dtd");
-//			trans.setOutputProperty(OutputKeys.INDENT, "yes");
-//			trans.setOutputProperty(OutputKeys.ENCODING, "ISO8859-1");
-//			trans.setOutputProperty(OutputKeys.INDENT, "yes");
-//			trans.transform(new DOMSource((Document) docOutput ), new StreamResult(resultFile));
-//		} 
-//		catch (TransformerException te)
-//		{
-//			System.out.println("Problem serializing DOM tree");
-//			System.out.println(te.getMessageAndLocation());
-//			System.exit(5);
-//		}
+//	try
+//	{
+//	Transformer trans = TransformerFactory.newInstance().newTransformer();
+//	trans.setOutputProperty(OutputKeys.DOCTYPE_SYSTEM, "postp.dtd");
+//	trans.setOutputProperty(OutputKeys.INDENT, "yes");
+//	trans.setOutputProperty(OutputKeys.ENCODING, "ISO8859-1");
+//	trans.setOutputProperty(OutputKeys.INDENT, "yes");
+//	trans.transform(new DOMSource((Document) docOutput ), new StreamResult(resultFile));
+//	} 
+//	catch (TransformerException te)
+//	{
+//	System.out.println("Problem serializing DOM tree");
+//	System.out.println(te.getMessageAndLocation());
+//	System.exit(5);
+//	}
 //	}
 }

@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  * its "execute" method encodes the current drawing image as
  * a JPEG image in a given file.
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
  * @see gui.command.Command
  */
 public class ExportJPEGCommand implements Command {

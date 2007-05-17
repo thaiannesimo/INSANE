@@ -33,31 +33,32 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SelectAllCommand implements Command {
-	
-    private InternalInterfacePostp parent;
-    
-    /** Creates new SelectAllCommand */
-    public SelectAllCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-    
-    public void execute() {
-        parent.getView().getController().selectAll();
-        parent.getView().getDrawingArea().repaint();
-    }
-	
-    public void undo() {
-        parent.getView().getController().unSelectAll();
-        parent.getView().getDrawingArea().repaint();
-    }
-    
-    public void redo() {
+
+	private InternalInterfacePostp parent;
+
+	/** Creates new SelectAllCommand */
+	public SelectAllCommand(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	public void execute() {
+		parent.getView().getController().selectAll();
+		parent.getView().getDrawingArea().repaint();
+	}
+
+	public void undo() {
+		parent.getView().getController().unSelectAll();
+		parent.getView().getDrawingArea().repaint();
+	}
+
+	public void redo() {
 		this.execute();
-    }
-    
-//*****************************************************************************
+	}
+
+//	*****************************************************************************
 }

@@ -42,33 +42,31 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.ElementsContoursSelectionDialog;
 
 public class ElementsContourSelectionCommand implements Command {
-	 
+
 	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
-	
+
 	/** Creates new MeshStateListCommand */
 	public ElementsContourSelectionCommand(InternalInterfacePostp parent) {
 		this.parent = (InternalInterfacePostp)parent;
 	}
 
-//	************************************************************************************************************************	
-	
 	public void execute() {
 		if(parent!=null){
 			ArrayList<String> keys = new ArrayList<String>();
 			this.model = this.parent.getModel();
 			this.postpModel = this.parent.getPostpModel();
 			for(int i =0;i<((GeoPostpModel)this.model.getGeoPostpModelList().get(1)).getPoints().size();i++){
-                PointModel p = ((GeoPostpModel)this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
+				PointModel p = ((GeoPostpModel)this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
 				for(int j=0;j<p.getKeys().size();j++){
-                    String key = (String)((PointModel)p).getKeys().get(j);
-                    if(p.getValue(key)instanceof Double){
-                        //add the keys if only the keys wasn't add yet.
-                        if(!this.checkKey(keys,key)){
-                            keys.add(key);
-                        }
-                    }
+					String key = (String)((PointModel)p).getKeys().get(j);
+					if(p.getValue(key)instanceof Double){
+						//add the keys if only the keys wasn't add yet.
+						if(!this.checkKey(keys,key)){
+							keys.add(key);
+						}
+					}
 				}
 			}
 			String[] keysString = new String[keys.size()];
@@ -83,7 +81,7 @@ public class ElementsContourSelectionCommand implements Command {
 			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 	}
-	
+
 	public boolean checkKey(ArrayList list,String s){
 		for(int i=0;i<list.size();i++){
 			if(((String)list.get(i)).equals(s)){
@@ -93,10 +91,9 @@ public class ElementsContourSelectionCommand implements Command {
 		return false;
 	}
 
-//************************************************************************************************************************	
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
 
@@ -131,10 +128,6 @@ public class ElementsContourSelectionCommand implements Command {
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
-	
-//*************************************************************************************************************************	
 
+//	*************************************************************************************************************************	
 }
-
-
-

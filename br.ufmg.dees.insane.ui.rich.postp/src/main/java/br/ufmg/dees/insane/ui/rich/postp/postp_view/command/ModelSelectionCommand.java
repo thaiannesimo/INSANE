@@ -38,11 +38,11 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.ModelSelectionDialog;
 
 public class ModelSelectionCommand implements Command {
-	 
+
 	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
-	
+
 	/** Creates new MeshStateListCommand */
 	public ModelSelectionCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
@@ -52,7 +52,7 @@ public class ModelSelectionCommand implements Command {
 		ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
 		dlg.showDialog();
 	}
-	
+
 	public boolean checkKey(ArrayList list,String s){
 		for(int i=0;i<list.size();i++){
 			if(((String)list.get(i)).equals(s)){
@@ -61,10 +61,10 @@ public class ModelSelectionCommand implements Command {
 		}
 		return false;
 	}
-	
+
 	public void undo() {
 	}
-	
+
 	public void redo() {
 	}
 
@@ -99,9 +99,6 @@ public class ModelSelectionCommand implements Command {
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
-	
-//*************************************************************************************************************************	
+
+//	*************************************************************************************************************************	
 }
-
-
-
