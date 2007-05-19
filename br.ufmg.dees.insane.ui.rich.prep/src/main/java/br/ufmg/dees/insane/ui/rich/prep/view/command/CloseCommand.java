@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004
  * @see gui.command.AAAcommand
- * @version 10/05/2007
+ * @version 18/05/2007
  */
 public class CloseCommand implements Command {
     
@@ -70,12 +70,7 @@ public class CloseCommand implements Command {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	GeoPrepModel model = intFrame.getModel();
-    	//((InterfacePrep)intFrame.getOwner()).closeModel(model);
     	this.closeModel(model);
-        
-        // if there aren't models open, locks any menus.
-        if (intFrame.getOwner().getViews().size() == 0)
-        	intFrame.setInterface(false);
     }
  
 //  ****************************************************************************    
@@ -118,6 +113,11 @@ public class CloseCommand implements Command {
 			desktopViews = frame.getDesktop().getAllFrames();
 			if (desktopViews.length != 0)
 				frame.getDesktop().setSelectedFrame(desktopViews[0]);
+			if (desktopViews.length == 0)
+			{
+				frame.setInitialInterface();
+				frame.getStatusBar().disableStateButtons();
+			}
 		}
     }    
 	

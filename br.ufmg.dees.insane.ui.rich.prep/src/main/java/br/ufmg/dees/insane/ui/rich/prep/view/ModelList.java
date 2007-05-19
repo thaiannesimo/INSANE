@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 
 
 /**
- * The class represents a StepList, that is composed of many steps
+ * The class represents a ModelList, that is composed of many Models.
  * @author Samuel Silva Penna
  * @since 13/06/2006
  */

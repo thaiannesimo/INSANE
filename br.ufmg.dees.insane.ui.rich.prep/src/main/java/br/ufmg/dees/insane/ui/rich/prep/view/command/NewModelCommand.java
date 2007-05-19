@@ -44,26 +44,23 @@ public class NewModelCommand implements Command {
 	private InsaneInterface frame;
 
 //	*****************************************************************************
-
 	/**
-	 * Creates the NewModelCommand
-	 *
-	 * @see gui.command.AAAcommand#execute()
-	 * @param parent The JFrame parent.
+	 * This constructor receives frame.
 	 */
-	public NewModelCommand(InsaneInterface parent) {
+	public NewModelCommand(InsaneInterface parent)
+	{
 		this.frame = parent;
 	}
-
+	
 //	*****************************************************************************
 
 	/**
 	 * Makes the model
 	 */
 	public void execute()
-	{
+	{		
 		// Input the model and view name;
-		ModelNameDialog dlg = new ModelNameDialog(this.frame);
+		ModelNameDialog dlg = new ModelNameDialog(frame);
 
 		if (dlg.getOptionButton() == 0)
 		{
@@ -73,13 +70,13 @@ public class NewModelCommand implements Command {
 			// makes the Intenal Frame
 			InternalInterfacePrep newIntFrame = new InternalInterfacePrep();
 			newIntFrame.setModel(mdl);
-			newIntFrame.setTitle(dlg.getModelName() + " - " + dlg.getViewName());
-			newIntFrame.setName(dlg.getViewName());
-
+	    	newIntFrame.setTitle(dlg.getModelName() + " - v1");
+	    	newIntFrame.setName("v1");
+			
 			mdl.addObserver(newIntFrame);
-			this.frame.addInternalFrame(newIntFrame);
+			frame.addInternalFrame(newIntFrame);
 			ModelList.modelList.add(mdl);
-			this.frame.getStatusBar().addText("A model  [ " + dlg.getModelName() + " ]  was created.");
+			frame.getStatusBar().addText("A model  [ " + dlg.getModelName() + " ]  was created.");
 		}
 		else
 		{

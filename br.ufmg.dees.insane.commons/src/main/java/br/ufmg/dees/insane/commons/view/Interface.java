@@ -48,7 +48,6 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.TileViewCommand;
 
 /**
  * A class representing the main window on the screen and the manager of the program.<br>
@@ -303,7 +302,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		intFrame.pack();
 		intFrame.setSize(this.getWidth() - (this.toolPanelW.getWidth() + this.toolPanelE.getWidth() + 5),
 				         this.getHeight() - (this.menuBar.getHeight() + (this.toolPanelN.getHeight()) + 95));
-		intFrame.setLocation(0,0);
+		//intFrame.setLocation(0,0);
 		intFrame.addInternalFrameListener(this);
 		
 		desktop.add(intFrame);
@@ -462,10 +461,11 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		InternalInterface f = (InternalInterface)e.getInternalFrame();
 		f.getOwner().setActiveInternalFrame(f);
 		f.updateOwner();
-		if(desktop.getAllFrames().length<=6){
-			TileViewCommand cmd = new TileViewCommand(f);
-			cmd.execute();
-		}
+//		if(desktop.getAllFrames().length<=6)
+//		{
+//			TileViewCommand cmd = new TileViewCommand(this);
+//			cmd.execute();
+//		}
 	}
 
 	/* (non-Javadoc)

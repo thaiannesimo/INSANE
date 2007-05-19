@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
 import java.awt.geom.Point2D;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -67,6 +68,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     private Vertex v1, v2, vert;
 	private boolean validPoint;
     private PrepViewState state;
+    private ResourceBundle bundle;
     
 //*****************************************************************************
 	
@@ -75,7 +77,8 @@ public class AddLineMouseCommand implements Command, Cloneable {
 	*/
     public AddLineMouseCommand(InternalInterfacePrep parent) 
     {
-        this.intFrame = parent;
+    	this.intFrame = parent;
+    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (PrepControllerHE)this.intFrame.getView().getController();
         this.state = (PrepViewState)this.intFrame.getView().getViewState();
         this.da = this.intFrame.getView().getDrawingArea();
@@ -121,7 +124,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     	validPoint = false;
     	Point2D po = null;
     	String msg = "";
-    	String mouseOptions = "  [ left button = Add Point  /  rigth button = Cancel ].";
+    	String mouseOptions = bundle.getString("cmdLine_msg3");
     	Object obj = null;
     	Vertex vStart, v1, v2;
 
@@ -132,7 +135,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     		vStart = (Vertex)obj;
     		vert = vStart;
     		p3d = vStart.getCoords();
-        	msg = "Exist point:  " + InquiryView.getCoordsStr(vStart) + mouseOptions;
+        	msg = bundle.getString("cmdLine_msg4") + InquiryView.getCoordsStr(vStart) + mouseOptions;
         	validPoint = true;
     	}
     	else
@@ -141,7 +144,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     		po = new Point2D.Double(p3d.x, p3d.y);
     		if (!controller.contains(po))
     		{
-    			msg = "New point:  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
+    			msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
     			      + mouseOptions;
     			OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
     			vert = op.makeVertex(p3d);
@@ -170,7 +173,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     			}
     			
     			InsertNodeDialog dlg = new InsertNodeDialog(intFrame);
-    			dlg.setTitle("Insert vertex at edge " + edge.getId());
+    			dlg.setTitle(bundle.getString("cmdLine_msg6") + edge.getId());
     			dlg.setEdgeLength(""+length);
     			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1));
     			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2));
@@ -197,7 +200,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
  						                   v2.getCoords().z + -c);
     				}
         			
-    	    		msg = "New point:  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
+    	    		msg = bundle.getString("cmdLine_msg4") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
   			               + mouseOptions;
     	    		
     	    		pView = InquiryView.getPointTransformed(intFrame, p3d);
@@ -243,7 +246,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
             pl.setInitialPoint(pView);
 			da.setMovedCommand(pl);
             da.setRepainting(true);
-            ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Especify the second point: ");
+            ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdLine_msg7"));
         }
         // define o ponto final
         else
@@ -265,17 +268,17 @@ public class AddLineMouseCommand implements Command, Cloneable {
 				}
 				else
 				{
-	            	String msg = "Impossible. Already exist a edge between this points!";
+	            	String msg = bundle.getString("cmdLine_msg9");
 	            	JOptionPane.showMessageDialog(null, msg,
-						"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+	            		bundle.getString("dlgAlertMsg"), JOptionPane.INFORMATION_MESSAGE);
 				}
 					
-				((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Especify the first point...");
+				((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdLine_msg2"));
 			}
 			else
 			{
-				((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("The point must be diferent...");
-				((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Especify the second point.");
+				((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdLine_msg8"));
+				((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdLine_msg7"));
 				clicks--;
 			}
 		}// else    	

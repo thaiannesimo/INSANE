@@ -106,19 +106,19 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		modPostCmd = new PostProcessorCommand(parent);
 				
 		grid.setMargin(new Insets(0,1,0,1));
-		grid.setPreferredSize(new Dimension(95,22));
+		grid.setPreferredSize(new Dimension(70,22));
 		grid.setCommand(gridCmd);
 		grid.addActionListener(parent);
 		state.add(grid);
 
 		snap.setMargin(new Insets(0,1,0,1));
-		snap.setPreferredSize(new Dimension(95,22));
+		snap.setPreferredSize(new Dimension(70,22));
 		snap.setCommand(snapCmd);
 		snap.addActionListener(parent);
 		state.add(snap);
 
 		kbd.setMargin(new Insets(0,1,0,1));
-		kbd.setPreferredSize(new Dimension(95,22));
+		kbd.setPreferredSize(new Dimension(70,22));
 		kbd.setCommand(kbdCmd);
 		kbd.addActionListener(parent);
 		state.add(kbd);
@@ -202,15 +202,47 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 	/** 
 	 * Sets the StateButtons of this StatusBar. 
 	 */
-	public void setStateButtons() {
+	public void setStateButtons()
+	{
 		InternalInterface intFrame = parent.getActiveInternalFrame(); 
 		
-		if (intFrame != null) {
-			grid.setSelected(intFrame.getView().getViewState().isGridOn());
-			snap.setSelected(intFrame.getView().getViewState().isSnapOn());
-			kbd.setSelected(intFrame.isKeyboardOn());
+//		if (intFrame != null)
+//		{
+//			grid.setSelected(intFrame.getView().getViewState().isGridOn());
+//			snap.setSelected(intFrame.getView().getViewState().isSnapOn());
+//			kbd.setSelected(intFrame.isKeyboardOn());
+//		}
+		if (intFrame != null)
+		{
+			// Grid state
+			if (intFrame.getView().getViewState().isGridOn())
+				{grid.setSelected(false);}
+			else
+				{grid.setSelected(true);}
+
+			// Snap state
+			if (intFrame.getView().getViewState().isSnapOn())
+				{snap.setSelected(false);}
+			else
+				{snap.setSelected(true);}
+
+			// Keybord state
+			if (intFrame.isKeyboardOn() == true)
+				{kbd.setSelected(false);}
+			else
+				{kbd.setSelected(true);}		
 		}		
 		
+	}
+	
+	/** 
+	 * Enables all StateButtons of this StatusBar. 
+	 */
+	public void enableStateButtons()
+	{
+		grid.setEnabled(true);
+		snap.setEnabled(true);
+		kbd.setEnabled(true);
 	}
 	
 	/** 
@@ -229,8 +261,9 @@ public class StatusBar extends JPanel implements InterfaceComponent {
      * @param z The third "Z" coordinate.
      */
 	public void setCoord(String x, String y, String z) {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
-		this.coordField.setText(bundle.getString("gCoords") + ": " + x + ", " + y + ", " + z);
+		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
+		//this.coordField.setText(bundle.getString("gCoords") + ": " + x + ", " + y + ", " + z);
+		this.coordField.setText(" [  " + x + ", " + y + ", " + z + "  ]");
 	}
 	
 	/** 

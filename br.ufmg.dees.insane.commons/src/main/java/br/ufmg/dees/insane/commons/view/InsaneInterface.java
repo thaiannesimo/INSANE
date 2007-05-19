@@ -174,7 +174,6 @@ public class InsaneInterface extends Interface {
 		this.addInterfaceComponent(status);
 		
 		this.setAllLabels();
-		//this.setInitialInterface();
 	}
 
 	/**
@@ -193,14 +192,17 @@ public class InsaneInterface extends Interface {
 		// Makes the North ToolBar
 		toolPanelN.removeAll();
 		toolPanelN.setLayout(new BoxLayout(toolPanelN, BoxLayout.LINE_AXIS));
+		toolPanelN.setPreferredSize(new Dimension(100,35));
 		
 		// Makes the East Toolbar
         toolPanelE.removeAll();
 		toolPanelE.setLayout(new BoxLayout(toolPanelE, BoxLayout.Y_AXIS));
+		toolPanelE.setPreferredSize(new Dimension(35,100));
         
         // Makes the West Toolbar
         toolPanelW.removeAll();
 		toolPanelW.setLayout(new BoxLayout(toolPanelW, BoxLayout.Y_AXIS));
+		toolPanelW.setPreferredSize(new Dimension(35,100));
 
 		// Updates the desktop
 		desktop.removeAll();
@@ -256,10 +258,7 @@ public class InsaneInterface extends Interface {
 		cmdUndo.clear();
 	}
 
-	
-	
-	
-	
+
 	/**
 	 * Sets the Status Bar coord text.
 	 * @param x The first "X" coordinate.
@@ -625,6 +624,7 @@ public class InsaneInterface extends Interface {
 	public CmdMenu getItemNew() {
 		return itemNew;
 	}
+		
 
 	/**
 	 * Returns the itemNew CmdMenu

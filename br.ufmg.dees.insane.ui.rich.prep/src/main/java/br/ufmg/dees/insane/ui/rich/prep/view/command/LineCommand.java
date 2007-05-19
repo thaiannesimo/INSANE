@@ -25,6 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -56,8 +58,9 @@ public class LineCommand implements Command {
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	frame.getStatusBar().addText("Line command...");
-    	frame.getStatusBar().addText("Especify the first point...");
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+    	frame.getStatusBar().addText(bundle.getString("cmdLine_msg1"));
+    	frame.getStatusBar().addText(bundle.getString("cmdLine_msg2"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new AddLineMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
     	intFrame.getView().getDrawingArea().setCursor();

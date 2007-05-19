@@ -30,7 +30,6 @@ import java.beans.PropertyVetoException;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
 
 /**
@@ -41,7 +40,7 @@ import br.ufmg.dees.insane.commons.view.Interface;
 
 public class TileViewCommand implements Command {
     
-    private InsaneInternalInterface intFrame;
+    private Interface frame;
 	
 //*****************************************************************************
 	
@@ -49,9 +48,9 @@ public class TileViewCommand implements Command {
      * This command organizes all internal frames in a tile form.
      * @param InternalInterfacePrep.
      */
-    public TileViewCommand(JInternalFrame parent)
+    public TileViewCommand(Interface parent)
     {
-        this.intFrame = (InsaneInternalInterface)parent;
+        this.frame = parent;
     }
 	
 //*****************************************************************************
@@ -62,7 +61,6 @@ public class TileViewCommand implements Command {
     
     public void execute() 
     {
-    	Interface frame = this.intFrame.getOwner();
     	JInternalFrame intFrames[] = frame.getDesktop().getAllFrames();
 
     	for (int i=0; i<intFrames.length; i++)
@@ -77,18 +75,19 @@ public class TileViewCommand implements Command {
     	int w, h;
 
     	w = frame.getWidth()  - (frame.getToolPaneW().getWidth() + frame.getToolPaneE().getWidth() + 5); 
-    	h = (frame.getHeight() - (frame.getJMenuBar().getHeight() + frame.getToolPaneN().getHeight() + 100)) / 2;
+    	h = (frame.getHeight() - (frame.getJMenuBar().getHeight() + frame.getToolPaneN().getHeight() + 95));
 
     	if (intFrames.length == 2)
     	{
-    		intFrames[1].reshape(0,      0,  w/2, 2*h);
-    		intFrames[0].reshape(0+w/2,  0,  w/2, 2*h);
+    		intFrames[0].reshape(intFrames[0].getLocation().x, intFrames[0].getLocation().y,  w/2, h);
+    		intFrames[1].reshape(intFrames[0].getLocation().x+w/2,  0,  w/2, h);
+    		//intFrames[0].reshape(0+w/2,  0,  w/2, 2*h);
     	}
     	else if (intFrames.length == 3)
     	{
-    		intFrames[2].reshape(0,       0,     w/2, h);
-    		intFrames[1].reshape(0+w/2,   0,     w/2, 2*h);
-    		intFrames[0].reshape(0,       0+h,   w/2, h);    		   
+    		intFrames[2].reshape(0,       0,     w/2, h/2);
+    		intFrames[1].reshape(intFrames[2].getLocation().x+w/2,   0,     w/2, h);
+    		intFrames[0].reshape(0,       intFrames[2].getLocation().y+h/2,   w/2, h/2);    		   
     	}
     	else if (intFrames.length == 4) // 4 views
     	{
@@ -113,8 +112,7 @@ public class TileViewCommand implements Command {
     		intFrames[2].reshape(0,         0+h,    w/3, h);
     		intFrames[1].reshape(0+w/3,     0+h,    w/3, h);
     		intFrames[0].reshape(0+2*w/3,   0+h,    w/3, h);       		   
-    	}   
-    	
+    	}      	
     	((InsaneInterface)(frame)).getStatusBar().addText("Views in a tile form.");
      }
 	

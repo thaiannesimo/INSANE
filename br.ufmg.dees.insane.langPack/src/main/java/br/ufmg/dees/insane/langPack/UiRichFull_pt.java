@@ -86,7 +86,8 @@ public class UiRichFull_pt extends ListResourceBundle {
 		//GUI
 		{"gCoords", "Coordenadas"},
 		{"gGrid", "Grade"},
-		{"gSnap", "Alinhar \u00e0 grade"},
+		{"gSnap", "Captura"},
+		//{"gSnap", "Alinhar \u00e0 grade"},
 		{"gKeyboard", "Teclado"},
 		{"gNotFound", "n\u00e3o encontrado."},
 
@@ -102,6 +103,14 @@ public class UiRichFull_pt extends ListResourceBundle {
 
 		//Save properties file
 		{"cmSavingFile", "Erro gravando arquivo"},
+		
+		// Grid, Snap and Keyboard state buttons
+		{"cmGrid1", "Grade desligada."},
+		{"cmGrid2", "Grade ligada."},
+		{"cmSnap1", "Captura desligada."},
+		{"cmSnap2", "Captura ligada."},
+		{"cmKeyboard1", "Teclado desligado"},
+		{"cmKeyboard2", "Teclado ligado"},
 
 		//AboutDialog
 		{"aboutClose", "Fechar"},

@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 13/11/2006
- * @version 10/05/2007
+ * @version 18/05/2007
  */
 public class OpenCommand implements Command {
     
@@ -109,9 +109,6 @@ public class OpenCommand implements Command {
     	{
     		ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
     		objAux = stream.readObject();
-
-    		// Enable the menus
-    		this.intFrame.setInterface(true);
     	}
     	catch (Exception exc) 
     	{

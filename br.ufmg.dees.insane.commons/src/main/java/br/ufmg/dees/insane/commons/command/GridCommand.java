@@ -62,13 +62,11 @@ public class GridCommand implements Command {
 			if (intFrame.getView().getViewState().isGridOn()) {
 				intFrame.getView().getViewState().setGrid(false);
 				intFrame.getView().getDrawingArea().setGrid(false);
-				parent.addOutputText(bundle.getString("cmGrid1") + " "
-						+ intFrame.getName());
+				parent.addOutputText(bundle.getString("cmGrid1"));
 			} else {
 				intFrame.getView().getViewState().setGrid(true);
 				intFrame.getView().getDrawingArea().setGrid(true);
-				parent.addOutputText(bundle.getString("cmGrid2") + " "
-						+ intFrame.getName());
+				parent.addOutputText(bundle.getString("cmGrid2"));
 			}
 			parent.getStatusBar().setStateButtons();
 			intFrame.getView().getDrawingArea().repaint();

@@ -13,8 +13,8 @@ import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -22,9 +22,8 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.swing.border.Border;
 
-import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
 
@@ -43,18 +42,18 @@ public class ModelNameDialog extends JDialog implements ActionListener{
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
     
-    private static Dimension dimDialog  	= new Dimension(285,140);
-    private static Dimension dimPanel 		= new Dimension(285,30);
+    private static Dimension dimDialog  	= new Dimension(260,100);
+    private static Dimension dimPanel 		= new Dimension(260,30);
     private static Dimension dimButtons 	= new Dimension(75,25);
-    private static Dimension dimLabels 		= new Dimension(80,20);
-    private static Dimension dimTxtFields 	= new Dimension(30,20);
+    private static Dimension dimLabels 		= new Dimension(40,20);
+    private static Dimension dimTxtFields 	= new Dimension(40,20);
    
     private JButton btn_Ok, btn_Cancel;
     private boolean existModel;
     private int option_Button = CANCEL_OPTION;
-    private JTextField txtf_Model, txtf_View;
+    private JTextField txtf_Model;
     private Container container;
-    private Interface desktop;
+    private InsaneInterface frame;
     
 //-----------------------------------------------------------------------------
 //Construtor
@@ -63,7 +62,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     public ModelNameDialog(JFrame owner)
     {
         super(owner, "New  Model", true);
-        this.desktop = (Interface)owner;
+        this.frame = (InsaneInterface)owner;
         initialize();
         this.setSize(dimDialog);
 		this.setMinimumSize(dimDialog);
@@ -78,6 +77,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     /** Initializes the components of the dialog. */
     public void initialize()
     {   
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         int n_mdl = ModelList.modelList.size() + 1;
         
         //----------------------------------------------------------------------
@@ -87,24 +87,15 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         txtf_Model.setMinimumSize(dimTxtFields);
         txtf_Model.setMaximumSize(dimTxtFields);
         txtf_Model.setPreferredSize(dimTxtFields);
-       
-        txtf_View = new JTextField("V1",15);
-        txtf_View.setSize(dimTxtFields);
-        txtf_View.setMinimumSize(dimTxtFields);
-        txtf_View.setMaximumSize(dimTxtFields);
-        txtf_View.setPreferredSize(dimTxtFields);
         
         //----------------------------------------------------------------------
         // Labels
-        JLabel lblModel = new JLabel("Model  name ");
+
+        JLabel lblModel = new JLabel(bundle.getString("dlgModelName"));
         lblModel.setSize(dimLabels);
         lblModel.setMinimumSize(dimLabels);
         lblModel.setMaximumSize(dimLabels);
         lblModel.setPreferredSize(dimLabels);
-        
-        JLabel lblView  = new JLabel("View   name  ");
-        lblView.setMinimumSize(dimLabels);
-        lblView.setPreferredSize(dimLabels);
         
         //----------------------------------------------------------------------
         // Buttons
@@ -128,21 +119,9 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         panel1.add(lblModel);
         panel1.add(txtf_Model);
         
-        JPanel panel2 = new JPanel();
-        panel2.setLayout(new FlowLayout(FlowLayout.LEFT));
-        panel2.setSize(new Dimension(dimPanel));
-        panel2.setMinimumSize(new Dimension(dimPanel));
-        panel2.setMaximumSize(new Dimension(dimPanel));
-        panel2.setPreferredSize(new Dimension(dimPanel));
-        panel2.add(lblView);
-        panel2.add(txtf_View);
-        
         JPanel panelMain = new JPanel(); 
-        Border borda = BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder());
-        panelMain.setBorder(borda);
         panelMain.setLayout(new BorderLayout());
         panelMain.add(panel1, BorderLayout.NORTH);
-        panelMain.add(panel2, BorderLayout.SOUTH);
         
         JPanel panelButtons = new JPanel();
         panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER));
@@ -163,14 +142,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     {
     	return this.txtf_Model.getText();
     }
-    
-//  ****************************************************************************
-    
-    public String getViewName()
-    {
-    	return this.txtf_View.getText();
-    }    
-    
+   
 //  ****************************************************************************
     
     public int getOptionButton()
@@ -216,7 +188,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     			if ( mdl.getName().equalsIgnoreCase(txtf_Model.getText()) )
     			{
     				String message = "A model with this name already exist !";
-    				JOptionPane.showMessageDialog(desktop, message, "Information", 
+    				JOptionPane.showMessageDialog(frame, message, "Information", 
 						                     JOptionPane.INFORMATION_MESSAGE);
     				existModel = true;
     			}

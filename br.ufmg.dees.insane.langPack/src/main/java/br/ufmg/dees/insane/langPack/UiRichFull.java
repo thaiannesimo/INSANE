@@ -103,6 +103,14 @@ public class UiRichFull extends ListResourceBundle {
 		//Save properties file
 		{"cmSavingFile", "Error saving file"},
 		
+		// Grid, Snap and Keyboard state buttons
+		{"cmGrid1", "Grid off."},
+		{"cmGrid2", "Grid on."},
+		{"cmSnap1", "Snap off."},
+		{"cmSnap2", "Snap on."},
+		{"cmKeyboard1", "Keyboard off."},
+		{"cmKeyboard2", "Keyboard on."},
+		
 		//AboutDialog
 		{"aboutClose", "Close"},
 		{"aboutTitle", "About INSANE"},

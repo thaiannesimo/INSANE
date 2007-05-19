@@ -95,15 +95,101 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiPrint", "Print..."},
 		{"uiExit", "Exit"},
 		
-		//Menu Geometry
-		{"uiMnuGeometry", "Geometry"},
+		//Menu Modify
+		{"uiMnuModify", "Modify"},
 		{"uiParallel", "Parallel Copies..."},
 		{"uiMove", "Move Edges..."},
 		{"uiMoveNodes", "Move Vertex..."},
 		{"uiBreakAt", "Break at..."},
 		{"uiJoin", "Join Two Edges"},
 		{"uiDivide", "Divide..."},
+		
+		//Menu Inquiry
+		{"uiMnuInquiry", "Inquiry"},
+		{"uiSelectElement", "Selected Element"},
+		{"uiDistance", "Distance"},
+		{"uiPlanarSubdivision", "Planar Subdivision..."},
+		
+		//Menu Window
+		{"uiMnuWindow", "Window"},
+		{"uiCascade", "Cascade"},
+		{"uiTile", "Tile"},
+		
+		// Menu Settings
+		{"uiMnuSettings", "Settings"},
+		{"uiToolBars", "ToolBars"},
+		{"uiGridSpacing", "Grid Spacing"},
+		{"uiDrawingArea", "Drawing Area..." },
+		{"uiVEF","Vertex / Edge / Face..." },
+			
+		// Menu Draw
+		{"uiMnuDraw", "Draw"},
+		{"uiVertex", "Vertex"},
+		{"uiEdge", "Edge"},
+		{"uiFace", "Face"},
+		{"uiPolyline", "PolyEdge"},
+		{"uiQuadraticCurve", "Quadratic Curve"},
+		{"uiCubicCurve", "uiCubic Curve"},
+		{"uiFrame", "2d / 3d Frame..."},
+				
+		// Menu Edit
+		{"uiMnuEdit", "Edit"},
+		{"uiUndo", "Undo"},
+		{"uiRedo", "Redo"},
+		{"uiCut", "Cut"},
+		{"uiCopy", "Copy"},
+		{"uiPaste", "Paste"},
+		{"uiErase", "Erase"},
+		
+		// Menu Select
+		{"uiMnuSelect", "Select"},
+		{"uiSelect", "One by one"},
+		{"uiSelectByLine", "Select by Line"},
+		{"uiSelectAllFaces", "Select All Faces"},
+		{"uiSelectAllEdges", "Select All Edges"},
+		{"uiSelectAllVertex", "Select All Vertex"},
+		{"uiSelectAll", "Select All"},
+		{"uiUnselectAll", "Unselect All"},
+		
 
+		// Menu View
+		{"uiMnuView", "View"},
+		{"uiAddView", "Add a View"},
+		{"uiModelsAndViews", "Models and Views..."},
+		{"uiShowSelected", "Show Elements Selected"},
+		{"uiHideSelected", "Hide Elements Selected"},
+		{"uiShowAll", "Show All"},
+		{"uiWindow", "Window"},
+		{"uiIn", "In"},
+		{"uiOut", "Out"},
+		{"uiExtents", "Extents"},
+		{"uiAll", "All"},
+		{"uiLast", "Last"},
+		{"uiRedraw", "Redraw"},
+		{"uiProjectionXY", "Projection in XY plane"},
+		{"uiProjectionXZ", "Projection in XZ plane"},
+		{"uiProjectionYZ", "Projection in YZ plane"},
+		{"uiIsometricView", "Isometric"},
+		{"uiRotateinXaxis", "Rotate in X axis"},
+		{"uiRotateinYaxis", "Rotate in Y axis"},
+		{"uiRotateinZaxis", "Rotate in Z axis"},
+		{"uiTransfor", "Transformations..."},
+		
+		// Dialog Model Name
+		{"dlgModelName", "Name:"},
+		{"dlgAlertMsg", "Alert Message"},
+		
+		// Command Draw Edge
+		{"cmdLine_msg1", "Draw Edge command..."},
+		{"cmdLine_msg2", "Especify the first point..."},
+		{"cmdLine_msg3", "  [ left button = Add Point  /  rigth button = Cancel ]."},
+		{"cmdLine_msg4", "Exist point  "},
+		{"cmdLine_msg5", "New point"},
+		{"cmdLine_msg6", "Insert vertex at edge "},
+		{"cmdLine_msg7", "Especify the second point: "},
+		{"cmdLine_msg8", "The point must be diferent..."},
+		{"cmdLine_msg9", "Impossible. Already exist a edge between this points!"},
+		
 		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

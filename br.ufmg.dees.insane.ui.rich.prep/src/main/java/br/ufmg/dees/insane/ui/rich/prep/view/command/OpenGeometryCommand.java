@@ -70,7 +70,6 @@ public class OpenGeometryCommand implements Command {
     public OpenGeometryCommand(InsaneInterface parent)
     {
         this.frame = parent;
-        this.intFrame = (InternalInterfacePrep)this.frame.getActiveInternalFrame();
     }
     
 //*****************************************************************************
@@ -82,6 +81,7 @@ public class OpenGeometryCommand implements Command {
      */
     public void execute()
     {
+        this.intFrame = (InternalInterfacePrep)this.frame.getActiveInternalFrame();
     	fileChooser.setFileFilter(filter);
     	validFile = false;
     	while (!validFile)
@@ -109,9 +109,6 @@ public class OpenGeometryCommand implements Command {
     	{
     		ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
     		objAux = stream.readObject();
-
-    		// Enable the menus
-    		this.intFrame.setInterface(true);
     	}
     	catch (Exception exc) 
     	{

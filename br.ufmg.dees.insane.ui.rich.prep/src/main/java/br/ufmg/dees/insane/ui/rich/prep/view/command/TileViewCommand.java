@@ -79,7 +79,7 @@ public class TileViewCommand implements Command {
     	int w, h;
 
     	w = frame.getWidth()  - (frame.getToolPaneW().getWidth() + frame.getToolPaneE().getWidth() + 5); 
-    	h = (frame.getHeight() - (frame.getJMenuBar().getHeight() + frame.getToolPaneN().getHeight() + 100)) / 2;
+    	h = (frame.getHeight() - (frame.getJMenuBar().getHeight() + frame.getToolPaneN().getHeight() + 95)) / 2;
 
     	if (intFrames.length == 2)
     	{
