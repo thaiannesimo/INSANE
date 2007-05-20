@@ -40,7 +40,8 @@ import br.ufmg.dees.insane.util.IVector;
  */
 public class VonMisesConstModel extends ElastoPlasticConstModel {
     
-   private static final long serialVersionUID = 1L;
+   private static final long serialVersionUID = 1L;  
+  
 
 	/** The internal variable in strain space used in associative plasticity.*/
     public final String ALPHA = "ALPHA";
@@ -79,7 +80,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
         A.setZero();
         IMatrix B = new IMatrix(6,6);
         B.setZero();
-        IMatrix H = new IMatrix(this.dimA,this.dimA);
+        IMatrix H = new IMatrix(this.dimA, this.dimA);
         H.setZero();
         IVector ai = new IVector(6);
         IMatrix t = new IMatrix(3,3); 
@@ -242,7 +243,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
         	return D;
         }
         double H = mat.getMaterialValues(((VonMises)(mat)).HARDENING_MODULUS).doubleValue();
-        IMatrix D = new IMatrix(dimA, dimA);
+        IMatrix D = new IMatrix(dimA, dimA);        
         D.setElement(0,0,H);
         return D;
     }
@@ -251,9 +252,9 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#setPlasticVar(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
     public void setPlasticVar(IVector ep, IVector alpha, Material mat, HashMap<Object, Object> hm){
-        hm.put(hm.get(this.ITE_PLASTIC_DEFORM),ep);
+        hm.put(this.ITE_PLASTIC_DEFORM,ep);
         if(this.getNumInternalVar(mat) == 0) return;
-        hm.put(hm.get(this.ITE_ALPHA),alpha);        
+        hm.put(this.ITE_ALPHA,alpha);        
     }
     
     /* (non-Javadoc)
@@ -263,5 +264,4 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
         previous.put(this.PLASTIC_DEFORM, cv.get(this.ITE_PLASTIC_DEFORM));
         previous.put(this.ALPHA, cv.get(this.ITE_ALPHA));
     }
-
 }

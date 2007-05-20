@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 import java.io.Serializable;
 import java.util.HashMap;
+import java.lang.System;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
@@ -49,10 +50,10 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
 	private static final long serialVersionUID = 1L;
 
     /** The tolerance used to verify plastification.*/ 
-    private double EP_TOL = 1.0e-10; 
+    private double EP_TOL = 1.0e-8; 
     
     /** The number maximum of iteractions.*/ 
-    private int EP_MAX_ITE = 50; 
+    private int EP_MAX_ITE = 30; 
     
     /** The plastic multiplier used in associative plasticity.*/
     public final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
@@ -95,9 +96,11 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
         Ct.setZero();
         IVector aux = new IVector(am.getNumberOfDualInternalVariables());
         aux.mul((IMatrix)hm.get(this.ALGORIT_MOD), (IVector)hm.get(this.dFdSIG));
-        for(int i=0; i<am.getNumberOfDualInternalVariables(); i++)
-            for(int j=0; j<am.getNumberOfDualInternalVariables(); j++)
-                Ct.setElement(i,j,((IMatrix)hm.get(this.ALGORIT_MOD)).getElement(i,j) - (aux.getElement(i) * aux.getElement(j)/((Double)hm.get(this.DENOM)).doubleValue()));         
+        for(int i=0; i<am.getNumberOfDualInternalVariables(); i++){
+            for(int j=0; j<am.getNumberOfDualInternalVariables(); j++){
+                Ct.setElement(i,j,((IMatrix)hm.get(this.ALGORIT_MOD)).getElement(i,j) - aux.getElement(i) * aux.getElement(j)/((Double)hm.get(this.DENOM)).doubleValue());
+            }
+        }
         return Ct;
      }
 
@@ -114,8 +117,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
      */
     public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, HashMap<Object, Object> previous) {
     	this.check(am,mat);
-        IMatrix aux1 = am.getDualInternalVariableOperator(mat.getPs());
-        
+        IMatrix aux1 = am.getDualInternalVariableOperator(mat.getPs());        
         IMatrix aux2 = aux1.inverse();
         IVector stress= new IVector(am.getNumberOfDualInternalVariables());
         try{
@@ -192,83 +194,94 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     private boolean ClosestPoint (IVector et, IMatrix c, IMatrix c1, AnalysisModel am, Material mat, HashMap<Object, Object> hm, IVector stress, HashMap<Object, Object> previous ) throws ReturnNotAchieved
     {
         boolean conv = true;
+        double f, err;
+        double ddg, dep, dalpha;
         IVector ee = new IVector(am.getNumberOfDualInternalVariables());
+        IVector ep = new IVector(am.getNumberOfDualInternalVariables());
+        IVector alpha = new IVector(this.dimA);
         IVector r = new IVector(this.dimA);
-        IVector v = new IVector(this.dimA);
-        IVector ep0 = ((IVector)previous.get(this.PLASTIC_DEFORM));
-        IVector alpha0 = this.getInternalVar(mat, previous);
-        IVector ep = ep0;
-        IVector alpha = alpha0;
+        IVector v = new IVector(this.dimA); 
+        IVector aux1 = new IVector(this.dimA);
+        IVector aux2 = new IVector(this.dimA);
+        IVector q = new IVector(this.dimA);
+        IMatrix D = new IMatrix(this.dimA, this.dimA);
+        D.setZero();
+        IMatrix D1 = new IMatrix(this.dimA, this.dimA);
+        D1.setZero();
+        IMatrix A = new IMatrix(this.dimA, this.dimA);        
+        hm.put(this.PLASTIC_MULTIPLIER, 0.0);
+        hm.put(this.DENOM, 0.0);
+        ep = ((IVector)((IVector)previous.get(this.PLASTIC_DEFORM)).clone());
+        alpha = ((IVector)this.getInternalVar(mat, previous).clone());
         LinearEquationSystems sel = new LinearEquationSystems();
         int k = 0;
         do{
           ee.sub(et,ep);
           stress.mul(c,ee);
-          IVector q = internalVarStress(alpha, mat);
-          double f = this.yieldFunction(stress,q,am,mat);
+          q = internalVarStress(alpha, mat);
+          f = this.yieldFunction(stress,q,am,mat);
+          if (k == 0 && f <= EP_TOL) break;	
           this.yieldGradStress(stress,q,am,hm);
           this.yieldGradIntVar(stress,q,mat,hm);
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++)               
-              r.setElement(i,-ep.getElement(i) + ep0.getElement(i) + ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()*((IVector)hm.get(this.dFdSIG)).getElement(i));          
+              r.setElement(i,-ep.getElement(i) + ((IVector)previous.get(this.PLASTIC_DEFORM)).getElement(i) + ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()*((IVector)hm.get(this.dFdSIG)).getElement(i));          
           for(int i=0; i<this.getNumInternalVar(mat); i++)             
-              r.setElement(i + am.getNumberOfDualInternalVariables(),-alpha.getElement(i) + alpha0.getElement(i) + ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()*((IVector)hm.get(this.dFdq)).getElement(i));          
-          double err = r.norm();
-          if((f <= EP_TOL) && (err <= EP_TOL)){
-        	  break; 	  
-          }
-          if(k > EP_MAX_ITE){
-              conv = false;
-              throw new ReturnNotAchieved("closest-point");
-          }
-          IMatrix D = plasticModuli(alpha, mat);
-          IMatrix D1 = D.inverse();
-          IMatrix A = yieldHessian(stress,q,am); 
+              r.setElement(i + am.getNumberOfDualInternalVariables(),-alpha.getElement(i) + this.getInternalVar(mat, previous).getElement(i) + ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()*((IVector)hm.get(this.dFdq)).getElement(i));          
+          D = plasticModuli(alpha, mat);
+          D1 = D.inverse();
+          A.setZero();
+          A = yieldHessian(stress,q,am); 
           A.scale(((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue());      
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++){
               for(int j=0; j<am.getNumberOfDualInternalVariables(); j++){
                  A.setElement(i,j, A.getElement(i,j) + c1.getElement(i,j));
+                ((IMatrix)hm.get(this.ALGORIT_MOD)).setElement(i, j, A.getElement(i,j));
               }
           }
-          hm.put(this.ALGORIT_MOD,A);
           for(int i=0; i<this.getNumInternalVar(mat); i++)
               for(int j=0; j<this.getNumInternalVar(mat); j++)
                  A.setElement(i + am.getNumberOfDualInternalVariables(),j + am.getNumberOfDualInternalVariables(), A.getElement(i + am.getNumberOfDualInternalVariables(),j + am.getNumberOfDualInternalVariables()) + D1.getElement(i,j));
+
+          err = r.norm();
+          if((Math.abs(f) <= EP_TOL) && (err <= EP_TOL)){
+        	  break; 	  
+            }
+            if(k > EP_MAX_ITE){
+                conv = false;
+                throw new ReturnNotAchieved("closest-point");
+            }
+            
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++) 
               v.setElement(i,((IVector)hm.get(this.dFdSIG)).getElement(i));
           for(int i=0; i<this.getNumInternalVar(mat); i++) 
               v.setElement(i + am.getNumberOfDualInternalVariables(),((IVector)hm.get(this.dFdq)).getElement(i));
-          IVector aux1 = sel.solverX(A,v);
-          Double denom = new Double(v.dot(aux1));
-          hm.put(this.DENOM,denom);
-          IVector aux2 = sel.solverX(A,r);
-          double ddg = (f - aux2.dot(v))/((Double)hm.get(this.DENOM)).doubleValue();
+          aux1 = sel.solverX(A,v);
+          hm.put(this.DENOM,v.dot(aux1));
+          aux2 = sel.solverX(A,r);
+          ddg = (f - v.dot(aux2))/((Double)hm.get(this.DENOM)).doubleValue();
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++) 
               v.setElement(i, r.getElement(i) + ddg * ((IVector)hm.get(this.dFdSIG)).getElement(i));
           for(int i=0; i<this.getNumInternalVar(mat); i++) 
-              v.setElement(i + am.getNumberOfDualInternalVariables(),r.getElement(i) + ddg * ((IVector)hm.get(this.dFdq)).getElement(i));
-          v = sel.solverX(A,v);          
-          double dep;        
+              v.setElement(i + am.getNumberOfDualInternalVariables(),r.getElement(i + am.getNumberOfDualInternalVariables()) + ddg * ((IVector)hm.get(this.dFdq)).getElement(i));
+          v = sel.solverX(A,v); 
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++){
               dep = 0.0;
               for(int j=0; j<am.getNumberOfDualInternalVariables(); j++)
                   dep += c1.getElement(i,j)* v.getElement(j);
               ep.setElement(i,ep.getElement(i) + dep);
-          }          
-          double dalpha;        
+          }     
           for(int i=0; i<this.getNumInternalVar(mat); i++){
               dalpha = 0.0;
               for(int j=0; j<this.getNumInternalVar(mat); j++)
                   dalpha += D1.getElement(i,j)* v.getElement(j + am.getNumberOfDualInternalVariables());
               alpha.setElement(i,alpha.getElement(i) + dalpha);
           }          
-          Double inc = new Double(((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()+ ddg);
-          hm.put(this.PLASTIC_MULTIPLIER,inc);           
+          hm.put(this.PLASTIC_MULTIPLIER,((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()+ ddg);           
           k++;
         }
         while(true);
-        if(conv && ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue() > 0.0){
-            IMatrix aux3 =((IMatrix)hm.get(this.ALGORIT_MOD)).inverse();
-            hm.put(this.ALGORIT_MOD, aux3);             
+        if(conv && ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue() > 0.0){           
+            hm.put(this.ALGORIT_MOD, ((IMatrix)hm.get(this.ALGORIT_MOD)).inverse());             
             this.setPlasticVar(ep, alpha, mat, hm);
         }
         else hm.put(this.ALGORIT_MOD,c);
@@ -284,43 +297,46 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     private boolean CuttingPlane (IVector et, IMatrix c, AnalysisModel am, Material mat, HashMap<Object, Object> hm, IVector stress, HashMap<Object, Object> previous) throws ReturnNotAchieved
     {
         boolean conv = true;
-        IVector ee = new IVector(am.getNumberOfDualInternalVariables());        
-        IVector w = new IVector(this.dimA);
+        double f, ddg;
+        IMatrix D = new IMatrix(this.getNumInternalVar(mat), this.getNumInternalVar(mat));
+        D.setZero();
+        IVector dep = new IVector(am.getNumberOfDualInternalVariables());
+        IVector dalpha = new IVector(this.getNumInternalVar(mat));
+        IVector q = new IVector(this.getNumInternalVar(mat));
+        IVector ee = new IVector(am.getNumberOfDualInternalVariables());
+        IVector ep = new IVector(am.getNumberOfDualInternalVariables());
+        IVector alpha = new IVector(this.dimA);
+        IVector w = new IVector(this.getNumInternalVar(mat));
         IVector v = new IVector(am.getNumberOfDualInternalVariables());
-        IVector ep0 = ((IVector)previous.get(this.PLASTIC_DEFORM));
-        IVector alpha0 = this.getInternalVar(mat, previous);
-        IVector ep = ep0;
-        IVector alpha = alpha0;        
+        ep = ((IVector)((IVector)previous.get(this.PLASTIC_DEFORM)).clone());
+        alpha = ((IVector)this.getInternalVar(mat, previous).clone());
+        hm.put(this.PLASTIC_MULTIPLIER, 0.0);
+        hm.put(this.DENOM, 0.0);
         int k = 0;
         do{
           ee.sub(et,ep);
           stress.mul(c,ee);
-          IVector q = internalVarStress(alpha,mat);
-          double f = this.yieldFunction(stress,q, am, mat);
-          if(f <= EP_TOL){
-        	  break;            
-          }   
-          if(k > EP_MAX_ITE){
+          q = internalVarStress(alpha,mat);
+          f = this.yieldFunction(stress,q, am, mat);
+          if (k == 0 && f <= EP_TOL) break;
+          if (k > 0 && Math.abs(f) <= EP_TOL) break;                   
+          if (k > EP_MAX_ITE){
               conv = false;
               throw new ReturnNotAchieved("cutting-plane");              
           }
           
-          IMatrix D = plasticModuli(alpha, mat);
+          D = plasticModuli(alpha, mat);
           this.yieldGradStress(stress,q,am,hm);
           this.yieldGradIntVar(stress,q,mat,hm);
           v.mul(c,(IVector)hm.get(this.dFdSIG));          
-          w.mul(D,(IVector)hm.get(this.dFdq));          
-          Double denom = new Double(v.dot((IVector)hm.get(this.dFdSIG)) + w.dot((IVector)hm.get(this.dFdq)));
-          hm.put(this.DENOM,denom);
-          double ddg = f /((Double)hm.get(this.DENOM)).doubleValue();          
-          IVector dep = new IVector(am.getNumberOfDualInternalVariables());
+          w.mul(D,(IVector)hm.get(this.dFdq));
+          hm.put(this.DENOM,v.dot((IVector)hm.get(this.dFdSIG)) + w.dot((IVector)hm.get(this.dFdq)));
+          ddg = f /((Double)hm.get(this.DENOM)).doubleValue();          
           dep.scale(ddg,(IVector)hm.get(this.dFdSIG));
           ep.add(ep,dep);
-          IVector dalpha = new IVector(this.dimA);
           dalpha.scale(ddg,(IVector)hm.get(this.dFdq));
           alpha.add(alpha,dalpha);
-          Double inc = new Double(((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()+ ddg);
-          hm.put(this.PLASTIC_MULTIPLIER,inc);           
+          hm.put(this.PLASTIC_MULTIPLIER,((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()+ ddg);
           k++;
         }
         while(true);
