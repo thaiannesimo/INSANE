@@ -466,23 +466,28 @@ public class InsaneInterface extends Interface {
 		menuFile.addActionListener(this);
 		menuFile.setMnemonic(KeyEvent.VK_F);
 		
+		itemNew.removeListeners();
 		itemNew.addActionListener(this);
 		itemNew.setMnemonic(KeyEvent.VK_N);
 		
 		//Setting menu Open
 		menuOpen.add(itemOpenGeometry);
+		itemOpenGeometry.removeListeners();
 		itemOpenGeometry.addActionListener(this);
 		itemOpenGeometry.setMnemonic(KeyEvent.VK_G);
 		
 		menuOpen.add(itemOpenMesh);
+		itemOpenMesh.removeListeners();
 		itemOpenMesh.addActionListener(this);
 		itemOpenMesh.setMnemonic(KeyEvent.VK_M);
 		
 		menuOpen.add(itemOpenSolution);
+		itemOpenSolution.removeListeners();
 		itemOpenSolution.addActionListener(this);
 		itemOpenSolution.setMnemonic(KeyEvent.VK_T);
 		
 		menuOpen.add(itemOpenResults);
+		itemOpenResults.removeListeners();
 		itemOpenResults.addActionListener(this);
 		itemOpenResults.setMnemonic(KeyEvent.VK_R);
 		
@@ -491,10 +496,12 @@ public class InsaneInterface extends Interface {
 		menuOpen.setMnemonic(KeyEvent.VK_O);
 		
 		menuFile.add(itemSave);
+		itemSave.removeListeners();
 		itemSave.addActionListener(this);
 		itemSave.setMnemonic(KeyEvent.VK_S);
 		
 		menuFile.add(itemSaveAs);
+		itemSaveAs.removeListeners();
 		itemSaveAs.addActionListener(this);
 		itemSaveAs.setMnemonic(KeyEvent.VK_A);
 		
@@ -527,12 +534,14 @@ public class InsaneInterface extends Interface {
 		menuFile.addSeparator();
 		
 		menuFile.add(itemClose);
+		itemClose.removeListeners();
 		itemClose.addActionListener(this);
 		itemClose.setMnemonic(KeyEvent.VK_W);
 		
 		menuFile.addSeparator();
 		
 		menuFile.add(itemExit);
+		itemExit.removeListeners();
 		itemExit.addActionListener(this);
 		itemExit.setMnemonic(KeyEvent.VK_X);
 		

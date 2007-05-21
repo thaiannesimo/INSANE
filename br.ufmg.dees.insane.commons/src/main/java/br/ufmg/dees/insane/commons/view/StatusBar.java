@@ -106,19 +106,19 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		modPostCmd = new PostProcessorCommand(parent);
 				
 		grid.setMargin(new Insets(0,1,0,1));
-		grid.setPreferredSize(new Dimension(70,22));
+		grid.setPreferredSize(new Dimension(65,22));
 		grid.setCommand(gridCmd);
 		grid.addActionListener(parent);
 		state.add(grid);
 
 		snap.setMargin(new Insets(0,1,0,1));
-		snap.setPreferredSize(new Dimension(70,22));
+		snap.setPreferredSize(new Dimension(65,22));
 		snap.setCommand(snapCmd);
 		snap.addActionListener(parent);
 		state.add(snap);
 
 		kbd.setMargin(new Insets(0,1,0,1));
-		kbd.setPreferredSize(new Dimension(70,22));
+		kbd.setPreferredSize(new Dimension(65,22));
 		kbd.setCommand(kbdCmd);
 		kbd.addActionListener(parent);
 		state.add(kbd);
@@ -248,10 +248,14 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 	/** 
 	 * Disables all StateButtons of this StatusBar. 
 	 */
-	public void disableStateButtons() {
+	public void disableStateButtons()
+	{
 		grid.setEnabled(false);
+		grid.setSelected(false);
 		snap.setEnabled(false);
+		snap.setSelected(false);
 		kbd.setEnabled(false);
+		kbd.setSelected(false);
 	}
 	
 	/**

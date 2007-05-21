@@ -15,11 +15,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
  * This class represents the HalfEdge data structure for the PrepModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
- * @param id: the identifier of the data structure
- * @param facesList: the list of faces
- * @param edgesList: the list of edges
- * @param verticesList: the list of vertices
- * @param planarSub: the PlanarSubdivision of the model
+ * @version 21/05/2007
  */
 public class HalfEdgePrepModel implements Serializable{
 	
@@ -294,7 +290,7 @@ public class HalfEdgePrepModel implements Serializable{
 			
 	    	for (int i=0; i<loopList.size(); i++)
 	    	{
-	    		resume += "\n\t" + loopList.get(i).getId() + "  [   ";
+	    		resume += "\t[   ";
 	        	for (int j=0; j<heList.size(); j++)
 	        	{
 	        		he = heList.get(j);

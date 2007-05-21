@@ -49,11 +49,10 @@ import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 13/11/2006
- * @version 10/05/2007
+ * @version 19/05/2007
  */
 public class OpenGeometryCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter("geo", "INSANE-PREP Files");
@@ -81,7 +80,6 @@ public class OpenGeometryCommand implements Command {
      */
     public void execute()
     {
-        this.intFrame = (InternalInterfacePrep)this.frame.getActiveInternalFrame();
     	fileChooser.setFileFilter(filter);
     	validFile = false;
     	while (!validFile)
@@ -151,7 +149,6 @@ public class OpenGeometryCommand implements Command {
     			ModelList.modelList.add(model_to_open);
     			frame.nothingToUndo();
     			frame.nothingToRedo();	
-    			intFrame.repaint();
     			frame.getStatusBar().addText("File open:  " + model_to_open.getPath());
     		}
     		else

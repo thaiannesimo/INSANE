@@ -294,7 +294,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private static CmdButton btnDelete = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
     private static CmdButton btnSelect = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
     private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
-    private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));    
+    private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
+    private static CmdButton btnParalela = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paralela.gif")));
+    
     //private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
     //private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
     //private static CmdButton paste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
@@ -1327,6 +1329,11 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   			btnDelete.setToolTipText("Delete");
   			btnDelete.setCommand(cmdDelete);
   			btnDelete.addActionListener(this);
+  			
+  	  	editToolBar.add(btnParalela);
+  	  		btnParalela.removeListeners();
+  			btnParalela.setCommand(this.cmdCopyFrames);
+  			btnParalela.addActionListener(this);  			
   				
   		return editToolBar;
   	}	 

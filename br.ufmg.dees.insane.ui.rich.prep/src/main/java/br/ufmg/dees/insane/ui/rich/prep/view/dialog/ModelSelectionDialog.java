@@ -54,11 +54,11 @@ import javax.swing.event.ListSelectionListener;
 
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveOnExitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.TileViewCommand;
 
 /**
@@ -72,7 +72,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private Interface desktop;
+	private InsaneInterface frame;
 	private InternalInterfacePrep intFrame;
     
 	private JPanel panelModel = new JPanel();
@@ -105,7 +105,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
     public ModelSelectionDialog(InternalInterfacePrep parent)
     {
     	this.intFrame = parent;
-        this.desktop = (Interface)intFrame.getOwner();
+    	this.frame = (InsaneInterface)intFrame.getOwner();
 
         if (ModelList.modelList.size() == 0)
         	current = null;
@@ -128,7 +128,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 						
 						if(panelModelList.getSelectedValues().length!=0)
 					    {
-					        String view_name = JOptionPane.showInputDialog(desktop, 
+					        String view_name = JOptionPane.showInputDialog(frame, 
 					        	      "The current model is:  " + current.getName(), 
 					                  "New View", JOptionPane.QUESTION_MESSAGE);
 					        
@@ -142,7 +142,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 						
 							current.addObserver(intFrame);
 							
-							desktop.addInternalFrame(intFrame);
+							frame.addInternalFrame(intFrame);
 							
 							// organiza as janelas
 					    	TileViewCommand cmd = new TileViewCommand(intFrame);
@@ -160,7 +160,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 						}
 						else{
 							String message = "You must select a model!";
-							JOptionPane.showMessageDialog(desktop, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				});
@@ -171,7 +171,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 						
 						if(panelModelList.getSelectedValues().length!=0)
 					    {
-							//(InterfacePrep)parent.closeModel(current);
+							closeModel(current);
 							
 					        if (ModelList.modelList.size() == 0)
 					        	current = null;
@@ -190,7 +190,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 						else
 						{
 							String message = "You must select a model!";
-							JOptionPane.showMessageDialog(desktop, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				});            
@@ -212,7 +212,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					        	if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
 					        	{
 					        		view.toFront();
-									desktop.getDesktop().repaint();
+									frame.getDesktop().repaint();
 									((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("The view  [ " + view.getName() + " ]  was brought to front.");
 					        	}
 					        }
@@ -220,7 +220,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 						else
 						{
 							String message = "You must select a view!";
-							JOptionPane.showMessageDialog(desktop, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				});
@@ -242,7 +242,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					        	if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
 					        	{
 					            	String old_name = view.getName();
-					            	String new_name = JOptionPane.showInputDialog(desktop, 
+					            	String new_name = JOptionPane.showInputDialog(frame, 
 					            			       "Rename < " + old_name + " >  to:", 
 					            			       "Rename the View", JOptionPane.QUESTION_MESSAGE);
 					                if (new_name != null)
@@ -257,14 +257,14 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					               else
 					            	   ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Rename view command was canceled!");	
 					                
-								   desktop.getDesktop().repaint();
+								   frame.getDesktop().repaint();
 					        	}
 					        }
 						}
 						else
 						{
 							String message = "You must select a view!";
-							JOptionPane.showMessageDialog(desktop, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				});        
@@ -286,8 +286,8 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					        	view = ((InternalInterfacePrep)desktopViews[k]);
 					        	if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
 					        	{
-									desktop.getDesktop().remove(view);
-									desktop.getDesktop().repaint();
+									frame.getDesktop().remove(view);
+									frame.getDesktop().repaint();
 									view.getModel().deleteObserver(view);
 									updateModelViewsNames();
 									panelViewList.setListData(modelViewsName);
@@ -301,7 +301,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 						else
 						{
 							String message = "You must select a view!";
-							JOptionPane.showMessageDialog(desktop, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				}); 
@@ -322,11 +322,11 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					        	view = ((InternalInterfacePrep)desktopViews[k]);
 					        	if (view.getModel().equals(current) == true)
 					        	{
-					        		desktop.getDesktop().remove(view);
+					        		frame.getDesktop().remove(view);
 					        	}
 					        }				
 					        current.deleteObservers();
-					        desktop.getDesktop().repaint();
+					        frame.getDesktop().repaint();
 							updateModelViewsNames();
 							panelViewList.setListData(modelViewsName);
 							panelViewList.repaint();
@@ -336,7 +336,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 						else
 						{
 							String message = "You must select a model!";
-							JOptionPane.showMessageDialog(desktop, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				});        
@@ -385,7 +385,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
     
     private void updateModelViewsNames()
     {
-        desktopViews = desktop.getDesktop().getAllFrames();
+        desktopViews = frame.getDesktop().getAllFrames();
         nViewsDtk = desktopViews.length;
 
  	    // gets all observers of the current model
@@ -497,7 +497,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 //  ****************************************************************************
     
     public int showDialog() {
-        return super.showDialog(desktop , "Models and Views");
+        return super.showDialog(frame , "Models and Views");
     }
 	
 //  ****************************************************************************
@@ -524,6 +524,55 @@ public final class ModelSelectionDialog extends SimpleDialog {
         numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(3);
     }
+ 
+//  ****************************************************************************
+    
+    /** Closes the Model. */
+    private void closeModel(GeoPrepModel model)
+    {
+		String msg = "Close the  [ " + model.getName() + " ]  and its views ?";
+		int resp = JOptionPane.showConfirmDialog(null, msg, "Confirmation", 0);
+	
+		if (resp == 0)
+		{
+			if (model.isModified() == true)
+			{
+				int value = 10;
+				value = JOptionPane.showConfirmDialog(frame,
+						"Save the changes in " + model.getName() + " before close it ?", "Save changes and Close",
+						JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        
+				if (value == JOptionPane.YES_OPTION)
+				{
+					SaveOnExitCommand save = new SaveOnExitCommand(frame, model);
+					save.execute();
+				}
+			}
+    	
+			JInternalFrame[] desktopViews = frame.getDesktop().getAllFrames();
+			int nViewsDtk = desktopViews.length;
+			InternalInterfacePrep view;
+		
+			for (int k=0; k<nViewsDtk; k++)
+			{
+				view = ((InternalInterfacePrep)desktopViews[k]);
+				if (view.getModel().equals(model) == true)
+					frame.getDesktop().remove(view);
+			}
+			model.deleteObservers();
+			ModelList.modelList.remove(model);
+			frame.getDesktop().repaint();
+			frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
+			desktopViews = frame.getDesktop().getAllFrames();
+			if (desktopViews.length != 0)
+				frame.getDesktop().setSelectedFrame(desktopViews[0]);
+			if (desktopViews.length == 0)
+			{
+				frame.setInitialInterface();
+				frame.getStatusBar().disableStateButtons();
+			}
+		}
+    }        
 	
 //  ****************************************************************************
 }

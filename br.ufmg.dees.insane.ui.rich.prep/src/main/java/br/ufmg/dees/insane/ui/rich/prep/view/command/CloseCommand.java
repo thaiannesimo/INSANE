@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -75,6 +76,7 @@ public class CloseCommand implements Command {
  
 //  ****************************************************************************    
     
+    /** Closes the Model. */
     private void closeModel(GeoPrepModel model)
     {
 		String msg = "Close the  [ " + model.getName() + " ]  and its views ?";
@@ -117,6 +119,7 @@ public class CloseCommand implements Command {
 			{
 				frame.setInitialInterface();
 				frame.getStatusBar().disableStateButtons();
+				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_NONE);
 			}
 		}
     }    
