@@ -101,7 +101,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
         modelPane.setLayout(new GridLayout(1,2,2,2));
         modelPane.setPreferredSize(new Dimension(300,300));
         modelPane.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createTitledBorder("Selction List"),
+        BorderFactory.createTitledBorder("Selection List"),
         BorderFactory.createEmptyBorder(2,2,2,2)));
         
         panelList = new JList(keysList);

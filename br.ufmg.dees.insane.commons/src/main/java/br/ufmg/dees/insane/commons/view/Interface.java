@@ -46,8 +46,10 @@ import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.TileViewCommand;
 
 /**
  * A class representing the main window on the screen and the manager of the program.<br>
@@ -323,6 +325,16 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		}
 		
 		intFrame.toFront();
+		
+		if(desktop.getAllFrames().length<=6)
+		{
+			TileViewCommand cmd = new TileViewCommand(this.getDesktop().getSelectedFrame());
+			cmd.execute();
+		}else{
+			CascadeViewCommand cmd = new CascadeViewCommand(this.getDesktop().getSelectedFrame());
+			cmd.execute();
+		}
+		
 	}	
 	
 //	/** 
@@ -461,11 +473,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		InternalInterface f = (InternalInterface)e.getInternalFrame();
 		f.getOwner().setActiveInternalFrame(f);
 		f.updateOwner();
-//		if(desktop.getAllFrames().length<=6)
-//		{
-//			TileViewCommand cmd = new TileViewCommand(this);
-//			cmd.execute();
-//		}
 	}
 
 	/* (non-Javadoc)
