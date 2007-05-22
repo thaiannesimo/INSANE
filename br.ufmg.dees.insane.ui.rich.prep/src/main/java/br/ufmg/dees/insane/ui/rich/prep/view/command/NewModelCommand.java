@@ -51,7 +51,7 @@ public class NewModelCommand implements Command {
 	{
 		this.frame = parent;
 	}
-	
+				
 //	*****************************************************************************
 
 	/**
@@ -59,6 +59,8 @@ public class NewModelCommand implements Command {
 	 */
 	public void execute()
 	{		
+	
+		
 		// Input the model and view name;
 		ModelNameDialog dlg = new ModelNameDialog(frame);
 
@@ -99,6 +101,20 @@ public class NewModelCommand implements Command {
 	 * Impossible to redo - Not implemented.
 	 */
 	public void redo() {
+	}
+
+	/**
+	 * @return the frame
+	 */
+	public InsaneInterface getFrame() {
+		return frame;
+	}
+
+	/**
+	 * @param frame the frame to set
+	 */
+	public void setFrame(InsaneInterface frame) {
+		this.frame = frame;
 	}
 
 //	*****************************************************************************

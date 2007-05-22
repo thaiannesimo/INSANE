@@ -17,6 +17,7 @@ import javax.swing.KeyStroke;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -598,6 +599,15 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		itemRotationZ.setText(bundle.getString("uiRotateinZaxis"));
 		itemTransform.setText(bundle.getString("uiTransfor"));	
 	   
+	}
+	
+	
+	
+	/** Method which executes the desired action to each command.*/
+	public void actionPerformed(ActionEvent evt) {
+		((NewModelCommand)this.cmdNewModel).setFrame((InsaneInterface)this.getOwner());
+		CommandHolder obj = (CommandHolder)evt.getSource();
+		obj.getCommand().execute();
 	}
 	
 //  ****************************************************************************

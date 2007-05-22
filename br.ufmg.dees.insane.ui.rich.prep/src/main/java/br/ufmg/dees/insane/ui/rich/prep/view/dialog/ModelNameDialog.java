@@ -197,8 +197,6 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     	return this.existModel;
 
     }// end modelNameExist()
-    
-  
 //  ****************************************************************************    
 } //end       
         
