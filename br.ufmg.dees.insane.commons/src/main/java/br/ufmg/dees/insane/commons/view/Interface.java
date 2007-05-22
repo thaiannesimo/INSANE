@@ -56,8 +56,8 @@ import br.ufmg.dees.insane.commons.command.TileViewCommand;
  * All users' processes come through this class.<br>
  * It's used to manage the whole program in order to have an efficient kind of consistence.
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @version April 2007
+ * @author Fonseca, Flavio & Pitangueira, Roque & Ferreira, Reginaldo & Penna, Samuel. 
+ * @version 22/05/2007
  * @since November 2003
  */
 public abstract class Interface extends JFrame implements ActionListener, InternalFrameListener {
@@ -336,59 +336,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		}
 		
 	}	
-	
-//	/** 
-//	 * Adds an JInternalFrame to the desktop.
-//	 * @param f the JInternalFrame to be added
-//	 **/
-//	public void addInternalFrame(JInternalFrame f) {
-//		this.repaint();
-//		f.pack();
-//		f.setVisible(true);
-//		f.setIconifiable(true);
-//		f.setPreferredSize(new Dimension(desktop.getWidth(),desktop.getHeight()));
-//		f.setSize(desktop.getWidth()/2, desktop.getHeight()/2);
-//		f.setLocation(0,0);
-//		f.addInternalFrameListener(this);
-//
-//		if(internalFramesCount==0){
-//			f.setLocation(0,0);
-//			internalFramesCount++;
-//		}else if(internalFramesCount==1){
-//			f.setLocation(desktop.getWidth()/2,0);
-//			internalFramesCount++;
-//		}else if(internalFramesCount==2){
-//			f.setLocation(0, desktop.getHeight()/2);
-//			internalFramesCount++;
-//		}else if(internalFramesCount==3){
-//			f.setLocation(desktop.getWidth()/2, desktop.getHeight()/2);
-//			internalFramesCount = 0;
-//		}
-//
-//		f.setResizable(true);
-//		f.setMaximizable(true);
-//		f.setClosable(true);
-//
-//		desktop.add(f);
-//		if(f instanceof InternalInterface)
-//		{
-//			((InternalInterface)f).setOwner(this);
-//			this.addInterfaceComponent((InternalInterface)f);
-//			((InternalInterface)f).setAllLabels(currentLocale);
-//		}
-//
-//		f.setPreferredSize(new Dimension(desktop.getWidth(),desktop.getHeight()));
-//		f.setSize(desktop.getWidth()/2, desktop.getHeight()/2);
-//
-//		desktop.setVisible(true);
-//		desktop.repaint();
-//		desktop.updateUI();
-//
-//		try {
-//			f.setSelected(true);
-//		} catch (PropertyVetoException e) {}
-//
-//	}
 
 	/**
 	 * Returns the tool panel related to the specified position.

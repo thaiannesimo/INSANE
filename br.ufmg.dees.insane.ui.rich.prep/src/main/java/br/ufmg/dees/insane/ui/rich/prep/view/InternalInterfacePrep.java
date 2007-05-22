@@ -512,6 +512,29 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		return tbs;
 	}
 	
+	
+//  ****************************************************************************
+    
+  	/** Makes the File menu with its components. */
+	private void setMenuFile()
+  	{
+  		InsaneInterface frame = (InsaneInterface)this.getOwner();
+  		frame.getItemSave().setCommand(cmdSaveFile);
+  		frame.getItemSaveAs().setCommand(cmdSaveFile);
+  		frame.getItemClose().setCommand(cmdClose);
+  		frame.getItemExit().setCommand(cmdExit);
+  		frame.getItemOpenGeometry().setCommand(cmdOpen);
+  	}
+	
+//  ****************************************************************************
+	
+  	/** Makes the File menu with its components. */
+	private void stateButtons()
+  	{
+  		InsaneInterface frame = (InsaneInterface)this.getOwner();
+  		frame.getStatusBar().enableStateButtons();
+  	}		
+	
 //  ****************************************************************************
 	
 	/* (non-Javadoc)
@@ -602,37 +625,21 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	}
 	
 	
+//  ****************************************************************************	
 	
 	/** Method which executes the desired action to each command.*/
-	public void actionPerformed(ActionEvent evt) {
+	public void actionPerformed(ActionEvent evt)
+	{
 		((NewModelCommand)this.cmdNewModel).setFrame((InsaneInterface)this.getOwner());
 		CommandHolder obj = (CommandHolder)evt.getSource();
 		obj.getCommand().execute();
 	}
-	
-//  ****************************************************************************
-    
-  	/** Makes the File menu with its components. */
-	private void stateButtons()
-  	{
-  		InsaneInterface frame = (InsaneInterface)this.getOwner();
-  		frame.getStatusBar().enableStateButtons();
-  	}	
 		
 //  ****************************************************************************
 //                                  Menus
 //  ****************************************************************************
       
-  	/** Makes the File menu with its components. */
-	private void setMenuFile()
-  	{
-  		InsaneInterface frame = (InsaneInterface)this.getOwner();
-  		frame.getItemSave().setCommand(cmdSaveFile);
-  		frame.getItemSaveAs().setCommand(cmdSaveFile);
-  		frame.getItemClose().setCommand(cmdClose);
-  		frame.getItemExit().setCommand(cmdExit);
-  		frame.getItemOpenGeometry().setCommand(cmdOpen);
-  	}
+
  
   	
 //	****************************************************************************

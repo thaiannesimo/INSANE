@@ -31,21 +31,23 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004
- * @version 09/05/2007
- * @see gui.command.AAAcommand
+ * @version 22/05/2007
  */
 public class DoesNothingCommand implements Command {
     
 //*****************************************************************************
 	
+	
+    /** The defalut constructor. */
+    public DoesNothingCommand() {}
+	
     /**
      * Creates new DoesNothingCommand
-     *
-     * @see gui.command.AAAcommand#execute()
      * @param parent The JInternalFrame parent.
      */
-    public DoesNothingCommand(InternalInterface parent) {
-    }
+    public DoesNothingCommand(InternalInterface parent) {}
+    
+
 	
 //*****************************************************************************
 	

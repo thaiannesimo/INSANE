@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.commons.view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Insets;
@@ -205,32 +206,43 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 	public void setStateButtons()
 	{
 		InternalInterface intFrame = parent.getActiveInternalFrame(); 
-		
-//		if (intFrame != null)
-//		{
-//			grid.setSelected(intFrame.getView().getViewState().isGridOn());
-//			snap.setSelected(intFrame.getView().getViewState().isSnapOn());
-//			kbd.setSelected(intFrame.isKeyboardOn());
-//		}
 		if (intFrame != null)
 		{
 			// Grid state
 			if (intFrame.getView().getViewState().isGridOn())
-				{grid.setSelected(false);}
+			{
+				grid.setSelected(true);
+				grid.setForeground(Color.BLUE);
+			}
 			else
-				{grid.setSelected(true);}
+			{
+				grid.setSelected(false);
+				grid.setForeground(Color.GRAY);
+			}
 
 			// Snap state
 			if (intFrame.getView().getViewState().isSnapOn())
-				{snap.setSelected(false);}
+			{
+				snap.setSelected(true);
+				snap.setForeground(Color.BLUE);
+			}
 			else
-				{snap.setSelected(true);}
+			{
+				snap.setSelected(false);
+				snap.setForeground(Color.GRAY);
+			}
 
 			// Keybord state
 			if (intFrame.isKeyboardOn() == true)
-				{kbd.setSelected(false);}
+			{
+				kbd.setSelected(true);
+				kbd.setForeground(Color.BLUE);
+			}
 			else
-				{kbd.setSelected(true);}		
+			{
+				kbd.setSelected(false);
+				kbd.setForeground(Color.GRAY);
+			}		
 		}		
 		
 	}

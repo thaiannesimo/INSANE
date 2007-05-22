@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ModelNameDialog;
  * The class with the main method.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 10/05/2007
+ * @version 22/05/2007
  */
 
 public class NewModelCommand implements Command {
@@ -59,8 +59,6 @@ public class NewModelCommand implements Command {
 	 */
 	public void execute()
 	{		
-	
-		
 		// Input the model and view name;
 		ModelNameDialog dlg = new ModelNameDialog(frame);
 
@@ -87,7 +85,7 @@ public class NewModelCommand implements Command {
 
 	}
 
-//	*****************************************************************************
+//	****************************************************************************
 
 	/**
 	 * Impossible to undo - Not implemented.
@@ -95,7 +93,7 @@ public class NewModelCommand implements Command {
 	public void undo() {
 	}
 
-//	*****************************************************************************
+//	****************************************************************************
 
 	/**
 	 * Impossible to redo - Not implemented.
@@ -103,17 +101,12 @@ public class NewModelCommand implements Command {
 	public void redo() {
 	}
 
-	/**
-	 * @return the frame
-	 */
-	public InsaneInterface getFrame() {
-		return frame;
-	}
-
+//	****************************************************************************	
 	/**
 	 * @param frame the frame to set
 	 */
-	public void setFrame(InsaneInterface frame) {
+	public void setFrame(InsaneInterface frame)
+	{
 		this.frame = frame;
 	}
 

@@ -36,6 +36,7 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyVetoException;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -52,12 +53,14 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
+import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.DoesNothingCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveOnExitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.TileViewCommand;
 
@@ -279,23 +282,26 @@ public final class ModelSelectionDialog extends SimpleDialog {
 							int i = panelViewList.getSelectedIndex();
 							String mdl_vn = modelViewsName[i];
 							
-							InternalInterfacePrep view;
+							InternalInterface view;
 							
 					        for (int k=0; k<nViewsDtk; k++)
 					        {
-					        	view = ((InternalInterfacePrep)desktopViews[k]);
-					        	if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
-					        	{
-									frame.getDesktop().remove(view);
-									frame.getDesktop().repaint();
-									view.getModel().deleteObserver(view);
-									updateModelViewsNames();
-									panelViewList.setListData(modelViewsName);
-									panelViewList.repaint();
-									panelView.setBorder(BorderFactory.createTitledBorder(" Views  [ " + nViewsMdl + " ] "));
-									((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("A view  [ " + view.getName() + " ]  " +
-										      "was removed from [ " + current.getName() + " ]. ");
-					        	}
+					        	view = ((InternalInterface)desktopViews[k]);
+								if (view instanceof InternalInterfacePrep)
+								{
+									if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
+									{
+										frame.getDesktop().remove(view);
+										frame.getDesktop().repaint();
+										((InternalInterfacePrep)view).getModel().deleteObserver(view);
+										updateModelViewsNames();
+										panelViewList.setListData(modelViewsName);
+										panelViewList.repaint();
+										panelView.setBorder(BorderFactory.createTitledBorder(" Views  [ " + nViewsMdl + " ] "));
+										((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("A view  [ " + view.getName() + " ]  " +
+												"was removed from [ " + current.getName() + " ]. ");
+									}
+								}
 					        }
 						}
 						else
@@ -315,15 +321,19 @@ public final class ModelSelectionDialog extends SimpleDialog {
 							int i = panelModelList.getSelectedIndex();
 					        current = ModelList.modelList.get(i);
 					        
-							InternalInterfacePrep view;
+							InternalInterface view;
 							
 					        for (int k=0; k<nViewsDtk; k++)
 					        {
-					        	view = ((InternalInterfacePrep)desktopViews[k]);
-					        	if (view.getModel().equals(current) == true)
-					        	{
-					        		frame.getDesktop().remove(view);
-					        	}
+					        	view = ((InternalInterface)desktopViews[k]);
+					        	
+								if (view instanceof InternalInterfacePrep)
+								{
+									if (((InternalInterfacePrep)view).getModel().equals(current) == true)
+									{
+										frame.getDesktop().remove(view);
+									}
+								}
 					        }				
 					        current.deleteObservers();
 					        frame.getDesktop().repaint();
@@ -396,16 +406,20 @@ public final class ModelSelectionDialog extends SimpleDialog {
         modelViewsName = new String[nViewsMdl];
         
         int j = 0;
-        InternalInterfacePrep view;
+        InternalInterface view;
         
         for (int k=0; k<nViewsDtk; k++)
         {
-        	view = ((InternalInterfacePrep)desktopViews[k]);
-        	if (view.getModel().equals(current) == true)
-        	{
-        		modelViewsName[j] = view.getName();
-        		j++;
-        	}
+        	view = ((InternalInterface)desktopViews[k]);
+        	
+			if (view instanceof InternalInterfacePrep)
+			{
+				if ( ((InternalInterfacePrep)view).getModel().equals(current) == true)
+				{
+					modelViewsName[j] = view.getName();
+					j++;
+				}
+			}
         }  
     }
 
@@ -551,25 +565,47 @@ public final class ModelSelectionDialog extends SimpleDialog {
     	
 			JInternalFrame[] desktopViews = frame.getDesktop().getAllFrames();
 			int nViewsDtk = desktopViews.length;
-			InternalInterfacePrep view;
+			InternalInterface view;
 		
 			for (int k=0; k<nViewsDtk; k++)
 			{
-				view = ((InternalInterfacePrep)desktopViews[k]);
-				if (view.getModel().equals(model) == true)
-					frame.getDesktop().remove(view);
+				view = (InternalInterface)desktopViews[k];
+				
+				if (view instanceof InternalInterfacePrep)
+				{
+					if ( ((InternalInterfacePrep)view).getModel().equals(model) == true)
+						frame.getDesktop().remove(view);
+				}
 			}
 			model.deleteObservers();
 			ModelList.modelList.remove(model);
+			
 			frame.getDesktop().repaint();
 			frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
+			
 			desktopViews = frame.getDesktop().getAllFrames();
+			
 			if (desktopViews.length != 0)
-				frame.getDesktop().setSelectedFrame(desktopViews[0]);
-			if (desktopViews.length == 0)
 			{
-				frame.setInitialInterface();
+				InternalInterface currentView = (InternalInterface)desktopViews[0];
+				try{
+					currentView.setSelected(true);
+				}catch (PropertyVetoException e){
+					e.printStackTrace();
+				}
+			}
+			
+			if (ModelList.modelList.size() == 0)
+			{
 				frame.getStatusBar().disableStateButtons();
+				frame.getItemClose().setCommand(new DoesNothingCommand());
+		  		frame.getItemSave().setCommand(new DoesNothingCommand());
+		  		frame.getItemSaveAs().setCommand(new DoesNothingCommand());
+				if (desktopViews.length == 0)
+				{
+					frame.setInitialInterface();
+					frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_NONE);
+				}
 			}
 		}
     }        
