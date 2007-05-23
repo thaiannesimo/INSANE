@@ -46,11 +46,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
 	private static final long serialVersionUID = 1L;
 	
 	/** The tolerance used to verify plastification.*/ 
-    private double PVM_TOL = 1.0e-6; 
-    
-    /** The number maximum of iteractions.*/ 
-    @SuppressWarnings("unused")
-	private int EP_MAX_ITE = 50; 
+    private double PVM_TOL = 1.0e-6;
     
     /** The plastic multiplier used in associative plasticity.*/
     public final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";    
@@ -85,6 +81,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
             return (am.getDualInternalVariableOperator(mat.getPt()));
         }
         IMatrix Ct = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
+        Ct.setZero();
         IMatrix c = am.getDualInternalVariableOperator(mat.getPt());
         IMatrix c1 = c.inverse();
         double coeff = 1.5 * ((Double)hm.get(this.INC_PLASTIC_MULTIPLIER)).doubleValue()/ (((PolarVonMises)mat).getMaterialValues(((PolarVonMises)mat).YIELDING).doubleValue() + ((PolarVonMises)mat).getMaterialValues(((PolarVonMises)mat).HARDENING_MODULUS).doubleValue()* ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue());
@@ -115,7 +112,8 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
      */
     public IVector mountDualInternalVariableVector(IVector et, AnalysisModel am, Material mat, HashMap<Object, Object> mp, HashMap<Object, Object> previous) {
     	this.check(am,mat);    	
-    	IVector ep = ((IVector)mp.get(this.PLASTIC_DEFORM));       	
+    	IVector ep = ((IVector)((IVector)previous.get(this.PLASTIC_DEFORM)).clone());
+    	mp.put(this.PLASTIC_MULTIPLIER, previous.get(this.PLASTIC_MULTIPLIER));
         IVector stress = new IVector(am.getNumberOfDualInternalVariables());
         IVector ee = new IVector(am.getNumberOfDualInternalVariables());
         ee.sub(et,ep);

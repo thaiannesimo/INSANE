@@ -100,7 +100,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
             for(int j=0; j<am.getNumberOfDualInternalVariables(); j++){
                 Ct.setElement(i,j,((IMatrix)hm.get(this.ALGORIT_MOD)).getElement(i,j) - aux.getElement(i) * aux.getElement(j)/((Double)hm.get(this.DENOM)).doubleValue());
             }
-        }
+        }        
         return Ct;
      }
 
@@ -298,15 +298,15 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     {
         boolean conv = true;
         double f, ddg;
-        IMatrix D = new IMatrix(this.getNumInternalVar(mat), this.getNumInternalVar(mat));
+        IMatrix D = new IMatrix(this.dimA, this.dimA);
         D.setZero();
         IVector dep = new IVector(am.getNumberOfDualInternalVariables());
-        IVector dalpha = new IVector(this.getNumInternalVar(mat));
-        IVector q = new IVector(this.getNumInternalVar(mat));
+        IVector dalpha = new IVector(this.dimA);
+        IVector q = new IVector(this.dimA);
         IVector ee = new IVector(am.getNumberOfDualInternalVariables());
         IVector ep = new IVector(am.getNumberOfDualInternalVariables());
         IVector alpha = new IVector(this.dimA);
-        IVector w = new IVector(this.getNumInternalVar(mat));
+        IVector w = new IVector(this.dimA);
         IVector v = new IVector(am.getNumberOfDualInternalVariables());
         ep = ((IVector)((IVector)previous.get(this.PLASTIC_DEFORM)).clone());
         alpha = ((IVector)this.getInternalVar(mat, previous).clone());
