@@ -169,6 +169,12 @@
         <enabled>false</enabled>
       </snapshots>
     </repository>
+    <repository>
+       <id>insane-repo</id>
+       <name>Insane Maven2 Repository</name>
+       <layout>default</layout>
+       <url>http://www.insane.dees.ufmg.br/maven-repo</url>
+    </repository>
   </repositories>
 
   <!-- Plugin repositories -->
@@ -290,7 +296,7 @@
     </developer>
 	<developer>
       <id>8</id>
-      <name>Marco Antônio Brugiolo</name>
+      <name>Marco Antï¿½nio Brugiolo</name>
       <url>http://lattes.cnpq.br/8389743848478067</url>
       <organization>DEES-EEUFMG</organization>
       <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
@@ -367,7 +373,7 @@
   
   <contributors>
     <contributor>
-      <name>Estêvão Bicalho</name>
+      <name>Estï¿½vï¿½o Bicalho</name>
       <organization>DEES-EEUFMG</organization>
       <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
       <roles>
@@ -393,7 +399,7 @@
       </roles>
     </contributor>
 	<contributor>
-      <name>Tobias José Ceolim</name>
+      <name>Tobias Josï¿½ Ceolim</name>
       <organization>DEES-EEUFMG</organization>
       <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
       <roles>
