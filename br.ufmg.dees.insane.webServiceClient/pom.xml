@@ -1,0 +1,118 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>Insane</artifactId>
+		<version>1.0-SNAPSHOT</version>
+	</parent>
+
+	<!-- The Basics -->
+	<groupId>br.ufmg.dees.insane</groupId>
+	<artifactId>InsaneWebService</artifactId>
+	<version>1.0-SNAPSHOT</version>
+	<!-- The Axis format is .aar, but it's not accepted by maven2 - Plugin does that! see below -->
+	<!--  <packaging>aar</packaging> -->
+	<dependencies>
+
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+		</dependency>
+
+		<!-- Axis 2 dependencies -->
+		<dependency>
+			<groupId>org.apache.axis2</groupId>
+			<artifactId>axis2</artifactId>
+			<version>1.2</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.axis2.databinding</groupId>
+			<artifactId>axis2-adb</artifactId>
+			<version>1.2</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.axiom</groupId>
+			<artifactId>axiom-api</artifactId>
+			<version>1.2.4</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.axiom</groupId>
+			<artifactId>axiom-impl</artifactId>
+			<version>1.2.4</version>
+		</dependency>
+		<!-- Others dependencies -->
+		<dependency>
+			<groupId>javax.activation</groupId>
+			<artifactId>activation</artifactId>
+			<version>1.1</version>
+		</dependency>
+		<dependency>
+			<groupId>javax.xml.bind</groupId>
+			<artifactId>jsr173_api</artifactId>
+			<version>1.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.bea.xml</groupId>
+			<artifactId>jsr173-ri</artifactId>
+			<version>1.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.commons.logging</groupId>
+			<artifactId>commons-logging</artifactId>
+			<version>1.1</version>
+		</dependency>
+
+		<!--  Other Axis2 needed dependencies -->
+
+		<dependency>
+			<groupId>javax.wsdl</groupId>
+			<artifactId>wsdl4j</artifactId>
+			<version>1.6.2</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.ws.commons.schema</groupId>
+			<artifactId>XmlSchema</artifactId>
+			<version>1.2</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.axis2</groupId>
+			<artifactId>axis2-kernel</artifactId>
+			<version>1.1.1</version>
+		</dependency>
+
+		<dependency>
+			<groupId>commons-httpclient</groupId>
+			<artifactId>commons-httpclient</artifactId>
+			<version>3.0.1</version>
+			<scope>runtime</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.commons.codec</groupId>
+			<artifactId>commons-codec</artifactId>
+			<version>1.3</version>
+		</dependency>
+
+	</dependencies>
+
+	<!-- More Project Information -->
+	<name>webServiceClient</name>
+	<description>An Insane WebService Client</description>
+	<url>http://www.dees.ufmg.br/insane</url>
+	<inceptionYear>2007</inceptionYear>
+	<licenses>
+		<license>
+			<name>GPL</name>
+			<url>http://www.gnu.org/licenses/gpl.txt</url>
+			<distribution>repo</distribution>
+		</license>
+	</licenses>
+
+
+</project>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Insane xmlns="http://www.dees.ufmg.br" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.dees.ufmg.br insane.xsd">
+
+	<Solution class="SteadyState"/>
+
+	<Model class="FemModel">
+
+		<ProblemDriver>ParametricPhysicallyNonLinearSolidMech</ProblemDriver>
+		
+		<GlobalAnalysisModel>PlaneStress</GlobalAnalysisModel>
+	
+		<MaterialList>
+			<Material class="LinearElasticIsotropic" label="LinearElasticIsotropic">
+				<Elasticity>2000000</Elasticity>
+				<Poisson>0.2</Poisson>
+				<ShearModulus>1</ShearModulus>
+			</Material>
+		</MaterialList>
+		
+		<DegenerationList>
+			<Degeneration class ="PrescribedDegeneration" label="dg1">
+				<CSMaterial>LinearElasticIsotropic</CSMaterial>
+				<Thickness>0.01</Thickness>	
+			</Degeneration>
+		</DegenerationList>
+				
+		<NodeList>
+			<Node label="1">
+				<Coord>0.0 4.0 0.0</Coord>
+			</Node>
+			<Node label="2">
+				<Coord>2.0 4.0 0.0</Coord>
+			</Node>
+			<Node label="3">
+				<Coord>4.0 4.0 0.0</Coord>					
+			</Node>
+			<Node label="4">
+				<Coord>1.0 3.0 0.0</Coord>
+			</Node>
+			<Node label="5">
+				<Coord>3.0 3.0 0.0</Coord>					
+			</Node>
+			<Node label="6">
+				<Coord>0.0 2.0 0.0</Coord>					
+			</Node>
+			<Node label="7">
+				<Coord>2.0 2.0 0.0</Coord>					
+			</Node>
+			<Node label="8">
+				<Coord>4.0 2.0 0.0</Coord>
+			</Node>
+			<Node label="9">
+				<Coord>1.0 1.0 0.0</Coord>
+			</Node>
+			<Node label="10">
+				<Coord>3.0 1.0 0.0</Coord>					
+			</Node>					
+			<Node label="11">
+				<Coord>0.0 0.0 0.0</Coord>
+				<NodeValues>
+					<Restraints>true true</Restraints>
+				</NodeValues>					
+			</Node>				
+			<Node label="12">
+				<Coord>2.0 0.0 0.0</Coord>					
+			</Node>				
+			<Node label="13">
+				<Coord>4.0 0.0 0.0</Coord>
+				<NodeValues>						
+					<Restraints>false true</Restraints>
+				</NodeValues>					
+			</Node>								
+		</NodeList>
+				
+		<ElementList>
+			<Element class="ParametricElement.Triangular.T6" label="1">
+				<Incidence>1 4 7 5 3 2</Incidence>
+				<AnalysisModel>PlaneStress</AnalysisModel>
+				<IntegrationOrder>3 0 0</IntegrationOrder>
+				<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+				<ElmDegenerations>dg1 dg1 dg1</ElmDegenerations>										
+			</Element>
+			<Element class="ParametricElement.Triangular.T6" label="2">
+				<Incidence>11 9 7 4 1 6</Incidence>
+				<AnalysisModel>PlaneStress</AnalysisModel>
+				<IntegrationOrder>3 0 0</IntegrationOrder>
+				<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+				<ElmDegenerations>dg1 dg1 dg1</ElmDegenerations>										
+			</Element>
+			<Element class="ParametricElement.Triangular.T6" label="3">
+				<Incidence>7 10 13 8 3 5</Incidence>
+				<AnalysisModel>PlaneStress</AnalysisModel>
+				<IntegrationOrder>3 0 0</IntegrationOrder>
+				<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+				<ElmDegenerations>dg1 dg1 dg1</ElmDegenerations>										
+			</Element>
+			<Element class="ParametricElement.Triangular.T6" label="4">
+				<Incidence>11 12 13 10 7 9</Incidence>
+				<AnalysisModel>PlaneStress</AnalysisModel>
+				<IntegrationOrder>3 0 0</IntegrationOrder>
+				<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+				<ElmDegenerations>dg1 dg1 dg1</ElmDegenerations>										
+			</Element>
+		</ElementList>
+		
+	</Model>
+		
+	<LoadingList>
+		<Loading label="1">
+			<NodeLoad node="2">0 -100.0</NodeLoad>
+		</Loading>
+	</LoadingList>
+			
+	<LoadCombinations>
+		<LoadCombination label="1">
+			<LoadCase loading="1" inc="false" factor="1.0"/>
+		</LoadCombination>
+	</LoadCombinations>				
+		
+</Insane>
