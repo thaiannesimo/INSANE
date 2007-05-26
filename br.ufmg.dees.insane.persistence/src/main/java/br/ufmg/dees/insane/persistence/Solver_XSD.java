@@ -74,6 +74,7 @@ public class Solver_XSD {
 
         startTime = System.currentTimeMillis();
         p.getSolution().execute();
+        endTime = System.currentTimeMillis();
 		long dif = (endTime - startTime);
 		System.out.println();
 		System.out.println("Time: "+dif+" miliseconds");
