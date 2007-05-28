@@ -94,17 +94,17 @@
 			<version>1.2</version>
 		</dependency>
 		<dependency>
-			<groupId>org.apache.axis2.databinding</groupId>
+			<groupId>org.apache.axis2</groupId>
 			<artifactId>axis2-adb</artifactId>
 			<version>1.2</version>
 		</dependency>
 		<dependency>
-			<groupId>org.apache.axiom</groupId>
+			<groupId>org.apache.ws.commons.axiom</groupId>
 			<artifactId>axiom-api</artifactId>
 			<version>1.2.4</version>
 		</dependency>
 		<dependency>
-			<groupId>org.apache.axiom</groupId>
+			<groupId>org.apache.ws.commons.axiom</groupId>
 			<artifactId>axiom-impl</artifactId>
 			<version>1.2.4</version>
 		</dependency>
@@ -119,20 +119,16 @@
 			<artifactId>jsr173_api</artifactId>
 			<version>1.0</version>
 		</dependency>
-
 		<dependency>
 			<groupId>com.bea.xml</groupId>
 			<artifactId>jsr173-ri</artifactId>
 			<version>1.0</version>
 		</dependency>
-
 		<dependency>
-			<groupId>org.apache.commons.logging</groupId>
+			<groupId>commons-logging</groupId>
 			<artifactId>commons-logging</artifactId>
 			<version>1.1</version>
 		</dependency>
-
-		
 	</dependencies>
 
 	<!-- More Project Information -->

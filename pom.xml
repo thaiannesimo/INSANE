@@ -34,13 +34,15 @@
 	<module>br.ufmg.dees.insane.reports</module>
 	<module>br.ufmg.dees.insane.shape</module>
 	<module>br.ufmg.dees.insane.solution</module>
-        <module>br.ufmg.dees.insane.ui.rich.full</module>
+	<module>br.ufmg.dees.insane.ui.rich.full</module>
 	<module>br.ufmg.dees.insane.ui.rich.insaneSolver</module>
 	<module>br.ufmg.dees.insane.ui.rich.learn</module>
 	<module>br.ufmg.dees.insane.ui.rich.postp</module>
 	<module>br.ufmg.dees.insane.ui.rich.prep</module>
 	<module>br.ufmg.dees.insane.ui.web</module>
 	<module>br.ufmg.dees.insane.util</module>
+	<module>br.ufmg.dees.insane.webServiceClient</module>
+	<module>br.ufmg.dees.insane.webServiceWS</module>
 	<module>br.ufmg.dees.insane.xyplot</module>
   </modules>
   

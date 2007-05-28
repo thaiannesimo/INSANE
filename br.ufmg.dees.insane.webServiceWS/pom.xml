@@ -9,10 +9,10 @@
   
   <!-- The Basics -->
   <groupId>br.ufmg.dees.insane</groupId>
-  <artifactId>InsaneWebService</artifactId>
+  <artifactId>InsaneWebServiceWS</artifactId>
   <version>1.0-SNAPSHOT</version>
-<!-- The Axis format is .aar, but it's not accepted by maven2 - Plugin does that! see below -->
- <!--  <packaging>aar</packaging> -->
+  <!-- The Axis format is .aar, but it's not accepted by maven2 - Plugin does that! see below -->
+  <!--  <packaging>aar</packaging> -->
   <dependencies>
   
     <dependency>
@@ -20,109 +20,106 @@
       <artifactId>junit</artifactId>
     </dependency>   
     
-  <!-- Axis 2 dependencies -->
-				<dependency>
-						<groupId>org.apache.axis2</groupId>
-						<artifactId>axis2</artifactId>
-						<version>1.2</version>
-				</dependency>
-				<dependency>
-						<groupId>org.apache.axis2.databinding</groupId>
-						<artifactId>axis2-adb</artifactId>
-						<version>1.2</version>
-				</dependency>				
-				<dependency>
-						<groupId>org.apache.axiom</groupId>
-						<artifactId>axiom-api</artifactId>
-						<version>1.2.4</version>
-				</dependency>
-				<dependency>
-						<groupId>org.apache.axiom</groupId>
-						<artifactId>axiom-impl</artifactId>
-						<version>1.2.4</version>
-				</dependency>
-				<!-- Others dependencies -->
-				<dependency>
-						<groupId>javax.activation</groupId>
-						<artifactId>activation</artifactId>
-						<version>1.1</version>
-				</dependency>
-				<dependency>
-						<groupId>javax.xml.bind</groupId>
-						<artifactId>jsr173_api</artifactId>
-						<version>1.0</version>
-				</dependency>
-				
-				<dependency>
-						<groupId>com.bea.xml</groupId>
-						<artifactId>jsr173-ri</artifactId>
-						<version>1.0</version>
-				</dependency>
+    <!-- Axis 2 dependencies -->
+	<dependency>
+		<groupId>org.apache.axis2</groupId>
+		<artifactId>axis2</artifactId>
+		<version>1.2</version>
+	</dependency>
+	<dependency>
+		<groupId>org.apache.axis2</groupId>
+		<artifactId>axis2-adb</artifactId>
+		<version>1.2</version>
+	</dependency>
+	<dependency>
+		<groupId>org.apache.ws.commons.axiom</groupId>
+		<artifactId>axiom-api</artifactId>
+		<version>1.2.4</version>
+	</dependency>
+	<dependency>
+		<groupId>org.apache.ws.commons.axiom</groupId>
+		<artifactId>axiom-impl</artifactId>
+		<version>1.2.4</version>
+	</dependency>
+	
+	<!-- Others dependencies -->
+	<dependency>
+		<groupId>javax.activation</groupId>
+		<artifactId>activation</artifactId>
+		<version>1.1</version>
+	</dependency>
+	<dependency>
+		<groupId>javax.xml.bind</groupId>
+		<artifactId>jsr173_api</artifactId>
+		<version>1.0</version>
+	</dependency>
+	<dependency>
+		<groupId>com.bea.xml</groupId>
+		<artifactId>jsr173-ri</artifactId>
+		<version>1.0</version>
+	</dependency>
+	<dependency>
+		<groupId>commons-logging</groupId>
+		<artifactId>commons-logging</artifactId>
+		<version>1.1</version>
+	</dependency>
 
-			<dependency>
-						<groupId>org.apache.commons.logging</groupId>
-						<artifactId>commons-logging</artifactId>
-						<version>1.1</version>
-				</dependency>
-
-				<!--  Insane dependencies -->
-
-				<dependency>
-						<groupId>br.ufmg.dees.insane</groupId>
-						<artifactId>model.femModel</artifactId>
-						<version>1.0-SNAPSHOT</version>
-						<type>jar</type>
-				</dependency>
-				<dependency>
-						<groupId>br.ufmg.dees.insane</groupId>
-						<artifactId>solution</artifactId>
-						<version>1.0-SNAPSHOT</version>
-						<type>jar</type>
-				</dependency>
-				<dependency>
-						<groupId>br.ufmg.dees.insane</groupId>
-						<artifactId>analysisModel</artifactId>
-						<version>1.0-SNAPSHOT</version>
-						<type>jar</type>
-				</dependency>
-				<dependency>
-						<groupId>br.ufmg.dees.insane</groupId>
-						<artifactId>continuousPointModel</artifactId>
-						<version>1.0-SNAPSHOT</version>
-						<type>jar</type>
-				</dependency>
-				<dependency>
-						<groupId>br.ufmg.dees.insane</groupId>
-						<artifactId>assembler</artifactId>
-						<version>1.0-SNAPSHOT</version>
-						<type>jar</type>
-				</dependency>
-				<dependency>
-						<groupId>br.ufmg.dees.insane</groupId>
-						<artifactId>shape</artifactId>
-						<version>1.0-SNAPSHOT</version>
-						<type>jar</type>
-				</dependency>
-				<dependency>
-						<groupId>br.ufmg.dees.insane</groupId>
-						<artifactId>materialMedia</artifactId>
-						<version>1.0-SNAPSHOT</version>
-						<type>jar</type>
-				</dependency>
-				<dependency>
-						<groupId>br.ufmg.dees.insane</groupId>
-						<artifactId>util</artifactId>
-						<version>1.0-SNAPSHOT</version>
-						<type>jar</type>
-				</dependency>
-				<dependency>
-						<groupId>br.ufmg.dees.insane</groupId>
-						<artifactId>persistence</artifactId>
-						<version>1.0-SNAPSHOT</version>
-						<type>jar</type>
-				</dependency>
-    
-    </dependencies>
+	<!--  Insane dependencies -->
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>model.femModel</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>solution</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>analysisModel</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>continuousPointModel</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>assembler</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>shape</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>materialMedia</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>util</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>persistence</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+  </dependencies>
   
   <!-- More Project Information -->
   <name>webService</name>
@@ -154,9 +151,7 @@
           <configuration>
             <className>br.ufmg.dees.insane.webservice.InsaneCoreServiceSkeleton</className>
           </configuration>        
-      </plugin>
-     
-      
+      </plugin> 
     </plugins>
   </build>
   

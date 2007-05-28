@@ -8,7 +8,6 @@
 package br.ufmg.dees.insane.webservice;
 
 import java.io.File;
-import java.io.FilenameFilter;
 
 import javax.xml.namespace.QName;
 
