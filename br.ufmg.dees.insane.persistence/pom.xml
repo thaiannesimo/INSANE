@@ -129,6 +129,11 @@
 			<artifactId>commons-logging</artifactId>
 			<version>1.1</version>
 		</dependency>
+		<dependency>
+			<groupId>net.java.dev.stax-utils</groupId>
+			<artifactId>stax-utils</artifactId>
+			<version>20060502</version>
+		</dependency>
 	</dependencies>
 
 	<!-- More Project Information -->

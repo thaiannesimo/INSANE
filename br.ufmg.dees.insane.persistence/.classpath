@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<classpath> 
+<classpath>
 	<classpathentry kind="src" path="src/main/java"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.femModel/1.0-SNAPSHOT/model.femModel-1.0-SNAPSHOT.jar"/>
@@ -24,5 +24,6 @@
 	<classpathentry kind="var" path="M2_REPO/javax/xml/bind/jsr173_api/1.0/jsr173_api-1.0.jar"/>
 	<classpathentry kind="var" path="M2_REPO/com/bea/xml/jsr173-ri/1.0/jsr173-ri-1.0.jar"/>
 	<classpathentry kind="var" path="M2_REPO/commons-logging/commons-logging/1.1/commons-logging-1.1.jar"/>
-	<classpathentry kind="output" path="target/classes"/> 
+	<classpathentry kind="var" path="M2_REPO/net/java/dev/stax-utils/stax-utils/20060502/stax-utils-20060502.jar"/>
+	<classpathentry kind="output" path="target/classes"/>
 </classpath>

@@ -38,9 +38,13 @@ import java.util.Observable;
 import java.util.Observer;
 import java.util.StringTokenizer;
 
+import javanet.staxutils.*;
+
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
 
 import org.apache.axiom.om.OMAbstractFactory;
 import org.apache.axiom.om.OMDocument;
@@ -191,7 +195,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  *  and Axiom (Axis2) to handle xml files
  *  
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
- *
+ * 
  *@author     Luciana
  *@created    May 17, 2007
  *@since      26/05/2007
@@ -214,6 +218,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 
 	/**  The OMElement (root xml element=insane) which will be serialized.	 */
 	protected static OMElement docOutput;	
+	public static OMDocument docElement = null;
 
 	/**
 	 *  Returns the Model of this application.
@@ -312,6 +317,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"				
 			OMElement root = readXmlFile(fileName);
+			this.fileName=fileName;
 			
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns=root.getNamespace().getNamespaceURI();
@@ -1854,7 +1860,7 @@ public void fillFileFromModel() {
 		Loading loading;
 
 		// creating the axiom factory
-		OMFactory fac = OMAbstractFactory.getOMFactory();
+		OMFactory fac = OMAbstractFactory.getOMFactory(); 
 
 		//	creating a namespace
 		OMNamespace omNs = fac.createOMNamespace("http://www.dees.ufmg.br", "ns");
@@ -2771,22 +2777,28 @@ public void serializeTreeIntoXMLDocument(String resultFile) {
 	try {		
 		// preparing to write the file 
 		OutputStream os = new FileOutputStream(resultFile);
-
+		
+		// setting output properties (indentation and so on...)
+		XMLOutputFactory factory = new StaxUtilsXMLOutputFactory(XMLOutputFactory.newInstance());
+		factory.setProperty(StaxUtilsXMLOutputFactory.INDENTING, Boolean.TRUE);
+		XMLStreamWriter writer = factory.createXMLStreamWriter(os);
+		
 		// creating a factory 
 		OMFactory fac = OMAbstractFactory.getOMFactory();
-
+		
 		// creating a new documentelement
-		OMDocument doc= fac.createOMDocument();	 
+		OMDocument doc= fac.createOMDocument();
 
 		//	 filling the document (xml header)
 		doc.setXMLVersion("1.0");
 		doc.setCharsetEncoding("UTF-8");
 		doc.setOMDocumentElement(docOutput); 
-		// start to write the document
-		// write the root element
-		doc.serializeAndConsume(os);	
-		// write the root element
-		docOutput.serialize(os);
+		
+		// write the xml headers
+		doc.serialize(os);
+		os.write("\n".getBytes());
+//		 write the root element
+		doc.getOMDocumentElement().serializeAndConsume(writer);
 
 		// close the file
 		os.flush();
@@ -2877,7 +2889,7 @@ public void update(Observable o, Object arg) {
  * @param filename The File Name that will be read
  * @return The xml file root element - an Axiom OMElement object
  */
-public static OMElement readXmlFile(String filename) throws Exception{    	
+public OMElement readXmlFile(String filename) throws Exception{    	
 //	create the parser
 	XMLStreamReader parser;
 	try {
@@ -2894,7 +2906,8 @@ public static OMElement readXmlFile(String filename) throws Exception{
 		 */
 
 		// create the document element to send to the webservice (read from the file)!
-		OMElement elem =  builder.getDocumentElement();
+		OMElement elem =  builder.getDocumentElement(); 
+		this.docElement=builder.getDocument();
 		return elem;
 	}
 	catch (Exception e) {
