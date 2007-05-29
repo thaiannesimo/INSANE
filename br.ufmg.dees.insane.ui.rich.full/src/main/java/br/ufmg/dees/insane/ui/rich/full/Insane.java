@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadFemModelBinComma
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.NewModelCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenGeometryCommand;
-import br.ufmg.dees.insane.ui.rich.solver.view.command.OpenSolutionCommand;
+import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
 
 /**
  * This is the main class of INSANE.
