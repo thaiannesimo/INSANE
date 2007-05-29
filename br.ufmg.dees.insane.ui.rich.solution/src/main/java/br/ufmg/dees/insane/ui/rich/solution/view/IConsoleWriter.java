@@ -30,7 +30,7 @@ package br.ufmg.dees.insane.ui.rich.solution.view;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.ConsolePostp;
 
 /**
@@ -39,9 +39,9 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.ConsolePostp;
  */
 class IConsoleWriter implements Runnable{
 	private InsaneInterface parent;
-	private PersistenceAsXML p;
+	private PersistenceAsXML_XSD p;
 	
-	public IConsoleWriter(InsaneInterface parent, PersistenceAsXML p,PersistenceAsInsane o){
+	public IConsoleWriter(InsaneInterface parent, PersistenceAsXML_XSD p,PersistenceAsInsane o){
 		this.parent = parent;
 		this.p = p;
 	}

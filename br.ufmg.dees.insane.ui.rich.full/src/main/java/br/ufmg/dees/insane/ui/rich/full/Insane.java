@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportFemBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadFemModelBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.OpenResultsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.NewModelCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenGeometryCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
@@ -86,7 +87,7 @@ public class Insane {
 		frame.getItemNew().setCommand(new NewModelCommand(frame));
 		frame.getItemOpenGeometry().setCommand(new OpenGeometryCommand(frame));
 		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
-		frame.getItemOpenResults().setCommand(new OpenSolutionCommand(frame));
+		frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
     	
     	frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
     	frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommand(frame));

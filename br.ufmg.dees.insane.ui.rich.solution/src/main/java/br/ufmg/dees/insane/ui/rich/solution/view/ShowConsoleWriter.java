@@ -30,8 +30,7 @@ package br.ufmg.dees.insane.ui.rich.solution.view;
 
 import javax.swing.JFrame;
 
-import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
 
 /**
  * This Class starts the console writer in case of non-synchronized process
@@ -39,32 +38,37 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXML;
  * @since 14/12/2006
  */
 public class ShowConsoleWriter implements Runnable{
-	private PersistenceAsXML p;
-	private PersistenceAsInsane o;
+	private PersistenceAsXML_XSD p;
 	private JFrame parent;
-	
-	public ShowConsoleWriter(JFrame parent, PersistenceAsXML p){
+	private InsaneStepConsoleWriter console;
+
+	public ShowConsoleWriter(JFrame parent, PersistenceAsXML_XSD p){
 		this.p = p;
 		this.parent = parent;
+		this.console = new InsaneStepConsoleWriter();
 	}
-	
+
 	public void run() {
-		try{
-			Thread.sleep(100);
-			InsaneStepConsoleWriter console = new InsaneStepConsoleWriter();
+		//try{
+		//	Thread.sleep(100);
 			console.setLocationRelativeTo(parent);
 			console.validate();
 			console.setVisible(true);
-			if(p!=null){
-				this.p.getSolution().addObserver(console);
-			}else if(o!=null){
-				this.o.getSolution().addObserver(console);
-			}
+			this.p.getSolution().addObserver(console);
+			this.p.getModel().addObserver(console);
 			console.toFront();
-			
-		}catch (Exception e){
-			System.out.println("Thread error 1");
-		}
+
+	//	}catch (Exception e){
+		//	System.out.println("Thread error 1");
+		//}
 	}
-	
+
+	public InsaneStepConsoleWriter getConsole() {
+		return console;
+	}
+
+	public void setConsole(InsaneStepConsoleWriter console) {
+		this.console = console;
+	}
+
 }//*************************** end class *************************

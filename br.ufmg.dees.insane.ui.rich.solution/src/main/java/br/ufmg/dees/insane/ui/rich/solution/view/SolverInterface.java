@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
 import br.ufmg.dees.insane.ui.rich.solution.ShowGraphic;
 import br.ufmg.dees.insane.ui.rich.solution.ShowMeshState;
 import br.ufmg.dees.insane.ui.rich.solution.ShowMeshValue;
@@ -62,15 +63,13 @@ import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 import br.ufmg.dees.insane.ui.rich.solution.view.dialogs.SynchronizedSolverSettingsDialog;
 
 public class SolverInterface extends JFrame{
-	
+
 	/**   */
 	private static final long serialVersionUID = 1L;
-	//Variables declaration - do not modify                     
+	
 	private JButton loadFileButton;
 	private JButton saveToButton;
 	private JButton synhcButton;
-	//private JButton preProcessorButton;
-	//private JButton postProcessorButton;
 	private JButton solveButton;
 	private JButton closeButton;
 	private JCheckBox synchronizedCheckBox;
@@ -79,31 +78,28 @@ public class SolverInterface extends JFrame{
 	private JLabel synchronizedLabel;
 	private JPanel loadPanel;
 	private JPanel savePanel;
-	//private JPanel postpPanel;
-	//private JPanel prepPanel;
 	private JPanel synchSolverPanel;
 	private JPanel persistencePanel;
 	public static JTextArea consoleTextArea;
 	private JTextField loadPathTextField;
 	private JTextField saveToPathTextField;
-	// End of variables declaration                   
-	
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "XML Files");
 	private String path;
+	private String parentPath;
 	private String name;
 	private String savePath;
 	private String saveName;
-    private String solutionType;
+	private String solutionType;
 	private SynchronizedSettings synchSettings = new SynchronizedSettings();
-	private PersistenceAsXML persistence = new PersistenceAsXML();
+	private PersistenceAsXML_XSD persistence = new PersistenceAsXML_XSD();
 	private boolean isPathSet = false;
-	
+
 	/** Creates new form InsaneInterface */
 	public SolverInterface() {
 		initComponents();
 	}
-	
+
 	/** This method is called from within the constructor to
 	 * initialize the form.
 	 * WARNING: Do NOT modify this code. The content of this method is
@@ -111,8 +107,6 @@ public class SolverInterface extends JFrame{
 	 */
 	// <editor-fold defaultstate="collapsed" desc=" Generated Code ">                          
 	private void initComponents() {
-		
-		//this.getContentPane().setBackground(Color.white);
 		this.setSize(new Dimension(755,245));
 		this.setMaximumSize(new Dimension(755,245));
 		this.setMinimumSize(new Dimension(755,245));
@@ -121,18 +115,16 @@ public class SolverInterface extends JFrame{
 		this.setResizable(false);
 		this.setTitle("INSANE SOLVER");
 		this.setAlwaysOnTop(true);
-		
+
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		
+
 		loadPanel = new JPanel();
 		savePanel = new JPanel();
 		loadFileButton = new JButton();
 		saveToButton = new JButton();
 		loadPathTextField = new JTextField();
 		saveToPathTextField = new JTextField();
-		//postpPanel = new JPanel();
-		//prepPanel = new JPanel();
 		persistencePanel = new JPanel();
 		synchSolverPanel = new JPanel();
 		synchronizedCheckBox = new JCheckBox();
@@ -140,69 +132,24 @@ public class SolverInterface extends JFrame{
 		xmlCheckBox = new JCheckBox();
 		synhcButton = new JButton();
 		synchronizedLabel = new JLabel();
-		//postProcessorButton = new JButton();
-		//preProcessorButton = new JButton();
 		solveButton = new JButton();
 		consoleTextArea = new JTextArea();
 		closeButton = new JButton();
-		//topSeparator = new JSeparator();
-		
+
 		getContentPane().setLayout(null);
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-		
-		//INSANE Label
-//		JLabel logoLabel = new JLabel();
-//		ImageIcon image = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/logoInsane2a.gif"));
-//		logoLabel.setIcon(image);
-//		getContentPane().add(logoLabel);
-//		logoLabel.setBounds(8, 5, 750, 50);
-//		
-//		getContentPane().add(topSeparator);
-//		topSeparator.setBackground(new Color(33, 66, 123));
-//		topSeparator.setBorder(BorderFactory.createLineBorder(new Color(33, 66, 123),2));
-//		topSeparator.setBounds(0, 60, 745, 225);
-//		
-//		//Pre Processor Panel
-//		prepPanel.setLayout(null);
-//		prepPanel.setBackground(Color.white);
-//		prepPanel.setBorder(BorderFactory.createTitledBorder(
-//				BorderFactory.createLineBorder(new Color(33, 66, 123),2), "Insane Prep", TitledBorder.DEFAULT_JUSTIFICATION, 
-//				TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(33, 66, 123)));
-//		preProcessorButton.setText("Load");
-//		preProcessorButton.setFont(new Font("Arial", Font.PLAIN,12));
-//		prepPanel.add(preProcessorButton);
-//		preProcessorButton.setBounds(150, 20, 70, 23);
-//		preProcessorButton.addActionListener(
-//				new ActionListener(){
-//					public void actionPerformed(ActionEvent event){
-//						prep();
-//					}
-//				});
-//		
-//		JLabel jLabel3 = new JLabel();
-//		jLabel3.setText("Load Pre-Processor:");
-//		jLabel3.setFont(new Font("Arial", Font.PLAIN,12));
-//		prepPanel.add(jLabel3);
-//		jLabel3.setBounds(10, 20, 120, 20);
-//		
-//		getContentPane().add(prepPanel);
-//		prepPanel.setBounds(5, 60, 255, 60);
-		
+
 		//Load Panel
 		loadPanel.setLayout(null);
-		//loadPanel.setBackground(Color.white);
-//		loadPanel.setBorder(BorderFactory.createTitledBorder(
-//				BorderFactory.createLineBorder(new Color(33, 66, 123),2), "Load", TitledBorder.DEFAULT_JUSTIFICATION,
-//				TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(33, 66, 123)));
 		loadPanel.setBorder(BorderFactory.createTitledBorder(
 				BorderFactory.createLineBorder(new Color(150,150,150),1), "Load", TitledBorder.DEFAULT_JUSTIFICATION,
 				TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0, 0, 0)));
-		
+
 		loadFileButton.setText("Load File");
 		loadFileButton.setFont(new Font("Arial", Font.PLAIN, 12));
 		loadPanel.add(loadFileButton);
 		loadFileButton.setBounds(10, 20, 90, 23);
-		
+
 		loadFileButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
@@ -213,7 +160,7 @@ public class SolverInterface extends JFrame{
 						if (retVal == JFileChooser.APPROVE_OPTION) {
 							//Getting the file name
 							String s = fileChooser.getSelectedFile().getName();
-							
+
 							//Getting the file extension
 							String ext = new String();
 							int i = s.lastIndexOf('.');
@@ -230,28 +177,28 @@ public class SolverInterface extends JFrame{
 						}
 						if(fileChooser.getSelectedFile()!=null){
 							path = fileChooser.getSelectedFile().getAbsolutePath();
+							parentPath = fileChooser.getSelectedFile().getParent();
 							name = fileChooser.getSelectedFile().getName();
 							loadPathTextField.setText(path);
 							persistence.fillInsaneFromFile(path);
 						}
-						
+
 					}
 				});
 
 		loadPathTextField.setText("");
 		loadPanel.add(loadPathTextField);
 		loadPathTextField.setBounds(110, 20, 615, 25);
-		
+
 		getContentPane().add(loadPanel);
 		loadPanel.setBounds(5, 2, 735, 60);
 
 		//Save Panel
 		savePanel.setLayout(null);
-		//savePanel.setBackground(Color.white);
 		savePanel.setBorder(BorderFactory.createTitledBorder(
 				BorderFactory.createLineBorder(new Color(150,150,150),1), "Save", TitledBorder.DEFAULT_JUSTIFICATION,
 				TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0,0,0)));
-		
+
 		saveToButton.setText("Save To");
 		saveToButton.setFont(new Font("Arial", Font.PLAIN,  12));
 		savePanel.add(saveToButton);
@@ -269,7 +216,7 @@ public class SolverInterface extends JFrame{
 						if (retVal == JFileChooser.APPROVE_OPTION) {
 							//Getting the file name
 							String s = fileChooser.getSelectedFile().getName();
-							
+
 							//Getting the file extension
 							String ext = new String();
 							int i = s.lastIndexOf('.');
@@ -294,17 +241,16 @@ public class SolverInterface extends JFrame{
 						}
 					}
 				});
-		
+
 		saveToPathTextField.setText("");
 		savePanel.add(saveToPathTextField);
 		saveToPathTextField.setBounds(110, 20, 615, 25);
-		
+
 		getContentPane().add(savePanel);
 		savePanel.setBounds(5, 60, 735, 60);
-		
-//		Persistence panel
+
+		//Persistence panel
 		persistencePanel.setLayout(null);
-	//	persistencePanel.setBackground(Color.white);
 		persistencePanel.setBorder(BorderFactory.createTitledBorder(
 				BorderFactory.createLineBorder(new Color(150,150,150),1), "Set Persistence", TitledBorder.DEFAULT_JUSTIFICATION, 
 				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 12), new Color(0,0,0)));
@@ -312,45 +258,41 @@ public class SolverInterface extends JFrame{
 		persistencePanel.setMaximumSize(new Dimension(220, 60));
 		persistencePanel.setMinimumSize(new Dimension(220, 60));
 		persistencePanel.setPreferredSize(new Dimension(220, 60));
-		
+
 		binCheckBox.setText("as Binary Object");
 		binCheckBox.setFont(new Font("Arial", 0, 12));
-	//	binCheckBox.setBackground(Color.white);
 		binCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		binCheckBox.setMargin(new Insets(0, 0, 0, 0));
 		persistencePanel.add(binCheckBox);
 		binCheckBox.setSelected(true);
 		binCheckBox.setBounds(10, 25, 120, 20);
-		
+
 		xmlCheckBox.setText("XML persistence");
 		xmlCheckBox.setFont(new Font("Arial", 0, 12));
-		//xmlCheckBox.setBackground(Color.WHITE);
 		xmlCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		xmlCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
+		xmlCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0)); 
 		persistencePanel.add(xmlCheckBox);
 		xmlCheckBox.setBounds(135, 25, 115, 20);
-		
+
 		getContentPane().add(persistencePanel);
 		persistencePanel.setBounds(5, 120, 255, 60);
-		
+
 		//Synchronized Panel
 		synchSolverPanel.setLayout(null);
-		//synchSolverPanel.setBackground(Color.white);
 		synchSolverPanel.setBorder(BorderFactory.createTitledBorder(
 				BorderFactory.createLineBorder(new Color(150,150,150),1), "Synchronized Settings", TitledBorder.DEFAULT_JUSTIFICATION,
 				TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0,0,0)));
-		
+
 		ActionListener synchronizedeList = new SynchronizedCheckBoxListener();         
 		synchronizedCheckBox.addActionListener(synchronizedeList);
-		
+
 		synchronizedCheckBox.setText("Synchronized On/Off");
 		synchronizedCheckBox.setFont(new Font("Arial", Font.PLAIN,12));
-		//synchronizedCheckBox.setBackground(Color.WHITE);
 		synchronizedCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		synchronizedCheckBox.setMargin(new Insets(0, 0, 0, 0));
 		synchSolverPanel.add(synchronizedCheckBox);
 		synchronizedCheckBox.setBounds(10, 20, 150, 25);
-		
+
 		synhcButton.setText("Settings");
 		synhcButton.setEnabled(false);
 		synhcButton.setFont(new Font("Arial", Font.PLAIN,12));
@@ -362,15 +304,15 @@ public class SolverInterface extends JFrame{
 						synchronizedSettings();
 					}
 				});
-		
+
 		synchronizedLabel.setText("Synchronized Settings:");
 		synchronizedLabel.setFont(new Font("Arial", Font.PLAIN,12));
 		synchSolverPanel.add(synchronizedLabel);
 		synchronizedLabel.setBounds(225, 20, 135, 25);
-		
+
 		getContentPane().add(synchSolverPanel);
 		synchSolverPanel.setBounds(265, 120, 475, 60);
-		
+
 		//Buttons Solve and Close
 		solveButton.setText("Solve");
 		solveButton.setFont(new Font("Arial", Font.PLAIN,12));
@@ -380,22 +322,17 @@ public class SolverInterface extends JFrame{
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
 						if(!isPathSet){
-							JLabel message = new JLabel();
-							message.setFont(new Font("Arial", 0, 12));
-							message.setText("You must set a path to save data!");
-							JOptionPane.showMessageDialog(null,message, "Error Message", JOptionPane.WARNING_MESSAGE);
+							savePath = parentPath;
+							saveName = name;
 						}
 						if(!binCheckBox.isSelected()&&!xmlCheckBox.isSelected()){
-							JLabel message = new JLabel();
-							message.setFont(new Font("Arial", 0, 12));
-							message.setText("Set persistence type!");
-							JOptionPane.showMessageDialog(null,message, "Error Message", JOptionPane.WARNING_MESSAGE);
+							binCheckBox.setSelected(true);
 						}else{
 							solve();
 						}
 					}
 				});
-		
+
 		closeButton.setText("Close");
 		closeButton.setFont(new Font("Arial", Font.PLAIN,12));
 		getContentPane().add(closeButton);
@@ -406,82 +343,52 @@ public class SolverInterface extends JFrame{
 						close(event);
 					}
 				});
-		
-//		// Botton Label 
-//		JLabel bottonLabel = new JLabel();
-//		bottonLabel.setFont(new Font("Arial", 0, 10));
-//		bottonLabel.setForeground(new Color(33, 66, 123));
-//		bottonLabel.setText("UFMG - Universidade Federal de Minas Gerais      -"+
-//				"      DEES - Departamento de Engenharia de Estruturas      -"+"      Version: 2.0.0");
-//		getContentPane().add(bottonLabel);
-//		bottonLabel.setBounds(70, 285, 620, 13);
-		
-		
 	}// </editor-fold>                        
-	
+
 	public void close(ActionEvent event){
 		this.dispose();
 	}
-	
+
 	public void approvedPerform(){
-		
+
 	}
-	
+
 	private void synchronizedSettings(){
 		new SynchronizedSolverSettingsDialog(this).setVisible(true);
 	}
-	
-//	private void postp(){
-//        LoadPostp loadPostp = new LoadPostp();
-//        if(isPathSet){
-//            loadPostp.isPathSet = true;
-//            loadPostp.saveName = saveName;
-//            loadPostp.savePath = savePath;
-//            loadPostp.solutionType = solutionType;
-//        }
-//		new Thread(loadPostp).start();
-//	}
-//	
-//	private void prep(){
-//		new Thread(new LoadPrep()).start();
-//	}
-	
+
 	private void solve(){
 		if(!synchronizedCheckBox.isSelected()){
 			if(path!=null){
-				//PersistenceAsXML p = new PersistenceAsXML();
 				PersistenceAsInsane o = new PersistenceAsInsane();
 				String aux = saveName.replace(".xml","");
-				PersistenceAsXML.path = savePath;
-				PersistenceAsXML.fileName = aux;
+				PersistenceAsXML_XSD.path = savePath;
+				PersistenceAsXML_XSD.fileName = aux;
 				PersistenceAsInsane.path = savePath;
 				PersistenceAsInsane.fileName = aux;
 				PersistenceAsInsane.simpleName = aux;
 				if(binCheckBox.isSelected() && xmlCheckBox.isSelected()){
-				//	persistence.fillInsaneFromFile(path);
 					ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
 					SolverClass solver = new SolverClass(persistence,o);
 					solver.setBinObj(true);
 					solver.setXML(true);
-                     solutionType = persistence.getSolution().getClass().getSimpleName();
+					solutionType = persistence.getSolution().getClass().getSimpleName();
 					new Thread(console).start();
 					new Thread(solver).start();
 				}else if(binCheckBox.isSelected() && !xmlCheckBox.isSelected()){
-				//	persistence.fillInsaneFromFile(path);
 					ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
 					SolverClass solver = new SolverClass(persistence,o);
 					solver.setBinObj(true);
 					solver.setXML(false);
-                     solutionType = persistence.getSolution().getClass().getSimpleName();
+					solutionType = persistence.getSolution().getClass().getSimpleName();
 					new Thread(console).start();
 					new Thread(solver).start();
 				}else if(!binCheckBox.isSelected()&& xmlCheckBox.isSelected()){
-				//	persistence.fillInsaneFromFile(path);
 					ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
 					SolverClass solver = new SolverClass(persistence,o);
 					solver.setBinObj(false);
 					solver.setXML(true);
-                     solutionType = persistence.getSolution().getClass().getSimpleName();
+					solutionType = persistence.getSolution().getClass().getSimpleName();
 					new Thread(console).start();
 					new Thread(solver).start();
 				}
@@ -494,9 +401,8 @@ public class SolverInterface extends JFrame{
 		}else if(synchronizedCheckBox.isSelected()){
 			executeSynchronized();
 		}
-		
 	}
-	
+
 	public void executeSynchronized() {
 		InsaneInterface frame = new InsaneInterface(null);
 		frame.validate();
@@ -509,8 +415,8 @@ public class SolverInterface extends JFrame{
 			frameSize.width = screenSize.width;
 		frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
 		frame.setVisible(true);
-		
-		PersistenceAsXML p = new PersistenceAsXML();
+
+		PersistenceAsXML_XSD p = new PersistenceAsXML_XSD();
 		PersistenceAsInsane o = new PersistenceAsInsane();
 		if(isPathSet){
 			String aux = saveName.replace(".xml","");
@@ -521,10 +427,10 @@ public class SolverInterface extends JFrame{
 			PersistenceAsInsane.simpleName = aux;
 		}
 		p.fillInsaneFromFile(path);
-		
+
 		if(p.getSolution().getClass().getSimpleName().equals("EquilibriumPath")
 				||p.getSolution().getClass().getSimpleName().equals("SteadyState")){
-            solutionType = p.getSolution().getClass().getSimpleName();
+			solutionType = p.getSolution().getClass().getSimpleName();
 			new Thread(new IConsoleWriter(frame, p,o)).start();
 			if(this.synchSettings.isMeshStateOnOff()){
 				ShowMeshState meshState = new ShowMeshState(frame, p,o);
@@ -543,23 +449,22 @@ public class SolverInterface extends JFrame{
 			}
 			new Thread(new SolverClass(p,o)).start();
 		}
-		
+
 	}
-	
+
 	private class SynchronizedCheckBoxListener implements ActionListener{
 		public void actionPerformed(ActionEvent event){
 			if(synchronizedCheckBox.isSelected()){
 				synhcButton.setEnabled(true);
 			}else if(!synchronizedCheckBox.isSelected()){
 				synhcButton.setEnabled(false);
-				
 			}
 		}    
 	}
-	
-//	/**
-//	 * @param args the command line arguments
-//	 */
+
+	/**
+	* @param args the command line arguments
+	*/
 	public static void main(String args[]) {
 		java.awt.EventQueue.invokeLater(new Runnable() {
 			public void run() {
@@ -567,7 +472,7 @@ public class SolverInterface extends JFrame{
 			}
 		});
 	}
-	
+
 	/**
 	 * The method return the synchSettings.
 	 * @return Returns The synchSettings.
@@ -575,7 +480,7 @@ public class SolverInterface extends JFrame{
 	public SynchronizedSettings getSynchSettings() {
 		return synchSettings;
 	}
-	
+
 	/**
 	 * The method set the field synchSettings from the parameter synchSettings.
 	 * @param synchSettings The synchSettings to set.
@@ -584,51 +489,37 @@ public class SolverInterface extends JFrame{
 		this.synchSettings = synchSettings;
 	}
 
-	public PersistenceAsXML getPersistence() {
+	public PersistenceAsXML_XSD getPersistence() {
 		return persistence;
 	}
 
-	public void setPersistence(PersistenceAsXML persistence) {
+	public void setPersistence(PersistenceAsXML_XSD persistence) {
 		this.persistence = persistence;
 	}
 
-    public String getSaveName() {
-        return saveName;
-    }
+	public String getSaveName() {
+		return saveName;
+	}
 
-    public void setSaveName(String saveName) {
-        this.saveName = saveName;
-    }
+	public void setSaveName(String saveName) {
+		this.saveName = saveName;
+	}
 
-    public String getSavePath() {
-        return savePath;
-    }
+	public String getSavePath() {
+		return savePath;
+	}
 
-    public void setSavePath(String savePath) {
-        this.savePath = savePath;
-    }
+	public void setSavePath(String savePath) {
+		this.savePath = savePath;
+	}
 
-    public String getSolutionType() {
-        return solutionType;
-    }
+	public String getSolutionType() {
+		return solutionType;
+	}
 
-    public void setSolutionType(String solutionType) {
-        this.solutionType = solutionType;
-    }
-	
+	public void setSolutionType(String solutionType) {
+		this.solutionType = solutionType;
+	}
+
 //	******************************************************************************************    
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
