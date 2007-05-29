@@ -9,7 +9,7 @@
   
   <!-- The Basics -->
   <groupId>br.ufmg.dees.insane</groupId>
-  <artifactId>ui.rich.solver</artifactId>
+  <artifactId>ui.rich.solution</artifactId>
   <version>1.0-SNAPSHOT</version>
   <packaging>jar</packaging>
   <dependencies>
@@ -135,7 +135,7 @@
   
   <!-- More Project Information -->
   <name>Ui.Rich.InsaneSolver</name>
-  <description>Insane Rich Interface Solver</description>
+  <description>Insane Rich Interface Solution</description>
   <url>http://www.dees.ufmg.br/insane</url>
   <inceptionYear>2004</inceptionYear>
   <licenses>

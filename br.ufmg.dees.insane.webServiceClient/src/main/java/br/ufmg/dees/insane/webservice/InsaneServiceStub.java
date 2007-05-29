@@ -107,7 +107,8 @@
                         * @param param2
                     
                     */
-                    public br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolvedResponse getModelSolved(
+                    @SuppressWarnings("unchecked")
+					public br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolvedResponse getModelSolved(
 
                     br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved param2)
                     throws java.rmi.RemoteException
@@ -278,7 +279,8 @@
        /**
         *  A utility method that copies the namepaces from the SOAPEnvelope
         */
-       private java.util.Map getEnvelopeNamespaces(org.apache.axiom.soap.SOAPEnvelope env){
+       @SuppressWarnings("unchecked")
+	private java.util.Map getEnvelopeNamespaces(org.apache.axiom.soap.SOAPEnvelope env){
         java.util.Map returnMap = new java.util.HashMap();
         java.util.Iterator namespaceIterator = env.getAllDeclaredNamespaces();
         while (namespaceIterator.hasNext()) {
@@ -572,7 +574,8 @@
          /**
           * Util method to write an attribute without the ns prefix
           */
-          private void writeAttribute(java.lang.String namespace,java.lang.String attName,
+          @SuppressWarnings("unused")
+		private void writeAttribute(java.lang.String namespace,java.lang.String attName,
                                       java.lang.String attValue,javax.xml.stream.XMLStreamWriter xmlWriter) throws javax.xml.stream.XMLStreamException{
     	  	  if (namespace.equals(""))
         	  {
@@ -621,7 +624,8 @@
         * databinding method to get an XML representation of this object
         *
         */
-        public javax.xml.stream.XMLStreamReader getPullParser(javax.xml.namespace.QName qName){
+        @SuppressWarnings("unchecked")
+		public javax.xml.stream.XMLStreamReader getPullParser(javax.xml.namespace.QName qName){
 
 
         
@@ -666,7 +670,8 @@
         */
         public static GetModelSolved parse(javax.xml.stream.XMLStreamReader reader) throws java.lang.Exception{
             GetModelSolved object = new GetModelSolved();
-            int event;
+            @SuppressWarnings("unused")
+			int event;
             try {
                 
                 while (!reader.isStartElement() && !reader.isEndElement())
@@ -696,7 +701,8 @@
                 
                 // Note all attributes that were handled. Used to differ normal attributes
                 // from anyAttributes.
-                java.util.Vector handledAttributes = new java.util.Vector();
+                @SuppressWarnings("unused")
+				java.util.Vector handledAttributes = new java.util.Vector();
                 
                     
                     reader.next();
@@ -975,7 +981,8 @@
          /**
           * Util method to write an attribute without the ns prefix
           */
-          private void writeAttribute(java.lang.String namespace,java.lang.String attName,
+          @SuppressWarnings("unused")
+		private void writeAttribute(java.lang.String namespace,java.lang.String attName,
                                       java.lang.String attValue,javax.xml.stream.XMLStreamWriter xmlWriter) throws javax.xml.stream.XMLStreamException{
     	  	  if (namespace.equals(""))
         	  {
@@ -1024,7 +1031,8 @@
         * databinding method to get an XML representation of this object
         *
         */
-        public javax.xml.stream.XMLStreamReader getPullParser(javax.xml.namespace.QName qName){
+        @SuppressWarnings({ "unchecked", "unchecked" })
+		public javax.xml.stream.XMLStreamReader getPullParser(javax.xml.namespace.QName qName){
 
 
         
@@ -1063,7 +1071,8 @@
         */
         public static GetModelSolvedResponse parse(javax.xml.stream.XMLStreamReader reader) throws java.lang.Exception{
             GetModelSolvedResponse object = new GetModelSolvedResponse();
-            int event;
+            @SuppressWarnings("unused")
+			int event;
             try {
                 
                 while (!reader.isStartElement() && !reader.isEndElement())
@@ -1093,7 +1102,8 @@
                 
                 // Note all attributes that were handled. Used to differ normal attributes
                 // from anyAttributes.
-                java.util.Vector handledAttributes = new java.util.Vector();
+                @SuppressWarnings("unused")
+				java.util.Vector handledAttributes = new java.util.Vector();
                 
                     
                     reader.next();
@@ -1155,7 +1165,8 @@
         }
            
           
-            private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved param, boolean optimizeContent){
+            @SuppressWarnings("unused")
+			private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved param, boolean optimizeContent){
             
                      return param.getOMElement(br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved.MY_QNAME,
                                   org.apache.axiom.om.OMAbstractFactory.getOMFactory());
@@ -1163,7 +1174,8 @@
 
             }
         
-            private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolvedResponse param, boolean optimizeContent){
+            @SuppressWarnings("unused")
+			private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolvedResponse param, boolean optimizeContent){
             
                      return param.getOMElement(br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolvedResponse.MY_QNAME,
                                   org.apache.axiom.om.OMAbstractFactory.getOMFactory());
@@ -1187,7 +1199,8 @@
         /**
         *  get the default envelope
         */
-        private org.apache.axiom.soap.SOAPEnvelope toEnvelope(org.apache.axiom.soap.SOAPFactory factory){
+        @SuppressWarnings("unused")
+		private org.apache.axiom.soap.SOAPEnvelope toEnvelope(org.apache.axiom.soap.SOAPFactory factory){
         return factory.getDefaultEnvelope();
         }
 
@@ -1222,7 +1235,8 @@
 
 
     
-            private void setOpNameArray(){
+            @SuppressWarnings("unused")
+			private void setOpNameArray(){
             opNameArray = new javax.xml.namespace.QName[] {
             
             };
