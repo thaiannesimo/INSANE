@@ -107,14 +107,15 @@ public class SolverInterface extends JFrame{
 	 */
 	// <editor-fold defaultstate="collapsed" desc=" Generated Code ">                          
 	private void initComponents() {
-		this.setSize(new Dimension(755,245));
-		this.setMaximumSize(new Dimension(755,245));
-		this.setMinimumSize(new Dimension(755,245));
-		this.setPreferredSize(new Dimension(755,245));
+		this.setSize(new Dimension(755,250));
+		this.setMaximumSize(new Dimension(755,250));
+		this.setMinimumSize(new Dimension(755,250));
+		this.setPreferredSize(new Dimension(755,250));
 		this.setLocation(230,200);
 		this.setResizable(false);
 		this.setTitle("INSANE SOLVER");
-		this.setAlwaysOnTop(true);
+		this.toFront();
+		//this.setAlwaysOnTop(true);
 
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);

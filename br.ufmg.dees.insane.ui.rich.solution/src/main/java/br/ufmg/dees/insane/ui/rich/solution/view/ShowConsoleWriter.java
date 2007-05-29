@@ -31,6 +31,7 @@ package br.ufmg.dees.insane.ui.rich.solution.view;
 import javax.swing.JFrame;
 
 import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
+import br.ufmg.dees.insane.solution.EquilibriumPath;
 
 /**
  * This Class starts the console writer in case of non-synchronized process
@@ -54,8 +55,11 @@ public class ShowConsoleWriter implements Runnable{
 			console.setLocationRelativeTo(parent);
 			console.validate();
 			console.setVisible(true);
-			this.p.getSolution().addObserver(console);
-			this.p.getModel().addObserver(console);
+			if(this.p.getSolution() instanceof EquilibriumPath){
+				this.p.getSolution().addObserver(console);
+			}else{
+				this.p.getModel().addObserver(console);
+			}
 			console.toFront();
 
 	//	}catch (Exception e){

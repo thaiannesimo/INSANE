@@ -7,6 +7,9 @@
             */
 
             package br.ufmg.dees.insane.webservice.xsd;
+
+import javax.xml.stream.XMLStreamException;
+import javax.xml.stream.XMLStreamWriter;
             /**
             *  GetModelSolved bean class
             */
@@ -266,8 +269,9 @@
          /**
           * Util method to write an attribute without the ns prefix
           */
-          private void writeAttribute(java.lang.String namespace,java.lang.String attName,
-                                      java.lang.String attValue,javax.xml.stream.XMLStreamWriter xmlWriter) throws javax.xml.stream.XMLStreamException{
+          @SuppressWarnings("unused")
+		private void writeAttribute(String namespace,String attName,
+                                      String attValue,XMLStreamWriter xmlWriter) throws XMLStreamException{
     	  	  if (namespace.equals(""))
         	  {
         		  xmlWriter.writeAttribute(attName,attValue);
@@ -315,7 +319,8 @@
         * databinding method to get an XML representation of this object
         *
         */
-        public javax.xml.stream.XMLStreamReader getPullParser(javax.xml.namespace.QName qName){
+        @SuppressWarnings("unchecked")
+		public javax.xml.stream.XMLStreamReader getPullParser(javax.xml.namespace.QName qName){
 
 
         
@@ -360,7 +365,8 @@
         */
         public static GetModelSolved parse(javax.xml.stream.XMLStreamReader reader) throws java.lang.Exception{
             GetModelSolved object = new GetModelSolved();
-            int event;
+            @SuppressWarnings("unused")
+			int event;
             try {
                 
                 while (!reader.isStartElement() && !reader.isEndElement())
@@ -390,7 +396,8 @@
                 
                 // Note all attributes that were handled. Used to differ normal attributes
                 // from anyAttributes.
-                java.util.Vector handledAttributes = new java.util.Vector();
+                @SuppressWarnings("unused")
+				java.util.Vector handledAttributes = new java.util.Vector();
                 
                     
                     reader.next();

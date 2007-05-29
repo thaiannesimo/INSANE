@@ -15,7 +15,8 @@
         public class InsaneServiceMessageReceiverInOut extends org.apache.axis2.receivers.AbstractInOutSyncMessageReceiver{
 
 
-        public void invokeBusinessLogic(org.apache.axis2.context.MessageContext msgContext, org.apache.axis2.context.MessageContext newMsgContext)
+        @SuppressWarnings("static-access")
+		public void invokeBusinessLogic(org.apache.axis2.context.MessageContext msgContext, org.apache.axis2.context.MessageContext newMsgContext)
         throws org.apache.axis2.AxisFault{
 
         try {
@@ -67,7 +68,8 @@
         }
         
         //
-            private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.xsd.GetModelSolved param, boolean optimizeContent){
+            @SuppressWarnings("unused")
+			private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.xsd.GetModelSolved param, boolean optimizeContent){
             
                      return param.getOMElement(br.ufmg.dees.insane.webservice.xsd.GetModelSolved.MY_QNAME,
                                   org.apache.axiom.om.OMAbstractFactory.getOMFactory());
@@ -75,7 +77,8 @@
 
             }
         
-            private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.xsd.GetModelSolvedResponse param, boolean optimizeContent){
+            @SuppressWarnings("unused")
+			private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.xsd.GetModelSolvedResponse param, boolean optimizeContent){
             
                      return param.getOMElement(br.ufmg.dees.insane.webservice.xsd.GetModelSolvedResponse.MY_QNAME,
                                   org.apache.axiom.om.OMAbstractFactory.getOMFactory());
@@ -97,7 +100,8 @@
         /**
         *  get the default envelope
         */
-        private org.apache.axiom.soap.SOAPEnvelope toEnvelope(org.apache.axiom.soap.SOAPFactory factory){
+        @SuppressWarnings("unused")
+		private org.apache.axiom.soap.SOAPEnvelope toEnvelope(org.apache.axiom.soap.SOAPFactory factory){
         return factory.getDefaultEnvelope();
         }
 
@@ -136,7 +140,8 @@
         /**
         *  A utility method that copies the namepaces from the SOAPEnvelope
         */
-        private java.util.Map getEnvelopeNamespaces(org.apache.axiom.soap.SOAPEnvelope env){
+        @SuppressWarnings("unchecked")
+		private java.util.Map getEnvelopeNamespaces(org.apache.axiom.soap.SOAPEnvelope env){
         java.util.Map returnMap = new java.util.HashMap();
         java.util.Iterator namespaceIterator = env.getAllDeclaredNamespaces();
         while (namespaceIterator.hasNext()) {
@@ -146,7 +151,8 @@
         return returnMap;
         }
 
-        private org.apache.axis2.AxisFault createAxisFault(java.lang.Exception e) {
+        @SuppressWarnings("unused")
+		private org.apache.axis2.AxisFault createAxisFault(java.lang.Exception e) {
         org.apache.axis2.AxisFault f;
         Throwable cause = e.getCause();
         if (cause != null) {

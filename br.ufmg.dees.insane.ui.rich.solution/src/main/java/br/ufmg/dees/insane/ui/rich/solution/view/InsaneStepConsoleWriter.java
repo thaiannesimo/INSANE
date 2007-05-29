@@ -45,10 +45,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
-import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
-import br.ufmg.dees.insane.util.LoadCombination;
 
 
 public class InsaneStepConsoleWriter extends JFrame implements Observer {
@@ -88,7 +86,8 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		this.setMinimumSize(new Dimension(630,365));
 		this.setPreferredSize(new Dimension(630,365));
 		this.setResizable(false);
-		this.setAlwaysOnTop(true);
+		//this.setAlwaysOnTop(true);
+		this.toFront();
 
 		jPanel2 = new JPanel();
 		jPanel1 = new JPanel();
@@ -168,12 +167,12 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			this.textArea.append(s);
 		}else{
 			//System.out.println("Passou");
-			s = "Steady State \n";
+			//s = "Steady State \n";
 			//s = "Passou";
 			
 			//System.out.println(((LoadCombination)((FemModel)arg).getLoadCombinationsList().get(0)).getLabel());
 			
-			s+= "Solving for load Case no. "+"\n";
+			//s+= "Solving for load Case no. "+"\n";
 			
 			//s+= "File \"" + PersistenceAsXML_XSD.fileName + "\" successfully saved.\n";
 
