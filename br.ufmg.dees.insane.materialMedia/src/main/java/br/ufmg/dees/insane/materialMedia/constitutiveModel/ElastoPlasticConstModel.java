@@ -53,7 +53,10 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     private double EP_TOL = 1.0e-8; 
     
     /** The number maximum of iteractions.*/ 
-    private int EP_MAX_ITE = 30; 
+    private int EP_MAX_ITE = 30;
+    
+    /** The calculate stress for this constitutive model.*/
+    protected IVector stress;
     
     /** The plastic multiplier used in associative plasticity.*/
     public final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
@@ -78,6 +81,9 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     
     /** The dimension of Hessian of Lagrangian function.*/
     protected int dimA ;
+    
+    /** The converged stress used in associative plasticity.*/
+    public final String INITIAL_STRESS = "INITIAL_STRESS";
     
     /**Constructs this Constitutive Model.*/
     public ElastoPlasticConstModel()
@@ -119,14 +125,14 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     	this.check(am,mat);
         IMatrix aux1 = am.getDualInternalVariableOperator(mat.getPs());        
         IMatrix aux2 = aux1.inverse();
-        IVector stress= new IVector(am.getNumberOfDualInternalVariables());
+        stress= new IVector(am.getNumberOfDualInternalVariables());
         try{
-            this.ClosestPoint(e,aux1,aux2, am, mat, mp, stress, previous);
+            this.ClosestPoint(e,aux1,aux2, am, mat, mp, previous);
         }
         catch(ReturnNotAchieved exc){
             System.out.println(exc.getMessage() + "to try with cutting-plane");
             try{
-                this.CuttingPlane(e,aux1, am, mat, mp, stress, previous);  
+                this.CuttingPlane(e,aux1, am, mat, mp, previous);  
             }
             catch(ReturnNotAchieved ex){
                 System.out.println(ex.getMessage() + "the system exit"); 
@@ -191,7 +197,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
      * @param c1  The inverse of elastic constitutive matrix.
      * @return Returns the stress vector.
      */
-    private boolean ClosestPoint (IVector et, IMatrix c, IMatrix c1, AnalysisModel am, Material mat, HashMap<Object, Object> hm, IVector stress, HashMap<Object, Object> previous ) throws ReturnNotAchieved
+    private boolean ClosestPoint (IVector et, IMatrix c, IMatrix c1, AnalysisModel am, Material mat, HashMap<Object, Object> hm, HashMap<Object, Object> previous ) throws ReturnNotAchieved
     {
         boolean conv = true;
         double f, err;
@@ -294,7 +300,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
      * @param c1  The inverse of elastic constitutive matrix.
      * @return Returns the stress vector.
      */
-    private boolean CuttingPlane (IVector et, IMatrix c, AnalysisModel am, Material mat, HashMap<Object, Object> hm, IVector stress, HashMap<Object, Object> previous) throws ReturnNotAchieved
+    private boolean CuttingPlane (IVector et, IMatrix c, AnalysisModel am, Material mat, HashMap<Object, Object> hm, HashMap<Object, Object> previous) throws ReturnNotAchieved
     {
         boolean conv = true;
         double f, ddg;

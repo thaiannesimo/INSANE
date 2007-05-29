@@ -173,6 +173,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
      */
     public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     	this.dimA = am.getNumberOfDualInternalVariables() + this.getNumInternalVar(mat);
+    	previous.put(this.INITIAL_STRESS, new IVector(am.getNumberOfInternalVariables()));
     	previous.put(this.PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables())); 
         previous.put(this.ALPHA, new IVector(this.dimA));
         cv.put(this.ITE_PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
@@ -189,7 +190,9 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
      */
     public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
-        previous.put(this.PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
+    	this.dimA = am.getNumberOfDualInternalVariables() + this.getNumInternalVar(mat);
+    	previous.put(this.INITIAL_STRESS, new IVector(am.getNumberOfInternalVariables()));
+    	previous.put(this.PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
         previous.put(this.ALPHA, new IVector(this.dimA));
         cv.put(this.ITE_PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
         cv.put(this.ITE_ALPHA, new IVector(this.dimA));
@@ -261,7 +264,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
      */
     public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-        previous.put(this.PLASTIC_DEFORM, cv.get(this.ITE_PLASTIC_DEFORM));
+    	previous.put(this.INITIAL_STRESS, stress );
+    	previous.put(this.PLASTIC_DEFORM, cv.get(this.ITE_PLASTIC_DEFORM));
         previous.put(this.ALPHA, cv.get(this.ITE_ALPHA));
     }
 }
