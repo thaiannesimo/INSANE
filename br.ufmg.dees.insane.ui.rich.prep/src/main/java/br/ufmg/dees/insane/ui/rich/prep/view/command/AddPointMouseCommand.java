@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.geom.Point2D;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -66,7 +67,9 @@ public class AddPointMouseCommand implements Command, Cloneable {
 	/** The execute method.<br>
 	* It adds points using the mouse to enter its coords.
 	*/
-    public void execute() {
+    public void execute()
+    {
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	Point2D p2d = da.getWorldPoint();
     	String coords = "( " + p2d.getX() + " , " + p2d.getY() + " , 0.0 )";
     	
@@ -79,12 +82,11 @@ public class AddPointMouseCommand implements Command, Cloneable {
     		controller.getModel().update();
             da.repaint();
             ((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-            //intFrame.addToUndo((Command)this.clone());
-            ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Point added:  " + coords +
-            		"   [ left button = Add Point  /  rigth button = Cancel ].");
+            ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdPoint_msg1") + coords +
+            		bundle.getString("cmdAddPtCancel_msg2"));
         }
         else
-        	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("A point already exists in this position.");  	
+        	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdPoint_msg3"));  	
     }
     
 //*****************************************************************************
@@ -111,7 +113,6 @@ public class AddPointMouseCommand implements Command, Cloneable {
        try 
        {
            AddPointMouseCommand cmd = (AddPointMouseCommand)super.clone();
-           //cmd.newVertex = (Vertex)newVertex.clone();
            return cmd;
        }
        catch (CloneNotSupportedException e) {

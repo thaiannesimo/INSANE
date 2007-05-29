@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Cursor;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -34,8 +35,8 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 /** The redraw command.
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since January 2004
- * @version 10/05/2007
+ * @since March 2007
+ * @version 23/05/2007
  */
 public class CancelCommand implements Command {
 	
@@ -54,18 +55,21 @@ public class CancelCommand implements Command {
 	/** The execute method. */
     public void execute()
     {
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	Command repeatCmd = null;
     	Command lastCmd = ((InsaneInterface)intFrame.getOwner()).getLastCommand();
-    	//Command lastCmd = intFrame.getLastCommand();
     	
     	if (lastCmd instanceof AddLineMouseCommand)
-    		repeatCmd = new LineCommand(intFrame);
+    		repeatCmd = new DrawLineCommand(intFrame);
     	
     	if (lastCmd instanceof AddPolyLineMouseCommand)
-    		repeatCmd = new PolyLineCommand(intFrame);
+    		repeatCmd = new DrawPolyLineCommand(intFrame);
     	
     	if (lastCmd instanceof AddPointMouseCommand)
-    		repeatCmd = new PointCommand(intFrame);
+    		repeatCmd = new DrawPointCommand(intFrame);
+    	
+    	if (lastCmd instanceof AddRectangleMouseCommand)
+    		repeatCmd = new DrawRectangleCommand(intFrame);
     	  
         intFrame.getView().getController().compose();
 		intFrame.getView().getDrawingArea().removeAllCommands();
@@ -74,7 +78,7 @@ public class CancelCommand implements Command {
 		intFrame.getView().getDrawingArea().repaint();
     	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		intFrame.getController().getSelection().clear();
-		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("\nCANCEL  [ left button = Select  /  rigth button = Repeat ].");
+		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelectRepeat_msg1"));
 	}
 	
 //*****************************************************************************

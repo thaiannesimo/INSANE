@@ -102,7 +102,7 @@ public class SelectLineCommand implements Command {
 			da.setRepainting(false);
 			da.setShape(null);
 			
-        	selectObjects();
+        	this.selectObjects();
         	frame.getStatusBar().addText("\nEspecify the first point: ");
         	clicks = 0;
     	}

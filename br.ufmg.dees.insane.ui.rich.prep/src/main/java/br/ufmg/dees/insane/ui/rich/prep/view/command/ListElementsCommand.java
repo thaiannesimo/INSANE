@@ -32,9 +32,9 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 import javax.swing.JTextArea;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.dialogs.TextAreaDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.StatusBar;
-import br.ufmg.dees.insane.commons.view.TextAreaDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** This command lists the elements of the half-edge structure.

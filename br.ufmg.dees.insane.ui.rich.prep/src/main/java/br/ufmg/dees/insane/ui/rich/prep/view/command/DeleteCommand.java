@@ -30,6 +30,9 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
@@ -80,6 +83,7 @@ public class DeleteCommand implements Command, Cloneable {
     public void undo()
     {
     	ArrayList subListObj;
+    	Object obj;
     	
         ListIterator itr1 = objectsRemoved.listIterator();
         while (itr1.hasNext())
@@ -90,8 +94,24 @@ public class DeleteCommand implements Command, Cloneable {
         	ListIterator itr2 = subListObj.listIterator();
             while (itr2.hasNext())
             {
-            	controller.add(itr2.next());
-            }
+            	obj = itr2.next();
+            	
+            	if (obj instanceof Vertex)
+            	{
+            		Vertex v = (Vertex)obj;
+            		if (!controller.contains(v)) {controller.add(v); }
+            	}
+            	if (obj instanceof Edge)
+            	{
+            		Edge ed = (Edge)obj;
+            		if (!controller.contains(ed)) {controller.add(ed); }
+            	}
+            	if (obj instanceof Face)
+            	{
+            		Face fc = (Face)obj;
+            		if (!controller.contains(fc)) {controller.add(fc); }
+            	}            	
+            }// end While
         }
         intFrame.getView().getController().compose();
         controller.renumElements();

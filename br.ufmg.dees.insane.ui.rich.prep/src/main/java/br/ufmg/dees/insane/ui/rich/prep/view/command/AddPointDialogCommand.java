@@ -25,6 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.ResourceBundle;
+
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -42,7 +44,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * A command to add points using the mouse to enter its coords.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since November, 2006
- * @version 10/05/2007
+ * @version 28/05/2007
  */
 public class AddPointDialogCommand implements Command, Cloneable {
     
@@ -71,6 +73,7 @@ public class AddPointDialogCommand implements Command, Cloneable {
 	*/
     public void execute()
     {
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		if (!controller.contains(p3d))
 		{
             OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
@@ -81,14 +84,14 @@ public class AddPointDialogCommand implements Command, Cloneable {
 			da.repaint();
 			((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
 	        String coords = "( " + p3d.x + " , " + p3d.y + " , " + p3d.z + " )";
-	        ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("A point was added at:  " + coords);
+	        ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdPoint_msg1") + coords);
 		}
 		else
 		{
-			String msg = "This point already exists in the model.";
+			String msg = bundle.getString("cmdPoint_msg2");
 			((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);
-			JOptionPane.showMessageDialog(null, msg,
-					"Alert Message", JOptionPane.INFORMATION_MESSAGE);			
+			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg"),
+					                      JOptionPane.INFORMATION_MESSAGE);			
 		}
     }  
     

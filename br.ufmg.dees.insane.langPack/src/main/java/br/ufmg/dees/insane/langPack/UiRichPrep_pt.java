@@ -127,9 +127,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiVertex", "Vértice"},
 		{"uiEdge", "Aresta"},
 		{"uiFace", "Face"},
+		{"uiRegion", "Região"},
 		{"uiPolyline", "MultiAresta"},
+		{"uiRectangle", "Retangulo"},
 		{"uiQuadraticCurve", "Curva Quadrática"},
-		{"uiCubicCurve", "uiCurva Cubica"},
+		{"uiCubicCurve", "Curva Cubica"},
 		{"uiFrame", "Quadro 2d / 3d..."},
 		
 		// Menu Edit
@@ -145,6 +147,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMnuSelect", "Selecionar"},
 		{"uiSelect", "Um por um"},
 		{"uiSelectByLine", "Através de uma Linha"},
+		{"uiSelectByWindow", "Através de uma Janela"},
 		{"uiSelectAllFaces", "Todas as Faces"},
 		{"uiSelectAllEdges", "Todas as Arestas"},
 		{"uiSelectAllVertex", "Todos os Vértices"},
@@ -176,21 +179,43 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiTransfor", "Transformações..."},
 		
 		// Dialog Model Name
-		{"dlgModelName", "Nome:"},
+		{"dlgModelName_msg0", "Novo Modelo"},
+		{"dlgModelName_msg1", "Modelo"},
+		{"dlgModelName_msg2", "Nome:"},
 		{"dlgAlertMsg", "Mensagem de Alerta"},
 		
-		// Command Draw Edge
-		{"cmdLine_msg1", "Comando Desenha Aresta..."},
-		{"cmdLine_msg2", "Indique o primeiro ponto..."},
-		{"cmdLine_msg3", "  [ botão esquerdo = Adiciona Ponto  /  botão direito = Cancela ]."},
-		{"cmdLine_msg4", "Ponto existente  "},
-		{"cmdLine_msg5", "Novo Ponto"},
-		{"cmdLine_msg6", "Inserir um vértice na aresta "},
-		{"cmdLine_msg7", "Indique o segundo ponto: "},
-		{"cmdLine_msg8", "O ponto deve ser diferente..."},
+		// Command Draw Line
+		{"cmdLine_msg0", "Desenhando Múltiplas Arestas..."},
+		{"cmdLine_msg1", "Desenhando Arestas..."},
+		{"cmdLine_msg2", "Indique o primeiro vértice..."},
+		{"cmdLine_msg3", "Indique o próximo vértice..."},
+		{"cmdLine_msg4", "Existente: "},
+		{"cmdLine_msg5", "Vértice adicionado em "},
+		{"cmdLine_msg6", "Inserir vértice na aresta "},
+		{"cmdLine_msg7", "Indique o segundo vértice: "},
+		{"cmdLine_msg8", "O vértice deve ser diferente..."},
 		{"cmdLine_msg9", "Impossível. Já existe uma aresta entre estes vértices!"},
-				
 		
+		// Command Draw Point
+		{"cmdPoint_msg1", "Um vértice foi adicionado em:  "},
+		{"cmdPoint_msg2", "Este vértice já existe no modelo."},
+		{"cmdPoint_msg3", "Já existe um vértice nesta posição."},
+		{"cmdPoint_msg4", "Inserindo vértices... "},
+		
+		//Command Cancel
+		{"cmdSelectRepeat_msg1", "[ botão esquerdo = Seleciona  /  botão direito = Repete o último comando ]."},
+		{"cmdAddPtCancel_msg2",  "  [ botão esquerdo = Adiciona Ponto  /  botão direito = Cancela ]."},		
+		
+		//Command Draw Rectangle
+		{"cmdRectangle_msg1", "Retângulo: Primeiro Canto..."},
+		{"cmdRectangle_msg2", "Retângulo: Outro Canto (Botão Direito para Cancelar)."},
+		
+		//Command Draw Face
+		{"cmdFace_msg1", "Face: Primeiro Canto..."},
+		{"cmdFace_msg2", "Face: Outro Canto (Botão Direito para Cancelar)."},
+		
+		// Command Snap
+		{"cmdSnap_msg1", "A captura foi ativada novamente."}
 		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

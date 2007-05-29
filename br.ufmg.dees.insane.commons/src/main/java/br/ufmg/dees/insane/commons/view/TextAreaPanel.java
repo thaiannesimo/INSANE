@@ -39,6 +39,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
+import br.ufmg.dees.insane.commons.dialogs.TextAreaDialog;
+
 /**
  * A class representing console dialog on desktop.<br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque & Fonseca, Flavio

@@ -175,7 +175,7 @@ public class PlaneFrameDialog extends JDialog implements ActionListener {
         txtfZPlane.setHorizontalAlignment(JTextField.LEFT);
         txtfZPlane.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
-        txtfWidth = new JTextField("4.0");
+        txtfWidth = new JTextField("3.0");
         txtfWidth.setPreferredSize(new Dimension(w1, h1));
         txtfWidth.setHorizontalAlignment(JTextField.LEFT);
         txtfWidth.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);

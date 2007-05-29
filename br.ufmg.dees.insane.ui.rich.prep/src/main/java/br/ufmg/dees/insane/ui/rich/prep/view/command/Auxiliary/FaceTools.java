@@ -1,0 +1,174 @@
+/*
+ * > /*
+>  * INSANE - Interactive Structural Analysis Environment
+>  *
+>  * Copyright (C) 2003-2004
+>  * Universidade Federal de Minas Gerais
+>  * Escola de Engenharia
+>  * Departamento de Engenharia de Estruturas
+>  *
+>  * Author's email :     insane@dees.ufmg.br
+>  * Author's Website :   http://www.dees.ufmg.br/insane
+>  *
+>  * This program is free software; you can redistribute it and/or
+>  * modify it under the terms of the GNU General Public License
+>  * as published by the Free Software Foundation; either version 2
+>  * of the License, or any later version.
+>  *
+>  * This program is distributed in the hope that it will be useful,
+>  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+>  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+>  * GNU General Public License for more details.
+>  *
+>  * You should have received a copy of the GNU General Public License
+>  * along with this program; if not, write to the Free Software
+>  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
+> 1307, USA.
+ *
+ */
+
+package br.ufmg.dees.insane.ui.rich.prep.view.command.Auxiliary;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
+
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+
+/**
+ *
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 25/05/2007
+ * @version 25/05/2007
+ */
+public class FaceTools {
+	
+//  ****************************************************************************
+    
+    /** Returns the half edges that will be form the face.
+     * @param edgeList: a list of face's edges.
+     */
+	public static LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList)
+	{
+		// ETAPA 1:
+		// Monta uma lista com os vértices, na sequência em que as arestas
+		// foram selecionadas. O primeiro vértice é o vStart da primeira
+		// aresta.
+		Vertex vFirst = null;
+		Vertex vLast = null;
+		Vertex vi, vf;
+		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+		
+		vFirst = edgeList.get(0).getVStart();
+		vLast  = edgeList.get(0).getVEnd();
+		
+		vertexList.add(vFirst);
+
+		for (int i=1; i<edgeList.size(); i++)
+		{
+			vi = edgeList.get(i).getVStart();
+			vf = edgeList.get(i).getVEnd();
+			
+			if (vi.equals(vLast))
+			{
+				if(!vertexList.contains(vLast))
+				{
+					vertexList.add(vLast);
+				}
+				vertexList.add(vf);
+				vFirst = vi;
+				vLast = vf;
+			}
+			else if (vf.equals(vLast))
+			{
+				if(!vertexList.contains(vLast))
+				{					
+					vertexList.add(vLast);
+				}
+				vertexList.add(vi);
+				vFirst = vf;
+				vLast = vi;
+			}
+			else if (vi.equals(vFirst))
+			{
+				if(!vertexList.contains(vFirst))
+				{					
+					vertexList.add(vFirst);
+				}
+				vertexList.add(vf);
+				vFirst = vi;
+				vLast = vf;
+			}
+			else if (vf.equals(vFirst))
+			{
+				if(!vertexList.contains(vFirst))
+				{					
+					vertexList.add(vFirst);	
+				}
+				vertexList.add(vi);
+				vFirst = vf;
+				vLast = vi;
+			}
+		}// for
+		
+		if (vertexList.size() < edgeList.size()+1)
+		{
+			vertexList.add(vertexList.get(0));
+		}
+
+		//......................................................................
+		// ETAPA 2:
+		// Monta a lista de half edges que irá compor o Loop da face.
+		// É calculado o produto vetorial para verificar o sentido
+		// que as arestas foram selecionadas (horário ou anti-horário).
+		HalfEdge heL, heR;
+		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+		Vertex vI, vF;
+		Edge edge;
+		Vertex v1, v2, v3;
+		double deter;
+		
+		v1 = vertexList.get(0);
+		v2 = vertexList.get(1);
+		v3 = vertexList.get(2);
+		
+		deter = ComputationalGeometry.crossProduct(v1,v2,v3);
+		
+		
+		for (int i=0; i<vertexList.size()-1; i++)
+		{
+			vI 	 = vertexList.get(i);
+			vF   = vertexList.get(i+1);
+			for (int j=0; j<edgeList.size(); j++)
+			{
+				edge = edgeList.get(j);
+				heL = edge.getLeftHalfEdge();
+				heR = edge.getRightHalfEdge();
+				if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
+				{
+					if (deter > 0)
+					{
+						if (heL.getVertex().equals(vI))
+						{ heList.add(heL); }
+						else
+						{ heList.add(heR); }
+					}
+					else
+					{
+						if (heL.getVertex().equals(vI))
+							{ heList.add(heR); }
+						else
+							{ heList.add(heL); }	
+					}
+				}
+			}// end for j
+		}// end for i
+	
+		return heList;
+	}	    
+ 
+   
+//	****************************************************************************  
+}

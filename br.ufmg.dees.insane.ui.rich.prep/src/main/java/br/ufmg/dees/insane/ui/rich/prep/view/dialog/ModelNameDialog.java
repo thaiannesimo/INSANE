@@ -54,6 +54,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     private JTextField txtf_Model;
     private Container container;
     private InsaneInterface frame;
+    private ResourceBundle bundle;
     
 //-----------------------------------------------------------------------------
 //Construtor
@@ -61,8 +62,10 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     
     public ModelNameDialog(JFrame owner)
     {
-        super(owner, "New  Model", true);
+        super(owner, null, true);
         this.frame = (InsaneInterface)owner;
+        bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+        this.setTitle(bundle.getString("dlgModelName_msg0"));
         initialize();
         this.setSize(dimDialog);
 		this.setMinimumSize(dimDialog);
@@ -77,12 +80,12 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     /** Initializes the components of the dialog. */
     public void initialize()
     {   
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+    	
         int n_mdl = ModelList.modelList.size() + 1;
         
         //----------------------------------------------------------------------
         // TextFields
-        txtf_Model = new JTextField("Model "+n_mdl,15);
+        txtf_Model = new JTextField(bundle.getString("dlgModelName_msg1") + n_mdl,15);
         txtf_Model.setSize(dimTxtFields);
         txtf_Model.setMinimumSize(dimTxtFields);
         txtf_Model.setMaximumSize(dimTxtFields);
@@ -90,8 +93,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         
         //----------------------------------------------------------------------
         // Labels
-
-        JLabel lblModel = new JLabel(bundle.getString("dlgModelName"));
+        JLabel lblModel = new JLabel(bundle.getString("dlgModelName_msg2"));
         lblModel.setSize(dimLabels);
         lblModel.setMinimumSize(dimLabels);
         lblModel.setMaximumSize(dimLabels);

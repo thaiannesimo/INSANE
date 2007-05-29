@@ -124,7 +124,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     	validPoint = false;
     	Point2D po = null;
     	String msg = "";
-    	String mouseOptions = bundle.getString("cmdLine_msg3");
+    	String mouseOptions = bundle.getString("cmdAddPtCancel_msg2");
     	Object obj = null;
     	Vertex vStart, v1, v2;
 
@@ -200,7 +200,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
  						                   v2.getCoords().z + -c);
     				}
         			
-    	    		msg = bundle.getString("cmdLine_msg4") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
+    	    		msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
   			               + mouseOptions;
     	    		
     	    		pView = InquiryView.getPointTransformed(intFrame, p3d);

@@ -735,7 +735,6 @@ public class PrepControllerHE implements Controller {
 				selections.remove(index);
 				opKEV.removeEdge(edge);
 				sel.add(opKEV.getObjectsRemoved());
-				//sel.add(edge);
 				obj = edge;
 			}
 		}
@@ -761,6 +760,27 @@ public class PrepControllerHE implements Controller {
 		this.compose();
 		return sel;
     }
+    
+//  ****************************************************************************
+    
+    /** Verify if the model already contains an object. */
+    public boolean contains(Object obj)
+    {
+    	if (obj instanceof Vertex)
+    	{
+    		return this.contains((Vertex)obj);
+    	}
+    	if (obj instanceof Edge)
+    	{
+    		return this.contains((Edge)obj);
+    	}
+    	if (obj instanceof Face)
+    	{
+    		return this.contains((Face)obj);
+    	}
+    	return false;
+    }
+    
     
 //  ****************************************************************************
     
@@ -799,8 +819,46 @@ public class PrepControllerHE implements Controller {
         
 		return false;
     }
+        
+//  ****************************************************************************
     
- 
+    /** Verify if the model already contains one point 3d. */
+    public boolean contains(IPoint3d p3d)
+    { 	
+    	IPoint3d p;
+        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+        ListIterator itr = plnSub.getVertexList().listIterator();
+        while(itr.hasNext())
+        {
+            p = ((Vertex)itr.next()).getCoords();
+            if ((p.x == p3d.x) & (p.y == p3d.y) & (p.z == p3d.z))
+            {
+            	return true;
+            }
+        }
+        return false;
+    }
+    
+    
+//  ****************************************************************************
+    
+    /** Verify if the model already contains a vertex. */
+    public boolean contains(Vertex v)
+    { 	
+    	Vertex vert;
+        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+        ListIterator itr = plnSub.getVertexList().listIterator();
+        while(itr.hasNext())
+        {
+            vert = (Vertex)itr.next();
+            if (v.equals(vert))
+            {
+            	return true;
+            }
+        }
+        return false;
+    }
+    
 //  ****************************************************************************
     
     /** Verify if the model already contains one edge. */
@@ -826,26 +884,7 @@ public class PrepControllerHE implements Controller {
         }
         return false;    	
     	
-    }    
-    
-//  ****************************************************************************
-    
-    /** Verify if the model already contains one point 3d. */
-    public boolean contains(IPoint3d p3d)
-    { 	
-    	IPoint3d p;
-        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-        ListIterator itr = plnSub.getVertexList().listIterator();
-        while(itr.hasNext())
-        {
-            p = ((Vertex)itr.next()).getCoords();
-            if ((p.x == p3d.x) & (p.y == p3d.y) & (p.z == p3d.z))
-            {
-            	return true;
-            }
-        }
-        return false;
-    }
+    }     
     
 //  ****************************************************************************
     
@@ -1213,7 +1252,7 @@ public class PrepControllerHE implements Controller {
 //  ****************************************************************************
     
     /** Return the list of the point draw */
-    public ArrayList getPointsDraw()
+    public ArrayList<Draw> getPointsDraw()
     {
     	return this.pointsDrawList;
     }    

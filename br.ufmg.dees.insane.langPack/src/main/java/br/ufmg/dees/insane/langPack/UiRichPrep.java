@@ -127,9 +127,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiVertex", "Vertex"},
 		{"uiEdge", "Edge"},
 		{"uiFace", "Face"},
+		{"uiRegion", "Region"},
 		{"uiPolyline", "PolyEdge"},
+		{"uiRectangle", "Rectangle"},
 		{"uiQuadraticCurve", "Quadratic Curve"},
-		{"uiCubicCurve", "uiCubic Curve"},
+		{"uiCubicCurve", "Cubic Curve"},
 		{"uiFrame", "2d / 3d Frame..."},
 				
 		// Menu Edit
@@ -145,13 +147,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMnuSelect", "Select"},
 		{"uiSelect", "One by one"},
 		{"uiSelectByLine", "Select by Line"},
+		{"uiSelectByWindow", "Select by Window"},
 		{"uiSelectAllFaces", "Select All Faces"},
 		{"uiSelectAllEdges", "Select All Edges"},
 		{"uiSelectAllVertex", "Select All Vertex"},
 		{"uiSelectAll", "Select All"},
 		{"uiUnselectAll", "Unselect All"},
 		
-
 		// Menu View
 		{"uiMnuView", "View"},
 		{"uiAddView", "Add a View"},
@@ -176,20 +178,43 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiTransfor", "Transformations..."},
 		
 		// Dialog Model Name
-		{"dlgModelName", "Name:"},
+		{"dlgModelName_msg0", "New  Model"},
+		{"dlgModelName_msg1", "Model"},
+		{"dlgModelName_msg2", "Name:"},
 		{"dlgAlertMsg", "Alert Message"},
 		
-		// Command Draw Edge
-		{"cmdLine_msg1", "Draw Edge command..."},
-		{"cmdLine_msg2", "Especify the first point..."},
-		{"cmdLine_msg3", "  [ left button = Add Point  /  rigth button = Cancel ]."},
-		{"cmdLine_msg4", "Exist point  "},
-		{"cmdLine_msg5", "New point"},
+		// Command Draw Line / Polyline
+		{"cmdLine_msg0", "Drawing PolyEdges..."},
+		{"cmdLine_msg1", "Drawing Edges..."},
+		{"cmdLine_msg2", "Especify the first vertex..."},
+		{"cmdLine_msg3", "Especify the next vertex..."},
+		{"cmdLine_msg4", "Exist: "},
+		{"cmdLine_msg5", "Vertex added at "},
 		{"cmdLine_msg6", "Insert vertex at edge "},
-		{"cmdLine_msg7", "Especify the second point: "},
-		{"cmdLine_msg8", "The point must be diferent..."},
-		{"cmdLine_msg9", "Impossible. Already exist a edge between this points!"},
+		{"cmdLine_msg7", "Especify the second vertex: "},
+		{"cmdLine_msg8", "The vertex must be diferent..."},
+		{"cmdLine_msg9", "Impossible. Already exist a edge between this vertex!"},
 		
+		// Command Draw Point
+		{"cmdPoint_msg1", "A vertex was added at:  "},
+		{"cmdPoint_msg2", "This vertex already exist in the model."},
+		{"cmdPoint_msg3", "Already exist a vertex in this position."},
+		{"cmdPoint_msg4", "Insert a vertex at... "},
+		
+		//Command Cancel
+		{"cmdSelectRepeat_msg1", "[ left button = Select  /  right button = Repeat last command ]."},
+		{"cmdAddPtCancel_msg2",  "  [ left button = Add Point  /  right button = Cancel ]."},
+		
+		//Command Draw Rectangle
+		{"cmdRectangle_msg1", "Rectangle: First Corner..."},
+		{"cmdRectangle_msg2", "Rectangle: Other Corner (Right Button to Cancel)."},
+		
+		//Command Draw Face
+		{"cmdFace_msg1", "Face: First Corner..."},
+		{"cmdFace_msg2", "Face: Other Corner (Right Button to Cancel)."},
+		
+		// Command Snap
+		{"cmdSnap_msg1", "The Snap was activated again."}
 		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
