@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
+import java.awt.Rectangle;
 import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
@@ -40,10 +41,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -59,10 +58,9 @@ public class SelectWindowCommand implements Command {
     private DrawingArea da;
     private ArrayList<Draw> pointsDrawList;
     private ArrayList<Draw> linesDrawList;
-    private ArrayList<Object> selection;
 	private Rectangle2D rec2d;
     private int clicks = 0;
-	private Point2D pW1, pW2;
+	private Point pV1, pV2;
     
 //  *****************************************************************************
     
@@ -79,16 +77,15 @@ public class SelectWindowCommand implements Command {
     
 	public void execute()
     {
-    	this.selection = this.controller.getSelection();
     	this.pointsDrawList = this.controller.getPointsDraw();
     	this.linesDrawList = this.controller.getLinesDraw();
     	clicks++;
-    	Point2D p2d = new Point2D.Double();
-    	p2d = da.getWorldPoint();
+    	Point pView = new Point();
+    	pView = da.getViewPoint();
 
     	if (clicks == 1)
     	{
-        	pW1 = p2d;
+        	pV1 = pView;
             PreviewZoomCommand pz = new PreviewZoomCommand(intFrame);
             pz.setInitialPoint(intFrame.getView().getDrawingArea().getViewPoint());
     		da.setMovedCommand(pz);
@@ -97,16 +94,15 @@ public class SelectWindowCommand implements Command {
     	}
     	if (clicks == 2)
     	{
-        	pW2 = p2d;   
+        	pV2 = pView;   
         	da.setMovedCommand(null);
         	da.setRepainting(false);
         	da.setShape(null);
-        	rec2d = new Rectangle2D.Double(Math.min(pW1.getX(), pW2.getX()),
-    				Math.min(pW1.getY(), pW2.getY()),
-    				Math.max(pW1.getX(), pW2.getX()),
-    				Math.max(pW1.getY(), pW2.getY())
+        	rec2d = new Rectangle((int)Math.min(pV1.getX(), pV2.getX()),
+        			(int)Math.min(pV1.getY(), pV2.getY()),
+        			(int)Math.abs(pV1.getX()- pV2.getX()),
+        			(int)Math.abs(pV1.getY()- pV2.getY())
     				);
-
         	this.selectObjects();
         	frame.getStatusBar().addText("First corner...");
         	clicks = 0;
@@ -117,62 +113,35 @@ public class SelectWindowCommand implements Command {
     
     private void selectObjects()
     {
-    	Point2D p2d;
-    	Point p1, p2;
     	int cont = 0;
     	Draw draw;
-    	Vertex vert;
-    	Edge edge;
     	Line2D ln2d;
 
-    	// verifica os vértices dentro da janela.
-        ArrayList<Point> pointsList = new ArrayList<Point>(); 
-    	
     	ListIterator itrP = pointsDrawList.listIterator();
     	while (itrP.hasNext())
     	{
     		draw = (Draw)itrP.next();
-    		vert = (Vertex)draw.getRepresents();
-    		p1 = InquiryView.getPointTransformed(intFrame, vert.getCoords());
-    		pointsList.add(p1);
-    	}  
-    		   	
-    	for (int i=0; i<pointsList.size(); i++)
-    	{
-    		p2d = da.getWorldPoint(pointsList.get(i));
-    		if (rec2d.contains(p2d.getX(), p2d.getY()))
+    		if (rec2d.contains(draw.getLocation()))
     		{
-    			draw = pointsDrawList.get(i);
     			draw.setSelected(true);
-    			selection.add(draw.getRepresents());
     			cont++;
     		}
-    	}    	
-    	
+    	}  
     	
     	// verifica as arestas dentro da janela.
-    	ArrayList<Line2D> lines2dList = new ArrayList<Line2D>();
     	ListIterator itrL = linesDrawList.listIterator();
     	while (itrL.hasNext())
     	{
     		draw = (Draw)itrL.next();
-    		edge = (Edge)draw.getRepresents();
-    		p1 = InquiryView.getPointTransformed(intFrame, edge.getVStart().getCoords());
-    		p2 = InquiryView.getPointTransformed(intFrame, edge.getVEnd().getCoords());
-    		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
-    		lines2dList.add(ln2d);
-    	}
-    	
-    	for (int j=0; j<lines2dList.size(); j++)
-    	{
-    		if (rec2d.intersectsLine(lines2dList.get(j)) == true)	
+    		ln2d = new Line2D.Double(new Point2D.Double(((LineDraw)draw).getX1(),((LineDraw)draw).getY1()),
+    				new Point2D.Double(((LineDraw)draw).getX2(),((LineDraw)draw).getY2()));
+    		if (rec2d.intersectsLine(ln2d) == true)	
     		{
-    			draw = linesDrawList.get(j);
     			draw.setSelected(true);
-    			selection.add(draw.getRepresents());
     			cont++;
     		}
     	}
+    	
     	
     	if (cont > 0)
     	{
