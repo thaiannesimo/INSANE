@@ -45,6 +45,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
+import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 
@@ -59,7 +60,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 	private JLabel jLabel1;
 	private JPanel jPanel1;
 	private JPanel jPanel2;
-	private JScrollPane jScrollPane1;
+	private JScrollPane textAreaScrollPane;
 	private JTextArea textArea;
 	private int cont;
 	// End of variables declaration
@@ -86,12 +87,11 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		this.setMinimumSize(new Dimension(630,365));
 		this.setPreferredSize(new Dimension(630,365));
 		this.setResizable(false);
-		//this.setAlwaysOnTop(true);
 		this.toFront();
 
 		jPanel2 = new JPanel();
 		jPanel1 = new JPanel();
-		jScrollPane1 = new JScrollPane();
+		textAreaScrollPane = new JScrollPane();
 		textArea = new JTextArea();
 		closeButton = new JButton();
 		jLabel1 = new JLabel();
@@ -104,15 +104,15 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		jPanel1.setLayout(new java.awt.GridLayout());
 
 		jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Console"));
-		jScrollPane1.setBackground(new java.awt.Color(0, 0, 0));
-		jScrollPane1.setForeground(new java.awt.Color(0, 255, 0));
+		textAreaScrollPane.setBackground(new java.awt.Color(0, 0, 0));
+		textAreaScrollPane.setForeground(new java.awt.Color(0, 255, 0));
 		textArea.setBackground(new java.awt.Color(0, 0, 0));
 		textArea.setColumns(20);
 		textArea.setForeground(new java.awt.Color(0, 255, 0));
 		textArea.setRows(5);
-		jScrollPane1.setViewportView(textArea);
+		textAreaScrollPane.setViewportView(textArea);
 
-		jPanel1.add(jScrollPane1);
+		jPanel1.add(textAreaScrollPane);
 
 		getContentPane().add(jPanel1);
 		jPanel1.setBounds(10, 30, 610, 250);
@@ -163,25 +163,17 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 
 			s+= "File \"" + PersistenceAsXML_XSD.fileName + "\" successfully saved.\n";
 
-			this.jScrollPane1.getVerticalScrollBar().setValue(textArea.getHeight()+50);
+			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
 			this.textArea.append(s);
 		}else{
-			//System.out.println("Passou");
-			//s = "Steady State \n";
-			//s = "Passou";
-			
-			//System.out.println(((LoadCombination)((FemModel)arg).getLoadCombinationsList().get(0)).getLabel());
-			
-			//s+= "Solving for load Case no. "+"\n";
-			
-			//s+= "File \"" + PersistenceAsXML_XSD.fileName + "\" successfully saved.\n";
+			s = "Steady State \n";
+			s+= "Solved for load Case no. "+((FemModel)o).getLoadCombinationsList().get(cont).getLabel()+"\n";
+			s+= "File \"" + PersistenceAsXML_XSD.fileName + "\" successfully saved.\n";
 
-			this.jScrollPane1.getVerticalScrollBar().setValue(textArea.getHeight()+50);
+			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
 			this.textArea.append(s);
 			cont++;
 		}
-
-
 	}
 
 	public JTextArea getTextArea() {
@@ -190,6 +182,14 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 
 	public void setTextArea(JTextArea textArea) {
 		this.textArea = textArea;
+	}
+
+	public JScrollPane getTextAreaScrollPane() {
+		return textAreaScrollPane;
+	}
+
+	public void setTextAreaScrollPane(JScrollPane textAreaScrollPane) {
+		this.textAreaScrollPane = textAreaScrollPane;
 	}
 
 //	*****************************************************************************

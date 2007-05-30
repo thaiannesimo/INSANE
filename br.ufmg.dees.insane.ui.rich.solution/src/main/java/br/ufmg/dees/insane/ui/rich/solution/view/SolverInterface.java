@@ -369,29 +369,105 @@ public class SolverInterface extends JFrame{
 				PersistenceAsInsane.fileName = aux;
 				PersistenceAsInsane.simpleName = aux;
 				if(binCheckBox.isSelected() && xmlCheckBox.isSelected()){
-					ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
+					final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
 					SolverClass solver = new SolverClass(persistence,o);
 					solver.setBinObj(true);
 					solver.setXML(true);
 					solutionType = persistence.getSolution().getClass().getSimpleName();
-					new Thread(console).start();
-					new Thread(solver).start();
+					Thread t1 = new Thread(console);
+					final Thread t2 = new Thread(solver);
+					t1.start();
+					t2.start();
+					Thread n = new Thread() {
+						public void run() {
+							String str = "Start solve";
+							console.getConsole().getTextArea().append(str+"\n");
+							while(t2.isAlive()){
+								try {
+									sleep(100);
+								} catch (InterruptedException e) {
+									// TODO Auto-generated catch block
+									e.printStackTrace();
+								}
+							}
+							console.getConsole().getTextArea().append("End solve \n");
+							console.getConsole().getTextArea().append("\n");
+							console.getConsole().getTextArea().append("\n");
+							console.getConsole().getTextArea().append("\n");
+							console.getConsole().getTextArea().append("...");
+							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
+									console.getConsole().getTextArea().getHeight()+50);
+						}
+					};
+					n.start();
+					
 				}else if(binCheckBox.isSelected() && !xmlCheckBox.isSelected()){
-					ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
+					final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
 					SolverClass solver = new SolverClass(persistence,o);
 					solver.setBinObj(true);
 					solver.setXML(false);
 					solutionType = persistence.getSolution().getClass().getSimpleName();
-					new Thread(console).start();
-					new Thread(solver).start();
+					Thread t1 = new Thread(console);
+					final Thread t2 = new Thread(solver);
+					t1.start();
+					t2.start();
+					
+					Thread n = new Thread() {
+						public void run() {
+							String str = "Start solve";
+							console.getConsole().getTextArea().append(str+"\n");
+							while(t2.isAlive()){
+								try {
+									sleep(100);
+								} catch (InterruptedException e) {
+									// TODO Auto-generated catch block
+									e.printStackTrace();
+								}
+							}
+							console.getConsole().getTextArea().append("End solve \n");
+							console.getConsole().getTextArea().append("\n");
+							console.getConsole().getTextArea().append("\n");
+							console.getConsole().getTextArea().append("\n");
+							console.getConsole().getTextArea().append("...");
+							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
+									console.getConsole().getTextArea().getHeight()+50);
+						}
+					};
+					n.start();
+					
 				}else if(!binCheckBox.isSelected()&& xmlCheckBox.isSelected()){
-					ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
+					final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
 					SolverClass solver = new SolverClass(persistence,o);
 					solver.setBinObj(false);
 					solver.setXML(true);
 					solutionType = persistence.getSolution().getClass().getSimpleName();
-					new Thread(console).start();
-					new Thread(solver).start();
+					Thread t1 = new Thread(console);
+					final Thread t2 = new Thread(solver);
+					t1.start();
+					t2.start();
+					
+					Thread n = new Thread() {
+						public void run() {
+							String str = "Start solve";
+							console.getConsole().getTextArea().append(str+"\n");
+							while(t2.isAlive()){
+								try {
+									sleep(100);
+								} catch (InterruptedException e) {
+									// TODO Auto-generated catch block
+									e.printStackTrace();
+								}
+							}
+							console.getConsole().getTextArea().append("End solve \n");
+							console.getConsole().getTextArea().append("\n");
+							console.getConsole().getTextArea().append("\n");
+							console.getConsole().getTextArea().append("\n");
+							console.getConsole().getTextArea().append("...");
+							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
+									console.getConsole().getTextArea().getHeight()+50);
+						}
+					};
+					n.start();
 				}
 			}else{
 				JLabel message = new JLabel();

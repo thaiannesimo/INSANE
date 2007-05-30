@@ -50,8 +50,8 @@ public class ShowConsoleWriter implements Runnable{
 	}
 
 	public void run() {
-		//try{
-		//	Thread.sleep(100);
+		try{
+			//Thread.sleep(100);
 			console.setLocationRelativeTo(parent);
 			console.validate();
 			console.setVisible(true);
@@ -62,9 +62,9 @@ public class ShowConsoleWriter implements Runnable{
 			}
 			console.toFront();
 
-	//	}catch (Exception e){
-		//	System.out.println("Thread error 1");
-		//}
+		}catch (Exception e){
+			System.out.println("Thread error 1");
+		}
 	}
 
 	public InsaneStepConsoleWriter getConsole() {
