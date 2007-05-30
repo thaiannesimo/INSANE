@@ -46,11 +46,8 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
 	private static final long serialVersionUID = 1L;
 	
 	/** The tolerance used to verify plastification.*/ 
-    private double PVM_TOL = 1.0e-6;
-    
-    /** The calculate stress for this constitutive model.*/
-    private IVector stress;
-    
+    private double PVM_TOL = 1.0e-6;    
+      
     /** The plastic multiplier used in associative plasticity.*/
     public final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";    
      
@@ -64,7 +61,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
     public final String PLASTIC_DEFORM = "PLASTIC_DEFORM";
     
     /** The converged stress used in associative plasticity.*/
-    public final String INITIAL_STRESS = "INITIAL_STRESS";
+    public final String CONVERGED_STRESS = "CONVERGED_STRESS";
     
     /** The converged total deformation used in associative plasticity.*/
     public final String TOTAL_DEFORM = "TOTAL_DEFORM";
@@ -96,12 +93,13 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
         double coeff = 1.5 * ((Double)hm.get(this.INC_PLASTIC_MULTIPLIER)).doubleValue()/ (((PolarVonMises)mat).getMaterialValues(((PolarVonMises)mat).YIELDING).doubleValue() + ((PolarVonMises)mat).getMaterialValues(((PolarVonMises)mat).HARDENING_MODULUS).doubleValue()* ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue());
         IMatrix P = am.getPMatrix();
         IMatrix H1 = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
+        H1.setZero();
         P.scale(coeff);
         H1.add(c1,P);
         IMatrix H = H1.inverse();
         IVector HdFdSig = H.mul(((IVector)hm.get(this.dFdSIG)));
         double denom = ((IVector)hm.get(this.dFdSIG)).dot(HdFdSig);
-        denom += 1.0 / (1.0/((PolarVonMises)mat).getMaterialValues(((PolarVonMises)mat).HARDENING_MODULUS).doubleValue() - ((Double)hm.get(this.INC_PLASTIC_MULTIPLIER)).doubleValue()/(((PolarVonMises)mat).getMaterialValues(((PolarVonMises)mat).YIELDING).doubleValue() + ((PolarVonMises)mat).getMaterialValues(((PolarVonMises)mat).HARDENING_MODULUS).doubleValue()* ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()));
+        denom += 1.0 / ((1.0/((PolarVonMises)mat).getMaterialValues(((PolarVonMises)mat).HARDENING_MODULUS).doubleValue()) - (((Double)hm.get(this.INC_PLASTIC_MULTIPLIER)).doubleValue()/(((PolarVonMises)mat).getMaterialValues(((PolarVonMises)mat).YIELDING).doubleValue() + ((PolarVonMises)mat).getMaterialValues(((PolarVonMises)mat).HARDENING_MODULUS).doubleValue()* ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue())));
         for(int i=0; i<am.getNumberOfInternalVariables(); i++)
             for(int j=0; j<am.getNumberOfInternalVariables(); j++)
                 Ct.setElement(i,j,H.getElement(i,j)- (HdFdSig.getElement(i)*HdFdSig.getElement(j)/denom));         
@@ -123,12 +121,12 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
     	this.check(am,mat);    	
     	IVector ep = ((IVector)((IVector)previous.get(this.PLASTIC_DEFORM)).clone());
     	mp.put(this.PLASTIC_MULTIPLIER, previous.get(this.PLASTIC_MULTIPLIER));
-        stress = new IVector(am.getNumberOfDualInternalVariables());
+        IVector stress = new IVector(am.getNumberOfDualInternalVariables());
         IVector incEt = new IVector(am.getNumberOfDualInternalVariables());
         IMatrix c = am.getDualInternalVariableOperator(mat.getPs());
         incEt.sub(et, ((IVector)previous.get(this.TOTAL_DEFORM)));
         stress.mul(c,incEt);
-        this.stress.add(((IVector)previous.get(this.INITIAL_STRESS)));
+        stress.add(((IVector)previous.get(this.CONVERGED_STRESS)));
         mp.put(this.TOTAL_DEFORM, et);
         double f = this.yieldFunction(stress, am, mat, mp);
         if(f > this.PVM_TOL){
@@ -138,18 +136,20 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
                 for(int j=0; j<am.getNumberOfInternalVariables(); j++)
                     denom += ((IVector)mp.get(this.dFdSIG)).getElement(i)* c.getElement(i,j)* ((IVector)mp.get(this.dFdSIG)).getElement(j);
             mp.put(this.INC_PLASTIC_MULTIPLIER, f / denom);
-            mp.put(this.PLASTIC_MULTIPLIER, ((Double)mp.get(this.PLASTIC_MULTIPLIER)).doubleValue() + ((Double)mp.get(this.INC_PLASTIC_MULTIPLIER)).doubleValue());          
+            mp.put(this.PLASTIC_MULTIPLIER, ((Double)mp.get(this.PLASTIC_MULTIPLIER)).doubleValue() + ((Double)mp.get(this.INC_PLASTIC_MULTIPLIER)).doubleValue());
             for(int i=0; i<am.getNumberOfInternalVariables(); i++){
                 for(int j=0; j<am.getNumberOfInternalVariables(); j++)
                     stress.setElement(i,stress.getElement(i) - ((Double)mp.get(this.INC_PLASTIC_MULTIPLIER)).doubleValue() * c.getElement(i,j)* ((IVector)mp.get(this.dFdSIG)).getElement(j));
                 ep.setElement(i,ep.getElement(i)+((Double)mp.get(this.INC_PLASTIC_MULTIPLIER)).doubleValue()*((IVector)mp.get(this.dFdSIG)).getElement(i));
             }
+            mp.put(this.CONVERGED_STRESS, stress);
             mp.put(this.PLASTIC_DEFORM, ep);
         }
         else{
         	IVector ee = new IVector(am.getNumberOfDualInternalVariables());
             ee.sub(et,ep);
             stress.mul(c,ee);
+            mp.put(this.CONVERGED_STRESS, stress);
         	mp.put(this.INC_PLASTIC_MULTIPLIER, 0.0);
         }
         return stress;
@@ -201,10 +201,11 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
 		}catch (MaterialNotValid e) {
 			e.printStackTrace();
 		}
-		previous.put(this.INITIAL_STRESS, new IVector(am.getNumberOfInternalVariables()));
+		previous.put(this.CONVERGED_STRESS, new IVector(am.getNumberOfInternalVariables()));
         previous.put(this.PLASTIC_DEFORM, new IVector(am.getNumberOfInternalVariables()));
         previous.put(this.PLASTIC_MULTIPLIER, new Double(0.0));
         previous.put(this.TOTAL_DEFORM, new IVector(am.getNumberOfInternalVariables()));
+        cv.put(this.CONVERGED_STRESS, new IVector(am.getNumberOfInternalVariables()));
         cv.put(this.TOTAL_DEFORM, new IVector(am.getNumberOfInternalVariables()));
         cv.put(this.PLASTIC_DEFORM, new IVector(am.getNumberOfInternalVariables()));
         cv.put(this.PLASTIC_MULTIPLIER, new Double(0.0));        
@@ -222,8 +223,9 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
      */
     public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+    	cv.put(this.INC_PLASTIC_MULTIPLIER, 0.0);
     	previous.put(this.TOTAL_DEFORM, cv.get(this.TOTAL_DEFORM));
-    	previous.put(this.INITIAL_STRESS, stress );
+    	previous.put(this.CONVERGED_STRESS, cv.get(this.CONVERGED_STRESS) );
     	previous.put(this.PLASTIC_DEFORM, cv.get(this.PLASTIC_DEFORM));
         previous.put(this.PLASTIC_MULTIPLIER, cv.get(this.PLASTIC_MULTIPLIER));
     }
@@ -232,14 +234,14 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfVariables()
      */
     public int getNumberOfVariables() {
-        return 4;
+        return 5;
     }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfPreviousVariables()
      */
     public int getNumberOfPreviousVariables(){
-        return 2;
+        return 4;
     }
     
     /** Returns the yield function value from a given state of stress and internal variable. 
