@@ -33,13 +33,13 @@ import java.util.ListIterator;
 
 import javax.swing.JFrame;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.EquationsDraw;
 import br.ufmg.dees.insane.draw.GridEquationsDraw;
 import br.ufmg.dees.insane.model.disc.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
 
 /**
  * @author Nicoliello, Renata & Pitangueira, Roque

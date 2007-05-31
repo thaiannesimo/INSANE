@@ -39,7 +39,7 @@ import java.awt.Toolkit;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_controller.XYPlotController;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
@@ -52,7 +52,7 @@ public class SequenceSettingsDialog extends TabbedDialog{
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private InterfaceXYPlot parent;
+	private InternalInterfaceXYPlot parent;
     /**
 	 * @uml.property  name="seqDialog"
 	 * @uml.associationEnd  multiplicity="(0 -1)"
@@ -66,7 +66,7 @@ public class SequenceSettingsDialog extends TabbedDialog{
      * @param parent The parent of the class.
      * @see xyplot_view.Interface
      */
-    public SequenceSettingsDialog(InterfaceXYPlot parent, ViewState s) {
+    public SequenceSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
         this.parent = parent;
         state = (XYPlotViewState)s;
         seqDialog = new SequenceDialog[state.getNumberOfSequencesViewStates()];

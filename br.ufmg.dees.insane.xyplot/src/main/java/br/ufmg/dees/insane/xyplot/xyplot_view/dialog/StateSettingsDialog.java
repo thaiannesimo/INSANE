@@ -47,7 +47,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.LastZoomCommand;
@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.command.ZoomAllCommand;
 /**
  * A class representing creation dialog on screen.<br> This dialog is provided by some tabs like limits, grid and General settings.<br>
  * @author  Penna Samuel & Pitangueira, Roque
- * @see xyplot_view.InterfaceXYPlot
+ * @see xyplot_view.InternalInterfaceXYPlot
  * @since  april 2004
  */
 public final class StateSettingsDialog extends TabbedDialog {
@@ -65,7 +65,7 @@ public final class StateSettingsDialog extends TabbedDialog {
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private InterfaceXYPlot parent;
+	private InternalInterfaceXYPlot parent;
     private JPanel generalPane = new JPanel();
     private JPanel limitsPane = new JPanel();
     private JPanel gridPane = new JPanel();
@@ -110,9 +110,9 @@ public final class StateSettingsDialog extends TabbedDialog {
      * Constructor method, calling super with the especific title.
      *
      * @param parent The parent of the class.
-     * @see xyplot_view.InterfaceXYPlot
+     * @see xyplot_view.InternalInterfaceXYPlot
      */
-    public StateSettingsDialog(InterfaceXYPlot parent, XYPlotViewState s) {
+    public StateSettingsDialog(InternalInterfaceXYPlot parent, XYPlotViewState s) {
         this.parent = parent;
         state = s;
 		

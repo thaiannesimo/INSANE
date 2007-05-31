@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_view.command;
 import javax.swing.JFrame;
 
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
+import br.ufmg.dees.insane.commons.command.Command;
 
 /**
  *

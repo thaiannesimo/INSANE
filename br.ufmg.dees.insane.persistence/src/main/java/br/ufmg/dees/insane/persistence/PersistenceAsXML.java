@@ -1115,7 +1115,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						
 						// Read "</NumMaxSteps>"
 						else if ("NumMaxSteps".equals(qName)) {
-							((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(content.toString()));
+							((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(content.toString().trim()));
 						}
 						
 						// Read "</FinalLoadFactor>"

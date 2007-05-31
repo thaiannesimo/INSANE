@@ -47,7 +47,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotView;
 
 /**
@@ -61,7 +61,7 @@ public final class GridSettingsDialog extends SimpleDialog {
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private InterfaceXYPlot parent;
+	private InternalInterfaceXYPlot parent;
     private JPanel gridPane = new JPanel();
     
 	//private DecimalField xField;
@@ -91,7 +91,7 @@ public final class GridSettingsDialog extends SimpleDialog {
      * @param parent The parent of the class.
      * @see gui.Interface
      */
-    public GridSettingsDialog(InterfaceXYPlot parent, ViewState s) {
+    public GridSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
         this.parent = parent;
         state = s;
 		

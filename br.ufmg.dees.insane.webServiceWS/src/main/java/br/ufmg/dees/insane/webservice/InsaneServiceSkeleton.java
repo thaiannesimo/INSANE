@@ -50,8 +50,9 @@ public class InsaneServiceSkeleton{
 			// taking off the .xml of the file name
 			String PreName = inputFileName.substring(0, inputFileName.lastIndexOf('.'));
 			// saves the file at the remote server
-			boolean savefile = AxiomUtils.saveBinFile(documentElement,inputFileName);
+			boolean savefile = AxiomUtils.saveXmlFile(documentElement,inputFileName);
 			if (!savefile)throw new Exception("Could not save the input data file: "+inputFileName);
+			System.out.println("File saved!");
 
 			// Solving the insane model
 			Solver_XSD_WS.solveInsane(PreName);

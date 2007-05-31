@@ -64,19 +64,19 @@ public class InsaneXYPlot{
 		
 		
 		
-		InterfaceXYPlot xyframe = new InterfaceXYPlot();
+		InternalInterfaceXYPlot xyframe = new InternalInterfaceXYPlot();
 		xyframe.validate();
-		InterfaceXYPlot frame1 = new InterfaceXYPlot();
+		InternalInterfaceXYPlot frame1 = new InternalInterfaceXYPlot();
 		frame1.validate();
-		InterfaceXYPlot frame2 = new InterfaceXYPlot();
+		InternalInterfaceXYPlot frame2 = new InternalInterfaceXYPlot();
 		frame2.validate();
-		InterfaceXYPlot frame3 = new InterfaceXYPlot();
+		InternalInterfaceXYPlot frame3 = new InternalInterfaceXYPlot();
 		frame3.validate();
-		InterfaceXYPlot frame4 = new InterfaceXYPlot();
+		InternalInterfaceXYPlot frame4 = new InternalInterfaceXYPlot();
 		frame4.validate();
-		InterfaceXYPlot frame5 = new InterfaceXYPlot();
+		InternalInterfaceXYPlot frame5 = new InternalInterfaceXYPlot();
 		frame5.validate();
-		InterfaceXYPlot frame6 = new InterfaceXYPlot();
+		InternalInterfaceXYPlot frame6 = new InternalInterfaceXYPlot();
 		frame6.validate();
 		
 		xyframe.setModel(createSequence()[0]);
@@ -117,7 +117,7 @@ public class InsaneXYPlot{
 		
 		IPoint3d originY = new IPoint3d(1.0, 1.0); 
 		IPoint3d endY= new IPoint3d(1.0, 9.0);  
-		Axis yy = new Axis("Deformação (mm/mm)",originY,endY);
+		Axis yy = new Axis("Deformaï¿½ï¿½o (mm/mm)",originY,endY);
 		yy.setMainMark(1.0);
 		List<Axis> axis = new ArrayList<Axis>();
 		
@@ -229,22 +229,22 @@ public class InsaneXYPlot{
 		IPoint3d originX = new IPoint3d(1.0, 1.0);  
 		IPoint3d endX= new IPoint3d(8.0, 1.0);
 //		criando eixo x
-		Axis x = new Axis("Deformação (uc)",originX,endX);
-//		definindo as marcações principais do  eixo x
+		Axis x = new Axis("Deformaï¿½ï¿½o (uc)",originX,endX);
+//		definindo as marcaï¿½ï¿½es principais do  eixo x
 		x.setMainMark(1.0);
 		
 //		criando pontos de origen do eixo y
 		IPoint3d originY = new IPoint3d(1.0, 1.0); 
 		IPoint3d endY= new IPoint3d(1.0, 8.0);  
 //		criando eixo x
-		Axis y = new Axis("Tensão (uf/uc2)",originY,endY);
-//		definindo as marcações principais do  eixo y
+		Axis y = new Axis("Tensï¿½o (uf/uc2)",originY,endY);
+//		definindo as marcaï¿½ï¿½es principais do  eixo y
 		y.setMainMark(1.0);
 		
 //		criando lista de eixos
 		List<Axis> axisList = new ArrayList<Axis>();
 		
-//		adicionando eixos à lista
+//		adicionando eixos ï¿½ lista
 		axisList.add(x);
 		axisList.add(y);
 		
@@ -258,7 +258,7 @@ public class InsaneXYPlot{
 		IPoint3d pt7 = new IPoint3d(7.0,4.0);
 //		criando lista de pontos de uma sequencias
 		List<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
-//		adicionando pontos à lista
+//		adicionando pontos ï¿½ lista
 		pointsListOne.add(pt1);
 		pointsListOne.add(pt2);
 		pointsListOne.add(pt3);
@@ -267,7 +267,7 @@ public class InsaneXYPlot{
 		pointsListOne.add(pt7);
 //		criando list de pontos de outra sequencia
 		List<IPoint3d> pointsListTwo = new ArrayList<IPoint3d>();
-//		adicionando pontos à lista
+//		adicionando pontos ï¿½ lista
 		pointsListTwo.add(pt1);
 		pointsListTwo.add(pt4);
 		pointsListTwo.add(pt7);
@@ -288,11 +288,11 @@ public class InsaneXYPlot{
 //		criando lista de sequencias
 		List<ISequence> sequenceList = new ArrayList<ISequence>();
 		
-//		adicionando as sequencia à lista
+//		adicionando as sequencia ï¿½ lista
 		sequenceList.add(sequenceOne);
 		sequenceList.add(sequenceTwo);
 		
-//		criando o modelo gráfico
+//		criando o modelo grï¿½fico
 		XYPlot graphicTest = new XYPlot("Exemplos", axisList, sequenceList);
 		
 		return graphicTest;
@@ -304,22 +304,22 @@ public class InsaneXYPlot{
 		IPoint3d originX = new IPoint3d(-4, 0);  
 		IPoint3d endX= new IPoint3d(6, 0);
 //		criando eixo x
-		Axis x = new Axis("Deformação (uc)",originX,endX);
-//		definindo as marcações principais do  eixo x
+		Axis x = new Axis("Deformaï¿½ï¿½o (uc)",originX,endX);
+//		definindo as marcaï¿½ï¿½es principais do  eixo x
 		x.setMainMark(1.0);
 		
 //		criando pontos de origen do eixo y
 		IPoint3d originY = new IPoint3d(0, -10.0); 
 		IPoint3d endY= new IPoint3d(0, 10.0);  
 //		criando eixo x
-		Axis y = new Axis("Tensão (uf/uc2)",originY,endY);
-//		definindo as marcações principais do  eixo y
+		Axis y = new Axis("Tensï¿½o (uf/uc2)",originY,endY);
+//		definindo as marcaï¿½ï¿½es principais do  eixo y
 		y.setMainMark(1.0);
 		
 //		criando lista de eixos
 		List<Axis> axisList = new ArrayList<Axis>();
 		
-//		adicionando eixos à lista
+//		adicionando eixos ï¿½ lista
 		axisList.add(x);
 		axisList.add(y);
 		
@@ -350,11 +350,11 @@ public class InsaneXYPlot{
 //		criando lista de sequencias
 		List<ISequence> sequenceList = new ArrayList<ISequence>();
 		
-//		adicionando as sequencia à lista
+//		adicionando as sequencia ï¿½ lista
 		sequenceList.add(sequenceOne);
 		
 		
-//		criando o modelo gráfico
+//		criando o modelo grï¿½fico
 		XYPlot graphicTest = new XYPlot("Exemplos", axisList, sequenceList);
 		
 		
@@ -367,22 +367,22 @@ public class InsaneXYPlot{
 		IPoint3d originX = new IPoint3d(-5, 0);  
 		IPoint3d endX= new IPoint3d(5, 0);
 //		criando eixo x
-		Axis x = new Axis("Deformação (uc)",originX,endX);
-//		definindo as marcações principais do  eixo x
+		Axis x = new Axis("Deformaï¿½ï¿½o (uc)",originX,endX);
+//		definindo as marcaï¿½ï¿½es principais do  eixo x
 		x.setMainMark(1.0);
 		
 //		criando pontos de origen do eixo y
 		IPoint3d originY = new IPoint3d(0, -10.0); 
 		IPoint3d endY= new IPoint3d(0, 14.0);  
 //		criando eixo x
-		Axis y = new Axis("Tensão (uf/uc2)",originY,endY);
-//		definindo as marcações principais do  eixo y
+		Axis y = new Axis("Tensï¿½o (uf/uc2)",originY,endY);
+//		definindo as marcaï¿½ï¿½es principais do  eixo y
 		y.setMainMark(1.0);
 		
 //		criando lista de eixos
 		List<Axis> axisList = new ArrayList<Axis>();
 		
-//		adicionando eixos à lista
+//		adicionando eixos ï¿½ lista
 		axisList.add(x);
 		axisList.add(y);
 		
@@ -413,11 +413,11 @@ public class InsaneXYPlot{
 //		criando lista de sequencias
 		List<ISequence> sequenceList = new ArrayList<ISequence>();
 		
-//		adicionando as sequencia à lista
+//		adicionando as sequencia ï¿½ lista
 		sequenceList.add(sequenceOne);
 		
 		
-//		criando o modelo gráfico
+//		criando o modelo grï¿½fico
 		XYPlot graphicTest = new XYPlot("Exemplos", axisList, sequenceList);
 		
 		
@@ -430,22 +430,22 @@ public class InsaneXYPlot{
 		IPoint3d originX = new IPoint3d(-10, 0);  
 		IPoint3d endX= new IPoint3d(11, 0);
 //		criando eixo x
-		Axis x = new Axis("Deformação (uc)",originX,endX);
-//		definindo as marcações principais do  eixo x
+		Axis x = new Axis("Deformaï¿½ï¿½o (uc)",originX,endX);
+//		definindo as marcaï¿½ï¿½es principais do  eixo x
 		x.setMainMark(1.0);
 		
 //		criando pontos de origen do eixo y
 		IPoint3d originY = new IPoint3d(0, -5.0); 
 		IPoint3d endY= new IPoint3d(0, 5.0);  
 //		criando eixo x
-		Axis y = new Axis("Tensão (uf/uc2)",originY,endY);
-//		definindo as marcações principais do  eixo y
+		Axis y = new Axis("Tensï¿½o (uf/uc2)",originY,endY);
+//		definindo as marcaï¿½ï¿½es principais do  eixo y
 		y.setMainMark(1.0);
 		
 //		criando lista de eixos
 		List<Axis> axisList = new ArrayList<Axis>();
 		
-//		adicionando eixos à lista
+//		adicionando eixos ï¿½ lista
 		axisList.add(x);
 		axisList.add(y);
 		
@@ -484,12 +484,12 @@ public class InsaneXYPlot{
 //		criando lista de sequencias
 		List<ISequence> sequenceList = new ArrayList<ISequence>();
 		
-//		adicionando as sequencia à lista
+//		adicionando as sequencia ï¿½ lista
 		sequenceList.add(sequenceOne);
 		sequenceList.add(sequenceTwo);
 		
 		
-//		criando o modelo gráfico
+//		criando o modelo grï¿½fico
 		XYPlot graphicTest = new XYPlot("Exemplos", axisList, sequenceList);
 		
 		
@@ -502,22 +502,22 @@ public class InsaneXYPlot{
 		IPoint3d originX = new IPoint3d(-10, 0);  
 		IPoint3d endX= new IPoint3d(8, 0);
 //		criando eixo x
-		Axis x = new Axis("Deformação (uc)",originX,endX);
-//		definindo as marcações principais do  eixo x
+		Axis x = new Axis("Deformaï¿½ï¿½o (uc)",originX,endX);
+//		definindo as marcaï¿½ï¿½es principais do  eixo x
 		x.setMainMark(1.0);
 		
 //		criando pontos de origen do eixo y
 		IPoint3d originY = new IPoint3d(0, -5.0); 
 		IPoint3d endY= new IPoint3d(0, 5.0);  
 //		criando eixo x
-		Axis y = new Axis("Tensão (uf/uc2)",originY,endY);
-//		definindo as marcações principais do  eixo y
+		Axis y = new Axis("Tensï¿½o (uf/uc2)",originY,endY);
+//		definindo as marcaï¿½ï¿½es principais do  eixo y
 		y.setMainMark(1.0);
 		
 //		criando lista de eixos
 		List<Axis> axisList = new ArrayList<Axis>();
 		
-//		adicionando eixos à lista
+//		adicionando eixos ï¿½ lista
 		axisList.add(x);
 		axisList.add(y);
 		
@@ -548,11 +548,11 @@ public class InsaneXYPlot{
 //		criando lista de sequencias
 		List<ISequence> sequenceList = new ArrayList<ISequence>();
 		
-//		adicionando as sequencia à lista
+//		adicionando as sequencia ï¿½ lista
 		sequenceList.add(sequenceOne);
 		
 		
-//		criando o modelo gráfico
+//		criando o modelo grï¿½fico
 		XYPlot graphicTest = new XYPlot("Exemplos", axisList, sequenceList);
 		
 		
@@ -566,22 +566,22 @@ public class InsaneXYPlot{
 		IPoint3d originX = new IPoint3d(0, 0);  
 		IPoint3d endX= new IPoint3d(2, 0);
 //		criando eixo x
-		Axis x = new Axis("Deformação (uc)",originX,endX);
-//		definindo as marcações principais do  eixo x
+		Axis x = new Axis("Deformaï¿½ï¿½o (uc)",originX,endX);
+//		definindo as marcaï¿½ï¿½es principais do  eixo x
 		x.setMainMark(0.1);
 		
 //		criando pontos de origen do eixo y
 		IPoint3d originY = new IPoint3d(0, 0); 
 		IPoint3d endY= new IPoint3d(0, 1.5);  
 //		criando eixo x
-		Axis y = new Axis("Tensão (uf/uc2)",originY,endY);
-//		definindo as marcações principais do  eixo y
+		Axis y = new Axis("Tensï¿½o (uf/uc2)",originY,endY);
+//		definindo as marcaï¿½ï¿½es principais do  eixo y
 		y.setMainMark(0.1);
 		
 //		criando lista de eixos
 		List<Axis> axisList = new ArrayList<Axis>();
 		
-//		adicionando eixos à lista
+//		adicionando eixos ï¿½ lista
 		axisList.add(x);
 		axisList.add(y);
 		
@@ -670,7 +670,7 @@ public class InsaneXYPlot{
 //		criando lista de sequencias
 		List<ISequence> sequenceList = new ArrayList<ISequence>();
 		
-//		adicionando as sequencia à lista
+//		adicionando as sequencia ï¿½ lista
 		sequenceList.add(sequenceOne);
 		sequenceList.add(sequenceTwo);
 		sequenceList.add(sequenceThree);
@@ -681,7 +681,7 @@ public class InsaneXYPlot{
 		
 		
 		
-//		criando o modelo gráfico
+//		criando o modelo grï¿½fico
 		XYPlot graphicTest = new XYPlot("Exemplos", axisList, sequenceList);
 		
 		

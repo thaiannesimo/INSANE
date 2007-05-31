@@ -36,7 +36,7 @@ import java.awt.Toolkit;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * The Zoom command.
@@ -45,13 +45,13 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  */
 public class ZoomCommand implements Command {
     
-    private InterfaceXYPlot parent;
+    private InternalInterfaceXYPlot parent;
 	
 //*****************************************************************************
 	
     /** Constructor method. */
     public ZoomCommand(JInternalFrame parent) {
-        this.parent = (InterfaceXYPlot)parent;
+        this.parent = (InternalInterfaceXYPlot)parent;
     }
 	
 //*****************************************************************************

@@ -39,6 +39,7 @@ import org.xml.sax.Locator;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.crossSection.CrossSection;
 import br.ufmg.dees.insane.crossSection.RegCrossSection;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;

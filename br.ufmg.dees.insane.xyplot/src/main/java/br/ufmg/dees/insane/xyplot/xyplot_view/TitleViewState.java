@@ -36,7 +36,7 @@ import java.io.Serializable;
 /**
  * A class representing the state of the model.
  * @author  	Penna, Samuel & Pitangueira, Roque
- * @see xyplot_view.InterfaceXYPlot
+ * @see xyplot_view.InternalInterfaceXYPlot
  * @see xyplot_view.DrawingArea
  * @since    april 2005
  */

@@ -54,7 +54,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
@@ -66,7 +66,7 @@ public class TextBoxSettingsDialog extends SimpleDialog{
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private InterfaceXYPlot parent;
+	private InternalInterfaceXYPlot parent;
     private XYPlotViewState state;
 	
 	private JPanel colorsTextPane = new JPanel();
@@ -89,7 +89,7 @@ public class TextBoxSettingsDialog extends SimpleDialog{
      * @param parent The parent of the class.
      * @see gui.Interface
      */
-    public TextBoxSettingsDialog(InterfaceXYPlot parent, ViewState s) {
+    public TextBoxSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
         this.parent = parent;
         state = (XYPlotViewState)s;
 		

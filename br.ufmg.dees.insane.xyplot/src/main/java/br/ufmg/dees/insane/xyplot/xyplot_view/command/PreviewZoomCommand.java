@@ -39,7 +39,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * This class ia an implementation of Command interface. Its "execute" method gets the current point of DrawingArea and sets its Shape as a line of a given initial point to this new one. The initial point must be set wen this class is instantiated, otherwise an NullPointerException will occur. It does exists to be set as a command of the DrawingArea to do set the Shape at run time in order to create a preview when adding a line to the model. <br>Example:<br> <pre> PreviewLineCommand pl = new PreviewLineCommand(parent); pl.setInitialPoint(pt0); drawingArea.setMovedCommand(pl); </pre>
@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  */
 public class PreviewZoomCommand implements Command {
     
-    private InterfaceXYPlot parent;
+    private InternalInterfaceXYPlot parent;
     private Point init;
     
 //*****************************************************************************
@@ -63,7 +63,7 @@ public class PreviewZoomCommand implements Command {
      * @see   Interface#getDrawing
      */
     public PreviewZoomCommand(JInternalFrame parent) {
-        this.parent = (InterfaceXYPlot)parent;
+        this.parent = (InternalInterfaceXYPlot)parent;
     }
     
 //*****************************************************************************

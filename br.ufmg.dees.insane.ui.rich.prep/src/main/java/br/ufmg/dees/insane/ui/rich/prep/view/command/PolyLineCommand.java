@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
@@ -60,7 +61,7 @@ public class PolyLineCommand implements Command {
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
     	intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
-    	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());
     }
     
 //  ****************************************************************************

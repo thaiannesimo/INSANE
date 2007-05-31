@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.XYPlotPathPostp;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
 import br.ufmg.dees.insane.ui.rich.solution.view.SynchronizedSettings;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * @author Penna, S. S., Pitangueira, Roque
@@ -74,7 +74,7 @@ public class ShowGraphic implements Runnable{
 		//	p.getSolution().addObserver(graph);
 			parser.addObserver(graph);
 			
-			InterfaceXYPlot intFrame = new InterfaceXYPlot();
+			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
 			intFrame.validate();
 			intFrame.setModel(graph.getXYPlotModel());
 			(this.parent).addInternalFrame(intFrame);

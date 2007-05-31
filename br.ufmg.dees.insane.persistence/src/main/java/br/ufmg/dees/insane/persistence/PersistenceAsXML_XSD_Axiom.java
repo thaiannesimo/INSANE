@@ -2907,7 +2907,7 @@ public OMElement readXmlFile(String filename) throws Exception{
 
 		// create the document element to send to the webservice (read from the file)!
 		OMElement elem =  builder.getDocumentElement(); 
-		this.docElement=builder.getDocument();
+		docElement=builder.getDocument();
 		return elem;
 	}
 	catch (Exception e) {

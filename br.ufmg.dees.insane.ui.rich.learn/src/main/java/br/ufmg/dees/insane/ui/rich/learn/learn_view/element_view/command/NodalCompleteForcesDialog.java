@@ -30,12 +30,12 @@ import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.model.disc.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.model.disc.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.CmdButton;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTableDialog;
 

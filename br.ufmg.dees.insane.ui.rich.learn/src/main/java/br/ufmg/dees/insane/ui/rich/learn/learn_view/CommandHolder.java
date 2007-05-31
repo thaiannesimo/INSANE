@@ -28,7 +28,7 @@
  */
 
 package br.ufmg.dees.insane.ui.rich.learn.learn_view;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
+import br.ufmg.dees.insane.commons.command.Command;
 
 /**
  *

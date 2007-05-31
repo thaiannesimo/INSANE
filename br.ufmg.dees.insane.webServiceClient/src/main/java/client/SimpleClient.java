@@ -29,7 +29,6 @@ import java.io.File;
 import java.util.Iterator;
 
 import org.apache.axiom.om.OMElement;
-import org.apache.axis2.Constants;
 
 /**
  *  This class contains methods to run the INSANE WEBSERVICE
@@ -55,11 +54,11 @@ public class SimpleClient {
 
 		try{
 			//	create the stub to the InsaneServer at The Insane Server at DEES-UFMG (remotelly)
-			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
+			br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
 			
 			//	create the stub to the InsaneServer at LocalHost (locally)
 			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
-			br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
+			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
 				
 			//	Increase the time out when sending large attachments
 			//  needed when moving from java 1.5 to 1.6
@@ -69,8 +68,8 @@ public class SimpleClient {
 			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved req= new br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved();
 
 			// getting the file to send....	
-			String fileName ="kelson1_xsd.xml";
-			//String fileName ="FlexPuraEquilQ8EPlast_xsd.xml";
+			//String fileName ="kelson1_xsd.xml";
+			String fileName ="FlexPuraEquilQ8EPlast_xsd.xml";
 
 			// create the document element to send to the webservice (read from the file)!
 			// the sending file will be a binary one

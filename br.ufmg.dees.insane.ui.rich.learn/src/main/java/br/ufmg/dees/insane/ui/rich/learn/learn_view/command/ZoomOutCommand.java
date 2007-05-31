@@ -29,6 +29,7 @@ import java.awt.geom.Rectangle2D;
 
 import javax.swing.JFrame;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 
 /**

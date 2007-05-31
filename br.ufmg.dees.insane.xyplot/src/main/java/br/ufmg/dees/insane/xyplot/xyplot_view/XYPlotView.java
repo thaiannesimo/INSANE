@@ -46,13 +46,13 @@ import br.ufmg.dees.insane.xyplot.xyplot_controller.XYPlotController;
  * @author  roque  TODO To change the template for this generated type comment go to  Window - Preferences - Java - Code Style - Code Templates
  */
 public class XYPlotView extends IView implements Serializable{
-	
+
 	/**   */
 	private static final long serialVersionUID = 1L;
-	
-	private InterfaceXYPlot parent; 
-	
-	public XYPlotView(InterfaceXYPlot parent){
+
+	private InternalInterfaceXYPlot parent; 
+
+	public XYPlotView(InternalInterfaceXYPlot parent){
 		this.parent = parent;
 		super.setViewState(new XYPlotViewState());
 		super.setDrawingArea(new DrawingArea((IView)this));
@@ -60,19 +60,19 @@ public class XYPlotView extends IView implements Serializable{
 	}
 
 	public  JInternalFrame getInterface(){
-    	return this.parent;
-    }
-    
-    public void setInterface(JInternalFrame par){
-    	this.parent = (InterfaceXYPlot)par;
-    }
+		return this.parent;
+	}
 
-    public void setCoord(String x, String y){
-    	this.parent.setCoord(x, y);
-    }
-    
-    public void setMessage(String m){
-    	this.parent.setMessage(m);
-    }
+	public void setInterface(JInternalFrame par){
+		this.parent = (InternalInterfaceXYPlot)par;
+	}
 
-}
+	public void setCoord(String x, String y){
+		this.parent.setCoord(x, y);
+	}
+
+	public void setMessage(String m){
+		//this.parent.setMessage(m);
+	}
+//*************************************************************************************************************
+}// end of this class

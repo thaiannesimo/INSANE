@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * This class is a implementation of the interface Command.
@@ -119,9 +119,9 @@ public class SaveFileCommand implements Command {
 				}
 				((InternalInterfacePostp)this.parent).getView().getDrawingArea().repaint();
 			}
-		}else if(this.parent instanceof InterfaceXYPlot){
-			if (((InterfaceXYPlot)this.parent).getModel() != null) {
-				if (((InterfaceXYPlot)parent).getView().getViewState().getName().equals("untitled.ipp")){
+		}else if(this.parent instanceof InternalInterfaceXYPlot){
+			if (((InternalInterfaceXYPlot)this.parent).getModel() != null) {
+				if (((InternalInterfaceXYPlot)parent).getView().getViewState().getName().equals("untitled.ipp")){
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -157,15 +157,15 @@ public class SaveFileCommand implements Command {
 						}
 						else return;
 					}
-					((InterfaceXYPlot)this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
-					((InterfaceXYPlot)this.parent).getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
+					((InternalInterfaceXYPlot)this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
+					((InternalInterfaceXYPlot)this.parent).getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
 					save();
 
 				}else {
-					fileChooser.setSelectedFile(new File(((InterfaceXYPlot)this.parent).getView().getViewState().getPath()));
+					fileChooser.setSelectedFile(new File(((InternalInterfaceXYPlot)this.parent).getView().getViewState().getPath()));
 					save();
 				}
-				((InterfaceXYPlot)this.parent).getView().getDrawingArea().repaint();
+				((InternalInterfaceXYPlot)this.parent).getView().getDrawingArea().repaint();
 			}
 
 		}
@@ -189,15 +189,15 @@ public class SaveFileCommand implements Command {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
-		}else if(parent instanceof InterfaceXYPlot){
+		}else if(parent instanceof InternalInterfaceXYPlot){
 			try{
-				((InterfaceXYPlot)this.parent).getView().getViewState().setCurrentZoom(
-						((InterfaceXYPlot)this.parent).getView().getDrawingArea().getCurrentZoom());
+				((InternalInterfaceXYPlot)this.parent).getView().getViewState().setCurrentZoom(
+						((InternalInterfaceXYPlot)this.parent).getView().getDrawingArea().getCurrentZoom());
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				stream.writeObject((XYPlot)((InterfaceXYPlot)this.parent).getModel());
+				stream.writeObject((XYPlot)((InternalInterfaceXYPlot)this.parent).getModel());
 				serialStream.flush();
-				parent.setTitle("INSANE " + ((InterfaceXYPlot)this.parent).getProperties().getVersion() + " - " +((InterfaceXYPlot)this.parent).getView().getViewState().getName());
+				parent.setTitle("INSANE " + ((InternalInterfaceXYPlot)this.parent).getProperties().getVersion() + " - " +((InternalInterfaceXYPlot)this.parent).getView().getViewState().getName());
 			}catch (Exception exc){
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);

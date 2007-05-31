@@ -32,6 +32,8 @@ import java.awt.Toolkit;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.DrawingArea;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 

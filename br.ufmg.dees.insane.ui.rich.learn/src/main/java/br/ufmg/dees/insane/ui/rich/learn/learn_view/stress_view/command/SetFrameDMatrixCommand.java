@@ -32,12 +32,12 @@ import java.util.ListIterator;
 
 import javax.swing.JFrame;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.model.disc.element.FrameElement;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.CmdButton;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.DrawingArea;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTableDialog;
 import br.ufmg.dees.insane.util.IMatrix;
 

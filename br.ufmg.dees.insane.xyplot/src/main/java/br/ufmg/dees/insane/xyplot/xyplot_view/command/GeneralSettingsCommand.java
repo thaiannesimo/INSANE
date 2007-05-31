@@ -32,7 +32,7 @@ package br.ufmg.dees.insane.xyplot.xyplot_view.command;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.dialog.GeneralSettingsDialog;
 
 /**
@@ -41,13 +41,13 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.dialog.GeneralSettingsDialog;
  */
 public class GeneralSettingsCommand implements Command {
 	
-    private InterfaceXYPlot parent;
+    private InternalInterfaceXYPlot parent;
     
 //*****************************************************************************
 	
     /** Creates new GeneralSettingsCommand */
     public GeneralSettingsCommand(JInternalFrame parent) {
-        this.parent = (InterfaceXYPlot)parent;
+        this.parent = (InternalInterfaceXYPlot)parent;
     }
     
 //*****************************************************************************

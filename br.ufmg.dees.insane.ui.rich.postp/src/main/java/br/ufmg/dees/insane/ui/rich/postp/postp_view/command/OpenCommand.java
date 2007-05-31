@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * This class is an implementation of the interface Command.
@@ -132,7 +132,7 @@ public class OpenCommand implements Command {
 		}
 		else if(objAux instanceof XYPlot){
 			XYPlot xyPlot = (XYPlot)objAux;
-			InterfaceXYPlot intFrame = new InterfaceXYPlot();
+			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
 			intFrame.validate();
 			intFrame.setModel(xyPlot);
 			intFrame.setTitle(xyPlot.getTitle());

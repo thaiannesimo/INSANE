@@ -32,12 +32,12 @@ import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.draw.GaussPointDraw;
 import br.ufmg.dees.insane.model.disc.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.disc.element.ParametricElement;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.model.disc.integrationpoint.IntegrationPoint;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.CmdButton;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTableDialog;
 import br.ufmg.dees.insane.util.IMatrix;

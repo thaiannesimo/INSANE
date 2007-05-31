@@ -27,12 +27,12 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_view.command;
 
 import javax.swing.JFrame;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.element.FrameElement;
 import br.ufmg.dees.insane.model.disc.element.ParametricElement;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SelectCommand;
 
 /**

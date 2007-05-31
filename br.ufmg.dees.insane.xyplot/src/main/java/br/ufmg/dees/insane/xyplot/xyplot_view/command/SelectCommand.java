@@ -38,7 +38,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * This class ia an implementation of Command interface.
@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  */
 public class SelectCommand implements Command {
     
-    private InterfaceXYPlot parent;
+    private InternalInterfaceXYPlot parent;
     
 //*****************************************************************************
 	
@@ -71,7 +71,7 @@ public class SelectCommand implements Command {
      * @see    Interface#getDrawing
      */
     public SelectCommand(JInternalFrame parent) {
-        this.parent = (InterfaceXYPlot)parent;
+        this.parent = (InternalInterfaceXYPlot)parent;
     }
 	
     /**

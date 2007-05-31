@@ -42,6 +42,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.ExtensionFileFilter;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 

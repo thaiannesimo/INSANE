@@ -54,13 +54,13 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.DoesNothingCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveOnExitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.TileViewCommand;
 

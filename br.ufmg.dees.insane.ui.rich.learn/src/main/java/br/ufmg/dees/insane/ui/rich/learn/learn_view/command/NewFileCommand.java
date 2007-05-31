@@ -29,6 +29,7 @@ import java.awt.Toolkit;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 

@@ -32,7 +32,7 @@ package br.ufmg.dees.insane.xyplot.xyplot_view.command;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * @author  Fonseca, Flavio & Pitangueira, Roque
@@ -40,13 +40,13 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  */
 public class GridCommand implements Command {
 	
-    private InterfaceXYPlot parent;
+    private InternalInterfaceXYPlot parent;
     
 //*****************************************************************************
 	
     /** Creates new GridCommand */
     public GridCommand(JInternalFrame parent) {
-        this.parent = (InterfaceXYPlot)parent;
+        this.parent = (InternalInterfaceXYPlot)parent;
     }
 	
 //*****************************************************************************
@@ -62,7 +62,7 @@ public class GridCommand implements Command {
         }
         
         parent.getView().getDrawingArea().repaint();
-		parent.setStateButtons();
+		//parent.setStateButtons();
     }
     
 //*****************************************************************************

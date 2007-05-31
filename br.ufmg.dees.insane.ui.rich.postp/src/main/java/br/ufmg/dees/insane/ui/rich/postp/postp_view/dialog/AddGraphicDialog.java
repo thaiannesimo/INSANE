@@ -70,7 +70,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.xyplot.xyplot_model.Axis;
 import br.ufmg.dees.insane.xyplot.xyplot_model.ISequence;
 import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
 /**
@@ -557,7 +557,7 @@ public class AddGraphicDialog extends JFrame {
 			//Creating a XYPLot
 			XYPlot graphicTest= new XYPlot("Graphic", axis, sequencesSelection);
 			
-			InterfaceXYPlot xyPlotIntFrame = new InterfaceXYPlot();
+			InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
 			xyPlotIntFrame.validate();
 			xyPlotIntFrame.show();
 			xyPlotIntFrame.setModel(graphicTest);
@@ -611,7 +611,7 @@ public class AddGraphicDialog extends JFrame {
 		
 		//Creating a XYPLot
 		XYPlot graphicTest= new XYPlot("Graphic", axis, sequences);
-		InterfaceXYPlot xyPlotIntFrame = new InterfaceXYPlot();
+		InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
 		xyPlotIntFrame.validate();
 		xyPlotIntFrame.show();
 		xyPlotIntFrame.setModel(graphicTest);

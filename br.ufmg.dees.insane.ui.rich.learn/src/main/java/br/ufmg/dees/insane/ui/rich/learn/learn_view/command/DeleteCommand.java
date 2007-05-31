@@ -29,6 +29,7 @@ import java.util.ListIterator;
 
 import javax.swing.JFrame;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 

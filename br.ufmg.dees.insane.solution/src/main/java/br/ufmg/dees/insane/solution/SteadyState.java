@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
 import java.util.Iterator;
+import java.util.Observable;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.assembler.Assembler;
@@ -41,7 +42,7 @@ import br.ufmg.dees.insane.util.SingularMatrixException;
  *@version 1.0
  *@since 27/07/2005
  */
-public class SteadyState implements Solution, Serializable{
+public class SteadyState extends Observable implements Solution, Observer, Serializable{
 
     private static final long serialVersionUID = 1L;
 
@@ -77,6 +78,15 @@ public class SteadyState implements Solution, Serializable{
 	this.assembler = assembler;
     }
 
+    /* (non-Javadoc)
+     * @see java.util.Observer#update(java.util.Observable, java.lang.Object)
+     */
+    public void update(Observable o, Object arg) {
+        this.hasChanged();
+        this.setChanged();
+        this.notifyObservers(this);
+    }
+    
     public void execute() throws SingularMatrixException
     {
 

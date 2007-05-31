@@ -38,7 +38,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * This class ia an implementation of Command interface. Its "execute" method gets the current point of DrawingArea and calls the "select" method of Controller. It does exists to be set as a command of the DrawingArea to do selection on runtime. <br>Example:<br> <pre> SelectCommand selectCmd = new SelectCommandCommand(parent); drawingArea.setClickedCommand(selectCmd); </pre>
@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  */
 public class ShowValuesComand implements Command {
     
-    private InterfaceXYPlot parent;
+    private InternalInterfaceXYPlot parent;
 	
     /**
      * Creates new SelectCommand and gets the
@@ -57,7 +57,7 @@ public class ShowValuesComand implements Command {
      * @see    Interface#getDrawing
      */
     public ShowValuesComand(JInternalFrame parent) {
-        this.parent = (InterfaceXYPlot)parent;
+        this.parent = (InternalInterfaceXYPlot)parent;
     }
     
 	

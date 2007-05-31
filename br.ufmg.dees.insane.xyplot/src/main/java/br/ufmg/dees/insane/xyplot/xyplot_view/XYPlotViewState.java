@@ -39,18 +39,17 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 /**
  * A class representing the state of the model.
  * @author  	Penna, Samuel & Pitangueira, Roque
- * @see xyplot_view.InterfaceXYPlot
+ * @see xyplot_view.InternalInterfaceXYPlot
  * @see xyplot_view.DrawingArea
  * @since    april 2005
  */
 public class XYPlotViewState extends ViewState implements Serializable {
 
-    
 	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	
+
 	//private String title;
 	private TitleViewState titleViewState = new TitleViewState();
 	private AxisViewState  xAxisViewState = new AxisViewState();
@@ -59,35 +58,33 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	private AxisViewState  yAxisViewState = new AxisViewState();
 	public 	ArrayList<AxisViewState> axisView = new ArrayList<AxisViewState>();
 	public 	ArrayList<SequenceViewState> sequencesView = new ArrayList<SequenceViewState>();
-    
-    /**
-     * The class constructor 
-     */
-    public XYPlotViewState() {   
-    	axisView.add(xAxisViewState);
-    	axisView.add(yAxisViewState);
-    	
-    }
-//***************************************************************************************    
- 
-    /**
+
+	/**
+	 * The class constructor 
+	 */
+	public XYPlotViewState() {   
+		axisView.add(xAxisViewState);
+		axisView.add(yAxisViewState);
+
+	}
+
+	/**
 	 * @return  Returns the titleViewState.
 	 * @uml.property  name="titleViewState"
 	 */
-    public TitleViewState getTitleViewState(){
-        return this.titleViewState;
-    }
-    
-//***************************************************************************************
-    
-    /**
+	public TitleViewState getTitleViewState(){
+		return this.titleViewState;
+	}
+
+
+	/**
 	 * @return  Returns the xAxisViewState.
 	 * @uml.property  name="xAxisViewState"
 	 */
-    public AxisViewState getXAxisViewState(){
-        return (AxisViewState)this.axisView.get(0);
-    }
-  
+	public AxisViewState getXAxisViewState(){
+		return (AxisViewState)this.axisView.get(0);
+	}
+
 	/**
 	 * @return  Returns the captionState.
 	 * @uml.property  name="captionState"
@@ -102,261 +99,217 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	public void setCaptionState(CaptionState captionState) {
 		this.captionState = captionState;
 	}
-//***************************************************************************************
-    
-    /**
+
+	/**
 	 * @return  Returns the yAxisViewState.
 	 * @uml.property  name="yAxisViewState"
 	 */
-    public AxisViewState getYAxisViewState(){
-        return (AxisViewState)this.axisView.get(1);
-    }
-//  ***************************************************************************************
-    
-    public AxisViewState getAxisState(int i){
-        return (AxisViewState)this.axisView.get(i);
-    }
-//***************************************************************************************
-    
-    public SequenceViewState getSequenceState(int i){
-        return (SequenceViewState)this.sequencesView.get(i);
-    }
+	public AxisViewState getYAxisViewState(){
+		return (AxisViewState)this.axisView.get(1);
+	}
 
-//***************************************************************************************    
-    
-    /**
+	public AxisViewState getAxisState(int i){
+		return (AxisViewState)this.axisView.get(i);
+	}
+
+	public SequenceViewState getSequenceState(int i){
+		return (SequenceViewState)this.sequencesView.get(i);
+	}
+
+	/**
 	 * @param titleViewState  The titleViewState to set.
 	 * @uml.property  name="titleViewState"
 	 */
-    public void setTitleViewState(TitleViewState tvs){
-        this.titleViewState = tvs;
-    }
-    
-//***************************************************************************************
-    
-    /**
+	public void setTitleViewState(TitleViewState tvs){
+		this.titleViewState = tvs;
+	}
+
+	/**
 	 * @param xAxisViewState  The xAxisViewState to set.
 	 * @uml.property  name="xAxisViewState"
 	 */
-    public void setXAxisViewState(AxisViewState xvs){
-        this.xAxisViewState = xvs;
-        this.axisView.remove(0);
-        this.axisView.add(0,xvs);
-    }
+	public void setXAxisViewState(AxisViewState xvs){
+		this.xAxisViewState = xvs;
+		this.axisView.remove(0);
+		this.axisView.add(0,xvs);
+	}
 
-//***************************************************************************************
-    
-    /**
+	/**
 	 * @param yAxisViewState  The yAxisViewState to set.
 	 * @uml.property  name="yAxisViewState"
 	 */
-    public void setYAxisViewState(AxisViewState yvs){
-        this.yAxisViewState = yvs;
-        this.axisView.remove(1);
-        this.axisView.add(1,yvs);
-    }
+	public void setYAxisViewState(AxisViewState yvs){
+		this.yAxisViewState = yvs;
+		this.axisView.remove(1);
+		this.axisView.add(1,yvs);
+	}
 
-//***************************************************************************************    
-    
-    public void addAxisState(AxisViewState axvs){
-        this.axisView.add(axvs);
-    }
- 
-    /** Add a axis view state in specifeid positon axisView list.
-     *  @param svs The axis view state which will be add.
-     *  @param index The position of the axis which will be add the view state.
-     */
-    public void add(int index ,AxisViewState axvs){    
-        this.axisView.add(index,axvs);
-    }
-    
-//***************************************************************************************    
+	public void addAxisState(AxisViewState axvs){
+		this.axisView.add(axvs);
+	}
 
-    /** Returns the list of axis view states.
-     *  @return The list of axis view states.
-     */
-    public List<AxisViewState> getAxisViewList() {
-        return axisView;
-    }
+	/** Add a axis view state in specifeid positon axisView list.
+	 *  @param svs The axis view state which will be add.
+	 *  @param index The position of the axis which will be add the view state.
+	 */
+	public void add(int index ,AxisViewState axvs){    
+		this.axisView.add(index,axvs);
+	}
 
-    /** Sets the list of axis view states.
-     *  @param svs The list of axis view states.
-     */
-    public void setAxisViewList(ArrayList<AxisViewState> axvs) {
-        axisView = axvs;
-    }
+	/** Returns the list of axis view states.
+	 *  @return The list of axis view states.
+	 */
+	public List<AxisViewState> getAxisViewList() {
+		return axisView;
+	}
 
-//******************************************************************************
-    
-    /** Returns the number of axis view states.
-     *  @return The number of axis view states.
-     */
-    public int getNumberOfAxisViewStates(){
-    return (axisView.size());
-    }
-    
-//   *****************************************************************************
+	/** Sets the list of axis view states.
+	 *  @param svs The list of axis view states.
+	 */
+	public void setAxisViewList(ArrayList<AxisViewState> axvs) {
+		axisView = axvs;
+	}
 
-    /** Remove a axis view state of this Sequence.
-     *  @param axvs The axis view state which will be removed.
-     */ 
-    public void remove(AxisViewState axvs){
-        AxisViewState vs;
-    ListIterator axsState = axisView.listIterator();
-    while (axsState.hasNext()) {
-        vs = (AxisViewState)axsState.next();
-        if (vs.equals(axvs)){
-            axsState.remove();
-        }
-    }
-    }
+	/** Returns the number of axis view states.
+	 *  @return The number of axis view states.
+	 */
+	public int getNumberOfAxisViewStates(){
+		return (axisView.size());
+	}
 
-//   ******************************************************************************
+	/** Remove a axis view state of this Sequence.
+	 *  @param axvs The axis view state which will be removed.
+	 */ 
+	public void remove(AxisViewState axvs){
+		AxisViewState vs;
+		ListIterator axsState = axisView.listIterator();
+		while (axsState.hasNext()) {
+			vs = (AxisViewState)axsState.next();
+			if (vs.equals(axvs)){
+				axsState.remove();
+			}
+		}
+	}
 
-    /** Remove a axisView at the specified position of this list.
-     *  @param index The position of the axisView which will be removed.
-     */ 
-    public void removeAxisView(int index) {
-        sequencesView.remove(index);
-    }
+	/** Remove a axisView at the specified position of this list.
+	 *  @param index The position of the axisView which will be removed.
+	 */ 
+	public void removeAxisView(int index) {
+		sequencesView.remove(index);
+	}
 
-//   *****************************************************************************
+	/** Sets the SequenceViewState at the specified position in this list.
+	 *  @param index The SequenceViewState of the point which will be set.
+	 *  @param svs The SequenceViewState of this list.
+	 */
+	public void setAxisViewState(int index, AxisViewState axvs) {
+		axisView.set(index, axvs);
+	}
 
-    /** Sets the SequenceViewState at the specified position in this list.
-     *  @param index The SequenceViewState of the point which will be set.
-     *  @param svs The SequenceViewState of this list.
-     */
-    public void setAxisViewState(int index, AxisViewState axvs) {
-       axisView.set(index, axvs);
-    }
+	/** Returns the position of a specified SequenceViewState in this list.
+	 *  @param ss The SequenceViewState.
+	 */
+	public int indexOf(AxisViewState axs) {
+		int index = -1;
+		AxisViewState st;
+		ListIterator ist = axisView.listIterator();
+		while (ist.hasNext()) {
+			st = (AxisViewState)ist.next();
+			if (st.equals(axs)){
+				index = axisView.indexOf(st);
+			}
+		}
+		return index;
+	}
 
-//   *****************************************************************************
+	/** Remove all axis from this list.*/ 
+	public void clearAxis() {
+		axisView.clear();
+	}
 
-    /** Returns the position of a specified SequenceViewState in this list.
-     *  @param ss The SequenceViewState.
-     */
-    public int indexOf(AxisViewState axs) {
-        int index = -1;
-        AxisViewState st;
-        ListIterator ist = axisView.listIterator();
-        while (ist.hasNext()) {
-            st = (AxisViewState)ist.next();
-            if (st.equals(axs)){
-                index = axisView.indexOf(st);
-            }
-        }
-    return index;
-    }
-    
-//   *****************************************************************************
-    
-    /** Remove all axis from this list.*/ 
-    public void clearAxis() {
-        axisView.clear();
-    }
-  
-//***************************************************************************************    
-    
-    public void addSequenceState(SequenceViewState svs){
-        this.sequencesView.add(svs);
-    }
- 
-    /** Add a sequence view state in specifeid positon sequenceView list.
-     *  @param svs The sequence view state which will be add.
-     *  @param index The position of the sequence which will be add the view state.
-     */
-    public void add(int index ,SequenceViewState svs){    
-        this.sequencesView.add(index,svs);
-    }
-    
-//***************************************************************************************    
+	public void addSequenceState(SequenceViewState svs){
+		this.sequencesView.add(svs);
+	}
 
-    /** Returns the list of sequences view states.
-     *  @return The list of sequence view states.
-     */
-    public List<SequenceViewState> getSequencesViewList() {
-        return sequencesView;
-    }
+	/** Add a sequence view state in specifeid positon sequenceView list.
+	 *  @param svs The sequence view state which will be add.
+	 *  @param index The position of the sequence which will be add the view state.
+	 */
+	public void add(int index ,SequenceViewState svs){    
+		this.sequencesView.add(index,svs);
+	}
 
-    /** Sets the list of sequences view states.
-     *  @param svs The list of sequences view states.
-     */
-    public void setSequencesViewList(ArrayList<SequenceViewState> svs) {
-        sequencesView = svs;
-    }
+	/** Returns the list of sequences view states.
+	 *  @return The list of sequence view states.
+	 */
+	public List<SequenceViewState> getSequencesViewList() {
+		return sequencesView;
+	}
 
-    //******************************************************************************
-    
-    /** Returns the number of sequences view states.
-     *  @return The number of sequence view states.
-     */
-    public int getNumberOfSequencesViewStates(){
-    return (sequencesView.size());
-    }
-    
-//   *****************************************************************************
+	/** Sets the list of sequences view states.
+	 *  @param svs The list of sequences view states.
+	 */
+	public void setSequencesViewList(ArrayList<SequenceViewState> svs) {
+		sequencesView = svs;
+	}
 
-    /** Remove a sequence view state of this Sequence.
-     *  @param svs The sequence view state which will be removed.
-     */ 
-    public void remove(SequenceViewState svs){
-    	SequenceViewState vs;
-    	ListIterator seqState = sequencesView.listIterator();
-    	while (seqState.hasNext()) {
-    		vs = (SequenceViewState)seqState.next();
-    		if (vs.equals(svs)){
-    			seqState.remove();
-    		}
-    	}
-    }
+	/** Returns the number of sequences view states.
+	 *  @return The number of sequence view states.
+	 */
+	public int getNumberOfSequencesViewStates(){
+		return (sequencesView.size());
+	}
 
-//   ******************************************************************************
+	/** Remove a sequence view state of this Sequence.
+	 *  @param svs The sequence view state which will be removed.
+	 */ 
+	public void remove(SequenceViewState svs){
+		SequenceViewState vs;
+		ListIterator seqState = sequencesView.listIterator();
+		while (seqState.hasNext()) {
+			vs = (SequenceViewState)seqState.next();
+			if (vs.equals(svs)){
+				seqState.remove();
+			}
+		}
+	}
 
-    /** Remove a sequenceViewState at the specified position of this list.
-     *  @param index The position of the sequenceViewState which will be removed.
-     */ 
-    public void remove(int index) {
-        sequencesView.remove(index);
-    }
+	/** Remove a sequenceViewState at the specified position of this list.
+	 *  @param index The position of the sequenceViewState which will be removed.
+	 */ 
+	public void remove(int index) {
+		sequencesView.remove(index);
+	}
 
-//   *****************************************************************************
+	/** Sets the SequenceViewState at the specified position in this list.
+	 *  @param index The SequenceViewState of the point which will be set.
+	 *  @param svs The SequenceViewState of this list.
+	 */
+	public void setSequenceViewState(int index, SequenceViewState svs) {
+		sequencesView.set(index, svs);
+	}
 
-    /** Sets the SequenceViewState at the specified position in this list.
-     *  @param index The SequenceViewState of the point which will be set.
-     *  @param svs The SequenceViewState of this list.
-     */
-    public void setSequenceViewState(int index, SequenceViewState svs) {
-        sequencesView.set(index, svs);
-    }
+	/** Returns the position of a specified SequenceViewState in this list.
+	 *  @param ss The SequenceViewState.
+	 */
+	public int indexOf(SequenceViewState ss) {
+		int index = -1;
+		SequenceViewState st;
+		ListIterator ist = sequencesView.listIterator();
+		while (ist.hasNext()) {
+			st = (SequenceViewState)ist.next();
+			if (st.equals(ss)){
+				index = sequencesView.indexOf(st);
+			}
+		}
+		return index;
+	}
 
-//   *****************************************************************************
+	/** Remove all sequences from this list.*/ 
+	public void clearSequences() {
+		sequencesView.clear();
+	}
 
-    /** Returns the position of a specified SequenceViewState in this list.
-     *  @param ss The SequenceViewState.
-     */
-    public int indexOf(SequenceViewState ss) {
-        int index = -1;
-        SequenceViewState st;
-        ListIterator ist = sequencesView.listIterator();
-        while (ist.hasNext()) {
-            st = (SequenceViewState)ist.next();
-            if (st.equals(ss)){
-                index = sequencesView.indexOf(st);
-            }
-        }
-    return index;
-    }
-    
-//   *****************************************************************************
-    
-    /** Remove all sequences from this list.*/ 
-    public void clearSequences() {
-        sequencesView.clear();
-    }
-//   *****************************************************************************   
-    
-    
-    
 	/**
 	 * @return  Returns the textBoxState.
 	 * @uml.property  name="textBoxState"
@@ -371,6 +324,6 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	public void setTextBoxState(TextBoxState textBoxState) {
 		this.textBoxState = textBoxState;
 	}
-	
-//  *****************************************************************************   
-}
+
+//**************************************************************************************************   
+}//endo of this class

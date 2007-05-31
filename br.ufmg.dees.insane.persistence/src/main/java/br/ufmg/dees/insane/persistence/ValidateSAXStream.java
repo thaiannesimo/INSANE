@@ -63,7 +63,8 @@ public class ValidateSAXStream {
 	    public static String validateXml(String filename) {
 	        
 	        try{
-	            ValidateSAXStream vss = new ValidateSAXStream("insane.xsd");
+	        	String s = "insane.xsd";
+	            ValidateSAXStream vss = new ValidateSAXStream(s);
 	            vss.validateSAXStream(vss.getSAXReader(), filename);     
 	            return "The Validation of "+filename+" is ok!";
 	        }catch(Exception ex){

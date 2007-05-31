@@ -54,7 +54,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
@@ -64,7 +64,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 public class CaptionSettingsDialog extends SimpleDialog{
 	
 	private static final long serialVersionUID = 1L;
-	private InterfaceXYPlot parent;
+	private InternalInterfaceXYPlot parent;
     private XYPlotViewState state;
 	
     private JPanel colorsTitlePane = new JPanel();
@@ -80,7 +80,7 @@ public class CaptionSettingsDialog extends SimpleDialog{
     private String[] textStyle;
     private NumberFormat numberFormat;
     
-    public CaptionSettingsDialog(InterfaceXYPlot parent, ViewState s) {
+    public CaptionSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
         this.parent = parent;
         state = (XYPlotViewState)s;
         setUpFormat();

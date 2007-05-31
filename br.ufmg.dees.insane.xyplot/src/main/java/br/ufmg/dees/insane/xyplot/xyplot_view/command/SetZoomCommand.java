@@ -35,7 +35,7 @@ import java.awt.geom.Rectangle2D;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * The SetZoom command.
@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
  */
 public class SetZoomCommand implements Command {
     
-    private InterfaceXYPlot parent;
+    private InternalInterfaceXYPlot parent;
     private int click = 0;
     private Point2D po;
     
@@ -52,7 +52,7 @@ public class SetZoomCommand implements Command {
 	
     /** Constructor method. */
     public SetZoomCommand(JInternalFrame parent) {
-        this.parent = (InterfaceXYPlot)parent;
+        this.parent = (InternalInterfaceXYPlot)parent;
     }
     
 //*****************************************************************************

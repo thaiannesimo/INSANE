@@ -30,9 +30,9 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.equation_view.command;
 
 import javax.swing.JFrame;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
 
 /**
  * @author Nicoliello, Renata & Pitangueira, Roque

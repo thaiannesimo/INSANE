@@ -46,7 +46,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * This class is an implementation of the interface Command.
@@ -149,7 +149,7 @@ public class ExportPSCommand implements Command {
 			if( parent instanceof InternalInterfacePostp){
 				doc = new SimpleDoc(((InternalInterfacePostp)parent).getView().getDrawingArea(), flavor, null);
 			}else{
-				doc = new SimpleDoc(((InterfaceXYPlot)parent).getView().getDrawingArea(), flavor, null);	
+				doc = new SimpleDoc(((InternalInterfaceXYPlot)parent).getView().getDrawingArea(), flavor, null);	
 			}
 			pj.print(doc, aset);
 			fos.close();

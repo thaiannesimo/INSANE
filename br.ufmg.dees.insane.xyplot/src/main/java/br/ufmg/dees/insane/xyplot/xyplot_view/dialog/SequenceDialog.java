@@ -55,7 +55,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.LastZoomCommand;
 
@@ -67,7 +67,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.command.LastZoomCommand;
 public class SequenceDialog extends SimpleDialog{
     
 	private static final long serialVersionUID = 1L;
-	private InterfaceXYPlot parent;
+	private InternalInterfaceXYPlot parent;
     private JPanel seqColorTitlePane = new JPanel();
     private JPanel lineColorPane = new JPanel();
     private JPanel marksColorsPane = new JPanel();

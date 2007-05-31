@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.AnimationStartStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.AnimationStopStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.BackwardStepCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.CloseCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DiscontinuosElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DisplayCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DistortCommand;
@@ -130,6 +131,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private Command openCmd = new OpenCommand(this);
 	private Command saveFileCmd = new SaveFileCommand(this);
 	private Command saveFileAsCmd = new SaveFileAsCommand(this);
+	private Command closeCmd = new CloseCommand(this);
 	private Command exportXMLCmd = new ExportXMLCommand(this);
 	private Command exportJPEGCmd = new ExportJPEGCommand(this);
 	private Command exportPNGCmd = new ExportPNGCommand(this);
@@ -272,6 +274,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 	
+	/**
+	 * The Constructor: construct this internal inteface
+	 */
 	public InternalInterfacePostp(){
 		try{
 	    	init();
@@ -360,11 +365,21 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		return properties;
 	}
 	
+	/** Makes the File menu with its components. */
+	private void setMenuFile()
+  	{
+  		InsaneInterface owner = (InsaneInterface)this.getOwner();
+  		owner.getItemSave().setCommand(saveFileCmd);
+  		owner.getItemSaveAs().setCommand(saveFileAsCmd);
+  		owner.getItemClose().setCommand(closeCmd);
+  	}
+	
+	
 	@Override
 	public ArrayList<JMenu> getMenuList() {
 		//Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-		
+		 setMenuFile();
 		//Setting menu View
 		menuView.removeAll();
 		menuView.setMnemonic(KeyEvent.VK_M);

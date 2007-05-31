@@ -34,6 +34,8 @@ import java.util.ListIterator;
 
 import javax.swing.JFrame;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.draw.GaussPointDraw;
 import br.ufmg.dees.insane.model.disc.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.disc.element.ParametricElement;
@@ -41,9 +43,7 @@ import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.model.disc.integrationpoint.IntegrationPoint;
 import br.ufmg.dees.insane.model.disc.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.CmdButton;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.NewMatrixViewTableDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.TabbedDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_view.command.HypothesisPanel;

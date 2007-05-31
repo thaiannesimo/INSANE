@@ -32,11 +32,11 @@ import java.awt.event.KeyEvent;
 
 import javax.swing.JTextField;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.AboutCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.CloseCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.DeleteCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.DoesNothingCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.FitCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.GridCommand;
@@ -102,7 +102,7 @@ public class ConsoleHandler extends KeyAdapter implements ActionListener {
 			//Converts the command to up case and stores it into str
 			str = evt.getActionCommand().toUpperCase();
 			
-			if (str.equals("CLEAR")) {parent.getConsolePanel().clear(); cmd = new DoesNothingCommand(parent);}
+			if (str.equals("CLEAR")) {parent.getConsolePanel().clear(); cmd = (Command) new DoesNothingCommand();}
 			else if (str.equals("REDRAW")) {cmd = new RedrawCommand(parent);}
 						
 			//Commands for StateButtons

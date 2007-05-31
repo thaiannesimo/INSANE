@@ -44,6 +44,7 @@ import javax.xml.transform.stream.StreamResult;
 
 import org.w3c.dom.Document;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.crossSection.CrossSection;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.MSpring;

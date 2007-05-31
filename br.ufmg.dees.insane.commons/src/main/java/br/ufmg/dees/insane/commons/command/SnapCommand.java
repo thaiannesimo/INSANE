@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class SnapCommand implements Command {
 	
-    private InternalInterface intFrame;
     private InsaneInterface parent;
     
 //	****************************************************************************
@@ -57,7 +56,7 @@ public class SnapCommand implements Command {
     public void execute()
     {	
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
-    	intFrame = parent.getActiveInternalFrame();
+    	InternalInterface intFrame = parent.getActiveInternalFrame();
     	
 		if (intFrame != null) {
 			if (intFrame.getView().getViewState().isSnapOn()) {

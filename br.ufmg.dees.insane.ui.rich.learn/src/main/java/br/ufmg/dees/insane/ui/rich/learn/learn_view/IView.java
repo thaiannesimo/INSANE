@@ -7,8 +7,8 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_view;
 import javax.swing.JFrame;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.RedoCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.UndoCommand;
 

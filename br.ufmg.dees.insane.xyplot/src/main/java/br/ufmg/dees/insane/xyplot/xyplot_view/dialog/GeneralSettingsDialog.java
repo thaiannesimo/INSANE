@@ -49,14 +49,14 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_controller.XYPlotController;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
  * @author  Penna, Samuel & Pitangueira, Roque
- * @see xyplot_view.InterfaceXYPlot
+ * @see xyplot_view.InternalInterfaceXYPlot
  * @since  april 2005
  */
 public final class GeneralSettingsDialog extends SimpleDialog {
@@ -66,7 +66,7 @@ public final class GeneralSettingsDialog extends SimpleDialog {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private InterfaceXYPlot parent;
+	private InternalInterfaceXYPlot parent;
     private JPanel backColorsPane = new JPanel();
     private JPanel colorsTitlePane = new JPanel();
     private JPanel boundLineColorPane = new JPanel();
@@ -101,7 +101,7 @@ public final class GeneralSettingsDialog extends SimpleDialog {
      * @param parent The parent of the class.
      * @see xyplot_view.Interface
      */
-    public GeneralSettingsDialog(InterfaceXYPlot parent, ViewState s) {
+    public GeneralSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
         this.parent = parent;
         state = (XYPlotViewState)s;
         setUpFormat();

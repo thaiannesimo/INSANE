@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * This class is a implementation of the interface Command.
@@ -125,11 +125,11 @@ public class SaveFileAsCommand implements Command {
 					((InternalInterfacePostp)this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 				save();
 			}
-		}else if(this.parent instanceof InterfaceXYPlot){
-			if (((InterfaceXYPlot)this.parent).getModel() != null) {
+		}else if(this.parent instanceof InternalInterfaceXYPlot){
+			if (((InternalInterfaceXYPlot)this.parent).getModel() != null) {
 				validFile = false;
 				while (!validFile) {
-					fileChooser.setCurrentDirectory(new File(((InterfaceXYPlot)this.parent).getView().getViewState().getPath()));
+					fileChooser.setCurrentDirectory(new File(((InternalInterfaceXYPlot)this.parent).getView().getViewState().getPath()));
 					fileChooser.setDialogTitle("Save as");
 					int retVal = fileChooser.showSaveDialog(parent);
 					if (retVal == JFileChooser.APPROVE_OPTION) {
@@ -150,7 +150,7 @@ public class SaveFileAsCommand implements Command {
 						}
 						//Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()){
-							if (((InterfaceXYPlot)this.parent).getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((InternalInterfaceXYPlot)this.parent).getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							}
 							else {
@@ -169,8 +169,8 @@ public class SaveFileAsCommand implements Command {
 					}
 					else return;
 				}
-				if (((InterfaceXYPlot)this.parent).getView().getViewState().getName().equals("untitled.ipp"))
-					((InterfaceXYPlot)this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
+				if (((InternalInterfaceXYPlot)this.parent).getView().getViewState().getName().equals("untitled.ipp"))
+					((InternalInterfaceXYPlot)this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 				save();
 			}
 		}
@@ -191,11 +191,11 @@ public class SaveFileAsCommand implements Command {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "ERROR Message", JOptionPane.ERROR_MESSAGE);
 			}
-		}else if(this.parent instanceof InterfaceXYPlot){
+		}else if(this.parent instanceof InternalInterfaceXYPlot){
 			try{
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				stream.writeObject((XYPlot)((InterfaceXYPlot)this.parent).getModel());
+				stream.writeObject((XYPlot)((InternalInterfaceXYPlot)this.parent).getModel());
 				serialStream.flush();
 			}catch (Exception exc){
 				Toolkit.getDefaultToolkit().beep();

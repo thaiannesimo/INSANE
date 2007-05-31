@@ -27,6 +27,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
+import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverRemoteCommand;
 
 /**
  * @author Penna, Samuel
@@ -46,10 +47,12 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 	//Commands
 	//private Command openCmd = new OpenSolutionCommand();
 	private Command loadSolverCmd = new LoadSolverCommand(this);
-
+	private Command loadSolverRemoteCmd = new LoadSolverRemoteCommand(this);
+	
 	//Menu Solution
 	private static JMenu menuSolution = new JMenu("Solution");
 	private static CmdMenu itemSolver = new CmdMenu("Load Solver");
+	private static CmdMenu itemSolverRemote = new CmdMenu("Load Solver");
 
 
 	public InternalInterfaceSolution(){
@@ -110,6 +113,12 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 		itemSolver.addActionListener(this);
 		
 		menuSolution.addSeparator();
+		
+		menuSolution.add(itemSolverRemote);
+		itemSolverRemote.setCommand(loadSolverRemoteCmd);
+		itemSolverRemote.setMnemonic(KeyEvent.VK_S);
+		itemSolverRemote.removeListeners();
+		itemSolverRemote.addActionListener(this);
 
 		menus.add(menuSolution);
 		return menus;

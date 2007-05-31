@@ -33,14 +33,14 @@ import java.util.ListIterator;
 
 import javax.swing.JFrame;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.model.disc.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.model.disc.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.CmdButton;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.NewMatrixViewTableDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.TabbedDialog;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -87,7 +87,7 @@ public class SetEquilibriumCommand implements Command {
         fmt.applyPattern("0.000E00");
         
         
-		 //dialogo forças nodais
+		 //dialogo forï¿½as nodais
 		((Controller)parent.getView().getController()).getDriver().numberElementEquations();
 		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
 		int lines = ((Element)fmodel.getElementsList().get(0)).globalEquivalentForceVector().getSize();

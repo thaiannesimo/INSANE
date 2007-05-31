@@ -51,17 +51,17 @@ public class ProgramClient {
 	public static void runService(String fileName) throws Exception {
 		try{
 			// create the stub to the InsaneServer at LocalHost (locally)
-			br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub();
+			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub();
 
 			// create the stub to the InsaneServer at The Insane Server at DEES-UFMG (remotelly)
-			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
+			br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
 
 			// create the request (= service method name) VIA STUB
 			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved req= new br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved();
 
 			// create the document element to send to the webservice (read from the file)!
 			// the sending file will be a binary one
-			OMElement elem2 =  AxiomUtils.readBinFile(fileName);
+			OMElement elem2 =  AxiomUtils.readXmlFile(fileName);
 
 			// setting the document at the stub 
 			req.setParam0(elem2);

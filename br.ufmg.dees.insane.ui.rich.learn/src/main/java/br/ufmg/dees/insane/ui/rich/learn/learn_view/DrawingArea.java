@@ -37,7 +37,7 @@ import java.awt.Shape;
 import java.awt.event.MouseEvent;
 import java.text.NumberFormat;
 
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
+import br.ufmg.dees.insane.commons.command.Command;
 
 /**
  *

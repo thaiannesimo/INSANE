@@ -38,206 +38,206 @@ import br.ufmg.dees.insane.draw.MarkDraw;
 /**
  * A class representing the state of the model.
  * @author   Penna, Samuel & Pitangueira, Roque
- * @see xyplot_view.InterfaceXYPlot
+ * @see xyplot_view.InternalInterfaceXYPlot
  * @see xyplot_view.DrawingArea
  * @since    april 2005
  */
 public class SequenceViewState implements Serializable {   
-    
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */  
-    private static final long serialVersionUID = 1L;
 
-    private String label;
-    private Color   lineColor = Color.BLUE;
-    private Color   markColor = Color.BLUE;
-    private Color   titleColor = Color.BLUE;
-    
-    //private ArrayList lineColorsList = new ArrayList();
-    //private ArrayList marksColorsList = new ArrayList();
-    
-    private boolean isMarkOn = true;
-    private boolean isMarkTextOn = false;
-    private byte    markType = MarkDraw.VLINE;
-    private byte    markTextPlace = MarkDraw.NORTH;
-    private int     markSize = 10;
-    private int     markTextSize = 0;
-    private String  markTextFont = "Monospaced";
-    private byte    markTextStyle = Font.BOLD;
+	/**
+	 * Comment for <code>serialVersionUID</code>
+	 */  
+	private static final long serialVersionUID = 1L;
 
-    private String titleFont = "Arial";
-    private int titleFontSize = 10;
-    private byte titleStyle = Font.PLAIN;
-    private int jointStyle = 3;
-    
-    private boolean isLineOn = true;
-    private byte lineType = 0;
-    private float[] dash = {5.0f};
-    private double lineWidth = 1.5f;
-    
-//  *************************************************************************************   
-    /**
-     * The class constructor 
-     */
-    public SequenceViewState() {
-    }
+	private String label;
+	private Color   lineColor = Color.BLUE;
+	private Color   markColor = Color.BLUE;
+	private Color   titleColor = Color.BLUE;
 
-//  *************************************************************************************    
-    
-    /**
+	//private ArrayList lineColorsList = new ArrayList();
+	//private ArrayList marksColorsList = new ArrayList();
+
+	private boolean isMarkOn = true;
+	private boolean isMarkTextOn = false;
+	private byte    markType = MarkDraw.VLINE;
+	private byte    markTextPlace = MarkDraw.NORTH;
+	private int     markSize = 10;
+	private int     markTextSize = 0;
+	private String  markTextFont = "Monospaced";
+	private byte    markTextStyle = Font.BOLD;
+
+	private String titleFont = "Arial";
+	private int titleFontSize = 10;
+	private byte titleStyle = Font.PLAIN;
+	private int jointStyle = 3;
+
+	private boolean isLineOn = true;
+	private byte lineType = 0;
+	private float[] dash = {5.0f};
+	private double lineWidth = 1.5f;
+
+//	*************************************************************************************   
+	/**
+	 * The class constructor 
+	 */
+	public SequenceViewState() {
+	}
+
+//	*************************************************************************************    
+
+	/**
 	 * @return  Returns the lineColor.
 	 * @uml.property  name="lineColor"
 	 */
-    public Color getLineColor(){
-        return lineColor;
-    }
+	public Color getLineColor(){
+		return lineColor;
+	}
 
-    /**
+	/**
 	 * @param lineColor  The lineColor to set.
 	 * @uml.property  name="lineColor"
 	 */
-    public void setLineColor(Color c){
-        this.lineColor = c;
-    }
-    
-//  *************************************************************************************    
+	public void setLineColor(Color c){
+		this.lineColor = c;
+	}
 
-    public boolean isMarksOn(){
-        return isMarkOn;
-    }
-    
-    public void setMarksOn(boolean m){
-        this.isMarkOn =m;
-    }
-    
-//  *************************************************************************************
-    
-    /**
+//	*************************************************************************************    
+
+	public boolean isMarksOn(){
+		return isMarkOn;
+	}
+
+	public void setMarksOn(boolean m){
+		this.isMarkOn =m;
+	}
+
+//	*************************************************************************************
+
+	/**
 	 * @return
 	 * @uml.property  name="isMarkTextOn"
 	 */
-    public boolean isMarkTextOn(){
-        return isMarkTextOn;
-    }
-    
-    /**
+	public boolean isMarkTextOn(){
+		return isMarkTextOn;
+	}
+
+	/**
 	 * @param isMarkTextOn  The isMarkTextOn to set.
 	 * @uml.property  name="isMarkTextOn"
 	 */
-    public void setMarkTextOn(boolean m){
-        this.isMarkTextOn = m;
-    }
-    
-//  *************************************************************************************
-    
-    /**
+	public void setMarkTextOn(boolean m){
+		this.isMarkTextOn = m;
+	}
+
+//	*************************************************************************************
+
+	/**
 	 * @return  Returns the markType.
 	 * @uml.property  name="markType"
 	 */
-    public byte getMarkType(){
-        return markType;
-    }
-    
-    /**
+	public byte getMarkType(){
+		return markType;
+	}
+
+	/**
 	 * @param markType  The markType to set.
 	 * @uml.property  name="markType"
 	 */
-    public  void setMarkType(byte mt){
-        this.markType = mt;
-    }
-    
-//  *************************************************************************************   
-    
-    /**
+	public  void setMarkType(byte mt){
+		this.markType = mt;
+	}
+
+//	*************************************************************************************   
+
+	/**
 	 * @return  Returns the markSize.
 	 * @uml.property  name="markSize"
 	 */
-    public int getMarkSize(){
-        return markSize;
-    }
-    
-    /**
+	public int getMarkSize(){
+		return markSize;
+	}
+
+	/**
 	 * @param markSize  The markSize to set.
 	 * @uml.property  name="markSize"
 	 */
-    public  void setMarkSize(int ms){
-        this.markSize = ms;
-    }
-    
-//  *********************************************************************************   
-    /**
+	public  void setMarkSize(int ms){
+		this.markSize = ms;
+	}
+
+//	*********************************************************************************   
+	/**
 	 * @return  Returns the markTextPlace.
 	 * @uml.property  name="markTextPlace"
 	 */
-    public byte getMarkTextPlace(){
-        return markTextPlace;
-    }
-    
-    /**
+	public byte getMarkTextPlace(){
+		return markTextPlace;
+	}
+
+	/**
 	 * @param markTextPlace  The markTextPlace to set.
 	 * @uml.property  name="markTextPlace"
 	 */
-    public  void setMarkTextPlace(byte mtp){
-        this.markTextPlace = mtp;
-    }
+	public  void setMarkTextPlace(byte mtp){
+		this.markTextPlace = mtp;
+	}
 
-//  *********************************************************************************   
-    
-    /**
+//	*********************************************************************************   
+
+	/**
 	 * @return  Returns the markTextSize.
 	 * @uml.property  name="markTextSize"
 	 */
-    public int getMarkTextSize(){
-        return markTextSize;
-    }
+	public int getMarkTextSize(){
+		return markTextSize;
+	}
 
-    /**
+	/**
 	 * @param markTextSize  The markTextSize to set.
 	 * @uml.property  name="markTextSize"
 	 */
-    public  void setMarkTextSize(int mts){
-        this.markTextSize= mts;
-    }
-    
-//  *********************************************************************************   
-    
-    /**
+	public  void setMarkTextSize(int mts){
+		this.markTextSize= mts;
+	}
+
+//	*********************************************************************************   
+
+	/**
 	 * @return  Returns the markTextFont.
 	 * @uml.property  name="markTextFont"
 	 */
-    public String getMarkTextFont(){
-        return markTextFont;
-    }
+	public String getMarkTextFont(){
+		return markTextFont;
+	}
 
-    /**
+	/**
 	 * @param markTextFont  The markTextFont to set.
 	 * @uml.property  name="markTextFont"
 	 */
-    public  void setMarkTextFont(String mtf){
-        this.markTextFont = mtf;
-    }
-    
-//  *********************************************************************************       
+	public  void setMarkTextFont(String mtf){
+		this.markTextFont = mtf;
+	}
 
-    /**
+//	*********************************************************************************       
+
+	/**
 	 * @return  Returns the markTextStyle.
 	 * @uml.property  name="markTextStyle"
 	 */
-    public byte getMarkTextStyle(){
-        return markTextStyle;
-    }
+	public byte getMarkTextStyle(){
+		return markTextStyle;
+	}
 
-    /**
+	/**
 	 * @param markTextStyle  The markTextStyle to set.
 	 * @uml.property  name="markTextStyle"
 	 */
-    public  void setMarkTextStyle(byte mts){
-        this.markTextStyle= mts;
-    }
-    
-//  *********************************************************************************       
-    
+	public  void setMarkTextStyle(byte mts){
+		this.markTextStyle= mts;
+	}
+
+//	*********************************************************************************       
+
 	/**
 	 * @return  Returns the markColor.
 	 * @uml.property  name="markColor"
@@ -301,7 +301,7 @@ public class SequenceViewState implements Serializable {
 	public byte getLineType() {
 		return lineType;
 	}
-	
+
 	/**
 	 * @param lineType  The lineType to set.
 	 * @uml.property  name="lineType"
@@ -309,7 +309,7 @@ public class SequenceViewState implements Serializable {
 	public void setLineType(byte n) {
 		this.lineType = n;
 	}
-	
+
 	/**
 	 * @return  Returns the dash.
 	 * @uml.property  name="dash"
@@ -321,7 +321,7 @@ public class SequenceViewState implements Serializable {
 	 * @param lineType The lineType to set.
 	 */
 	public void setDash(int e) {
-		
+
 		switch(e){
 		case(1):
 		{   
@@ -348,7 +348,7 @@ public class SequenceViewState implements Serializable {
 			dash[2] = 0.1f;
 			dash[3] = 5.0f;
 			break;
-			
+
 		}
 		case(4):
 		{
@@ -395,8 +395,8 @@ public class SequenceViewState implements Serializable {
 			this.setLineOn(false);
 			break;
 		}
+		}
 	}
-   }
 	/**
 	 * @return  Returns the lineWidth.
 	 * @uml.property  name="lineWidth"
@@ -425,8 +425,8 @@ public class SequenceViewState implements Serializable {
 	public void setLineOn(boolean isLineOn) {
 		this.isLineOn = isLineOn;
 	}
-	
-	
+
+
 	/**
 	 * @return  Returns the titleColor.
 	 * @uml.property  name="titleColor"

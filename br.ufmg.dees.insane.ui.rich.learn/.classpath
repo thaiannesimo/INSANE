@@ -12,5 +12,6 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/crossSection/1.0-SNAPSHOT/crossSection-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/javahelp/jh/2.0_02/jh-2.0_02.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/shape/1.0-SNAPSHOT/shape-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/commons/1.0-SNAPSHOT/commons-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

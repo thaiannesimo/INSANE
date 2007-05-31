@@ -39,7 +39,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
  * This class is an implementation of the interface Command.
@@ -120,8 +120,8 @@ public class ExportPNGCommand implements Command {
 			//getting and writing the buffered image in the output stream
 			if( parent instanceof InternalInterfacePostp){
 				writer.write(((InternalInterfacePostp)parent).getView().getDrawingArea().getImage());
-			}else if( parent instanceof InterfaceXYPlot){
-				writer.write(((InterfaceXYPlot)parent).getView().getDrawingArea().getImage());	
+			}else if( parent instanceof InternalInterfaceXYPlot){
+				writer.write(((InternalInterfaceXYPlot)parent).getView().getDrawingArea().getImage());	
 			}
 			writer.reset();
 		} catch (IllegalArgumentException e) {

@@ -464,7 +464,7 @@ public class SolverInterface extends JFrame{
 							console.getConsole().getTextArea().append("\n");
 							console.getConsole().getTextArea().append("...");
 							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
-									console.getConsole().getTextArea().getHeight()+50);
+							console.getConsole().getTextArea().getHeight()+50);
 						}
 					};
 					n.start();

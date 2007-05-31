@@ -39,6 +39,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.draw.ArrowDraw;
 import br.ufmg.dees.insane.draw.ArrowLineDraw;
 import br.ufmg.dees.insane.draw.AxisDraw;

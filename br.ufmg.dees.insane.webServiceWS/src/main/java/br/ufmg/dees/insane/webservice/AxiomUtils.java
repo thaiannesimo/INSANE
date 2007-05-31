@@ -136,6 +136,7 @@ public class AxiomUtils {
 
 			//create an OMText node with the above DataHandler 
 			OMText textData = fac.createOMText(dataHandler, false);
+			textData.setBinary(true);
 			imageElement.addChild(textData);
 			return imageElement;
 		}

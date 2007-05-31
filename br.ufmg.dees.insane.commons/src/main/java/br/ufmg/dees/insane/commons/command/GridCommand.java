@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class GridCommand implements Command {
 
-	private InternalInterface intFrame;
 	private InsaneInterface parent;
 
 //****************************************************************************
@@ -56,7 +55,7 @@ public class GridCommand implements Command {
 	public void execute() {
 		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
-		intFrame = parent.getActiveInternalFrame();
+		InternalInterface intFrame = parent.getActiveInternalFrame();
 		
 		if (intFrame != null) {
 			if (intFrame.getView().getViewState().isGridOn()) {

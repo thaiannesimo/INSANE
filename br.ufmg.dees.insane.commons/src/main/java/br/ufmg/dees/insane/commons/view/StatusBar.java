@@ -217,7 +217,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			else
 			{
 				grid.setSelected(false);
-				grid.setForeground(Color.GRAY);
+				grid.setForeground(Color.BLACK);
 			}
 
 			// Snap state
@@ -229,7 +229,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			else
 			{
 				snap.setSelected(false);
-				snap.setForeground(Color.GRAY);
+				snap.setForeground(Color.BLACK);
 			}
 
 			// Keybord state
@@ -241,7 +241,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			else
 			{
 				kbd.setSelected(false);
-				kbd.setForeground(Color.GRAY);
+				kbd.setForeground(Color.BLACK);
 			}		
 		}		
 		

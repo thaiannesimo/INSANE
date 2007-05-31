@@ -30,7 +30,7 @@ import java.util.ListIterator;
 
 import javax.swing.JButton;
 
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTable;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTableDialog;
 

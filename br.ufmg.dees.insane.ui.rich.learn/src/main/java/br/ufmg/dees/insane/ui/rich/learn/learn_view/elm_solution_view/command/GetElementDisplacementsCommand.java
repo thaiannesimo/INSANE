@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.elm_solution_view.command;
 import javax.swing.JFrame;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.Command;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.DoesNothingCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SelectCommand;
 
 /**
@@ -52,7 +52,7 @@ public class GetElementDisplacementsCommand implements Command {
 	
 	/** Execute method. */
     public void execute() {
-		DoesNothingCommand setPar = new DoesNothingCommand(parent);
+		DoesNothingCommand setPar = new DoesNothingCommand();
 		parent.getView().getDrawingArea().setRightClickedCommand(setPar);
 		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
 		parent.getView().getDrawingArea().setCursor();
