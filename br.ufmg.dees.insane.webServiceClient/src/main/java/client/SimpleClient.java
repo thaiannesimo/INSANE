@@ -29,6 +29,7 @@ import java.io.File;
 import java.util.Iterator;
 
 import org.apache.axiom.om.OMElement;
+import org.apache.axis2.Constants;
 
 /**
  *  This class contains methods to run the INSANE WEBSERVICE
@@ -53,12 +54,17 @@ public class SimpleClient {
 		 startTime = System.currentTimeMillis();
 
 		try{
-			// create the stub to the InsaneServer at LocalHost (locally)
-			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub();
+			//	create the stub to the InsaneServer at The Insane Server at DEES-UFMG (remotelly)
+			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
 			
-//			 create the stub to the InsaneServer at The Insane Server at DEES-UFMG (remotelly)
-			br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
-
+			//	create the stub to the InsaneServer at LocalHost (locally)
+			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
+			br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
+				
+			//	Increase the time out when sending large attachments
+			//  needed when moving from java 1.5 to 1.6
+			stub._getServiceClient().getOptions().setTimeOutInMilliSeconds(200000);
+			
 			// create the request (= service method name) VIA STUB
 			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved req= new br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved();
 
@@ -68,7 +74,7 @@ public class SimpleClient {
 
 			// create the document element to send to the webservice (read from the file)!
 			// the sending file will be a binary one
-			OMElement elem2 =  AxiomUtils.readBinFile(fileName);
+			OMElement elem2 =  AxiomUtils.readXmlFile(fileName);
 			
 			System.out.println("\nInput File: "+fileName+" loaded!");
 
@@ -90,7 +96,7 @@ public class SimpleClient {
 			if (elemResult.getLocalName().equals("ERROR")){
 				filename2 = "resultFile.xml";
 				saveObject = AxiomUtils.saveXmlFile(elemResult,filename2);
-				result ="Got WebService error: see "+filename2+" for Details.";
+				result ="Got a WebService error: see "+filename2+" for Details.";
 			}
 			else
 			{
@@ -113,7 +119,10 @@ public class SimpleClient {
 							filename2 = dirs[1].getAbsolutePath()+File.separator+xmlElement.getLocalName();
 						}
 						saveObject = AxiomUtils.saveBinFile(xmlElement, filename2);
-						if (saveObject) result += "\nResult File: "+getShortFileName(filename2)+" received!!! ";
+						if (saveObject) {
+							System.out.println("\nResult File: "+getShortFileName(filename2)+" received!!! ");
+							result="WebService processing succesfully finished!";
+						}
 						else {throw new Exception("Could not save the results files!");}
 					}
 				}
@@ -125,7 +134,7 @@ public class SimpleClient {
 		}
 		endTime= System.currentTimeMillis();
 		long dif = (endTime - startTime);
-		System.out.println("Done!\n"+result);
+		System.out.println("Execution finished!\n"+result);
 		System.out.println("Total elapsed time: "+dif+" miliseconds");
 	}// end of main
 
