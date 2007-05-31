@@ -69,8 +69,8 @@ public class SimpleClient {
 			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved req= new br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved();
 
 			// getting the file to send....	
-			//String fileName ="kelson1_xsd.xml";
-			String fileName ="FlexPuraEquilQ8EPlast_xsd.xml";
+			String fileName ="kelson1_xsd.xml";
+			//String fileName ="FlexPuraEquilQ8EPlast_xsd.xml";
 
 			// create the document element to send to the webservice (read from the file)!
 			// the sending file will be a binary one
