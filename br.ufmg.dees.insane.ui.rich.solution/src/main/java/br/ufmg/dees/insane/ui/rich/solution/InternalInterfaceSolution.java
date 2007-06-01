@@ -25,6 +25,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.OpenLearnCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverRemoteCommand;
@@ -45,14 +46,15 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 	private NumberFormat numberFormat;
 
 	//Commands
-	//private Command openCmd = new OpenSolutionCommand();
+	private Command openCmd = new OpenLearnCommand((InsaneInternalInterface)this);
 	private Command loadSolverCmd = new LoadSolverCommand(this);
 	private Command loadSolverRemoteCmd = new LoadSolverRemoteCommand(this);
 	
 	//Menu Solution
 	private static JMenu menuSolution = new JMenu("Solution");
+	private static CmdMenu itemLearn = new CmdMenu("Open Learn");
 	private static CmdMenu itemSolver = new CmdMenu("Load Solver");
-	private static CmdMenu itemSolverRemote = new CmdMenu("Load Solver");
+	private static CmdMenu itemSolverRemote = new CmdMenu("Remote Solver");
 
 
 	public InternalInterfaceSolution(){
@@ -106,17 +108,23 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 		menuSolution.removeAll();
 		menuSolution.setMnemonic(KeyEvent.VK_M);
 		
+		menuSolution.add(itemLearn);
+		itemLearn.setCommand(openCmd);
+		itemLearn.setMnemonic(KeyEvent.VK_O);
+		itemLearn.removeListeners();
+		itemLearn.addActionListener(this);
+		
+		menuSolution.addSeparator();
+		
 		menuSolution.add(itemSolver);
 		itemSolver.setCommand(loadSolverCmd);
 		itemSolver.setMnemonic(KeyEvent.VK_S);
 		itemSolver.removeListeners();
 		itemSolver.addActionListener(this);
-		
-		menuSolution.addSeparator();
-		
+
 		menuSolution.add(itemSolverRemote);
 		itemSolverRemote.setCommand(loadSolverRemoteCmd);
-		itemSolverRemote.setMnemonic(KeyEvent.VK_S);
+		itemSolverRemote.setMnemonic(KeyEvent.VK_R);
 		itemSolverRemote.removeListeners();
 		itemSolverRemote.addActionListener(this);
 

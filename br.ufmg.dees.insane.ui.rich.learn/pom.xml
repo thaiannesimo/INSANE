@@ -1,0 +1,77 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>br.ufmg.dees.insane</groupId>
+    <artifactId>Insane</artifactId>
+    <version>1.0-SNAPSHOT</version>
+  </parent>
+  
+  <!-- The Basics -->
+  <groupId>br.ufmg.dees.insane</groupId>
+  <artifactId>ui.rich.learn</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+  <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>fop</groupId>
+      <artifactId>fop</artifactId>
+      <version>0.20.5</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>javahelp</groupId>
+      <artifactId>jh</artifactId>
+      <version>2.0_02</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>util</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>draw</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>model.femModel</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>materialMedia</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>commons</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+  </dependencies>
+  
+  <!-- More Project Information -->
+  <name>Ui.Rich.Learn</name>
+  <description>Insane Rich Interface Learn</description>
+  <url>http://www.dees.ufmg.br/insane</url>
+  <inceptionYear>2004</inceptionYear>
+  <licenses>
+  	<license>
+		<name>GPL</name>
+    	<url>http://www.gnu.org/licenses/gpl.txt</url>
+    	<distribution>repo</distribution>
+  	</license>
+  </licenses>
+  
+</project>

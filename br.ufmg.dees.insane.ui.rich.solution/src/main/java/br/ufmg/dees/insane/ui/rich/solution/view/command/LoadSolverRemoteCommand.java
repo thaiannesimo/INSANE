@@ -59,6 +59,7 @@ public class LoadSolverRemoteCommand implements Command {
 
 	private InternalInterfacePostp parent;
 	private JFileChooser fileChooser = new JFileChooser();
+	@SuppressWarnings("unused")
 	private ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
 	private boolean validFile;
 

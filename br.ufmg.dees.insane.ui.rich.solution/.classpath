@@ -37,5 +37,6 @@
 	<classpathentry kind="var" path="M2_REPO/commons-codec/commons-codec/1.3/commons-codec-1.3.jar"/>
 	<classpathentry kind="var" path="M2_REPO/woodstox/wstx-asl/3.2.1/wstx-asl-3.2.1.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/InsaneWebServiceClient/1.0-SNAPSHOT/InsaneWebServiceClient-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.learn/1.0-SNAPSHOT/ui.rich.learn-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>
