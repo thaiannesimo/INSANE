@@ -29,6 +29,7 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.learn_view;
 
+import java.awt.Color;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
@@ -48,6 +49,13 @@ public class LearnViewState extends ViewState implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	public LearnViewState(){
+		super.bgcolor = Color.BLACK;
+	    super.gridColor = Color.WHITE;
+	    super.setGridIncrements(1.0,1.0);
+	    super.setSnap(true);
+	    super.setGrid(true);
+	    super.setDistort(false);
+	    super.setLimits(10.0,10.0);
 		
 	}
 	
