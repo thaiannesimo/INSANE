@@ -183,6 +183,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 //                           Dialogs
 //------------------------------------------------------------------------------
 		
+	    // Dialog messages
+		{"dlgAlertMsg", "Mensagem de Alerta"},
+		{"dlgErrorMsg", "Mensagem de Erro."},
+		
 		//Bug report dialog
 		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},
 		{"bug2", "Relatar Erro INSANE"},
@@ -195,7 +199,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgModelName_msg0", "Novo Modelo"},
 		{"dlgModelName_msg1", "Modelo "},
 		{"dlgModelName_msg2", "Nome:"},
-		{"dlgAlertMsg", "Mensagem de Alerta"},
 		
 		// Mirror Dialog
 		{"dlgMirror_msg1", "Espelhar"},
@@ -205,6 +208,33 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMirror_msg5", "Detalhes"},
 		{"dlgMirror_msg6", "O valor não é válido."},
 		
+		// ModelSelection Dialog
+		{"dlgMdlSelect_msg1", "Modelos e Vistas"},
+		{"dlgMdlSelect_msg2", "O modelo atual é  "},
+		{"dlgMdlSelect_msg3", "Nova vista"},
+		{"dlgMdlSelect_msg4", " Vistas"},
+		{"dlgMdlSelect_msg5", "Uma vista"},
+		{"dlgMdlSelect_msg6", "foi adicionada para o"},
+		{"dlgMdlSelect_msg7", "Um modelo deve ser selecionado."},
+		{"dlgMdlSelect_msg8", "Uma vista deve ser selecionada."},
+		{"dlgMdlSelect_msg9", "A vista "},
+		{"dlgMdlSelect_msg10", "foi trazida para frente."},
+		{"dlgMdlSelect_msg11", "Renomear"},
+		{"dlgMdlSelect_msg12", "para"},
+		{"dlgMdlSelect_msg13", "Renomear a vista"},
+		{"dlgMdlSelect_msg14", "foi renomeada para"},
+		{"dlgMdlSelect_msg15", "O comando que renomeia a vista foi cancelado."},
+		{"dlgMdlSelect_msg16", "foi removida do modelo"},
+		{"dlgMdlSelect_msg17", "Todas as vistas do"},
+		{"dlgMdlSelect_msg18", "foram fechadas."},
+		{"dlgMdlSelect_msg19", " Modelos "},
+		{"dlgMdlSelect_btn1", "Nova Vista..."},
+		{"dlgMdlSelect_btn2", "Para Frente"},
+		{"dlgMdlSelect_btn3", "Renomear..."},
+		{"dlgMdlSelect_btn4", "Fechar Vista"},
+		{"dlgMdlSelect_btn5", "Fechar Todas"},
+		{"dlgMdlSelect_btn6", "Fechar Modelo"},
+
 //------------------------------------------------------------------------------
 //                            Commands
 //------------------------------------------------------------------------------

@@ -41,6 +41,7 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -75,6 +76,9 @@ public final class ModelSelectionDialog extends SimpleDialog {
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
+    public static final int CANCEL_OPTION = 1;
+    
 	private InsaneInterface frame;
 	private InternalInterfacePrep intFrame;
     
@@ -93,9 +97,11 @@ public final class ModelSelectionDialog extends SimpleDialog {
 	
 	private GeoPrepModel current;
 	
-	JInternalFrame desktopViews[];
+	private JInternalFrame desktopViews[];
 	
     private NumberFormat numberFormat;
+    
+    private ResourceBundle bundle;
     
 //  ****************************************************************************
 	
@@ -109,6 +115,8 @@ public final class ModelSelectionDialog extends SimpleDialog {
     {
     	this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
+        bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+
 
         if (ModelList.modelList.size() == 0)
         	current = null;
@@ -132,8 +140,8 @@ public final class ModelSelectionDialog extends SimpleDialog {
 						if(panelModelList.getSelectedValues().length!=0)
 					    {
 					        String view_name = JOptionPane.showInputDialog(frame, 
-					        	      "The current model is:  " + current.getName(), 
-					                  "New View", JOptionPane.QUESTION_MESSAGE);
+					        		bundle.getString("dlgMdlSelect_msg2") + current.getName(), 
+					        		bundle.getString("dlgMdlSelect_msg3"), JOptionPane.QUESTION_MESSAGE);
 					        
 					        if (view_name != null)
 					        {
@@ -155,15 +163,18 @@ public final class ModelSelectionDialog extends SimpleDialog {
 							
 							panelViewList.setListData(modelViewsName);
 							panelViewList.repaint();
-							panelView.setBorder(BorderFactory.createTitledBorder(" Views  [ " + nViewsMdl + " ]"));
+							panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") +
+									                                              " [ " + nViewsMdl + " ]"));
 							
-							((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("A view  [ " + view_name + " ]  " +
-									      "was added for the  [ " + current.getName() + " ]. ");
+							((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("dlgMdlSelect_msg5") +
+									"  [ " + view_name + " ]  " + bundle.getString("dlgMdlSelect_msg6") + "  [ " + current.getName() + " ]. ");
 					        }// if button ok 
 						}
-						else{
-							String message = "You must select a model!";
-							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+						else
+						{
+							String message = bundle.getString("dlgMdlSelect_msg7");
+							JOptionPane.showMessageDialog(frame, message, 
+									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				});
@@ -188,12 +199,14 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					        updateModelViewsNames();
 							panelViewList.setListData(modelViewsName);
 							panelViewList.repaint();
-							panelView.setBorder(BorderFactory.createTitledBorder(" Views  [ " + nViewsDtk + " ] "));
+							panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") 
+									                                                          + " [ " + nViewsDtk + " ] "));
 						}
 						else
 						{
-							String message = "You must select a model!";
-							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+							String message = bundle.getString("dlgMdlSelect_msg7");
+							JOptionPane.showMessageDialog(frame, message, 
+									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				});            
@@ -216,14 +229,16 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					        	{
 					        		view.toFront();
 									frame.getDesktop().repaint();
-									((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("The view  [ " + view.getName() + " ]  was brought to front.");
+									((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("dlgMdlSelect_msg9") 
+											+ "  [ " + view.getName() + " ] " + bundle.getString("dlgMdlSelect_msg10"));
 					        	}
 					        }
 						}
 						else
 						{
-							String message = "You must select a view!";
-							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+							String message = bundle.getString("dlgMdlSelect_msg8");
+							JOptionPane.showMessageDialog(frame, message, 
+									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				});
@@ -246,19 +261,21 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					        	{
 					            	String old_name = view.getName();
 					            	String new_name = JOptionPane.showInputDialog(frame, 
-					            			       "Rename < " + old_name + " >  to:", 
-					            			       "Rename the View", JOptionPane.QUESTION_MESSAGE);
+					            			bundle.getString("dlgMdlSelect_msg11") + " < " + old_name + " > " +
+					            			bundle.getString("dlgMdlSelect_msg12") + ":", 
+					            			bundle.getString("dlgMdlSelect_msg13"), JOptionPane.QUESTION_MESSAGE);
 					                if (new_name != null)
 					                {
 					            	   view.setName(new_name);
 					            	   view.setTitle(current.getName() + " - " + new_name);
-					            	   ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("The view  [ " + old_name + " ]  was renamed to:  " + new_name);
+					            	   ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("dlgMdlSelect_msg9") + 
+					            			   " [ " + old_name + " ] " + bundle.getString("dlgMdlSelect_msg14") + ": " + new_name);
 									   updateModelViewsNames();
 									   panelViewList.setListData(modelViewsName);
 									   panelViewList.repaint();
 					                }
 					               else
-					            	   ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Rename view command was canceled!");	
+					            	   ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("dlgMdlSelect_msg15"));	
 					                
 								   frame.getDesktop().repaint();
 					        	}
@@ -266,8 +283,9 @@ public final class ModelSelectionDialog extends SimpleDialog {
 						}
 						else
 						{
-							String message = "You must select a view!";
-							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+							String message = bundle.getString("dlgMdlSelect_msg8");
+							JOptionPane.showMessageDialog(frame, message, 
+									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				});        
@@ -297,17 +315,18 @@ public final class ModelSelectionDialog extends SimpleDialog {
 										updateModelViewsNames();
 										panelViewList.setListData(modelViewsName);
 										panelViewList.repaint();
-										panelView.setBorder(BorderFactory.createTitledBorder(" Views  [ " + nViewsMdl + " ] "));
-										((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("A view  [ " + view.getName() + " ]  " +
-												"was removed from [ " + current.getName() + " ]. ");
+										panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") + " [ " + nViewsMdl + " ] "));
+										((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("dlgMdlSelect_msg9") + " [ " + view.getName() + " ]  " +
+												bundle.getString("dlgMdlSelect_msg16") + " [ " + current.getName() + " ]. ");
 									}
 								}
 					        }
 						}
 						else
 						{
-							String message = "You must select a view!";
-							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+							String message = bundle.getString("dlgMdlSelect_msg8");
+							JOptionPane.showMessageDialog(frame, message, 
+									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				}); 
@@ -340,13 +359,16 @@ public final class ModelSelectionDialog extends SimpleDialog {
 							updateModelViewsNames();
 							panelViewList.setListData(modelViewsName);
 							panelViewList.repaint();
-							panelView.setBorder(BorderFactory.createTitledBorder(" Views  [ " + nViewsMdl + " ] "));
-							((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("All views from  [ " + current.getName() + " ]  was closed.");
+							panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") +
+									                                            "  [ " + nViewsMdl + " ] "));
+							((InsaneInterface)intFrame.getOwner()).getStatusBar().addText( bundle.getString("dlgMdlSelect_msg17") + 
+									" [ " + current.getName() + " ] " +  bundle.getString("dlgMdlSelect_msg18"));
 						}
 						else
 						{
-							String message = "You must select a model!";
-							JOptionPane.showMessageDialog(frame, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+							String message = bundle.getString("dlgMdlSelect_msg7");
+							JOptionPane.showMessageDialog(frame, message, 
+									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				});        
@@ -364,7 +386,8 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					        panelModelList.repaint();
 							panelViewList.setListData(modelViewsName);
 							panelViewList.repaint();
-							panelView.setBorder(BorderFactory.createTitledBorder(" Views  [ " + nViewsMdl + " ] "));
+							panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") + 
+									                                             "  [ " + nViewsMdl + " ] "));
 						}
 					}
 				});        
@@ -429,7 +452,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
      {
         panelModel.setLayout(new GridLayout(1,1,1,1));
         panelModel.setPreferredSize(new Dimension(200,150));
-        panelModel.setBorder(BorderFactory.createTitledBorder(" Models "));
+        panelModel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg19")));
         
         this.updateModelNames();
         panelModelList = new JList(modelNames);
@@ -456,7 +479,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
         panelView.setPreferredSize(new Dimension(200,150));
 
         this.updateModelViewsNames();
-        panelView.setBorder(BorderFactory.createTitledBorder(" Views  [ " + nViewsMdl + " ] "));
+        panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") + " [ " + nViewsMdl + " ] "));
         panelViewList = new JList(modelViewsName);
         panelViewList.setSize(250,200);
       	panelViewList.setBackground(Color.WHITE);
@@ -478,25 +501,14 @@ public final class ModelSelectionDialog extends SimpleDialog {
 
  		panelButton.setLayout(new GridLayout(2,3,5,5));
 		panelButton.setPreferredSize(new Dimension(250,65));
-		panelButton.setBorder(BorderFactory.createTitledBorder(""));
-		
-		addViewBtn = new JButton("Add a View...");
-		addViewBtn.setToolTipText("Add a new view for the selected Model.");
-		
-		toFrontBtn = new JButton("Bring to Front");
-		toFrontBtn.setToolTipText("Brings to front the selected view.");
-		
-		renameViewBtn = new JButton("Rename...");
-		renameViewBtn.setToolTipText("Rename the selected view.");
+		panelButton.setBorder(BorderFactory.createTitledBorder(""));	
+		addViewBtn      = new JButton(bundle.getString("dlgMdlSelect_btn1"));
+		toFrontBtn      = new JButton(bundle.getString("dlgMdlSelect_btn2"));
+		renameViewBtn   = new JButton(bundle.getString("dlgMdlSelect_btn3"));
+		closeViewBtn    = new JButton(bundle.getString("dlgMdlSelect_btn4"));
+		closeAllViewBtn = new JButton(bundle.getString("dlgMdlSelect_btn5"));
+		deleteModelBtn  = new JButton(bundle.getString("dlgMdlSelect_btn6"));
 
-		closeViewBtn = new JButton("Close");
-		closeViewBtn.setToolTipText("Closes the selected view.");
-		
-		closeAllViewBtn = new JButton("Close all");
-		closeAllViewBtn.setToolTipText("Closes all views of a selected model.");
-		
-		deleteModelBtn = new JButton("Delete the Model");
-		deleteModelBtn.setToolTipText("Deletes the Model and its Views.");
 		
 		panelButton.add(addViewBtn);
 		panelButton.add(toFrontBtn);
@@ -510,8 +522,9 @@ public final class ModelSelectionDialog extends SimpleDialog {
 	
 //  ****************************************************************************
     
-    public int showDialog() {
-        return super.showDialog(frame , "Models and Views");
+    public int showDialog()
+    {
+        return super.showDialog(frame , bundle.getString("dlgMdlSelect_msg1"));
     }
 	
 //  ****************************************************************************

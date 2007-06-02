@@ -184,6 +184,10 @@ public class UiRichPrep extends ListResourceBundle {
 //                          Dialogs
 //------------------------------------------------------------------------------	
 		
+	    // Dialog messages
+		{"dlgAlertMsg", "Alert Message"},
+		{"dlgErrorMsg", "Error Message."},
+		
 		//Bug report dialog
 		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},
 		{"bug2", "INSANE Bug Report"},
@@ -196,7 +200,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgModelName_msg0", "New  Model"},
 		{"dlgModelName_msg1", "Model "},
 		{"dlgModelName_msg2", "Name:"},
-		{"dlgAlertMsg", "Alert Message"},
+
 		
 		// Mirror Dialog
 		{"dlgMirror_msg1", "Mirror"},
@@ -205,6 +209,33 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMirror_msg4", "Plane of the Mirror"},
 		{"dlgMirror_msg5", "Details"},
 		{"dlgMirror_msg6", "The value is not valid."},
+		
+		// ModelSelection Dialog
+		{"dlgMdlSelect_msg1", "Models and Views"},
+		{"dlgMdlSelect_msg2", "The current model is  "},
+		{"dlgMdlSelect_msg3", "New View"},
+		{"dlgMdlSelect_msg4", " Views"},
+		{"dlgMdlSelect_msg5", "One view"},
+		{"dlgMdlSelect_msg6", "was added to"},
+		{"dlgMdlSelect_msg7", "A model must be selected."},
+		{"dlgMdlSelect_msg8", "A view must be selected."},
+		{"dlgMdlSelect_msg9", "The view "},
+		{"dlgMdlSelect_msg10", "was brought to front."},
+		{"dlgMdlSelect_msg11", "Rename"},
+		{"dlgMdlSelect_msg12", "to"},
+		{"dlgMdlSelect_msg13", "Rename the view"},
+		{"dlgMdlSelect_msg14", "was renamed to"},
+		{"dlgMdlSelect_msg15", "The command that renames the view was canceled."},
+		{"dlgMdlSelect_msg16", "was removed from model"},
+		{"dlgMdlSelect_msg17", "All views from"},
+		{"dlgMdlSelect_msg18", "was closed."},
+		{"dlgMdlSelect_msg19", " Models "},
+		{"dlgMdlSelect_btn1", "New View..."},
+		{"dlgMdlSelect_btn2", "Bring to Front"},
+		{"dlgMdlSelect_btn3", "Rename..."},
+		{"dlgMdlSelect_btn4", "Close View"},
+		{"dlgMdlSelect_btn5", "Close All"},
+		{"dlgMdlSelect_btn6", "Close Model"},
 		
 //------------------------------------------------------------------------------
 //                          Commands
