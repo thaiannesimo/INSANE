@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Cursor;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -38,11 +39,12 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/05/2007
- * @version 14/05/2007
+ * @version 30/05/2007
  */
 public class SelectByWindowCommand implements Command {
     
     private InternalInterfacePrep intFrame;
+    private SelectWindowCommand ClickCmd;
     
 //  *****************************************************************************
     
@@ -59,29 +61,32 @@ public class SelectByWindowCommand implements Command {
     
     public void execute()
     {
-    	if (intFrame.getView().getViewState().isSnapOn())
-    	{
-        	intFrame.getView().getViewState().setSnap(false);
-        	intFrame.getView().getDrawingArea().setRepainting(false);
-        	intFrame.getView().getDrawingArea().setSnap(false);
-        	((InsaneInterface)intFrame.getOwner()).getStatusBar().setStateButtons();
-    	}
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg6"));
     	
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("First Corner...");
-    	intFrame.getView().getDrawingArea().setClickedCommand(new SelectWindowCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setRightClickedCommand(new InquiryCommand(intFrame));
+    	ClickCmd = new SelectWindowCommand(intFrame);
+    	intFrame.getView().getDrawingArea().setClickedCommand(ClickCmd);
+    	intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectObjCommand(intFrame));
     	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     	intFrame.getView().getDrawingArea().setShape(null);
     }
     
-//*****************************************************************************
+// ***************************************************************************** 
+    
+    /** Return the command sets to the ClickedCommand. */
+    public SelectWindowCommand getClickCommand()
+    {
+    	return this.ClickCmd;
+    }
+    
+// *****************************************************************************
 	
     /**
      * Impossible to undo - not implemented.
      */
     public void undo() {}
     
-//*****************************************************************************
+// *****************************************************************************
 	
     /**
      * Impossible to redo - not implemented.

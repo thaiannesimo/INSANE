@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class AddRectangleMouseCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
-    private PrepControllerHE controller;
+    private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
     private DrawingArea da;
     private int click = 0;
@@ -78,7 +78,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     public void execute()
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+        this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         

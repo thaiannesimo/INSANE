@@ -75,7 +75,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @version 07/05/2007
  */
 
-public class PrepControllerHE implements Controller {
+public class PrepGeoController implements Controller {
     private IView view;
     private GeoPrepModel model;
     private ArrayList<Draw> gridPointsDrawList;
@@ -95,7 +95,7 @@ public class PrepControllerHE implements Controller {
      * @param vs a IView
      * @see XYPlotInterface
      */
-    public PrepControllerHE(IView vs) {
+    public PrepGeoController(IView vs) {
         this.view = vs;
         this.pointsDrawList  = new ArrayList<Draw>();
         this.linesDrawList = new ArrayList<Draw>();
@@ -1201,17 +1201,17 @@ public class PrepControllerHE implements Controller {
 			}
 		}
 		
-//		// Faces
-//		ListIterator fcs = this.facesDrawList.listIterator();
-//		while(fcs.hasNext())
-//		{
-//			drawObj = (Draw)fcs.next();
-//			if (drawObj.contains(pView))
-//			{
-//				drawObj.setSelected(true);
-//				return drawObj.getRepresents();
-//			}
-//		}
+		// Faces
+		ListIterator fcs = this.facesDrawList.listIterator();
+		while(fcs.hasNext())
+		{
+			drawObj = (Draw)fcs.next();
+			if (drawObj.contains(pView))
+			{
+				drawObj.setSelected(true);
+				return drawObj.getRepresents();
+			}
+		}
 		
 		return null;
 

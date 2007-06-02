@@ -28,10 +28,8 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 import java.beans.PropertyVetoException;
 
 import javax.swing.JInternalFrame;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
@@ -115,14 +113,7 @@ public class TileViewCommand implements Command {
     		intFrames[2].reshape(0,         0+h,    w/3, h);
     		intFrames[1].reshape(0+w/3,     0+h,    w/3, h);
     		intFrames[0].reshape(0+2*w/3,   0+h,    w/3, h);       		   
-    	}   
-    	else
-    	{
-    		String msg = "Tile command is possible only for 2 or 6 views.";
-    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);
-    		JOptionPane.showMessageDialog(null, msg, "Alert Message", JOptionPane.INFORMATION_MESSAGE);
     	}
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Views in a tile form.");
      }
 	
 //*****************************************************************************

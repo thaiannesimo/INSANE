@@ -34,13 +34,14 @@ import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -54,13 +55,14 @@ public class SelectLineCommand implements Command {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepControllerHE controller;
+    private PrepGeoController controller;
     private DrawingArea da;
     private ArrayList<Draw> linesDrawList;
     private ArrayList<Object> selection;
 	private Line2D.Double ln2d, ln2d_temp;
     private int clicks = 0;
 	private Point2D lnP1, lnP2;
+	private ResourceBundle bundle;
     
 //  *****************************************************************************
     
@@ -70,9 +72,10 @@ public class SelectLineCommand implements Command {
         this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.da = this.intFrame.getView().getDrawingArea();
-    	this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+    	this.controller = (PrepGeoController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
     	this.linesDrawList = this.controller.getLinesDraw();
+    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
 	
 //  ****************************************************************************
@@ -90,7 +93,7 @@ public class SelectLineCommand implements Command {
     		pl.setInitialPoint(da.getViewPoint());
     		da.setMovedCommand(pl);
     		da.setRepainting(true);
-    		frame.getStatusBar().addText("Especify the second point: ");
+    		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg3"));
     	}
     	if (clicks == 2)
     	{
@@ -103,7 +106,8 @@ public class SelectLineCommand implements Command {
 			da.setShape(null);
 			
         	this.selectObjects();
-        	frame.getStatusBar().addText("\nEspecify the first point: ");
+        	frame.getStatusBar().addText(bundle.getString("cmdSelect_msg1"));
+        	frame.getStatusBar().addText(bundle.getString("cmdSelect_msg2"));
         	clicks = 0;
     	}
     }
@@ -141,11 +145,11 @@ public class SelectLineCommand implements Command {
     	}
     	if (cont > 0)
     	{
-    		frame.getStatusBar().addText("\n" + cont + " objects was selected.");
+    		frame.getStatusBar().addText(cont + bundle.getString("cmdSelect_msg4"));
     	}
     	else
     	{
-    		frame.getStatusBar().addText("\nThe line don�t intersect any elements.");
+    		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg5"));
     	}
     }
     

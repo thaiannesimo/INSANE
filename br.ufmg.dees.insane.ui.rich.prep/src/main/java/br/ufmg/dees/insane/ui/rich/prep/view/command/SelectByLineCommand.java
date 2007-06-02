@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Cursor;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -38,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/05/2007
- * @version 14/05/2007
+ * @version 30/05/2007
  */
 public class SelectByLineCommand implements Command {
     
@@ -58,19 +59,11 @@ public class SelectByLineCommand implements Command {
 //  ****************************************************************************
     
     public void execute()
-    {
-    	if (intFrame.getView().getViewState().isSnapOn())
-    	{
-        	intFrame.getView().getViewState().setSnap(false);
-        	intFrame.getView().getDrawingArea().setRepainting(false);
-        	intFrame.getView().getDrawingArea().setSnap(false);
-        	((InsaneInterface)intFrame.getOwner()).getStatusBar().setStateButtons();
-    	}
-    	
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Select by line command...");
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Especify the first point...");
+    {    	
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg2"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new SelectLineCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setRightClickedCommand(new InquiryCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectObjCommand(intFrame));
     	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     	intFrame.getView().getDrawingArea().setShape(null);
     }

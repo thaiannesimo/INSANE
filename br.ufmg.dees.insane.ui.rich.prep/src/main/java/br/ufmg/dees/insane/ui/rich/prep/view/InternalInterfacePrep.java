@@ -24,7 +24,7 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.BreakAtCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.CascadeViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.CloseCommand;
@@ -52,6 +52,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OffSetCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.RedrawCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.MirrorCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllCommand;
@@ -118,6 +119,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdRotationY = new SetRotationYCommand(this);
 	private Command cmdRotationZ = new SetRotationZCommand(this);
 	private Command cmdPerspective = new SetPerspectiveCommand(this);
+	
+	private Command cmdMirror = new MirrorCommand(this);
     
     private Command cmdPolyEdge = new DrawPolyLineCommand(this);
     private Command cmdEdge = new DrawLineCommand(this);
@@ -136,7 +139,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdSelectAllVertex = new SelectAllVertexCommand(this);
 	private Command cmdUnSelectAll = new UnSelectAllCommand(this);
 	
-    private Command cmdInquiry = new InquiryCommand(this);
+    private Command cmdList = new InquiryCommand(this);
 	private Command cmdDelete = new DeleteCommand(this);
 	private DistanceCommand cmdDistance = new DistanceCommand(this);
 	private OffSetCommand cmdCopyFrames = new OffSetCommand(this);
@@ -173,6 +176,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static CmdMenu itemBreakFrame = new CmdMenu();
 	private static CmdMenu itemJoinFrames = new CmdMenu();
 	private static CmdMenu itemDivideFrames = new CmdMenu();
+	private static CmdMenu itemMirror = new CmdMenu();
 	
 	
 	// Menu Inquiry
@@ -307,6 +311,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private static CmdButton btnSelect = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
     private static CmdButton btnMoveV = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
     private static CmdButton btnMoveE = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
+    private static CmdButton btnMirror = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
     private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
     private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
     private static CmdButton btnParalela = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
@@ -314,6 +319,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	// ToolBar Inquiry
     private static JToolBar inquiryToolBar = new JToolBar("Inquiry"); 
     private static CmdButton btnDistance = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Distance.gif")));
+    private static CmdButton btnListObject = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ListObject.gif")));
     
     
     //private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
@@ -429,7 +435,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	*/
 	public void setModel(GeoPrepModel mdl)
 	{
-        ((PrepControllerHE)this.view.getController()).setModel(mdl); 
+        ((PrepGeoController)this.view.getController()).setModel(mdl); 
 	}
 	
 //	****************************************************************************
@@ -438,7 +444,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	public GeoPrepModel getModel()
 	{
 		GeoPrepModel mdl;
-        mdl = ((PrepControllerHE)this.view.getController()).getModel();
+        mdl = ((PrepGeoController)this.view.getController()).getModel();
         return mdl;
 	}
 	
@@ -447,9 +453,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	/** Returns the current controller.
 	*@return The current controller.
 	*/
-    public PrepControllerHE getController()
+    public PrepGeoController getController()
     {
-        return (PrepControllerHE)view.getController();
+        return (PrepGeoController)view.getController();
     }
     
 //  ****************************************************************************  
@@ -577,6 +583,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		itemBreakFrame.setText(bundle.getString("uiBreakAt"));
 		itemJoinFrames.setText(bundle.getString("uiJoin"));
 		itemDivideFrames.setText(bundle.getString("uiDivide"));
+		itemMirror.setText(bundle.getString("uiReflexion"));
 		
 		menuInquiry.setText(bundle.getString("uiMnuInquiry"));
 		itemInquiry.setText(bundle.getString("uiSelectElement"));
@@ -660,12 +667,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 //  ****************************************************************************
 //                                  Menus
 //  ****************************************************************************
-      
 
- 
-  	
-//	****************************************************************************
-  	
   	/** Makes the Models menu with its components. */
   	private JMenu getMenuInquiry()
   	{  	
@@ -674,7 +676,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   		
     	menuInquiry.add(itemInquiry);
     		itemInquiry.removeListeners();
-    		itemInquiry.setCommand(cmdInquiry); 
+    		itemInquiry.setCommand(cmdList); 
     		itemInquiry.addActionListener(this);
     		itemInquiry.setMnemonic(KeyEvent.VK_I);
     		itemInquiry.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_I, ActionEvent.CTRL_MASK));  		
@@ -757,7 +759,12 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
          	itemJoinFrames.setCommand(cmdJoinFrames); 
          	itemJoinFrames.addActionListener(this);
          	itemJoinFrames.setMnemonic(KeyEvent.VK_M);
-         	itemJoinFrames.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_M, ActionEvent.CTRL_MASK));         	
+         	itemJoinFrames.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_M, ActionEvent.CTRL_MASK));
+         	
+        menuModify.add(itemMirror);  
+        	itemMirror.removeListeners();
+        	itemMirror.setCommand(cmdMirror); 
+        	itemMirror.addActionListener(this);         	
  
          menuModify.addSeparator();          	
          	
@@ -1380,10 +1387,17 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   	/** Makes the ToolBar Modify with its components. */
   	private JToolBar getToolBarInquiry()
   	{
+  		inquiryToolBar.removeAll();
+  		
   		inquiryToolBar.add(btnDistance);
   			btnDistance.removeListeners();
   			btnDistance.setCommand(cmdDistance);
   			btnDistance.addActionListener(this);
+  			
+  	  	inquiryToolBar.add(btnListObject);
+  	  		btnListObject.removeListeners();
+  	  		btnListObject.setCommand(cmdList);
+  	  		btnListObject.addActionListener(this);  			
 			
   		return inquiryToolBar;
   	}
@@ -1419,9 +1433,14 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   			btnMoveV.addActionListener(this);  
   			
   	  	editToolBar.add(btnMoveE);
-  	  	btnMoveE.removeListeners();
-  	  	btnMoveE.setCommand(this.cmdMoveFrames);
-  	  	btnMoveE.addActionListener(this);    			
+  	  		btnMoveE.removeListeners();
+  	  		btnMoveE.setCommand(this.cmdMoveFrames);
+  	  		btnMoveE.addActionListener(this); 
+  	  	
+  	  	editToolBar.add(btnMirror);
+  	  		btnMirror.removeListeners();
+  	  		btnMirror.setCommand(this.cmdMirror);
+  	  		btnMirror.addActionListener(this);     	  	
   				
   		return editToolBar;
   	}	 

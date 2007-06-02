@@ -2,7 +2,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 
 /**
  * This class makes the view for the pre-processor.
@@ -19,7 +19,7 @@ public class PrepView extends IView{
 		this.parent = parent;
 		super.setViewState(new PrepViewState());
 		super.setDrawingArea(new DrawingArea((IView)this));
-		super.setController(new PrepControllerHE((IView)this));
+		super.setController(new PrepGeoController((IView)this));
 	}
 
 //  ****************************************************************************

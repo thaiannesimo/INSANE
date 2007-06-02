@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** This command turns to true the state of visibility of all faces, edges and vertex.
@@ -50,7 +50,7 @@ public class ShowAllCommand implements Command {
     private InsaneInterface frame;
     private DrawingArea da;
     private HalfEdgePrepModel modelHE;
-    private PrepControllerHE controller;
+    private PrepGeoController controller;
    
 // *****************************************************************************
     
@@ -68,7 +68,7 @@ public class ShowAllCommand implements Command {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
-        this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+        this.controller = (PrepGeoController)this.intFrame.getView().getController();
         
         // Show all Faces
         Face face;

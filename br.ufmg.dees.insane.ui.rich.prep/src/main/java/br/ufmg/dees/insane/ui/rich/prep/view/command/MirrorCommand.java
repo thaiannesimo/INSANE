@@ -1,0 +1,321 @@
+/*
+ * > /*
+>  * INSANE - Interactive Structural Analysis Environment
+>  *
+>  * Copyright (C) 2003-2004
+>  * Universidade Federal de Minas Gerais
+>  * Escola de Engenharia
+>  * Departamento de Engenharia de Estruturas
+>  *
+>  * Author's email :     insane@dees.ufmg.br
+>  * Author's Website :   http://www.dees.ufmg.br/insane
+>  *
+>  * This program is free software; you can redistribute it and/or
+>  * modify it under the terms of the GNU General Public License
+>  * as published by the Free Software Foundation; either version 2
+>  * of the License, or any later version.
+>  *
+>  * This program is distributed in the hope that it will be useful,
+>  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+>  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+>  * GNU General Public License for more details.
+>  *
+>  * You should have received a copy of the GNU General Public License
+>  * along with this program; if not, write to the Free Software
+>  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
+> 1307, USA.
+ *
+ */
+
+package br.ufmg.dees.insane.ui.rich.prep.view.command;
+
+import java.awt.Point;
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
+import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.MirrorDialog;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
+
+/**
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 29/05/2007
+ * @version 02/06/2007
+ */
+public class MirrorCommand implements Command, Cloneable {
+    
+    private InternalInterfacePrep intFrame;
+    private InsaneInterface frame;
+    private PrepGeoController controller;
+    private DrawingArea da;
+    private HalfEdgePrepModel modelHE;
+    private ArrayList selected;
+    private PrepViewState state;
+    private ArrayList<Edge> newEdgesList = new ArrayList<Edge>();
+    private ArrayList<Vertex> newVertexList = new ArrayList<Vertex>();
+    private ArrayList<Vertex> vertexOriginalList = new ArrayList<Vertex>();
+    private MirrorDialog dlg;
+
+    
+//  *****************************************************************************
+    
+    /** This constructor receives an internal frame. */
+    public MirrorCommand(InternalInterfacePrep parent)
+    {
+        this.intFrame = parent;
+    }
+	
+//  ****************************************************************************
+    
+	public void execute()
+    {
+    	this.frame = (InsaneInterface)intFrame.getOwner();
+    	this.da = this.intFrame.getView().getDrawingArea();
+    	this.controller = (PrepGeoController)this.intFrame.getView().getController();
+		this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+		this.state = (PrepViewState)this.intFrame.getView().getViewState();
+		this.selected = new ArrayList();
+		this.selected = controller.getSelection();
+		this.newVertexList.clear();
+		this.vertexOriginalList.clear();
+		this.newEdgesList.clear();
+		
+		if (!selected.isEmpty())
+		{
+			state.getVertexViewState().setCoordsOn(true);
+			da.repaint();
+			
+			dlg = new MirrorDialog(frame);
+			dlg.setVisible(true);
+
+			if (dlg.getOptionButton() == 0 )
+			{				
+				Object obj;
+				for (int i=0; i<selected.size(); i++)
+				{
+					obj = (Object)selected.get(i);
+					
+					if (obj instanceof Edge)
+					{
+						Edge edge = (Edge)obj;
+						this.getEdgeReflexion(edge);
+					}
+				}
+				if (dlg.isDeleteOriginal())
+				{ this.deleteSelection(); }
+				
+				controller.compose();
+				controller.renumElements();
+				controller.fit();
+				state.getVertexViewState().setCoordsOn(false);
+				da.repaint();
+				controller.getModel().update();
+				da.removeAllCommands();
+				frame.addToUndo((Command)this.clone());
+			}
+		}
+    }
+	
+//  ****************************************************************************
+	
+	private void getEdgeReflexion(Edge edge)
+	{
+		Point p;
+		Object obj;
+		IPoint3d p1, p2;
+		Vertex vStart, vEnd;
+		
+		vStart = edge.getVStart();
+		vEnd = edge.getVEnd();
+		
+		if (!vertexOriginalList.contains(vStart))
+			{ vertexOriginalList.add(vStart); }
+		
+		if (!vertexOriginalList.contains(vEnd))
+			{ vertexOriginalList.add(vEnd); }
+		
+		p1 = this.getPointReflexion(vStart.getCoords());
+		p2 = this.getPointReflexion(vEnd.getCoords());
+
+		p = InquiryView.getPointTransformed(intFrame, p1);
+		obj = (Object)controller.getRepresents(p);
+		Vertex v1 = this.checkVertexAtPoint(obj, p1);
+		
+		p = InquiryView.getPointTransformed(intFrame, p2);
+		obj = (Object)controller.getRepresents(p);
+		Vertex v2 = this.checkVertexAtPoint(obj, p2);
+		
+		OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
+		Edge newEdge = EulerOperator.makeEdge(v1, v2);
+		
+		if (!controller.contains(newEdge))
+		{
+			controller.add(newEdge);
+			newEdgesList.add(newEdge);
+		}
+	}
+    
+//  ****************************************************************************
+    
+    /** Return a point of the view in the current transformed. */
+    private IPoint3d getPointReflexion(IPoint3d p3d)
+    { 
+		IMatrix matPt = new IMatrix(1,4);
+	
+        matPt.setElement(0,0,p3d.x);
+        matPt.setElement(0,1,p3d.y);
+        matPt.setElement(0,2,p3d.z);
+        matPt.setElement(0,3,1);
+ 
+        matPt.mul(dlg.getMatrixTransform());
+
+        double x = matPt.getElement(0,0);
+        double y = matPt.getElement(0,1);
+        double z = matPt.getElement(0,2);
+
+        return new IPoint3d(x,y,z);
+    }
+    
+//  ****************************************************************************
+    
+    /** Verify the kind of object that are under the 3d point. */
+    private Vertex checkVertexAtPoint(Object obj, IPoint3d pt)
+    {
+    	Vertex v = null;
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    	
+    	if ((obj != null) && (obj instanceof Vertex))
+    	{
+			v = (Vertex)obj;
+    	}
+		else
+		{
+			v = opMVFS.makeVertex(pt);
+			controller.add(v);
+			newVertexList.add(v);
+		}  
+    	
+		return v;
+    }
+ 
+//  ****************************************************************************    
+    
+    /** Deletes the vertex of the original elements. */
+    private void deleteSelection()
+    {
+		for (int i=0; i<vertexOriginalList.size(); i++)
+		{
+			controller.remove(vertexOriginalList.get(i));
+		}
+    }
+    
+//  ****************************************************************************
+	
+    /** The undo method.*/
+    public void undo()
+    {
+    	Vertex v1, v2;
+    	Edge edge;
+    	
+    	// Remove os vértices novos
+		for (int i=0; i<newVertexList.size(); i++)
+		{
+			controller.remove(newVertexList.get(i));		
+		}
+		
+		// Verifica se os objetos originais precisam ser redesenhados.
+		if (dlg.isDeleteOriginal())
+		{
+			Object obj;
+			for (int i=0; i<selected.size(); i++)
+			{
+				obj = (Object)selected.get(i);
+				if (obj instanceof Edge)
+				{
+					edge = (Edge)obj;
+					v1 = edge.getVStart();
+					v2 = edge.getVEnd();
+					if (!controller.contains(v1)) { controller.add(v1); }
+					if (!controller.contains(v2)) { controller.add(v2); }
+					if (!controller.contains(edge)) { controller.add(edge); }
+				}
+			}
+		}
+		controller.compose();
+		controller.renumElements();
+		controller.fit();
+		da.repaint();
+		controller.getModel().update();	
+    }
+    
+//*****************************************************************************
+	
+    /** The redo method. */
+    public void redo()
+    {
+    	Vertex v1, v2;
+    	Edge edge;
+    	
+    	// Redesenha os vértices novos
+		for (int i=0; i<newVertexList.size(); i++)
+		{
+			controller.add(newVertexList.get(i));		
+		}
+    	
+    	// Redesenha as arestas novas
+		for (int j=0; j<newEdgesList.size(); j++)
+		{
+			controller.add(newEdgesList.get(j));		
+		}
+
+		// Verifica se os objetos originais precisam ser apagados.
+		if (dlg.isDeleteOriginal())
+		{
+			Object obj;
+			for (int i=0; i<selected.size(); i++)
+			{
+				obj = (Object)selected.get(i);
+				if (obj instanceof Edge)
+				{
+					edge = (Edge)obj;
+					v1 = edge.getVStart();
+					v2 = edge.getVEnd();
+					controller.remove(v1);
+					controller.remove(v2);
+				}
+			}
+		}
+		
+		controller.compose();
+		controller.renumElements();
+		controller.fit();
+		da.repaint();
+		controller.getModel().update();
+    }
+    
+//  ****************************************************************************    
+    
+    /** Clone this command. */
+	public Object clone() {
+        try {
+        	MirrorCommand cmd = (MirrorCommand)super.clone();
+            return cmd;
+        } catch (CloneNotSupportedException e) {
+            throw new Error("Clonning ERROR - This should never happen!");
+        }
+    }      
+    
+//  ****************************************************************************
+}  // end of this class

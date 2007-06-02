@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -59,6 +61,8 @@ public class NewModelCommand implements Command {
 	 */
 	public void execute()
 	{		
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		
 		// Input the model and view name;
 		ModelNameDialog dlg = new ModelNameDialog(frame);
 
@@ -76,11 +80,11 @@ public class NewModelCommand implements Command {
 			mdl.addObserver(newIntFrame);
 			frame.addInternalFrame(newIntFrame);
 			ModelList.modelList.add(mdl);
-			frame.getStatusBar().addText("A model  [ " + dlg.getModelName() + " ]  was created.");
+			frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + dlg.getModelName() + bundle.getString("cmdNew_msg2"));
 		}
 		else
 		{
-			this.frame.getStatusBar().addText("Command  'New Model'  canceled.");
+			this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
 		}
 
 	}

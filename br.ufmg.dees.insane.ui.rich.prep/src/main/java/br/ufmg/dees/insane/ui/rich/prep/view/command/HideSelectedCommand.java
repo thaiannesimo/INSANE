@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** This command turns to true the state of visibility of the selected elements.
@@ -53,7 +53,7 @@ public class HideSelectedCommand implements Command {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
-    private PrepControllerHE controller;
+    private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
     private ArrayList selected;
     private ArrayList<Edge> edgeList;
@@ -81,7 +81,7 @@ public class HideSelectedCommand implements Command {
         faceList = new ArrayList<Face>();
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+    	this.controller = (PrepGeoController)this.intFrame.getView().getController();
     	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.da = this.intFrame.getView().getDrawingArea();
         this.selected = controller.getSelection();

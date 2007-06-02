@@ -11,7 +11,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -86,7 +86,7 @@ public class InquiryView {
 	public static Point getPointTransformed(InternalInterface intFrame, IPoint3d p3d)
 	{
     	double x, y;
-		PrepControllerHE controller = (PrepControllerHE)intFrame.getView().getController();
+		PrepGeoController controller = (PrepGeoController)intFrame.getView().getController();
 		DrawingArea da = intFrame.getView().getDrawingArea();
 		IMatrix matPt = new IMatrix(1,4);
 		IMatrix matTransf = controller.getCurrentTransform().getMatrix();

@@ -29,23 +29,27 @@ package br.ufmg.dees.insane.model.geo.geometricTransformations.transformations;
 import br.ufmg.dees.insane.util.IMatrix;
 
   /**
-  * @author Ferraz, Rafaela & Penna, Samuel
-  * @version 1.0
+  * @author Ferraz, Rafaela & Penna, Samuel & Ferreira, Reginaldo
+  * @version 1.1 at 01/06/2007
   */
 public class ReflexionInY extends Transformation{
      
-    public ReflexionInY(){
-       
-    }
+    public ReflexionInY() {}
 
     public IMatrix getMatrix(){
         IMatrix r = new IMatrix(4,4);
         r.setElement(0, 0, -1);
-        r.setElement(0, 1, 0);
-        r.setElement(1, 0, 0);
+        //r.setElement(0, 1, 0);
+        //r.setElement(1, 0, 0);
         r.setElement(1, 1, 1);
         r.setElement(2, 2, 1);
         r.setElement(3, 3, 1);
+        
+        // Matriz
+        // [-1  0  0  0 ]
+        // [ 0  1  0  0 ]
+        // [ 0  0  1  0 ]
+        // [ 0  0  0  1 ]
         
         return r;
     }

@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 public class InquiryCommand implements Command {
 	
     private InternalInterfacePrep intFrame;
-    private PrepControllerHE controller;
+    private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
     
 //  ****************************************************************************
@@ -71,7 +71,7 @@ public class InquiryCommand implements Command {
     	String msg = "";
     	Vertex v;
     	Object obj;
-        this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+        this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         ArrayList selections = new ArrayList();
         selections = controller.getSelection();

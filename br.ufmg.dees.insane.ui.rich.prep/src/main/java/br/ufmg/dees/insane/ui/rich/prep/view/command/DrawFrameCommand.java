@@ -43,13 +43,13 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
-import br.ufmg.dees.insane.ui.rich.prep.view.dialog.PlaneFrameDialog;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.FrameGeneratorDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -62,7 +62,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
-    private PrepControllerHE controller;
+    private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
     private ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
     private ArrayList<Edge> edgeBroken = new ArrayList<Edge>();
@@ -85,7 +85,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+        this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.vertexList.clear();
@@ -97,7 +97,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     	Object obj;
     	String msg = "";
     	
-        PlaneFrameDialog dlg = new PlaneFrameDialog(intFrame);
+        FrameGeneratorDialog dlg = new FrameGeneratorDialog(intFrame);
         dlg.setVisible(true);
 
         if (dlg.getOptionButton() == 0)

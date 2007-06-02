@@ -36,31 +36,34 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
- * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @author Ferreira, Reginaldo & Pitangueira, Roque & Penna, Samuel
  * @since 07/05/2007
- * @version 14/05/2007
+ * @version 30/05/2007
  */
 public class SelectWindowCommand implements Command {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepControllerHE controller;
+    private PrepGeoController controller;
     private DrawingArea da;
     private ArrayList<Draw> pointsDrawList;
     private ArrayList<Draw> linesDrawList;
+    private ArrayList<Object> selection;
 	private Rectangle2D rec2d;
     private int clicks = 0;
 	private Point pV1, pV2;
+	private ResourceBundle bundle;
     
 //  *****************************************************************************
     
@@ -70,13 +73,15 @@ public class SelectWindowCommand implements Command {
         this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.da = this.intFrame.getView().getDrawingArea();
-    	this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+    	this.controller = (PrepGeoController)this.intFrame.getView().getController();
+    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
 	
 //  ****************************************************************************
     
 	public void execute()
     {
+		this.selection = this.controller.getSelection();
     	this.pointsDrawList = this.controller.getPointsDraw();
     	this.linesDrawList = this.controller.getLinesDraw();
     	clicks++;
@@ -90,7 +95,7 @@ public class SelectWindowCommand implements Command {
             pz.setInitialPoint(intFrame.getView().getDrawingArea().getViewPoint());
     		da.setMovedCommand(pz);
     		da.setRepainting(true);
-    		frame.getStatusBar().addText("Other corner...");
+    		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg7"));
     	}
     	if (clicks == 2)
     	{
@@ -104,7 +109,9 @@ public class SelectWindowCommand implements Command {
         			(int)Math.abs(pV1.getY()- pV2.getY())
     				);
         	this.selectObjects();
-        	frame.getStatusBar().addText("First corner...");
+        	String msg = "     Total = " + controller.getSelection().size();
+        	frame.getStatusBar().addText(bundle.getString("cmdSelect_msg1") + msg);
+        	frame.getStatusBar().addText(bundle.getString("cmdSelect_msg6"));
         	clicks = 0;
     	}
     }
@@ -117,13 +124,17 @@ public class SelectWindowCommand implements Command {
     	Draw draw;
     	Line2D ln2d;
 
+    	// verifica os vertices dentro da janela.
     	ListIterator itrP = pointsDrawList.listIterator();
     	while (itrP.hasNext())
     	{
     		draw = (Draw)itrP.next();
     		if (rec2d.contains(draw.getLocation()))
     		{
-    			draw.setSelected(true);
+                if (draw.isSelected())
+                { this.removeSelect(draw); }
+                else
+                { this.addSelect(draw); }
     			cont++;
     		}
     	}  
@@ -137,20 +148,49 @@ public class SelectWindowCommand implements Command {
     				new Point2D.Double(((LineDraw)draw).getX2(),((LineDraw)draw).getY2()));
     		if (rec2d.intersectsLine(ln2d) == true)	
     		{
-    			draw.setSelected(true);
+                if (draw.isSelected())
+                { this.removeSelect(draw); }
+                else
+                { this.addSelect(draw); }
     			cont++;
     		}
     	}
     	
-    	
     	if (cont > 0)
     	{
-    		frame.getStatusBar().addText("\n" + cont + " objects was selected.");
+    		frame.getStatusBar().addText(cont + bundle.getString("cmdSelect_msg4"));
     	}
     	else
     	{
-    		frame.getStatusBar().addText("\nThe line don�t intersect any elements.");
+    		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg5"));
     	}
+    }
+    
+//  ****************************************************************************
+    
+    /** Selected the draw. */
+    private void addSelect(Draw draw)
+    {
+        draw.setSelected(true);
+        selection.add(draw.getRepresents());
+    }
+   
+//  **************************************************************************** 
+    
+    /** Unselected the draw. */
+    private void removeSelect(Draw draw)
+    {
+    	int index;
+        draw.setSelected(false);
+        index = selection.indexOf(draw.getRepresents());
+        selection.remove(index);
+    }
+    
+//  ****************************************************************************
+    
+    public void setClick(int n)
+    {
+    	this.clicks = n;
     }
     
 //  ****************************************************************************

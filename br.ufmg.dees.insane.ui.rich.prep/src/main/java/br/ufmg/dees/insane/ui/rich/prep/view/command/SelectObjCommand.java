@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Cursor;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -35,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since december 2006
- * @version 10/05/2007
+ * @version 30/05/2007
  */
 public class SelectObjCommand implements Command {
 	
@@ -57,19 +58,13 @@ public class SelectObjCommand implements Command {
 	*/
     public void execute()
     {
-    	if (intFrame.getView().getViewState().isSnapOn())
-    	{
-        	intFrame.getView().getViewState().setSnap(false);
-        	intFrame.getView().getDrawingArea().setRepainting(false);
-        	intFrame.getView().getDrawingArea().setSnap(false);
-        	 ((InsaneInterface)intFrame.getOwner()).getStatusBar().setStateButtons();
-    	}
-    	
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg0"));
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new SelectCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setRightClickedCommand(new InquiryCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectByWindowCommand(intFrame));
     	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     	intFrame.getView().getDrawingArea().setShape(null);
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Select command  [ left button = Select  /  rigth button = Inquiry ].");
     }
 	
 //  ****************************************************************************

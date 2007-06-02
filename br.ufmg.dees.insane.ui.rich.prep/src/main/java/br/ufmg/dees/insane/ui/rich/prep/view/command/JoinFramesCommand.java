@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
 
@@ -54,7 +54,7 @@ public class JoinFramesCommand implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepControllerHE controller;
+    private PrepGeoController controller;
     private ArrayList selected = new ArrayList();
     private HalfEdgePrepModel modelHE;
     private Edge edge1, edge2, newEdge;
@@ -75,7 +75,7 @@ public class JoinFramesCommand implements Command, Cloneable {
     {
     	String msg = "";
     	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+        this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
         

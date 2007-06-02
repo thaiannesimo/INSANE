@@ -67,24 +67,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"gSnap", "Alinhar \u00e0 grade"},
 		{"gKeyboard", "Teclado"},
 		{"gNotFound", "n\u00e3o encontrado."},
-
-		//Modules buttons
-		{"modGeometry", "Geometria"},
-		{"modMesh", "Malha"},
-		{"modProcessor", "Processador"},
-		{"modPostProcessor", "P\u00f3s-Processador"},
-
-		//Bug report dialog
-		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},
-		{"bug2", "Relatar Erro INSANE"},
-
+		
 		//Save properties file
 		{"cmSavingFile", "Erro gravando arquivo"},
 
-		//AboutDialog
-		{"aboutClose", "Fechar"},
-		{"aboutTitle", "Sobre o INSANE"},
-		
 		//Menu File
 		{"uiMnuFile", "Arquivo"},
 		{"uiItemNew", "Novo"},
@@ -103,6 +89,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiBreakAt", "Quebrar em..."},
 		{"uiJoin", "Juntar duas arestas"},
 		{"uiDivide", "Dividir..."},
+		{"uiReflexion", "Espelhar..."},
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Investigar"},
@@ -178,11 +165,49 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiRotateinZaxis", "Rotação no eixo Z"},
 		{"uiTransfor", "Transformações..."},
 		
-		// Dialog Model Name
+//------------------------------------------------------------------------------
+//                          Buttons
+//------------------------------------------------------------------------------		
+		
+		// Buttons Ok / Cancel
+		{"btnOk", "Aceitar"},
+		{"btnCancel", "Cancelar"},
+
+		//Modules buttons
+		{"modGeometry", "Geometria"},
+		{"modMesh", "Malha"},
+		{"modProcessor", "Processador"},
+		{"modPostProcessor", "P\u00f3s-Processador"},
+		
+//------------------------------------------------------------------------------
+//                           Dialogs
+//------------------------------------------------------------------------------
+		
+		//Bug report dialog
+		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},
+		{"bug2", "Relatar Erro INSANE"},
+		
+		//AboutDialog
+		{"aboutClose", "Fechar"},
+		{"aboutTitle", "Sobre o INSANE"},
+		
+		// Model Name Dialog
 		{"dlgModelName_msg0", "Novo Modelo"},
-		{"dlgModelName_msg1", "Modelo"},
+		{"dlgModelName_msg1", "Modelo "},
 		{"dlgModelName_msg2", "Nome:"},
 		{"dlgAlertMsg", "Mensagem de Alerta"},
+		
+		// Mirror Dialog
+		{"dlgMirror_msg1", "Espelhar"},
+		{"dlgMirror_msg2", "Posicionar espelho no eixo"},
+		{"dlgMirror_msg3", "Apagar objetos selecionados."},
+		{"dlgMirror_msg4", "Plano do Espelho"},
+		{"dlgMirror_msg5", "Detalhes"},
+		{"dlgMirror_msg6", "O valor não é válido."},
+		
+//------------------------------------------------------------------------------
+//                            Commands
+//------------------------------------------------------------------------------
 		
 		// Command Draw Line
 		{"cmdLine_msg0", "Desenhando Múltiplas Arestas..."},
@@ -215,8 +240,30 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdFace_msg2", "Face: Outro Canto (Botão Direito para Cancelar)."},
 		
 		// Command Snap
-		{"cmdSnap_msg1", "A captura foi ativada novamente."}
+		{"cmdSnap_msg1", "A captura foi ativada novamente."},
+				
+		// Command Select
+		{"cmdSelect_msg0", "[ Botão Direito:  muda para o modo de seleção por janela ]"},
+		{"cmdSelect_msg1", "[ Botão Direito:  muda para o modo de seleção individual ]"},
+		{"cmdSelect_msg2", "Seleção através de uma linha:  Indique o ponto inicial..."},
+		{"cmdSelect_msg3", "Seleção através de uma linha:  Indique o ponto final."},
+		{"cmdSelect_msg4", " objetos foram selecionados."},
+		{"cmdSelect_msg5", "A linha não intercepta nenhum elemento."},
+		{"cmdSelect_msg6", "Seleção por Janela:  Indique o primeiro canto..."},
+		{"cmdSelect_msg7", "Seleção por Janela:  Indique o outro canto."},
+		{"cmdSelect_msg8", "Todos os elementos foram selecionados."},
+		{"cmdSelect_msg9", "Todos as arestas foram selecionadas."},
+		{"cmdSelect_msg10", "Todos as faces foram selecionadas."},
+		{"cmdSelect_msg11", "Todos os vértices foram selecionados."},
+		{"cmdSelect_msg12", "As seleções foram removidas."},
+		{"cmdSelect_msg13", "Selecione objetos:  "},
 		
+		// Command New
+		{"cmdNew_msg1", "Um modelo  [ "},
+		{"cmdNew_msg2", " ]  foi criado."},
+		{"cmdNew_msg3", "Comando  'Novo Modelo'  cancelado."},
+		
+
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 	

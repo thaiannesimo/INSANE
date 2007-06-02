@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMF;
 
@@ -59,7 +59,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepControllerHE controller;
+    private PrepGeoController controller;
     private ArrayList selected;
     private LinkedList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
@@ -85,7 +85,7 @@ public class DrawRegionCommand implements Command, Cloneable {
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+        this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.selected = new ArrayList();
         this.selected = controller.getSelection();
         

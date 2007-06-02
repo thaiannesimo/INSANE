@@ -67,23 +67,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"gSnap", "Snap"},
 		{"gKeyboard", "Keyboard"},
 		{"gNotFound", "not found."},
-
-		//Modules buttons
-		{"modGeometry", "Geometry"},
-		{"modMesh", "Mesh"},
-		{"modProcessor", "Processor"},
-		{"modPostProcessor", "Post-Processor"},
-
-		//Bug report dialog
-		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},
-		{"bug2", "INSANE Bug Report"},
+		
 
 		//Save properties file
 		{"cmSavingFile", "Error saving file"},
 		
-		//AboutDialog
-		{"aboutClose", "Close"},
-		{"aboutTitle", "About INSANE"},
 		
 		//Menu File
 		{"uiMnuFile", "File"},
@@ -103,6 +91,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiBreakAt", "Break at..."},
 		{"uiJoin", "Join Two Edges"},
 		{"uiDivide", "Divide..."},
+		{"uiReflexion", "Reflexion..."},
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Inquiry"},
@@ -177,11 +166,49 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiRotateinZaxis", "Rotate in Z axis"},
 		{"uiTransfor", "Transformations..."},
 		
+//------------------------------------------------------------------------------
+//                          Buttons
+//------------------------------------------------------------------------------			
+		
+		// Buttons Ok / Cancel
+		{"btnOk", "Ok"},
+		{"btnCancel", "Cancel"},
+
+		//Modules buttons
+		{"modGeometry", "Geometry"},
+		{"modMesh", "Mesh"},
+		{"modProcessor", "Processor"},
+		{"modPostProcessor", "Post-Processor"},
+		
+//------------------------------------------------------------------------------
+//                          Dialogs
+//------------------------------------------------------------------------------	
+		
+		//Bug report dialog
+		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},
+		{"bug2", "INSANE Bug Report"},
+		
+		//AboutDialog
+		{"aboutClose", "Close"},
+		{"aboutTitle", "About INSANE"},
+		
 		// Dialog Model Name
 		{"dlgModelName_msg0", "New  Model"},
-		{"dlgModelName_msg1", "Model"},
+		{"dlgModelName_msg1", "Model "},
 		{"dlgModelName_msg2", "Name:"},
 		{"dlgAlertMsg", "Alert Message"},
+		
+		// Mirror Dialog
+		{"dlgMirror_msg1", "Mirror"},
+		{"dlgMirror_msg2", "Position the mirror at axis"},
+		{"dlgMirror_msg3", "Delete the original objects."},
+		{"dlgMirror_msg4", "Plane of the Mirror"},
+		{"dlgMirror_msg5", "Details"},
+		{"dlgMirror_msg6", "The value is not valid."},
+		
+//------------------------------------------------------------------------------
+//                          Commands
+//------------------------------------------------------------------------------	
 		
 		// Command Draw Line / Polyline
 		{"cmdLine_msg0", "Drawing PolyEdges..."},
@@ -214,7 +241,28 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdFace_msg2", "Face: Other Corner (Right Button to Cancel)."},
 		
 		// Command Snap
-		{"cmdSnap_msg1", "The Snap was activated again."}
+		{"cmdSnap_msg1", "The Snap was activated again."},
+		
+		// Command Select
+		{"cmdSelect_msg0", "[ Right Button:  change to select by window mode. ]"},
+		{"cmdSelect_msg1", "[ Right Button:  change to single select mode ]"},
+		{"cmdSelect_msg2", "Select by line:  Give the start point..."},
+		{"cmdSelect_msg3", "Select by line:  Give the end point."},
+		{"cmdSelect_msg4", " objects was selected."},
+		{"cmdSelect_msg5", "The line don't cross any element."},
+		{"cmdSelect_msg6", "Select by window:  Give the first corner..."},
+		{"cmdSelect_msg7", "Select by window:  Give the other corner."},
+		{"cmdSelect_msg8", "All elements was selected."},
+		{"cmdSelect_msg9", "All edges was selected."},
+		{"cmdSelect_msg10", "All faces was selected."},
+		{"cmdSelect_msg11", "All vertex was selected."},
+		{"cmdSelect_msg12", "The selections was removed."},
+		{"cmdSelect_msg13", "Select objects:  "},
+		
+		// Command New
+		{"cmdNew_msg1", "A model  [ "},
+		{"cmdNew_msg2", " ]  was created."},
+		{"cmdNew_msg3", "Command  'New Model'  canceled."},
 		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

@@ -31,12 +31,15 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
 import java.awt.Toolkit;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -53,12 +56,15 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  * drawingArea.setClickedCommand(selectCmd);
  *</pre>
  *
- * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
+ * @author Fonseca, Flavio & Pitangueira, Roque
+ * & Penna, Samuel  & Ferreira, Reginaldo
  * @see    DrawingArea#getViewPoint
  */
 public class SelectCommand implements Command {
     
-    private InternalInterfacePrep parent;
+    private InternalInterfacePrep intFrame;
+    private InsaneInterface frame;
+    private PrepGeoController controller;
     
 //*****************************************************************************
 	
@@ -71,7 +77,7 @@ public class SelectCommand implements Command {
      */
     public SelectCommand(InternalInterfacePrep parent)
     {
-        this.parent = parent;
+        this.intFrame = parent;
     }
 	
     /**
@@ -84,15 +90,34 @@ public class SelectCommand implements Command {
     public void execute() {
         try
         {
-        	// select points
-            Point p = parent.getView().getDrawingArea().getViewPoint();
-            this.parent.getView().getController().select(p);
-            parent.getView().getDrawingArea().repaint();
+        	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+        	frame = (InsaneInterface)intFrame.getOwner();
+        	frame.getStatusBar().addText(bundle.getString("cmdSelect_msg0"));
+        	controller = this.intFrame.getController();
+        	
+            Point p = intFrame.getView().getDrawingArea().getViewPoint();
+            controller.select(p);
+
+//            Object obj = (Object)controller.getRepresents(p);
+//            if (obj != null)
+//            { 
+//            	controller.select(p);
+//            }
+//            else
+//            { 
+//            	SelectByWindowCommand cmd = new SelectByWindowCommand(intFrame);
+//            	cmd.getClickCommand().setClick(2);
+//            }
+             
+            String msg = "Total = " + controller.getSelection().size();
+            frame.getStatusBar().addText(bundle.getString("cmdSelect_msg13") + msg);
+            intFrame.getView().getDrawingArea().repaint();
+
         }
         catch (Exception e) {
             Toolkit.getDefaultToolkit().beep();
             System.out.print(e.toString());
-            JOptionPane.showMessageDialog(parent, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(intFrame, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
         }
     }
     

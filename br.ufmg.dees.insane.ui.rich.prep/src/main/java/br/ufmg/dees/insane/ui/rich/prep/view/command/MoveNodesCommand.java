@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.MoveNodeOrFrameDialog;
@@ -56,7 +56,7 @@ public class MoveNodesCommand implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepControllerHE controller;
+    private PrepGeoController controller;
     private ArrayList selected = new ArrayList();
     ArrayList<Vertex> vertexMoved = new ArrayList<Vertex>();
     private double deltaX, deltaY, deltaZ;
@@ -77,7 +77,7 @@ public class MoveNodesCommand implements Command, Cloneable {
     	String msg1 = "";
     	Object obj;
     	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+        this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.selected = controller.getSelection();
         this.vertexMoved.clear();
                 		

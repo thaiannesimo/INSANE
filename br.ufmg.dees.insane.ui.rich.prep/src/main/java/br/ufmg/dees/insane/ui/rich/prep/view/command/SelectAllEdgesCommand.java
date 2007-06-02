@@ -25,15 +25,17 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
  * @author Fereira, Reginaldo & Pitangueira, Roque
  * @since 20/03/2007
- * @version 14/05/2007
+ * @version 30/05/2007
  */
 public class SelectAllEdgesCommand implements Command {
 	
@@ -51,9 +53,10 @@ public class SelectAllEdgesCommand implements Command {
 	
     public void execute()
     {
-    	((PrepControllerHE)intFrame.getView().getController()).selectAllEdges();
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg9"));
+    	((PrepGeoController)intFrame.getView().getController()).selectAllEdges();
     	intFrame.getView().getDrawingArea().repaint();
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("All edges was selected.");
     }
 	
 //  ****************************************************************************

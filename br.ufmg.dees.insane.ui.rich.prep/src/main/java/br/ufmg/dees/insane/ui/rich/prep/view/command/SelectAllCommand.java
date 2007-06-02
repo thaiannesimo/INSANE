@@ -25,6 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -32,7 +34,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
  * @author Fereira, Reginaldo & Pitangueira, Roque
- * @version 14/05/2007
+ * @version 30/05/2007
  */
 public class SelectAllCommand implements Command {
 	
@@ -49,9 +51,10 @@ public class SelectAllCommand implements Command {
 	
     public void execute()
     {
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg8"));
     	intFrame.getView().getController().selectAll();
     	intFrame.getView().getDrawingArea().repaint();
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("All elements was selected.");
     }
 	
 //*****************************************************************************

@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepControllerHE;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class AddPointDialogCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
-    private PrepControllerHE controller;
+    private PrepGeoController controller;
     private DrawingArea da;
     private HalfEdgePrepModel modelHE;
     private IPoint3d p3d;
@@ -61,7 +61,7 @@ public class AddPointDialogCommand implements Command, Cloneable {
     public AddPointDialogCommand(InternalInterfacePrep parent)
     {
         this.intFrame = parent;
-        this.controller = (PrepControllerHE)this.intFrame.getView().getController();
+        this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
     }

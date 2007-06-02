@@ -7,6 +7,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.dialog;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -31,6 +32,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
  * A dialog to read the model and view name <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since november 2006
+ * @version 30/05/2007
  */
 public class ModelNameDialog extends JDialog implements ActionListener{    
         
@@ -41,13 +43,6 @@ public class ModelNameDialog extends JDialog implements ActionListener{
 	private static final long serialVersionUID = 1L;
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
-    
-    private static Dimension dimDialog  	= new Dimension(260,100);
-    private static Dimension dimPanel 		= new Dimension(260,30);
-    private static Dimension dimButtons 	= new Dimension(75,25);
-    private static Dimension dimLabels 		= new Dimension(40,20);
-    private static Dimension dimTxtFields 	= new Dimension(40,20);
-   
     private JButton btn_Ok, btn_Cancel;
     private boolean existModel;
     private int option_Button = CANCEL_OPTION;
@@ -60,6 +55,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
 //Construtor
 //-----------------------------------------------------------------------------
     
+    /** The default Constructor. */
     public ModelNameDialog(JFrame owner)
     {
         super(owner, null, true);
@@ -67,10 +63,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         this.setTitle(bundle.getString("dlgModelName_msg0"));
         initialize();
-        this.setSize(dimDialog);
-		this.setMinimumSize(dimDialog);
-		this.setMaximumSize(dimDialog);
-        this.setPreferredSize(dimDialog);
+        this.setDimensionComponent(this, new Dimension(240,100));
       	this.setLocationRelativeTo(null);
       	this.setVisible(true);
     }
@@ -80,33 +73,31 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     /** Initializes the components of the dialog. */
     public void initialize()
     {   
-    	
+        Dimension dimPanel 		= new Dimension(240,35);
+        Dimension dimButtons 	= new Dimension(85,25);
+        Dimension dimTxtFields 	= new Dimension(30,20);
+        Dimension dimLabels 	= new Dimension(40,20);
+        
         int n_mdl = ModelList.modelList.size() + 1;
         
         //----------------------------------------------------------------------
         // TextFields
         txtf_Model = new JTextField(bundle.getString("dlgModelName_msg1") + n_mdl,15);
-        txtf_Model.setSize(dimTxtFields);
-        txtf_Model.setMinimumSize(dimTxtFields);
-        txtf_Model.setMaximumSize(dimTxtFields);
-        txtf_Model.setPreferredSize(dimTxtFields);
+        this.setDimensionComponent(txtf_Model, dimTxtFields);
         
         //----------------------------------------------------------------------
         // Labels
         JLabel lblModel = new JLabel(bundle.getString("dlgModelName_msg2"));
-        lblModel.setSize(dimLabels);
-        lblModel.setMinimumSize(dimLabels);
-        lblModel.setMaximumSize(dimLabels);
-        lblModel.setPreferredSize(dimLabels);
-        
+        this.setDimensionComponent(lblModel, dimLabels);
+
         //----------------------------------------------------------------------
         // Buttons
-        btn_Ok = new JButton("Ok");
-        btn_Ok.setPreferredSize(dimButtons);
+        btn_Ok = new JButton(bundle.getString("btnOk"));
+        this.setDimensionComponent(btn_Ok, dimButtons);
         btn_Ok.addActionListener(this);
 
-        btn_Cancel = new JButton("Cancel");
-        btn_Cancel.setPreferredSize(dimButtons);
+        btn_Cancel = new JButton(bundle.getString("btnCancel"));
+        this.setDimensionComponent(btn_Cancel, dimButtons);
         btn_Cancel.addActionListener(this);
         getRootPane().setDefaultButton(btn_Cancel);
         
@@ -114,32 +105,38 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         // Panels
         JPanel panel1 = new JPanel();
         panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
-        panel1.setSize(dimPanel);
-        panel1.setMinimumSize(dimPanel);
-        panel1.setMaximumSize(dimPanel);
-        panel1.setPreferredSize(dimPanel);
+        this.setDimensionComponent(panel1, dimPanel);
         panel1.add(lblModel);
         panel1.add(txtf_Model);
         
-        JPanel panelMain = new JPanel(); 
-        panelMain.setLayout(new BorderLayout());
-        panelMain.add(panel1, BorderLayout.NORTH);
-        
         JPanel panelButtons = new JPanel();
         panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER));
+        this.setDimensionComponent(panelButtons, dimPanel);
         panelButtons.add(btn_Ok);
         panelButtons.add(btn_Cancel);
         
-        
+        //----------------------------------------------------------------------
         // The Container
         container = getContentPane();
         container.setLayout(new BorderLayout());
-        container.add(BorderLayout.CENTER, panelMain);
+        container.add(BorderLayout.CENTER, panel1);
         container.add(BorderLayout.SOUTH,  panelButtons);
     }
     
 //  ****************************************************************************
+  	
+  	/** Sets the dimensions for the components. */
+  	private void setDimensionComponent(Component comp, Dimension dim)
+  	{
+  		comp.setSize(dim);
+  		comp.setPreferredSize(dim);
+  		comp.setMinimumSize(dim);
+  		comp.setMaximumSize(dim);
+  	}    
     
+//  ****************************************************************************
+    
+  	/** Returns the Model Name. */
     public String getModelName()
     {
     	return this.txtf_Model.getText();
@@ -147,6 +144,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
    
 //  ****************************************************************************
     
+    /** Returns the option_button. */
     public int getOptionButton()
     {
     	return this.option_Button;
@@ -154,6 +152,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
 
 //  ****************************************************************************
 
+    /** The actionPerformed method. */
     public void actionPerformed(ActionEvent e) {
         
         if(e.getSource() == btn_Ok)
@@ -176,6 +175,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     
 //  **************************************************************************** 
     
+    /** Verify if the name of the model already exist. */
     private boolean modelNameExist()
     {
     	this.existModel = false;
