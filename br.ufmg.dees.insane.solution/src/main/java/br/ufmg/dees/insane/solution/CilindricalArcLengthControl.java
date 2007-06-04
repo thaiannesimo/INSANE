@@ -54,7 +54,8 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
 		IVector incX2 = new IVector (step.getAssembler().getSizeOfXu());
 		double a, b, c;
 		double delta;
-		double r1, r2;
+		double r1;
+		double r2;
 		double theta1, theta2;
 		double lr;
 		double d1, d2;
@@ -65,8 +66,12 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
 		b = 2 * aux.dot(xp);
 		c = aux.dot(aux) - arcLength * arcLength;
 		delta = b*b - 4*a*c;
+		if(delta < 0.0){
+			System.out.println("Cilindrical Arc Length Control with negative square root"); 
+            System.exit(1);
+		}
 		r1 = (-b + Math.sqrt(delta)) / (2*a);
-		r2 = (-b - Math.sqrt(delta)) / (2*a);
+		r2 = (-b - Math.sqrt(delta)) / (2*a);        
 		incX1.add(incX,unbalancedX);
 		incX1.scaleAdd(r1, xp,incX1 );
 		incX2.add(incX,unbalancedX);
