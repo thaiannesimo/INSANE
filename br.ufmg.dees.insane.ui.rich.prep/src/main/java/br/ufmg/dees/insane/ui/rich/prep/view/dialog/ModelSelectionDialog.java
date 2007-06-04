@@ -31,20 +31,22 @@ package br.ufmg.dees.insane.ui.rich.prep.view.dialog;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
+import java.awt.Container;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.beans.PropertyVetoException;
-import java.text.DecimalFormat;
-import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
@@ -56,52 +58,44 @@ import javax.swing.event.ListSelectionListener;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
-import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
+import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveOnExitCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.TileViewCommand;
 
 /**
  * A class representing creation dialog on screen.<br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
+ * @version 04/06/2007
  */
-public final class ModelSelectionDialog extends SimpleDialog {
+public final class ModelSelectionDialog extends JDialog implements ActionListener{
 
     /**
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
+	
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
-    
+    private JButton btn_Ok, btn_Cancel;
 	private InsaneInterface frame;
-	private InternalInterfacePrep intFrame;
-    
+	//private InternalInterfacePrep intFrame;
 	private JPanel panelModel = new JPanel();
 	private JPanel panelView = new JPanel();
-	private JPanel panelButton = new JPanel();
-	private JList  panelViewList, panelModelList;
-	
+	private JList  panelViewList, panelModelList; 
 	private JButton toFrontBtn, closeViewBtn, addViewBtn, deleteModelBtn,
 	                renameViewBtn, closeAllViewBtn;
 	private JScrollPane panelScrollView, panelScrollModel;
-	
 	private int nViewsDtk, nViewsMdl, nModels;
-	
 	private String[] modelNames, modelViewsName;
-	
 	private GeoPrepModel current;
-	
 	private JInternalFrame desktopViews[];
-	
-    private NumberFormat numberFormat;
-    
     private ResourceBundle bundle;
+    private Container container;
     
 //  ****************************************************************************
 	
@@ -111,270 +105,63 @@ public final class ModelSelectionDialog extends SimpleDialog {
      * @param parent The parent of the class.
      * @see gui.Interface
      */
-    public ModelSelectionDialog(InternalInterfacePrep parent)
+    public ModelSelectionDialog(JFrame owner)
     {
-    	this.intFrame = parent;
-    	this.frame = (InsaneInterface)intFrame.getOwner();
+    	super(owner, null, true);
+    	
+    	this.frame = (InsaneInterface)owner;
+    	//this.intFrame = (InternalInterfacePrep)frame.getActiveInternalFrame();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-
+        
+        this.setTitle(bundle.getString("dlgMdlSelect_msg1"));
 
         if (ModelList.modelList.size() == 0)
         	current = null;
         else
         	current = ModelList.modelList.get(0);
         
-        setUpFormat();
-
-        JPanel mainPane = new JPanel();
-        mainPane.setLayout(new BorderLayout());
-        mainPane.add(getPanelModel(),  BorderLayout.WEST);
-        mainPane.add(getPanelView(),   BorderLayout.EAST);
-        mainPane.add(getPanelButton(), BorderLayout.SOUTH);
-        setPane(mainPane);
-        
-        // listeners
-        addViewBtn.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						
-						if(panelModelList.getSelectedValues().length!=0)
-					    {
-					        String view_name = JOptionPane.showInputDialog(frame, 
-					        		bundle.getString("dlgMdlSelect_msg2") + current.getName(), 
-					        		bundle.getString("dlgMdlSelect_msg3"), JOptionPane.QUESTION_MESSAGE);
-					        
-					        if (view_name != null)
-					        {
-					        
-					    	InternalInterfacePrep intFrame = new InternalInterfacePrep();
-							intFrame.setModel(current);
-							intFrame.setTitle(current.getName() + " - " + view_name);
-							intFrame.setName(view_name);
-						
-							current.addObserver(intFrame);
-							
-							frame.addInternalFrame(intFrame);
-							
-							// organiza as janelas
-					    	TileViewCommand cmd = new TileViewCommand(intFrame);
-					    	cmd.execute();
-					    	
-							updateModelViewsNames();
-							
-							panelViewList.setListData(modelViewsName);
-							panelViewList.repaint();
-							panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") +
-									                                              " [ " + nViewsMdl + " ]"));
-							
-							((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("dlgMdlSelect_msg5") +
-									"  [ " + view_name + " ]  " + bundle.getString("dlgMdlSelect_msg6") + "  [ " + current.getName() + " ]. ");
-					        }// if button ok 
-						}
-						else
-						{
-							String message = bundle.getString("dlgMdlSelect_msg7");
-							JOptionPane.showMessageDialog(frame, message, 
-									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
-						}
-					}
-				});
-        
-        deleteModelBtn.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						
-						if(panelModelList.getSelectedValues().length!=0)
-					    {
-							closeModel(current);
-							
-					        if (ModelList.modelList.size() == 0)
-					        	current = null;
-					        else
-					        	current = ModelList.modelList.get(0);
-					
-							updateModelNames();
-							panelModelList.setListData(modelNames);
-							panelModelList.repaint();
-							
-					        updateModelViewsNames();
-							panelViewList.setListData(modelViewsName);
-							panelViewList.repaint();
-							panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") 
-									                                                          + " [ " + nViewsDtk + " ] "));
-						}
-						else
-						{
-							String message = bundle.getString("dlgMdlSelect_msg7");
-							JOptionPane.showMessageDialog(frame, message, 
-									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
-						}
-					}
-				});            
-
-        
-        toFrontBtn.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						
-						if(panelViewList.getSelectedValues().length!=0)
-						{
-							int i = panelViewList.getSelectedIndex();
-							String mdl_vn = modelViewsName[i];
-							
-							InternalInterface view;
-					        for (int k=0; k<nViewsDtk; k++)
-					        {
-					        	view = ((InternalInterface)desktopViews[k]);
-					        	if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
-					        	{
-					        		view.toFront();
-									frame.getDesktop().repaint();
-									((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("dlgMdlSelect_msg9") 
-											+ "  [ " + view.getName() + " ] " + bundle.getString("dlgMdlSelect_msg10"));
-					        	}
-					        }
-						}
-						else
-						{
-							String message = bundle.getString("dlgMdlSelect_msg8");
-							JOptionPane.showMessageDialog(frame, message, 
-									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
-						}
-					}
-				});
-        
-        
-        renameViewBtn.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						
-						if(panelViewList.getSelectedValues().length!=0)
-						{
-							int i = panelViewList.getSelectedIndex();
-							String mdl_vn = modelViewsName[i];
-							
-							InternalInterface view;
-					        for (int k=0; k<nViewsDtk; k++)
-					        {
-					        	view = ((InternalInterface)desktopViews[k]);
-					        	if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
-					        	{
-					            	String old_name = view.getName();
-					            	String new_name = JOptionPane.showInputDialog(frame, 
-					            			bundle.getString("dlgMdlSelect_msg11") + " < " + old_name + " > " +
-					            			bundle.getString("dlgMdlSelect_msg12") + ":", 
-					            			bundle.getString("dlgMdlSelect_msg13"), JOptionPane.QUESTION_MESSAGE);
-					                if (new_name != null)
-					                {
-					            	   view.setName(new_name);
-					            	   view.setTitle(current.getName() + " - " + new_name);
-					            	   ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("dlgMdlSelect_msg9") + 
-					            			   " [ " + old_name + " ] " + bundle.getString("dlgMdlSelect_msg14") + ": " + new_name);
-									   updateModelViewsNames();
-									   panelViewList.setListData(modelViewsName);
-									   panelViewList.repaint();
-					                }
-					               else
-					            	   ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("dlgMdlSelect_msg15"));	
-					                
-								   frame.getDesktop().repaint();
-					        	}
-					        }
-						}
-						else
-						{
-							String message = bundle.getString("dlgMdlSelect_msg8");
-							JOptionPane.showMessageDialog(frame, message, 
-									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
-						}
-					}
-				});        
-        
-        
-        
-        closeViewBtn.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						if(panelViewList.getSelectedValues().length!=0)
-					    {
-							int i = panelViewList.getSelectedIndex();
-							String mdl_vn = modelViewsName[i];
-							
-							InternalInterface view;
-							
-					        for (int k=0; k<nViewsDtk; k++)
-					        {
-					        	view = ((InternalInterface)desktopViews[k]);
-								if (view instanceof InternalInterfacePrep)
-								{
-									if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
-									{
-										frame.getDesktop().remove(view);
-										frame.getDesktop().repaint();
-										((InternalInterfacePrep)view).getModel().deleteObserver(view);
-										updateModelViewsNames();
-										panelViewList.setListData(modelViewsName);
-										panelViewList.repaint();
-										panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") + " [ " + nViewsMdl + " ] "));
-										((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("dlgMdlSelect_msg9") + " [ " + view.getName() + " ]  " +
-												bundle.getString("dlgMdlSelect_msg16") + " [ " + current.getName() + " ]. ");
-									}
-								}
-					        }
-						}
-						else
-						{
-							String message = bundle.getString("dlgMdlSelect_msg8");
-							JOptionPane.showMessageDialog(frame, message, 
-									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
-						}
-					}
-				}); 
-        
-        
-        closeAllViewBtn.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						if(panelModelList.getSelectedValues().length!=0)
-					    {
-							int i = panelModelList.getSelectedIndex();
-					        current = ModelList.modelList.get(i);
-					        
-							InternalInterface view;
-							
-					        for (int k=0; k<nViewsDtk; k++)
-					        {
-					        	view = ((InternalInterface)desktopViews[k]);
-					        	
-								if (view instanceof InternalInterfacePrep)
-								{
-									if (((InternalInterfacePrep)view).getModel().equals(current) == true)
-									{
-										frame.getDesktop().remove(view);
-									}
-								}
-					        }				
-					        current.deleteObservers();
-					        frame.getDesktop().repaint();
-							updateModelViewsNames();
-							panelViewList.setListData(modelViewsName);
-							panelViewList.repaint();
-							panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") +
-									                                            "  [ " + nViewsMdl + " ] "));
-							((InsaneInterface)intFrame.getOwner()).getStatusBar().addText( bundle.getString("dlgMdlSelect_msg17") + 
-									" [ " + current.getName() + " ] " +  bundle.getString("dlgMdlSelect_msg18"));
-						}
-						else
-						{
-							String message = bundle.getString("dlgMdlSelect_msg7");
-							JOptionPane.showMessageDialog(frame, message, 
-									bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
-						}
-					}
-				});        
-        
-        
-        panelModelList.addListSelectionListener(
+        this.setDimensionComponent(this, new Dimension(380,270));
+        this.setLocationRelativeTo(frame); 
+        this.setResizable(false);
+        this.setModal(true);
+        this.validate();
+        this.setAlwaysOnTop(true);
+        initialize();
+    }
+    
+//  ****************************************************************************  
+    
+    /** Initializes the components (buttons, panels...). */
+    private void initialize()
+    {
+        container = getContentPane();
+        container.setLayout(new BorderLayout());
+        container.add(getPanelModel(),  BorderLayout.WEST);
+        container.add(getPanelView(),   BorderLayout.EAST);
+        container.add(getPanelButtons(), BorderLayout.SOUTH);
+    }  
+    
+//  ****************************************************************************   
+    
+    /** Makes the Model panel. */
+    private JPanel getPanelModel()
+    {
+       panelModel.setLayout(new GridLayout(1,1,1,1));
+       this.setDimensionComponent(panelModel, new Dimension(185,150));
+       panelModel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg19")));
+       
+       this.updateModelNames();
+       panelModelList = new JList(modelNames);
+    	panelModelList.setSelectedIndex(0);
+    	panelModelList.setSize(120,150);
+    	panelModelList.setBackground(Color.WHITE);
+    	panelModelList.setForeground(Color.BLUE);
+    	panelModelList.setVisibleRowCount(5);
+    	panelModelList.setFixedCellHeight(20);
+    	panelModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    	panelModelList.setAutoscrolls(true);
+    	panelModelList.setAutoscrolls(true);
+       panelModelList.addListSelectionListener(
                new ListSelectionListener() {
             	   public void valueChanged(ListSelectionEvent e) {
 
@@ -390,13 +177,358 @@ public final class ModelSelectionDialog extends SimpleDialog {
 									                                             "  [ " + nViewsMdl + " ] "));
 						}
 					}
-				});        
+				});
+    	
+       panelScrollModel = new JScrollPane(panelModelList);
+    	panelModel.add(panelScrollModel);
+       
+		return panelModel;
+    }      
+    
+//  **************************************************************************** 
+    
+    /** Makes the View panel. */
+    private JPanel getPanelView()
+    {
+       panelView.setLayout(new GridLayout(1,1,1,1));
+       this.setDimensionComponent(panelView, new Dimension(185,150));
+
+       this.updateModelViewsNames();
+       panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") + " [ " + nViewsMdl + " ] "));
+       panelViewList = new JList(modelViewsName);
+       panelViewList.setSize(250,200);
+     	panelViewList.setBackground(Color.WHITE);
+       panelViewList.setForeground(Color.BLACK);
+     	panelViewList.setVisibleRowCount(5);
+     	panelViewList.setFixedCellHeight(20);
+     	panelViewList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+     	panelViewList.setAutoscrolls(true); 
+     	panelScrollView  = new JScrollPane(panelViewList);
+     	panelView.add(panelScrollView);
+
+		return panelView;    	 
+    }    
+    
+//  ****************************************************************************
+    
+    /** Makes the Buttons panel. */
+    private JPanel getPanelButtons()
+    {     
+		addViewBtn      = new JButton(bundle.getString("dlgMdlSelect_btn1"));
+    	addViewBtn.addActionListener(this);
+    	
+		toFrontBtn      = new JButton(bundle.getString("dlgMdlSelect_btn2"));
+		toFrontBtn.addActionListener(this);
+		
+		renameViewBtn   = new JButton(bundle.getString("dlgMdlSelect_btn3"));
+		renameViewBtn.addActionListener(this);
+		
+		closeViewBtn    = new JButton(bundle.getString("dlgMdlSelect_btn4"));
+		closeViewBtn.addActionListener(this);
+		
+		closeAllViewBtn = new JButton(bundle.getString("dlgMdlSelect_btn5"));
+		closeAllViewBtn.addActionListener(this);
+		
+		deleteModelBtn  = new JButton(bundle.getString("dlgMdlSelect_btn6"));
+		deleteModelBtn.addActionListener(this);
         
+        JPanel panelButtons1 = new JPanel();
+ 		panelButtons1.setLayout(new GridLayout(2,3,5,5));
+ 		this.setDimensionComponent(panelButtons1, new Dimension(370,80));
+ 		panelButtons1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg20")));	
+		panelButtons1.add(addViewBtn);
+		panelButtons1.add(toFrontBtn);
+		panelButtons1.add(renameViewBtn);
+		panelButtons1.add(closeViewBtn);
+		panelButtons1.add(closeAllViewBtn);
+		panelButtons1.add(deleteModelBtn);
+		
+        // -------------------------------------------------------------------		
+    	Dimension dimButtons = new Dimension(85,25);
+    	
+        btn_Ok = new JButton(bundle.getString("btnOk"));
+        this.setDimensionComponent(btn_Ok, dimButtons);
+        btn_Ok.addActionListener(this);
+
+        btn_Cancel = new JButton(bundle.getString("btnCancel"));
+        this.setDimensionComponent(btn_Cancel, dimButtons);
+        btn_Cancel.addActionListener(this);
+        getRootPane().setDefaultButton(btn_Cancel);
         
-    } // end of the constructor
+        JPanel panelButtons2 = new JPanel();
+		FlowLayout layout = new FlowLayout(FlowLayout.CENTER);
+		layout.setHgap(20);
+        panelButtons2.setLayout(layout);
+        this.setDimensionComponent(panelButtons2, new Dimension(370,35));
+        panelButtons2.add(btn_Ok);
+        panelButtons2.add(btn_Cancel);
+		
+		//-------------------------------------------------------------------
+        JPanel panelButtons = new JPanel();
+        panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
+        this.setDimensionComponent(panelButtons, new Dimension(370,120));
+        panelButtons.add(panelButtons1);
+        panelButtons.add(panelButtons2);
+        
+    	return panelButtons;
+    }    
+
+//  ****************************************************************************        
+
+    /** Method called from the button CloseAllView. */
+    private void closeAllView()
+    {
+    	if(panelModelList.getSelectedValues().length!=0)
+    	{
+    		int i = panelModelList.getSelectedIndex();
+    		current = ModelList.modelList.get(i);
+
+    		InternalInterface view;
+
+    		for (int k=0; k<nViewsDtk; k++)
+    		{
+    			view = ((InternalInterface)desktopViews[k]);
+
+    			if (view instanceof InternalInterfacePrep)
+    			{
+    				if (((InternalInterfacePrep)view).getModel().equals(current) == true)
+    				{
+    					frame.getDesktop().remove(view);
+    				}
+    			}
+    		}				
+    		current.deleteObservers();
+    		frame.getDesktop().repaint();
+    		updateModelViewsNames();
+    		panelViewList.setListData(modelViewsName);
+    		panelViewList.repaint();
+    		panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") +
+    				"  [ " + nViewsMdl + " ] "));
+    		frame.getStatusBar().addText( bundle.getString("dlgMdlSelect_msg17") + 
+    				" [ " + current.getName() + " ] " +  bundle.getString("dlgMdlSelect_msg18"));
+    	}
+    	else
+    	{
+    		String message = bundle.getString("dlgMdlSelect_msg7");
+    		JOptionPane.showMessageDialog(frame, message, 
+    				bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
+    	}
+    }
+
+//  ****************************************************************************
+    
+    /** Method called from the button CloseView. */
+    private void closeView()
+    {
+    	if(panelViewList.getSelectedValues().length!=0)
+    	{
+    		int i = panelViewList.getSelectedIndex();
+    		String mdl_vn = modelViewsName[i];
+
+    		InternalInterface view;
+
+    		for (int k=0; k<nViewsDtk; k++)
+    		{
+    			view = ((InternalInterface)desktopViews[k]);
+    			if (view instanceof InternalInterfacePrep)
+    			{
+    				if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
+    				{
+    					frame.getDesktop().remove(view);
+    					frame.getDesktop().repaint();
+    					((InternalInterfacePrep)view).getModel().deleteObserver(view);
+    					updateModelViewsNames();
+    					panelViewList.setListData(modelViewsName);
+    					panelViewList.repaint();
+    					panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") + " [ " + nViewsMdl + " ] "));
+    					frame.getStatusBar().addText(bundle.getString("dlgMdlSelect_msg9") + " [ " + view.getName() + " ]  " +
+    							bundle.getString("dlgMdlSelect_msg16") + " [ " + current.getName() + " ]. ");
+    				}
+    			}
+    		}
+    	}
+    	else
+    	{
+    		String message = bundle.getString("dlgMdlSelect_msg8");
+    		JOptionPane.showMessageDialog(frame, message, 
+    				bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
+    	}
+    }
+
+    
+//  ****************************************************************************
+    
+    /** Method called from the button RenameView. */
+    private void renameView()
+    {			
+    	if(panelViewList.getSelectedValues().length!=0)
+    	{
+    		int i = panelViewList.getSelectedIndex();
+    		String mdl_vn = modelViewsName[i];
+
+    		InternalInterface view;
+    		for (int k=0; k<nViewsDtk; k++)
+    		{
+    			view = ((InternalInterface)desktopViews[k]);
+    			if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
+    			{
+    				String old_name = view.getName();
+    				String new_name = JOptionPane.showInputDialog(frame, 
+    						bundle.getString("dlgMdlSelect_msg11") + " < " + old_name + " > " +
+    						bundle.getString("dlgMdlSelect_msg12") + ":", 
+    						bundle.getString("dlgMdlSelect_msg13"), JOptionPane.QUESTION_MESSAGE);
+    				if (new_name != null)
+    				{
+    					view.setName(new_name);
+    					view.setTitle(current.getName() + " - " + new_name);
+    					frame.getStatusBar().addText(bundle.getString("dlgMdlSelect_msg9") + 
+    							" [ " + old_name + " ] " + bundle.getString("dlgMdlSelect_msg14") + ": " + new_name);
+    					updateModelViewsNames();
+    					panelViewList.setListData(modelViewsName);
+    					panelViewList.repaint();
+    				}
+    				else
+    					frame.getStatusBar().addText(bundle.getString("dlgMdlSelect_msg15"));	
+
+    				frame.getDesktop().repaint();
+    			}
+    		}
+    	}
+    	else
+    	{
+    		String message = bundle.getString("dlgMdlSelect_msg8");
+    		JOptionPane.showMessageDialog(frame, message, 
+    				bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
+    	}
+    }
+  
+//  ****************************************************************************
+    
+    /** Method called from the button ToFront. */
+    private void setIntFrameToFront()
+    {
+    	if(panelViewList.getSelectedValues().length!=0)
+    	{
+    		int i = panelViewList.getSelectedIndex();
+    		String mdl_vn = modelViewsName[i];
+
+    		InternalInterface view;
+    		for (int k=0; k<nViewsDtk; k++)
+    		{
+    			view = ((InternalInterface)desktopViews[k]);
+    			if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
+    			{
+    				view.toFront();
+    				frame.getDesktop().repaint();
+    				frame.getStatusBar().addText(bundle.getString("dlgMdlSelect_msg9") 
+    						+ "  [ " + view.getName() + " ] " + bundle.getString("dlgMdlSelect_msg10"));
+    			}
+    		}
+    	}
+    	else
+    	{
+    		String message = bundle.getString("dlgMdlSelect_msg8");
+    		JOptionPane.showMessageDialog(frame, message, 
+    				bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
+    	}
+    }
+        
+//  ****************************************************************************
+  
+    /** Method called from the button DeleteModel. */
+    private void deleteModel()
+    {
+    	if(panelModelList.getSelectedValues().length!=0)
+    	{
+    		closeModel(current);
+
+    		if (ModelList.modelList.size() == 0)
+    			current = null;
+    		else
+    			current = ModelList.modelList.get(0);
+
+    		updateModelNames();
+    		panelModelList.setListData(modelNames);
+    		panelModelList.repaint();
+
+    		updateModelViewsNames();
+    		panelViewList.setListData(modelViewsName);
+    		panelViewList.repaint();
+    		panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") 
+    				+ " [ " + nViewsDtk + " ] "));
+    	}
+    	else
+    	{
+    		String message = bundle.getString("dlgMdlSelect_msg7");
+    		JOptionPane.showMessageDialog(frame, message, 
+    				bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
+    	}
+	}
+       
+//  ****************************************************************************
+    
+    /** Method called from the button AddView. */
+    private void addNewView()
+    {				
+    	if(panelModelList.getSelectedValues().length!=0)
+    	{
+    		String view_name = JOptionPane.showInputDialog(frame, 
+    				bundle.getString("dlgMdlSelect_msg2") + current.getName(), 
+    				bundle.getString("dlgMdlSelect_msg3"), JOptionPane.QUESTION_MESSAGE);
+
+    		if (view_name != null)
+    		{
+
+    			InternalInterfacePrep intFrame = new InternalInterfacePrep();
+    			intFrame.setModel(current);
+    			intFrame.setTitle(current.getName() + " - " + view_name);
+    			intFrame.setName(view_name);
+
+    			current.addObserver(intFrame);
+
+    			frame.addInternalFrame(intFrame);
+
+    			// organiza as janelas
+    			TileViewCommand cmd = new TileViewCommand(intFrame);
+    			cmd.execute();
+
+    			updateModelViewsNames();
+
+    			panelViewList.setListData(modelViewsName);
+    			panelViewList.repaint();
+    			panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") +
+    					" [ " + nViewsMdl + " ]"));
+
+    			frame.getStatusBar().addText(bundle.getString("dlgMdlSelect_msg5") +
+    					"  [ " + view_name + " ]  " + bundle.getString("dlgMdlSelect_msg6") + "  [ " + current.getName() + " ]. ");
+    		}
+    	}
+    	else
+    	{
+    		String message = bundle.getString("dlgMdlSelect_msg7");
+    		JOptionPane.showMessageDialog(frame, message, 
+    				bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
+    	}
+	}
+
+//	****************************************************************************
+	 
+    /** The actionPerformed method. */
+    public void actionPerformed(ActionEvent e) {
+        
+        if(e.getSource() == addViewBtn)     	{ this.addNewView(); }
+        if(e.getSource() == deleteModelBtn) 	{ this.deleteModel(); }
+        if(e.getSource() == toFrontBtn) 		{ this.setIntFrameToFront(); }
+        if(e.getSource() == renameViewBtn) 		{ this.renameView(); }
+        if(e.getSource() == closeViewBtn)   	{ this.closeView(); }
+        if(e.getSource() == closeAllViewBtn)	{ this.closeAllView(); }
+        if(e.getSource() == btn_Ok) 	    	{ this.setVisible(false); }
+        if(e.getSource() == btn_Cancel) 	    { this.setVisible(false); } 
+    }    
     
 //  ****************************************************************************  
     
+    /** It's update the name of the Models. */
     private void updateModelNames()
     {    	    	
    	   ArrayList modelList = new ArrayList();
@@ -416,6 +548,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
     
 //  ****************************************************************************
     
+    /** It's update the name of the Views. */
     private void updateModelViewsNames()
     {
         desktopViews = frame.getDesktop().getAllFrames();
@@ -445,113 +578,18 @@ public final class ModelSelectionDialog extends SimpleDialog {
 			}
         }  
     }
-
-//  ****************************************************************************   
-     
-     private JPanel getPanelModel()
-     {
-        panelModel.setLayout(new GridLayout(1,1,1,1));
-        panelModel.setPreferredSize(new Dimension(200,150));
-        panelModel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg19")));
-        
-        this.updateModelNames();
-        panelModelList = new JList(modelNames);
-     	panelModelList.setSelectedIndex(0);
-     	panelModelList.setSize(120,150);
-     	panelModelList.setBackground(Color.WHITE);
-     	panelModelList.setForeground(Color.BLUE);
-     	panelModelList.setVisibleRowCount(5);
-     	panelModelList.setFixedCellHeight(20);
-     	panelModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-     	panelModelList.setAutoscrolls(true);
-     	panelModelList.setAutoscrolls(true);
-        panelScrollModel = new JScrollPane(panelModelList);
-     	panelModel.add(panelScrollModel);
-        
- 		return panelModel;
-     }  
-     
-//  **************************************************************************** 
-     
-     private JPanel getPanelView()
-     {
-        panelView.setLayout(new GridLayout(1,1,1,1));
-        panelView.setPreferredSize(new Dimension(200,150));
-
-        this.updateModelViewsNames();
-        panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") + " [ " + nViewsMdl + " ] "));
-        panelViewList = new JList(modelViewsName);
-        panelViewList.setSize(250,200);
-      	panelViewList.setBackground(Color.WHITE);
-        panelViewList.setForeground(Color.BLACK);
-      	panelViewList.setVisibleRowCount(5);
-      	panelViewList.setFixedCellHeight(20);
-      	panelViewList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-      	panelViewList.setAutoscrolls(true); 
-      	panelScrollView  = new JScrollPane(panelViewList);
-      	panelView.add(panelScrollView);
-
- 		return panelView;    	 
-     }
-     
-//  ****************************************************************************   
-     
-     private JPanel getPanelButton()
-     {   
-
- 		panelButton.setLayout(new GridLayout(2,3,5,5));
-		panelButton.setPreferredSize(new Dimension(250,65));
-		panelButton.setBorder(BorderFactory.createTitledBorder(""));	
-		addViewBtn      = new JButton(bundle.getString("dlgMdlSelect_btn1"));
-		toFrontBtn      = new JButton(bundle.getString("dlgMdlSelect_btn2"));
-		renameViewBtn   = new JButton(bundle.getString("dlgMdlSelect_btn3"));
-		closeViewBtn    = new JButton(bundle.getString("dlgMdlSelect_btn4"));
-		closeAllViewBtn = new JButton(bundle.getString("dlgMdlSelect_btn5"));
-		deleteModelBtn  = new JButton(bundle.getString("dlgMdlSelect_btn6"));
-
-		
-		panelButton.add(addViewBtn);
-		panelButton.add(toFrontBtn);
-		panelButton.add(renameViewBtn);
-		panelButton.add(closeViewBtn);
-		panelButton.add(closeAllViewBtn);
-		panelButton.add(deleteModelBtn);
-
-  		return panelButton;
-     }
-	
-//  ****************************************************************************
-    
-    public int showDialog()
-    {
-        return super.showDialog(frame , bundle.getString("dlgMdlSelect_msg1"));
-    }
-	
-//  ****************************************************************************
-	
-    /**
-     * This method is executed on OK button click.
-     *
-     */
-    public void approvedPerform() {
-        try {
-			
-        } catch (Exception err) {
-            Toolkit.getDefaultToolkit().beep();
-            this.setVisible(false);
-        }
-    }
-        
-//  ****************************************************************************
-    
-    /**
-     * Sets the number formater
-     */
-    private void setUpFormat() {
-        numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
-        numberFormat.setMaximumFractionDigits(3);
-    }
  
+//   ****************************************************************************
+   	
+   	/** Sets the dimensions for the components. */
+   	private void setDimensionComponent(Component comp, Dimension dim)
+   	{
+   		comp.setSize(dim);
+   		comp.setPreferredSize(dim);
+   		comp.setMinimumSize(dim);
+   		comp.setMaximumSize(dim);
+  	}   
+   	
 //  ****************************************************************************
     
     /** Closes the Model. */

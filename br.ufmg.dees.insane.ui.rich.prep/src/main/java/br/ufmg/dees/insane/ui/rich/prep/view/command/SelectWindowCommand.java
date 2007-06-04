@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.draw.FaceDraw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -59,6 +60,7 @@ public class SelectWindowCommand implements Command {
     private DrawingArea da;
     private ArrayList<Draw> pointsDrawList;
     private ArrayList<Draw> linesDrawList;
+    private ArrayList<Draw> facesDrawList;
     private ArrayList<Object> selection;
 	private Rectangle2D rec2d;
     private int clicks = 0;
@@ -81,9 +83,10 @@ public class SelectWindowCommand implements Command {
     
 	public void execute()
     {
-		this.selection = this.controller.getSelection();
+		this.selection      = this.controller.getSelection();
     	this.pointsDrawList = this.controller.getPointsDraw();
-    	this.linesDrawList = this.controller.getLinesDraw();
+    	this.linesDrawList  = this.controller.getLinesDraw();
+    	this.facesDrawList  = this.controller.getFacesDraw();
     	clicks++;
     	Point pView = new Point();
     	pView = da.getViewPoint();
@@ -122,7 +125,7 @@ public class SelectWindowCommand implements Command {
     {
     	int cont = 0;
     	Draw draw;
-    	Line2D ln2d;
+
 
     	// verifica os vertices dentro da janela.
     	ListIterator itrP = pointsDrawList.listIterator();
@@ -140,6 +143,7 @@ public class SelectWindowCommand implements Command {
     	}  
     	
     	// verifica as arestas dentro da janela.
+    	Line2D ln2d;
     	ListIterator itrL = linesDrawList.listIterator();
     	while (itrL.hasNext())
     	{
@@ -156,14 +160,31 @@ public class SelectWindowCommand implements Command {
     		}
     	}
     	
-    	if (cont > 0)
+    	
+    	// verifica os vertices das faces.
+    	Point p;
+    	int nPoints = 0;
+    	ListIterator itrF = facesDrawList.listIterator();
+    	while (itrF.hasNext())
     	{
-    		frame.getStatusBar().addText(cont + bundle.getString("cmdSelect_msg4"));
-    	}
-    	else
-    	{
-    		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg5"));
-    	}
+    		draw = (Draw)itrF.next();
+    		ArrayList faceViewPoints = new ArrayList();
+    		faceViewPoints = ((FaceDraw)draw).getPoints();
+    		for (int i=0; i<faceViewPoints.size(); i++)
+    		{
+    			p = (Point)faceViewPoints.get(i);
+    			if (rec2d.contains(p)) { nPoints++; }
+    		}
+    		
+    		if (nPoints <= faceViewPoints.size())
+    		{
+                if (draw.isSelected())
+                { this.removeSelect(draw); }
+                else
+                { this.addSelect(draw); }
+    			cont++;
+    		}
+    	}  
     }
     
 //  ****************************************************************************

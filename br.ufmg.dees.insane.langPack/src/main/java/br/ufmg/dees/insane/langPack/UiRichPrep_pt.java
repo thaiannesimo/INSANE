@@ -90,6 +90,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiJoin", "Juntar duas arestas"},
 		{"uiDivide", "Dividir..."},
 		{"uiReflexion", "Espelhar..."},
+		{"uiRotation", "Rotacionar..."},
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Investigar"},
@@ -206,8 +207,17 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMirror_msg3", "Apagar objetos selecionados."},
 		{"dlgMirror_msg4", "Plano do Espelho"},
 		{"dlgMirror_msg5", "Detalhes"},
-		{"dlgMirror_msg6", "O valor não é válido."},
 		
+		
+		// Rotate Dialog
+		{"dlgRotate_msg1", "Rotacionar"},
+		{"dlgRotate_msg2", "Ângulo de rotação:"},
+		{"dlgRotate_msg3", "Apagar objetos selecionados."},
+		{"dlgRotate_msg4", "Eixo de rotação"},
+		{"dlgRotate_msg5", "Detalhes"},
+		{"dlgRotate_msg6", "O valor não é válido."},
+
+
 		// ModelSelection Dialog
 		{"dlgMdlSelect_msg1", "Modelos e Vistas"},
 		{"dlgMdlSelect_msg2", "O modelo atual é  "},
@@ -228,6 +238,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMdlSelect_msg17", "Todas as vistas do"},
 		{"dlgMdlSelect_msg18", "foram fechadas."},
 		{"dlgMdlSelect_msg19", " Modelos "},
+		{"dlgMdlSelect_msg20", "Opções"},
 		{"dlgMdlSelect_btn1", "Nova Vista..."},
 		{"dlgMdlSelect_btn2", "Para Frente"},
 		{"dlgMdlSelect_btn3", "Renomear..."},

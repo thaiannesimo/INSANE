@@ -45,10 +45,11 @@ public class ModelSelectionCommand implements Command {
 
 //  ****************************************************************************	
 	
+	/** Creates a dialog to manager the models and views. */
 	public void execute()
 	{
-		ModelSelectionDialog dlg = new ModelSelectionDialog(intFrame);
-		dlg.showDialog();
+		ModelSelectionDialog dlg = new ModelSelectionDialog(intFrame.getOwner());
+		dlg.setVisible(true);
 	}
 	
 //  ****************************************************************************

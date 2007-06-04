@@ -969,7 +969,6 @@ public class PrepGeoController implements Controller {
     /** Select the draw objects in the drawing area. */
     public void select(Point p)
     {
-    	
         Draw draw;
         int index;
 
@@ -1042,7 +1041,7 @@ public class PrepGeoController implements Controller {
 		}			
 		
     }
-   
+    
 //  ****************************************************************************
        
     /** All objects are selected. */

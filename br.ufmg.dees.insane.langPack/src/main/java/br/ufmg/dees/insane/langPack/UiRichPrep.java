@@ -92,6 +92,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiJoin", "Join Two Edges"},
 		{"uiDivide", "Divide..."},
 		{"uiReflexion", "Reflexion..."},
+		{"uiRotation", "Rotation..."},
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Inquiry"},
@@ -208,8 +209,16 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMirror_msg3", "Delete the original objects."},
 		{"dlgMirror_msg4", "Plane of the Mirror"},
 		{"dlgMirror_msg5", "Details"},
-		{"dlgMirror_msg6", "The value is not valid."},
 		
+		
+		// Rotate Dialog
+		{"dlgRotate_msg1", "Rotation"},
+		{"dlgRotate_msg2", "Rotation angle:"},
+		{"dlgRotate_msg3", "Delete the original objects."},
+		{"dlgRotate_msg4", "Rotate axis"},
+		{"dlgRotate_msg5", "Details"},
+		
+	
 		// ModelSelection Dialog
 		{"dlgMdlSelect_msg1", "Models and Views"},
 		{"dlgMdlSelect_msg2", "The current model is  "},
@@ -230,6 +239,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMdlSelect_msg17", "All views from"},
 		{"dlgMdlSelect_msg18", "was closed."},
 		{"dlgMdlSelect_msg19", " Models "},
+		{"dlgMdlSelect_msg20", "Options"},
 		{"dlgMdlSelect_btn1", "New View..."},
 		{"dlgMdlSelect_btn2", "Bring to Front"},
 		{"dlgMdlSelect_btn3", "Rename..."},

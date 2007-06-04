@@ -170,7 +170,7 @@ public class MirrorDialog extends JDialog implements ActionListener{
         panelFeatures.setLayout(new BoxLayout(panelFeatures, BoxLayout.Y_AXIS));
         this.setDimensionComponent(panelFeatures, new Dimension(240,90));
         
-        JPanel panelFeatures_ln1 = new JPanel();; 
+        JPanel panelFeatures_ln1 = new JPanel();
         panelFeatures_ln1.setLayout(new FlowLayout(FlowLayout.LEFT));
         this.setDimensionComponent(panelFeatures_ln1, new Dimension(240,30));
         panelFeatures_ln1.add(lbl_Position);
@@ -289,17 +289,17 @@ public class MirrorDialog extends JDialog implements ActionListener{
    
     	Double T = 2 * position;
 
-    	if (this.rdbPlaneXY.isSelected()) // the Z coordinates wiil be inverted.
+    	if (this.rdbPlaneXY.isSelected()) // the Z coordinates will be inverted.
     	{
     		reflexion = new ReflexionPlaneXY();
     		translation = new Translation(0,0,T);
     	}
-    	if (this.rdbPlaneXZ.isSelected()) // the Y coordinates wiil be inverted.
+    	if (this.rdbPlaneXZ.isSelected()) // the Y coordinates will be inverted.
     	{
     		reflexion = new ReflexionPlaneXZ();
     		translation = new Translation(0,T,0);
     	}
-    	if (this.rdbPlaneYZ.isSelected()) // the X coordinates wiil be inverted.
+    	if (this.rdbPlaneYZ.isSelected()) // the X coordinates will be inverted.
     	{
     		reflexion = new ReflexionPlaneYZ();
     		translation = new Translation(T,0,0);
@@ -318,14 +318,6 @@ public class MirrorDialog extends JDialog implements ActionListener{
     {
     	return this.matrixTransform;
     }
-    
-//	****************************************************************************     
-    
-    /** Returns the relative position of the mirror. */
-    public double getPosition()
-    {
-		return position;
-	}
     
 //	****************************************************************************  
 	/** Return the delete original option. */

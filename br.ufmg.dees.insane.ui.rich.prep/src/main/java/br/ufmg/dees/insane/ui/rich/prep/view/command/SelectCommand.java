@@ -92,25 +92,16 @@ public class SelectCommand implements Command {
         {
         	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         	frame = (InsaneInterface)intFrame.getOwner();
-        	frame.getStatusBar().addText(bundle.getString("cmdSelect_msg0"));
+        	
         	controller = this.intFrame.getController();
         	
             Point p = intFrame.getView().getDrawingArea().getViewPoint();
             controller.select(p);
-
-//            Object obj = (Object)controller.getRepresents(p);
-//            if (obj != null)
-//            { 
-//            	controller.select(p);
-//            }
-//            else
-//            { 
-//            	SelectByWindowCommand cmd = new SelectByWindowCommand(intFrame);
-//            	cmd.getClickCommand().setClick(2);
-//            }
-             
+            
+            frame.getStatusBar().addText(bundle.getString("cmdSelect_msg0"));
             String msg = "Total = " + controller.getSelection().size();
             frame.getStatusBar().addText(bundle.getString("cmdSelect_msg13") + msg);
+
             intFrame.getView().getDrawingArea().repaint();
 
         }

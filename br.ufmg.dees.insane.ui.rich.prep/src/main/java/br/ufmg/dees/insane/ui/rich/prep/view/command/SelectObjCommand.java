@@ -59,8 +59,8 @@ public class SelectObjCommand implements Command {
     public void execute()
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg0"));
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13"));
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13") +
+    			                    "   " + bundle.getString("cmdSelect_msg0"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new SelectCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectByWindowCommand(intFrame));
     	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
