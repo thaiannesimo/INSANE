@@ -18,6 +18,7 @@ import javax.swing.KeyStroke;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -44,6 +45,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.JoinFramesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.LastZoomCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ListElementsCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.MirrorCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.MoveFramesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.MoveNodesCommand;
@@ -52,7 +54,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OffSetCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.RedrawCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.MirrorCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.RotateCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllCommand;
@@ -72,7 +74,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.SetRotationZCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ShowAllCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ShowOnlyCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.TileViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.TransformCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.UnSelectAllCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ZoomAllCommand;
@@ -121,6 +122,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdPerspective = new SetPerspectiveCommand(this);
 	
 	private Command cmdMirror = new MirrorCommand(this);
+	private Command cmdRotate = new RotateCommand(this);
     
     private Command cmdPolyEdge = new DrawPolyLineCommand(this);
     private Command cmdEdge = new DrawLineCommand(this);
@@ -168,7 +170,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private static CmdMenu itemExit = new CmdMenu();
     
     
-    // Menu Model
+    // Menu Modify
 	private static JMenu menuModify = new JMenu();
 	private static CmdMenu itemCopyFrames = new CmdMenu();
 	private static CmdMenu itemMoveFrames = new CmdMenu();
@@ -177,6 +179,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static CmdMenu itemJoinFrames = new CmdMenu();
 	private static CmdMenu itemDivideFrames = new CmdMenu();
 	private static CmdMenu itemMirror = new CmdMenu();
+	private static CmdMenu itemRotate = new CmdMenu();
 	
 	
 	// Menu Inquiry
@@ -584,6 +587,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		itemJoinFrames.setText(bundle.getString("uiJoin"));
 		itemDivideFrames.setText(bundle.getString("uiDivide"));
 		itemMirror.setText(bundle.getString("uiReflexion"));
+		itemRotate.setText(bundle.getString("uiRotation"));
 		
 		menuInquiry.setText(bundle.getString("uiMnuInquiry"));
 		itemInquiry.setText(bundle.getString("uiSelectElement"));
@@ -764,7 +768,12 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
         menuModify.add(itemMirror);  
         	itemMirror.removeListeners();
         	itemMirror.setCommand(cmdMirror); 
-        	itemMirror.addActionListener(this);         	
+        	itemMirror.addActionListener(this);
+        	
+        menuModify.add(itemRotate);  
+        itemRotate.removeListeners();
+        itemRotate.setCommand(cmdRotate); 
+        itemRotate.addActionListener(this);        	
  
          menuModify.addSeparator();          	
          	
