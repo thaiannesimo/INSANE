@@ -78,7 +78,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		
 		// Menu Stress X Strain
 		{"uiMenuStressXStrain", "Tensão X Deformação"},
-		{"uiItemDMatrix", "Matriz D"},
+		{"uiItemCMatrix", "Matriz C"},
 		{"uiItemGetStress", "Ver Tensão"},
 		{"uiItemStressXStrainHelp", "Atuda Tensão X Deformação"},
 		
@@ -100,7 +100,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemModelReducedForces", "Vetor de Forças Reduzido"},
 		{"uiItemModelNodalForces", "Forças Nodais"},
 		{"uiItemModelReducedNodalForces", "Vetor de Forças Nodais Reduzido"},
-		{"uiItemModelEquilibriumHelp", "Model Equilibrium Help"},
+		{"uiItemModelEquilibriumHelp", "Ajuda Equilíbrio do Modelo"},
 		
 	    // Menu Model Solution
 		{"uiMenuModelSolution", "Solução do Modelo"},
@@ -120,14 +120,14 @@ public class UiRichLearn_pt extends ListResourceBundle {
 
 			
 		// File ToolBar
-		{"uiFileToolBar", "Arquivo"},
+		{"uiToolBarFile", "Arquivo"},
 		{"uiBtnOpen", "Abrir Modelo"},
 		{"uiBtnSave", "Salvar Modelo"},
 		{"uiBtnSaveAs", "Salvar Modelo Como"},
 		{"uiBtnPrint", "Imprimir"},
 		
 		// Edit ToolBar
-		{"uiEditToolBar", "Editar"},
+		{"uiToolBarEdit", "Editar"},
 		{"uiBtnUndo", "Desfazer"},
 		{"uiBtnRedo", "Refazer"},
 		{"uiBtnCut", "Recortar"},
@@ -136,7 +136,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiBtnDelete", "Apagar"},
 		
 		// Zoom ToolBar
-		{"uiZoomToolBar", "Zoom"},
+		{"uiToolBarZoom", "Zoom"},
 		{"uiBtnZoom", "Janela"},
 		{"uiBtnZoomIn", "Mais Zoom"},
 		{"uiBtnZoomOut", "Menos Zoom"},
@@ -144,17 +144,6 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiBtnFit", "Extensão"},
 		{"uiBtnZoomPrevious", "Último Zoom"},
 		{"uiBtnRedraw", "Redesenhar"},
-		
-		// Interactive Processor ToolBar
-		{"uiInteractiveProcToolBar", "Processador Interativo"},
-		{"uiBtnEquations", "Equações"},
-		{"uiBtnDisplacements", "Deslocamentos"},
-		{"uiBtnStrainXDisplacements", "Deformação X Deslocamentos"},
-		{"uiBtnStressXStrain", "Tensão X Deformação"},
-		{"uiBtnElementEquilibrium", "Equilíbrio do Elemento"},
-		{"uiBtnModelEquilibrium", "Equilíbrio do Modelo"},
-		{"uiBtnModelSolution", "Solução do Modelo"},
-		{"uiBtnElementSolution", "Solução do Elemento"},
 		
 	};
 	

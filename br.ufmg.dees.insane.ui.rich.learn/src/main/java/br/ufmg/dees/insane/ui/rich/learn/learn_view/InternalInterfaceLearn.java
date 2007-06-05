@@ -99,7 +99,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	
 	
 	private static JMenu menuStressXStrain = new JMenu();
-		private static CmdMenu itemDMatrix = new CmdMenu();
+		private static CmdMenu itemCMatrix = new CmdMenu();
 		private static CmdMenu itemGetStress = new CmdMenu();
 		private static CmdMenu itemStressXStrainHelp = new CmdMenu();
 	
@@ -141,14 +141,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 // ****************************************************************************	
 
 		
-	private static JToolBar fileToolBar = new JToolBar();
+	private static JToolBar toolBarFile = new JToolBar();
 		private static CmdButton btnOpen = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
 		private static CmdButton btnSave = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 		private static CmdButton btnSaveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 		private static CmdButton btnPrint = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Print16.gif")));
 	
 		
-	private static JToolBar zoomToolBar = new JToolBar();
+	private static JToolBar toolBarZoom = new JToolBar();
 		private static CmdButton btnRedraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 		private static CmdButton btnFit = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
 		private static CmdButton btnZoom = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
@@ -158,7 +158,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	
 		
-	private static JToolBar editToolBar = new JToolBar();
+	private static JToolBar toolBarEdit = new JToolBar();
 		private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
 		private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
 		private static CmdButton btnCut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
@@ -166,15 +166,62 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnPaste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
 		private static CmdButton btnDelete = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 		
-	private static JToolBar interactiveProcToolBar = new JToolBar();
-		private static CmdButton btnEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Equations16.gif")));
-		private static CmdButton btnDisplacements = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Displacements16.gif")));
-		private static CmdButton btnStrainXDisplacements = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StrainXDisplacements16.gif")));
-		private static CmdButton btnStressXStrain = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressXStrain16.gif")));
-		private static CmdButton btnElementEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElementEquilibrium16.gif")));
-		private static CmdButton btnModelEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ModelEquilibrium16.gif")));
-		private static CmdButton btnModelSolution = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ModelSolution16.gif")));
-		private static CmdButton btnElementSolution = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElementSolution16.gif")));
+		
+	private static JToolBar toolBarEquations = new JToolBar();
+		private static CmdButton btnAutoEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Eq11.gif")));
+		private static CmdButton btnShowSelEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqSel.gif")));
+		private static CmdButton btnNBNEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqNo.gif")));
+		private static CmdButton btnEquationsHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
+
+	
+	private static JToolBar toolBarDisplacements = new JToolBar();
+		private static CmdButton btnMatricialShape = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
+		private static CmdButton btnGetU = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
+		private static CmdButton btnDisplacementsHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
+	
+	
+	private static JToolBar toolBarStrainXDisplacements = new JToolBar();
+		private static CmdButton btnBMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Deform.gif")));
+		private static CmdButton btnGetStrain = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stress.gif")));
+		private static CmdButton btnStrainXDisplacementsHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
+	
+		
+	private static JToolBar toolBarStressXStrain = new JToolBar();
+		private static CmdButton btnCMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stress2.gif")));
+		private static CmdButton btnGetStress = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stress2.gif")));
+		private static CmdButton btnStressXStrainHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
+	
+	
+	private static JToolBar toolBarElementEquilibrium = new JToolBar();
+		private static CmdButton btnElementEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Equil.gif")));
+		private static CmdButton btnCompleteStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stifiness.gif")));
+		private static CmdButton btnReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessRed.gif")));
+		private static CmdButton btnCompleteForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Forc.gif")));
+		private static CmdButton btnReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRed.gif")));
+		private static CmdButton btnElementEquilibriumHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
+	
+
+	private static JToolBar toolBarModelEquilibrium = new JToolBar();
+		private static CmdButton btnModelEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EquilM1.gif")));
+		private static CmdButton btnModelStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessM1.gif")));
+		private static CmdButton btnModelReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessRedM1.gif")));
+		private static CmdButton btnModelForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcM1.gif")));
+		private static CmdButton btnModelReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRedM1.gif")));
+		private static CmdButton btnModelNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalforcM1.gif")));
+		private static CmdButton btnModelReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalforcredM1.gif")));
+		private static CmdButton btnModelEquilibriumHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
+	
+		
+	private static JToolBar toolBarModelSolution = new JToolBar();
+		private static CmdButton btnGetSolution = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
+		private static CmdButton btnModelSolutionHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
+		
+		
+	private static JToolBar toolBarElementSolution = new JToolBar();
+		private static CmdButton btnElementStress = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
+		private static CmdButton btnElementStrain = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
+		private static CmdButton btnElementDisplacements = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
+		private static CmdButton btnElementSolutionHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
 	
 	
 // ****************************************************************************
@@ -318,7 +365,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		    itemStrainXDisplacementsHelp.setText(bundle.getString("uiItemStrainXDisplacementsHelp"));
 		    
 		    menuStressXStrain.setText(bundle.getString("uiMenuStressXStrain"));
-		    itemDMatrix.setText(bundle.getString("uiItemDMatrix"));
+		    itemCMatrix.setText(bundle.getString("uiItemCMatrix"));
 		    itemGetStress.setText(bundle.getString("uiItemGetStress"));
 		    itemStressXStrainHelp.setText(bundle.getString("uiItemStressXStrainHelp"));
 		    
@@ -350,14 +397,13 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		    itemElementDisplacements.setText(bundle.getString("uiItemElementDisplacements"));
 		    itemElementSolutionHelp.setText(bundle.getString("uiItemElementSolutionHelp"));
 		    
-		    
-		    fileToolBar.setName(bundle.getString("uiFileToolBar"));
+		    toolBarFile.setName(bundle.getString("uiToolBarFile"));
 		    btnOpen.setToolTipText(bundle.getString("uiBtnOpen"));
 		    btnSave.setToolTipText(bundle.getString("uiBtnSave"));
 		    btnSaveAs.setToolTipText(bundle.getString("uiBtnSaveAs"));
 		    btnPrint.setToolTipText(bundle.getString("uiBtnPrint"));
 		    		    
-		    editToolBar.setName(bundle.getString("uiEditToolBar"));
+		    toolBarEdit.setName(bundle.getString("uiToolBarEdit"));
 		    btnUndo.setToolTipText(bundle.getString("uiBtnUndo"));
 		    btnRedo.setToolTipText(bundle.getString("uiBtnRedo"));
 		    btnCut.setToolTipText(bundle.getString("uiBtnCut"));
@@ -365,7 +411,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		    btnPaste.setToolTipText(bundle.getString("uiBtnPaste"));
 		    btnDelete.setToolTipText(bundle.getString("uiBtnDelete"));
 		    
-		    zoomToolBar.setName(bundle.getString("uiZoomToolBar"));
+		    toolBarZoom.setName(bundle.getString("uiToolBarZoom"));
 		    btnZoom.setToolTipText(bundle.getString("uiBtnZoom"));
 		    btnZoomIn.setToolTipText(bundle.getString("uiBtnZoomIn"));
 		    btnZoomOut.setToolTipText(bundle.getString("uiBtnZoomOut"));
@@ -374,15 +420,54 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		    btnZoomPrevious.setToolTipText(bundle.getString("uiBtnZoomPrevious"));
 		    btnRedraw.setToolTipText(bundle.getString("uiBtnRedraw"));
 		    
-		    interactiveProcToolBar.setName(bundle.getString("uiInteractiveProcToolBar"));
-		    btnEquations.setToolTipText(bundle.getString("uiBtnEquations"));
-		    btnDisplacements.setToolTipText(bundle.getString("uiBtnDisplacements"));
-		    btnStrainXDisplacements.setToolTipText(bundle.getString("uiBtnStrainXDisplacements"));
-		    btnStressXStrain.setToolTipText(bundle.getString("uiBtnStressXStrain"));
-		    btnElementEquilibrium.setToolTipText(bundle.getString("uiBtnElementEquilibrium"));
-		    btnModelEquilibrium.setToolTipText(bundle.getString("uiBtnModelEquilibrium"));
-		    btnModelSolution.setToolTipText(bundle.getString("uiBtnModelSolution"));
-		    btnElementSolution.setToolTipText(bundle.getString("uiBtnElementSolution"));
+		    toolBarEquations.setName(bundle.getString("uiMenuEquations"));
+		    btnAutoEquations.setToolTipText(bundle.getString("uiItemAutoEquations"));
+		    btnShowSelEquations.setToolTipText(bundle.getString("uiItemShowSelEquations"));
+		    btnNBNEquations.setToolTipText(bundle.getString("uiItemNBNEquations"));
+		    btnEquationsHelp.setToolTipText(bundle.getString("uiItemEquationsHelp"));
+		    
+		    toolBarDisplacements.setName(bundle.getString("uiMenuDisplacements"));
+		    btnMatricialShape.setToolTipText(bundle.getString("uiItemMatricialShape"));
+		    btnGetU.setToolTipText(bundle.getString("uiItemGetU"));
+		    btnDisplacementsHelp.setToolTipText(bundle.getString("uiItemDisplacementsHelp"));
+		    
+		    toolBarStrainXDisplacements.setName(bundle.getString("uiMenuStrainXDisplacements"));
+		    btnBMatrix.setToolTipText(bundle.getString("uiItemBMatrix"));
+		    btnGetStrain.setToolTipText(bundle.getString("uiItemGetStrain"));
+		    btnStrainXDisplacementsHelp.setToolTipText(bundle.getString("uiItemStrainXDisplacementsHelp"));
+		    
+		    toolBarStressXStrain.setName(bundle.getString("uiMenuStressXStrain"));
+		    btnCMatrix.setToolTipText(bundle.getString("uiItemCMatrix"));
+		    btnGetStress.setToolTipText(bundle.getString("uiItemGetStress"));
+		    btnStressXStrainHelp.setToolTipText(bundle.getString("uiItemStressXStrainHelp"));
+		    
+		    toolBarElementEquilibrium.setName(bundle.getString("uiMenuElementEquilibrium"));
+		    btnElementEquilibrium.setToolTipText(bundle.getString("uiItemElementEquilibrium"));
+		    btnCompleteStiffness.setToolTipText(bundle.getString("uiItemCompleteStiffness"));
+		    btnReducedStiffness.setToolTipText(bundle.getString("uiItemReducedStiffness"));
+		    btnCompleteForces.setToolTipText(bundle.getString("uiItemCompleteForces"));
+		    btnReducedForces.setToolTipText(bundle.getString("uiItemReducedForces"));
+		    btnElementEquilibriumHelp.setToolTipText(bundle.getString("uiItemElementEquilibriumHelp"));
+		    
+		    toolBarModelEquilibrium.setName(bundle.getString("uiMenuModelEquilibrium"));
+		    btnModelEquilibrium.setToolTipText(bundle.getString("uiItemModelEquilibrium"));
+		    btnModelStiffness.setToolTipText(bundle.getString("uiItemModelStiffness"));
+		    btnModelReducedStiffness.setToolTipText(bundle.getString("uiItemModelReducedStiffness"));
+		    btnModelForces.setToolTipText(bundle.getString("uiItemModelForces"));
+		    btnModelReducedForces.setToolTipText(bundle.getString("uiItemModelReducedForces"));
+		    btnModelNodalForces.setToolTipText(bundle.getString("uiItemModelNodalForces"));
+		    btnModelReducedNodalForces.setToolTipText(bundle.getString("uiItemModelReducedNodalForces"));
+		    btnModelEquilibriumHelp.setToolTipText(bundle.getString("uiItemModelEquilibriumHelp"));
+		    
+		    toolBarModelSolution.setName(bundle.getString("uiMenuModelSolution"));
+		    btnGetSolution.setToolTipText(bundle.getString("uiItemGetSolution"));
+		    btnModelSolutionHelp.setToolTipText(bundle.getString("uiItemModelSolutionHelp"));
+		
+		    toolBarElementSolution.setName(bundle.getString("uiMenuElementSolution"));
+		    btnElementStress.setToolTipText(bundle.getString("uiItemElementStress"));
+		    btnElementStrain.setToolTipText(bundle.getString("uiItemElementStrain"));
+		    btnElementDisplacements.setToolTipText(bundle.getString("uiItemElementDisplacements"));
+		    btnElementSolutionHelp.setToolTipText(bundle.getString("uiItemElementSolutionHelp"));
 		    
 		}
 		
@@ -766,8 +851,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	{  
 		menuStressXStrain.removeAll();
 		
-		menuStressXStrain.add(itemDMatrix);
-			itemDMatrix.addActionListener(this);
+		menuStressXStrain.add(itemCMatrix);
+			itemCMatrix.addActionListener(this);
 		
 		menuStressXStrain.add(itemGetStress);
 			itemGetStress.addActionListener(this);
@@ -919,9 +1004,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Sets the Button's Dimension. 
 	 * @param btn A Command Button 
 	 */
+	@SuppressWarnings("unused")
 	private void setDimensionButtons(CmdButton btn) 
 	{
-		Dimension dim = new Dimension(40,30);
+		Dimension dim = new Dimension(50,70);
 		btn.setSize(dim);
 		btn.setPreferredSize(dim);
 		btn.setMinimumSize(dim);
@@ -938,7 +1024,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		tbs.add(getToolBarFile());
 		tbs.add(getToolBarEdit());
 		tbs.add(getToolBarZoom());
-		tbs.add(getToolBarInteractiveProc());
+		tbs.add(getToolBarEquations());
+		tbs.add(getToolBarDisplacements());
 
 		return tbs;
 	}
@@ -951,7 +1038,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	public ArrayList<JToolBar> getEastToolBarList() 
 	{
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-
+		tbs.add(getToolBarModelEquilibrium());
+		tbs.add(getToolBarModelSolution());
+		tbs.add(getToolBarElementSolution());
+		
 		return tbs;
 		
 	}
@@ -964,7 +1054,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	public ArrayList<JToolBar> getWestToolBarList() 
 	{
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-
+		tbs.add(getToolBarStrainXDisplacements());
+		tbs.add(getToolBarStressXStrain());
+		tbs.add(getToolBarElementEquilibrium());
+		
 		return tbs;
 		
 	}
@@ -976,26 +1069,26 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   	 */
   	private JToolBar getToolBarFile()
   	{   
-  		fileToolBar.removeAll();
-  		fileToolBar.setFloatable(true);
+  		toolBarFile.removeAll();
+  		toolBarFile.setFloatable(true);
 
-  		fileToolBar.add(btnOpen);
+  		toolBarFile.add(btnOpen);
   			btnOpen.removeListeners();
 	  		btnOpen.addActionListener(this);
 
-  		fileToolBar.add(btnSave);
+	  	toolBarFile.add(btnSave);
   			btnSave.removeListeners();
 	  		btnSave.addActionListener(this);
 
-  		fileToolBar.add(btnSaveAs);
+	  	toolBarFile.add(btnSaveAs);
   			btnSaveAs.removeListeners();
 	  		btnSaveAs.addActionListener(this);
 
-	  	fileToolBar.add(btnPrint);
+	  	toolBarFile.add(btnPrint);
   			btnPrint.removeListeners();
   			btnPrint.addActionListener(this); 
   			
-  		return fileToolBar;
+  		return toolBarFile;
   	}
 	
 // ****************************************************************************		
@@ -1005,34 +1098,34 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   	 */
   	private JToolBar getToolBarEdit()
   	{   
-  		editToolBar.removeAll();
-  		editToolBar.setFloatable(true);
+  		toolBarEdit.removeAll();
+  		toolBarEdit.setFloatable(true);
   		
-  		editToolBar.add(btnUndo);
+  		toolBarEdit.add(btnUndo);
 	  		btnUndo.removeListeners();
 	  		btnUndo.addActionListener(this);
   
-  		editToolBar.add(btnRedo);
+	  	toolBarEdit.add(btnRedo);
 	  		btnRedo.removeListeners();
 	  		btnRedo.addActionListener(this);
   
-	  	editToolBar.add(btnCut);
+	  	toolBarEdit.add(btnCut);
 		  	btnCut.removeListeners();
 		  	btnCut.addActionListener(this);
   
-	  	editToolBar.add(btnCopy);
+		toolBarEdit.add(btnCopy);
 		  	btnCopy.removeListeners();
 		  	btnCopy.addActionListener(this);
   
-		editToolBar.add(btnPaste);
+		toolBarEdit.add(btnPaste);
 			btnPaste.removeListeners();
 			btnPaste.addActionListener(this);
   
-		editToolBar.add(btnDelete);
+		toolBarEdit.add(btnDelete);
 			btnDelete.removeListeners();
 			btnDelete.addActionListener(this);
 	
-  		return editToolBar;
+  		return toolBarEdit;
   		
   	} 	
   	
@@ -1043,94 +1136,284 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   	 */
   	private JToolBar getToolBarZoom()
   	{   
-  		zoomToolBar.removeAll();
-  		zoomToolBar.setFloatable(true);
+  		toolBarZoom.removeAll();
+  		toolBarZoom.setFloatable(true);
   		
-  		zoomToolBar.add(btnZoom);
+  		toolBarZoom.add(btnZoom);
   			btnZoom.removeListeners();
   			btnZoom.addActionListener(this);
   
-  		zoomToolBar.add(btnZoomIn);
+  		toolBarZoom.add(btnZoomIn);
 	  		btnZoomIn.removeListeners();
 	  		btnZoomIn.addActionListener(this);
   
-  		zoomToolBar.add(btnZoomOut);
+	  	toolBarZoom.add(btnZoomOut);
 	  		btnZoomOut.removeListeners();
 	  		btnZoomOut.addActionListener(this);
   
-		zoomToolBar.add(btnZoomAll);
+	  	toolBarZoom.add(btnZoomAll);
 			btnZoomAll.removeListeners();
 			btnZoomAll.addActionListener(this);
   
-		zoomToolBar.add(btnFit);
+		toolBarZoom.add(btnFit);
 			btnFit.removeListeners();
 			btnFit.addActionListener(this);
   
-		zoomToolBar.add(btnZoomPrevious);
+		toolBarZoom.add(btnZoomPrevious);
 			btnZoomPrevious.removeListeners();
 			btnZoomPrevious.addActionListener(this);
 	
-		zoomToolBar.add(btnRedraw);
+		toolBarZoom.add(btnRedraw);
 			btnRedraw.removeListeners();
 			btnRedraw.addActionListener(this);
 			
-  		return zoomToolBar;
+  		return toolBarZoom;
+  		
+  	}
+  	
+// ****************************************************************************		
+
+  	/** Makes the ToolBar Equations with its components. 
+  	 * @return toolBarEquations Equations ToolBar 
+  	 */
+  	private JToolBar getToolBarEquations()
+  	{   
+  		toolBarEquations.removeAll();
+  		toolBarEquations.setFloatable(true);
+  		
+  		toolBarEquations.add(btnAutoEquations);
+	  		btnAutoEquations.removeListeners();
+	  		btnAutoEquations.addActionListener(this);
+  
+  		toolBarEquations.add(btnShowSelEquations);
+  			btnShowSelEquations.removeListeners();
+  			btnShowSelEquations.addActionListener(this);
+  
+	  	toolBarEquations.add(btnNBNEquations);
+	  		btnNBNEquations.removeListeners();
+	  		btnNBNEquations.addActionListener(this);
+  
+	  	toolBarEquations.add(btnEquationsHelp);
+	  		btnEquationsHelp.removeListeners();
+	  		btnEquationsHelp.addActionListener(this);
+  
+  		return toolBarEquations;
   		
   	}
   	
 // ****************************************************************************		
 	
-  	/** Makes the ToolBar Interactive Processor with its components. 
-  	 * @return interactiveProcToolBar Interactive Processor ToolBar 
+  	/** Makes the ToolBar Displacements with its components. 
+  	 * @return toolBarDisplacements Displacements ToolBar 
   	 */
-  	private JToolBar getToolBarInteractiveProc()
+  	private JToolBar getToolBarDisplacements()
   	{   
-  		interactiveProcToolBar.removeAll();
-  		interactiveProcToolBar.setFloatable(true);
+  		toolBarDisplacements.removeAll();
+  		toolBarDisplacements.setFloatable(true);
   		
-  		interactiveProcToolBar.add(btnEquations);
-  			btnEquations.removeListeners();
-	  		btnEquations.setToolTipText("Equations");
-	  		btnEquations.addActionListener(this);
+  		toolBarDisplacements.add(btnMatricialShape);
+	  		btnMatricialShape.removeListeners();
+	  		btnMatricialShape.addActionListener(this);
   
-  		interactiveProcToolBar.add(btnDisplacements);
-  			btnDisplacements.removeListeners();
-  			btnDisplacements.setToolTipText("Displacements");
-  			btnDisplacements.addActionListener(this);
+	  	toolBarDisplacements.add(btnGetU);
+	  		btnGetU.removeListeners();
+	  		btnGetU.addActionListener(this);
   
-	  	interactiveProcToolBar.add(btnStrainXDisplacements);
-	  		btnStrainXDisplacements.removeListeners();
-	  		btnStrainXDisplacements.setToolTipText("Strain X Displacements");
-	  		btnStrainXDisplacements.addActionListener(this);
+  		toolBarDisplacements.add(btnDisplacementsHelp);
+  			btnDisplacementsHelp.removeListeners();
+  			btnDisplacementsHelp.addActionListener(this);
   
-	  	interactiveProcToolBar.add(btnStressXStrain);
-	  		btnStressXStrain.removeListeners();
-	  		btnStressXStrain.setToolTipText("Stress X Strain");
-	  		btnStressXStrain.addActionListener(this);
+  		return toolBarDisplacements;
+  		
+  	} 	
+  	
+// ****************************************************************************		
+
+  	/** Makes the ToolBar Strain X Displacements with its components. 
+  	 * @return toolBarStrainXDisplacements Strain X Displacements ToolBar 
+  	 */
+  	private JToolBar getToolBarStrainXDisplacements()
+  	{   
+  		toolBarStrainXDisplacements.removeAll();
+  		toolBarStrainXDisplacements.setFloatable(true);
+  		
+	  	toolBarStrainXDisplacements.add(btnBMatrix);
+	  		btnBMatrix.removeListeners();
+	  		btnBMatrix.addActionListener(this);
   
-		interactiveProcToolBar.add(btnElementEquilibrium);
-			btnElementEquilibrium.removeListeners();
-			btnElementEquilibrium.setToolTipText("Element Equilibriums");
-			btnElementEquilibrium.addActionListener(this);
+  		toolBarStrainXDisplacements.add(btnGetStrain);
+  			btnGetStrain.removeListeners();
+  			btnGetStrain.addActionListener(this);
   
-		interactiveProcToolBar.add(btnModelEquilibrium);
-			btnModelEquilibrium.removeListeners();
-			btnModelEquilibrium.setToolTipText("Model Equilibrium");
-			btnModelEquilibrium.addActionListener(this);
-	
-		interactiveProcToolBar.add(btnModelSolution);
-			btnModelSolution.removeListeners();
-			btnModelSolution.setToolTipText("Model Solution");
-			btnModelSolution.addActionListener(this);
-			
-		interactiveProcToolBar.add(btnElementSolution);
-			btnElementSolution.removeListeners();
-			btnElementSolution.setToolTipText("Element Solution");
-			btnElementSolution.addActionListener(this);
-			
-  		return interactiveProcToolBar;
+	  	toolBarStrainXDisplacements.add(btnStrainXDisplacementsHelp);
+	  		btnStrainXDisplacementsHelp.removeListeners();
+	  		btnStrainXDisplacementsHelp.addActionListener(this);
+  
+  		return toolBarStrainXDisplacements;
   		
   	}
+  	
+// ****************************************************************************		
+
+  	/** Makes the ToolBar Stress X Strain with its components. 
+  	 * @return toolBarStressXStrain Stress X Strain ToolBar
+  	 */
+  	private JToolBar getToolBarStressXStrain()
+  	{   
+  		toolBarStressXStrain.removeAll();
+  		toolBarStressXStrain.setFloatable(true);
+  		
+  		toolBarStressXStrain.add(btnCMatrix);
+	  		btnCMatrix.removeListeners();
+	  		btnCMatrix.addActionListener(this);
+  
+	  	toolBarStressXStrain.add(btnGetStress);
+	  		btnGetStress.removeListeners();
+	  		btnGetStress.addActionListener(this);
+  
+  		toolBarStressXStrain.add(btnStressXStrainHelp);
+  			btnStressXStrainHelp.removeListeners();
+  			btnStressXStrainHelp.addActionListener(this);
+  
+  		return toolBarStressXStrain;
+  		
+  	}
+  	
+// ****************************************************************************		
+
+  	/** Makes the ToolBar Element Equilibrium with its components. 
+  	 * @return toolBarElementEquilibrium Element Equilibrium ToolBar 
+  	 */
+  	private JToolBar getToolBarElementEquilibrium()
+  	{   
+  		toolBarElementEquilibrium.removeAll();
+  		toolBarElementEquilibrium.setFloatable(true);
+  		
+  		toolBarElementEquilibrium.add(btnElementEquilibrium);
+	  		btnElementEquilibrium.removeListeners();
+	  		btnElementEquilibrium.addActionListener(this);
+  
+	  	toolBarElementEquilibrium.add(btnCompleteStiffness);
+	  		btnCompleteStiffness.removeListeners();
+	  		btnCompleteStiffness.addActionListener(this);
+  
+  		toolBarElementEquilibrium.add(btnReducedStiffness);
+  			btnReducedStiffness.removeListeners();
+  			btnReducedStiffness.addActionListener(this);
+  
+	  	toolBarElementEquilibrium.add(btnCompleteForces);
+	  		btnCompleteForces.removeListeners();
+	  		btnCompleteForces.addActionListener(this);
+	  	  
+	  	toolBarElementEquilibrium.add(btnReducedForces);
+	  		btnReducedForces.removeListeners();
+	  		btnReducedForces.addActionListener(this);
+	  
+		toolBarElementEquilibrium.add(btnElementEquilibriumHelp);
+	  		btnElementEquilibriumHelp.removeListeners();
+	  		btnElementEquilibriumHelp.addActionListener(this);
+		  		
+  		return toolBarElementEquilibrium;
+  		
+  	} 	
+  	
+// ****************************************************************************		
+  	
+   	/** Makes the ToolBar Model Equilibrium with its components. 
+   	 * @return toolBarModelEquilibrium Model Equilibrium ToolBar 
+   	 */
+   	private JToolBar getToolBarModelEquilibrium()
+   	{   
+   		toolBarModelEquilibrium.removeAll();
+   		toolBarModelEquilibrium.setFloatable(true);
+   		
+ 	  	toolBarModelEquilibrium.add(btnModelEquilibrium);
+ 	  		btnModelEquilibrium.removeListeners();
+ 	  		btnModelEquilibrium.addActionListener(this);
+   		
+   		toolBarModelEquilibrium.add(btnModelStiffness);
+	   		btnModelStiffness.removeListeners();
+	   		btnModelStiffness.addActionListener(this);
+   
+ 	  	toolBarModelEquilibrium.add(btnModelReducedStiffness);
+ 	  		btnModelReducedStiffness.removeListeners();
+ 	  		btnModelReducedStiffness.addActionListener(this);
+   
+ 	  	toolBarModelEquilibrium.add(btnModelForces);
+ 	  		btnModelForces.removeListeners();
+ 	  		btnModelForces.addActionListener(this);
+   
+   		toolBarModelEquilibrium.add(btnModelReducedForces);
+   			btnModelReducedForces.removeListeners();
+   			btnModelReducedForces.addActionListener(this);
+ 	  	  
+ 	  	toolBarModelEquilibrium.add(btnModelNodalForces);
+ 	  		btnModelNodalForces.removeListeners();
+ 	  		btnModelNodalForces.addActionListener(this);
+ 	  
+ 	  	toolBarModelEquilibrium.add(btnModelReducedNodalForces);
+ 	  		btnModelReducedNodalForces.removeListeners();
+ 	  		btnModelReducedNodalForces.addActionListener(this);
+ 	  
+ 	  	toolBarModelEquilibrium.add(btnModelEquilibriumHelp);
+ 	  		btnModelEquilibriumHelp.removeListeners();
+ 	  		btnModelEquilibriumHelp.addActionListener(this);
+ 	  		
+   		return toolBarModelEquilibrium;
+   		
+   	} 	
+   	
+// ****************************************************************************		
+
+  	/** Makes the ToolBar Model Solution with its components. 
+  	 * @return toolBarModelSolution Model Solution ToolBar
+  	 */
+  	private JToolBar getToolBarModelSolution()
+  	{   
+  		toolBarModelSolution.removeAll();
+  		toolBarModelSolution.setFloatable(true);
+  		
+  		toolBarModelSolution.add(btnGetSolution);
+	  		btnGetSolution.removeListeners();
+	  		btnGetSolution.addActionListener(this);
+  
+	  	toolBarModelSolution.add(btnModelSolutionHelp);
+	  		btnModelSolutionHelp.removeListeners();
+	  		btnModelSolutionHelp.addActionListener(this);
+  
+  		return toolBarModelSolution;
+  		
+  	} 	
+  	
+// ****************************************************************************		
+
+  	/** Makes the ToolBar Element Solution with its components. 
+  	 * @return toolBarElementSolution Element Solution ToolBar
+  	 */
+  	private JToolBar getToolBarElementSolution()
+  	{   
+  		toolBarElementSolution.removeAll();
+  		toolBarElementSolution.setFloatable(true);
+  		
+  		toolBarElementSolution.add(btnElementStress);
+	  		btnElementStress.removeListeners();
+	  		btnElementStress.addActionListener(this);
+  
+	  	toolBarElementSolution.add(btnElementStrain);
+	  		btnElementStrain.removeListeners();
+	  		btnElementStrain.addActionListener(this);
+	  		
+	  	toolBarElementSolution.add(btnElementDisplacements);
+	  		btnElementDisplacements.removeListeners();
+	  		btnElementDisplacements.addActionListener(this);
+  
+	  	toolBarElementSolution.add(btnElementSolutionHelp);
+	  		btnElementSolutionHelp.removeListeners();
+	  		btnElementSolutionHelp.addActionListener(this);
+  
+  		return toolBarElementSolution;
+  		
+  	} 	 	
   	
 // ****************************************************************************	
 }//end of this class

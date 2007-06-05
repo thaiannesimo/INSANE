@@ -78,7 +78,7 @@ public class UiRichLearn extends ListResourceBundle {
 		
 		// Menu Stress X Strain
 		{"uiMenuStressXStrain", "Stress X Strain"},
-		{"uiItemDMatrix", "Matrix D"},
+		{"uiItemCMatrix", "Matrix C"},
 		{"uiItemGetStress", "Get Stress"},
 		{"uiItemStressXStrainHelp", "Stress X Strain Help"},
 		
@@ -121,14 +121,14 @@ public class UiRichLearn extends ListResourceBundle {
 
 		
 		// File ToolBar
-		{"uiFileToolBar", "File"},
+		{"uiToolBarFile", "File"},
 		{"uiBtnOpen", "Open Model"},
 		{"uiBtnSave", "Save Model"},
 		{"uiBtnSaveAs", "Save Model As"},
 		{"uiBtnPrint", "Print"},
 		
 		// Edit ToolBar
-		{"uiEditToolBar", "Edit"},
+		{"uiToolBarEdit", "Edit"},
 		{"uiBtnUndo", "Undo"},
 		{"uiBtnRedo", "Redo"},
 		{"uiBtnCut", "Cut"},
@@ -137,7 +137,7 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiBtnDelete", "Delete"},
 		
 		// Zoom ToolBar
-		{"uiZoomToolBar", "Zoom"},
+		{"uiToolBarZoom", "Zoom"},
 		{"uiBtnZoom", "Zoom Window"},
 		{"uiBtnZoomIn", "Zoom In"},
 		{"uiBtnZoomOut", "Zoom Out"},
@@ -145,17 +145,6 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiBtnFit", "Zoom Extents"},
 		{"uiBtnZoomPrevious", "Zoom Last"},
 		{"uiBtnRedraw", "Redraw All"},
-	    
-		// Interactive Processor ToolBar
-		{"uiInteractiveProcToolBar", "Interactive Processor"},
-		{"uiBtnEquations", "Equations"},
-		{"uiBtnDisplacements", "Displacements"},
-		{"uiBtnStrainXDisplacements", "Strain X Displacements"},
-		{"uiBtnStressXStrain", "Stress X Strain"},
-		{"uiBtnElementEquilibrium", "Element Equilibrium"},
-		{"uiBtnModelEquilibrium", "Model Equilibrium"},
-		{"uiBtnModelSolution", "Model Solution"},
-		{"uiBtnElementSolution", "Element Solution"},
 		
 	};
 	
