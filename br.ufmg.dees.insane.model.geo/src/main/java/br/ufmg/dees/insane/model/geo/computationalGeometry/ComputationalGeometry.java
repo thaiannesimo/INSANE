@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.model.geo.computationalGeometry;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedList;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -255,12 +256,30 @@ public final class ComputationalGeometry{
 	}
 	
 	
+//	/**
+//	 * The method return the Barycentre  of a set of vertices.
+//	 * @param vertices The set of vertices
+//	 * @return vertex The vertex of Barycentre .
+//	 */
+//	public static Vertex barycentre(ArrayList<Vertex> vertices){
+//		double x = 0.0;
+//		double y = 0.0;
+//		for(int i=0;i<vertices.size();i++){
+//			x+=((Vertex)vertices.get(i)).getCoords().x;
+//		}
+//		for(int i=0;i<vertices.size();i++){
+//			y+=((Vertex)vertices.get(i)).getCoords().y;
+//		}
+//		Vertex o = new Vertex("o", new IPoint3d(x/vertices.size(),y/vertices.size()));
+//		return o;
+//	}
+	
 	/**
 	 * The method return the Barycentre  of a set of vertices.
 	 * @param vertices The set of vertices
 	 * @return vertex The vertex of Barycentre .
 	 */
-	public static Vertex barycentre(ArrayList vertices){
+	public static Vertex barycentre(LinkedList<Vertex> vertices){
 		double x = 0.0;
 		double y = 0.0;
 		for(int i=0;i<vertices.size();i++){
@@ -367,142 +386,142 @@ public final class ComputationalGeometry{
     }
 	
 	
-	public static void main(String[] args){
-		
-		Vertex v1 = new Vertex("1", new IPoint3d(1,1));
-		Vertex v2 = new Vertex("2", new IPoint3d(7,3));
-		Vertex v3 = new Vertex("3", new IPoint3d(4,4));
-		Vertex v4 = new Vertex("4", new IPoint3d(3.5,1));
-		Vertex v5 = new Vertex("5", new IPoint3d(4,5));
-		Vertex v6 = new Vertex("6", new IPoint3d(10,10));
-		Vertex v7 = new Vertex("7", new IPoint3d(10,10));
-		ArrayList<Vertex> list = new ArrayList<Vertex>();
-		list.add(v1);
-		list.add(v2);
-		list.add(v3);
-		list.add(v4);
-		list.add(v5);
-		list.add(v6);
-		list.add(v7);
-		
-		ArrayList auxList = ComputationalGeometry.sortBySelectionX(list);
-		
-		for(int i=0;i<auxList.size();i++){
-			System.out.println("X: vertice "+((Vertex)auxList.get(i)).getId());
-		}
-		System.out.println("******************");
-		
-		list.add(v1);
-		list.add(v2);
-		list.add(v3);
-		list.add(v4);
-		list.add(v5);
-		list.add(v6);
-		list.add(v7);
-		auxList = ComputationalGeometry.sortBySelectionY(list);
-		for(int i=0;i<auxList.size();i++){
-			System.out.println("Y: vertice "+((Vertex)auxList.get(i)).getId());
-		}
-		System.out.println("******************");
-		
-		v1 = new Vertex("1", new IPoint3d(0,0));
-		v2 = new Vertex("2", new IPoint3d(1,0));
-		v3 = new Vertex("3", new IPoint3d(1,1));
-		v4 = new Vertex("4", new IPoint3d(0,1));
-		list = new ArrayList<Vertex>();
-		list.add(v1);
-		list.add(v2);
-		list.add(v3);
-		list.add(v4);
-		Vertex o = ComputationalGeometry.barycentre(list);
-		System.out.println("Ox "+o.getCoords().x);
-		System.out.println("Oy "+o.getCoords().y);
-		System.out.println("******************");
-		
-		double[] vector1 = {1,0};
-		IVector vc1 = new IVector(vector1);
-		double[] vector2 = {0,1};
-		IVector vc2 = new IVector(vector2);
-		double pseudo = ComputationalGeometry.pseudoAngle(vc1,vc2);
-		System.out.println("PseudoVector "+pseudo);
-		System.out.println("******************");
-		
-		v1 = new Vertex("1", new IPoint3d(1,0));
-		 v2 = new Vertex("2", new IPoint3d(0,0));
-		 v3 = new Vertex("3", new IPoint3d(0,-1));
-		pseudo = ComputationalGeometry.pseudoAngle(v1,v2,v3);
-		System.out.println("Pseudo "+pseudo);
-		System.out.println("******************");
-		
-		double[] vectorA1 = {1,0};
-		vc1 = new IVector(vectorA1);
-		double[] vectorA2 = {0,-1};
-		vc2 = new IVector(vectorA2);
-		double angle = ComputationalGeometry.angle(vc1,vc2);
-		System.out.println("AngleVector "+angle);
-		System.out.println("******************");
-		
-		v1 = new Vertex("1", new IPoint3d(1.5+1,1.5));
-		v2 = new Vertex("2", new IPoint3d(1.5,1.5));
-		v3 = new Vertex("3", new IPoint3d(1,1));
-		angle = ComputationalGeometry.angle(v1,v2,v3);
-		System.out.println("Angle "+angle);
-		System.out.println("******************");
-		
-		 v1 = new Vertex("1", new IPoint3d(1,1));
-		 v2 = new Vertex("2", new IPoint3d(2,1));
-		 v3 = new Vertex("3", new IPoint3d(2,2));
-		 v4 = new Vertex("4", new IPoint3d(1,2));
-		 v5 = new Vertex("5", new IPoint3d(1.5,1.5));
-		 v6 = new Vertex("6", new IPoint3d(0.5,1.5));
-		 v7 = new Vertex("7", new IPoint3d(1,1.5));
-		 list = new ArrayList<Vertex>();
-		 list.add(v7);
-		 list.add(v4);
-		 list.add(v3);
-		 list.add(v2);
-		 list.add(v5);
-		 list.add(v6);
-		 list.add(v1);
-		 auxList = new ArrayList();
-		// Vertex v = ComputationalGeometry.getMinAngle(v1,ComputationalGeometry.relativeAngles(v1,list));
-		 
-		 
-		 auxList = ComputationalGeometry.polarSort(v1,list);
-		 
-		for(int i =0;i<auxList.size();i++){
-			System.out.println("Vertice "+((Vertex)auxList.get(i)).getId());
-		}
-		// System.out.println("Vertice "+v.getId());
-		 
-		
-		System.out.println("******************");
-		
-		 v1 = new Vertex("1", new IPoint3d(1,1));
-		 v2 = new Vertex("2", new IPoint3d(2,1));
-		 v3 = new Vertex("3", new IPoint3d(2,2));
-		 v4 = new Vertex("4", new IPoint3d(1,2));
-		 v5 = new Vertex("5", new IPoint3d(1.6,1.5));
-		 v6 = new Vertex("6", new IPoint3d(0.5,1.5));
-		 v7 = new Vertex("7", new IPoint3d(1,1.5));
-		 list = new ArrayList<Vertex>();
-		 list.add(v7);
-		 list.add(v4);
-		 list.add(v3);
-		 list.add(v2);
-		 list.add(v5);
-		 list.add(v6);
-		 list.add(v1);
-		 auxList = new ArrayList();
-		 
-		 auxList = ComputationalGeometry.convexHullGraham(list);
-		 
-		for(int i =0;i<auxList.size();i++){
-			System.out.println("Vertice "+((Vertex)auxList.get(i)).getId());
-		}
-		// System.out.println("Vertice "+v.getId());
-		
-	}
+//	public static void main(String[] args){
+//		
+//		Vertex v1 = new Vertex("1", new IPoint3d(1,1));
+//		Vertex v2 = new Vertex("2", new IPoint3d(7,3));
+//		Vertex v3 = new Vertex("3", new IPoint3d(4,4));
+//		Vertex v4 = new Vertex("4", new IPoint3d(3.5,1));
+//		Vertex v5 = new Vertex("5", new IPoint3d(4,5));
+//		Vertex v6 = new Vertex("6", new IPoint3d(10,10));
+//		Vertex v7 = new Vertex("7", new IPoint3d(10,10));
+//		ArrayList<Vertex> list = new ArrayList<Vertex>();
+//		list.add(v1);
+//		list.add(v2);
+//		list.add(v3);
+//		list.add(v4);
+//		list.add(v5);
+//		list.add(v6);
+//		list.add(v7);
+//		
+//		ArrayList auxList = ComputationalGeometry.sortBySelectionX(list);
+//		
+//		for(int i=0;i<auxList.size();i++){
+//			System.out.println("X: vertice "+((Vertex)auxList.get(i)).getId());
+//		}
+//		System.out.println("******************");
+//		
+//		list.add(v1);
+//		list.add(v2);
+//		list.add(v3);
+//		list.add(v4);
+//		list.add(v5);
+//		list.add(v6);
+//		list.add(v7);
+//		auxList = ComputationalGeometry.sortBySelectionY(list);
+//		for(int i=0;i<auxList.size();i++){
+//			System.out.println("Y: vertice "+((Vertex)auxList.get(i)).getId());
+//		}
+//		System.out.println("******************");
+//		
+//		v1 = new Vertex("1", new IPoint3d(0,0));
+//		v2 = new Vertex("2", new IPoint3d(1,0));
+//		v3 = new Vertex("3", new IPoint3d(1,1));
+//		v4 = new Vertex("4", new IPoint3d(0,1));
+//		list = new ArrayList<Vertex>();
+//		list.add(v1);
+//		list.add(v2);
+//		list.add(v3);
+//		list.add(v4);
+//		Vertex o = ComputationalGeometry.barycentre(list);
+//		System.out.println("Ox "+o.getCoords().x);
+//		System.out.println("Oy "+o.getCoords().y);
+//		System.out.println("******************");
+//		
+//		double[] vector1 = {1,0};
+//		IVector vc1 = new IVector(vector1);
+//		double[] vector2 = {0,1};
+//		IVector vc2 = new IVector(vector2);
+//		double pseudo = ComputationalGeometry.pseudoAngle(vc1,vc2);
+//		System.out.println("PseudoVector "+pseudo);
+//		System.out.println("******************");
+//		
+//		v1 = new Vertex("1", new IPoint3d(1,0));
+//		 v2 = new Vertex("2", new IPoint3d(0,0));
+//		 v3 = new Vertex("3", new IPoint3d(0,-1));
+//		pseudo = ComputationalGeometry.pseudoAngle(v1,v2,v3);
+//		System.out.println("Pseudo "+pseudo);
+//		System.out.println("******************");
+//		
+//		double[] vectorA1 = {1,0};
+//		vc1 = new IVector(vectorA1);
+//		double[] vectorA2 = {0,-1};
+//		vc2 = new IVector(vectorA2);
+//		double angle = ComputationalGeometry.angle(vc1,vc2);
+//		System.out.println("AngleVector "+angle);
+//		System.out.println("******************");
+//		
+//		v1 = new Vertex("1", new IPoint3d(1.5+1,1.5));
+//		v2 = new Vertex("2", new IPoint3d(1.5,1.5));
+//		v3 = new Vertex("3", new IPoint3d(1,1));
+//		angle = ComputationalGeometry.angle(v1,v2,v3);
+//		System.out.println("Angle "+angle);
+//		System.out.println("******************");
+//		
+//		 v1 = new Vertex("1", new IPoint3d(1,1));
+//		 v2 = new Vertex("2", new IPoint3d(2,1));
+//		 v3 = new Vertex("3", new IPoint3d(2,2));
+//		 v4 = new Vertex("4", new IPoint3d(1,2));
+//		 v5 = new Vertex("5", new IPoint3d(1.5,1.5));
+//		 v6 = new Vertex("6", new IPoint3d(0.5,1.5));
+//		 v7 = new Vertex("7", new IPoint3d(1,1.5));
+//		 list = new ArrayList<Vertex>();
+//		 list.add(v7);
+//		 list.add(v4);
+//		 list.add(v3);
+//		 list.add(v2);
+//		 list.add(v5);
+//		 list.add(v6);
+//		 list.add(v1);
+//		 auxList = new ArrayList();
+//		// Vertex v = ComputationalGeometry.getMinAngle(v1,ComputationalGeometry.relativeAngles(v1,list));
+//		 
+//		 
+//		 auxList = ComputationalGeometry.polarSort(v1,list);
+//		 
+//		for(int i =0;i<auxList.size();i++){
+//			System.out.println("Vertice "+((Vertex)auxList.get(i)).getId());
+//		}
+//		// System.out.println("Vertice "+v.getId());
+//		 
+//		
+//		System.out.println("******************");
+//		
+//		 v1 = new Vertex("1", new IPoint3d(1,1));
+//		 v2 = new Vertex("2", new IPoint3d(2,1));
+//		 v3 = new Vertex("3", new IPoint3d(2,2));
+//		 v4 = new Vertex("4", new IPoint3d(1,2));
+//		 v5 = new Vertex("5", new IPoint3d(1.6,1.5));
+//		 v6 = new Vertex("6", new IPoint3d(0.5,1.5));
+//		 v7 = new Vertex("7", new IPoint3d(1,1.5));
+//		 list = new ArrayList<Vertex>();
+//		 list.add(v7);
+//		 list.add(v4);
+//		 list.add(v3);
+//		 list.add(v2);
+//		 list.add(v5);
+//		 list.add(v6);
+//		 list.add(v1);
+//		 auxList = new ArrayList();
+//		 
+//		 auxList = ComputationalGeometry.convexHullGraham(list);
+//		 
+//		for(int i =0;i<auxList.size();i++){
+//			System.out.println("Vertice "+((Vertex)auxList.get(i)).getId());
+//		}
+//		// System.out.println("Vertice "+v.getId());
+//		
+//	}
 	
 	
 	

@@ -8,6 +8,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.geom.Rectangle2D;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -22,7 +23,6 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonom
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -785,39 +785,49 @@ public class ProjTransfDialog extends JFrame {
 	
 	private void TranslationRight()
 	{
-		this.transfType = 13;
+		this.transfType = 0;
 		this.getCurrentFrame();
 		double Th = Double.valueOf(txtfTransH.getText());
-		geoTransform.addTransformation(new Translation(Th,0,0));
-        intFrame.getView().getController().compose();
+		
+		Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
+		intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX()-Th,ret.getY(),ret.getWidth()-Th,ret.getHeight()));
+		intFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX()-Th,ret.getY(),ret.getWidth()-Th,ret.getHeight()));
+        intFrame.getView().getDrawingArea().repaint();
 	
 	}
 	
 	private void TranslationLeft()
 	{
-		this.transfType = 14;
+		this.transfType = 0;
 		this.getCurrentFrame();
 		double Th = Double.valueOf(txtfTransH.getText());
-		geoTransform.addTransformation(new Translation(-Th,0,0));
-        intFrame.getView().getController().compose();
+		
+		Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
+		intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX()+Th,ret.getY(),ret.getWidth()+Th,ret.getHeight()));
+		intFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX()+Th,ret.getY(),ret.getWidth()+Th,ret.getHeight()));
+        intFrame.getView().getDrawingArea().repaint();
 	}
 	
 	private void TranslationUp()
 	{
-		this.transfType = 15;
+		this.transfType = 0;
 		this.getCurrentFrame();
 		double Tv = Double.valueOf(txtfTransV.getText());
-		geoTransform.addTransformation(new Translation(0,Tv,0));
-        intFrame.getView().getController().compose();
+		Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
+		intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX(),ret.getY()-Tv,ret.getWidth(),ret.getHeight()-Tv));
+		intFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX(),ret.getY()-Tv,ret.getWidth(),ret.getHeight()-Tv));
+        intFrame.getView().getDrawingArea().repaint();
 	}
 	
 	private void TranslationDown()
 	{
-		this.transfType = 16;
+		this.transfType = 0;
 		this.getCurrentFrame();
 		double Tv = Double.valueOf(txtfTransV.getText());
-		geoTransform.addTransformation(new Translation(0,-Tv,0));
-        intFrame.getView().getController().compose();
+		Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
+		intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX(),ret.getY()+Tv,ret.getWidth(),ret.getHeight()+Tv));
+		intFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX(),ret.getY()+Tv,ret.getWidth(),ret.getHeight()+Tv));
+        intFrame.getView().getDrawingArea().repaint();
 	}
 	
 // 	****************************************************************************

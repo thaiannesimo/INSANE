@@ -25,9 +25,15 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.LinkedList;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
@@ -38,7 +44,6 @@ public class SetRotationZCommand implements Command {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private RotationInZ rotation;
     
 //  ****************************************************************************
 	
@@ -58,10 +63,20 @@ public class SetRotationZCommand implements Command {
     public void execute() 
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.rotation = new RotationInZ(5);
+   
+    	double T1 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().x;
+    	double T2 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().y;
+    	
+    	Translation translation1 = new Translation(-T1,-T2,0);
+    	Transformation	rotation = new RotationInZ(5);
+    	Translation	translation2 = new Translation(T1,T2,0);
+        
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+    	
     	intFrame.getView().getController().compose();
-    	intFrame.getView().getController().fit();
+    	intFrame.getView().getDrawingArea().repaint();
     	frame.getStatusBar().addText("Rotations in Z axis.");
      }
 	
