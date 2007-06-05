@@ -90,6 +90,7 @@ import br.ufmg.dees.insane.continuousPointModel.PlaneStressPoint;
 import br.ufmg.dees.insane.continuousPointModel.PolarPlaneStressPoint;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
@@ -98,6 +99,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.BiLinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
@@ -368,6 +370,8 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					CrackGrowthIncrementLaw incLaw;
 					
 					PhenomenaDetector crackPropagation;
+					
+					ConstitutiveModel nonLinearConstModel;
 //XFEM <--
 					public void setDocumentLocator(Locator locator) {
 					}
@@ -610,6 +614,13 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							else if (attributes.getValue("class").equals("VonMises")) {
 								mat = new VonMises();
 							}
+							
+//XFEM -->
+							else if (attributes.getValue("class").equals("ConcreteCohesiveCrack")){
+								mat = new ConcreteCohesiveCrack();
+							}
+//XFEM <--
+							
 							mat.setLabel(attributes.getValue("label"));
 						}
 						
@@ -708,7 +719,16 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						// Read "<LengthTorsion ...>"
 						else if ("LengthTorsion".equals(qName)) {
 						}
+	
+//XFEM -->
+						// Read "<FractureEnergy ...>"
+						else if ("FractureEnergy".equals(qName)) {
+						}
 						
+						// Read "<TensileStrength ...>"
+						else if ("TensileStrength".equals(qName)) {
+						}
+//XFEM <--
 						// ***TAGS FOR CROSSSECTIONS DATA INPUT***
 						
 						// Read "<DegenerationList ...>"
@@ -1259,6 +1279,14 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if("CIEnrichFns".equals(qName)){
 						}
 						
+						// Read "<ConstModel ...>"
+						else if("ConstModel".equals(qName)){
+							if(attributes.getValue("class").equals("CrackingConstModel.CohesiveCrackConstModel")
+									|| attributes.getValue("class").equals("CohesiveCrackConstModel")){
+								nonLinearConstModel = new CohesiveCrackConstModel();
+							}
+						}
+						
 						//***TAGS FOR CRACK_GROWTH_DIRECTION_LAW DATA INPUT***
 						
 						// Read "<CrackGrowthDirectionLaw ...>"
@@ -1302,11 +1330,18 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							if(attributes.getValue("class").equals("PhenomenaDetector.CohesiveCrackPropagation")
 									|| attributes.getValue("class").equals("CohesiveCrackPropagation")){
 								crackPropagation = new CohesiveCrackPropagation();
+								
 							}
 						}
 						
-						// Read "<TensileStrength ...>"
-						else if("TensileStrength".equals(qName)){
+						//***TAGS FOR NON_LINEAR_CONSTITUTIVE_MODEL DATA INPUT***
+						
+						// Read "<NonLinearConstitutiveModel ...>"
+						else if("NonLinearConstitutiveModel".equals(qName)){
+							if(attributes.getValue("class").equals("CrackingConstModel.CohesiveCrackConstModel")
+									|| attributes.getValue("class").equals("CohesiveCrackConstModel")){
+								nonLinearConstModel = new CohesiveCrackConstModel();
+							}
 						}
 											
 //XFEM <--
@@ -1890,6 +1925,18 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							mat.setMaterialValues("LENGTH_TORSION", Double.parseDouble(content.toString()));
 						}
 						
+//XFEM -->
+						// Read "</FractureEnergy>"
+						else if ("FractureEnergy".equals(qName)) {
+							mat.setMaterialValues("FRACTURE_ENERGY", Double.parseDouble(content.toString()));
+						}
+						
+						// Read "</TensileStrength>"
+						else if ("TensileStrength".equals(qName)) {
+							mat.setMaterialValues("TENSILE_STRENGTH", Double.parseDouble(content.toString()));
+						}
+//XFEM <--
+						
 						// ***TAGS FOR DEGENERATIONS DATA INPUT***
 						
 						// Read "</DegenerationList>"
@@ -2428,6 +2475,13 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							}
 						}
 						
+						// Read "<ConstModel ...>"
+						else if("ConstModel".equals(qName)){
+							if(enrItem instanceof CrackInterior){
+								((CrackInterior)enrItem).setMyConstitutiveModel(nonLinearConstModel);
+							}
+						}
+						
 						//***TAGS FOR CRACK_GROWTH_DIRECTION_LAW DATA INPUT***
 						
 						// Read "<CrackGrowthDirectionLaw ...>"
@@ -2460,14 +2514,16 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						
 						// Read "<CrackPropagation ...>"
 						else if("CrackPropagation".equals(qName)){
+							if(crackPropagation instanceof CohesiveCrackPropagation)
+								((CohesiveCrackPropagation)crackPropagation).setTensileStrength(mat.getMaterialValues("TENSILE_STRENGTH"));
 							((XFemModel)model).setCrackPropagation(crackPropagation);
 						}
 						
-						// Read "<TensileStrength ...>"
-						else if("TensileStrength".equals(qName)){
-							if(crackPropagation instanceof CohesiveCrackPropagation){
-								((CohesiveCrackPropagation)crackPropagation).setTensileStrength(Double.parseDouble(content.toString()));
-							}
+						//***TAGS FOR NON_LINEAR_CONSTITUTIVE_MODEL DATA INPUT***
+						
+						// Read "<NonLinearConstitutiveModel ...>"
+						else if("NonLinearConstitutiveModel".equals(qName)){
+							((XFemModel)model).setNonLinearConstitutiveModel(nonLinearConstModel);
 						}
 
 //XFEM <--
@@ -3585,14 +3641,6 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				org.w3c.dom.Element elmCrackPropagation = doc.createElement("CrackPropagation");
 				elmCrackPropagation.setAttribute("class", "" + crackPropag.getClass().getSimpleName());
 				elmModel.appendChild(elmCrackPropagation);
-				
-				// Creating DOM element "TensileStrength"
-				if(crackPropag instanceof CohesiveCrackPropagation){
-					org.w3c.dom.Element elmTensileStrength = doc.createElement("TensileStrength");
-					fmt.applyPattern("0.000E00");
-					elmTensileStrength.appendChild(doc.createTextNode(String.valueOf(fmt.format(((CohesiveCrackPropagation)crackPropag).getTensileStrength()))));
-					elmCrackPropagation.appendChild(elmTensileStrength);
-				}
 				
 				// Creating DOM element "EnrichedNodesList"
 				org.w3c.dom.Element elmEnrichedNodesList = doc.createElement("EnrichedNodesList");

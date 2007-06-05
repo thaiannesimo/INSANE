@@ -86,6 +86,7 @@
                 <xs:element minOccurs="0" ref="CrackGrowthDirectionLaw"/>
                 <xs:element minOccurs="0" ref="CrackGrowthIncrementLaw"/>
                 <xs:element minOccurs="0" ref="CrackPropagation"/>
+                <xs:element minOccurs="0" ref="NonLinearConstitutiveModel"/>
             </xs:sequence>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
         </xs:complexType>
@@ -139,6 +140,8 @@
                 <xs:element minOccurs="0" ref="LengthTorsion"/>
 				<xs:element minOccurs="0" ref="Alpha"/>
 				<xs:element minOccurs="0" ref="Eta"/>
+				<xs:element minOccurs="0" ref="FractureEnergy"/>
+				<xs:element minOccurs="0" ref="TensileStrength"/>
             </xs:sequence>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -172,6 +175,8 @@
 	<xs:element name="Alpha" type="xs:double"/>
     <xs:element name="LengthTorsion" type="xs:double"/>
 	<xs:element name="Eta" type="xs:double"/>
+	<xs:element name="FractureEnergy" type="xs:double"/>
+	<xs:element name="TensileStrength" type="xs:double"/>
     
 <!-- XML Schema for DEGENERATION_LIST -->
 	
@@ -455,6 +460,7 @@
                 <xs:element ref="Tips"/>
                 <xs:element ref="InteractedElm"/>
                 <xs:element minOccurs="0" ref="CIEnrichFns"/>
+                <xs:element minOccurs="0" ref="ConstModel"/>
             </xs:sequence>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
@@ -464,6 +470,11 @@
     <xs:element name="Tips" type="xs:string"/>
     <xs:element name="InteractedElm" type="xs:string"/>
     <xs:element name="CIEnrichFns" type="xs:string"/>
+    <xs:element name="ConstModel">
+        <xs:complexType>
+            <xs:attribute name="class" type="xs:NCName" use="required"/>
+        </xs:complexType>
+    </xs:element>
     
 <!-- XML Schema for CRACK_GROWTH_DIRECTION_LAW -->
 	
@@ -493,13 +504,19 @@
 	
 	<xs:element name="CrackPropagation">
         <xs:complexType>
-        	<xs:sequence>
-                <xs:element minOccurs="0" ref="TensileStrength"/>
-            </xs:sequence>
         	<xs:attribute name="class" type="xs:NCName" use="required"/>
         </xs:complexType>
     </xs:element>
-    <xs:element name="TensileStrength" type="xs:double"/>
+   
+    
+<!-- XML Schema for NON_LINEAR_CONSTITUTIVE_MODEL -->
+	
+	<xs:element name="NonLinearConstitutiveModel">
+        <xs:complexType>
+        	<xs:attribute name="class" type="xs:NCName" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
     
 <!-- XML Schema for LOADING_LIST -->
 	
