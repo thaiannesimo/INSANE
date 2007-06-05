@@ -174,13 +174,13 @@ public class Partitioning2D {
 		}
 		
 ////////PRINT		Coord		
-		for(i=0; i<nbNodes; i++){
-			double[] t1 = (double[]) Coord.get(i);
-			for(j=0; j<3; j++){
-				System.out.print(t1[j]+"  ");
-			} 
-			System.out.println();
-		}
+//		for(i=0; i<nbNodes; i++){
+//			double[] t1 = (double[]) Coord.get(i);
+//			for(j=0; j<3; j++){
+//				System.out.print(t1[j]+"  ");
+//			} 
+//			System.out.println();
+//		}
 ////////
 		
 //		element connectivity
@@ -190,19 +190,19 @@ public class Partitioning2D {
 		}
 		
 ////////PRINT		connect
-		for(i=0; i<nbNodes; i++){
-			Integer t2 = connect.get(connectMirror.get(i));
-			System.out.print(t2);
-			System.out.println();
-		}
+//		for(i=0; i<nbNodes; i++){
+//			Integer t2 = connect.get(connectMirror.get(i));
+//			System.out.print(t2);
+//			System.out.println();
+//		}
 ////////
 		
 ////////PRINT		connectMirror
-		for(i=0; i<nbNodes; i++){
-			String t3 = (String) connectMirror.get(i);
-			System.out.print(t3);
-			System.out.println();
-		}
+//		for(i=0; i<nbNodes; i++){
+//			String t3 = (String) connectMirror.get(i);
+//			System.out.print(t3);
+//			System.out.println();
+//		}
 ////////
 		
 //		face connectivity
@@ -218,14 +218,14 @@ public class Partitioning2D {
 		}
 
 ////////PRINT		Face
-		itF = Face.listIterator();
-		while(itF.hasNext()){
-			String[] t4 = (String[]) itF.next();
-			for(i=0; i<nbNodesFace; i++){
-				System.out.print(t4[i]+"  ");
-			}
-			System.out.println();
-		}
+//		itF = Face.listIterator();
+//		while(itF.hasNext()){
+//			String[] t4 = (String[]) itF.next();
+//			for(i=0; i<nbNodesFace; i++){
+//				System.out.print(t4[i]+"  ");
+//			}
+//			System.out.println();
+//		}
 ////////
 		
 //		set the node Id to orientation map: if the node is above the crack (GxElement_c) segment,
@@ -244,11 +244,11 @@ public class Partitioning2D {
 		}
 		
 ////////PRINT		Abo
-		itO = Abo.listIterator();
-		while(itO.hasNext()){
-			String t5 = (String) itO.next();
-			System.out.println(t5);
-		}
+//		itO = Abo.listIterator();
+//		while(itO.hasNext()){
+//			String t5 = (String) itO.next();
+//			System.out.println(t5);
+//		}
 ////////
 
 //		check that the nodal orientation of at least two nodes is +1 and -1 in the connectivity 
@@ -321,9 +321,9 @@ public class Partitioning2D {
 				xyzvec3[0] = pointX;	xyzvec3[1] = pointY; xyzvec3[2] = pointZ;
 				
 ////////////////PRINT
-				System.out.println("Intersection Point");
-				for(i=0; i<3; i++) System.out.print(xyzvec3[i]+"   ");
-				System.out.println();
+//				System.out.println("Intersection Point");
+//				for(i=0; i<3; i++) System.out.print(xyzvec3[i]+"   ");
+//				System.out.println();
 ////////////////				
 				
 //				insert the new point in the node/point orientation map: if the first node in the
@@ -372,38 +372,38 @@ public class Partitioning2D {
 		}
 		
 ////////PRINT
-		counter = counter - 1;
-		System.out.println("Number of cuted Edges = "+counter);
-		System.out.println();
+//		counter = counter - 1;
+//		System.out.println("Number of cuted Edges = "+counter);
+//		System.out.println();
 ////////
 		
 ////////PRINT		Abo New
-		itO = Abo.listIterator();
-		while(itO.hasNext()){
-			String t6 = (String) itO.next();
-			System.out.println(t6);
-		}
-		System.out.println();
+//		itO = Abo.listIterator();
+//		while(itO.hasNext()){
+//			String t6 = (String) itO.next();
+//			System.out.println(t6);
+//		}
+//		System.out.println();
 ////////
 			
 ////////PRINT		Coord New
-		itC = Coord.listIterator();
-		while(itC.hasNext()){
-			double[] t7 = (double[]) itC.next();
-			for(i=0; i<3; i++) System.out.print(t7[i]+"  ");
-			System.out.println();
-		}
-		System.out.println();
+//		itC = Coord.listIterator();
+//		while(itC.hasNext()){
+//			double[] t7 = (double[]) itC.next();
+//			for(i=0; i<3; i++) System.out.print(t7[i]+"  ");
+//			System.out.println();
+//		}
+//		System.out.println();
 ////////
 		
 ////////PRINT		NewFaceConn
-		itN = NewFaceConn.listIterator();
-		while(itN.hasNext()){
-			String[] t8 = (String[]) itN.next();
-			for(i=0; i<t8.length; i++) System.out.print(t8[i]+"  ");
-			System.out.println();
-		}
-		System.out.println();
+//		itN = NewFaceConn.listIterator();
+//		while(itN.hasNext()){
+//			String[] t8 = (String[]) itN.next();
+//			for(i=0; i<t8.length; i++) System.out.print(t8[i]+"  ");
+//			System.out.println();
+//		}
+//		System.out.println();
 ////////		
 				
 //		create the face connectivity for the nodes/points above and below the
@@ -416,7 +416,7 @@ public class Partitioning2D {
 		List<String> below = new ArrayList<String>();
 		
 ////////PRINT		
-		System.out.println("TARGET 1");
+//		System.out.println("TARGET 1");
 ////////
 		
 		itN = NewFaceConn.listIterator();
@@ -454,38 +454,38 @@ public class Partitioning2D {
 		}
 		
 ////////PRINT		
-		System.out.println("FACE NODES BELOW CRACK");
-		ListIterator itNbelow = FaceBelowCrack.listIterator();
-		while(itNbelow.hasNext()){
-			String[] t9 = (String[]) itNbelow.next();
-			for(i=0; i<t9.length; i++) System.out.print(t9[i]+"  ");
-			System.out.println();
-		}
-		System.out.println();
-		
-		System.out.println("FACE NODES ABOVE CRACK");
-		ListIterator itNabove = FaceAboveCrack.listIterator();
-		while(itNabove.hasNext()){
-			String[] t10 = (String[]) itNabove.next();
-			for(i=0; i<t10.length; i++) System.out.print(t10[i]+"  ");
-			System.out.println();
-		}
-		System.out.println();
+//		System.out.println("FACE NODES BELOW CRACK");
+//		ListIterator itNbelow = FaceBelowCrack.listIterator();
+//		while(itNbelow.hasNext()){
+//			String[] t9 = (String[]) itNbelow.next();
+//			for(i=0; i<t9.length; i++) System.out.print(t9[i]+"  ");
+//			System.out.println();
+//		}
+//		System.out.println();
+//		
+//		System.out.println("FACE NODES ABOVE CRACK");
+//		ListIterator itNabove = FaceAboveCrack.listIterator();
+//		while(itNabove.hasNext()){
+//			String[] t10 = (String[]) itNabove.next();
+//			for(i=0; i<t10.length; i++) System.out.print(t10[i]+"  ");
+//			System.out.println();
+//		}
+//		System.out.println();
 ////////
 ////////PRINT		connect
-		for(i=0; i<connect.size(); i++){
-			Integer t11 = connect.get(connectMirror.get(i));
-			System.out.print(t11);
-			System.out.println();
-		}
+//		for(i=0; i<connect.size(); i++){
+//			Integer t11 = connect.get(connectMirror.get(i));
+//			System.out.print(t11);
+//			System.out.println();
+//		}
 ////////
 		
 ////////PRINT		connectMirror
-		for(i=0; i<connectMirror.size(); i++){
-			String t12 = (String) connectMirror.get(i);
-			System.out.print(t12);
-			System.out.println();
-		}
+//		for(i=0; i<connectMirror.size(); i++){
+//			String t12 = (String) connectMirror.get(i);
+//			System.out.print(t12);
+//			System.out.println();
+//		}
 ////////
 		
 //		creating the face ID and the connectivity map for the nodes/points on the
@@ -546,23 +546,23 @@ public class Partitioning2D {
 		below.clear();
 		
 ////////PRINT		
-		System.out.println("FACE NODES BELOW CRACK");
-		ListIterator itNbelow2 = FaceBelowCrack.listIterator();
-		while(itNbelow2.hasNext()){
-			String[] t13 = (String[]) itNbelow2.next();
-			for(i=0; i<t13.length; i++) System.out.print(t13[i]+"  ");
-			System.out.println();
-		}
-		System.out.println();
-		
-		System.out.println("FACE NODES ABOVE CRACK");
-		ListIterator itNabove2 = FaceAboveCrack.listIterator();
-		while(itNabove2.hasNext()){
-			String[] t14 = (String[]) itNabove2.next();
-			for(i=0; i<t14.length; i++) System.out.print(t14[i]+"  ");
-			System.out.println();
-		}
-		System.out.println();
+//		System.out.println("FACE NODES BELOW CRACK");
+//		ListIterator itNbelow2 = FaceBelowCrack.listIterator();
+//		while(itNbelow2.hasNext()){
+//			String[] t13 = (String[]) itNbelow2.next();
+//			for(i=0; i<t13.length; i++) System.out.print(t13[i]+"  ");
+//			System.out.println();
+//		}
+//		System.out.println();
+//		
+//		System.out.println("FACE NODES ABOVE CRACK");
+//		ListIterator itNabove2 = FaceAboveCrack.listIterator();
+//		while(itNabove2.hasNext()){
+//			String[] t14 = (String[]) itNabove2.next();
+//			for(i=0; i<t14.length; i++) System.out.print(t14[i]+"  ");
+//			System.out.println();
+//		}
+//		System.out.println();
 ////////
 		
 //		create the centroid of the coordinates of the points/nodes below and above
@@ -612,15 +612,15 @@ public class Partitioning2D {
 		}
 		
 ////////PRINT
-		System.out.println();
-		System.out.println("CENTROID COORDINATES");
-		System.out.println("BELOW AREA");
-		for(i=0; i<3; i++) System.out.print(below_centroid[i]+"  ");
-		System.out.println();
-		System.out.println("ABOVE AREA");
-		for(i=0; i<3; i++) System.out.print(above_centroid[i]+"  ");
-		System.out.println();
-		System.out.println();
+//		System.out.println();
+//		System.out.println("CENTROID COORDINATES");
+//		System.out.println("BELOW AREA");
+//		for(i=0; i<3; i++) System.out.print(below_centroid[i]+"  ");
+//		System.out.println();
+//		System.out.println("ABOVE AREA");
+//		for(i=0; i<3; i++) System.out.print(above_centroid[i]+"  ");
+//		System.out.println();
+//		System.out.println();
 ////////
 		
 //		insert centroid into the coordinates and orientation maps (orientation +1000 and -1000
@@ -650,27 +650,27 @@ public class Partitioning2D {
 		Coord.add(below_centroid);  
 		
 ////////PRINT		Coord New
-		itC = Coord.listIterator();
-		while(itC.hasNext()){
-			double[] t15 = (double[]) itC.next();
-			for(i=0; i<3; i++) System.out.print(t15[i]+"  ");
-			System.out.println();
-		}
-		System.out.println();
+//		itC = Coord.listIterator();
+//		while(itC.hasNext()){
+//			double[] t15 = (double[]) itC.next();
+//			for(i=0; i<3; i++) System.out.print(t15[i]+"  ");
+//			System.out.println();
+//		}
+//		System.out.println();
 ////////
 ////////PRINT		connect
-		for(i=0; i<connect.size(); i++){
-			Integer t16 = connect.get(connectMirror.get(i));
-			System.out.print(t16);
-			System.out.println();
-		}
+//		for(i=0; i<connect.size(); i++){
+//			Integer t16 = connect.get(connectMirror.get(i));
+//			System.out.print(t16);
+//			System.out.println();
+//		}
 ////////	
 ////////PRINT		connectMirror
-		for(i=0; i<connectMirror.size(); i++){
-			String t17 = (String) connectMirror.get(i);
-			System.out.print(t17);
-			System.out.println();
-		}
+//		for(i=0; i<connectMirror.size(); i++){
+//			String t17 = (String) connectMirror.get(i);
+//			System.out.print(t17);
+//			System.out.println();
+//		}
 ////////
 				
 //		construct triangles (sub-elements)

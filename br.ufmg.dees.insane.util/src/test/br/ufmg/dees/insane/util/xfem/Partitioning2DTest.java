@@ -13,12 +13,12 @@ public class Partitioning2DTest extends TestCase {
 	protected void setUp() throws Exception {
 		
 		p = new double[3];
-		p[0] = 2.5;
-		p[1] = 0.5;
+		p[0] = 2.0;
+		p[1] = 1.0;
 		p[2] = 0.0;
 		m = new double[3];
-		m[0] = 0.3;
-		m[1] = 0.6;
+		m[0] = 1.0;
+		m[1] = 0.0;
 		m[2] = 0.0;
 		
 		nNodes = 6;

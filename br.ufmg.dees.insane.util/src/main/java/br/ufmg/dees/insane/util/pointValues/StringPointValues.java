@@ -148,9 +148,7 @@ public class StringPointValues extends PointValues implements Serializable{
      * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsString(String[])
      */
     public void setPointValueAsString(ArrayList<String> spv) {
-    	for(int i=0; i<stringPointValue.size(); i++) {
-    		this.stringPointValue.set(i, (String)spv.get(i));
-    	}
+    	this.stringPointValue.addAll(spv);
     }
 
     /* (non-Javadoc)
