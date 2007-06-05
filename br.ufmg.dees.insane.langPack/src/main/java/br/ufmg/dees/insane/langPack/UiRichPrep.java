@@ -174,6 +174,7 @@ public class UiRichPrep extends ListResourceBundle {
 		// Buttons Ok / Cancel
 		{"btnOk", "Ok"},
 		{"btnCancel", "Cancel"},
+		{"btnClose", "Close"},
 
 		//Modules buttons
 		{"modGeometry", "Geometry"},
@@ -217,6 +218,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgRotate_msg3", "Delete the original objects."},
 		{"dlgRotate_msg4", "Rotate axis"},
 		{"dlgRotate_msg5", "Details"},
+		{"dlgRotate_msg7", "degress."},
 		
 	
 		// ModelSelection Dialog

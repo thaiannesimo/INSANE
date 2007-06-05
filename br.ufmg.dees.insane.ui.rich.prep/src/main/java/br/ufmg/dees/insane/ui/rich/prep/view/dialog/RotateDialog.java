@@ -19,7 +19,6 @@ import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -57,9 +56,8 @@ public class RotateDialog extends JDialog implements ActionListener{
     private InsaneInterface frame;
     private ResourceBundle bundle;
     private JRadioButton rdbAxisX, rdbAxisY, rdbAxisZ;
-    private JCheckBox chk_Delete;
     private JTextField txtf_Axis1, txtf_Axis2, txtf_Angle;
-    private JLabel lbl_Axis1, lbl_Axis2, lbl_Angle;
+    private JLabel lbl_Axis1, lbl_Axis2, lbl_Angle, lbl_unit;
     private double coord1, coord2, angle;
     private boolean deleteOriginal;
     private IMatrix matrixTransform;
@@ -81,7 +79,7 @@ public class RotateDialog extends JDialog implements ActionListener{
       	this.angle = 0.0;
       	this.deleteOriginal = false;
       	matrixTransform = new IMatrix(4,4);
-        this.setDimensionComponent(this, new Dimension(240,245));
+        this.setDimensionComponent(this, new Dimension(240,240));
       	this.setLocationRelativeTo(frame);
       	this.setAlwaysOnTop(true);
         initialize();
@@ -108,24 +106,18 @@ public class RotateDialog extends JDialog implements ActionListener{
         //----------------------------------------------------------------------
         // Labels
         
-        lbl_Axis1 = new JLabel("X= ");
-        this.setDimensionComponent(lbl_Axis1, new Dimension(30,25));
+        lbl_Axis1 = new JLabel("X=");
+        this.setDimensionComponent(lbl_Axis1, new Dimension(20,25));
         
-        lbl_Axis2 = new JLabel("Y= ");
+        lbl_Axis2 = new JLabel("     Y=");
         this.setDimensionComponent(lbl_Axis2, new Dimension(30,25));
         
         lbl_Angle = new JLabel(bundle.getString("dlgRotate_msg2"));
-        this.setDimensionComponent(lbl_Angle, new Dimension(130,25));
+        this.setDimensionComponent(lbl_Angle, new Dimension(110,25));
         
-        //----------------------------------------------------------------------
-        // CheckBox
-        chk_Delete = new JCheckBox();
-        chk_Delete.setPreferredSize(new Dimension(200, 25));
-        chk_Delete.setText(bundle.getString("dlgRotate_msg3"));
-        chk_Delete.setSelected(false);
-        chk_Delete.addActionListener(this);
-        
-        
+        lbl_unit = new JLabel(bundle.getString("dlgRotate_msg7"));
+        this.setDimensionComponent(lbl_unit, new Dimension(50,25));
+             
         //----------------------------------------------------------------------
         // Radio Buttons
     	Dimension dimRadioBtn = new Dimension(65,25);
@@ -168,7 +160,7 @@ public class RotateDialog extends JDialog implements ActionListener{
         
         
         //----------------------------------------------------------------------
-        // panelRadioGroup1
+        // panel RadioGroup1
         JPanel panelRadioGroup1 = new JPanel();
         panelRadioGroup1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgRotate_msg4")));
         panelRadioGroup1.setLayout(new FlowLayout(FlowLayout.CENTER));
@@ -178,43 +170,34 @@ public class RotateDialog extends JDialog implements ActionListener{
         panelRadioGroup1.add(rdbAxisZ);
         
         //----------------------------------------------------------------------
-        // panelFeatures        
-        JPanel panelFeatures = new JPanel();
-        panelFeatures.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgRotate_msg5")));
-        panelFeatures.setLayout(new BoxLayout(panelFeatures, BoxLayout.Y_AXIS));
-        this.setDimensionComponent(panelFeatures, new Dimension(240,120));
+        // panel Position        
+        JPanel panelPosition = new JPanel();
+        panelPosition.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgRotate_msg5")));
+        panelPosition.setLayout(new FlowLayout(FlowLayout.CENTER));
+        this.setDimensionComponent(panelPosition, new Dimension(240,60));
+        panelPosition.add(lbl_Axis1);
+        panelPosition.add(txtf_Axis1); 
+        panelPosition.add(lbl_Axis2);
+        panelPosition.add(txtf_Axis2);
         
-        JPanel panelFeatures_ln1 = new JPanel(); 
-        panelFeatures_ln1.setLayout(new FlowLayout(FlowLayout.LEFT));
-        this.setDimensionComponent(panelFeatures_ln1, new Dimension(240,30));
-        panelFeatures_ln1.add(lbl_Axis1);
-        panelFeatures_ln1.add(txtf_Axis1); 
-        panelFeatures_ln1.add(lbl_Axis2);
-        panelFeatures_ln1.add(txtf_Axis2);
-        
-        JPanel panelFeatures_ln2 = new JPanel();; 
-        panelFeatures_ln2.setLayout(new FlowLayout(FlowLayout.LEFT));
-        this.setDimensionComponent(panelFeatures_ln2, new Dimension(240,30));
-        panelFeatures_ln2.add(lbl_Angle);
-        panelFeatures_ln2.add(txtf_Angle);
-        
-        JPanel panelFeatures_ln3 = new JPanel();; 
-        panelFeatures_ln3.setLayout(new FlowLayout(FlowLayout.LEFT));
-        this.setDimensionComponent(panelFeatures_ln3, new Dimension(240,30));
-        panelFeatures_ln3.add(chk_Delete);
-        
-        panelFeatures.add(panelFeatures_ln1);
-        panelFeatures.add(panelFeatures_ln2);
-        panelFeatures.add(panelFeatures_ln3);
-        
+        //----------------------------------------------------------------------
+        // panel Details
+        JPanel panelDetais = new JPanel();
+        panelDetais.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgRotate_msg6")));
+        panelDetais.setLayout(new FlowLayout(FlowLayout.LEFT));
+        this.setDimensionComponent(panelDetais, new Dimension(240,60));
+        panelDetais.add(lbl_Angle);
+        panelDetais.add(txtf_Angle);
+        panelDetais.add(lbl_unit);
         
         //----------------------------------------------------------------------
         // panelNorth 
         JPanel panelNorth = new JPanel();
         panelNorth.setLayout(new BoxLayout(panelNorth, BoxLayout.Y_AXIS));
-        this.setDimensionComponent(panelNorth, new Dimension(240,170));
+        this.setDimensionComponent(panelNorth, new Dimension(240,140));
         panelNorth.add(panelRadioGroup1);
-        panelNorth.add(panelFeatures);
+        panelNorth.add(panelPosition);
+        panelNorth.add(panelDetais);
 
         //----------------------------------------------------------------------
         // panelButtons 
@@ -280,25 +263,18 @@ public class RotateDialog extends JDialog implements ActionListener{
         }
         else if (e.getSource() == rdbAxisX)
         {
-        	lbl_Axis1.setText("Y =");
-        	lbl_Axis2.setText("Z =");
+        	lbl_Axis1.setText("Y=");
+        	lbl_Axis2.setText("     Z=");
         }
         else if (e.getSource() == rdbAxisY)
         {
-        	lbl_Axis1.setText("X =");
-        	lbl_Axis2.setText("Z =");
+        	lbl_Axis1.setText("X=");
+        	lbl_Axis2.setText("     Z=");
         }
         else if (e.getSource() == rdbAxisZ)
         {
-        	lbl_Axis1.setText("X =");
-        	lbl_Axis2.setText("Y =");
-        }
-        else if (e.getSource() == chk_Delete)
-        {
-        	if (chk_Delete.isSelected())
-        		{ this.deleteOriginal = true; }
-        	else
-        		{ this.deleteOriginal = false; }
+        	lbl_Axis1.setText("X=");
+        	lbl_Axis2.setText("     Y=");
         }
         else
         {

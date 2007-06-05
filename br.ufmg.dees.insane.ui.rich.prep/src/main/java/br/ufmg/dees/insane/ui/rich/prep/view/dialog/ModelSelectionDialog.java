@@ -81,9 +81,8 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
 	
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
-    private JButton btn_Ok, btn_Cancel;
+    private JButton btn_Close;
 	private InsaneInterface frame;
-	//private InternalInterfacePrep intFrame;
 	private JPanel panelModel = new JPanel();
 	private JPanel panelView = new JPanel();
 	private JList  panelViewList, panelModelList; 
@@ -110,7 +109,6 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
     	super(owner, null, true);
     	
     	this.frame = (InsaneInterface)owner;
-    	//this.intFrame = (InternalInterfacePrep)frame.getActiveInternalFrame();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         
         this.setTitle(bundle.getString("dlgMdlSelect_msg1"));
@@ -246,22 +244,16 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
         // -------------------------------------------------------------------		
     	Dimension dimButtons = new Dimension(85,25);
     	
-        btn_Ok = new JButton(bundle.getString("btnOk"));
-        this.setDimensionComponent(btn_Ok, dimButtons);
-        btn_Ok.addActionListener(this);
+        btn_Close = new JButton(bundle.getString("btnClose"));
+        this.setDimensionComponent(btn_Close, dimButtons);
+        btn_Close.addActionListener(this);
 
-        btn_Cancel = new JButton(bundle.getString("btnCancel"));
-        this.setDimensionComponent(btn_Cancel, dimButtons);
-        btn_Cancel.addActionListener(this);
-        getRootPane().setDefaultButton(btn_Cancel);
-        
         JPanel panelButtons2 = new JPanel();
 		FlowLayout layout = new FlowLayout(FlowLayout.CENTER);
 		layout.setHgap(20);
         panelButtons2.setLayout(layout);
         this.setDimensionComponent(panelButtons2, new Dimension(370,35));
-        panelButtons2.add(btn_Ok);
-        panelButtons2.add(btn_Cancel);
+        panelButtons2.add(btn_Close);
 		
 		//-------------------------------------------------------------------
         JPanel panelButtons = new JPanel();
@@ -522,8 +514,7 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
         if(e.getSource() == renameViewBtn) 		{ this.renameView(); }
         if(e.getSource() == closeViewBtn)   	{ this.closeView(); }
         if(e.getSource() == closeAllViewBtn)	{ this.closeAllView(); }
-        if(e.getSource() == btn_Ok) 	    	{ this.setVisible(false); }
-        if(e.getSource() == btn_Cancel) 	    { this.setVisible(false); } 
+        if(e.getSource() == btn_Close) 	    	{ this.setVisible(false); }
     }    
     
 //  ****************************************************************************  

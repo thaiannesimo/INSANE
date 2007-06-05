@@ -101,7 +101,7 @@ public class MirrorDialog extends JDialog implements ActionListener{
         // Labels
         
         lbl_Position = new JLabel(bundle.getString("dlgMirror_msg2") + " X=");
-        this.setDimensionComponent(lbl_Position, new Dimension(170,25));
+        this.setDimensionComponent(lbl_Position, new Dimension(175,25));
         
         //----------------------------------------------------------------------
         // CheckBox

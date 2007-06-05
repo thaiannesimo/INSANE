@@ -163,10 +163,11 @@ public class SelectWindowCommand implements Command {
     	
     	// verifica os vertices das faces.
     	Point p;
-    	int nPoints = 0;
+    	int nPoints;
     	ListIterator itrF = facesDrawList.listIterator();
     	while (itrF.hasNext())
     	{
+    		nPoints = 0;
     		draw = (Draw)itrF.next();
     		ArrayList faceViewPoints = new ArrayList();
     		faceViewPoints = ((FaceDraw)draw).getPoints();
@@ -176,7 +177,7 @@ public class SelectWindowCommand implements Command {
     			if (rec2d.contains(p)) { nPoints++; }
     		}
     		
-    		if (nPoints <= faceViewPoints.size())
+    		if (nPoints == faceViewPoints.size())
     		{
                 if (draw.isSelected())
                 { this.removeSelect(draw); }
