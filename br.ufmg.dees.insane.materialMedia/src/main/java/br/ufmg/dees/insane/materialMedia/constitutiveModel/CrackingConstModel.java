@@ -26,6 +26,7 @@
 */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
+import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -37,9 +38,11 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Kelson Wolff
  *
  */
-public abstract class CrackingConstModel implements ConstitutiveModel {
+public abstract class CrackingConstModel implements ConstitutiveModel, Serializable{
+	
+	private static final long serialVersionUID = 1L;
 
-	protected double crackLimit;
+//	protected double crackLimit;
 	
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
@@ -131,18 +134,18 @@ public abstract class CrackingConstModel implements ConstitutiveModel {
 		return 0;
 	}
 
-	/**
-	 * @return Returns the crackLimit.
-	 */
-	public double getCrackLimit() {
-		return crackLimit;
-	}
-
-	/**
-	 * @param crackLimit The crackLimit to set.
-	 */
-	public void setCrackLimit(double crackLimit) {
-		this.crackLimit = crackLimit;
-	}
+//	/**
+//	 * @return Returns the crackLimit.
+//	 */
+//	public double getCrackLimit() {
+//		return crackLimit;
+//	}
+//
+//	/**
+//	 * @param crackLimit The crackLimit to set.
+//	 */
+//	public void setCrackLimit(double crackLimit) {
+//		this.crackLimit = crackLimit;
+//	}
 
 }

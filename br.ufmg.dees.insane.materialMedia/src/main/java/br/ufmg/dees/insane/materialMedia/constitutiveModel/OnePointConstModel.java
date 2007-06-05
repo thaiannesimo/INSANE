@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.BiLinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
@@ -143,7 +144,8 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
                 mat instanceof ConcreteSun1993 ||
                 mat instanceof ConcreteCarreira ||
                 mat instanceof ConcreteEC2 ||
-                mat instanceof ConcreteNB1)) {
+                mat instanceof ConcreteNB1 ||
+                mat instanceof ConcreteCohesiveCrack)) {
                 throw new MaterialNotValid(this.getLabel()+" and "+mat.getClass());
             }
         

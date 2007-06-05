@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
@@ -38,6 +40,24 @@ import br.ufmg.dees.insane.util.IVector;
  *
  */
 public class CohesiveCrackConstModel extends CrackingConstModel {
+	
+	private static final long serialVersionUID = 1L;
+	
+	/** 
+	 * The local displacements associated with cohesive crack surfaces separation
+	 * and used in fisically nonlinear analysis.
+	 */
+    public final String COHESIVE_CRACK_DISPLACEMENTS = "COHESIVE_CRACK_DISPLACEMENTS";
+    
+    /**
+     * The maximum normal displacement associated with cohesive crack surfaces separation attained.
+     */
+    public final String KAPA = "KAPA";
+    
+    /**
+     * The initial crack shear stifness used in this constitutive model.
+     */
+    public final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
 
 	/**
 	 * 
@@ -45,6 +65,54 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	public CohesiveCrackConstModel() {
 		super();
 		// TODO Auto-generated constructor stub
+	}
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+	 */
+	public IMatrix mountC(AnalysisModel am, Material mat, HashMap cv) {
+		// TODO Auto-generated method stub
+		double loadFunction = this.getLoadFunction(cv);
+		if(loadFunction >= 0)
+			return this.mountCt(am, mat, cv);
+		else
+			return this.mountCs(am, mat, cv);
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+	 */
+	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap cv) {
+		// TODO Auto-generated method stub
+		IMatrix T = new IMatrix(2,2);
+		T.setZero();
+		double G_f = ((ConcreteCohesiveCrack)mat).getMaterialValues("FRACTURE_ENERGY");
+		double f_t = ((ConcreteCohesiveCrack)mat).getMaterialValues("TENSILE_STRENGTH");
+		double kapa = this.getKapa(cv);
+		double d_init = this.getInitialCrackShearStiffness(cv);
+		double t11 = -(Math.pow(f_t, 2.0)/G_f)*Math.exp(-(f_t/G_f)*kapa);
+		double t22 = d_init;
+		T.setElement(0, 0, t11);
+		T.setElement(1, 1, t22);
+		return T;
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+	 */
+	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap cv) {
+		// TODO Auto-generated method stub
+		IMatrix T = new IMatrix(2,2);
+		T.setZero();
+		double G_f = ((ConcreteCohesiveCrack)mat).getMaterialValues("FRACTURE_ENERGY");
+		double f_t = ((ConcreteCohesiveCrack)mat).getMaterialValues("TENSILE_STRENGTH");
+		double kapa = this.getKapa(cv);
+		double d_init = this.getInitialCrackShearStiffness(cv);
+		double t11 = (f_t/kapa)*Math.exp(-(f_t/G_f)*kapa);
+		double t22 = d_init;
+		T.setElement(0, 0, t11);
+		T.setElement(1, 1, t22);
+		return T;
 	}
 
 	/* (non-Javadoc)
@@ -96,6 +164,97 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 			Material mat) {
 		// TODO Auto-generated method stub
 
+	}
+	
+	/**
+	 * Gets the value of load function associated with load increment. 
+	 * If load is increased this value is positive indicating that crack
+	 * surfaces are moving apart. If load is decreased this value is negative
+	 * indicating that crack surfaces are moving close. 
+	 * @param cv The provided constitutive variables Map.
+	 * @return The value of load function associated with load increment.
+	 */
+	public double getLoadFunction(HashMap cv){
+		double normalCrackDisplacement = this.getCohesiveCrackDisplacements(cv).getElement(0);
+		double kapa = this.getKapa(cv);
+		double loadFunction = normalCrackDisplacement - kapa;
+		if(loadFunction >= 0)
+			this.setKapa(loadFunction, cv);
+    	return loadFunction;
+    }
+	
+	/**
+	 * Sets the provided local displacements associated with 
+	 * cohesive crack surfaces separation in provided cv Map.
+	 * @param cohesiveCrackDisplacements The provided cohesive crack displacements
+	 * @param cv The provided constitutive variables Map.
+	 */
+	@SuppressWarnings("unchecked")
+	public void setCohesiveCrackDisplacements(IVector cohesiveCrackDisplacements, HashMap cv){
+		cv.put(this.COHESIVE_CRACK_DISPLACEMENTS, cohesiveCrackDisplacements);
+	}
+	
+	/**
+	 * Gets the local displacements associated with 
+	 * cohesive crack surfaces separation.
+	 * @param cv The provided constitutive variables Map.
+	 * @return The local displacements associated with 
+	 * cohesive crack surfaces separation.
+	 */
+	public IVector getCohesiveCrackDisplacements(HashMap cv){
+		return (IVector) cv.get(this.COHESIVE_CRACK_DISPLACEMENTS);
+	}
+	
+	/**
+	 * Sets the maximum normal displacement associated with 
+	 * cohesive crack surfaces separation in provided cv Map.
+	 * @param kapa The provided maximum value of normal
+	 * crack displacement.
+	 * @param cv The provided constitutive variables Map.
+	 */
+	@SuppressWarnings("unchecked")
+	public void setKapa(double kapa, HashMap cv){
+		cv.put(this.KAPA, kapa);
+	}
+	
+	/**
+	 * Gets the maximum normal displacement associated with 
+	 * cohesive crack surfaces separation.
+	 * @param cv The provided constitutive variables Map.
+	 * @return The normal displacement associated with 
+	 * cohesive crack surfaces separation.
+	 */
+	public double getKapa(HashMap cv){
+		return (Double) cv.get(this.KAPA);
+	}
+	
+	/**
+	 * Sets the initial crack shear stiffness in provided cv Map.
+	 * @param d_init The provided initial crack shear stiffness.
+	 * @param cv The provided constitutive variables Map.
+	 */
+	@SuppressWarnings("unchecked")
+	public void setInitialCrackShearStiffness(double d_init, HashMap cv){
+		cv.put(this.INITIAL_CRACK_SHEAR_STIFFNESS, d_init);
+	}
+	
+	/**
+	 * Gets the the initial crack shear stiffness.
+	 * @param cv The provided constitutive variables Map.
+	 * @return The initial crack shear stiffness. 
+	 */
+	public double getInitialCrackShearStiffness(HashMap cv){
+		return (Double) cv.get(this.INITIAL_CRACK_SHEAR_STIFFNESS);
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#update(java.util.HashMap, java.util.HashMap)
+	 */
+	@SuppressWarnings("unchecked")
+	@Override
+	public void update(HashMap previous, HashMap vm) {
+		previous.put(this.COHESIVE_CRACK_DISPLACEMENTS, vm.get(this.COHESIVE_CRACK_DISPLACEMENTS));
+		previous.put(this.KAPA, vm.get(this.KAPA));
 	}
 
 }
