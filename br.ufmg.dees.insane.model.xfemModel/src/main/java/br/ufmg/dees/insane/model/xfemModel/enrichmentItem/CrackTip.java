@@ -616,6 +616,7 @@ public class CrackTip extends EnrichmentItem {
 //		}
 //	}
 	
+	@SuppressWarnings("unchecked")
 	public void updateEnrichment(XFemModel model) {
 		// TODO Auto-generated method stub
 		
@@ -706,8 +707,77 @@ public class CrackTip extends EnrichmentItem {
 				// 3. Enrich the old tip element nodes
 				currentTipElement.setEnrichmentForMyNodes(this.getMyCrackInterior(),model);
 				
-				// 4. Update geometry of associated CrackInterior
+///////////////////////////////TEST FOR PARTITION MY SELF/////////////////////////////////////////////////
+//				List<List<IPoint3d>> subTriG = currentTipElement.partitionMySelfInGlobalCoords();
+//				System.out.println();
+//				System.out.println("SUBTRIANGLES GLOBAL COORDINATES");
+//				ListIterator subTriSetGlobal = subTriG.listIterator();
+//				while(subTriSetGlobal.hasNext()){
+//					List<IPoint3d> subT = (List<IPoint3d>) subTriSetGlobal.next();
+//					ListIterator points = subT.listIterator();
+//					while(points.hasNext()){
+//						IPoint3d point = (IPoint3d) points.next();
+//						IPoint3d pointN = currentTipElement.cartesianCoordsToNaturalCoords(point);
+//						System.out.println();
+//						System.out.print("  "+point.getX());
+//						System.out.print("  "+point.getY());
+//						System.out.print("  "+point.getZ());
+//						System.out.print(" --> LOCAL COORDS --> ");
+//						System.out.print("  "+pointN.getX());
+//						System.out.print("  "+pointN.getY());
+//						System.out.print("  "+pointN.getZ());
+//						System.out.println();
+//					}
+//				}
+//				System.out.println();
+//				List<List<IPoint3d>> subTriL = currentTipElement.partitionMySelfInLocalCoords();
+//				System.out.println();
+//				System.out.println("SUBTRIANGLES LOCAL COORDINATES");
+//				ListIterator subTriSetLocal = subTriL.listIterator();
+//				while(subTriSetLocal.hasNext()){
+//					List<IPoint3d> subT = (List<IPoint3d>) subTriSetLocal.next();
+//					ListIterator points = subT.listIterator();
+//					while(points.hasNext()){
+//						IPoint3d point = (IPoint3d) points.next();
+//						System.out.println();
+//						System.out.print("  "+point.getX());
+//						System.out.print("  "+point.getY());
+//						System.out.print("  "+point.getZ());
+//						System.out.println();
+//					}
+//				}
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+				
+				// 4. Mark old tip element so that its stiffness matrix is recomputed using proper numerical integration
+				// over computed sub-elements
+				currentTipElement.setStateOfElement();
+				
+//////////////////////////TEST FOR GET DEGENERATIONS////////////////////////////////////////////////////////
+//				List<Degeneration> newIPs = currentTipElement.getDegenerations();
+//				System.out.println();
+//				System.out.println("INTEGRATION POINTS - ELEMENT "+currentTipElement.getLabel());
+//				ListIterator dgs = newIPs.listIterator();
+//				while(dgs.hasNext()){
+//					Degeneration dg = (Degeneration) dgs.next();
+//					Representation rep = dg.getRepresentation();
+//					INaturalCoords nc = rep.getNaturalcoords();
+//					IPoint3d nPoint = new IPoint3d(nc.getCsi1(),nc.getCsi2(),(1.0-nc.getCsi1()-nc.getCsi2()));
+//					IPoint3d cPoint = currentTipElement.naturalCoordsToCartesianCoords(nPoint);
+//					System.out.println();
+//					System.out.print(" "+dg.getLabel()+" :");
+//					System.out.print(" "+nc.getCsi1());
+//					System.out.print(" "+nc.getCsi2());
+//					System.out.print(" --> GLOBAL COORDS --> ");
+//					System.out.print("  "+cPoint.getX());
+//					System.out.print("  "+cPoint.getY());
+//					System.out.println();
+//				}
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+				
+				// 5. Update geometry of associated CrackInterior
 				this.myCrackInterior.updateMyGeometry();
+				
+				
 			}
 			else if(this.isOnNode == true){
 				// Enrich the old tip element nodes

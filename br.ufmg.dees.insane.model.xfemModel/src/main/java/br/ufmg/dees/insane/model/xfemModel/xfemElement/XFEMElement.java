@@ -34,7 +34,13 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -42,9 +48,14 @@ import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
+import br.ufmg.dees.insane.model.xfemModel.integrationRule.IntegrationRule;
+import br.ufmg.dees.insane.model.xfemModel.integrationRule.SplitGaussLegendreQuadrature;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.xfem.Line;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
@@ -71,6 +82,11 @@ public abstract class XFEMElement extends ParametricElement {
 	 * of this element (for NonLocalPrincipalStressDirectionTest).
 	 */
 	protected Map<Degeneration,IVector> stressMap;
+	
+	/**
+	 * A marker to know this XFEMElement is splited by a cohesive crack.
+	 */
+	protected boolean isCohesiveCrackSplited;
 	
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.model.femModel.element.ParametricElement#addDegeneration(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
@@ -384,11 +400,19 @@ public abstract class XFEMElement extends ParametricElement {
 	}
 	
 	/**
-	 * 
-	 * @return
+	 * Returns true if this element is enriched (at least one node is enriched)
+	 * and false otherwise.
+	 * @return True if this element is enriched and false otherwise.
 	 */
 	public boolean isEnriched(){
-		return false;
+		int count = 0;
+		ListIterator nodes = this.getIncidence().listIterator();
+		while(nodes.hasNext()){
+			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			if(node.getIsEnriched() == true)
+				count += 1;
+		}
+		return (count != 0)?true:false ;
 	}
 	
 	/**
@@ -629,8 +653,113 @@ public abstract class XFEMElement extends ParametricElement {
 	 */
 	@Override
 	public void update() {
-		// TODO Auto-generated method stub
-		super.update();
+		// If this XFEMElement is initially splited, computes new integration points and new degenerations
+		// using new Integration Rule with class SplitGaussLegendreQuadrature
+		if(this.isUpdated == true){
+			Degeneration oldDg = super.getDegenerations().get(0);
+			int i = 0;
+			if(oldDg instanceof CrossSection)
+				i = 1;
+			else if(oldDg instanceof PrescribedDegeneration)
+				i = 2;
+			else if(oldDg instanceof Thickness)
+				i = 3;
+			
+			this.degenerations.clear();
+			
+			IntegrationRule integrationRule = new SplitGaussLegendreQuadrature();
+			integrationRule.setUpIntegrationPoints(this, this.getIntegrationOrder().getXiIntegOrder());
+			
+			// Computes new integration points for subtriangles on 2D domain
+			List<IPoint3d> integrationPointsListOn2dDomain = ((SplitGaussLegendreQuadrature)integrationRule).getIntegrationPointsListOn2dDomain();
+			List<Double> weightListOn2dDomain = ((SplitGaussLegendreQuadrature)integrationRule).getWeightListOn2dDomain();
+			ListIterator integrationPointsOn2dDomain = integrationPointsListOn2dDomain.listIterator();
+			ListIterator weightsOn2dDomain = weightListOn2dDomain.listIterator();
+			int k = 1;
+			while(integrationPointsOn2dDomain.hasNext()){
+				Degeneration newDg = null;
+				switch(i){
+				case 1: newDg = new CrossSection();
+				case 2: newDg = new PrescribedDegeneration();
+				case 3: newDg = new Thickness();
+				}
+				IPoint3d ip = (IPoint3d) integrationPointsOn2dDomain.next();
+				double w = (Double) weightsOn2dDomain.next();
+				Representation representation = new Representation();
+				INaturalCoords nc = new INaturalCoords();
+				nc.setCsi1(ip.getX());
+				nc.setCsi2(ip.getY());
+				representation.setNaturalcoords(nc);
+				representation.setWeight(w);
+				representation.setAnalysisModel(this.getAnalysisModel());
+				// Sets standard constitutive model to degeneration
+				representation.setCm(this.getConstitutiveModel());
+				newDg.setRepresentation(representation);
+				newDg.setLabel("IP-"+k);
+				this.degenerations.add(newDg);
+				k++;
+			}
+			// Computes new integration points for crack segment on 1D domain
+			ConstitutiveModel cohesiveCrackConstModel = null;
+			ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+			while(enrItems.hasNext()){
+				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+				if(enrItem instanceof CrackInterior)
+					cohesiveCrackConstModel = ((CrackInterior)enrItem).getMyConstitutiveModel();
+			}
+			List<IPoint3d> integrationPointsListOn1dDomain = ((SplitGaussLegendreQuadrature)integrationRule).getIntegrationPointsListOn1dDomain();
+			List<Double> weightListOn1dDomain = ((SplitGaussLegendreQuadrature)integrationRule).getWeightListOn1dDomain();
+			ListIterator integrationPointsOn1dDomain = integrationPointsListOn1dDomain.listIterator();
+			ListIterator weightsOn1dDomain = weightListOn1dDomain.listIterator();
+			while(integrationPointsOn1dDomain.hasNext()){
+				Degeneration newDg = new PrescribedDegeneration();
+				IPoint3d ip = (IPoint3d) integrationPointsOn1dDomain.next();
+				double w = (Double) weightsOn1dDomain.next();
+				Representation representation = new Representation();
+				INaturalCoords nc = new INaturalCoords();
+				nc.setCsi1(ip.getX());
+				nc.setCsi2(ip.getY());
+				representation.setNaturalcoords(nc);
+				representation.setWeight(w);
+				representation.setAnalysisModel(this.getAnalysisModel());
+				// Sets the Cohesive Crack Constitutive Model to degeneration
+				representation.setCm(cohesiveCrackConstModel);
+				representation.setConstitutiveVariables(new HashMap<Object, Object>(1));
+				representation.setPreviousVariables(new HashMap<Object, Object>(1));
+				representation.getConstitutiveVariables().put("COHESIVE_CRACK_DISPLACEMENTS", new IVector(2));
+				representation.getPreviousVariables().put("COHESIVE_CRACK_DISPLACEMENTS", new IVector(2));
+				representation.getConstitutiveVariables().put("KAPA", 0.0);
+				representation.getPreviousVariables().put("KAPA", 0.0);
+				representation.getConstitutiveVariables().put("INITIAL_CRACK_SHEAR_STIFFNESS", 0.0);
+				representation.getPreviousVariables().put("INITIAL_CRACK_SHEAR_STIFFNESS", 0.0);
+				newDg.setRepresentation(representation);
+				newDg.setLabel("IP-"+k);
+				this.degenerations.add(newDg);
+				k++;
+			}
+			this.setCohesiveCrackSplited(true);
+		}
+		// If this element was splited and was updated (computed new integration points for numerical integration)
+		// updates the constitutive variable for its degenerations.
+		else if(this.isCohesiveCrackSplited()){
+			ListIterator dgs = this.getDegenerations().listIterator();
+	        while(dgs.hasNext()) {
+	            Degeneration degeneration = (Degeneration) dgs.next();
+	            Representation representation = degeneration.getRepresentation();
+	            IPoint3d point = new IPoint3d(representation.getNaturalcoords().getCsi1(),representation.getNaturalcoords().getCsi2());
+	            HashMap cv = representation.getConstitutiveVariables();
+	            if(cv.containsKey("COHESIVE_CRACK_DISPLACEMENTS")){
+	            	IVector cohesiveCrackDisplacements = this.getCohesiveCrackDisplacementsAt(point);
+	            	CohesiveCrackConstModel cm = (CohesiveCrackConstModel) representation.getCm();
+	            	cm.setCohesiveCrackDisplacements(cohesiveCrackDisplacements, cv);
+	            }
+	            representation.update();
+	        }
+		}
+		else{
+			super.update();
+		}
+		
 	}
 	
 	/**
@@ -729,5 +858,148 @@ public abstract class XFEMElement extends ParametricElement {
 		XFEMElementNode nd = new XFEMElementNode(a);
 		incidence.add(nd);
 	}
+	
+	
+	
+	/**
+	 * Partitions split elements and tip elements into sub-triangles
+	 * for numerical integration of the weak form.
+	 * For computational cost, these sub-triangles are already defined in local coord. system
+	 * of the parent 3 noded triangle element.
+	 * @return A List holding the coordinates of sub-triangles in local coord. system.
+	 */
+	public abstract List<List<IPoint3d>> partitionMySelfInLocalCoords();
+	
+	/**
+	 * Partitions split elements and tip elements into sub-triangles
+	 * for numerical integration of the weak form.
+	 * In this method, these sub-triangles are defined in global coord. system.
+	 * @return A List holding the coordinates of sub-triangles in global coord. system.
+	 */
+	public abstract List<List<IPoint3d>> partitionMySelfInGlobalCoords();
+	
+	/**
+	 * Transforms the coordinates of a provided cartesian point
+	 * to natural coordinates.
+	 * @param cartesianPoint The provided point in cartesian coordinates.
+	 * @return The local coordinates for provided point that belongs to 
+	 * this element.
+	 */
+	public abstract IPoint3d cartesianCoordsToNaturalCoords(IPoint3d cartesianPoint);
+	
+	/**
+	 * Transforms the coordinates of a provided natural point
+	 * to cartesian coordinates.
+	 * @param naturalPoint The provided point in natural coordinates.
+	 * @return The cartesian coordinates for a provided point that belongs to
+	 * this element.
+	 */
+	public abstract IPoint3d naturalCoordsToCartesianCoords(IPoint3d naturalPoint);
+	
+	/**
+	 * Gets the number of standard degrees of freedom associated
+	 * with this element.
+	 * @return The number of standard degrees of freedom associated with this element.
+	 */
+	public int getNumberOfStandardDOFs(){
+		return (this.getAnalysisModel().getDominion()*this.getNbNodes());
+	}
+	
+	/**
+	 * Gets the number of additional degrees of freedom associated
+	 * with this element when it is enriched.
+	 * @return The number of additional degrees of freedom associated with this element.
+	 */
+	public int getNumberOfEnrichedDOFs(){
+		int count = 0;
+		ListIterator nodes = this.getIncidence().listIterator();
+		while(nodes.hasNext()){
+			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			if(node.getIsEnriched() == true)
+				count += 1;
+		}
+		return (this.getAnalysisModel().getDominion()*count);
+	}
+	
+	/**
+	 * If this element is splited by a cohesive crack, gets the normal 
+	 * and tangential displacements associated with cohesive crack
+	 * surfaces separation at provided point. The normal 
+	 * and tangential displacements are computed in a local system coordinates
+	 * relative to normal and tangencial direction, respectively, of crack surface.
+	 * This method is valid only for cohesive crack constitutive model computations.
+	 * @param aPoint The provided point in local coordinates of this element.
+	 * @return The normal and tangential displacements associated with 
+	 * cohesive crack surfaces separation at provided point.
+	 */
+	@SuppressWarnings("static-access")
+	public IVector getCohesiveCrackDisplacementsAt(IPoint3d aPoint){
+		double[] point = new double[2];
+		point[0] = aPoint.getX();
+		point[1] = aPoint.getY();
+		IVector shapeFunctions = this.getShape().getShapeFunction(point, null);
+		int j = 0;
+		
+		// Computes [[Dx]] and [[Dy]] at provided point in global coordinates
+		double globalEnrichedDx = 0.0;
+		double globalEnrichedDy = 0.0;
+		ListIterator nodes = this.getIncidence().listIterator();
+		while(nodes.hasNext()){
+			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			if(node.getIsEnriched() == true){
+				DoublePointValues displacements = (DoublePointValues) node.getNodeValues(node.STATE_VARIABLE);
+				ArrayList<Double> displacems = displacements.getDoublePointValue();
+				int initCount = node.getNumberOfStandardDOFs();
+				globalEnrichedDx += shapeFunctions.getElement(j) * displacems.get(initCount);
+				globalEnrichedDy += shapeFunctions.getElement(j) * displacems.get(initCount+1);
+			}
+			j++;
+		}
+		
+		// Computes [[Dn]] and [Dt]] in crack reference coordinates (n = normal direction; t = tangential direction)
+		
+		CrackInterior crackInt = null;
+		ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+		while(enrItems.hasNext()){
+			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+			if(enrItem instanceof CrackInterior)
+				crackInt = (CrackInterior) enrItem;
+		}
+		int lastIndex = crackInt.getMyTips().size() - 1;
+		CrackTip cTip = crackInt.getMyTips().get(lastIndex);
+		Segment crackSegment = cTip.getTipSegment();
+		IMatrix T = new IMatrix(2,2);
+		T.setZero();
+		IPoint3d vectorCrack = new IPoint3d(crackSegment.getSecondPoint().getX()-crackSegment.getFirstPoint().getX(),crackSegment.getSecondPoint().getY()-crackSegment.getFirstPoint().getY());
+		double normVectorCrack = Math.sqrt(Math.pow(vectorCrack.getX(), 2.0) + Math.pow(vectorCrack.getY(), 2.0));
+		double c = vectorCrack.getX()/normVectorCrack;
+		double s = vectorCrack.getY()/normVectorCrack;
+		double localEnrichedDn = c*globalEnrichedDx + s*globalEnrichedDy;
+		double localEnrichedDt = -s*globalEnrichedDx + c*globalEnrichedDy;
+		IVector localCrackDisplacements = new IVector(2);
+		localCrackDisplacements.setElement(0, localEnrichedDn);
+		localCrackDisplacements.setElement(1, localEnrichedDt);
+		
+		return localCrackDisplacements;
+	}
+
+	/**
+	 * Returns true if this XFEMElement is splited by a cohesive crack
+	 * and false if it isn't.
+	 * @return the isCohesiveCrackSplited
+	 */
+	public boolean isCohesiveCrackSplited() {
+		return isCohesiveCrackSplited;
+	}
+
+	/**
+	 * Sets true to isCohesiveCrack member if this XFEMElement is
+	 * splited by a cohesive crack and false if it isn't.
+	 * @param isCohesiveCrackSplited the isCohesiveCrackSplited to set
+	 */
+	public void setCohesiveCrackSplited(boolean isCohesiveCrackSplited) {
+		this.isCohesiveCrackSplited = isCohesiveCrackSplited;
+	}
+	
 
 }

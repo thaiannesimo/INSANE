@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.CrackGrowthDirectionLaw;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.CrackGrowthIncrementLaw;
@@ -66,6 +67,7 @@ public class XFemModel extends FemModel {
 	private CrackGrowthIncrementLaw incrementLaw;
 //	private List<XFEMElementNode> xfemElmNodesList;
 	private PhenomenaDetector crackPropagation;
+	private ConstitutiveModel nonLinearConstitutiveModel;
 	private int nStep;
 	
     /**
@@ -555,6 +557,21 @@ public class XFemModel extends FemModel {
 	 */
 	public void setCrackPropagation(PhenomenaDetector crackPropagation) {
 		this.crackPropagation = crackPropagation;
+	}
+
+	/**
+	 * @return the nonLinearConstitutiveModel
+	 */
+	public ConstitutiveModel getNonLinearConstitutiveModel() {
+		return nonLinearConstitutiveModel;
+	}
+
+	/**
+	 * @param nonLinearConstitutiveModel the nonLinearConstitutiveModel to set
+	 */
+	public void setNonLinearConstitutiveModel(
+			ConstitutiveModel nonLinearConstitutiveModel) {
+		this.nonLinearConstitutiveModel = nonLinearConstitutiveModel;
 	}
 
 }

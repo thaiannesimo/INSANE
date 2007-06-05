@@ -32,6 +32,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.CrackGrowthDirectionLaw;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.NonLocalPrincipalStressDirection;
@@ -59,6 +60,7 @@ public class CrackInterior extends EnrichmentItem {
 //	private double a;
 	private boolean isBranchedCrack;
 //	private CrackInterior myMasterCrack;
+	private ConstitutiveModel myConstitutiveModel;
 
 	/**
 	 * 
@@ -313,6 +315,20 @@ public class CrackInterior extends EnrichmentItem {
 				cTip.setInteractedElements(e);
 			}
 		}
+	}
+
+	/**
+	 * @return the myConstitutiveModel
+	 */
+	public ConstitutiveModel getMyConstitutiveModel() {
+		return myConstitutiveModel;
+	}
+
+	/**
+	 * @param myConstitutiveModel the myConstitutiveModel to set
+	 */
+	public void setMyConstitutiveModel(ConstitutiveModel myConstitutiveModel) {
+		this.myConstitutiveModel = myConstitutiveModel;
 	}
 
 }

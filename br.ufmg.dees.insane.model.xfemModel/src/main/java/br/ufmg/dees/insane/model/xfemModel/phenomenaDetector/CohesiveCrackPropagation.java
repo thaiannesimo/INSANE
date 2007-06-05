@@ -51,9 +51,7 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
 	private double tensileStrength;
 	
 	public CohesiveCrackPropagation() {
-		//this.problemDriver = new CohesiveCrackProblemDriver();
-		//this.shape = new Heaviside();
-		//this.constModel = new WellsSluysCrackingModel();
+
 	}
 
 	/**
@@ -69,21 +67,6 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
 	public void setTensileStrength(double tensileStrength) {
 		this.tensileStrength = tensileStrength;
 	}
-
-//	@Override
-//	public void enrichElement(XFEMElement e){
-//		if (e.isEnriched()) {
-//			
-//		} 
-//		else {
-//			if(this.verifyPhenomenon(e)){
-//				e.setMyProblemDriver(this.problemDriver);
-////				e.setEnrichItem(this.enrichmentItem);
-//				e.setShape(this.shape);
-////				e.setEnriched(true);
-//			}
-//		}	
-//	}
 	
 	/**
 	 * Verifies if the tensile strength limit is reached in each

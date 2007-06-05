@@ -266,4 +266,15 @@ public class XFEMElementT6 extends XFEMTriangular {
 		return segments;
 	}
 
+	@Override
+	public List<XFEMElementNode> getMyCorners() {
+		// TODO Auto-generated method stub
+		List<XFEMElementNode> corners = new ArrayList<XFEMElementNode>();
+		List<ElementNode> nodes = this.getCCWIncidence();
+		corners.add(0, (XFEMElementNode) nodes.get(0));
+		corners.add(1, (XFEMElementNode) nodes.get(2));
+		corners.add(2, (XFEMElementNode) nodes.get(4));
+		return corners;
+	}
+
 }

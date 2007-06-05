@@ -47,6 +47,9 @@ public class XFEMElementNode extends ElementNode {
 	
 	private static final long serialVersionUID = 1L;
 	
+	public final String STANDARD_DOF_LABELS = "STANDARD_DOF_LABELS";
+	public final String ENRICHED_DOF_LABELS = "ENRICHED_DOF_LABELS";
+	
 //	public static final String XFEM_NODE_VALUES = "XFEM_NODE_VALUES";
 	
 	/** List of elements that hold this Node. */
@@ -74,8 +77,7 @@ public class XFEMElementNode extends ElementNode {
 	 * @param n
 	 */
 	public XFEMElementNode(Node n) {
-		this.elementNodeValues = new HashMap(3);
-        this.node = n;
+		super(n);
 //		HashMap<String,Object> xfemNodeValues = new HashMap<String,Object>();
 //		xfemNodeValues.put(ELEMENTS_THAT_I_BELONG_TO, new ArrayList<XFEMElement>());
 //		xfemNodeValues.put(ENRICHMENT_ITEM_LIST_OF_NODE, new ArrayList<EnrichmentItem>());
@@ -92,7 +94,7 @@ public class XFEMElementNode extends ElementNode {
 	 * 
 	 */
 	public XFEMElementNode() {
-		this.elementNodeValues = new HashMap(3);
+		super();
 //		this.elementsThatIbelongTo = new ArrayList<XFEMElement>();
 //		this.isEnriched = false;
 //		this.isUpdated = false;
@@ -150,7 +152,7 @@ public class XFEMElementNode extends ElementNode {
 	 * Sets true to isUpdated.
 	 */
 	public void setIsUpdated(){
-		//this.update();
+		this.update();
 		this.setUpdated(true);
 	}
 
@@ -368,12 +370,17 @@ public class XFEMElementNode extends ElementNode {
 	 * If this Node is enriched, then adds the new
 	 * degrees of freedom at this Node.
 	 */
+	@SuppressWarnings("unchecked")
 	public void update(){
 		if(this.getIsEnriched() == true){
+			// Adds new DOF labels to Node
+			Node node = this.getNode();
+			PointValues stdDofLabels = new StringPointValues();
+			PointValues enrDofLabels = new StringPointValues();
 			PointValues newDofLabels = new StringPointValues();
 			
 			ArrayList<String> stdDofLbls = new ArrayList<String>();
-			stdDofLbls.addAll(this.getNodeValues(this.getNode().DOF_LABELS).getStringPointValue());
+			stdDofLbls.addAll(node.getNodeValues(node.DOF_LABELS).getStringPointValue());
 			
 			ArrayList<String> enrDofLbls = new ArrayList<String>();
 			ListIterator myEnrItems = this.getEnrichmentItemListOfNode().listIterator();
@@ -388,10 +395,108 @@ public class XFEMElementNode extends ElementNode {
 			for(int j=0; j<enrDofLbls.size(); j++)
 				newDofLbls.add(enrDofLbls.get(j));
 			
+			stdDofLabels.setPointValueAsString(stdDofLbls);
+			enrDofLabels.setPointValueAsString(enrDofLbls);
 			newDofLabels.setPointValueAsString(newDofLbls);
 			
-			this.setNodeValues(this.getNode().DOF_LABELS, newDofLabels);
+			if(node.nodeValuesContainsKey(node.DOF_LABELS)){
+				node.getNodeValues().put(this.STANDARD_DOF_LABELS, stdDofLabels);
+				node.getNodeValues().put(this.ENRICHED_DOF_LABELS, enrDofLabels);
+				node.setNodeValues(node.DOF_LABELS, newDofLabels);
+			}
+			this.nodeValues.put(this.STANDARD_DOF_LABELS, stdDofLabels);
+			this.nodeValues.put(this.ENRICHED_DOF_LABELS, enrDofLabels);
+			this.nodeValues.put(this.DOF_LABELS, newDofLabels);
+			
+			//Adds new State Variables, Dual Variables, Unknown Variables and new Equations to Node
+			int numberOfNewDofs = enrDofLbls.size();
+			ArrayList<Double> newStateVars = new ArrayList<Double>(numberOfNewDofs);
+			ArrayList<Double> newDualVars = new ArrayList<Double>(numberOfNewDofs);
+			ArrayList<Double> newUnknowDualVars = new ArrayList<Double>(numberOfNewDofs);
+			ArrayList<Integer>  newEquations = new ArrayList<Integer>(numberOfNewDofs);
+			for(int i=0; i<numberOfNewDofs; i++){
+				newStateVars.add(0.0);
+				newDualVars.add(0.0);
+				newUnknowDualVars.add(0.0);
+				newEquations.add(0);
+			}
+			
+			(node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue()).addAll(newStateVars);
+			(node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue()).addAll(newDualVars);
+			(node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue()).addAll(newUnknowDualVars);
+			(node.getNodeValues(node.EQUATIONS).getIntPointValue()).addAll(newEquations);
+			
+			//debug
+//			ListIterator newdoflblsIt = (this.getNode().getNodeValues(node.DOF_LABELS)).getStringPointValue().listIterator();
+//			System.out.println();
+//			while(newdoflblsIt.hasNext()){
+//				String ndl = (String) newdoflblsIt.next();
+//				System.out.print(ndl+" ");	
+//			}
+//			System.out.println();
+//			
+//			ListIterator newStateVarsIt = (this.getNode().getNodeValues(Node.STATE_VARIABLE)).getDoublePointValue().listIterator();
+//			System.out.println();
+//			while(newStateVarsIt.hasNext()){
+//				double nst = (Double) newStateVarsIt.next();
+//				System.out.print(nst+" ");	
+//			}
+//			System.out.println();
+//			
+//			ListIterator newDualVarsIt = (this.getNode().getNodeValues(Node.DUAL_VARIABLE)).getDoublePointValue().listIterator();
+//			System.out.println();
+//			while(newDualVarsIt.hasNext()){
+//				double ndv = (Double) newDualVarsIt.next();
+//				System.out.print(ndv+" ");	
+//			}
+//			System.out.println();
+//			
+//			ListIterator newUnknowDualVarsIt = (this.getNode().getNodeValues(Node.UNKNOWN_DUAL_VARIABLE)).getDoublePointValue().listIterator();
+//			System.out.println();
+//			while(newUnknowDualVarsIt.hasNext()){
+//				double nudv = (Double) newUnknowDualVarsIt.next();
+//				System.out.print(nudv+" ");	
+//			}
+//			System.out.println();
+//			
+//			ListIterator newEquationsIt = (this.getNode().getNodeValues(node.EQUATIONS)).getIntPointValue().listIterator();
+//			System.out.println();
+//			while(newEquationsIt.hasNext()){
+//				int ne = (Integer) newEquationsIt.next();
+//				System.out.print(ne+" ");	
+//			}
+//			System.out.println();
+			//debug
 		}
+	}
+	
+	/**
+	 * Gets the number of standard degrees of freedom associated
+	 * with this node.
+	 * @return The number of standard degrees of freedom associated with this node.
+	 */
+	public int getNumberOfStandardDOFs(){
+		if(this.getIsEnriched() == true){
+			PointValues pv = this.getNodeValues(this.STANDARD_DOF_LABELS);
+			return pv.getSize();
+		}
+		else
+			return (this.getNumberOfDegreesOfFreedom());
+		
+	}
+	
+	/**
+	 * Gets the number of additional degrees of freedom associated
+	 * with this node when it is enriched.
+	 * @return The number of additional degrees of freedom associated with this node.
+	 */
+	public int getNumberOfEnrichedDOFs(){
+		if(this.getIsEnriched() == true){
+			PointValues pv = this.getNodeValues(this.ENRICHED_DOF_LABELS);
+			return pv.getSize();
+		}
+		else
+			return 0;
 	}
 
 }
