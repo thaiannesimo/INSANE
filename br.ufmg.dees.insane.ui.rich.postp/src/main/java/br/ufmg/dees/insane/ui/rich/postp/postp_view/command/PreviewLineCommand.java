@@ -92,7 +92,8 @@ public class PreviewLineCommand implements Command {
         try
         {
             fin = da.getViewPoint();
-            da.setShape(new Line2D.Double(ini.x, ini.y, fin.x, fin.y));
+            Line2D.Double l = new Line2D.Double(ini.x, ini.y, fin.x, fin.y);
+            da.setShape(l);
         }
         catch (NullPointerException e)
         {

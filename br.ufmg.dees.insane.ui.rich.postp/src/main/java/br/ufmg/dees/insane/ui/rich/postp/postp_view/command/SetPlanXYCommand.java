@@ -70,9 +70,9 @@ public class SetPlanXYCommand implements Command {
 		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
 		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
 		parent.getView().getController().compose();
-    	parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());
-    	parent.getView().getController().fit();
-		
+    	//parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());
+    	//parent.getView().getController().fit();
+		parent.getView().getDrawingArea().repaint();
 	}
 
 	/**

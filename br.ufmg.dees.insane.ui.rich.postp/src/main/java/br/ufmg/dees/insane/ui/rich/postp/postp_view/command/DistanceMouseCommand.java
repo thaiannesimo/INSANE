@@ -79,7 +79,7 @@ public class DistanceMouseCommand implements Command, Cloneable {
     	// contador de cliques do mouse
         clicks++;
         
-        // captura um ponto da �rea de desenho
+        // captura um ponto da area de desenho
         this.getPoint();
 
         
@@ -104,8 +104,6 @@ public class DistanceMouseCommand implements Command, Cloneable {
 				
 				double tv = last.y-p3d.y;
 				double th = last.x-p3d.x;
-				
-				System.out.println("v = "+tv+" h = "+th);
 				
 				Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
 				intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX()+th,ret.getY()+tv,ret.getWidth()+th,ret.getHeight()+tv));

@@ -204,6 +204,7 @@ public class XYPlotAxisDraw extends Draw {
         int y2 = this.getSize().height;
         
         Line2D.Double line = new Line2D.Double(x1, y1, x2, y2);
+        
         return line.intersects(p.x - 3, p.y -3, 6, 6);
     }
 	

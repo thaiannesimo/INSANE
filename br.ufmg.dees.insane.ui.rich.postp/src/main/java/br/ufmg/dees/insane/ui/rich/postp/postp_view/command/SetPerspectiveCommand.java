@@ -87,12 +87,9 @@ public class SetPerspectiveCommand implements Command {
     	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation1);
     	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
     	
-    	
     	parent.getView().getController().compose();
-    	parent.getView().getController().fit();
+    	//parent.getView().getController().fit();
 		parent.getView().getDrawingArea().repaint();
-		
-
 	}
 
 	/**

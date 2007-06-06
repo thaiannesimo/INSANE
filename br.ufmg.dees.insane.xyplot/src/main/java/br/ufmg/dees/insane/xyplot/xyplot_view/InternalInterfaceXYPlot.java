@@ -144,14 +144,14 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	//Menu
 
 	private static JToolBar settingsBar = new JToolBar();
-	/*   private CmdButton generalSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
+/*  private CmdButton generalSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
     private CmdButton sequenceSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif"))); 
     private CmdButton captionSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif"))); 
     private CmdButton limitsSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
     private CmdButton gridSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
     private CmdButton axisSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
     private CmdButton textBoxSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	 */
+*/
 
 	private static CmdButton generalSettings = new CmdButton("GenSets");
 	private static CmdButton sequenceSettings = new CmdButton("Sequences"); 
@@ -229,7 +229,6 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		this.view.getController().compose();
 
 	}
-
 
 	/**
 	 * Returns the properties.
@@ -488,37 +487,43 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		settingsBar.add(generalSettings);
 		generalSettings.setToolTipText("General Settings");
 		generalSettings.setCommand(genSettingsCmd);
-		zoom.removeListeners();
+		generalSettings.removeListeners();
 		generalSettings.addActionListener(this);
 
 		settingsBar.add(sequenceSettings);
 		sequenceSettings.setToolTipText("Sequences Settings");
 		sequenceSettings.setCommand(seqSettingsCmd);
+		sequenceSettings.removeListeners();
 		sequenceSettings.addActionListener(this);
 
 		settingsBar.add(captionSettings);
 		captionSettings.setToolTipText("Caption Settings");
 		captionSettings.setCommand(captionSettingsCmd);
+		captionSettings.removeListeners();
 		captionSettings.addActionListener(this);
 
 		settingsBar.add(limitsSettings);
 		limitsSettings.setToolTipText("Limits Settings");
 		limitsSettings.setCommand(limSettingsCmd);
+		limitsSettings.removeListeners();
 		limitsSettings.addActionListener(this);
 
 		settingsBar.add(gridSettings);
 		gridSettings.setToolTipText("Grid Settings");
 		gridSettings.setCommand(gridSettingsCmd);
+		gridSettings.removeListeners();
 		gridSettings.addActionListener(this);
 
 		settingsBar.add(axisSettings);
 		axisSettings.setToolTipText("Axis Settings");
 		axisSettings.setCommand(axisSettingsCmd);
+		axisSettings.removeListeners();
 		axisSettings.addActionListener(this);
 
 		settingsBar.add(textBoxSettings);
 		textBoxSettings.setToolTipText("Text Box Settings");
 		textBoxSettings.setCommand(textBoxSettingsCmd);
+		textBoxSettings.removeListeners();
 		textBoxSettings.addActionListener(this);
 
 		tbs.add(settingsBar);

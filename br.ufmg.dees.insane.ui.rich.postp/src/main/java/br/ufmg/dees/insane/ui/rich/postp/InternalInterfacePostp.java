@@ -693,10 +693,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		planBar.removeAll();
 		planBar.setFloatable(true);
 		planBar.setRollover(true);
-		planBar.setSize(new Dimension(375,35));
-		planBar.setMaximumSize(new Dimension(375,35));
-		planBar.setMinimumSize(new Dimension(375,35));
-		planBar.setPreferredSize(new Dimension(375,35));
+		planBar.setSize(new Dimension(385,35));
+		planBar.setMaximumSize(new Dimension(385,35));
+		planBar.setMinimumSize(new Dimension(385,35));
+		planBar.setPreferredSize(new Dimension(385,35));
 		
 		planBar.add(xyPlanButton);
 		setDimensionButtons(xyPlanButton);
