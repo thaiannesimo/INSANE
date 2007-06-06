@@ -30,7 +30,7 @@ import java.util.LinkedList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
@@ -66,10 +66,11 @@ public class SetRotationXCommand implements Command {
    
     	double T1 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().x;
     	double T2 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().y;
-    	
-    	Translation translation1 = new Translation(0,-T1,-T2);
-    	Transformation	rotation = new RotationInZ(5);
-    	Translation	translation2 = new Translation(0,T1,T2);
+    	double T3 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().z;
+   
+    	Translation translation1 = new Translation(-T1,-T2,-T3);
+    	Transformation	rotation = new RotationInX(5);
+    	Translation	translation2 = new Translation(T1,T2,T3);
         
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation);

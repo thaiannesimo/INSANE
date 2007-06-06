@@ -29,7 +29,9 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -54,16 +56,23 @@ public class SetRotationZCommand implements Command {
 	}
 
 	public void execute() {
+		PostpController controller = ((PostpController)parent.getView().getController());
+
+		double t1 = controller.getBaricenter().getCoords().x;
+		double t2 = controller.getBaricenter().getCoords().y;
+		double t3 = controller.getBaricenter().getCoords().z;
+
+		Translation translation1 = new Translation(-t1,-t2,-t3);
 		this.rotation = new RotationInZ(InternalInterfacePostp.getSetAngleStepField().getValue());
+		Translation	translation2 = new Translation(t1,t2,t3);
+
+		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
 		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation);
-		if(this.parent.getView().getViewState().isDistort()){
-			parent.getView().getController().fit();
-			parent.getView().getController().compose();
-			parent.getView().getDrawingArea().repaint();
-		}else{
-			parent.getView().getController().compose();
-			parent.getView().getDrawingArea().repaint();
-		}
+		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+
+		parent.getView().getController().compose();
+		//parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());
+		parent.getView().getDrawingArea().repaint();
 	}
 
 	/**

@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.BackwardStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.CloseCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DiscontinuosElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DisplayCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DistanceCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DistortCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.EdgesSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.EigenvaluesElementsCommand;
@@ -149,6 +150,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private Command nodesSelectionCmd = new NodesSelectionCommand();
 	private Command gaussSelectionCmd = new GaussSelectionCommand();
 	private Command distortCmd = new DistortCommand();
+	private Command distanceMouseCmd = new DistanceCommand(this);
 	private Command zoomCmd = new ZoomCommand();
 	private Command zoomInCmd = new ZoomInCommand();
 	private Command zoomOutCmd = new ZoomOutCommand();
@@ -269,6 +271,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private static CmdButton nodalSelectionButton = new CmdButton(" N ");
 	private static CmdButton gaussSelectionButton = new CmdButton(" G ");
 	private static CmdButton distortButton = new CmdButton(" D ");
+	private static CmdButton moveButton = new CmdButton("M");
 	private static JToolBar fileToolBar = new JToolBar();
 	private static CmdButton open = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
 	private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
@@ -992,18 +995,22 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		nodalSelectionButton.setSize(35,30);
 		gaussSelectionButton.setSize(35,30);
 		distortButton.setSize(35,30);
+		moveButton.setSize(35,30);
 		elementSelectionButton.setPreferredSize(new Dimension(35,30));
 		nodalSelectionButton.setPreferredSize(new Dimension(35,30));
 		gaussSelectionButton.setPreferredSize(new Dimension(35,30));
 		distortButton.setPreferredSize(new Dimension(35,30));
+		moveButton.setPreferredSize(new Dimension(35,30));
 		elementSelectionButton.setMinimumSize(new Dimension(35,30));
 		nodalSelectionButton.setMinimumSize(new Dimension(35,30));
 		gaussSelectionButton.setMinimumSize(new Dimension(35,30));
 		distortButton.setMinimumSize(new Dimension(35,30));
+		moveButton.setMinimumSize(new Dimension(35,30));
 		elementSelectionButton.setMaximumSize(new Dimension(35,30));
 		nodalSelectionButton.setMaximumSize(new Dimension(35,30));
 		gaussSelectionButton.setMaximumSize(new Dimension(35,30));
 		distortButton.setMaximumSize(new Dimension(35,30));
+		moveButton.setMaximumSize(new Dimension(35,30));
 		
 		vToolBar.add(elementSelectionButton);
 		elementSelectionButton.setToolTipText("");
@@ -1029,6 +1036,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		distortButton.removeListeners();
 		distortButton.addActionListener(this);
 		distortButton.setBounds(0,200,10,10);
+		
+		vToolBar.add(moveButton);
+		moveButton.setToolTipText("");
+		moveButton.setCommand(distanceMouseCmd);
+		moveButton.removeListeners();
+		moveButton.addActionListener(this);
+		moveButton.setBounds(0,200,10,10);
 		
 		tbs.add(vToolBar);
 		

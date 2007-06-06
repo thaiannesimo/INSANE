@@ -71,10 +71,10 @@ public class SetPlanXZCommand implements Command {
 		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
 		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
 		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotX);
-		parent.getView().getController().fit();
 		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
+    	parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());
+    	parent.getView().getController().fit();
+	
 	}
 
 	/**

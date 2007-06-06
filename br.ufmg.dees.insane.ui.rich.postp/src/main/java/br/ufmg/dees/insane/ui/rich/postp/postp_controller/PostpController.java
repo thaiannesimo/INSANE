@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.draw.RestraintsDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
@@ -128,6 +129,7 @@ public class PostpController implements Controller{
 	public int width = 0;
 	public int height = 0;
 	private NumberFormat nf;
+	private Vertex baricenter; 
 
 	/**
 	 * The constructor method xyplot_controller, inicializes xymodel
@@ -141,7 +143,8 @@ public class PostpController implements Controller{
 		this.vertices = modelFemMesh.getVerticesList();
 		this.gaussVertex = modelGaussMesh.getVerticesList();
 		this.faces = modelFemMesh.getFacesList();
-		geoTransform = (((PostpViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+		setGeometricTransform();
 	}
 
 	/**
@@ -158,7 +161,8 @@ public class PostpController implements Controller{
 		this.gaussVertex = modelGaussMesh.getVerticesList();
 		this.faces = modelFemMesh.getFacesList();
 		this.view = vs;
-		geoTransform = (((PostpViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+		setGeometricTransform();
 	}
 
 	/**
@@ -173,15 +177,37 @@ public class PostpController implements Controller{
 		gaussVertex = new LinkedList<Vertex>();
 		selections = new ArrayList<Object>();
 		this.view = vs;
-		geoTransform = (((PostpViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+		setGeometricTransform();
 	}
 
 	/**
 	 * The constructor default, inicializes geoTransform 
 	 */
 	public PostpController() {
-		geoTransform = (((PostpViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+		setGeometricTransform();
+		
 	}
+	
+	public void setGeometricTransform(){
+		
+		
+		
+//		double t1 = this.baricenter.getCoords().x;
+//		double t2 = this.baricenter.getCoords().y;
+//		double t3 = this.baricenter.getCoords().z;
+//
+//		Translation translation1 = new Translation(-t1,-t2,-t3);
+//		Projection projection = new Axonometric(-30,30);
+//		Translation	translation2 = new Translation(t1,t2,t3);
+
+		geoTransform = (((PostpViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+//		geoTransform.addTransformation(translation1);
+//		geoTransform.addTransformation(projection);
+//		geoTransform.addTransformation(translation2);
+	}
+	
 
 	/**
 	 * The method set XYPlot model
@@ -195,6 +221,7 @@ public class PostpController implements Controller{
 			this.edges = modelFemMesh.getEdgesList();
 			this.vertices = modelFemMesh.getVerticesList();
 			this.faces = modelFemMesh.getFacesList();
+			this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 			this.computeDeformedHalfEdge();
 		}else{
 			this.modelFemMesh = (HalfEdgeModel)heModelList.get(0);
@@ -203,6 +230,8 @@ public class PostpController implements Controller{
 			this.edges = modelFemMesh.getEdgesList();
 			this.vertices = modelFemMesh.getVerticesList();
 			this.faces = modelFemMesh.getFacesList();
+			this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+			System.out.println("x = "+this.baricenter.getCoords().x+" y = "+this.baricenter.getCoords().y);
 			this.computeDeformedHalfEdge();
 		}
 
@@ -4272,6 +4301,14 @@ public class PostpController implements Controller{
 			}
 			gaussMark.draw(g);
 		} 
+	}
+
+	public Vertex getBaricenter() {
+		return baricenter;
+	}
+
+	public void setBaricenter(Vertex baricenter) {
+		this.baricenter = baricenter;
 	}
 
 //	**************************************************************************************    

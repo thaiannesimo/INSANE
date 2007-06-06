@@ -256,23 +256,27 @@ public final class ComputationalGeometry{
 	}
 	
 	
-//	/**
-//	 * The method return the Barycentre  of a set of vertices.
-//	 * @param vertices The set of vertices
-//	 * @return vertex The vertex of Barycentre .
-//	 */
-//	public static Vertex barycentre(ArrayList<Vertex> vertices){
-//		double x = 0.0;
-//		double y = 0.0;
-//		for(int i=0;i<vertices.size();i++){
-//			x+=((Vertex)vertices.get(i)).getCoords().x;
-//		}
-//		for(int i=0;i<vertices.size();i++){
-//			y+=((Vertex)vertices.get(i)).getCoords().y;
-//		}
-//		Vertex o = new Vertex("o", new IPoint3d(x/vertices.size(),y/vertices.size()));
-//		return o;
-//	}
+	/**
+	 * The method return the Barycentre  of a set of vertices.
+	 * @param vertices The set of vertices
+	 * @return vertex The vertex of Barycentre .
+	 */
+	public static Vertex barycentre(ArrayList<Vertex> vertices){
+		double x = 0.0;
+		double y = 0.0;
+		double z = 0.0;
+		for(int i=0;i<vertices.size();i++){
+			x+=((Vertex)vertices.get(i)).getCoords().x;
+		}
+		for(int i=0;i<vertices.size();i++){
+			y+=((Vertex)vertices.get(i)).getCoords().y;
+		}
+		for(int i=0;i<vertices.size();i++){
+			z+=((Vertex)vertices.get(i)).getCoords().z;
+		}
+		Vertex o = new Vertex("o", new IPoint3d(x/vertices.size(),y/vertices.size(),z/vertices.size()));
+		return o;
+	}
 	
 	/**
 	 * The method return the Barycentre  of a set of vertices.
@@ -282,13 +286,17 @@ public final class ComputationalGeometry{
 	public static Vertex barycentre(LinkedList<Vertex> vertices){
 		double x = 0.0;
 		double y = 0.0;
+		double z = 0.0;
 		for(int i=0;i<vertices.size();i++){
 			x+=((Vertex)vertices.get(i)).getCoords().x;
 		}
 		for(int i=0;i<vertices.size();i++){
 			y+=((Vertex)vertices.get(i)).getCoords().y;
 		}
-		Vertex o = new Vertex("o", new IPoint3d(x/vertices.size(),y/vertices.size()));
+		for(int i=0;i<vertices.size();i++){
+			z+=((Vertex)vertices.get(i)).getCoords().z;
+		}
+		Vertex o = new Vertex("o", new IPoint3d(x/vertices.size(),y/vertices.size(),z/vertices.size()));
 		return o;
 	}
 		

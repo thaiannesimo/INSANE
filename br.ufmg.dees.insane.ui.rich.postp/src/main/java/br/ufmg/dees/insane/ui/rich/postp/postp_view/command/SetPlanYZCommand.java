@@ -68,12 +68,12 @@ public class SetPlanYZCommand implements Command {
 	 * Closes the model and exits the system.
 	 */
 	public void execute() {
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
+    	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
 		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
 		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotY);
-		parent.getView().getController().fit();
 		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
+    	parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());
+    	parent.getView().getController().fit();
 	}
 
 	/**

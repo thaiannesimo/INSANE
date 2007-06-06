@@ -25,12 +25,18 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
+import java.util.ArrayList;
+
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -45,7 +51,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 public class SetPerspectiveCommand implements Command {
 
 	private InternalInterfacePostp parent;
-	private Projection projection;
 
 	/**
 	 * @see gui.command.Command#execute()
@@ -53,22 +58,41 @@ public class SetPerspectiveCommand implements Command {
 	 */
 	public SetPerspectiveCommand(JInternalFrame parent) {
 		this.parent = (InternalInterfacePostp)parent;
-		this.projection = new Axonometric(-30,30);
 	}
 
 	public SetPerspectiveCommand( ) {
-		this.projection = new Axonometric(-30,30);
 	}
 
 	/**
 	 * Closes the model and exits the system.
 	 */
 	public void execute() {
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
-		parent.getView().getController().fit();
-		parent.getView().getController().compose();
+		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
+		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new Axonometric(0,0));
+		parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());
+		
+		PostpController controller = ((PostpController)parent.getView().getController());
+		
+		double t1 = controller.getBaricenter().getCoords().x;
+		double t2 = controller.getBaricenter().getCoords().y;
+		double t3 = controller.getBaricenter().getCoords().z;
+
+    	Translation translation1 = new Translation(-t1,-t2,-t3);
+    	RotationInX rotation1 = new RotationInX(-30);
+    	RotationInY rotation2 = new RotationInY(30);
+    	Translation	translation2 = new Translation(t1,t2,t3);
+    	
+    	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
+    	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation2);
+    	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation1);
+    	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+    	
+    	
+    	parent.getView().getController().compose();
+    	parent.getView().getController().fit();
 		parent.getView().getDrawingArea().repaint();
+		
+
 	}
 
 	/**

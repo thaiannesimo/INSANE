@@ -25,9 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
+import java.util.ArrayList;
+
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
@@ -64,11 +67,12 @@ public class SetPlanXYCommand implements Command {
 	 * Closes the model and exits the system.
 	 */
 	public void execute() {
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
+		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
 		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
-		parent.getView().getController().fit();
 		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
+    	parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());
+    	parent.getView().getController().fit();
+		
 	}
 
 	/**

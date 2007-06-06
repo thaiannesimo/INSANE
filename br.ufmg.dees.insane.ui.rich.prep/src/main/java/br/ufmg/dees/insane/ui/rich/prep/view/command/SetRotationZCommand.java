@@ -66,10 +66,11 @@ public class SetRotationZCommand implements Command {
    
     	double T1 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().x;
     	double T2 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().y;
-    	
-    	Translation translation1 = new Translation(-T1,-T2,0);
+    	double T3 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().z;
+   
+    	Translation translation1 = new Translation(-T1,-T2,-T3);
     	Transformation	rotation = new RotationInZ(5);
-    	Translation	translation2 = new Translation(T1,T2,0);
+    	Translation	translation2 = new Translation(T1,T2,T3);
         
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation);

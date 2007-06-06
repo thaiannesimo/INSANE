@@ -25,10 +25,10 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
+import java.awt.geom.Rectangle2D;
+
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  * This class is a implementation of the interface Command.
@@ -40,10 +40,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @see gui.command.Command
  */
 public class MoveUpCommand implements Command {
-
 	private InternalInterfacePostp parent;
-	private Translation translation;
-
 	/**
 	 * Creates new ExitCommand
 	 *
@@ -52,20 +49,18 @@ public class MoveUpCommand implements Command {
 	 */
 	public MoveUpCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
-		this.translation = new Translation(0,InternalInterfacePostp.getSetMoveStepField().getValue(),0);
 	}
-
 	public MoveUpCommand() {
-		this.translation = new Translation(0,1,0);
 	}
 
 	/**
 	 * Closes the model and exits the system.
 	 */
 	public void execute() {
-		this.translation = new Translation(0,InternalInterfacePostp.getSetMoveStepField().getValue(),0);
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
-		parent.getView().getController().compose();
+		double tv = InternalInterfacePostp.getSetMoveStepField().getValue();
+		Rectangle2D.Double ret = parent.getView().getViewState().getLimits();
+		parent.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX(),ret.getY()-tv,ret.getWidth(),ret.getHeight()-tv));
+		parent.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX(),ret.getY()-tv,ret.getWidth(),ret.getHeight()-tv));
 		parent.getView().getDrawingArea().repaint();
 	}
 

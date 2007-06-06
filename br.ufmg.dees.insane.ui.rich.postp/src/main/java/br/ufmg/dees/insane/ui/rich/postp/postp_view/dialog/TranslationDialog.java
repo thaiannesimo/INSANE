@@ -36,6 +36,7 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.geom.Rectangle2D;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
@@ -51,6 +52,7 @@ import javax.swing.WindowConstants;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.ScaleTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 
@@ -59,7 +61,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @author  Samuel Silva Penna
  */
 public class TranslationDialog extends JFrame {
-	
+
 	/**
 	 * 
 	 */
@@ -73,30 +75,28 @@ public class TranslationDialog extends JFrame {
 	private JButton closeButton;
 	private JButton scaleButton;
 	private JLabel jLabel1;
-	private JPanel centerPanel;
+	private JPanel restorePanel;
 	private DecimalField stepTextField;
 	private DecimalField scaleTextField;
 	private JSeparator jSeparator1;
 	private JSeparator jSeparator2;
 	// End of variables declaration                   
-	
+
 	private InternalInterfacePostp intFrame;
-	private Translation translation;
-	
+
 	private NumberFormat numberFormat;
-	
+
 	/** Creates new form TraslationDialog */
 	public TranslationDialog(InternalInterfacePostp parent) {
 		this.intFrame = parent;
-		this.translation = new Translation(1,1,0);
 		initComponents();
 	}
-	
+
 //	/** Creates new form TraslationDialog */
 //	public TranslationDialog() {
 //	initComponents();
 //	}
-	
+
 	/** This method is called from within the constructor to
 	 * initialize the form.
 	 * WARNING: Do NOT modify this code. The content of this method is
@@ -115,12 +115,12 @@ public class TranslationDialog extends JFrame {
 		this.setLocationRelativeTo(intFrame.getOwner());
 		this.setAlwaysOnTop(true);
 		setUpFormat();
-		
+
 		upButton = new JButton();
 		downButton = new JButton();
 		leftButton = new JButton();
 		rightButton = new JButton();
-		centerPanel = new javax.swing.JPanel();
+		restorePanel = new javax.swing.JPanel();
 		centerButton = new JButton();
 		closeButton = new JButton();
 		scaleButton = new JButton();
@@ -129,11 +129,11 @@ public class TranslationDialog extends JFrame {
 		jLabel1 = new javax.swing.JLabel();
 		jSeparator1 = new JSeparator();
 		jSeparator2 = new JSeparator();
-		
+
 		getContentPane().setLayout(null);
-		
+
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-		
+
 		upButton.setText("Up");
 		upButton.setAlignmentY(0.0F);
 		upButton.setIconTextGap(0);
@@ -141,7 +141,7 @@ public class TranslationDialog extends JFrame {
 		getContentPane().add(upButton);
 		upButton.setFont(new Font("Arial", 0, 12));
 		upButton.setBounds(75, 5, 60, 30);
-		
+
 		downButton.setText("Down");
 		downButton.setAlignmentY(0.0F);
 		downButton.setIconTextGap(0);
@@ -149,7 +149,7 @@ public class TranslationDialog extends JFrame {
 		getContentPane().add(downButton);
 		downButton.setFont(new Font("Arial", 0, 12));
 		downButton.setBounds(75, 85, 60, 30);
-		
+
 		leftButton.setText("Left");
 		leftButton.setAlignmentY(0.0F);
 		leftButton.setIconTextGap(0);
@@ -157,7 +157,7 @@ public class TranslationDialog extends JFrame {
 		getContentPane().add(leftButton);
 		leftButton.setFont(new Font("Arial", 0, 12));
 		leftButton.setBounds(5, 45, 60, 30);
-		
+
 		rightButton.setText("Right");
 		rightButton.setAlignmentY(0.0F);
 		rightButton.setIconTextGap(0);
@@ -165,37 +165,37 @@ public class TranslationDialog extends JFrame {
 		getContentPane().add(rightButton);
 		rightButton.setFont(new Font("Arial", 0, 12));
 		rightButton.setBounds(145, 45, 60, 30);
-		
-		centerPanel.setLayout(null);
-		centerPanel.setBorder(BorderFactory.createLineBorder(new Color(204, 204, 204)));
-		
-		centerButton.setText("Center");
+
+		restorePanel.setLayout(null);
+		restorePanel.setBorder(BorderFactory.createLineBorder(new Color(204, 204, 204)));
+
+		centerButton.setText("Restore");
 		centerButton.setAlignmentY(0.0F);
 		centerButton.setIconTextGap(0);
 		centerButton.setMargin(new Insets(1, 1, 1, 1));
 		centerButton.setFont(new Font("Arial", 0, 12));
-		centerPanel.add(centerButton);
+		restorePanel.add(centerButton);
 		centerButton.setBounds(10, 10, 60, 30);
-		
-		getContentPane().add(centerPanel);
-		centerPanel.setBounds(65, 35, 80, 50);
-		
+
+		getContentPane().add(restorePanel);
+		restorePanel.setBounds(65, 35, 80, 50);
+
 		closeButton.setText("Close");
 		closeButton.setFont(new Font("Arial", 0, 12));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(180, 140, 80, 25);
-		
+
 		jLabel1.setText("Set translation:");
 		getContentPane().add(jLabel1);
 		jLabel1.setBounds(230, 30, 85, 25);
-		
+
 		stepTextField.setBackground(new java.awt.Color(0, 0, 0));
 		stepTextField.setForeground(new java.awt.Color(0, 255, 0));
 		stepTextField.setText("1");
 		stepTextField.setCaretColor(new java.awt.Color(0, 255, 0));
 		getContentPane().add(stepTextField);
 		stepTextField.setBounds(320, 30, 70, 25);
-		
+
 		scaleButton.setText("SetScale");
 		scaleButton.setAlignmentY(0.0F);
 		scaleButton.setIconTextGap(0);
@@ -203,119 +203,155 @@ public class TranslationDialog extends JFrame {
 		scaleButton.setFont(new Font("Arial", 0, 12));
 		getContentPane().add(scaleButton);
 		scaleButton.setBounds(245, 60, 70, 25);
-		
+
 		scaleTextField.setBackground(new java.awt.Color(0, 0, 0));
 		scaleTextField.setForeground(new java.awt.Color(0, 255, 0));
 		scaleTextField.setText("1");
 		scaleTextField.setCaretColor(new java.awt.Color(0, 255, 0));
 		getContentPane().add(scaleTextField);
 		scaleTextField.setBounds(320, 60, 70, 25);
-		
+
 		jSeparator1.setOrientation(javax.swing.SwingConstants.VERTICAL);
 		getContentPane().add(jSeparator1);
 		jSeparator1.setBounds(220, 0, 20, 130);
-		
+
 		getContentPane().add(jSeparator2);
 		jSeparator2.setBounds(0, 130, 470, 10);
-		
-		
+
+
 		upButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
 						up();
 					}
 				});
-		
+
 		downButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
 						down();
 					}
 				});
-		
+
 		leftButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
 						left();
 					}
 				});
-		
+
 		rightButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
 						right();
 					}
 				});
-		
+
 		centerButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
-						center();
+						restore();
 					}
 				});
-		
+
 		closeButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
 						close();
 					}
 				});
-		
+
 		scaleButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
 						scale();
 					}
 				});
-		
-		
+
+
 	}// </editor-fold>                        
-	
+
 	public void close(){
 		this.dispose();
 	}
-	
+
 	public void up(){
-		this.translation = new Translation(0,this.stepTextField.getValue(),0);
-		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
-		intFrame.getView().getController().compose();
-		intFrame.getView().getDrawingArea().repaint();
+		if(this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostp){
+			InternalInterfacePostp currentIntFrame = (InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getSelectedFrame();
+			double tv = stepTextField.getValue();
+			Rectangle2D.Double ret = currentIntFrame.getView().getViewState().getLimits();
+			currentIntFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX(),ret.getY()-tv,ret.getWidth(),ret.getHeight()-tv));
+			currentIntFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX(),ret.getY()-tv,ret.getWidth(),ret.getHeight()-tv));
+			currentIntFrame.getView().getDrawingArea().repaint();
+		}
 	}
-	
+
 	public void down(){
-		this.translation = new Translation(0,-this.stepTextField.getValue(),0);
-		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
-		intFrame.getView().getController().compose();
-		intFrame.getView().getDrawingArea().repaint();
+		if(this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostp){
+			InternalInterfacePostp currentIntFrame = (InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getSelectedFrame();
+			double tv = -stepTextField.getValue();
+			Rectangle2D.Double ret = currentIntFrame.getView().getViewState().getLimits();
+			currentIntFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX(),ret.getY()-tv,ret.getWidth(),ret.getHeight()-tv));
+			currentIntFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX(),ret.getY()-tv,ret.getWidth(),ret.getHeight()-tv));
+			currentIntFrame.getView().getDrawingArea().repaint();
+		}
 	}
-	
+
 	public void left(){
-		this.translation = new Translation(-this.stepTextField.getValue(),0,0);
-		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
-		intFrame.getView().getController().compose();
-		intFrame.getView().getDrawingArea().repaint();
+		if(this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostp){
+			InternalInterfacePostp currentIntFrame = (InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getSelectedFrame();
+			double th = stepTextField.getValue();
+			Rectangle2D.Double ret = currentIntFrame.getView().getViewState().getLimits();
+			currentIntFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX()+th,ret.getY(),ret.getWidth()+th,ret.getHeight()));
+			currentIntFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX()+th,ret.getY(),ret.getWidth()+th,ret.getHeight()));
+			currentIntFrame.getView().getDrawingArea().repaint();
+		}
 	}
-	
+
 	public void right(){
-		this.translation = new Translation(this.stepTextField.getValue(),0,0);
-		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation);
-		intFrame.getView().getController().compose();
-		intFrame.getView().getDrawingArea().repaint();
+		if(this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostp){
+			InternalInterfacePostp currentIntFrame = (InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getSelectedFrame();
+			double th = -stepTextField.getValue();
+			Rectangle2D.Double ret = currentIntFrame.getView().getViewState().getLimits();
+			currentIntFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX()+th,ret.getY(),ret.getWidth()+th,ret.getHeight()));
+			currentIntFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX()+th,ret.getY(),ret.getWidth()+th,ret.getHeight()));
+			currentIntFrame.getView().getDrawingArea().repaint();
+		}
 	}
-	
-	public void center(){
-		intFrame.getView().getController().fit();
-		intFrame.getView().getController().compose();
-		intFrame.getView().getDrawingArea().repaint();
+
+	public void restore(){
+		if(this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostp){
+			InternalInterfacePostp currentIntFrame = (InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getSelectedFrame();
+			currentIntFrame.getView().getController().compose();
+			currentIntFrame.getView().getDrawingArea().setZoom(((PostpViewState)currentIntFrame.getView().getViewState()).getLimits());
+			currentIntFrame.getView().getController().fit();
+		}
 	}
-	
+
 	public void scale(){
-		ScaleTransform scale = new ScaleTransform(this.scaleTextField.getValue(),this.scaleTextField.getValue(),this.scaleTextField.getValue());
-		((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(scale);
-		intFrame.getView().getController().compose();
-		intFrame.getView().getDrawingArea().repaint();
+		if(this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostp){
+			InternalInterfacePostp currentIntFrame = (InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getSelectedFrame();
+			double scl = this.scaleTextField.getValue();
+			
+			PostpController controller = ((PostpController)currentIntFrame.getView().getController());
+			
+			double t1 = controller.getBaricenter().getCoords().x;
+			double t2 = controller.getBaricenter().getCoords().y;
+			double t3 = controller.getBaricenter().getCoords().z;
+
+	    	Translation translation1 = new Translation(-t1,-t2,-t3);
+	    	ScaleTransform scale = new ScaleTransform(scl,scl,scl);
+	    	Translation	translation2 = new Translation(t1,t2,t3);
+	    	
+	    	((PostpViewState)currentIntFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
+	    	((PostpViewState)currentIntFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(scale);
+	    	((PostpViewState)currentIntFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+	    	
+	    	currentIntFrame.getView().getController().compose();
+	    	currentIntFrame.getView().getDrawingArea().repaint();
+		}
 	}
-	
+
 	/**
 	 * Sets the number formater
 	 */
@@ -323,9 +359,9 @@ public class TranslationDialog extends JFrame {
 		numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
-	
-	
-	
+
+
+
 //	/**
 //	* @param args the command line arguments
 //	*/
@@ -336,8 +372,8 @@ public class TranslationDialog extends JFrame {
 //	}
 //	});
 //	}
-	
-//************************************************************************************************	
+
+//	************************************************************************************************	
 }//endo of this class
 
 
