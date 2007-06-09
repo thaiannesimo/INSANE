@@ -93,6 +93,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiDivide", "Divide..."},
 		{"uiReflexion", "Reflexion..."},
 		{"uiRotation", "Rotation..."},
+		{"uiScale", "Scale..."},
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Inquiry"},
@@ -132,6 +133,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiCopy", "Copy"},
 		{"uiPaste", "Paste"},
 		{"uiErase", "Erase"},
+		{"uiCancel", "Cancel"},
 		
 		// Menu Select
 		{"uiMnuSelect", "Select"},
@@ -151,17 +153,17 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiShowSelected", "Show Elements Selected"},
 		{"uiHideSelected", "Hide Elements Selected"},
 		{"uiShowAll", "Show All"},
-		{"uiWindow", "Window"},
-		{"uiIn", "In"},
-		{"uiOut", "Out"},
-		{"uiExtents", "Extents"},
-		{"uiAll", "All"},
-		{"uiLast", "Last"},
+		{"uiWindow", "Zoom Window"},
+		{"uiIn", "Zoom In"},
+		{"uiOut", "Zoom Out"},
+		{"uiExtents", "Zoom Extents"},
+		{"uiAll", "Zoom All"},
+		{"uiLast", "Zoom Previous"},
 		{"uiRedraw", "Redraw"},
 		{"uiProjectionXY", "Projection in XY plane"},
 		{"uiProjectionXZ", "Projection in XZ plane"},
 		{"uiProjectionYZ", "Projection in YZ plane"},
-		{"uiIsometricView", "Isometric"},
+		{"uiIsometricView", "Perspective"},
 		{"uiRotateinXaxis", "Rotate in X axis"},
 		{"uiRotateinYaxis", "Rotate in Y axis"},
 		{"uiRotateinZaxis", "Rotate in Z axis"},
@@ -175,6 +177,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"btnOk", "Ok"},
 		{"btnCancel", "Cancel"},
 		{"btnClose", "Close"},
+		{"btnExample", "Example"},
 
 		//Modules buttons
 		{"modGeometry", "Geometry"},
@@ -187,8 +190,11 @@ public class UiRichPrep extends ListResourceBundle {
 //------------------------------------------------------------------------------	
 		
 	    // Dialog messages
-		{"dlgAlertMsg", "Alert Message"},
+		{"dlgAlertMsg1", "Alert Message"},
+		{"dlgAlertMsg2", "A value is not valid. Verify!"},
 		{"dlgErrorMsg", "Error Message."},
+		{"dlgInfoMsg", "Information"},
+		{"dlgSelectMsg", "Select any elements."},
 		
 		//Bug report dialog
 		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},
@@ -217,10 +223,18 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgRotate_msg2", "Rotation angle:"},
 		{"dlgRotate_msg3", "Delete the original objects."},
 		{"dlgRotate_msg4", "Rotate axis"},
-		{"dlgRotate_msg5", "Details"},
-		{"dlgRotate_msg7", "degress."},
+		{"dlgRotate_msg5", "Axis position"},
+		{"dlgRotate_msg6", "Details"},
+		{"dlgRotate_msg7", "degrees"},
 		
+		
+		// Scale Dialog
+		{"dlgScale_msg1", "Escale"},
+		{"dlgScale_msg2", "Scale factor"},
+		{"dlgScale_msg3", "Base point"},
+		{"dlgScale_msg4", "Uniform Scale"},
 	
+		
 		// ModelSelection Dialog
 		{"dlgMdlSelect_msg1", "Models and Views"},
 		{"dlgMdlSelect_msg2", "The current model is  "},
@@ -248,6 +262,21 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMdlSelect_btn4", "Close View"},
 		{"dlgMdlSelect_btn5", "Close All"},
 		{"dlgMdlSelect_btn6", "Close Model"},
+		
+		
+		// FrameGenerator Dialog
+		{"dlgFrameGen_msg1", "Draw a frame 2D / 3D"},
+		{"dlgFrameGen_msg2", "Number of Columns"},
+		{"dlgFrameGen_msg3", "Number of Levels"},
+		{"dlgFrameGen_msg4", "Number of Z Planes"},
+		{"dlgFrameGen_msg5", "Width"},
+		{"dlgFrameGen_msg6", "Height"},
+		{"dlgFrameGen_msg7", "Deep"},
+		{"dlgFrameGen_msg8", "Features"},
+		{"dlgFrameGen_msg9", "Start At"},
+		{"dlgFrameGen_msg10", ""},
+		{"dlgFrameGen_msg11", ""},
+		
 		
 //------------------------------------------------------------------------------
 //                          Commands

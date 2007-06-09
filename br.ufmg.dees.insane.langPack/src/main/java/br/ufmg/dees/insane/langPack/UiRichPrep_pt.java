@@ -83,20 +83,21 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		//Menu Modify
 		{"uiMnuModify", "Modificar"},
-		{"uiParallel", "Cï¿½pias parallelas..."},
+		{"uiParallel", "Cópias parallelas..."},
 		{"uiMove", "Mover Arestas..."},
-		{"uiMoveNodes", "Mover Vï¿½rtices..."},
+		{"uiMoveNodes", "Mover Vértices..."},
 		{"uiBreakAt", "Quebrar em..."},
 		{"uiJoin", "Juntar duas arestas"},
 		{"uiDivide", "Dividir..."},
 		{"uiReflexion", "Espelhar..."},
 		{"uiRotation", "Rotacionar..."},
+		{"uiScale", "Escalar..."},
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Investigar"},
 		{"uiSelectElement", "Elemento Selecionado"},
-		{"uiDistance", "Distï¿½ncia"},
-		{"uiPlanarSubdivision", "Subdivisï¿½o Planar..."},
+		{"uiDistance", "Distância"},
+		{"uiPlanarSubdivision", "Subdivisão Planar..."},
 		
 		//Menu Window
 		{"uiMnuWindow", "Janela"},
@@ -106,19 +107,19 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Menu Settings
 		{"uiMnuSettings", "Atribuir"},
 		{"uiToolBars", "Barras de Ferramentas"},
-		{"uiGridSpacing", "Espaï¿½amento da Grade"},
-		{"uiDrawingArea", "ï¿½rea de desenho..." },
-		{"uiVEF","Vï¿½rtices / Arestas / Faces..." },
+		{"uiGridSpacing", "Espaçamento da Grade"},
+		{"uiDrawingArea", "Área de desenho..." },
+		{"uiVEF","Vértices / Arestas / Faces..." },
 		
 		// Menu Draw
 		{"uiMnuDraw", "Desenhar"},
-		{"uiVertex", "Vï¿½rtice"},
+		{"uiVertex", "Vértice"},
 		{"uiEdge", "Aresta"},
 		{"uiFace", "Face"},
-		{"uiRegion", "Regiï¿½o"},
+		{"uiRegion", "Região"},
 		{"uiPolyline", "MultiAresta"},
 		{"uiRectangle", "Retangulo"},
-		{"uiQuadraticCurve", "Curva Quadrï¿½tica"},
+		{"uiQuadraticCurve", "Curva Quadrática"},
 		{"uiCubicCurve", "Curva Cubica"},
 		{"uiFrame", "Quadro 2d / 3d..."},
 		
@@ -130,15 +131,16 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiCopy", "Copiar"},
 		{"uiPaste", "Colar"},
 		{"uiErase", "Apagar"},
+		{"uiCancel", "Cancelar"},
 		
 		// Menu Select
 		{"uiMnuSelect", "Selecionar"},
 		{"uiSelect", "Um por um"},
-		{"uiSelectByLine", "Atravï¿½s de uma Linha"},
-		{"uiSelectByWindow", "Atravï¿½s de uma Janela"},
+		{"uiSelectByLine", "Através de uma Linha"},
+		{"uiSelectByWindow", "Através de uma Janela"},
 		{"uiSelectAllFaces", "Todas as Faces"},
 		{"uiSelectAllEdges", "Todas as Arestas"},
-		{"uiSelectAllVertex", "Todos os Vï¿½rtices"},
+		{"uiSelectAllVertex", "Todos os Vértices"},
 		{"uiSelectAll", "Todos os elementos"},
 		{"uiUnselectAll", "Desmarcar Todos"},
 		
@@ -150,21 +152,21 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiShowSelected", "Mostra os Elementos Selecionados"},
 		{"uiHideSelected", "Esconde os Elementos Selecionados"},
 		{"uiShowAll", "Mostra Todos"},
-		{"uiWindow", "Janela"},
-		{"uiIn", "Mais"},
-		{"uiOut", "Menos"},
-		{"uiExtents", "Extensï¿½o"},
-		{"uiAll", "Todos"},
-		{"uiLast", "ï¿½ltimo"},
+		{"uiWindow", "Aproximar com Janela"},
+		{"uiIn", "Aproximar Mais"},
+		{"uiOut", "Afastar"},
+		{"uiExtents", "Enquadrar nos extremos"},
+		{"uiAll", "Enquadrar nos limites"},
+		{"uiLast", "Última aproximação"},
 		{"uiRedraw", "Redesenha"},
-		{"uiProjectionXY", "Projeï¿½ï¿½o no plano XY"},
-		{"uiProjectionXZ", "Projeï¿½ï¿½o no plano XZ"},
-		{"uiProjectionYZ", "Projeï¿½ï¿½o no plano YZ"},
-		{"uiIsometricView", "Isomï¿½trica"},
-		{"uiRotateinXaxis", "Rotaï¿½ï¿½o no eixo X"},
-		{"uiRotateinYaxis", "Rotaï¿½ï¿½o no eixo Y"},
-		{"uiRotateinZaxis", "Rotaï¿½ï¿½o no eixo Z"},
-		{"uiTransfor", "Transformaï¿½ï¿½es..."},
+		{"uiProjectionXY", "Projeção no plano XY"},
+		{"uiProjectionXZ", "Projeção no plano XZ"},
+		{"uiProjectionYZ", "Projeção no plano YZ"},
+		{"uiIsometricView", "Perspectiva"},
+		{"uiRotateinXaxis", "Rotação no eixo X"},
+		{"uiRotateinYaxis", "Rotação no eixo Y"},
+		{"uiRotateinZaxis", "Rotação no eixo Z"},
+		{"uiTransfor", "Transformações..."},
 		
 //------------------------------------------------------------------------------
 //                          Buttons
@@ -174,6 +176,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnOk", "Aceitar"},
 		{"btnCancel", "Cancelar"},
 		{"btnClose", "Fechar"},
+		{"btnExample", "Exemplo"},
 
 		//Modules buttons
 		{"modGeometry", "Geometria"},
@@ -186,8 +189,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 //------------------------------------------------------------------------------
 		
 	    // Dialog messages
-		{"dlgAlertMsg", "Mensagem de Alerta"},
+		{"dlgAlertMsg1", "Mensagem de Alerta"},
+		{"dlgAlertMsg2", "Um valor não é válido. Verifique!"},
 		{"dlgErrorMsg", "Mensagem de Erro."},
+		{"dlgInfoMsg", "Informação"},
+		{"dlgSelectMsg", "Selecione alguns elementos."},
 		
 		//Bug report dialog
 		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},
@@ -212,17 +218,22 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Rotate Dialog
 		{"dlgRotate_msg1", "Rotacionar"},
-		{"dlgRotate_msg2", "ï¿½ngulo de rotaï¿½ï¿½o:"},
+		{"dlgRotate_msg2", "Ângulo de rotação:"},
 		{"dlgRotate_msg3", "Apagar objetos selecionados."},
-		{"dlgRotate_msg4", "Eixo de rotaï¿½ï¿½o"},
-		{"dlgRotate_msg5", "Detalhes"},
-		{"dlgRotate_msg6", "O valor nï¿½o ï¿½ vï¿½lido."},
-		{"dlgRotate_msg7", "graus."},
-
+		{"dlgRotate_msg4", "Eixo de rotação"},
+		{"dlgRotate_msg5", "Posição do eixo"},
+		{"dlgRotate_msg6", "Detalhes"},
+		{"dlgRotate_msg7", "graus"},
+		
+		// Scale Dialog
+		{"dlgScale_msg1", "Escalar"},
+		{"dlgScale_msg2", "Fator de escala"},
+		{"dlgScale_msg3", "Ponto base"},
+		{"dlgScale_msg4", "Escala Uniforme"},
 
 		// ModelSelection Dialog
 		{"dlgMdlSelect_msg1", "Modelos e Vistas"},
-		{"dlgMdlSelect_msg2", "O modelo atual ï¿½  "},
+		{"dlgMdlSelect_msg2", "O modelo atual é  "},
 		{"dlgMdlSelect_msg3", "Nova vista"},
 		{"dlgMdlSelect_msg4", " Vistas"},
 		{"dlgMdlSelect_msg5", "Uma vista"},
@@ -240,65 +251,79 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMdlSelect_msg17", "Todas as vistas do"},
 		{"dlgMdlSelect_msg18", "foram fechadas."},
 		{"dlgMdlSelect_msg19", " Modelos "},
-		{"dlgMdlSelect_msg20", "Opï¿½ï¿½es"},
+		{"dlgMdlSelect_msg20", "Opções"},
 		{"dlgMdlSelect_btn1", "Nova Vista..."},
 		{"dlgMdlSelect_btn2", "Para Frente"},
 		{"dlgMdlSelect_btn3", "Renomear..."},
 		{"dlgMdlSelect_btn4", "Fechar Vista"},
 		{"dlgMdlSelect_btn5", "Fechar Todas"},
 		{"dlgMdlSelect_btn6", "Fechar Modelo"},
+		
+		
+		// FrameGenerator Dialog
+		{"dlgFrameGen_msg1", "Desenha um quadro 2D / 3D"},
+		{"dlgFrameGen_msg2", "Número de Colunas"},
+		{"dlgFrameGen_msg3", "Número de Níveis"},
+		{"dlgFrameGen_msg4", "Número de planos Z"},
+		{"dlgFrameGen_msg5", "Largura"},
+		{"dlgFrameGen_msg6", "Altura"},
+		{"dlgFrameGen_msg7", "Profundidade"},
+		{"dlgFrameGen_msg8", "Características"},
+		{"dlgFrameGen_msg9", "Posicionar em"},
+		{"dlgFrameGen_msg10", ""},
+		{"dlgFrameGen_msg11", ""},
 
 //------------------------------------------------------------------------------
 //                            Commands
 //------------------------------------------------------------------------------
 		
 		// Command Draw Line
-		{"cmdLine_msg0", "Desenhando Mï¿½ltiplas Arestas..."},
+		{"cmdLine_msg0", "Desenhando Múltiplas Arestas..."},
 		{"cmdLine_msg1", "Desenhando Arestas..."},
-		{"cmdLine_msg2", "Indique o primeiro vï¿½rtice..."},
-		{"cmdLine_msg3", "Indique o prï¿½ximo vï¿½rtice..."},
+		{"cmdLine_msg2", "Indique o primeiro vértice..."},
+		{"cmdLine_msg3", "Indique o próximo vértice..."},
 		{"cmdLine_msg4", "Existente: "},
-		{"cmdLine_msg5", "Vï¿½rtice adicionado em "},
-		{"cmdLine_msg6", "Inserir vï¿½rtice na aresta "},
-		{"cmdLine_msg7", "Indique o segundo vï¿½rtice: "},
-		{"cmdLine_msg8", "O vï¿½rtice deve ser diferente..."},
-		{"cmdLine_msg9", "Impossï¿½vel. Jï¿½ existe uma aresta entre estes vï¿½rtices!"},
+		{"cmdLine_msg5", "Vértice adicionado em "},
+		{"cmdLine_msg6", "Inserir vértice na aresta "},
+		{"cmdLine_msg7", "Indique o segundo vértice: "},
+		{"cmdLine_msg8", "O vértice deve ser diferente..."},
+		{"cmdLine_msg9", "Impossível. Já existe uma aresta entre estes vértices!"},
 		
 		// Command Draw Point
-		{"cmdPoint_msg1", "Um vï¿½rtice foi adicionado em:  "},
-		{"cmdPoint_msg2", "Este vï¿½rtice jï¿½ existe no modelo."},
-		{"cmdPoint_msg3", "Jï¿½ existe um vï¿½rtice nesta posiï¿½ï¿½o."},
-		{"cmdPoint_msg4", "Inserindo vï¿½rtices... "},
+		{"cmdPoint_msg1", "Um vértice foi adicionado em:  "},
+		{"cmdPoint_msg2", "Este vértice já existe no modelo."},
+		{"cmdPoint_msg3", "Já existe um vértice nesta posição."},
+		{"cmdPoint_msg4", "Inserindo vértices... "},
 		
 		//Command Cancel
-		{"cmdSelectRepeat_msg1", "[ botï¿½o esquerdo = Seleciona  /  botï¿½o direito = Repete o ï¿½ltimo comando ]."},
-		{"cmdAddPtCancel_msg2",  "  [ botï¿½o esquerdo = Adiciona Ponto  /  botï¿½o direito = Cancela ]."},		
+		{"cmdSelectRepeat_msg1", "[ botão esquerdo = Seleciona  /  botão direito = Repete o último comando ]."},
+		{"cmdAddPtCancel_msg2",  "  [ botão esquerdo = Adiciona Ponto  /  botão direito = Cancela ]."},		
 		
 		//Command Draw Rectangle
-		{"cmdRectangle_msg1", "Retï¿½ngulo: Primeiro Canto..."},
-		{"cmdRectangle_msg2", "Retï¿½ngulo: Outro Canto (Botï¿½o Direito para Cancelar)."},
+		{"cmdRectangle_msg1", "Retângulo: Primeiro Canto..."},
+		{"cmdRectangle_msg2", "Retângulo: Outro Canto (Botão Direito para Cancelar)."},
 		
 		//Command Draw Face
 		{"cmdFace_msg1", "Face: Primeiro Canto..."},
-		{"cmdFace_msg2", "Face: Outro Canto (Botï¿½o Direito para Cancelar)."},
+		{"cmdFace_msg2", "Face: Outro Canto (Botão Direito para Cancelar)."},
 		
 		// Command Snap
 		{"cmdSnap_msg1", "A captura foi ativada novamente."},
 				
 		// Command Select
-		{"cmdSelect_msg0", "[ Botï¿½o Direito:  muda para o modo de seleï¿½ï¿½o por janela ]"},
-		{"cmdSelect_msg1", "[ Botï¿½o Direito:  muda para o modo de seleï¿½ï¿½o individual ]"},
-		{"cmdSelect_msg2", "Seleï¿½ï¿½o atravï¿½s de uma linha:  Indique o ponto inicial..."},
-		{"cmdSelect_msg3", "Seleï¿½ï¿½o atravï¿½s de uma linha:  Indique o ponto final."},
+		{"cmdSelect_msg0", "[ Botão Direito:  muda para o modo de seleção por janela ]"},
+		{"cmdSelect_msg1", "[ Botão Direito:  muda para o modo de seleção individual ]"},
+		{"cmdSelect_msg2", "Seleção através de uma linha:  Indique o ponto inicial..."},
+		{"cmdSelect_msg3", "Seleção através de uma linha:  Indique o ponto final."},
 		{"cmdSelect_msg4", " objetos foram selecionados."},
-		{"cmdSelect_msg5", "A linha nï¿½o intercepta nenhum elemento."},
-		{"cmdSelect_msg6", "Seleï¿½ï¿½o por Janela:  Indique o primeiro canto..."},
-		{"cmdSelect_msg7", "Seleï¿½ï¿½o por Janela:  Indique o outro canto."},
+		{"cmdSelect_msg5", "A linha não intercepta nenhum elemento."},
+		{"cmdSelect_msg6", "Seleção por Janela:  Indique o primeiro canto..."},
+		{"cmdSelect_msg7", "Seleção por Janela:  Indique o outro canto."},
 		{"cmdSelect_msg8", "Todos os elementos foram selecionados."},
 		{"cmdSelect_msg9", "Todos as arestas foram selecionadas."},
 		{"cmdSelect_msg10", "Todos as faces foram selecionadas."},
-		{"cmdSelect_msg11", "Todos os vï¿½rtices foram selecionados."},
-		{"cmdSelect_msg12", "As seleï¿½ï¿½es foram removidas."},
+		{"cmdSelect_msg11", "Todos os vértices foram selecionados."},
+		{"cmdSelect_msg12", "As seleções foram removidas."},
 		{"cmdSelect_msg13", "Selecione objetos:  "},
 		
 		// Command New

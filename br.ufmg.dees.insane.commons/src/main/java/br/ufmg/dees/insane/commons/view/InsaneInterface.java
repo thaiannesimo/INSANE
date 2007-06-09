@@ -197,7 +197,7 @@ public class InsaneInterface extends Interface {
 		// Makes the East Toolbar
         toolPanelE.removeAll();
 		toolPanelE.setLayout(new BoxLayout(toolPanelE, BoxLayout.Y_AXIS));
-		toolPanelE.setPreferredSize(new Dimension(40,100));
+		toolPanelE.setPreferredSize(new Dimension(35,100));
         
         // Makes the West Toolbar
         toolPanelW.removeAll();
