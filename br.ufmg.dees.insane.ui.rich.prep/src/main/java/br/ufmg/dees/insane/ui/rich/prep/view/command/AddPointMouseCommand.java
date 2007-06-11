@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.opeuler.OpEulerMVFS;
 
 /**
  * A command to add points using the mouse to enter its coords.
