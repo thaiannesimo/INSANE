@@ -27,7 +27,7 @@
  *
  */
 
-package br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliary;
+package br.ufmg.dees.insane.ui.rich.prep.view.command.support;
 
 import java.util.ArrayList;
 import java.util.LinkedList;

@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators;
+package br.ufmg.dees.insane.ui.rich.prep.view.command.opeuler;
 
 import java.util.LinkedList;
 
