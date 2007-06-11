@@ -54,8 +54,10 @@ public class RedoCommand implements Command {
 	*@param cmd The command to be added.
 	*/
     public void add(Command cmd) {
-        if (!(cmd instanceof RedoCommand)) {
+        if (!(cmd instanceof RedoCommand)) 
+        {
             redoList.add(cmd);
+            parent.getActiveInternalFrame().setStateUndoRedo();
         }
     }
     
@@ -69,7 +71,8 @@ public class RedoCommand implements Command {
 //*****************************************************************************
 	
 	/** Execute method. */
-    public void execute() {
+    public void execute()
+    {
         int index = redoList.size() - 1;
         if (index >= 0) {
             Command cmd = (Command)redoList.get(index);
@@ -77,14 +80,14 @@ public class RedoCommand implements Command {
             cmd.redo();
             redoList.remove(index);
             parent.repaint();
+        	parent.getActiveInternalFrame().setStateUndoRedo();
         }
-        else {
+        else 
+        {
+        	parent.nothingToRedo();
 			parent.addOutputText("Nothing to redo.");
+			parent.getActiveInternalFrame().setStateUndoRedo();
 		}
-		
-        if (redoList.size() == 0) {
-            parent.nothingToRedo();
-        }
     }
     
 //  ****************************************************************************

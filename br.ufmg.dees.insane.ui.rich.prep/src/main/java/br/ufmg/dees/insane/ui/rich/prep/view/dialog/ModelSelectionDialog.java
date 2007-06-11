@@ -59,6 +59,7 @@ import javax.swing.event.ListSelectionListener;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
+import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -81,7 +82,7 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
 	
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
-    private JButton btn_Close;
+    private CmdButton btn_Close;
 	private InsaneInterface frame;
 	private JPanel panelModel = new JPanel();
 	private JPanel panelView = new JPanel();
@@ -110,7 +111,7 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
     	
     	this.frame = (InsaneInterface)owner;
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-        
+
         this.setTitle(bundle.getString("dlgMdlSelect_msg1"));
 
         if (ModelList.modelList.size() == 0)
@@ -118,12 +119,6 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
         else
         	current = ModelList.modelList.get(0);
         
-        this.setDimensionComponent(this, new Dimension(380,270));
-        this.setLocationRelativeTo(frame); 
-        this.setResizable(false);
-        this.setModal(true);
-        this.validate();
-        this.setAlwaysOnTop(true);
         initialize();
     }
     
@@ -132,6 +127,10 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
     /** Initializes the components (buttons, panels...). */
     private void initialize()
     {
+        this.setDimensionComponent(this, new Dimension(380,270));
+        this.setLocationRelativeTo(frame); 
+        this.setResizable(false);
+        this.validate();
         container = getContentPane();
         container.setLayout(new BorderLayout());
         container.add(getPanelModel(),  BorderLayout.WEST);
@@ -195,14 +194,14 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
        panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") + " [ " + nViewsMdl + " ] "));
        panelViewList = new JList(modelViewsName);
        panelViewList.setSize(250,200);
-     	panelViewList.setBackground(Color.WHITE);
+       panelViewList.setBackground(Color.WHITE);
        panelViewList.setForeground(Color.BLACK);
-     	panelViewList.setVisibleRowCount(5);
-     	panelViewList.setFixedCellHeight(20);
-     	panelViewList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-     	panelViewList.setAutoscrolls(true); 
-     	panelScrollView  = new JScrollPane(panelViewList);
-     	panelView.add(panelScrollView);
+       panelViewList.setVisibleRowCount(5);
+       panelViewList.setFixedCellHeight(20);
+       panelViewList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+       panelViewList.setAutoscrolls(true); 
+       panelScrollView  = new JScrollPane(panelViewList);
+       panelView.add(panelScrollView);
 
 		return panelView;    	 
     }    
@@ -242,9 +241,9 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
 		panelButtons1.add(deleteModelBtn);
 		
         // -------------------------------------------------------------------		
-    	Dimension dimButtons = new Dimension(85,25);
+    	Dimension dimButtons = new Dimension(120,25);
     	
-        btn_Close = new JButton(bundle.getString("btnClose"));
+        btn_Close = new CmdButton(bundle.getString("btnClose"));
         this.setDimensionComponent(btn_Close, dimButtons);
         btn_Close.addActionListener(this);
 
@@ -586,70 +585,64 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
     /** Closes the Model. */
     private void closeModel(GeoPrepModel model)
     {
-		String msg = "Close the  [ " + model.getName() + " ]  and its views ?";
-		int resp = JOptionPane.showConfirmDialog(null, msg, "Confirmation", 0);
-	
-		if (resp == 0)
-		{
-			if (model.isModified() == true)
-			{
-				int value = 10;
-				value = JOptionPane.showConfirmDialog(frame,
-						"Save the changes in " + model.getName() + " before close it ?", "Save changes and Close",
-						JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-        
-				if (value == JOptionPane.YES_OPTION)
-				{
-					SaveOnExitCommand save = new SaveOnExitCommand(frame, model);
-					save.execute();
-				}
-			}
-    	
-			JInternalFrame[] desktopViews = frame.getDesktop().getAllFrames();
-			int nViewsDtk = desktopViews.length;
-			InternalInterface view;
-		
-			for (int k=0; k<nViewsDtk; k++)
-			{
-				view = (InternalInterface)desktopViews[k];
-				
-				if (view instanceof InternalInterfacePrep)
-				{
-					if ( ((InternalInterfacePrep)view).getModel().equals(model) == true)
-						frame.getDesktop().remove(view);
-				}
-			}
-			model.deleteObservers();
-			ModelList.modelList.remove(model);
-			
-			frame.getDesktop().repaint();
-			frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
-			
-			desktopViews = frame.getDesktop().getAllFrames();
-			
-			if (desktopViews.length != 0)
-			{
-				InternalInterface currentView = (InternalInterface)desktopViews[0];
-				try{
-					currentView.setSelected(true);
-				}catch (PropertyVetoException e){
-					e.printStackTrace();
-				}
-			}
-			
-			if (ModelList.modelList.size() == 0)
-			{
-				frame.getStatusBar().disableStateButtons();
-				frame.getItemClose().setCommand(new DoesNothingCommand());
-		  		frame.getItemSave().setCommand(new DoesNothingCommand());
-		  		frame.getItemSaveAs().setCommand(new DoesNothingCommand());
-				if (desktopViews.length == 0)
-				{
-					frame.setInitialInterface();
-					frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_NONE);
-				}
-			}
-		}
+    	if (model.isModified() == true)
+    	{
+    		int value = 10;
+    		value = JOptionPane.showConfirmDialog(frame,
+    				"Save the changes in " + model.getName() + " before close it ?", "Save changes and Close",
+    				JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+    		if (value == JOptionPane.YES_OPTION)
+    		{
+    			SaveOnExitCommand save = new SaveOnExitCommand(frame, model);
+    			save.execute();
+    		}
+    	}
+
+    	JInternalFrame[] desktopViews = frame.getDesktop().getAllFrames();
+    	int nViewsDtk = desktopViews.length;
+    	InternalInterface view;
+
+    	for (int k=0; k<nViewsDtk; k++)
+    	{
+    		view = (InternalInterface)desktopViews[k];
+
+    		if (view instanceof InternalInterfacePrep)
+    		{
+    			if ( ((InternalInterfacePrep)view).getModel().equals(model) == true)
+    				frame.getDesktop().remove(view);
+    		}
+    	}
+    	model.deleteObservers();
+    	ModelList.modelList.remove(model);
+
+    	frame.getDesktop().repaint();
+    	frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
+
+    	desktopViews = frame.getDesktop().getAllFrames();
+
+    	if (desktopViews.length != 0)
+    	{
+    		InternalInterface currentView = (InternalInterface)desktopViews[0];
+    		try{
+    			currentView.setSelected(true);
+    		}catch (PropertyVetoException e){
+    			e.printStackTrace();
+    		}
+    	}
+
+    	if (ModelList.modelList.size() == 0)
+    	{
+    		frame.getStatusBar().disableStateButtons();
+    		frame.getItemClose().setCommand(new DoesNothingCommand());
+    		frame.getItemSave().setCommand(new DoesNothingCommand());
+    		frame.getItemSaveAs().setCommand(new DoesNothingCommand());
+    		if (desktopViews.length == 0)
+    		{
+    			frame.setInitialInterface();
+    			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_NONE);
+    		}
+    	}
     }        
 	
 //  ****************************************************************************

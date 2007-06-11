@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004
  * @see gui.command.AAAcommand
- * @version 18/05/2007
+ * @version 10/06/2007
  */
 public class CloseCommand implements Command {
     
@@ -83,70 +83,66 @@ public class CloseCommand implements Command {
     /** Closes the Model. */
     private void closeModel(GeoPrepModel model)
     {
-		String msg = "Close the  [ " + model.getName() + " ]  and its views ?";
-		int resp = JOptionPane.showConfirmDialog(null, msg, "Confirmation", 0);
-	
-		if (resp == 0)
-		{
-			if (model.isModified() == true)
-			{
-				int value = 10;
-				value = JOptionPane.showConfirmDialog(frame,
-						"Save the changes in " + model.getName() + " before close it ?", "Save changes and Close",
-						JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-        
-				if (value == JOptionPane.YES_OPTION)
-				{
-					SaveOnExitCommand save = new SaveOnExitCommand(frame, model);
-					save.execute();
-				}
-			}
-    	
-			JInternalFrame[] desktopViews = frame.getDesktop().getAllFrames();
-			int nViewsDtk = desktopViews.length;
-			InternalInterface view;
-		
-			for (int k=0; k<nViewsDtk; k++)
-			{
-				view = (InternalInterface)desktopViews[k];
-				
-				if (view instanceof InternalInterfacePrep)
-				{
-					if ( ((InternalInterfacePrep)view).getModel().equals(model) == true)
-						frame.getDesktop().remove(view);
-				}
-			}
-			model.deleteObservers();
-			ModelList.modelList.remove(model);
-			
-			frame.getDesktop().repaint();
-			frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
-			
-			desktopViews = frame.getDesktop().getAllFrames();
-			
-			if (desktopViews.length != 0)
-			{
-				InternalInterface currentView = (InternalInterface)desktopViews[0];
-				try{
-					currentView.setSelected(true);
-				}catch (PropertyVetoException e){
-					e.printStackTrace();
-				}
-			}
-			
-			if (ModelList.modelList.size() == 0)
-			{
-				frame.getStatusBar().disableStateButtons();
-				frame.getItemClose().setCommand(new DoesNothingCommand());
-		  		frame.getItemSave().setCommand(new DoesNothingCommand());
-		  		frame.getItemSaveAs().setCommand(new DoesNothingCommand());
-				if (desktopViews.length == 0)
-				{
-					frame.setInitialInterface();
-					frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_NONE);
-				}
-			}
-		}
+
+    	if (model.isModified() == true)
+    	{
+    		int value = 10;
+    		value = JOptionPane.showConfirmDialog(frame,
+    				"Save the changes in " + model.getName() + " before close it ?", "Save changes and Close",
+    				JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+    		if (value == JOptionPane.YES_OPTION)
+    		{
+    			SaveOnExitCommand save = new SaveOnExitCommand(frame, model);
+    			save.execute();
+    		}
+    	}
+
+    	JInternalFrame[] desktopViews = frame.getDesktop().getAllFrames();
+    	int nViewsDtk = desktopViews.length;
+    	InternalInterface view;
+
+    	for (int k=0; k<nViewsDtk; k++)
+    	{
+    		view = (InternalInterface)desktopViews[k];
+
+    		if (view instanceof InternalInterfacePrep)
+    		{
+    			if ( ((InternalInterfacePrep)view).getModel().equals(model) == true)
+    				frame.getDesktop().remove(view);
+    		}
+    	}
+    	model.deleteObservers();
+    	ModelList.modelList.remove(model);
+
+    	frame.getDesktop().repaint();
+    	frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
+
+    	desktopViews = frame.getDesktop().getAllFrames();
+
+    	if (desktopViews.length != 0)
+    	{
+    		InternalInterface currentView = (InternalInterface)desktopViews[0];
+    		try{
+    			currentView.setSelected(true);
+    		}catch (PropertyVetoException e){
+    			e.printStackTrace();
+    		}
+    	}
+
+    	if (ModelList.modelList.size() == 0)
+    	{
+    		frame.getStatusBar().disableStateButtons();
+    		frame.getItemClose().setCommand(new DoesNothingCommand());
+    		frame.getItemSave().setCommand(new DoesNothingCommand());
+    		frame.getItemSaveAs().setCommand(new DoesNothingCommand());
+    		if (desktopViews.length == 0)
+    		{
+    			frame.setInitialInterface();
+    			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_NONE);
+    		}
+    	}
+
     }    
 	
 //  ****************************************************************************

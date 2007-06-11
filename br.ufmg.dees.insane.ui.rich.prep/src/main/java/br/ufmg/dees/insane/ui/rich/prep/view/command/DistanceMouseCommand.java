@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
 import java.text.NumberFormat;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -43,7 +44,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 15/05/2007
+ * @version 09/06/2007
  * 
  */
 public class DistanceMouseCommand implements Command, Cloneable {
@@ -55,6 +56,7 @@ public class DistanceMouseCommand implements Command, Cloneable {
     private int clicks = 0;
     private IPoint3d last, p3d;
     private Point pView;
+    private ResourceBundle bundle;
     
 //*****************************************************************************
 	
@@ -73,14 +75,15 @@ public class DistanceMouseCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea(); 
+        bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	
-        // remove as marcas de sele��o
+        // remove as marcas de selecao
     	controller.unSelectAll();
     	
     	// contador de cliques do mouse
         clicks++;
         
-        // captura um ponto da �rea de desenho
+        // captura um ponto da area de desenho
         this.getPoint();
 
         
@@ -92,7 +95,7 @@ public class DistanceMouseCommand implements Command, Cloneable {
             pl.setInitialPoint(pView);
 			da.setMovedCommand(pl);
             da.setRepainting(true);
-        	frame.getStatusBar().addText("Distance >> Especify the second point: ");
+        	frame.getStatusBar().addText(bundle.getString("cmdDistance_msg2"));
         }
         // define o ponto final
         else
@@ -103,12 +106,12 @@ public class DistanceMouseCommand implements Command, Cloneable {
 				da.setRepainting(false);
 				da.setShape(null);
 				frame.getStatusBar().addText(this.getGeoInfo(last, p3d));
-				frame.getStatusBar().addText("Distance >> Especify the first point...");
+				frame.getStatusBar().addText(bundle.getString("cmdDistance_msg1"));
 			}
 			else
 			{
-				frame.getStatusBar().addText("The point must be diferent...");
-				frame.getStatusBar().addText("Distance >> Especify the second point.");
+				frame.getStatusBar().addText(bundle.getString("cmdDistance_msg3"));
+				frame.getStatusBar().addText(bundle.getString("cmdDistance_msg2"));
 				clicks--;
 			}
 		}// else
@@ -128,14 +131,14 @@ public class DistanceMouseCommand implements Command, Cloneable {
     	if (vStart != null)
     	{
     		p3d = vStart.getCoords();
-        	msg = "Vertex:  " + InquiryView.getCoordsStr(vStart);
+        	msg = InquiryView.getCoordsStr(vStart, bundle);
     	}
     	else
     	{
     		p3d = new IPoint3d(da.getWorldPoint(pView));
-    		msg = "Point:  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) ";
+    		msg = bundle.getString("cmdDistance_msg5") + "(" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) ";
     	}
-    	frame.getStatusBar().addText(msg);    	
+    	frame.getStatusBar().addText(msg);
     }
     
 //  ****************************************************************************
@@ -151,7 +154,7 @@ public class DistanceMouseCommand implements Command, Cloneable {
     	deltaY = p2.y - p1.y;
     	deltaZ = p2.z - p1.z;
     	
-    	info += "\nDistance = " + nf.format(p1.distance(p2));
+    	info += bundle.getString("cmdDistance_msg4") + nf.format(p1.distance(p2));
     	info += "   |   Delta X = " + nf.format(deltaX) + 
     	        "    Delta Y = " + nf.format(deltaY) + 
     	        "    Delta Z = " + nf.format(deltaZ);

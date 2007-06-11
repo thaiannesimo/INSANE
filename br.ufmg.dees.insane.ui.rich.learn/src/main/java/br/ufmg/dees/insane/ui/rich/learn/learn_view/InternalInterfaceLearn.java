@@ -1413,7 +1413,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   
   		return toolBarElementSolution;
   		
-  	} 	 	
+  	} 	
   	
+//  ****************************************************************************
+  	
+  	/** Updates the status for the itemMenu Undo/Redo. */
+  	public void setStateUndoRedo() {}
+
 // ****************************************************************************	
 }//end of this class

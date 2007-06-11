@@ -1434,6 +1434,10 @@ public static CmdButton getDistortButton() {
 public static void setDistortButton(CmdButton distortButton) {
 	InternalInterfacePostp.distortButton = distortButton;
 }
+
+
+/** Updates the status for the itemMenu Undo/Redo. */
+public void setStateUndoRedo() {}
 	
 	
 //*************************************************************************

@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view;
 
 import java.awt.Point;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -16,13 +17,13 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 public class InquiryView {
-	
+		
 //  ****************************************************************************	
 	
 	/** Returns a string with the vertex coordinates. */
-	public static String getCoordsStr(Vertex v)
+	public static String getCoordsStr(Vertex v, ResourceBundle bundle)
 	{
-		String strP3d = "Vertex " + v.getId() + " ( " + v.getCoords().x + " , "
+		String strP3d = bundle.getString("cmdInquiry_msg1") + v.getId() + " ( " + v.getCoords().x + " , "
       		  + v.getCoords().y + " , " + v.getCoords().z + " )";
 		return strP3d;
 	}
@@ -30,32 +31,32 @@ public class InquiryView {
 //  ****************************************************************************	
 	
 	/** Returns a string with the edge's vertex coordinates. */
-	public static String getEdgeInfo(Edge edge)
+	public static String getEdgeInfo(Edge edge, ResourceBundle bundle)
 	{
 		String vS, vF, strEdge;
 		double length;
 		
 		Vertex v1 = edge.getVStart();
 		Vertex v2 = edge.getVEnd();
-		vS = InquiryView.getCoordsStr(v1);
-		vF = InquiryView.getCoordsStr(v2);
+		vS = InquiryView.getCoordsStr(v1, bundle);
+		vF = InquiryView.getCoordsStr(v2, bundle);
 		length = v1.getCoords().distance(v2.getCoords());
-		strEdge = "Edge " + edge.getId() +  
-		          " [  " + vS + "  ,  " + vF + "  ] Length = " + length;
+		strEdge = bundle.getString("cmdInquiry_msg2") + edge.getId() +  
+		          " [  " + vS + "  ,  " + vF + "  ]   " + bundle.getString("cmdInquiry_msg4") + length;
 		return strEdge;
 	}
 	
 //  ****************************************************************************	
 	
 	/** Returns a string with the face information. */
-	public static String getFaceInfo(Face face, HalfEdgePrepModel modelHE)
+	public static String getFaceInfo(Face face, HalfEdgePrepModel modelHE, ResourceBundle bundle)
 	{
 		String msg;
 		HalfEdge he;
 		LinkedList<HalfEdge> heList = modelHE.getFaceHalfEdges(face);
 		LinkedList<Loop> loopList = face.getLoopList();
 		
-		msg = "Face " + face.getId();
+		msg = bundle.getString("cmdInquiry_msg3") + face.getId();
 		
     	for (int i=0; i<loopList.size(); i++)
     	{

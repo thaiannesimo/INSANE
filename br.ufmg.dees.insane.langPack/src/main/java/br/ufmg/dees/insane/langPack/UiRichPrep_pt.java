@@ -272,6 +272,15 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgFrameGen_msg9", "Posicionar em"},
 		{"dlgFrameGen_msg10", ""},
 		{"dlgFrameGen_msg11", ""},
+		
+		
+		// LimitsSetting Dialog
+		{"dlgLimDialog_msg0", "Configuração"},
+		{"dlgLimDialog_msg1", "Definição dos Limites"},
+		{"dlgLimDialog_msg2", "X Inicial:"},
+		{"dlgLimDialog_msg3", "Y Inicial:"},
+		{"dlgLimDialog_msg4", "Largura:"},
+		{"dlgLimDialog_msg5", "Altura:"},
 
 //------------------------------------------------------------------------------
 //                            Commands
@@ -330,6 +339,24 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdNew_msg1", "Um modelo  [ "},
 		{"cmdNew_msg2", " ]  foi criado."},
 		{"cmdNew_msg3", "Comando  'Novo Modelo'  cancelado."},
+		
+		// Command Distance
+		{"cmdDistance_msg1", "Distância >> Indique o primeiro ponto:  "},
+		{"cmdDistance_msg2", "Distância >> Indique o segundo ponto:  "},
+		{"cmdDistance_msg3", "O ponto deve ser diferente..."},
+		{"cmdDistance_msg4", "Distância = "},
+		{"cmdDistance_msg5", "Ponto:  "},
+		
+		// Command Inquiry
+		{"cmdInquiry_msg1", "Vértice "},
+		{"cmdInquiry_msg2", "Aresta "},
+		{"cmdInquiry_msg3", "Face"},
+		{"cmdInquiry_msg4", "Comprimento = "},
+		{"cmdInquiry_msg5", "Investigando < "},
+		{"cmdInquiry_msg6", " > elementos:"},		
+
+		// Command Redraw
+		{"cmdRedraw_msg1", "Comando: Redesenha."},
 		
 
 		// END OF LOCALIZED KEY/VALUE PAIRS

@@ -31,6 +31,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -43,8 +44,8 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.BreakAtDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -63,6 +64,7 @@ public class BreakAtCommand implements Command, Cloneable {
     private HalfEdgePrepModel modelHE;
     private Edge oldEdge, newEdge1, newEdge2;
     private Vertex newVertex;
+    private ResourceBundle bundle;
     
 //  ****************************************************************************
 	
@@ -84,6 +86,7 @@ public class BreakAtCommand implements Command, Cloneable {
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
+        bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
     	if ((selected.size() == 1) && ((Object)selected.get(0) instanceof Edge))
     	{	
@@ -106,8 +109,8 @@ public class BreakAtCommand implements Command, Cloneable {
 			BreakAtDialog dlg = new BreakAtDialog(intFrame);
 			dlg.setTitle("Break at edge " + edge.getId());
 			dlg.setEdgeLenght(""+lenght);
-			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1));
-			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2));
+			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1, bundle));
+			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2, bundle));
 			dlg.setVisible(true);
 		
 			if (dlg.getOptionButton() == 0)

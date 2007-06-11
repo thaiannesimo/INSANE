@@ -1,14 +1,14 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.dialog;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
+import java.awt.Component;
 import java.awt.ComponentOrientation;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -20,7 +20,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
-import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
@@ -41,25 +40,23 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
     private JLabel lblX, lblY, lblZ;
     private Container container;
     private InternalInterface intFrame;
-    private int w, h;
+    private int w;
 	private int option_Button = CANCEL_OPTION;
 	private int nColumns, nLevels, nZPlane;
 	private double cWidth, lHeight, zDeep;
 	private double x0, y0, z0;
+	private ResourceBundle bundle;
 
 //	****************************************************************************  	
     
     public FrameGeneratorDialog(JInternalFrame parent)
 	{
     	this.intFrame = (InternalInterface)parent;
+    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	this.setTitle(bundle.getString("dlgFrameGen_msg1"));
+        w = 340;
     	initialize();
-        this.setTitle("Draw Frame 2D/3D");
-        w = 300;
-        h = 250;
-        this.setSize(w, h);
-        this.setPreferredSize(new Dimension(w, h));
-		this.setMinimumSize(new Dimension(w, h));
-		this.setMaximumSize(new Dimension(w, h));
+    	this.setDimensionComponent(this, new Dimension(w,240));
         this.setLocationRelativeTo(this.intFrame); 
         this.setResizable(false);
         this.setModal(true);
@@ -74,137 +71,125 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
     {    	
         //----------------------------------------------------------------------
         // Buttons
-        btnOk = new JButton("Ok");
+    	Dimension dimButtons = new Dimension(85,25);
+    	
+        btnOk = new JButton(bundle.getString("btnOk"));
+        this.setDimensionComponent(btnOk, new Dimension(dimButtons));
         btnOk.setPreferredSize(new Dimension(75, 25));
         btnOk.addActionListener(this);
         getRootPane().setDefaultButton(btnOk);
         
-        btnCancel = new JButton("Cancel");
-        btnCancel.setPreferredSize(new Dimension(75, 25));
+        btnCancel = new JButton(bundle.getString("btnCancel"));
+        this.setDimensionComponent(btnCancel, new Dimension(dimButtons));
         btnCancel.addActionListener(this);
         
-        btnInfo = new JButton("Sketch");
-        btnInfo.setPreferredSize(new Dimension(75, 25));
+        btnInfo = new JButton(bundle.getString("btnExample"));
+        this.setDimensionComponent(btnInfo, new Dimension(dimButtons));
         btnInfo.addActionListener(this);
         
         //----------------------------------------------------------------------
         // Labels 
-        int lblW1 = 120;
-        int lblH1 = 20;
+        Dimension dimLabels1 = new Dimension(120,25);
 
 		lblColumns = new JLabel();
-		lblColumns.setText("Number of Columns");
-		lblColumns.setPreferredSize(new Dimension(lblW1, lblH1));
+		lblColumns.setText(bundle.getString("dlgFrameGen_msg2"));
+        this.setDimensionComponent(lblColumns, new Dimension(dimLabels1));
 		lblColumns.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		lblLevels = new JLabel();
-		lblLevels.setText("Number of Levels");
-		lblLevels.setPreferredSize(new Dimension(lblW1, lblH1));
+		lblLevels.setText(bundle.getString("dlgFrameGen_msg3"));
+        this.setDimensionComponent(lblLevels, new Dimension(dimLabels1));
 		lblLevels.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		lblZPlane = new JLabel();
-		lblZPlane.setText("Number of Z Planes");
-		lblZPlane.setPreferredSize(new Dimension(lblW1, lblH1));
+		lblZPlane.setText(bundle.getString("dlgFrameGen_msg4"));
+        this.setDimensionComponent(lblZPlane, new Dimension(dimLabels1));
 		lblZPlane.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		
-        int lblW2 = 40;
-        int lblH2 = 20;
+        Dimension dimLabels2 = new Dimension(80,25);
 		
 		lblWidth = new JLabel();
-		lblWidth.setText("Width");
-		lblWidth.setPreferredSize(new Dimension(lblW2, lblH2));
+		lblWidth.setText(bundle.getString("dlgFrameGen_msg5"));
+        this.setDimensionComponent(lblWidth, new Dimension(dimLabels2));
 		lblWidth.setHorizontalAlignment(SwingConstants.LEFT);
 
 		lblHeight = new JLabel();
-		lblHeight.setText("Height");
-		lblHeight.setPreferredSize(new Dimension(lblW2, lblH2));
+		lblHeight.setText(bundle.getString("dlgFrameGen_msg6"));
+        this.setDimensionComponent(lblHeight, new Dimension(dimLabels2));
 		lblHeight.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		lblZDeep = new JLabel();
-		lblZDeep.setText("Deep");
-		lblZDeep.setPreferredSize(new Dimension(lblW2, lblH2));
+		lblZDeep.setText(bundle.getString("dlgFrameGen_msg7"));
+        this.setDimensionComponent(lblZDeep, new Dimension(dimLabels2));
 		lblZDeep.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		
-        int lblW3 = 25;
-        int lblH3 = 20;
+        Dimension dimLabels3 = new Dimension(25,25);
         
 		lblX = new JLabel();
 		lblX.setText("X=");
-		lblX.setSize(new Dimension(lblW3, lblH3));
-		lblX.setMaximumSize(new Dimension(lblW3, lblH3));
-		lblX.setMinimumSize(new Dimension(lblW3, lblH3));
-		lblX.setPreferredSize(new Dimension(lblW3, lblH3));
+        this.setDimensionComponent(lblX, new Dimension(dimLabels3));
 		lblX.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		lblY = new JLabel();
 		lblY.setText(" Y=");
-		lblY.setSize(new Dimension(lblW3, lblH3));
-		lblY.setMaximumSize(new Dimension(lblW3, lblH3));
-		lblY.setMinimumSize(new Dimension(lblW3, lblH3));
-		lblY.setPreferredSize(new Dimension(lblW3, lblH3));
+	    this.setDimensionComponent(lblY, new Dimension(dimLabels3));
 		lblY.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		lblZ = new JLabel();
 		lblZ.setText(" Z=");
-		lblZ.setSize(new Dimension(lblW3, lblH3));
-		lblZ.setMaximumSize(new Dimension(lblW3, lblH3));
-		lblZ.setMinimumSize(new Dimension(lblW3, lblH3));
-		lblZ.setPreferredSize(new Dimension(lblW3, lblH3));
+	    this.setDimensionComponent(lblZ, new Dimension(dimLabels3));
 		lblZ.setHorizontalAlignment(SwingConstants.LEFT);
 		
 
         //----------------------------------------------------------------------
         // TextFields
-        int w1 = 40;
-        int h1 = 20;
+        Dimension dimTxtf = new Dimension(40,25);
+
 		
         txtfColumns = new JTextField("3");
-        txtfColumns.setPreferredSize(new Dimension(w1, h1));
+	    this.setDimensionComponent(txtfColumns, new Dimension(dimTxtf));
         txtfColumns.setHorizontalAlignment(JTextField.LEFT);
         txtfColumns.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfLevels = new JTextField("3");
-        txtfLevels.setPreferredSize(new Dimension(w1, h1));
+	    this.setDimensionComponent(txtfLevels, new Dimension(dimTxtf));
         txtfLevels.setHorizontalAlignment(JTextField.LEFT);
         txtfLevels.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfZPlane = new JTextField("1");
-        txtfZPlane.setPreferredSize(new Dimension(w1, h1));
+	    this.setDimensionComponent(txtfZPlane, new Dimension(dimTxtf));
         txtfZPlane.setHorizontalAlignment(JTextField.LEFT);
         txtfZPlane.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfWidth = new JTextField("3.0");
-        txtfWidth.setPreferredSize(new Dimension(w1, h1));
+	    this.setDimensionComponent(txtfWidth, new Dimension(dimTxtf));
         txtfWidth.setHorizontalAlignment(JTextField.LEFT);
         txtfWidth.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfHeight = new JTextField("3.0");
-        txtfHeight.setPreferredSize(new Dimension(w1, h1));
+	    this.setDimensionComponent(txtfHeight, new Dimension(dimTxtf));
         txtfHeight.setHorizontalAlignment(JTextField.LEFT);
         txtfHeight.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfZDeep = new JTextField("3.0");
-        txtfZDeep.setPreferredSize(new Dimension(w1, h1));
+	    this.setDimensionComponent(txtfZDeep, new Dimension(dimTxtf));
         txtfZDeep.setHorizontalAlignment(JTextField.LEFT);
         txtfZDeep.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
-        int w2 = 40;
-        int h2 = 20;
-        
         txtfX = new JTextField("0.0");
-        txtfX.setPreferredSize(new Dimension(w2, h2));
+	    this.setDimensionComponent(txtfX, new Dimension(dimTxtf));
         txtfX.setHorizontalAlignment(JTextField.LEFT);
         txtfX.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfY = new JTextField("0.0");
-        txtfY.setPreferredSize(new Dimension(w2, h2));
+	    this.setDimensionComponent(txtfY, new Dimension(dimTxtf));
         txtfY.setHorizontalAlignment(JTextField.LEFT);
         txtfY.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfZ = new JTextField("0.0");
-        txtfZ.setPreferredSize(new Dimension(w2, h2));
+	    this.setDimensionComponent(txtfZ, new Dimension(dimTxtf));
         txtfZ.setHorizontalAlignment(JTextField.LEFT);
         txtfZ.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
@@ -225,7 +210,7 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
         FlowLayout flow = new FlowLayout();
         flow.setAlignment(FlowLayout.CENTER);
         flow.setHgap(15);
-        panelButtons.setPreferredSize(new Dimension(w, 35));
+	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
         panelButtons.setLayout(flow);
         panelButtons.add(btnOk);
         panelButtons.add(btnCancel);
@@ -240,8 +225,8 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
     {
         JPanel panelFeatures = new JPanel();
         panelFeatures.setLayout(new BoxLayout(panelFeatures, BoxLayout.Y_AXIS));
-		panelFeatures.setBorder(BorderFactory.createTitledBorder(null, "Features", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
-		panelFeatures.setPreferredSize(new Dimension(w,135));
+		panelFeatures.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgFrameGen_msg8")));
+	    this.setDimensionComponent(panelFeatures, new Dimension(w,120));
 		
 		FlowLayout flow1;
         flow1 = new FlowLayout();
@@ -249,7 +234,7 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
         flow1.setHgap(10);
         flow1.setVgap(2);
         JPanel panelRow1 = new JPanel();
-        panelRow1.setPreferredSize(new Dimension(w,30));
+	    this.setDimensionComponent(panelRow1, new Dimension(w, 30));
         panelRow1.setLayout(flow1);
         panelRow1.add(lblColumns);
         panelRow1.add(txtfColumns);
@@ -262,7 +247,7 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
         flow2.setHgap(10);
         flow2.setVgap(2);
         JPanel panelRow2 = new JPanel();
-        panelRow2.setPreferredSize(new Dimension(w,30));
+	    this.setDimensionComponent(panelRow2, new Dimension(w, 30));
         panelRow2.setLayout(flow2);
         panelRow2.add(lblLevels);
         panelRow2.add(txtfLevels);
@@ -275,13 +260,12 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
         flow3.setHgap(10);
         flow3.setVgap(2);
         JPanel panelRow3 = new JPanel();
-        panelRow3.setPreferredSize(new Dimension(w,30));
+	    this.setDimensionComponent(panelRow3, new Dimension(w, 30));
         panelRow3.setLayout(flow2);
         panelRow3.add(lblZPlane);
         panelRow3.add(txtfZPlane);
         panelRow3.add(lblZDeep);
         panelRow3.add(txtfZDeep);
-        
         
         panelFeatures.add(panelRow1);
 		panelFeatures.add(panelRow2); 
@@ -301,8 +285,8 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
         flow.setVgap(0);
         JPanel panelStartAt = new JPanel();
 		panelStartAt.setLayout(flow);
-		panelStartAt.setBorder(BorderFactory.createTitledBorder(null, "Start At", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
-		panelStartAt.setPreferredSize(new Dimension(w,25));
+		panelStartAt.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgFrameGen_msg9")));
+	    this.setDimensionComponent(panelStartAt, new Dimension(w, 30));
 		panelStartAt.add(lblX);
 		panelStartAt.add(txtfX);
 		panelStartAt.add(lblY);
@@ -335,9 +319,9 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
     		}
         	catch (Exception exc) 
         	{
-        			String msg = "The value is not valid. Verify !";
-        			JOptionPane.showMessageDialog(this, msg,
-        					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    			String msg = bundle.getString("dlgAlertMsg2");
+    			JOptionPane.showMessageDialog(this, msg,
+    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
         	}
         }
         else if (e.getSource() == btnInfo)
@@ -425,6 +409,17 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
     /** */
     public Double getZini()
     { return this.z0; }    
+    
+//  ****************************************************************************
+  	
+  	/** Sets the dimensions for the components. */
+  	private void setDimensionComponent(Component comp, Dimension dim)
+  	{
+  		comp.setSize(dim);
+  		comp.setPreferredSize(dim);
+  		comp.setMinimumSize(dim);
+  		comp.setMaximumSize(dim);
+  	}    
     
 //	****************************************************************************
     

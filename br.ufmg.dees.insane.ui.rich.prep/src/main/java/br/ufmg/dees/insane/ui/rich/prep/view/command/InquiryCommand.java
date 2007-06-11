@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -55,6 +56,7 @@ public class InquiryCommand implements Command {
     private InternalInterfacePrep intFrame;
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
+    private ResourceBundle bundle;
     
 //  ****************************************************************************
 	
@@ -73,12 +75,13 @@ public class InquiryCommand implements Command {
     	Object obj;
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         ArrayList selections = new ArrayList();
         selections = controller.getSelection();
     	
     	if (!selections.isEmpty())
     	{
-    		msg = "\nInquiring < " + selections.size() + " > elements:";
+    		msg = "\n" + bundle.getString("cmdInquiry_msg5") + selections.size() + bundle.getString("cmdInquiry_msg6");
     		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);
     		
     		for (int i=0; i<selections.size(); i++)
@@ -88,20 +91,20 @@ public class InquiryCommand implements Command {
     			if (obj instanceof Vertex)
     			{
     				v = (Vertex)obj;
-    				msg = InquiryView.getCoordsStr(v);	
+    				msg = InquiryView.getCoordsStr(v,bundle);	
     			}
     		
     			if (obj instanceof Edge)
     			{
     				Edge edge = (Edge)obj;
-    				msg = InquiryView.getEdgeInfo(edge);
+    				msg = InquiryView.getEdgeInfo(edge,bundle);
 
     			}
     			
     			if (obj instanceof Face)
     			{
     				Face face = (Face)obj;
-    				msg = InquiryView.getFaceInfo(face,modelHE);
+    				msg = InquiryView.getFaceInfo(face,modelHE,bundle);
 
     			}
     			((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);
@@ -110,11 +113,11 @@ public class InquiryCommand implements Command {
     	}// if
     	else
     	{
-    		msg = "There aren't elements selected.";
+    		msg = bundle.getString("dlgSelect_msg");
     		InsaneInterface frame = (InsaneInterface)intFrame.getOwner();
     		frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg,
-					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
     }// execute
     

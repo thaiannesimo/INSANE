@@ -42,8 +42,8 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.InsertNodeDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -130,7 +130,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     		vStart = (Vertex)obj;
     		vert = vStart;
     		p3d = vStart.getCoords();
-        	msg = bundle.getString("cmdLine_msg4") + InquiryView.getCoordsStr(vStart) + mouseOptions;
+        	msg = bundle.getString("cmdLine_msg4") + InquiryView.getCoordsStr(vStart, bundle) + mouseOptions;
         	validPoint = true;
     	}
     	else
@@ -170,8 +170,8 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     			InsertNodeDialog dlg = new InsertNodeDialog(intFrame);
     			dlg.setTitle(bundle.getString("cmdLine_msg6") + edge.getId());
     			dlg.setEdgeLength(""+length);
-    			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1));
-    			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2));
+    			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1, bundle));
+    			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2, bundle));
     			dlg.setVisible(true);
     			
     			if (dlg.getOptionButton() == 0)

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
 import java.awt.geom.Point2D;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -42,8 +43,8 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.InsertNodeDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -69,6 +70,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
 	private boolean validPoint;
     private PrepViewState state;
     private ResourceBundle bundle;
+    private ArrayList<Vertex> newVertex;
     
 //*****************************************************************************
 	
@@ -83,6 +85,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
         this.state = (PrepViewState)this.intFrame.getView().getViewState();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        newVertex = new ArrayList<Vertex>();
     }
     
 //*****************************************************************************
@@ -135,7 +138,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     		vStart = (Vertex)obj;
     		vert = vStart;
     		p3d = vStart.getCoords();
-        	msg = bundle.getString("cmdLine_msg4") + InquiryView.getCoordsStr(vStart) + mouseOptions;
+        	msg = bundle.getString("cmdLine_msg4") + InquiryView.getCoordsStr(vStart, bundle) + mouseOptions;
         	validPoint = true;
     	}
     	else
@@ -149,6 +152,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     			OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
     			vert = op.makeVertex(p3d);
     			controller.add(vert);
+    			newVertex.add(vert);
     			validPoint = true;
     		}
     		else
@@ -175,8 +179,8 @@ public class AddLineMouseCommand implements Command, Cloneable {
     			InsertNodeDialog dlg = new InsertNodeDialog(intFrame);
     			dlg.setTitle(bundle.getString("cmdLine_msg6") + edge.getId());
     			dlg.setEdgeLength(""+length);
-    			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1));
-    			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2));
+    			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1, bundle));
+    			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2, bundle));
     			dlg.setVisible(true);
     			
     			if (dlg.getOptionButton() == 0)
@@ -214,6 +218,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
         	    		OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
         	    		vert = op.makeVertex(p3d);
         	    		controller.add(vert);
+        	    		newVertex.add(vert);
         	    	}
         			
         			if (dlg.getBreakOption().isSelected())
@@ -229,7 +234,6 @@ public class AddLineMouseCommand implements Command, Cloneable {
     			}
     		}// else
     	}// else
-    	//state.getVertexViewState().setLabelOn(false);
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg); 
     }
     
@@ -247,6 +251,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
 			da.setMovedCommand(pl);
             da.setRepainting(true);
             ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdLine_msg7"));
+
         }
         // define o ponto final
         else
@@ -313,7 +318,12 @@ public class AddLineMouseCommand implements Command, Cloneable {
     public void undo()
     {
         controller.remove(newEdge);
-        controller.renumElements();
+//		ListIterator newp = newVertex.listIterator();
+//		while (newp.hasNext())
+//		{
+//			controller.remove((Vertex)newp.next());
+//		}
+        //controller.renumElements();
     }
     
 //  ****************************************************************************
@@ -321,6 +331,11 @@ public class AddLineMouseCommand implements Command, Cloneable {
 	/** The redo method */
     public void redo()
     {
+//		ListIterator newp = newVertex.listIterator();
+//		while (newp.hasNext()) 
+//		{
+//			controller.add((Vertex)newp.next());
+//		}
 		controller.add(newEdge);
 		controller.renumElements();
     }

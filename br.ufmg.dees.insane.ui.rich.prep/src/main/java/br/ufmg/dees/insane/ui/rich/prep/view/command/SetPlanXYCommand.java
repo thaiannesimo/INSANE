@@ -74,9 +74,7 @@ public class SetPlanXYCommand implements Command {
     	intFrame.getView().getViewState().setGrid(true);
     	intFrame.getView().getDrawingArea().setGrid(true);
     	intFrame.getView().getDrawingArea().repaint();
-    	((PrepViewState)intFrame.getView().getViewState()).setIdLastTransform(" Last transform: Projection [ XY ].");
     	frame.getStatusBar().setStateButtons();
-    	frame.getStatusBar().addText("Projection in XY plane.");
      }
 	
 //  ****************************************************************************

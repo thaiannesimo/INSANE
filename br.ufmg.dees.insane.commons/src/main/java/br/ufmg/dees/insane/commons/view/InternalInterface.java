@@ -207,4 +207,6 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 	 * @return The JToolBars to be added to its owner in West ToolBar
 	 */
 	public abstract ArrayList<JToolBar> getWestToolBarList();
+	
+	public abstract void setStateUndoRedo();
 }

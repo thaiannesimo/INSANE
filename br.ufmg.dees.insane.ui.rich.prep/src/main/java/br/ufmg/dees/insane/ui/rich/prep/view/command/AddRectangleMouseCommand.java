@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
+ * @version 08/06/2007
  */
 public class AddRectangleMouseCommand implements Command, Cloneable {
     
@@ -57,6 +58,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     private DrawingArea da;
     private int click = 0;
     private Point2D pStart, pEnd;
+    private ArrayList<Vertex> vertexList;
 
     
 //*****************************************************************************
@@ -87,7 +89,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
         Edge edge;
         Object obj;
         ArrayList<IPoint3d> points3d = new ArrayList<IPoint3d>();
-        ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+        vertexList = new ArrayList<Vertex>();
         ArrayList<Edge> edgesList = new ArrayList<Edge>();
         
         Point2D p2d = intFrame.getView().getDrawingArea().getWorldPoint();
@@ -177,9 +179,15 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
 		
 //	****************************************************************************		
 	
-	/** The undo method - not implemented yet. */
+	/** Undo: remove the vertex that was created. */
     public void undo()
     {
+    	for (int i=0; i<vertexList.size(); i++)
+    	{
+    		controller.remove(vertexList.get(i));
+			controller.compose();
+			controller.getModel().update();
+    	}
     }
     
 //  ****************************************************************************

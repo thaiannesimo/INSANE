@@ -25,6 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -52,6 +54,7 @@ public class RedrawCommand implements Command {
 	/** The execute method. */
     public void execute()
     {
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         intFrame.getView().getController().compose();
 		intFrame.getView().getDrawingArea().removeAllCommands();
 		intFrame.getView().getDrawingArea().setClickedCommand(new SelectCommand(intFrame));
@@ -59,7 +62,7 @@ public class RedrawCommand implements Command {
 		intFrame.getView().getDrawingArea().repaint();
 		intFrame.getView().getDrawingArea().setCursor();
 		intFrame.getController().getSelection().clear();
-		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("\nRedraw executed.");
+		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRedraw_msg1"));
 	}
 	
 //*****************************************************************************

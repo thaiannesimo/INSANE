@@ -31,6 +31,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -43,8 +44,8 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DivideFrameDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -66,6 +67,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     private HalfEdgePrepModel modelHE;
     private Edge newEdge;
     private int nParts;
+    private ResourceBundle bundle;
     
 //  ****************************************************************************
 	
@@ -85,6 +87,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         this.edgesRemoved.clear();
         this.edgesAdded.clear();
@@ -239,7 +242,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     	if ((obj != null) && (obj instanceof Vertex))
     	{
 			v = (Vertex)obj;
-			String msg = "The exist node " + InquiryView.getCoordsStr(v) + " was used."; 
+			String msg = "The exist node " + InquiryView.getCoordsStr(v, bundle) + " was used."; 
 			frame.getStatusBar().addText(msg);
     	}
 

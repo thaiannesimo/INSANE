@@ -55,8 +55,10 @@ public class UndoCommand implements Command {
 	*@param cmd The command to be added.
 	*/
     public void add(Command cmd) {
-        if (!(cmd instanceof UndoCommand)) {
+        if (!(cmd instanceof UndoCommand)) 
+        {
             undoList.add(cmd);
+            parent.getActiveInternalFrame().setStateUndoRedo();
         }
     }
     
@@ -70,22 +72,25 @@ public class UndoCommand implements Command {
 //  ****************************************************************************
 	
 	/** Execute method. */
-    public void execute() {
+    public void execute()
+    {
         int index = undoList.size() - 1;
-        if (index >= 0) {
+        if (index >= 0) 
+        {
             Command cmd = (Command)undoList.get(index);
             parent.addToRedo(cmd);
             cmd.undo();
             undoList.remove(index);
             parent.repaint();
+        	parent.getActiveInternalFrame().setStateUndoRedo();
         }
-		else {
+		else 
+		{
+			parent.nothingToUndo();
 			parent.addOutputText("Nothing to undo.");
+        	parent.getActiveInternalFrame().setStateUndoRedo();
 		}
-		
-        if (undoList.size() == 0) {
-            parent.nothingToUndo();
-        }
+
     }
     
 //  ****************************************************************************

@@ -82,6 +82,7 @@ public class MirrorDialog extends JDialog implements ActionListener{
         this.setDimensionComponent(this, new Dimension(240,215));
       	this.setLocationRelativeTo(frame);
       	this.setAlwaysOnTop(true);
+      	this.setResizable(false);
         initialize();
     }
     
@@ -247,9 +248,9 @@ public class MirrorDialog extends JDialog implements ActionListener{
     		}
     		catch (Exception exc) 
     		{
-    			String msg = bundle.getString("dlgAlertMsg6");
+    			String msg = bundle.getString("dlgAlertMsg2");
     			JOptionPane.showMessageDialog(this, msg,
-    				bundle.getString("dlgAlertMsg"), JOptionPane.INFORMATION_MESSAGE);
+    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     			txtf_Position.requestFocus();
     		}    		
         }
@@ -326,15 +327,6 @@ public class MirrorDialog extends JDialog implements ActionListener{
 		return deleteOriginal;
 	}   
     
-//	****************************************************************************
-    
-	/** The main method to test this dialog. */
-    public static void main(String[] args)
-    {
-    	MirrorDialog dlg = new MirrorDialog(null);
-    	dlg.setVisible(true);
-    }
-
 //  ****************************************************************************    
 } //end       
         

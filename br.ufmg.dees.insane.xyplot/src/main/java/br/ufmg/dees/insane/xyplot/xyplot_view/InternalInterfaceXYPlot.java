@@ -583,6 +583,9 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	public void setAllLabels(Locale arg0) {
 
 	}
+	
+  	/** Updates the status for the itemMenu Undo/Redo. */
+  	public void setStateUndoRedo() {}	
 
 //	*****************************************************************************
 }

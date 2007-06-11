@@ -29,16 +29,18 @@
 package br.ufmg.dees.insane.ui.rich.prep.controller;
 
 import java.awt.BasicStroke;
-import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.Locale;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -58,13 +60,11 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
-import br.ufmg.dees.insane.ui.rich.prep.view.Grid3d;
-import br.ufmg.dees.insane.ui.rich.prep.view.GridLines;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerKEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerKF;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerKVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKF;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -72,20 +72,20 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * The geometric controller for the half-edge model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
- * @version 07/05/2007
+ * @version 11/06/2007
  */
 
 public class PrepGeoController implements Controller {
     private IView view;
     private GeoPrepModel model;
     private ArrayList<Draw> gridPointsDrawList;
-    private ArrayList<Draw> gridLinesDrawList;
     private ArrayList<Draw> pointsDrawList;
     private ArrayList<Draw> linesDrawList;
     private ArrayList<Draw> facesDrawList;
     private ArrayList<Object> selections;
     private PrepViewState state;
     private GeometricTransformation geoTransform;
+	private Vertex baricenter; 
     
     
 //  ****************************************************************************
@@ -101,7 +101,6 @@ public class PrepGeoController implements Controller {
         this.linesDrawList = new ArrayList<Draw>();
         this.facesDrawList = new ArrayList<Draw>();
         this.gridPointsDrawList  = new ArrayList<Draw>();
-        this.gridLinesDrawList  = new ArrayList<Draw>();
         this.selections  = new ArrayList<Object>();
         this.state = (PrepViewState)this.view.getViewState();
         this.geoTransform = this.state.getGeoTransformViewState().getGeoTransform();
@@ -135,12 +134,6 @@ public class PrepGeoController implements Controller {
    	 	drawObj.setLocation(new Point(25,((PrepView)this.view).getDrawingArea().getHeight()-25));
 	 	drawObj.draw(g);
 	 	
-	 	
-	 	//----------------------------------------------------------------------
-	 	// Draw the Grid
-	 	this.drawGrid(g);
-
-        
 	 	//----------------------------------------------------------------------
 		//Drawing the faces
 	 	Face face;
@@ -226,6 +219,11 @@ public class PrepGeoController implements Controller {
         
 	 	//----------------------------------------------------------------------
 	 	// Draw the Points
+		NumberFormat nf; 
+		nf = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+		nf.setMaximumFractionDigits(2);
+		nf.setMinimumFractionDigits(2);
+		
         MarkDraw markVertex = null;
         Vertex vert;
         g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -247,7 +245,8 @@ public class PrepGeoController implements Controller {
             		if (this.state.getVertexViewState().isCoordsOn())
             		{
             			IPoint3d p3d = vert.getCoords();
-            			label.setString(vert.getId() + " (" + p3d.x + "," + p3d.y  + "," + p3d.z + ")");
+            			label.setString(vert.getId() + " (" + nf.format(p3d.x) 
+            			+ "," + nf.format(p3d.y)  + "," + nf.format(p3d.z) + ")");
             		}
             		else
             		{
@@ -264,34 +263,6 @@ public class PrepGeoController implements Controller {
         
        
     } // end Draw
-    
-//  **************************************************************************** 
-    
-    /** Draw the Grid 3d. */
-    private void drawGrid(Graphics2D g)
-    {
-	 	MarkDraw markGrid;
-        g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        ListIterator itr = gridPointsDrawList.listIterator();
-        while(itr.hasNext())
-        {
-        	markGrid = (MarkDraw)itr.next();
-        	g.setColor(Color.LIGHT_GRAY);
-        	//g.setColor((this.view.getViewState().gridColor));
-        	markGrid.draw(g);
-        }
-        
-        g.setStroke(new BasicStroke(0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        LineDraw drawLine;
-        ListIterator itrl = gridLinesDrawList.listIterator();
-        while(itrl.hasNext())
-        {
-        	drawLine = (LineDraw)itrl.next();
-        	g.setColor(Color.LIGHT_GRAY);
-        	//g.setColor((this.view.getViewState().gridColor));
-        	drawLine.draw(g);
-        }
-    }
 
 //  ****************************************************************************
     
@@ -343,11 +314,6 @@ public class PrepGeoController implements Controller {
     {
       PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
       
-      //------------------------------------------------------------------------
-      // The Grid 3D
-      //this.composeGrid();
-
-  
       //------------------------------------------------------------------------
       // Vertices
       pointsDrawList = new ArrayList<Draw>(); 
@@ -401,46 +367,9 @@ public class PrepGeoController implements Controller {
 			}
 			facesDrawList.add(new FaceDraw(faceViewPoints,face));
 		}
-        
+ 
     }// end Compose
     
-    
-//  **************************************************************************** 
-    
-    /** Compose the Grid 3d. */
-	@SuppressWarnings("unused")
-	private void composeGrid()
-    {
-        Point p1, p2, pg;
-        IPoint3d p3d;
-        GridLines grdLine;
-
-        Grid3d grid = this.state.getGrid3d();
-        ArrayList<IPoint3d> gridPoints3d = grid.getGridPoints();
-        ArrayList<GridLines> gridLines = grid.getGridLines();
-        
-        
-        gridPointsDrawList = new ArrayList<Draw>();
-        ListIterator itr = gridPoints3d.listIterator();
-        while (itr.hasNext())
-  		{
-        	p3d = (IPoint3d)itr.next();
-        	pg = this.getPointTransformed(p3d);
-        	gridPointsDrawList.add(new MarkDraw (pg,"",1,(byte)1,(byte)10,p3d));
-  		}
-	
-	
-        gridLinesDrawList = new ArrayList<Draw>();
-        ListIterator itrl = gridLines.listIterator();
-        while (itrl.hasNext())
-        {
-        	grdLine = (GridLines)itrl.next();
-  		  	p1 = this.getPointTransformed(grdLine.getPStart());
-  		  	p2 = this.getPointTransformed(grdLine.getPEnd());
-  		  	gridLinesDrawList.add(new LineDraw(p1, p2, grdLine));
-        }
-	
-    }
 
 //  ****************************************************************************    
     
@@ -480,7 +409,7 @@ public class PrepGeoController implements Controller {
 			}
 		}
 		return	verticesFace;
-	}	    
+	}	
     	
 //	****************************************************************************     
 		
@@ -1377,7 +1306,23 @@ public class PrepGeoController implements Controller {
 
             da.setZoom(r);
         }
-    }    
+    }
+    
+//	****************************************************************************	
+	
+	/** Return the variable baricenter. */
+	public Vertex getBaricenter() 
+	{		
+		return baricenter;
+	}
+
+//	****************************************************************************	
+	
+	/** Sets a value to variable baricenter. */
+	public void setBaricenter(Vertex baricenter) 
+	{
+		this.baricenter = baricenter;
+	}    
 
 //  ****************************************************************************
 }// end of this class

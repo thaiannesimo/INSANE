@@ -785,10 +785,8 @@ public class ProjTransfDialog extends JFrame {
 	
 	private void TranslationRight()
 	{
-		this.transfType = 0;
-		this.getCurrentFrame();
+
 		double Th = Double.valueOf(txtfTransH.getText());
-		
 		Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
 		intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX()-Th,ret.getY(),ret.getWidth()-Th,ret.getHeight()));
 		intFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX()-Th,ret.getY(),ret.getWidth()-Th,ret.getHeight()));
@@ -798,10 +796,8 @@ public class ProjTransfDialog extends JFrame {
 	
 	private void TranslationLeft()
 	{
-		this.transfType = 0;
-		this.getCurrentFrame();
+
 		double Th = Double.valueOf(txtfTransH.getText());
-		
 		Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
 		intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX()+Th,ret.getY(),ret.getWidth()+Th,ret.getHeight()));
 		intFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX()+Th,ret.getY(),ret.getWidth()+Th,ret.getHeight()));
@@ -810,8 +806,6 @@ public class ProjTransfDialog extends JFrame {
 	
 	private void TranslationUp()
 	{
-		this.transfType = 0;
-		this.getCurrentFrame();
 		double Tv = Double.valueOf(txtfTransV.getText());
 		Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
 		intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX(),ret.getY()-Tv,ret.getWidth(),ret.getHeight()-Tv));
@@ -821,8 +815,6 @@ public class ProjTransfDialog extends JFrame {
 	
 	private void TranslationDown()
 	{
-		this.transfType = 0;
-		this.getCurrentFrame();
 		double Tv = Double.valueOf(txtfTransV.getText());
 		Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
 		intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX(),ret.getY()+Tv,ret.getWidth(),ret.getHeight()+Tv));

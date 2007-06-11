@@ -25,6 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -34,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira Reginaldo &, Fonseca, Flavio & Pitangueira, Roque
  * @since november 2006
- * @version 15/05/2007
+ * @version 08/06/2007
  */
 public class DistanceCommand implements Command {
     
@@ -57,16 +59,9 @@ public class DistanceCommand implements Command {
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	
-    	if (intFrame.getView().getViewState().isSnapOn())
-    	{
-    		intFrame.getView().getViewState().setSnap(false);
-    		intFrame.getView().getDrawingArea().setRepainting(false);
-    		intFrame.getView().getDrawingArea().setSnap(false);
-    		frame.getStatusBar().setStateButtons();
-    	}
-    	
-    	frame.getStatusBar().addText("Distance >> Especify the first point...");
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+
+    	frame.getStatusBar().addText(bundle.getString("cmdDistance_msg1"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new DistanceMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(intFrame));
     	intFrame.getView().getDrawingArea().setCursor();

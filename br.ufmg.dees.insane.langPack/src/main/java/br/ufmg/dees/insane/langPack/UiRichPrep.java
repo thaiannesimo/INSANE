@@ -278,6 +278,15 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgFrameGen_msg11", ""},
 		
 		
+		// LimitsSetting Dialog
+		{"dlgLimDialog_msg0", "Configuration"},
+		{"dlgLimDialog_msg1", "Limits Settings"},
+		{"dlgLimDialog_msg2", "X Start:"},
+		{"dlgLimDialog_msg3", "Y Start:"},
+		{"dlgLimDialog_msg4", "Width:"},
+		{"dlgLimDialog_msg5", "Height:"},
+		
+		
 //------------------------------------------------------------------------------
 //                          Commands
 //------------------------------------------------------------------------------	
@@ -315,6 +324,7 @@ public class UiRichPrep extends ListResourceBundle {
 		// Command Snap
 		{"cmdSnap_msg1", "The Snap was activated again."},
 		
+		
 		// Command Select
 		{"cmdSelect_msg0", "[ Right Button:  change to select by window mode. ]"},
 		{"cmdSelect_msg1", "[ Right Button:  change to single select mode ]"},
@@ -331,11 +341,32 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg12", "The selections was removed."},
 		{"cmdSelect_msg13", "Select objects:  "},
 		
+		
 		// Command New
 		{"cmdNew_msg1", "A model  [ "},
 		{"cmdNew_msg2", " ]  was created."},
 		{"cmdNew_msg3", "Command  'New Model'  canceled."},
 		
+		
+		// Command Distance
+		{"cmdDistance_msg1", "Distance >> Especify the first point:  "},
+		{"cmdDistance_msg2", "Distance >> Especify the second point:  "},
+		{"cmdDistance_msg3", "The point must be diferent..."},
+		{"cmdDistance_msg4", "Distance = "},
+		{"cmdDistance_msg5", "Point:  "},
+		
+		// Command Inquiry
+		{"cmdInquiry_msg1", "Vertex "},
+		{"cmdInquiry_msg2", "Edge "},
+		{"cmdInquiry_msg3", "Face"},
+		{"cmdInquiry_msg4", "Lenght = "},
+		{"cmdInquiry_msg5", "Inquiring < "},
+		{"cmdInquiry_msg6", " > elements:"},
+		
+		// Command Redraw
+		{"cmdRedraw_msg1", "Command: Redraw."},
+		
+
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 	

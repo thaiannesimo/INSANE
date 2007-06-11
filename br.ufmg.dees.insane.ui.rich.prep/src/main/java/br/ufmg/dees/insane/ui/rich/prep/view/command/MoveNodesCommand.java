@@ -32,6 +32,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 import java.awt.Point;
 import java.awt.Toolkit;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -60,6 +61,7 @@ public class MoveNodesCommand implements Command, Cloneable {
     private ArrayList selected = new ArrayList();
     ArrayList<Vertex> vertexMoved = new ArrayList<Vertex>();
     private double deltaX, deltaY, deltaZ;
+    private ResourceBundle bundle;
     
 //  ****************************************************************************
 	
@@ -78,6 +80,7 @@ public class MoveNodesCommand implements Command, Cloneable {
     	Object obj;
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         this.vertexMoved.clear();
                 		
@@ -140,9 +143,9 @@ public class MoveNodesCommand implements Command, Cloneable {
 		{
 			Vertex vExist = (Vertex)obj;
 			Toolkit.getDefaultToolkit().beep();
-			msg2 = "The node at " + InquiryView.getCoordsStr(v) +
+			msg2 = "The node at " + InquiryView.getCoordsStr(v, bundle) +
 			       " can't be moved because already exist another node at " +
-			       InquiryView.getCoordsStr(vExist);
+			       InquiryView.getCoordsStr(vExist, bundle);
 			frame.getStatusBar().addText(msg2);
 		}
     }    	

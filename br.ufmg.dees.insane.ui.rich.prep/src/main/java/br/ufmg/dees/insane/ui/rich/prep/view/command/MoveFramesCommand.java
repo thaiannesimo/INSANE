@@ -31,6 +31,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -60,6 +61,7 @@ public class MoveFramesCommand implements Command, Cloneable {
     private ArrayList<Vertex> vertexMoved = new ArrayList<Vertex>();
     private ArrayList<Vertex> vertexToMove = new ArrayList<Vertex>();
     private double deltaX, deltaY, deltaZ;
+    private ResourceBundle bundle;
     
 //  ****************************************************************************
 	
@@ -80,6 +82,7 @@ public class MoveFramesCommand implements Command, Cloneable {
     	Vertex v1, v2;
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         this.vertexMoved.clear();
 
@@ -152,9 +155,9 @@ public class MoveFramesCommand implements Command, Cloneable {
     		obj = (Object)controller.getRepresents(p);
         	if ((obj != null) && (obj instanceof Vertex))
         	{
-    			msg = "The vertex " + InquiryView.getCoordsStr(v) + 
+    			msg = "The vertex " + InquiryView.getCoordsStr(v, bundle) + 
     			      " can't be moved. Exist another at " + 
-    			      InquiryView.getCoordsStr((Vertex)obj);
+    			      InquiryView.getCoordsStr((Vertex)obj, bundle);
     			frame.getStatusBar().addText(msg);
         	}
         	else

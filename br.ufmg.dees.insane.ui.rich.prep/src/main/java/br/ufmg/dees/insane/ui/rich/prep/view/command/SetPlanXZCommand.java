@@ -25,11 +25,16 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.LinkedList;
+
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
@@ -39,9 +44,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 public class SetPlanXZCommand implements Command {
     
     private InternalInterfacePrep intFrame;
-    private InsaneInterface frame;
-    private Projection projection;
-    private RotationInX rotX;
     
 //  ****************************************************************************
 	
@@ -53,8 +55,6 @@ public class SetPlanXZCommand implements Command {
     public SetPlanXZCommand(InternalInterfacePrep parent)
     {
         this.intFrame = parent;
-        this.projection = new Axonometric(0,0);
-        rotX = new RotationInX(90);
     }
     
 //  ****************************************************************************
@@ -63,14 +63,27 @@ public class SetPlanXZCommand implements Command {
      * Closes the model and exits the system.
      */
     public void execute()
-    {
-    	this.frame = (InsaneInterface)intFrame.getOwner();	
+    {	
+    	PlanarSubdivision plnSub = intFrame.getModel().getDataStructure().getPlanarSubdivision();
+    	Vertex baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>) plnSub.getVertexList());
+    	double T1 = baricenter.getCoords().x;
+    	double T2 = baricenter.getCoords().y;
+    	double T3 = baricenter.getCoords().z;
+    	
+    	Translation translation1 = new Translation(-T1,-T2,-T3);
+    	Transformation	rotation = new RotationInX(90);
+    	Translation	translation2 = new Translation(T1,T2,T3);
+    	
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotX);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new Axonometric(0,0));
+    	intFrame.getView().getDrawingArea().setZoom(((PrepViewState)intFrame.getView().getViewState()).getLimits());
+        
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+    	
     	intFrame.getView().getController().compose();
-    	intFrame.getView().getController().fit();
-    	frame.getStatusBar().addText("Projection in XZ plane.");
+    	intFrame.getView().getDrawingArea().repaint();
      }
 	
 //  ****************************************************************************

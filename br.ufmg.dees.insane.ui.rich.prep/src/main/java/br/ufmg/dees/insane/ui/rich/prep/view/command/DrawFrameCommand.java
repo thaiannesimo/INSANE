@@ -47,8 +47,8 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.FrameGeneratorDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 02/04/2007
+ * @version 08/06/2007
  */
 public class DrawFrameCommand implements Command, Cloneable {
 	
@@ -139,8 +140,8 @@ public class DrawFrameCommand implements Command, Cloneable {
     		this.drawEdges();
     		
     		controller.compose();
-    		controller.fit();
     		controller.renumElements();
+    		controller.fit();
     		da.repaint();
     		controller.getModel().update(); 
     		frame.addToUndo((Command)this.clone());
@@ -285,8 +286,6 @@ public class DrawFrameCommand implements Command, Cloneable {
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
 		intFrame.getView().getViewState().setSnap(false);
 		intFrame.getView().getDrawingArea().setSnap(false);
-    	intFrame.getView().getViewState().setGrid(false);
-    	intFrame.getView().getDrawingArea().setGrid(false);
     	frame.getStatusBar().setStateButtons();
     }
     

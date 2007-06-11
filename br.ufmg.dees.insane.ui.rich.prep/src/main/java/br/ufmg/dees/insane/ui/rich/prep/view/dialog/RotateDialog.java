@@ -28,12 +28,6 @@ import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.util.IMatrix;
 
 /**
  * A dialog to Mirror Commnad  <br>
@@ -60,7 +54,7 @@ public class RotateDialog extends JDialog implements ActionListener{
     private JLabel lbl_Axis1, lbl_Axis2, lbl_Angle, lbl_unit;
     private double coord1, coord2, angle;
     private boolean deleteOriginal;
-    private IMatrix matrixTransform;
+    private int rotationAboutAxis;
     
 //-----------------------------------------------------------------------------
 //  Construtor
@@ -78,10 +72,11 @@ public class RotateDialog extends JDialog implements ActionListener{
       	this.coord2 = 0.0;
       	this.angle = 0.0;
       	this.deleteOriginal = false;
-      	matrixTransform = new IMatrix(4,4);
+      	rotationAboutAxis = 3;
         this.setDimensionComponent(this, new Dimension(240,240));
       	this.setLocationRelativeTo(frame);
       	this.setAlwaysOnTop(true);
+      	this.setResizable(false);
         initialize();
     }
     
@@ -110,7 +105,7 @@ public class RotateDialog extends JDialog implements ActionListener{
         this.setDimensionComponent(lbl_Axis1, new Dimension(20,25));
         
         lbl_Axis2 = new JLabel("     Y=");
-        this.setDimensionComponent(lbl_Axis2, new Dimension(30,25));
+        this.setDimensionComponent(lbl_Axis2, new Dimension(35,25));
         
         lbl_Angle = new JLabel(bundle.getString("dlgRotate_msg2"));
         this.setDimensionComponent(lbl_Angle, new Dimension(110,25));
@@ -249,30 +244,32 @@ public class RotateDialog extends JDialog implements ActionListener{
     			coord1 = Double.valueOf(this.txtf_Axis1.getText());
     			coord2 = Double.valueOf(this.txtf_Axis2.getText());
     			angle  = Double.valueOf(this.txtf_Angle.getText());
-    			this.setTranformations();
     			this.option_Button = OK_OPTION;
     			this.setVisible(false);
     		}
     		catch (Exception exc) 
     		{
-    			String msg = bundle.getString("dlgAlertMsg6");
+    			String msg = bundle.getString("dlgAlertMsg2");
     			JOptionPane.showMessageDialog(this, msg,
-    				bundle.getString("dlgAlertMsg"), JOptionPane.INFORMATION_MESSAGE);
+    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     			txtf_Axis1.requestFocus();
     		}    		
         }
         else if (e.getSource() == rdbAxisX)
         {
+        	rotationAboutAxis = 1;
         	lbl_Axis1.setText("Y=");
         	lbl_Axis2.setText("     Z=");
         }
         else if (e.getSource() == rdbAxisY)
         {
+        	rotationAboutAxis = 2;
         	lbl_Axis1.setText("X=");
         	lbl_Axis2.setText("     Z=");
         }
         else if (e.getSource() == rdbAxisZ)
         {
+        	rotationAboutAxis = 3;
         	lbl_Axis1.setText("X=");
         	lbl_Axis2.setText("     Y=");
         }
@@ -283,52 +280,34 @@ public class RotateDialog extends JDialog implements ActionListener{
         }  
     }
     
-//  ****************************************************************************
-    
-    /** Sets the transformation matrix to refletion. */
-    public void setTranformations()
-    {
-    	Transformation rotation = null;
-    	Translation translation1 = null;
-    	Translation translation2 = null;
-    	IMatrix matResult1 = new IMatrix(4,4);
-   
-    	Double T1 = coord1;
-    	Double T2 = coord2;
-
-    	if (this.rdbAxisX.isSelected()) // rotation about X.
-    	{
-    		translation1 = new Translation(0,-T1,-T2);
-    		rotation = new RotationInX(angle);
-    		translation2 = new Translation(0,T1,T2);
-    	}
-    	if (this.rdbAxisY.isSelected()) // rotation about Y.
-    	{
-    		translation1 = new Translation(-T1,0,-T2);
-    		rotation = new RotationInY(angle);
-    		translation2 = new Translation(T1,0,T2);
-    	}
-    	if (this.rdbAxisZ.isSelected()) // rotation about Z.
-    	{
-    		translation1 = new Translation(-T1,-T2,0);
-    		rotation = new RotationInZ(angle);
-    		translation2 = new Translation(T1,T2,0);
-    	}   
-    	
-    	IMatrix matTranslation1 = translation1.getMatrix();
-		IMatrix matRotation = rotation.getMatrix();
-		IMatrix matTranslation2 = translation2.getMatrix();
-
-		matResult1.mul(matTranslation1, matRotation);
-		matrixTransform.mul(matResult1, matTranslation2);
-    }
     
 //	****************************************************************************
     
-    /** Returns the the matrix of the transformation. */
-    public IMatrix getMatrixTransform()
+    public double getAngle() 
     {
-    	return this.matrixTransform;
+		return angle;
+	}
+    
+//	****************************************************************************
+	
+    public double getCoord1() 
+    {
+		return coord1;
+	}
+    
+//	****************************************************************************
+	
+    public double getCoord2() 
+	{
+		return coord2;
+	}
+
+//	****************************************************************************	
+	
+    /** Returns the the axis of the rotation. */
+    public int getAxisRotation()
+    {
+    	return this.rotationAboutAxis;
     }
     
 //	****************************************************************************  

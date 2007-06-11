@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators;
+package br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;

@@ -33,6 +33,9 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -47,10 +50,10 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.Auxiliary.FaceTools;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMF;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.EulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliary.FaceTools;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.MirrorDialog;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -90,6 +93,7 @@ public class MirrorCommand implements Command, Cloneable {
 	public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
 		this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
@@ -133,13 +137,18 @@ public class MirrorCommand implements Command, Cloneable {
 				
 				controller.compose();
 				controller.renumElements();
-				controller.fit();
 				state.getVertexViewState().setCoordsOn(false);
 				da.repaint();
 				controller.getModel().update();
 				da.removeAllCommands();
 				frame.addToUndo((Command)this.clone());
 			}
+		}
+		else
+		{
+        	String msg = bundle.getString("dlgSelectMsg");
+        	JOptionPane.showMessageDialog(null, msg,
+        		bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 		}
     }
 	
@@ -340,9 +349,8 @@ public class MirrorCommand implements Command, Cloneable {
 		}
 		controller.compose();
 		controller.renumElements();
-		controller.fit();
 		da.repaint();
-		controller.getModel().update();	
+		controller.getModel().update();
     }
     
 //*****************************************************************************
@@ -398,7 +406,6 @@ public class MirrorCommand implements Command, Cloneable {
 		
 		controller.compose();
 		controller.renumElements();
-		controller.fit();
 		da.repaint();
 		controller.getModel().update();
     }

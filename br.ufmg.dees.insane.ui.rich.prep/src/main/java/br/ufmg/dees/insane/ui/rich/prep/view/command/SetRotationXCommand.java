@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -57,17 +58,19 @@ public class SetRotationXCommand implements Command {
     
 //  ****************************************************************************
 	
-    /**
-     * The execute method.
-     */
+    /** The Execute method.*/
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
    
-    	double T1 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().x;
-    	double T2 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().y;
-    	double T3 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().z;
-   
+    	PlanarSubdivision plnSub = intFrame.getModel().getDataStructure().getPlanarSubdivision();
+    	
+    	Vertex baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>) plnSub.getVertexList());
+    	   
+    	double T1 = baricenter.getCoords().x;
+    	double T2 = baricenter.getCoords().y;
+    	double T3 = baricenter.getCoords().z;
+
     	Translation translation1 = new Translation(-T1,-T2,-T3);
     	Transformation	rotation = new RotationInX(5);
     	Translation	translation2 = new Translation(T1,T2,T3);

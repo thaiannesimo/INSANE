@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -56,18 +57,20 @@ public class SetRotationZCommand implements Command {
     }
 
 //  ****************************************************************************
-	
-    /**
-     * Closes the model and exits the system.
-     */
+    
+    /** The Execute method.*/
     public void execute() 
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
+    	
+    	PlanarSubdivision plnSub = intFrame.getModel().getDataStructure().getPlanarSubdivision();
    
-    	double T1 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().x;
-    	double T2 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().y;
-    	double T3 = ComputationalGeometry.barycentre((LinkedList<Vertex>) intFrame.getModel().getDataStructure().getPlanarSubdivision().getVertexList()).getCoords().z;
-   
+    	Vertex baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>) plnSub.getVertexList());
+ 	   
+    	double T1 = baricenter.getCoords().x;
+    	double T2 = baricenter.getCoords().y;
+    	double T3 = baricenter.getCoords().z;
+    	
     	Translation translation1 = new Translation(-T1,-T2,-T3);
     	Transformation	rotation = new RotationInZ(5);
     	Translation	translation2 = new Translation(T1,T2,T3);
