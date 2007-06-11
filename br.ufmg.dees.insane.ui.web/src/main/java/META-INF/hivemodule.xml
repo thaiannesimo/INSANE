@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<module id="br.ufmg.dees.insane.ui.web" version="1.0.0">
+	<service-point id="BinFileService"
+		interface="org.apache.tapestry.engine.IEngineService">
+		<invoke-factory>
+			<construct
+				class="br.ufmg.dees.insane.ui.web.BinFileService">
+				<set-object property="linkFactory"
+					value="service:tapestry.url.LinkFactory" />
+			</construct>
+		</invoke-factory>
+	</service-point>
+	<service-point id="ImageService"
+		interface="org.apache.tapestry.engine.IEngineService">
+		<invoke-factory>
+			<construct
+				class="br.ufmg.dees.insane.ui.web.ImageService">
+				<set-object property="linkFactory"
+					value="service:tapestry.url.LinkFactory" />
+			</construct>
+		</invoke-factory>
+	</service-point>
+	<contribution
+		configuration-id="tapestry.services.ApplicationServices">
+		<service name="fileService"
+			object="service:br.ufmg.dees.insane.ui.web.BinFileService" />
+	</contribution>
+	<contribution
+		configuration-id="tapestry.services.ApplicationServices">
+		<service name="image"
+			object="service:br.ufmg.dees.insane.ui.web.ImageService" />
+	</contribution>
+</module>

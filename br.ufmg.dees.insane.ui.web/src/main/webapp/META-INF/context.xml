@@ -1,0 +1,4 @@
+<Context 
+path="/InsaneWeb" reloadable="true">
+	<Parameter name="UploadClient_filesFolder" value="/insaneWebFiles"/>
+</Context>

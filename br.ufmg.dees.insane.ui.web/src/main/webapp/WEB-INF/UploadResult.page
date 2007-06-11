@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<!DOCTYPE page-specification PUBLIC
+"-//Apache Software Foundation//Tapestry Specification 4.0//EN"
+"http://jakarta.apache.org/tapestry/dtd/Tapestry_4_0.dtd">
+
+<page-specification class="br.ufmg.dees.insane.ui.web.UploadResult">
+
+<asset name="stylesheet" path="css/insane1.css"/>
+
+	<inject property="filesFolder" type="meta" object="UploadClient_filesFolder" />
+	
+	<inject property="solvePage" type="page" object="SolveResult"/>
+	<inject property="errorPage" type="page" object="Error"/>	
+		
+	<inject type="object" property="response" object="service:tapestry.globals.HttpServletResponse" />
+
+	<property name="uploadFileName" persist="client"/>
+        
+  <component id="uploadFileName" type="Insert">
+   <binding name="value" value="uploadFileName"/>
+  </component>
+  
+   <component id="uploadFileSize" type="Insert">
+   <binding name="value" value="uploadFileSize"/>
+  </component>
+  
+  <component id="uploadFileContext" type="Insert">
+   <binding name="value" value="FileContext"/>
+  </component>
+  
+  <component id="uploadFileDes" type="Insert">
+   <binding name="value" value="uploadFileDes"/>
+  </component>
+  
+   <component id="textContent" type="Insert">
+   <binding name="value" value="textContent"/>
+  </component>
+  
+  <component id="download" type="ServiceLink">
+  	<binding name="service" value="literal:fileService" />
+  	<binding name="parameters" value="uploadFileName" />
+  </component>
+  
+  <component id="fileNamecomponent" type="Insert">
+   <binding name="value" value="uploadFileName"/>
+  </component>
+
+   <component id="solveForm" type="Form">
+   <binding name="listener" value="listener:onSOLVE" />
+  </component>
+
+  <component id="goHomeLink" type="PageLink">
+  	<binding name="page" value="literal:Home" />
+  </component>
+
+</page-specification>

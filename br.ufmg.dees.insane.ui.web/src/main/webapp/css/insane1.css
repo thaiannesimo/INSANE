@@ -1,0 +1,323 @@
+/*Base stylesheet for InsaneWeb*/
+body {
+	background-color: #FFFFFF;	
+	margin: 0;
+	padding: 0;
+	font-family: arial, georgia, times;
+	font-size: 8.5pt;
+	color: #1D487B;
+}
+
+a {
+	text-decoration: none;
+	/*color: #C0C0C0;*/
+	color: #343232;
+}
+
+a:hover {
+	color: #FF9C00;
+	font-weight: bold;
+}
+
+a:visited {
+	color:#D1AD03;
+}
+
+acronym {
+	
+}
+
+
+#container {
+	text-align: center;	
+	margin: 3px;
+	min-height: 305px;
+	position: relative;
+}
+
+/*INTRO: Insane Logo figures*/
+#intro {
+	background-image: url("../imagesCss/repeatheader.gif");
+	background-repeat: repeat-x;
+	width: 100%;
+	height: 44px;
+	margin: 0;
+	padding: 0; 
+}
+
+#pageHeader h1 {
+	display: block;	
+	width: 197px;
+	height: 44px;
+	background-image: url("../imagesCss/header1.gif");
+	background-repeat: no-repeat;
+	margin: 0px;
+	float: left; 
+}
+
+#pageHeader h2 {
+	display: block;
+	width: 399px;
+	height: 44px;
+	background-image: url("../imagesCss/header2.gif");
+	background-repeat: no-repeat;
+	margin: 0px 0 25px 5px;
+	float: right; 
+}
+
+#pageHeader h1 span,#pageHeader h2 span {
+	display: none;
+}
+
+
+
+
+/*SUPPORTING TEXT - area space to show informations*/
+#supportingText {	
+	margin: 0px 2% 0px 2%;
+	padding: 10px 2px 10px 2px; 
+}
+
+#supportingText h1 {
+	font-size: 28px;
+	font-weight: bold;
+}
+
+#contentText {
+	
+  padding: 0px 1px 0px 0px;	
+	text-align: center;
+	margin: 5px 5px 5px 1px;	  
+	line-height: 15px;	
+	font-size: 12px;
+}
+
+#contentAlt{
+	width: 60%;
+	margin-left: 20%;
+	padding-right: 20%;
+}
+
+#contentText br{
+	line-height: 22px;	
+	
+}
+
+#contentText h1 {
+	font-family: sans-serif;
+	font-size: 28px;
+	font-weight: bolder;
+	padding: 0;
+}
+#contentText h2 {
+	font-size: 20px;
+	margin-top: 10px;
+	margin-bottom: 2%;
+}
+
+#contentText p {
+	
+}
+
+#contentText i {
+	font-weight: bold;
+}
+
+#contentText ol {
+	width: 40%;
+	text-align: left;
+	margin-left: 33%; 
+	padding-left: 20px;
+	margin-top: 2px;
+	font-size: 11px;
+	list-style-type: decimal;
+	margin-bottom: 0px;
+}
+
+#errorContent {  
+	text-align: center;
+	margin: 5% 5% 10px 5%;	
+	line-height: 22px;	
+	font-size: 14px;
+	background: url("../imagesCss/atencao.png") no-repeat 25% 15%;
+}
+ 
+
+#errorContent b{  
+	color: #E6733D;
+	}
+	
+	#title {  
+	margin: 5% 30% 5% 30%;
+	text-align:center;
+	color:  #FF662B;
+	font-weight: bolder;
+	font-size: 16px;
+	}
+
+#uploadForm {
+	text-align: center;
+	width: 50%;
+	padding-right: 40px;
+	padding-left: 20px;
+	margin: 8px 20% 0 20%;
+	line-height: 30px;	
+}
+
+
+#mainInfo {
+	display: block;	
+	text-align: center;	
+	margin: 0px;
+	padding: 0px 5px 10px 5px;
+	width: 100%;
+	height: 40%;
+	position: relative;
+	float: top;
+}
+#sourceFileDetails {
+	display: block;	
+	text-align: center;	
+	margin: 0px;
+	width: 40%;
+	float: left;
+}
+
+#modelSolution {
+	display: block;	
+	text-align: center;	
+	margin: 10px 20px 10px 10px;
+	width: 40%;
+	float: right;
+}
+
+#modelSolution input{
+	margin-top: 20px;
+}
+
+#sourceFileContent {
+	margin: 5px;
+	margin-top: 15%;
+	width: 100%;
+	float: bottom;	
+	text-align: center;
+	padding: 0;
+}
+
+
+pre{	
+	padding: 0;
+	margin: 0;
+	}
+
+textarea {
+	display: block;	
+	width:90%;
+	margin-left: 5%;
+	margin-top: 0px;
+	border: 1px solid #FF9C00;
+	}
+
+
+#isn {
+	width: 50%;
+	float: left;
+	}
+	
+#xml {
+	width: 50%;
+	float: right;
+	}
+	
+
+/*nice css formatting for table*/
+table {
+	background-color: #FFFFFF;
+	color: #1D487B;
+	border-collapse: collapse;
+	border: 1px solid #FFCA5E;
+	margin-top: 0px;
+	margin: 0px 5px 5px 5px;
+	border-top: 4px solid #FFCA5E;
+	float:center;
+	font-size: 10px;
+}
+
+table caption{
+	caption-side: top;	
+	text-align: center;
+	font-weight: bold;
+	font-size: 16px;
+	padding: 5px;
+	
+	}
+	
+
+tbody th,td {
+	line-height: 20px;
+	padding: 9px 15px;
+	border-top: 4px solid #FFCA5E;
+	border-right: 1px solid #DDDDDD;
+	text-align: center;
+}
+
+table a:visited {
+	color: #777777;
+}
+
+table a:hover {
+	font-weight: bold;
+	color: #1D487B;
+}
+
+/*tr:hover - o background não funciona no IE*/
+tbody tr:hover {
+	background: #FEFAE8;
+}
+
+tbody td a {	
+	background: url("../imagesCss/disk.png") center right no-repeat;
+	padding-right: 18px;
+}
+
+tbody tr a:hover {
+	padding-right: 18px;
+	font-weight: bold;
+	color: #000000;
+}
+
+#footMenu {
+	position: fixed;
+	bottom: 0px; left: 0;
+	width: 98%; height: 18px;
+	text-align: center;
+	margin-left: 1%;	
+	font-size: 12px;
+	border-top: 1px solid #1D487B;
+	background: url("../imagesCss/viewed.png") no-repeat 89% center;
+}
+	
+	#home a {
+	background: url("../imagesCss/house.png") no-repeat 30%;
+	padding-left: 37px;
+	}
+	
+	#insaneCredits a{
+	position: fixed;
+	bottom: 1px; left:0;
+	text-align: left;
+	margin-left: 1%;	
+	background: url("../imagesCss/insIcon.png") no-repeat left;
+	padding-left: 27px;
+	}
+	
+	#firefox a{
+	position: fixed;
+	bottom: 0px; right:0;
+	text-align: right;
+	margin-right: 1%;	
+	margin-bottom:0px;
+	}
+	#firefox {
+	
+	}

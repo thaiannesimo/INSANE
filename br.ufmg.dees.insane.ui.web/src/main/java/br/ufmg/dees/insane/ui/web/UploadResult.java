@@ -1,0 +1,174 @@
+package br.ufmg.dees.insane.ui.web;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+import javax.servlet.http.HttpServletResponse;
+
+import org.apache.axiom.om.OMElement;
+import org.apache.tapestry.IPage;
+import org.apache.tapestry.annotations.InjectObject;
+import org.apache.tapestry.engine.IEngineService;
+import org.apache.tapestry.html.BasePage;
+
+public abstract class UploadResult extends BasePage {
+	/* The path to a folder where the files will be stored */
+	public abstract String getFilesFolder();
+
+	/* Get the Http response to pass the download file */
+	public abstract HttpServletResponse getResponse();
+
+	// inject the image server to display the file inside the result.html
+	@InjectObject("engine-service:image")
+	public abstract IEngineService getImageService();
+
+	// the uploaded file Name
+	abstract public void setUploadFileName(String txt);
+	abstract public String getUploadFileName();
+	//	 the uploaded file Size
+	abstract public void setUploadFileSize(String txt);
+
+	/* The page of the webService Result */
+	abstract public SolveResult getSolvePage();
+
+	/* The Possible error IPage */
+	public abstract Error getErrorPage();	
+
+	private String fileContext=null;
+
+	public void setFileContext(String txt){
+		this.fileContext=txt;
+	}
+
+	public String getFileContext(){
+		return this.fileContext;
+	}
+
+	// get the file url from the image service
+	public String getImageUrl() {
+		return getImageService().getLink(false,
+				new Object[] {getUploadFileName()}).getURL();
+	}
+
+	public String getTextContent(){
+		String sufix = FilesUtils.getFileSufix(getUploadFileName());
+		if (sufix.equals("jpg")||sufix.equals("gif")||sufix.equals("jpeg")) {
+			return "";
+		}
+		else {
+			String txt = "The file content is:\n\n\n"+FilesUtils.readTxtFile(getUploadFileName(), getFilesFolder());
+			return txt;
+		}
+	}
+
+	//	 A file description - if figure displays it inside the page
+	public String getUploadFileDes(){
+		String sufix = FilesUtils.getFileSufix(getUploadFileName());
+		if (sufix.equals("jpg")||sufix.equals("gif")||sufix.equals("jpeg")) {
+			return "This is your figure file:";
+		}
+		else return "";
+	}
+
+	public IPage onSOLVE() {
+
+		try {
+			// Preparing to call the webService
+			//	create the stub to the InsaneServer at The Insane Server at DEES-UFMG (remotelly)
+			br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
+
+			//	create the stub to the InsaneServer at LocalHost (locally)
+			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
+			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
+
+			//	Increase the time out when sending large attachments
+			//  needed when moving from java 1.5 to 1.6
+			stub._getServiceClient().getOptions().setTimeOutInMilliSeconds(200000);
+
+			// create the request (= service method name) VIA STUB
+			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved req= new br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved();
+
+			//	getting the file to send....	
+			String fileName = getFilesFolder()+File.separator+getUploadFileName();
+
+			//	create the document element to send to the webservice (read from the file)!
+			OMElement elem2 =  AxiomUtils.readXmlFile(fileName);
+
+			// setting the document at the stub 
+			req.setParam0(elem2);
+			//	the short name, without path
+			req.setParam1(getUploadFileName());
+
+			//	 invoking the service and getting the response .... via STUB
+			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolvedResponse res = stub.getModelSolved(req);
+
+			//	 getting the OMelement from the response  of the webService 
+			OMElement elemResult =res.get_return(); 
+
+			// check some webService error
+			if (elemResult.getLocalName().equals("ERROR")){
+				throw new Exception("\nGot a WebService error: \n"+elemResult.getText());
+			}
+
+			//	gets the InsaneWebApplication directory
+			File basicDir =new File(getFilesFolder());
+			// create a file dir to the results files	
+			String appNameDir=FilesUtils.getShortName(getUploadFileName());
+			File resultsDir =new File(basicDir.getAbsolutePath() + File.separator + appNameDir);
+			// checks if this dir exists:clean it up if not: create it.
+			if (resultsDir.exists()){
+				File[] existFiles = resultsDir.listFiles();
+				for (int i=0;i<existFiles.length;i++){
+					existFiles[i].delete();
+				}
+			}
+			else if (resultsDir.mkdir()) {;} 
+
+			Boolean saveObject; String filename2;
+			// gets all the results files elements
+			Iterator filesIter = elemResult.getChildElements();
+			while (filesIter.hasNext()) {
+				// read each result file element
+				OMElement xmlElement = (OMElement) filesIter.next();
+				if (!(xmlElement==null)){						
+					// setting the name of the destination file (is the name of the omelement)
+					filename2 = resultsDir.getAbsolutePath()+File.separator+xmlElement.getLocalName();
+					saveObject = AxiomUtils.saveBinFile(xmlElement, filename2);
+					if (!saveObject) {
+						throw new Exception("Could not save the result file!"+filename2);
+					}
+
+				}
+			}
+			// gets the results files
+			File[] existFiles = resultsDir.listFiles();
+			// create the FileResult List
+			List <FileResult> isnlista = new ArrayList();
+			List <FileResult> xmllista = new ArrayList();
+			for (int i=0;i<existFiles.length;i++){
+				FileResult fr = new FileResult(existFiles[i].getName());
+				fr.setPath(existFiles[i].getAbsolutePath());
+				fr.setRelativePath(appNameDir);
+				if (FilesUtils.getFileSufix(existFiles[i].getName()).equals("isn")){					
+					isnlista.add(fr);	
+				}
+				else if (FilesUtils.getFileSufix(existFiles[i].getName()).equals("xml")){					
+					xmllista.add(fr);	
+				}
+
+			}
+			getSolvePage().setIsnFiles(isnlista);
+			getSolvePage().setXmlFiles(xmllista);
+			getSolvePage().setInputFileName(getUploadFileName());
+			getSolvePage().setWSstatus("OK!!! Runned by the Insane Service!");
+
+			return getSolvePage();
+		}catch (Exception e) {
+			Error errorPage = getErrorPage();
+			errorPage.setErrorMessage("ERROR!\n"+e.getLocalizedMessage());
+			return errorPage;
+		}
+	}// end of onSOLVE
+}
