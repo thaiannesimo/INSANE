@@ -105,10 +105,9 @@ public class IPoint3d implements Serializable, Cloneable {
 	}
 //  *****************************************************************************
     
-    /**Constructs and initializes a IPoint3d from the specified xyz coordinates.
+    /**Constructs and initializes a IPoint3d from the specified xy coordinates.
     *@param x the x coordinate
     *@param y the y coordinate
-    *@param z the z coordinate
     */
     public IPoint3d(double x, double y) {
         this.x = x;
@@ -116,6 +115,16 @@ public class IPoint3d implements Serializable, Cloneable {
         this.z = 0;
     }	
 //*****************************************************************************
+    
+    /**Constructs and initializes a IPoint3d from the specified x coordinates.
+     *@param x the x coordinate
+     */
+     public IPoint3d(double x) {
+         this.x = x;
+         this.y = 0;
+         this.z = 0;
+     }	
+// *****************************************************************************
 	
 	/**Constructs and initializes a IPoint3d from the specified IPoint3d.
 	*@param p1 the IPoint3d containing the initialization x y z data

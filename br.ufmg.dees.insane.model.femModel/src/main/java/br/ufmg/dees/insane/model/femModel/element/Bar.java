@@ -32,8 +32,11 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation1D;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
@@ -110,9 +113,15 @@ public class Bar extends ParametricElement
 	}
 
 	@Override
-	public IVector extrapolatesToNodes(ArrayList a, ArrayList d) {
-		// TODO Auto-generated method stub
-		return null;
+	public IVector extrapolatesToNodes(ArrayList natCoords, ArrayList value) {
+		LagrangeanExtrapolation1D extra = new LagrangeanExtrapolation1D(natCoords,value);
+		IMatrix nodeNatCoords = this.Shape.getNaturalNodalCoords();
+		IVector values = new IVector(nodeNatCoords.getNumCol());
+		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
+			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0,i));
+//			values.setElement(i,extra.extrapolateTo(p));
+		}
+		return values;
 	}
 	
 }//End of Bar
