@@ -68,17 +68,17 @@ public class SimpleClient {
 			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved req= new br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved();
 
 			// getting the file to send....	
-			//String fileName ="kelson1_xsd.xml";
-			String fileName ="FlexPuraEquilQ8EPlast_xsd.xml";
+			String fileName ="kelson1_xsd.xml";
+			//String fileName ="FlexPuraEquilQ8EPlast_xsd.xml";
 
 			// create the document element to send to the webservice (read from the file)!
-			// the sending file will be a binary one
 			OMElement elem2 =  AxiomUtils.readXmlFile(fileName);
 			
 			System.out.println("\nInput File: "+fileName+" loaded!");
 
 			// setting the document at the stub 
 			req.setParam0(elem2);
+			// the short name, without path
 			req.setParam1(fileName);
 			
 			System.out.println("\nConnecting to the Web Service...");
@@ -93,9 +93,7 @@ public class SimpleClient {
 
 			Boolean saveObject; String filename2;
 			if (elemResult.getLocalName().equals("ERROR")){
-				filename2 = "resultFile.xml";
-				saveObject = AxiomUtils.saveXmlFile(elemResult,filename2);
-				result ="Got a WebService error: see "+filename2+" for Details.";
+				System.out.println("\nGot a WebService error: "+elemResult.getText());
 			}
 			else
 			{
