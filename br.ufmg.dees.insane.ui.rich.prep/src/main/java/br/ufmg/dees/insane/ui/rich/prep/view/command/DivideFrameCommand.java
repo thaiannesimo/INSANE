@@ -44,8 +44,8 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.opeuler.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.opeuler.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DivideFrameDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 

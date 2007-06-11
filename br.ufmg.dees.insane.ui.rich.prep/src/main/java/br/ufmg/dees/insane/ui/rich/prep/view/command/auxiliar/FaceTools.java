@@ -27,7 +27,7 @@
  *
  */
 
-package br.ufmg.dees.insane.ui.rich.prep.view.command.Auxiliary;
+package br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 25/05/2007
- * @version 25/05/2007
+ * @version 11/06/2007
  */
 public class FaceTools {
 	
