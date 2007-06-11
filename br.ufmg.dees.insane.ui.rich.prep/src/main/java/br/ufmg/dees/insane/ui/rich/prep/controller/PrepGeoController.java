@@ -62,9 +62,9 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.opeuler.OpEulerKEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.opeuler.OpEulerKF;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.opeuler.OpEulerKVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKF;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
