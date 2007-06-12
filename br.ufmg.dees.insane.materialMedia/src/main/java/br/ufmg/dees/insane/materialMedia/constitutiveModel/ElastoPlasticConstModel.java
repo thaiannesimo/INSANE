@@ -189,7 +189,12 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
      * @param et The total strain.
      * @param c  The elastic constitutive matrix. 
      * @param c1  The inverse of elastic constitutive matrix.
-     * @return Returns the stress vector.
+     * @param am  The analysis model
+     * @param mat  The current material
+     * @param hm  The map of contitutive variables
+     * @param previous  The map of converged variables
+     * @param stress  The calculate stress
+     * @return Returns true if the stress state to return the yield surface 
      */
     private boolean ClosestPoint (IVector et, IMatrix c, IMatrix c1, AnalysisModel am, Material mat, HashMap<Object, Object> hm, HashMap<Object, Object> previous, IVector stress ) throws ReturnNotAchieved
     {
