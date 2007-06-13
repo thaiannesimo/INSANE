@@ -39,10 +39,10 @@
 	<module>br.ufmg.dees.insane.ui.rich.learn</module>
 	<module>br.ufmg.dees.insane.ui.rich.postp</module>
 	<module>br.ufmg.dees.insane.ui.rich.prep</module>
-	<module>br.ufmg.dees.insane.ui.web</module>
+	<!-- Ui.Web commented until Luciana tests all the dependencies -->
+	<!-- <module>br.ufmg.dees.insane.ui.web</module>-->
 	<module>br.ufmg.dees.insane.util</module>
 	<module>br.ufmg.dees.insane.webServiceClient</module>
-	<module>br.ufmg.dees.insane.webServiceWS</module>
 	<module>br.ufmg.dees.insane.xyplot</module>
   </modules>
   
@@ -278,7 +278,7 @@
 	<developer>
       <id>6</id>
       <name>Luciana Sampaio Camara</name>
-      <email>luciana@ebicalho.com.br</email>
+      <email>lucamara@ebicalho.com.br</email>
       <url>http://lattes.cnpq.br/1697073693600168</url>
       <organization>DEES-EEUFMG</organization>
       <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
@@ -375,7 +375,7 @@
   
   <contributors>
     <contributor>
-      <name>Est�v�o Bicalho</name>
+      <name>Estevao Bicalho</name>
       <organization>DEES-EEUFMG</organization>
       <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
       <roles>
