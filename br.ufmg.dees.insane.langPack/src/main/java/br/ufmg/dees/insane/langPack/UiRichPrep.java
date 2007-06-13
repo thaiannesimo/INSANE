@@ -94,6 +94,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiReflexion", "Reflexion..."},
 		{"uiRotation", "Rotation..."},
 		{"uiScale", "Scale..."},
+		{"uiMakeHole", "Insert hole"},
+		{"uiRemoveHole", "Remove hole"},
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Inquiry"},
@@ -195,6 +197,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgErrorMsg", "Error Message."},
 		{"dlgInfoMsg", "Information"},
 		{"dlgSelectMsg", "Select any elements."},
+		{"dlgSelectFace", "Select two faces to make a hole."},
 		
 		//Bug report dialog
 		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},

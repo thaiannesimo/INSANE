@@ -139,6 +139,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdMirror = new MirrorCommand(this);
 	private Command cmdRotate = new RotateCommand(this);
 	private Command cmdScale = new ScaleCommand(this);
+	//private Command cmdMakeHole = new MakeHoleCommand(this);
     
     private Command cmdPolyEdge = new DrawPolyLineCommand(this);
     private Command cmdEdge = new DrawLineCommand(this);
@@ -172,6 +173,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private ShowAllCommand cmdShowAll = new ShowAllCommand(this);
 	private Command cmdSettings = new SettingsCommand(this);
 	private Command limSettingsCmd = new LimitsSettingsCommand(this);
+	
+
     
 //	****************************************************************************
 //                Menu Itens  and  ToolBars Butons  
@@ -199,6 +202,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static CmdMenu itemMirror = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
 	private static CmdMenu itemRotate = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
 	private static CmdMenu itemScale = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
+
+	private static CmdMenu itemMakeHole = new CmdMenu();
+	private static CmdMenu itemRemoveHole = new CmdMenu();
 	
 	
 	// Menu Inquiry
@@ -638,6 +644,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		itemScale.setText(bundle.getString("uiScale"));
 		btnScale.setToolTipText(bundle.getString("uiScale"));
 		
+		itemMakeHole.setText(bundle.getString("uiMakeHole"));
+		itemRemoveHole.setText(bundle.getString("uiRemoveHole"));
+		
 
 		// Menu Inquiry
 		menuInquiry.setText(bundle.getString("uiMnuInquiry"));
@@ -885,10 +894,23 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
         	itemRotate.removeListeners();
         	itemRotate.setCommand(cmdRotate); 
         	itemRotate.addActionListener(this);
-        	
+
+       // menuModify.addSeparator();         	
+     	
+//        menuModify.add(itemMakeHole);  
+//         	itemMakeHole.removeListeners();
+//         	itemMakeHole.setCommand(cmdMakeHole); 
+//         	itemMakeHole.addActionListener(this);
+//         	
+//        menuModify.add(itemRemoveHole);  
+//            itemRemoveHole.removeListeners();
+//            itemRemoveHole.setEnabled(false);
+//            itemRemoveHole.setCommand(null); 
+//            itemRemoveHole.addActionListener(this); 
+            
          menuModify.addSeparator();          	
          	
-         menuModify.add(getMenuInquiry());         	
+         menuModify.add(getMenuInquiry());             
     		    		
   		return menuModify;
   	}

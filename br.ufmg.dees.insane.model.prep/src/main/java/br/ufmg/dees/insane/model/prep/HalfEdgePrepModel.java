@@ -284,19 +284,19 @@ public class HalfEdgePrepModel implements Serializable{
 		{
 			fc = ((Face)this.planarSub.getFaceList().get(k));
 			resume += "\n Face " + fc.getId(); 
-			
-			heList = getFaceHalfEdges(fc);
+
 			loopList = fc.getLoopList();
 			
 	    	for (int i=0; i<loopList.size(); i++)
 	    	{
+	    		heList = (LinkedList<HalfEdge>)loopList.get(i).getHalfEdgeList();
 	    		resume += "\t[   ";
 	        	for (int j=0; j<heList.size(); j++)
 	        	{
 	        		he = heList.get(j);
 	        		resume += he.getId() + " (v" + he.getVertex().getId() + ")   ";
 	        	}
-	        	resume += "]";
+	        	resume += "]\n";
 	    	}
 		}
 

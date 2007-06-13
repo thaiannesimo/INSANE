@@ -49,7 +49,7 @@ public class VertexViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private Color 	markColor 		= Color.WHITE;
+	private Color 	markColor 		= Color.YELLOW;
 	private Color 	labelColor 		= Color.YELLOW;
 	private boolean isLabelOn 		= true;
 	private boolean isCoordsOn 		= false;
@@ -58,7 +58,7 @@ public class VertexViewState implements Serializable {
 	private String 	textFont 	= "Arial";
 	private byte 	textStyle 	= Font.PLAIN;
 	
-	private int 	markSize 	= 4;
+	private int 	markSize 	= 6;
 	private byte 	markType 	= MarkDraw.SQUARE;
 	
 	private double  labelXCenter 	= 2.0;

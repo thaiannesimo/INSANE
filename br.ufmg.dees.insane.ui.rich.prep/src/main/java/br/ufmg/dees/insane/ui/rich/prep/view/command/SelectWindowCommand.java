@@ -41,8 +41,8 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.draw.AreaDraw;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.FaceDraw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -169,8 +169,8 @@ public class SelectWindowCommand implements Command {
     	{
     		nPoints = 0;
     		draw = (Draw)itrF.next();
-    		ArrayList faceViewPoints = new ArrayList();
-    		faceViewPoints = ((FaceDraw)draw).getPoints();
+    		ArrayList<Point> faceViewPoints = new ArrayList<Point>();
+    		faceViewPoints = ((AreaDraw)draw).getPoints();
     		for (int i=0; i<faceViewPoints.size(); i++)
     		{
     			p = (Point)faceViewPoints.get(i);

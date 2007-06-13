@@ -31,6 +31,7 @@ package br.ufmg.dees.insane.ui.rich.prep.controller;
 import java.awt.BasicStroke;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.text.DecimalFormat;
@@ -45,9 +46,9 @@ import java.util.Locale;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.draw.AreaDraw;
 import br.ufmg.dees.insane.draw.AxisDrawPerspective;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.FaceDraw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
@@ -137,36 +138,36 @@ public class PrepGeoController implements Controller {
 	 	//----------------------------------------------------------------------
 		//Drawing the faces
 	 	Face face;
-	 	FaceDraw faceDraw;
+	 	AreaDraw areaDraw;
         ListIterator fcs = facesDrawList.listIterator();
         while(fcs.hasNext())
         {
-        	faceDraw = (FaceDraw)fcs.next();
-            obj = (Object)faceDraw.getRepresents();
+        	areaDraw = (AreaDraw)fcs.next();
+            obj = (Object)areaDraw.getRepresents();
             face = (Face)obj;
-            faceDraw.setFaceColor(state.getEdgeViewState().getLineColor());
-            faceDraw.setFillColor(state.getFaceViewState().getFillColor());
-            faceDraw.setLineWidth(0.0f);
+            areaDraw.setFaceColor(state.getEdgeViewState().getLineColor());
+            areaDraw.setFillColor(state.getFaceViewState().getFillColor());
+            areaDraw.setLineWidth(0.0f);
 
 			if(state.getFaceViewState().getFillType().equals("None"))
 			{
-				faceDraw.setFillType((byte)1);
-				faceDraw.setLineWidth(state.getEdgeViewState().getLineWindth());
-				faceDraw.setFaceColor(state.getFaceViewState().getLabelColor());
+				areaDraw.setFillType((byte)1);
+				areaDraw.setLineWidth(state.getEdgeViewState().getLineWindth());
+				areaDraw.setFaceColor(state.getFaceViewState().getLabelColor());
 			}
 			if(state.getFaceViewState().getFillType().equals("Transparent"))
 			{
-				faceDraw.setFillType((byte)2);
-				faceDraw.setIntensity(state.getFaceViewState().getIntensity());
+				areaDraw.setFillType((byte)2);
+				areaDraw.setIntensity(state.getFaceViewState().getIntensity());
 			}
 			if(state.getFaceViewState().getFillType().equals("Opaque"))
 			{
-				faceDraw.setFillType((byte)3);
+				areaDraw.setFillType((byte)3);
 			}
 			
            if (face.getState().isVisible() == true)
            {
-            	faceDraw.draw(g);
+            	areaDraw.draw(g);
 
             	if (this.state.getFaceViewState().isLabelOn())
             	{
@@ -174,9 +175,12 @@ public class PrepGeoController implements Controller {
             		label = new StringDraw();
             		label.setString(face.getId());
             		label.setFontSize(state.getFaceViewState().getTextSize());
+            		
+            		//Point cen = da.getViewPoint(areaDraw.getBounds().getCenterX(), areaDraw.getBounds().getCenterY()); 
             		Point cen = da.getViewPoint(this.centerFace(face)[0],this.centerFace(face)[1]);
             		label.setCentre(cen);
             		label.setLocation(new Point(cen.x, cen.y));
+            		//label.setLocation(cen);
             		drawLbl = (Draw)label;
             		drawLbl.draw(g);
             	}
@@ -294,18 +298,54 @@ public class PrepGeoController implements Controller {
 		}
 		
 		// add the face
-		LinkedList<Vertex> verticesFace = new LinkedList<Vertex>();
-		ArrayList<Point> faceViewPoints = new ArrayList<Point>();
 		if (obj instanceof Face)
 		{
 			Face face = (Face)obj;
-			verticesFace = this.getFaceVertices(face);
-			faceViewPoints = getFaceViewPoints(verticesFace);
+			ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
+			facePolygons = getFacePolygons(face);
             model.getDataStructure().addFaceInPSList(face);
-            facesDrawList.add(new FaceDraw(faceViewPoints,face));
+            facesDrawList.add(new AreaDraw(facePolygons,face));
 		}
 		
     }// end Add
+    
+//  ****************************************************************************    
+	
+    /** Returns the list of polygons of a face. */
+    public ArrayList<Polygon> getFacePolygons(Face face)
+	{
+    	ArrayList<Polygon> polygonList = new ArrayList<Polygon>();
+		LinkedList<Vertex> verticesLoop;
+		Point p;
+		Vertex v;
+		Loop loop;
+		Polygon shape;
+		
+		Iterator itr1 = face.getLoopList().iterator();
+		while(itr1.hasNext())
+		{
+			loop = new Loop();
+			loop =(Loop)itr1.next();
+			
+			verticesLoop = new LinkedList<Vertex>();
+			Iterator itr2 = (loop.getHalfEdgeList()).iterator();
+			while(itr2.hasNext())
+			{
+				verticesLoop.add(((HalfEdge)itr2.next()).getVertex());
+			}
+
+			shape = new Polygon();
+			for(int j=0; j<verticesLoop.size(); j++)
+			{
+				v = verticesLoop.get(j);
+				p = this.getPointTransformed(v.getCoords());
+				shape.addPoint(p.x, p.y);
+			}
+			polygonList.add(shape);
+		}
+		
+		return polygonList;
+	}    
 
 //  ****************************************************************************
     
@@ -325,7 +365,7 @@ public class PrepGeoController implements Controller {
       {
     	  vert = (Vertex)itr_vert.next();
     	  p = this.getPointTransformed(vert.getCoords());
-          int size =  this.state.getVertexViewState().getMarkType();
+          int size =  this.state.getVertexViewState().getMarkSize();
           byte type = this.state.getVertexViewState().getMarkType();
     	  pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,vert));
       }
@@ -349,24 +389,15 @@ public class PrepGeoController implements Controller {
       //------------------------------------------------------------------------
 	  // Faces
       facesDrawList = new ArrayList<Draw>();
-      
-      LinkedList<Vertex> verticesFace;
-      ArrayList<Point> faceViewPoints;
       Face face;
-      Point pf;
       ListIterator itr_face = plnSub.getFaceList().listIterator();
       while (itr_face.hasNext())
-		{
-			face = (Face)itr_face.next();
-			verticesFace = this.getFaceVertices(face);
-			faceViewPoints = new ArrayList<Point>();
-			for (int i=0; i<verticesFace.size(); i++)
-			{
-				pf = getPointTransformed(verticesFace.get(i).getCoords());
-				faceViewPoints.add(pf);
-			}
-			facesDrawList.add(new FaceDraw(faceViewPoints,face));
-		}
+      {
+    	  face = (Face)itr_face.next();
+    	  ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
+    	  facePolygons = getFacePolygons(face);
+    	  facesDrawList.add(new AreaDraw(facePolygons,face));
+      }
  
     }// end Compose
     
@@ -391,52 +422,14 @@ public class PrepGeoController implements Controller {
         return p;
     }
     
-//	****************************************************************************
 
-	/** Return the face's list of vertices. */
-	private LinkedList<Vertex> getFaceVertices(Face face)
-	{
-		Loop loop = new Loop();
-		LinkedList<Vertex> verticesFace = new LinkedList<Vertex>();
-		Iterator itr1 = face.getLoopList().iterator();
-		while(itr1.hasNext())
-		{
-			loop =(Loop)itr1.next();
-			Iterator itr2 = (loop.getHalfEdgeList()).iterator(); 
-			while(itr2.hasNext())
-			{
-				verticesFace.add(((HalfEdge)itr2.next()).getVertex());
-			}
-		}
-		return	verticesFace;
-	}	
-    	
-//	****************************************************************************     
-		
-    /** Return a list with the view points of a face. */
-    private ArrayList<Point> getFaceViewPoints(LinkedList<Vertex> verticesFace)
-    {		
-
-    	DrawingArea da = this.view.getDrawingArea();
-    	ArrayList<Point> faceViewPoints = new ArrayList<Point>();
-    	Vertex v;
-    	Point p;
-    	for (int i=0; i<verticesFace.size(); i++)
-    	{
-    		v = verticesFace.get(i);
-    		p = da.getViewPoint(v.getCoords().x,v.getCoords().y);
-    		faceViewPoints.add(p);
-    	}
-    	return	faceViewPoints;
-    }    
- 
 //	**************************************************************************** 
     
     /** Return the coordinates of the face�s center. */
 	private double[] centerFace(Face f)
 	{
 		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-		verticesList = getFaceVertices(f);
+		verticesList = model.getDataStructure().getFaceVertices(f);
 		double x=0;
 		double y=0;
 		double z=0;
@@ -624,7 +617,6 @@ public class PrepGeoController implements Controller {
     /** Remove the objects that was selected. */
     public List removeSelection()
     {
-        //ArrayList<Object> sel = new ArrayList<Object>();
         ArrayList<ArrayList> sel = new ArrayList<ArrayList>();
         HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
         OpEulerKVFS opKVFS = new OpEulerKVFS(mdlDataStructure);
@@ -634,7 +626,7 @@ public class PrepGeoController implements Controller {
                 
         MarkDraw pd;
         LineDraw ld;
-        FaceDraw fd;
+        AreaDraw fd;
         int index;
         
         ListIterator itr = pointsDrawList.listIterator();
@@ -648,7 +640,6 @@ public class PrepGeoController implements Controller {
 				selections.remove(index);
 				opKVFS.removeVertex(vert);
 				sel.add(opKVFS.getObjectsRemoved());
-                //sel.add(vert);
                 obj = vert;
             }
         }     
@@ -671,7 +662,7 @@ public class PrepGeoController implements Controller {
 		ListIterator fcs = facesDrawList.listIterator();
 		while(fcs.hasNext())
 		{
-			fd = (FaceDraw)fcs.next();
+			fd = (AreaDraw)fcs.next();
 			if (fd.isSelected())
 			{
 				Face face = (Face)fd.getRepresents();

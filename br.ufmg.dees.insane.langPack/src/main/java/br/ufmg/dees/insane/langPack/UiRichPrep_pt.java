@@ -92,6 +92,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiReflexion", "Espelhar..."},
 		{"uiRotation", "Rotacionar..."},
 		{"uiScale", "Escalar..."},
+		{"uiMakeHole", "Inserir furo"},
+		{"uiRemoveHole", "Remover furo"},
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Investigar"},
@@ -194,6 +196,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgErrorMsg", "Mensagem de Erro."},
 		{"dlgInfoMsg", "Informação"},
 		{"dlgSelectMsg", "Selecione alguns elementos."},
+		{"dlgSelectFace", "Selecione duas faces para criar um furo."},
 		
 		//Bug report dialog
 		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},
