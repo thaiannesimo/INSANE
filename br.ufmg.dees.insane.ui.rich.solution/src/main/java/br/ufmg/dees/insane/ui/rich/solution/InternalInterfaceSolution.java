@@ -286,5 +286,11 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 		this.view = view;
 	}
 
+	@Override
+	public void setStateUndoRedo() {
+		// TODO Auto-generated method stub
+		
+	}
+
 //	*************************************************************************
 }//end of this class

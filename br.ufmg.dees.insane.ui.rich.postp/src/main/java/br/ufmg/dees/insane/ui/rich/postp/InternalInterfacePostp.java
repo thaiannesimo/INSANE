@@ -1437,6 +1437,12 @@ public static CmdButton getDistortButton() {
 public static void setDistortButton(CmdButton distortButton) {
 	InternalInterfacePostp.distortButton = distortButton;
 }
+
+@Override
+public void setStateUndoRedo() {
+	// TODO Auto-generated method stub
+	
+}
 	
 	
 //*************************************************************************
