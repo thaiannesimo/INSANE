@@ -62,6 +62,16 @@ public class DrawingArea extends PrintableGridCanvas {
     private Command mouseReleasedCmd;
     private boolean repainting = false;
     private Shape shp;
+    //mouse cursor dragged coords
+    public int dCX;
+    public int dCY;
+    //mouse cursor pressed coords
+    public int pCX;
+    public int pCY;
+    //mouse cursor released coords
+    public int rCX;
+    public int rCY;
+    
 
     /**
      * The constructor method
@@ -225,6 +235,9 @@ public class DrawingArea extends PrintableGridCanvas {
      */
     public void mouseDragged(MouseEvent e) {
         if (mouseDraggedCmd != null) {
+        	dCX = e.getX();
+        	dCY = e.getY();
+        	
             mouseDraggedCmd.execute();
         }
     }
@@ -283,6 +296,8 @@ public class DrawingArea extends PrintableGridCanvas {
      *            The mouse event.
      */
     public void mousePressed(MouseEvent e) {
+    	pCX = e.getX();
+    	pCY = e.getY();
         if (mousePressedCmd != null) {
             mousePressedCmd.execute();
         }
@@ -296,9 +311,27 @@ public class DrawingArea extends PrintableGridCanvas {
      *            The mouse event.
      */
     public void mouseReleased(MouseEvent e) {
+    	rCX = e.getX();
+    	rCY = e.getY();
         if (mouseReleasedCmd != null) {
             mouseReleasedCmd.execute();
         }
     }
+
+	public Command getMouseDraggedCmd() {
+		return mouseDraggedCmd;
+	}
+
+	public void setMouseDraggedCmd(Command mouseDraggedCmd) {
+		this.mouseDraggedCmd = mouseDraggedCmd;
+	}
+
+	public Command getMouseReleasedCmd() {
+		return mouseReleasedCmd;
+	}
+
+	public void setMouseReleasedCmd(Command mouseReleasedCmd) {
+		this.mouseReleasedCmd = mouseReleasedCmd;
+	}
     
 }// End of the Class

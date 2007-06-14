@@ -25,8 +25,6 @@ public class Vertex implements Serializable{
     *They are stored in this order: <i>x, y, z</i>*/
     public final String COORDS = "COORDS";
     
-    private HalfEdgeState visibility = new HalfEdgeState();
-    
 	/** 
 	 * Default Constructor 
 	 */
@@ -47,11 +45,6 @@ public class Vertex implements Serializable{
 		this.keys = new ArrayList<String>();
 	}
 	
-	public HalfEdgeState getState()
-	{
-		return this.visibility;
-	}	
-		
 	/**
 	 * @return Returns the coords.
 	 */

@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /** This command turns to true the state of visibility of the selected elements.
  *
@@ -95,20 +96,24 @@ public class HideSelectedCommand implements Command {
         		if (obj instanceof Face)
         		{
         			face = (Face)obj;
-        			face.getState().setVisibility(false);
+        			//face.getState().setVisibility(false);
+        			((PrepViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
+        			
         		}
         		
         		if (obj instanceof Edge)
         		{
         			edge = (Edge)obj;
-        			edge.getState().setVisibility(false);
+        			//edge.getState().setVisibility(false);
+        			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
         			this.facesToHidden(edge);
         		}
         		
         		if (obj instanceof Vertex)
         		{
         			v = (Vertex)obj;
-        			v.getState().setVisibility(false);
+        			//v.getState().setVisibility(false);
+        			((PrepViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().add(v);
         			this.edgesToHidden(v);
         		}
         	}// end for i
@@ -119,7 +124,8 @@ public class HideSelectedCommand implements Command {
         	for (int k=0; k<faceList.size(); k++)
         	{
         		face = faceList.get(k);
-        		face.getState().setVisibility(false);
+        		//face.getState().setVisibility(false);
+        		((PrepViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
         	}
         	
         	
@@ -128,7 +134,8 @@ public class HideSelectedCommand implements Command {
         	for (int l=0; l<edgeList.size(); l++)
         	{
         		edge = edgeList.get(l);
-        		edge.getState().setVisibility(false);
+        		//edge.getState().setVisibility(false);
+        		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
         	}
         	
         	//------------------------------------------------------------------

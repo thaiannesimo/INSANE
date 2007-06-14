@@ -209,4 +209,6 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 	public abstract ArrayList<JToolBar> getWestToolBarList();
 	
 	public abstract void setStateUndoRedo();
+
+//************************************************************************************************************
 }

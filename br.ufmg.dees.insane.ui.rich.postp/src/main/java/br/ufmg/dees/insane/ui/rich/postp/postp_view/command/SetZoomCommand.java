@@ -68,11 +68,15 @@ public class SetZoomCommand implements Command {
 			parent.getView().getDrawingArea().setMovedCommand(pz);
 			parent.getView().getDrawingArea().setRepainting(true);
 		}else{
-			parent.getView().getDrawingArea().setZoom(new Rectangle2D.Double(Math.min(po.getX(), point.getX()),
+			
+			Rectangle2D.Double ret = new Rectangle2D.Double(Math.min(po.getX(), point.getX()),
 					Math.min(po.getY(), point.getY()),
 					Math.max(po.getX(), point.getX()),
-					Math.max(po.getY(), point.getY())
-			));            
+					Math.max(po.getY(), point.getY()));
+			
+			parent.getView().getViewState().setLimits(ret);
+			parent.getView().getDrawingArea().setZoom(ret);
+			            
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().removeAllCommands();
 			parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));

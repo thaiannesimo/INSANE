@@ -68,7 +68,6 @@ public class SetPlanXZCommand implements Command {
 	public void execute() {
 		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
 		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new Axonometric(0,0));
-		parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());
 		
 		PostpController controller = ((PostpController)parent.getView().getController());
 		
@@ -85,7 +84,6 @@ public class SetPlanXZCommand implements Command {
     	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
     	
     	parent.getView().getController().compose();
-    //	parent.getView().getController().fit();
 		parent.getView().getDrawingArea().repaint();
 	
 	}

@@ -25,7 +25,7 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.util.ListIterator;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -33,10 +33,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
-import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /** This command turns to true the state of visibility of all faces, edges and vertex.
  *
@@ -49,7 +48,6 @@ public class ShowAllCommand implements Command {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
-    private HalfEdgePrepModel modelHE;
     private PrepGeoController controller;
    
 // *****************************************************************************
@@ -67,35 +65,11 @@ public class ShowAllCommand implements Command {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         
-        // Show all Faces
-        Face face;
-		ListIterator itrf = modelHE.getPlanarSubdivision().getFaceList().listIterator();
-		while (itrf.hasNext())
-		{
-			face = (Face)itrf.next();
-			face.getState().setVisibility(true);
-		}
-        
-        // Show all Edges
-        Edge edge;
-		ListIterator itre = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
-		while (itre.hasNext())
-		{
-			edge = (Edge)itre.next();
-			edge.getState().setVisibility(true);
-		}
-		
-		// Show all Vertex
-		Vertex vert;
-		ListIterator itrv = modelHE.getPlanarSubdivision().getVertexList().listIterator();
-		while (itrv.hasNext())
-		{
-			vert = (Vertex)itrv.next();
-			vert.getState().setVisibility(true);
-		}
+        ((PrepViewState)this.intFrame.getView().getViewState()).getVertexViewState().setInvisibleList(new ArrayList<Vertex>());
+        ((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().setInvisibleList(new ArrayList<Edge>());
+        ((PrepViewState)this.intFrame.getView().getViewState()).getFaceViewState().setInvisibleList(new ArrayList<Face>());
 		
 		controller.getModel().update();
 		da.repaint();

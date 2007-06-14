@@ -46,7 +46,7 @@ public class GeoTransformViewState extends ViewState implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private GeometricTransformation geoTransform;
-	private Projection projection = new Axonometric(-30,30);
+	private Projection projection = new Axonometric(0,0);
 	private double angleStep = 5;
     
 	/**

@@ -32,8 +32,10 @@ package br.ufmg.dees.insane.ui.rich.prep.view;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.draw.MarkDraw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 
 /**
  * A class representing the state of the model.
@@ -65,7 +67,9 @@ public class VertexViewState implements Serializable {
 	private double  labelYCenter 	= 2.0;
 	private double  labelTextAngle 	= Math.PI/4;
 	
-	private boolean visible = true;
+	//private boolean visible = true;
+	
+	private ArrayList<Vertex> invisibleList = new ArrayList<Vertex>();
 	
 	/**
      * The class constructor 
@@ -75,17 +79,17 @@ public class VertexViewState implements Serializable {
     
 //  ****************************************************************************
 	
-	public void setVisibility(Boolean st)
-	{
-		this.visible = st;
-	}
-	
-//  ****************************************************************************
-	
-	public Boolean isVisible()
-	{
-		return this.visible;
-	}     
+//	public void setVisibility(Boolean st)
+//	{
+//		this.visible = st;
+//	}
+//	
+////  ****************************************************************************
+//	
+//	public Boolean isVisible()
+//	{
+//		return this.visible;
+//	}     
 
 //  ****************************************************************************
     
@@ -325,6 +329,14 @@ public class VertexViewState implements Serializable {
 	 */
 	public void setTextStyle(byte textStyle) {
 		this.textStyle = textStyle;
+	}
+
+	public ArrayList<Vertex> getInvisibleList() {
+		return invisibleList;
+	}
+
+	public void setInvisibleList(ArrayList<Vertex> visibility) {
+		this.invisibleList = visibility;
 	}
 
 //  ****************************************************************************  

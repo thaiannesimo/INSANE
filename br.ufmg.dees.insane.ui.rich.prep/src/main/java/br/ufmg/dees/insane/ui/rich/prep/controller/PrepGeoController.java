@@ -165,7 +165,7 @@ public class PrepGeoController implements Controller {
 				areaDraw.setFillType((byte)3);
 			}
 			
-           if (face.getState().isVisible() == true)
+           if (!((PrepViewState)this.view.getViewState()).getFaceViewState().getInvisibleList().contains(face))
            {
             	areaDraw.draw(g);
 
@@ -199,8 +199,8 @@ public class PrepGeoController implements Controller {
         	drawLine = (LineDraw)lns.next();
             obj = (Object)drawLine.getRepresents();
             edge = (Edge)obj;
-            if (edge.getState().isVisible() == true)
-            {
+           // if (!((PrepViewState)this.view.getViewState()).getEdgeViewState().getVisibility().contains(edge))
+           // {
             	g.setColor(this.state.getEdgeViewState().getLineColor());
             	drawLine.draw(g);
             	if (this.state.getEdgeViewState().isLabelOn())
@@ -217,7 +217,7 @@ public class PrepGeoController implements Controller {
             		drawLbl = (Draw)label;
             		drawLbl.draw(g);
             	}
-            }
+           // }
         }
 
         
@@ -238,8 +238,8 @@ public class PrepGeoController implements Controller {
             obj = (Object)markVertex.getRepresents();
             vert = (Vertex)obj;
 
-            if (vert.getState().isVisible() == true)
-            {
+           // if (!((PrepViewState)this.view.getViewState()).getVertexViewState().getVisibility().contains(vert))
+           // {
             	g.setColor(this.state.getVertexViewState().getMarkColor());
             	markVertex.draw(g);
             	if (this.state.getVertexViewState().isLabelOn())
@@ -262,7 +262,7 @@ public class PrepGeoController implements Controller {
             		drawLbl = (Draw)label;
             		drawLbl.draw(g);
             	}
-            }
+            //}
         }
         
        
@@ -364,10 +364,13 @@ public class PrepGeoController implements Controller {
       while (itr_vert.hasNext())
       {
     	  vert = (Vertex)itr_vert.next();
-    	  p = this.getPointTransformed(vert.getCoords());
-          int size =  this.state.getVertexViewState().getMarkSize();
-          byte type = this.state.getVertexViewState().getMarkType();
-    	  pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,vert));
+    	  if(!((PrepViewState)this.view.getViewState()).getVertexViewState().getInvisibleList().contains(vert))
+    	  {
+    		  p = this.getPointTransformed(vert.getCoords());
+              int size =  this.state.getVertexViewState().getMarkSize();
+              byte type = this.state.getVertexViewState().getMarkType();
+        	  pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,vert));
+    	  }
       }
       
       
@@ -380,9 +383,12 @@ public class PrepGeoController implements Controller {
 	  while (itr_edge.hasNext())
 	  {
 		  edge = (Edge)itr_edge.next();
-		  p1 = this.getPointTransformed(edge.getVStart().getCoords());
-		  p2 = this.getPointTransformed(edge.getVEnd().getCoords());
-		  linesDrawList.add(new LineDraw(p1, p2, edge));
+		  if(!((PrepViewState)this.view.getViewState()).getEdgeViewState().getInvisibleList().contains(edge))
+		  {
+			  p1 = this.getPointTransformed(edge.getVStart().getCoords());
+			  p2 = this.getPointTransformed(edge.getVEnd().getCoords());
+			  linesDrawList.add(new LineDraw(p1, p2, edge));
+		  }
 	  }
 	  
 	  
@@ -394,9 +400,14 @@ public class PrepGeoController implements Controller {
       while (itr_face.hasNext())
       {
     	  face = (Face)itr_face.next();
-    	  ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
-    	  facePolygons = getFacePolygons(face);
-    	  facesDrawList.add(new AreaDraw(facePolygons,face));
+    	  
+    	  if(!((PrepViewState)this.view.getViewState()).getFaceViewState().getInvisibleList().contains(face))
+		  {
+        	  ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
+        	  facePolygons = getFacePolygons(face);
+        	  facesDrawList.add(new AreaDraw(facePolygons,face));
+		  }
+    	  
       }
  
     }// end Compose

@@ -59,6 +59,7 @@ public class MoveUpCommand implements Command {
 	public void execute() {
 		double tv = InternalInterfacePostp.getSetMoveStepField().getValue();
 		Rectangle2D.Double ret = parent.getView().getViewState().getLimits();
+		//Rectangle2D.Double retZ = parent.getView().getViewState().getCurrentZoom();
 		parent.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX(),ret.getY()-tv,ret.getWidth(),ret.getHeight()-tv));
 		parent.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX(),ret.getY()-tv,ret.getWidth(),ret.getHeight()-tv));
 		parent.getView().getDrawingArea().repaint();

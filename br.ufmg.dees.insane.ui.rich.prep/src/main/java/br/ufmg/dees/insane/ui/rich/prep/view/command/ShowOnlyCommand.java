@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /** This command turns to true the state of visibility of the selected elements.
  *
@@ -98,7 +99,7 @@ public class ShowOnlyCommand implements Command {
         		if (obj instanceof Face)
         		{
         			face = (Face)obj;
-        			face.getState().setVisibility(true);
+        			((PrepViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().remove(face);
         			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(modelHE.getFaceHalfEdges(face));
         			for (int j=0; j<halfEdgesFace.size(); j++)
         			{
@@ -109,14 +110,14 @@ public class ShowOnlyCommand implements Command {
         		if (obj instanceof Edge)
         		{
         			edge = (Edge)obj;
-        			edge.getState().setVisibility(true);
+        			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().remove(edge);
         			this.vertexFilter(edge);
         		}
         		
         		if (obj instanceof Vertex)
         		{
         			v = (Vertex)obj;
-        			v.getState().setVisibility(true);
+        			((PrepViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().remove(v);
         		}
         	}// end for i
         	
@@ -128,7 +129,7 @@ public class ShowOnlyCommand implements Command {
         	for (int k=0; k<edgeList.size(); k++)
         	{
         		edge = edgeList.get(k);
-        		edge.getState().setVisibility(true);
+        		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().remove(edge);
         	}
         	
         	
@@ -137,7 +138,7 @@ public class ShowOnlyCommand implements Command {
         	for (int l=0; l<vertexList.size(); l++)
         	{
         		v = vertexList.get(l);
-        		v.getState().setVisibility(true);
+        		((PrepViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().remove(v);
         	}
         	
         	//------------------------------------------------------------------
@@ -194,7 +195,7 @@ public class ShowOnlyCommand implements Command {
 		while (itrf.hasNext())
 		{
 			face = (Face)itrf.next();
-			face.getState().setVisibility(false);
+			((PrepViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
 		}
     	
     	
@@ -203,7 +204,7 @@ public class ShowOnlyCommand implements Command {
 		while (itre.hasNext())
 		{
 			edge = (Edge)itre.next();
-			edge.getState().setVisibility(false);
+			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
 		}
     	
 		
@@ -212,7 +213,7 @@ public class ShowOnlyCommand implements Command {
 		while (itrv.hasNext())
 		{
 			v = (Vertex)itrv.next();
-			v.getState().setVisibility(false);
+			((PrepViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().add(v);
 		}
 		da.repaint();
     }

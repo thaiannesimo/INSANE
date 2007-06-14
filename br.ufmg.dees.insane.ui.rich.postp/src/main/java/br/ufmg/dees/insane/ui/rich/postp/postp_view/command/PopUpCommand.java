@@ -71,21 +71,72 @@ public class PopUpCommand implements Command {
 	public class PopupMenu {
 		JMenuItem menuItem1;
 		JMenuItem menuItem2;
+		JMenuItem menuItem3;
+		JMenuItem menuItem4;
+		JMenuItem menuItem5;
 
 		public void createPopupMenu() {
 			//Create the popup menu.
 			JPopupMenu popup = new JPopupMenu();
-			menuItem1 = new JMenuItem("Information");
+			
+			menuItem1 = new JMenuItem("Reset");
 			menuItem1.addActionListener(
+					new ActionListener(){
+						public void actionPerformed(ActionEvent event){
+							RedrawCommand cmd = new RedrawCommand((parent));
+							cmd.execute();
+						}
+					});
+
+			popup.add(menuItem1);
+			
+			menuItem2 = new JMenuItem("Information");
+			menuItem2.addActionListener(
 					new ActionListener(){
 						public void actionPerformed(ActionEvent event){
 							InformationCommand cmd = new InformationCommand((parent));
 							cmd.execute();
 						}
 					});
+			
+			popup.add(menuItem2);
 
-			popup.add(menuItem1);
-
+			popup.addSeparator();
+			
+			menuItem3 = new JMenuItem("Move");
+			menuItem3.addActionListener(
+					new ActionListener(){
+						public void actionPerformed(ActionEvent event){
+							SetMoveMouseCommand cmd = new SetMoveMouseCommand((parent));
+							cmd.execute();
+						}
+					});
+			
+			popup.add(menuItem3);
+			
+			menuItem4 = new JMenuItem("Spin");
+			menuItem4.addActionListener(
+					new ActionListener(){
+						public void actionPerformed(ActionEvent event){
+							SetSpinMouseCommand cmd = new SetSpinMouseCommand((parent));
+							cmd.execute();
+						}
+					});
+			
+			popup.add(menuItem4);
+			
+			menuItem5 = new JMenuItem("Rotate");
+			menuItem5.addActionListener(
+					new ActionListener(){
+						public void actionPerformed(ActionEvent event){
+							SetRotationMouseCommand cmd = new SetRotationMouseCommand((parent));
+							cmd.execute();
+						}
+					});
+			
+			popup.add(menuItem5);
+			
+			
 //			menuItem2 = new JMenuItem("Another popup menu item");
 //			menuItem2.addActionListener(
 //			new ActionListener(){

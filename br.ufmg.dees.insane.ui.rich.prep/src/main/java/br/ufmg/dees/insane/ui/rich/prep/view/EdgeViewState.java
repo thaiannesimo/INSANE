@@ -32,8 +32,10 @@ package br.ufmg.dees.insane.ui.rich.prep.view;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.draw.MarkDraw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 
 /**
  * A class representing the state of the model.
@@ -61,6 +63,8 @@ public class EdgeViewState implements Serializable {
 	private byte 	markType 	= MarkDraw.CIRC;
 	
 	private double  labelTextAngle 	= Math.PI/4;
+	
+	private ArrayList<Edge> invisibleList = new ArrayList<Edge>();
 		
 //  ****************************************************************************	
 	
@@ -261,6 +265,14 @@ public class EdgeViewState implements Serializable {
 	public void setLineStateWindth(float lineStateWindth)
 	{
 		this.lineStateWindth = lineStateWindth;
+	}
+
+	public ArrayList<Edge> getInvisibleList() {
+		return invisibleList;
+	}
+
+	public void setInvisibleList(ArrayList<Edge> visibility) {
+		this.invisibleList = visibility;
 	}	
 
 //  ****************************************************************************  

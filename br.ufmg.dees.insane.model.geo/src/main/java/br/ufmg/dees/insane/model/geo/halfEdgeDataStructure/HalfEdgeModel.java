@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-public class HalfEdgeModel implements Serializable{
+public class HalfEdgeModel implements Serializable, Cloneable{
 	
     /**   */
 	private static final long serialVersionUID = 1L;

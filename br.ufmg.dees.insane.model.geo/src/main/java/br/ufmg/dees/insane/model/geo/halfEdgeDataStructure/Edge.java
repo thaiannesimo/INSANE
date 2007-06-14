@@ -12,7 +12,6 @@ public class Edge implements Serializable{
 	private HalfEdge leftHalfEdge;
 	private Vertex vStart;
 	private Vertex vEnd;
-	private HalfEdgeState visibility = new HalfEdgeState();
 	
 	/** The constructor
 	 * 
@@ -44,10 +43,10 @@ public class Edge implements Serializable{
 	}
 	
 	
-	public HalfEdgeState getState()
-	{
-		return this.visibility;
-	}
+//	public HalfEdgeState getState()
+//	{
+//		return this.visibility;
+//	}
 
 	
 	public boolean containsLoop(Object loop){
@@ -78,8 +77,8 @@ public class Edge implements Serializable{
 					"Attempting to remove a half-edge not associated with this edge");
 	}
 /**	
- * Caso duas edges possuam os mesmos vertices é porque elas são iguais
- * logo as arestas são coparadas, se são iguais retorna true
+ * Caso duas edges possuam os mesmos vertices ï¿½ porque elas sï¿½o iguais
+ * logo as arestas sï¿½o coparadas, se sï¿½o iguais retorna true
  * @param edge
  * @return compare
  */
@@ -164,6 +163,6 @@ public boolean compareEdges(Edge edge){
 	public void setId(String id) {
 		this.id = id;
 	}
-	
-
+   
+//************************************************************************************
 }

@@ -262,6 +262,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 	 *  
 	 *  Implemented by Luciana at 22/05/07
 	 */
+	@SuppressWarnings("static-access")
 	public void fillInsaneFromFile(String fileName) throws Exception{	    	
 
 		// All the classes which will be instantiated are declared here

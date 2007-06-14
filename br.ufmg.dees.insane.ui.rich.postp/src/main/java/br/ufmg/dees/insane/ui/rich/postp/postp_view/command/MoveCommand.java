@@ -38,8 +38,12 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.TranslationDialog;
  * @author Penna, Samuel & Pitangueira, Roque
  * @see gui.command.Command
  */
-public class MoveCommand implements Command {
+public class MoveCommand implements Command{
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private InternalInterfacePostp intFrame;
 
 	/**
@@ -51,6 +55,7 @@ public class MoveCommand implements Command {
 	public MoveCommand(InternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
+	
 
 	/**
 	 * Closes the model and exits the system.
@@ -71,6 +76,5 @@ public class MoveCommand implements Command {
 	 */
 	public void redo() {
 	}
-
 //	*****************************************************************************
 }

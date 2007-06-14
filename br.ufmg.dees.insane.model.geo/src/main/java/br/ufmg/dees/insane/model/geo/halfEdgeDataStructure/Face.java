@@ -13,7 +13,6 @@ public class Face implements Serializable{
 	private HashMap<String, Object> values;
 	private PlanarSubdivision planarSubdivision;
 	private String id;
-	private HalfEdgeState visibility = new HalfEdgeState();
 	
 	/**
 	 * 
@@ -30,11 +29,6 @@ public class Face implements Serializable{
 		this.loopList.add(aloop);
 		this.values = new HashMap<String, Object>();
 	}
-	
-	public HalfEdgeState getState()
-	{
-		return this.visibility;
-	}	
 		
 	/**
 	 * @return Returns the planarSubdivision.

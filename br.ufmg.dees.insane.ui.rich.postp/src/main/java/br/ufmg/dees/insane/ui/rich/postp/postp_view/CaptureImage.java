@@ -1,0 +1,138 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.postp.postp_view;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.Iterator;
+
+import javax.imageio.ImageIO;
+import javax.imageio.ImageWriter;
+import javax.imageio.stream.ImageOutputStream;
+
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.parser.FemModelToPostpModel;
+import br.ufmg.dees.insane.persistence.StepModel;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+
+/**
+ * This class is an implementation of the interface Command.
+ * its unabled to undo or redo.
+ * its "execute" method encodes the current drawing image as
+ * a PNG image in a given file.
+ *
+ * @author Penna, Samuel
+ */
+public class CaptureImage{
+
+	private File figure;
+	private String fileName;
+	private Object isnFile;
+	
+	public CaptureImage(File figure, String fileName, Object isnFile) {
+		this.figure = figure;
+		this.fileName = fileName;
+		this.isnFile = isnFile;
+	}
+	
+	public CaptureImage() {
+		figure = new File(fileName);
+	}
+
+	public void capture() {
+		FemModel femModel = (FemModel)((StepModel)isnFile).getModel();
+		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
+
+		PostpModel postpModel = new PostpModel();
+		postpModel.addStep(parserPostpModel.getStepPostp());
+		postpModel.setLabel(figure.getName().replaceAll(".isn",""));
+
+		InternalInterfacePostp intFrame = new InternalInterfacePostp();
+		intFrame.validate();
+		intFrame.setPostpModel(postpModel);
+		intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+		intFrame.setTitle(postpModel.getLabel());
+
+		Iterator writers = ImageIO.getImageWritersByFormatName("PNG");
+		ImageWriter writer = (ImageWriter)writers.next();
+
+		try{
+			ImageOutputStream ios = ImageIO.createImageOutputStream((File)figure);
+			writer.setOutput(ios);
+			//getting and writing the buffered image in the output stream
+			if( intFrame instanceof InternalInterfacePostp){
+				writer.write(((InternalInterfacePostp)intFrame).getView().getDrawingArea().getImage());
+			}else {
+				System.out.println("No image to capture");
+			}
+			writer.reset();
+		} catch (IllegalArgumentException e) {
+			System.out.println("One of the arguments to write image is null");
+			e.printStackTrace();
+		} catch (IOException ie) {
+			System.out.println("Exception occured in I/O");
+			ie.printStackTrace();
+		}
+	}
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {}
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {}
+
+	public String getFileName() {
+		return fileName;
+	}
+
+	public void setFileName(String fileName) {
+		this.fileName = fileName;
+	}
+
+	public Object getIsnFile() {
+		return isnFile;
+	}
+
+	public void setIsnFile(Object isnFile) {
+		this.isnFile = isnFile;
+	}
+
+	public File getFigure() {
+		return figure;
+	}
+
+	public void setFigure(File figure) {
+		this.figure = figure;
+	}
+
+//	*****************************************************************************
+}

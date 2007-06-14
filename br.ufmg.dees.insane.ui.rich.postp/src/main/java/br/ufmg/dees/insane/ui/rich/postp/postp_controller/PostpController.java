@@ -64,6 +64,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeModel;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.Contour;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.EdgeViewState;
@@ -130,6 +131,7 @@ public class PostpController implements Controller{
 	public int height = 0;
 	private NumberFormat nf;
 	private Vertex baricenter; 
+	private InternalInterfacePostp intFrame;
 
 	/**
 	 * The constructor method xyplot_controller, inicializes xymodel
@@ -156,6 +158,7 @@ public class PostpController implements Controller{
 	public PostpController(ArrayList heModelList, IView vs) {
 		this.modelFemMesh = (HalfEdgeModel)heModelList.get(0);
 		this.modelGaussMesh = (HalfEdgeModel)heModelList.get(1);
+		//this.modelFemMeshState = ((HalfEdgeModel)heModelList.get(0));
 		this.edges = modelFemMesh.getEdgesList();
 		this.vertices = modelFemMesh.getVerticesList();
 		this.gaussVertex = modelGaussMesh.getVerticesList();
@@ -187,17 +190,14 @@ public class PostpController implements Controller{
 	public PostpController() {
 		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 		setGeometricTransform();
-		
+
 	}
-	
+
 	public void setGeometricTransform(){
-		
-		
-		
 //		double t1 = this.baricenter.getCoords().x;
 //		double t2 = this.baricenter.getCoords().y;
 //		double t3 = this.baricenter.getCoords().z;
-//
+
 //		Translation translation1 = new Translation(-t1,-t2,-t3);
 //		Projection projection = new Axonometric(-30,30);
 //		Translation	translation2 = new Translation(t1,t2,t3);
@@ -207,7 +207,7 @@ public class PostpController implements Controller{
 //		geoTransform.addTransformation(projection);
 //		geoTransform.addTransformation(translation2);
 	}
-	
+
 
 	/**
 	 * The method set XYPlot model
@@ -256,6 +256,60 @@ public class PostpController implements Controller{
 	public synchronized void draw(Graphics2D g) {
 		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
 		nf = NumberFormat.getNumberInstance();
+
+		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+		
+		IMatrix m = geoTransform.getMatrix();
+		IMatrix pt = new IMatrix(1,4);
+		pt.setElement(0,0,this.baricenter.getCoords().x);
+		pt.setElement(0,1,this.baricenter.getCoords().y);
+		pt.setElement(0,2,this.baricenter.getCoords().z);
+		pt.setElement(0,3,1);
+		pt.mul(m);
+
+		double x = pt.getElement(0,0);
+		double y = pt.getElement(0,1);
+		double z = pt.getElement(0,2);
+		this.baricenter.setCoords(new IPoint3d(x,y,z));
+		
+//		IMatrix m = geoTransform.getMatrix();
+//		for(int i=0;i<1;i++){
+//			IMatrix pt = new IMatrix(1,4);
+//			pt.setElement(0,0,this.baricenter.getCoords().x);
+//			pt.setElement(0,1,this.baricenter.getCoords().y);
+//			pt.setElement(0,2,this.baricenter.getCoords().z);
+//			pt.setElement(0,3,1);
+//			pt.mul(m);
+//
+//			double x = pt.getElement(0,0);
+//			double y = pt.getElement(0,1);
+//			double z = pt.getElement(0,2);
+//			MarkDraw point = new  MarkDraw (((PostpView)this.view).getDrawingArea().getViewPoint(this.baricenter.getCoords().x,this.baricenter.getCoords().y)
+//					,"POINT",10,(byte)1,(byte)10,this.vertices.get(i));
+//			point.setRepresents(this.vertices.get(i));
+//			point.draw(g);
+//		}
+		
+
+//		m = geoTransform.getMatrix();
+//		for(int i=0;i<1;i++){
+//			IMatrix pt = new IMatrix(1,4);
+//			pt.setElement(0,0,0);
+//			pt.setElement(0,1,0);
+//			pt.setElement(0,2,0);
+//			pt.setElement(0,3,1);
+//			pt.mul(m);
+//
+//			double x = pt.getElement(0,0);
+//			double y = pt.getElement(0,1);
+//			//double z = pt.getElement(0,2);
+//			MarkDraw point = new  MarkDraw (((PostpView)this.view).getDrawingArea().getViewPoint(0,0)
+//					,"POINT",10,(byte)1,(byte)10,this.vertices.get(i));
+//			point.setRepresents(this.vertices.get(i));
+//			point.draw(g);
+//		}
+
+
 
 		//drawing the restraints
 		if(this.vertexState.isRestraintsOnOff()&&this.meshState.isMeshOnOff()){
@@ -1175,6 +1229,24 @@ public class PostpController implements Controller{
 //	**************************************************************************************
 
 	public synchronized void compose(){
+
+
+
+		//this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+
+		IMatrix m = geoTransform.getMatrix();
+		IMatrix pt = new IMatrix(1,4);
+		pt.setElement(0,0,this.baricenter.getCoords().x);
+		pt.setElement(0,1,this.baricenter.getCoords().y);
+		pt.setElement(0,2,this.baricenter.getCoords().z);
+		pt.setElement(0,3,1);
+		pt.mul(m);
+
+		double x = pt.getElement(0,0);
+		double y = pt.getElement(0,1);
+		double z = pt.getElement(0,2);
+		this.baricenter.setCoords(new IPoint3d(x,y,z));
+
 
 		meshState = ((PostpViewState)((PostpView)this.view).getViewState()).getMeshStateViewState();
 		edgeState = ((PostpViewState)((PostpView)this.view).getViewState()).getEdgeViewState();
@@ -3000,7 +3072,7 @@ public class PostpController implements Controller{
 		//creating the deformed faces draws
 
 		for(int k=0;k<this.faces.size();k++){
-			LinkedList verticesList = this.modelFemMesh.getVerticesFace((Face)this.faces.get(k));
+			LinkedList verticesList = this.modelFemMeshState.getVerticesFace((Face)this.faces.get(k));
 			ArrayList<Point> deformedFacePoints = new ArrayList<Point>();
 			//deformedFacePoints.clear();
 			for(int j=0;j<verticesList.size();j++){
@@ -3017,6 +3089,10 @@ public class PostpController implements Controller{
 				double x = ((Vertex)verticesList.get(j)).getCoords().x + ((Double)(((Vertex)verticesList.get(j))).getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
 				double y = ((Vertex)verticesList.get(j)).getCoords().y + ((Double)(((Vertex)verticesList.get(j))).getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
 				double z = ((Vertex)verticesList.get(j)).getCoords().z + ((Double)(((Vertex)verticesList.get(j))).getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
+
+				//double x = ((Vertex)verticesList.get(j)).getCoords().x * meshState.getXScale();
+				//double y = ((Vertex)verticesList.get(j)).getCoords().y * meshState.getYScale();
+				//double z = ((Vertex)verticesList.get(j)).getCoords().z * meshState.getZScale();
 
 				IMatrix m = geoTransform.getMatrix();
 				IMatrix pt = new IMatrix(1,4);
@@ -3038,7 +3114,7 @@ public class PostpController implements Controller{
 	private synchronized void computeDeformedHalfEdge(){
 		modelFemMeshState = this.modelFemMesh;
 		LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-
+		
 		for (int i = 0; i < this.vertices.size(); i++) {
 			Vertex v = (Vertex)this.vertices.get(i);
 
@@ -3065,9 +3141,7 @@ public class PostpController implements Controller{
 				String key = (String)v.getKeys().get(j);
 				newVertex.setValue(key,v.getValue(key));
 			}
-
 			vertices.add(newVertex);
-
 		}
 
 		modelFemMeshState.setVerticesList(vertices);
@@ -3132,27 +3206,14 @@ public class PostpController implements Controller{
 	}
 
 //	******************************************************************************************
-
 	public synchronized void fit(){
-		// Calculating bounds
-		if(view.getViewState().isDistort()){
-			Rectangle2D.Double limits = findMinMax();
-			limits.x = limits.x-0.35*limits.getWidth();
-			limits.y = limits.y-0.35*limits.getHeight();
-			limits.width =  1.35*limits.width;
-			limits.height = 1.35*limits.height;
-			((PostpView)this.view).getViewState().setLimits(limits);
-			((PostpView)this.view).getDrawingArea().setZoom(limits);
-		}else {
-			Rectangle2D.Double limits = findMinMax();
-			limits.x = limits.x-0.35*limits.getWidth();
-			limits.y = limits.y-0.35*limits.getHeight();
-			limits.width =  1.35*limits.width;
-			limits.height = 1.35*limits.height;
-			((PostpView)this.view).getViewState().setLimits(limits);
-			((PostpView)this.view).getDrawingArea().setZoom(limits);
-		}
-
+		Rectangle2D.Double limits = findMinMax();
+		limits.x = limits.x-0.15*limits.getWidth();
+		limits.y = limits.y-0.15*limits.getHeight();
+		limits.width =  1.15*limits.width;
+		limits.height = 1.15*limits.height;
+		((PostpView)this.view).getViewState().setLimits(limits);
+		((PostpView)this.view).getDrawingArea().setZoom(limits);
 	}
 
 //	************************************************************************************** 
@@ -3166,10 +3227,10 @@ public class PostpController implements Controller{
 		m = geoTransform.getMatrix();
 		IMatrix pt = new IMatrix(1,4);
 
-		double xMin = 0.0;
-		double yMin = 0.0;
-		double xMax = 0.0;
-		double yMax = 0.0;
+		double xMin = ((IPoint3d)((Vertex)this.vertices.get(0)).getCoords()).x;
+		double yMin = ((IPoint3d)((Vertex)this.vertices.get(0)).getCoords()).y;
+		double xMax = ((IPoint3d)((Vertex)this.vertices.get(0)).getCoords()).x;
+		double yMax = ((IPoint3d)((Vertex)this.vertices.get(0)).getCoords()).y;
 
 		for(int i=0;i<this.vertices.size();i++){
 			pt.setElement(0,0,((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).x);
@@ -4309,6 +4370,14 @@ public class PostpController implements Controller{
 
 	public void setBaricenter(Vertex baricenter) {
 		this.baricenter = baricenter;
+	}
+
+	public InternalInterfacePostp getIntFrame() {
+		return intFrame;
+	}
+
+	public void setIntFrame(InternalInterfacePostp intFrame) {
+		this.intFrame = intFrame;
 	}
 
 //	**************************************************************************************    

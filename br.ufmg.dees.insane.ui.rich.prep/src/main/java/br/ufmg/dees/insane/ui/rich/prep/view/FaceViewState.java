@@ -32,6 +32,9 @@ package br.ufmg.dees.insane.ui.rich.prep.view;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 
 /**
  * A class representing the state of the face's model.
@@ -62,6 +65,9 @@ public class FaceViewState implements Serializable {
 	private double  labelXCenter 	= 2.0;
 	private double  labelYCenter 	= 2.0;
 	private double  labelTextAngle 	= Math.PI/4;
+	
+	private ArrayList<Face> invisibleList = new ArrayList<Face>();
+	
 	
 	/**
      * The class constructor 
@@ -259,6 +265,14 @@ public class FaceViewState implements Serializable {
 
 	public void setIntensityState(float intensityState) {
 		this.intensityState = intensityState;
+	}
+
+	public ArrayList<Face> getInvisibleList() {
+		return invisibleList;
+	}
+
+	public void setInvisibleList(ArrayList<Face> visibility) {
+		this.invisibleList = visibility;
 	}
 
 //***********************************************************************    

@@ -57,7 +57,6 @@ public class SetRotationXCommand implements Command {
 	}
 
 	public void execute() {
-		
 		PostpController controller = ((PostpController)parent.getView().getController());
 		
 		double t1 = controller.getBaricenter().getCoords().x;
@@ -73,7 +72,6 @@ public class SetRotationXCommand implements Command {
     	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
     	
     	parent.getView().getController().compose();
-    	//parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());
 		parent.getView().getDrawingArea().repaint();
 	}
 
