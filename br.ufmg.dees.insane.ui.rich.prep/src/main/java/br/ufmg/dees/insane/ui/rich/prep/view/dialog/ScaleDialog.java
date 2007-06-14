@@ -64,7 +64,7 @@ public class ScaleDialog extends JDialog implements ActionListener{
         this.frame = (InsaneInterface)owner;
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         this.setTitle(bundle.getString("dlgScale_msg1"));
-        this.setDimensionComponent(this, new Dimension(240,210));
+        this.setDimensionComponent(this, new Dimension(240,215));
       	this.setLocationRelativeTo(frame);
       	this.setAlwaysOnTop(true);
       	this.setResizable(false);

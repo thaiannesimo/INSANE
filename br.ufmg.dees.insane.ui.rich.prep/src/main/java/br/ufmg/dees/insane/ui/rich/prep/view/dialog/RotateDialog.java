@@ -105,7 +105,7 @@ public class RotateDialog extends JDialog implements ActionListener{
         this.setDimensionComponent(lbl_Axis1, new Dimension(20,25));
         
         lbl_Axis2 = new JLabel("     Y=");
-        this.setDimensionComponent(lbl_Axis2, new Dimension(35,25));
+        this.setDimensionComponent(lbl_Axis2, new Dimension(40,25));
         
         lbl_Angle = new JLabel(bundle.getString("dlgRotate_msg2"));
         this.setDimensionComponent(lbl_Angle, new Dimension(110,25));

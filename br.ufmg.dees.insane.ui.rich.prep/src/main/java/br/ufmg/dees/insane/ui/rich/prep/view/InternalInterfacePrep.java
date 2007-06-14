@@ -18,7 +18,9 @@ import javax.swing.KeyStroke;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.RedoCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
+import br.ufmg.dees.insane.commons.command.UndoCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -115,6 +117,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private Command cmdListElements = new ListElementsCommand(this);
     private Command cmdTransform = new TransformCommand(this);
     private Command cmdAddView = new NewViewCommand(this);
+    private Command cmdUndo = new UndoCommand(this.getOwner());
+    private Command cmdRedo = new RedoCommand(this.getOwner());
     
 	private Command cmdZoom = new ZoomCommand(this);
 	private Command cmdZoomIn = new ZoomInCommand(this);
@@ -161,16 +165,16 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private Command cmdList = new InquiryCommand(this);
 	private Command cmdDelete = new DeleteCommand(this);
 	private Command cmdCancel = new CancelCommand(this);
-	private DistanceCommand cmdDistance = new DistanceCommand(this);
-	private OffSetCommand cmdOffset = new OffSetCommand(this);
-	private MoveFramesCommand cmdMoveEdge = new MoveFramesCommand(this);
-	private MoveNodesCommand cmdMoveVertex = new MoveNodesCommand(this);
-	private BreakAtCommand cmdBreakFrame = new BreakAtCommand(this);
-	private JoinFramesCommand cmdJoinFrames = new JoinFramesCommand(this);
-	private DivideFrameCommand cmdDivideFrames = new DivideFrameCommand(this);
-	private ShowOnlyCommand cmdShowOnly = new ShowOnlyCommand(this);
-	private HideSelectedCommand cmdHideSelected = new HideSelectedCommand(this);
-	private ShowAllCommand cmdShowAll = new ShowAllCommand(this);
+	private Command cmdDistance = new DistanceCommand(this);
+	private Command cmdOffset = new OffSetCommand(this);
+	private Command cmdMoveEdge = new MoveFramesCommand(this);
+	private Command cmdMoveVertex = new MoveNodesCommand(this);
+	private Command cmdBreakFrame = new BreakAtCommand(this);
+	private Command cmdJoinFrames = new JoinFramesCommand(this);
+	private Command cmdDivideFrames = new DivideFrameCommand(this);
+	private Command cmdShowOnly = new ShowOnlyCommand(this);
+	private Command cmdHideSelected = new HideSelectedCommand(this);
+	private Command cmdShowAll = new ShowAllCommand(this);
 	private Command cmdSettings = new SettingsCommand(this);
 	private Command limSettingsCmd = new LimitsSettingsCommand(this);
 	
@@ -348,8 +352,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private static CmdButton btnMirror = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
     private static CmdButton btnRotate = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
     private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
-    //private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
-    //private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
+    private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
+    private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
     private static CmdButton btnParalela = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
     
 	// ToolBar Inquiry
@@ -567,11 +571,13 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	    if (contUndo == 0)
 	    {
 	    	itemUndo.setEnabled(false);
+	    	btnUndo.setEnabled(false);
 		    itemUndo.setText(bundle.getString("uiUndo"));
 	    }
 	    else
 	    {
 	    	itemUndo.setEnabled(true);
+	    	btnUndo.setEnabled(true);
 		    itemUndo.setText(bundle.getString("uiUndo") + "  (" + contUndo + ")");
 	    }
 
@@ -580,11 +586,13 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	    if (contRedo == 0)
 	    {
 	    	itemRedo.setEnabled(false);
+	    	btnRedo.setEnabled(false);
 		    itemRedo.setText(bundle.getString("uiRedo"));
 	    }
 	    else
 	    {
 	    	itemRedo.setEnabled(true);
+	    	btnRedo.setEnabled(true);
 		    itemRedo.setText(bundle.getString("uiRedo") + "  (" + contRedo + ")");
 	    }
 	}	
@@ -1321,6 +1329,18 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   			btnSaveAs.removeListeners();
 	  		btnSaveAs.setCommand(cmdSaveFileAs);
 	  		btnSaveAs.addActionListener(this);
+	  		
+	    fileToolBar.addSeparator();	  		
+	  		
+	  	fileToolBar.add(btnUndo);
+	  		btnUndo.removeListeners();
+	  		btnUndo.setCommand(cmdUndo);
+	  		btnUndo.addActionListener(this);
+	  		
+		fileToolBar.add(btnRedo);
+			btnRedo.removeListeners();
+			btnRedo.setCommand(cmdRedo);
+			btnRedo.addActionListener(this);	  		
 
   		return fileToolBar;
   	}

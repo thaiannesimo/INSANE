@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 09/06/2007
+ * @version 14/06/2007
  */
 public class RotateCommand implements Command, Cloneable {
     
@@ -120,6 +120,11 @@ public class RotateCommand implements Command, Cloneable {
 				da.repaint();
 				controller.getModel().update();
 				frame.addToUndo((Command)this.clone());
+			}
+			else
+			{
+				state.getVertexViewState().setCoordsOn(false);
+				da.repaint();
 			}
 		}
 		else

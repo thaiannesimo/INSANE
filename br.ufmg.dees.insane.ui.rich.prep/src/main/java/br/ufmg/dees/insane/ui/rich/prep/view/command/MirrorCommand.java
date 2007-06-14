@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 02/06/2007
+ * @version 14/06/2007
  */
 public class MirrorCommand implements Command, Cloneable {
     
@@ -142,6 +142,11 @@ public class MirrorCommand implements Command, Cloneable {
 				controller.getModel().update();
 				da.removeAllCommands();
 				frame.addToUndo((Command)this.clone());
+			}
+			else
+			{
+				state.getVertexViewState().setCoordsOn(false);
+				da.repaint();
 			}
 		}
 		else
@@ -304,7 +309,7 @@ public class MirrorCommand implements Command, Cloneable {
     	Edge edge;
     	Face face;
     	
-    	// Remove os vértices novos
+    	// Remove os vï¿½rtices novos
 		for (int i=0; i<newVertexList.size(); i++)
 		{
 			controller.remove(newVertexList.get(i));		
@@ -362,7 +367,7 @@ public class MirrorCommand implements Command, Cloneable {
     	Edge edge;
     	Face face;
     	
-    	// Redesenha os vértices novos
+    	// Redesenha os vï¿½rtices novos
 		for (int i=0; i<newVertexList.size(); i++)
 		{
 			controller.add(newVertexList.get(i));		

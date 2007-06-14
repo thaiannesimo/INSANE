@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ScaleDialog;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -55,7 +56,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 09/06/2007
+ * @version 14/06/2007
  */
 public class ScaleCommand implements Command, Cloneable {
     
@@ -63,6 +64,7 @@ public class ScaleCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
+    private PrepViewState state;
     private DrawingArea da;
     private ArrayList selected;
     private ScaleDialog dlg;
@@ -89,6 +91,7 @@ public class ScaleCommand implements Command, Cloneable {
     	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
+    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
 		this.selected = new ArrayList();
 		this.selected = controller.getSelection();
 		this.vertexScaled = new ArrayList<Vertex>();
@@ -96,6 +99,8 @@ public class ScaleCommand implements Command, Cloneable {
 	
 		if (!selected.isEmpty())
 		{	
+			state.getVertexViewState().setCoordsOn(true);
+			da.repaint();
 			dlg = new ScaleDialog(frame);
 			dlg.setVisible(true);
 	    	t1 = dlg.getPx();    t2 = dlg.getPy();    t3 = dlg.getPz();
@@ -112,9 +117,15 @@ public class ScaleCommand implements Command, Cloneable {
 				this.setScale(Sx, Sy, Sz);
 				this.selected.clear();
 				controller.compose();
+				state.getVertexViewState().setCoordsOn(false);
 				da.repaint();
 				controller.getModel().update();
 				frame.addToUndo((Command)this.clone());
+			}
+			else
+			{
+				state.getVertexViewState().setCoordsOn(false);
+				da.repaint();
 			}
 		}
 		else

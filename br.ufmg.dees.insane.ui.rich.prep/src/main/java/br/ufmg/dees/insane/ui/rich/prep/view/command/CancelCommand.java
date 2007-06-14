@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  * @since March 2007
  * @version 23/05/2007
  */
-public class CancelCommand implements Command {
+public class CancelCommand implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
     
@@ -78,6 +78,7 @@ public class CancelCommand implements Command {
 		intFrame.getView().getDrawingArea().repaint();
     	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		intFrame.getController().getSelection().clear();
+		((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
 		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelectRepeat_msg1"));
 	}
 	
@@ -92,7 +93,22 @@ public class CancelCommand implements Command {
 	/** Impossible to undo - Not implemented */
     public void undo() {
     }
+ 
     
+// *****************************************************************************
+	
+	/** The clone method */
+	@SuppressWarnings("unchecked")
+	public Object clone()
+	{
+        try {
+        	CancelCommand cmd = (CancelCommand)super.clone();
+			return cmd;
+        }
+        catch (CloneNotSupportedException e) {
+            throw new Error("Clonning ERROR - This should never happen!");
+        }
+    }    
 //  ****************************************************************************    
     
     
