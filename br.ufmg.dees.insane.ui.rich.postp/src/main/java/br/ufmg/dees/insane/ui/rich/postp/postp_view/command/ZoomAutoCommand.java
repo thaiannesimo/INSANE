@@ -73,22 +73,22 @@ public class ZoomAutoCommand implements Command {
 
 		if(first){
 			IPoint3d pIni = new IPoint3d(parent.getView().getDrawingArea().getWorldPoint(
-					new Point(parent.getView().getDrawingArea().pCX,
-							parent.getView().getDrawingArea().pCY)));
+					new Point(parent.getView().getDrawingArea().getPCX(),
+							parent.getView().getDrawingArea().getPCY())));
 
 			iniX = pIni.x;
 			iniY = pIni.y; 
 
 			p = new IPoint3d(parent.getView().getDrawingArea().getWorldPoint(
-					new Point(parent.getView().getDrawingArea().dCX,
-							parent.getView().getDrawingArea().dCY))); 
+					new Point(parent.getView().getDrawingArea().getDCX(),
+							parent.getView().getDrawingArea().getDCY()))); 
 
 			th = p.x;
 			tv = p.y;
 
 			p = new IPoint3d(parent.getView().getDrawingArea().getWorldPoint(
-					new Point(parent.getView().getDrawingArea().dCX,
-							parent.getView().getDrawingArea().dCY)));
+					new Point(parent.getView().getDrawingArea().getDCX(),
+							parent.getView().getDrawingArea().getDCY())));
 
 			iniX = p.x; 
 			iniY = p.y;
@@ -99,8 +99,8 @@ public class ZoomAutoCommand implements Command {
 			first = false;
 		}else{
 			p = new IPoint3d(parent.getView().getDrawingArea().getWorldPoint(
-					new Point(parent.getView().getDrawingArea().dCX,
-							parent.getView().getDrawingArea().dCY))); 
+					new Point(parent.getView().getDrawingArea().getDCX(),
+							parent.getView().getDrawingArea().getDCY()))); 
 
 			th = p.x;
 			tv = p.y;
@@ -118,8 +118,8 @@ public class ZoomAutoCommand implements Command {
 			}
 			
 			p = new IPoint3d(parent.getView().getDrawingArea().getWorldPoint(
-					new Point(parent.getView().getDrawingArea().dCX,
-							parent.getView().getDrawingArea().dCY)));
+					new Point(parent.getView().getDrawingArea().getDCX(),
+							parent.getView().getDrawingArea().getDCY())));
 			iniX = p.x; 
 			iniY = p.y;
 		}

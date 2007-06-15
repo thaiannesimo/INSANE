@@ -13,7 +13,6 @@ import java.util.ResourceBundle;
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JToolBar;
-import javax.swing.KeyStroke;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -1232,7 +1231,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
           	itemCancel.removeListeners();
           	itemCancel.setCommand(cmdCancel);
           	itemCancel.addActionListener(this);  
-          	itemCancel.setAccelerator(KeyStroke.getKeyStroke("Esc"));
+          	//itemCancel.setAccelerator(KeyStroke.getKeyStroke("Esc"));
   		
   	    return menuEdit;	
   	}
@@ -1336,6 +1335,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	  		btnUndo.removeListeners();
 	  		btnUndo.setCommand(cmdUndo);
 	  		btnUndo.addActionListener(this);
+	  	
 	  		
 		fileToolBar.add(btnRedo);
 			btnRedo.removeListeners();

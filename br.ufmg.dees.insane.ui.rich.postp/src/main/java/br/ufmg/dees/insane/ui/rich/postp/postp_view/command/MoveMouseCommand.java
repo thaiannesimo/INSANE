@@ -73,22 +73,22 @@ public class MoveMouseCommand implements Command {
 
 		if(first){
 			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().pCX,
-							intFrame.getView().getDrawingArea().pCY)));
+					new Point(intFrame.getView().getDrawingArea().getPCX(),
+							intFrame.getView().getDrawingArea().getPCY())));
 
 			iniX = pIni.x;
 			iniY = pIni.y; 
 
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().dCX,
-							intFrame.getView().getDrawingArea().dCY))); 
+					new Point(intFrame.getView().getDrawingArea().getDCX(),
+							intFrame.getView().getDrawingArea().getDCY()))); 
 
 			th = p.x;
 			tv = p.y;
 
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().dCX,
-							intFrame.getView().getDrawingArea().dCY)));
+					new Point(intFrame.getView().getDrawingArea().getDCX(),
+							intFrame.getView().getDrawingArea().getDCY())));
 
 			iniX = p.x; 
 			iniY = p.y;
@@ -99,8 +99,8 @@ public class MoveMouseCommand implements Command {
 			first = false;
 		}else{
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().dCX,
-							intFrame.getView().getDrawingArea().dCY))); 
+					new Point(intFrame.getView().getDrawingArea().getDCX(),
+							intFrame.getView().getDrawingArea().getDCY()))); 
 
 			th = p.x;
 			tv = p.y;
@@ -116,8 +116,8 @@ public class MoveMouseCommand implements Command {
 		//	((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new Translation(cX,cY,cZ));
 			
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().dCX,
-							intFrame.getView().getDrawingArea().dCY)));
+					new Point(intFrame.getView().getDrawingArea().getDCX(),
+							intFrame.getView().getDrawingArea().getDCY())));
 			iniX = p.x; 
 			iniY = p.y;
 			

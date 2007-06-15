@@ -194,20 +194,8 @@ public class PostpController implements Controller{
 	}
 
 	public void setGeometricTransform(){
-//		double t1 = this.baricenter.getCoords().x;
-//		double t2 = this.baricenter.getCoords().y;
-//		double t3 = this.baricenter.getCoords().z;
-
-//		Translation translation1 = new Translation(-t1,-t2,-t3);
-//		Projection projection = new Axonometric(-30,30);
-//		Translation	translation2 = new Translation(t1,t2,t3);
-
 		geoTransform = (((PostpViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
-//		geoTransform.addTransformation(translation1);
-//		geoTransform.addTransformation(projection);
-//		geoTransform.addTransformation(translation2);
 	}
-
 
 	/**
 	 * The method set XYPlot model
@@ -257,7 +245,7 @@ public class PostpController implements Controller{
 		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
 		nf = NumberFormat.getNumberInstance();
 
-		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+		//this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 		
 		IMatrix m = geoTransform.getMatrix();
 		IMatrix pt = new IMatrix(1,4);
@@ -1230,10 +1218,6 @@ public class PostpController implements Controller{
 
 	public synchronized void compose(){
 
-
-
-		//this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
-
 		IMatrix m = geoTransform.getMatrix();
 		IMatrix pt = new IMatrix(1,4);
 		pt.setElement(0,0,this.baricenter.getCoords().x);
@@ -1246,7 +1230,6 @@ public class PostpController implements Controller{
 		double y = pt.getElement(0,1);
 		double z = pt.getElement(0,2);
 		this.baricenter.setCoords(new IPoint3d(x,y,z));
-
 
 		meshState = ((PostpViewState)((PostpView)this.view).getViewState()).getMeshStateViewState();
 		edgeState = ((PostpViewState)((PostpView)this.view).getViewState()).getEdgeViewState();

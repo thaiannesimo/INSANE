@@ -63,14 +63,14 @@ public class DrawingArea extends PrintableGridCanvas {
     private boolean repainting = false;
     private Shape shp;
     //mouse cursor dragged coords
-    public int dCX;
-    public int dCY;
+    private int dCX;
+    private int dCY;
     //mouse cursor pressed coords
-    public int pCX;
-    public int pCY;
+    private int pCX;
+    private int pCY;
     //mouse cursor released coords
-    public int rCX;
-    public int rCY;
+    private int rCX;
+    private int rCY;
     
 
     /**
@@ -187,19 +187,14 @@ public class DrawingArea extends PrintableGridCanvas {
     }
 
     public synchronized void paintComponent(Graphics g) {
-
         super.paintComponent(g);
-
         Graphics2D g2 = (Graphics2D) g;
-
         if (shp != null) {
             g2.setStroke(new BasicStroke(0.5f, BasicStroke.CAP_ROUND,
                     BasicStroke.JOIN_ROUND));
             g2.draw(shp);
         }
-
         view.getController().draw(g2);
-
     }
 
     /**
@@ -237,7 +232,6 @@ public class DrawingArea extends PrintableGridCanvas {
         if (mouseDraggedCmd != null) {
         	dCX = e.getX();
         	dCY = e.getY();
-        	
             mouseDraggedCmd.execute();
         }
     }
@@ -332,6 +326,30 @@ public class DrawingArea extends PrintableGridCanvas {
 
 	public void setMouseReleasedCmd(Command mouseReleasedCmd) {
 		this.mouseReleasedCmd = mouseReleasedCmd;
+	}
+
+	public int getDCX() {
+		return dCX;
+	}
+
+	public int getDCY() {
+		return dCY;
+	}
+
+	public int getPCX() {
+		return pCX;
+	}
+
+	public int getPCY() {
+		return pCY;
+	}
+
+	public int getRCX() {
+		return rCX;
+	}
+
+	public int getRCY() {
+		return rCY;
 	}
     
 }// End of the Class
