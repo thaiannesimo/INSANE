@@ -68,6 +68,7 @@ public class SetPerspectiveSWCommand implements Command {
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
     	
     	controller.compose();
+    	controller.fit();
     	intFrame.getView().getDrawingArea().repaint();
     	
     	viewState.setSnap(false);

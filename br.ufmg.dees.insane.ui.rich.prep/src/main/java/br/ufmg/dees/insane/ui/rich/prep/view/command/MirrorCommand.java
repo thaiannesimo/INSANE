@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKFMRH;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
@@ -61,7 +62,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 14/06/2007
+ * @version 18/06/2007
  */
 public class MirrorCommand implements Command, Cloneable {
     
@@ -72,11 +73,10 @@ public class MirrorCommand implements Command, Cloneable {
     private HalfEdgePrepModel modelHE;
     private ArrayList selected;
     private PrepViewState state;
-    private ArrayList<Edge> newEdgesList = new ArrayList<Edge>();
-    private ArrayList<Face> newFaceList = new ArrayList<Face>();
-    private ArrayList<Face> FaceOriginalList = new ArrayList<Face>();
-    private ArrayList<Vertex> newVertexList = new ArrayList<Vertex>();
-    private ArrayList<Vertex> vertexOriginalList = new ArrayList<Vertex>();
+    private ArrayList<Edge> newEdgesList;
+    private ArrayList<Face> newFaceList;
+    private ArrayList<Vertex> newVertexList;
+    private ArrayList<Vertex> vertexOriginalList;
     private MirrorDialog dlg;
 
     
@@ -100,11 +100,10 @@ public class MirrorCommand implements Command, Cloneable {
 		this.state = (PrepViewState)this.intFrame.getView().getViewState();
 		this.selected = new ArrayList();
 		this.selected = controller.getSelection();
-		this.newVertexList.clear();
-		this.vertexOriginalList.clear();
-		this.newEdgesList.clear();
-		this.newFaceList.clear();
-		this.FaceOriginalList.clear();
+		this.newEdgesList = new ArrayList<Edge>();
+		this.newFaceList = new ArrayList<Face>();
+		this.newVertexList = new ArrayList<Vertex>();
+		this.vertexOriginalList = new ArrayList<Vertex>();
 		
 		if (!selected.isEmpty())
 		{
@@ -179,11 +178,11 @@ public class MirrorCommand implements Command, Cloneable {
 		p1 = this.getPointReflexion(vStart.getCoords());
 		p2 = this.getPointReflexion(vEnd.getCoords());
 
-		p = InquiryView.getPointTransformed(intFrame, p1);
+		p = InquiryView.getPointTransformed(intFrame.getView(), p1);
 		obj = (Object)controller.getRepresents(p);
 		Vertex v1 = this.checkVertexAtPoint(obj, p1);
 		
-		p = InquiryView.getPointTransformed(intFrame, p2);
+		p = InquiryView.getPointTransformed(intFrame.getView(), p2);
 		obj = (Object)controller.getRepresents(p);
 		Vertex v2 = this.checkVertexAtPoint(obj, p2);
 		
@@ -202,7 +201,7 @@ public class MirrorCommand implements Command, Cloneable {
 	    	p1e = newEdge.getVStart().getCoords();
 	    	p2e = newEdge.getVEnd().getCoords();
 	    	midPoint = new IPoint3d( (p1e.x + p2e.x)/2, (p1e.y + p2e.y) /2, (p1e.z + p2e.z) /2 );
-			p = InquiryView.getPointTransformed(intFrame, midPoint);
+			p = InquiryView.getPointTransformed(intFrame.getView(), midPoint);
 			obj = (Object)controller.getRepresents(p);
 			edgeToReturn = (Edge)obj;
 		}
@@ -211,40 +210,61 @@ public class MirrorCommand implements Command, Cloneable {
 	}
 	
 //  ****************************************************************************
-	
-	private void getFaceReflexion(Face face)
-	{
-    	List<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>();
-    	LinkedList<HalfEdge> newHalfEdges = new LinkedList<HalfEdge>();
+    
+    /** Make a parallel copy of a Face. */
+    private void getFaceReflexion(Face face)
+    {
+    	LinkedList<HalfEdge> newHalfEdges;
+    	List<HalfEdge> heLoop;
+		ArrayList<Edge> edgesLoop;
+		ArrayList<Edge> newEdgesList;
+    	ArrayList<Face> holeList = new ArrayList<Face>();
+    	int nLoops = face.getLoopList().size();
     	
-    	halfEdgesFace = face.getLoopList().get(0).getHalfEdgeList();
-    	ArrayList<Edge> edgesFaceList = new ArrayList<Edge>();
-    	ArrayList<Edge> newEdgeList = new ArrayList<Edge>();
-    	Edge edge;
-    	
-    	// monta uma lista com as arestas (que formar o Loop 0) da face atual.
-    	for (int i=0; i<halfEdgesFace.size(); i++)
+    	for (int m=0; m<nLoops; m++)
     	{
-    		edgesFaceList.add(halfEdgesFace.get(i).getEdge());
-    	}
+    		heLoop = new LinkedList<HalfEdge>();
+    		heLoop = face.getLoopList().get(m).getHalfEdgeList();
+    		
+    		// monta uma lista com as arestas do loop m.
+    		edgesLoop = new ArrayList<Edge>();
+    		for (int i=0; i<heLoop.size(); i++) { edgesLoop.add(heLoop.get(i).getEdge()); }
+
+    		// copia as arestas de cada loop e adiciona numa lista. 
+    		Edge edge;
+    		newEdgesList = new ArrayList<Edge>();
+    		for (int j=0; j<edgesLoop.size(); j++)
+    		{
+    			edge = this.getEdgeReflexion(edgesLoop.get(j));
+    			newEdgesList.add(edge);
+    		}
+    		
+    		newHalfEdges = new LinkedList<HalfEdge>();
+    		newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
+    		OpEulerMF opMF = new OpEulerMF(modelHE);
+    		Face newFace = opMF.makeFace(newHalfEdges);
+
+    		if (!controller.contains(newFace)) 
+    		{ 
+    			controller.add(newFace);
+    			controller.compose();
+    			holeList.add(newFace);
+    		}
+
+    	}// end for
     	
-    	// espelha cada aresta da face atual e adiciona numa lista. 
-    	for (int j=0; j<edgesFaceList.size(); j++)
-    	{
-    		edge = this.getEdgeReflexion(edgesFaceList.get(j));
-    		newEdgeList.add(edge);
-    	}
-    	
-    	newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgeList);
-		OpEulerMF opMF = new OpEulerMF(modelHE);
-		face = opMF.makeFace(newHalfEdges);
-		
-		if (!controller.contains(face))
+    	// cria os furos
+    	if (nLoops > 1)
 		{
-			controller.add(face);
-			newFaceList.add(face);
+			for (int n=1; n<holeList.size(); n++)
+			{
+	    		OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
+	    		opKFMRH.makeHole(holeList.get(0), holeList.get(n));
+	    		controller.compose();
+	    		da.repaint();
+			}
 		}
-	}
+    }	
     
 //  ****************************************************************************
     

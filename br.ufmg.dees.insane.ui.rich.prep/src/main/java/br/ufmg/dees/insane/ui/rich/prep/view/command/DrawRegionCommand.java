@@ -31,6 +31,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -70,6 +71,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 	private Boolean edgesConected;
 	private Boolean closedPolygon;
 	private Face face;
+	private ResourceBundle bundle;
     
 //  ****************************************************************************
 	
@@ -84,6 +86,8 @@ public class DrawRegionCommand implements Command, Cloneable {
     /** The execute method. */
     public void execute()
     {
+    	
+    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.selected = new ArrayList();
@@ -197,7 +201,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 			}
 			else
 			{
-				String msg = "Already exist a face here.";
+            	String msg = bundle.getString("dlgExistFace");
 				this.printMessage(msg);
 				controller.unSelectAll();
 				da.repaint();
@@ -380,7 +384,7 @@ public class DrawRegionCommand implements Command, Cloneable {
     {
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);
     	JOptionPane.showMessageDialog(null, msg,
-				"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    			bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
     }
     
 //  ****************************************************************************

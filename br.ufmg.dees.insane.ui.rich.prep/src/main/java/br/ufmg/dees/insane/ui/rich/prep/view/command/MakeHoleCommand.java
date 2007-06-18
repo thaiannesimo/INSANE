@@ -29,6 +29,7 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.awt.Polygon;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
@@ -47,7 +48,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKFMRH
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 09/06/2007
+ * @version 17/06/2007
  */
 public class MakeHoleCommand implements Command, Cloneable {
     
@@ -81,6 +82,7 @@ public class MakeHoleCommand implements Command, Cloneable {
 		this.selected = controller.getSelection();
 
 		Face face1, face2;
+        int cont = 0;
 		
 	    if ((selected.size() == 2) && ((Object)selected.get(0) instanceof Face)
 	    	                       && ((Object)selected.get(1) instanceof Face))
@@ -88,13 +90,33 @@ public class MakeHoleCommand implements Command, Cloneable {
 	    	face1 = (Face)selected.get(0);
 	    	face2 = (Face)selected.get(1);
 	    	
-	    	OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
-	    	opKFMRH.makeHole(face1, face2);
-	    	
-	    	controller.compose();
-	    	da.repaint();
-	    	controller.unSelectAll();
-	    	frame.getStatusBar().setText("Furo criado an face " + face1.getId());
+	        Polygon poly1 = (controller.getAreaDraw(face1)).getFacePolygons().get(0);
+	        Polygon poly2 = (controller.getAreaDraw(face2)).getFacePolygons().get(0);
+	        
+	        for (int i=0; i<poly2.npoints; i++)
+	        {
+	        	if (poly1.contains(poly2.xpoints[i], poly2.ypoints[i])) { cont++; }
+	        }
+     
+	    	if (cont == poly2.npoints)
+	    	{
+	    		OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
+	    		opKFMRH.makeHole(face1, face2);
+	    		controller.compose();
+	    		da.repaint();
+	    		controller.unSelectAll();
+	    		frame.getStatusBar().addText(bundle.getString("cmdMakeHole_msg1") + face1.getId());
+	    	}
+	    	else
+	    	{
+	    		controller.unSelectAll();
+	    		String msg = bundle.getString("cmdMakeHole_msg2") + 
+	    		"[ " + face2.getId() + " ]" + bundle.getString("cmdMakeHole_msg3") +
+	    		"[ " + face1.getId() + " ]";
+	    		frame.getStatusBar().addText(msg);
+	        	JOptionPane.showMessageDialog(null, msg,
+	            		bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+	    	}
 		}
 		else
 		{

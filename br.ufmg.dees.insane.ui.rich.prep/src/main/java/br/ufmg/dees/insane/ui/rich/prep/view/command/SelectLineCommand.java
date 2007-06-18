@@ -74,7 +74,7 @@ public class SelectLineCommand implements Command {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
-    	this.linesDrawList = this.controller.getLinesDraw();
+    	this.linesDrawList = this.controller.getLinesDrawList();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
 	
@@ -128,8 +128,8 @@ public class SelectLineCommand implements Command {
     	{
     		draw = (Draw)itr.next();
     		edge = (Edge)draw.getRepresents();
-    		p1 = InquiryView.getPointTransformed(intFrame, edge.getVStart().getCoords());
-    		p2 = InquiryView.getPointTransformed(intFrame, edge.getVEnd().getCoords());
+    		p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
+    		p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
     		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
     		lines2dList.add(ln2d);
     	}

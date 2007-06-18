@@ -31,6 +31,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -163,7 +165,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
         	    	p1 = edge.getVStart().getCoords();
         	    	p2 = edge.getVEnd().getCoords();
         	    	midPoint = new IPoint3d( (p1.x + p2.x)/2, (p1.y + p2.y) /2, (p1.z + p2.z) /2 );
-        			p = InquiryView.getPointTransformed(intFrame, midPoint);
+        			p = InquiryView.getPointTransformed(intFrame.getView(), midPoint);
         			obj = (Object)controller.getRepresents(p);
         			edgeChoose = (Edge)obj;
         		}
@@ -179,11 +181,17 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 			if (!controller.contains(face))
 			{
 				controller.add(face);
+				controller.compose();
+				controller.getModel().update();
+			}
+			else
+			{
+            	String msg = bundle.getString("dlgExistFace");
+            	JOptionPane.showMessageDialog(null, msg,
+            		bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 			}
         	
-			controller.compose();
-			controller.getModel().update();
-			
+
 			((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
 			((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdFace_msg1"));
         	click = 0;

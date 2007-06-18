@@ -36,6 +36,11 @@ import java.awt.geom.Area;
 import java.util.ArrayList;
 import java.util.Vector;
 
+/**
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since	13/06/2007
+ * @version 18/06/2007
+ */
 public class AreaDraw extends Draw {
 	
 	private Area faceArea;
@@ -141,38 +146,14 @@ public class AreaDraw extends Draw {
 		}
 		
 		Stroke currentStroke = g2.getStroke();
-		
-		Polygon poly;
-		Rectangle bounds;
-		Point p1, p2, p3, p4;
-		LineDraw line1, line2;
-		
-		if (facePolygons.size() > 1)
-		{
-			g2.setPaint(Color.RED);
-			g2.setStroke(new BasicStroke(0.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			for (int i=1; i<facePolygons.size(); i++)
-			{
-				poly = facePolygons.get(i);
-				bounds = poly.getBounds();
-				p1 = new Point(bounds.x, bounds.y);
-				p2 = new Point(bounds.x, bounds.y + bounds.height);
-				p3 = new Point(bounds.x + bounds.width, bounds.y + bounds.height);
-				p4 = new Point(bounds.x + bounds.width, bounds.y);
-				line1 = new LineDraw(p1,p3);
-				line1.draw(g2);
-				line2 = new LineDraw(p2,p4);
-				line2.draw(g2);
-			}
-		}
-		
+
 		if (isSelected()) { selectedDraw(g2); }
 		g2.setStroke(currentStroke);
 	}
 	
 //	****************************************************************************
 	
-	/** Fill the selected area. */
+	/** Fills the selected area. */
 	private void selectedDraw(Graphics2D g2)
 	{
 		Color trans = new Color(0.0f,1.0f,1.0f,0.5f);
@@ -180,6 +161,20 @@ public class AreaDraw extends Draw {
 		g2.fill(faceArea);
 		g2.draw(faceArea);
 	}
+	
+//	****************************************************************************
+	
+	public ArrayList<Polygon> getFacePolygons()
+	{
+		return this.facePolygons;
+	}
+	
+//	****************************************************************************
+	
+	public Area getFaceArea()
+	{
+		return this.faceArea;
+	}	
 	
 //	****************************************************************************
 	
@@ -236,12 +231,12 @@ public class AreaDraw extends Draw {
 	/** Verify if the area contains a point. */
 	public boolean contains(Point p) 
 	{
-
-		double xCenter = faceArea.getBounds().getCenterX();
-		double yCenter = faceArea.getBounds().getCenterY();
+		Polygon shape = this.facePolygons.get(0);
+		double xCenter = shape.getBounds().getCenterX();
+		double yCenter = shape.getBounds().getCenterY();
 		
-		double w = faceArea.getBounds().getWidth();
-		double h = faceArea.getBounds().getHeight();
+		double w = shape.getBounds().getWidth();
+		double h = shape.getBounds().getHeight();
 		
 		if(w==0) { w=h; }
 		if(h==0) { h=w; }

@@ -102,7 +102,6 @@ public class MoveNodesCommand implements Command, Cloneable {
     					this.moveVertex((Vertex)obj);
     			}
     			controller.compose();
-    			controller.fit();
     			controller.getModel().update();
     			frame.addToUndo((Command)this.clone());
     			selected.clear();
@@ -132,7 +131,7 @@ public class MoveNodesCommand implements Command, Cloneable {
     	pNew = this.changePointCoords(pIni);
     	
     	// verifica se j� existe um n� naquela posi��o
-    	pView = InquiryView.getPointTransformed(intFrame, pNew);
+    	pView = InquiryView.getPointTransformed(intFrame.getView(), pNew);
 		obj = (Object)controller.getRepresents(pView);
 		if ((obj == null) || (obj instanceof Edge))
 		{

@@ -153,7 +153,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiModelsAndViews", "Modelos e Vistas..."},
 		{"uiShowSelected", "Mostra os Elementos Selecionados"},
 		{"uiHideSelected", "Esconde os Elementos Selecionados"},
-		{"uiShowAll", "Mostra Todos"},
+		{"uiShowAll", "Mostra Todos os Elementos"},
 		{"uiWindow", "Aproximar com Janela"},
 		{"uiIn", "Aproximar Mais"},
 		{"uiOut", "Afastar"},
@@ -197,6 +197,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgInfoMsg", "Informação"},
 		{"dlgSelectMsg", "Selecione alguns elementos."},
 		{"dlgSelectFace", "Selecione duas faces para criar um furo."},
+		{"dlgSelectHole", "Selecione o furo a ser removido."},
+		{"dlgExistFace", "Já existe uma face ou furo dentro desta região."},
 		
 		//Bug report dialog
 		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},
@@ -314,6 +316,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		//Command Draw Rectangle
 		{"cmdRectangle_msg1", "Retângulo: Primeiro Canto..."},
 		{"cmdRectangle_msg2", "Retângulo: Outro Canto (Botão Direito para Cancelar)."},
+		{"cmdRectangle_msg3", "Já existe uma aresta nesta posição."},
 		
 		//Command Draw Face
 		{"cmdFace_msg1", "Face: Primeiro Canto..."},
@@ -360,6 +363,18 @@ public class UiRichPrep_pt extends ListResourceBundle {
 
 		// Command Redraw
 		{"cmdRedraw_msg1", "Comando: Redesenha."},
+		
+		
+		// Command MakeHole
+		{"cmdMakeHole_msg1", "Furo inserido na face :"},
+		{"cmdMakeHole_msg2", "A face "},
+		{"cmdMakeHole_msg3", " não está dentro da face "},
+		
+		// Command MakeHole
+		{"cmdRemoveHole_msg1", "Um furo na face "},
+		{"cmdRemoveHole_msg2", " foi removido."},
+		
+
 		
 
 		// END OF LOCALIZED KEY/VALUE PAIRS

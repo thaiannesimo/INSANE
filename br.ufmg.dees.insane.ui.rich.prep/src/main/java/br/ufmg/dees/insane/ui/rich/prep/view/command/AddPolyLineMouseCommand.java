@@ -198,7 +198,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     	    		msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
   			               + mouseOptions;
     	    		
-    	    		pView = InquiryView.getPointTransformed(intFrame, p3d);
+    	    		pView = InquiryView.getPointTransformed(intFrame.getView(), p3d);
         	    	obj = (Object)controller.getRepresents(pView);
         	    	if ((obj != null) && (obj instanceof Vertex))
         	    	{

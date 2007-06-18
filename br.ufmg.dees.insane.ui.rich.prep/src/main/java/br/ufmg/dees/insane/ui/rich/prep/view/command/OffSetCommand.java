@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKFMRH;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
@@ -188,13 +189,13 @@ public class OffSetCommand implements Command, Cloneable {
 		
 
 		// Verifica se pn1 representa um v�rtice
-		p = InquiryView.getPointTransformed(intFrame, p1n);
+		p = InquiryView.getPointTransformed(intFrame.getView(), p1n);
 		obj = (Object)controller.getRepresents(p);
 		newV1 = this.getObjectAtPoint(obj, p1n);
 		
 		
 		// Verifica se pn2 representa um v�rtice
-		p = InquiryView.getPointTransformed(intFrame, p2n);
+		p = InquiryView.getPointTransformed(intFrame.getView(), p2n);
 		obj = (Object)controller.getRepresents(p);
 		newV2 = this.getObjectAtPoint(obj, p2n);
 
@@ -216,7 +217,7 @@ public class OffSetCommand implements Command, Cloneable {
 	    	p1e = newEdge.getVStart().getCoords();
 	    	p2e = newEdge.getVEnd().getCoords();
 	    	midPoint = new IPoint3d( (p1e.x + p2e.x)/2, (p1e.y + p2e.y) /2, (p1e.z + p2e.z) /2 );
-			p = InquiryView.getPointTransformed(intFrame, midPoint);
+			p = InquiryView.getPointTransformed(intFrame.getView(), midPoint);
 			obj = (Object)controller.getRepresents(p);
 			edgeToReturn = (Edge)obj;
 
@@ -231,34 +232,58 @@ public class OffSetCommand implements Command, Cloneable {
     /** Make a parallel copy of a Face. */
     private void copyFace(Face face)
     {
-    	List<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>();
-    	LinkedList<HalfEdge> newHalfEdges = new LinkedList<HalfEdge>();
+    	LinkedList<HalfEdge> newHalfEdges;
+    	List<HalfEdge> heLoop;
+		ArrayList<Edge> edgesLoop;
+		ArrayList<Edge> newEdgesList;
+    	ArrayList<Face> holeList = new ArrayList<Face>();
+    	int nLoops = face.getLoopList().size();
     	
-    	halfEdgesFace = face.getLoopList().get(0).getHalfEdgeList();
-    	ArrayList<Edge> edgesFace = new ArrayList<Edge>();
-    	ArrayList<Edge> edgeList = new ArrayList<Edge>();
-    	Edge edge;
-    	
-    	// monta uma lista com as arestas da face atual.
-    	for (int i=0; i<halfEdgesFace.size(); i++)
+    	for (int m=0; m<nLoops; m++)
     	{
-    		edgesFace.add(halfEdgesFace.get(i).getEdge());
-    	}
-    	
-    	// copia cada aresta da face atual e adiciona numa lista. 
-    	for (int j=0; j<edgesFace.size(); j++)
-    	{
-    		edge = this.copyEdge(edgesFace.get(j));
-    		edgeList.add(edge);
-    	}
-    	
-    	newHalfEdges = FaceTools.getHalfEdgesToFace(edgeList);
-		OpEulerMF opMF = new OpEulerMF(modelHE);
-		face = opMF.makeFace(newHalfEdges);
-		
-		if (!controller.contains(face)) { controller.add(face); }	
-    }
+    		heLoop = new LinkedList<HalfEdge>();
+    		heLoop = face.getLoopList().get(m).getHalfEdgeList();
+    		
+    		// monta uma lista com as arestas do loop m.
+    		edgesLoop = new ArrayList<Edge>();
+    		for (int i=0; i<heLoop.size(); i++) { edgesLoop.add(heLoop.get(i).getEdge()); }
 
+    		// copia as arestas de cada loop e adiciona numa lista. 
+    		Edge edge;
+    		newEdgesList = new ArrayList<Edge>();
+    		for (int j=0; j<edgesLoop.size(); j++)
+    		{
+    			edge = this.copyEdge(edgesLoop.get(j));
+    			newEdgesList.add(edge);
+    		}
+    		
+    		newHalfEdges = new LinkedList<HalfEdge>();
+    		newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
+    		OpEulerMF opMF = new OpEulerMF(modelHE);
+    		Face newFace = opMF.makeFace(newHalfEdges);
+
+    		if (!controller.contains(newFace)) 
+    		{ 
+    			controller.add(newFace);
+    			controller.compose();
+    			holeList.add(newFace);
+    		}
+
+    	}// end for
+    	
+    	// cria os furos
+    	if (nLoops > 1)
+		{
+			for (int n=1; n<holeList.size(); n++)
+			{
+	    		OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
+	    		opKFMRH.makeHole(holeList.get(0), holeList.get(n));
+	    		controller.compose();
+	    		da.repaint();
+			}
+		}
+    }
+    
 //  ****************************************************************************
     
     /** Verify the kind of object that are under the 3d point. */

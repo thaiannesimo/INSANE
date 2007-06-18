@@ -135,7 +135,7 @@ public class BreakAtCommand implements Command, Cloneable {
 				}
 			
     		
-				Point pView = InquiryView.getPointTransformed(intFrame, p3d);
+				Point pView = InquiryView.getPointTransformed(intFrame.getView(), p3d);
 				obj = (Object)controller.getRepresents(pView);
 				if ((obj != null) && (obj instanceof Vertex))
 				{

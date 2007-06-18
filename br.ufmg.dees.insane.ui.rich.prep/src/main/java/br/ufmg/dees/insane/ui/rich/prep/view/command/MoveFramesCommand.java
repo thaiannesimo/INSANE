@@ -128,7 +128,6 @@ public class MoveFramesCommand implements Command, Cloneable {
     	
 		// atualiza o modelo
 		controller.compose();
-		controller.fit();
 		controller.getModel().update();
 		frame.addToUndo((Command)this.clone());
     }
@@ -151,7 +150,7 @@ public class MoveFramesCommand implements Command, Cloneable {
     		pNew = this.changePointCoords(pIni);
     		
     		// verifica se existe outro v�rtice na nova posi��o.
-    		p = InquiryView.getPointTransformed(intFrame, pNew);
+    		p = InquiryView.getPointTransformed(intFrame.getView(), pNew);
     		obj = (Object)controller.getRepresents(p);
         	if ((obj != null) && (obj instanceof Vertex))
         	{

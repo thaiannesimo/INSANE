@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 08/06/2007
+ * @version 18/06/2007
  */
 public class AddRectangleMouseCommand implements Command, Cloneable {
     
@@ -142,6 +142,10 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
         		{
         			controller.add(edge);
         			controller.renumElements();
+        		}
+        		else
+        		{
+                	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRectangle_msg3"));
         		}
         	}
         	

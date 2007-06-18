@@ -25,15 +25,14 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.util.LinkedList;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -64,8 +63,8 @@ public class SetPlanXZCommand implements Command {
      */
     public void execute()
     {	
-    	PlanarSubdivision plnSub = intFrame.getModel().getDataStructure().getPlanarSubdivision();
-    	Vertex baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>) plnSub.getVertexList());
+    	Vertex baricenter = intFrame.getController().getBaricenter();
+    	
     	double T1 = baricenter.getCoords().x;
     	double T2 = baricenter.getCoords().y;
     	double T3 = baricenter.getCoords().z;
@@ -74,7 +73,7 @@ public class SetPlanXZCommand implements Command {
     	Transformation	rotation = new RotationInX(90);
     	Translation	translation2 = new Translation(T1,T2,T3);
     	
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new Axonometric(0,0));
     	intFrame.getView().getDrawingArea().setZoom(((PrepViewState)intFrame.getView().getViewState()).getLimits());
         

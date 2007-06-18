@@ -154,7 +154,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiModelsAndViews", "Models and Views..."},
 		{"uiShowSelected", "Show Elements Selected"},
 		{"uiHideSelected", "Hide Elements Selected"},
-		{"uiShowAll", "Show All"},
+		{"uiShowAll", "Show All Elements"},
 		{"uiWindow", "Zoom Window"},
 		{"uiIn", "Zoom In"},
 		{"uiOut", "Zoom Out"},
@@ -198,6 +198,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgInfoMsg", "Information"},
 		{"dlgSelectMsg", "Select any elements."},
 		{"dlgSelectFace", "Select two faces to make a hole."},
+		{"dlgSelectHole", "Select the hole that will be removed."},
+		{"dlgExistFace", "Already exist a face ot hole inside this bondary."},
 		
 		//Bug report dialog
 		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},
@@ -319,6 +321,7 @@ public class UiRichPrep extends ListResourceBundle {
 		//Command Draw Rectangle
 		{"cmdRectangle_msg1", "Rectangle: First Corner..."},
 		{"cmdRectangle_msg2", "Rectangle: Other Corner (Right Button to Cancel)."},
+		{"cmdRectangle_msg3", "Already exist a edge at this position."},
 		
 		//Command Draw Face
 		{"cmdFace_msg1", "Face: First Corner..."},
@@ -368,6 +371,15 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		// Command Redraw
 		{"cmdRedraw_msg1", "Command: Redraw."},
+		
+		// Command MakeHole
+		{"cmdMakeHole_msg1", "Hole inserted on face :"},
+		{"cmdMakeHole_msg2", "The face "},
+		{"cmdMakeHole_msg3", " is not inside of the face "},
+		
+		// Command RemoveHole
+		{"cmdRemoveHole_msg1", "A hole in the face "},
+		{"cmdRemoveHole_msg2", " was removed."},
 		
 
 		// END OF LOCALIZED KEY/VALUE PAIRS

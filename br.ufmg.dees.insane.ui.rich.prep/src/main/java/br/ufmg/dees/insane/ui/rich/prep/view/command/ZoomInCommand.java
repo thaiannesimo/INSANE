@@ -58,6 +58,7 @@ public class ZoomInCommand implements Command {
         double w = (curr.getWidth() - curr.getX())/4;
         double h = (curr.getHeight() - curr.getY())/4;
         curr = new Rectangle2D.Double(curr.getX() + w, curr.getY() + h, curr.getWidth() - w, curr.getHeight() - h);
+		intFrame.getView().getViewState().setLimits(curr);
 		intFrame.getView().getDrawingArea().setZoom(curr);
 		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Zoom In executed.");
     }

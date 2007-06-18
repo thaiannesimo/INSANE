@@ -216,7 +216,7 @@ public class DivideFrameCommand implements Command, Cloneable {
 	    	p3d = new IPoint3d(xEnd, yEnd, zEnd);
 	    	
 			// Verifica se p3d j� representa um v�rtice
-			p = InquiryView.getPointTransformed(intFrame, p3d);
+			p = InquiryView.getPointTransformed(intFrame.getView(), p3d);
 			obj = (Object)controller.getRepresents(p);
 			newV = this.getObjectAtPoint(obj, p3d);
 	    	

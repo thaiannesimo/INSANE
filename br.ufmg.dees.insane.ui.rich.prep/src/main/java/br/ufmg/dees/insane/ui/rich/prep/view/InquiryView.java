@@ -5,7 +5,7 @@ import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
@@ -82,13 +82,14 @@ public class InquiryView {
 //  ****************************************************************************
 	
 	/** Transform a point 3d with the current transformation and returns 
-	  * this point in the view.
+	  * a point in the view.
 	  */
-	public static Point getPointTransformed(InternalInterface intFrame, IPoint3d p3d)
+	public static Point getPointTransformed(IView vs, IPoint3d p3d)
 	{
     	double x, y;
-		PrepGeoController controller = (PrepGeoController)intFrame.getView().getController();
-		DrawingArea da = intFrame.getView().getDrawingArea();
+    	PrepView view = (PrepView)vs;
+		PrepGeoController controller = (PrepGeoController)view.getController();
+		DrawingArea da = view.getDrawingArea();
 		IMatrix matPt = new IMatrix(1,4);
 		IMatrix matTransf = controller.getCurrentTransform().getMatrix();
         matPt.setElement(0,0,p3d.x);
@@ -100,6 +101,30 @@ public class InquiryView {
         y = matPt.getElement(0,1);
         return da.getViewPoint(x,y); 
 	}
+	
+//  ****************************************************************************
+	
+	/** Transform a Point3d with the current transformation.
+	 * @return Point3d.  
+	  */
+	public static IPoint3d getPoint3dTransformed(IView vs, IPoint3d p3d)
+	{
+    	double x, y, z;
+    	PrepView view = (PrepView)vs;
+		PrepGeoController controller = (PrepGeoController)view.getController();
+		IMatrix matPt = new IMatrix(1,4);
+		IMatrix matTransf = controller.getCurrentTransform().getMatrix();
+        matPt.setElement(0,0,p3d.x);
+        matPt.setElement(0,1,p3d.y);
+        matPt.setElement(0,2,p3d.z);
+        matPt.setElement(0,3,1);
+        matPt.mul(matTransf);  
+        x = matPt.getElement(0,0);
+        y = matPt.getElement(0,1);
+        z = matPt.getElement(0,2);
 
+        return  new IPoint3d(x,y,z); 
+	}	
+	
 //  ****************************************************************************	
 }// end of the class

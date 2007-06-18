@@ -128,7 +128,7 @@ public class DrawFrameCommand implements Command, Cloneable {
         			for (int c=0; c<columns; c++)
         			{
         				p3d = new IPoint3d( (x0 + c*lx), (y0 + l*ly), z0 + zp*lz);
-        				p = InquiryView.getPointTransformed(intFrame, p3d);
+        				p = InquiryView.getPointTransformed(intFrame.getView(), p3d);
         				obj = (Object)controller.getRepresents(p);
         				newV = this.getObjectAtPoint(obj, p3d);
         				arrayVertex[l][c][zp] = newV;
@@ -287,6 +287,7 @@ public class DrawFrameCommand implements Command, Cloneable {
 		intFrame.getView().getViewState().setSnap(false);
 		intFrame.getView().getDrawingArea().setSnap(false);
     	frame.getStatusBar().setStateButtons();
+    	controller.fit();
     }
     
 

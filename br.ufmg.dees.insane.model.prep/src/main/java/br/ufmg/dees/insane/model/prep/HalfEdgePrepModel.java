@@ -107,8 +107,8 @@ public class HalfEdgePrepModel implements Serializable{
 			}
 		}
 		return	halfEdgesFace;
-	}
-
+	}	
+	
 //****************************************************************************
 
 	/** Retorna a lista de edges de uma determinada face. */
@@ -147,7 +147,22 @@ public class HalfEdgePrepModel implements Serializable{
 			}
 		}
 		return	verticesFace;
-	}	
+	}
+		
+//	  ****************************************************************************
+		
+	/** Retorna a lista de vértices de um determinado loop. */
+	public LinkedList<Vertex> getVertexFromLoop(Loop loop)
+	{
+		LinkedList<Vertex> verticesLoop = new LinkedList<Vertex>();
+
+		Iterator itr = loop.getHalfEdgeList().iterator(); 
+		while(itr.hasNext())
+		{
+			verticesLoop.add(((HalfEdge)itr.next()).getVertex());
+		}
+		return	verticesLoop;
+	}			
 	
 //	****************************************************************************
 

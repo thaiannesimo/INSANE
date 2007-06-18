@@ -25,15 +25,11 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.util.LinkedList;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -64,9 +60,7 @@ public class SetRotationYCommand implements Command {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	   
-    	PlanarSubdivision plnSub = intFrame.getModel().getDataStructure().getPlanarSubdivision();
-    	   
-    	Vertex baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>) plnSub.getVertexList());
+    	Vertex baricenter = intFrame.getController().getBaricenter();
  	   
     	double T1 = baricenter.getCoords().x;
     	double T2 = baricenter.getCoords().y;

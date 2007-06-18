@@ -29,13 +29,26 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar;
 
+import java.awt.Point;
+import java.awt.Polygon;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedList;
 
+import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.util.IMatrix;
 
 /**
  *
@@ -167,8 +180,75 @@ public class FaceTools {
 		}// end for i
 	
 		return heList;
-	}	    
- 
+	}
+	
+//	**************************************************************************** 
+    
+    /** Return the point of the face's center. */
+	public static Point getCenterFace(GeoPrepModel model, IView view, Face face)
+	{
+		Loop loop = new Loop();
+		loop = face.getLoopList().get(0);
+		DrawingArea da = view.getDrawingArea();
+		GeometricTransformation transform = ((PrepViewState)view.getViewState()).getGeoTransformViewState().getGeoTransform();
+		
+		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		verticesList = model.getDataStructure().getVertexFromLoop(loop);
+		double x=0;
+		double y=0;
+		double z=0;
+		for(int i=0;i<verticesList.size();i++)
+		{
+			IMatrix matPt = new IMatrix(4,4);
+			IMatrix matTransf = transform.getMatrix();
+			matPt.setElement(0,0,((Vertex)verticesList.get(i)).getCoords().x);
+			matPt.setElement(0,1,((Vertex)verticesList.get(i)).getCoords().y);
+			matPt.setElement(0,2,((Vertex)verticesList.get(i)).getCoords().z);
+			matPt.setElement(0,3,1);
+			matPt.mul(matTransf);
+			x+= matPt.getElement(0,0);
+			y+= matPt.getElement(0,1);
+			z+= matPt.getElement(0,2);
+		}
+
+		Point cen = da.getViewPoint(x/verticesList.size(),y/verticesList.size());
+		
+		return cen;
+	}
+	
+//  ****************************************************************************    
+	
+    /** Returns the list of polygons of a face. */
+    public static ArrayList<Polygon> getFacePolygons(GeoPrepModel model, IView vw, Face face)
+	{
+    	ArrayList<Polygon> polygonList = new ArrayList<Polygon>();
+		LinkedList<Vertex> verticesLoop;
+		PrepView view = (PrepView)vw;
+		Point p;
+		Vertex v;
+		Loop loop;
+		Polygon shape;
+		
+		Iterator itr1 = face.getLoopList().iterator();
+		while(itr1.hasNext())
+		{
+			loop = new Loop();
+			loop =(Loop)itr1.next();
+			verticesLoop = model.getDataStructure().getVertexFromLoop(loop);
+
+			shape = new Polygon();
+			for(int j=0; j<verticesLoop.size(); j++)
+			{
+				v = verticesLoop.get(j);
+				p = InquiryView.getPointTransformed(view, v.getCoords());
+				shape.addPoint(p.x, p.y);
+			}
+			polygonList.add(shape);
+		}
+		
+		return polygonList;	
+	}
+
    
 //	****************************************************************************  
 }

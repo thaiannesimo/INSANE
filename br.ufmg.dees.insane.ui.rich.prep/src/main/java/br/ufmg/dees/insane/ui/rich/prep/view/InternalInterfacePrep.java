@@ -17,9 +17,7 @@ import javax.swing.JToolBar;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.RedoCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
-import br.ufmg.dees.insane.commons.command.UndoCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -48,6 +46,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.JoinFramesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.LastZoomCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ListElementsCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.MakeHoleCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.MirrorCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.MoveFramesCommand;
@@ -57,6 +56,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OffSetCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.RedrawCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.RemoveHoleCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.RotateCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileCommand;
@@ -116,8 +116,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private Command cmdListElements = new ListElementsCommand(this);
     private Command cmdTransform = new TransformCommand(this);
     private Command cmdAddView = new NewViewCommand(this);
-    private Command cmdUndo = new UndoCommand(this.getOwner());
-    private Command cmdRedo = new RedoCommand(this.getOwner());
     
 	private Command cmdZoom = new ZoomCommand(this);
 	private Command cmdZoomIn = new ZoomInCommand(this);
@@ -142,7 +140,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdMirror = new MirrorCommand(this);
 	private Command cmdRotate = new RotateCommand(this);
 	private Command cmdScale = new ScaleCommand(this);
-	//private Command cmdMakeHole = new MakeHoleCommand(this);
+	private Command cmdMakeHole = new MakeHoleCommand(this);
+	private Command cmdRemoveHole = new RemoveHoleCommand(this);
+
     
     private Command cmdPolyEdge = new DrawPolyLineCommand(this);
     private Command cmdEdge = new DrawLineCommand(this);
@@ -563,7 +563,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	 **/
 	public void setStateUndoRedo()
 	{
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
 		InsaneInterface frame = ((InsaneInterface)this.getOwner());
 		
 		int contUndo = frame.getUndoCmd().getUndoList().size();
@@ -571,13 +570,11 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	    {
 	    	itemUndo.setEnabled(false);
 	    	btnUndo.setEnabled(false);
-		    itemUndo.setText(bundle.getString("uiUndo"));
 	    }
 	    else
 	    {
 	    	itemUndo.setEnabled(true);
 	    	btnUndo.setEnabled(true);
-		    itemUndo.setText(bundle.getString("uiUndo") + "  (" + contUndo + ")");
 	    }
 
 
@@ -586,13 +583,11 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	    {
 	    	itemRedo.setEnabled(false);
 	    	btnRedo.setEnabled(false);
-		    itemRedo.setText(bundle.getString("uiRedo"));
 	    }
 	    else
 	    {
 	    	itemRedo.setEnabled(true);
 	    	btnRedo.setEnabled(true);
-		    itemRedo.setText(bundle.getString("uiRedo") + "  (" + contRedo + ")");
 	    }
 	}	
 	
@@ -701,6 +696,12 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	    btnDelete.setToolTipText(bundle.getString("uiErase"));
 	    
 	    itemCancel.setText(bundle.getString("uiCancel"));
+	    
+	    itemUndo.setText(bundle.getString("uiUndo"));
+	    btnUndo.setToolTipText(bundle.getString("uiUndo"));
+	    
+	    itemRedo.setText(bundle.getString("uiRedo"));
+	    btnRedo.setToolTipText(bundle.getString("uiRedo"));
 	    
 	    
 	    // Menu Select
@@ -902,18 +903,17 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
         	itemRotate.setCommand(cmdRotate); 
         	itemRotate.addActionListener(this);
 
-       // menuModify.addSeparator();         	
-     	
-//        menuModify.add(itemMakeHole);  
-//         	itemMakeHole.removeListeners();
-//         	itemMakeHole.setCommand(cmdMakeHole); 
-//         	itemMakeHole.addActionListener(this);
-//         	
-//        menuModify.add(itemRemoveHole);  
-//            itemRemoveHole.removeListeners();
-//            itemRemoveHole.setEnabled(false);
-//            itemRemoveHole.setCommand(null); 
-//            itemRemoveHole.addActionListener(this); 
+        menuModify.addSeparator();         	
+
+        menuModify.add(itemMakeHole);  
+        	itemMakeHole.removeListeners();
+        	itemMakeHole.setCommand(cmdMakeHole); 
+        	itemMakeHole.addActionListener(this);
+
+        menuModify.add(itemRemoveHole);  
+        	itemRemoveHole.removeListeners();
+        	itemRemoveHole.setCommand(cmdRemoveHole);
+        	itemRemoveHole.addActionListener(this); 
             
          menuModify.addSeparator();          	
          	
@@ -1188,22 +1188,20 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   	
   	/** Makes the Edit menu with its components. */
   	private JMenu getMenuEdit()
-  	{
-      	InsaneInterface frame = (InsaneInterface)this.getOwner();
-      	
+  	{	
   		menuEdit.removeAll();
   		menuEdit.setMnemonic(KeyEvent.VK_E);
   		
       	menuEdit.add(itemUndo);
       		itemUndo.removeListeners();
       		itemUndo.setEnabled(true);
-          	itemUndo.setCommand(frame.getUndoCmd());
+          	itemUndo.setCommand(((InsaneInterface)this.getOwner()).getUndoCmd());
           	itemUndo.addActionListener(this);          	
           
           menuEdit.add(itemRedo);
           	itemRedo.removeListeners();
           	itemRedo.setEnabled(true);
-          	itemRedo.setCommand(frame.getRedoCmd());
+          	itemRedo.setCommand(((InsaneInterface)this.getOwner()).getRedoCmd());
           	itemRedo.addActionListener(this);
           
           menuEdit.addSeparator();
@@ -1333,13 +1331,13 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	  		
 	  	fileToolBar.add(btnUndo);
 	  		btnUndo.removeListeners();
-	  		btnUndo.setCommand(cmdUndo);
+	  		btnUndo.setCommand(((InsaneInterface)this.getOwner()).getUndoCmd());
 	  		btnUndo.addActionListener(this);
 	  	
 	  		
 		fileToolBar.add(btnRedo);
 			btnRedo.removeListeners();
-			btnRedo.setCommand(cmdRedo);
+			btnRedo.setCommand(((InsaneInterface)this.getOwner()).getRedoCmd());
 			btnRedo.addActionListener(this);	  		
 
   		return fileToolBar;

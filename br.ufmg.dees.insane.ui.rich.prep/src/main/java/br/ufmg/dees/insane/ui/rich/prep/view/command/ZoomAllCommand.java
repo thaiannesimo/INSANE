@@ -52,6 +52,7 @@ public class ZoomAllCommand implements Command {
 //  ****************************************************************************
 	
     public void execute() {
+		intFrame.getView().getViewState().setLimits(intFrame.getView().getViewState().getLimits());
     	intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
     	intFrame.getView().getDrawingArea().repaint();
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Zoom All executed.");

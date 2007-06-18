@@ -13,7 +13,7 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
  * This class represents the Euler operator KEV (Kill Edge, Vertex).
  * @author Ferreira, Reginaldo
  * @since 19/02/2007
- * @version 11/05/2007
+ * @version 16/05/2007
  */
 public class OpEulerKEV {
 	
@@ -49,10 +49,9 @@ public class OpEulerKEV {
 		{
 			face = listFace.get(i);
 			halfEdgesFace = new LinkedList<HalfEdge>();
-			halfEdgesFace = face.getLoopList().get(0).getHalfEdgeList();
+			halfEdgesFace = modelHE.getFaceHalfEdges(face);
 	        if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )
 	        {
-				
 	        	facesToRemove.add(face);
 	        }
 		}
