@@ -221,7 +221,7 @@ public class DivideFrameCommand implements Command, Cloneable {
 			newV = this.getObjectAtPoint(obj, p3d);
 	    	
 			// adiciona a aresta no modelo.
-			newEdge = mev.makeEdge(lastV, newV);
+			newEdge = mev.addEdge(lastV, newV);
 			edgesAdded.add(newEdge);
 			controller.add(newEdge);
 			lastV = newV;

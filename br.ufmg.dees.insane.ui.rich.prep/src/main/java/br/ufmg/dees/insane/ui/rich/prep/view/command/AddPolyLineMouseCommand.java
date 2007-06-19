@@ -29,8 +29,6 @@ import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.util.ResourceBundle;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -143,7 +141,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     			      + mouseOptions;
     			OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
     			vert = op.makeVertex(p3d);
-    			controller.add(vert);
+    			controller.getModel().update();
     			validPoint = true;
     		}
     		else
@@ -208,7 +206,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
         	    	{
         	    		OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
         	    		vert = op.makeVertex(p3d);
-        	    		controller.add(vert);
+        	    		controller.getModel().update();
         	    	}
         			
         			if (dlg.getBreakOption().isSelected())
@@ -258,20 +256,25 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
 				
 	            
 				OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
-				newEdge = EulerOperator.makeEdge(v1, v2);
-				if (!controller.contains(newEdge))
-				{
-					controller.add(newEdge);
-					controller.getModel().update();
-					v1 = v2;
-					((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-				}
-				else
-				{
-	            	String msg = bundle.getString("cmdLine_msg9");
-	            	JOptionPane.showMessageDialog(null, msg,
-	            		bundle.getString("dlgAlertMsg"), JOptionPane.INFORMATION_MESSAGE);
-				}
+				newEdge = EulerOperator.addEdge(v1, v2);
+				controller.getModel().update();
+				
+				v1 = v2;
+				((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
+				
+//				if (!controller.contains(newEdge))
+//				{
+//					controller.add(newEdge);
+//					controller.getModel().update();
+//					v1 = v2;
+//					((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
+//				}
+//				else
+//				{
+//	            	String msg = bundle.getString("cmdLine_msg9");
+//	            	JOptionPane.showMessageDialog(null, msg,
+//	            		bundle.getString("dlgAlertMsg"), JOptionPane.INFORMATION_MESSAGE);
+//				}
 					
 				((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdLine_msg7"));
 			}
@@ -290,18 +293,16 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     public void breakAtIntersection(Edge edge, Vertex vn)
     {
     	Vertex eV1, eV2;
-    	Edge newEdge1, newEdge2;
     	
     	eV1 = edge.getVStart();
     	eV2 = edge.getVEnd();
     	
 		OpEulerMEV op = new OpEulerMEV(modelHE);
-		newEdge1 = op.makeEdge(eV1, vn);
-		newEdge2 = op.makeEdge(vn, eV2);
+		op.addEdge(eV1, vn);
+		op.addEdge(vn, eV2);
 	
 		controller.remove(edge);
-		controller.add(newEdge1);
-		controller.add(newEdge2); 
+		controller.getModel().update();
 		controller.renumElements();
 		controller.compose();
     }		

@@ -167,7 +167,7 @@ public class DrawFrameCommand implements Command, Cloneable {
 				for (int c=0; c<columns-1; c++)
 				{
 					newEdge = new Edge();
-					newEdge = opMEV.makeEdge(arrayVertex[l][c][zp],arrayVertex[l][c+1][zp]);
+					newEdge = opMEV.addEdge(arrayVertex[l][c][zp],arrayVertex[l][c+1][zp]);
 					if (!controller.contains(newEdge))
 						{ controller.add(newEdge); }
 					else
@@ -184,7 +184,7 @@ public class DrawFrameCommand implements Command, Cloneable {
 				for (int c=0; c<columns; c++)
 				{
 					newEdge = new Edge();
-					newEdge = opMEV.makeEdge(arrayVertex[l][c][zp],arrayVertex[l+1][c][zp]);
+					newEdge = opMEV.addEdge(arrayVertex[l][c][zp],arrayVertex[l+1][c][zp]);
 					if (!controller.contains(newEdge))
 						{ controller.add(newEdge); }
 					else
@@ -203,7 +203,7 @@ public class DrawFrameCommand implements Command, Cloneable {
 					for (int c=0; c<columns; c++)
 					{
 						newEdge = new Edge();
-						newEdge = opMEV.makeEdge(arrayVertex[l][c][zp],arrayVertex[l][c][zp+1]);
+						newEdge = opMEV.addEdge(arrayVertex[l][c][zp],arrayVertex[l][c][zp+1]);
 						if (!controller.contains(newEdge))
 							{ controller.add(newEdge); }
 						else
@@ -264,8 +264,8 @@ public class DrawFrameCommand implements Command, Cloneable {
     	eV2 = edge.getVEnd();
     	
 		OpEulerMEV op = new OpEulerMEV(modelHE);
-		newEdge1 = op.makeEdge(eV1, vn);
-		newEdge2 = op.makeEdge(vn, eV2);
+		newEdge1 = op.addEdge(eV1, vn);
+		newEdge2 = op.addEdge(vn, eV2);
 				
 		controller.add(newEdge1);
 		controller.add(newEdge2);

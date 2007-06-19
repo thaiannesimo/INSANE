@@ -55,7 +55,6 @@ import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -273,43 +272,43 @@ public class PrepGeoController implements Controller {
     public void add(Object obj)
     {
 
-    	DrawingArea da = this.view.getDrawingArea();
-    	Point p, p1, p2;
-   
-    	// add the vertex
-        if (obj instanceof Vertex)
-        {
-        	Vertex vert = (Vertex)obj;
-            p = da.getViewPoint(vert.getCoords().x,vert.getCoords().y);
-            model.getDataStructure().addVertexInPSList(vert);
-            int size =  this.state.getVertexViewState().getMarkType();
-            byte type = this.state.getVertexViewState().getMarkType();
-            pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,vert));
-        }
-        
-        // add the edge
-		if (obj instanceof Edge)
-		{
-			Edge edge = (Edge)obj;
-	        p1 = da.getViewPoint(edge.getVStart().getCoords().x, edge.getVStart().getCoords().y);
-	        p2 = da.getViewPoint(edge.getVEnd().getCoords().x, edge.getVEnd().getCoords().y);
-			model.getDataStructure().addEdgeInPSList(edge);
-			linesDrawList.add(new LineDraw(p1, p2, edge));
-		}
-		
-		// add the face
-		if (obj instanceof Face)
-		{
-			Face face = (Face)obj;
-			ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
-			facePolygons = FaceTools.getFacePolygons(model, view, face);
-            model.getDataStructure().addFaceInPSList(face);
-            facesDrawList.add(new AreaDraw(facePolygons,face));
-		}
-		
-		//PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-		//baricenter = new Vertex();
-    	//baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());		
+//    	DrawingArea da = this.view.getDrawingArea();
+//    	Point p, p1, p2;
+//   
+//    	// add the vertex
+//        if (obj instanceof Vertex)
+//        {
+//        	Vertex vert = (Vertex)obj;
+//            p = da.getViewPoint(vert.getCoords().x,vert.getCoords().y);
+//            //model.getDataStructure().addVertexInPSList(vert);
+//            int size =  this.state.getVertexViewState().getMarkType();
+//            byte type = this.state.getVertexViewState().getMarkType();
+//            pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,vert));
+//        }
+//        
+//        // add the edge
+//		if (obj instanceof Edge)
+//		{
+//			Edge edge = (Edge)obj;
+//	        p1 = da.getViewPoint(edge.getVStart().getCoords().x, edge.getVStart().getCoords().y);
+//	        p2 = da.getViewPoint(edge.getVEnd().getCoords().x, edge.getVEnd().getCoords().y);
+//			//model.getDataStructure().addEdgeInPSList(edge);
+//			linesDrawList.add(new LineDraw(p1, p2, edge));
+//		}
+//		
+//		// add the face
+//		if (obj instanceof Face)
+//		{
+//			Face face = (Face)obj;
+//			ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
+//			facePolygons = FaceTools.getFacePolygons(model, view, face);
+//            //model.getDataStructure().addFaceInPSList(face);
+//            facesDrawList.add(new AreaDraw(facePolygons,face));
+//		}
+//		
+//		PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+//		baricenter = new Vertex();
+//    	baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());		
 		
     }// end Add
     
@@ -384,19 +383,22 @@ public class PrepGeoController implements Controller {
 		  }
       }
       
-  	baricenter = new Vertex();
-  	baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
-  	IPoint3d p3d = baricenter.getCoords();
-  	this.baricenter.setCoords(InquiryView.getPoint3dTransformed(view, p3d));      
-
+      baricenter = new Vertex();
+      baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
+      IPoint3d p3d = baricenter.getCoords();
+      this.baricenter.setCoords(InquiryView.getPoint3dTransformed(view, p3d));  
+      
     }// end Compose
 
 //  ****************************************************************************
     
-    /** Sets the model. */
+    /** Sets the model and calculates its baricenter. */
     public void setModel(GeoPrepModel mdl)
     {
-        this.model = mdl;	
+        this.model = mdl;
+		PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+		baricenter = new Vertex();
+    	baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
     }
     
 //  ****************************************************************************
@@ -700,80 +702,80 @@ public class PrepGeoController implements Controller {
     
 //  ****************************************************************************
     
-    /** Verify if the model already contains a vertex. */
-    public boolean contains(Vertex v)
-    { 	
-    	Vertex vert;
-        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-        ListIterator itr = plnSub.getVertexList().listIterator();
-        while(itr.hasNext())
-        {
-            vert = (Vertex)itr.next();
-            if (v.equals(vert))
-            {
-            	return true;
-            }
-        }
-        return false;
-    }
-    
-//  ****************************************************************************
-    
-    /** Verify if the model already contains one edge. */
-    public boolean contains(Edge newEdge)
-    {
-    	Edge edge;
-        IPoint3d p1n, p2n, p1e, p2e;
-        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-        ListIterator itr = plnSub.getEdgeList().listIterator();
-        while(itr.hasNext())
-        {
-            edge = (Edge)itr.next();
-            p1e = edge.getVStart().getCoords();
-            p2e = edge.getVEnd().getCoords();            
-            
-            p1n = newEdge.getVStart().getCoords();
-            p2n = newEdge.getVEnd().getCoords();
-            
-            if ( ((p1n == p1e) & (p2n == p2e)) || ((p1n == p2e) & (p2n == p1e)) )
-            {	
-            	return true;
-            }
-        }
-        return false;    	
-    	
-    }     
-    
-//  ****************************************************************************
-    
-    /** Verify if the model already contains one edge. */
-    public boolean contains(Face newFace)
-    {
-    	int cont;
-    	Face face;
-    	HalfEdge he;
-    	List<HalfEdge> halfEdgesNewFace = new LinkedList<HalfEdge>();
-    	halfEdgesNewFace = newFace.getLoopList().get(0).getHalfEdgeList();
-    	
-        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-    	
-        List<HalfEdge> halfEdgesFace;
-        ListIterator itr = plnSub.getFaceList().listIterator();
-        while(itr.hasNext())
-        {
-        	face = (Face)itr.next();
-        	halfEdgesFace = new LinkedList<HalfEdge>();
-        	halfEdgesFace = model.getDataStructure().getFaceHalfEdges(face);
-        	cont = 0;
-        	for (int i=0; i<halfEdgesNewFace.size(); i++)
-        	{        	
-        		he = halfEdgesNewFace.get(i);
-            	if (halfEdgesFace.contains(he)) { cont++; }
-        	}
-        	if (cont == halfEdgesNewFace.size()) { return true; }
-        }
-        return false;
-    }
+//    /** Verify if the model already contains a vertex. */
+//    public boolean contains(Vertex v)
+//    { 	
+//    	Vertex vert;
+//        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+//        ListIterator itr = plnSub.getVertexList().listIterator();
+//        while(itr.hasNext())
+//        {
+//            vert = (Vertex)itr.next();
+//            if (v.equals(vert))
+//            {
+//            	return true;
+//            }
+//        }
+//        return false;
+//    }
+//    
+////  ****************************************************************************
+//    
+//    /** Verify if the model already contains one edge. */
+//    public boolean contains(Edge newEdge)
+//    {
+//    	Edge edge;
+//        IPoint3d p1n, p2n, p1e, p2e;
+//        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+//        ListIterator itr = plnSub.getEdgeList().listIterator();
+//        while(itr.hasNext())
+//        {
+//            edge = (Edge)itr.next();
+//            p1e = edge.getVStart().getCoords();
+//            p2e = edge.getVEnd().getCoords();            
+//            
+//            p1n = newEdge.getVStart().getCoords();
+//            p2n = newEdge.getVEnd().getCoords();
+//            
+//            if ( ((p1n == p1e) & (p2n == p2e)) || ((p1n == p2e) & (p2n == p1e)) )
+//            {	
+//            	return true;
+//            }
+//        }
+//        return false;    	
+//    	
+//    }     
+//    
+////  ****************************************************************************
+//    
+//    /** Verify if the model already contains one edge. */
+//    public boolean contains(Face newFace)
+//    {
+//    	int cont;
+//    	Face face;
+//    	HalfEdge he;
+//    	List<HalfEdge> halfEdgesNewFace = new LinkedList<HalfEdge>();
+//    	halfEdgesNewFace = newFace.getLoopList().get(0).getHalfEdgeList();
+//    	
+//        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+//    	
+//        List<HalfEdge> halfEdgesFace;
+//        ListIterator itr = plnSub.getFaceList().listIterator();
+//        while(itr.hasNext())
+//        {
+//        	face = (Face)itr.next();
+//        	halfEdgesFace = new LinkedList<HalfEdge>();
+//        	halfEdgesFace = model.getDataStructure().getFaceHalfEdges(face);
+//        	cont = 0;
+//        	for (int i=0; i<halfEdgesNewFace.size(); i++)
+//        	{        	
+//        		he = halfEdgesNewFace.get(i);
+//            	if (halfEdgesFace.contains(he)) { cont++; }
+//        	}
+//        	if (cont == halfEdgesNewFace.size()) { return true; }
+//        }
+//        return false;
+//    }
    
 //  ****************************************************************************
     

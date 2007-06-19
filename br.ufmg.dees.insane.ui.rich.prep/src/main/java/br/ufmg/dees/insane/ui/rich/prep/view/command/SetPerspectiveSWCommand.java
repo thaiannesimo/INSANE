@@ -25,10 +25,15 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -59,23 +64,33 @@ public class SetPerspectiveSWCommand implements Command {
     public void execute()
     {        
     	this.frame = (InsaneInterface)intFrame.getOwner();
+
     	PrepGeoController controller = (PrepGeoController)intFrame.getView().getController();
     	PrepViewState viewState = (PrepViewState)intFrame.getView().getViewState();
+
+    	Vertex baricenter = controller.getBaricenter();
     	
+    	double t1 = baricenter.getCoords().x;
+    	double t2 = baricenter.getCoords().y;
+    	double t3 = baricenter.getCoords().z;
+
+    	Translation translation1 = new Translation(-t1,-t2,-t3);
     	Projection projection = new Axonometric(45,35.26);
-    	
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
-    	
+    	Translation	translation2 = new Translation(t1,t2,t3);
+
+    	viewState.getGeoTransformViewState().getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
+    	viewState.getGeoTransformViewState().getGeoTransform().addTransformation(new Axonometric(0,0));
+    	viewState.getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
+    	viewState.getGeoTransformViewState().getGeoTransform().addTransformation(projection);
+    	viewState.getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+
     	controller.compose();
-    	controller.fit();
     	intFrame.getView().getDrawingArea().repaint();
-    	
+
     	viewState.setSnap(false);
-		intFrame.getView().getDrawingArea().setSnap(false);
-		
-    	((PrepViewState)intFrame.getView().getViewState()).setIdLastTransform(" Last transform: Projection [ SE ].");
-    	frame.getStatusBar().setStateButtons();
+    	intFrame.getView().getDrawingArea().setSnap(false);
+    	frame.getStatusBar().setStateButtons();		
+    	((PrepViewState)intFrame.getView().getViewState()).setIdLastTransform(" Last transform: Projection [ SW ].");
     }
 	
 //  ****************************************************************************
@@ -97,30 +112,3 @@ public class SetPerspectiveSWCommand implements Command {
 //  ****************************************************************************
 }
 
-
-//this.frame = (InsaneInterface)intFrame.getOwner();
-//
-//PrepGeoController controller = (PrepGeoController)intFrame.getView().getController();
-//PrepViewState viewState = (PrepViewState)intFrame.getView().getViewState();
-//
-//PlanarSubdivision plnSub = intFrame.getModel().getDataStructure().getPlanarSubdivision();
-//Vertex baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>) plnSub.getVertexList());
-//
-//double t1 = baricenter.getCoords().x;
-//double t2 = baricenter.getCoords().y;
-//double t3 = baricenter.getCoords().z;
-//
-//Translation translation1 = new Translation(-t1,-t2,-t3);
-//Projection projection = new Axonometric(-45,35.26);
-//Translation	translation2 = new Translation(t1,t2,t3);
-//
-//viewState.getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
-//viewState.getGeoTransformViewState().getGeoTransform().addTransformation(projection);
-//viewState.getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
-//
-//controller.compose();
-//
-//viewState.setSnap(false);
-//intFrame.getView().getDrawingArea().setSnap(false);
-//frame.getStatusBar().setStateButtons();		
-//((PrepViewState)intFrame.getView().getViewState()).setIdLastTransform(" Last transform: Projection [ SE ].");

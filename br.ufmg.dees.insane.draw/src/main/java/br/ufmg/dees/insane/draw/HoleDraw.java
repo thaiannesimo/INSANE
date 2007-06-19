@@ -133,10 +133,10 @@ public class HoleDraw extends Draw{
 		
 		Polygon shape2 = new Polygon();
 		
-		shape2.addPoint((int)(xCenter-w*0.15),(int)(yCenter-h*0.15));
-		shape2.addPoint((int)(xCenter+w*0.15),(int)(yCenter-h*0.15));
-		shape2.addPoint((int)(xCenter+w*0.15),(int)(yCenter+h*0.15));
-		shape2.addPoint((int)(xCenter-w*0.15),(int)(yCenter+h*0.15));
+		shape2.addPoint((int)(xCenter-w*0.25),(int)(yCenter-h*0.25));
+		shape2.addPoint((int)(xCenter+w*0.25),(int)(yCenter-h*0.25));
+		shape2.addPoint((int)(xCenter+w*0.25),(int)(yCenter+h*0.25));
+		shape2.addPoint((int)(xCenter-w*0.25),(int)(yCenter+h*0.25));
 		
 		return shape2.contains(p);
 	}	

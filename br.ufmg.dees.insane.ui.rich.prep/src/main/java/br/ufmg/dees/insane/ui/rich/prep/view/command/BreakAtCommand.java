@@ -183,8 +183,8 @@ public class BreakAtCommand implements Command, Cloneable {
     	eV2 = edge.getVEnd();
     	
 		OpEulerMEV op = new OpEulerMEV(modelHE);
-		newEdge1 = op.makeEdge(eV1, vn);
-		newEdge2 = op.makeEdge(vn, eV2);
+		newEdge1 = op.addEdge(eV1, vn);
+		newEdge2 = op.addEdge(vn, eV2);
 		
 		oldEdge = edge;
 		controller.add(newEdge1);

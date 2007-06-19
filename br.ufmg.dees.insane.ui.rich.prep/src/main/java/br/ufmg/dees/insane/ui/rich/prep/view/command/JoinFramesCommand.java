@@ -132,22 +132,22 @@ public class JoinFramesCommand implements Command, Cloneable {
     	
     	if ( e1Vi.equals(e2Vi) )
     	{
-    		newEdge = op.makeEdge(e1Vf, e2Vf);
+    		newEdge = op.addEdge(e1Vf, e2Vf);
     		vertexRemoved = e1Vi;
     	}
     	else if ( e1Vf.equals(e2Vi))
     	{
-    		newEdge = op.makeEdge(e1Vi, e2Vf);
+    		newEdge = op.addEdge(e1Vi, e2Vf);
     		vertexRemoved = e1Vf;
     	}
     	else if ( e1Vi.equals(e2Vf))
     	{
-    		newEdge = op.makeEdge(e1Vf, e2Vi);
+    		newEdge = op.addEdge(e1Vf, e2Vi);
     		vertexRemoved = e1Vi;
     	}
     	else if ( e1Vf.equals(e2Vf))
     	{
-    		newEdge = op.makeEdge(e1Vi, e2Vi);
+    		newEdge = op.addEdge(e1Vi, e2Vi);
     		vertexRemoved = e1Vf;
     	}
     	else

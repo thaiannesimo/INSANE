@@ -187,7 +187,7 @@ public class MirrorCommand implements Command, Cloneable {
 		Vertex v2 = this.checkVertexAtPoint(obj, p2);
 		
 		OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
-		Edge newEdge = EulerOperator.makeEdge(v1, v2);
+		Edge newEdge = EulerOperator.addEdge(v1, v2);
 		
 		if (!controller.contains(newEdge))
 		{

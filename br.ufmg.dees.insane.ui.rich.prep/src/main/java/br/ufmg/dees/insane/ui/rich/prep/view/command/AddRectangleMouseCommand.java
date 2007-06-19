@@ -86,7 +86,6 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
         
         IPoint3d p1, p2, p3, p4;
         Vertex vert;
-        Edge edge;
         Object obj;
         ArrayList<IPoint3d> points3d = new ArrayList<IPoint3d>();
         vertexList = new ArrayList<Vertex>();
@@ -130,26 +129,13 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
         	}
         	
 			OpEulerMEV opMEV= new OpEulerMEV(modelHE);
-			edgesList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
-			edgesList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
-			edgesList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
-			edgesList.add(opMEV.makeEdge(vertexList.get(3), vertexList.get(0)));
-			
-        	for (int j=0; j<edgesList.size(); j++)
-        	{
-        		edge = edgesList.get(j);
-        		if (!controller.contains(edge))
-        		{
-        			controller.add(edge);
-        			controller.renumElements();
-        		}
-        		else
-        		{
-                	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRectangle_msg3"));
-        		}
-        	}
-        	
+			edgesList.add(opMEV.addEdge(vertexList.get(0), vertexList.get(1)));
+			edgesList.add(opMEV.addEdge(vertexList.get(1), vertexList.get(2)));
+			edgesList.add(opMEV.addEdge(vertexList.get(2), vertexList.get(3)));
+			edgesList.add(opMEV.addEdge(vertexList.get(3), vertexList.get(0)));
+					
 			controller.compose();
+			controller.renumElements();
 			controller.getModel().update();
 			((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
         	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRectangle_msg1"));
@@ -165,12 +151,12 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     {
     	Vertex v = null;
 
-    	// Se o ponto (pt) é um vértice existente...
+    	// Se o ponto (pt) ï¿½ um vï¿½rtice existente...
     	if ((obj != null) && (obj instanceof Vertex))
     	{
 			v = (Vertex)obj;
     	}
-    	// Caso não seja, cria um novo vértice com as coordenadas de pt.
+    	// Caso nï¿½o seja, cria um novo vï¿½rtice com as coordenadas de pt.
 		else
 		{
 	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);

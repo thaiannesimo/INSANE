@@ -2,9 +2,11 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators;
 
 import java.awt.geom.Point2D;
 import java.util.LinkedList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -63,10 +65,36 @@ public class OpEulerMVFS {
 		
 		// adiciona informa��es � face
 		face.setLoopList(loList);
-
 		
-		return vert;
+		if (!this.contains(vert))
+		{
+			modelHE.addVertexInPSList(vert);
+			return this.vert;
+		}
+		else
+		{
+			return null;
+		}
 	}
+	
+//  ****************************************************************************
+    
+    /** Verify if the model already contains a vertex. */
+    private boolean contains(Vertex v)
+    { 	
+    	Vertex vert;
+        PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+        ListIterator itr = plnSub.getVertexList().listIterator();
+        while(itr.hasNext())
+        {
+            vert = (Vertex)itr.next();
+            if (v.equals(vert))
+            {
+            	return true;
+            }
+        }
+        return false;
+    }	
 	
 //  ****************************************************************************
 } // end of the class

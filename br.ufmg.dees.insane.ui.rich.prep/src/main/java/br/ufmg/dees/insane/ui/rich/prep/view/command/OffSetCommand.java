@@ -202,7 +202,7 @@ public class OffSetCommand implements Command, Cloneable {
 
 		// cria a aresta
 		OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
-		newEdge = EulerOperator.makeEdge(newV1, newV2);
+		newEdge = EulerOperator.addEdge(newV1, newV2);
 		
 		if (!controller.contains(newEdge))
 		{
@@ -329,8 +329,8 @@ public class OffSetCommand implements Command, Cloneable {
     	eV2 = edge.getVEnd();
     	
 		OpEulerMEV op = new OpEulerMEV(modelHE);
-		newEdge1 = op.makeEdge(eV1, vn);
-		newEdge2 = op.makeEdge(vn, eV2);
+		newEdge1 = op.addEdge(eV1, vn);
+		newEdge2 = op.addEdge(vn, eV2);
 				
 		controller.add(newEdge1);
 		controller.add(newEdge2);
@@ -354,11 +354,13 @@ public class OffSetCommand implements Command, Cloneable {
 			controller.remove(vertexToRemove.get(j));		
 		}
 		
-    	for (int k=0; k<numObjSelected+1; k++)
-    	{
-    		controller.add(edgeBroken.get(k));
-    		
-    	}
+		if (edgeBroken.size() > 0)
+		{
+			for (int k=0; k<numObjSelected+1; k++)
+			{
+				controller.add(edgeBroken.get(k));
+			}
+		}
     	frame.getStatusBar().addText("selected: " + selected.size());
 		controller.renumElements();
 		controller.compose();
