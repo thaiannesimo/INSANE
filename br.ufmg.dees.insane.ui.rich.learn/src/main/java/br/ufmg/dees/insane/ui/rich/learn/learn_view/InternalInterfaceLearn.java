@@ -17,6 +17,7 @@ import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
 
+import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -26,12 +27,15 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.AutomaticEquationsCommand;
 
 // ****************************************************************************
 /**
  * This class makes an Intenalframe for a Desktop
- * @author Fernández, Luiz
+ * @author Fernï¿½ndez, Luiz
  * @since june 2007
  */
 public class InternalInterfaceLearn extends InsaneInternalInterface {
@@ -41,10 +45,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private LearnView view = new LearnView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private JPanel drawArea = new JPanel();
-
+	private FemModel model;
+	private Assembler assembler;
 		
+	
+	private Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
+	
 // ****************************************************************************
-//  								Menu Itens   
+//  								Menu IFemModel model) {
 // ****************************************************************************	
 	
 	
@@ -294,19 +302,23 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	}
 
 // ****************************************************************************
-
+	
+	public void setModel(){
+	} 
+	
 	/** Sets the Model.
 	 *  @param mdl The Model to be set.
 	 */
-	public void setModel() 
+	public void setAssembler(Assembler a) 
 	{
+		((LearnController)this.view.getController()).setAssembler(a);
+		
 		((LearnController)this.view.getController()).setView(this.view);
 		((LearnView)this.view).getDrawingArea().setZoom(((LearnViewState)this.view.getViewState()).getLimits());
 		((LearnView)this.view).getDrawingArea().setPrecision(((LearnViewState)this.view.getViewState()).getPrecision());
 		((LearnView)this.view).getDrawingArea().setSnap(false);
 		((LearnView)this.view).getDrawingArea().setGridColor(((LearnViewState)this.view.getViewState()).gridColor);
 		((LearnView)this.view).getDrawingArea().setGrid(((ViewState)this.view.getViewState()).isGridOn());
-		((LearnView)this.view).getDrawingArea().setGrid(false);
 		((LearnView)this.view).getDrawingArea().setGridIncs(((LearnViewState)this.view.getViewState()).getGridXInc(),((LearnViewState)this.view.getViewState()).getGridYInc());
 		((LearnView)this.view).getDrawingArea().setBackground(((LearnViewState)this.view.getViewState()).bgcolor);
 		this.getView().getViewState().setDistort(false);
@@ -548,6 +560,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public void actionPerformed(ActionEvent evt) 
 	{
+		automaticEquationsCmd = new AutomaticEquationsCommand(this);
 		CommandHolder obj = (CommandHolder)evt.getSource();
 		obj.getCommand().execute();
 	}
@@ -777,8 +790,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		menuEquations.removeAll();
 		
 		menuEquations.add(itemAutoEquations);
-			itemAutoEquations.addActionListener(this);
+		itemAutoEquations.setCommand(automaticEquationsCmd);
+		itemAutoEquations.removeListeners();
+		itemAutoEquations.addActionListener(this);
 		
+
 		menuEquations.add(itemShowSelEquations);
 			itemShowSelEquations.addActionListener(this);
 		
@@ -1182,8 +1198,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarEquations.setFloatable(true);
   		
   		toolBarEquations.add(btnAutoEquations);
+  			btnAutoEquations.setCommand(automaticEquationsCmd);
 	  		btnAutoEquations.removeListeners();
 	  		btnAutoEquations.addActionListener(this);
+	  		
   
   		toolBarEquations.add(btnShowSelEquations);
   			btnShowSelEquations.removeListeners();
@@ -1413,7 +1431,15 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   
   		return toolBarElementSolution;
   		
-  	} 	
+  	}
+
+	public FemModel getModel() {
+		return model;
+	}
+
+	public Assembler getAssembler() {
+		return assembler;
+	} 	 	
   	
 //  ****************************************************************************
   	

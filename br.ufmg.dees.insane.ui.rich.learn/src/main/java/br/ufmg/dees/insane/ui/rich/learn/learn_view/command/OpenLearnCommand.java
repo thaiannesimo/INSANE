@@ -25,8 +25,19 @@
  */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
+import java.io.File;
+
+import javax.swing.JFileChooser;
+
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 /**
@@ -42,27 +53,64 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 public class OpenLearnCommand implements Command {
 
 	private InsaneInternalInterface parent;
+	private InsaneInterface owner;
+	private JFileChooser fileChooser = new JFileChooser();
+	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "INSANE Files");
 
 	/**
-	 * Creates new OpenCommand
-	 * and sets the FileFilter do FileChooser.
+	 * Creates new ImportXMLCommand
+	 * and sets the FileFilter of FileChooser.
 	 *
 	 * @param parent The JFrame parent.
 	 */
 	public OpenLearnCommand(InsaneInternalInterface parent) {
 		this.parent = parent;
+		this.owner = (InsaneInterface)this.parent.getOwner();
+		fileChooser.setFileFilter(filter);
 	}
 
 	/**
-	 * Calls the file chooser and opens a stored model.
+	 * Calls the file chooser an encode the fem model as a XML file.
 	 * @see gui.command.Command#execute()
 	 */
-	public void execute(){
+	public void execute() {
+		fileChooser.setDialogTitle("Import XML");
+		int retVal = fileChooser.showDialog(owner, "Import");
+		if (retVal == JFileChooser.APPROVE_OPTION) {
+			//Getting the file name
+			String s = fileChooser.getSelectedFile().getName();
+			//Getting the file extension
+			String ext = new String();
+			int i = s.lastIndexOf('.');
+			if (i > 0 &&  i < s.length() - 1) {
+				ext = s.substring(i+1).toLowerCase();
+			}
+			//Comparing the extension
+			if (!ext.equals("xml")) {
+				s = s + ".xml";
+				File file = fileChooser.getSelectedFile();
+				//Changing the file in case of no good extensions
+				fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+			}
+		}
+
 		InternalInterfaceLearn intFrame = new InternalInterfaceLearn();
-		intFrame.validate();
-		intFrame.setModel();
-		parent.getOwner().addInternalFrame(intFrame);
-		intFrame.toFront();
+		
+		PersistenceAsXML_XSD persistence = new PersistenceAsXML_XSD();
+		try {
+			persistence.fillInsaneFromFile(fileChooser.getSelectedFile().getPath());
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		FemModel model = (FemModel)persistence.getModel();
+		
+		
+		Assembler a = new FemAssembler();
+        a.setModel(model);
+		intFrame.setAssembler(a);
+		this.owner.addInternalFrame(intFrame);
 	}
 
 	/**
@@ -75,5 +123,13 @@ public class OpenLearnCommand implements Command {
 	 */
 	public void redo() {}
 
+	public InsaneInterface getOwner() {
+		return owner;
+	}
+
+	public void setOwner(InsaneInterface owner) {
+		this.owner = owner;
+	}
+
 //	*****************************************************************************
-}//end of this class
+}

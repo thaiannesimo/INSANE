@@ -48,6 +48,13 @@ public class LearnViewState extends ViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 	
+	public Color pointColor = Color.RED;
+	public Color elementColor = Color.GREEN;
+	public Color equationsColor = Color.white;
+	public int nodeSize = 5;
+	
+	
+	
 	public LearnViewState(){
 		super.bgcolor = Color.BLACK;
 	    super.gridColor = Color.WHITE;
