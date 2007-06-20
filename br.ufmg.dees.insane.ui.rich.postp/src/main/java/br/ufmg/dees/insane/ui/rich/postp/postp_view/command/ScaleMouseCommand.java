@@ -106,8 +106,13 @@ public class ScaleMouseCommand implements Command {
 			th = p.x;
 			tv = p.y;
 			
+			IPoint3d b =  ((PostpController)intFrame.getView().getController()).computeBaricenter().getCoords();
+			cX = b.x;
+			cY = b.y;
+			cZ = b.z;
+			
 			((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new Translation(-cX,-cY,-cZ));
-			((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new ScaleTransform(1+(th-iniX+tv-iniY),1+(tv-iniY+th-iniX),1));
+			((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new ScaleTransform(1+(th-iniX+tv-iniY)/5,1+(tv-iniY+th-iniX)/5,1+(tv-iniY+th-iniX)/5));
 			((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new Translation(cX,cY,cZ));
 			
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(

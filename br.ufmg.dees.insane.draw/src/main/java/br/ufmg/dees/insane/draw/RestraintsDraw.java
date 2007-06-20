@@ -46,12 +46,16 @@ public abstract class RestraintsDraw extends Draw{
 		Point p0;
 		Point p1;
 		Point p2;
+		Point p3;
+		Point p4;
 		
-		public X(Point p0,Point p1,Point p2) {
+		public X(Point p0,Point p1,Point p2,Point p3,Point p4) {
 			this(p0);
 			this.p0 = p0;
 			this.p1 = p1;
 			this.p2 = p2;
+			this.p3 = p3;
+			this.p4 = p4;
 		}
 		
 		public X(Point loc) {
@@ -67,26 +71,43 @@ public abstract class RestraintsDraw extends Draw{
 			return null;
 		}
 		
-		
 		/**
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
 		public void draw(Graphics2D g2) {
-			int[] x = {p0.x,p1.x,p2.x};
-			int[] y = {p0.y,p1.y,p2.y};
-			Shape s = new Polygon(x,y,3);
+			int[] x1 = {p0.x,p1.x,p2.x};
+			int[] y1 = {p0.y,p1.y,p2.y};
+			int[] x2 = {p0.x,p2.x,p3.x};
+			int[] y2 = {p0.y,p2.y,p3.y};
+			int[] x3 = {p0.x,p3.x,p4.x};
+			int[] y3 = {p0.y,p3.y,p4.y};
+			int[] x4 = {p0.x,p1.x,p4.x};
+			int[] y4 = {p0.y,p1.y,p4.y};
+			int[] x5 = {p1.x,p2.x,p3.x,p4.x};
+			int[] y5 = {p1.y,p2.y,p3.y,p4.y};
+			Shape s1 = new Polygon(x1,y1,3);
+			Shape s2 = new Polygon(x2,y2,3);
+			Shape s3 = new Polygon(x3,y3,3);
+			Shape s4 = new Polygon(x4,y4,3);
+			Shape s5 = new Polygon(x5,y5,4);
 			
 			Color temp = g2.getColor();
-			Color blue = new Color(0.0f,0.0f,1.0f,0.5f);
+			Color blue = new Color(0.0f,0.0f,1.0f,0.3f);
 			g2.setColor(blue);
-			g2.fill(s);
+			g2.fill(s1);
+			g2.fill(s2);
+			g2.fill(s3);
+			g2.fill(s4);
+			g2.fill(s5);
 			blue = new Color(0.0f,0.0f,1.0f);
 			g2.setColor(blue);
-			g2.draw(s);
+			g2.draw(s1);
+			g2.draw(s2);
+			g2.draw(s3);
+			g2.draw(s4);
+			g2.draw(s5);
 			g2.setColor(temp);
-			
-			//	  g2.drawString("Dx",p1.x-20,p0.y);
 		} 
 		
 		/**
@@ -96,7 +117,6 @@ public abstract class RestraintsDraw extends Draw{
 		public Rectangle getBounds() {
 			return null;
 		}
-		
 	}//end of this class
 	
 //	*****************************************************************************		    
@@ -105,12 +125,16 @@ public abstract class RestraintsDraw extends Draw{
 		Point p0;
 		Point p1;
 		Point p2;
+		Point p3;
+		Point p4;
 		
-		public Y(Point p0,Point p1,Point p2) {
+		public Y(Point p0,Point p1,Point p2,Point p3,Point p4) {
 			this(p0);
 			this.p0 = p0;
 			this.p1 = p1;
 			this.p2 = p2;
+			this.p3 = p3;
+			this.p4 = p4;
 		}
 		
 		public Y(Point loc) {
@@ -132,19 +156,38 @@ public abstract class RestraintsDraw extends Draw{
 		 * @see   java.awt.Graphics
 		 */
 		public void draw(Graphics2D g2) {
-			int[] x = {p0.x,p1.x,p2.x};
-			int[] y = {p0.y,p1.y,p2.y};
-			Shape s = new Polygon(x,y,3);
+			int[] x1 = {p0.x,p1.x,p2.x};
+			int[] y1 = {p0.y,p1.y,p2.y};
+			int[] x2 = {p0.x,p2.x,p3.x};
+			int[] y2 = {p0.y,p2.y,p3.y};
+			int[] x3 = {p0.x,p3.x,p4.x};
+			int[] y3 = {p0.y,p3.y,p4.y};
+			int[] x4 = {p0.x,p1.x,p4.x};
+			int[] y4 = {p0.y,p1.y,p4.y};
+			int[] x5 = {p1.x,p2.x,p3.x,p4.x};
+			int[] y5 = {p1.y,p2.y,p3.y,p4.y};
+			Shape s1 = new Polygon(x1,y1,3);
+			Shape s2 = new Polygon(x2,y2,3);
+			Shape s3 = new Polygon(x3,y3,3);
+			Shape s4 = new Polygon(x4,y4,3);
+			Shape s5 = new Polygon(x5,y5,4);
 			
 			Color temp = g2.getColor();
-			Color red = new Color(1.0f,0.0f,0.0f,0.5f);
+			Color red = new Color(1.0f,0.0f,0.0f,0.3f);
 			g2.setColor(red);
-			g2.fill(s);
+			g2.fill(s1);
+			g2.fill(s2);
+			g2.fill(s3);
+			g2.fill(s4);
+			g2.fill(s5);
 			red = new Color(1.0f,0.0f,0.0f);
 			g2.setColor(red);
-			g2.draw(s);
+			g2.draw(s1);
+			g2.draw(s2);
+			g2.draw(s3);
+			g2.draw(s4);
+			g2.draw(s5);
 			g2.setColor(temp);
-//			g2.drawString("Dy",p0.x,p1.y+20);
 		} 
 		
 		/**
@@ -369,7 +412,6 @@ public abstract class RestraintsDraw extends Draw{
 			return null;
 		}
 		
-		
 		/**
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
@@ -381,11 +423,10 @@ public abstract class RestraintsDraw extends Draw{
 			Shape s = new Polygon(x,y,4);
 			
 			Color temp = g2.getColor();
-			// Color blue = new Color(0.0f,0.0f,1.0f,0.5f);
-			Color blue = new Color(0.4f,0.8f,1.0f,0.5f);
+			Color blue = new Color(0.0f,0.0f,1.0f,0.3f);
 			g2.setColor(blue);
 			g2.fill(s);
-			blue = new Color(0.4f,0.8f,1.0f);
+			blue = new Color(0.0f,0.0f,1.0f);
 			g2.setColor(blue);
 			g2.draw(s);
 			g2.drawLine(p0.x,p0.y,p5.x,p5.y);
@@ -447,11 +488,10 @@ public abstract class RestraintsDraw extends Draw{
 			Shape s = new Polygon(x,y,4);
 			
 			Color temp = g2.getColor();
-			// Color blue = new Color(0.0f,0.0f,1.0f,0.5f);
-			Color red = new Color(0.6f,0.0f,0.0f,0.5f);
+			Color red = new Color(0.8f,0.0f,0.0f,0.3f);
 			g2.setColor(red);
 			g2.fill(s);
-			red = new Color(0.6f,0.0f,0.0f);
+			red = new Color(0.8f,0.0f,0.0f);
 			g2.setColor(red);
 			g2.draw(s);
 			g2.drawLine(p0.x,p0.y,p5.x,p5.y);
@@ -501,7 +541,6 @@ public abstract class RestraintsDraw extends Draw{
 			return null;
 		}
 		
-		
 		/**
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
@@ -513,10 +552,10 @@ public abstract class RestraintsDraw extends Draw{
 			Shape s = new Polygon(x,y,4);
 			
 			Color temp = g2.getColor();
-			Color green = new Color(0.0f,0.8f,0.2f,0.5f);
+			Color green = new Color(0.0f,0.8f,0.0f,0.3f);
 			g2.setColor(green);
 			g2.fill(s);
-			green = new Color(0.0f,0.8f,0.2f);
+			green = new Color(0.0f,0.8f,0.0f);
 			g2.setColor(green);
 			g2.draw(s);
 			g2.drawLine(p0.x,p0.y,p5.x,p5.y);

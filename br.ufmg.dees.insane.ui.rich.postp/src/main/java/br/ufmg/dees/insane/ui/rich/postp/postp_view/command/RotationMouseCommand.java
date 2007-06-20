@@ -112,6 +112,12 @@ public class RotationMouseCommand implements Command {
 
 			th = p.x;
 			tv = p.y;
+			
+			IPoint3d b =  ((PostpController)intFrame.getView().getController()).computeBaricenter().getCoords();
+			cX = b.x;
+			cY = b.y;
+			cZ = b.z;
+			
 			((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState()
 			.getGeoTransform().addTransformation(new Translation(-cX,-cY,-cZ));
 			

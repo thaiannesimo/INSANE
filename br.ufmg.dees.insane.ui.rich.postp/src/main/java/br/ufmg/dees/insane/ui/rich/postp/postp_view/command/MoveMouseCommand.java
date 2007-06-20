@@ -105,6 +105,11 @@ public class MoveMouseCommand implements Command {
 			th = p.x;
 			tv = p.y;
 			
+			IPoint3d b =  ((PostpController)intFrame.getView().getController()).computeBaricenter().getCoords();
+			cX = b.x;
+			cY = b.y;
+			cZ = b.z;
+			
 			//Using limits and reseting zoom
 			Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
 			intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX()-th+iniX,ret.getY()-tv+iniY,ret.getWidth()-th+iniX,ret.getHeight()-tv+iniY));
