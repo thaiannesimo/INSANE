@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
  * A command to add points using the mouse to enter its coords.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since January 2004
- * @version 10/05/2007
+ * @version 20/05/2007
  */
 public class AddPointMouseCommand implements Command, Cloneable {
     
@@ -75,9 +75,8 @@ public class AddPointMouseCommand implements Command, Cloneable {
     	
         if (!controller.contains(p2d))
         {
-            OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
-            newVertex = op.makeVertex(p2d);
-    		//controller.add(newVertex);
+            OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+            newVertex = opMVFS.makeVertex(p2d);
     		controller.compose();
     		controller.getModel().update();
             da.repaint();
@@ -102,7 +101,12 @@ public class AddPointMouseCommand implements Command, Cloneable {
 	/** The redo method. */
     public void redo()
     {
-    	controller.add(newVertex);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    	opMVFS.addVertex(newVertex);
+		controller.renumElements();
+		controller.compose();
+		controller.getModel().update();
+		da.repaint();
     }
     
 //*****************************************************************************

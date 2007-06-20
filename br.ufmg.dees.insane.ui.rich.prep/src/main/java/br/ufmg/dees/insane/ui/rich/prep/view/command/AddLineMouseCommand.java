@@ -30,6 +30,8 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -147,8 +149,8 @@ public class AddLineMouseCommand implements Command, Cloneable {
     		{
     			msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
     			      + mouseOptions;
-    			OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
-    			vert = op.makeVertex(p3d);
+    			OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    			vert = opMVFS.makeVertex(p3d);
     			controller.getModel().update();
     			newVertex.add(vert);
     			validPoint = true;
@@ -213,8 +215,8 @@ public class AddLineMouseCommand implements Command, Cloneable {
         	    	}
         	    	else
         	    	{
-        	    		OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
-        	    		vert = op.makeVertex(p3d);
+        	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+        	    		vert = opMVFS.makeVertex(p3d);
         	    		controller.getModel().update();
         	    		newVertex.add(vert);
         	    	}
@@ -262,15 +264,16 @@ public class AddLineMouseCommand implements Command, Cloneable {
 				da.setShape(null);
 				
 				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-				newEdge = opMEV.addEdge(v1, v2);
+				newEdge = opMEV.makeEdge(v1, v2);
 				controller.getModel().update();
+				((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
 				
-//				if (newEdge == null)
-//				{
-//	            	String msg = bundle.getString("cmdLine_msg9");
-//	            	JOptionPane.showMessageDialog(null, msg,
-//	            		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-//				}
+				if (opMEV.isNewEdge() == false)
+				{
+	            	String msg = bundle.getString("cmdLine_msg9");
+	            	JOptionPane.showMessageDialog(null, msg,
+	            		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+				}
 					
 				((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdLine_msg2"));
 			}
@@ -295,8 +298,8 @@ public class AddLineMouseCommand implements Command, Cloneable {
     	eV2 = edge.getVEnd();
     	
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-		opMEV.addEdge(eV1, vn);
-		opMEV.addEdge(vn, eV2);
+		opMEV.makeEdge(eV1, vn);
+		opMEV.makeEdge(vn, eV2);
 		
 		controller.remove(edge);
 		controller.getModel().update();
@@ -317,8 +320,12 @@ public class AddLineMouseCommand implements Command, Cloneable {
 	/** The redo method */
     public void redo()
     {
-		controller.add(newEdge);
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		opMEV.addEdge(newEdge);
 		controller.renumElements();
+		controller.compose();
+		controller.getModel().update();
+		da.repaint();
     }
     
 // *****************************************************************************

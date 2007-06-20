@@ -30,10 +30,13 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -60,9 +63,11 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
     private DrawingArea da;
+    private Face face;
     private int click = 0;
     private Point2D pStart, pEnd;
     private ArrayList<Vertex> vertexList;
+    private ArrayList<Edge> edgeList;
     
 //*****************************************************************************
 	
@@ -89,10 +94,9 @@ public class AddFaceMouseCommand implements Command, Cloneable {
         
         IPoint3d p1, p2, p3, p4;
         Vertex vert;
-        Object obj;
         ArrayList<IPoint3d> points3d = new ArrayList<IPoint3d>();
         vertexList = new ArrayList<Vertex>();
-        ArrayList<Edge> tempEdgeList = new ArrayList<Edge>();
+        edgeList = new ArrayList<Edge>();
         
         Point2D p2d = intFrame.getView().getDrawingArea().getWorldPoint();
         
@@ -114,7 +118,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
         	da.setRepainting(false);
         	da.setShape(null);
         	
-        	// cria os pontos 3d para os vï¿½rtices.
+        	// cria os pontos 3d para os vértices.
         	p1 = new IPoint3d(pStart.getX(), pStart.getY());
         	points3d.add(p1);
         	p2 = new IPoint3d(pEnd.getX(), pStart.getY());
@@ -124,43 +128,40 @@ public class AddFaceMouseCommand implements Command, Cloneable {
         	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
         	points3d.add(p4);
         	
+        	// cria os vértices
         	for (int i=0; i<points3d.size(); i++)
         	{
-        		IPoint3d p3d = points3d.get(i);
-				obj = (Object)controller.getRepresents(da.getViewPoint(p3d.x,p3d.y));
-				vert = this.getObjectAtPoint(obj, p3d);
+        		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+        		vert = opMVFS.makeVertex(points3d.get(i));
         		vertexList.add(vert);
         	}
         	
-        	// cria arestas com os vï¿½rtices recï¿½m criados.
+        	// cria arestas
 			OpEulerMEV opMEV= new OpEulerMEV(modelHE);
-			tempEdgeList.add(opMEV.addEdge(vertexList.get(0), vertexList.get(1)));
-			tempEdgeList.add(opMEV.addEdge(vertexList.get(1), vertexList.get(2)));
-			tempEdgeList.add(opMEV.addEdge(vertexList.get(2), vertexList.get(3)));
-			tempEdgeList.add(opMEV.addEdge(vertexList.get(3), vertexList.get(0)));
+			edgeList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
+			edgeList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
+			edgeList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
+			edgeList.add(opMEV.makeEdge(vertexList.get(3), vertexList.get(0)));
 			
-        	
         	// cria a face a partir das arestas filtradas acima.
-        	LinkedList<HalfEdge> heList;
-        	heList = FaceTools.getHalfEdgesToFace(tempEdgeList);
+        	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+        	heList = FaceTools.getHalfEdgesToFace(edgeList);
         	
 			OpEulerMF opMF = new OpEulerMF(modelHE);
-			opMF.makeFace(heList);
-			controller.renumElements();
-			controller.compose();
-			controller.getModel().update();
-			
-//			if (face != null)
-//			{
-//				controller.compose();
-//				controller.getModel().update();
-//			}
-//			else
-//			{
-//            	String msg = bundle.getString("dlgExistFace");
-//            	JOptionPane.showMessageDialog(null, msg,
-//            		bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-//			}
+			face = opMF.makeFace(heList);
+
+			if (opMF.isNewFace() == true)
+			{
+				controller.renumElements();
+				controller.compose();
+				controller.getModel().update();
+			}
+			else
+			{
+            	String msg = bundle.getString("dlgExistFace");
+            	JOptionPane.showMessageDialog(null, msg,
+            		bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			}
         	
 
 			((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
@@ -170,28 +171,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 
     }// execute
   
-//  ****************************************************************************
-    
-    /** Verify if the vertex exist. */
-    private Vertex getObjectAtPoint(Object obj, IPoint3d pt)
-    {
-    	Vertex v = null;
-
-    	// Se o ponto (pt) ï¿½ um vï¿½rtice existente...
-    	if ((obj != null) && (obj instanceof Vertex))
-    	{
-			v = (Vertex)obj;
-    	}
-    	// Caso nï¿½o seja, cria um novo vï¿½rtice com as coordenadas de pt.
-		else
-		{
-	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-			v = opMVFS.makeVertex(pt);
-		}  
-    	
-		return v;
-    } 
-		
+ 	
 //	****************************************************************************		
 	
     /** Undo: remove the vertex that was created. */
@@ -200,6 +180,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     	for (int i=0; i<vertexList.size(); i++)
     	{
     		controller.remove(vertexList.get(i));
+    		controller.remove(face);
 			controller.compose();
 			controller.getModel().update();
     	}
@@ -210,6 +191,25 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 	/** The redo method - not implemented yet. */
     public void redo()
     {
+		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    	for (int i=0; i<vertexList.size(); i++)
+    	{
+    		opMVFS.addVertex(vertexList.get(i));
+    	}
+    	
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	for (int i=0; i<edgeList.size(); i++)
+    	{
+    		opMEV.addEdge(edgeList.get(i));
+    	}
+    	
+		OpEulerMF opMF = new OpEulerMF(modelHE);
+		opMF.addFace(face);
+		
+		controller.renumElements();
+		controller.compose();
+		controller.getModel().update();
+		da.repaint();
     }
     
 // *****************************************************************************

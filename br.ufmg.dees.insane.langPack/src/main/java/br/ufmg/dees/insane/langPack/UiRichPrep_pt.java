@@ -302,6 +302,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdLine_msg7", "Indique o segundo vértice: "},
 		{"cmdLine_msg8", "O vértice deve ser diferente..."},
 		{"cmdLine_msg9", "Impossível. Já existe uma aresta entre estes vértices!"},
+		{"cmdLine_msg10", "Total de arestas existentes: "},
 		
 		// Command Draw Point
 		{"cmdPoint_msg1", "Um vértice foi adicionado em:  "},

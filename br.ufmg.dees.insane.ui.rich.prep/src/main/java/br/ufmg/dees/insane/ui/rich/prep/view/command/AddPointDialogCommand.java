@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * A command to add points using the mouse to enter its coords.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since November, 2006
- * @version 28/05/2007
+ * @version 20/06/2007
  */
 public class AddPointDialogCommand implements Command, Cloneable {
     
@@ -76,8 +76,8 @@ public class AddPointDialogCommand implements Command, Cloneable {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		if (!controller.contains(p3d))
 		{
-            OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
-            newVertex = op.makeVertex(p3d);
+            OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+            newVertex = opMVFS.makeVertex(p3d);
     		controller.compose();
     		controller.getModel().update();
 			da.repaint();
@@ -107,16 +107,29 @@ public class AddPointDialogCommand implements Command, Cloneable {
 	/** The redo method. */
     public void redo()
     {
-    	controller.add(newVertex);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    	opMVFS.addVertex(newVertex);
+		controller.renumElements();
+		controller.compose();
+		controller.getModel().update();
+		da.repaint();
     }
     
-//  ****************************************************************************
+//*****************************************************************************
 	
 	/** The clone method. */
-   public Object clone() {
-        return null;
-    }
-
+   public Object clone()
+   {
+       try 
+       {
+    	   AddPointDialogCommand cmd = (AddPointDialogCommand)super.clone();
+           return cmd;
+       }
+       catch (CloneNotSupportedException e) {
+           throw new Error("Clonning ERROR - This should never happen!");
+       }
+   }    
+    
 //  ****************************************************************************	
 	/** Sets the point 3d. */	
 	public void setP3d(IPoint3d p3d) {
@@ -124,6 +137,5 @@ public class AddPointDialogCommand implements Command, Cloneable {
 	}
 
 //  ****************************************************************************
-
 }
 

@@ -29,6 +29,8 @@ import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.util.ResourceBundle;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -139,8 +141,8 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     		{
     			msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
     			      + mouseOptions;
-    			OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
-    			vert = op.makeVertex(p3d);
+    			OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    			vert = opMVFS.makeVertex(p3d);
     			controller.getModel().update();
     			validPoint = true;
     		}
@@ -204,8 +206,8 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
         	    	}
         	    	else
         	    	{
-        	    		OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
-        	    		vert = op.makeVertex(p3d);
+        	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+        	    		vert = opMVFS.makeVertex(p3d);
         	    		controller.getModel().update();
         	    	}
         			
@@ -255,26 +257,21 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
 	            da.repaint();
 				
 	            
-				OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
-				newEdge = EulerOperator.addEdge(v1, v2);
-				controller.getModel().update();
-				
-				v1 = v2;
+				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+				newEdge = opMEV.makeEdge(v1, v2);
 				((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-				
-//				if (!controller.contains(newEdge))
-//				{
-//					controller.add(newEdge);
-//					controller.getModel().update();
-//					v1 = v2;
-//					((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-//				}
-//				else
-//				{
-//	            	String msg = bundle.getString("cmdLine_msg9");
-//	            	JOptionPane.showMessageDialog(null, msg,
-//	            		bundle.getString("dlgAlertMsg"), JOptionPane.INFORMATION_MESSAGE);
-//				}
+					
+				if (opMEV.isNewEdge() == true)
+				{
+					controller.getModel().update();
+					v1 = v2;
+				}
+				else
+				{
+	            	String msg = bundle.getString("cmdLine_msg9");
+	            	JOptionPane.showMessageDialog(null, msg,
+	            		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+				}
 					
 				((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdLine_msg7"));
 			}
@@ -298,8 +295,8 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     	eV2 = edge.getVEnd();
     	
 		OpEulerMEV op = new OpEulerMEV(modelHE);
-		op.addEdge(eV1, vn);
-		op.addEdge(vn, eV2);
+		op.makeEdge(eV1, vn);
+		op.makeEdge(vn, eV2);
 	
 		controller.remove(edge);
 		controller.getModel().update();
@@ -313,7 +310,6 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     public void undo()
     {
         controller.remove(newEdge);
-        controller.renumElements();
     }
     
 //  ****************************************************************************
@@ -321,8 +317,12 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
 	/** The redo method */
     public void redo()
     {
-		controller.add(newEdge);
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		opMEV.addEdge(newEdge);
 		controller.renumElements();
+		controller.compose();
+		controller.getModel().update();
+		da.repaint();
     }
     
 // *****************************************************************************

@@ -1,11 +1,8 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators;
 
 import java.awt.geom.Point2D;
-import java.util.LinkedList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
@@ -15,14 +12,15 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * This class represents the Euler operator MVFS (Make Vertex, Face, SubdivPlanar).
  * @author Ferreira, Reginaldo
  * @since 07/02/2007
+ * @version 20/06/2007
  */
 public class OpEulerMVFS {
 	
 	@SuppressWarnings("unused")
 	private HalfEdgePrepModel modelHE;
 	private IPoint3d p3d;
-	private Vertex vert;
-	private Face face;
+	private Vertex vertexToReturn;
+	private Boolean isNewVertex;
 
 //  ****************************************************************************
 //  Constructor(s)
@@ -42,59 +40,82 @@ public class OpEulerMVFS {
 	/** Makes a new vertex from the coords of a point. */
 	public Vertex makeVertex(Object pt)
 	{
-		// verifica se o par�metro pt � do tipo IPoint3d ou Point2D.
-		if (pt instanceof IPoint3d)
-			this.p3d = (IPoint3d)pt;
-		else
-			this.p3d = new IPoint3d((Point2D)pt);
-		
-		
-        // cria um v�rtice, um loop vazio e uma face
+		if (pt instanceof IPoint3d) 
+			{this.p3d = (IPoint3d)pt; }	
+		else 
+			{ this.p3d = new IPoint3d((Point2D)pt); }
+			
 		int numV = modelHE.getNumberOfVertex();
-        vert = new Vertex( ((numV + 1) + ""),p3d);
+		Vertex newVertex = new Vertex( ((numV + 1) + ""),p3d);	
 		
-        Loop loop = new Loop();
-        face = new Face();
-
-        // coloca o loop em uma lista
-        LinkedList<Loop> loList = new LinkedList<Loop>();
-		loList.add(loop);
-		
-		// informa ao loop a que face ele pertence
-		loop.setFace(face);
-		
-		// adiciona informa��es � face
-		face.setLoopList(loList);
-		
-		if (!this.contains(vert))
+    	if (this.contains(newVertex))
 		{
-			modelHE.addVertexInPSList(vert);
-			return this.vert;
+    		isNewVertex = false;
 		}
-		else
-		{
-			return null;
-		}
+    	else
+    	{
+            isNewVertex = true;
+        	vertexToReturn = newVertex;
+			modelHE.addVertexInPSList(newVertex);
+    	}
+    	
+		return this.vertexToReturn;
+	}
+	
+//  ****************************************************************************
+	
+	/** Adds a vertex to the Planar Subdivision. */
+	public void addVertex(Vertex v)
+	{
+		modelHE.addVertexInPSList(v);
 	}
 	
 //  ****************************************************************************
     
-    /** Verify if the model already contains a vertex. */
-    private boolean contains(Vertex v)
-    { 	
-    	Vertex vert;
+    /** Verify if the model already contains the vertex. */
+    private boolean contains(Vertex newVertex)
+    { 		
+    	Vertex vertexMdl;
+    	IPoint3d p3de;
+    	IPoint3d p3dn = newVertex.getCoords();
+    	
         PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
         ListIterator itr = plnSub.getVertexList().listIterator();
         while(itr.hasNext())
         {
-            vert = (Vertex)itr.next();
-            if (v.equals(vert))
+        	vertexMdl = (Vertex)itr.next();
+            p3de = vertexMdl.getCoords();
+            if ((p3de.x == p3dn.x) & (p3de.y == p3dn.y) & (p3de.z == p3dn.z))
             {
+            	vertexToReturn = vertexMdl;
             	return true;
             }
         }
         return false;
-    }	
+    }
+
+//  ****************************************************************************    
 	
+    /** Returns the isNewVertex variable. */
+	public Boolean isNewVertex() 
+	{
+		return isNewVertex;
+	}
+    
 //  ****************************************************************************
 } // end of the class
+
+
+
+//Loop loop = new Loop();
+//face = new Face();
+//
+//// coloca o loop em uma lista
+//LinkedList<Loop> loList = new LinkedList<Loop>();
+//loList.add(loop);
+//
+//// informa ao loop a que face ele pertence
+//loop.setFace(face);
+//
+//// adiciona informa��es � face
+//face.setLoopList(loList);

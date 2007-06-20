@@ -29,6 +29,8 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -59,6 +61,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     private int click = 0;
     private Point2D pStart, pEnd;
     private ArrayList<Vertex> vertexList;
+    private ArrayList<Edge> edgesList;
 
     
 //*****************************************************************************
@@ -86,10 +89,9 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
         
         IPoint3d p1, p2, p3, p4;
         Vertex vert;
-        Object obj;
         ArrayList<IPoint3d> points3d = new ArrayList<IPoint3d>();
         vertexList = new ArrayList<Vertex>();
-        ArrayList<Edge> edgesList = new ArrayList<Edge>();
+        edgesList = new ArrayList<Edge>();
         
         Point2D p2d = intFrame.getView().getDrawingArea().getWorldPoint();
         
@@ -119,54 +121,46 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
         	points3d.add(p3);
         	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
         	points3d.add(p4);
-        	
+
+        	// cria os vértices
         	for (int i=0; i<points3d.size(); i++)
         	{
-        		IPoint3d p3d = points3d.get(i);
-				obj = (Object)controller.getRepresents(da.getViewPoint(p3d.x,p3d.y));
-				vert = this.getObjectAtPoint(obj, p3d);
+        		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+        		vert = opMVFS.makeVertex(points3d.get(i));
         		vertexList.add(vert);
         	}
         	
-			OpEulerMEV opMEV= new OpEulerMEV(modelHE);
-			edgesList.add(opMEV.addEdge(vertexList.get(0), vertexList.get(1)));
-			edgesList.add(opMEV.addEdge(vertexList.get(1), vertexList.get(2)));
-			edgesList.add(opMEV.addEdge(vertexList.get(2), vertexList.get(3)));
-			edgesList.add(opMEV.addEdge(vertexList.get(3), vertexList.get(0)));
+        	int cont = 0;
+			OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+			edgesList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
+			if (!opMEV.isNewEdge()) { cont ++; }
+			
+			edgesList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
+			if (!opMEV.isNewEdge()) { cont ++; }
+			
+			edgesList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
+			if (!opMEV.isNewEdge()) { cont ++; }
+			
+			edgesList.add(opMEV.makeEdge(vertexList.get(3), vertexList.get(0)));
+			if (!opMEV.isNewEdge()) { cont ++; }
 					
 			controller.compose();
 			controller.renumElements();
 			controller.getModel().update();
 			((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
         	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRectangle_msg1"));
+        	
+        	if (cont > 0)
+        	{
+        		String msg = bundle.getString("cmdLine_msg10") + cont;
+        		JOptionPane.showMessageDialog(null, msg,
+        				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+        	}
         	click = 0;
         }    	
 
     }// execute
-  
-//  ****************************************************************************
-    
-    /** Verify if the vertex exist. */
-    private Vertex getObjectAtPoint(Object obj, IPoint3d pt)
-    {
-    	Vertex v = null;
-
-    	// Se o ponto (pt) ï¿½ um vï¿½rtice existente...
-    	if ((obj != null) && (obj instanceof Vertex))
-    	{
-			v = (Vertex)obj;
-    	}
-    	// Caso nï¿½o seja, cria um novo vï¿½rtice com as coordenadas de pt.
-		else
-		{
-	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-			v = opMVFS.makeVertex(pt);
-			controller.add(v);
-		}  
-    	
-		return v;
-    } 
-		
+  	
 //	****************************************************************************		
 	
 	/** Undo: remove the vertex that was created. */
@@ -185,6 +179,22 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
 	/** The redo method - not implemented yet. */
     public void redo()
     {
+		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    	for (int i=0; i<vertexList.size(); i++)
+    	{
+    		opMVFS.addVertex(vertexList.get(i));
+    	}
+    	
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	for (int i=0; i<edgesList.size(); i++)
+    	{
+    		opMEV.addEdge(edgesList.get(i));
+    	}
+		
+		controller.renumElements();
+		controller.compose();
+		controller.getModel().update();
+		da.repaint();
     }
     
 // *****************************************************************************

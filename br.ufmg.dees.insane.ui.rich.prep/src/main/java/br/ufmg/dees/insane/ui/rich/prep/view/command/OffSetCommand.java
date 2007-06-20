@@ -202,7 +202,7 @@ public class OffSetCommand implements Command, Cloneable {
 
 		// cria a aresta
 		OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
-		newEdge = EulerOperator.addEdge(newV1, newV2);
+		newEdge = EulerOperator.makeEdge(newV1, newV2);
 		
 		if (!controller.contains(newEdge))
 		{
@@ -329,8 +329,8 @@ public class OffSetCommand implements Command, Cloneable {
     	eV2 = edge.getVEnd();
     	
 		OpEulerMEV op = new OpEulerMEV(modelHE);
-		newEdge1 = op.addEdge(eV1, vn);
-		newEdge2 = op.addEdge(vn, eV2);
+		newEdge1 = op.makeEdge(eV1, vn);
+		newEdge2 = op.makeEdge(vn, eV2);
 				
 		controller.add(newEdge1);
 		controller.add(newEdge2);

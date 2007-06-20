@@ -18,8 +18,9 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 public class OpEulerMF {
 	
 	private HalfEdgePrepModel modelHE;
-	private Face face;
 	private int numF;
+	private Face faceToReturn;
+	private Boolean isNewFace;
 
 //  ****************************************************************************
 //  Constructor(s)
@@ -40,57 +41,82 @@ public class OpEulerMF {
 	public Face makeFace(LinkedList<HalfEdge> heList)
 	{
 		// Make an empty face.
-		face = new Face();
+		Face newFace = new Face();
 		
 		// Make the loop
 		Loop loop = new Loop();
-		loop.setFace(face);
+		loop.setFace(newFace);
 		loop.setId("Loop");
 		loop.setHalfEdgeList(heList);
 		
 		// Set the id and the loop to the face.
-		face.setIndex("F" + (numF + 1));
-		face.getLoopList().add(loop);
-		face.setPlanarSubdivision(modelHE.getPlanarSubdivision());
+		newFace.setIndex("F" + (numF + 1));
+		newFace.getLoopList().add(loop);
 		
-		if (!this.contains(face))
+    	if (this.contains(newFace))
 		{
-			modelHE.addFaceInPSList(face);
+    		isNewFace = false;
 		}
-
-		return this.face;
+    	else
+    	{
+    		isNewFace = true;
+    		newFace.setPlanarSubdivision(modelHE.getPlanarSubdivision());
+            faceToReturn = newFace;
+    		modelHE.addFaceInPSList(newFace);
+    	}
+    	
+		return this.faceToReturn;
 	}
 	
 //  ****************************************************************************
+	
+	/** Adds a face to the Planar Subdivision. */
+	public void addFace(Face face)
+	{
+		modelHE.addFaceInPSList(face);
+	}	
+	
+//  ****************************************************************************
     
-    /** Verify if the model already contains one edge. */
+    /** Verify if the model already contains a face. */
     private boolean contains(Face newFace)
     {
     	int cont;
-    	Face face;
+    	Face faceMdl;
     	HalfEdge he;
-    	List<HalfEdge> halfEdgesNewFace = new LinkedList<HalfEdge>();
-    	halfEdgesNewFace = newFace.getLoopList().get(0).getHalfEdgeList();
+    	List<HalfEdge> halfEdgesNewFace = newFace.getLoopList().get(0).getHalfEdgeList();
     	
         PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
     	
-        List<HalfEdge> halfEdgesFace;
+        List<HalfEdge> halfEdgesFaceMdl;
         ListIterator itr = plnSub.getFaceList().listIterator();
         while(itr.hasNext())
         {
-        	face = (Face)itr.next();
-        	halfEdgesFace = new LinkedList<HalfEdge>();
-        	halfEdgesFace = modelHE.getFaceHalfEdges(face);
+        	faceMdl = (Face)itr.next();
+        	halfEdgesFaceMdl = new LinkedList<HalfEdge>();
+        	halfEdgesFaceMdl = modelHE.getFaceHalfEdges(faceMdl);
         	cont = 0;
         	for (int i=0; i<halfEdgesNewFace.size(); i++)
         	{        	
         		he = halfEdgesNewFace.get(i);
-            	if (halfEdgesFace.contains(he)) { cont++; }
+            	if (halfEdgesFaceMdl.contains(he)) { cont++; }
         	}
-        	if (cont == halfEdgesNewFace.size()) { return true; }
+        	if (cont == halfEdgesNewFace.size())
+        	{ 
+        		faceToReturn = faceMdl;
+        		return true; 
+        	}
         }
         return false;
-    }	
+    }
+    
+//  ****************************************************************************    
+	
+    /** Returns the isNewface variable. */
+	public Boolean isNewFace() 
+	{
+		return isNewFace;
+	}     
 
 //  ****************************************************************************
 } // end of the class

@@ -307,6 +307,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdLine_msg7", "Especify the second vertex: "},
 		{"cmdLine_msg8", "The vertex must be diferent..."},
 		{"cmdLine_msg9", "Impossible. Already exist a edge between this vertex!"},
+		{"cmdLine_msg10", "Total of the existent edges: "},
 		
 		// Command Draw Point
 		{"cmdPoint_msg1", "A vertex was added at:  "},
