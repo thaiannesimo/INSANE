@@ -29,7 +29,6 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -46,7 +45,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKFMRH;
@@ -60,7 +58,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 23/02/2007
- * @version 25/05/2007
+ * @version 20/06/2007
  */
 public class OffSetCommand implements Command, Cloneable {
 	
@@ -71,9 +69,9 @@ public class OffSetCommand implements Command, Cloneable {
     private HalfEdgePrepModel modelHE;
     private ArrayList selected = new ArrayList();
     private Vertex newV1, newV2;
-    private Edge newEdge;
-    private ArrayList<Vertex> vertexToRemove = new ArrayList<Vertex>();
-    private ArrayList<Edge> edgeBroken = new ArrayList<Edge>();
+    private ArrayList<Vertex> vertexList;
+    private ArrayList<Edge> edgeBroken;
+    private ArrayList<Edge> edgesList;
     private int copyNun, contOverlap, numObjSelected;
     private String AxisDir;
     private double dist, dx, dy, dz;
@@ -100,8 +98,9 @@ public class OffSetCommand implements Command, Cloneable {
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
         this.contOverlap = 0;
-        this.vertexToRemove.clear();
-        this.edgeBroken.clear();
+        this.vertexList = new ArrayList<Vertex>();
+        this.edgeBroken = new ArrayList<Edge>();
+        this.edgesList = new ArrayList<Edge>();
         
 		// percorre todos os elementos selecionados para copiar...
     	if (!selected.isEmpty())
@@ -136,8 +135,11 @@ public class OffSetCommand implements Command, Cloneable {
 					}// for i
 					copyNun++;	
 				}
+				controller.compose();
 				da.repaint();
+				controller.fit();
 				controller.getModel().update();
+				
 				frame.addToUndo((Command)this.clone());
 				selected.clear();
 				this.checkVertexOverlap();
@@ -159,13 +161,8 @@ public class OffSetCommand implements Command, Cloneable {
      *  Returns a new edge or a exist edge. */
     private Edge copyEdge(Edge edge)
     {
-    	Point p;
-    	IPoint3d p1e, p2e, p1n, p2n, midPoint;
-    	String msg2 = "";
-    	Object obj = null;
-    	Edge edgeToReturn = null;
-    	
-    	
+    	IPoint3d p1e, p2e, p1n, p2n;
+
     	dx = 0; dy = 0; dz = 0;
     	
     	if (AxisDir == "X")// eixo x
@@ -182,49 +179,26 @@ public class OffSetCommand implements Command, Cloneable {
     	p1e = edge.getVStart().getCoords();
     	p2e = edge.getVEnd().getCoords();
  
-    	
     	// cria novos pontos com o afastamento indicado
     	p1n = changePointCoords(p1e);
 		p2n = changePointCoords(p2e);
 		
-
-		// Verifica se pn1 representa um vï¿½rtice
-		p = InquiryView.getPointTransformed(intFrame.getView(), p1n);
-		obj = (Object)controller.getRepresents(p);
-		newV1 = this.getObjectAtPoint(obj, p1n);
+		// cria os vértices
+		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
 		
+		newV1 = opMVFS.makeVertex(p1n);
+		if (!vertexList.contains(newV1)) { vertexList.add(newV1); }
 		
-		// Verifica se pn2 representa um vï¿½rtice
-		p = InquiryView.getPointTransformed(intFrame.getView(), p2n);
-		obj = (Object)controller.getRepresents(p);
-		newV2 = this.getObjectAtPoint(obj, p2n);
-
-
+		newV2 = opMVFS.makeVertex(p2n);
+		if (!vertexList.contains(newV2)) { vertexList.add(newV2); }
+		
 		// cria a aresta
-		OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
-		newEdge = EulerOperator.makeEdge(newV1, newV2);
+		Edge newEdge;
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		newEdge = opMEV.makeEdge(newV1, newV2);
+		edgesList.add(newEdge);
 		
-		if (!controller.contains(newEdge))
-		{
-			controller.add(newEdge);
-			controller.compose();
-			controller.renumElements();
-			controller.fit();
-			edgeToReturn = newEdge;
-		}
-		else
-		{
-	    	p1e = newEdge.getVStart().getCoords();
-	    	p2e = newEdge.getVEnd().getCoords();
-	    	midPoint = new IPoint3d( (p1e.x + p2e.x)/2, (p1e.y + p2e.y) /2, (p1e.z + p2e.z) /2 );
-			p = InquiryView.getPointTransformed(intFrame.getView(), midPoint);
-			obj = (Object)controller.getRepresents(p);
-			edgeToReturn = (Edge)obj;
-
-			msg2 = "Some objects already exist at the new position";
-			frame.getStatusBar().addText(msg2);
-		}
-		return edgeToReturn;
+		return newEdge;
     }
     
 //  ****************************************************************************
@@ -261,14 +235,8 @@ public class OffSetCommand implements Command, Cloneable {
     		newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
     		OpEulerMF opMF = new OpEulerMF(modelHE);
     		Face newFace = opMF.makeFace(newHalfEdges);
-
-    		if (!controller.contains(newFace)) 
-    		{ 
-    			controller.add(newFace);
-    			controller.compose();
-    			holeList.add(newFace);
-    		}
-
+    		holeList.add(newFace);
+    		
     	}// end for
     	
     	// cria os furos
@@ -286,61 +254,49 @@ public class OffSetCommand implements Command, Cloneable {
     
 //  ****************************************************************************
     
-    /** Verify the kind of object that are under the 3d point. */
-    private Vertex getObjectAtPoint(Object obj, IPoint3d pt)
-    {
-    	Vertex v = null;
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-    	
-    	// Se o ponto estï¿½ sobre uma aresta...
-    	if ((obj != null) && (obj instanceof Edge))
-    	{
-			v = opMVFS.makeVertex(pt);
-			controller.add(v);
-			vertexToRemove.add(v);
-			this.breakAtIntersection( (Edge)obj, v);
-			contOverlap ++;
-    	}
-    	// Se o ponto (pt) ï¿½ um vï¿½rtice existente...
-    	else if ((obj != null) && (obj instanceof Vertex))
-    	{
-			v = (Vertex)obj;
-    	}
-    	// Caso nï¿½o seja, cria um novo vï¿½rtice com as coordenadas de pt.
-		else
-		{
-			v = opMVFS.makeVertex(pt);
-			controller.add(v);
-			vertexToRemove.add(v);
-		}  
-    	
-		return v;
-    }  
+//    /** Verify the kind of object that are under the 3d point. */
+//    private Vertex getObjectAtPoint(Object obj, IPoint3d pt)
+//    {
+//    	Vertex v = null;
+//    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+//    	
+//    	// Se o ponto estï¿½ sobre uma aresta...
+//    	if ((obj != null) && (obj instanceof Edge))
+//    	{
+//			v = opMVFS.makeVertex(pt);
+//			controller.add(v);
+//			vertexList.add(v);
+//			this.breakAtIntersection( (Edge)obj, v);
+//			contOverlap ++;
+//    	} 
+//    	
+//		return v;
+//    }  
     
 //  ****************************************************************************
     
-    /** Break de edge at vertex intersection. */
-    private void breakAtIntersection(Edge edge, Vertex vn)
-    {
-    	Vertex eV1, eV2;
-    	Edge newEdge1, newEdge2;
-    	
-    	eV1 = edge.getVStart();
-    	eV2 = edge.getVEnd();
-    	
-		OpEulerMEV op = new OpEulerMEV(modelHE);
-		newEdge1 = op.makeEdge(eV1, vn);
-		newEdge2 = op.makeEdge(vn, eV2);
-				
-		controller.add(newEdge1);
-		controller.add(newEdge2);
-		
-		edgeBroken.add(edge);
-		controller.remove(edge);
-		
-		controller.compose();
-		controller.renumElements();
-    }    
+//    /** Break de edge at vertex intersection. */
+//    private void breakAtIntersection(Edge edge, Vertex vn)
+//    {
+//    	Vertex eV1, eV2;
+//    	Edge newEdge1, newEdge2;
+//    	
+//    	eV1 = edge.getVStart();
+//    	eV2 = edge.getVEnd();
+//    	
+//		OpEulerMEV op = new OpEulerMEV(modelHE);
+//		newEdge1 = op.makeEdge(eV1, vn);
+//		newEdge2 = op.makeEdge(vn, eV2);
+//				
+//		controller.add(newEdge1);
+//		controller.add(newEdge2);
+//		
+//		edgeBroken.add(edge);
+//		controller.remove(edge);
+//		
+//		controller.compose();
+//		controller.renumElements();
+//    }    
 
 //  ****************************************************************************
 
@@ -349,9 +305,9 @@ public class OffSetCommand implements Command, Cloneable {
     {
     	String msg = "";
     	
-		for (int j=0; j<vertexToRemove.size(); j++)
+		for (int j=0; j<vertexList.size(); j++)
 		{
-			controller.remove(vertexToRemove.get(j));		
+			controller.remove(vertexList.get(j));		
 		}
 		
 		if (edgeBroken.size() > 0)
@@ -374,7 +330,25 @@ public class OffSetCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** Impossible to redo - not implemented. */
-    public void redo() {
+    public void redo() 
+    {
+		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    	for (int i=0; i<vertexList.size(); i++)
+    	{
+    		opMVFS.addVertex(vertexList.get(i));
+    	}
+    	
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	for (int i=0; i<edgesList.size(); i++)
+    	{
+    		opMEV.addEdge(edgesList.get(i));
+    	}
+    	
+		controller.renumElements();
+		controller.compose();
+		controller.getModel().update();
+		da.repaint();
+		controller.fit();
     }
     
 //  ****************************************************************************

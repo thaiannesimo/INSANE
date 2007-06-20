@@ -57,33 +57,6 @@ public class SetPerspectiveSECommand implements Command {
     }
     
 //  ****************************************************************************
-	
-//    /**
-//     * The execute method.
-//     */
-//    public void execute()
-//    {        
-//    	this.frame = (InsaneInterface)intFrame.getOwner();
-//    	PrepGeoController controller = (PrepGeoController)intFrame.getView().getController();
-//    	PrepViewState viewState = (PrepViewState)intFrame.getView().getViewState();
-//    	
-//    	Projection projection = new Axonometric(-45,35.26);
-//    	
-//    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
-//    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
-//    	
-//    	controller.compose();
-//    	controller.fit();
-//    	intFrame.getView().getDrawingArea().repaint();
-//    	
-//    	viewState.setSnap(false);
-//		intFrame.getView().getDrawingArea().setSnap(false);
-//		
-//    	((PrepViewState)intFrame.getView().getViewState()).setIdLastTransform(" Last transform: Projection [ SE ].");
-//    	frame.getStatusBar().setStateButtons();
-//    }    
-
-//  ****************************************************************************
     
     /** The execute method. */
     public void execute()
@@ -111,6 +84,7 @@ public class SetPerspectiveSECommand implements Command {
 
     	controller.compose();
     	intFrame.getView().getDrawingArea().repaint();
+    	controller.fit();
 
     	viewState.setSnap(false);
     	intFrame.getView().getDrawingArea().setSnap(false);

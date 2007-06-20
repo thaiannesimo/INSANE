@@ -29,7 +29,6 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -43,11 +42,11 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
@@ -160,11 +159,8 @@ public class MirrorCommand implements Command, Cloneable {
 	
 	private Edge getEdgeReflexion(Edge edge)
 	{
-		Point p;
-		Object obj;
 		IPoint3d p1, p2;
 		Vertex vStart, vEnd;
-		Edge edgeToReturn = null;
 		
 		vStart = edge.getVStart();
 		vEnd = edge.getVEnd();
@@ -178,35 +174,19 @@ public class MirrorCommand implements Command, Cloneable {
 		p1 = this.getPointReflexion(vStart.getCoords());
 		p2 = this.getPointReflexion(vEnd.getCoords());
 
-		p = InquiryView.getPointTransformed(intFrame.getView(), p1);
-		obj = (Object)controller.getRepresents(p);
-		Vertex v1 = this.checkVertexAtPoint(obj, p1);
+		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
 		
-		p = InquiryView.getPointTransformed(intFrame.getView(), p2);
-		obj = (Object)controller.getRepresents(p);
-		Vertex v2 = this.checkVertexAtPoint(obj, p2);
+		Vertex v1 = opMVFS.makeVertex(p1);
+		if (!newVertexList.contains(v1)) { newVertexList.add(v1); }
+		
+		Vertex v2 = opMVFS.makeVertex(p2);
+		if (!newVertexList.contains(v2)) { newVertexList.add(v2); }
 		
 		OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
 		Edge newEdge = EulerOperator.makeEdge(v1, v2);
+		newEdgesList.add(newEdge);
 		
-		if (!controller.contains(newEdge))
-		{
-			controller.add(newEdge);
-			newEdgesList.add(newEdge);
-			edgeToReturn = newEdge;
-		}
-		else
-		{
-			IPoint3d p1e, p2e, midPoint;
-	    	p1e = newEdge.getVStart().getCoords();
-	    	p2e = newEdge.getVEnd().getCoords();
-	    	midPoint = new IPoint3d( (p1e.x + p2e.x)/2, (p1e.y + p2e.y) /2, (p1e.z + p2e.z) /2 );
-			p = InquiryView.getPointTransformed(intFrame.getView(), midPoint);
-			obj = (Object)controller.getRepresents(p);
-			edgeToReturn = (Edge)obj;
-		}
-		
-		return edgeToReturn;
+		return newEdge;
 	}
 	
 //  ****************************************************************************
@@ -243,13 +223,7 @@ public class MirrorCommand implements Command, Cloneable {
     		newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
     		OpEulerMF opMF = new OpEulerMF(modelHE);
     		Face newFace = opMF.makeFace(newHalfEdges);
-
-    		if (!controller.contains(newFace)) 
-    		{ 
-    			controller.add(newFace);
-    			controller.compose();
-    			holeList.add(newFace);
-    		}
+    		holeList.add(newFace);
 
     	}// end for
     	
@@ -287,28 +261,6 @@ public class MirrorCommand implements Command, Cloneable {
         return new IPoint3d(x,y,z);
     }
     
-//  ****************************************************************************
-    
-    /** Verify the kind of object that are under the 3d point. */
-    private Vertex checkVertexAtPoint(Object obj, IPoint3d pt)
-    {
-    	Vertex v = null;
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-    	
-    	if ((obj != null) && (obj instanceof Vertex))
-    	{
-			v = (Vertex)obj;
-    	}
-		else
-		{
-			v = opMVFS.makeVertex(pt);
-			controller.add(v);
-			newVertexList.add(v);
-		}  
-    	
-		return v;
-    }
- 
 //  ****************************************************************************    
     
     /** Deletes the vertex of the original elements. */
@@ -328,8 +280,11 @@ public class MirrorCommand implements Command, Cloneable {
     	Vertex v1, v2;
     	Edge edge;
     	Face face;
+		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
     	
-    	// Remove os vï¿½rtices novos
+    	// Remove os vértices novos
 		for (int i=0; i<newVertexList.size(); i++)
 		{
 			controller.remove(newVertexList.get(i));		
@@ -348,32 +303,31 @@ public class MirrorCommand implements Command, Cloneable {
 					edge = (Edge)obj;
 					v1 = edge.getVStart();
 					v2 = edge.getVEnd();
-					if (!controller.contains(v1)) { controller.add(v1); }
-					if (!controller.contains(v2)) { controller.add(v2); }
-					if (!controller.contains(edge)) { controller.add(edge); }
+					if (!plnSub.getVertexList().contains(v1)) { opMVFS.addVertex(v1); }
+					if (!plnSub.getVertexList().contains(v2)) { opMVFS.addVertex(v2); }
+					if (!plnSub.getEdgeList().contains(edge)) { opMEV.addEdge(edge); }
 				}
 				if (obj instanceof Face)
 				{
 					face = (Face)obj;
-					if (!controller.contains(face))
-					{ 
-						LinkedList edgesFace = modelHE.getFaceEdges(face);
-						for (int j=0; j<edgesFace.size(); j++)
-						{
-							edge = (Edge)edgesFace.get(j);
-							v1 = edge.getVStart();
-							v2 = edge.getVEnd();
-							if (!controller.contains(v1)) { controller.add(v1); }
-							if (!controller.contains(v2)) { controller.add(v2); }
-							if (!controller.contains(edge)) { controller.add(edge); }
-						}
-						controller.add(face);
+
+					LinkedList edgesFace = modelHE.getFaceEdges(face);
+					for (int j=0; j<edgesFace.size(); j++)
+					{
+						edge = (Edge)edgesFace.get(j);
+						v1 = edge.getVStart();
+						v2 = edge.getVEnd();
+						if (!plnSub.getVertexList().contains(v1)) { opMVFS.addVertex(v1); }
+						if (!plnSub.getVertexList().contains(v2)) { opMVFS.addVertex(v2); }
+						if (!plnSub.getEdgeList().contains(edge)) { opMEV.addEdge(edge); }
 					}
+					OpEulerMF opMF = new OpEulerMF(modelHE);
+					if (!plnSub.getFaceList().contains(face)) { opMF.addFace(face); }
 				}
 			}
 		}
-		controller.compose();
 		controller.renumElements();
+		controller.compose();
 		da.repaint();
 		controller.getModel().update();
     }
@@ -386,23 +340,26 @@ public class MirrorCommand implements Command, Cloneable {
     	Vertex v1, v2;
     	Edge edge;
     	Face face;
+		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMF opMF = new OpEulerMF(modelHE);
     	
-    	// Redesenha os vï¿½rtices novos
+    	// Redesenha os vértices novos
 		for (int i=0; i<newVertexList.size(); i++)
 		{
-			controller.add(newVertexList.get(i));		
+			opMVFS.addVertex(newVertexList.get(i));		
 		}
     	
     	// Redesenha as arestas novas
 		for (int j=0; j<newEdgesList.size(); j++)
 		{
-			controller.add(newEdgesList.get(j));		
+			opMEV.addEdge(newEdgesList.get(j));		
 		}
 		
     	// Redesenha as arestas novas
 		for (int k=0; k<newFaceList.size(); k++)
 		{
-			controller.add(newFaceList.get(k));		
+			opMF.addFace(newFaceList.get(k));		
 		}
 
 		// Verifica se os objetos originais precisam ser apagados.

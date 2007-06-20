@@ -118,6 +118,7 @@ public class PrepGeoController implements Controller {
     	Draw drawLbl;
         StringDraw label;
         Object obj;
+        IPoint3d p3d;
     	
     	DrawingArea da = this.view.getDrawingArea();
     	
@@ -135,6 +136,16 @@ public class PrepGeoController implements Controller {
    	 	((AxisDrawPerspective)drawObj).setLabel3("Z");
    	 	drawObj.setLocation(new Point(25,((PrepView)this.view).getDrawingArea().getHeight()-25));
 	 	drawObj.draw(g);
+	 	
+    	//----------------------------------------------------------------------
+    	// Draw the Axis3D
+//    	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+//   	 	drawObj = new AxisDraw3D();
+//   	 	
+//        p3d = baricenter.getCoords();
+//        Point p = InquiryView.getPointTransformed(view, p3d);
+//   	 	drawObj.setLocation(p);
+//	 	drawObj.draw(g);
 	 	
 	 	//----------------------------------------------------------------------
 		//Drawing the faces
@@ -247,7 +258,7 @@ public class PrepGeoController implements Controller {
             	label = new StringDraw();
             	if (this.state.getVertexViewState().isCoordsOn())
             	{
-            		IPoint3d p3d = vert.getCoords();
+            		p3d = vert.getCoords();
             		label.setString(vert.getId() + " (" + nf.format(p3d.x) 
             				+ "," + nf.format(p3d.y)  + "," + nf.format(p3d.z) + ")");
             	}
