@@ -28,9 +28,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.AutomaticEquationsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.FitCommand;
 
 // ****************************************************************************
 /**
@@ -50,6 +50,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		
 	
 	private Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
+	private Command fitCmd = new FitCommand(this);
 	
 // ****************************************************************************
 //  								Menu IFemModel model) {
@@ -561,6 +562,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	public void actionPerformed(ActionEvent evt) 
 	{
 		automaticEquationsCmd = new AutomaticEquationsCommand(this);
+		fitCmd = new FitCommand(this);
 		CommandHolder obj = (CommandHolder)evt.getSource();
 		obj.getCommand().execute();
 	}
@@ -790,9 +792,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		menuEquations.removeAll();
 		
 		menuEquations.add(itemAutoEquations);
-		itemAutoEquations.setCommand(automaticEquationsCmd);
-		itemAutoEquations.removeListeners();
-		itemAutoEquations.addActionListener(this);
+			itemAutoEquations.setCommand(automaticEquationsCmd);
+			itemAutoEquations.removeListeners();
+			itemAutoEquations.addActionListener(this);
 		
 
 		menuEquations.add(itemShowSelEquations);
@@ -1156,6 +1158,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarZoom.setFloatable(true);
   		
   		toolBarZoom.add(btnZoom);
+	  		btnZoom.setCommand(fitCmd);
+	  		btnZoom.removeListeners();
   			btnZoom.removeListeners();
   			btnZoom.addActionListener(this);
   

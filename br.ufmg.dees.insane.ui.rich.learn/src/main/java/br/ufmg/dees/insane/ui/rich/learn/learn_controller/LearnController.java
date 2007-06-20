@@ -31,6 +31,7 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_controller;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -47,7 +48,6 @@ import br.ufmg.dees.insane.draw.PointDraw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnView;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -253,9 +253,104 @@ public class LearnController implements Controller{
 
 	}
 	public void fit() {
-		// TODO Auto-generated method stub
-
+//		 //Calculating bounds
+//        if (nodes.size() >= 2){
+//            Point leftUp = new Point();
+//            Point rightDown = new Point();
+//            PointDraw po;
+//            ListIterator pts = nodes.listIterator();
+//            po = (PointDraw)pts.next();
+//            leftUp.x = po.getLocation().x;
+//            leftUp.y = po.getLocation().y;
+//            rightDown.x = po.getLocation().x;
+//            rightDown.y = po.getLocation().y;
+//            while (pts.hasNext()){
+//                po = (PointDraw)pts.next();
+//                if (po.getLocation().x < leftUp.x){
+//                    leftUp.x = po.getLocation().x;
+//                }
+//                if (po.getLocation().x > rightDown.x){
+//                    rightDown.x = po.getLocation().x;
+//                }
+//                if (po.getLocation().y < leftUp.y){
+//                    leftUp.y = po.getLocation().y;
+//                }
+//                if (po.getLocation().y > rightDown.y){
+//                    rightDown.y = po.getLocation().y;
+//                }
+//            }
+//			
+//            //Adding some border
+//            DrawingArea da = view.getDrawingArea();
+//            
+//            leftUp.x = leftUp.x - 15;
+//            leftUp.y = leftUp.y - 15;
+//            rightDown.x = rightDown.x + 15;
+//            rightDown.y = rightDown.y + 15;
+//            
+//            Point2D p1 = da.getWorldPoint(leftUp);
+//            Point2D p2 = da.getWorldPoint(rightDown);
+//            Rectangle2D r = new Rectangle2D.Double(p1.getX(), p1.getY(), Math.abs(p2.getX()-p1.getX()), Math.abs(p2.getY()-p1.getY()));
+//
+//            da.setZoom(r);
+//        }
+		
+		
+		
+		double x = this.view.getDrawingArea().getView().height;
+		double y = this.view.getDrawingArea().getView().width;
+		
+		
+		System.out.println("x = "+x+" y = "+y);
+		
+		
+		Rectangle2D.Double limits = findMinMax();
+		limits.x = limits.x;
+		limits.y = limits.y;
+		limits.width =  limits.width;
+		limits.height = limits.height;
+		((LearnView)this.view).getDrawingArea().setZoom(limits);
+		
+		
+		
 	}
+	
+	public Rectangle2D.Double findMinMax(){
+		ArrayList< Node> nodesList = this.model.getNodesList();
+		IPoint3d pI = nodesList.get(0).getPoint();
+		
+		double xMin = pI.x;
+		double yMin = pI.y;
+		double xMax = pI.x;
+		double yMax = pI.y;
+		
+		Iterator<Node> it = nodesList.iterator();
+		while(it.hasNext()){
+			Node temp = it.next();
+			
+			if(temp.getPoint().x>xMax){
+				xMax = temp.getPoint().x;
+			}
+			if(temp.getPoint().y>yMax){
+				yMax = temp.getPoint().y;
+			}
+			
+			if(temp.getPoint().x<xMin){
+				xMin = temp.getPoint().x;
+			}
+			if(temp.getPoint().y<yMin){
+				yMin = temp.getPoint().y;
+			}
+		}
+		
+		
+		Rectangle2D.Double r = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax-xMin), Math.abs(yMax-yMin));
+		
+		
+		return r;
+	}
+	
+	
 	public Object get(Point2D arg0) {
 		// TODO Auto-generated method stub
 		return null;
