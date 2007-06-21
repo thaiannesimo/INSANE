@@ -28,8 +28,9 @@
  */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
+import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 /**
@@ -56,8 +57,13 @@ public class AutomaticEquationsCommand implements Command {
 
 	/** Execute method. */
 	public void execute() {
+		FemAssembler fema = (FemAssembler) parent.getAssembler();
 		//System.out.print(((LearnController) parent.getView().getController()).getSolution().getAssembler());
-		((LearnController) parent.getView().getController()).getAssembler().init();
+		EquationsController eq = new EquationsController(parent.getView());
+		eq.setAssembler(fema);
+		parent.getView().setController(eq);
+		
+		((EquationsController) parent.getView().getController()).getAssembler().init();
 		//(((LearnController) parent.getView().getController()).getSolution()).getAssembler().numberEquations();
 		parent.getView().getController().compose();
 		parent.getView().getController().selectAll();

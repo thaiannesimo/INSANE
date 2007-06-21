@@ -27,10 +27,10 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.FitCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SelectCommand;
 
 // ****************************************************************************
 /**
@@ -45,7 +45,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private LearnView view = new LearnView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private JPanel drawArea = new JPanel();
-	private FemModel model;
 	private Assembler assembler;
 		
 	
@@ -312,12 +311,16 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public void setAssembler(Assembler a) 
 	{
+		this.assembler = a;
 		((LearnController)this.view.getController()).setAssembler(a);
 		
 		((LearnController)this.view.getController()).setView(this.view);
 		((LearnView)this.view).getDrawingArea().setZoom(((LearnViewState)this.view.getViewState()).getLimits());
 		((LearnView)this.view).getDrawingArea().setPrecision(((LearnViewState)this.view.getViewState()).getPrecision());
 		((LearnView)this.view).getDrawingArea().setSnap(false);
+		
+		((LearnView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+		
 		((LearnView)this.view).getDrawingArea().setGridColor(((LearnViewState)this.view.getViewState()).gridColor);
 		((LearnView)this.view).getDrawingArea().setGrid(((ViewState)this.view.getViewState()).isGridOn());
 		((LearnView)this.view).getDrawingArea().setGridIncs(((LearnViewState)this.view.getViewState()).getGridXInc(),((LearnViewState)this.view.getViewState()).getGridYInc());
@@ -1158,8 +1161,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarZoom.setFloatable(true);
   		
   		toolBarZoom.add(btnZoom);
-	  		btnZoom.setCommand(fitCmd);
-	  		btnZoom.removeListeners();
   			btnZoom.removeListeners();
   			btnZoom.addActionListener(this);
   
@@ -1176,6 +1177,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 			btnZoomAll.addActionListener(this);
   
 		toolBarZoom.add(btnFit);
+			btnFit.setCommand(fitCmd);
 			btnFit.removeListeners();
 			btnFit.addActionListener(this);
   
@@ -1436,10 +1438,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		return toolBarElementSolution;
   		
   	}
-
-	public FemModel getModel() {
-		return model;
-	}
 
 	public Assembler getAssembler() {
 		return assembler;

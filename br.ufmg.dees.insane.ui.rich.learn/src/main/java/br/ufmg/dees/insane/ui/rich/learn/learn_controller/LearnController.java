@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.EquationsDraw;
 import br.ufmg.dees.insane.draw.FaceDraw;
 import br.ufmg.dees.insane.draw.PointDraw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
@@ -51,8 +50,6 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnView;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * The post-processor controller for this application.
@@ -61,13 +58,14 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public class LearnController implements Controller{
 
-	private IView view;
-	private FemModel model;
-	private Assembler assembler;
+	protected IView view;
+	protected FemModel model;
+	protected Assembler assembler;
 
 	protected ArrayList<Draw> nodes = new ArrayList<Draw>();
 	protected ArrayList<Draw> elements = new ArrayList<Draw>();
 	protected ArrayList<Draw> equations = new ArrayList<Draw>();
+	protected ArrayList<Object> selections = new ArrayList<Object>();
 
 	/**
 	 * The constructor method xyplot_controller, inicializes xymodel
@@ -174,54 +172,72 @@ public class LearnController implements Controller{
 			elements.add(new FaceDraw(points, element));
 		}
 
-		ListIterator femnodes = model.getNodesList().listIterator();
-		while (femnodes.hasNext()) {
-			node = (Node) femnodes.next();
-			if(node.getNodeValues(node.DOF_LABELS)!=null){
-				StringPointValues doflabels = (StringPointValues)node.getNodeValues(node.DOF_LABELS);
-				IntPointValues equs = (IntPointValues)node.getNodeValues(node.EQUATIONS);
-
-				for(int i = 0;i<doflabels.getSize();i++){
-					if(doflabels.getStringPointValue(i).equals("Dx")){
-						//Fx equations
-						if (equs.getIntPointValue(i) > 0) {
-							Draw draw = new EquationsDraw.Out();
-							draw.setRepresents(node);
-							((EquationsDraw) draw).setValue(10);
-							draw.setAngle(node.getAngle() * Math.PI / 180);
-							draw.setLabel(String.valueOf(equs.getIntPointValue(i)));
-							equations.add(draw);
-						}
-					}
-					if(doflabels.getStringPointValue(i).equals("Dy")){
-						//Fx equations
-						if (equs.getIntPointValue(i) > 0) {
-							Draw draw = new EquationsDraw.Out();
-							draw.setRepresents(node);
-							((EquationsDraw) draw).setValue(10);
-							draw.setAngle(Math.toRadians(90) + node.getAngle() * Math.PI
-									/ 180);
-							draw.setLabel(String.valueOf(equs.getIntPointValue(i)));
-							equations.add(draw);
-						}
-					}
-				}
-			}
-			//End of adding equations
-		}
+//		ListIterator femnodes = model.getNodesList().listIterator();
+//		while (femnodes.hasNext()) {
+//			node = (Node) femnodes.next();
+//			if(node.getNodeValues(node.DOF_LABELS)!=null){
+//				StringPointValues doflabels = (StringPointValues)node.getNodeValues(node.DOF_LABELS);
+//				IntPointValues equs = (IntPointValues)node.getNodeValues(node.EQUATIONS);
+//
+//				for(int i = 0;i<doflabels.getSize();i++){
+//					if(doflabels.getStringPointValue(i).equals("Dx")){
+//						//Fx equations
+//						if (equs.getIntPointValue(i) > 0) {
+//							Draw draw = new EquationsDraw.Out();
+//							draw.setRepresents(node);
+//							((EquationsDraw) draw).setValue(10);
+//							draw.setAngle(node.getAngle() * Math.PI / 180);
+//							draw.setLabel(String.valueOf(equs.getIntPointValue(i)));
+//							equations.add(draw);
+//						}
+//					}
+//					if(doflabels.getStringPointValue(i).equals("Dy")){
+//						//Fx equations
+//						if (equs.getIntPointValue(i) > 0) {
+//							Draw draw = new EquationsDraw.Out();
+//							draw.setRepresents(node);
+//							((EquationsDraw) draw).setValue(10);
+//							draw.setAngle(Math.toRadians(90) + node.getAngle() * Math.PI
+//									/ 180);
+//							draw.setLabel(String.valueOf(equs.getIntPointValue(i)));
+//							equations.add(draw);
+//						}
+//					}
+//				}
+//			}
+//			//End of adding equations
+//		}
 
 	}//end of comnpose
 
-	public boolean contains(Point2D arg0) {
-		// TODO Auto-generated method stub
+	public boolean contains(Point2D p2d) {
+		Point p = view.getDrawingArea().getViewPoint(p2d);
+        Draw draw;
+		
+        ListIterator pts = nodes.listIterator();
+        while(pts.hasNext()) {
+            draw = (Draw)pts.next();
+            if (draw.contains(p))
+            {
+                return true;
+            }
+        }
 		return false;
 	}
-	public boolean contains(IPoint3d arg0) {
-		// TODO Auto-generated method stub
+	public boolean contains(IPoint3d p3d) {
+		IPoint3d p;
+        ListIterator itr = model.getNodesList().listIterator();
+        while(itr.hasNext())
+        {
+            p = ((Node)itr.next()).getPoint();
+            if ((p.x == p3d.x) & (p.y == p3d.y) & (p.z == p3d.z))
+            {
+            	return true;
+            }
+        }
 		return false;
 	}
 	public void draw(Graphics2D g) {
-
 		ListIterator elms = elements.listIterator();
 		while(elms.hasNext()) {
 			FaceDraw ed = (FaceDraw)elms.next();
@@ -229,18 +245,18 @@ public class LearnController implements Controller{
 			ed.draw(g);
 		}
 
-		Node no;
-		// Draws equations
-		g.setColor(((LearnViewState)this.view.getViewState()).equationsColor);
-		ListIterator ea = equations.listIterator();
-		while (ea.hasNext()) {
-			EquationsDraw eqDraw = (EquationsDraw) ea.next();
-			no = (Node) eqDraw.getRepresents();
-			IPoint3d p3 = no.getPoint();
-			eqDraw.setLocation(this.view.getDrawingArea().getViewPoint(
-					new Point2D.Double(p3.x, p3.y)));
-			eqDraw.draw(g);
-		}
+//		Node no;
+//		// Draws equations
+//		g.setColor(((LearnViewState)this.view.getViewState()).equationsColor);
+//		ListIterator ea = equations.listIterator();
+//		while (ea.hasNext()) {
+//			EquationsDraw eqDraw = (EquationsDraw) ea.next();
+//			no = (Node) eqDraw.getRepresents();
+//			IPoint3d p3 = no.getPoint();
+//			eqDraw.setLocation(this.view.getDrawingArea().getViewPoint(
+//					new Point2D.Double(p3.x, p3.y)));
+//			eqDraw.draw(g);
+//		}
 
 
 		g.setColor(((LearnViewState)view.getViewState()).pointColor);
@@ -253,56 +269,6 @@ public class LearnController implements Controller{
 
 	}
 	public void fit() {
-//		 //Calculating bounds
-//        if (nodes.size() >= 2){
-//            Point leftUp = new Point();
-//            Point rightDown = new Point();
-//            PointDraw po;
-//            ListIterator pts = nodes.listIterator();
-//            po = (PointDraw)pts.next();
-//            leftUp.x = po.getLocation().x;
-//            leftUp.y = po.getLocation().y;
-//            rightDown.x = po.getLocation().x;
-//            rightDown.y = po.getLocation().y;
-//            while (pts.hasNext()){
-//                po = (PointDraw)pts.next();
-//                if (po.getLocation().x < leftUp.x){
-//                    leftUp.x = po.getLocation().x;
-//                }
-//                if (po.getLocation().x > rightDown.x){
-//                    rightDown.x = po.getLocation().x;
-//                }
-//                if (po.getLocation().y < leftUp.y){
-//                    leftUp.y = po.getLocation().y;
-//                }
-//                if (po.getLocation().y > rightDown.y){
-//                    rightDown.y = po.getLocation().y;
-//                }
-//            }
-//			
-//            //Adding some border
-//            DrawingArea da = view.getDrawingArea();
-//            
-//            leftUp.x = leftUp.x - 15;
-//            leftUp.y = leftUp.y - 15;
-//            rightDown.x = rightDown.x + 15;
-//            rightDown.y = rightDown.y + 15;
-//            
-//            Point2D p1 = da.getWorldPoint(leftUp);
-//            Point2D p2 = da.getWorldPoint(rightDown);
-//            Rectangle2D r = new Rectangle2D.Double(p1.getX(), p1.getY(), Math.abs(p2.getX()-p1.getX()), Math.abs(p2.getY()-p1.getY()));
-//
-//            da.setZoom(r);
-//        }
-		
-		
-		
-		double x = this.view.getDrawingArea().getView().height;
-		double y = this.view.getDrawingArea().getView().width;
-		
-		
-		System.out.println("x = "+x+" y = "+y);
-		
 		
 		Rectangle2D.Double limits = findMinMax();
 		limits.x = limits.x;
@@ -311,11 +277,10 @@ public class LearnController implements Controller{
 		limits.height = limits.height;
 		((LearnView)this.view).getDrawingArea().setZoom(limits);
 		
-		
-		
 	}
 	
 	public Rectangle2D.Double findMinMax(){
+		
 		ArrayList< Node> nodesList = this.model.getNodesList();
 		IPoint3d pI = nodesList.get(0).getPoint();
 		
@@ -343,9 +308,7 @@ public class LearnController implements Controller{
 			}
 		}
 		
-		
 		Rectangle2D.Double r = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax-xMin), Math.abs(yMax-yMin));
-		
 		
 		return r;
 	}
@@ -379,8 +342,55 @@ public class LearnController implements Controller{
 		// TODO Auto-generated method stub
 		return null;
 	}
-	public void select(Point arg0) {
-		// TODO Auto-generated method stub
+	public void select(Point p) {
+		Draw draw;
+        int index;
+
+        ListIterator pts = nodes.listIterator();
+        while(pts.hasNext()) 
+        {
+            draw = (Draw)pts.next();
+            if (draw.contains(p))
+            { 
+                if (draw.isSelected())
+                {
+                    draw.setSelected(false);
+                    index = selections.indexOf(draw.getRepresents());
+                    selections.remove(index);
+                    return;
+                }
+                else
+                {
+                    draw.setSelected(true);
+                    selections.add(draw.getRepresents());
+                    return;
+                }
+            }
+        }
+        
+        ListIterator elms = elements.listIterator();
+        while(elms.hasNext()) 
+        {
+            draw = (Draw)elms.next();
+            if (draw.contains(p))
+            { 
+                if (draw.isSelected())
+                {
+                    draw.setSelected(false);
+                    index = selections.indexOf(draw.getRepresents());
+                    selections.remove(index);
+                    return;
+                }
+                else
+                {
+                    draw.setSelected(true);
+                    selections.add(draw.getRepresents());
+                    return;
+                }
+            }
+        }
+        
+        this.view.getDrawingArea().repaint();
 
 	}
 	public void selectAll() {
@@ -391,6 +401,4 @@ public class LearnController implements Controller{
 		// TODO Auto-generated method stub
 
 	}
-
-//	************************************************************************************
 }
