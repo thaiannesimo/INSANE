@@ -128,7 +128,7 @@ public class CarreiraIngraffea implements Material, Serializable {
         this.getMaterialValues(this.E0).doubleValue()*this.getMaterialValues(this.E2).doubleValue()+ 2*this.getMaterialValues(this.POISSON).doubleValue()*
         this.getMaterialValues(this.E1).doubleValue()* this.getMaterialValues(this.E2).doubleValue();
        
-        double G21 = this.getShear21Modulus();
+        double G21 = shear21Modulus;
         double G0 = this.getShearModulus();
       if
       (G21>=this.getMaterialValues(this.BETA)*getShearModulus())
