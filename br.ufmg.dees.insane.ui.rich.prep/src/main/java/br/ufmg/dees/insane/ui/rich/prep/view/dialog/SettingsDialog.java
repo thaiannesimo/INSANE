@@ -73,7 +73,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
         this.setPreferredSize(new Dimension(w, h));
 		this.setMinimumSize(new Dimension(w, h));
 		this.setMaximumSize(new Dimension(w, h));
-        this.setLocationRelativeTo(this.intFrame);
+        this.setLocationRelativeTo(this.intFrame.getOwner());
         this.setVisible(true);  
         this.setResizable(false);
         this.setModal(true);
@@ -414,14 +414,17 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			state.getVertexViewState().setLabelOn(chkVertexId.isSelected());
 			state.getVertexViewState().setCoordsOn(chkCoords.isSelected());
 			state.getVertexViewState().setLabelColor(btnColorV.getBackground());
+			state.getVertexViewState().setMarkColor(btnColorV.getBackground());
 			state.getVertexViewState().setTextSize(Integer.valueOf(txtfFontV.getText()));
 			state.getVertexViewState().setMarkSize(Integer.valueOf(txtfSizeV.getText()));
 
 			state.getEdgeViewState().setLabelOn(chkEdgeId.isSelected());
 			state.getEdgeViewState().setLabelColor(btnColorE.getBackground());
+			state.getEdgeViewState().setLineColor(btnColorE.getBackground());
 			state.getEdgeViewState().setTextSize(Integer.valueOf(txtfFontE.getText()));
 
 			state.getFaceViewState().setLabelColor(btnColorF.getBackground());
+			state.getFaceViewState().setFillColor(btnColorF.getBackground());
 			state.getFaceViewState().setTextSize(Integer.valueOf(txtfFontF.getText()));
 			state.getFaceViewState().setFillType((String)cmb_fillType.getSelectedItem());
 

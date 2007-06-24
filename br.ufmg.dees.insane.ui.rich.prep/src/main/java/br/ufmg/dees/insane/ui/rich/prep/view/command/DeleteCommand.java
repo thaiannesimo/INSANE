@@ -32,9 +32,15 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 
 /**
  *
@@ -48,6 +54,7 @@ public class DeleteCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private PrepGeoController controller;
     private ArrayList objectsRemoved;
+    private HalfEdgePrepModel modelHE;
     
 //  ****************************************************************************
 	
@@ -67,8 +74,11 @@ public class DeleteCommand implements Command, Cloneable {
     {
     	frame = (InsaneInterface)intFrame.getOwner();
         controller = this.intFrame.getController();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         objectsRemoved = new ArrayList();
-        if (controller.isSelected()) {
+        
+        if (controller.isSelected()) 
+        {
             objectsRemoved = (ArrayList)controller.removeSelection();
             controller.renumElements();
             controller.getModel().update();
@@ -84,6 +94,10 @@ public class DeleteCommand implements Command, Cloneable {
     {
     	ArrayList subListObj;
     	Object obj;
+    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMF opMF = new OpEulerMF(modelHE);
     	
         ListIterator itr1 = objectsRemoved.listIterator();
         while (itr1.hasNext())
@@ -99,17 +113,17 @@ public class DeleteCommand implements Command, Cloneable {
             	if (obj instanceof Vertex)
             	{
             		Vertex v = (Vertex)obj;
-            		if (!controller.contains(v)) {controller.add(v); }
+            		if (!plnSub.getVertexList().contains(v)) { opMVFS.addVertex(v); }
             	}
             	if (obj instanceof Edge)
             	{
-            		Edge ed = (Edge)obj;
-            		if (!controller.contains(ed)) {controller.add(ed); }
+            		Edge edge = (Edge)obj;
+            		if (!plnSub.getEdgeList().contains(edge)) { opMEV.addEdge(edge); }
             	}
             	if (obj instanceof Face)
             	{
-            		Face fc = (Face)obj;
-            		if (!controller.contains(fc)) {controller.add(fc); }
+            		Face face = (Face)obj;
+            		if (!plnSub.getFaceList().contains(face)) { opMF.addFace(face); }
             	}            	
             }// end While
         }

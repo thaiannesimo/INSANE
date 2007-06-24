@@ -136,7 +136,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     		frame.addToUndo((Command)this.clone());
     		
     		msg = "Frame drawed: Columns= " + columns + "  Levels= " + levels +
-    		"Z Planes = " + zPlane + "  Width= " + lx + "  Height= " + ly + "  Deep= " + lz;
+    		"  Z Planes = " + zPlane + "  Width= " + lx + "  Height= " + ly + "  Deep= " + lz;
     		frame.getStatusBar().addText(msg);
     		
     		if (zPlane > 1)

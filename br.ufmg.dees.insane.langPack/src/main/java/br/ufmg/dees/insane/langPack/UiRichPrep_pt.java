@@ -108,8 +108,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 
 		// Menu Settings
 		{"uiMnuSettings", "Atribuir"},
+		{"uiShowAxis", "Eixos XYZ..."},
 		{"uiToolBars", "Barras de Ferramentas"},
-		{"uiGridSpacing", "Espaçamento da Grade"},
+		{"uiGridSpacing", "Grade..."},
 		{"uiDrawingArea", "Área de desenho..." },
 		{"uiVEF","Vértices / Arestas / Faces..." },
 		
@@ -169,6 +170,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiRotateinYaxis", "Rotação no eixo Y"},
 		{"uiRotateinZaxis", "Rotação no eixo Z"},
 		{"uiTransfor", "Transformações..."},
+		{"uiAngIncr", "Incremento do ângulo"},
 		
 //------------------------------------------------------------------------------
 //                          Buttons
@@ -179,6 +181,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnCancel", "Cancelar"},
 		{"btnClose", "Fechar"},
 		{"btnExample", "Exemplo"},
+		{"btnChangeColor", "Alterar..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometria"},
@@ -280,13 +283,34 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// LimitsSetting Dialog
-		{"dlgLimDialog_msg0", "Configuração"},
-		{"dlgLimDialog_msg1", "Definição dos Limites"},
-		{"dlgLimDialog_msg2", "X Inicial:"},
-		{"dlgLimDialog_msg3", "Y Inicial:"},
-		{"dlgLimDialog_msg4", "Largura:"},
-		{"dlgLimDialog_msg5", "Altura:"},
-
+		{"dlgLimDialog_msg0", "Área de Desenho"},
+		{"dlgLimDialog_msg1", "Dimensões dos Limites"},
+		{"dlgLimDialog_msg2", "X inicial"},
+		{"dlgLimDialog_msg3", "Y inicial"},
+		{"dlgLimDialog_msg4", "Largura"},
+		{"dlgLimDialog_msg5", "Altura"},
+		{"dlgLimDialog_msg6", "Cores"},
+		{"dlgLimDialog_msg7", "Grade"},
+		{"dlgLimDialog_msg8", "Fundo"},
+		
+		
+		// Grid Dialog
+		{"dlgGrid_msg1", "Grid"},
+		{"dlgGrid_msg2", "Dimensões do grid"},
+		{"dlgGrid_msg3", "Cor"},
+		{"dlgGrid_msg4", "Largura"},
+		{"dlgGrid_msg5", "Altura"},
+		
+		
+		// Axis Dialog
+		{"dlgAxis_msg1", "Eixos XYZ"},
+		{"dlgAxis_msg2", "Visível"},
+		{"dlgAxis_msg3", "Posição"},
+		{"dlgAxis_msg4", "No baricentro do modelo"},
+		{"dlgAxis_msg5", "Tamanho"},
+		{"dlgAxis_msg6", "Características"},
+		
+		
 //------------------------------------------------------------------------------
 //                            Commands
 //------------------------------------------------------------------------------

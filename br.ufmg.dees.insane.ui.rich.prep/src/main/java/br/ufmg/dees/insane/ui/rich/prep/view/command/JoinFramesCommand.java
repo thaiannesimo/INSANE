@@ -37,18 +37,20 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 
 /**
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 05/03/2007
- * @version 15/05/2007
+ * @version 23/06/2007
  */
 public class JoinFramesCommand implements Command, Cloneable {
 	
@@ -128,26 +130,26 @@ public class JoinFramesCommand implements Command, Cloneable {
       	e2Vi = edge2.getVStart();
     	e2Vf = edge2.getVEnd();
     	
-    	OpEulerMEV op = new OpEulerMEV(modelHE);
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
     	
     	if ( e1Vi.equals(e2Vi) )
     	{
-    		newEdge = op.makeEdge(e1Vf, e2Vf);
+    		newEdge = opMEV.makeEdge(e1Vf, e2Vf);
     		vertexRemoved = e1Vi;
     	}
     	else if ( e1Vf.equals(e2Vi))
     	{
-    		newEdge = op.makeEdge(e1Vi, e2Vf);
+    		newEdge = opMEV.makeEdge(e1Vi, e2Vf);
     		vertexRemoved = e1Vf;
     	}
     	else if ( e1Vi.equals(e2Vf))
     	{
-    		newEdge = op.makeEdge(e1Vf, e2Vi);
+    		newEdge = opMEV.makeEdge(e1Vf, e2Vi);
     		vertexRemoved = e1Vi;
     	}
     	else if ( e1Vf.equals(e2Vf))
     	{
-    		newEdge = op.makeEdge(e1Vi, e2Vi);
+    		newEdge = opMEV.makeEdge(e1Vi, e2Vi);
     		vertexRemoved = e1Vf;
     	}
     	else
@@ -161,7 +163,10 @@ public class JoinFramesCommand implements Command, Cloneable {
 		controller.remove(edge1);
 		controller.remove(edge2);
 		controller.remove(vertexRemoved);
-		controller.add(newEdge);
+		
+    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+    	opMEV = new OpEulerMEV(modelHE);
+    	if (!plnSub.getEdgeList().contains(newEdge)) { opMEV.addEdge(newEdge); }
     }
         
 //  ****************************************************************************
@@ -169,24 +174,38 @@ public class JoinFramesCommand implements Command, Cloneable {
     /** Remake the old edge. */
     public void undo()
     {
-    	String msg = "";
+    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    	
 		controller.remove(newEdge);
-		controller.add(edge1);
-		controller.add(edge2);
-		controller.add(vertexRemoved);
+		
+		if (!plnSub.getEdgeList().contains(edge1)) { opMEV.addEdge(edge1); }
+		if (!plnSub.getEdgeList().contains(edge2)) { opMEV.addEdge(edge2); }
+		if (!plnSub.getVertexList().contains(vertexRemoved)) { opMVFS.addVertex(vertexRemoved); }
+
 		controller.renumElements();
 		controller.compose();
 		controller.getModel().update();
-		msg = "[Undo] The frames was separated again. ";
-		frame.getStatusBar().addText(msg);
     }
 	
 //  ****************************************************************************
 	
-    /** Impossible to redo - not implemented yet */
+    /** The Redo command */
     public void redo()
     {
-    	
+		controller.remove(edge1);
+		controller.remove(edge2);
+		controller.remove(vertexRemoved);
+		
+    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	opMEV = new OpEulerMEV(modelHE);
+    	if (!plnSub.getEdgeList().contains(newEdge)) { opMEV.addEdge(newEdge); }
+
+		controller.renumElements();
+		controller.compose();
+		controller.getModel().update();
     }
     
 //  ****************************************************************************    

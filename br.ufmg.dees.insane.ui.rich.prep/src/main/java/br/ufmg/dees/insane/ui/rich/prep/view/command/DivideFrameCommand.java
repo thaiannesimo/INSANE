@@ -29,20 +29,18 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.awt.Point;
 import java.util.ArrayList;
-import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
@@ -53,7 +51,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/03/2007
- * @version 31/05/2007
+ * @version 23/06/2007
  */
 public class DivideFrameCommand implements Command, Cloneable {
 	
@@ -61,13 +59,13 @@ public class DivideFrameCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private PrepGeoController controller;
     private ArrayList selected = new ArrayList();
-    private ArrayList<Vertex> vertexAdded = new ArrayList<Vertex>();
-    private ArrayList<Edge> edgesAdded = new ArrayList<Edge>();
-    private ArrayList<Edge> edgesRemoved = new ArrayList<Edge>();
+    private ArrayList<Vertex> vertexAdded;
+    private ArrayList<Edge> edgesAdded;
+    private ArrayList<Edge> edgesRemoved;
     private HalfEdgePrepModel modelHE;
     private Edge newEdge;
     private int nParts;
-    private ResourceBundle bundle;
+    //private ResourceBundle bundle;
     
 //  ****************************************************************************
 	
@@ -87,11 +85,11 @@ public class DivideFrameCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
-        bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+        //bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
-        this.edgesRemoved.clear();
-        this.edgesAdded.clear();
-        this.vertexAdded.clear();
+        this.vertexAdded = new ArrayList<Vertex>();
+        this.edgesAdded = new ArrayList<Edge>();
+        this.edgesRemoved = new ArrayList<Edge>();
      
 		if (!selected.isEmpty())
 		{    
@@ -111,8 +109,6 @@ public class DivideFrameCommand implements Command, Cloneable {
 						this.divideAndBreak((Edge)obj);
 				}// for
 				selected.clear();
-				controller.renumElements();
-				controller.compose();
 				controller.getModel().update();
 				frame.addToUndo((Command)this.clone());
 			}// if 2
@@ -149,26 +145,27 @@ public class DivideFrameCommand implements Command, Cloneable {
     	incY = (deltaY / nParts);
     	incZ = (deltaZ / nParts);
     	
-
     	lastV = vi;
     	
     	// cria os vï¿½rtices que dividem a aresta
-		for (int j=0; j<nParts; j++)
+		for (int j=0; j<nParts-1; j++)
 		{
-	    	// cria as coordenadas do vï¿½rtice final da nova aresta 
+	    	// cria as coordenadas do vértice final da nova aresta 
 	    	xEnd = lastV.getCoords().x + incX;
 	    	yEnd = lastV.getCoords().y + incY;
 	    	zEnd = lastV.getCoords().z + incZ;
 	    	p3d = new IPoint3d(xEnd, yEnd, zEnd);
 	    	
-	    	// cria o novo vï¿½rtice final
-			OpEulerMVFS mvfs = new OpEulerMVFS(modelHE);
-			newV = mvfs.makeVertex(p3d);	
-			vertexAdded.add(newV);
-			controller.add(newV);
+	    	// cria o novo vértice final
+			OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+			newV = opMVFS.makeVertex(p3d);
+			
+			if (opMVFS.isNewVertex()) { vertexAdded.add(newV); }
 
 			lastV = newV;
 		}
+		controller.compose();
+		controller.renumElements();
 		String msg = "[ " + this.nParts + " ] nodes was inserted over the bar."; 
 		frame.getStatusBar().addText(msg);
     }        
@@ -177,14 +174,16 @@ public class DivideFrameCommand implements Command, Cloneable {
     
     private void divideAndBreak(Edge edge)
     {
+    	// prepara o operador que cria os novos vértices e as novas arestas
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    	
     	Vertex vi, vf, lastV, newV;
     	double deltaX, deltaY, deltaZ;
     	double incX, incY, incZ;
     	double xEnd, yEnd, zEnd;
     	IPoint3d p3d;
-    	Point p;
-    	Object obj = null;
-    	
+
     	// captura os vï¿½rtices de cada aresta
     	vi = edge.getVStart();
     	vf = edge.getVEnd();
@@ -201,106 +200,72 @@ public class DivideFrameCommand implements Command, Cloneable {
     	edgesRemoved.add(edge);
     	controller.remove(edge);
 
-    	// prepara o operador que cria novas arestas
-    	OpEulerMEV mev = new OpEulerMEV(modelHE);
-    	
     	lastV = vi;
     	
     	// cria as novas arestas
-		for (int j=0; j<nParts; j++)
+		for (int j=0; j<nParts-1; j++)
 		{
-	    	// cria as coordenadas do vï¿½rtice final da nova aresta 
+	    	// cria as coordenadas do vértice final da nova aresta 
 	    	xEnd = lastV.getCoords().x + incX;
 	    	yEnd = lastV.getCoords().y + incY;
 	    	zEnd = lastV.getCoords().z + incZ;
 	    	p3d = new IPoint3d(xEnd, yEnd, zEnd);
+	    	newV = opMVFS.makeVertex(p3d);
 	    	
-			// Verifica se p3d jï¿½ representa um vï¿½rtice
-			p = InquiryView.getPointTransformed(intFrame.getView(), p3d);
-			obj = (Object)controller.getRepresents(p);
-			newV = this.getObjectAtPoint(obj, p3d);
-	    	
+	    	if (opMVFS.isNewVertex()) { vertexAdded.add(newV); }
+
 			// adiciona a aresta no modelo.
-			newEdge = mev.makeEdge(lastV, newV);
+			newEdge = opMEV.makeEdge(lastV, newV);
 			edgesAdded.add(newEdge);
-			controller.add(newEdge);
+			
 			lastV = newV;
 		}
+		// cria a última aresta
+		newEdge = opMEV.makeEdge(lastV, vf);
+		edgesAdded.add(newEdge);
+		
+		controller.compose();
+		controller.renumElements();
 		String msg = "The bar was divided into [ " + this.nParts + " ] segments."; 
 		frame.getStatusBar().addText(msg);		
 		
     }
-    
-//  ****************************************************************************
-    
-    /** Verify the kind of object that are under the 3d point. */
-    private Vertex getObjectAtPoint(Object obj, IPoint3d pt)
-    {
-    	Vertex v = null;
-    	
-    	// Verifica se o ponto (pt) ï¿½ um objeto do tipo Vertex.
-    	if ((obj != null) && (obj instanceof Vertex))
-    	{
-			v = (Vertex)obj;
-			String msg = "The exist node " + InquiryView.getCoordsStr(v, bundle) + " was used."; 
-			frame.getStatusBar().addText(msg);
-    	}
-
-    	// Caso nï¿½o seja, cria um novo vï¿½rtice com as coordenadas de pt.
-		else
-		{
-			OpEulerMVFS mvfs = new OpEulerMVFS(modelHE);
-			v = mvfs.makeVertex(pt);
-			vertexAdded.add(v);
-			controller.add(v);
-		}  
-	
-		return v;
-    }    
-   
-        
+     
 //  ****************************************************************************
 	
     /** Remake the old edge. */
     public void undo()
-    {
-    	String msg = "";
-    	    	
-		// remove os vï¿½rtices e as aresta criadas durante a divisï¿½o.
-    	if (vertexAdded.size() != 0)
-    	{
-    		// remove os vï¿½rtices que foram criados para as novas arestas.
+    {    	
+    	Edge edge;
+    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	
+		// remove os vértices e as aresta criadas durante a divisï¿½o.
+    	//if (vertexAdded.size() != 0)
+    	//{
+    		// remove os vértices que foram criados para as novas arestas.
     		for (int m=0; m<vertexAdded.size(); m++)
-    		{
-    			controller.remove(vertexAdded.get(m));
-    		}
-    	}
-    	else
-    	{
+    		{ controller.remove(vertexAdded.get(m)); }
+    	//}
+    	//else
+    	//{
     		// remove as arestas que foram adicionadas.
     		for (int n=0; n<edgesAdded.size(); n++)
-    		{
-    			controller.remove(edgesAdded.get(n));
-    		}
-    	}
+    		{ controller.remove(edgesAdded.get(n)); }
+    	//}
     	
-		// recompoe as arestas originais
-		for (int p=0; p<edgesRemoved.size(); p++)
+    	
+    	// recompoe as arestas originais
+    	for (int p=0; p<edgesRemoved.size(); p++)
 		{
-			controller.add(edgesRemoved.get(p));
+			edge = edgesRemoved.get(p);
+			if (!plnSub.getEdgeList().contains(edge)) { opMEV.addEdge(edge); }
 		}
-		this.edgesRemoved.clear();
     	
 		// renumera os elementos
-		controller.renumElements();
-		
-		// recompoe o modelo
 		controller.compose();
+		controller.renumElements();
 		controller.getModel().update();
-		
-	
-		msg = "[Undo] The fames was recomposed.";
-		frame.getStatusBar().addText(msg);
     }
 	
 //  ****************************************************************************
@@ -308,7 +273,39 @@ public class DivideFrameCommand implements Command, Cloneable {
     /** Impossible to redo - not implemented yet */
     public void redo()
     {
+    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    	Vertex vert;
+    	Edge edge;
     	
+    	// adiciona os novos vértices
+    	for (int m=0; m<vertexAdded.size(); m++)
+    	{
+    		vert = vertexAdded.get(m);
+    		if (!plnSub.getVertexList().contains(vert)) { opMVFS.addVertex(vert); }
+    	}
+
+    	// adiciona as arestas que foram removidas.
+    	for (int n=0; n<edgesAdded.size(); n++)
+    	{
+    		edge = edgesAdded.get(n);
+    		if (!plnSub.getEdgeList().contains(edge)) { opMEV.addEdge(edge); }
+    	}
+
+    	
+    	// remove as arestas originais
+    	for (int p=0; p<edgesRemoved.size(); p++)
+		{
+			edge = edgesRemoved.get(p);
+			controller.remove(edge);
+		}
+    	
+    	
+		// renumera os elementos
+		controller.compose();
+		controller.renumElements();
+		controller.getModel().update();
     }
     
 //  ****************************************************************************    

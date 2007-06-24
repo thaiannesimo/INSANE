@@ -29,7 +29,6 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.awt.Point;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
@@ -38,6 +37,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
@@ -133,21 +133,10 @@ public class BreakAtCommand implements Command, Cloneable {
 			           	               v2.getCoords().y + -b,
 					                   v2.getCoords().z + -c);
 				}
-			
-    		
-				Point pView = InquiryView.getPointTransformed(intFrame.getView(), p3d);
-				obj = (Object)controller.getRepresents(pView);
-				if ((obj != null) && (obj instanceof Vertex))
-				{
-					newVertex = (Vertex)obj;
-				}
-				else
-				{
-					OpEulerMVFS op = new OpEulerMVFS(this.modelHE);
-					newVertex = op.makeVertex(p3d);
-					controller.add(newVertex);
-				}
-				
+	
+				OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+				newVertex = opMVFS.makeVertex(p3d);
+	
 				this.breakAtIntersection(edge, newVertex);
 				
 				msg = "The selected edge was broken.";
@@ -182,13 +171,11 @@ public class BreakAtCommand implements Command, Cloneable {
     	eV1 = edge.getVStart();
     	eV2 = edge.getVEnd();
     	
-		OpEulerMEV op = new OpEulerMEV(modelHE);
-		newEdge1 = op.makeEdge(eV1, vn);
-		newEdge2 = op.makeEdge(vn, eV2);
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		newEdge1 = opMEV.makeEdge(eV1, vn);
+		newEdge2 = opMEV.makeEdge(vn, eV2);
 		
 		oldEdge = edge;
-		controller.add(newEdge1);
-		controller.add(newEdge2); 
 		controller.remove(edge);
 		controller.compose();
 		frame.addToUndo((Command)this.clone());
@@ -199,8 +186,11 @@ public class BreakAtCommand implements Command, Cloneable {
     /** Remake the old edge. */
     public void undo()
     {
-    	String msg = "";
-		controller.add(oldEdge);
+    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+    	
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		if (!plnSub.getEdgeList().contains(oldEdge)) { opMEV.addEdge(oldEdge); }
+
 		controller.remove(newEdge1);
 		controller.remove(newEdge2);
 		controller.remove(newVertex);
@@ -208,7 +198,7 @@ public class BreakAtCommand implements Command, Cloneable {
 		controller.compose();
 		controller.getModel().update();
 		
-		msg = "[Undo] The original edge was remaked.";
+		String msg = "[Undo] The original edge was remaked.";
 		frame.getStatusBar().addText(msg);
     }
 	
@@ -217,7 +207,7 @@ public class BreakAtCommand implements Command, Cloneable {
     /** Impossible to redo - not implemented yet */
     public void redo()
     {
-    	
+    	frame.nothingToUndo();
     }
     
 //  ****************************************************************************    

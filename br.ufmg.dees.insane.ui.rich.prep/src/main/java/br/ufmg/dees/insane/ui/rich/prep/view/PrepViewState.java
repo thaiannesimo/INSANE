@@ -51,7 +51,12 @@ public class PrepViewState extends ViewState implements Serializable {
     private EdgeViewState edgeViewState = new EdgeViewState();
     private FaceViewState faceViewState = new FaceViewState();
     private String lastTransform = "";
-    private Grid3d grid3d;
+    private double axisMarkSize;
+    private Boolean axisVisible;
+    private Boolean axisAtBaricenter;
+    private double axisXPosition;
+    private double axisYPosition;
+    private double axisZPosition;
 
 //  ****************************************************************************	
     /**
@@ -66,16 +71,14 @@ public class PrepViewState extends ViewState implements Serializable {
         super.setGrid(true);
         super.setDistort(false);
         super.setLimits(10.0,10.0);
-        grid3d = new Grid3d();
+        axisMarkSize = 0.5;
+        axisVisible = false;
+        axisAtBaricenter = true;
+        axisXPosition = 1.0;
+        axisYPosition = 1.0;
+        axisZPosition = 0.0;
     }
     
-//  ****************************************************************************
-    
-    public Grid3d getGrid3d()
-    {
-    	return this.grid3d;
-    }
-
 //  ****************************************************************************
 	
     /** Return the Geometric Tranform View State. */
@@ -183,7 +186,93 @@ public class PrepViewState extends ViewState implements Serializable {
     public void setGridColor(Color c)
     {
     	this.gridColor = c;
-    }    
-    
+    }
+
+//  ****************************************************************************    
+	/** Return the axisMarkSize. */
+	public double getAxisMarkSize() {
+		return axisMarkSize;
+	}
+
+//  ****************************************************************************	
+	
+	/** Sets the axisMarkSize. */
+	public void setAxisMarkSize(double axisMarkSize) {
+		this.axisMarkSize = axisMarkSize;
+	}
+
+//  ****************************************************************************	
+	/** Returns the axisVisible. */
+	public Boolean getAxisVisible() {
+		return axisVisible;
+	}
+
+//  ****************************************************************************	
+	
+	/** Sets theaxisVisible. */
+	public void setAxisVisible(Boolean axisVisible) {
+		this.axisVisible = axisVisible;
+	}
+	
+//  ****************************************************************************
+
+	/**
+	 * @return the axisXPosition
+	 */
+	public double getAxisXPosition() {
+		return axisXPosition;
+	}
+
+	/**
+	 * @param axisXPosition the axisXPosition to set
+	 */
+	public void setAxisXPosition(double axisXPosition) {
+		this.axisXPosition = axisXPosition;
+	}
+
+	/**
+	 * @return the axisYPosition
+	 */
+	public double getAxisYPosition() {
+		return axisYPosition;
+	}
+
+	/**
+	 * @param axisYPosition the axisYPosition to set
+	 */
+	public void setAxisYPosition(double axisYPosition) {
+		this.axisYPosition = axisYPosition;
+	}
+
+	/**
+	 * @return the axisZPosition
+	 */
+	public double getAxisZPosition() {
+		return axisZPosition;
+	}
+
+	/**
+	 * @param axisZPosition the axisZPosition to set
+	 */
+	public void setAxisZPosition(double axisZPosition) {
+		this.axisZPosition = axisZPosition;
+	}
+
+	/**
+	 * @return the axisAtBaricenter
+	 */
+	public Boolean getAxisAtBaricenter() {
+		return axisAtBaricenter;
+	}
+
+	/**
+	 * @param axisAtBaricenter the axisAtBaricenter to set
+	 */
+	public void setAxisAtBaricenter(Boolean axisAtBaricenter) {
+		this.axisAtBaricenter = axisAtBaricenter;
+	} 
+	
+	
+
 //  ****************************************************************************    
 }   // end of this class

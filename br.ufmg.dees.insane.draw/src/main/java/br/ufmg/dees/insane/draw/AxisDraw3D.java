@@ -27,99 +27,61 @@
  
 package br.ufmg.dees.insane.draw;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.geom.AffineTransform;
 import java.util.Vector;
 
 /**
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since June 2004
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 20/06/2007
+ * @version 22/06/2007
  */
 public class AxisDraw3D extends Draw {
     
-    private String label1 = "";
-	private String label2 = "";
-	private String label3 = "";
-	private double position = 0;
+	private Point p1, p2, p3; 
+	private float penWidth;
     
 //*****************************************************************************
 	
-	public AxisDraw3D() {
-		this(new Point(0, 0));
+	/** This constructor receives 4 points. 
+	 * @param pc: the central point of the axis.
+	 * @param p1: the point from center on X axis.
+	 * @param p2: the point from center on Y axis.
+	 * @param p3: the point from center on Z axis.
+	 * */
+	public AxisDraw3D(Point pc, Point p1, Point p2, Point p3) 
+	{
+		this.setLocation(pc);
+		this.p1 = p1;
+		this.p2 = p2;
+		this.p3 = p3;
 	}
 	
-//*****************************************************************************
+
+//  ****************************************************************************
 	
-	public AxisDraw3D(Point loc) {
-		this(loc, 0);
+	/**
+	 * @return the penWidth
+	 */
+	public float getPenWidth() {
+		return penWidth;
 	}
-	
-//*****************************************************************************
-	
-	public AxisDraw3D(Point loc, double theta) {
-		this(loc, theta, " ", " ");
+
+//  ****************************************************************************
+
+	/**
+	 * @param penWidth the penWidth to set
+	 */
+	public void setPenWidth(float penWidth) {
+		this.penWidth = penWidth;
 	}
-	
-//*****************************************************************************
-	
-	public AxisDraw3D(Point loc, double theta, String label1, String label2) {
-		this(loc, theta, label1, label2, null);
-	}
-	
-//*****************************************************************************
-	
-	public AxisDraw3D(Point loc, double theta, String label1, String label2, Object represents) {
-		this.setLocation(loc);
-		this.setAngle(theta);
-		this.setLabel1(label1);
-		this.setLabel2(label2);
-		this.setRepresents(represents);
-		this.setSize(new Dimension(18, 4));
-	}
-	
-//*****************************************************************************
-	
-    public void setLabel1(String label) {
-        this.label1 = label;
-    }
-    
-//*****************************************************************************
-	
-    public String getLabel1() {
-        return label1;
-    }
-	
-//*****************************************************************************
-	
-    public void setLabel2(String label) {
-        this.label2 = label;
-    }
-    
-//*****************************************************************************
-	
-    public String getLabel2() {
-        return label2;
-    }
-	
-//*****************************************************************************
-	
-	public void setPosition(double position) {
-		this.position = position;
-	}
-	
-//*****************************************************************************
-	
-	public double getPosition() {
-		return this.position;
-	}
-    
-//*****************************************************************************
-	
+
+//  ****************************************************************************
+
 	public boolean equals(Object obj) {
 		if (super.equals(obj) && obj instanceof AxisDraw3D) {
 			return true;
@@ -127,43 +89,45 @@ public class AxisDraw3D extends Draw {
 		return false;
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
 	public Vector<Object> getShapes() {return null;}
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
-	public void draw(Graphics2D g2) {
+	public void draw(Graphics2D g2)
+	{
+       Point pc = this.getLocation();
+       g2.setStroke(new BasicStroke(penWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		
-		int x = this.getLocation().x;
-		int y = this.getLocation().y;
+       g2.setFont(new Font("Arial", Font.BOLD, 10));
+	   //FontMetrics metrics = g2.getFontMetrics();
 		
-		int MOD = 20;
-		
-		g2.setFont(new Font("Arial", Font.BOLD, 10));
-		AffineTransform saved = g2.getTransform();
-		AffineTransform rotate = AffineTransform.getRotateInstance(this.getAngle()*-1, x, y);
-		g2.transform(rotate);
-		
+	   //int dx = (p1.x - pc.x)/3;
+	   //int dy = (p1.y - pc.y)/3;
        
-		//"X" axis
-		g2.setColor(new Color(0,100,255));
-		g2.drawLine(x, y, x+MOD, y);
-		
-		//"Y" axis
-        g2.setColor(Color.red);
-		g2.drawLine(x, y, x, y+MOD);
+       //"X" axis
+       g2.setColor(new Color(0,100,255));
+       //g2.drawLine(p1.x, p1.y, p1.x - dx, p1.y + dy);
+       //g2.drawLine(p1.x, p1.y, p1.x - dx, p1.y - dy);
+       g2.drawLine(pc.x, pc.y, p1.x, p1.y);
+	   //int centreX = p1.x + dx;
+	   //int centreY = p1.y;
+	   //g2.drawString("X", centreX, centreY);
 
-		
-		//"Z" axis
-        g2.setColor(Color.green);
-		g2.drawLine(x, y, x-MOD+10, y+MOD-10);
-         
+	   
+       //"Y" axis
+       g2.setColor(Color.red);
+       //g2.drawLine(p2.x, p2.y, p2.x - dx, p2.y - dy);
+       //g2.drawLine(p2.x, p2.y, p1.x + dx, p2.y - dy);
+       g2.drawLine(pc.x, pc.y, p2.x, p2.y);
 
-		g2.setTransform(saved);
+       //"Z" axis
+       g2.setColor(Color.green);
+       g2.drawLine(pc.x, pc.y, p3.x, p3.y);
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/**
 	* Returns the draw bounds in device units.
@@ -180,13 +144,5 @@ public class AxisDraw3D extends Draw {
 		return new Rectangle(x, (int)(y - H/2), W, H);
 	}
 
-	public String getLabel3() {
-		return label3;
-	}
-
-	public void setLabel3(String label3) {
-		this.label3 = label3;
-	}
-	
-//*****************************************************************************
+//  ****************************************************************************
 }

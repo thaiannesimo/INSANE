@@ -66,7 +66,7 @@ public class SetRotationZCommand implements Command {
     	double T3 = baricenter.getCoords().z;
     	
     	Translation translation1 = new Translation(-T1,-T2,-T3);
-    	Transformation	rotation = new RotationInZ(5);
+    	Transformation	rotation = new RotationInZ(intFrame.getAngIncr());
     	Translation	translation2 = new Translation(T1,T2,T3);
         
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);

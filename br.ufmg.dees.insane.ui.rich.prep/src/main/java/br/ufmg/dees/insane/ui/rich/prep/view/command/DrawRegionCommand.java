@@ -190,7 +190,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 			OpEulerMF opMF = new OpEulerMF(modelHE);
 			face = opMF.makeFace(heList);
 			
-			if (!controller.contains(face))
+			if (opMF.isNewFace())
 			{
 				controller.add(face);
 				this.printFaceHalfEdge(heList);

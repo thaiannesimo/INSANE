@@ -57,29 +57,34 @@ public class CancelCommand implements Command, Cloneable {
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	Command repeatCmd = null;
-    	Command lastCmd = ((InsaneInterface)intFrame.getOwner()).getLastCommand();
+    	Command lastCmd = null;
+    	lastCmd = ((InsaneInterface)intFrame.getOwner()).getLastCommand();
     	
-    	if (lastCmd instanceof AddLineMouseCommand)
-    		repeatCmd = new DrawLineCommand(intFrame);
-    	
-    	if (lastCmd instanceof AddPolyLineMouseCommand)
-    		repeatCmd = new DrawPolyLineCommand(intFrame);
-    	
-    	if (lastCmd instanceof AddPointMouseCommand)
-    		repeatCmd = new DrawPointCommand(intFrame);
-    	
-    	if (lastCmd instanceof AddRectangleMouseCommand)
-    		repeatCmd = new DrawRectangleCommand(intFrame);
-    	  
-        intFrame.getView().getController().compose();
-		intFrame.getView().getDrawingArea().removeAllCommands();
-		intFrame.getView().getDrawingArea().setClickedCommand(new SelectCommand(intFrame));
-		intFrame.getView().getDrawingArea().setRightClickedCommand(repeatCmd);
-		intFrame.getView().getDrawingArea().repaint();
-    	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-		intFrame.getController().getSelection().clear();
-		((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelectRepeat_msg1"));
+    	if (lastCmd != null)
+    	{
+    		if (lastCmd instanceof AddLineMouseCommand)
+    			repeatCmd = new DrawLineCommand(intFrame);
+
+    		if (lastCmd instanceof AddPolyLineMouseCommand)
+    			repeatCmd = new DrawPolyLineCommand(intFrame);
+
+    		if (lastCmd instanceof AddPointMouseCommand)
+    			repeatCmd = new DrawPointCommand(intFrame);
+
+    		if (lastCmd instanceof AddRectangleMouseCommand)
+    			repeatCmd = new DrawRectangleCommand(intFrame);
+
+
+    		intFrame.getView().getController().compose();
+    		intFrame.getView().getDrawingArea().removeAllCommands();
+    		intFrame.getView().getDrawingArea().setClickedCommand(new SelectCommand(intFrame));
+    		intFrame.getView().getDrawingArea().setRightClickedCommand(repeatCmd);
+    		intFrame.getView().getDrawingArea().repaint();
+    		intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+    		intFrame.getController().getSelection().clear();
+    		((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
+    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelectRepeat_msg1"));
+    	}
 	}
 	
 //*****************************************************************************

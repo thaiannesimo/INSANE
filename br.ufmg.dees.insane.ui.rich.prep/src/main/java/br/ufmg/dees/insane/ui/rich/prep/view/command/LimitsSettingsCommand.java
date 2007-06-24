@@ -50,9 +50,9 @@ public class LimitsSettingsCommand implements Command {
     
 //*****************************************************************************
 	
-    public void execute() {
-        LimitsSettingsDialog dlg = new LimitsSettingsDialog(intFrame.getOwner());
-        dlg.showDialog();
+    public void execute()
+    {
+        new LimitsSettingsDialog(intFrame);
     }
 	
 //*****************************************************************************

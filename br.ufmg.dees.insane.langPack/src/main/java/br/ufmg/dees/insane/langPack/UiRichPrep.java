@@ -110,8 +110,9 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		// Menu Settings
 		{"uiMnuSettings", "Settings"},
+		{"uiShowAxis", "XYZ Axis..."},
 		{"uiToolBars", "ToolBars"},
-		{"uiGridSpacing", "Grid Spacing"},
+		{"uiGridSpacing", "Grid..."},
 		{"uiDrawingArea", "Drawing Area..." },
 		{"uiVEF","Vertex / Edge / Face..." },
 			
@@ -170,6 +171,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiRotateinYaxis", "Rotate in Y axis"},
 		{"uiRotateinZaxis", "Rotate in Z axis"},
 		{"uiTransfor", "Transformations..."},
+		{"uiAngIncr", "Angle increment"},
 		
 //------------------------------------------------------------------------------
 //                          Buttons
@@ -180,6 +182,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"btnCancel", "Cancel"},
 		{"btnClose", "Close"},
 		{"btnExample", "Example"},
+		{"btnChangeColor", "Change..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometry"},
@@ -284,12 +287,33 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// LimitsSetting Dialog
-		{"dlgLimDialog_msg0", "Configuration"},
-		{"dlgLimDialog_msg1", "Limits Settings"},
-		{"dlgLimDialog_msg2", "X Start:"},
-		{"dlgLimDialog_msg3", "Y Start:"},
-		{"dlgLimDialog_msg4", "Width:"},
-		{"dlgLimDialog_msg5", "Height:"},
+		{"dlgLimDialog_msg0", "Drawing Area"},
+		{"dlgLimDialog_msg1", "Limits dimension"},
+		{"dlgLimDialog_msg2", "X start"},
+		{"dlgLimDialog_msg3", "Y start"},
+		{"dlgLimDialog_msg4", "Width"},
+		{"dlgLimDialog_msg5", "Height"},
+		{"dlgLimDialog_msg6", "Colors"},
+		{"dlgLimDialog_msg7", "Grid"},
+		{"dlgLimDialog_msg8", "Background"},
+		
+		
+		// Grid Dialog
+		{"dlgGrid_msg1", "Grid"},
+		{"dlgGrid_msg2", "Grid dimension"},
+		{"dlgGrid_msg3", "Color"},
+		{"dlgGrid_msg4", "Width"},
+		{"dlgGrid_msg5", "Height"},
+		
+		
+		// Axis Dialog
+		{"dlgAxis_msg1", "Axis XYZ"},
+		{"dlgAxis_msg2", "Visible"},
+		{"dlgAxis_msg3", "Position"},
+		{"dlgAxis_msg4", "At model's baricenter"},
+		{"dlgAxis_msg5", "Size"},
+		{"dlgAxis_msg6", "Features"},
+		
 		
 		
 //------------------------------------------------------------------------------

@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.AreaDraw;
+import br.ufmg.dees.insane.draw.AxisDraw3D;
 import br.ufmg.dees.insane.draw.AxisDrawPerspective;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.HoleDraw;
@@ -80,6 +81,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class PrepGeoController implements Controller {
     private IView view;
     private GeoPrepModel model;
+    private ArrayList<Point2D> ctrlPoints;
     private ArrayList<Draw> pointsDrawList;
     private ArrayList<Draw> linesDrawList;
     private ArrayList<Draw> facesDrawList;
@@ -100,11 +102,13 @@ public class PrepGeoController implements Controller {
     public PrepGeoController(IView vs) 
     {
         this.view = vs;
+        this.ctrlPoints = new ArrayList<Point2D>();
         this.pointsDrawList  = new ArrayList<Draw>();
         this.linesDrawList = new ArrayList<Draw>();
         this.facesDrawList = new ArrayList<Draw>();
         this.holesDrawList = new ArrayList<Draw>();
         this.selections  = new ArrayList<Object>();
+        this.baricenter = new Vertex("", new IPoint3d(0,0,0));
         this.state = (PrepViewState)this.view.getViewState();
         this.geoTransform = this.state.getGeoTransformViewState().getGeoTransform();
     }
@@ -118,7 +122,9 @@ public class PrepGeoController implements Controller {
     	Draw drawLbl;
         StringDraw label;
         Object obj;
-        IPoint3d p3d;
+        IPoint3d p3d, p1, p2, p3, cen;
+        @SuppressWarnings("unused")
+		Point pc, pv1, pv2, pv3;
     	
     	DrawingArea da = this.view.getDrawingArea();
     	
@@ -136,17 +142,7 @@ public class PrepGeoController implements Controller {
    	 	((AxisDrawPerspective)drawObj).setLabel3("Z");
    	 	drawObj.setLocation(new Point(25,((PrepView)this.view).getDrawingArea().getHeight()-25));
 	 	drawObj.draw(g);
-	 	
-    	//----------------------------------------------------------------------
-    	// Draw the Axis3D
-//    	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-//   	 	drawObj = new AxisDraw3D();
-//   	 	
-//        p3d = baricenter.getCoords();
-//        Point p = InquiryView.getPointTransformed(view, p3d);
-//   	 	drawObj.setLocation(p);
-//	 	drawObj.draw(g);
-	 	
+	 		 	
 	 	//----------------------------------------------------------------------
 		//Drawing the faces
 	 	Face face;
@@ -185,9 +181,9 @@ public class PrepGeoController implements Controller {
 				label = new StringDraw();
 				label.setString(face.getId());
 				label.setFontSize(state.getFaceViewState().getTextSize());
-				Point cen = FaceTools.getCenterFace(model, view, face);
-				label.setCentre(cen);
-				label.setLocation(new Point(cen.x, cen.y));
+				pc = FaceTools.getCenterFace(model, view, face);
+				label.setCentre(pc);
+				label.setLocation(new Point(pc.x, pc.y));
 				drawLbl = (Draw)label;
 				drawLbl.draw(g);
 			}
@@ -223,11 +219,11 @@ public class PrepGeoController implements Controller {
             	label = new StringDraw();
             	label.setString(edge.getId());
             	label.setFontSize(state.getEdgeViewState().getTextSize());
-            	Point p1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
-            	Point p2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
-            	Point cen = new Point( ((p2.x + p1.x)/ 2), ((p2.y + p1.y)/ 2) );
-            	label.setCentre(cen);
-            	label.setLocation(new Point(cen.x+10, cen.y-5));
+            	pv1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
+            	pv2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
+            	pc = new Point( ((pv2.x + pv1.x)/ 2), ((pv2.y + pv1.y)/ 2) );
+            	label.setCentre(pc);
+            	label.setLocation(new Point(pc.x+10, pc.y-5));
             	drawLbl = (Draw)label;
             	drawLbl.draw(g);
             }
@@ -274,6 +270,30 @@ public class PrepGeoController implements Controller {
             }
         }
         
+    	//----------------------------------------------------------------------
+    	// Draw the Axis3D at baricenter
+        if (state.getAxisVisible())
+        {
+        	double inc = state.getAxisMarkSize();
+        	double x = state.getAxisXPosition();
+        	double y = state.getAxisYPosition();
+        	double z = state.getAxisZPosition();
+
+        	cen = new IPoint3d(x, y, z);
+        	p1  = new IPoint3d(x + inc, y, z);
+        	p2  = new IPoint3d(x, y + inc, z);
+        	p3  = new IPoint3d(x, y, z + inc);
+
+        	pc =   InquiryView.getPointTransformed(view, cen);
+        	pv1 = InquiryView.getPointTransformed(view, p1);
+        	pv2 = InquiryView.getPointTransformed(view, p2);
+        	pv3 = InquiryView.getPointTransformed(view, p3);
+
+        	AxisDraw3D drawAxis = new AxisDraw3D(pc, pv1, pv2, pv3);
+        	drawAxis.setPenWidth(1.0f);
+        	drawAxis.draw(g);
+        }
+        
        
     } // end Draw
 
@@ -282,45 +302,7 @@ public class PrepGeoController implements Controller {
     /** Adds objects in the half-edge model and in a list of drawings */
     public void add(Object obj)
     {
-
-//    	DrawingArea da = this.view.getDrawingArea();
-//    	Point p, p1, p2;
-//   
-//    	// add the vertex
-//        if (obj instanceof Vertex)
-//        {
-//        	Vertex vert = (Vertex)obj;
-//            p = da.getViewPoint(vert.getCoords().x,vert.getCoords().y);
-//            //model.getDataStructure().addVertexInPSList(vert);
-//            int size =  this.state.getVertexViewState().getMarkType();
-//            byte type = this.state.getVertexViewState().getMarkType();
-//            pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,vert));
-//        }
-//        
-//        // add the edge
-//		if (obj instanceof Edge)
-//		{
-//			Edge edge = (Edge)obj;
-//	        p1 = da.getViewPoint(edge.getVStart().getCoords().x, edge.getVStart().getCoords().y);
-//	        p2 = da.getViewPoint(edge.getVEnd().getCoords().x, edge.getVEnd().getCoords().y);
-//			//model.getDataStructure().addEdgeInPSList(edge);
-//			linesDrawList.add(new LineDraw(p1, p2, edge));
-//		}
-//		
-//		// add the face
-//		if (obj instanceof Face)
-//		{
-//			Face face = (Face)obj;
-//			ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
-//			facePolygons = FaceTools.getFacePolygons(model, view, face);
-//            //model.getDataStructure().addFaceInPSList(face);
-//            facesDrawList.add(new AreaDraw(facePolygons,face));
-//		}
-//		
-//		PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-//		baricenter = new Vertex();
-//    	baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());		
-		
+	
     }// end Add
     
   
@@ -633,24 +615,42 @@ public class PrepGeoController implements Controller {
     }
     
 //  ****************************************************************************
+	
+	public boolean containsControl(Point2D po) 
+	{
+        Point p = view.getDrawingArea().getViewPoint(po);
+        Draw draw;
+		
+        ListIterator pts = ctrlPoints.listIterator();
+        while(pts.hasNext()) 
+        {
+            draw = (Draw)pts.next();
+            if (draw.contains(p)) {
+                return true;
+            }
+        }
+		return false;
+	}     
+    
+//  ****************************************************************************
     
     /** Verify if the model already contains an object. */
-    public boolean contains(Object obj)
-    {
-    	if (obj instanceof Vertex)
-    	{
-    		return this.contains((Vertex)obj);
-    	}
-    	if (obj instanceof Edge)
-    	{
-    		return this.contains((Edge)obj);
-    	}
-    	if (obj instanceof Face)
-    	{
-    		return this.contains((Face)obj);
-    	}
-    	return false;
-    }
+//    public boolean contains(Object obj)
+//    {
+//    	if (obj instanceof Vertex)
+//    	{
+//    		return this.contains((Vertex)obj);
+//    	}
+//    	if (obj instanceof Edge)
+//    	{
+//    		return this.contains((Edge)obj);
+//    	}
+//    	if (obj instanceof Face)
+//    	{
+//    		return this.contains((Face)obj);
+//    	}
+//    	return false;
+//    }
     
     
 //  ****************************************************************************
@@ -710,84 +710,7 @@ public class PrepGeoController implements Controller {
         return false;
     }
     
-    
-//  ****************************************************************************
-    
-//    /** Verify if the model already contains a vertex. */
-//    public boolean contains(Vertex v)
-//    { 	
-//    	Vertex vert;
-//        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-//        ListIterator itr = plnSub.getVertexList().listIterator();
-//        while(itr.hasNext())
-//        {
-//            vert = (Vertex)itr.next();
-//            if (v.equals(vert))
-//            {
-//            	return true;
-//            }
-//        }
-//        return false;
-//    }
-//    
-////  ****************************************************************************
-//    
-//    /** Verify if the model already contains one edge. */
-//    public boolean contains(Edge newEdge)
-//    {
-//    	Edge edge;
-//        IPoint3d p1n, p2n, p1e, p2e;
-//        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-//        ListIterator itr = plnSub.getEdgeList().listIterator();
-//        while(itr.hasNext())
-//        {
-//            edge = (Edge)itr.next();
-//            p1e = edge.getVStart().getCoords();
-//            p2e = edge.getVEnd().getCoords();            
-//            
-//            p1n = newEdge.getVStart().getCoords();
-//            p2n = newEdge.getVEnd().getCoords();
-//            
-//            if ( ((p1n == p1e) & (p2n == p2e)) || ((p1n == p2e) & (p2n == p1e)) )
-//            {	
-//            	return true;
-//            }
-//        }
-//        return false;    	
-//    	
-//    }     
-//    
-////  ****************************************************************************
-//    
-//    /** Verify if the model already contains one edge. */
-//    public boolean contains(Face newFace)
-//    {
-//    	int cont;
-//    	Face face;
-//    	HalfEdge he;
-//    	List<HalfEdge> halfEdgesNewFace = new LinkedList<HalfEdge>();
-//    	halfEdgesNewFace = newFace.getLoopList().get(0).getHalfEdgeList();
-//    	
-//        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-//    	
-//        List<HalfEdge> halfEdgesFace;
-//        ListIterator itr = plnSub.getFaceList().listIterator();
-//        while(itr.hasNext())
-//        {
-//        	face = (Face)itr.next();
-//        	halfEdgesFace = new LinkedList<HalfEdge>();
-//        	halfEdgesFace = model.getDataStructure().getFaceHalfEdges(face);
-//        	cont = 0;
-//        	for (int i=0; i<halfEdgesNewFace.size(); i++)
-//        	{        	
-//        		he = halfEdgesNewFace.get(i);
-//            	if (halfEdgesFace.contains(he)) { cont++; }
-//        	}
-//        	if (cont == halfEdgesNewFace.size()) { return true; }
-//        }
-//        return false;
-//    }
-   
+
 //  ****************************************************************************
     
    /** Without code: this method implements the Interface Controller */
