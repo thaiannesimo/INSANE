@@ -100,7 +100,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     	
         //----------------------------------------------------------------------
         // TextFields
-    	Dimension dimTxtFields = new Dimension(40,25);
+    	Dimension dimTxtFields = new Dimension(35,25);
         
     	//txtf_CoordX = new JTextField(nf.format(state.getAxisXPosition()));
     	txtf_CoordX = new JTextField(""+x);

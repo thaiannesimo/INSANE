@@ -113,7 +113,7 @@ public class InquiryCommand implements Command {
     	}// if
     	else
     	{
-    		msg = bundle.getString("dlgSelect_msg");
+    		msg = bundle.getString("dlgSelectMsg");
     		InsaneInterface frame = (InsaneInterface)intFrame.getOwner();
     		frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg,
