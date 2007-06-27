@@ -162,7 +162,23 @@ public class HalfEdgePrepModel implements Serializable{
 			verticesLoop.add(((HalfEdge)itr.next()).getVertex());
 		}
 		return	verticesLoop;
-	}			
+	}	
+	
+//	****************************************************************************
+
+	/** Retorna a lista de edges de um determinado loop. */
+	public LinkedList<Edge> getEdgesFromLoop(Loop loop)
+	{
+		LinkedList<Edge> edgesLoop = new LinkedList<Edge>();
+		
+		Iterator itr = loop.getHalfEdgeList().iterator(); 
+		while(itr.hasNext())
+		{
+			edgesLoop.add(((HalfEdge)itr.next()).getEdge());
+		}
+
+		return	edgesLoop;
+	}	
 	
 //	****************************************************************************
 

@@ -30,8 +30,11 @@
 package br.ufmg.dees.insane.model.prep;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
+
+import br.ufmg.dees.insane.model.geo.GeoControlPoint;
 
 /**
  * The geometric model for the pre-processor.
@@ -46,6 +49,7 @@ public class GeoPrepModel extends Observable implements Serializable{
     private String path;
     private HalfEdgePrepModel dataStructure;
     private Boolean hasFile, isModified;
+    private ArrayList<GeoControlPoint> crtlPointsList;
 
 //  ****************************************************************************
 	
@@ -55,6 +59,7 @@ public class GeoPrepModel extends Observable implements Serializable{
 		this.dataStructure = new HalfEdgePrepModel();
     	this.hasFile = false;
     	this.isModified = false;
+    	this.crtlPointsList = new ArrayList<GeoControlPoint>();
 	}
 	
 //  ****************************************************************************
@@ -125,10 +130,23 @@ public class GeoPrepModel extends Observable implements Serializable{
     	return this.dataStructure;
     }
     
+//  ****************************************************************************    
+    /** Return the crtlPointsList. */
+	public ArrayList<GeoControlPoint> getCrtlPointsList() {
+		return crtlPointsList;
+	}
+
+//  ****************************************************************************   
+	
+	/** Sets the crtlPointsList. */
+	public void setCrtlPoints(ArrayList<GeoControlPoint> crtlPointsList) {
+		this.crtlPointsList = crtlPointsList;
+	}    
     
 //  ****************************************************************************    
-    
-    /** Updates the model */
+
+
+	/** Updates the model */
     public void update(){
         this.setChanged();
         this.hasChanged();

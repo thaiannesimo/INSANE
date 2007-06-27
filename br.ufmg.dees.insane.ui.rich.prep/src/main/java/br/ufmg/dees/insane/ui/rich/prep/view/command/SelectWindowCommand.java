@@ -41,11 +41,12 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.draw.AreaDraw;
+import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque & Penna, Samuel
@@ -125,67 +126,77 @@ public class SelectWindowCommand implements Command {
     {
     	int cont = 0;
     	Draw draw;
+    	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
 
 
     	// verifica os vertices dentro da janela.
-    	ListIterator itrP = pointsDrawList.listIterator();
-    	while (itrP.hasNext())
+    	if (state.getVertexViewState().isSelectable())
     	{
-    		draw = (Draw)itrP.next();
-    		if (rec2d.contains(draw.getLocation()))
+    		ListIterator itrP = pointsDrawList.listIterator();
+    		while (itrP.hasNext())
     		{
-                if (draw.isSelected())
-                { this.removeSelect(draw); }
-                else
-                { this.addSelect(draw); }
-    			cont++;
+    			draw = (Draw)itrP.next();
+    			if (rec2d.contains(draw.getLocation()))
+    			{
+    				if (draw.isSelected())
+    				{ this.removeSelect(draw); }
+    				else
+    				{ this.addSelect(draw); }
+    				cont++;
+    			}
     		}
-    	}  
+    	}
     	
     	// verifica as arestas dentro da janela.
-    	Line2D ln2d;
-    	ListIterator itrL = linesDrawList.listIterator();
-    	while (itrL.hasNext())
+    	if (state.getEdgeViewState().isSelectable())
     	{
-    		draw = (Draw)itrL.next();
-    		ln2d = new Line2D.Double(new Point2D.Double(((LineDraw)draw).getX1(),((LineDraw)draw).getY1()),
-    				new Point2D.Double(((LineDraw)draw).getX2(),((LineDraw)draw).getY2()));
-    		if (rec2d.intersectsLine(ln2d) == true)	
+    		Line2D ln2d;
+    		ListIterator itrL = linesDrawList.listIterator();
+    		while (itrL.hasNext())
     		{
-                if (draw.isSelected())
-                { this.removeSelect(draw); }
-                else
-                { this.addSelect(draw); }
-    			cont++;
+    			draw = (Draw)itrL.next();
+    			ln2d = new Line2D.Double(new Point2D.Double(((LineDraw)draw).getX1(),((LineDraw)draw).getY1()),
+    					new Point2D.Double(((LineDraw)draw).getX2(),((LineDraw)draw).getY2()));
+    			if (rec2d.intersectsLine(ln2d) == true)	
+    			{
+    				if (draw.isSelected())
+    				{ this.removeSelect(draw); }
+    				else
+    				{ this.addSelect(draw); }
+    				cont++;
+    			}
     		}
     	}
     	
     	
     	// verifica os vertices das faces.
-    	Point p;
-    	int nPoints;
-    	ListIterator itrF = facesDrawList.listIterator();
-    	while (itrF.hasNext())
+    	if (state.getFaceViewState().isSelectable())
     	{
-    		nPoints = 0;
-    		draw = (Draw)itrF.next();
-    		ArrayList<Point> faceViewPoints = new ArrayList<Point>();
-    		faceViewPoints = ((AreaDraw)draw).getPoints();
-    		for (int i=0; i<faceViewPoints.size(); i++)
+    		Point p;
+    		int nPoints;
+    		ListIterator itrF = facesDrawList.listIterator();
+    		while (itrF.hasNext())
     		{
-    			p = (Point)faceViewPoints.get(i);
-    			if (rec2d.contains(p)) { nPoints++; }
-    		}
-    		
-    		if (nPoints == faceViewPoints.size())
-    		{
-                if (draw.isSelected())
-                { this.removeSelect(draw); }
-                else
-                { this.addSelect(draw); }
-    			cont++;
-    		}
-    	}  
+    			nPoints = 0;
+    			draw = (Draw)itrF.next();
+    			ArrayList<Point> faceViewPoints = new ArrayList<Point>();
+    			faceViewPoints = ((AreaGPDraw)draw).getPoints();
+    			for (int i=0; i<faceViewPoints.size(); i++)
+    			{
+    				p = (Point)faceViewPoints.get(i);
+    				if (rec2d.contains(p)) { nPoints++; }
+    			}
+
+    			if (nPoints == faceViewPoints.size())
+    			{
+    				if (draw.isSelected())
+    				{ this.removeSelect(draw); }
+    				else
+    				{ this.addSelect(draw); }
+    				cont++;
+    			}
+    		}  
+    	}
     }
     
 //  ****************************************************************************

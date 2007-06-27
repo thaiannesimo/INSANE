@@ -94,6 +94,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiReflexion", "Reflexion..."},
 		{"uiRotation", "Rotation..."},
 		{"uiScale", "Scale..."},
+		{"uiRegion", "Make Region"},
 		{"uiMakeHole", "Insert hole"},
 		{"uiRemoveHole", "Remove hole"},
 		
@@ -118,11 +119,10 @@ public class UiRichPrep extends ListResourceBundle {
 			
 		// Menu Draw
 		{"uiMnuDraw", "Draw"},
-		{"uiVertex", "Vertex"},
-		{"uiEdge", "Edge"},
+		{"uiVertex", "Point"},
+		{"uiEdge", "Line"},
 		{"uiFace", "Face"},
-		{"uiRegion", "Region"},
-		{"uiPolyline", "PolyEdge"},
+		{"uiPolyline", "PolyLine"},
 		{"uiRectangle", "Rectangle"},
 		{"uiQuadraticCurve", "Quadratic Curve"},
 		{"uiCubicCurve", "Cubic Curve"},

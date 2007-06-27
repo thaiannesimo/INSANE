@@ -52,9 +52,11 @@ public class VertexViewState implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	private Color 	markColor 		= Color.YELLOW;
+	private Color 	ctrlColor 		= Color.MAGENTA;
 	private Color 	labelColor 		= Color.YELLOW;
 	private boolean isLabelOn 		= true;
 	private boolean isCoordsOn 		= false;
+	private boolean isSelectable 	= true;
 	
 	private int 	textSize 	= 10;
 	private String 	textFont 	= "Arial";
@@ -62,6 +64,7 @@ public class VertexViewState implements Serializable {
 	
 	private int 	markSize 	= 5;
 	private byte 	markType 	= MarkDraw.SQUARE;
+	private byte 	ctrlType 	= MarkDraw.TIMES;
 	
 	private double  labelXCenter 	= 2.0;
 	private double  labelYCenter 	= 2.0;
@@ -77,20 +80,7 @@ public class VertexViewState implements Serializable {
     public VertexViewState() {
     }
     
-//  ****************************************************************************
-	
-//	public void setVisibility(Boolean st)
-//	{
-//		this.visible = st;
-//	}
-//	
-////  ****************************************************************************
-//	
-//	public Boolean isVisible()
-//	{
-//		return this.visible;
-//	}     
-
+     
 //  ****************************************************************************
     
 	/**
@@ -101,7 +91,6 @@ public class VertexViewState implements Serializable {
 		return isCoordsOn;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field isCoordsOn from the parameter isCoordsOn.
@@ -121,7 +110,6 @@ public class VertexViewState implements Serializable {
 		return isLabelOn;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field isLabelOn from the parameter isLabelOn.
@@ -141,7 +129,6 @@ public class VertexViewState implements Serializable {
 		return labelColor;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field labelColor from the parameter labelColor.
@@ -161,7 +148,6 @@ public class VertexViewState implements Serializable {
 		return labelTextAngle;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field labelTextAngle from the parameter labelTextAngle.
@@ -181,7 +167,6 @@ public class VertexViewState implements Serializable {
 		return labelXCenter;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field labelXCenter from the parameter labelXCenter.
@@ -201,7 +186,6 @@ public class VertexViewState implements Serializable {
 		return labelYCenter;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field labelYCenter from the parameter labelYCenter.
@@ -221,7 +205,6 @@ public class VertexViewState implements Serializable {
 		return markColor;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field markColor from the parameter markColor.
@@ -231,6 +214,26 @@ public class VertexViewState implements Serializable {
 		this.markColor = markColor;
 	}
 	
+	
+//  ****************************************************************************
+
+	/**
+	 * The method return the ctrlColor.
+	 * @return Returns The ctrlColor.
+	 */
+	public Color getCtrlColor() {
+		return ctrlColor;
+	}
+	
+
+	/**
+	 * The method set the field ctrlColor from the parameter ctrlColor.
+	 * @param ctrlColor The ctrlColor to set.
+	 */
+	public void setCtrlColor(Color ctrlColor) {
+		this.ctrlColor = ctrlColor;
+	}	
+
 //  ****************************************************************************
 
 	/**
@@ -241,7 +244,6 @@ public class VertexViewState implements Serializable {
 		return markSize;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field markSize from the parameter markSize.
@@ -261,7 +263,6 @@ public class VertexViewState implements Serializable {
 		return markType;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field markType from the parameter markType.
@@ -274,6 +275,25 @@ public class VertexViewState implements Serializable {
 //  ****************************************************************************
 
 	/**
+	 * The method return the ctrlType.
+	 * @return Returns The ctrlType.
+	 */
+	public byte getCtrlType() {
+		return ctrlType;
+	}
+	
+
+	/**
+	 * The method set the field ctrlType from the parameter ctrlType.
+	 * @param ctrlType The ctrlType to set.
+	 */
+	public void setCtrlType(byte ctrlType) {
+		this.ctrlType = ctrlType;
+	}	
+	
+//  ****************************************************************************
+
+	/**
 	 * The method return the textFont.
 	 * @return Returns The textFont.
 	 */
@@ -281,7 +301,6 @@ public class VertexViewState implements Serializable {
 		return textFont;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field textFont from the parameter textFont.
@@ -301,7 +320,6 @@ public class VertexViewState implements Serializable {
 		return textSize;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field textSize from the parameter textSize.
@@ -321,7 +339,6 @@ public class VertexViewState implements Serializable {
 		return textStyle;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field textStyle from the parameter textStyle.
@@ -331,12 +348,32 @@ public class VertexViewState implements Serializable {
 		this.textStyle = textStyle;
 	}
 
+//  ****************************************************************************	
+	
 	public ArrayList<Vertex> getInvisibleList() {
 		return invisibleList;
 	}
-
+	
+	
 	public void setInvisibleList(ArrayList<Vertex> visibility) {
 		this.invisibleList = visibility;
+	}
+
+//  ****************************************************************************
+
+	/**
+	 * @return the isSelectable
+	 */
+	public boolean isSelectable() {
+		return isSelectable;
+	}
+
+
+	/**
+	 * @param isSelectable the isSelectable to set
+	 */
+	public void setSelectable(boolean isSelectable) {
+		this.isSelectable = isSelectable;
 	}
 
 //  ****************************************************************************  

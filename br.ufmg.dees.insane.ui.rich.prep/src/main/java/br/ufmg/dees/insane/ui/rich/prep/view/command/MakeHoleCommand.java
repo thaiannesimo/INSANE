@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKFMRH
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 17/06/2007
+ * @version 27/06/2007
  */
 public class MakeHoleCommand implements Command, Cloneable {
     

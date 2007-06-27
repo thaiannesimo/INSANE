@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -120,27 +121,31 @@ public class SelectLineCommand implements Command {
     	int cont = 0;
     	Draw draw;
     	Edge edge;
+    	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
 
     	ArrayList<Line2D> lines2dList = new ArrayList<Line2D>();
     	
-    	ListIterator itr = linesDrawList.listIterator();
-    	while (itr.hasNext())
+    	if (state.getEdgeViewState().isSelectable())
     	{
-    		draw = (Draw)itr.next();
-    		edge = (Edge)draw.getRepresents();
-    		p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
-    		p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
-    		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
-    		lines2dList.add(ln2d);
-    	}
-    	for (int i=0; i<lines2dList.size(); i++)
-    	{
-    		if (ln2d_temp.intersectsLine(lines2dList.get(i)))
+    		ListIterator itr = linesDrawList.listIterator();
+    		while (itr.hasNext())
     		{
-    			draw = linesDrawList.get(i);
-    			draw.setSelected(true);
-    			selection.add(draw.getRepresents());
-    			cont++;
+    			draw = (Draw)itr.next();
+    			edge = (Edge)draw.getRepresents();
+    			p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
+    			p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
+    			ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
+    			lines2dList.add(ln2d);
+    		}
+    		for (int i=0; i<lines2dList.size(); i++)
+    		{
+    			if (ln2d_temp.intersectsLine(lines2dList.get(i)))
+    			{
+    				draw = linesDrawList.get(i);
+    				draw.setSelected(true);
+    				selection.add(draw.getRepresents());
+    				cont++;
+    			}
     		}
     	}
     	if (cont > 0)

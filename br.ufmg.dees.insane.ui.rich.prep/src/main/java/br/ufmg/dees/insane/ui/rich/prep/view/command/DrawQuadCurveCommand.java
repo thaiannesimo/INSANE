@@ -37,14 +37,14 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  * @since February 2004
  * @version 19/06/2007
  */
-public class DrawQuadCommand implements Command {
+public class DrawQuadCurveCommand implements Command {
 	
 	private InternalInterfacePrep intFrame;
 	
 //*****************************************************************************
 	
 	/** Creates new QuadCommand */
-	public DrawQuadCommand(InternalInterfacePrep parent) 
+	public DrawQuadCurveCommand(InternalInterfacePrep parent) 
 	{
 		this.intFrame = parent;
 	}
@@ -55,7 +55,7 @@ public class DrawQuadCommand implements Command {
 	public void execute() 
 	{
 		intFrame.getView().getDrawingArea().setClickedCommand(new AddQuadMouseCommand(intFrame));
-        intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(intFrame));
+        intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
         intFrame.getView().getDrawingArea().setCursor();
 		intFrame.getView().getDrawingArea().setShape(null);
 		intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());

@@ -52,6 +52,7 @@ public class EdgeViewState implements Serializable {
 	private Color 	lineColor 		= Color.WHITE;
 	private Color 	labelColor 		= Color.WHITE;
 	private boolean isLabelOn 		= true;
+	private boolean isSelectable 	= true;
 	
 	private float 	lineWindth      = 4.0f;
 	private float 	lineStateWindth = 1.0f;
@@ -82,8 +83,7 @@ public class EdgeViewState implements Serializable {
 	public boolean isLabelOn() {
 		return isLabelOn;
 	}
-
-//  ****************************************************************************	
+	
 	/**
 	 * The method set the field isLabelOn from the parameter isLabelOn.
 	 * @param isLabelOn The isLabelOn to set.
@@ -102,7 +102,6 @@ public class EdgeViewState implements Serializable {
 		return labelColor;
 	}
 
-//  ****************************************************************************	
 	
 	/**
 	 * The method set the field labelColor from the parameter labelColor.
@@ -122,7 +121,6 @@ public class EdgeViewState implements Serializable {
 		return labelTextAngle;
 	}
 
-//  ****************************************************************************
 	
 	/**
 	 * The method set the field labelTextAngle from the parameter labelTextAngle.
@@ -142,8 +140,6 @@ public class EdgeViewState implements Serializable {
 		return lineColor;
 	}
 	
-//  ****************************************************************************
-
 	/**
 	 * The method set the field lineColor from the parameter lineColor.
 	 * @param lineColor The lineColor to set.
@@ -161,9 +157,6 @@ public class EdgeViewState implements Serializable {
 	public byte getMarkType() {
 		return markType;
 	}
-
-	
-//  ****************************************************************************
 	
 	/**
 	 * The method set the field markType from the parameter markType.
@@ -183,7 +176,6 @@ public class EdgeViewState implements Serializable {
 		return textFont;
 	}
 
-//  ****************************************************************************
 	
 	/**
 	 * The method set the field textFont from the parameter textFont.
@@ -203,7 +195,6 @@ public class EdgeViewState implements Serializable {
 		return textSize;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field textSize from the parameter textSize.
@@ -223,7 +214,6 @@ public class EdgeViewState implements Serializable {
 		return textStyle;
 	}
 	
-//  ****************************************************************************
 
 	/**
 	 * The method set the field textStyle from the parameter textStyle.
@@ -242,8 +232,7 @@ public class EdgeViewState implements Serializable {
 	public float getLineWindth() {
 		return lineWindth;
 	}
-
-//  ****************************************************************************	
+	
 	
 	/**
 	 * The method set the field lineWindth from the parameter lineWindth.
@@ -259,20 +248,37 @@ public class EdgeViewState implements Serializable {
 	{
 		return lineStateWindth;
 	}
-
-//  ****************************************************************************	
+	
 	
 	public void setLineStateWindth(float lineStateWindth)
 	{
 		this.lineStateWindth = lineStateWindth;
 	}
 
+//  ****************************************************************************
+	
 	public ArrayList<Edge> getInvisibleList() {
 		return invisibleList;
 	}
 
 	public void setInvisibleList(ArrayList<Edge> visibility) {
 		this.invisibleList = visibility;
+	}	
+	
+//  ****************************************************************************
+
+	/**
+	 * @return the isSelectable
+	 */
+	public boolean isSelectable() {
+		return isSelectable;
+	}
+
+	/**
+	 * @param isSelectable the isSelectable to set
+	 */
+	public void setSelectable(boolean isSelectable) {
+		this.isSelectable = isSelectable;
 	}	
 
 //  ****************************************************************************  

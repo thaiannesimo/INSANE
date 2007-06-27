@@ -1,12 +1,10 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.dialog;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.ComponentOrientation;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -23,7 +21,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
-import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -40,6 +37,9 @@ public class SettingsDialog extends JDialog implements ActionListener {
     private JCheckBox chkCoords = null;
     private JCheckBox chkEdgeId = null;
     private JCheckBox chkFaceId = null;
+    private JCheckBox chkVertexSel = null;
+    private JCheckBox chkEdgeSel = null;
+    private JCheckBox chkFaceSel = null;
     private JButton btnColorV = null;
     private JButton btnColorE = null;
     private JButton btnColorF = null;
@@ -57,7 +57,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     private Container container;
     private InternalInterface intFrame;
     private PrepViewState state;
-    private static final Dimension DimPanel = new Dimension(170, 50);
+    private static final Dimension DimPanel = new Dimension(170, 70);
 
 //	****************************************************************************  	
     
@@ -68,7 +68,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     	initialize();
         this.setTitle("Element Settings");
         int w = 510;
-        int h = 200;
+        int h = 250;
         this.setSize(w, h);
         this.setPreferredSize(new Dimension(w, h));
 		this.setMinimumSize(new Dimension(w, h));
@@ -118,6 +118,21 @@ public class SettingsDialog extends JDialog implements ActionListener {
     	chkFaceId.setSelected(state.getFaceViewState().isLabelOn());
     	chkFaceId.setPreferredSize(new Dimension(70, 20));
     	chkFaceId.setText("Id on");
+    	
+    	chkVertexSel = new JCheckBox();
+    	chkVertexSel.setSelected(state.getVertexViewState().isSelectable());
+    	chkVertexSel.setPreferredSize(new Dimension(90, 20));
+    	chkVertexSel.setText("Can select");
+    	
+    	chkEdgeSel = new JCheckBox();
+    	chkEdgeSel.setSelected(state.getEdgeViewState().isSelectable());
+    	chkEdgeSel.setPreferredSize(new Dimension(90, 20));
+    	chkEdgeSel.setText("Can select");
+    	
+      	chkFaceSel = new JCheckBox();
+    	chkFaceSel.setSelected(state.getFaceViewState().isSelectable());
+    	chkFaceSel.setPreferredSize(new Dimension(90, 20));
+    	chkFaceSel.setText("Can select");
 
     	
         //----------------------------------------------------------------------
@@ -244,7 +259,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     {
         JPanel panelVertex = new JPanel();
         panelVertex.setLayout(new BoxLayout(panelVertex, BoxLayout.Y_AXIS));
-		panelVertex.setBorder(BorderFactory.createTitledBorder(null, "Vertex", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+		panelVertex.setBorder(BorderFactory.createTitledBorder("Vertex"));
 		panelVertex.setPreferredSize(DimPanel);
 		
     	FlowLayout flow1 = new FlowLayout();
@@ -256,10 +271,10 @@ public class SettingsDialog extends JDialog implements ActionListener {
         pVertexRow1.setLayout(flow1);
         pVertexRow1.add(chkVertexId);
         pVertexRow1.add(btnColorV);
-        
+                
         JPanel pVertexRow2 = new JPanel();
         pVertexRow2.setLayout(flow1);
-        pVertexRow2.add(chkCoords);
+        pVertexRow2.add(chkVertexSel);
         
         JPanel pVertexRow3 = new JPanel();
         pVertexRow3.setLayout(flow1);
@@ -270,12 +285,17 @@ public class SettingsDialog extends JDialog implements ActionListener {
         pVertexRow4.setLayout(flow1);
         pVertexRow4.add(lblSizeV);
         pVertexRow4.add(txtfSizeV);
+       
+        JPanel pVertexRow5 = new JPanel();
+        pVertexRow5.setLayout(flow1);
+        pVertexRow5.add(chkCoords);
         
         panelVertex.add(pVertexRow1);
-		panelVertex.add(pVertexRow3);
 		panelVertex.add(pVertexRow2);
+		panelVertex.add(pVertexRow3);
 		panelVertex.add(pVertexRow4);
-		
+		panelVertex.add(pVertexRow5);
+
     	return panelVertex;
     }
     
@@ -285,7 +305,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     {
     	JPanel panelEdge = new JPanel();
     	panelEdge.setLayout(new BoxLayout(panelEdge, BoxLayout.Y_AXIS));
-    	panelEdge.setBorder(BorderFactory.createTitledBorder(null, "Edge", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+    	panelEdge.setBorder(BorderFactory.createTitledBorder("Edge"));
     	panelEdge.setPreferredSize(DimPanel);
     	
     	FlowLayout flow2 = new FlowLayout();
@@ -296,26 +316,32 @@ public class SettingsDialog extends JDialog implements ActionListener {
         JPanel pEdgeRow1 = new JPanel();
         pEdgeRow1.setLayout(flow2);
         pEdgeRow1.add(chkEdgeId);
-        pEdgeRow1.add(btnColorE);  
+        pEdgeRow1.add(btnColorE);
         
         JPanel pEdgeRow2 = new JPanel();
         pEdgeRow2.setLayout(flow2);
-        pEdgeRow2.add(lblFontE);
-        pEdgeRow2.add(txtfFontE); 
-        
+        pEdgeRow2.add(chkEdgeSel);
+  
         JPanel pEdgeRow3 = new JPanel();
         pEdgeRow3.setLayout(flow2);
-        pEdgeRow3.add(new JLabel(" "));
+        pEdgeRow3.add(lblFontE);
+        pEdgeRow3.add(txtfFontE); 
         
         JPanel pEdgeRow4 = new JPanel();
         pEdgeRow4.setLayout(flow2);
         pEdgeRow4.add(new JLabel(" "));
+        
+        JPanel pEdgeRow5 = new JPanel();
+        pEdgeRow5.setLayout(flow2);
+        pEdgeRow5.add(new JLabel(" "));
+        
 
         panelEdge.add(pEdgeRow1);
         panelEdge.add(pEdgeRow2);
         panelEdge.add(pEdgeRow3);
         panelEdge.add(pEdgeRow4);
-    	
+        panelEdge.add(pEdgeRow5);
+        
     	return panelEdge;
     }
     
@@ -325,7 +351,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     {
     	JPanel panelFace = new JPanel();
     	panelFace.setLayout(new BoxLayout(panelFace, BoxLayout.Y_AXIS));
-    	panelFace.setBorder(BorderFactory.createTitledBorder(null, "Face", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+    	panelFace.setBorder(BorderFactory.createTitledBorder("Face"));
     	panelFace.setPreferredSize(DimPanel);
     	
     	FlowLayout flow3 = new FlowLayout();
@@ -340,22 +366,28 @@ public class SettingsDialog extends JDialog implements ActionListener {
         
         JPanel pFaceRow2 = new JPanel();
         pFaceRow2.setLayout(flow3);
-        pFaceRow2.add(lblFontF);
-        pFaceRow2.add(txtfFontF); 
+        pFaceRow2.add(chkFaceSel);
         
         JPanel pFaceRow3 = new JPanel();
         pFaceRow3.setLayout(flow3);
-        pFaceRow3.add(lblFillType);
-        pFaceRow3.add(cmb_fillType);
+        pFaceRow3.add(lblFontF);
+        pFaceRow3.add(txtfFontF); 
         
         JPanel pFaceRow4 = new JPanel();
         pFaceRow4.setLayout(flow3);
-        pFaceRow4.add(new JLabel(" "));
+        pFaceRow4.add(lblFillType);
+        pFaceRow4.add(cmb_fillType);
+        
+        JPanel pFaceRow5 = new JPanel();
+        pFaceRow5.setLayout(flow3);
+        pFaceRow5.add(new JLabel(" "));
+        
 
     	panelFace.add(pFaceRow1);
     	panelFace.add(pFaceRow2);
     	panelFace.add(pFaceRow3);
     	panelFace.add(pFaceRow4);
+    	panelFace.add(pFaceRow5);
     	
     	return panelFace;
     }  
@@ -411,6 +443,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     {
 		try 
 		{
+			state.getVertexViewState().setSelectable(chkVertexSel.isSelected());
 			state.getVertexViewState().setLabelOn(chkVertexId.isSelected());
 			state.getVertexViewState().setCoordsOn(chkCoords.isSelected());
 			state.getVertexViewState().setLabelColor(btnColorV.getBackground());
@@ -418,11 +451,13 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			state.getVertexViewState().setTextSize(Integer.valueOf(txtfFontV.getText()));
 			state.getVertexViewState().setMarkSize(Integer.valueOf(txtfSizeV.getText()));
 
+			state.getEdgeViewState().setSelectable(chkEdgeSel.isSelected());
 			state.getEdgeViewState().setLabelOn(chkEdgeId.isSelected());
 			state.getEdgeViewState().setLabelColor(btnColorE.getBackground());
 			state.getEdgeViewState().setLineColor(btnColorE.getBackground());
 			state.getEdgeViewState().setTextSize(Integer.valueOf(txtfFontE.getText()));
 
+			state.getFaceViewState().setSelectable(chkFaceSel.isSelected());
 			state.getFaceViewState().setLabelColor(btnColorF.getBackground());
 			state.getFaceViewState().setFillColor(btnColorF.getBackground());
 			state.getFaceViewState().setTextSize(Integer.valueOf(txtfFontF.getText()));

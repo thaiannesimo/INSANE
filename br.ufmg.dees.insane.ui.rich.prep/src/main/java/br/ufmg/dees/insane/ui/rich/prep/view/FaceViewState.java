@@ -51,6 +51,7 @@ public class FaceViewState implements Serializable {
 	private Color 	fillColor 	= new Color(153,255,153);
 	private String 	fillType 	= "Transparent";
 	private float 	intensity 	= 0.5f;
+	private boolean isSelectable = true;
 	
 	private Color 	fillStateColor 	= Color.LIGHT_GRAY;
 	private String 	fillStateType 	= "NONE";
@@ -74,8 +75,10 @@ public class FaceViewState implements Serializable {
      */
     public FaceViewState() {
     }
-
-	/**
+    
+//  ****************************************************************************
+	
+    /**
 	 * The method return the fillColor.
 	 * @return Returns The fillColor.
 	 */
@@ -90,7 +93,9 @@ public class FaceViewState implements Serializable {
 	public void setFillColor(Color fillColor) {
 		this.fillColor = fillColor;
 	}
-
+	
+//  ****************************************************************************
+	
 	/**
 	 * The method return the isLabelOn.
 	 * @return Returns The isLabelOn.
@@ -106,7 +111,9 @@ public class FaceViewState implements Serializable {
 	public void setLabelOn(boolean isLabelOn) {
 		this.isLabelOn = isLabelOn;
 	}
-
+	
+//  ****************************************************************************
+	
 	/**
 	 * The method return the labelColor.
 	 * @return Returns The labelColor.
@@ -122,7 +129,9 @@ public class FaceViewState implements Serializable {
 	public void setLabelColor(Color labelColor) {
 		this.labelColor = labelColor;
 	}
-
+	
+//  ****************************************************************************
+	
 	/**
 	 * The method return the labelTextAngle.
 	 * @return Returns The labelTextAngle.
@@ -138,7 +147,9 @@ public class FaceViewState implements Serializable {
 	public void setLabelTextAngle(double labelTextAngle) {
 		this.labelTextAngle = labelTextAngle;
 	}
-
+	
+//  ****************************************************************************
+	
 	/**
 	 * The method return the labelXCenter.
 	 * @return Returns The labelXCenter.
@@ -154,7 +165,9 @@ public class FaceViewState implements Serializable {
 	public void setLabelXCenter(double labelXCenter) {
 		this.labelXCenter = labelXCenter;
 	}
-
+	
+//  ****************************************************************************
+	
 	/**
 	 * The method return the labelYCenter.
 	 * @return Returns The labelYCenter.
@@ -170,7 +183,9 @@ public class FaceViewState implements Serializable {
 	public void setLabelYCenter(double labelYCenter) {
 		this.labelYCenter = labelYCenter;
 	}
-
+	
+//  ****************************************************************************
+	
 	/**
 	 * The method return the textFont.
 	 * @return Returns The textFont.
@@ -186,7 +201,9 @@ public class FaceViewState implements Serializable {
 	public void setTextFont(String textFont) {
 		this.textFont = textFont;
 	}
-
+	
+//  ****************************************************************************
+	
 	/**
 	 * The method return the textSize.
 	 * @return Returns The textSize.
@@ -202,7 +219,9 @@ public class FaceViewState implements Serializable {
 	public void setTextSize(int textSize) {
 		this.textSize = textSize;
 	}
-
+	
+//  ****************************************************************************
+	
 	/**
 	 * The method return the textStyle.
 	 * @return Returns The textStyle.
@@ -218,7 +237,9 @@ public class FaceViewState implements Serializable {
 	public void setTextStyle(byte textStyle) {
 		this.textStyle = textStyle;
 	}
-
+	
+//  ****************************************************************************
+	
 	/**
 	 * The method return the fillType.
 	 * @return Returns The fillType.
@@ -234,7 +255,9 @@ public class FaceViewState implements Serializable {
 	public void setFillType(String fillType) {
 		this.fillType = fillType;
 	}
-
+	
+//  ****************************************************************************
+	
 	public Color getFillStateColor() {
 		return fillStateColor;
 	}
@@ -242,7 +265,8 @@ public class FaceViewState implements Serializable {
 	public void setFillStateColor(Color fillStateColor) {
 		this.fillStateColor = fillStateColor;
 	}
-
+//  ****************************************************************************
+	
 	public String getFillStateType() {
 		return fillStateType;
 	}
@@ -250,7 +274,9 @@ public class FaceViewState implements Serializable {
 	public void setFillStateType(String fillStateType) {
 		this.fillStateType = fillStateType;
 	}
-
+	
+//  ****************************************************************************
+	
 	public float getIntensity() {
 		return intensity;
 	}
@@ -258,7 +284,9 @@ public class FaceViewState implements Serializable {
 	public void setIntensity(float intensity) {
 		this.intensity = intensity;
 	}
-
+	
+//  ****************************************************************************
+	
 	public float getIntensityState() {
 		return intensityState;
 	}
@@ -266,7 +294,9 @@ public class FaceViewState implements Serializable {
 	public void setIntensityState(float intensityState) {
 		this.intensityState = intensityState;
 	}
-
+	
+//  ****************************************************************************
+	
 	public ArrayList<Face> getInvisibleList() {
 		return invisibleList;
 	}
@@ -274,6 +304,23 @@ public class FaceViewState implements Serializable {
 	public void setInvisibleList(ArrayList<Face> visibility) {
 		this.invisibleList = visibility;
 	}
+	
+//  ****************************************************************************
+
+	/**
+	 * @return the isSelectable
+	 */
+	public boolean isSelectable() {
+		return isSelectable;
+	}
+
+	
+	/**
+	 * @param isSelectable the isSelectable to set
+	 */
+	public void setSelectable(boolean isSelectable) {
+		this.isSelectable = isSelectable;
+	}	
 
 //***********************************************************************    
 }

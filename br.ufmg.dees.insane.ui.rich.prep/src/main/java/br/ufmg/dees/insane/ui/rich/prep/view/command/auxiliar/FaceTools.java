@@ -31,12 +31,14 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar;
 
 import java.awt.Point;
 import java.awt.Polygon;
+import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.model.geo.GeoQuadCurve;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
@@ -248,7 +250,62 @@ public class FaceTools {
 		
 		return polygonList;	
 	}
+    
+    
+//  ****************************************************************************    
+	
+    /** Returns the list of polygons of a face. */
+    public static ArrayList<GeneralPath> getFacePaths(GeoPrepModel model, IView vw, Face face)
+	{
+    	ArrayList<GeneralPath> pathsList = new ArrayList<GeneralPath>();
+		LinkedList<HalfEdge> halfEdgesLoop;
+		
+		PrepView view = (PrepView)vw;
+		Point p0, p1, p2;
+		Loop loop;
+		Edge edge;
+		GeneralPath gPath;
+		int heNext;
+		
+		Iterator itr1 = face.getLoopList().iterator();
+		while(itr1.hasNext())
+		{
+			loop =(Loop)itr1.next();
+			halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList();
+			
+			p0 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(0).getVertex().getCoords());
+			
+			gPath = new GeneralPath();
+			gPath.moveTo((float)p0.x, (float)p0.y);
+			
+			for(int j=0; j<halfEdgesLoop.size(); j++)
+			{
+				if (j == halfEdgesLoop.size()-1) { heNext = 0; } else { heNext = j+1; }
+				
+				edge = halfEdgesLoop.get(j).getEdge();
 
+				if (edge.getShapeCurve() instanceof GeoQuadCurve) 
+				{ 
+					GeoQuadCurve curve = (GeoQuadCurve)edge.getShapeCurve();
+					p1 = InquiryView.getPointTransformed(view,curve.getGeoControlPoint().getCPCoords());
+					p2 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(heNext).getVertex().getCoords());
+					gPath.quadTo((float)p1.x, (float)p1.y, (float)p2.x, (float)p2.y);
+					//System.out.print("Aresta : " + edge.getId() + " curva");
+					//System.out.println("   entre vertices " + halfEdgesLoop.get(j).getVertex().getId() + "  e  " + halfEdgesLoop.get(heNext).getVertex().getId());
+				}
+				else
+				{
+					//System.out.print("Aresta " + edge.getId() + " reta");
+					//System.out.println("   final no vertice " + halfEdgesLoop.get(heNext).getVertex().getId());
+					p2 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(heNext).getVertex().getCoords());
+					gPath.lineTo((float)p2.x, (float)p2.y);
+				}  
+			}
+			pathsList.add(gPath);
+		}
+
+		return pathsList;	
+	}    
    
 //	****************************************************************************  
 }

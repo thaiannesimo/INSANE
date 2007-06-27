@@ -72,8 +72,8 @@ public class PrepViewState extends ViewState implements Serializable {
         super.setDistort(false);
         super.setLimits(10.0,10.0);
         axisMarkSize = 0.5;
-        axisVisible = false;
-        axisAtBaricenter = true;
+        axisVisible = true;
+        axisAtBaricenter = false;
         axisXPosition = 1.0;
         axisYPosition = 1.0;
         axisZPosition = 0.0;

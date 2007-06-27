@@ -37,7 +37,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.draw.HoleDraw;
+import br.ufmg.dees.insane.draw.HoleGPDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
@@ -83,10 +83,10 @@ public class RemoveHoleCommand implements Command, Cloneable {
 		Face faceMain;
 		int loopNumber;
 		
-	    if ((selected.size() == 1) && ((Object)selected.get(0) instanceof HoleDraw))
+	    if ((selected.size() == 1) && ((Object)selected.get(0) instanceof HoleGPDraw))
 		{
-	    	faceMain = (Face)((HoleDraw)selected.get(0)).getRepresents();
-	    	loopNumber = ((HoleDraw)selected.get(0)).getLoopNumber();
+	    	faceMain = (Face)((HoleGPDraw)selected.get(0)).getRepresents();
+	    	loopNumber = ((HoleGPDraw)selected.get(0)).getLoopNumber();
 	    	
 	    	OpEulerMFKRH opMFKRH = new OpEulerMFKRH(modelHE);
 	    	opMFKRH.removeHole(faceMain, loopNumber);

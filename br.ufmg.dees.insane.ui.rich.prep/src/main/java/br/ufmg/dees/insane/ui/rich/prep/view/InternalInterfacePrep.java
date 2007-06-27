@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawFrameCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawLineCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawPointCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawPolyLineCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawQuadCurveCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawRegionCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ExitCommand;
@@ -158,6 +159,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private Command cmdFace = new DrawFaceCommand(this);
     private Command cmdDrawFrame = new DrawFrameCommand(this);
     private Command cmdDrawRectangle = new DrawRectangleCommand(this);
+    private Command cmdDrawQuadCurve = new DrawQuadCurveCommand(this);
  
 	private Command cmdSelectObj = new SelectObjCommand(this);
 	private Command cmdSelectByLine = new SelectByLineCommand(this);
@@ -213,6 +215,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static CmdMenu itemMirror = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
 	private static CmdMenu itemRotate = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
 	private static CmdMenu itemScale = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
+	private static CmdMenu itemMakeRegion = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Region.gif")));
 
 	private static CmdMenu itemMakeHole = new CmdMenu();
 	private static CmdMenu itemRemoveHole = new CmdMenu();
@@ -244,7 +247,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static JMenu menuDraw = new JMenu();
     private static CmdMenu itemDrawVertex = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
     private static CmdMenu itemDrawEdge = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
-    private static CmdMenu itemDrawRegion = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Region.gif")));
     private static CmdMenu itemDrawFaceR = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
 	private static CmdMenu itemPolyline = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
 	private static CmdMenu itemRectangle = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
@@ -349,6 +351,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private static CmdButton btnRegion     = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Region.gif")));
     private static CmdButton btnFrame      = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
     private static CmdButton btnHeSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsPr16.gif")));
+    private static CmdButton btnQuadCurve   = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
     
     
 	// ToolBar Edit
@@ -658,6 +661,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		itemMakeHole.setText(bundle.getString("uiMakeHole"));
 		itemRemoveHole.setText(bundle.getString("uiRemoveHole"));
 		
+	    itemMakeRegion.setText(bundle.getString("uiRegion"));
+	    btnRegion.setToolTipText(bundle.getString("uiRegion"));
+
 
 		// Menu Inquiry
 		menuInquiry.setText(bundle.getString("uiMnuInquiry"));
@@ -686,7 +692,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	    itemDrawVertex.setText(bundle.getString("uiVertex"));
 	    itemDrawEdge.setText(bundle.getString("uiEdge"));
 	    itemDrawFaceR.setText(bundle.getString("uiFace"));
-	    itemDrawRegion.setText(bundle.getString("uiRegion"));
 		itemPolyline.setText(bundle.getString("uiPolyline"));
 		itemRectangle.setText(bundle.getString("uiRectangle"));
 		itemQuad.setText(bundle.getString("uiQuadraticCurve"));
@@ -914,7 +919,12 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
         	itemRotate.setCommand(cmdRotate); 
         	itemRotate.addActionListener(this);
 
-        menuModify.addSeparator();         	
+        menuModify.addSeparator();
+        
+        menuModify.add(itemMakeRegion);
+	  		itemMakeRegion.removeListeners();
+	  		itemMakeRegion.setCommand(cmdRegion);
+	  		itemMakeRegion.addActionListener(this); 
 
         menuModify.add(itemMakeHole);  
         	itemMakeHole.removeListeners();
@@ -1164,12 +1174,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   	  	    itemRectangle.removeListeners();
   	  	    itemRectangle.setCommand(cmdDrawRectangle);
   	  	    itemRectangle.addActionListener(this);  			
-  			
-  	  	menuDraw.add(itemDrawRegion);
-  	  		itemDrawRegion.removeListeners();
-  	  		itemDrawRegion.setCommand(cmdRegion);
-  	  		itemDrawRegion.addActionListener(this); 
-  	  		
+  			  	  		
   	  	menuDraw.add(itemDrawFaceR);
   	  		itemDrawFaceR.removeListeners();
   	  		itemDrawFaceR.setCommand(cmdFace);
@@ -1179,9 +1184,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   	  	
   		menuDraw.add(itemQuad);
   			itemQuad.removeListeners();
-  	        itemQuad.setCommand(null);//(quadCmd);
-  	        itemQuad.setEnabled(false);
-  			//itemQuad.addActionListener(this);
+  	        itemQuad.setCommand(cmdDrawQuadCurve);
+  	        //itemQuad.setEnabled(false);
+  			itemQuad.addActionListener(this);
   			
   		menuDraw.add(itemCubic);
   			itemCubic.removeListeners();
@@ -1553,16 +1558,16 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
         	btnPolyEdge.setCommand(cmdPolyEdge);
         	btnPolyEdge.addActionListener(this);
         	
+      	drawToolBar.add(btnQuadCurve);
+      		btnQuadCurve.removeListeners();
+      		btnQuadCurve.setCommand(cmdDrawQuadCurve);
+      		btnQuadCurve.addActionListener(this);        	
+        	
         drawToolBar.add(btnRectangle);
         	btnRectangle.removeListeners();
         	btnRectangle.setCommand(cmdDrawRectangle);
         	btnRectangle.addActionListener(this);         	
-        	
-        drawToolBar.add(btnRegion);
-        	btnRegion.removeListeners();
-        	btnRegion.setCommand(cmdRegion);
-        	btnRegion.addActionListener(this);        	
-  		
+        	  		
         drawToolBar.add(btnFace);
         	btnFace.removeListeners();
 			btnFace.setCommand(cmdFace);
@@ -1649,7 +1654,12 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   	  	 editToolBar.add(btnScale);
   	  	 	btnScale.removeListeners();
   	  	 	btnScale.setCommand(this.cmdScale);
-  	  	 	btnScale.addActionListener(this);     	  	 	
+  	  	 	btnScale.addActionListener(this); 
+  	  	 	
+  	  	 editToolBar.add(btnRegion);
+        	btnRegion.removeListeners();
+        	btnRegion.setCommand(cmdRegion);
+        	btnRegion.addActionListener(this);  	  	 	
   				
   		return editToolBar;
   	}
