@@ -74,8 +74,8 @@ public class PrepViewState extends ViewState implements Serializable {
         axisMarkSize = 0.5;
         axisVisible = true;
         axisAtBaricenter = false;
-        axisXPosition = 1.0;
-        axisYPosition = 1.0;
+        axisXPosition = 0.0;
+        axisYPosition = 0.0;
         axisZPosition = 0.0;
     }
     

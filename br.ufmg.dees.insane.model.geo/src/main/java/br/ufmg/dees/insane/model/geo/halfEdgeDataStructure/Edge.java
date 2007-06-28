@@ -1,7 +1,8 @@
 package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 
-import java.awt.Shape;
 import java.io.Serializable;
+
+import br.ufmg.dees.insane.util.geometry.Curve;
 
 
 public class Edge implements Serializable{
@@ -13,7 +14,7 @@ public class Edge implements Serializable{
 	private HalfEdge leftHalfEdge;
 	private Vertex vStart;
 	private Vertex vEnd;
-	private Shape shapeCurve = null;
+	private Curve shapeCurve = null;
 	
 	/** The constructor
 	 * 
@@ -169,14 +170,14 @@ public boolean compareEdges(Edge edge){
 	/**
 	 * @return the shapeCurve
 	 */
-	public Shape getShapeCurve() {
+	public Curve getShapeCurve() {
 		return shapeCurve;
 	}
 
 	/**
 	 * @param shapeCurve the shapeCurve to set
 	 */
-	public void setShapeCurve(Shape shapeCurve) {
+	public void setShapeCurve(Curve shapeCurve) {
 		this.shapeCurve = shapeCurve;
 	}
 	

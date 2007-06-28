@@ -32,7 +32,6 @@ import java.awt.BasicStroke;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Polygon;
-import java.awt.Shape;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
@@ -56,8 +55,6 @@ import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.QuadCurveDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
-import br.ufmg.dees.insane.model.geo.GeoControlPoint;
-import br.ufmg.dees.insane.model.geo.GeoQuadCurve;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
@@ -75,6 +72,8 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * The geometric controller for the half-edge model.
@@ -351,22 +350,17 @@ public class PrepGeoController implements Controller {
     /** Adds objects in the half-edge model and in a list of drawings */
     public void add(Object obj)
     {
-    	Point p;
+//    	this.view.getDrawingArea().setRepainting(true);
+//    	if (obj instanceof IPoint3d)
+//    	{
+//    		IPoint3d ctrl = (IPoint3d)obj;
+//        	Point pCrtl1 = InquiryView.getPointTransformed(this.view,ctrl); 
+//            int size =  this.state.getVertexViewState().getMarkSize();
+//            byte type = this.state.getVertexViewState().getCtrlType();
+//       	    ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,ctrl));
+//       	    this.view.getDrawingArea().repaint();
+//    	}
 
-		if (obj instanceof GeoControlPoint) 
-		{
-			GeoControlPoint gcp = (GeoControlPoint)obj;
-			
-            if(!this.contains(gcp.getCPCoords())) 
-            {
-   	            this.getModel().getCrtlPointsList().add(gcp);
-   	            p = InquiryView.getPointTransformed(this.view,gcp.getCPCoords());
-                int size =  this.state.getVertexViewState().getMarkSize();
-                byte type = this.state.getVertexViewState().getCtrlType();
-   	            ctrlptDrawList.add(new MarkDraw (p,"",size,(byte)1,type,gcp));
-   	        }
-		}
-		
     }// end Add
     
   
@@ -377,24 +371,7 @@ public class PrepGeoController implements Controller {
     {
       PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
       Vertex vert;
-      GeoControlPoint ctrl;
-      Point p;
       
-      
-      //------------------------------------------------------------------------
-      // Control Points
-       ctrlptDrawList = new ArrayList<Draw>(); 
-      ListIterator itr_crtl = model.getCrtlPointsList().listIterator();
-      while (itr_crtl.hasNext())
-      {
-    	  ctrl = (GeoControlPoint)itr_crtl.next();
-      	  p = InquiryView.getPointTransformed(this.view,ctrl.getCPCoords());
-          int size =  this.state.getVertexViewState().getMarkSize();
-          byte type = this.state.getVertexViewState().getCtrlType();
-          ctrlptDrawList.add(new MarkDraw (p,"",size,(byte)1,type,ctrl));
-      }
-      
-     
       //------------------------------------------------------------------------
       // Vertices
       pointsDrawList = new ArrayList<Draw>(); 
@@ -404,7 +381,7 @@ public class PrepGeoController implements Controller {
     	  vert = (Vertex)itr_vert.next();
     	  if(!this.state.getVertexViewState().getInvisibleList().contains(vert))
     	  {
-    		  p = InquiryView.getPointTransformed(this.view,vert.getCoords());
+    		  Point p = InquiryView.getPointTransformed(this.view,vert.getCoords());
               int size =  this.state.getVertexViewState().getMarkSize();
               byte type = this.state.getVertexViewState().getMarkType();
         	  pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,vert));
@@ -414,12 +391,10 @@ public class PrepGeoController implements Controller {
       
       //------------------------------------------------------------------------
       // Edges
-      linesDrawList = new ArrayList<Draw>();
-      quadsDrawList = new ArrayList<Draw>();
+      linesDrawList   = new ArrayList<Draw>();
+      quadsDrawList   = new ArrayList<Draw>();
+      ctrlptDrawList  = new ArrayList<Draw>();
       Edge edge;
-      GeoQuadCurve quadCurve;
-	  Point p1, p2, pCrtl1; // pCrtl2;
-	  Shape shapeCurve = null;
 	  
 	  ListIterator itr_edge = plnSub.getEdgeList().listIterator();
 	  while (itr_edge.hasNext())
@@ -427,15 +402,20 @@ public class PrepGeoController implements Controller {
 		  edge = (Edge)itr_edge.next();
 		  if(!this.state.getEdgeViewState().getInvisibleList().contains(edge))
 		  {
-			  p1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
-			  p2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
+			  Point p1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
+			  Point p2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
 			  
-			  shapeCurve = edge.getShapeCurve();
-			  if (shapeCurve instanceof GeoQuadCurve) 
+			  Curve shapeCurve = edge.getShapeCurve();
+			  if (shapeCurve instanceof QuadraticCurve) 
 			  { 
-				  quadCurve = (GeoQuadCurve)shapeCurve;
-				  pCrtl1 = InquiryView.getPointTransformed(this.view,quadCurve.getGeoControlPoint().getCPCoords());
+				  QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
+				  Point pCrtl1 = InquiryView.getPointTransformed(this.view,quadCurve.getGeoControlPoint());
 				  quadsDrawList.add(new QuadCurveDraw(p1, pCrtl1, p2, edge));
+				  
+	              int size =  this.state.getVertexViewState().getMarkSize();
+	              byte type = this.state.getVertexViewState().getCtrlType();
+	   	          ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,quadCurve.getGeoControlPoint()));
+				  
 			  }
 			  else
 			  {
@@ -653,7 +633,6 @@ public class PrepGeoController implements Controller {
     public List removeSelection()
     {
         ArrayList<ArrayList> sel = new ArrayList<ArrayList>();
-        ArrayList<GeoControlPoint> ctrlRemoved = new ArrayList<GeoControlPoint>();
         
         HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
         OpEulerKVFS opKVFS = new OpEulerKVFS(mdlDataStructure);
@@ -665,7 +644,6 @@ public class PrepGeoController implements Controller {
         LineDraw ld;
         AreaGPDraw fd;
         QuadCurveDraw qd;
-        GeoControlPoint gcp;
         int index;
         
         ListIterator itr = pointsDrawList.listIterator();
@@ -683,22 +661,7 @@ public class PrepGeoController implements Controller {
             }
         } 
         
-        ListIterator ctr = ctrlptDrawList.listIterator();
-        while(ctr.hasNext())
-        {
-            pd = (MarkDraw)ctr.next();
-            if (pd.isSelected())
-            {
-            	gcp = (GeoControlPoint)pd.getRepresents();
-				index = selections.indexOf(pd.getRepresents());
-				selections.remove(index);
-				ctrlRemoved.add(gcp);
-				model.getCrtlPointsList().remove(gcp);
-				sel.add(ctrlRemoved);
-                obj = gcp;
-            }
-        }         
-        
+               
 		ListIterator lns = linesDrawList.listIterator();
 		while(lns.hasNext())
 		{
@@ -763,7 +726,7 @@ public class PrepGeoController implements Controller {
 		while(pts.hasNext()) 
 		{
 			draw = (Draw)pts.next();
-			pt = ((GeoControlPoint)draw.getRepresents()).getCPCoords();
+			pt = ((IPoint3d)draw.getRepresents());
 			if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
 			{
 				lastCtrlPoint = pt;

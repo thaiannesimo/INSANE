@@ -38,7 +38,6 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.model.geo.GeoQuadCurve;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
@@ -51,6 +50,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  *
@@ -68,8 +68,8 @@ public class FaceTools {
 	public static LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList)
 	{
 		// ETAPA 1:
-		// Monta uma lista com os vértices, na sequência em que as arestas
-		// foram selecionadas. O primeiro vértice é o vStart da primeira
+		// Monta uma lista com os vï¿½rtices, na sequï¿½ncia em que as arestas
+		// foram selecionadas. O primeiro vï¿½rtice ï¿½ o vStart da primeira
 		// aresta.
 		Vertex vFirst = null;
 		Vertex vLast = null;
@@ -135,9 +135,9 @@ public class FaceTools {
 
 		//......................................................................
 		// ETAPA 2:
-		// Monta a lista de half edges que irá compor o Loop da face.
-		// É calculado o produto vetorial para verificar o sentido
-		// que as arestas foram selecionadas (horário ou anti-horário).
+		// Monta a lista de half edges que irï¿½ compor o Loop da face.
+		// ï¿½ calculado o produto vetorial para verificar o sentido
+		// que as arestas foram selecionadas (horï¿½rio ou anti-horï¿½rio).
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		Vertex vI, vF;
@@ -284,19 +284,15 @@ public class FaceTools {
 				
 				edge = halfEdgesLoop.get(j).getEdge();
 
-				if (edge.getShapeCurve() instanceof GeoQuadCurve) 
+				if (edge.getShapeCurve() instanceof QuadraticCurve) 
 				{ 
-					GeoQuadCurve curve = (GeoQuadCurve)edge.getShapeCurve();
-					p1 = InquiryView.getPointTransformed(view,curve.getGeoControlPoint().getCPCoords());
+					QuadraticCurve curve = (QuadraticCurve)edge.getShapeCurve();
+					p1 = InquiryView.getPointTransformed(view,curve.getGeoControlPoint());
 					p2 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(heNext).getVertex().getCoords());
 					gPath.quadTo((float)p1.x, (float)p1.y, (float)p2.x, (float)p2.y);
-					//System.out.print("Aresta : " + edge.getId() + " curva");
-					//System.out.println("   entre vertices " + halfEdgesLoop.get(j).getVertex().getId() + "  e  " + halfEdgesLoop.get(heNext).getVertex().getId());
 				}
 				else
 				{
-					//System.out.print("Aresta " + edge.getId() + " reta");
-					//System.out.println("   final no vertice " + halfEdgesLoop.get(heNext).getVertex().getId());
 					p2 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(heNext).getVertex().getCoords());
 					gPath.lineTo((float)p2.x, (float)p2.y);
 				}  

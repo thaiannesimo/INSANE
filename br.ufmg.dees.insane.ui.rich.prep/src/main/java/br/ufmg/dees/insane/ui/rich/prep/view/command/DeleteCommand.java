@@ -30,7 +30,6 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.GeoControlPoint;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
@@ -95,7 +94,6 @@ public class DeleteCommand implements Command, Cloneable {
     {
     	ArrayList subListObj;
     	Object obj;
-    	GeoPrepModel mdl = controller.getModel();
     	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
@@ -116,11 +114,6 @@ public class DeleteCommand implements Command, Cloneable {
             	{
             		Vertex v = (Vertex)obj;
             		if (!plnSub.getVertexList().contains(v)) { opMVFS.addVertex(v); }
-            	}
-            	if (obj instanceof GeoControlPoint)
-            	{
-            		GeoControlPoint gcp = (GeoControlPoint)obj;
-            		if (!mdl.getCrtlPointsList().contains(gcp)) { mdl.getCrtlPointsList().add(gcp); }
             	}
             	
             	if (obj instanceof Edge)

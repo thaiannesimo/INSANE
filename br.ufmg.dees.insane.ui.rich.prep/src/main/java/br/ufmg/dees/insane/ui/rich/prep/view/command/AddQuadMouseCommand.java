@@ -30,8 +30,6 @@ import java.awt.geom.Point2D;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.GeoControlPoint;
-import br.ufmg.dees.insane.model.geo.GeoQuadCurve;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -41,6 +39,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /** The AddQuadMouse command.
  *
@@ -55,10 +54,9 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 	private PrepGeoController controller;
 	private DrawingArea da;
 	private int clicks = 0;
-	private GeoControlPoint gcp;
-	private IPoint3d p3d1, p3d2, p3d;
+	private IPoint3d p3d1, p3d2, p3d, gcp;
 	private Vertex vIni, vFin;
-	private GeoQuadCurve quadCurve;
+	private QuadraticCurve quadCurve;
 	private Edge edgeCurve;
 	private HalfEdgePrepModel modelHE;
 
@@ -102,21 +100,21 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 			
 			if (!controller.containsControl(p3d))
 			{ 
-				gcp = new GeoControlPoint(p3d); 
-				controller.add(gcp);
+				gcp = p3d; 
 			}
 			else
 			{ 
-				gcp =  new GeoControlPoint(controller.getLastCtrlPoint()); 
+				gcp =  controller.getLastCtrlPoint(); 
 			}
+			
 			frame.getStatusBar().addText("Control point created: ");
 			PreviewQuadCommand pq = new PreviewQuadCommand(intFrame);
+			da.repaint();
 			pq.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
-			pq.setCtrlPoint(da.getViewPoint(gcp.getCPCoords().x, gcp.getCPCoords().y));
+			pq.setCtrlPoint(da.getViewPoint(gcp.x, gcp.y));
 			da.setMovedCommand(pq);
 			da.setRepainting(true);
 			controller.getModel().update();
-			//da.repaint();
 			frame.getStatusBar().addText("Specify final point.");
 		}
 		else
@@ -129,7 +127,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 				da.setMovedCommand(null);
 				da.setRepainting(false);
 				da.setShape(null);
-				quadCurve = new GeoQuadCurve(p3d1, gcp, p3d2);
+				quadCurve = new QuadraticCurve(p3d1, gcp, p3d2);
 				
 				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 				edgeCurve = opMEV.makeEdge(vIni, vFin);
