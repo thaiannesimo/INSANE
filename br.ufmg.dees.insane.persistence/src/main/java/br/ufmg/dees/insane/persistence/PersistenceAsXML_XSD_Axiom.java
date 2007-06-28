@@ -218,7 +218,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 
 	/**  The OMElement (root xml element=insane) which will be serialized.	 */
 	protected static OMElement docOutput;	
-	public static OMDocument docElement = null;
+	//public static OMDocument docElement = null;
 
 	/**
 	 *  Returns the Model of this application.
@@ -261,8 +261,8 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 	 *  The AXIOM (Axis2 api) is used to handle the reading of the xml
 	 *  
 	 *  Implemented by Luciana at 22/05/07
-	 */
-	@SuppressWarnings("static-access")
+	 */	
+	@SuppressWarnings("static-access")	 
 	public void fillInsaneFromFile(String fileName) throws Exception{	    	
 
 		// All the classes which will be instantiated are declared here
@@ -331,7 +331,8 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 			}
 			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("EquilibriumPath")){
 				solution = new EquilibriumPath();
-			}					
+			}		
+			else throw new Exception("Invalid Solution Class");
 			String text;
 			// Read "<NumMaxSteps ...>"
 			OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns,"NumMaxSteps"));
@@ -371,7 +372,8 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 				}
 				else if ((stepElement.getAttributeValue(new QName(null,"class"))).trim().equals("OrthogonalResidueStandardNewtonRapson")){
 					step = new OrthogonalResidueStandardNewtonRapson();
-				}	
+				}
+				else throw new Exception("Invalid Step Class");
 				xmlElement = stepElement.getFirstChildWithName(new QName(ns,"NumMaxIterations"));
 				if (!(xmlElement==null)){
 					text = xmlElement.getText().trim();
@@ -442,6 +444,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 						else if (isClass.equals("WorkControl")) {
 							is = new WorkControl();
 						}
+						else throw new Exception("Invalid IterativeStrategy Class");
 
 //						================================ doubt note: ====================================
 						//	Read "<LoadFactor ...>"
@@ -483,6 +486,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 				if ((modelElement.getAttributeValue(new QName(null,"class"))).trim().equals("FemModel")){					
 					model = new FemModel();
 				}
+				else throw new Exception("Invalid Model Class");
 			}// end of if (!(modelElement==null)){
 
 			// Read "<ProblemDriver ...>"
@@ -526,6 +530,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 				else if (text.equals("GeometricallyNonLinearSolidMech")) {
 					probDriver = new GeometricallyNonLinearSolidMech();
 				}
+				else throw new Exception("Invalid ProblemDriver");
 				model.setProblemDriver(probDriver);
 			}// end of if (!(xmlElement==null))
 
@@ -683,6 +688,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 						model.add(globAnl);
 					}
 				}
+				else throw new Exception("Invalid GlobalAnalysisModel");
 				globAnl = model.getAnalysisModel(text);
 				model.setGlobalAnalysisModel(globAnl);
 			} // end of if (!(xmlElement==null))
@@ -831,6 +837,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("PolarVonMises")) {
 							mat = new PolarVonMises();
 						}
+						else throw new Exception("Invalid Material Class");
 						mat.setLabel(materialNode.getAttributeValue(new QName(null,"label")).trim());
 						// read Material elements
 						// Read "<Elasticity ...>"
@@ -1060,6 +1067,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 											model.add(cm);
 										}
 									}
+									else throw new Exception("Invalid PointConstitutiveModel");
 									degenerationPoint.setCm(model.getConstitutiveModel(text));
 								} // end of Read "<PointConstitutiveModel ...>"
 								// Read "<PointAnalysisModel ...>"
@@ -1108,6 +1116,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 											model.add(cpm);
 										}
 									}
+									else throw new Exception("Invalid PointAnalysisModel");
 									degenerationPoint.setContinuousPointModel((ContinuousPointModel) model.getContinuousPointModel(text));											
 								} // end of Read "<PointAnalysisModel ...>"
 								// Read "<PointMaterial ...>"
@@ -1530,6 +1539,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 							elm.setShape(model.getShape("LinearCubic1DCart"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						}
+						else throw new Exception("Invalid Element Class");
 						elm.setLabel(elementNode.getAttributeValue(new QName(null,"label")).trim());
 						//	Read "<Incidence ...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns,"Incidence"));
@@ -1573,6 +1583,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 									model.add(cm);
 								}
 							}
+							else throw new Exception("Invalid ConstitutiveModel");
 							cm = model.getConstitutiveModel(text);
 							elm.setConstitutiveModel(cm);							
 						}// end of Read "<ConstitutiveModel>"
@@ -1748,6 +1759,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 									model.add(anl);
 								}
 							}
+							else throw new Exception("Invalid AnalysisModel Element");
 							elm.setAnalysisModel(model.getAnalysisModel(text));
 						}// end of Read "<AnalysisModel>"
 					model.add(elm);
@@ -1822,10 +1834,10 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 		}// end of LoadCombinationsElement		
 
 	} catch (Exception e) {
-		System.out.println("Error reading file.");
+		System.out.println("Error at the xml file.");
 		System.out.println(e.getLocalizedMessage());
 		//System.exit(1); 
-		throw new Exception("Error reading file.\n"+e.getLocalizedMessage());
+		throw new Exception("Error at the xml file.\n"+e.getLocalizedMessage());
 	}
 }
 // END OF FILLMODELFROMFILE**********************************************************
@@ -2326,6 +2338,7 @@ public void fillFileFromModel() {
 				elmDegeneration.addChild(elmSectionProps);						
 
 				GeometricProperties props = dg.getGeometricProperties();
+				// porque não pega o label??????
 
 				// Creating elements "SectionArea"
 				if (props.getArea() != 0) {
@@ -2908,7 +2921,7 @@ public OMElement readXmlFile(String filename) throws Exception{
 
 		// create the document element to send to the webservice (read from the file)!
 		OMElement elem =  builder.getDocumentElement(); 
-		docElement=builder.getDocument();
+		//docElement=builder.getDocument();
 		return elem;
 	}
 	catch (Exception e) {

@@ -19,8 +19,11 @@ import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 public class TesterLu {
 	public static void main(String[] args) {
-		 String fileName="kelson1_xsd";
+		 //String fileName="kelson1_xsd";
 		//String fileName="FlexPuraEquilQ8EPlast_xsd";
+		//String fileName="cow8een"; //(invalid element class)
+		//		String fileName="bfs64esa"; //(demorou uns 10min)
+		String fileName="q816esaci"; // demorou uns 5min
         try{
         	Solver_XSD_WS.solveInsane(fileName);
         	 System.out.println("File: "+fileName+" solved! ");

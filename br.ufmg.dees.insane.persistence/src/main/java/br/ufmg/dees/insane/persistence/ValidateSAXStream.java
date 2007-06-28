@@ -83,7 +83,7 @@ public class ValidateSAXStream {
 	        ValidatorHandler vh = getValidatorHandler();
 	        //key is to set "ValidatorHandler" as ContentHandler for the 
 	        //SAXDriver so that SAX event can be validated by this "ValidatorHandler"
-	        reader.setContentHandler(vh);
+	        reader.setContentHandler(vh); 
 	        reader.parse(xml);
 	    }
 	    
@@ -95,7 +95,7 @@ public class ValidateSAXStream {
 	        //Schema acts as a factory to create Validator or ValidatorHandler
 	        //create ValidatorHandler which is capable of validating SAX events
 	        ValidatorHandler vh = compiledSchema.newValidatorHandler();
-	        //set Error Hanlder for reporting errors
+	        //set Error Handler for reporting errors
 	        vh.setErrorHandler(new MyErrorHandler());
 	        //pass the output of ValidatorHandler to registered ContentHandler
 	        //vh.setContentHandler(new ContentHandlerImpl());        
