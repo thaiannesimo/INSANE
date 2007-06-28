@@ -1,9 +1,35 @@
+/*
+ *  INSANE - Interactive Structural Analysis Environment
+ *
+ *  Copyright (C) 2003-2006
+ *  Universidade Federal de Minas Gerais
+ *  Escola de Engenharia
+ *  Departamento de Engenharia de Estruturas
+ *
+ *  Author's email :    insane@dees.ufmg.br
+ *  Author's website :  http://insane.dees.ufmg.br
+ *
+ *  This program is free software; you can redistribute it and/or
+ *  modify it under the terms of the GNU General Public License
+ *  as published by the Free Software Foundation; either version 2
+ *  of the License, or any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program; if not, write to the Free Software
+ *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.web;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.*;
 
 import javax.servlet.http.HttpServletResponse;
 
@@ -81,17 +107,16 @@ public abstract class UploadResult extends BasePage {
 
 			//	create the stub to the InsaneServer at LocalHost (locally)
 			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
-			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
-
+			
 			//	Increase the time out when sending large attachments
 			//  needed when moving from java 1.5 to 1.6
-			stub._getServiceClient().getOptions().setTimeOutInMilliSeconds(200000);
+			stub._getServiceClient().getOptions().setTimeOutInMilliSeconds(1200000);// 20min
 
 			// create the request (= service method name) VIA STUB
 			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved req= new br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved();
 
 			//	getting the file to send....	
-			String fileName = getFilesFolder()+File.separator+getUploadFileName();
+			String fileName = getFilesFolder()+File.separator+FilesUtils.getDownName(getUploadFileName());
 
 			//	create the document element to send to the webservice (read from the file)!
 			OMElement elem2 =  AxiomUtils.readXmlFile(fileName);
@@ -99,7 +124,7 @@ public abstract class UploadResult extends BasePage {
 			// setting the document at the stub 
 			req.setParam0(elem2);
 			//	the short name, without path
-			req.setParam1(getUploadFileName());
+			req.setParam1(FilesUtils.getDownName(getUploadFileName()));
 
 			//	 invoking the service and getting the response .... via STUB
 			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolvedResponse res = stub.getModelSolved(req);
@@ -158,8 +183,24 @@ public abstract class UploadResult extends BasePage {
 					xmllista.add(fr);	
 				}
 
-			}
-			getSolvePage().setIsnFiles(isnlista);
+			} 
+			Collections.sort(isnlista, new Comparator() {
+				public int compare(Object o1, Object o2) {
+
+					String s1 = ((FileResult) o1).getName();
+					String s2 = ((FileResult) o2).getName();
+					return s1.compareTo(s2);
+				}
+			});
+			Collections.sort(xmllista, new Comparator() {
+				public int compare(Object o1, Object o2) {
+
+					String s1 = ((FileResult) o1).getName();
+					String s2 = ((FileResult) o2).getName();
+					return s1.compareTo(s2);
+				}
+			});
+	        getSolvePage().setIsnFiles(isnlista);
 			getSolvePage().setXmlFiles(xmllista);
 			getSolvePage().setInputFileName(getUploadFileName());
 			getSolvePage().setWSstatus("OK!!! Runned by the Insane Service!");

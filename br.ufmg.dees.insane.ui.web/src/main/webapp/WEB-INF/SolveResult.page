@@ -7,7 +7,12 @@
 
 <asset name="stylesheet" path="css/insane1.css"/>
 
+<inject property="xmlPage" type="page" object="SeeXmlFile"/>	
+<inject property="errorPage" type="page" object="Error"/>	
+<inject property="filesFolder" type="meta" object="UploadClient_filesFolder" />	
+
 <property name="isnFiles" persist="client"/>
+<property name="inputFileName" persist="client"/>
 <property name="currentOption"/>
 
 	<component id="IsnFilesList" type="For">
@@ -40,8 +45,13 @@
 
 	<component id="itemDownload2" type="ServiceLink">
 		<binding name="service" value="literal:fileService" />
-		<binding name="parameters" value="currentOption2.relativePath" />
+		<binding name="parameters" value="currentOption2.path" />
 	</component>
+	
+	<component id="seeXml" type="DirectLink">
+  	<binding name="listener" value="listener:onClickSee" />
+  	<binding name="parameters" value="currentOption2.path" />
+  </component>	
 	
 	<component id="InputFileName" type="Insert">
 		<binding name="value" value="inputFileName" />

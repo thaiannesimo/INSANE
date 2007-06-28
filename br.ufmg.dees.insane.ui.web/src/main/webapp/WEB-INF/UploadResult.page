@@ -48,6 +48,10 @@
    <component id="solveForm" type="Form">
    <binding name="listener" value="listener:onSOLVE" />
   </component>
+  
+  <component id="InsaneWSLink" type="PageLink">
+  	<binding name="page" value="literal:InsaneWS" />
+  </component>
 
   <component id="goHomeLink" type="PageLink">
   	<binding name="page" value="literal:Home" />

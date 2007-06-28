@@ -1,3 +1,28 @@
+/*
+ *  INSANE - Interactive Structural Analysis Environment
+ *
+ *  Copyright (C) 2003-2006
+ *  Universidade Federal de Minas Gerais
+ *  Escola de Engenharia
+ *  Departamento de Engenharia de Estruturas
+ *
+ *  Author's email :    insane@dees.ufmg.br
+ *  Author's website :  http://insane.dees.ufmg.br
+ *
+ *  This program is free software; you can redistribute it and/or
+ *  modify it under the terms of the GNU General Public License
+ *  as published by the Free Software Foundation; either version 2
+ *  of the License, or any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program; if not, write to the Free Software
+ *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.web;
 
 import java.io.BufferedReader;
@@ -50,9 +75,14 @@ public class FilesUtils {
 		}
 	}
 
-	public static byte[] loadImage(String imageName, String filesFolder) {
+	/** 
+	 * 
+	 * @param fileName the full path to the file, with the name included.
+	 * @return the file in binary data
+	 */
+	public static byte[] loadBin(String fileName) {
 		try {
-			FileInputStream input = new FileInputStream(new File(filesFolder, imageName));
+			FileInputStream input = new FileInputStream(new File(fileName));
 			ByteArrayOutputStream output = new ByteArrayOutputStream();
 			byte buf[] = new byte[1024];
 			for (;;) {
@@ -70,7 +100,10 @@ public class FilesUtils {
 	public static String readTxtFile(String fileName, String filesFolder){
 		String result="";
 		try {
-			BufferedReader in = new BufferedReader(new FileReader(filesFolder+ File.separator+fileName));
+			String fullFileName="";
+			if (filesFolder.equals("")) fullFileName=fileName;
+			else fullFileName=filesFolder+ File.separator+fileName;
+			BufferedReader in = new BufferedReader(new FileReader(fullFileName));
 			String texto;  
 			while( ( texto = in.readLine()) != null )
 			{
@@ -102,13 +135,24 @@ public class FilesUtils {
 		return modelName;
 	}
 	
-//	 returns the file short name to download window
+//	 returns the file short name to download window (name.ext without path)
 	protected static String getDownName(String fileName){
 		String modelName="";
 		int index =fileName.lastIndexOf(File.separator);
-		if (index>0) modelName = fileName.substring(index+1, fileName.length());
+		int index2 =fileName.lastIndexOf("\\");
+		if (index>0) {
+			modelName = fileName.substring(index+1, fileName.length());
+		}
+		else if (index2>0) {
+			// the IE sends the file separator of the user, not of the server one!!!!
+			modelName = fileName.substring(index2+1, fileName.length());
+			}		
+		else modelName=fileName;
 		return modelName;
 	}
 
-
+	//	 replaces the file name sufix
+	protected static String replaceFileSufix(String fileName, String sufix){		
+		return fileName.substring(0, fileName.lastIndexOf(".")+1)+sufix;
+	}
 }

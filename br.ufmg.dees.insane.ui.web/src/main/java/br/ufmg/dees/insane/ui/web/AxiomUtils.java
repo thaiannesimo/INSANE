@@ -7,7 +7,7 @@
  *  Departamento de Engenharia de Estruturas
  *
  *  Author's email :    insane@dees.ufmg.br
- *  Author's website :  http://www.dees.ufmg.br/insane
+ *  Author's website :  http://insane.dees.ufmg.br
  *
  *  This program is free software; you can redistribute it and/or
  *  modify it under the terms of the GNU General Public License

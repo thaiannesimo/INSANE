@@ -12,6 +12,7 @@
 
 <asset name="stylesheet" path="css/insane1.css"/>
 
+
   <component id="uploadForm" type="Form">
    <binding name="listener" value="listener:onOk" />
   </component>
@@ -19,5 +20,18 @@
   <component id="upload" type="Upload">
    <binding name="file" value="file" />
   </component>
+  
+  <component id="download" type="ServiceLink">
+		<binding name="service" value="literal:fileService" />
+		<binding name="parameters" value="ognl:getXmlSchemaPath()" />
+	</component>
+	
+	<component id="xmlSchema" type="ServiceLink">
+		<binding name="service" value="literal:image" />
+		<binding name="parameters" value="ognl:getXmlSchemaPath()" />
+	</component>
 
+  <component id="InsaneWSLink" type="PageLink">
+  	<binding name="page" value="literal:InsaneWS" />
+  </component>
 </page-specification>
