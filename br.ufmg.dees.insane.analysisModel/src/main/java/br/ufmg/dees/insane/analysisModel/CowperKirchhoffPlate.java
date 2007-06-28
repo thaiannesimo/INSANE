@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing analysis model referring to the
- *  triagular plate-bending element nonconforming of 
+ *  triagular plate-bending element conforming of 
  *  three nodes developed by Cowper, Kosko, Lindberg and Olson, 
  *  called Cowper triangle.
  * @author Samir
