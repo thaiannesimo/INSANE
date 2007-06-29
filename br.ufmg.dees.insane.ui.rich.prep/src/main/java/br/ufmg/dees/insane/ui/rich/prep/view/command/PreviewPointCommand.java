@@ -89,7 +89,8 @@ public class PreviewPointCommand implements Command {
     public void execute() {
         try
         {
-            da.setShape(new Rectangle2D.Double(da.getViewPoint().x,da.getViewPoint().y,10,10));
+        	po = da.getViewPoint();
+            da.setShape(new Rectangle2D.Double(po.x,po.y,10,10));
         }
         catch (NullPointerException e)
         {
@@ -112,11 +113,11 @@ public class PreviewPointCommand implements Command {
      */
     public void redo() {}
 
-	public Point getPo() {
-		return po;
-	}
+    
+//  ****************************************************************************   
 
-	public void setPo(Point po) {
+    /** Sets the Point to be drawed. */
+	public void setInitialPoint(Point po) {
 		this.po = po;
 	}
     

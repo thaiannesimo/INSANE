@@ -116,6 +116,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiGridSpacing", "Grid..."},
 		{"uiDrawingArea", "Drawing Area..." },
 		{"uiVEF","Vertex / Edge / Face..." },
+		{"uiColors", "Colors..."},
 			
 		// Menu Draw
 		{"uiMnuDraw", "Draw"},
@@ -313,6 +314,18 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAxis_msg4", "At model's baricenter"},
 		{"dlgAxis_msg5", "Size"},
 		{"dlgAxis_msg6", "Features"},
+		
+		// Colors Dialog
+		{"dlgColors_msg1",  "Colors Settings"},
+		{"dlgColors_msg2",  "Colors"},
+		{"dlgColors_msg3",  "Elements"},
+		{"dlgColors_msg4",  " Vertex"},
+		{"dlgColors_msg5",  " Control Points"},
+		{"dlgColors_msg6",  " Edges"},
+		{"dlgColors_msg7",  " Faces"},
+		{"dlgColors_msg8",  " Id Faces"},
+		{"dlgColors_msg9",  " Drawing Area"},
+		{"dlgColors_msg10", " Grid"},
 		
 		
 		

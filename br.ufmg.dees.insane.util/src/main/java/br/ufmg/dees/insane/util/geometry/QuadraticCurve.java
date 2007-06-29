@@ -1,8 +1,15 @@
 package br.ufmg.dees.insane.util.geometry;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.IPoint3d;
 
-public class QuadraticCurve extends Curve {
+/**
+ * A class representing a quadratic curve.
+ * @author	Ferreira, Reginaldo & Pitangueira, Roque
+ * @since   28/04/2007
+ */
+public class QuadraticCurve extends Curve  implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	private IPoint3d pIni;

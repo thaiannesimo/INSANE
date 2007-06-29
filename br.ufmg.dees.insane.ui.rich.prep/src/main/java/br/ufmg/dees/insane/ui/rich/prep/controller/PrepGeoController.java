@@ -70,7 +70,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKVFS;
-import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
@@ -92,11 +91,13 @@ public class PrepGeoController implements Controller {
     private ArrayList<Draw> holesDrawList;
     private ArrayList<Draw> quadsDrawList;
     private ArrayList<Draw> cubicsDrawList;
+	private ArrayList<IPoint3d> ctrlPointsTempList;
     private ArrayList<Object> selections;
     private PrepViewState state;
     private GeometricTransformation geoTransform;
 	private Vertex baricenter; 
 	private IPoint3d lastCtrlPoint;
+
     
     
 //  ****************************************************************************
@@ -116,6 +117,7 @@ public class PrepGeoController implements Controller {
         this.holesDrawList = new ArrayList<Draw>();
         this.quadsDrawList = new ArrayList<Draw>();
         this.cubicsDrawList = new ArrayList<Draw>();
+    	this.ctrlPointsTempList = new ArrayList<IPoint3d>();
         this.selections  = new ArrayList<Object>();
         this.baricenter = new Vertex("", new IPoint3d(0,0,0));
         this.state = (PrepViewState)this.view.getViewState();
@@ -350,15 +352,18 @@ public class PrepGeoController implements Controller {
     /** Adds objects in the half-edge model and in a list of drawings */
     public void add(Object obj)
     {
-//    	this.view.getDrawingArea().setRepainting(true);
 //    	if (obj instanceof IPoint3d)
 //    	{
 //    		IPoint3d ctrl = (IPoint3d)obj;
-//        	Point pCrtl1 = InquiryView.getPointTransformed(this.view,ctrl); 
-//            int size =  this.state.getVertexViewState().getMarkSize();
-//            byte type = this.state.getVertexViewState().getCtrlType();
-//       	    ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,ctrl));
-//       	    this.view.getDrawingArea().repaint();
+//    		
+//    		if (!this.ctrlPointsTempList.contains(ctrl))
+//    		{
+//    			ctrlPointsTempList.add(ctrl);
+//    			Point pCrtl = InquiryView.getPointTransformed(this.view,ctrl); 
+//    			int size =  this.state.getVertexViewState().getMarkSize();
+//    			byte type = this.state.getVertexViewState().getCtrlType();
+//    			ctrlptDrawList.add(new MarkDraw (pCrtl,"",size,(byte)1,type,ctrl));
+//    		}
 //    	}
 
     }// end Add
@@ -987,32 +992,31 @@ public class PrepGeoController implements Controller {
         				return;
         			}
         		}
-        	}
-
-        	HoleGPDraw drawHole;
-        	ListIterator hls = holesDrawList.listIterator();
-        	while(hls.hasNext())
-        	{
-        		drawHole = (HoleGPDraw)hls.next();
-        		if (drawHole.contains(p))
-        		{
-        			if (drawHole.isSelected())
-        			{
-        				drawHole.setSelected(false);
-        				index = selections.indexOf(drawHole);
-        				selections.remove(index);
-        				return;
-        			}
-        			else
-        			{
-        				drawHole.setSelected(true);
-        				selections.add(drawHole);
-        				return;
-        			}
-        		}
         	}	
         }// selection faces
-		
+        
+    	HoleGPDraw drawHole;
+    	ListIterator hls = holesDrawList.listIterator();
+    	while(hls.hasNext())
+    	{
+    		drawHole = (HoleGPDraw)hls.next();
+    		if (drawHole.contains(p))
+    		{
+    			if (drawHole.isSelected())
+    			{
+    				drawHole.setSelected(false);
+    				index = selections.indexOf(drawHole);
+    				selections.remove(index);
+    				return;
+    			}
+    			else
+    			{
+    				drawHole.setSelected(true);
+    				selections.add(drawHole);
+    				return;
+    			}
+    		}
+    	}
     }
     
 //  ****************************************************************************
@@ -1303,78 +1307,6 @@ public class PrepGeoController implements Controller {
     	return this.pointsDrawList;
     }    
 	
-//	**************************************************************************** 
-	
-	/** 
-	 * The method find the max and minimum to x and y coordinates of the draw's points
-	 * @return limits the draw's limits
-	 */
-	public Rectangle2D.Double findMinMax()
-	{
-		PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-		List vertices = plnSub.getVertexList();
-		IMatrix m = new IMatrix(4,4);
-		m = geoTransform.getMatrix();
-		IMatrix pt = new IMatrix(1,4);
-		
-		double xMin = 0.0;
-		double yMin = 0.0;
-		double xMax = 0.0;
-		double yMax = 0.0;
-		
-		for(int i=0;i<vertices.size();i++){
-			pt.setElement(0,0,((IPoint3d)((Vertex)vertices.get(i)).getCoords()).x);
-			pt.setElement(0,1,((IPoint3d)((Vertex)vertices.get(i)).getCoords()).y);
-			pt.setElement(0,2,((IPoint3d)((Vertex)vertices.get(i)).getCoords()).z);
-			pt.setElement(0,3,1);
-			pt.mul(m);
-			
-			if(pt.getElement(0,0)<= xMin)
-				xMin = pt.getElement(0,0);
-			if(pt.getElement(0,1)<= yMin)
-				yMin = pt.getElement(0,1);
-			if(pt.getElement(0,0) >= xMax)
-				xMax = pt.getElement(0,0);
-			if(pt.getElement(0,1)>= yMax)
-				yMax = pt.getElement(0,1);
-		}
-		
-		yMin -= 0.5;
-		yMax += 0.5;
-		xMin -= 0.5;
-		xMax += 0.5;
-		
-		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
-		return limits;
-	}    
-    
-//  ****************************************************************************
-	  
-	// Samuel
-	public void fit2()
-	{
-		// Calculating bounds
-		if(view.getViewState().isDistort())
-		{
-			Rectangle2D.Double limits = findMinMax();
-			limits.x = limits.x - 0.5*limits.width;
-			limits.y = limits.y - 0.15*limits.height;
-			limits.width =  1.5*limits.width;
-			limits.height = 1.15*limits.height;
-			((PrepView)this.view).getDrawingArea().setZoom(limits);
-		}
-		else if(!view.getViewState().isDistort())
-		{
-			Rectangle2D.Double limits = findMinMax();
-			Rectangle2D.Double limAt = view.getViewState().getLimits();
-			limits.x = limits.x - 0.5*(limAt.width) ;
-			limits.y = limits.y - 0.35*(limits.height) ;
-			limits.width =  1.35*limits.width;
-			limits.height = 1.35*limits.height;
-			((PrepView)this.view).getDrawingArea().setZoom(limits);	
-		}
-	}   
-		
 //  ****************************************************************************    
     
 	/** Extends all the drawings in the drawing area. */
@@ -1442,6 +1374,21 @@ public class PrepGeoController implements Controller {
 	public IPoint3d getLastCtrlPoint() {
 		return lastCtrlPoint;
 	}
+
+//	****************************************************************************	
+	
+	/** Returns the ctrlPointsTempList. */
+	public ArrayList<IPoint3d> getCtrlPointsTempList() {
+		return ctrlPointsTempList;
+	}
+	
+	/** Clear the ctrlPointsTempList. */
+	public void clearCtrlPoints()
+	{
+		this.ctrlPointsTempList.clear();
+	}
+	
+	
 
 //  ****************************************************************************
 }// end of this class

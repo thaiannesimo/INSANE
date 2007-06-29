@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -54,11 +55,12 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 	private PrepGeoController controller;
 	private DrawingArea da;
 	private int clicks = 0;
-	private IPoint3d p3d1, p3d2, p3d, gcp;
-	private Vertex vIni, vFin;
+	private IPoint3d p3d1, p3d2, p3d, ctrl;
+	private Vertex vIni, vFin, vTemp;
 	private QuadraticCurve quadCurve;
 	private Edge edgeCurve;
 	private HalfEdgePrepModel modelHE;
+	private Boolean removeVtemp;
 
 //*****************************************************************************
 	
@@ -70,6 +72,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.removeVtemp = true;
 	}
 	
 //  ****************************************************************************
@@ -91,27 +94,31 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
 			controller.getModel().update();
-			//da.repaint();
-			frame.getStatusBar().addText("Specify the control point.");			
+			frame.getStatusBar().addText("Specify the control point.");
+			
 		}
 		else if (clicks % 3 == 2) 
 		{
 			p3d = new IPoint3d(po);
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    		vTemp = opMVFS.makeVertex(p3d);
+    		controller.getModel().update();
 			
-			if (!controller.containsControl(p3d))
+    		if (opMVFS.isNewVertex())	
 			{ 
-				gcp = p3d; 
+    			ctrl = p3d;
+    			removeVtemp = true;
 			}
 			else
 			{ 
-				gcp =  controller.getLastCtrlPoint(); 
+				ctrl =  vTemp.getCoords();
+				removeVtemp = false;
 			}
 			
 			frame.getStatusBar().addText("Control point created: ");
 			PreviewQuadCommand pq = new PreviewQuadCommand(intFrame);
-			da.repaint();
 			pq.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
-			pq.setCtrlPoint(da.getViewPoint(gcp.x, gcp.y));
+			pq.setCtrlPoint(da.getViewPoint(ctrl.x, ctrl.y));
 			da.setMovedCommand(pq);
 			da.setRepainting(true);
 			controller.getModel().update();
@@ -127,11 +134,14 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 				da.setMovedCommand(null);
 				da.setRepainting(false);
 				da.setShape(null);
-				quadCurve = new QuadraticCurve(p3d1, gcp, p3d2);
+				quadCurve = new QuadraticCurve(p3d1, ctrl, p3d2);
 				
 				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 				edgeCurve = opMEV.makeEdge(vIni, vFin);
 				edgeCurve.setShapeCurve(quadCurve);
+				
+				OpEulerKVFS opKVFS = new OpEulerKVFS(this.modelHE);
+				if (removeVtemp) { opKVFS.removeVertex(vTemp); }
 				
 				controller.compose();
 				da.repaint();
@@ -147,6 +157,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 				clicks--;
 			}
 		}
+		da.setClickedCommand(this);
 	}
 	
 //  ****************************************************************************

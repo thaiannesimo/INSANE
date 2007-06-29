@@ -114,6 +114,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiGridSpacing", "Grade..."},
 		{"uiDrawingArea", "Área de desenho..." },
 		{"uiVEF","Vértices / Arestas / Faces..." },
+		{"uiColors", "Cores..."},
 		
 		// Menu Draw
 		{"uiMnuDraw", "Desenhar"},
@@ -311,6 +312,19 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAxis_msg6", "Características"},
 		
 		
+		// Colors Dialog
+		{"dlgColors_msg1", "Atribuição de Cores"},
+		{"dlgColors_msg2",  "Cores"},
+		{"dlgColors_msg3",  "Elementos"},
+		{"dlgColors_msg4",  " Vértices"},
+		{"dlgColors_msg5",  " Pontos de Controle"},
+		{"dlgColors_msg6",  " Arestas"},
+		{"dlgColors_msg7",  " Faces"},
+		{"dlgColors_msg8",  " Id Faces"},
+		{"dlgColors_msg9",  " Área de desenho"},
+		{"dlgColors_msg10", " Grade"},
+		
+		
 //------------------------------------------------------------------------------
 //                            Commands
 //------------------------------------------------------------------------------
@@ -398,6 +412,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Command MakeHole
 		{"cmdRemoveHole_msg1", "Um furo na face "},
 		{"cmdRemoveHole_msg2", " foi removido."},
+		
+		
+		// 
 		
 
 		
