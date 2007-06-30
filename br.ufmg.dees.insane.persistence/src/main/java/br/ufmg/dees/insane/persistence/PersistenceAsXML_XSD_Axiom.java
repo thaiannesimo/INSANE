@@ -2338,7 +2338,7 @@ public void fillFileFromModel() {
 				elmDegeneration.addChild(elmSectionProps);						
 
 				GeometricProperties props = dg.getGeometricProperties();
-				// porque não pega o label??????
+				// porque nï¿½o pega o label??????
 
 				// Creating elements "SectionArea"
 				if (props.getArea() != 0) {
@@ -2684,6 +2684,30 @@ public void fillFileFromModel() {
 						}
 
 					} else {
+						OMElement elmElmDegeneration = fac.createOMElement("ElmDegeneration", null);
+						elmElmDegeneration.addAttribute("label", "" + dg.getLabel(), null);
+
+						elmElmDegenerationList.addChild(elmElmDegeneration);
+						//						 Creating elements "GeneralizedStrains"
+						OMElement elmSectionStrain = fac.createOMElement("GeneralizedStrains", null);
+						fmt.applyPattern("0.000E00");
+						IVector intvar = elm.getPointInternalVariables(dg);
+						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+							elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(intvar.getElement(i)))));
+							elmSectionStrain.addChild(fac.createOMText(" "));
+						}
+						elmElmDegeneration.addChild(elmSectionStrain);
+
+						// Creating elements "GeneralizedStresses"
+						OMElement elmSectionStress = fac.createOMElement("GeneralizedStresses", null);
+						fmt.applyPattern("0.000E00");
+						IVector dualintvar = (IVector) dg.mountDualInternalVariableVector(intvar);
+						for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
+							elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualintvar.getElement(i)))));
+							elmSectionStress.addChild(fac.createOMText(" "));
+						}
+						elmElmDegeneration.addChild(elmSectionStress);				
+						
 
 					}
 
@@ -2740,10 +2764,10 @@ public void fillFileFromModel() {
 		OMElement elmLoadCombinations = fac.createOMElement("LoadCombinations", null);
 		root.addChild(elmLoadCombinations);
 
-		ListIterator lcombs = model.getLoadCombinationsList().listIterator();
-		while (lcombs.hasNext()) {
+		//ListIterator lcombs = model.getLoadCombinationsList().listIterator();
+		//while (lcombs.hasNext()) {
 
-			lcomb = (LoadCombination) lcombs.next();
+			lcomb = (LoadCombination) model.getLoadCombinationsList().get(q);
 
 			// Creating DOM element "LoadCombination"
 			OMElement elmLoadCombination = fac.createOMElement("LoadCombination", null);
@@ -2764,7 +2788,7 @@ public void fillFileFromModel() {
 				elmLoadCombination.addChild(elmLoadCase);
 			}
 
-		}
+		
 		// End of creating elements "LoadCombination"
 
 		docOutput = root;
