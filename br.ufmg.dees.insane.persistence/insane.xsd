@@ -288,7 +288,7 @@
                 <xs:element ref="Incidence"/>
                 <xs:element ref="AnalysisModel"/>
                 <xs:element minOccurs="0" ref="IntegrationOrder"/>
-                <xs:element ref="ConstitutiveModel"/>
+                <xs:element minOccurs="0" ref="ConstitutiveModel"/>
                 <xs:element ref="ElmDegenerations"/>
                 <xs:element minOccurs="0" ref="IntVarLabels"/>
                 <xs:element minOccurs="0" ref="DualIntVarLabels"/>
