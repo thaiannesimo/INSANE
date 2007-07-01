@@ -116,6 +116,34 @@ public class AxiomUtils {
 		}   		
 		return result;
 	}// end of saveBinFile
+	
+	/** save the Binary file from an OMElement with the name of its datahandler
+	 * @param documentElement The OMElement with the binary OMtext inside .
+	 * @return the name of the file saved, empty if happens an error
+	 */
+	public String saveBinFile(OMElement documentElement){
+		String result="";
+		try {	
+			OMText binaryNode = (OMText) documentElement.getFirstOMChild();
+			binaryNode.setBinary(true);
+
+			//Extracting the data and saving
+			DataHandler actualDH=(DataHandler) binaryNode.getDataHandler();   	   
+			
+			// Getting the file name
+			String filename = actualDH.getName();
+
+			//DataSource ds = new inp
+			FileOutputStream binOutStream = new FileOutputStream(filename);
+			actualDH.writeTo(binOutStream);
+
+			result = filename;
+		}
+		catch (Exception e) {
+			result ="";
+		}   		
+		return result;
+	}// end of saveBinFile
 
 	/** read the binary file and return an element with the binary omtext inside 
 	 * @param filename The File Name that will be read
@@ -128,7 +156,7 @@ public class AxiomUtils {
 //			creating a namespace
 			OMNamespace omNs = fac.createOMNamespace("http://www.dees.ufmg.br", "ns");
 
-			OMElement imageElement = fac.createOMElement("binaryElement", omNs);
+			OMElement imageElement = fac.createOMElement(getShortFileName(filename), omNs);
 
 			// Creating the Data Handler for the bin file.    	        
 			DataSource dataSource = new FileDataSource(new File(filename));
@@ -168,4 +196,8 @@ public class AxiomUtils {
 
 	}// end of readXmlFile
 
+	public static String getShortFileName(String fullFileName){
+		String shortName=fullFileName.substring(fullFileName.lastIndexOf(File.separator)+1,fullFileName.length());		
+		return shortName;
+	}
 }

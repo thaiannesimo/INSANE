@@ -89,9 +89,10 @@ public class SimpleClientCommand {
 			
 			System.out.println("\nInput File: "+fileName+" loaded!");
 
-			// setting the document at the stub 
-			req.setParam0(elem2);
-			req.setParam1(fileName);
+//			 setting the document at the stub 
+			req.setDocumentElement(elem2);
+			// the short name, without path
+			req.setModelName(fileName);			
 			
 			System.out.println("\nConnecting to the Web Service...");
 
