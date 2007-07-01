@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
-import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalPostp;
 
 /**
  * This class is an implementation of the interface Command.
@@ -54,7 +54,7 @@ public class CaptureImage{
 	private String fileName;
 	private Object isnFile;
 	
-	public CaptureImage(File figure, String fileName, Object isnFile) {
+	public CaptureImage(File figure, String fileName, Object isnFile){
 		this.figure = figure;
 		this.fileName = fileName;
 		this.isnFile = isnFile;
@@ -72,7 +72,7 @@ public class CaptureImage{
 		postpModel.addStep(parserPostpModel.getStepPostp());
 		postpModel.setLabel(figure.getName().replaceAll(".isn",""));
 
-		InternalInterfacePostp intFrame = new InternalInterfacePostp();
+		InternalPostp intFrame = new InternalPostp();
 		intFrame.validate();
 		intFrame.setPostpModel(postpModel);
 		intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
@@ -85,8 +85,8 @@ public class CaptureImage{
 			ImageOutputStream ios = ImageIO.createImageOutputStream((File)figure);
 			writer.setOutput(ios);
 			//getting and writing the buffered image in the output stream
-			if( intFrame instanceof InternalInterfacePostp){
-				writer.write(((InternalInterfacePostp)intFrame).getView().getDrawingArea().getImage());
+			if( intFrame instanceof InternalPostp){
+				writer.write(((InternalPostp)intFrame).getView().getDrawingArea().getImage());
 			}else {
 				System.out.println("No image to capture");
 			}
