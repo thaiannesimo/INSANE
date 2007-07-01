@@ -175,13 +175,13 @@ public class EquationsController extends LearnController {
 	}
     
     public void unSelectAll() {
-//        Draw draw;
-//		selection.clear();
-//		ListIterator pts = nodes.listIterator();
-//        while (pts.hasNext()) {
-//            draw = (Draw) pts.next();
-//            draw.setSelected(false);
-//        }
+        Draw draw;
+		selections.clear();
+		ListIterator pts = nodes.listIterator();
+        while (pts.hasNext()) {
+            draw = (Draw) pts.next();
+            draw.setSelected(false);
+        }
 	}
     
     public boolean isSelected() {

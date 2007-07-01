@@ -51,6 +51,7 @@ public class SelectCommand implements Command {
 		try{
 			Point p = parent.getView().getDrawingArea().getViewPoint();
 			parent.getView().getController().select(p);
+			parent.getView().getDrawingArea().repaint();
 		}catch (Exception e) {
 		}
 	}
