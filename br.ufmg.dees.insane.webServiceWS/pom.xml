@@ -19,6 +19,12 @@
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
     </dependency>   
+     <dependency>
+      <groupId>javahelp</groupId>
+      <artifactId>jh</artifactId>
+      <version>2.0_02</version>
+      <type>jar</type>
+    </dependency>
     
     <!-- Axis 2 dependencies -->
 	<dependency>
@@ -33,6 +39,12 @@
 		<version>1.2</version>		
 		<scope>provided</scope>
 	</dependency>
+		<dependency>
+			<groupId>org.apache.axis2</groupId>
+			<artifactId>axis2-kernel</artifactId>
+			<version>1.1.1</version>	
+		<scope>provided</scope>
+		</dependency>
 	<dependency>
 		<groupId>org.apache.ws.commons.axiom</groupId>
 		<artifactId>axiom-api</artifactId>
@@ -69,11 +81,28 @@
 		<version>1.1</version>
 		<scope>provided</scope>
 	</dependency>
+	<dependency>
+			<groupId>net.java.dev.stax-utils</groupId>
+			<artifactId>stax-utils</artifactId>
+			<version>20060502</version>
+		</dependency>
 
 	<!--  Insane dependencies -->
 	<dependency>
 		<groupId>br.ufmg.dees.insane</groupId>
 		<artifactId>model.femModel</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>model.xfemModel</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>model</artifactId>
 		<version>1.0-SNAPSHOT</version>
 		<type>jar</type>
 	</dependency>
@@ -125,6 +154,61 @@
 		<version>1.0-SNAPSHOT</version>
 		<type>jar</type>
 	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>ui.rich.postp</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>parser</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>model.geo</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>model.postp</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>commons</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>images</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>draw</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+		<groupId>br.ufmg.dees.insane</groupId>
+		<artifactId>xyplot</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<type>jar</type>
+	</dependency>
+	<dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>help</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+	
   </dependencies>
   
   <!-- More Project Information -->
@@ -156,7 +240,7 @@
           </executions>
         <configuration>
         	<className>
-        		br.ufmg.dees.insane.webservice.InsaneCoreServiceSkeleton
+        		br.ufmg.dees.insane.webservice.InsaneServiceSkeleton
         	</className>
         </configuration>
       </plugin> 

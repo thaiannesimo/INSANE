@@ -15,8 +15,7 @@
         public class InsaneServiceMessageReceiverInOut extends org.apache.axis2.receivers.AbstractInOutSyncMessageReceiver{
 
 
-        @SuppressWarnings("static-access")
-		public void invokeBusinessLogic(org.apache.axis2.context.MessageContext msgContext, org.apache.axis2.context.MessageContext newMsgContext)
+        public void invokeBusinessLogic(org.apache.axis2.context.MessageContext msgContext, org.apache.axis2.context.MessageContext newMsgContext)
         throws org.apache.axis2.AxisFault{
 
         try {
@@ -41,7 +40,7 @@
             if("getModelSolved".equals(methodName)){
 
             
-            br.ufmg.dees.insane.webservice.xsd.GetModelSolvedResponse param3 = null;
+            br.ufmg.dees.insane.webservice.xsd.GetModelSolvedResponse param9 = null;
                     
                             //doc style
                             br.ufmg.dees.insane.webservice.xsd.GetModelSolved wrappedParam =
@@ -50,10 +49,31 @@
                         br.ufmg.dees.insane.webservice.xsd.GetModelSolved.class,
                         getEnvelopeNamespaces(msgContext.getEnvelope()));
                                     
-                                   param3 =
+                                   param9 =
                                              skel.getModelSolved(wrappedParam) ;
                                         
-                                    envelope = toEnvelope(getSOAPFactory(msgContext), param3, false);
+                                    envelope = toEnvelope(getSOAPFactory(msgContext), param9, false);
+                                
+
+            }
+        
+
+            if("getFigure".equals(methodName)){
+
+            
+            br.ufmg.dees.insane.webservice.xsd.GetFigureResponse param11 = null;
+                    
+                            //doc style
+                            br.ufmg.dees.insane.webservice.xsd.GetFigure wrappedParam =
+                                                 (br.ufmg.dees.insane.webservice.xsd.GetFigure)fromOM(
+                        msgContext.getEnvelope().getBody().getFirstElement(),
+                        br.ufmg.dees.insane.webservice.xsd.GetFigure.class,
+                        getEnvelopeNamespaces(msgContext.getEnvelope()));
+                                    
+                                   param11 =
+                                             skel.getFigure(wrappedParam) ;
+                                        
+                                    envelope = toEnvelope(getSOAPFactory(msgContext), param11, false);
                                 
 
             }
@@ -68,8 +88,7 @@
         }
         
         //
-            @SuppressWarnings("unused")
-			private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.xsd.GetModelSolved param, boolean optimizeContent){
+            private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.xsd.GetModelSolved param, boolean optimizeContent){
             
                      return param.getOMElement(br.ufmg.dees.insane.webservice.xsd.GetModelSolved.MY_QNAME,
                                   org.apache.axiom.om.OMAbstractFactory.getOMFactory());
@@ -77,10 +96,25 @@
 
             }
         
-            @SuppressWarnings("unused")
-			private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.xsd.GetModelSolvedResponse param, boolean optimizeContent){
+            private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.xsd.GetModelSolvedResponse param, boolean optimizeContent){
             
                      return param.getOMElement(br.ufmg.dees.insane.webservice.xsd.GetModelSolvedResponse.MY_QNAME,
+                                  org.apache.axiom.om.OMAbstractFactory.getOMFactory());
+                    
+
+            }
+        
+            private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.xsd.GetFigure param, boolean optimizeContent){
+            
+                     return param.getOMElement(br.ufmg.dees.insane.webservice.xsd.GetFigure.MY_QNAME,
+                                  org.apache.axiom.om.OMAbstractFactory.getOMFactory());
+                    
+
+            }
+        
+            private  org.apache.axiom.om.OMElement  toOM(br.ufmg.dees.insane.webservice.xsd.GetFigureResponse param, boolean optimizeContent){
+            
+                     return param.getOMElement(br.ufmg.dees.insane.webservice.xsd.GetFigureResponse.MY_QNAME,
                                   org.apache.axiom.om.OMAbstractFactory.getOMFactory());
                     
 
@@ -95,13 +129,21 @@
                      return emptyEnvelope;
                     }
                     
+                    private  org.apache.axiom.soap.SOAPEnvelope toEnvelope(org.apache.axiom.soap.SOAPFactory factory, br.ufmg.dees.insane.webservice.xsd.GetFigureResponse param, boolean optimizeContent){
+                      org.apache.axiom.soap.SOAPEnvelope emptyEnvelope = factory.getDefaultEnvelope();
+                       
+                                emptyEnvelope.getBody().addChild(param.getOMElement(br.ufmg.dees.insane.webservice.xsd.GetFigureResponse.MY_QNAME,factory));
+                            
+
+                     return emptyEnvelope;
+                    }
+                    
 
 
         /**
         *  get the default envelope
         */
-        @SuppressWarnings("unused")
-		private org.apache.axiom.soap.SOAPEnvelope toEnvelope(org.apache.axiom.soap.SOAPFactory factory){
+        private org.apache.axiom.soap.SOAPEnvelope toEnvelope(org.apache.axiom.soap.SOAPFactory factory){
         return factory.getDefaultEnvelope();
         }
 
@@ -127,6 +169,20 @@
 
                 }
            
+                if (br.ufmg.dees.insane.webservice.xsd.GetFigure.class.equals(type)){
+                
+                           return br.ufmg.dees.insane.webservice.xsd.GetFigure.Factory.parse(param.getXMLStreamReaderWithoutCaching());
+                    
+
+                }
+           
+                if (br.ufmg.dees.insane.webservice.xsd.GetFigureResponse.class.equals(type)){
+                
+                           return br.ufmg.dees.insane.webservice.xsd.GetFigureResponse.Factory.parse(param.getXMLStreamReaderWithoutCaching());
+                    
+
+                }
+           
         } catch (Exception e) {
         throw new RuntimeException(e);
         }
@@ -140,8 +196,7 @@
         /**
         *  A utility method that copies the namepaces from the SOAPEnvelope
         */
-        @SuppressWarnings("unchecked")
-		private java.util.Map getEnvelopeNamespaces(org.apache.axiom.soap.SOAPEnvelope env){
+        private java.util.Map getEnvelopeNamespaces(org.apache.axiom.soap.SOAPEnvelope env){
         java.util.Map returnMap = new java.util.HashMap();
         java.util.Iterator namespaceIterator = env.getAllDeclaredNamespaces();
         while (namespaceIterator.hasNext()) {
@@ -151,8 +206,7 @@
         return returnMap;
         }
 
-        @SuppressWarnings("unused")
-		private org.apache.axis2.AxisFault createAxisFault(java.lang.Exception e) {
+        private org.apache.axis2.AxisFault createAxisFault(java.lang.Exception e) {
         org.apache.axis2.AxisFault f;
         Throwable cause = e.getCause();
         if (cause != null) {

@@ -7,9 +7,6 @@
             */
 
             package br.ufmg.dees.insane.webservice.xsd;
-
-import javax.xml.stream.XMLStreamException;
-import javax.xml.stream.XMLStreamWriter;
             /**
             *  GetModelSolved bean class
             */
@@ -25,58 +22,58 @@ import javax.xml.stream.XMLStreamWriter;
             
 
                         /**
-                        * field for Param0
+                        * field for DocumentElement
                         */
 
-                        protected org.apache.axiom.om.OMElement localParam0 ;
+                        protected org.apache.axiom.om.OMElement localDocumentElement ;
                         
 
                            /**
                            * Auto generated getter method
                            * @return org.apache.axiom.om.OMElement
                            */
-                           public  org.apache.axiom.om.OMElement getParam0(){
-                               return localParam0;
+                           public  org.apache.axiom.om.OMElement getDocumentElement(){
+                               return localDocumentElement;
                            }
 
                            
                         
                             /**
                                * Auto generated setter method
-                               * @param param Param0
+                               * @param param DocumentElement
                                */
-                               public void setParam0(org.apache.axiom.om.OMElement param){
+                               public void setDocumentElement(org.apache.axiom.om.OMElement param){
                             
-                                    this.localParam0=param;
+                                    this.localDocumentElement=param;
                             
 
                                }
                             
 
                         /**
-                        * field for Param1
+                        * field for ModelName
                         */
 
-                        protected java.lang.String localParam1 ;
+                        protected java.lang.String localModelName ;
                         
 
                            /**
                            * Auto generated getter method
                            * @return java.lang.String
                            */
-                           public  java.lang.String getParam1(){
-                               return localParam1;
+                           public  java.lang.String getModelName(){
+                               return localModelName;
                            }
 
                            
                         
                             /**
                                * Auto generated setter method
-                               * @param param Param1
+                               * @param param ModelName
                                */
-                               public void setParam1(java.lang.String param){
+                               public void setModelName(java.lang.String param){
                             
-                                    this.localParam1=param;
+                                    this.localModelName=param;
                             
 
                                }
@@ -158,7 +155,7 @@ import javax.xml.stream.XMLStreamWriter;
                 
                
                             
-                            if (localParam0!=null){
+                            if (localDocumentElement!=null){
                                 // write null attribute
                                 java.lang.String namespace2 = "http://webService.insane.dees.ufmg.br/xsd";
                                 if (! namespace2.equals("")) {
@@ -167,18 +164,18 @@ import javax.xml.stream.XMLStreamWriter;
                                     if (prefix2 == null) {
                                         prefix2 = org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
 
-                                        xmlWriter.writeStartElement(prefix2,"param0", namespace2);
+                                        xmlWriter.writeStartElement(prefix2,"documentElement", namespace2);
                                         xmlWriter.writeNamespace(prefix2, namespace2);
                                         xmlWriter.setPrefix(prefix2, namespace2);
 
                                     } else {
-                                        xmlWriter.writeStartElement(namespace2,"param0");
+                                        xmlWriter.writeStartElement(namespace2,"documentElement");
                                     }
 
                                 } else {
-                                    xmlWriter.writeStartElement("param0");
+                                    xmlWriter.writeStartElement("documentElement");
                                 }
-                                localParam0.serialize(xmlWriter);
+                                localDocumentElement.serialize(xmlWriter);
                                 xmlWriter.writeEndElement();
                             } else {
                                 
@@ -190,16 +187,16 @@ import javax.xml.stream.XMLStreamWriter;
                                                 if (prefix2 == null) {
                                                     prefix2 = org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
 
-                                                    xmlWriter.writeStartElement(prefix2,"param0", namespace2);
+                                                    xmlWriter.writeStartElement(prefix2,"documentElement", namespace2);
                                                     xmlWriter.writeNamespace(prefix2, namespace2);
                                                     xmlWriter.setPrefix(prefix2, namespace2);
 
                                                 } else {
-                                                    xmlWriter.writeStartElement(namespace2,"param0");
+                                                    xmlWriter.writeStartElement(namespace2,"documentElement");
                                                 }
 
                                             } else {
-                                                xmlWriter.writeStartElement("param0");
+                                                xmlWriter.writeStartElement("documentElement");
                                             }
 
                                            // write the nil attribute
@@ -217,20 +214,20 @@ import javax.xml.stream.XMLStreamWriter;
                                         if (prefix == null) {
                                             prefix = org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
 
-                                            xmlWriter.writeStartElement(prefix,"param1", namespace);
+                                            xmlWriter.writeStartElement(prefix,"modelName", namespace);
                                             xmlWriter.writeNamespace(prefix, namespace);
                                             xmlWriter.setPrefix(prefix, namespace);
 
                                         } else {
-                                            xmlWriter.writeStartElement(namespace,"param1");
+                                            xmlWriter.writeStartElement(namespace,"modelName");
                                         }
 
                                     } else {
-                                        xmlWriter.writeStartElement("param1");
+                                        xmlWriter.writeStartElement("modelName");
                                     }
                                 
 
-                                          if (localParam1==null){
+                                          if (localModelName==null){
                                               // write the nil attribute
                                               
                                                      writeAttribute("xsi","http://www.w3.org/2001/XMLSchema-instance","nil","true",xmlWriter);
@@ -238,7 +235,7 @@ import javax.xml.stream.XMLStreamWriter;
                                           }else{
 
                                         
-                                                   xmlWriter.writeCharacters(localParam1);
+                                                   xmlWriter.writeCharacters(localModelName);
                                             
                                           }
                                     
@@ -269,9 +266,8 @@ import javax.xml.stream.XMLStreamWriter;
          /**
           * Util method to write an attribute without the ns prefix
           */
-          @SuppressWarnings("unused")
-		private void writeAttribute(String namespace,String attName,
-                                      String attValue,XMLStreamWriter xmlWriter) throws XMLStreamException{
+          private void writeAttribute(java.lang.String namespace,java.lang.String attName,
+                                      java.lang.String attValue,javax.xml.stream.XMLStreamWriter xmlWriter) throws javax.xml.stream.XMLStreamException{
     	  	  if (namespace.equals(""))
         	  {
         		  xmlWriter.writeAttribute(attName,attValue);
@@ -319,8 +315,7 @@ import javax.xml.stream.XMLStreamWriter;
         * databinding method to get an XML representation of this object
         *
         */
-        @SuppressWarnings("unchecked")
-		public javax.xml.stream.XMLStreamReader getPullParser(javax.xml.namespace.QName qName){
+        public javax.xml.stream.XMLStreamReader getPullParser(javax.xml.namespace.QName qName){
 
 
         
@@ -329,17 +324,17 @@ import javax.xml.stream.XMLStreamWriter;
 
                 
                             elementList.add(new javax.xml.namespace.QName("http://webService.insane.dees.ufmg.br/xsd",
-                                                                      "param0"));
+                                                                      "documentElement"));
                             
                             
-                                    elementList.add(localParam0==null?null:
-                                    localParam0);
+                                    elementList.add(localDocumentElement==null?null:
+                                    localDocumentElement);
                                 
                              elementList.add(new javax.xml.namespace.QName("http://webService.insane.dees.ufmg.br/xsd",
-                                                                      "param1"));
+                                                                      "modelName"));
                             
-                                         elementList.add(localParam1==null?null:
-                                         org.apache.axis2.databinding.utils.ConverterUtil.convertToString(localParam1));
+                                         elementList.add(localModelName==null?null:
+                                         org.apache.axis2.databinding.utils.ConverterUtil.convertToString(localModelName));
                                     
 
                 return new org.apache.axis2.databinding.utils.reader.ADBXMLStreamReaderImpl(qName, elementList.toArray(), attribList.toArray());
@@ -365,8 +360,7 @@ import javax.xml.stream.XMLStreamWriter;
         */
         public static GetModelSolved parse(javax.xml.stream.XMLStreamReader reader) throws java.lang.Exception{
             GetModelSolved object = new GetModelSolved();
-            @SuppressWarnings("unused")
-			int event;
+            int event;
             try {
                 
                 while (!reader.isStartElement() && !reader.isEndElement())
@@ -396,8 +390,7 @@ import javax.xml.stream.XMLStreamWriter;
                 
                 // Note all attributes that were handled. Used to differ normal attributes
                 // from anyAttributes.
-                @SuppressWarnings("unused")
-				java.util.Vector handledAttributes = new java.util.Vector();
+                java.util.Vector handledAttributes = new java.util.Vector();
                 
                     
                     reader.next();
@@ -405,12 +398,12 @@ import javax.xml.stream.XMLStreamWriter;
                                     
                                     while (!reader.isStartElement() && !reader.isEndElement()) reader.next();
                                 
-                                    if (reader.isStartElement() && new javax.xml.namespace.QName("http://webService.insane.dees.ufmg.br/xsd","param0").equals(reader.getName())){
+                                    if (reader.isStartElement() && new javax.xml.namespace.QName("http://webService.insane.dees.ufmg.br/xsd","documentElement").equals(reader.getName())){
                                 
                                      boolean loopDone1 = false;
                                      javax.xml.namespace.QName startQname1 = new javax.xml.namespace.QName(
                                                                          "http://webService.insane.dees.ufmg.br/xsd",
-                                                                         "param0");
+                                                                         "documentElement");
 
                                      while(!loopDone1){
                                          if (reader.isStartElement() && startQname1.equals(reader.getName())){
@@ -426,7 +419,7 @@ import javax.xml.stream.XMLStreamWriter;
                                      org.apache.axis2.databinding.utils.NamedStaxOMBuilder builder1 =
                                          new org.apache.axis2.databinding.utils.NamedStaxOMBuilder(
                                              new org.apache.axis2.util.StreamWrapper(reader),startQname1);
-                                     object.setParam0(builder1.getOMElement().getFirstElement());
+                                     object.setDocumentElement(builder1.getOMElement().getFirstElement());
                                        
                                          reader.next();
                                      
@@ -440,13 +433,13 @@ import javax.xml.stream.XMLStreamWriter;
                                     
                                     while (!reader.isStartElement() && !reader.isEndElement()) reader.next();
                                 
-                                    if (reader.isStartElement() && new javax.xml.namespace.QName("http://webService.insane.dees.ufmg.br/xsd","param1").equals(reader.getName())){
+                                    if (reader.isStartElement() && new javax.xml.namespace.QName("http://webService.insane.dees.ufmg.br/xsd","modelName").equals(reader.getName())){
                                 
                                        if (!"true".equals(reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance","nil"))){
                                     
                                     java.lang.String content = reader.getElementText();
                                     
-                                              object.setParam1(
+                                              object.setModelName(
                                         org.apache.axis2.databinding.utils.ConverterUtil.convertToString(content));
                                             
                                        } else {

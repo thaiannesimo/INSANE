@@ -203,8 +203,7 @@
          /**
           * Util method to write an attribute without the ns prefix
           */
-          @SuppressWarnings("unused")
-		private void writeAttribute(java.lang.String namespace,java.lang.String attName,
+          private void writeAttribute(java.lang.String namespace,java.lang.String attName,
                                       java.lang.String attValue,javax.xml.stream.XMLStreamWriter xmlWriter) throws javax.xml.stream.XMLStreamException{
     	  	  if (namespace.equals(""))
         	  {
@@ -253,8 +252,7 @@
         * databinding method to get an XML representation of this object
         *
         */
-        @SuppressWarnings("unchecked")
-		public javax.xml.stream.XMLStreamReader getPullParser(javax.xml.namespace.QName qName){
+        public javax.xml.stream.XMLStreamReader getPullParser(javax.xml.namespace.QName qName){
 
 
         
@@ -293,8 +291,7 @@
         */
         public static GetModelSolvedResponse parse(javax.xml.stream.XMLStreamReader reader) throws java.lang.Exception{
             GetModelSolvedResponse object = new GetModelSolvedResponse();
-            @SuppressWarnings("unused")
-			int event;
+            int event;
             try {
                 
                 while (!reader.isStartElement() && !reader.isEndElement())
@@ -324,8 +321,7 @@
                 
                 // Note all attributes that were handled. Used to differ normal attributes
                 // from anyAttributes.
-                @SuppressWarnings("unused")
-				java.util.Vector handledAttributes = new java.util.Vector();
+                java.util.Vector handledAttributes = new java.util.Vector();
                 
                     
                     reader.next();

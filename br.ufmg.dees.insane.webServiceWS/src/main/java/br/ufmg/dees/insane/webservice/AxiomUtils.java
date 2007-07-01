@@ -116,6 +116,8 @@ public class AxiomUtils {
 		}   		
 		return result;
 	}// end of saveBinFile
+	
+	
 
 	/** read the binary file and return an element with the binary omtext inside 
 	 * @param filename The File Name that will be read
