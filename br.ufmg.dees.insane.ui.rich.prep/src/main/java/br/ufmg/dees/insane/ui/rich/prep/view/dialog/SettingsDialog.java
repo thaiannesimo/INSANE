@@ -36,6 +36,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     private JCheckBox chkVertexId = null;
     private JCheckBox chkCoords = null;
     private JCheckBox chkEdgeId = null;
+    private JCheckBox chkCtrlPt = null;
     private JCheckBox chkFaceId = null;
     private JCheckBox chkVertexSel = null;
     private JCheckBox chkEdgeSel = null;
@@ -133,8 +134,12 @@ public class SettingsDialog extends JDialog implements ActionListener {
     	chkFaceSel.setSelected(state.getFaceViewState().isSelectable());
     	chkFaceSel.setPreferredSize(new Dimension(90, 20));
     	chkFaceSel.setText("Can select");
-
     	
+    	chkCtrlPt = new JCheckBox();
+    	chkCtrlPt.setSelected(state.getVertexViewState().isCtrlPttOn());
+    	chkCtrlPt.setPreferredSize(new Dimension(140, 20));
+    	chkCtrlPt.setText("Control Points on");
+
         //----------------------------------------------------------------------
         // Buttons
         btnOk = new JButton("Ok");
@@ -162,7 +167,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
         
         btnColorF = new JButton();
         btnColorF.setPreferredSize(new Dimension(75, 20));
-        btnColorF.setBackground(state.getFaceViewState().getLabelColor());
+        btnColorF.setBackground(state.getFaceViewState().getFillColor());
         btnColorF.addActionListener(this);
         
         
@@ -333,7 +338,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
         
         JPanel pEdgeRow5 = new JPanel();
         pEdgeRow5.setLayout(flow2);
-        pEdgeRow5.add(new JLabel(" "));
+        pEdgeRow5.add(chkCtrlPt);
         
 
         panelEdge.add(pEdgeRow1);
@@ -444,6 +449,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		try 
 		{
 			state.getVertexViewState().setSelectable(chkVertexSel.isSelected());
+			state.getVertexViewState().setCtrlPttOn(chkCtrlPt.isSelected());
 			state.getVertexViewState().setLabelOn(chkVertexId.isSelected());
 			state.getVertexViewState().setCoordsOn(chkCoords.isSelected());
 			state.getVertexViewState().setLabelColor(btnColorV.getBackground());
@@ -458,7 +464,6 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			state.getEdgeViewState().setTextSize(Integer.valueOf(txtfFontE.getText()));
 
 			state.getFaceViewState().setSelectable(chkFaceSel.isSelected());
-			state.getFaceViewState().setLabelColor(btnColorF.getBackground());
 			state.getFaceViewState().setFillColor(btnColorF.getBackground());
 			state.getFaceViewState().setTextSize(Integer.valueOf(txtfFontF.getText()));
 			state.getFaceViewState().setFillType((String)cmb_fillType.getSelectedItem());

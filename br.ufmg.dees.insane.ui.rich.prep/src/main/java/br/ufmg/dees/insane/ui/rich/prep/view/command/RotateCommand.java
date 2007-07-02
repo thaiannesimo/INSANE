@@ -54,6 +54,9 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.RotateDialog;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -70,9 +73,9 @@ public class RotateCommand implements Command, Cloneable {
     private PrepViewState state;
     private RotateDialog dlg;
     private HalfEdgePrepModel modelHE;
-    private ArrayList<Vertex> vertexRotated;
-    private ArrayList<Vertex> vertexToRotate;
     private IMatrix matrixTransform;
+    private ArrayList<Vertex> vertexList;
+    private ArrayList<Edge> edgeList;
  
 //  *****************************************************************************
     
@@ -89,14 +92,14 @@ public class RotateCommand implements Command, Cloneable {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
 		this.state = (PrepViewState)this.intFrame.getView().getViewState();
+		this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+		this.vertexList = new ArrayList<Vertex>();
+		this.edgeList = new ArrayList<Edge>();
 		this.selected = new ArrayList();
 		this.selected = controller.getSelection();
-		this.vertexRotated = new ArrayList<Vertex>();
-		this.vertexToRotate = new ArrayList<Vertex>();
 
 		if (!selected.isEmpty())
 		{
@@ -107,14 +110,24 @@ public class RotateCommand implements Command, Cloneable {
 
 			if (dlg.getOptionButton() == 0 )
 			{				
+				this.setRotation(dlg.getAngle());
+				
 				Object obj;
 				for (int i=0; i<selected.size(); i++)
 				{
 					obj = (Object)selected.get(i);
-					this.makeVertexList(obj);
+					if (obj instanceof Edge)
+					{
+						Edge edge = (Edge)obj;
+						this.rotateEdge(edge);
+					}
+					if (obj instanceof Face)
+					{
+						Face face = (Face)obj;
+						this.rotateFace(face);
+					}
 				}
-				this.setRotation(dlg.getAngle());
-				this.selected.clear();
+				selected.clear();
 				controller.compose();
 				state.getVertexViewState().setCoordsOn(false);
 				da.repaint();
@@ -137,12 +150,85 @@ public class RotateCommand implements Command, Cloneable {
 	
 //  ****************************************************************************
 	
+	/** Aplly a rotation to the edge. */
+	private void rotateEdge(Edge edge)
+	{
+		if (!edgeList.contains(edge)) { edgeList.add(edge); } 
+		
+		IPoint3d p1, p2;
+		Vertex v1 = edge.getVStart();
+		Vertex v2 = edge.getVEnd();
+		
+		if (!vertexList.contains(v1))
+		{ 
+			vertexList.add(v1);
+			p1 = this.getPointRotated(v1.getCoords());
+	    	v1.setCoords(p1);
+		}
+		if (!vertexList.contains(v2)) 
+		{ 
+			vertexList.add(v2); 
+			p2 = this.getPointRotated(v2.getCoords());
+	    	v2.setCoords(p2);
+		}
+
+		if (edge.getShapeCurve() instanceof QuadraticCurve)
+		{
+			QuadraticCurve quadCurve = (QuadraticCurve)edge.getShapeCurve();
+			IPoint3d ctrl1n = this.getPointRotated(quadCurve.getControlPoint());
+			Curve newCurve = new QuadraticCurve(edge.getVStart().getCoords(), ctrl1n, edge.getVEnd().getCoords());
+			edge.setShapeCurve(newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof CubicCurve)
+		{
+			CubicCurve cubCurve = (CubicCurve)edge.getShapeCurve();
+			IPoint3d ctrl1n = this.getPointRotated(cubCurve.getControlPoint1());
+			IPoint3d ctrl2n = this.getPointRotated(cubCurve.getControlPoint2());
+			Curve newCurve = new CubicCurve(edge.getVStart().getCoords(), ctrl1n, ctrl2n, edge.getVEnd().getCoords());
+			edge.setShapeCurve(newCurve);
+		}
+	}
+	
+//  ****************************************************************************
+	
+	/** Aplly a rotation to the face. */
+	private void rotateFace(Face face)
+	{	
+		LinkedList<Edge> edgefaceList = new LinkedList<Edge>();
+		edgefaceList = modelHE.getFaceEdges(face);
+		for (int i=0; i<edgefaceList.size(); i++)
+		{
+			this.rotateEdge(edgefaceList.get(i));
+		}
+	}
+	
+//  ****************************************************************************
+    
+    /** Return a point of the view in the current transformed. */
+    private IPoint3d getPointRotated(IPoint3d p3d)
+    { 
+		IMatrix matPt = new IMatrix(1,4);
+	
+        matPt.setElement(0,0,p3d.x);
+        matPt.setElement(0,1,p3d.y);
+        matPt.setElement(0,2,p3d.z);
+        matPt.setElement(0,3,1);
+ 
+        matPt.mul(matrixTransform);
+
+        double x = matPt.getElement(0,0);
+        double y = matPt.getElement(0,1);
+        double z = matPt.getElement(0,2);
+
+        return new IPoint3d(x,y,z);
+    }	
+	
+	
+//  ****************************************************************************
+	
 	/** Compose the transformation matrix to totate. */
 	private void setRotation(double angle)
 	{
-
-    	IPoint3d pNew;
-    	Vertex v;
     	double t1, t2;
        	Transformation rotation = null;
     	Translation translation1 = null;
@@ -177,43 +263,21 @@ public class RotateCommand implements Command, Cloneable {
 		IMatrix matTranslation2 = translation2.getMatrix();
 		matResult1.mul(matTranslation1, matRotation);
 		matrixTransform.mul(matResult1, matTranslation2);
-
-    	for (int i=0; i<this.vertexToRotate.size(); i++)
-    	{
-    		v = vertexToRotate.get(i);
-    		pNew = this.getPointRotated(v.getCoords());
-        	v.setCoords(pNew);
-        	vertexRotated.add(v);
-    	}
-	}
- 
-//  ****************************************************************************
-    
-    /** Return a point of the view in the current transformed. */
-    private IPoint3d getPointRotated(IPoint3d p3d)
-    { 
-		IMatrix matPt = new IMatrix(1,4);
+	}	
 	
-        matPt.setElement(0,0,p3d.x);
-        matPt.setElement(0,1,p3d.y);
-        matPt.setElement(0,2,p3d.z);
-        matPt.setElement(0,3,1);
- 
-        matPt.mul(matrixTransform);
-
-        double x = matPt.getElement(0,0);
-        double y = matPt.getElement(0,1);
-        double z = matPt.getElement(0,2);
-
-        return new IPoint3d(x,y,z);
-    }
 
 //  ****************************************************************************
 	
     /** The undo method.*/
     public void undo()
     {
+    	this.vertexList = new ArrayList<Vertex>();
 		this.setRotation(-1*dlg.getAngle());
+		
+		for (int i=0; i<edgeList.size(); i++)
+		{
+			this.rotateEdge(edgeList.get(i));
+		}
 		controller.compose();
 		da.repaint();
 		controller.getModel().update();
@@ -224,38 +288,18 @@ public class RotateCommand implements Command, Cloneable {
     /** The redo method. */
     public void redo()
     {
+    	this.vertexList = new ArrayList<Vertex>();
 		this.setRotation(dlg.getAngle());
+		
+		for (int i=0; i<edgeList.size(); i++)
+		{
+			this.rotateEdge(edgeList.get(i));
+		}
 		controller.compose();
 		da.repaint();
 		controller.getModel().update();
     }
     
-//  **************************************************************************** 
-    
-    /** Make a list of vertex. */
-    private void makeVertexList(Object obj)
-    {
-		if (obj instanceof Edge)
-		{
-	    	Edge edge = (Edge)obj;
-			Vertex v1 = edge.getVStart();
-			Vertex v2 = edge.getVEnd();
-			if (!vertexToRotate.contains(v1)) { vertexToRotate.add(v1); }
-			if (!vertexToRotate.contains(v2)) { vertexToRotate.add(v2); }
-		}
-		if (obj instanceof Face)
-		{ 
-	    	Vertex v;
-	    	Face face = (Face)obj;
-	    	LinkedList<Vertex> vertexFace = modelHE.getFaceVertices(face);
-	    	for (int i=0; i<vertexFace.size(); i++)
-	    	{
-	    		v = vertexFace.get(i);
-	    		if (!vertexToRotate.contains(v)) { vertexToRotate.add(v); }
-	    	}
-		}
-    }
-
 //  ****************************************************************************    
     
     /** Clone this command. */

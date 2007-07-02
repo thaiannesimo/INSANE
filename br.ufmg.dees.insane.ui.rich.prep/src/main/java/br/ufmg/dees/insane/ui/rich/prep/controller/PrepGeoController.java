@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.AxisDraw3D;
 import br.ufmg.dees.insane.draw.AxisDrawPerspective;
+import br.ufmg.dees.insane.draw.CubicCurveDraw;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.HoleGPDraw;
 import br.ufmg.dees.insane.draw.LineDraw;
@@ -71,6 +72,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
@@ -91,7 +93,6 @@ public class PrepGeoController implements Controller {
     private ArrayList<Draw> holesDrawList;
     private ArrayList<Draw> quadsDrawList;
     private ArrayList<Draw> cubicsDrawList;
-	private ArrayList<IPoint3d> ctrlPointsTempList;
     private ArrayList<Object> selections;
     private PrepViewState state;
     private GeometricTransformation geoTransform;
@@ -117,7 +118,6 @@ public class PrepGeoController implements Controller {
         this.holesDrawList = new ArrayList<Draw>();
         this.quadsDrawList = new ArrayList<Draw>();
         this.cubicsDrawList = new ArrayList<Draw>();
-    	this.ctrlPointsTempList = new ArrayList<IPoint3d>();
         this.selections  = new ArrayList<Object>();
         this.baricenter = new Vertex("", new IPoint3d(0,0,0));
         this.state = (PrepViewState)this.view.getViewState();
@@ -135,7 +135,6 @@ public class PrepGeoController implements Controller {
         Object obj;
         IPoint3d p3d, p1, p2, p3, cen;
         @SuppressWarnings("unused")
-		Point pc, pv1, pv2, pv3;
     	
     	DrawingArea da = this.view.getDrawingArea();
     	da.setBackground(this.view.getViewState().bgcolor);
@@ -191,7 +190,7 @@ public class PrepGeoController implements Controller {
 				label = new StringDraw();
 				label.setString(face.getId());
 				label.setFontSize(state.getFaceViewState().getTextSize());
-				pc = FaceTools.getCenterFace(model, view, face);
+				Point pc = FaceTools.getCenterFace(model, view, face);
 				label.setCentre(pc);
 				label.setLocation(new Point(pc.x, pc.y));
 				drawLbl = (Draw)label;
@@ -230,9 +229,9 @@ public class PrepGeoController implements Controller {
             	label = new StringDraw();
             	label.setString(edge.getId());
             	label.setFontSize(state.getEdgeViewState().getTextSize());
-            	pv1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
-            	pv2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
-            	pc = new Point( ((pv2.x + pv1.x)/ 2), ((pv2.y + pv1.y)/ 2) );
+            	Point pv1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
+            	Point pv2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
+            	Point pc = new Point( ((pv2.x + pv1.x)/ 2), ((pv2.y + pv1.y)/ 2) );
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
             	drawLbl = (Draw)label;
@@ -258,16 +257,49 @@ public class PrepGeoController implements Controller {
             	label = new StringDraw();
             	label.setString(edge.getId());
             	label.setFontSize(state.getEdgeViewState().getTextSize());
-            	pv1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
-            	pv2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
-            	pc = new Point( ((pv2.x + pv1.x)/ 2), ((pv2.y + pv1.y)/ 2) );
+            	Point pv1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
+            	Point pv2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
+            	Point pctrl = InquiryView.getPointTransformed(this.view,((QuadraticCurve)edge.getShapeCurve()).getControlPoint());
+            	Point p12 = new Point( ((pv2.x + pv1.x)/ 2), ((pv2.y + pv1.y)/ 2) );
+            	Point pc = new Point( ((p12.x + pctrl.x)/ 2), ((p12.y + pctrl.y)/ 2) );
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
             	drawLbl = (Draw)label;
             	drawLbl.draw(g);
             }
-        }        
-
+        } 
+        
+        
+	 	//----------------------------------------------------------------------
+	 	//Draw the CubicCurves
+    	g.setStroke(new BasicStroke(0.90f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+	 	CubicCurveDraw drawCubic;
+        ListIterator cbs = cubicsDrawList.listIterator();
+        while(cbs.hasNext())
+        {
+        	drawCubic = (CubicCurveDraw)cbs.next();
+            obj = (Object)drawCubic.getRepresents();
+            edge = (Edge)obj;
+            g.setColor(this.state.getEdgeViewState().getLineColor());
+            drawCubic.draw(g);
+            if (this.state.getEdgeViewState().isLabelOn())
+            {
+            	g.setColor(this.state.getEdgeViewState().getLabelColor());
+            	label = new StringDraw();
+            	label.setString(edge.getId());
+            	label.setFontSize(state.getEdgeViewState().getTextSize());
+            	//Point pv1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
+            	//Point pv2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
+            	Point pctrl1 = InquiryView.getPointTransformed(this.view,((CubicCurve)edge.getShapeCurve()).getControlPoint1());
+            	Point pctrl2 = InquiryView.getPointTransformed(this.view,((CubicCurve)edge.getShapeCurve()).getControlPoint2());
+            	//Point p12 = new Point( ((pv2.x + pv1.x)/ 2), ((pv2.y + pv1.y)/ 2) );
+            	Point pc = new Point( ((pctrl2.x + pctrl1.x)/ 2), ((pctrl2.y + pctrl1.y)/ 2) );
+            	label.setCentre(pc);
+            	label.setLocation(new Point(pc.x+10, pc.y-5));
+            	drawLbl = (Draw)label;
+            	drawLbl.draw(g);
+            }
+        }          
         
 	 	//----------------------------------------------------------------------
 	 	// Draw the Points
@@ -310,13 +342,17 @@ public class PrepGeoController implements Controller {
         }
         
         // Draw the control points
-    	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        ListIterator ctr = ctrlptDrawList.listIterator();
-        while(ctr.hasNext())
+        if (this.state.getVertexViewState().isCtrlPttOn())
         {
-        	markVertex = (MarkDraw)ctr.next();
-            g.setColor(this.state.getVertexViewState().getCtrlColor());
-            markVertex.draw(g);
+        	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        	ListIterator ctr = ctrlptDrawList.listIterator();
+        	while(ctr.hasNext())
+        	{
+        		MarkDraw markCtrl = (MarkDraw)ctr.next();
+        		g.setColor(this.state.getVertexViewState().getCtrlColor());
+        		//IPoint3d ctrl = (IPoint3d)markCtrl.getRepresents();
+        		markCtrl.draw(g);
+        	}
         }
         
         
@@ -324,20 +360,31 @@ public class PrepGeoController implements Controller {
     	// Draw the Axis3D at baricenter
         if (state.getAxisVisible())
         {
+    		double x, y, z;
         	double inc = state.getAxisMarkSize();
-        	double x = state.getAxisXPosition();
-        	double y = state.getAxisYPosition();
-        	double z = state.getAxisZPosition();
+        	
+        	if (state.getAxisAtBaricenter())
+        	{
+        		x = this.baricenter.getCoords().x;
+        		y = this.baricenter.getCoords().y;
+        		z = this.baricenter.getCoords().z;
+        	}
+        	else
+        	{
+        		x = state.getAxisXPosition();
+        		y = state.getAxisYPosition();
+        		z = state.getAxisZPosition();
+        	}
 
         	cen = new IPoint3d(x, y, z);
         	p1  = new IPoint3d(x + inc, y, z);
         	p2  = new IPoint3d(x, y + inc, z);
         	p3  = new IPoint3d(x, y, z + inc);
 
-        	pc =   InquiryView.getPointTransformed(view, cen);
-        	pv1 = InquiryView.getPointTransformed(view, p1);
-        	pv2 = InquiryView.getPointTransformed(view, p2);
-        	pv3 = InquiryView.getPointTransformed(view, p3);
+        	Point pc =   InquiryView.getPointTransformed(view, cen);
+        	Point pv1 = InquiryView.getPointTransformed(view, p1);
+        	Point pv2 = InquiryView.getPointTransformed(view, p2);
+        	Point pv3 = InquiryView.getPointTransformed(view, p3);
 
         	AxisDraw3D drawAxis = new AxisDraw3D(pc, pv1, pv2, pv3);
         	drawAxis.setPenWidth(2.0f);
@@ -352,20 +399,6 @@ public class PrepGeoController implements Controller {
     /** Adds objects in the half-edge model and in a list of drawings */
     public void add(Object obj)
     {
-//    	if (obj instanceof IPoint3d)
-//    	{
-//    		IPoint3d ctrl = (IPoint3d)obj;
-//    		
-//    		if (!this.ctrlPointsTempList.contains(ctrl))
-//    		{
-//    			ctrlPointsTempList.add(ctrl);
-//    			Point pCrtl = InquiryView.getPointTransformed(this.view,ctrl); 
-//    			int size =  this.state.getVertexViewState().getMarkSize();
-//    			byte type = this.state.getVertexViewState().getCtrlType();
-//    			ctrlptDrawList.add(new MarkDraw (pCrtl,"",size,(byte)1,type,ctrl));
-//    		}
-//    	}
-
     }// end Add
     
   
@@ -398,6 +431,7 @@ public class PrepGeoController implements Controller {
       // Edges
       linesDrawList   = new ArrayList<Draw>();
       quadsDrawList   = new ArrayList<Draw>();
+      cubicsDrawList   = new ArrayList<Draw>();
       ctrlptDrawList  = new ArrayList<Draw>();
       Edge edge;
 	  
@@ -411,16 +445,29 @@ public class PrepGeoController implements Controller {
 			  Point p2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
 			  
 			  Curve shapeCurve = edge.getShapeCurve();
+			  
 			  if (shapeCurve instanceof QuadraticCurve) 
 			  { 
 				  QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
-				  Point pCrtl1 = InquiryView.getPointTransformed(this.view,quadCurve.getGeoControlPoint());
+				  Point pCrtl1 = InquiryView.getPointTransformed(this.view,quadCurve.getControlPoint());
 				  quadsDrawList.add(new QuadCurveDraw(p1, pCrtl1, p2, edge));
 				  
 	              int size =  this.state.getVertexViewState().getMarkSize();
 	              byte type = this.state.getVertexViewState().getCtrlType();
-	   	          ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,quadCurve.getGeoControlPoint()));
+	   	          ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,quadCurve.getControlPoint()));
 				  
+			  }
+			  else if (shapeCurve instanceof CubicCurve)
+			  {
+				  CubicCurve cubicCurve = (CubicCurve)shapeCurve;
+				  Point pCrtl1 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint1());
+				  Point pCrtl2 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint2());
+				  cubicsDrawList.add(new CubicCurveDraw(p1, pCrtl1, pCrtl2, p2, edge));
+				  
+	              int size =  this.state.getVertexViewState().getMarkSize();
+	              byte type = this.state.getVertexViewState().getCtrlType();
+	   	          ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,cubicCurve.getControlPoint1()));
+	   	          ctrlptDrawList.add(new MarkDraw (pCrtl2,"",size,(byte)1,type,cubicCurve.getControlPoint2()));
 			  }
 			  else
 			  {
@@ -629,6 +676,7 @@ public class PrepGeoController implements Controller {
     	ctrlptDrawList.clear();
     	linesDrawList.clear();
     	quadsDrawList.clear();
+    	cubicsDrawList.clear();
     	facesDrawList.clear();
     }    
 
@@ -644,17 +692,13 @@ public class PrepGeoController implements Controller {
         OpEulerKEV  opKEV= new OpEulerKEV(mdlDataStructure);
         OpEulerKF   opKF = new OpEulerKF(mdlDataStructure);
         Object obj = null;
-                
-        MarkDraw pd;
-        LineDraw ld;
-        AreaGPDraw fd;
-        QuadCurveDraw qd;
         int index;
+        
         
         ListIterator itr = pointsDrawList.listIterator();
         while(itr.hasNext())
         {
-            pd = (MarkDraw)itr.next();
+        	MarkDraw pd = (MarkDraw)itr.next();
             if (pd.isSelected())
             {
             	Vertex vert = (Vertex)pd.getRepresents();
@@ -662,7 +706,7 @@ public class PrepGeoController implements Controller {
 				selections.remove(index);
 				opKVFS.removeVertex(vert);
 				sel.add(opKVFS.getObjectsRemoved());
-                obj = vert;
+				obj = vert;
             }
         } 
         
@@ -670,7 +714,7 @@ public class PrepGeoController implements Controller {
 		ListIterator lns = linesDrawList.listIterator();
 		while(lns.hasNext())
 		{
-			ld = (LineDraw)lns.next();
+			LineDraw ld = (LineDraw)lns.next();
 			if (ld.isSelected())
 			{
 				Edge edge = (Edge)ld.getRepresents();
@@ -686,11 +730,27 @@ public class PrepGeoController implements Controller {
 		ListIterator qds = quadsDrawList.listIterator();
 		while(qds.hasNext())
 		{
-			qd = (QuadCurveDraw)qds.next();
+			QuadCurveDraw qd = (QuadCurveDraw)qds.next();
 			if (qd.isSelected())
 			{
 				Edge edge = (Edge)qd.getRepresents();
 				index = selections.indexOf(qd.getRepresents());
+				selections.remove(index);
+				opKEV.removeEdge(edge);
+				sel.add(opKEV.getObjectsRemoved());
+				obj = edge;
+			}
+		}
+		
+		
+		ListIterator cbs = cubicsDrawList.listIterator();
+		while(cbs.hasNext())
+		{
+			CubicCurveDraw cb = (CubicCurveDraw)cbs.next();
+			if (cb.isSelected())
+			{
+				Edge edge = (Edge)cb.getRepresents();
+				index = selections.indexOf(cb.getRepresents());
 				selections.remove(index);
 				opKEV.removeEdge(edge);
 				sel.add(opKEV.getObjectsRemoved());
@@ -702,7 +762,7 @@ public class PrepGeoController implements Controller {
 		ListIterator fcs = facesDrawList.listIterator();
 		while(fcs.hasNext())
 		{
-			fd = (AreaGPDraw)fcs.next();
+			AreaGPDraw fd = (AreaGPDraw)fcs.next();
 			if (fd.isSelected())
 			{
 				Face face = (Face)fd.getRepresents();
@@ -852,6 +912,14 @@ public class PrepGeoController implements Controller {
 			}
 		}
 		
+		ListIterator cbs = this.cubicsDrawList.listIterator();
+		while(cbs.hasNext()) {
+			draw = (Draw)cbs.next();
+			if (draw.isSelected()) {
+				return true;
+			}
+		}		
+		
 		
 		ListIterator fcs = facesDrawList.listIterator();
 		while(fcs.hasNext()) {
@@ -898,27 +966,27 @@ public class PrepGeoController implements Controller {
         }// selection vertex 
         
         
-        ListIterator ctr = ctrlptDrawList.listIterator();
-        while(ctr.hasNext()) 
-        {
-            draw = (Draw)ctr.next();
-            if (draw.contains(p))
-            { 
-                if (draw.isSelected())
-                {
-                    draw.setSelected(false);
-                    index = selections.indexOf(draw.getRepresents());
-                    selections.remove(index);
-                    return;
-                }
-                else
-                {
-                    draw.setSelected(true);
-                    selections.add(draw.getRepresents());
-                    return;
-                }
-            }
-        }       
+//        ListIterator ctr = ctrlptDrawList.listIterator();
+//        while(ctr.hasNext()) 
+//        {
+//            draw = (Draw)ctr.next();
+//            if (draw.contains(p))
+//            { 
+//                if (draw.isSelected())
+//                {
+//                    draw.setSelected(false);
+//                    index = selections.indexOf(draw.getRepresents());
+//                    selections.remove(index);
+//                    return;
+//                }
+//                else
+//                {
+//                    draw.setSelected(true);
+//                    selections.add(draw.getRepresents());
+//                    return;
+//                }
+//            }
+//        }       
         
         
         if (state.getEdgeViewState().isSelectable())
@@ -965,7 +1033,30 @@ public class PrepGeoController implements Controller {
         				return;
         			}
         		}
-        	}	
+        	}
+        	
+        	
+        	ListIterator cbs = cubicsDrawList.listIterator();
+        	while(cbs.hasNext())
+        	{
+        		draw = (Draw)cbs.next();
+        		if (draw.contains(p))
+        		{
+        			if (draw.isSelected())
+        			{
+        				draw.setSelected(false);
+        				index = selections.indexOf(draw.getRepresents());
+        				selections.remove(index);
+        				return;
+        			}
+        			else
+        			{
+        				draw.setSelected(true);
+        				selections.add(draw.getRepresents());
+        				return;
+        			}
+        		}
+        	}        	
         }// selection edges
 		
         
@@ -1034,13 +1125,13 @@ public class PrepGeoController implements Controller {
 		} 
 		
 		
-    	ListIterator ctr = ctrlptDrawList.listIterator();
-		while(ctr.hasNext())
-		{
-			draw = (Draw)ctr.next();
-			draw.setSelected(true);
-			selections.add(draw.getRepresents());
-		}
+//    	ListIterator ctr = ctrlptDrawList.listIterator();
+//		while(ctr.hasNext())
+//		{
+//			draw = (Draw)ctr.next();
+//			draw.setSelected(true);
+//			selections.add(draw.getRepresents());
+//		}
 		
 		
 		ListIterator lns = linesDrawList.listIterator();
@@ -1059,6 +1150,15 @@ public class PrepGeoController implements Controller {
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
+		
+		
+		ListIterator cbs = cubicsDrawList.listIterator();
+		while(cbs.hasNext())
+		{
+			draw = (Draw)cbs.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}		
 		
 		
 		ListIterator fcs = facesDrawList.listIterator();
@@ -1130,12 +1230,12 @@ public class PrepGeoController implements Controller {
 		} 
 		
 		
-    	ListIterator ctr = ctrlptDrawList.listIterator();
-		while(ctr.hasNext())
-		{
-			draw = (Draw)ctr.next();
-			draw.setSelected(false);
-		}
+//    	ListIterator ctr = ctrlptDrawList.listIterator();
+//		while(ctr.hasNext())
+//		{
+//			draw = (Draw)ctr.next();
+//			draw.setSelected(false);
+//		}
 		
 		
 		ListIterator lns = linesDrawList.listIterator();
@@ -1148,6 +1248,13 @@ public class PrepGeoController implements Controller {
 		ListIterator qds = quadsDrawList.listIterator();
 		while(qds.hasNext()) {
 			draw = (Draw)qds.next();
+			draw.setSelected(false);
+		}
+		
+		
+		ListIterator cbs = cubicsDrawList.listIterator();
+		while(cbs.hasNext()) {
+			draw = (Draw)cbs.next();
 			draw.setSelected(false);
 		}
 		
@@ -1374,21 +1481,6 @@ public class PrepGeoController implements Controller {
 	public IPoint3d getLastCtrlPoint() {
 		return lastCtrlPoint;
 	}
-
-//	****************************************************************************	
-	
-	/** Returns the ctrlPointsTempList. */
-	public ArrayList<IPoint3d> getCtrlPointsTempList() {
-		return ctrlPointsTempList;
-	}
-	
-	/** Clear the ctrlPointsTempList. */
-	public void clearCtrlPoints()
-	{
-		this.ctrlPointsTempList.clear();
-	}
-	
-	
 
 //  ****************************************************************************
 }// end of this class

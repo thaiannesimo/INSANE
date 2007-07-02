@@ -30,7 +30,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -93,9 +92,9 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     /** Initializes the components of the dialog. */
     public void initialize()
     {   
-    	PrepGeoController controller = intFrame.getController();
-    	IPoint3d pc = controller.getBaricenter().getCoords();
-    	x = pc.x;      y = pc.y;       z = pc.z;
+    	x = state.getAxisXPosition();
+    	y = state.getAxisYPosition();
+    	z = state.getAxisZPosition();
     	
     	
         //----------------------------------------------------------------------
@@ -282,12 +281,13 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     {
     	if (chk_Baricenter.isSelected())
     	{
+    		IPoint3d p3d = intFrame.getController().getBaricenter().getCoords();
     		txtf_CoordX.setEnabled(false);
     		txtf_CoordY.setEnabled(false);
     		txtf_CoordZ.setEnabled(false);
-    		txtf_CoordX.setText(""+x);
-    		txtf_CoordY.setText(""+y);
-    		txtf_CoordZ.setText(""+z);
+    		txtf_CoordX.setText(""+p3d.x);
+    		txtf_CoordY.setText(""+p3d.y);
+    		txtf_CoordZ.setText(""+p3d.z);
     		state.setAxisAtBaricenter(true);
     	}
     	else
@@ -295,8 +295,8 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     		txtf_CoordX.setEnabled(true);
     		txtf_CoordY.setEnabled(true);
     		txtf_CoordZ.setEnabled(true);
-    		txtf_CoordX.setText("1.0");
-    		txtf_CoordY.setText("1.0");
+    		txtf_CoordX.setText("0.0");
+    		txtf_CoordY.setText("0.0");
     		txtf_CoordZ.setText("0.0");
     		state.setAxisAtBaricenter(false);
     	}

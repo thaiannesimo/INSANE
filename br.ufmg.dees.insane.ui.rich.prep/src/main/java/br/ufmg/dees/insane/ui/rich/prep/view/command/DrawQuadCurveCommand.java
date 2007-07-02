@@ -33,9 +33,9 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 /**
  * the Quadratic Curve command.
  *
- * @author Fonseca, Flavio &  Pitangueira, Roque & Ferreira, Reginaldo
- * @since February 2004
- * @version 19/06/2007
+ * @author Ferreira, Reginaldo &  Pitangueira, Roque
+ * @since 26/06/2007
+ * @version 30/06/2007
  */
 public class DrawQuadCurveCommand implements Command {
 	

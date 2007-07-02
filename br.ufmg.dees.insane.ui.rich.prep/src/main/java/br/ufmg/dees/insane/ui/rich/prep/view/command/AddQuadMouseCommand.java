@@ -26,6 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.geom.Point2D;
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -36,10 +39,10 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /** The AddQuadMouse command.
@@ -57,10 +60,11 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 	private int clicks = 0;
 	private IPoint3d p3d1, p3d2, p3d, ctrl;
 	private Vertex vIni, vFin, vTemp;
-	private QuadraticCurve quadCurve;
+	private Curve quadCurve;
 	private Edge edgeCurve;
 	private HalfEdgePrepModel modelHE;
 	private Boolean removeVtemp;
+	private ResourceBundle bundle;
 
 //*****************************************************************************
 	
@@ -72,7 +76,9 @@ public class AddQuadMouseCommand implements Command, Cloneable {
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
+        
 	}
 	
 //  ****************************************************************************
@@ -137,18 +143,22 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 				quadCurve = new QuadraticCurve(p3d1, ctrl, p3d2);
 				
 				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-				edgeCurve = opMEV.makeEdge(vIni, vFin);
-				edgeCurve.setShapeCurve(quadCurve);
+				edgeCurve = opMEV.makeEdge(vIni, vFin, quadCurve);
 				
-				OpEulerKVFS opKVFS = new OpEulerKVFS(this.modelHE);
-				if (removeVtemp) { opKVFS.removeVertex(vTemp); }
+				if (opMEV.isNewEdge() == false)
+				{
+	            	String msg = bundle.getString("cmdLine_msg11");
+	            	JOptionPane.showMessageDialog(null, msg,
+	            		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+				}
+				
+				if (removeVtemp) { controller.remove(vTemp); }
 				
 				controller.compose();
-				da.repaint();
 				controller.getModel().update();
 				
-				frame.getStatusBar().addText("Specify initial point.");
 				frame.addToUndo((Command)this.clone());
+				frame.getStatusBar().addText("Specify initial point.");
 			} 
 			else 
 			{
@@ -165,7 +175,9 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 	/** Undo method.*/
 	public void undo() 
 	{
-
+		controller.remove(edgeCurve);
+		controller.compose();
+		controller.getModel().update();
 	}
 	
 //  ****************************************************************************
@@ -173,6 +185,10 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 	/** Redo method.*/
 	public void redo() 
 	{
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		opMEV.addEdge(edgeCurve);
+		controller.compose();
+		controller.getModel().update();
 	}
 	
 //  ****************************************************************************
@@ -191,24 +207,3 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 	}
 //  ****************************************************************************
 }
-
-
-
-
-//if (clicks % 3 == 1) 
-//{
-//	obj = (Object)controller.getRepresents(pView);
-//	if ((obj != null) && (obj instanceof Vertex))
-//	{
-//		vIni = (Vertex)obj;
-//		p3d1 = vIni.getCoords();
-//		newPoints.add(p3d1);
-//		frame.getStatusBar().addText("Initial point created at: " + p3d1.getX() + ", " + p3d1.getY());
-//	}
-//	else
-//	{
-//		p3d1 = new IPoint3d(da.getWorldPoint());
-//		newPoints.add(p3d1);
-//		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-//		vIni = opMVFS.makeVertex(p3d1);
-//	}

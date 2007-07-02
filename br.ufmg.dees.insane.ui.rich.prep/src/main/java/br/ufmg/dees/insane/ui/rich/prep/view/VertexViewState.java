@@ -54,23 +54,23 @@ public class VertexViewState implements Serializable {
 	private Color 	markColor 		= Color.YELLOW;
 	private Color 	ctrlColor 		= Color.MAGENTA;
 	private Color 	labelColor 		= Color.YELLOW;
+	
 	private boolean isLabelOn 		= true;
 	private boolean isCoordsOn 		= false;
 	private boolean isSelectable 	= true;
+	private boolean isCtrlPttOn 	= true;
 	
 	private int 	textSize 	= 10;
 	private String 	textFont 	= "Arial";
 	private byte 	textStyle 	= Font.PLAIN;
 	
-	private int 	markSize 	= 5;
+	private int 	markSize 	= 7;
 	private byte 	markType 	= MarkDraw.SQUARE;
 	private byte 	ctrlType 	= MarkDraw.TIMES;
 	
 	private double  labelXCenter 	= 2.0;
 	private double  labelYCenter 	= 2.0;
 	private double  labelTextAngle 	= Math.PI/4;
-	
-	//private boolean visible = true;
 	
 	private ArrayList<Vertex> invisibleList = new ArrayList<Vertex>();
 	
@@ -232,6 +232,22 @@ public class VertexViewState implements Serializable {
 	 */
 	public void setCtrlColor(Color ctrlColor) {
 		this.ctrlColor = ctrlColor;
+	}	
+	
+	
+//  ****************************************************************************
+	/**
+	 * @return the isCtrlPttOn
+	 */
+	public boolean isCtrlPttOn() {
+		return isCtrlPttOn;
+	}
+
+	/**
+	 * @param isCtrlPttOn the isCtrlPttOn to set
+	 */
+	public void setCtrlPttOn(boolean isCtrlPttOn) {
+		this.isCtrlPttOn = isCtrlPttOn;
 	}	
 
 //  ****************************************************************************

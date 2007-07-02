@@ -53,6 +53,9 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.OffsetDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  *
@@ -161,8 +164,6 @@ public class OffSetCommand implements Command, Cloneable {
      *  Returns a new edge or a exist edge. */
     private Edge copyEdge(Edge edge)
     {
-    	IPoint3d p1e, p2e, p1n, p2n;
-
     	dx = 0; dy = 0; dz = 0;
     	
     	if (AxisDir == "X")// eixo x
@@ -176,12 +177,32 @@ public class OffSetCommand implements Command, Cloneable {
 
     	
     	// obtem as coordenadas dos vï¿½rtices da aresta corrente
-    	p1e = edge.getVStart().getCoords();
-    	p2e = edge.getVEnd().getCoords();
+    	IPoint3d p1e = edge.getVStart().getCoords();
+    	IPoint3d p2e = edge.getVEnd().getCoords();
  
     	// cria novos pontos com o afastamento indicado
-    	p1n = changePointCoords(p1e);
-		p2n = changePointCoords(p2e);
+    	IPoint3d p1n = changePointCoords(p1e);
+    	IPoint3d p2n = changePointCoords(p2e);
+		
+    	Curve shapeCurve = edge.getShapeCurve();
+    	Curve newCurve = null;
+    	
+		if (shapeCurve instanceof QuadraticCurve)
+		{
+			QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
+			IPoint3d ctrl1 = quadCurve.getControlPoint();
+			IPoint3d ctrl1n = changePointCoords(ctrl1);
+			newCurve = new QuadraticCurve(p1n, ctrl1n, p2n);
+		}
+		if (shapeCurve instanceof CubicCurve)
+		{
+			CubicCurve cubCurve = (CubicCurve)shapeCurve;
+			IPoint3d ctrl1 = cubCurve.getControlPoint1();
+			IPoint3d ctrl2 = cubCurve.getControlPoint2();
+			IPoint3d ctrl1n = changePointCoords(ctrl1);
+			IPoint3d ctrl2n = changePointCoords(ctrl2);
+			newCurve = new CubicCurve(p1n, ctrl1n, ctrl2n, p2n);
+		}
 		
 		// cria os vértices
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
@@ -196,6 +217,7 @@ public class OffSetCommand implements Command, Cloneable {
 		Edge newEdge;
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 		newEdge = opMEV.makeEdge(newV1, newV2);
+		newEdge.setShapeCurve(newCurve);
 		edgesList.add(newEdge);
 		
 		return newEdge;

@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
@@ -68,8 +69,8 @@ public class FaceTools {
 	public static LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList)
 	{
 		// ETAPA 1:
-		// Monta uma lista com os vï¿½rtices, na sequï¿½ncia em que as arestas
-		// foram selecionadas. O primeiro vï¿½rtice ï¿½ o vStart da primeira
+		// Monta uma lista com os vértices, na sequência em que as arestas
+		// foram selecionadas. O primeiro vertice eh o vStart da primeira
 		// aresta.
 		Vertex vFirst = null;
 		Vertex vLast = null;
@@ -261,7 +262,6 @@ public class FaceTools {
 		LinkedList<HalfEdge> halfEdgesLoop;
 		
 		PrepView view = (PrepView)vw;
-		Point p0, p1, p2;
 		Loop loop;
 		Edge edge;
 		GeneralPath gPath;
@@ -273,27 +273,40 @@ public class FaceTools {
 			loop =(Loop)itr1.next();
 			halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList();
 			
-			p0 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(0).getVertex().getCoords());
+			Point p0 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(0).getVertex().getCoords());
 			
 			gPath = new GeneralPath();
 			gPath.moveTo((float)p0.x, (float)p0.y);
 			
 			for(int j=0; j<halfEdgesLoop.size(); j++)
 			{
-				if (j == halfEdgesLoop.size()-1) { heNext = 0; } else { heNext = j+1; }
-				
 				edge = halfEdgesLoop.get(j).getEdge();
+				
+				if (j == halfEdgesLoop.size()-1) { heNext = 0; } else { heNext = j+1; }
+				Vertex nextV = halfEdgesLoop.get(heNext).getVertex();
 
 				if (edge.getShapeCurve() instanceof QuadraticCurve) 
 				{ 
 					QuadraticCurve curve = (QuadraticCurve)edge.getShapeCurve();
-					p1 = InquiryView.getPointTransformed(view,curve.getGeoControlPoint());
-					p2 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(heNext).getVertex().getCoords());
+					Point p1 = InquiryView.getPointTransformed(view,curve.getControlPoint());
+					Point p2 = InquiryView.getPointTransformed(view,nextV.getCoords());
 					gPath.quadTo((float)p1.x, (float)p1.y, (float)p2.x, (float)p2.y);
+				}
+				else if (edge.getShapeCurve() instanceof CubicCurve)
+				{
+					CubicCurve curve = (CubicCurve)edge.getShapeCurve();
+					Point p1 = InquiryView.getPointTransformed(view,curve.getControlPoint1());
+					Point p2 = InquiryView.getPointTransformed(view,curve.getControlPoint2());
+					Point p3 = InquiryView.getPointTransformed(view,nextV.getCoords());
+					
+					if (nextV.equals(edge.getRightHalfEdge().getVertex()))
+					{ gPath.curveTo((float)p1.x, (float)p1.y, (float)p2.x, (float)p2.y, (float)p3.x, (float)p3.y); }
+					else
+					{ gPath.curveTo((float)p2.x, (float)p2.y, (float)p1.x, (float)p1.y, (float)p3.x, (float)p3.y); }
 				}
 				else
 				{
-					p2 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(heNext).getVertex().getCoords());
+					Point p2 = InquiryView.getPointTransformed(view,nextV.getCoords());
 					gPath.lineTo((float)p2.x, (float)p2.y);
 				}  
 			}

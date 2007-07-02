@@ -112,7 +112,7 @@ public class HalfEdgePrepModel implements Serializable{
 //****************************************************************************
 
 	/** Retorna a lista de edges de uma determinada face. */
-	public LinkedList getFaceEdges(Face f)
+	public LinkedList<Edge> getFaceEdges(Face f)
 	{
 		Loop loop = new Loop();
 		LinkedList<Edge> edgesFace = new LinkedList<Edge>();

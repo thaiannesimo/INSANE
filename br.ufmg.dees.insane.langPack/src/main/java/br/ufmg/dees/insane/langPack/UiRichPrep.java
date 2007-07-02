@@ -343,8 +343,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdLine_msg6", "Insert vertex at edge "},
 		{"cmdLine_msg7", "Especify the second vertex: "},
 		{"cmdLine_msg8", "The vertex must be diferent..."},
-		{"cmdLine_msg9", "Impossible. Already exist a edge between this vertex!"},
+		{"cmdLine_msg9", "Already exist a edge between this vertex!"},
 		{"cmdLine_msg10", "Total of the existent edges: "},
+		{"cmdLine_msg11", "Already exist a curve with this vertex and control points!"},
 		
 		// Command Draw Point
 		{"cmdPoint_msg1", "A vertex was added at:  "},

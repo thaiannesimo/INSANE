@@ -1,0 +1,232 @@
+/*
+* INSANE - Interactive Structural Analysis Environment
+*
+* Copyright (C) 2003-2005
+* Universidade Federal de Minas Gerais
+* Escola de Engenharia
+* Departamento de Engenharia de Estruturas
+* 
+* Author's email :    insane@dees.ufmg.br
+* Author's website :  http://www.dees.ufmg.br/insane
+* 
+* This program is free software; you can redistribute it and/or
+* modify it under the terms of the GNU General Public License
+* as published by the Free Software Foundation; either version 2
+* of the License, or any later version.
+* 
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+* 
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+*/
+package br.ufmg.dees.insane.ui.rich.prep.view.command;
+
+import java.awt.geom.Point2D;
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+
+/** The AddCubicMouse command.
+ *
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 30/06/2007
+ * @version 30/06/2007
+ */
+public class AddCubicMouseCommand implements Command, Cloneable {
+
+	private InternalInterfacePrep intFrame;
+	private InsaneInterface frame;
+	private PrepGeoController controller;
+	private DrawingArea da;
+	private int clicks = 0;
+	private IPoint3d p3d1, p3d2, p3dc1, p3dc2, ctrl1, ctrl2;
+	private Vertex vIni, vFin, vTemp1, vTemp2;
+	private CubicCurve cubicCurve;
+	private Edge edgeCurve;
+	private HalfEdgePrepModel modelHE;
+	private Boolean removeVtemp1, removeVtemp2;
+	private ResourceBundle bundle;
+	
+//  ****************************************************************************
+	
+	/** Constructor method. */
+	public AddCubicMouseCommand(InternalInterfacePrep parent) 
+	{
+		this.intFrame = parent;
+		this.frame = (InsaneInterface)intFrame.getOwner();
+        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.da = this.intFrame.getView().getDrawingArea();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+        this.removeVtemp1 = true;
+        this.removeVtemp2 = true;
+	}
+	
+//  ****************************************************************************
+	
+	/** Execute command. */
+	public void execute() {
+		
+		Point2D po = da.getWorldPoint();
+		
+		clicks ++;
+		
+		if (clicks % 4 == 1)
+		{
+			p3d1 = new IPoint3d(po);
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    		vIni = opMVFS.makeVertex(p3d1);
+			PreviewLineCommand pl = new PreviewLineCommand(intFrame);
+			pl.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
+			da.setMovedCommand(pl);
+			da.setRepainting(true);
+			controller.getModel().update();
+			frame.getStatusBar().addText("Specify first control point.");
+		}
+		else if (clicks % 4 == 2)
+		{
+			p3dc1 = new IPoint3d(po);
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    		vTemp1 = opMVFS.makeVertex(p3dc1);
+    		controller.getModel().update();
+			
+    		if (opMVFS.isNewVertex())	
+			{ 
+    			ctrl1 = p3dc1;
+    			removeVtemp1 = true;
+			}
+			else
+			{ 
+				ctrl1 =  vTemp1.getCoords();
+				removeVtemp1 = false;
+			}
+			PreviewQuadCommand pq = new PreviewQuadCommand(intFrame);
+			pq.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
+			pq.setCtrlPoint(da.getViewPoint(ctrl1.x, ctrl1.y));
+			da.setMovedCommand(pq);
+			da.setRepainting(true);
+			controller.getModel().update();
+			frame.getStatusBar().addText("Specify second control point.");
+			
+		}
+		else if (clicks % 4 == 3)
+		{
+			p3dc2 = new IPoint3d(po);
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    		vTemp2 = opMVFS.makeVertex(p3dc2);
+    		controller.getModel().update();
+			
+    		if (opMVFS.isNewVertex())	
+			{ 
+    			ctrl2 = p3dc2;
+    			removeVtemp2 = true;
+			}
+			else
+			{ 
+				ctrl2 =  vTemp2.getCoords();
+				removeVtemp2 = false;
+			}
+			
+			PreviewCubicCommand pcb = new PreviewCubicCommand(intFrame);
+			pcb.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
+			pcb.setCtrlPoint1(da.getViewPoint(ctrl1.x, ctrl1.y));
+			pcb.setCtrlPoint2(da.getViewPoint(ctrl2.x, ctrl2.y));
+			da.setMovedCommand(pcb);
+			da.setRepainting(true);
+			controller.getModel().update();
+
+			frame.getStatusBar().addText("Specify final point.");
+		}
+		else
+		{
+			p3d2 = new IPoint3d(po);
+			
+			if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
+			{
+		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+		    	vFin = opMVFS.makeVertex(p3d2);
+				da.setMovedCommand(null);
+				da.setRepainting(false);
+				da.setShape(null);
+				cubicCurve = new CubicCurve(p3d1, ctrl1, ctrl2, p3d2);
+
+				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+				edgeCurve = opMEV.makeEdge(vIni, vFin, cubicCurve);
+				
+				if (opMEV.isNewEdge() == false)
+				{
+	            	String msg = bundle.getString("cmdLine_msg11");
+	            	JOptionPane.showMessageDialog(null, msg,
+	            		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+				}
+				
+				if (removeVtemp1) { controller.remove(vTemp1); }
+				if (removeVtemp2) { controller.remove(vTemp2); }
+				
+				controller.compose();
+				controller.getModel().update();
+				
+				frame.addToUndo((Command)this.clone());
+				frame.getStatusBar().addText("Specify initial point.");
+			}
+			else 
+			{
+				frame.getStatusBar().addText("Final point must be different from initial point.");
+				frame.getStatusBar().addText("Specify final point.");
+				clicks--;
+			}
+		}
+	}
+	
+//  ****************************************************************************
+	
+	/** Undo method. */
+	public void undo() 
+	{
+		controller.remove(edgeCurve);
+		controller.compose();
+		controller.getModel().update();
+	}
+	
+//  ****************************************************************************
+	
+	/** Redo method. */
+	public void redo() 
+	{
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		opMEV.addEdge(edgeCurve);
+		controller.compose();
+		controller.getModel().update();
+	}
+	
+//  ****************************************************************************
+	
+	/** Clone method. */
+	public Object clone() {
+		try {
+			AddCubicMouseCommand cmd = (AddCubicMouseCommand)super.clone();
+			return cmd;
+		}catch (CloneNotSupportedException e) {
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}
+//	*****************************************************************************	
+}

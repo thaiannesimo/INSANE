@@ -8,6 +8,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * This class represents the Euler operator MEV (Make Edge, Vertex).
@@ -70,6 +73,42 @@ public class OpEulerMEV {
     	
 		return this.edgeToReturn;
 	}
+	
+//  ****************************************************************************
+	
+	/** Make an new edge using two vertex that already exist. */
+	public Edge makeEdge(Vertex v1, Vertex v2, Curve c)
+	{
+		// Make the edge
+		newEdge = new Edge();
+		newEdge.setId("" + (numE + 1));
+		newEdge.setVStart(v1);
+		newEdge.setVEnd(v2);
+		newEdge.setShapeCurve(c);
+				
+    	if (this.contains(newEdge))
+		{
+    		isNewEdge = false;
+		}
+    	else
+    	{
+    		// Make the half-edges
+    		leftHe = new HalfEdge(v1, newEdge);
+    		leftHe.setId("he" + newEdge.getId() + "L");
+    		rightHe = new HalfEdge(v2, newEdge);
+    		rightHe.setId("he" + newEdge.getId() + "R");
+    		
+    		// Set the half-edges to the edge.
+    		newEdge.setLeftHalfEdge(leftHe);
+    		newEdge.setRightHalfEdge(rightHe);
+    		
+    		isNewEdge = true;
+    		edgeToReturn = newEdge;
+    		modelHE.addEdgeInPSList(newEdge);
+    	}
+    	
+		return this.edgeToReturn;
+	}	
 	
 //  ****************************************************************************
 	
@@ -163,24 +202,77 @@ public class OpEulerMEV {
     private boolean contains(Edge newEdge)
     {
     	Edge edgeMdl;
+    	Curve shapeCurveMdl, shapeCurveNewEdge;
+    	Boolean equalsCtrlPt;
+    	
+    	shapeCurveNewEdge = newEdge.getShapeCurve();
+    	
+
         IPoint3d p1n, p2n, p1e, p2e;
         PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
         ListIterator itr = plnSub.getEdgeList().listIterator();
         while(itr.hasNext())
         {
+        	equalsCtrlPt = false;
+        	
         	edgeMdl = (Edge)itr.next();
+        	
             p1e = edgeMdl.getVStart().getCoords();
             p2e = edgeMdl.getVEnd().getCoords();            
             
             p1n = newEdge.getVStart().getCoords();
             p2n = newEdge.getVEnd().getCoords();
-            
-            if ( ((p1n == p1e) & (p2n == p2e)) || ((p1n == p2e) & (p2n == p1e)) )
+        	
+        	shapeCurveMdl = edgeMdl.getShapeCurve();
+        	
+        	
+        	if ( (shapeCurveNewEdge instanceof QuadraticCurve) & (shapeCurveMdl instanceof QuadraticCurve) )
+        	{
+        		IPoint3d ctrl1_n = ((QuadraticCurve)newEdge.getShapeCurve()).getControlPoint();
+        		IPoint3d ctrl1_e = ((QuadraticCurve)shapeCurveMdl).getControlPoint();
+        		
+        		if ((ctrl1_n.x == ctrl1_e.x) & (ctrl1_n.y == ctrl1_e.y) & (ctrl1_n.z == ctrl1_e.z))
+        			{ equalsCtrlPt = true; }
+        		else 
+        			{ equalsCtrlPt = false; }
+        	}
+        	
+        	
+        	if ( (shapeCurveNewEdge instanceof CubicCurve) &  (shapeCurveMdl instanceof CubicCurve) )
+        	{
+        		IPoint3d ctrl1_n = ((CubicCurve)newEdge.getShapeCurve()).getControlPoint1();
+        		IPoint3d ctrl2_n = ((CubicCurve)newEdge.getShapeCurve()).getControlPoint2();
+        		
+        		IPoint3d ctrl1_e = ((CubicCurve)shapeCurveMdl).getControlPoint1();
+        		IPoint3d ctrl2_e = ((CubicCurve)shapeCurveMdl).getControlPoint2();
+        		
+        		if ( ((ctrl1_n.x == ctrl1_e.x) & (ctrl1_n.y == ctrl1_e.y) & (ctrl1_n.z == ctrl1_e.z)) &
+        		     ((ctrl2_n.x == ctrl2_e.x) & (ctrl2_n.y == ctrl2_e.y) & (ctrl2_n.z == ctrl2_e.z)) )
+        			{ equalsCtrlPt = true;}
+        		else
+        			{ equalsCtrlPt = false; }
+        	}
+
+        	
+        	if ( ((p1n.x == p1e.x) & (p1n.y == p1e.y) & (p1n.z == p1e.z)) &
+        	     ((p2n.x == p2e.x) & (p2n.y == p2e.y) & (p2n.z == p2e.z)) ||
+        	     
+        	     ((p2n.x == p1e.x) & (p2n.y == p1e.y) & (p2n.z == p1e.z)) &
+        	     ((p1n.x == p2e.x) & (p1n.y == p2e.y) & (p1n.z == p2e.z)) )
             {	
-            	edgeToReturn = edgeMdl;
-            	return true;
+            	if ((shapeCurveMdl != null) & (equalsCtrlPt == true))
+            	{
+            		edgeToReturn = edgeMdl;
+            		return true;
+            	}
+            	if (shapeCurveMdl == null)
+            	{
+            		edgeToReturn = edgeMdl;
+            		return true;
+            	}
             }
-        }
+        }// end while
+        
         return false;    	
     	
     } 	

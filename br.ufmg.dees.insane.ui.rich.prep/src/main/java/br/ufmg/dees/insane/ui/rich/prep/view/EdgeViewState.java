@@ -279,7 +279,7 @@ public class EdgeViewState implements Serializable {
 	 */
 	public void setSelectable(boolean isSelectable) {
 		this.isSelectable = isSelectable;
-	}	
-
+	}
+		
 //  ****************************************************************************  
 }

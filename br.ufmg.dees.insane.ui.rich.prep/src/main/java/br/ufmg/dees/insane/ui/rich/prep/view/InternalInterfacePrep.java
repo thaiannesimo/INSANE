@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.ColorsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DeleteCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DistanceCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DivideFrameCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawCubicCurveCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawFaceCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawFrameCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawLineCommand;
@@ -161,6 +162,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private Command cmdDrawFrame = new DrawFrameCommand(this);
     private Command cmdDrawRectangle = new DrawRectangleCommand(this);
     private Command cmdDrawQuadCurve = new DrawQuadCurveCommand(this);
+    private Command cmdDrawCubicCurve = new DrawCubicCurveCommand(this);
  
 	private Command cmdSelectObj = new SelectObjCommand(this);
 	private Command cmdSelectByLine = new SelectByLineCommand(this);
@@ -353,8 +355,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private static CmdButton btnRectangle  = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
     private static CmdButton btnRegion     = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Region.gif")));
     private static CmdButton btnFrame      = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
-    private static CmdButton btnVEF = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsPr16.gif")));
     private static CmdButton btnQuadCurve   = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
+    private static CmdButton btnCubicCurve   = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
     
     
 	// ToolBar Edit
@@ -378,7 +380,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     
     // ToolBar Settings
     private static JToolBar settingsToolBar = new JToolBar("Settings"); 
-    private static CmdButton btnColors = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors.gif")));
+    private static CmdButton btnAxis   = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
+    private static CmdButton btnVEF    = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
+    private static CmdButton btnColors = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
     
     
     //private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
@@ -1204,9 +1208,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   			
   		menuDraw.add(itemCubic);
   			itemCubic.removeListeners();
-  	        itemCubic.setCommand(null);//(cubicCmd);
-  	        itemCubic.setEnabled(false);
-  			//itemCubic.addActionListener(this);  		
+  	        itemCubic.setCommand(cmdDrawCubicCurve);
+  			itemCubic.addActionListener(this);  		
   	        
   	    menuDraw.addSeparator();
   	    
@@ -1385,6 +1388,11 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   	{	
   		settingsToolBar.removeAll();
   		settingsToolBar.setFloatable(true);
+  		
+  		settingsToolBar.add(btnAxis);
+  			btnAxis.removeListeners();
+  			btnAxis.setCommand(cmdAxisSettings);
+  			btnAxis.addActionListener(this);
   	
   		settingsToolBar.add(btnVEF);
   			btnVEF.removeListeners();
@@ -1596,7 +1604,12 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
       	drawToolBar.add(btnQuadCurve);
       		btnQuadCurve.removeListeners();
       		btnQuadCurve.setCommand(cmdDrawQuadCurve);
-      		btnQuadCurve.addActionListener(this);        	
+      		btnQuadCurve.addActionListener(this);
+      		
+        drawToolBar.add(btnCubicCurve);
+        	btnCubicCurve.removeListeners();
+        	btnCubicCurve.setCommand(cmdDrawCubicCurve);
+        	btnCubicCurve.addActionListener(this);       		
         	
         drawToolBar.add(btnRectangle);
         	btnRectangle.removeListeners();

@@ -57,6 +57,9 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.MirrorDialog;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -133,6 +136,7 @@ public class MirrorCommand implements Command, Cloneable {
 				if (dlg.isDeleteOriginal())
 				{ this.deleteSelection(); }
 				
+				selected.clear();
 				controller.compose();
 				controller.renumElements();
 				state.getVertexViewState().setCoordsOn(false);
@@ -161,19 +165,37 @@ public class MirrorCommand implements Command, Cloneable {
 	{
 		IPoint3d p1, p2;
 		Vertex vStart, vEnd;
-		
+			
 		vStart = edge.getVStart();
 		vEnd = edge.getVEnd();
 		
-		if (!vertexOriginalList.contains(vStart))
-			{ vertexOriginalList.add(vStart); }
-		
-		if (!vertexOriginalList.contains(vEnd))
-			{ vertexOriginalList.add(vEnd); }
+		if (!vertexOriginalList.contains(vStart)) { vertexOriginalList.add(vStart); }
+	
+		if (!vertexOriginalList.contains(vEnd)) { vertexOriginalList.add(vEnd); }
 		
 		p1 = this.getPointReflexion(vStart.getCoords());
 		p2 = this.getPointReflexion(vEnd.getCoords());
-
+		
+    	Curve shapeCurve = edge.getShapeCurve();
+    	Curve newCurve = null;
+    	
+		if (shapeCurve instanceof QuadraticCurve)
+		{
+			QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
+			IPoint3d ctrl1 = quadCurve.getControlPoint();
+			IPoint3d ctrl1n = this.getPointReflexion(ctrl1);
+			newCurve = new QuadraticCurve(p1, ctrl1n, p2);
+		}
+		if (shapeCurve instanceof CubicCurve)
+		{
+			CubicCurve cubCurve = (CubicCurve)shapeCurve;
+			IPoint3d ctrl1 = cubCurve.getControlPoint1();
+			IPoint3d ctrl2 = cubCurve.getControlPoint2();
+			IPoint3d ctrl1n = this.getPointReflexion(ctrl1);
+			IPoint3d ctrl2n = this.getPointReflexion(ctrl2);
+			newCurve = new CubicCurve(p1, ctrl1n, ctrl2n, p2);
+		}
+		
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
 		
 		Vertex v1 = opMVFS.makeVertex(p1);
@@ -183,9 +205,10 @@ public class MirrorCommand implements Command, Cloneable {
 		if (!newVertexList.contains(v2)) { newVertexList.add(v2); }
 		
 		OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
-		Edge newEdge = EulerOperator.makeEdge(v1, v2);
+		Edge newEdge = EulerOperator.makeEdge(v1, v2, newCurve);
+
 		newEdgesList.add(newEdge);
-		
+
 		return newEdge;
 	}
 	
