@@ -97,7 +97,7 @@ public class PrepGeoController implements Controller {
     private PrepViewState state;
     private GeometricTransformation geoTransform;
 	private Vertex baricenter; 
-	private IPoint3d lastCtrlPoint;
+	private IPoint3d lastPoint3d;
 
     
     
@@ -794,7 +794,7 @@ public class PrepGeoController implements Controller {
 			pt = ((IPoint3d)draw.getRepresents());
 			if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
 			{
-				lastCtrlPoint = pt;
+				lastPoint3d = pt;
 				return true;
 			}
 		}
@@ -839,6 +839,27 @@ public class PrepGeoController implements Controller {
         
 		return false;
     }
+    
+//  ****************************************************************************
+    
+    /** Verify if the model already contains a vertex with the 3d point. */
+    public Vertex searchVertex(IPoint3d p3d)
+    { 	
+    	IPoint3d pt;
+        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+        ListIterator itr = plnSub.getVertexList().listIterator();
+        while(itr.hasNext())
+        {
+        	Vertex v = (Vertex)itr.next();
+            pt = v.getCoords();
+            if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
+            {
+            	return v;
+            }
+        }
+        
+        return null;
+    }    
         
 //  ****************************************************************************
     
@@ -1478,8 +1499,8 @@ public class PrepGeoController implements Controller {
 	/**
 	 * @return the lastCtrlPoint
 	 */
-	public IPoint3d getLastCtrlPoint() {
-		return lastCtrlPoint;
+	public IPoint3d getLastPoint3d() {
+		return lastPoint3d;
 	}
 
 //  ****************************************************************************

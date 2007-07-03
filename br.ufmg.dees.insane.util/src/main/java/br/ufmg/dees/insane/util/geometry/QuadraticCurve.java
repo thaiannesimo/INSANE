@@ -18,6 +18,7 @@ public class QuadraticCurve extends Curve implements Serializable {
 	
 //  ***************************************************************************
 	
+	/**  The default constructor. */
 	public QuadraticCurve() {}
 
 //  ****************************************************************************

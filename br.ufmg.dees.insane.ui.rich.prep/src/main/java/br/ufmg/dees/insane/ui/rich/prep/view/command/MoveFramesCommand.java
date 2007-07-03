@@ -130,30 +130,47 @@ public class MoveFramesCommand implements Command, Cloneable {
     {
     	if (!edgeList.contains(edge)) { edgeList.add(edge); }
     	
-		IPoint3d p1, p2;
+		IPoint3d p1 = null;
+		IPoint3d p2 = null;
 		Vertex v1 = edge.getVStart();
 		Vertex v2 = edge.getVEnd();
-		
-		//OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
-		
+			
 		if (!vertexList.contains(v1))
 		{ 
 			vertexList.add(v1);
 			p1 = this.changePointCoords(v1.getCoords());
-	    	v1.setCoords(p1);
+			v1.setCoords(p1);
+			
+//			v = controller.searchVertex(p1);
+//			if (v != null)
+//			   { v1 = v; }
+//			else
+//			   { v1.setCoords(p1); }
+
 		}
 		if (!vertexList.contains(v2)) 
 		{ 
 			vertexList.add(v2); 
 			p2 = this.changePointCoords(v2.getCoords());
-	    	v2.setCoords(p2);
+			v2.setCoords(p2);
+			
+//			v = controller.searchVertex(p2);
+//			if (v != null)
+//			   { v2 = v; }
+//			else
+//			   { v2.setCoords(p2); }
 		}
+			
+		// atualiza a aresta
+		edge.setVStart(v1);
+		edge.setVEnd(v2);
 
+		// verifica se a aresta contem 
 		if (edge.getShapeCurve() instanceof QuadraticCurve)
 		{
 			QuadraticCurve quadCurve = (QuadraticCurve)edge.getShapeCurve();
 			IPoint3d ctrl1n = this.changePointCoords(quadCurve.getControlPoint());
-			Curve newCurve = new QuadraticCurve(v1.getCoords(), ctrl1n, v2.getCoords());
+			Curve newCurve = new QuadraticCurve(edge.getVStart().getCoords(), ctrl1n, edge.getVEnd().getCoords());
 			edge.setShapeCurve(newCurve);
 		}
 		else if (edge.getShapeCurve() instanceof CubicCurve)
@@ -161,7 +178,7 @@ public class MoveFramesCommand implements Command, Cloneable {
 			CubicCurve cubCurve = (CubicCurve)edge.getShapeCurve();
 			IPoint3d ctrl1n = this.changePointCoords(cubCurve.getControlPoint1());
 			IPoint3d ctrl2n = this.changePointCoords(cubCurve.getControlPoint2());
-			Curve newCurve = new CubicCurve(v1.getCoords(), ctrl1n, ctrl2n, v2.getCoords());
+			Curve newCurve = new CubicCurve(edge.getVStart().getCoords(), ctrl1n, ctrl2n, edge.getVEnd().getCoords());
 			edge.setShapeCurve(newCurve);
 		}
     	

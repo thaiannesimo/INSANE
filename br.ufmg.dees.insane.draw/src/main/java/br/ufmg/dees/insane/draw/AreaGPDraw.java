@@ -201,10 +201,10 @@ public class AreaGPDraw extends Draw {
 		
 		Polygon shape2 = new Polygon();
 		
-		shape2.addPoint((int)(xCenter-w*0.25),(int)(yCenter-h*0.25));
-		shape2.addPoint((int)(xCenter+w*0.25),(int)(yCenter-h*0.25));
-		shape2.addPoint((int)(xCenter+w*0.25),(int)(yCenter+h*0.25));
-		shape2.addPoint((int)(xCenter-w*0.25),(int)(yCenter+h*0.25));
+		shape2.addPoint((int)(xCenter-w*0.10),(int)(yCenter-h*0.10));
+		shape2.addPoint((int)(xCenter+w*0.10),(int)(yCenter-h*0.10));
+		shape2.addPoint((int)(xCenter+w*0.10),(int)(yCenter+h*0.10));
+		shape2.addPoint((int)(xCenter-w*0.10),(int)(yCenter+h*0.10));
 		return shape2.contains(p);
 
 	}

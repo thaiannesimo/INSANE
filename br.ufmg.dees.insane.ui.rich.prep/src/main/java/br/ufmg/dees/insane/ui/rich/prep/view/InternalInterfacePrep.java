@@ -54,7 +54,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.JoinFramesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.LastZoomCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ListElementsCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.MakeHoleCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.MirrorCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.MoveFramesCommand;
@@ -76,6 +75,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllVertexCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectByLineCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectByWindowCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectObjCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.SetHoleCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetPerspectiveSECommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetPerspectiveSWCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetPlanXYCommand;
@@ -150,7 +150,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdMirror = new MirrorCommand(this);
 	private Command cmdRotate = new RotateCommand(this);
 	private Command cmdScale = new ScaleCommand(this);
-	private Command cmdMakeHole = new MakeHoleCommand(this);
+	private Command cmdMakeHole = new SetHoleCommand(this);
 	private Command cmdRemoveHole = new RemoveHoleCommand(this);
 
     
