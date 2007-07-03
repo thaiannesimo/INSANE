@@ -33,9 +33,11 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.draw.EquationsDraw;
+import br.ufmg.dees.insane.draw.GridEquationsDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsController;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 /**
@@ -70,78 +72,78 @@ public class SetShowSelectedEquationsCommand implements Command{
 			Node node;
 			while (femnodes.hasNext()) {
 				node = (Node)femnodes.next();
-				String gAnlType = ((LearnController)intFrame.getView().getController()).getModel().getGlobalAnalysisModel().getLabel();
+				String gAnlType = ((EquationsController) intFrame.getView().getController()).getModel().getGlobalAnalysisModel().getLabel();
 				
-//				if (!(gAnlType.equals("Grid"))) {
-////					Fx equations
-//					if ((Int)node.getNodeValues("Dx") > 0 ) {
-//						Draw draw = new EquationsDraw.Out();
-//						draw.setRepresents(node);
-//						((EquationsDraw)draw).setValue(10);
-//						draw.setAngle(node.getAngle()*Math.PI/180);
-//						draw.setLabel(String.valueOf(node.getEquation(0)));
-//						parent.getView().getController().getEquations().add(draw);
-//					}
-//					//Fy equations
-//					if (node.getEquation(1) > 0) {
-//						Draw draw = new EquationsDraw.Out();
-//						draw.setRepresents(node);
-//						((EquationsDraw)draw).setValue(10);
-//						draw.setAngle(Math.toRadians(90) + node.getAngle()*Math.PI/180);
-//						draw.setLabel(String.valueOf(node.getEquation(1)));
-//						parent.getView().getController().getEquations().add(draw);
-//					}
-//					//Mz equations
-//					if (node.getEquation(5) > 0) {
-//						Draw draw = new EquationsDraw.AntiClockwise();
-//						draw.setRepresents(node);
-//						((EquationsDraw)draw).setValue(10);
-//						draw.setLabel(String.valueOf(node.getEquation(5)));
-//						parent.getView().getController().getEquations().add(draw);
-//					}
-//				} else {
-//					if (node.getEquation(1) > 0) {
-//						Draw draw = new GridEquationsDraw.Out();
-//						draw.setRepresents(node);
-//						((GridEquationsDraw)draw).setValue(10);
-//						draw.setLabel(String.valueOf(node.getEquation(1)));
-//						parent.getView().getController().getEquations().add(draw);
-//					}
-//					//Fy equations
-//					if (node.getEquation(3) > 0) {
-//						Draw draw = new GridEquationsDraw.AntiClockwise();
-//						draw.setRepresents(node);
-//						((GridEquationsDraw)draw).setValue(10);
-//						draw.setAngle(node.getAngle()*Math.PI/180);
-//						draw.setLabel(String.valueOf(node.getEquation(3)));
-//						parent.getView().getController().getEquations().add(draw);
-//					}
-//					//Mz equations
-//					if (node.getEquation(5) > 0) {
-//						Draw draw = new GridEquationsDraw.AntiClockwise();
-//						draw.setRepresents(node);
-//						((GridEquationsDraw)draw).setValue(10);
-//						draw.setAngle(Math.toRadians(90) + node.getAngle()*Math.PI/180);
-//						draw.setLabel(String.valueOf(node.getEquation(5)));
-//						parent.getView().getController().getEquations().add(draw);
-//					}
-//				}	
-//				
-//				//if ((Controller)parent.getView().getController()).getModel().getGlobalAnalysisModel())
-//				
-//				
-//				//End of adding inelastic Equations
-//				
-//				parent.getView().getDrawingArea().repaint();
-//			
-//			}
-//			
-//			parent.getView().getController().unSelectAll();
+				if (!(gAnlType.equals("Grid"))) {
+					//Fx equations
+					if (node.getNodeValues(node.EQUATIONS).getIntPointValue(0) > 0) {
+						Draw draw = new EquationsDraw.Out();
+						draw.setRepresents(node);
+						((EquationsDraw)draw).setValue(10);
+						draw.setAngle(node.getAngle()*Math.PI/180);
+						draw.setLabel(String.valueOf(node.getNodeValues(node.EQUATIONS).getIntPointValue(0)));
+						((EquationsController) intFrame.getView().getController()).getEquations().add(draw);
+					}
+					//Fy equations
+					if (node.getNodeValues(node.EQUATIONS).getIntPointValue(1) > 0) {
+						Draw draw = new EquationsDraw.Out();
+						draw.setRepresents(node);
+						((EquationsDraw)draw).setValue(10);
+						draw.setAngle(Math.toRadians(90) + node.getAngle()*Math.PI/180);
+						draw.setLabel(String.valueOf(node.getNodeValues(node.EQUATIONS).getIntPointValue(1)));
+						((EquationsController) intFrame.getView().getController()).getEquations().add(draw);
+					}
+					//Mz equations
+					if (node.getNodeValues(node.EQUATIONS).getIntPointValue(5) > 0) {
+						Draw draw = new EquationsDraw.AntiClockwise();
+						draw.setRepresents(node);
+						((EquationsDraw)draw).setValue(10);
+						draw.setLabel(String.valueOf(node.getNodeValues(node.EQUATIONS).getIntPointValue(5)));
+						((EquationsController) intFrame.getView().getController()).getEquations().add(draw);
+					}
+				} else {
+					if (node.getNodeValues(node.EQUATIONS).getIntPointValue(1) > 0) {
+						Draw draw = new GridEquationsDraw.Out();
+						draw.setRepresents(node);
+						((GridEquationsDraw)draw).setValue(10);
+						draw.setLabel(String.valueOf(node.getNodeValues(node.EQUATIONS).getIntPointValue(1)));
+						((EquationsController) intFrame.getView().getController()).getEquations().add(draw);
+					}
+					//Fy equations
+					if (node.getNodeValues(node.EQUATIONS).getIntPointValue(3) > 0) {
+						Draw draw = new GridEquationsDraw.AntiClockwise();
+						draw.setRepresents(node);
+						((GridEquationsDraw)draw).setValue(10);
+						draw.setAngle(node.getAngle()*Math.PI/180);
+						draw.setLabel(String.valueOf(node.getNodeValues(node.EQUATIONS).getIntPointValue(3)));
+						((EquationsController) intFrame.getView().getController()).getEquations().add(draw);
+					}
+					//Mz equations
+					if (node.getNodeValues(node.EQUATIONS).getIntPointValue(5) > 0) {
+						Draw draw = new GridEquationsDraw.AntiClockwise();
+						draw.setRepresents(node);
+						((GridEquationsDraw)draw).setValue(10);
+						draw.setAngle(Math.toRadians(90) + node.getAngle()*Math.PI/180);
+						draw.setLabel(String.valueOf(node.getNodeValues(node.EQUATIONS).getIntPointValue(5)));
+						((EquationsController) intFrame.getView().getController()).getEquations().add(draw);
+					}
+				}	
+				
+				//if ((Controller)parent.getView().getController()).getModel().getGlobalAnalysisModel())
+				
+				
+				//End of adding inelastic Equations
+				
+				intFrame.getView().getDrawingArea().repaint();
+			
+			}
+			
+			intFrame.getView().getController().unSelectAll();
 		}
     	
 		
 //		parent.addToUndo((Command)this.clone());
-    };
+    
     
 //*****************************************************************************
 	

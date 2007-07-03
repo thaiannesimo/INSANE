@@ -275,7 +275,7 @@ public class EquationsController extends LearnController {
 
     }
     public void removeAll() {
-//        equations.clear();
+        equations.clear();
     }
 
   public ArrayList<Draw> getEquations() {
