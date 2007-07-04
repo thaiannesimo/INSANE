@@ -82,6 +82,7 @@ public class CaptureResultImage{
 		intFrame.setPostpModel(postpModel);
 		intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
 		intFrame.setTitle(postpModel.getLabel());
+		intFrame.getView().getDrawingArea().setBackground(Color.WHITE);
 		
 		PostpViewState state = (PostpViewState)((InternalPostp)intFrame).getView().getViewState();
 		state.bgcolor = Color.WHITE;
@@ -95,6 +96,7 @@ public class CaptureResultImage{
         state.getNodalsPlotContoursViewState().setKeyValue(this.key);
         state.getScaleColorsViewState().setScaleContoursOnOff(true);
         state.getScaleColorsViewState().setPalette("Full32Colors");
+        state.getScaleColorsViewState().setInfoPosition("TR3");
         ((PostpController)((InternalPostp)intFrame).getView().getController()).width = 2; 
         intFrame.getView().getDrawingArea().repaint();
 		
