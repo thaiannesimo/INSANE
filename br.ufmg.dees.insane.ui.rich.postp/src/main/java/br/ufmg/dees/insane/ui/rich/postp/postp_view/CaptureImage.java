@@ -79,6 +79,7 @@ public class CaptureImage{
 		intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
 		intFrame.setTitle(postpModel.getLabel());
 		PostpViewState state = (PostpViewState)((InternalPostp)intFrame).getView().getViewState();
+		intFrame.getView().getDrawingArea().setBackground(Color.WHITE);
 		state.bgcolor = Color.WHITE;
         state.getEdgeViewState().setLineColor(Color.BLACK);
 
