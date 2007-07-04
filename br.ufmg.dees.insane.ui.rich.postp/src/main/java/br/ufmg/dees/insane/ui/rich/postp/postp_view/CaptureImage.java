@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view;
 
+import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
 import java.util.Iterator;
@@ -77,6 +78,9 @@ public class CaptureImage{
 		intFrame.setPostpModel(postpModel);
 		intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
 		intFrame.setTitle(postpModel.getLabel());
+		PostpViewState state = (PostpViewState)((InternalPostp)intFrame).getView().getViewState();
+		state.bgcolor = Color.WHITE;
+        state.getEdgeViewState().setLineColor(Color.BLACK);
 
 		Iterator writers = ImageIO.getImageWritersByFormatName("PNG");
 		ImageWriter writer = (ImageWriter)writers.next();
