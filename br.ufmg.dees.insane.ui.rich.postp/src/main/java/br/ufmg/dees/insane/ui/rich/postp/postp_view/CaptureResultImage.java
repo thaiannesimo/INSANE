@@ -95,6 +95,7 @@ public class CaptureResultImage{
        	state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
         state.getNodalsPlotContoursViewState().setKeyValue(this.key);
         state.getScaleColorsViewState().setScaleContoursOnOff(true);
+        state.getScaleColorsViewState().setBackgroundOnOff(false);
         state.getScaleColorsViewState().setPalette("Full32Colors");
         state.getScaleColorsViewState().setInfoPosition("TR3");
         ((PostpController)((InternalPostp)intFrame).getView().getController()).width = 2; 
