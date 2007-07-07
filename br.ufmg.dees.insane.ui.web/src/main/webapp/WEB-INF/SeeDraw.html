@@ -1,0 +1,48 @@
+<html>
+  <head>
+    <title>InsaneWeb - Xml View</title>
+    <link rel="StyleSheet" type="text/css" href="../css/insaneXML.css" />
+  </head>
+  <span jwcid="$content$">
+    <span jwcid="@Shell" stylesheet="asset:stylesheet" title="InsaneWeb - Xml View">
+      <body jwcid="@Body">
+             
+           
+          <div id="container">
+          <!-- INTRO: Insane Logo figures -->
+            <div id="intro">
+              <div id="pageHeader">
+              <h1><span>Insane Logo</span></h1>
+              <h2><span>Insane Description</span></h2>
+              </div>
+            </div>          
+            
+            <!-- SUPPORTING TEXT : area space to show informations -->
+            <div id="supportingText">
+                 
+               <b>Figure Name:</b> <span jwcid="figFileName">xmlFileName</span>
+               <p>
+               <!-- Insert the figure -->                
+              <img jwcid="@Any" src="ognl:getImageUrl()"/>
+               
+            </div><!-- END OF SUPPORTING TEXT -->
+	
+
+</div><!-- END OF CONTAINER -->
+        <div id="footMenu">
+           <div id="home"> 
+          	<a href="" jwcid="goHomeLink">HOME</a>
+          	</div>
+          <div id="insaneCredits">        
+        		<a href="http://insane.dees.ufmg.br">	INSANE Homepage</a>
+        	</div>     
+        	<div id="firefox">	
+		        	<a href="http://www.spreadfirefox.com/?q=affiliates&amp;id=0&amp;t=218">
+		        	<img border="0" alt="Firefox 2" title="Firefox 2" src="http://sfx-images.mozilla.org/affiliates/Buttons/firefox2/ff2o80x15.gif"/>
+		        	</a>
+        	</div>   	
+        </div> 
+      </body>
+    </span>
+  </span>
+</html>

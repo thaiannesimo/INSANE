@@ -72,6 +72,7 @@ public abstract class SolveResult extends BasePage {
 			String transf = XmlUtils.transformXml(sourceFile, xsfIS);
 			getXmlPage().setXmlFileName(FilesUtils.getDownName(fileChoosen));
 			getXmlPage().setResultHtml(transf);
+			getXmlPage().setResultIsn(fileChoosen.replaceAll(".xml", ".isn"));
 			return getXmlPage();
 		}catch (Exception e) {
 			Error errorPage = getErrorPage();

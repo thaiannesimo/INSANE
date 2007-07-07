@@ -9,7 +9,23 @@
 
 	<property name="xmlFileName" persist="client"/>
 	<property name="resultHtml" persist="client"/>
-        
+	<property name="resultIsn" persist="client"/>
+	<property name="resultLabel" persist="client"/>
+		
+	<inject property="errorPage" type="page" object="Error"/>	
+	<inject property="drawPage" type="page" object="SeeDraw"/>
+	<inject property="filesFolder" type="meta" object="UploadClient_filesFolder" />
+	        
+	<component id="resultLabel" type="PropertySelection">
+		<binding name="model" value="availLabels"/>
+		<binding name="value" value="resultLabel"/>
+	</component>      
+	
+	<component id="drawResForm" type="Form">
+   <binding name="listener" value="listener:onOk" />
+  </component>
+  
+  
   <component id="xmlFileName" type="Insert">
    <binding name="value" value="xmlFileName"/>
   </component>

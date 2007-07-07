@@ -60,11 +60,12 @@ public class ImageService implements IEngineService {
 		//String path = cycle.getInfrastructure().getApplicationPropertySource().getPropertyValue("UploadClient_filesFolder");
 		String filename = cycle.getParameter("fileId");
 		// image handler - to be used when retrieving the model view
-		if (getFileSufix(filename).equals("jpg")||getFileSufix(filename).equals("gif")||getFileSufix(filename).equals("jpeg")){
+		if (getFileSufix(filename).equals("jpg")||getFileSufix(filename).equals("gif")||getFileSufix(filename).equals("jpeg") 
+				||getFileSufix(filename).equals("png")){
 			byte imageData[] = FilesUtils.loadBin((new File(filename)).getAbsolutePath());		
 			try {
 				OutputStream out = response.getOutputStream(new ContentType("image/jpeg"));
-				out.write(imageData);
+				out.write(imageData); 
 			} catch (IOException e) {
 				throw new ApplicationRuntimeException(e);
 			}

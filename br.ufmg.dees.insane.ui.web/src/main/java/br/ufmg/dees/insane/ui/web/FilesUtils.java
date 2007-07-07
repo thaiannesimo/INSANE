@@ -126,8 +126,15 @@ public class FilesUtils {
 	protected static String getShortName(String fileName){
 		String modelName="";
 		int index =fileName.lastIndexOf(File.separator);
+		
+		int index2 =fileName.lastIndexOf("\\");		
 		if (index>0) modelName = fileName.substring(index+1, fileName.length());
-		modelName=fileName.substring(0,fileName.lastIndexOf('.'));
+		else if (index2>0) {
+			// the IE sends the file separator of the user, not of the server one!!!!
+			modelName = fileName.substring(index2+1, fileName.length());
+			}
+		else modelName=fileName;
+		modelName=modelName.substring(0,modelName.lastIndexOf('.'));
 		index = modelName.indexOf("-STEP");
 		if (index>0) modelName = modelName.substring(0, index);
 		index = modelName.indexOf("-Load");

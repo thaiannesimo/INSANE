@@ -128,7 +128,7 @@ public class AxiomUtils {
 //			creating a namespace
 			OMNamespace omNs = fac.createOMNamespace("http://www.dees.ufmg.br", "ns");
 
-			OMElement imageElement = fac.createOMElement("binaryElement", omNs);
+			OMElement imageElement = fac.createOMElement(getShortFileName(filename), omNs);
 
 			// Creating the Data Handler for the bin file.    	        
 			DataSource dataSource = new FileDataSource(new File(filename));
@@ -143,6 +143,11 @@ public class AxiomUtils {
 			return null;
 		}
 	}// end of readBinFile
+	
+	public static String getShortFileName(String fullFileName){
+		String shortName=fullFileName.substring(fullFileName.lastIndexOf(File.separator)+1,fullFileName.length());		
+		return shortName;
+	}
 
 
 	/** read the root element from a xml file 

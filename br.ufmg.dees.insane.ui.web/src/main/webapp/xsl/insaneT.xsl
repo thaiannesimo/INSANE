@@ -7,16 +7,16 @@
 	<xsl:template match="/">
 		<div id="contentText">
 			<h1>Insane Web Report</h1>
-			<div id="solution">
-				<xsl:apply-templates select="Insane/Solution" />
-			</div>
-			<p />
 			<div id="model">
 				<xsl:apply-templates select="Insane/Model" />
 			</div>
 			<p />
 			<div id="loadingList">
 				<xsl:apply-templates select="Insane/LoadingList" />
+			</div>
+			<p />
+			<div id="solution">
+				<xsl:apply-templates select="Insane/Solution" />
 			</div>
 			<p />
 			<div id="loadCombinations">
@@ -325,15 +325,42 @@
 					</td>
 				</tr>
 			</thead>
+			<xsl:for-each select="child::PointMaterial">
+				<tr>
+						<td>
+						<xsl:value-of select="name()" />
+					</td>
+					<td>
+						<xsl:call-template name="tableInvisible">
+							<xsl:with-param name="txt">
+								<xsl:value-of select="." />
+							</xsl:with-param>
+						</xsl:call-template>
+					</td>
+				</tr> 
+			</xsl:for-each>
 			<tr>
 				<td>SectionCoord</td>
 				<td>
-					<xsl:value-of select="@SectionCoord" />
+					<xsl:call-template name="tableInvisible">
+							<xsl:with-param name="txt">
+								<xsl:value-of select="@SectionCoord" />
+							</xsl:with-param>
+						</xsl:call-template>
 				</td>
 			</tr>
-			<xsl:for-each select="child::*">
+			<xsl:for-each select="child::Area">
 				<tr>
-					<xsl:call-template name="SimpleChildTd" />
+					<td>
+						<xsl:value-of select="name()" />
+					</td>
+					<td>
+						<xsl:call-template name="tableInvisible">
+							<xsl:with-param name="txt">
+								<xsl:value-of select="." />
+							</xsl:with-param>
+						</xsl:call-template>
+					</td>
 				</tr>
 			</xsl:for-each>
 		</table>
@@ -350,7 +377,7 @@
 					<td colspan="2"><b>
 						GeometricProperties<xsl:if test="$totalGP&gt;1">
 						   	<xsl:number />
-						</xsl:if> :  <xsl:value-of select="@label" /> 
+						</xsl:if> 
 						</b>
 					</td>
 				</tr>
@@ -487,66 +514,7 @@
 						</xsl:for-each>
 					</table>
 				</xsl:if><!-- end of Node/NodeValues/Coeficients>0 -->
-				<xsl:if
-					test="count(child::Node/NodeValues/Displacements)&gt;0">
-					<p />
-					<h4><b>NODE DISPLACEMENTS</b></h4>
-					<table border="1" cellpadding="5">
-						<thead>
-							<tr>
-								<td>
-									<b>Node</b>
-								</td>
-								<xsl:call-template name="StrSplitTd">
-									<xsl:with-param name="str">
-										<xsl:value-of
-											select="concat($DOFLabels,' ')" />
-									</xsl:with-param>
-								</xsl:call-template>
-							</tr>
-						</thead>
-						<xsl:for-each select="child::Node">
-							<tr>
-								<td><b><xsl:value-of select="@label" /></b></td>
-								<xsl:call-template name="StrSplitTd">
-									<xsl:with-param name="str">
-											<xsl:value-of select="concat(NodeValues/Displacements,' ')" />
-										</xsl:with-param>
-								</xsl:call-template>	
-							</tr>
-						</xsl:for-each>
-					</table>
-				</xsl:if><!-- end of Node/NodeValues/Displacements>0 -->
-				<xsl:if
-					test="count(child::Node/NodeValues/Reactions)&gt;0">
-					<p />
-					<h4><b>NODE REACTIONS</b></h4>
-					<table border="1" cellpadding="5">
-						<thead>
-							<tr>
-								<td>
-									<b>Node</b>
-								</td>
-								<xsl:call-template name="StrSplitTd">
-									<xsl:with-param name="str">
-										<xsl:value-of
-											select="concat($DOFLabels,' ')" />
-									</xsl:with-param>
-								</xsl:call-template>
-							</tr>
-						</thead>
-						<xsl:for-each select="child::Node">
-							<tr>
-								<td><b><xsl:value-of select="@label" /></b></td>
-								<xsl:call-template name="StrSplitTd">
-									<xsl:with-param name="str">
-											<xsl:value-of select="concat(NodeValues/Reactions,' ')" />
-										</xsl:with-param>
-								</xsl:call-template>	
-							</tr>
-						</xsl:for-each>
-					</table>
-				</xsl:if><!-- end of Node/NodeValues/Reactions>0 -->
+				
 			</xsl:if><!-- end of Node/NodeValues>0 -->
 	</xsl:template>	<!-- end of NodeList -->
 	
@@ -557,22 +525,38 @@
 				<xsl:value-of select="count(child::Element)" />
 			</xsl:variable>
 			<b>Number of Elements: </b><xsl:value-of select="$totalElem" /><p/>
-			<h4><b>ELEMENT CLASS, ANALYSIS MODEL  AND CONSTITUTIVE MODEL </b></h4>
-			<table border="1" cellpadding="5">
+			<h4><b>ELEMENT GENERAL DATA </b></h4>
+			<table border="1" cellpadding="3">
 				<thead>
 					<tr><td><b>Element</b></td> <td><b>Class</b></td> 
-							<td><b>AnalysisModel</b></td> <td><b>ConstitutiveModel</b></td>
+							<td><b>AnalysisModel</b></td> 
 					</tr>
 				</thead>
 				<xsl:for-each select="child::Element">
 					<tr>
 						<td><xsl:value-of select="@label" /></td>
 						<td><xsl:value-of select="@class" /></td>
-						<td><xsl:value-of select="AnalysisModel" /></td>
-						<td><xsl:value-of select="ConstitutiveModel" /></td>						
+						<td><xsl:value-of select="AnalysisModel" /></td>					
 					</tr>
 				</xsl:for-each>
 			</table>
+			<xsl:if	test="count(child::Element/ConstitutiveModel)&gt;0">
+				<p/>
+				<h4><b>ELEMENT CONSTITUTIVE MODEL </b></h4>
+				<table border="1" cellpadding="2">
+					<thead>
+						<tr>
+							<td><b>Element</b></td> <td><b>ConstitutiveModel</b></td>
+						</tr>
+					</thead>
+					<xsl:for-each select="child::Element">
+						<tr>
+							<td><xsl:value-of select="@label" /></td>
+							<td><xsl:value-of select="ConstitutiveModel" /></td>						
+						</tr>
+					</xsl:for-each>
+				</table>
+			</xsl:if>
 			<p/><h4><b>ELEMENT INCIDENCE</b></h4>
 			<table border="1" cellpadding="5">
 				<thead>
@@ -618,85 +602,9 @@
 					</xsl:for-each>
 				</table>
 			</xsl:if><!-- end of Element/IntegrationOrder>0 -->
-			<p/><h4><b>ELEMENT DEGENERATIONS</b></h4>
-			<table border="1" cellpadding="5">
-				<thead>
-					<tr><td><b>Element</b></td> <td><b>Degenerations</b></td> </tr>
-				</thead>
-				<xsl:for-each select="child::Element">
-					<tr>
-						<td><xsl:value-of select="@label" /></td>
-						<td>
-							<xsl:call-template name="tableInvisible">
-								<xsl:with-param name="txt">
-									<xsl:value-of
-										select="ElmDegenerations" />
-								</xsl:with-param>
-							</xsl:call-template>
-						</td>				
-					</tr>
-				</xsl:for-each>
-			</table>
-			<xsl:if	test="count(child::Element/IntVarLabels)&gt;0">
-				<p />
-				<h4><b>ELEMENT INTERNAL VARIABLE LABELS</b></h4>
-				<table border="1" cellpadding="5">
-					<thead>
-						<tr>
-							<td><b>Element</b></td><td><b>Internal Variable Labels</b></td>
-						</tr>
-					</thead>
-					<xsl:for-each	select="child::Element">
-						<xsl:if	test="count(child::IntVarLabels)&gt;0">
-							<tr>
-								<td><xsl:value-of select="@label" /></td>
-								<td>
-									<xsl:call-template
-										name="tableInvisible">
-										<xsl:with-param name="txt">
-											<xsl:value-of
-												select="IntVarLabels" />
-										</xsl:with-param>
-									</xsl:call-template>
-								</td>
-							</tr>
-						</xsl:if>
-					</xsl:for-each>
-				</table>
-			</xsl:if><!-- end of Element/IntVarLabels>0 -->
-			<xsl:if	test="count(child::Element/DualIntVarLabels)&gt;0">
-				<p />
-				<h4><b>ELEMENT DUAL INTERNAL VARIABLE LABELS</b></h4>
-				<table border="1" cellpadding="5">
-					<thead>
-						<tr>
-							<td><b>Element</b></td><td><b>Dual Internal Variable Labels</b></td>
-						</tr>
-					</thead>
-					<xsl:for-each	select="child::Element">
-						<xsl:if	test="count(child::DualIntVarLabels)&gt;0">
-							<tr>
-								<td><xsl:value-of select="@label" /></td>
-								<td>
-									<xsl:call-template
-										name="tableInvisible">
-										<xsl:with-param name="txt">
-											<xsl:value-of
-												select="DualIntVarLabels" />
-										</xsl:with-param>
-									</xsl:call-template>
-								</td>
-							</tr>
-						</xsl:if>
-					</xsl:for-each>
-				</table>
-			</xsl:if><!-- end of Element/IntVarLabels>0 -->
-			<!-- Test for non empty ElmDegenerationList -->
-			<xsl:if	test="count(child::ElmDegenerationList[node()])&gt;0">
-				<p />
-				<h4><b>ELEMENT DEGENERATION LIST</b></h4>
-				<!-- Understand this section -->
-			</xsl:if>
+			
+			<!-- ELEMENT DEGENERATIONS: Roque said not to display it -->		
+			
 	</xsl:template>	<!-- end of ElementList -->
 	
 	<!-- *********************************************************************** -->
@@ -748,13 +656,9 @@
 	<!-- *********************************************************************** -->
 	<!-- ************************* LoadCombinations Template *************************** -->
 	<xsl:template match="LoadCombinations">
-	<h2>LOAD COMBINATIONS</h2>
-			<xsl:variable name="totalLoad">
-				<xsl:value-of select="count(child::LoadCombination)" />
-			</xsl:variable>
-			<b>Number of Load Combinations: </b><xsl:value-of select="$totalLoad" /><p/>
-			<xsl:for-each	select="child::LoadCombination">
-				<h3>LOAD COMBINATION: <xsl:value-of select="@label" /></h3>				
+	<!-- each combination result is saved in a separated file - for each can be removed -->
+	<xsl:for-each	select="child::LoadCombination">
+				<h2>LOAD COMBINATION: <xsl:value-of select="@label" /></h2>				
 				<xsl:if	test="count(child::LoadCase)&gt;0">
 					<xsl:variable name="totalLC">
 						<xsl:value-of select="count(child::LoadCase)" />
@@ -778,7 +682,228 @@
 						</xsl:for-each>
 					</table>
 				</xsl:if>
-		</xsl:for-each>	
+		</xsl:for-each>	<!-- end of for-each	select="child::LoadCombination -->
+		<!-- NODE results display  -->
+		<h3> NODE RESULTS </h3>				
+		<xsl:variable name="DOFLabels">
+					<xsl:value-of select="/Insane/Model/NodeList/Node/NodeValues/DOFLabels[1]" />
+				</xsl:variable>
+		<xsl:if
+					test="count(/Insane/Model/NodeList/Node/NodeValues/Displacements)&gt;0">
+					<p />
+					<h4><b>NODE DISPLACEMENTS</b></h4>
+					<table border="1" cellpadding="5">
+						<thead>
+							<tr>
+								<td>
+									<b>Node</b>
+								</td>
+								<xsl:call-template name="StrSplitTd">
+									<xsl:with-param name="str">
+										<xsl:value-of
+											select="concat($DOFLabels,' ')" />
+									</xsl:with-param>
+								</xsl:call-template>
+							</tr>
+						</thead>
+						<xsl:for-each select="/Insane/Model/NodeList/Node">
+							<tr>
+								<td><b><xsl:value-of select="@label" /></b></td>
+								<xsl:call-template name="StrSplitTd">
+									<xsl:with-param name="str">
+											<xsl:value-of select="concat(NodeValues/Displacements,' ')" />
+										</xsl:with-param>
+								</xsl:call-template>	
+							</tr>
+						</xsl:for-each>
+					</table>
+				</xsl:if><!-- end of Node/NodeValues/Displacements>0 -->
+				<xsl:if
+					test="count(/Insane/Model/NodeList/Node/NodeValues/Reactions)&gt;0">
+					<p />
+					<h4><b>NODE REACTIONS</b></h4>
+					<table border="1" cellpadding="5">
+						<thead>
+							<tr>
+								<td>
+									<b>Node</b>
+								</td>
+								<xsl:call-template name="StrSplitTd">
+									<xsl:with-param name="str">
+										<xsl:value-of
+											select="concat($DOFLabels,' ')" />
+									</xsl:with-param>
+								</xsl:call-template>
+							</tr>
+						</thead>
+						<xsl:for-each select="/Insane/Model/NodeList/Node">
+							<tr>
+								<td><b><xsl:value-of select="@label" /></b></td>
+								<xsl:call-template name="StrSplitTd">
+									<xsl:with-param name="str">
+											<xsl:value-of select="concat(NodeValues/Reactions,' ')" />
+										</xsl:with-param>
+								</xsl:call-template>	
+							</tr>
+						</xsl:for-each>
+					</table>
+				</xsl:if><!-- end of Node/NodeValues/Reactions>0 -->
+				
+				<!-- ELEMENT results display  -->
+				<xsl:if	test="count(/Insane/Model/ElementList/Element/ElmDegenerationList/ElmDegeneration)&gt;0">				
+				<h3> ELEMENT RESULTS </h3>
+					<xsl:if	test="count(/Insane/Model/ElementList/Element/ElmDegenerationList/ElmDegeneration/IPCoord)&gt;0">				
+					<p />
+					<h4><b>IP COORD</b></h4>
+					<table border="1" cellpadding="5">
+						<thead>
+							<tr>
+								<td><b>Element</b></td> 
+								<td><b>Degeneration</b></td> 
+								<td><b>X</b></td> 
+								<td><b>Y</b></td> 
+								<td><b>Z</b></td> 
+							</tr>
+						</thead>
+						<xsl:for-each	select="/Insane/Model/ElementList/Element/ElmDegenerationList/ElmDegeneration">
+							<tr>
+									<td><xsl:value-of select="../../@label" /></td>
+									<td><xsl:value-of select="@label" /></td>
+									<xsl:call-template name="StrSplitTd">
+										<xsl:with-param name="str">
+											<xsl:value-of
+												select="IPCoord" />
+										</xsl:with-param>
+									</xsl:call-template>
+							</tr>
+						</xsl:for-each>
+					</table>
+					</xsl:if>
+					<p />
+					<xsl:for-each	select="/Insane/Model/ElementList/Element">							
+						<h4><b>ELEMENT <xsl:value-of select="@label" /> - GENERALIZED STRAINS</b></h4>
+						<table border="1" cellpadding="5">
+							<thead>
+								<tr>
+									<td><b>Degeneration</b></td> 
+									<xsl:call-template name="StrSplitTd">
+										<xsl:with-param name="str">
+											<xsl:value-of
+												select="concat(IntVarLabels,' ')" />
+										</xsl:with-param>
+									</xsl:call-template>
+								</tr>
+							</thead>
+							<xsl:for-each	select="child::ElmDegenerationList/ElmDegeneration">
+								<tr>
+										<td><xsl:value-of select="@label" /></td>
+										<xsl:call-template name="StrSplitTd">
+											<xsl:with-param name="str">
+												<xsl:value-of select="GeneralizedStrains" />
+											</xsl:with-param>
+										</xsl:call-template>
+								</tr>
+							</xsl:for-each>
+						</table>
+						<xsl:if test="not (position()=last())">
+	               <br/>	
+	          </xsl:if>
+					</xsl:for-each><!-- end of for-each	ElementList/Element"> -->
+					<p />
+					<xsl:for-each	select="/Insane/Model/ElementList/Element">							
+						<h4><b>ELEMENT <xsl:value-of select="@label" /> - GENERALIZED STRESSES</b></h4>
+						<table border="1" cellpadding="5">
+							<thead>
+								<tr>
+									<td><b>Degeneration</b></td> 
+									<xsl:call-template name="StrSplitTd">
+										<xsl:with-param name="str">
+											<xsl:value-of
+												select="concat(DualIntVarLabels,' ')" />
+										</xsl:with-param>
+									</xsl:call-template>
+								</tr>
+							</thead>
+							<xsl:for-each	select="child::ElmDegenerationList/ElmDegeneration">
+								<tr>
+										<td><xsl:value-of select="@label" /></td>
+										<xsl:call-template name="StrSplitTd">
+											<xsl:with-param name="str">
+												<xsl:value-of select="GeneralizedStresses" />
+											</xsl:with-param>
+										</xsl:call-template>
+								</tr>
+							</xsl:for-each>
+						</table>
+						<xsl:if test="not (position()=last())">
+	               <br/>	
+	          </xsl:if>
+					</xsl:for-each><!-- end of for-each	ElementList/Element"> -->
+					<xsl:if	test="count(/Insane/Model/ElementList/Element/ElmDegenerationList/ElmDegeneration/SectionPoint)&gt;0">				
+					<p />
+					<xsl:for-each	select="/Insane/Model/ElementList/Element/ElmDegenerationList/ElmDegeneration">							
+						<h4><b>ELEMENT <xsl:value-of select="../../@label" /> ( Degeneration: <xsl:value-of select="@label" /> )
+						- SECTION POINTS STRAINS</b></h4>
+						<table border="1" cellpadding="5">
+							<thead>
+								<tr>
+									<td><b>Section Point</b></td> 
+									<xsl:call-template name="StrSplitTd">
+										<xsl:with-param name="str">
+											<xsl:value-of
+												select="concat(normalize-space(MPIntVarLabels),' ')" />
+										</xsl:with-param>
+									</xsl:call-template>
+								</tr>
+							</thead>
+							<xsl:for-each	select="child::SectionPoint">
+								<tr>
+										<td><xsl:value-of select="@label" /></td>
+										<xsl:call-template name="StrSplitTd">
+											<xsl:with-param name="str">
+												<xsl:value-of select="Strains" />
+											</xsl:with-param>
+										</xsl:call-template>
+								</tr>
+							</xsl:for-each>
+						</table>
+						<xsl:if test="not (position()=last())">
+	               <br/>	
+	          </xsl:if>
+					</xsl:for-each><!-- end of for-each	ElementList/Element"> -->
+					<p />
+					<xsl:for-each	select="/Insane/Model/ElementList/Element/ElmDegenerationList/ElmDegeneration">							
+						<h4><b>ELEMENT <xsl:value-of select="../../@label" /> 
+						( Degeneration: <xsl:value-of select="@label" /> ) - SECTION POINTS STRESSES</b></h4>
+						<table border="1" cellpadding="5">
+							<thead>
+								<tr>
+									<td><b>Section Point</b></td> 
+									<xsl:call-template name="StrSplitTd">
+										<xsl:with-param name="str">
+											<xsl:value-of
+												select="concat(normalize-space(MPDualIntVarLabels),' ')" />
+										</xsl:with-param>
+									</xsl:call-template>
+								</tr>
+							</thead>
+							<xsl:for-each	select="child::SectionPoint">
+								<tr>
+										<td><xsl:value-of select="@label" /></td>
+										<xsl:call-template name="StrSplitTd">
+											<xsl:with-param name="str">
+												<xsl:value-of select="Stresses" />
+											</xsl:with-param>
+										</xsl:call-template>
+								</tr>
+							</xsl:for-each>
+						</table>
+						<xsl:if test="not (position()=last())">
+	               <br/>	
+	          </xsl:if>
+					</xsl:for-each><!-- end of for-each	ElementList/Element"> -->
+					</xsl:if>
+				</xsl:if><!-- end of ElmDegenerationList/ElmDegeneration>0 -->			
 	</xsl:template><!-- end of LoadCombinations -->
 	
 
@@ -834,7 +959,7 @@
     </xsl:if>
 	</xsl:template>
 	
-	<!-- Element Incidence Template -->
+	<!-- Creates an invisible table -->
 	<xsl:template name="tableInvisible">
 	<xsl:param name="txt" />
 	 <div id="tableInvisible">

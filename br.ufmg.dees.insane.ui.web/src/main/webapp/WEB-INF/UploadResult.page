@@ -10,6 +10,7 @@
 	<inject property="filesFolder" type="meta" object="UploadClient_filesFolder" />
 	
 	<inject property="solvePage" type="page" object="SolveResult"/>
+	<inject property="drawPage" type="page" object="SeeDraw"/>
 	<inject property="errorPage" type="page" object="Error"/>	
 		
 	<inject type="object" property="response" object="service:tapestry.globals.HttpServletResponse" />
@@ -47,6 +48,10 @@
 
    <component id="solveForm" type="Form">
    <binding name="listener" value="listener:onSOLVE" />
+  </component>
+  
+  <component id="drawForm" type="Form">
+   <binding name="listener" value="listener:onDRAW" />
   </component>
   
   <component id="InsaneWSLink" type="PageLink">

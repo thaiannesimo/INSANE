@@ -30,4 +30,5 @@
 		<service name="image"
 			object="service:br.ufmg.dees.insane.ui.web.ImageService" />
 	</contribution>
+	
 </module>

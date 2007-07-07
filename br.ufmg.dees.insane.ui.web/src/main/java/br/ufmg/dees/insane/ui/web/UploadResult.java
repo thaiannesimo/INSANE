@@ -26,9 +26,6 @@
 package br.ufmg.dees.insane.ui.web;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 import java.util.*;
 
 import javax.servlet.http.HttpServletResponse;
@@ -56,8 +53,11 @@ public abstract class UploadResult extends BasePage {
 	//	 the uploaded file Size
 	abstract public void setUploadFileSize(String txt);
 
-	/* The page of the webService Result */
+	/* The page of the getModelSolved webService Result */
 	abstract public SolveResult getSolvePage();
+	
+	/* The page of the getFigure webService Result */
+	abstract public SeeDraw getDrawPage();
 
 	/* The Possible error IPage */
 	public abstract Error getErrorPage();	
@@ -110,7 +110,7 @@ public abstract class UploadResult extends BasePage {
 			
 			//	Increase the time out when sending large attachments
 			//  needed when moving from java 1.5 to 1.6
-			stub._getServiceClient().getOptions().setTimeOutInMilliSeconds(1200000);// 20min
+			stub._getServiceClient().getOptions().setTimeOutInMilliSeconds(2400000);// 40min
 
 			// create the request (= service method name) VIA STUB
 			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved req= new br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolved();
@@ -128,10 +128,10 @@ public abstract class UploadResult extends BasePage {
 
 			//	 invoking the service and getting the response .... via STUB
 			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelSolvedResponse res = stub.getModelSolved(req);
-
+			
 			//	 getting the OMelement from the response  of the webService 
 			OMElement elemResult =res.get_return(); 
-
+			
 			// check some webService error
 			if (elemResult.getLocalName().equals("ERROR")){
 				throw new Exception("\nGot a WebService error: \n"+elemResult.getText());
@@ -139,6 +139,7 @@ public abstract class UploadResult extends BasePage {
 
 			//	gets the InsaneWebApplication directory
 			File basicDir =new File(getFilesFolder());
+			
 			// create a file dir to the results files	
 			String appNameDir=FilesUtils.getShortName(getUploadFileName());
 			File resultsDir =new File(basicDir.getAbsolutePath() + File.separator + appNameDir);
@@ -208,8 +209,84 @@ public abstract class UploadResult extends BasePage {
 			return getSolvePage();
 		}catch (Exception e) {
 			Error errorPage = getErrorPage();
-			errorPage.setErrorMessage("ERROR!\n"+e.getLocalizedMessage());
+			errorPage.setErrorMessage("ERROR when generating the Solve Result Page!\n"+e.getLocalizedMessage());
 			return errorPage;
 		}
 	}// end of onSOLVE
+	
+	public IPage onDRAW() {
+		String figFileName="";
+
+		try {
+			// Preparing to call the webService
+			//	create the stub to the InsaneServer at The Insane Server at DEES-UFMG (remotelly)
+			br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
+
+			//	create the stub to the InsaneServer at LocalHost (locally)
+			//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
+			
+			//	Increase the time out when sending large attachments
+			//  needed when moving from java 1.5 to 1.6
+			stub._getServiceClient().getOptions().setTimeOutInMilliSeconds(2400000);// 40min
+
+			// create the request (= service method name) VIA STUB
+			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetFigure req= new br.ufmg.dees.insane.webservice.InsaneServiceStub.GetFigure();
+
+			//	getting the file to send....	
+			String fileName = getFilesFolder()+File.separator+FilesUtils.getDownName(getUploadFileName());
+
+			//	create the document element to send to the webservice (read from the file)!
+			OMElement elem2 =  AxiomUtils.readBinFile(fileName);
+
+			// setting the document at the stub 
+			req.setParam0(elem2);
+			
+			//	 invoking the service and getting the response .... via STUB
+			br.ufmg.dees.insane.webservice.InsaneServiceStub.GetFigureResponse res = stub.getFigure(req);
+
+			//	 getting the OMelement from the response  of the webService 
+			OMElement elemResult =res.get_return(); 
+
+			// check some webService error
+			if (elemResult.getLocalName().equals("ERROR")){
+				throw new Exception("\nGot a WebService error: \n"+elemResult.getText());
+			}
+
+			//	gets the InsaneWebApplication directory
+			File basicDir =new File(getFilesFolder());
+			// create a file dir to the results files	
+			String appNameDir=FilesUtils.getShortName(getUploadFileName());
+			File resultsDir =new File(basicDir.getAbsolutePath() + File.separator + appNameDir);
+			// checks if this dir exists:clean it up if not: create it.
+			if (resultsDir.exists()){
+				File[] existFiles = resultsDir.listFiles();
+				for (int i=0;i<existFiles.length;i++){
+					existFiles[i].delete();
+				}
+			}
+			else if (resultsDir.mkdir()) {;} 
+
+			Boolean saveObject; 
+			// gets all the results files elements
+			OMElement xmlElement = (OMElement) elemResult.getFirstOMChild();
+			if (!(xmlElement==null)){						
+				// setting the name of the destination file (is the name of the omelement)
+				figFileName = resultsDir.getAbsolutePath()+File.separator+xmlElement.getLocalName();
+				saveObject = AxiomUtils.saveBinFile(xmlElement, figFileName);
+				if (!saveObject) {
+					throw new Exception("Could not save the figure file!"+figFileName);
+				}
+
+			}
+			// gets the results files
+			getDrawPage().setFigFileName(FilesUtils.getDownName(figFileName).replaceAll(".png", ""));
+			getDrawPage().setFullPattFigFileName(figFileName);
+
+			return getDrawPage();
+		}catch (Exception e) {
+			Error errorPage = getErrorPage();
+			errorPage.setErrorMessage("ERROR when generating the See Draw Page!\n"+e.getLocalizedMessage());
+			return errorPage;
+		}
+	}// end of onDRAW
 }
