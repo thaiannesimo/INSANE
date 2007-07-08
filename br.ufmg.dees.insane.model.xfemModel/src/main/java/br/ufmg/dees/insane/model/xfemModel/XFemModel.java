@@ -185,7 +185,7 @@ public class XFemModel extends FemModel {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.Model#update()
      */
-    public void update() {
+    public void update() throws Exception {
     	super.update();
 //    	ListIterator elements = this.getElementsList().listIterator();
 //        while (elements.hasNext()) {
@@ -301,8 +301,10 @@ public class XFemModel extends FemModel {
 	 * Key method for fracture problem computation. Shoots the methods
 	 * for crack localization inside mesh, enrichment of elements splited
 	 * by line crack and crack propagation control.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
 	 */
-	public void solveFractureMechanicsProblem(){
+	public void solveFractureMechanicsProblem() throws Exception{
 		this.nStep++;
 		if(this.nStep == 1){
 			this.treatMeshGeoInteractionPhase1();
@@ -372,8 +374,10 @@ public class XFemModel extends FemModel {
 	 * Verifies the conditional test for crack propagation. If the
 	 * result is true, crack is allowed to propagate and the enrichment
 	 * item accomplish its enrichment update method.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
 	 */
-	public void terminate(){
+	public void terminate() throws Exception{
 		if(this.crackPropagation instanceof CohesiveCrackPropagation){
 			
 			CohesiveCrackPropagation crackPropagation = (CohesiveCrackPropagation)this.getCrackPropagation();

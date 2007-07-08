@@ -222,8 +222,10 @@ public abstract class EnrichmentItem implements java.io.Serializable{
 	 * computation.
 	 * @param incLaw The provided increment law for crack increment
 	 * computation.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
 	 */
-	public abstract void updateMyGeometry(NonLocalPrincipalStressDirection dirLaw, BoundaryElementIncrement incLaw);
+	public abstract void updateMyGeometry(NonLocalPrincipalStressDirection dirLaw, BoundaryElementIncrement incLaw) throws Exception;
 	
 	/**
 	 * Updates the position of the crack tip. Computes the crack

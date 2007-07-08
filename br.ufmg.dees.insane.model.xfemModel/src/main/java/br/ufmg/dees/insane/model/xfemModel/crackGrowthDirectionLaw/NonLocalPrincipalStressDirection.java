@@ -80,8 +80,10 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	 * @param crackTipPoint The crack tip point.
 	 * @param l The parameter that determines the decline of weighted Function.
 	 * @return The crack surface normal vector.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
 	 */
-	public IVector getDirection(XFEMElement tipElement,IPoint3d crackTipPoint){
+	public IVector getDirection(XFEMElement tipElement,IPoint3d crackTipPoint) throws Exception{
 		List<XFEMElement> elements = tipElement.getMyNeighbors();
 		elements.add(tipElement);
 		IMatrix stressTensor = this.getWeightedAverageOfStresses(elements,crackTipPoint);
@@ -114,8 +116,10 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	 * @param crackTipPoint The crack tip point.
 	 * @param l The parameter that determines the decline of weighted Function.
 	 * @return The weighted average stress tensor.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
 	 */
-	public IMatrix getWeightedAverageOfStresses(List<XFEMElement> elements,IPoint3d crackTipPoint){
+	public IMatrix getWeightedAverageOfStresses(List<XFEMElement> elements,IPoint3d crackTipPoint) throws Exception{
 		
 		IPoint3d cTP = crackTipPoint;
 		double A = (Math.PI * Math.pow(this.getDeclineL(),2))/4.0;

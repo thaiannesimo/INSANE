@@ -218,7 +218,7 @@ public class CrackTip extends EnrichmentItem {
 	 * @see br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem#updateMyGeometry()
 	 */
 	@Override
-	public void updateMyGeometry(NonLocalPrincipalStressDirection dirLaw, BoundaryElementIncrement incLaw) {
+	public void updateMyGeometry(NonLocalPrincipalStressDirection dirLaw, BoundaryElementIncrement incLaw) throws Exception {
 		// TODO Auto-generated method stub
 		int lastIndex = this.getInteractedElements().size() - 1;
 		XFEMElement currentTipElement = this.getInteractedElements().get(lastIndex);
@@ -271,7 +271,7 @@ public class CrackTip extends EnrichmentItem {
 		
 	}
 	
-	public void updateMyGeometry(XFemModel model) {
+	public void updateMyGeometry(XFemModel model) throws Exception {
 		// TODO Auto-generated method stub
 		int lastIndex = this.getInteractedElements().size() - 1;
 		XFEMElement currentTipElement = this.getInteractedElements().get(lastIndex);
@@ -890,8 +890,9 @@ public class CrackTip extends EnrichmentItem {
 	 * @param dirLaw The provided direction law for crack angle 
 	 * computation.
 	 * @return The selected element that will be splited by crack.
+	 * @throws Exception 
 	 */
-	public XFEMElement resolveConflictOnNode(List<XFEMElement> conflictElms, NonLocalPrincipalStressDirection dirLaw){
+	public XFEMElement resolveConflictOnNode(List<XFEMElement> conflictElms, NonLocalPrincipalStressDirection dirLaw) throws Exception{
 		IPoint3d currentCrackTipPoint = new IPoint3d(this.getTip().getCoordinates(0),this.getTip().getCoordinates(1));
 		XFEMElement selectedElm = null;
 		double majorAngle = 0.0;

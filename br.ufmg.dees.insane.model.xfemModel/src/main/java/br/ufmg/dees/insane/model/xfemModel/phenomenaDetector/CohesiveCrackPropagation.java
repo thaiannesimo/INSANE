@@ -77,8 +77,9 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
 	 * @return True if tensile strength limit is reached in any
 	 * degeneration point that belong to provided XFEMElement elm
 	 * and false if it isn't reached.
+	 * @throws Exception 
 	 */
-	public boolean verifyPhenomenonOccurrence(XFEMElement elm) {
+	public boolean verifyPhenomenonOccurrence(XFEMElement elm) throws Exception {
 		ListIterator dgns = elm.getDegenerations().listIterator();
 			while(dgns.hasNext()){
 			    Degeneration dg = (Degeneration)dgns.next();
