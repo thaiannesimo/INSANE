@@ -73,6 +73,36 @@
             public void receiveErrorgetFigure(java.lang.Exception e) {
             }
                 
+           /**
+            * auto generated Axis2 call back method for getResultFigure method
+            *
+            */
+           public void receiveResultgetResultFigure(
+                    br.ufmg.dees.insane.webservice.InsaneServiceStub.GetResultFigureResponse param5) {
+           }
+
+          /**
+           * auto generated Axis2 Error handler
+           *
+           */
+            public void receiveErrorgetResultFigure(java.lang.Exception e) {
+            }
+                
+           /**
+            * auto generated Axis2 call back method for getModelKeys method
+            *
+            */
+           public void receiveResultgetModelKeys(
+                    br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelKeysResponse param7) {
+           }
+
+          /**
+           * auto generated Axis2 Error handler
+           *
+           */
+            public void receiveErrorgetModelKeys(java.lang.Exception e) {
+            }
+                
 
 
     }

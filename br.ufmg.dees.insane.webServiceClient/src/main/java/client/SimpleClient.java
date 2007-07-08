@@ -55,7 +55,7 @@ public class SimpleClient {
 		try{
 			
 			
-			result =getFigureWS();
+			result =getModelkeysWS();
 		}
 		catch (Exception e) {
 			result ="error! \n"+e.getLocalizedMessage();
@@ -91,9 +91,9 @@ public class SimpleClient {
 		System.out.println("\nInput File: "+fileName+" loaded!");
 
 		// setting the document at the stub 
-		req.setDocumentElement(elem2);
+		req.setParam0(elem2);
 		// the short name, without path
-		req.setModelName(fileName);
+		req.setParam1(fileName);
 		
 		System.out.println("\nConnecting to the Web Service...");
 
@@ -149,7 +149,7 @@ public class SimpleClient {
 	{
 		//	create the stub to the InsaneServer at The Insane Server at DEES-UFMG (remotelly)
 		//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = 
-		new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
+		//new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
 		
 		//	create the stub to the InsaneServer at LocalHost (locally)
 		br.ufmg.dees.insane.webservice.InsaneServiceStub stub = 
@@ -170,7 +170,7 @@ public class SimpleClient {
 		System.out.println("\nInput File: "+fileName+" loaded!");
 
 		// setting the document at the stub 
-		req.setFileElement(elem2);
+		req.setParam0(elem2);
 		
 		System.out.println("\nConnecting to the Web Service...");
 
@@ -210,6 +210,120 @@ public class SimpleClient {
 		}
 		return result;
 	}// end of getFigureWS
+
+//	 =================================  getFigureResult Client =====================================//
+	public static String getFigureResultWS() throws Exception
+	{
+		//	create the stub to the InsaneServer at The Insane Server at DEES-UFMG (remotelly)
+		//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = 
+		//new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
+		
+		//	create the stub to the InsaneServer at LocalHost (locally)
+		br.ufmg.dees.insane.webservice.InsaneServiceStub stub = 
+			new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
+			
+		//	Increase the time out when sending large attachments
+		//  needed when moving from java 1.5 to 1.6
+		stub._getServiceClient().getOptions().setTimeOutInMilliSeconds(1800000);
+		// create the request (= service method name) VIA STUB
+		br.ufmg.dees.insane.webservice.InsaneServiceStub.GetResultFigure req= 
+			new br.ufmg.dees.insane.webservice.InsaneServiceStub.GetResultFigure();
+
+		// getting the file to send....	
+		String fileName ="kelson1_xsd-LoadComb1.isn";
+
+		// create the document element to send to the webservice (read from the file)!
+		OMElement elem2 =  AxiomUtils.readBinFile(fileName);
+		
+		System.out.println("\nInput File: "+fileName+" loaded!");
+
+		// setting the document at the stub 
+		req.setParam0(elem2);
+		req.setParam1("Displacement-Dx");
+		
+		System.out.println("\nConnecting to the Web Service...");
+
+		//	 invoking the service and getting the response .... via STUB
+		br.ufmg.dees.insane.webservice.InsaneServiceStub.GetResultFigureResponse res = 
+			stub.getResultFigure(req); 
+
+		//	 getting the OMelement from the response  of the webService 
+		OMElement elemResult =res.get_return(); 
+		
+		System.out.println("\nResult received!\n\nStarting to save file locally...");
+		
+		String result="";
+
+		Boolean saveObject; 
+		if (elemResult.getLocalName().equals("ERROR")){
+			System.out.println("\nGot a WebService error: "+elemResult.getText());
+		}
+		else
+		{
+			// sets the results directories 
+			String modelName = elemResult.getFirstElement().getLocalName();
+			// extracts the model name
+			modelName=getModelName(modelName);
+			File newdir = new File("WSResults");
+			if (newdir.mkdir()) {;} 
+			// gets all the results files elements
+			OMElement xmlElement = (OMElement) elemResult.getFirstOMChild();
+			if (!(xmlElement==null)){						
+				saveObject = AxiomUtils.saveBinFile(xmlElement, newdir.getAbsolutePath()+File.separator+xmlElement.getLocalName());
+					if (saveObject) {
+						System.out.println("\nResult File: "+getShortFileName(xmlElement.getLocalName())+" received!!! ");
+						
+					}
+					else {throw new Exception("Could not save the result file!");}
+				}
+			result= "getFigure WebService processing succesfully finished!";
+		}
+		return result;
+	}// end of getFigureResultWS
+
+//	 =================================  getModelkeysWS Client =====================================//
+	public static String getModelkeysWS() throws Exception
+	{
+		//	create the stub to the InsaneServer at The Insane Server at DEES-UFMG (remotelly)
+		//br.ufmg.dees.insane.webservice.InsaneServiceStub stub = 
+		//new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://insane.dees.ufmg.br:8080/axis2/services/InsaneService" );
+		
+		//	create the stub to the InsaneServer at LocalHost (locally)
+		br.ufmg.dees.insane.webservice.InsaneServiceStub stub = 
+			new br.ufmg.dees.insane.webservice.InsaneServiceStub("http://localhost:8080/axis2/services/InsaneService" );
+			
+		//	Increase the time out when sending large attachments
+		//  needed when moving from java 1.5 to 1.6
+		stub._getServiceClient().getOptions().setTimeOutInMilliSeconds(1800000);
+		// create the request (= service method name) VIA STUB
+		br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelKeys req= 
+			new br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelKeys();
+
+		// getting the file to send....	
+		String fileName ="kelson1_xsd-LoadComb1.isn";
+
+		// create the document element to send to the webservice (read from the file)!
+		OMElement elem2 =  AxiomUtils.readBinFile(fileName);
+		
+		System.out.println("\nInput File: "+fileName+" loaded!");
+
+		// setting the document at the stub 
+		req.setParam0(elem2);
+		
+		System.out.println("\nConnecting to the Web Service...");
+
+		//	 invoking the service and getting the response .... via STUB
+		br.ufmg.dees.insane.webservice.InsaneServiceStub.GetModelKeysResponse res = 
+			stub.getModelKeys(req); 
+
+		//	 getting the OMelement from the response  of the webService 
+		String[] elemResult =res.get_return(); 
+				
+		for (int i=0; i<elemResult.length;i++){
+			System.out.println("Chave "+i+" ="+elemResult[i]);
+		}		
+		return "";
+	}// end of getModelkeysWS
 
 	
 	public static File[] createDirs (String modelName){

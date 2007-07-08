@@ -1,6 +1,8 @@
 Projeto br.ufmg.dees.insane.webServiceClient last revision: 26/05/07
 =============================================
-This Eclipse Client project, uses the Insane WebService to solve an Insane model via Internet.
+This Eclipse Client project, uses the Insane WebService to:
+-solveWS() - solve an Insane model via Internet.
+-getFigureWS() - gets a image of the .isn file
 
 Prerequisites
 ==============
