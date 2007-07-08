@@ -87,7 +87,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCt(AnalysisModel am, Material mat, HashMap hm) {
+    public IMatrix mountCt(AnalysisModel am, Material mat, HashMap hm) throws Exception {
     	this.check(am,mat);
         if (Math.abs(((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()) <= EP_TOL){
             return (am.getDualInternalVariableOperator(mat.getPt()));
@@ -107,7 +107,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCs(AnalysisModel am, Material mat, HashMap hm) {
+    public IMatrix mountCs(AnalysisModel am, Material mat, HashMap hm) throws Exception {
         this.check(am,mat);
         return (am.getDualInternalVariableOperator(mat.getPs()));
     }
@@ -115,7 +115,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, HashMap<Object, Object> previous) {
+    public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, HashMap<Object, Object> previous) throws Exception {
     	this.check(am,mat);
         IMatrix aux1 = am.getDualInternalVariableOperator(mat.getPs());        
         IMatrix aux2 = aux1.inverse();
@@ -130,7 +130,8 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
             }
             catch(ReturnNotAchieved ex){
                 System.out.println(ex.getMessage() + "the system exit"); 
-                System.exit(1);
+               // System.exit(1);
+                throw new Exception("Error at MaterialMedia: "+ex.getMessage());
         }   
             }
             return stress;
@@ -146,7 +147,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountC(AnalysisModel am, Material mat, HashMap mp) {
+    public IMatrix mountC(AnalysisModel am, Material mat, HashMap mp) throws Exception {
     	this.check(am,mat);
         return (am.getDualInternalVariableOperator(mat.getPs()));        
     }
@@ -416,16 +417,18 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
      */
     public abstract void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat);
     
-    private void check(AnalysisModel am, Material mat){
+    private void check(AnalysisModel am, Material mat) throws Exception{
     	try {
 			this.check(am);
 			this.check(mat);
 		} catch (AnalysisModelNotValid e) {
 			e.printStackTrace();
-            System.exit(0);
+            //System.exit(0);
+			throw new Exception("Error AnalysisModelNotValid: "+e.getLocalizedMessage());
 		}catch (MaterialNotValid e) {
 			e.printStackTrace();
-            System.exit(0);
+			 //System.exit(0);
+			throw new Exception("Error AnalysisModelNotValid: "+e.getLocalizedMessage());
 		}
     }
 

@@ -47,7 +47,7 @@ public class Thickness extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountC()
      */
-    public IMatrix mountC() {
+    public IMatrix mountC() throws Exception {
 	IMatrix aux = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
 	aux.setZero();
 	ListIterator mps = this.getMaterialPoints().listIterator();
@@ -66,7 +66,7 @@ public class Thickness extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCt()
      */
-    public IMatrix mountCt() {
+    public IMatrix mountCt() throws Exception {
 	IMatrix aux = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
 	aux.setZero();
 	ListIterator mps = this.getMaterialPoints().listIterator();
@@ -85,7 +85,7 @@ public class Thickness extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCs()
      */
-    public IMatrix mountCs() {
+    public IMatrix mountCs() throws Exception {
 	IMatrix aux = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
 	aux.setZero();
 	ListIterator mps = this.getMaterialPoints().listIterator();
@@ -104,7 +104,7 @@ public class Thickness extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector mountDualInternalVariableVector(IVector v) {
+    public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 	this.getRepresentation().getConstitutiveVariables().put(this.GENERALIZED_STRAINS, v);
 	IMatrix aux = this.mountCs();
 	return aux.mul(v);

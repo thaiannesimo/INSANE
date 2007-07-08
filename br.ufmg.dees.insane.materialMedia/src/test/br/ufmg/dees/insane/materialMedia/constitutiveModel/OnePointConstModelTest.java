@@ -86,7 +86,7 @@ public class OnePointConstModelTest extends TestCase {
     /*
      * Class under test for IMatrix mountCt()
      */
-    public void testMountCt() {
+    public void testMountCt() throws Exception {
         IMatrix resp = new IMatrix(6,6);
         resp.setZero();
         resp.setElement(0,0,100.0);
@@ -115,7 +115,7 @@ public class OnePointConstModelTest extends TestCase {
     /*
      * Class under test for IMatrix mountCs()
      */
-    public void testMountCs() {
+    public void testMountCs() throws Exception {
         IMatrix resp = new IMatrix(6,6);
         resp.setZero();
         resp.setElement(0,0,100.0);
@@ -144,7 +144,7 @@ public class OnePointConstModelTest extends TestCase {
     /*
      * Class under test for IVector mountDualInternalVariableVector()
      */
-    public void testMountDualInternalVariableVector() {
+    public void testMountDualInternalVariableVector() throws Exception {
         IVector resp = new IVector(3);
         resp.setElement(0,10.0);
         resp.setElement(1,1.0);
@@ -157,7 +157,7 @@ public class OnePointConstModelTest extends TestCase {
     /*
      * Class under test for IMatrix mountC()
      */
-    public void testMountC() {
+    public void testMountC() throws Exception {
         IMatrix resp = new IMatrix(6,6);
         resp.setZero();
         resp.setElement(0,0,100.0);

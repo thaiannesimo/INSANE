@@ -227,7 +227,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector)
 	 */
-	public IVector mountDualInternalVariableVector(IVector v) {
+	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 		 Representation repr = this.getRepresentation();
 		 AnalysisModel am = repr.getAnalysisModel();
 	 	IVector aux = repr.getCm().mountDualInternalVariableVector(v, am,this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
@@ -237,7 +237,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountC()
 	 */
-	public IMatrix mountC(){
+	public IMatrix mountC() throws Exception{
 		 Representation repr = this.getRepresentation();
 		 AnalysisModel am = repr.getAnalysisModel();
 		 return am.modifyDualInternalVariableOperator(repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()),this.getGeometricProperties());
@@ -246,7 +246,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCs()
 	 */
-	public IMatrix mountCs(){
+	public IMatrix mountCs() throws Exception{
 		 Representation repr = this.getRepresentation();
 		 AnalysisModel am = repr.getAnalysisModel();
 		 return am.modifyDualInternalVariableOperator(repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables()),this.getGeometricProperties());
@@ -254,7 +254,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCt()
 	 */
-	public IMatrix mountCt(){
+	public IMatrix mountCt() throws Exception{
 		 Representation repr = this.getRepresentation();
 		 AnalysisModel am = repr.getAnalysisModel();
 		 return am.modifyDualInternalVariableOperator(repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()),this.getGeometricProperties());

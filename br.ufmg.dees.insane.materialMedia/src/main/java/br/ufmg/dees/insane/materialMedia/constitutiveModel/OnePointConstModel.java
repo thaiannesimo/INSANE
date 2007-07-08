@@ -75,7 +75,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap cv) {
+    public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
     	IMatrix pointCoords = new IMatrix(3,1);
         pointCoords.setElement(0,0,((IPoint3d)cv.get(this.COORDS)).x);
@@ -92,7 +92,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap cv) {
+    public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
     	IMatrix pointCoords = new IMatrix(3,1);
         pointCoords.setElement(0,0,((IPoint3d)cv.get(this.COORDS)).x);
@@ -109,7 +109,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap cv) {
+    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
         IMatrix aux = am.getDualInternalVariableOperator(mat.getPs(am.expandTensor(e)));
         return aux.mul(e);
@@ -161,7 +161,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap cv) {
+    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
         IMatrix pointCoords = new IMatrix(3,1);
         pointCoords.setElement(0,0,((IPoint3d)cv.get(this.COORDS)).x);
@@ -214,16 +214,18 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
         return 1;
     }
     
-    private void check(ContinuousPointModel am, Material mat){
+    private void check(ContinuousPointModel am, Material mat) throws Exception{
     	try {
 			this.check(am);
 			this.check(mat);
 		} catch (ContinuousPointModelNotValid e) {
 			e.printStackTrace();
-            System.exit(0);
+           // System.exit(0);
+			throw new Exception("Error ContinuousPointModelNotValid: "+e.getLocalizedMessage());
 		}catch (MaterialNotValid e) {
 			e.printStackTrace();
-            System.exit(0);
+//			 System.exit(0);
+			throw new Exception("Error MaterialNotValidd: "+e.getLocalizedMessage());
 		}
     }
 

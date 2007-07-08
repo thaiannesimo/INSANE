@@ -72,7 +72,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountC(AnalysisModel am, Material mat, HashMap cv) {
+    public IMatrix mountC(AnalysisModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
         return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -80,7 +80,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap cv) {
+    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
         return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -88,7 +88,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCt(AnalysisModel am, Material mat, HashMap cv) {
+    public IMatrix mountCt(AnalysisModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
     	return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -96,7 +96,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap cv) {
+    public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
     	return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -104,7 +104,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCs(AnalysisModel am, Material mat, HashMap cv) {
+    public IMatrix mountCs(AnalysisModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
     	return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -112,7 +112,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap cv) {
+    public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
     	return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -120,7 +120,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap cv, HashMap pr) {
+    public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap cv, HashMap pr) throws Exception {
     	this.check(am,mat);
         IVector s = new IVector(e.getSize());
         s.mul(this.mountCs(am, mat, cv), e);
@@ -130,7 +130,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap cv) {
+    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
         IVector s = new IVector(e.getSize());
         s.mul(this.mountCs(am, mat, cv), e);
@@ -208,30 +208,34 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
         return 0;
     }
     
-    private void check(AnalysisModel am, Material mat){
+    private void check(AnalysisModel am, Material mat) throws Exception{
     	try {
 			this.check(am);
 			this.check(mat);
 		} catch (AnalysisModelNotValid e) {
 			e.printStackTrace();
-            System.exit(0);
+            //System.exit(0);
+			throw new Exception("Error:AnalysisModelNotValid: "+e.getLocalizedMessage());
 		}catch (MaterialNotValid e) {
 			e.printStackTrace();
-            System.exit(0);
-		}
+            //System.exit(0);
+            throw new Exception("Error:MaterialNotValid: "+e.getLocalizedMessage());
+    		}
     }
     
-    private void check(ContinuousPointModel am, Material mat){
+    private void check(ContinuousPointModel am, Material mat) throws Exception{
     	try {
 			this.check(am);
 			this.check(mat);
 		} catch (ContinuousPointModelNotValid e) {
 			e.printStackTrace();
-            System.exit(0);
-		}catch (MaterialNotValid e) {
+//			System.exit(0);
+            throw new Exception("Error:ContinuousPointModelNotValid: "+e.getLocalizedMessage());
+    		}catch (MaterialNotValid e) {
 			e.printStackTrace();
-            System.exit(0);
-		}
+//			System.exit(0);
+            throw new Exception("Error:MaterialNotValid: "+e.getLocalizedMessage());
+    		}
     }
 
 }

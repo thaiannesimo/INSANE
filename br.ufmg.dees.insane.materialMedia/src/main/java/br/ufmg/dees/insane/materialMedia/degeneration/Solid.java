@@ -46,21 +46,21 @@ public class Solid extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountC()
      */
-    public IMatrix mountC() {
+    public IMatrix mountC() throws Exception {
 	// TODO Auto-generated method stub
 	return super.mountC();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCs()
      */
-    public IMatrix mountCs() {
+    public IMatrix mountCs() throws Exception {
 	// TODO Auto-generated method stub
 	return super.mountCs();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCt()
      */
-    public IMatrix mountCt() {
+    public IMatrix mountCt() throws Exception {
 	// TODO Auto-generated method stub
 	return super.mountCt();
     }
@@ -68,7 +68,7 @@ public class Solid extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector mountDualInternalVariableVector(IVector v) {
+    public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 	// TODO Auto-generated method stub
 	return super.mountDualInternalVariableVector(v);
     }

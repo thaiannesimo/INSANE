@@ -175,22 +175,28 @@ public class Degeneration implements Serializable{
 
     /** Mounts the constitutive matrix.
      * @return The constitutive matrix.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public IMatrix mountC() {
+    public IMatrix mountC() throws Exception {
 	return null;
     }
     ;
     /** Mounts the tangent constitutive matrix.
      * @return The tangent constitutive matrix.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public IMatrix mountCt() {
+    public IMatrix mountCt() throws Exception {
 	return null;
     }
     ;
     /** Mounts the secant constitutive matrix.
      * @return The secant constitutive matrix.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public IMatrix mountCs () {
+    public IMatrix mountCs () throws Exception {
 	return null;
     }
     ;
@@ -198,8 +204,10 @@ public class Degeneration implements Serializable{
     /** Mounts the DualInternalVariable Vector.
      * @param v the InternalVariable of this Degeneration.
      * @return The DualInternalVariable Vector of this Degeneration.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public IVector mountDualInternalVariableVector(IVector v) {
+    public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 	return null;
     }
     ;
@@ -231,8 +239,10 @@ public class Degeneration implements Serializable{
      *@param mp The material point.
      *@param mpintvar The material point internal variables vector.
      *@return sigma The IVector containing the DualInternalVariables in a provided material point.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public IVector getMPDualInternalVariables(String mplabel, IVector mpintvar) {
+    public IVector getMPDualInternalVariables(String mplabel, IVector mpintvar) throws Exception {
 	return this.getMaterialPoint(mplabel).getDualInternalVariables(mpintvar);
     }
 
