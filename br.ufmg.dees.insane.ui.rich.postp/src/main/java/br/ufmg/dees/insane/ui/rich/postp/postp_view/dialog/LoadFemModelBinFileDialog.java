@@ -477,7 +477,12 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 //                        parserPostpModel.fillPostpModel();
                         
                         stepPostp = new StepPostp();
-                        stepPostp = parserPostpModel.getStepPostp();
+                        try {
+							stepPostp = parserPostpModel.getStepPostp();
+						} catch (Exception e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
                         postpModel.addStep(stepPostp);
                         if(allStepsCheckBox.isSelected()){
                             loadCont++;
@@ -549,7 +554,12 @@ public final class LoadFemModelBinFileDialog extends JFrame {
                             parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
                             
                             stepPostp = new StepPostp();
-                            stepPostp = parserPostpModel.getStepPostp();
+                            try {
+								stepPostp = parserPostpModel.getStepPostp();
+							} catch (Exception e) {
+								// TODO Auto-generated catch block
+								e.printStackTrace();
+							}
                             postpModel.addStep(stepPostp);
                             
                             if(allStepsCheckBox.isSelected()){
