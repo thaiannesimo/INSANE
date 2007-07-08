@@ -30,6 +30,7 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**
  * Class representing FisicallyNonLinearSolidMech
@@ -55,7 +56,7 @@ public abstract class PhysicallyNonLinearSolidMech implements ProblemDriver, Ser
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
      */
-    public abstract IMatrix getC(Element e);       
+    public abstract IMatrix getC(Element e) throws Exception;       
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getR(br.ufmg.dees.insane.model.femModel.element.Element)
@@ -65,7 +66,7 @@ public abstract class PhysicallyNonLinearSolidMech implements ProblemDriver, Ser
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getF(br.ufmg.dees.insane.model.femModel.element.Element)
      */
-    public abstract IVector getF(Element e);
+    public abstract IVector getF(Element e) throws MismatchedSizeException, Exception;
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getIncrementalA(br.ufmg.dees.insane.model.femModel.element.Element)
@@ -84,7 +85,7 @@ public abstract class PhysicallyNonLinearSolidMech implements ProblemDriver, Ser
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getIncrementalC(br.ufmg.dees.insane.model.femModel.element.Element)
      */
-    public abstract IMatrix getIncrementalC(Element e);
+    public abstract IMatrix getIncrementalC(Element e) throws Exception;
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getTotalA(br.ufmg.dees.insane.model.femModel.element.Element)
@@ -103,7 +104,7 @@ public abstract class PhysicallyNonLinearSolidMech implements ProblemDriver, Ser
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getTotalC(br.ufmg.dees.insane.model.femModel.element.Element)
      */
-    public abstract IMatrix getTotalC(Element e); 
+    public abstract IMatrix getTotalC(Element e) throws Exception; 
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getStateVariable()

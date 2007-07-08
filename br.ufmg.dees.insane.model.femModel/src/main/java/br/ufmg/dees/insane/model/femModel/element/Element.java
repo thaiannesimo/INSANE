@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 
@@ -314,8 +315,9 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Returns the matrix C of this Element in the global coords.
 	 * @return The matrix C of this Element in the global coords.
+	 * @throws Exception 
 	 */
-	public IMatrix getC(){
+	public IMatrix getC() throws Exception{
 		return this.problemDriver.getC(this);
 	}
 	
@@ -330,8 +332,11 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Returns the vector F of this Element in the global coords.
 	 * @return The vector F of this Element in the global coords.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
+	 * @throws MismatchedSizeException 
 	 */
-	public IVector getF(){
+	public IVector getF() throws MismatchedSizeException, Exception{
 		return this.problemDriver.getF(this);
 	}
 	
@@ -354,8 +359,9 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Returns the incremental form of matrix C of this Element in the global coords.
 	 * @return The incremental form of matrix C of this Element in the global coords.
+	 * @throws Exception 
 	 */
-	public IMatrix getIncrementalC( ) {
+	public IMatrix getIncrementalC( ) throws Exception {
 		return this.problemDriver.getIncrementalC(this);
 	}
 	
@@ -378,8 +384,9 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Returns the total form of matrix C of this Element in the global coords.
 	 * @return The total form of matrix C of this Element in the global coords.
+	 * @throws Exception 
 	 */
-	public IMatrix getTotalC( ) {
+	public IMatrix getTotalC( ) throws Exception {
 		return this.problemDriver.getTotalC(this);
 	}
 	
@@ -514,8 +521,9 @@ public abstract class Element implements java.io.Serializable {
 	 * Return the Stresses in a provided point.
 	 * @param a The array containing the tree natural coordinates of point.
 	 * @return sigma The IVector containing the dual internal variables in a provided point
+	 * @throws Exception 
 	 */
-	public IVector getPointDualInternalVariables(double[] a) {
+	public IVector getPointDualInternalVariables(double[] a) throws Exception {
 //		return (((Degeneration)degenerations.get(0)).mountCs().mul(this.getPointInternalVariables(a)));
 		return (((Degeneration)degenerations.get(0)).mountDualInternalVariableVector(this.getPointInternalVariables(((a)))));
 	}
@@ -544,8 +552,9 @@ public abstract class Element implements java.io.Serializable {
 	 * Return the IMatrix containing the Internal Variables in all element nodes.
 	 * This method places all Internal Variables at each node in one column of output matrix.
      * @return nodalInternalVar The Internal Variables in all element nodes.
+	 * @throws Exception 
 	 */	
-	public IMatrix getNodalPointDualInternalVariables(){
+	public IMatrix getNodalPointDualInternalVariables() throws Exception{
 		IMatrix natCoords = Shape.getNaturalNodalCoords();
 		IMatrix nodalDualInternalVar = new IMatrix(analysisModel.getNumberOfDualInternalVariables(), natCoords.getNumCol());
 		double[]  aNodeNatCoord = new double[natCoords.getNumRow()];
@@ -590,8 +599,9 @@ public abstract class Element implements java.io.Serializable {
 	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes.
 	 * This method places all Extrapolated Internal Variables at each node in one column of output matrix.
      * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+	 * @throws Exception 
 	 */
-	public IMatrix getExtrapolatedNodalPointDualInternalVariables(){
+	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception{
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
 		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfInternalVariables(),this.degenerations.size());
 		for (int i = 0; i < this.degenerations.size(); i++) {
@@ -635,8 +645,9 @@ public abstract class Element implements java.io.Serializable {
 	 * @param dg The degeneration.
 	 * @param mplabel The material point label.
 	 * @return sigma The IVector containing the DualInternalVariables in a provided material point of a degeneration.
+	 * @throws Exception 
 	 */
-	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) {
+	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
 		Set keys = ((Node)this.incidence.get(0)).getNodeValues().keySet();
 		Iterator iter = keys.iterator();
 		while (iter.hasNext()) {

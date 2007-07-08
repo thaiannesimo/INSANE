@@ -802,7 +802,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.Model#update()
      */
-    public void update() {
+    public void update() throws Exception{
         this.setChanged();
         this.hasChanged();
         this.notifyObservers();

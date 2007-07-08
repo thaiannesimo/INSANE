@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
  * A class defining a fisically non-linear solid mech problem driver
@@ -49,7 +50,7 @@ public class ParametricPhysicallyNonLinearSolidMech extends PhysicallyNonLinearS
 /* (non-Javadoc)
  * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
  */
-public IMatrix getC(Element e) {
+public IMatrix getC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 	IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
     stiffnessMatrix.setZero();
@@ -97,7 +98,7 @@ public IVector getE(Element e) {
 /* (non-Javadoc)
  * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getF(br.ufmg.dees.insane.model.femModel.element.Element)
  */
-public IVector getF(Element e) {
+public IVector getF(Element e) throws MismatchedSizeException, Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 	IVector internalForce = new IVector(numberOfDegreesOfFreedom);
 	internalForce.zero();
@@ -131,7 +132,7 @@ public IVector getF(Element e) {
 /* (non-Javadoc)
  * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getIncrementalC(br.ufmg.dees.insane.model.femModel.element.Element)
  */
-public IMatrix getIncrementalC(Element e) {
+public IMatrix getIncrementalC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 	IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
 	stiffnessMatrix.setZero();
@@ -170,7 +171,7 @@ return(finalStiffnessMatrix);
 /* (non-Javadoc)
  * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getTotalC(br.ufmg.dees.insane.model.femModel.element.Element)
  */
-public IMatrix getTotalC(Element e) {
+public IMatrix getTotalC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 	IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
 	stiffnessMatrix.setZero();

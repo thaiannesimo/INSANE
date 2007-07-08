@@ -55,7 +55,7 @@ public class ReissnerMindlinThinPlate extends ParametricPhysicallyNonLinearSolid
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
 	 */
-	public IMatrix getC(Element e) {
+	public IMatrix getC(Element e) throws Exception {
 	    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 	    int k = 0;
 	    int kCsi = 1;

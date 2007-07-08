@@ -101,8 +101,9 @@ public abstract class ParametricElement extends Element
 	/** Return the Dual Internal Variables in a degeneration.
 	*@param dg The degeneration.
 	*@return The IVector containing the Dual Internal Variables in a material point
+	 * @throws Exception 
 	*/
-	public IVector getDegenerationDualInternalVariables(Degeneration dg) {
+	public IVector getDegenerationDualInternalVariables(Degeneration dg) throws Exception {
 		return dg.mountDualInternalVariableVector(this.getPointInternalVariables(dg));
 	}
 	
@@ -119,15 +120,17 @@ public abstract class ParametricElement extends Element
 	*@param dg The degeneration.
 	*@param mplabel The material point label.
 	*@return sigma The IVector containing the DualInternalVariables in a provided material point of a degeneration.
+	 * @throws Exception 
 	*/
-	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) {
+	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
 		return dg.getMPDualInternalVariables(mplabel,this.getMPInternalVariables(dg,mplabel));
 	}
 	
 	/** Return the array containing the DualInternalVariables in all degenerations. 
 	*@return mpDualInternalVariables The active stress in all degenerations.
+	 * @throws Exception 
 	*/
-	public double[][] getDegenerationsDualInternalVariables(){
+	public double[][] getDegenerationsDualInternalVariables() throws Exception{
 		Degeneration degeneration;
 		double[][] dgDualInternalVariables = new double[degenerations.size()][(analysisModel.getNumberOfDualInternalVariables())];
 		ListIterator dgs = degenerations.listIterator();

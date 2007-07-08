@@ -372,8 +372,12 @@ public interface Model {
 	*/
 	public abstract void init();
     
-    /** Updates this model. */
-    public abstract void update();
+    /** Updates this model. 
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
+     * nedeed because of xfemmodel extends femModel!
+     * */
+    public abstract void update() throws Exception;
     
     /** Cleans this model. */
     public abstract void clean();

@@ -51,7 +51,7 @@ public class RMThinPlateSubstituteShearStrain extends ParametricPhysicallyNonLin
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
 	 */
-	public IMatrix getC(Element e) {
+	public IMatrix getC(Element e) throws Exception {
 	    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
 	    stiffnessMatrix.setZero();

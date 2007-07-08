@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.problemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**  
  * A class defining a problem driver
@@ -50,8 +51,10 @@ public interface ProblemDriver {
 
   /** Mount the problem equation's matrix C
    * @return a matrix with the C values
+ * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
    */
-  public IMatrix getC(Element e);
+  public IMatrix getC(Element e) throws Exception;
   
   /** Mount the problem equation's matrix R
    * @return a matrix with the R values
@@ -60,8 +63,11 @@ public interface ProblemDriver {
   
   /** Mount the problem equation's matrix F
    * @return a matrix with the F values
+ * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
+ * @throws MismatchedSizeException 
    */
-  public IVector getF(Element e);
+  public IVector getF(Element e) throws MismatchedSizeException, Exception;
   
   /** Mount the problem equation's incremental matrix A
    * @return a matrix with the A values
@@ -75,8 +81,10 @@ public interface ProblemDriver {
 
   /** Mount the problem equation's incremental matrix C
    * @return a matrix with the C values
+ * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
    */  
-  public IMatrix getIncrementalC(Element e);
+  public IMatrix getIncrementalC(Element e) throws Exception;
   
   /** Mount the problem equation's total matrix A
    * @return a matrix with the A values
@@ -90,8 +98,10 @@ public interface ProblemDriver {
 
   /** Mount the problem equation's total matrix C
    * @return a matrix with the C values
+ * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
    */
-  public IMatrix getTotalC(Element e);
+  public IMatrix getTotalC(Element e) throws Exception;
   
   /** A method to obtain a descritive text for the state variable
    * @return a String with the State Variable
