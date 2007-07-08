@@ -77,9 +77,10 @@ public class ImportFemBinCommand implements Command {
 
 	/**
 	 * Calls the file chooser an encode the fem model as a XML file.
+	 * @throws Exception 
 	 * @see gui.command.Command#execute()
 	 */
-	public void execute() {
+	public void execute(){
 		validFile = false;
 		while (!validFile) {
 			int retVal = fileChooser.showOpenDialog(owner);
@@ -112,7 +113,12 @@ public class ImportFemBinCommand implements Command {
 			FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
 
 			postpModelMesh = new PostpModel();
-			postpModelMesh.addStep(parserPostpModel.getStepPostp());
+			try {
+				postpModelMesh.addStep(parserPostpModel.getStepPostp());
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 			postpModelMesh.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".isn",""));
 			if(ModelList.modelList.containsKey(postpModelMesh.getLabel())){
 				ModelList.modelList.remove(postpModelMesh.getLabel());

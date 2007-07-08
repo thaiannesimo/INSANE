@@ -74,7 +74,12 @@ public class CaptureResultImage{
 		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
 
 		PostpModel postpModel = new PostpModel();
-		postpModel.addStep(parserPostpModel.getStepPostp());
+		try {
+			postpModel.addStep(parserPostpModel.getStepPostp());
+		} catch (Exception e1) {
+			// TODO Auto-generated catch block
+			// do nothing!
+		}
 		postpModel.setLabel(figure.getName().replaceAll(".isn",""));
 
 		InternalPostp intFrame = new InternalPostp();
@@ -86,7 +91,7 @@ public class CaptureResultImage{
 		
 		PostpViewState state = (PostpViewState)((InternalPostp)intFrame).getView().getViewState();
 		state.bgcolor = Color.WHITE;
-        state.getEdgeViewState().setLineColor(Color.BLACK);
+        state.getEdgeViewState().setLineColor(new Color(29,72,123));
         state.getEdgeViewState().setLineWindth(0.5f);
         state.getElementsPlotContoursViewState().setContourOnOff(false);
         state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);

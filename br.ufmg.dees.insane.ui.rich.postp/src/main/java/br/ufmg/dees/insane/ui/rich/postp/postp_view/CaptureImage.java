@@ -70,7 +70,12 @@ public class CaptureImage{
 		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
 
 		PostpModel postpModel = new PostpModel();
-		postpModel.addStep(parserPostpModel.getStepPostp());
+		try {
+			postpModel.addStep(parserPostpModel.getStepPostp());
+		} catch (Exception e1) {
+			// TODO Auto-generated catch block
+			// do nothing!
+		}
 		postpModel.setLabel(figure.getName().replaceAll(".isn",""));
 
 		InternalPostp intFrame = new InternalPostp();
@@ -81,7 +86,8 @@ public class CaptureImage{
 		PostpViewState state = (PostpViewState)((InternalPostp)intFrame).getView().getViewState();
 		intFrame.getView().getDrawingArea().setBackground(Color.WHITE);
 		state.bgcolor = Color.WHITE;
-        state.getEdgeViewState().setLineColor(Color.BLACK);
+        state.getEdgeViewState().setLineColor(new Color(29,72,123));
+        // cor laranja insane=new Color(255,156,0)
 
 		Iterator writers = ImageIO.getImageWritersByFormatName("PNG");
 		ImageWriter writer = (ImageWriter)writers.next();

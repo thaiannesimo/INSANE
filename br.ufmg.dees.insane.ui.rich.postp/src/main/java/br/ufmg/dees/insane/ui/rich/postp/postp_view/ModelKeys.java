@@ -52,7 +52,12 @@ public class ModelKeys{
 		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
 
 		PostpModel postpModel = new PostpModel();
-		postpModel.addStep(parserPostpModel.getStepPostp());
+		try {
+			postpModel.addStep(parserPostpModel.getStepPostp());
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			// do nothing
+		}
 		
 		ArrayList<PointModel> points = postpModel.getStepList().get(0).getGeoPostpModelList().get(0).getPoints();
 		for(int i =0;i<points.size();i++){
