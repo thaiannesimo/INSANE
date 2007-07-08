@@ -165,8 +165,10 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
      * The data is stored in the same order of equations.<br>
      *Ex.: CupXp[0] is related to equation -1.
      *@return The Cup*Xp of this Assembler FemModel.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    private IVector getCupXp()
+    private IVector getCupXp() throws Exception
     {
 	IMatrix cup = assembler.getCup();
 	IVector fed = new IVector(cup.getNumRow());
@@ -179,8 +181,10 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
      * The data is stored in the same order of equations.<br>
      *Ex.: CppXp[0] is related to equation -1.
      *@return The Cpp*Xp of this Assembler FemModel.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    private IVector getCppXp()
+    private IVector getCppXp() throws Exception
     {
 	IMatrix cpp = assembler.getCpp();
 	IVector fed = new IVector (cpp.getNumRow());

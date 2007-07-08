@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**
  * @author jamile
@@ -48,7 +49,7 @@ public class UpdateOrthogonalArcLengthControl extends ArcLengthControl {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
 	 */
-	public double getCorrector() {
+	public double getCorrector() throws MismatchedSizeException, Exception {
 		lambda = - incX.dot(step.getUnbalancedX()) / incX.dot(step.getXP());
 		IVector aux2 = new IVector (step.getAssembler().getSizeOfXu());
     	IVector aux3 = new IVector (step.getAssembler().getSizeOfXu());

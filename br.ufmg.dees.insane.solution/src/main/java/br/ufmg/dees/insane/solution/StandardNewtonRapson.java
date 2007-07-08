@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.LinearEquationSystems;
 import br.ufmg.dees.insane.util.LoadCase;
 import br.ufmg.dees.insane.util.LoadCombination;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
  * A class defining a
@@ -105,7 +106,7 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
 	numMaxIterations = numMI;
     }
 
-    public IVector getUnbalancedX(){
+    public IVector getUnbalancedX() throws MismatchedSizeException, Exception{
 	unbalancedForce.sub(r,this.f);	
 	dxq = sel.solverX(this.cuu,unbalancedForce);
 	return dxq;
@@ -176,7 +177,7 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
     public IterativeStrategy getIterativeStrategy( ){
 	return this.is;
     }
-    public void execute(){
+    public void execute() throws Exception{
 	this.numEq = assembler.getSizeOfXu();
 	this.dxq = new IVector(numEq);
 	this.dxp = new IVector(numEq);
@@ -235,8 +236,10 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
      * The data is stored in the same order of equations.<br>
      *Ex.: CupXp[0] is related to equation -1.
      *@return The Cup*Xp of this Assembler FemModel.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-     private IVector getCupXp()
+     private IVector getCupXp() throws Exception
      {
 	 IMatrix Cup = assembler.getCup();
 	 IVector fed = new IVector(Cup.getNumRow());
@@ -249,8 +252,11 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
       * The data is stored in the same order of equations.<br>
       *Ex.: CupXp[0] is related to equation -1.
       *@return The Cup*Xp of this Assembler FemModel.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
+     * @throws MismatchedSizeException 
       */
-     public IVector getProportionalLoad()
+     public IVector getProportionalLoad() throws MismatchedSizeException, Exception
      {	
 	 IVector efv = null;
 	 IVector aux;
@@ -273,8 +279,11 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
       * The data is stored in the same order of equations.<br>
       *Ex.: CupXp[0] is related to equation -1.
       *@return The Cup*Xp of this Assembler FemModel.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
+     * @throws MismatchedSizeException 
       */
-     public IVector getConstantLoad()
+     public IVector getConstantLoad() throws MismatchedSizeException, Exception
      {
 	 IVector efv = new IVector(this.assembler.getSizeOfXu());
 	 IVector aux;

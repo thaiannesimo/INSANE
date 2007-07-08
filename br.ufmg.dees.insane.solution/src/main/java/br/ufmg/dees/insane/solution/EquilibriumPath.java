@@ -157,7 +157,7 @@ public class EquilibriumPath extends Observable implements Solution, Observer, S
     	this.step = sp;
     }
     
-    public void execute(){
+    public void execute() throws Exception{
     	int cont = 0;
     	currentStep = 1;
         step.getAssembler().init();

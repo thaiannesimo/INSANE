@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.solution;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 
 /** 
@@ -105,7 +106,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
      */
-    public double getCorrector(){
+    public double getCorrector() throws MismatchedSizeException, Exception{
         eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(this.step.getAssembler().getModel().getNode(nodeControl).EQUATIONS).getIntPointValue(directionControl-1);
     	lambda = - this.step.getUnbalancedX().getElement(eqCtrl-1) / this.step.getXP().getElement(eqCtrl-1);
     	return lambda;

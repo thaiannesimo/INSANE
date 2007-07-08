@@ -39,9 +39,11 @@ import br.ufmg.dees.insane.assembler.Assembler;
 public interface Solution{
 	
     /** Solves the discretized equation Ax" + Bx' + Cx = R - F;
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      * 
      */
-    public void execute();
+    public void execute() throws Exception;
     
     /**
      * @return this Assembler

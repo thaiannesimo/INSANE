@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 
 /** 
@@ -88,7 +89,7 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
      */
-    public double getCorrector(){
+    public double getCorrector() throws MismatchedSizeException, Exception{
     	IVector unbalancedX = this.step.getUnbalancedX();
     	IVector xp = this.step.getXP();
     	lambda = - dx_i_1.dot(unbalancedX) / dx_i_1.dot(xp);

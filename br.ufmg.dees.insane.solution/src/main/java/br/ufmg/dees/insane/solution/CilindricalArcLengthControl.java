@@ -48,7 +48,7 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
 	 */
-	public double getCorrector() {
+	public double getCorrector() throws Exception {
 		IVector aux = new IVector (step.getAssembler().getSizeOfXu());
 		IVector incX1 = new IVector (step.getAssembler().getSizeOfXu());
 		IVector incX2 = new IVector (step.getAssembler().getSizeOfXu());
@@ -68,7 +68,8 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
 		delta = b*b - 4*a*c;
 		if(delta < 0.0){
 			System.out.println("Cilindrical Arc Length Control with negative square root"); 
-            System.exit(1);
+           //System.exit(1);
+			throw new Exception("Cilindrical Arc Length Control with negative square root");
 		}
 		r1 = (-b + Math.sqrt(delta)) / (2*a);
 		r2 = (-b - Math.sqrt(delta)) / (2*a);        

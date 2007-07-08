@@ -36,13 +36,17 @@ public interface IterativeStrategy{
     
     /**
      * @return the first iteractive load factor
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract double getPredictor();
+    public abstract double getPredictor() throws Exception;
 	
     /**
      * @return the current iteractive load factor 
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract double getCorrector();
+    public abstract double getCorrector() throws Exception;
     
     /**
      * @return initial Load Factor 

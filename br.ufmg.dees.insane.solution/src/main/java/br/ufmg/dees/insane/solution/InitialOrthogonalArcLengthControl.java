@@ -25,6 +25,8 @@
 */
 package br.ufmg.dees.insane.solution;
 
+import br.ufmg.dees.insane.util.MismatchedSizeException;
+
 /**
  * @author jamile
  *
@@ -46,7 +48,7 @@ public class InitialOrthogonalArcLengthControl extends ArcLengthControl {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
 	 */
-	public double getCorrector() {
+	public double getCorrector() throws MismatchedSizeException, Exception {
 		lambda = - incXinicial.dot(step.getUnbalancedX()) / incXinicial.dot(step.getXP());
 		return lambda;
 	}

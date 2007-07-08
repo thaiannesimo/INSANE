@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
  * A class defining a
@@ -60,7 +61,7 @@ public class WorkControl implements IterativeStrategy {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.solution.IterativeStrategy#getPredictor()
      */
-    public double getPredictor(){
+    public double getPredictor() throws MismatchedSizeException, Exception{
     	if (q == 1){
     		this.workValue = this.loadFactor * this.loadFactor * this.step.getXP().dot(this.step.getProportionalLoad());
     	}
@@ -74,7 +75,7 @@ public class WorkControl implements IterativeStrategy {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
      */
-    public double getCorrector(){		
+    public double getCorrector() throws MismatchedSizeException, Exception{		
     	lambda = -(this.step.getUnbalancedX().dot(this.step.getProportionalLoad()) / this.step.getXP().dot(this.step.getProportionalLoad()));
     	return lambda;
     }

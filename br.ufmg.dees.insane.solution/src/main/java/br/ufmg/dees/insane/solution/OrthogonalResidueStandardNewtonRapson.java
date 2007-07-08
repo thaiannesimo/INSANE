@@ -7,6 +7,7 @@
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**
  * @author jamile
@@ -57,7 +58,7 @@ public class OrthogonalResidueStandardNewtonRapson extends StandardNewtonRapson 
     	assembler.setXu(x);	
     }
 	 
-	 public IVector getUnbalancedX(){
+	 public IVector getUnbalancedX() throws MismatchedSizeException, Exception{
     	f=assembler.getFp();
     	IVector aux1 = new IVector (numEq);
     	aux1.sub(r,f);
@@ -90,7 +91,7 @@ public class OrthogonalResidueStandardNewtonRapson extends StandardNewtonRapson 
     	return this.dIncFactor;
     }
 	
-	public void execute(){    	
+	public void execute() throws Exception{    	
     	this.numEq = assembler.getSizeOfXu();
         this.incX = new IVector(numEq);
         this.incR = new IVector(numEq);

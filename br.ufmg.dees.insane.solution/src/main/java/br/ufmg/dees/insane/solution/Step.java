@@ -30,6 +30,7 @@ import java.util.Observer;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.LinearEquationSystems;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
  * A class defining a
@@ -47,7 +48,7 @@ public interface Step{
     
 	public void setNumMaxIterations(int numMI);
     
-	public IVector getUnbalancedX();
+	public IVector getUnbalancedX() throws MismatchedSizeException, Exception;
     
 	public void assignStepState(double lambda);
     
@@ -61,7 +62,7 @@ public interface Step{
     
     public void setTolerance(double tol);
     
-    public void execute();
+    public void execute() throws Exception;
     
     public void setIterativeStrategy(IterativeStrategy itestr);
     
@@ -71,9 +72,9 @@ public interface Step{
     
     public Assembler getAssembler( );
     
-    public IVector getProportionalLoad();
+    public IVector getProportionalLoad() throws MismatchedSizeException, Exception;
     
-    public IVector getConstantLoad();
+    public IVector getConstantLoad() throws MismatchedSizeException, Exception;
     
     public int getLabel();
     
