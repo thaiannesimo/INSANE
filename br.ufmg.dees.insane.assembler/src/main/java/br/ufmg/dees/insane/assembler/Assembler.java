@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.LoadCombination;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**
  * Class representing Assembler
@@ -82,23 +83,31 @@ public interface Assembler {
 
     /** Returns the submatrix Cpu of this Assembler Model.
      *@return The submatrix Cpu of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getCpu();
+    public abstract IMatrix getCpu() throws Exception;
 
     /** Returns the submatrix Cup of this Assembler Model.
      *@return The submatrix Cup of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getCup();
+    public abstract IMatrix getCup() throws Exception;
 
     /** Returns the submatrix Cpp of this Assembler Model.
      *@return The submatrix Cpp of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getCpp();
+    public abstract IMatrix getCpp() throws Exception;
 
     /** Returns the reduced matrix Cuu of this Assembler Model.
      *@return The reduced matrix Cuu of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getCuu();
+    public abstract IMatrix getCuu() throws Exception;
     
     /** Sets the specified State Variables to their Nodes.<p>
      * The data in input vector must be stored in the same order of equations.<br>
@@ -161,48 +170,67 @@ public interface Assembler {
      *	The data is stored in the same order of equations.<br>
      *Ex.: Fp[0] is related to equation 1.
      *@return The Fp of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
+     * @throws MismatchedSizeException 
      */
-    public abstract IVector getFp();
+    public abstract IVector getFp() throws MismatchedSizeException, Exception;
     
     /** Returns the submatrix Cpu of this Assembler Model.
      *@return The submatrix Cpu of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getIncrementalCpu();
+    public abstract IMatrix getIncrementalCpu() throws Exception;
 
     /** Returns the submatrix Cup of this Assembler Model.
      *@return The submatrix Cup of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getIncrementalCup();
+    public abstract IMatrix getIncrementalCup() throws Exception;
 
     /** Returns the submatrix Cpp of this Assembler Model.
      *@return The submatrix Cpp of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getIncrementalCpp();
+    public abstract IMatrix getIncrementalCpp() throws Exception;
 
     /** Returns the reduced matrix Cuu of this Assembler Model.
      *@return The reduced matrix Cuu of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getIncrementalCuu();
+    public abstract IMatrix getIncrementalCuu() throws Exception;
 
     /** Returns the submatrix Cpu of this Assembler Model.
      *@return The submatrix Cpu of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getTotalCpu();
+    public abstract IMatrix getTotalCpu() throws Exception;
 
     /** Returns the submatrix Cup of this Assembler Model.
      *@return The submatrix Cup of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getTotalCup();
+    public abstract IMatrix getTotalCup() throws Exception;
 
     /** Returns the submatrix Cpp of this Assembler Model.
      *@return The submatrix Cpp of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getTotalCpp();
+    public abstract IMatrix getTotalCpp() throws Exception;
 
     /** Returns the reduced matrix Cuu of this Assembler Model.
      *@return The reduced matrix Cuu of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract IMatrix getTotalCuu();
+    public abstract IMatrix getTotalCuu() throws Exception;
     
     /** Numbers the equations of the system.<p>
      *Positive numbers are related to possible state variables.<br>
@@ -240,8 +268,10 @@ public interface Assembler {
     public void initLoading();
 
     /** Updates all variables of Model of this Assembler.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
      */
-    public abstract void update();
+    public abstract void update() throws Exception;
     
     /** Cleans all variables of Model of this Assembler.
      */

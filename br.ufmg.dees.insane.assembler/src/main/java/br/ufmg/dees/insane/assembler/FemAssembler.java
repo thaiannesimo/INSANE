@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.LoadCase;
 import br.ufmg.dees.insane.util.LoadCombination;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
@@ -141,7 +142,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getCpu()
 	 */
-	public IMatrix getCpu()
+	public IMatrix getCpu() throws Exception
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 		k.setZero();
@@ -173,7 +174,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getCup()
 	 */
-	public IMatrix getCup()
+	public IMatrix getCup() throws Exception
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXu(),this.getSizeOfXp());
 		k.setZero();
@@ -204,7 +205,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getCpp()
 	 */
-	public IMatrix getCpp(){
+	public IMatrix getCpp() throws Exception{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
 		k.setZero();
 		ListIterator elements = femModel.getElementsList().listIterator();
@@ -231,7 +232,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getCuu()
 	 */
-	public IMatrix getCuu(){
+	public IMatrix getCuu() throws Exception{
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		kr.setZero();
 		ListIterator elements = femModel.getElementsList().listIterator();
@@ -461,7 +462,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getFp()
 	 */
-	public IVector getFp(){
+	public IVector getFp() throws MismatchedSizeException, Exception{
 	    IVector efv = new IVector(this.getSizeOfXu());
 	    efv.zero();
 	    ListIterator elements = femModel.getElementsList().listIterator();
@@ -483,7 +484,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalCpu()
 	 */
-	public IMatrix getIncrementalCpu()
+	public IMatrix getIncrementalCpu() throws Exception
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 		k.setZero();
@@ -515,7 +516,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalCup()
 	 */
-	public IMatrix getIncrementalCup()
+	public IMatrix getIncrementalCup() throws Exception
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 		k.setZero();
@@ -547,7 +548,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalCpp()
 	 */
-	public IMatrix getIncrementalCpp(){
+	public IMatrix getIncrementalCpp() throws Exception{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
 		k.setZero();
 		ListIterator elements = femModel.getElementsList().listIterator();
@@ -573,7 +574,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalCuu()
 	 */
-	public IMatrix getIncrementalCuu(){
+	public IMatrix getIncrementalCuu() throws Exception{
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		kr.setZero();
 		ListIterator elements = femModel.getElementsList().listIterator();
@@ -613,7 +614,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getTotalCpu()
 	 */
-	public IMatrix getTotalCpu()
+	public IMatrix getTotalCpu() throws Exception
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 		k.setZero();
@@ -645,7 +646,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getTotalCup()
 	 */
-	public IMatrix getTotalCup()
+	public IMatrix getTotalCup() throws Exception
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 		k.setZero();
@@ -677,7 +678,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getTotalCpp()
 	 */
-	public IMatrix getTotalCpp(){
+	public IMatrix getTotalCpp() throws Exception{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
 		k.setZero();
 		ListIterator elements = femModel.getElementsList().listIterator();
@@ -704,7 +705,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getTotalCuu()
 	 */
-	public IMatrix getTotalCuu(){
+	public IMatrix getTotalCuu() throws Exception{
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		kr.setZero();
 		ListIterator elements = femModel.getElementsList().listIterator();
@@ -832,7 +833,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#update()
 	 */
-	public void update(){
+	public void update() throws Exception{
         this.femModel.update();
      }
 	

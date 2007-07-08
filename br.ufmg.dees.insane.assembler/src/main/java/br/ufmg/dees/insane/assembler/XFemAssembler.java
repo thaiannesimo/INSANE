@@ -46,7 +46,7 @@ public class XFemAssembler extends FemAssembler {
 	 * @see br.ufmg.dees.insane.assembler.FemAssembler#update()
 	 */
 	@Override
-	public void update() {
+	public void update() throws Exception {
 		// TODO Auto-generated method stub
 		super.update();
 		this.numberEquations();
