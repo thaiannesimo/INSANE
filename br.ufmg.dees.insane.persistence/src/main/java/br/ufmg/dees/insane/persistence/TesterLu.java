@@ -1,7 +1,9 @@
 package br.ufmg.dees.insane.persistence;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
 import java.io.OutputStream;
 import java.util.Iterator;
 
@@ -17,14 +19,22 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNode;
 import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
+
 public class TesterLu {
 	public static void main(String[] args) {
 		 //String fileName="kelson1_xsd";
 		//String fileName="FlexPuraEquilQ8EPlast_xsd";
 		//String fileName="cow8een"; //(invalid element class)
 		//		String fileName="bfs64esa"; //(demorou uns 10min)
-		String fileName="q816esaci"; // demorou uns 5min
-        try{
+		//		String fileName="laq8ci"; //(demorou mais de 10min - uns 20.....)
+		 //String fileName="q816esaci"; // demorou uns 5min
+		// vigaPlaneStressQ8I3X3_XSD.xml // demorou 43seg
+		// T62ESACI.xml          // demorou 7seg
+		//		 MZC25ESA-SP.xml // demorou 11seg
+		//		 MZC1EEN.xml // demorou 3.3seg PerfPlastClassica_xsd
+		//		 PerfPlastClassica_xsd.xml // demorou mais de 15min e parei.
+		
+        /*try{
         	Solver_XSD_WS.solveInsane(fileName);
         	 System.out.println("File: "+fileName+" solved! ");
         }
@@ -32,13 +42,24 @@ public class TesterLu {
         	System.out.println("Could not solve the File: "+fileName+" \n ");
         	System.out.println(e.getMessage());
 		}
-        /*
+       
 		// This code validates a xml file
 		 String fileName="FlexPuraEquilQ8EPlast_xsd.xml";
         String valRes = ValidateSAXStream.validateXml(fileName);
         System.out.println(valRes);
         */
 		//serializeTreeIntoXMLDocument();
+		try{
+		String figFileName="modelkelson.png";
+		String xmlName="kelson1_xsd";
+		//String fleName="kelson1_xsd-LoadComb1.isn";
+		GenerateIsnNotSolved.generateISN(xmlName,"results/"+xmlName+".isn");
+	}
+		 catch (Exception e) {
+	        	System.out.println("Could generate isn file: ");
+	        	System.out.println(e.getMessage());
+			}
+		
 	}
 	public static void serializeTreeIntoXMLDocument() {		
 		try {		

@@ -438,7 +438,7 @@ public class PersistenceAsTable implements Persistence, Observer {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.persistence.Persistence#fillFileFromModel()
      */
-    public void fillFileFromModel() {
+    public void fillFileFromModel() throws Exception {
         
         if(writerBoolean==true) {
             
@@ -757,7 +757,12 @@ public class PersistenceAsTable implements Persistence, Observer {
      * @see java.util.Observer#update(java.util.Observable, java.lang.Object)
      */
     public void update(Observable o, Object arg) {
-        this.fillFileFromModel();
+        try {
+			this.fillFileFromModel();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
     }
     
 }// END OF PERSISTENCE AS TABLE

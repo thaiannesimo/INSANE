@@ -73,7 +73,12 @@ public class Solver {
         o.setSolution(p.getSolution());
 
         startTime = System.currentTimeMillis();
-        p.getSolution().execute();
+        try {
+			p.getSolution().execute();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		long dif = (endTime - startTime);
 		System.out.println();
 		System.out.println("Time: "+dif+" miliseconds");

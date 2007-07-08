@@ -492,8 +492,14 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
    int cont = 1 ;
    public void update(Observable arg0, Object arg) {
    	String label = stepPostp.getLabel();
+   	try{
    	stepPostp = (((StepPostp)((FemModelToPostpModel)arg0).getStepPostp()));
+   	}
+   	catch (Exception e) {
+		// TODO: handle exception
+	}
    	stepPostp.setLabel(label);
+   	
 
    	File newdir0 = new File("RESULTS");
        if (newdir0.mkdir());

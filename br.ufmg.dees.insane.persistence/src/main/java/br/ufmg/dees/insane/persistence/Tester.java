@@ -46,7 +46,12 @@ public class Tester {
         p.getModel().addObserver(p);
         p.getSolution().setLabel(arg);
         p.getSolution().setAssembler(a);
-        p.getSolution().execute();
+        try {
+			p.getSolution().execute();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
     }
     
     public IVector getDisplacementVector(Integer i){

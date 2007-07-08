@@ -73,7 +73,12 @@ public class Solver_XSD {
         o.setSolution(p.getSolution());
 
         startTime = System.currentTimeMillis();
-        p.getSolution().execute();
+        try {
+			p.getSolution().execute();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
         endTime = System.currentTimeMillis();
 		long dif = (endTime - startTime);
 		System.out.println();

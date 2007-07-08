@@ -88,7 +88,12 @@ public class SolverFrame {
         */
         //System.out.println(a.getCuu());
         
-        p.getSolution().execute();
+        try {
+			p.getSolution().execute();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
         //writeResults(p);
         
 	}

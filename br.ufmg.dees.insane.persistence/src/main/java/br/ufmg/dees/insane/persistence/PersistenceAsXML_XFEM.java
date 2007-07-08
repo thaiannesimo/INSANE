@@ -2602,7 +2602,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 	 *  @see br.ufmg.dees.insane.persistence.Persistence#fillFileFromModel(java.lang.String)
 	 */
 	@SuppressWarnings("unchecked")
-	public void fillFileFromModel() {
+	public void fillFileFromModel() throws Exception {
 
 		try {
 			DocumentBuilder builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
@@ -3785,7 +3785,12 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			if (newdir.mkdir()) {
 				;
 			}
-			this.fillFileFromModel();
+			try {
+				this.fillFileFromModel();
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 			if (solution.getClass().getName().equals("br.ufmg.dees.insane.solution.EquilibriumPath")) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
@@ -3796,7 +3801,12 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				if (newdir2.mkdir()) {
 					;
 				}
-				this.fillFileFromModel();
+				try {
+					this.fillFileFromModel();
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + ((LoadCombination) model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			}
@@ -3818,7 +3828,12 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			if (newdir.mkdir()) {
 				;
 			}
-			this.fillFileFromModel();
+			try {
+				this.fillFileFromModel();
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 			if (solution.getClass().getName().equals("br.ufmg.dees.insane.solution.EquilibriumPath")) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
@@ -3829,7 +3844,12 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				if (newdir2.mkdir()) {
 					;
 				}
-				this.fillFileFromModel();
+				try {
+					this.fillFileFromModel();
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + ((LoadCombination) model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			}

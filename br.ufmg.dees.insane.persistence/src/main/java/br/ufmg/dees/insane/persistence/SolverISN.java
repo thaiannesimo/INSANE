@@ -53,6 +53,11 @@ public class SolverISN {
         p.setModel(o.getModel());
         p.setSolution(o.getSolution());
         
-        o.getSolution().execute();
+        try {
+			o.getSolution().execute();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
     }
 }
