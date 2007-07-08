@@ -95,7 +95,12 @@ public class XYPlotPathPostp extends Observable implements Observer {
 		//this.solution = (EquilibriumPath)arg0;
 		FemModelToPostpModel parserPostpModel = (FemModelToPostpModel)arg0;
 		PostpModel postpModelMesh = new PostpModel();
-		postpModelMesh.addStep(parserPostpModel.getStepPostp());
+		try {
+			postpModelMesh.addStep(parserPostpModel.getStepPostp());
+		} catch (Exception e) {
+			// can't add throws exception to the update, because of java.util.Observable
+			e.printStackTrace();
+		}
 		
 		double yp = 0.0;
 		double xp = 0.0;

@@ -29,13 +29,15 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	/** The constructor
 	 * Constructs a PostpModel from a FemModel.
 	 * @param fem The fem model to be passed as parameter
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
 	 */
-	public GaussFemlToGeoPostpModel(FemModel fem){
+	public GaussFemlToGeoPostpModel(FemModel fem) throws Exception{
 		this.fem = fem;
 		this.fillPostpModel();
 	}
 	
-	public void fillPostpModel(){
+	public void fillPostpModel() throws Exception{
 		ArrayList elements = new ArrayList();
 		ArrayList<PointModel> gaussPoints = new ArrayList<PointModel>();
 		ArrayList<Patch> patches = new ArrayList<Patch>();

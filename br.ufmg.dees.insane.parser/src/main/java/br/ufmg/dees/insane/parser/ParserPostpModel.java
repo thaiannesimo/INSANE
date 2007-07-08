@@ -10,7 +10,7 @@ import br.ufmg.dees.insane.model.postp.GeoPostpModel;
  */
 public interface ParserPostpModel {
 
-	public void fillPostpModel();
+	public void fillPostpModel() throws Exception;
 	
 	public GeoPostpModel getGeoPostpModel();
 	

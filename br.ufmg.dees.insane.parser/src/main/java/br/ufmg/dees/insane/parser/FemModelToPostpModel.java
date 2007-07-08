@@ -34,7 +34,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 		this.step = new StepPostp();
 	}
 		
-	public StepPostp getStepPostp(){
+	public StepPostp getStepPostp() throws Exception{
 		NodalFemToGeoPostpModel parserN = new NodalFemToGeoPostpModel(fem);
 		step.addGeoPostpModel(parserN.getGeoPostpModel());
 		GaussFemlToGeoPostpModel parserG = new GaussFemlToGeoPostpModel(fem);
@@ -79,10 +79,15 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	}
 	
 	//This class observe the femModel and is Observerd by parserHalfEdge 
-	public void update(Observable o, Object arg) {
+	public void update(Observable o, Object arg)  {
 		fem = (FemModel)o; 
 		step = new StepPostp();
-		getStepPostp();
+		try {
+			getStepPostp();
+		} catch (Exception e) {
+			// can't add throws exception at the update, because of java.util.oObservable
+			e.printStackTrace();
+		}
 		setChanged();
 	    hasChanged();
 	    notifyObservers();

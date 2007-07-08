@@ -43,8 +43,10 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 	/** The constructor
 	 * Constructs a PostpModel from a FemModel.
 	 * @param fem The fem model to be passed as parameter
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
 	 */
-	public NodalFemToGeoPostpModel(FemModel fem){
+	public NodalFemToGeoPostpModel(FemModel fem) throws Exception{
 		this.fem = fem;
 		this.fem.initKeys();
 		this.fillPostpModel();
@@ -53,15 +55,17 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 	/** The constructor
 	 * Constructs a PostpModel from a FemModel.
 	 * @param fem The fem model to be passed as parameter
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
 	 */
-	public NodalFemToGeoPostpModel(FemModel fem, Solution solution){
+	public NodalFemToGeoPostpModel(FemModel fem, Solution solution) throws Exception{
 		this.fem = fem;
 		this.fem.initKeys();
 		this.solution = solution;
 		this.fillPostpModel();
 	}
 	
-	public void fillPostpModel(){
+	public void fillPostpModel() throws Exception{
 		ArrayList<PointModel> points = new ArrayList<PointModel>();
 		ArrayList<Patch> patches = new ArrayList<Patch>();
 		ArrayList<Boundary> boundaries  = new ArrayList<Boundary>();
