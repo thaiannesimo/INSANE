@@ -29,69 +29,217 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.awt.Cursor;
+import java.awt.Point;
+import java.awt.Rectangle;
+import java.awt.geom.Line2D;
+import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
+import java.util.ArrayList;
+import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.draw.AreaGPDraw;
+import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.draw.LineDraw;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
- * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @author Ferreira, Reginaldo & Pitangueira, Roque & Penna, Samuel
  * @since 07/05/2007
  * @version 30/05/2007
  */
 public class SelectByWindowCommand implements Command {
     
     private InternalInterfacePrep intFrame;
-    private SelectWindowCommand ClickCmd;
+    private InsaneInterface frame;
+    private PrepGeoController controller;
+    private DrawingArea da;
+    private ArrayList<Draw> pointsDrawList;
+    private ArrayList<Draw> linesDrawList;
+    private ArrayList<Draw> facesDrawList;
+    private ArrayList<Object> selection;
+	private Rectangle2D rec2d;
+    private int clicks = 0;
+	private Point pV1, pV2;
+	private ResourceBundle bundle;
     
 //  *****************************************************************************
-    
-    /** The empty contructor */
-    public SelectByWindowCommand() {}
     
     /** This constructor receives an internal frame. */
     public SelectByWindowCommand(InternalInterfacePrep parent)
     {
         this.intFrame = parent;
+    	this.frame = (InsaneInterface)intFrame.getOwner();
+    	this.da = this.intFrame.getView().getDrawingArea();
+    	this.controller = (PrepGeoController)this.intFrame.getView().getController();
+    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
 	
 //  ****************************************************************************
     
-    public void execute()
+	public void execute()
     {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg6"));
+		this.selection      = this.controller.getSelection();
+    	this.pointsDrawList = this.controller.getPointsDrawList();
+    	this.linesDrawList  = this.controller.getLinesDrawList();
+    	this.facesDrawList  = this.controller.getFacesDrawList();
+    	clicks++;
+    	Point pView = new Point();
+    	pView = da.getViewPoint();
+
+    	if (clicks == 1)
+    	{
+        	pV1 = pView;
+            PreviewZoomCommand pz = new PreviewZoomCommand(intFrame);
+            pz.setInitialPoint(intFrame.getView().getDrawingArea().getViewPoint());
+    		da.setMovedCommand(pz);
+    		da.setRepainting(true);
+    		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg7"));
+    	}
+    	if (clicks == 2)
+    	{
+        	pV2 = pView;   
+        	da.setMovedCommand(null);
+        	da.setRepainting(false);
+        	da.setShape(null);
+        	rec2d = new Rectangle((int)Math.min(pV1.getX(), pV2.getX()),
+        			(int)Math.min(pV1.getY(), pV2.getY()),
+        			(int)Math.abs(pV1.getX()- pV2.getX()),
+        			(int)Math.abs(pV1.getY()- pV2.getY())
+    				);
+        	this.selectObjects();
+        	String msg = controller.getSelection().size() + bundle.getString("cmdSelect_msg14") + "  ";
+        	frame.getStatusBar().addText(msg + bundle.getString("cmdSelect_msg1"));
+        	frame.getStatusBar().addText(bundle.getString("cmdSelect_msg6"));
+        	clicks = 0;
+    	}
+    }
+    
+//  ****************************************************************************
+    
+    private void selectObjects()
+    {
+    	int cont = 0;
+    	Draw draw;
+    	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
+
+
+    	// verifica os vertices dentro da janela.
+    	if (state.getVertexViewState().isSelectable())
+    	{
+    		ListIterator itrP = pointsDrawList.listIterator();
+    		while (itrP.hasNext())
+    		{
+    			draw = (Draw)itrP.next();
+    			if (rec2d.contains(draw.getLocation()))
+    			{
+    				if (draw.isSelected())
+    				{ this.removeSelect(draw); }
+    				else
+    				{ this.addSelect(draw); }
+    				cont++;
+    			}
+    		}
+    	}
     	
-    	ClickCmd = new SelectWindowCommand(intFrame);
-    	intFrame.getView().getDrawingArea().setClickedCommand(ClickCmd);
-    	intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectObjCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-    	intFrame.getView().getDrawingArea().setShape(null);
+    	// verifica as arestas dentro da janela.
+    	if (state.getEdgeViewState().isSelectable())
+    	{
+    		Line2D ln2d;
+    		ListIterator itrL = linesDrawList.listIterator();
+    		while (itrL.hasNext())
+    		{
+    			draw = (Draw)itrL.next();
+    			ln2d = new Line2D.Double(new Point2D.Double(((LineDraw)draw).getX1(),((LineDraw)draw).getY1()),
+    					new Point2D.Double(((LineDraw)draw).getX2(),((LineDraw)draw).getY2()));
+    			if (rec2d.intersectsLine(ln2d) == true)	
+    			{
+    				if (draw.isSelected())
+    				{ this.removeSelect(draw); }
+    				else
+    				{ this.addSelect(draw); }
+    				cont++;
+    			}
+    		}
+    	}
+    	
+    	
+    	// verifica os vertices das faces.
+    	if (state.getFaceViewState().isSelectable())
+    	{
+    		Point p;
+    		int nPoints;
+    		ListIterator itrF = facesDrawList.listIterator();
+    		while (itrF.hasNext())
+    		{
+    			nPoints = 0;
+    			draw = (Draw)itrF.next();
+    			ArrayList<Point> faceViewPoints = new ArrayList<Point>();
+    			faceViewPoints = ((AreaGPDraw)draw).getPoints();
+    			for (int i=0; i<faceViewPoints.size(); i++)
+    			{
+    				p = (Point)faceViewPoints.get(i);
+    				if (rec2d.contains(p)) { nPoints++; }
+    			}
+
+    			if (nPoints == faceViewPoints.size())
+    			{
+    				if (draw.isSelected())
+    				{ this.removeSelect(draw); }
+    				else
+    				{ this.addSelect(draw); }
+    				cont++;
+    			}
+    		}  
+    	}
     }
     
-// ***************************************************************************** 
+//  ****************************************************************************
     
-    /** Return the command sets to the ClickedCommand. */
-    public SelectWindowCommand getClickCommand()
+    /** Selected the draw. */
+    private void addSelect(Draw draw)
     {
-    	return this.ClickCmd;
+        draw.setSelected(true);
+        selection.add(draw.getRepresents());
+    }
+   
+//  **************************************************************************** 
+    
+    /** Unselected the draw. */
+    private void removeSelect(Draw draw)
+    {
+    	int index;
+        draw.setSelected(false);
+        index = selection.indexOf(draw.getRepresents());
+        selection.remove(index);
     }
     
-// *****************************************************************************
+//  ****************************************************************************
+    
+    public void setClick(int n)
+    {
+    	this.clicks = n;
+    }
+    
+//  ****************************************************************************
 	
     /**
      * Impossible to undo - not implemented.
      */
     public void undo() {}
     
-// *****************************************************************************
+//*****************************************************************************
 	
     /**
      * Impossible to redo - not implemented.
      */
     public void redo() {}
     
+
 //  ****************************************************************************
 }  // end of this class

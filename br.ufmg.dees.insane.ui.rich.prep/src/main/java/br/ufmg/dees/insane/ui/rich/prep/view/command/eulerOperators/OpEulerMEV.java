@@ -8,6 +8,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
@@ -16,6 +17,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * This class represents the Euler operator MEV (Make Edge, Vertex).
  * @author Ferreira, Reginaldo
  * @since 14/02/2007
+ * @version 09/07/2007
  */
 public class OpEulerMEV {
 	
@@ -252,13 +254,21 @@ public class OpEulerMEV {
         		else
         			{ equalsCtrlPt = false; }
         	}
+        	
+        	if ( (shapeCurveNewEdge instanceof Arc) &  (shapeCurveMdl instanceof Arc) )
+        	{
+        		IPoint3d pc_n = ((Arc)newEdge.getShapeCurve()).getCenter();
+        		IPoint3d pc_e = ((Arc)shapeCurveMdl).getCenter();
+        		
+        		if ( (pc_n.x == pc_e.x) & (pc_n.y == pc_e.y) & (pc_n.z == pc_e.z))
+           			{ equalsCtrlPt = true;}
+           		else
+           			{ equalsCtrlPt = false; }
+        	}
 
         	
         	if ( ((p1n.x == p1e.x) & (p1n.y == p1e.y) & (p1n.z == p1e.z)) &
-        	     ((p2n.x == p2e.x) & (p2n.y == p2e.y) & (p2n.z == p2e.z)) ||
-        	     
-        	     ((p2n.x == p1e.x) & (p2n.y == p1e.y) & (p2n.z == p1e.z)) &
-        	     ((p1n.x == p2e.x) & (p1n.y == p2e.y) & (p1n.z == p2e.z)) )
+        	     ((p2n.x == p2e.x) & (p2n.y == p2e.y) & (p2n.z == p2e.z)))
             {	
             	if ((shapeCurveMdl != null) & (equalsCtrlPt == true))
             	{
@@ -287,3 +297,15 @@ public class OpEulerMEV {
 	
 //  ****************************************************************************
 } // end of the class
+
+
+
+
+// verificar se deve usar
+
+//if ( ((p1n.x == p1e.x) & (p1n.y == p1e.y) & (p1n.z == p1e.z)) &
+//	     ((p2n.x == p2e.x) & (p2n.y == p2e.y) & (p2n.z == p2e.z)) ||
+//	     
+//	     ((p2n.x == p1e.x) & (p2n.y == p1e.y) & (p2n.z == p1e.z)) &
+//	     ((p1n.x == p2e.x) & (p1n.y == p2e.y) & (p1n.z == p2e.z)) )
+//	

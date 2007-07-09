@@ -29,7 +29,7 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.util.ArrayList;
+import java.awt.Point;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -39,16 +39,18 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.HoleGPDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMFKRH;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 17/06/2007
+ * @version 09/07/2007
  */
 public class RemoveHoleCommand implements Command, Cloneable {
     
@@ -56,8 +58,9 @@ public class RemoveHoleCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private PrepGeoController controller;
     private DrawingArea da;
-    private ArrayList selected;
     private HalfEdgePrepModel modelHE;
+    private PrepViewState state;
+    private Face face1;
 
 //  *****************************************************************************
     
@@ -77,31 +80,44 @@ public class RemoveHoleCommand implements Command, Cloneable {
      	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
-		this.selected = new ArrayList();
-		this.selected = controller.getSelection();
+    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
 
-		Face faceMain;
-		int loopNumber;
+    	controller.unSelectAll();
+    	
+    	state.getVertexViewState().setSelectable(false);
+    	state.getEdgeViewState().setSelectable(false);
+    	state.getFaceViewState().setSelectable(false);
+    	
+    	Point p = da.getViewPoint();
+    	controller.select(p);
 		
-	    if ((selected.size() == 1) && ((Object)selected.get(0) instanceof HoleGPDraw))
+	    if ((controller.getSelection().size() >= 1) && (controller.getSelection().get(0) instanceof HoleGPDraw))
 		{
-	    	faceMain = (Face)((HoleGPDraw)selected.get(0)).getRepresents();
-	    	loopNumber = ((HoleGPDraw)selected.get(0)).getLoopNumber();
-	    	
+	    	Object obj = controller.getSelection().get(0);
+	    	face1 = (Face)((HoleGPDraw)obj).getRepresents();
+	    	Loop loop1 = face1.getLoopList().get(((HoleGPDraw)obj).getLoopNumber());
+	    		    	
+	    	// remove o furo
 	    	OpEulerMFKRH opMFKRH = new OpEulerMFKRH(modelHE);
-	    	opMFKRH.removeHole(faceMain, loopNumber);
-	    	controller.unSelectAll();
+	    	opMFKRH.removeHole(face1, loop1);
+	    	
 	    	controller.compose();
 	    	da.repaint();
-	    	frame.getStatusBar().addText(bundle.getString("cmdRemoveHole_msg1") +
-	    			"[ " + faceMain.getId() + " ]" + bundle.getString("cmdRemoveHole_msg2"));
+	    	frame.addToUndo((Command)this.clone());
+	    	
+	    	// {"cmdRemoveHole_msg1", "Furo Removido "},
+	    	frame.getStatusBar().addText(bundle.getString("cmdRemoveHole_msg1"));
 		}
 		else
 		{
-        	String msg = bundle.getString("dlgSelectHole");
-        	JOptionPane.showMessageDialog(null, msg,
-        		bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+			// {"cmdRemoveHole_msg2", "A região indicada não representa um furo."},
+        	JOptionPane.showMessageDialog(null, bundle.getString("cmdRemoveHole_msg2"),
+        		bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		}
+	    
+    	state.getVertexViewState().setSelectable(true);
+    	state.getEdgeViewState().setSelectable(true);
+    	state.getFaceViewState().setSelectable(true);
     }
 	
 //  ****************************************************************************
@@ -109,7 +125,15 @@ public class RemoveHoleCommand implements Command, Cloneable {
     /** The undo method.*/
     public void undo()
     {
-
+//    	OpEulerMF opMF = new OpEulerMF(modelHE);
+//    	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+//    	heList = (LinkedList<HalfEdge>)tempLoop.getHalfEdgeList();
+//    	face2 = opMF.makeFace(heList);
+//    	
+//    	OpEulerKFMRH opKFMRH = new OpEulerKFMRH(modelHE);
+//    	opKFMRH.makeHole(face1, face2);
+//    	controller.compose();
+//    	da.repaint();
     }
     
 //*****************************************************************************

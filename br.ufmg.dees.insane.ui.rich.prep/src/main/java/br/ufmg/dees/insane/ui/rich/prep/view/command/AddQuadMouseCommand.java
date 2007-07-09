@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.geom.Point2D;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -49,7 +50,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 26/06/2007
- * @version 26/06/2007
+ * @version 09/07/2007
  */
 public class AddQuadMouseCommand implements Command, Cloneable {
 
@@ -60,6 +61,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 	private int clicks = 0;
 	private IPoint3d p3d1, p3d2, p3d, ctrl;
 	private Vertex vIni, vFin, vTemp;
+	private ArrayList<Vertex> newVertex;
 	private Curve quadCurve;
 	private Edge edgeCurve;
 	private HalfEdgePrepModel modelHE;
@@ -78,7 +80,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
-        
+        this.newVertex = new ArrayList<Vertex>();
 	}
 	
 //  ****************************************************************************
@@ -95,13 +97,15 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 			p3d1 = new IPoint3d(po);
     		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
     		vIni = opMVFS.makeVertex(p3d1);
+    		if (opMVFS.isNewVertex()) { newVertex.add(vIni); }
 			PreviewLineCommand pl = new PreviewLineCommand(intFrame);
 			pl.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
 			controller.getModel().update();
-			frame.getStatusBar().addText("Specify the control point.");
 			
+			// {"cmdQuadCurve_msg2", "Indique um ponto de controle."},
+			frame.getStatusBar().addText(bundle.getString("cmdQuadCurve_msg2"));	
 		}
 		else if (clicks % 3 == 2) 
 		{
@@ -120,15 +124,15 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 				ctrl =  vTemp.getCoords();
 				removeVtemp = false;
 			}
-			
-			frame.getStatusBar().addText("Control point created: ");
 			PreviewQuadCommand pq = new PreviewQuadCommand(intFrame);
 			pq.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
 			pq.setCtrlPoint(da.getViewPoint(ctrl.x, ctrl.y));
 			da.setMovedCommand(pq);
 			da.setRepainting(true);
 			controller.getModel().update();
-			frame.getStatusBar().addText("Specify final point.");
+			
+			//{"cmdQuadCurve_msg3", "Indique o ponto final."},
+			frame.getStatusBar().addText(bundle.getString("cmdQuadCurve_msg3"));
 		}
 		else
 		{
@@ -137,6 +141,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 			{
 		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
 		    	vFin = opMVFS.makeVertex(p3d2);
+		    	if (opMVFS.isNewVertex()) { newVertex.add(vFin); }
 				da.setMovedCommand(null);
 				da.setRepainting(false);
 				da.setShape(null);
@@ -147,6 +152,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 				
 				if (opMEV.isNewEdge() == false)
 				{
+					// {"cmdLine_msg11", "Já existe uma curva com esses vértices e pontos de controle!"},
 	            	String msg = bundle.getString("cmdLine_msg11");
 	            	JOptionPane.showMessageDialog(null, msg,
 	            		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
@@ -158,12 +164,13 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 				controller.getModel().update();
 				
 				frame.addToUndo((Command)this.clone());
-				frame.getStatusBar().addText("Specify initial point.");
+				frame.getStatusBar().addText(bundle.getString("cmdQuadCurve_msg1"));
 			} 
 			else 
 			{
-				frame.getStatusBar().addText("Final point must be different from initial point.");
-				frame.getStatusBar().addText("Specify final point.");
+				// {"cmdQuadCurve_msg4", "Os pontos inicial e final devem ser diferentes."},
+				frame.getStatusBar().addText(bundle.getString("cmdQuadCurve_msg4"));
+				frame.getStatusBar().addText(bundle.getString("cmdQuadCurve_msg3"));
 				clicks--;
 			}
 		}
@@ -175,8 +182,11 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 	/** Undo method.*/
 	public void undo() 
 	{
-		controller.remove(edgeCurve);
+		for (int i=0; i<newVertex.size(); i++)
+		{ controller.remove(newVertex.get(i)); }
+		
 		controller.compose();
+		controller.renumElements();
 		controller.getModel().update();
 	}
 	
@@ -185,9 +195,15 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 	/** Redo method.*/
 	public void redo() 
 	{
+		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		for (int i=0; i<newVertex.size(); i++)
+			{ opMVFS.addVertex(newVertex.get(i)); }
+		
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 		opMEV.addEdge(edgeCurve);
+		
 		controller.compose();
+		controller.renumElements();
 		controller.getModel().update();
 	}
 	

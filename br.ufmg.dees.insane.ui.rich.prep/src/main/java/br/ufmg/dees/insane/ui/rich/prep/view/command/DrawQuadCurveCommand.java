@@ -25,6 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -35,7 +37,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira, Reginaldo &  Pitangueira, Roque
  * @since 26/06/2007
- * @version 30/06/2007
+ * @version 09/07/2007
  */
 public class DrawQuadCurveCommand implements Command {
 	
@@ -54,12 +56,15 @@ public class DrawQuadCurveCommand implements Command {
 	/** Execute method.*/
 	public void execute() 
 	{
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		intFrame.getView().getDrawingArea().setClickedCommand(new AddQuadMouseCommand(intFrame));
         intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
         intFrame.getView().getDrawingArea().setCursor();
 		intFrame.getView().getDrawingArea().setShape(null);
 		intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());
-		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Specify initial point.");
+		
+		// {"cmdQuadCurve_msg1", "Indique o primeiro ponto [ botão direito para finalizar ]."},
+		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdQuadCurve_msg1"));
 	}
 	
 //*****************************************************************************

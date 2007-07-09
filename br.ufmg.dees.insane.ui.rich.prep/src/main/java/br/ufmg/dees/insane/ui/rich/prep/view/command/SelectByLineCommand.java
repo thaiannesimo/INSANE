@@ -29,46 +29,136 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.awt.Cursor;
+import java.awt.Point;
+import java.awt.geom.Line2D;
+import java.awt.geom.Point2D;
+import java.util.ArrayList;
+import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/05/2007
- * @version 30/05/2007
+ * @version 14/05/2007
  */
 public class SelectByLineCommand implements Command {
     
     private InternalInterfacePrep intFrame;
+    private InsaneInterface frame;
+    private PrepGeoController controller;
+    private DrawingArea da;
+    private ArrayList<Draw> linesDrawList;
+    private ArrayList<Object> selection;
+	private Line2D.Double ln2d, ln2d_temp;
+    private int clicks = 0;
+	private Point2D lnP1, lnP2;
+	private ResourceBundle bundle;
     
 //  *****************************************************************************
-    
-    /** The empty contructor */
-    public SelectByLineCommand() {}
     
     /** This constructor receives an internal frame. */
     public SelectByLineCommand(InternalInterfacePrep parent)
     {
         this.intFrame = parent;
+    	this.frame = (InsaneInterface)intFrame.getOwner();
+    	this.da = this.intFrame.getView().getDrawingArea();
+    	this.controller = (PrepGeoController)this.intFrame.getView().getController();
+    	this.selection = this.controller.getSelection();
+    	this.linesDrawList = this.controller.getLinesDrawList();
+    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
 	
 //  ****************************************************************************
     
     public void execute()
-    {    	
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg2"));
-    	intFrame.getView().getDrawingArea().setClickedCommand(new SelectLineCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectObjCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-    	intFrame.getView().getDrawingArea().setShape(null);
+    {
+    	clicks++;
+
+    	if (clicks == 1)
+    	{
+    		IPoint3d p3d = new IPoint3d(da.getWorldPoint());
+    		lnP1 = new Point2D.Double(p3d.x, p3d.y);
+
+    		PreviewLineCommand pl = new PreviewLineCommand(intFrame);
+    		pl.setInitialPoint(da.getViewPoint());
+    		da.setMovedCommand(pl);
+    		da.setRepainting(true);
+    		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg3"));
+    	}
+    	if (clicks == 2)
+    	{
+    		IPoint3d p3d = new IPoint3d(da.getWorldPoint());
+    		lnP2 = new Point2D.Double(p3d.x, p3d.y);
+    		ln2d_temp = new Line2D.Double(lnP1,lnP2);
+    		
+			da.setMovedCommand(null);
+			da.setRepainting(false);
+			da.setShape(null);
+			
+        	this.selectObjects();
+        	frame.getStatusBar().addText(bundle.getString("cmdSelect_msg1"));
+        	frame.getStatusBar().addText(bundle.getString("cmdSelect_msg2"));
+        	clicks = 0;
+    	}
     }
     
-//*****************************************************************************
+//  ****************************************************************************
+    
+    private void selectObjects()
+    {
+    	Point p1, p2;
+    	int cont = 0;
+    	Draw draw;
+    	Edge edge;
+    	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
+
+    	ArrayList<Line2D> lines2dList = new ArrayList<Line2D>();
+    	
+    	if (state.getEdgeViewState().isSelectable())
+    	{
+    		ListIterator itr = linesDrawList.listIterator();
+    		while (itr.hasNext())
+    		{
+    			draw = (Draw)itr.next();
+    			edge = (Edge)draw.getRepresents();
+    			p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
+    			p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
+    			ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
+    			lines2dList.add(ln2d);
+    		}
+    		for (int i=0; i<lines2dList.size(); i++)
+    		{
+    			if (ln2d_temp.intersectsLine(lines2dList.get(i)))
+    			{
+    				draw = linesDrawList.get(i);
+    				draw.setSelected(true);
+    				selection.add(draw.getRepresents());
+    				cont++;
+    			}
+    		}
+    	}
+    	if (cont > 0)
+    	{
+    		frame.getStatusBar().addText(cont + bundle.getString("cmdSelect_msg4"));
+    	}
+    	else
+    	{
+    		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg5"));
+    	}
+    }
+    
+//  ****************************************************************************
 	
     /**
      * Impossible to undo - not implemented.
@@ -82,5 +172,6 @@ public class SelectByLineCommand implements Command {
      */
     public void redo() {}
     
+
 //  ****************************************************************************
 }  // end of this class

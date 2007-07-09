@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.geom.Point2D;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -59,6 +60,7 @@ public class AddCubicMouseCommand implements Command, Cloneable {
 	private int clicks = 0;
 	private IPoint3d p3d1, p3d2, p3dc1, p3dc2, ctrl1, ctrl2;
 	private Vertex vIni, vFin, vTemp1, vTemp2;
+	private ArrayList<Vertex> newVertex;
 	private CubicCurve cubicCurve;
 	private Edge edgeCurve;
 	private HalfEdgePrepModel modelHE;
@@ -78,6 +80,7 @@ public class AddCubicMouseCommand implements Command, Cloneable {
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp1 = true;
         this.removeVtemp2 = true;
+        this.newVertex = new ArrayList<Vertex>();
 	}
 	
 //  ****************************************************************************
@@ -94,12 +97,15 @@ public class AddCubicMouseCommand implements Command, Cloneable {
 			p3d1 = new IPoint3d(po);
     		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
     		vIni = opMVFS.makeVertex(p3d1);
+    		if (opMVFS.isNewVertex()) { newVertex.add(vIni); }
 			PreviewLineCommand pl = new PreviewLineCommand(intFrame);
 			pl.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
 			controller.getModel().update();
-			frame.getStatusBar().addText("Specify first control point.");
+			
+			// {"cmdCubicCurve_msg2", "Indique o primeiro ponto de controle."},
+			frame.getStatusBar().addText(bundle.getString("cmdCubicCurve_msg2"));
 		}
 		else if (clicks % 4 == 2)
 		{
@@ -124,7 +130,7 @@ public class AddCubicMouseCommand implements Command, Cloneable {
 			da.setMovedCommand(pq);
 			da.setRepainting(true);
 			controller.getModel().update();
-			frame.getStatusBar().addText("Specify second control point.");
+			frame.getStatusBar().addText(bundle.getString("cmdCubicCurve_msg3"));
 			
 		}
 		else if (clicks % 4 == 3)
@@ -153,7 +159,7 @@ public class AddCubicMouseCommand implements Command, Cloneable {
 			da.setRepainting(true);
 			controller.getModel().update();
 
-			frame.getStatusBar().addText("Specify final point.");
+			frame.getStatusBar().addText(bundle.getString("cmdCubicCurve_msg4"));
 		}
 		else
 		{
@@ -163,6 +169,7 @@ public class AddCubicMouseCommand implements Command, Cloneable {
 			{
 		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
 		    	vFin = opMVFS.makeVertex(p3d2);
+		    	if (opMVFS.isNewVertex()) { newVertex.add(vFin); }
 				da.setMovedCommand(null);
 				da.setRepainting(false);
 				da.setShape(null);
@@ -185,12 +192,12 @@ public class AddCubicMouseCommand implements Command, Cloneable {
 				controller.getModel().update();
 				
 				frame.addToUndo((Command)this.clone());
-				frame.getStatusBar().addText("Specify initial point.");
+				frame.getStatusBar().addText(bundle.getString("cmdCubicCurve_msg1"));
 			}
 			else 
 			{
-				frame.getStatusBar().addText("Final point must be different from initial point.");
-				frame.getStatusBar().addText("Specify final point.");
+				frame.getStatusBar().addText(bundle.getString("cmdCubicCurve_msg5"));
+				frame.getStatusBar().addText(bundle.getString("cmdCubicCurve_msg4"));
 				clicks--;
 			}
 		}
@@ -201,8 +208,11 @@ public class AddCubicMouseCommand implements Command, Cloneable {
 	/** Undo method. */
 	public void undo() 
 	{
-		controller.remove(edgeCurve);
+		for (int i=0; i<newVertex.size(); i++)
+		{ controller.remove(newVertex.get(i)); }
+		
 		controller.compose();
+		controller.renumElements();
 		controller.getModel().update();
 	}
 	
@@ -211,9 +221,15 @@ public class AddCubicMouseCommand implements Command, Cloneable {
 	/** Redo method. */
 	public void redo() 
 	{
+		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		for (int i=0; i<newVertex.size(); i++)
+			{ opMVFS.addVertex(newVertex.get(i)); }
+		
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 		opMEV.addEdge(edgeCurve);
+		
 		controller.compose();
+		controller.renumElements();
 		controller.getModel().update();
 	}
 	

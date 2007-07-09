@@ -16,12 +16,11 @@ public class QuadraticCurve extends Curve implements Serializable {
 	private IPoint3d pEnd;
 	private IPoint3d ctrl;
 	
-//  ***************************************************************************
+//  ****************************************************************************
 	
 	/**  The default constructor. */
 	public QuadraticCurve() {}
 
-//  ****************************************************************************
 	
 	/** This constructor receives three points. */
 	public QuadraticCurve(IPoint3d p1, IPoint3d ctrl, IPoint3d p2) 

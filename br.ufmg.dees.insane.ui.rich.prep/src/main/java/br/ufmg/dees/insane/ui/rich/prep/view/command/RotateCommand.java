@@ -54,6 +54,8 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.RotateDialog;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
@@ -61,7 +63,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 14/06/2007
+ * @version 06/07/2007
  */
 public class RotateCommand implements Command, Cloneable {
     
@@ -116,16 +118,8 @@ public class RotateCommand implements Command, Cloneable {
 				for (int i=0; i<selected.size(); i++)
 				{
 					obj = (Object)selected.get(i);
-					if (obj instanceof Edge)
-					{
-						Edge edge = (Edge)obj;
-						this.rotateEdge(edge);
-					}
-					if (obj instanceof Face)
-					{
-						Face face = (Face)obj;
-						this.rotateFace(face);
-					}
+					if (obj instanceof Edge) { this.rotateEdge((Edge)obj); }
+					if (obj instanceof Face) { this.rotateFace((Face)obj); }
 				}
 				selected.clear();
 				controller.compose();
@@ -133,6 +127,9 @@ public class RotateCommand implements Command, Cloneable {
 				da.repaint();
 				controller.getModel().update();
 				frame.addToUndo((Command)this.clone());
+				
+				CancelCommand cancel = new CancelCommand(intFrame);
+				cancel.execute();
 			}
 			else
 			{
@@ -185,6 +182,21 @@ public class RotateCommand implements Command, Cloneable {
 			IPoint3d ctrl1n = this.getPointRotated(cubCurve.getControlPoint1());
 			IPoint3d ctrl2n = this.getPointRotated(cubCurve.getControlPoint2());
 			Curve newCurve = new CubicCurve(edge.getVStart().getCoords(), ctrl1n, ctrl2n, edge.getVEnd().getCoords());
+			edge.setShapeCurve(newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof Arc)
+		{
+			Arc arcCurve = (Arc)edge.getShapeCurve();
+			IPoint3d pc = this.getPointRotated(arcCurve.getCenter());
+			IPoint3d pax = this.getPointRotated(arcCurve.getAuxiliarPoint());
+			Curve newCurve = new Arc(pc, edge.getVStart().getCoords(), edge.getVEnd().getCoords(), pax);
+			edge.setShapeCurve(newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof Circle)
+		{
+			Circle circle = (Circle)edge.getShapeCurve();
+			IPoint3d pc = this.getPointRotated(circle.getCenter());
+			Curve newCurve = new Circle(pc, edge.getVStart().getCoords());
 			edge.setShapeCurve(newCurve);
 		}
 	}

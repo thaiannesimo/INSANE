@@ -25,10 +25,10 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.awt.Cursor;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since March 2007
- * @version 23/05/2007
+ * @version 07/06/2007
  */
 public class CancelCommand implements Command, Cloneable {
 	
@@ -56,35 +56,17 @@ public class CancelCommand implements Command, Cloneable {
     public void execute()
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	Command repeatCmd = null;
-    	Command lastCmd = null;
-    	lastCmd = ((InsaneInterface)intFrame.getOwner()).getLastCommand();
-    	
-    	if (lastCmd != null)
-    	{
-    		if (lastCmd instanceof AddLineMouseCommand)
-    			repeatCmd = new DrawLineCommand(intFrame);
 
-    		if (lastCmd instanceof AddPolyLineMouseCommand)
-    			repeatCmd = new DrawPolyLineCommand(intFrame);
+    	intFrame.getView().getController().compose();
+    	intFrame.getView().getDrawingArea().removeAllCommands();
+    	intFrame.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
+    	intFrame.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+    	intFrame.getView().getDrawingArea().repaint();
+    	intFrame.getView().getDrawingArea().setCursor();
+    	intFrame.getController().unSelectAll();
+    	//((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel_msg1"));
 
-    		if (lastCmd instanceof AddPointMouseCommand)
-    			repeatCmd = new DrawPointCommand(intFrame);
-
-    		if (lastCmd instanceof AddRectangleMouseCommand)
-    			repeatCmd = new DrawRectangleCommand(intFrame);
-
-
-    		intFrame.getView().getController().compose();
-    		intFrame.getView().getDrawingArea().removeAllCommands();
-    		intFrame.getView().getDrawingArea().setClickedCommand(new SelectCommand(intFrame));
-    		intFrame.getView().getDrawingArea().setRightClickedCommand(repeatCmd);
-    		intFrame.getView().getDrawingArea().repaint();
-    		intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-    		intFrame.getController().getSelection().clear();
-    		((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelectRepeat_msg1"));
-    	}
 	}
 	
 //*****************************************************************************

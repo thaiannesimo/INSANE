@@ -57,6 +57,8 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.MirrorDialog;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
@@ -75,10 +77,9 @@ public class MirrorCommand implements Command, Cloneable {
     private HalfEdgePrepModel modelHE;
     private ArrayList selected;
     private PrepViewState state;
-    private ArrayList<Edge> newEdgesList;
-    private ArrayList<Face> newFaceList;
-    private ArrayList<Vertex> newVertexList;
-    private ArrayList<Vertex> vertexOriginalList;
+    private ArrayList<Edge> newEdgesList, edgesList;
+    private ArrayList<Face> newFaceList, faceList;
+    private ArrayList<Vertex> newVertexList, vertexList;
     private MirrorDialog dlg;
 
     
@@ -103,9 +104,11 @@ public class MirrorCommand implements Command, Cloneable {
 		this.selected = new ArrayList();
 		this.selected = controller.getSelection();
 		this.newEdgesList = new ArrayList<Edge>();
+		this.edgesList = new ArrayList<Edge>();
 		this.newFaceList = new ArrayList<Face>();
+		this.faceList = new ArrayList<Face>();
 		this.newVertexList = new ArrayList<Vertex>();
-		this.vertexOriginalList = new ArrayList<Vertex>();
+		this.vertexList = new ArrayList<Vertex>();
 		
 		if (!selected.isEmpty())
 		{
@@ -121,17 +124,8 @@ public class MirrorCommand implements Command, Cloneable {
 				for (int i=0; i<selected.size(); i++)
 				{
 					obj = (Object)selected.get(i);
-					
-					if (obj instanceof Edge)
-					{
-						Edge edge = (Edge)obj;
-						this.getEdgeReflexion(edge);
-					}
-					if (obj instanceof Face)
-					{
-						Face face = (Face)obj;
-						this.getFaceReflexion(face);
-					}					
+					if (obj instanceof Edge) { this.getEdgeReflexion((Edge)obj); }
+					if (obj instanceof Face) { this.getFaceReflexion((Face)obj); }					
 				}
 				if (dlg.isDeleteOriginal())
 				{ this.deleteSelection(); }
@@ -143,7 +137,10 @@ public class MirrorCommand implements Command, Cloneable {
 				da.repaint();
 				controller.getModel().update();
 				da.removeAllCommands();
-				frame.addToUndo((Command)this.clone());
+				frame.addToUndo((Command)this.clone());	
+				
+				CancelCommand cancel = new CancelCommand(intFrame);
+				cancel.execute();
 			}
 			else
 			{
@@ -163,51 +160,63 @@ public class MirrorCommand implements Command, Cloneable {
 	
 	private Edge getEdgeReflexion(Edge edge)
 	{
-		IPoint3d p1, p2;
-		Vertex vStart, vEnd;
-			
-		vStart = edge.getVStart();
-		vEnd = edge.getVEnd();
-		
-		if (!vertexOriginalList.contains(vStart)) { vertexOriginalList.add(vStart); }
-	
-		if (!vertexOriginalList.contains(vEnd)) { vertexOriginalList.add(vEnd); }
-		
-		p1 = this.getPointReflexion(vStart.getCoords());
-		p2 = this.getPointReflexion(vEnd.getCoords());
-		
-    	Curve shapeCurve = edge.getShapeCurve();
-    	Curve newCurve = null;
-    	
-		if (shapeCurve instanceof QuadraticCurve)
-		{
-			QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
-			IPoint3d ctrl1 = quadCurve.getControlPoint();
-			IPoint3d ctrl1n = this.getPointReflexion(ctrl1);
-			newCurve = new QuadraticCurve(p1, ctrl1n, p2);
-		}
-		if (shapeCurve instanceof CubicCurve)
-		{
-			CubicCurve cubCurve = (CubicCurve)shapeCurve;
-			IPoint3d ctrl1 = cubCurve.getControlPoint1();
-			IPoint3d ctrl2 = cubCurve.getControlPoint2();
-			IPoint3d ctrl1n = this.getPointReflexion(ctrl1);
-			IPoint3d ctrl2n = this.getPointReflexion(ctrl2);
-			newCurve = new CubicCurve(p1, ctrl1n, ctrl2n, p2);
-		}
-		
+		Edge newEdge = null;
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		
+        // guarda a aresta e os vértices originais; 
+		Vertex vStart = edge.getVStart();
+		Vertex vEnd   = edge.getVEnd();
+		if (!vertexList.contains(vStart)) { vertexList.add(vStart); }
+		if (!vertexList.contains(vEnd)) { vertexList.add(vEnd); }
+		if (!edgesList.contains(edge)) { edgesList.add(edge); }
+		
+		// cria novos vértices função do espelhamento.
+		IPoint3d p1 = this.getPointReflexion(vStart.getCoords());
+		IPoint3d p2 = this.getPointReflexion(vEnd.getCoords());
 		
 		Vertex v1 = opMVFS.makeVertex(p1);
-		if (!newVertexList.contains(v1)) { newVertexList.add(v1); }
-		
 		Vertex v2 = opMVFS.makeVertex(p2);
+		if (!newVertexList.contains(v1)) { newVertexList.add(v1); }
 		if (!newVertexList.contains(v2)) { newVertexList.add(v2); }
 		
-		OpEulerMEV EulerOperator = new OpEulerMEV(modelHE);
-		Edge newEdge = EulerOperator.makeEdge(v1, v2, newCurve);
-
-		newEdgesList.add(newEdge);
+    	// verifica se a aresta contém uma curva
+		if (edge.getShapeCurve() instanceof QuadraticCurve)
+		{
+			QuadraticCurve quadCurve = (QuadraticCurve)edge.getShapeCurve();
+			IPoint3d ctrl1n = this.getPointReflexion(quadCurve.getControlPoint());
+			Curve newCurve = new QuadraticCurve(p1, ctrl1n, p2);
+			newEdge = opMEV.makeEdge(v1, v2, newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof CubicCurve)
+		{
+			CubicCurve cubCurve = (CubicCurve)edge.getShapeCurve();
+			IPoint3d ctrl1n = this.getPointReflexion(cubCurve.getControlPoint1());
+			IPoint3d ctrl2n = this.getPointReflexion(cubCurve.getControlPoint2());
+			Curve newCurve = new CubicCurve(p1, ctrl1n, ctrl2n, p2);
+			newEdge = opMEV.makeEdge(v1, v2, newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof Arc)
+		{
+			Arc arcCurve = (Arc)edge.getShapeCurve();
+			IPoint3d pcn = this.getPointReflexion(arcCurve.getCenter());
+			IPoint3d pax = this.getPointReflexion(arcCurve.getAuxiliarPoint());
+			Curve newCurve = new Arc(pcn, p2, p1, pax);
+			newEdge = opMEV.makeEdge(v2, v1, newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof Circle)
+		{
+			Circle circle = (Circle)edge.getShapeCurve();
+			IPoint3d pc = this.getPointReflexion(circle.getCenter());
+			Curve newCurve = new Circle(pc, edge.getVStart().getCoords());
+			newEdge = opMEV.makeEdge(v1, v2, newCurve);
+		}
+		else
+		{
+			Curve newCurve = null;
+			newEdge = opMEV.makeEdge(v1, v2, newCurve);
+		}
+		if (!newEdgesList.contains(newEdge)) { newEdgesList.add(newEdge); }
 
 		return newEdge;
 	}
@@ -217,14 +226,18 @@ public class MirrorCommand implements Command, Cloneable {
     /** Make a parallel copy of a Face. */
     private void getFaceReflexion(Face face)
     {
+    	OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
+    	
+    	if (!faceList.contains(face)) { faceList.add(face); }
+    	
     	LinkedList<HalfEdge> newHalfEdges;
     	List<HalfEdge> heLoop;
 		ArrayList<Edge> edgesLoop;
 		ArrayList<Edge> newEdgesList;
-    	ArrayList<Face> holeList = new ArrayList<Face>();
-    	int nLoops = face.getLoopList().size();
+    	ArrayList<Face> tempFaceList = new ArrayList<Face>();
+    	int nLoop = face.getLoopList().size();
     	
-    	for (int m=0; m<nLoops; m++)
+    	for (int m=0; m<nLoop; m++)
     	{
     		heLoop = new LinkedList<HalfEdge>();
     		heLoop = face.getLoopList().get(m).getHalfEdgeList();
@@ -245,22 +258,23 @@ public class MirrorCommand implements Command, Cloneable {
     		newHalfEdges = new LinkedList<HalfEdge>();
     		newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
     		OpEulerMF opMF = new OpEulerMF(modelHE);
-    		Face newFace = opMF.makeFace(newHalfEdges);
-    		holeList.add(newFace);
-
+    		Face tempFace = opMF.makeFace(newHalfEdges);
+    		tempFaceList.add(tempFace);
     	}// end for
-    	
+    	    	
     	// cria os furos
-    	if (nLoops > 1)
+    	Face newFace = null;
+    	if (nLoop > 1)
 		{
-			for (int n=1; n<holeList.size(); n++)
+			for (int n=1; n<tempFaceList.size(); n++)
 			{
-	    		OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
-	    		opKFMRH.makeHole(holeList.get(0), holeList.get(n));
+	    		newFace = opKFMRH.makeHole(tempFaceList.get(0), tempFaceList.get(n));
 	    		controller.compose();
 	    		da.repaint();
 			}
 		}
+    	
+		if (!newFaceList.contains(newFace)) { newFaceList.add(newFace); }
     }	
     
 //  ****************************************************************************
@@ -289,10 +303,9 @@ public class MirrorCommand implements Command, Cloneable {
     /** Deletes the vertex of the original elements. */
     private void deleteSelection()
     {
-		for (int i=0; i<vertexOriginalList.size(); i++)
-		{
-			controller.remove(vertexOriginalList.get(i));
-		}
+		for (int i=0; i<vertexList.size(); i++) 
+			{ controller.remove(vertexList.get(i)); }
+
     }
     
 //  ****************************************************************************
@@ -300,55 +313,35 @@ public class MirrorCommand implements Command, Cloneable {
     /** The undo method.*/
     public void undo()
     {
-    	Vertex v1, v2;
-    	Edge edge;
-    	Face face;
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMEV opMEV   = new OpEulerMEV(modelHE);
+		OpEulerMF opMF     = new OpEulerMF(modelHE);
 		PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
     	
     	// Remove os vértices novos
 		for (int i=0; i<newVertexList.size(); i++)
-		{
-			controller.remove(newVertexList.get(i));		
-		}
+			{ controller.remove(newVertexList.get(i)); }
 		
 		// Verifica se os objetos originais precisam ser redesenhados.
 		if (dlg.isDeleteOriginal())
 		{
-			Object obj;
-			for (int i=0; i<selected.size(); i++)
-			{
-				obj = (Object)selected.get(i);
-				
-				if (obj instanceof Edge)
-				{
-					edge = (Edge)obj;
-					v1 = edge.getVStart();
-					v2 = edge.getVEnd();
-					if (!plnSub.getVertexList().contains(v1)) { opMVFS.addVertex(v1); }
-					if (!plnSub.getVertexList().contains(v2)) { opMVFS.addVertex(v2); }
-					if (!plnSub.getEdgeList().contains(edge)) { opMEV.addEdge(edge); }
-				}
-				if (obj instanceof Face)
-				{
-					face = (Face)obj;
-
-					LinkedList edgesFace = modelHE.getFaceEdges(face);
-					for (int j=0; j<edgesFace.size(); j++)
-					{
-						edge = (Edge)edgesFace.get(j);
-						v1 = edge.getVStart();
-						v2 = edge.getVEnd();
-						if (!plnSub.getVertexList().contains(v1)) { opMVFS.addVertex(v1); }
-						if (!plnSub.getVertexList().contains(v2)) { opMVFS.addVertex(v2); }
-						if (!plnSub.getEdgeList().contains(edge)) { opMEV.addEdge(edge); }
-					}
-					OpEulerMF opMF = new OpEulerMF(modelHE);
-					if (!plnSub.getFaceList().contains(face)) { opMF.addFace(face); }
-				}
+			for (int i=0; i<vertexList.size(); i++)
+			{ 
+				Vertex v = vertexList.get(i);
+				if (!plnSub.getVertexList().contains(v)) { opMVFS.addVertex(v); }
 			}
-		}
+			for (int i=0; i<edgesList.size(); i++)
+			{ 
+				Edge edge = edgesList.get(i);
+				if (!plnSub.getEdgeList().contains(edge)) { opMEV.addEdge(edge); }
+			}
+			for (int i=0; i<faceList.size(); i++)
+			{ 
+				Face face = faceList.get(i);
+				if (!plnSub.getFaceList().contains(face)) { opMF.addFace(face); }
+			}
+		}	
+		
 		controller.renumElements();
 		controller.compose();
 		da.repaint();
@@ -360,53 +353,27 @@ public class MirrorCommand implements Command, Cloneable {
     /** The redo method. */
     public void redo()
     {
-    	Vertex v1, v2;
-    	Edge edge;
-    	Face face;
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 		OpEulerMF opMF = new OpEulerMF(modelHE);
     	
     	// Redesenha os vértices novos
 		for (int i=0; i<newVertexList.size(); i++)
-		{
-			opMVFS.addVertex(newVertexList.get(i));		
-		}
+			{ opMVFS.addVertex(newVertexList.get(i));}
     	
     	// Redesenha as arestas novas
 		for (int j=0; j<newEdgesList.size(); j++)
-		{
-			opMEV.addEdge(newEdgesList.get(j));		
-		}
+			{ opMEV.addEdge(newEdgesList.get(j)); }
 		
     	// Redesenha as arestas novas
 		for (int k=0; k<newFaceList.size(); k++)
-		{
-			opMF.addFace(newFaceList.get(k));		
-		}
+			{ opMF.addFace(newFaceList.get(k));	}
 
 		// Verifica se os objetos originais precisam ser apagados.
 		if (dlg.isDeleteOriginal())
 		{
-			Object obj;
-			for (int i=0; i<selected.size(); i++)
-			{
-				obj = (Object)selected.get(i);
-				
-				if (obj instanceof Edge)
-				{
-					edge = (Edge)obj;
-					v1 = edge.getVStart();
-					v2 = edge.getVEnd();
-					controller.remove(v1);
-					controller.remove(v2);
-				}
-				if (obj instanceof Face)
-				{
-					face = (Face)obj;
-					controller.remove(face);
-				}
-			}
+			for (int i=0; i<vertexList.size(); i++)
+				{ controller.remove(vertexList.get(i)); }
 		}
 		
 		controller.compose();

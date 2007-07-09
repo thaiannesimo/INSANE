@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
-/** Command which prepares the Interface to receive data to add lines.
+/** Command which prepares the Interface to receive data to add face.
  *
  * @author Ferreira Reginaldo & Pitangueira, Roque
  * @since 24/05/2007

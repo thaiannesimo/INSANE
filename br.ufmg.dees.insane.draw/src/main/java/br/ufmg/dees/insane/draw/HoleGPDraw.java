@@ -27,36 +27,34 @@
  
 package br.ufmg.dees.insane.draw;
 
-import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.geom.GeneralPath;
+import java.awt.geom.Point2D;
 import java.util.Vector;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since	16/06/2007
- * @version 18/06/2007
+ * @version 09/07/2007
  */
 public class HoleGPDraw extends Draw{
 	
 	private GeneralPath faceGenPath;
-	private Polygon facePolygon; 
 	private int loopNumber;
     
 //  ****************************************************************************	
 	
-	public HoleGPDraw(Object represents, Polygon facePolygon, GeneralPath faceGenPath, int loopNumber) 
+	public HoleGPDraw(Object represents, GeneralPath faceGenPath, int loopNumber) 
 	{
-		this.facePolygon = facePolygon;
 		this.faceGenPath = faceGenPath;
 		this.loopNumber = loopNumber;
 		this.setRepresents(represents);
 	}
 	
+
 //  *****************************************************************************
 	
     public Vector<Object> getShapes() 
@@ -73,74 +71,22 @@ public class HoleGPDraw extends Draw{
      */
     public void draw(Graphics2D g2)
     {
-    	g2.setPaint(Color.green);
-    	g2.setStroke(new BasicStroke(0.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-    	
-		Point pt, ptcen;
-		LineDraw lineX;
-		
-		for (int i=0; i<facePolygon.npoints; i++)
-		{
-			ptcen = getCenterPolygon(facePolygon);
-			pt = new Point(facePolygon.xpoints[i], facePolygon.ypoints[i]);
-			lineX = new LineDraw(pt,ptcen);
-			lineX.draw(g2);
+		if (isSelected())
+		{ 
+			GeneralPath shape = this.faceGenPath;
+			Color trans = new Color(0.0f,1.0f,1.0f,0.5f);
+			g2.setPaint(trans);
+			g2.fill(shape);
 		}
-		if (isSelected()) { selectedDraw(g2); }
     } 
     
-//	*****************************************************************************
-	
-    /** Fills the selected region. */
-	public void selectedDraw(Graphics2D g2)
-	{
-		GeneralPath shape = this.faceGenPath;
-		Color trans = new Color(0.0f,1.0f,1.0f,0.5f);
-		g2.setPaint(trans);
-		g2.fill(shape);
-	} 
-	
-//	****************************************************************************
-	
-	/** Returns the center point of the polygon. */
-	private Point getCenterPolygon(Polygon poly)
-	{
-		int x = 0;
-		int y = 0;
-		for (int i=0; i<poly.npoints; i++)
-		{
-			x += poly.xpoints[i];
-			y += poly.ypoints[i];
-		}
-		Point cen = new Point(x/poly.npoints, y/poly.npoints);
-		
-		return cen;
-	}		
-	
 //	****************************************************************************
 	
 	/** Verify if the area contains a point. */
 	public boolean contains(Point p) 
 	{
-		Polygon shape = this.facePolygon;
-//		double xCenter = shape.getBounds().getCenterX();
-//		double yCenter = shape.getBounds().getCenterY();
-//		
-//		double w = shape.getBounds().getWidth();
-//		double h = shape.getBounds().getHeight();
-//		
-//		if(w==0) { w=h; }
-//		if(h==0) { h=w; }
-//		if(w==0 && h==0) { w=1; h=1; }
-//		
-//		Polygon shape2 = new Polygon();
-//		
-//		shape2.addPoint((int)(xCenter-w*0.25),(int)(yCenter-h*0.25));
-//		shape2.addPoint((int)(xCenter+w*0.25),(int)(yCenter-h*0.25));
-//		shape2.addPoint((int)(xCenter+w*0.25),(int)(yCenter+h*0.25));
-//		shape2.addPoint((int)(xCenter-w*0.25),(int)(yCenter+h*0.25));
-		
-		return shape.contains(p);
+		Point2D p2d = new Point2D.Double(p.getX(), p.getY());
+		return this.faceGenPath.contains(p2d);
 	}	
     
 //  ****************************************************************************
@@ -148,7 +94,7 @@ public class HoleGPDraw extends Draw{
     /** Returns the draw bounds in device units. */
     public Rectangle getBounds()
     {
-        return this.faceGenPath.getBounds();
+        return null;
     }
 	
 //  ****************************************************************************

@@ -96,6 +96,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiScale", "Scale..."},
 		{"uiRegion", "Make Region"},
 		{"uiMakeHole", "Insert hole"},
+		{"uiMakeHoleCir", "Insert circular hole"},
 		{"uiRemoveHole", "Remove hole"},
 		
 		//Menu Inquiry
@@ -122,11 +123,14 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMnuDraw", "Draw"},
 		{"uiVertex", "Point"},
 		{"uiEdge", "Line"},
-		{"uiFace", "Face"},
+		{"uiFace", "Poligonal Face"},
+		{"uiFaceC", "Circular Face"},
 		{"uiPolyline", "PolyLine"},
 		{"uiRectangle", "Rectangle"},
 		{"uiQuadraticCurve", "Quadratic Curve"},
 		{"uiCubicCurve", "Cubic Curve"},
+		{"uiCircle", "Circle"},
+		{"uiArc", "Arc (Center, Start, End"},
 		{"uiFrame", "2d / 3d Frame..."},
 				
 		// Menu Edit
@@ -337,7 +341,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdLine_msg0", "Drawing PolyEdges..."},
 		{"cmdLine_msg1", "Drawing Edges..."},
 		{"cmdLine_msg2", "Especify the first vertex..."},
-		{"cmdLine_msg3", "Especify the next vertex..."},
+		{"cmdLine_msg3", "Especify the next vertex."},
 		{"cmdLine_msg4", "Exist: "},
 		{"cmdLine_msg5", "Vertex added at "},
 		{"cmdLine_msg6", "Insert vertex at edge "},
@@ -347,32 +351,67 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdLine_msg10", "Total of the existent edges: "},
 		{"cmdLine_msg11", "Already exist a curve with this vertex and control points!"},
 		
+		
+		// Command Draw Circle
+		{"cmdCircle_msg1", "Specify the center of the circle  or [ right button to end ]."},
+		{"cmdCircle_msg2", "Specify the radius."},
+		{"cmdCircle_msg3", "Already exist a circle in this position."},
+		{"cmdCircle_msg4", "The points for center and radius must be diferent."},
+		
+		
+		// Command Draw Arc
+		{"cmdArc_msg1", "Specify the center point or [ right button to end ]."},
+		{"cmdArc_msg2", "Specify the start point..."},
+		{"cmdArc_msg3", "Specify the end point."},
+		{"cmdArc_msg4", "Already exist an arc in this position."},
+		{"cmdArc_msg5", "The points to center, start and end must be diferent."},
+		
+		
+		// Command Draw QuadraticCurve
+		{"cmdQuadCurve_msg1", "Specify the start point or [ right button to end ]."},
+		{"cmdQuadCurve_msg2", "Specify the control point..."},
+		{"cmdQuadCurve_msg3", "Specify the end point."},
+		{"cmdQuadCurve_msg4", "The initial and final points must be diferent."},
+		
+		
+		// Command Draw CubicCurve
+		{"cmdCubicCurve_msg1", "Specify the start point or [ right button to end ]."},
+		{"cmdCubicCurve_msg2", "Specify the first control point..."},
+		{"cmdCubicCurve_msg3", "Specify the second control point..."},
+		{"cmdCubicCurve_msg4", "Specify the end point."},
+		{"cmdCubicCurve_msg5", "The initial and final points must be diferent."},
+		
+		
 		// Command Draw Point
 		{"cmdPoint_msg1", "A vertex was added at:  "},
 		{"cmdPoint_msg2", "This vertex already exist in the model."},
 		{"cmdPoint_msg3", "Already exist a vertex in this position."},
 		{"cmdPoint_msg4", "Insert a vertex at... "},
 		
+		
 		//Command Cancel
-		{"cmdSelectRepeat_msg1", "[ left button = Select  /  right button = Repeat last command ]."},
+		{"cmdCancel_msg1", "Command:"},
 		{"cmdAddPtCancel_msg2",  "  [ left button = Add Point  /  right button = Cancel ]."},
+		
 		
 		//Command Draw Rectangle
 		{"cmdRectangle_msg1", "Rectangle: First Corner..."},
 		{"cmdRectangle_msg2", "Rectangle: Other Corner (Right Button to Cancel)."},
 		{"cmdRectangle_msg3", "Already exist a edge at this position."},
 		
+		
 		//Command Draw Face
 		{"cmdFace_msg1", "Face: First Corner..."},
 		{"cmdFace_msg2", "Face: Other Corner (Right Button to Cancel)."},
+		
 		
 		// Command Snap
 		{"cmdSnap_msg1", "The Snap was activated again."},
 		
 		
 		// Command Select
-		{"cmdSelect_msg0", "[ Right Button:  change to select by window mode. ]"},
-		{"cmdSelect_msg1", "[ Right Button:  change to single select mode ]"},
+		{"cmdSelect_msg0", "[ Right Button = selection by window. ]"},
+		{"cmdSelect_msg1", "[ Right Button = single selection ]"},
 		{"cmdSelect_msg2", "Select by line:  Give the start point..."},
 		{"cmdSelect_msg3", "Select by line:  Give the end point."},
 		{"cmdSelect_msg4", " objects was selected."},
@@ -385,6 +424,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg11", "All vertex was selected."},
 		{"cmdSelect_msg12", "The selections was removed."},
 		{"cmdSelect_msg13", "Select objects:  "},
+		{"cmdSelect_msg14", " selected)"},
+		{"cmdSelect_msg15", "Select the edges that forms the bounds of the hole..."},
+		{"cmdSelect_msg16", "[ Right Button = make hole ]."},
 		
 		
 		// Command New
@@ -408,17 +450,32 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdInquiry_msg5", "Inquiring < "},
 		{"cmdInquiry_msg6", " > elements:"},
 		
+		
 		// Command Redraw
 		{"cmdRedraw_msg1", "Command: Redraw."},
 		
+		
 		// Command MakeHole
-		{"cmdMakeHole_msg1", "Hole inserted on face :"},
-		{"cmdMakeHole_msg2", "The face "},
-		{"cmdMakeHole_msg3", " is not inside of the face "},
+		{"cmdMakeHole_msg0", "Instruction:" + "\n1- Select a face where the hole will be created." 
+            + "\n2- Select the edges that defines the bounds of the hole." 
+            + "\n3- After selection, use the right button to finish."},
+		{"cmdMakeHole_msg1", "Select a face where the hole will be created..."},
+		{"cmdMakeHole_msg2", "Select the edges that forms the bounds of the hole..."},
+		{"cmdMakeHole_msg3", "The hole was maked."},
+		{"cmdMakeHole_msg4", "The selection don't define a closed polygon. Select edges at sequence clockwise or counterclockwise)."},
+		{"cmdMakeHole_msg5", "Select at least 2 objects."},
+		{"cmdMakeHole_msg6", "The selected object is not a face."},
+		{"cmdMakeHole_msg7", "The hole was removed."},
+		{"cmdMakeHole_msg8", "Draw the circular hole."},
+		{"cmdMakeHole_msg9", "Instruction:" + "\n1- Select a face where the hole will be created." 
+            + "\n2- Draw the circular hole." 
+            + "\n3- After selection, use the right button to finish."},
+		
 		
 		// Command RemoveHole
-		{"cmdRemoveHole_msg1", "A hole in the face "},
-		{"cmdRemoveHole_msg2", " was removed."},
+		{"cmdRemoveHole_msg0", "Give a click inside the hole."},
+		{"cmdRemoveHole_msg1", "The hole was removed."},
+		{"cmdRemoveHole_msg2", "The indicated region don't represents a hole."},
 		
 
 		// END OF LOCALIZED KEY/VALUE PAIRS

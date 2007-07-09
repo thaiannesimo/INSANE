@@ -52,11 +52,17 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ScaleDialog;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
+ * This command is used to scale the objects.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 14/06/2007
+ * @version 07/07/2007
  */
 public class ScaleCommand implements Command, Cloneable {
     
@@ -68,8 +74,8 @@ public class ScaleCommand implements Command, Cloneable {
     private DrawingArea da;
     private ArrayList selected;
     private ScaleDialog dlg;
-    private ArrayList<Vertex> vertexScaled;
-    private ArrayList<Vertex> vertexToScale;
+    private ArrayList<Edge> edgeList;
+    private ArrayList<Vertex> vertexList;
     private IMatrix matrixTransform;
     private double Sx, Sy, Sz, t1, t2, t3;
  
@@ -94,8 +100,8 @@ public class ScaleCommand implements Command, Cloneable {
     	this.state = (PrepViewState)this.intFrame.getView().getViewState();
 		this.selected = new ArrayList();
 		this.selected = controller.getSelection();
-		this.vertexScaled = new ArrayList<Vertex>();
-		this.vertexToScale = new ArrayList<Vertex>();
+		this.edgeList = new ArrayList<Edge>();
+		this.vertexList = new ArrayList<Vertex>();
 	
 		if (!selected.isEmpty())
 		{	
@@ -107,20 +113,27 @@ public class ScaleCommand implements Command, Cloneable {
 			Sx = dlg.getSfx();   Sy = dlg.getSfy();   Sz = dlg.getSfz();
 
 			if (dlg.getOptionButton() == 0 )
-			{				
+			{		
+				// monta a matriz de transformação
+				this.setScale(Sx, Sy, Sz);
+				
 				Object obj;
 				for (int i=0; i<selected.size(); i++)
 				{
 					obj = (Object)selected.get(i);
-					this.makeVertexList(obj);
+					if (obj instanceof Edge) { this.scaleEdge((Edge)obj); }
+					if (obj instanceof Face) { this.scaleFace((Face)obj); }
 				}					
-				this.setScale(Sx, Sy, Sz);
+				
 				this.selected.clear();
 				controller.compose();
 				state.getVertexViewState().setCoordsOn(false);
 				da.repaint();
 				controller.getModel().update();
 				frame.addToUndo((Command)this.clone());
+				
+				CancelCommand cancel = new CancelCommand(intFrame);
+				cancel.execute();
 			}
 			else
 			{
@@ -138,12 +151,78 @@ public class ScaleCommand implements Command, Cloneable {
 	
 //  ****************************************************************************
 	
+	/** Aplly a rotation to the edge. */
+	private void scaleEdge(Edge edge)
+	{
+		if (!edgeList.contains(edge)) { edgeList.add(edge); } 
+		
+		IPoint3d p1, p2;
+		Vertex v1 = edge.getVStart();
+		Vertex v2 = edge.getVEnd();
+		
+		if (!vertexList.contains(v1))
+		{ 
+			vertexList.add(v1);
+			p1 = this.getPointScaled(v1.getCoords());
+	    	v1.setCoords(p1);
+		}
+		if (!vertexList.contains(v2)) 
+		{ 
+			vertexList.add(v2); 
+			p2 = this.getPointScaled(v2.getCoords());
+	    	v2.setCoords(p2);
+		}
+
+		if (edge.getShapeCurve() instanceof QuadraticCurve)
+		{
+			QuadraticCurve quadCurve = (QuadraticCurve)edge.getShapeCurve();
+			IPoint3d ctrl1n = this.getPointScaled(quadCurve.getControlPoint());
+			Curve newCurve = new QuadraticCurve(edge.getVStart().getCoords(), ctrl1n, edge.getVEnd().getCoords());
+			edge.setShapeCurve(newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof CubicCurve)
+		{
+			CubicCurve cubCurve = (CubicCurve)edge.getShapeCurve();
+			IPoint3d ctrl1n = this.getPointScaled(cubCurve.getControlPoint1());
+			IPoint3d ctrl2n = this.getPointScaled(cubCurve.getControlPoint2());
+			Curve newCurve = new CubicCurve(edge.getVStart().getCoords(), ctrl1n, ctrl2n, edge.getVEnd().getCoords());
+			edge.setShapeCurve(newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof Arc)
+		{
+			Arc arcCurve = (Arc)edge.getShapeCurve();
+			IPoint3d pc = this.getPointScaled(arcCurve.getCenter());
+			IPoint3d pax = this.getPointScaled(arcCurve.getAuxiliarPoint());
+			Curve newCurve = new Arc(pc, edge.getVStart().getCoords(), edge.getVEnd().getCoords(), pax);
+			edge.setShapeCurve(newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof Circle)
+		{
+			Circle circle = (Circle)edge.getShapeCurve();
+			IPoint3d pc = this.getPointScaled(circle.getCenter());
+			Curve newCurve = new Circle(pc, edge.getVStart().getCoords());
+			edge.setShapeCurve(newCurve);
+		}
+	}
+	
+//  ****************************************************************************
+	
+	/** Aplly scale to the face's edges. */
+	private void scaleFace(Face face)
+	{	
+		LinkedList<Edge> edgefaceList = new LinkedList<Edge>();
+		edgefaceList = modelHE.getFaceEdges(face);
+		for (int i=0; i<edgefaceList.size(); i++)
+		{
+			this.scaleEdge(edgefaceList.get(i));
+		}
+	}	
+	
+//  ****************************************************************************
+	
 	/** Compose the transformation matrix to scale. */
 	private void setScale(double sx, double sy, double sz)
 	{
-    	IPoint3d pNew;
-    	Vertex v;
-    	
     	Translation    translation1 = new Translation(-t1,-t2,-t3);
     	Transformation scaleTransf  = new ScaleTransform(sx,sy,sz);
     	Translation    translation2 = new Translation(t1,t2,t3);
@@ -157,14 +236,6 @@ public class ScaleCommand implements Command, Cloneable {
 		
     	matrixTransform = new IMatrix(4,4);
 		matrixTransform.mul(matResult1, matTranslation2);
-
-    	for (int i=0; i<this.vertexToScale.size(); i++)
-    	{
-    		v = vertexToScale.get(i);
-    		pNew = this.getPointScaled(v.getCoords());
-        	v.setCoords(pNew);
-        	vertexScaled.add(v);
-    	}
 	}
  
 //  ****************************************************************************
@@ -193,7 +264,14 @@ public class ScaleCommand implements Command, Cloneable {
     /** The undo method.*/
     public void undo()
     {
+    	this.vertexList = new ArrayList<Vertex>();
     	this.setScale(1/Sx, 1/Sy, 1/Sz);
+    	
+		for (int i=0; i<edgeList.size(); i++)
+		{
+			this.scaleEdge(edgeList.get(i));
+		}
+		
 		controller.compose();
 		da.repaint();
 		controller.getModel().update();
@@ -204,38 +282,19 @@ public class ScaleCommand implements Command, Cloneable {
     /** The redo method. */
     public void redo()
     {
+    	this.vertexList = new ArrayList<Vertex>();
     	this.setScale(Sx, Sy, Sz);
+    	
+		for (int i=0; i<edgeList.size(); i++)
+		{
+			this.scaleEdge(edgeList.get(i));
+		}
+    	
 		controller.compose();
 		da.repaint();
 		controller.getModel().update();
     }
     
-//  **************************************************************************** 
-    
-    /** Make a list of vertex. */
-    private void makeVertexList(Object obj)
-    {
-		if (obj instanceof Edge)
-		{
-	    	Edge edge = (Edge)obj;
-			Vertex v1 = edge.getVStart();
-			Vertex v2 = edge.getVEnd();
-			if (!vertexToScale.contains(v1)) { vertexToScale.add(v1); }
-			if (!vertexToScale.contains(v2)) { vertexToScale.add(v2); }
-		}
-		if (obj instanceof Face)
-		{ 
-	    	Vertex v;
-	    	Face face = (Face)obj;
-	    	LinkedList<Vertex> vertexFace = modelHE.getFaceVertices(face);
-	    	for (int i=0; i<vertexFace.size(); i++)
-	    	{
-	    		v = vertexFace.get(i);
-	    		if (!vertexToScale.contains(v)) { vertexToScale.add(v); }
-	    	}
-		}
-    }    
-
 //  ****************************************************************************    
     
     /** Clone this command. */

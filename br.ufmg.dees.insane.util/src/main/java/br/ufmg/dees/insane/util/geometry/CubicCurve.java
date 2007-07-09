@@ -18,12 +18,11 @@ public class CubicCurve extends Curve implements Serializable {
 	private IPoint3d ctrl1;
 	private IPoint3d ctrl2;
 	
-//  ***************************************************************************
+//  ****************************************************************************
 	
 	/** The default constructor. */
 	public CubicCurve() {}
 
-//  ****************************************************************************
 	
 	/** This constructor receives four points. */
 	public CubicCurve(IPoint3d p1, IPoint3d ctrl1, IPoint3d ctrl2, IPoint3d p2) 

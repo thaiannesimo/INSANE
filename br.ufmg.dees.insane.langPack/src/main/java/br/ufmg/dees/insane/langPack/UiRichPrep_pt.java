@@ -43,6 +43,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		return contents;
 	}
 	
+	/**
+	 * 
+	 */
 	static final Object[][] contents = {
 		
 		// Insert key/value pairs here
@@ -94,6 +97,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiScale", "Escalar..."},
 		{"uiRegion", "Criar Região"},
 		{"uiMakeHole", "Inserir furo"},
+		{"uiMakeHoleCir", "Inserir furo circular"},
 		{"uiRemoveHole", "Remover furo"},
 		
 		//Menu Inquiry
@@ -120,11 +124,14 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMnuDraw", "Desenhar"},
 		{"uiVertex", "Ponto"},
 		{"uiEdge", "Linha"},
-		{"uiFace", "Face"},
+		{"uiFace", "Face Poligonal"},
+		{"uiFaceC", "Face Circular"},
 		{"uiPolyline", "MultiLinha"},
 		{"uiRectangle", "Retângulo"},
 		{"uiQuadraticCurve", "Curva Quadrática"},
-		{"uiCubicCurve", "Curva Cubica"},
+		{"uiCubicCurve", "Curva Cúbica"},
+		{"uiCircle", "Círculo"},
+		{"uiArc", "Arco (Centro, Início, Fim)"},
 		{"uiFrame", "Quadro 2d / 3d..."},
 		
 		// Menu Edit
@@ -329,11 +336,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 //                            Commands
 //------------------------------------------------------------------------------
 		
-		// Command Draw Line
+		// Command Draw Line / Polyline
 		{"cmdLine_msg0", "Desenhando Múltiplas Arestas..."},
 		{"cmdLine_msg1", "Desenhando Arestas..."},
 		{"cmdLine_msg2", "Indique o primeiro vértice..."},
-		{"cmdLine_msg3", "Indique o próximo vértice..."},
+		{"cmdLine_msg3", "Indique o próximo vértice."},
 		{"cmdLine_msg4", "Existente: "},
 		{"cmdLine_msg5", "Vértice adicionado em "},
 		{"cmdLine_msg6", "Inserir vértice na aresta "},
@@ -343,31 +350,67 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdLine_msg10", "Total de arestas existentes: "},
 		{"cmdLine_msg11", "Já existe uma curva com esses vértices e pontos de controle!"},
 		
+		
+		// Command Draw Circle
+		{"cmdCircle_msg1", "Indique o centro do círculo ou [ botão direito para finalizar ]."},
+		{"cmdCircle_msg2", "Indique o raio."},
+		{"cmdCircle_msg3", "Já existe um círculo nesta posição."},
+		{"cmdCircle_msg4", "Os pontos para centro e raio devem ser diferentes."},
+		
+		
+		// Command Draw Arc
+		{"cmdArc_msg1", "Indique o centro do arco ou [ botão direito para finalizar ]"},
+		{"cmdArc_msg2", "Indique o ponto de partida..."},
+		{"cmdArc_msg3", "Indique o ponto de chegada."},
+		{"cmdArc_msg4", "Já existe um arco nesta posição."},
+		{"cmdArc_msg5", "Os pontos para centro, início e fim devem ser diferentes."},
+		
+		
+		// Command Draw QuadraticCurve
+		{"cmdQuadCurve_msg1", "Indique o primeiro ponto ou [ botão direito para finalizar ]."},
+		{"cmdQuadCurve_msg2", "Indique um ponto de controle."},
+		{"cmdQuadCurve_msg3", "Indique o ponto final."},
+		{"cmdQuadCurve_msg4", "Os pontos inicial e final devem ser diferentes."},
+		
+		
+		// Command Draw CubicCurve
+		{"cmdCubicCurve_msg1", "Indique o primeiro ponto ou [ botão direito para finalizar ]."},
+		{"cmdCubicCurve_msg2", "Indique o primeiro ponto de controle."},
+		{"cmdCubicCurve_msg3", "Indique o segundo ponto de controle."},
+		{"cmdCubicCurve_msg4", "Indique o ponto final."},
+		{"cmdCubicCurve_msg5", "Os pontos inicial e final devem ser diferentes."},
+		
+		
 		// Command Draw Point
 		{"cmdPoint_msg1", "Um vértice foi adicionado em:  "},
 		{"cmdPoint_msg2", "Este vértice já existe no modelo."},
 		{"cmdPoint_msg3", "Já existe um vértice nesta posição."},
 		{"cmdPoint_msg4", "Inserindo vértices... "},
 		
+		
 		//Command Cancel
-		{"cmdSelectRepeat_msg1", "[ botão esquerdo = Seleciona  /  botão direito = Repete o último comando ]."},
+		{"cmdCancel_msg1", "Comando:"},
 		{"cmdAddPtCancel_msg2",  "  [ botão esquerdo = Adiciona Ponto  /  botão direito = Cancela ]."},		
+		
 		
 		//Command Draw Rectangle
 		{"cmdRectangle_msg1", "Retângulo: Primeiro Canto..."},
 		{"cmdRectangle_msg2", "Retângulo: Outro Canto (Botão Direito para Cancelar)."},
 		{"cmdRectangle_msg3", "Já existe uma aresta nesta posição."},
 		
+		
 		//Command Draw Face
 		{"cmdFace_msg1", "Face: Primeiro Canto..."},
 		{"cmdFace_msg2", "Face: Outro Canto (Botão Direito para Cancelar)."},
 		
+		
 		// Command Snap
 		{"cmdSnap_msg1", "A captura foi ativada novamente."},
 				
+		
 		// Command Select
-		{"cmdSelect_msg0", "[ Botão Direito:  muda para o modo de seleção por janela ]"},
-		{"cmdSelect_msg1", "[ Botão Direito:  muda para o modo de seleção individual ]"},
+		{"cmdSelect_msg0", "[ Botão Direito = seleção por janela ]"},
+		{"cmdSelect_msg1", "[ Botão Direito = seleção individual ]"},
 		{"cmdSelect_msg2", "Seleção através de uma linha:  Indique o ponto inicial..."},
 		{"cmdSelect_msg3", "Seleção através de uma linha:  Indique o ponto final."},
 		{"cmdSelect_msg4", " objetos foram selecionados."},
@@ -380,11 +423,16 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg11", "Todos os vértices foram selecionados."},
 		{"cmdSelect_msg12", "As seleções foram removidas."},
 		{"cmdSelect_msg13", "Selecione objetos:  "},
+		{"cmdSelect_msg14", " selecionado(s)"},
+		{"cmdSelect_msg15", "Selecione as arestas que definem o contorno do furo..."},
+		{"cmdSelect_msg16", "[ Botão Direito = cria furo ]."},
+		
 		
 		// Command New
 		{"cmdNew_msg1", "Um modelo  [ "},
 		{"cmdNew_msg2", " ]  foi criado."},
 		{"cmdNew_msg3", "Comando  'Novo Modelo'  cancelado."},
+		
 		
 		// Command Distance
 		{"cmdDistance_msg1", "Distância >> Indique o primeiro ponto:  "},
@@ -392,6 +440,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdDistance_msg3", "O ponto deve ser diferente..."},
 		{"cmdDistance_msg4", "Distância = "},
 		{"cmdDistance_msg5", "Ponto:  "},
+		
 		
 		// Command Inquiry
 		{"cmdInquiry_msg1", "Vértice "},
@@ -401,18 +450,32 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdInquiry_msg5", "Investigando < "},
 		{"cmdInquiry_msg6", " > elementos:"},		
 
+		
 		// Command Redraw
 		{"cmdRedraw_msg1", "Comando: Redesenha."},
 		
 		
 		// Command MakeHole
-		{"cmdMakeHole_msg1", "Furo inserido na face :"},
-		{"cmdMakeHole_msg2", "A face "},
-		{"cmdMakeHole_msg3", " não está dentro da face "},
+		{"cmdMakeHole_msg0", "Instruções:" + "\n1- Selecione a face onde o furo será criado. " 
+			                 + "\n2- Selecione as arestas que definem o contorno do furo." 
+			                 + "\n3- Após a seleção, use o botão direito para finalizar."},
+		{"cmdMakeHole_msg1", "Selecione a face onde o furo será criado..."},
+		{"cmdMakeHole_msg2", "Selecione as arestas que definem o contorno do furo..."},
+		{"cmdMakeHole_msg3", "O furo foi criado."},
+		{"cmdMakeHole_msg4", "A seleção não define um poligono fechado. Selecione as arestas no sentido horário ou anti-horário."},
+		{"cmdMakeHole_msg5", "Selecione pelo menos 2 objetos."},
+		{"cmdMakeHole_msg6", "O objeto selecionado não é uma face."},
+		{"cmdMakeHole_msg7", "O furo foi removido."},
+		{"cmdMakeHole_msg8", "Desenhe o furo circular."},
+		{"cmdMakeHole_msg9", "Instruções:" + "\n1- Selecione a face onde o furo será criado. " 
+            + "\n2- Desenhe o furo circular." 
+            + "\n3- Após a seleção, use o botão direito para finalizar."},
 		
-		// Command MakeHole
-		{"cmdRemoveHole_msg1", "Um furo na face "},
-		{"cmdRemoveHole_msg2", " foi removido."},
+		
+		// Command RemoveHole
+		{"cmdRemoveHole_msg0", "Dê um clique dentro do furo."},
+		{"cmdRemoveHole_msg1", "Furo Removido "},
+		{"cmdRemoveHole_msg2", "A região indicada não representa um furo."},
 		
 		
 		// 

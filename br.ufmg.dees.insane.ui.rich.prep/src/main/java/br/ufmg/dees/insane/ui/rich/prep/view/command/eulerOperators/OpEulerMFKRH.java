@@ -30,10 +30,9 @@ public class OpEulerMFKRH {
 	
 //  ****************************************************************************
 	
-	/** Removes the face2's loop to the face1's list loops. */
-	public void removeHole(Face face, int loopNumber)
+	/** Removes a loop from the face. */
+	public void removeHole(Face face, Loop loop)
 	{
-		Loop loop = face.getLoopList().get(loopNumber);
 		face.getLoopList().remove(loop);
 
 		LinkedList<Vertex> vertexList =  modelHE.getVertexFromLoop(loop);
@@ -46,6 +45,15 @@ public class OpEulerMFKRH {
 		}
 		
 	}
+	
+//  ****************************************************************************
+	
+	/** Removes the face2's loop to the face1's list loops. */
+	public void removeHole(Face face1, Face face2)
+	{
+		Loop loop = face2.getLoopList().get(0);
+		face1.getLoopList().remove(loop);
+	}	
 
 //  ****************************************************************************
 } // end of the class

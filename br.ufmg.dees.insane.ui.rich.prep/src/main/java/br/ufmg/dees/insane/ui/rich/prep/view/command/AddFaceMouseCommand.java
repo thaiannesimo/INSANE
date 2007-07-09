@@ -50,12 +50,10 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- * A command to add lines, or just the initial or final point of a line,
- * using the mouse to enter data (the coords of the points).
- *
+ * A command to add retangular face using the mouse.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 08/06/2007
+ * @version 09/07/2007
  */
 public class AddFaceMouseCommand implements Command, Cloneable {
     

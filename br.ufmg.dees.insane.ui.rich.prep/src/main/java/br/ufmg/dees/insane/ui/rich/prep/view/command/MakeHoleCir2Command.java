@@ -1,0 +1,190 @@
+/*
+ * > /*
+>  * INSANE - Interactive Structural Analysis Environment
+>  *
+>  * Copyright (C) 2003-2004
+>  * Universidade Federal de Minas Gerais
+>  * Escola de Engenharia
+>  * Departamento de Engenharia de Estruturas
+>  *
+>  * Author's email :     insane@dees.ufmg.br
+>  * Author's Website :   http://www.dees.ufmg.br/insane
+>  *
+>  * This program is free software; you can redistribute it and/or
+>  * modify it under the terms of the GNU General Public License
+>  * as published by the Free Software Foundation; either version 2
+>  * of the License, or any later version.
+>  *
+>  * This program is distributed in the hope that it will be useful,
+>  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+>  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+>  * GNU General Public License for more details.
+>  *
+>  * You should have received a copy of the GNU General Public License
+>  * along with this program; if not, write to the Free Software
+>  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
+> 1307, USA.
+ *
+ */
+
+package br.ufmg.dees.insane.ui.rich.prep.view.command;
+
+import java.awt.geom.Point2D;
+import java.util.LinkedList;
+import java.util.ResourceBundle;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKFMRH;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.Curve;
+
+/**
+ * This command creates a circular hole in a face.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 04/07/2007
+ * @version 09/07/2007
+ */
+public class MakeHoleCir2Command implements Command, Cloneable {
+	
+    private InternalInterfacePrep intFrame;
+    private InsaneInterface frame;
+	private DrawingArea da;
+	private int clicks = 0;
+    private PrepGeoController controller;
+	private HalfEdgePrepModel modelHE;
+	private ResourceBundle bundle;
+	private Face face1, face2;
+	private IPoint3d p3d1, p3d2;
+	private Vertex vIni, vFin, vTemp;
+	private Edge edgeCurve;
+	private Boolean removeVtemp;
+    
+//  ****************************************************************************
+	
+    /** The defalut Constructor */
+    public MakeHoleCir2Command(InternalInterfacePrep parent)
+    {
+        this.intFrame = parent;  
+    	this.frame = (InsaneInterface)intFrame.getOwner();
+    	this.da = this.intFrame.getView().getDrawingArea();
+    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.removeVtemp = true;
+    } 
+    
+//  ****************************************************************************
+	
+    /** The execute method. */
+    public void execute()
+    {
+		clicks ++;
+		
+		Point2D po = da.getWorldPoint();
+		
+		if (clicks == 1)
+		{
+			p3d1 = new IPoint3d(po);
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    		vTemp = opMVFS.makeVertex(p3d1); // ponto central
+    		controller.getModel().update();
+			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
+			pc.setCenterPoint(da.getViewPoint(p3d1.x, p3d1.y));
+			da.setMovedCommand(pc);
+			da.setRepainting(true);
+			controller.getModel().update();
+			frame.getStatusBar().addText(bundle.getString("cmdCircle_msg2"));
+		}
+		else
+		{
+			p3d2 = new IPoint3d(po);
+			if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
+			{
+		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+		    	vIni = opMVFS.makeVertex(p3d2);
+		        vFin = vIni;
+				da.setMovedCommand(null);
+				da.setRepainting(false);
+				da.setShape(null);
+				Curve circleCurve = new Circle(p3d1, p3d2);
+				if (removeVtemp) { controller.remove(vTemp); }
+			
+				// criação da aresta circular
+				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+				edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
+				
+				// criação da face
+	        	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+	        	heList.add(edgeCurve.getLeftHalfEdge());
+				OpEulerMF opMF = new OpEulerMF(modelHE);
+				face2 = opMF.makeFace(heList);
+				
+				// criação do furo
+				OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
+    			opKFMRH.makeHole(face1, face2);
+    			
+    			controller.compose();
+    			controller.renumElements();
+    			controller.getModel().update();
+    			
+    			// {"cmdMakeHole_msg3", "O furo foi criado."},
+    			frame.getStatusBar().addText(bundle.getString("cmdMakeHole_msg3"));
+    			
+        		// {"cmdCircle_msg1", "Indique o centro do círculo ou [ botão direito para finalizar ]."},
+        		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
+				clicks = 0;
+			}
+		}
+    }
+ 
+    
+//  ****************************************************************************
+    
+    /** Sets the face1 variable. */
+    public void setMainFace(Face face)
+    {
+    	this.face1 = face;
+    }
+    
+//  ****************************************************************************
+	
+	 /** The [redo] command - Not implemented yet. */
+    public void undo()
+    {
+    }
+	
+//  ****************************************************************************
+	
+    /** The [redo] command - Not implemented yet. */
+    public void redo()
+    {
+    }
+    
+//  ****************************************************************************    
+    
+    /** Clone this command. */
+	public Object clone() {
+        try {
+        	MakeHoleCir2Command cmd = (MakeHoleCir2Command)super.clone();
+            return cmd;
+        } catch (CloneNotSupportedException e) {
+            throw new Error("Clonning ERROR - This should never happen!");
+        }
+    }     
+    
+//	****************************************************************************  
+}

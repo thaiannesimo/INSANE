@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
@@ -53,7 +54,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 11/04/2007
- * @version 14/05/2007
+ * @version 09/07/2007
  */
 @SuppressWarnings("unused")
 public class DrawRegionCommand implements Command, Cloneable {
@@ -161,18 +162,12 @@ public class DrawRegionCommand implements Command, Cloneable {
 		{
 			if ((edLastVi.equals(edLast2Vi)) || (edLastVf.equals(edLast2Vi)) ||
 				(edLastVi.equals(edLast2Vf)) || (edLastVf.equals(edLast2Vf)))
-			{
-				closedPolygon = true;
-			}
+			{ closedPolygon = true; }
 			else
-			{
-				closedPolygon = false;
-			}	
+			{ closedPolygon = false; }	
 		}
 		else
-		{
-			closedPolygon = false;
-		}
+		{ closedPolygon = false; }
 		
 		return edgeList;
     }
@@ -192,12 +187,14 @@ public class DrawRegionCommand implements Command, Cloneable {
 			
 			if (opMF.isNewFace())
 			{
-				controller.add(face);
 				this.printFaceHalfEdge(heList);
 				updateModel();
 				controller.unSelectAll();
 				selected.clear();
 				frame.addToUndo((Command)this.clone());
+				
+				CancelCommand cancel = new CancelCommand(intFrame);
+				cancel.execute();
 			}
 			else
 			{
@@ -336,7 +333,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 						else
 							{ heList.add(heL); }	
 					}
-				}
+				}				
 			}
 		}
 	
@@ -393,8 +390,7 @@ public class DrawRegionCommand implements Command, Cloneable {
     public void undo()
     {
         controller.remove(face);
-    	String msg = "The last face was removed.";
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);
+        this.updateModel();
     }
 	
 //  ****************************************************************************
@@ -402,6 +398,10 @@ public class DrawRegionCommand implements Command, Cloneable {
     /** The [redo] command - Not implemented yet. */
     public void redo()
     {
+    	OpEulerMF opMF = new OpEulerMF(modelHE);
+    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+    	if (!plnSub.getFaceList().contains(face)) { opMF.addFace(face); }
+    	this.updateModel();
     }
     
 //  ****************************************************************************    

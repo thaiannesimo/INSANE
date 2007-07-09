@@ -37,7 +37,7 @@ public class OpEulerMF {
 	
 //  ****************************************************************************
 	
-	/** Make an new face using a loop list. */
+	/** Make an new face using a half-edge list. */
 	public Face makeFace(LinkedList<HalfEdge> heList)
 	{
 		// Make an empty face.

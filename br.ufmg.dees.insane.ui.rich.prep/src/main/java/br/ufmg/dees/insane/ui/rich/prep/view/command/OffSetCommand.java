@@ -53,6 +53,8 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.OffsetDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
@@ -126,16 +128,10 @@ public class OffSetCommand implements Command, Cloneable {
 					{
 						obj = (Object)selected.get(i);
 						if (obj instanceof Edge)
-						{
-							Edge edge = (Edge)obj;
-							this.copyEdge(edge);
-						}
+							{ this.copyEdge((Edge)obj); }
 						if (obj instanceof Face)
-						{
-							Face face = (Face)obj;
-							this.copyFace(face);
-						}
-					}// for i
+							{ this.copyFace((Face)obj); }
+					}
 					copyNun++;	
 				}
 				controller.compose();
@@ -163,7 +159,7 @@ public class OffSetCommand implements Command, Cloneable {
     /** Makes a parallel copy of an edge.
      *  Returns a new edge or a exist edge. */
     private Edge copyEdge(Edge edge)
-    {
+    {		
     	dx = 0; dy = 0; dz = 0;
     	
     	if (AxisDir == "X")// eixo x
@@ -180,44 +176,64 @@ public class OffSetCommand implements Command, Cloneable {
     	IPoint3d p1e = edge.getVStart().getCoords();
     	IPoint3d p2e = edge.getVEnd().getCoords();
  
+    	
     	// cria novos pontos com o afastamento indicado
     	IPoint3d p1n = changePointCoords(p1e);
     	IPoint3d p2n = changePointCoords(p2e);
-		
-    	Curve shapeCurve = edge.getShapeCurve();
-    	Curve newCurve = null;
+    		
     	
-		if (shapeCurve instanceof QuadraticCurve)
-		{
-			QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
-			IPoint3d ctrl1 = quadCurve.getControlPoint();
-			IPoint3d ctrl1n = changePointCoords(ctrl1);
-			newCurve = new QuadraticCurve(p1n, ctrl1n, p2n);
-		}
-		if (shapeCurve instanceof CubicCurve)
-		{
-			CubicCurve cubCurve = (CubicCurve)shapeCurve;
-			IPoint3d ctrl1 = cubCurve.getControlPoint1();
-			IPoint3d ctrl2 = cubCurve.getControlPoint2();
-			IPoint3d ctrl1n = changePointCoords(ctrl1);
-			IPoint3d ctrl2n = changePointCoords(ctrl2);
-			newCurve = new CubicCurve(p1n, ctrl1n, ctrl2n, p2n);
-		}
-		
-		// cria os vértices
+		// cria novos vértices com os pontos transladados.
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
-		
+    	
 		newV1 = opMVFS.makeVertex(p1n);
 		if (!vertexList.contains(newV1)) { vertexList.add(newV1); }
 		
 		newV2 = opMVFS.makeVertex(p2n);
 		if (!vertexList.contains(newV2)) { vertexList.add(newV2); }
 		
-		// cria a aresta
-		Edge newEdge;
+		
+		// cria nova aresta
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-		newEdge = opMEV.makeEdge(newV1, newV2);
-		newEdge.setShapeCurve(newCurve);
+		Edge newEdge = opMEV.makeEdge(newV1, newV2);
+		
+		
+		// verifica se a aresta representa uma curva.
+		if (edge.getShapeCurve() instanceof QuadraticCurve)
+		{
+			QuadraticCurve quadCurve = (QuadraticCurve)edge.getShapeCurve();
+			IPoint3d ctrl1n = this.changePointCoords(quadCurve.getControlPoint());
+			Curve newCurve = new QuadraticCurve(p1n, ctrl1n, p2n);
+			newEdge.setShapeCurve(newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof CubicCurve)
+		{
+			CubicCurve cubCurve = (CubicCurve)edge.getShapeCurve();
+			IPoint3d ctrl1n = this.changePointCoords(cubCurve.getControlPoint1());
+			IPoint3d ctrl2n = this.changePointCoords(cubCurve.getControlPoint2());
+			Curve newCurve = new CubicCurve(p1n, ctrl1n, ctrl2n, p2n);
+			newEdge.setShapeCurve(newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof Arc)
+		{
+			Arc arcCurve = (Arc)edge.getShapeCurve();
+			IPoint3d pcn = this.changePointCoords(arcCurve.getCenter());
+			IPoint3d pax = this.changePointCoords(arcCurve.getAuxiliarPoint());
+			Curve newCurve = new Arc(pcn, p1n, p2n, pax);
+			newEdge.setShapeCurve(newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof Circle)
+		{
+			Circle circle = (Circle)edge.getShapeCurve();
+			IPoint3d pc = this.changePointCoords(circle.getCenter());
+			Curve newCurve = new Circle(pc, p1n);
+			newEdge.setShapeCurve(newCurve);
+		}
+		else
+		{
+			Curve newCurve = null;
+			newEdge.setShapeCurve(newCurve);
+		}
+
 		edgesList.add(newEdge);
 		
 		return newEdge;
@@ -273,27 +289,6 @@ public class OffSetCommand implements Command, Cloneable {
 			}
 		}
     }
-    
-//  ****************************************************************************
-    
-//    /** Verify the kind of object that are under the 3d point. */
-//    private Vertex getObjectAtPoint(Object obj, IPoint3d pt)
-//    {
-//    	Vertex v = null;
-//    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-//    	
-//    	// Se o ponto estï¿½ sobre uma aresta...
-//    	if ((obj != null) && (obj instanceof Edge))
-//    	{
-//			v = opMVFS.makeVertex(pt);
-//			controller.add(v);
-//			vertexList.add(v);
-//			this.breakAtIntersection( (Edge)obj, v);
-//			contOverlap ++;
-//    	} 
-//    	
-//		return v;
-//    }  
     
 //  ****************************************************************************
     

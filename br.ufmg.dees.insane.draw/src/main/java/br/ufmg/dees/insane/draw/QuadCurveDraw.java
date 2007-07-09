@@ -223,7 +223,7 @@ public class QuadCurveDraw extends Draw {
 		int y2 = (int)getY2();
 		
 		QuadCurve2D.Double quadc = new QuadCurve2D.Double(x1, y1, cx, cy, x2, y2);
-		return quadc.intersects(p.x - 3, p.y -3, 6, 6);
+		return quadc.intersects(p.x - 5, p.y -5, 10, 10);
 	}
 	
 //*****************************************************************************

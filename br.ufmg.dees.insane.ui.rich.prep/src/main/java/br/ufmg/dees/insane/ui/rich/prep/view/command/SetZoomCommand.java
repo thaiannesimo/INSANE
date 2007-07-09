@@ -80,8 +80,8 @@ public class SetZoomCommand implements Command {
 				));            
 			intFrame.getView().getController().compose();
 			intFrame.getView().getDrawingArea().removeAllCommands();
-			intFrame.getView().getDrawingArea().setClickedCommand(new SelectCommand(intFrame));
-			intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(intFrame));
+			intFrame.getView().getDrawingArea().setClickedCommand(new SelectObjsCommand(intFrame));
+			intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectObjsCommand(intFrame));
 			intFrame.getView().getDrawingArea().setCursor();
 			
 			intFrame.getView().getDrawingArea().setMovedCommand(null);

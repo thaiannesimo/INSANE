@@ -25,6 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -34,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira, Reginaldo &  Pitangueira, Roque
  * @since 26/06/2007
- * @version 30/06/2007
+ * @version 09/07/2007
  */
 public class DrawCubicCurveCommand implements Command {
 	
@@ -51,13 +53,15 @@ public class DrawCubicCurveCommand implements Command {
 //*****************************************************************************
 	
 	/** Execute method. */
-	public void execute() {
+	public void execute() 
+	{
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		intFrame.getView().getDrawingArea().setClickedCommand(new AddCubicMouseCommand(intFrame));
-		intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(intFrame));
+		intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
 		intFrame.getView().getDrawingArea().setCursor();
 		intFrame.getView().getDrawingArea().setShape(null);
 		intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());
-		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Specify initial point.");
+		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCubicCurve_msg1"));
 	}
 	
 //*****************************************************************************

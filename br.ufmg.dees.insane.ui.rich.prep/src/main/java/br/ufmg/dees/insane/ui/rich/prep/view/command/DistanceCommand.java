@@ -63,7 +63,7 @@ public class DistanceCommand implements Command {
 
     	frame.getStatusBar().addText(bundle.getString("cmdDistance_msg1"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new DistanceMouseCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectObjsCommand(intFrame));
     	intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
     	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());

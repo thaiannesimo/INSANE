@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
@@ -320,8 +321,11 @@ public class AddLineMouseCommand implements Command, Cloneable {
 	/** The redo method */
     public void redo()
     {
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-		opMEV.addEdge(newEdge);
+    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+		
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		if (!plnSub.getEdgeList().contains(newEdge)) { opMEV.addEdge(newEdge); }
+
 		controller.renumElements();
 		controller.compose();
 		controller.getModel().update();

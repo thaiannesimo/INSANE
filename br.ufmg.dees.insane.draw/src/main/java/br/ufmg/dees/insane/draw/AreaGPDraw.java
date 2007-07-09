@@ -55,7 +55,7 @@ public class AreaGPDraw extends Draw {
 	public static final byte OPAQUE	= 3;
 	private byte fillType = 2;
 	private float intensity = 0.5f;
-	private Float lineWidth = 1.5f;
+	private Float lineWidth = 2.0f;
 	private Color faceColor = Color.GREEN;
 	private Color fillColor = Color.WHITE;
 	
@@ -201,10 +201,10 @@ public class AreaGPDraw extends Draw {
 		
 		Polygon shape2 = new Polygon();
 		
-		shape2.addPoint((int)(xCenter-w*0.10),(int)(yCenter-h*0.10));
-		shape2.addPoint((int)(xCenter+w*0.10),(int)(yCenter-h*0.10));
-		shape2.addPoint((int)(xCenter+w*0.10),(int)(yCenter+h*0.10));
-		shape2.addPoint((int)(xCenter-w*0.10),(int)(yCenter+h*0.10));
+		shape2.addPoint((int)(xCenter-w*0.15),(int)(yCenter-h*0.15));
+		shape2.addPoint((int)(xCenter+w*0.15),(int)(yCenter-h*0.15));
+		shape2.addPoint((int)(xCenter+w*0.15),(int)(yCenter+h*0.15));
+		shape2.addPoint((int)(xCenter-w*0.15),(int)(yCenter+h*0.15));
 		return shape2.contains(p);
 
 	}

@@ -31,6 +31,8 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar;
 
 import java.awt.Point;
 import java.awt.Polygon;
+import java.awt.Shape;
+import java.awt.geom.Ellipse2D;
 import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -45,19 +47,23 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.ArcTools;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
- *
+ * This class contains static methods used to form faces.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 25/05/2007
- * @version 11/06/2007
+ * @version 06/07/2007
  */
 public class FaceTools {
 	
@@ -136,9 +142,9 @@ public class FaceTools {
 
 		//......................................................................
 		// ETAPA 2:
-		// Monta a lista de half edges que irï¿½ compor o Loop da face.
-		// ï¿½ calculado o produto vetorial para verificar o sentido
-		// que as arestas foram selecionadas (horï¿½rio ou anti-horï¿½rio).
+		// Monta a lista de half edges que irão compor o Loop da face.
+		// É calculado o produto vetorial para verificar o sentido
+		// que as arestas foram selecionadas (horário ou anti-horário).
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		Vertex vI, vF;
@@ -188,45 +194,57 @@ public class FaceTools {
 //	**************************************************************************** 
     
     /** Return the point of the face's center. */
-	public static Point getCenterFace(GeoPrepModel model, IView view, Face face)
+	public static Point getCenterFace(IView view, Face face)
 	{
+		Point centerFace = null;
 		Loop loop = new Loop();
 		loop = face.getLoopList().get(0);
 		DrawingArea da = view.getDrawingArea();
+		GeoPrepModel model = ((PrepGeoController)view.getController()).getModel();
 		GeometricTransformation transform = ((PrepViewState)view.getViewState()).getGeoTransformViewState().getGeoTransform();
 		
-		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-		verticesList = model.getDataStructure().getVertexFromLoop(loop);
-		double x=0;
-		double y=0;
-		double z=0;
-		for(int i=0;i<verticesList.size();i++)
+		if (model.getDataStructure().getFaceHalfEdges(face).size() > 1)
 		{
-			IMatrix matPt = new IMatrix(4,4);
-			IMatrix matTransf = transform.getMatrix();
-			matPt.setElement(0,0,((Vertex)verticesList.get(i)).getCoords().x);
-			matPt.setElement(0,1,((Vertex)verticesList.get(i)).getCoords().y);
-			matPt.setElement(0,2,((Vertex)verticesList.get(i)).getCoords().z);
-			matPt.setElement(0,3,1);
-			matPt.mul(matTransf);
-			x+= matPt.getElement(0,0);
-			y+= matPt.getElement(0,1);
-			z+= matPt.getElement(0,2);
-		}
+			LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+			verticesList = model.getDataStructure().getVertexFromLoop(loop);
+			double x=0;
+			double y=0;
+			double z=0;
+			for(int i=0;i<verticesList.size();i++)
+			{
+				IMatrix matPt = new IMatrix(4,4);
+				IMatrix matTransf = transform.getMatrix();
+				matPt.setElement(0,0,((Vertex)verticesList.get(i)).getCoords().x);
+				matPt.setElement(0,1,((Vertex)verticesList.get(i)).getCoords().y);
+				matPt.setElement(0,2,((Vertex)verticesList.get(i)).getCoords().z);
+				matPt.setElement(0,3,1);
+				matPt.mul(matTransf);
+				x+= matPt.getElement(0,0);
+				y+= matPt.getElement(0,1);
+				z+= matPt.getElement(0,2);
+			}
 
-		Point cen = da.getViewPoint(x/verticesList.size(),y/verticesList.size());
+			centerFace = da.getViewPoint(x/verticesList.size(),y/verticesList.size());
+		}
+		else
+		{
+			Edge edge = model.getDataStructure().getFaceEdges(face).get(0);
+			Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
+			Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
+			centerFace = new Point( ((pc.x + ps.x)/ 2), ((pc.y + ps.y)/ 2) );
+		}
 		
-		return cen;
+		return centerFace;
 	}
 	
 //  ****************************************************************************    
 	
     /** Returns the list of polygons of a face. */
-    public static ArrayList<Polygon> getFacePolygons(GeoPrepModel model, IView vw, Face face)
+    public static ArrayList<Polygon> getFacePolygons(PrepView view, Face face)
 	{
     	ArrayList<Polygon> polygonList = new ArrayList<Polygon>();
 		LinkedList<Vertex> verticesLoop;
-		PrepView view = (PrepView)vw;
+		GeoPrepModel model = ((PrepGeoController)view.getController()).getModel(); 
 		Point p;
 		Vertex v;
 		Loop loop;
@@ -237,31 +255,75 @@ public class FaceTools {
 		{
 			loop = new Loop();
 			loop =(Loop)itr1.next();
-			verticesLoop = model.getDataStructure().getVertexFromLoop(loop);
 
-			shape = new Polygon();
-			for(int j=0; j<verticesLoop.size(); j++)
+			
+			if (loop.getHalfEdgeList().size() >= 3)
 			{
-				v = verticesLoop.get(j);
-				p = InquiryView.getPointTransformed(view, v.getCoords());
-				shape.addPoint(p.x, p.y);
+				shape = new Polygon();
+				verticesLoop = model.getDataStructure().getVertexFromLoop(loop);
+				for(int j=0; j<verticesLoop.size(); j++)
+				{
+					v = verticesLoop.get(j);
+					p = InquiryView.getPointTransformed(view, v.getCoords());
+					shape.addPoint(p.x, p.y);
+				}
+				polygonList.add(shape);
 			}
-			polygonList.add(shape);
+			else
+			{
+				Edge edge = loop.getHalfEdgeList().get(0).getEdge();
+				Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
+				Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
+
+		    	int w = Math.abs(ps.x -pc.x) * 2;
+		    	int h = w;
+
+		    	shape = new Polygon();
+				shape.addPoint(pc.x - w/2, pc.y - h/2);
+				shape.addPoint(pc.x - w/2, pc.y + h/2);
+				shape.addPoint(pc.x + w/2, pc.y + h/2);
+				shape.addPoint(pc.x + w/2, pc.y - h/2);
+
+				polygonList.add(shape);
+			}
 		}
 		
 		return polygonList;	
 	}
     
+//  ****************************************************************************    
+	
+    /** Returns the circular polygon that forms a face. */
+    public static ArrayList<Polygon> getFaceCircularPolygon(Edge edge, PrepView view)
+	{
+    	ArrayList<Polygon> polygonList = new ArrayList<Polygon>();
+		
+		Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
+		Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
+
+    	int w = Math.abs(ps.x -pc.x) * 2;
+    	int h = w;
+
+    	Polygon shape = new Polygon();
+		shape.addPoint(pc.x - w/2, pc.y - h/2);
+		shape.addPoint(pc.x - w/2, pc.y + h/2);
+		shape.addPoint(pc.x + w/2, pc.y + h/2);
+		shape.addPoint(pc.x + w/2, pc.y - h/2);
+
+		polygonList.add(shape);
+
+		return polygonList;	
+	}    
+    
     
 //  ****************************************************************************    
 	
-    /** Returns the list of polygons of a face. */
-    public static ArrayList<GeneralPath> getFacePaths(GeoPrepModel model, IView vw, Face face)
+    /** Returns the list of paths that forms a face. */
+    public static ArrayList<GeneralPath> getFacePaths(PrepView view, Face face)
 	{
     	ArrayList<GeneralPath> pathsList = new ArrayList<GeneralPath>();
-		LinkedList<HalfEdge> halfEdgesLoop;
+		LinkedList<HalfEdge> halfEdgesLoop = new LinkedList<HalfEdge>();
 		
-		PrepView view = (PrepView)vw;
 		Loop loop;
 		Edge edge;
 		GeneralPath gPath;
@@ -272,12 +334,12 @@ public class FaceTools {
 		{
 			loop =(Loop)itr1.next();
 			halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList();
-			
+	
 			Point p0 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(0).getVertex().getCoords());
 			
 			gPath = new GeneralPath();
 			gPath.moveTo((float)p0.x, (float)p0.y);
-			
+
 			for(int j=0; j<halfEdgesLoop.size(); j++)
 			{
 				edge = halfEdgesLoop.get(j).getEdge();
@@ -304,6 +366,28 @@ public class FaceTools {
 					else
 					{ gPath.curveTo((float)p2.x, (float)p2.y, (float)p1.x, (float)p1.y, (float)p3.x, (float)p3.y); }
 				}
+				else if (edge.getShapeCurve() instanceof Arc)
+				{
+					Arc arcCurve = (Arc)edge.getShapeCurve();
+					Point pc = InquiryView.getPointTransformed(view,arcCurve.getCenter());
+					Point ps = InquiryView.getPointTransformed(view, arcCurve.getStart());
+					Point pe = InquiryView.getPointTransformed(view, arcCurve.getEnd());
+					Point pa = InquiryView.getPointTransformed(view, arcCurve.getAuxiliarPoint());
+					
+					Shape arcShape = ArcTools.getArcShape(pc, ps, pe, pa);
+					gPath.append(arcShape, true);
+				}
+				else if (edge.getShapeCurve() instanceof Circle)
+				{
+					Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
+					Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
+			        double w = Math.abs( ( ps.getX() - pc.getX() ) ) * 2;
+			        double h = w;
+			    	double x = pc.getX() - w/2;
+			    	double y = pc.getY() - h/2;
+					Shape circleShape = new Ellipse2D.Double(x,y,w,h);
+					gPath.append(circleShape, true);
+				}
 				else
 				{
 					Point p2 = InquiryView.getPointTransformed(view,nextV.getCoords());
@@ -314,7 +398,35 @@ public class FaceTools {
 		}
 
 		return pathsList;	
-	}    
-   
+	}
+    
+//  ****************************************************************************    
+	
+    /** Returns the circular path that forms a face. */
+    public static ArrayList<GeneralPath> getFaceCircularPath(Edge edge, PrepView view)
+	{
+    	ArrayList<GeneralPath> pathsList = new ArrayList<GeneralPath>();
+		GeneralPath gPath;
+		
+		Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
+		Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
+
+        double w = Math.abs( ( ps.getX() - pc.getX() ) ) * 2;
+        double h = w;
+    	double x = pc.getX() - w/2;
+    	double y = pc.getY() - h/2;
+    	
+		Shape circleShape = new Ellipse2D.Double(x,y,w,h);
+		
+		gPath = new GeneralPath();
+		//gPath.moveTo((float)ps.x, (float)ps.y);
+		gPath.append(circleShape, true);
+
+		pathsList.add(gPath);
+
+		return pathsList;	
+	} 
+        
+    
 //	****************************************************************************  
 }

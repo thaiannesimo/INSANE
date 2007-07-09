@@ -25,17 +25,22 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.awt.Cursor;
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
- * the Quadratic Curve command.
- *
- * @author Fonseca, Flavio &  Pitangueira, Roque, Ferreira, Reginaldo
- * @since February 2004
- * @version 25/06/2007
+ * This command sets the mouse´s click to make a hole in face.
+ * @author  Ferreira, Reginaldo &  Pitangueira, Roque,
+ * @since 03/07/2007
+ * @version 04/07/2007
  */
 public class SetHoleCommand implements Command {
 	
@@ -53,10 +58,21 @@ public class SetHoleCommand implements Command {
 	/** Execute method.*/
 	public void execute() 
 	{
-		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Selecione a face principal...");
-		intFrame.getView().getDrawingArea().setClickedCommand(new MakeHole1Command(intFrame));
-        intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(intFrame));
-        intFrame.getView().getDrawingArea().setCursor();
+		((PrepGeoController)this.intFrame.getView().getController()).unSelectAll();
+		this.intFrame.getView().getDrawingArea().repaint();
+		
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		
+		// {"cmdMakeHole_msg1", "Selecione a face onde o furo será criado..."},
+		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg1"));
+    	
+		// {"cmdMakeHole_msg0", "Instruções:"},
+		JOptionPane.showMessageDialog(null, bundle.getString("cmdMakeHole_msg0"),
+    			bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+		
+		intFrame.getView().getDrawingArea().setClickedCommand(new MakeHoleStage1Command(intFrame));
+        intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+        intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		intFrame.getView().getDrawingArea().setShape(null);
 		intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());
 	}
