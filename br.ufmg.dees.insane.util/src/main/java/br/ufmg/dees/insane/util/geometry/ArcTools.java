@@ -10,44 +10,47 @@ import br.ufmg.dees.insane.util.IVector;
  * This class contains static methods used to genarate arcs.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 25/05/2007
- * @version 06/07/2007
+ * @version 10/07/2007
  */
 
 public class ArcTools {
-
+  
 //  ****************************************************************************
     
-	/** Return an Arc2D. 
+	/** Return an previous arc. 
 	 * @param pc: the central point os the arc.
 	 * @param ps: the start point os the arc.
 	 * @param pe: the end point os the arc.
 	 * */
-    public static Shape getArcShape(Point pc, Point ps, Point pe, Point ax)
+    public static Shape getPreviousArcShape(Point center, Point start, Point end)
     {
-    	double w, h, ang1, ang2;
-    	Point center = pc;
-    	Point start = ps;
-    	Point end = pe;
-    	Point aux = ax;
+    	double w = 0;
+    	double h = 0;
+    	double ang1, ang2, a, b;
 
     	double angStart = 0;
-
-    	if ( start.getX() != center.getX())
-    	{
-    		w = Math.abs( ( start.getX() - center.getX() ) ) * 2;
-    		h = w;
-    	}
-    	else
-    	{
-    		h = Math.abs( ( start.getY() - center.getY() ) ) * 2;
-    		w = h;
-    	}
+    	
+        if ( start.getX() != center.getX())
+        {
+        	a = Math.pow((start.getX() - center.getX()), 2);
+        	b = Math.pow((start.getY() - center.getY()), 2);
+        	w = Math.sqrt(a+b) * 2;
+        	h = w;
+        }
+        else
+        {
+        	a = Math.pow((end.getX() - center.getX()), 2);
+        	b = Math.pow((end.getY() - center.getY()), 2);
+        	h = Math.sqrt(a+b) * 2;
+        	w = h;
+        }
+    	
     	double x = center.getX() - w/2;
     	double y = center.getY() - h/2;
 
     	double[] vector0 = new double[2];
-    	vector0[0] = aux.getX() - center.getX();
-    	vector0[1] = aux.getY() - center.getY();
+    	vector0[0] = 1;
+    	vector0[1] = 0;
     	IVector Iv0 = new IVector(vector0);
 
     	double[] vector1 = new double[2];
@@ -67,11 +70,11 @@ public class ArcTools {
     	{ angStart = ang1;}
     	else
     	{ angStart = 360 - ang1;}
-
+    	
     	Arc2D arcShape = new Arc2D.Double(x, y, w, h, angStart, ang2, 0);
     	
     	return arcShape;
-}
+}    
     
     
 //  ****************************************************************************    

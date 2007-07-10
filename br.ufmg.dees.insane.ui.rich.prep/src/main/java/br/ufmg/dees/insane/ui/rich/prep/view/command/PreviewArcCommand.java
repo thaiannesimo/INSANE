@@ -39,13 +39,13 @@ import br.ufmg.dees.insane.util.geometry.ArcTools;
 /**
  * @author Ferreira Reginaldo & Pitangueira, Roque
  * @since 04/07/2007
- * @version 07/07/2007
+ * @version 10/07/2007
  */
 public class PreviewArcCommand implements Command {
     
     private InternalInterfacePrep intFrame;
     private DrawingArea da;
-    private Point center, start, end, aux;
+    private Point center, start, end;
  
     
 //  ****************************************************************************
@@ -72,7 +72,7 @@ public class PreviewArcCommand implements Command {
         try
         {
             end = da.getViewPoint();
-            da.setShape(ArcTools.getArcShape(center, start, end, aux));  	
+            da.setShape(ArcTools.getPreviousArcShape(center, start, end));  	
         }
         catch (NullPointerException e)
         {
@@ -97,15 +97,7 @@ public class PreviewArcCommand implements Command {
     {
         this.start = s;
     }
-    
-//  ****************************************************************************
-	
-    /** Sets the arc start point. */
-    public void setAuxPoint(Point aux)
-    {
-        this.aux = aux;
-    }    
-    
+        
 //  ****************************************************************************
 	
     /**

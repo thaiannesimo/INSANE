@@ -118,9 +118,8 @@ public class AddArcMouseCommand implements Command, Cloneable {
 			par.setCenterPoint(da.getViewPoint(p3d1.x, p3d1.y));
 			par.setStartPoint(da.getViewPoint(p3d2.x, p3d2.y));
 			
-			// ponto auxiliar para cálculo do ângulo inicial.
+			// ponto auxiliar para cï¿½lculo do ï¿½ngulo inicial.
 			pAxis = new IPoint3d(p3d1.x + 10.0, p3d1.y);
-			par.setAuxPoint(da.getViewPoint(pAxis.x, pAxis.y));
 			
 			da.setMovedCommand(par);
 			da.setRepainting(true);
@@ -151,7 +150,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 				
 				if (opMEV.isNewEdge() == false)
 				{
-					// {"cmdArc_msg4", "Já existe um arco nesta posição."},
+					// {"cmdArc_msg4", "Jï¿½ existe um arco nesta posiï¿½ï¿½o."},
 	            	String msg = bundle.getString("cmdArc_msg4");
 	            	JOptionPane.showMessageDialog(null, msg,
 	            		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
@@ -170,7 +169,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 			else 
 			{
 				// {"cmdArc_msg1", "Indique o centro do arco..."},
-				// {"cmdArc_msg5", "Os pontos para centro, início e fim devem ser diferentes."},
+				// {"cmdArc_msg5", "Os pontos para centro, inï¿½cio e fim devem ser diferentes."},
 				frame.getStatusBar().addText(bundle.getString("cmdArc_msg5"));
 				frame.getStatusBar().addText(bundle.getString("cmdArc_msg1"));
 				clicks--;

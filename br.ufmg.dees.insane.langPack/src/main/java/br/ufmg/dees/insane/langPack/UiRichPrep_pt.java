@@ -86,16 +86,16 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		//Menu Modify
 		{"uiMnuModify", "Modificar"},
-		{"uiParallel", "Cópias parallelas..."},
+		{"uiParallel", "Cï¿½pias parallelas..."},
 		{"uiMove", "Mover Arestas..."},
-		{"uiMoveNodes", "Mover Vértices..."},
+		{"uiMoveNodes", "Mover Vï¿½rtices..."},
 		{"uiBreakAt", "Quebrar em..."},
 		{"uiJoin", "Juntar duas arestas"},
 		{"uiDivide", "Dividir..."},
 		{"uiReflexion", "Espelhar..."},
 		{"uiRotation", "Rotacionar..."},
 		{"uiScale", "Escalar..."},
-		{"uiRegion", "Criar Região"},
+		{"uiRegion", "Criar Regiï¿½o"},
 		{"uiMakeHole", "Inserir furo"},
 		{"uiMakeHoleCir", "Inserir furo circular"},
 		{"uiRemoveHole", "Remover furo"},
@@ -103,8 +103,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		//Menu Inquiry
 		{"uiMnuInquiry", "Investigar"},
 		{"uiSelectElement", "Elemento Selecionado"},
-		{"uiDistance", "Distância"},
-		{"uiPlanarSubdivision", "Subdivisão Planar..."},
+		{"uiDistance", "Distï¿½ncia"},
+		{"uiPlanarSubdivision", "Subdivisï¿½o Planar..."},
 		
 		//Menu Window
 		{"uiMnuWindow", "Janela"},
@@ -116,8 +116,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiShowAxis", "Eixos XYZ..."},
 		{"uiToolBars", "Barras de Ferramentas"},
 		{"uiGridSpacing", "Grade..."},
-		{"uiDrawingArea", "Área de desenho..." },
-		{"uiVEF","Vértices / Arestas / Faces..." },
+		{"uiDrawingArea", "ï¿½rea de desenho..." },
+		{"uiVEF","Vï¿½rtices / Arestas / Faces..." },
 		{"uiColors", "Cores..."},
 		
 		// Menu Draw
@@ -127,11 +127,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiFace", "Face Poligonal"},
 		{"uiFaceC", "Face Circular"},
 		{"uiPolyline", "MultiLinha"},
-		{"uiRectangle", "Retângulo"},
-		{"uiQuadraticCurve", "Curva Quadrática"},
-		{"uiCubicCurve", "Curva Cúbica"},
-		{"uiCircle", "Círculo"},
-		{"uiArc", "Arco (Centro, Início, Fim)"},
+		{"uiRectangle", "Retï¿½ngulo"},
+		{"uiQuadraticCurve", "Curva Quadrï¿½tica"},
+		{"uiCubicCurve", "Curva Cï¿½bica"},
+		{"uiCircle", "Cï¿½rculo"},
+		{"uiArc", "Arco (Centro, Inï¿½cio, Fim)"},
 		{"uiFrame", "Quadro 2d / 3d..."},
 		
 		// Menu Edit
@@ -147,11 +147,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Menu Select
 		{"uiMnuSelect", "Selecionar"},
 		{"uiSelect", "Um por um"},
-		{"uiSelectByLine", "Através de uma Linha"},
-		{"uiSelectByWindow", "Através de uma Janela"},
+		{"uiSelectByLine", "Atravï¿½s de uma Linha"},
+		{"uiSelectByWindow", "Atravï¿½s de uma Janela"},
 		{"uiSelectAllFaces", "Todas as Faces"},
 		{"uiSelectAllEdges", "Todas as Arestas"},
-		{"uiSelectAllVertex", "Todos os Vértices"},
+		{"uiSelectAllVertex", "Todos os Vï¿½rtices"},
 		{"uiSelectAll", "Todos os elementos"},
 		{"uiUnselectAll", "Desmarcar Todos"},
 		
@@ -168,17 +168,17 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiOut", "Afastar"},
 		{"uiExtents", "Enquadrar nos extremos"},
 		{"uiAll", "Enquadrar nos limites"},
-		{"uiLast", "Última aproximação"},
+		{"uiLast", "ï¿½ltima aproximaï¿½ï¿½o"},
 		{"uiRedraw", "Redesenha"},
-		{"uiProjectionXY", "Projeção no plano XY"},
-		{"uiProjectionXZ", "Projeção no plano XZ"},
-		{"uiProjectionYZ", "Projeção no plano YZ"},
+		{"uiProjectionXY", "Projeï¿½ï¿½o no plano XY"},
+		{"uiProjectionXZ", "Projeï¿½ï¿½o no plano XZ"},
+		{"uiProjectionYZ", "Projeï¿½ï¿½o no plano YZ"},
 		{"uiIsometricView", "Perspectiva"},
-		{"uiRotateinXaxis", "Rotação no eixo X"},
-		{"uiRotateinYaxis", "Rotação no eixo Y"},
-		{"uiRotateinZaxis", "Rotação no eixo Z"},
-		{"uiTransfor", "Transformações..."},
-		{"uiAngIncr", "Incremento do ângulo"},
+		{"uiRotateinXaxis", "Rotaï¿½ï¿½o no eixo X"},
+		{"uiRotateinYaxis", "Rotaï¿½ï¿½o no eixo Y"},
+		{"uiRotateinZaxis", "Rotaï¿½ï¿½o no eixo Z"},
+		{"uiTransfor", "Transformaï¿½ï¿½es..."},
+		{"uiAngIncr", "Incremento do ï¿½ngulo"},
 		
 //------------------------------------------------------------------------------
 //                          Buttons
@@ -203,13 +203,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 	    // Dialog messages
 		{"dlgAlertMsg1", "Mensagem de Alerta"},
-		{"dlgAlertMsg2", "Um valor não é válido. Verifique!"},
+		{"dlgAlertMsg2", "Um valor nï¿½o ï¿½ vï¿½lido. Verifique!"},
 		{"dlgErrorMsg", "Mensagem de Erro."},
-		{"dlgInfoMsg", "Informação"},
+		{"dlgInfoMsg", "Informaï¿½ï¿½o"},
 		{"dlgSelectMsg", "Selecione alguns elementos."},
 		{"dlgSelectFace", "Selecione duas faces para criar um furo."},
 		{"dlgSelectHole", "Selecione o furo a ser removido."},
-		{"dlgExistFace", "Já existe uma face ou furo dentro desta região."},
+		{"dlgExistFace", "Jï¿½ existe uma face ou furo dentro desta regiï¿½o."},
 		
 		//Bug report dialog
 		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},
@@ -234,10 +234,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Rotate Dialog
 		{"dlgRotate_msg1", "Rotacionar"},
-		{"dlgRotate_msg2", "Ângulo de rotação:"},
+		{"dlgRotate_msg2", "ï¿½ngulo de rotaï¿½ï¿½o:"},
 		{"dlgRotate_msg3", "Apagar objetos selecionados."},
-		{"dlgRotate_msg4", "Eixo de rotação"},
-		{"dlgRotate_msg5", "Posição do eixo"},
+		{"dlgRotate_msg4", "Eixo de rotaï¿½ï¿½o"},
+		{"dlgRotate_msg5", "Posiï¿½ï¿½o do eixo"},
 		{"dlgRotate_msg6", "Detalhes"},
 		{"dlgRotate_msg7", "graus"},
 		
@@ -249,7 +249,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 
 		// ModelSelection Dialog
 		{"dlgMdlSelect_msg1", "Modelos e Vistas"},
-		{"dlgMdlSelect_msg2", "O modelo atual é  "},
+		{"dlgMdlSelect_msg2", "O modelo atual ï¿½  "},
 		{"dlgMdlSelect_msg3", "Nova vista"},
 		{"dlgMdlSelect_msg4", " Vistas"},
 		{"dlgMdlSelect_msg5", "Uma vista"},
@@ -267,7 +267,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMdlSelect_msg17", "Todas as vistas do"},
 		{"dlgMdlSelect_msg18", "foram fechadas."},
 		{"dlgMdlSelect_msg19", " Modelos "},
-		{"dlgMdlSelect_msg20", "Opções"},
+		{"dlgMdlSelect_msg20", "Opï¿½ï¿½es"},
 		{"dlgMdlSelect_btn1", "Nova Vista..."},
 		{"dlgMdlSelect_btn2", "Para Frente"},
 		{"dlgMdlSelect_btn3", "Renomear..."},
@@ -278,21 +278,21 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// FrameGenerator Dialog
 		{"dlgFrameGen_msg1", "Desenha um quadro 2D / 3D"},
-		{"dlgFrameGen_msg2", "Número de Colunas"},
-		{"dlgFrameGen_msg3", "Número de Níveis"},
-		{"dlgFrameGen_msg4", "Número de planos Z"},
+		{"dlgFrameGen_msg2", "Nï¿½mero de Colunas"},
+		{"dlgFrameGen_msg3", "Nï¿½mero de Nï¿½veis"},
+		{"dlgFrameGen_msg4", "Nï¿½mero de planos Z"},
 		{"dlgFrameGen_msg5", "Largura"},
 		{"dlgFrameGen_msg6", "Altura"},
 		{"dlgFrameGen_msg7", "Profundidade"},
-		{"dlgFrameGen_msg8", "Características"},
+		{"dlgFrameGen_msg8", "Caracterï¿½sticas"},
 		{"dlgFrameGen_msg9", "Posicionar em"},
 		{"dlgFrameGen_msg10", ""},
 		{"dlgFrameGen_msg11", ""},
 		
 		
 		// LimitsSetting Dialog
-		{"dlgLimDialog_msg0", "Área de Desenho"},
-		{"dlgLimDialog_msg1", "Dimensões dos Limites"},
+		{"dlgLimDialog_msg0", "ï¿½rea de Desenho"},
+		{"dlgLimDialog_msg1", "Dimensï¿½es dos Limites"},
 		{"dlgLimDialog_msg2", "X inicial"},
 		{"dlgLimDialog_msg3", "Y inicial"},
 		{"dlgLimDialog_msg4", "Largura"},
@@ -304,7 +304,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Grid Dialog
 		{"dlgGrid_msg1", "Grid"},
-		{"dlgGrid_msg2", "Dimensões do grid"},
+		{"dlgGrid_msg2", "Dimensï¿½es do grid"},
 		{"dlgGrid_msg3", "Cor"},
 		{"dlgGrid_msg4", "Largura"},
 		{"dlgGrid_msg5", "Altura"},
@@ -312,23 +312,23 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Axis Dialog
 		{"dlgAxis_msg1", "Eixos XYZ"},
-		{"dlgAxis_msg2", "Visível"},
-		{"dlgAxis_msg3", "Posição"},
+		{"dlgAxis_msg2", "Visï¿½vel"},
+		{"dlgAxis_msg3", "Posiï¿½ï¿½o"},
 		{"dlgAxis_msg4", "No baricentro do modelo"},
 		{"dlgAxis_msg5", "Tamanho"},
-		{"dlgAxis_msg6", "Características"},
+		{"dlgAxis_msg6", "Caracterï¿½sticas"},
 		
 		
 		// Colors Dialog
-		{"dlgColors_msg1", "Atribuição de Cores"},
+		{"dlgColors_msg1", "Atribuiï¿½ï¿½o de Cores"},
 		{"dlgColors_msg2",  "Cores"},
 		{"dlgColors_msg3",  "Elementos"},
-		{"dlgColors_msg4",  " Vértices"},
+		{"dlgColors_msg4",  " Vï¿½rtices"},
 		{"dlgColors_msg5",  " Pontos de Controle"},
 		{"dlgColors_msg6",  " Arestas"},
 		{"dlgColors_msg7",  " Faces"},
 		{"dlgColors_msg8",  " Id Faces"},
-		{"dlgColors_msg9",  " Área de desenho"},
+		{"dlgColors_msg9",  " ï¿½rea de desenho"},
 		{"dlgColors_msg10", " Grade"},
 		
 		
@@ -337,44 +337,44 @@ public class UiRichPrep_pt extends ListResourceBundle {
 //------------------------------------------------------------------------------
 		
 		// Command Draw Line / Polyline
-		{"cmdLine_msg0", "Desenhando Múltiplas Arestas..."},
+		{"cmdLine_msg0", "Desenhando Mï¿½ltiplas Arestas..."},
 		{"cmdLine_msg1", "Desenhando Arestas..."},
-		{"cmdLine_msg2", "Indique o primeiro vértice..."},
-		{"cmdLine_msg3", "Indique o próximo vértice."},
+		{"cmdLine_msg2", "Indique o primeiro vï¿½rtice..."},
+		{"cmdLine_msg3", "Indique o prï¿½ximo vï¿½rtice."},
 		{"cmdLine_msg4", "Existente: "},
-		{"cmdLine_msg5", "Vértice adicionado em "},
-		{"cmdLine_msg6", "Inserir vértice na aresta "},
-		{"cmdLine_msg7", "Indique o segundo vértice: "},
-		{"cmdLine_msg8", "O vértice deve ser diferente..."},
-		{"cmdLine_msg9", "Já existe uma aresta entre estes vértices!"},
+		{"cmdLine_msg5", "Vï¿½rtice adicionado em "},
+		{"cmdLine_msg6", "Inserir vï¿½rtice na aresta "},
+		{"cmdLine_msg7", "Indique o segundo vï¿½rtice: "},
+		{"cmdLine_msg8", "O vï¿½rtice deve ser diferente..."},
+		{"cmdLine_msg9", "Jï¿½ existe uma aresta entre estes vï¿½rtices!"},
 		{"cmdLine_msg10", "Total de arestas existentes: "},
-		{"cmdLine_msg11", "Já existe uma curva com esses vértices e pontos de controle!"},
+		{"cmdLine_msg11", "Jï¿½ existe uma curva com esses vï¿½rtices e pontos de controle!"},
 		
 		
 		// Command Draw Circle
-		{"cmdCircle_msg1", "Indique o centro do círculo ou [ botão direito para finalizar ]."},
+		{"cmdCircle_msg1", "Indique o centro do cï¿½rculo ou [ botï¿½o direito para finalizar ]."},
 		{"cmdCircle_msg2", "Indique o raio."},
-		{"cmdCircle_msg3", "Já existe um círculo nesta posição."},
+		{"cmdCircle_msg3", "Jï¿½ existe um cï¿½rculo nesta posiï¿½ï¿½o."},
 		{"cmdCircle_msg4", "Os pontos para centro e raio devem ser diferentes."},
 		
 		
 		// Command Draw Arc
-		{"cmdArc_msg1", "Indique o centro do arco ou [ botão direito para finalizar ]"},
+		{"cmdArc_msg1", "Indique o centro do arco ou [ botï¿½o direito para finalizar ]"},
 		{"cmdArc_msg2", "Indique o ponto de partida..."},
 		{"cmdArc_msg3", "Indique o ponto de chegada."},
-		{"cmdArc_msg4", "Já existe um arco nesta posição."},
-		{"cmdArc_msg5", "Os pontos para centro, início e fim devem ser diferentes."},
+		{"cmdArc_msg4", "Jï¿½ existe um arco nesta posiï¿½ï¿½o."},
+		{"cmdArc_msg5", "Os pontos para centro, inï¿½cio e fim devem ser diferentes."},
 		
 		
 		// Command Draw QuadraticCurve
-		{"cmdQuadCurve_msg1", "Indique o primeiro ponto ou [ botão direito para finalizar ]."},
+		{"cmdQuadCurve_msg1", "Indique o primeiro ponto ou [ botï¿½o direito para finalizar ]."},
 		{"cmdQuadCurve_msg2", "Indique um ponto de controle."},
 		{"cmdQuadCurve_msg3", "Indique o ponto final."},
 		{"cmdQuadCurve_msg4", "Os pontos inicial e final devem ser diferentes."},
 		
 		
 		// Command Draw CubicCurve
-		{"cmdCubicCurve_msg1", "Indique o primeiro ponto ou [ botão direito para finalizar ]."},
+		{"cmdCubicCurve_msg1", "Indique o primeiro ponto ou [ botï¿½o direito para finalizar ]."},
 		{"cmdCubicCurve_msg2", "Indique o primeiro ponto de controle."},
 		{"cmdCubicCurve_msg3", "Indique o segundo ponto de controle."},
 		{"cmdCubicCurve_msg4", "Indique o ponto final."},
@@ -382,26 +382,26 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Command Draw Point
-		{"cmdPoint_msg1", "Um vértice foi adicionado em:  "},
-		{"cmdPoint_msg2", "Este vértice já existe no modelo."},
-		{"cmdPoint_msg3", "Já existe um vértice nesta posição."},
-		{"cmdPoint_msg4", "Inserindo vértices... "},
+		{"cmdPoint_msg1", "Um vï¿½rtice foi adicionado em:  "},
+		{"cmdPoint_msg2", "Este vï¿½rtice jï¿½ existe no modelo."},
+		{"cmdPoint_msg3", "Jï¿½ existe um vï¿½rtice nesta posiï¿½ï¿½o."},
+		{"cmdPoint_msg4", "Inserindo vï¿½rtices... "},
 		
 		
 		//Command Cancel
 		{"cmdCancel_msg1", "Comando:"},
-		{"cmdAddPtCancel_msg2",  "  [ botão esquerdo = Adiciona Ponto  /  botão direito = Cancela ]."},		
+		{"cmdAddPtCancel_msg2",  "  [ botï¿½o esquerdo = Adiciona Ponto  /  botï¿½o direito = Cancela ]."},		
 		
 		
 		//Command Draw Rectangle
-		{"cmdRectangle_msg1", "Retângulo: Primeiro Canto..."},
-		{"cmdRectangle_msg2", "Retângulo: Outro Canto (Botão Direito para Cancelar)."},
-		{"cmdRectangle_msg3", "Já existe uma aresta nesta posição."},
+		{"cmdRectangle_msg1", "Retï¿½ngulo: Primeiro Canto..."},
+		{"cmdRectangle_msg2", "Retï¿½ngulo: Outro Canto (Botï¿½o Direito para Cancelar)."},
+		{"cmdRectangle_msg3", "Jï¿½ existe uma aresta nesta posiï¿½ï¿½o."},
 		
 		
 		//Command Draw Face
 		{"cmdFace_msg1", "Face: Primeiro Canto..."},
-		{"cmdFace_msg2", "Face: Outro Canto (Botão Direito para Cancelar)."},
+		{"cmdFace_msg2", "Face: Outro Canto (Botï¿½o Direito para Cancelar)."},
 		
 		
 		// Command Snap
@@ -409,23 +409,23 @@ public class UiRichPrep_pt extends ListResourceBundle {
 				
 		
 		// Command Select
-		{"cmdSelect_msg0", "[ Botão Direito = seleção por janela ]"},
-		{"cmdSelect_msg1", "[ Botão Direito = seleção individual ]"},
-		{"cmdSelect_msg2", "Seleção através de uma linha:  Indique o ponto inicial..."},
-		{"cmdSelect_msg3", "Seleção através de uma linha:  Indique o ponto final."},
+		{"cmdSelect_msg0", "[ Botï¿½o Direito = seleï¿½ï¿½o por janela ]"},
+		{"cmdSelect_msg1", "[ Botï¿½o Direito = seleï¿½ï¿½o individual ]"},
+		{"cmdSelect_msg2", "Seleï¿½ï¿½o atravï¿½s de uma linha:  Indique o ponto inicial..."},
+		{"cmdSelect_msg3", "Seleï¿½ï¿½o atravï¿½s de uma linha:  Indique o ponto final."},
 		{"cmdSelect_msg4", " objetos foram selecionados."},
-		{"cmdSelect_msg5", "A linha não intercepta nenhum elemento."},
-		{"cmdSelect_msg6", "Seleção por Janela:  Indique o primeiro canto..."},
-		{"cmdSelect_msg7", "Seleção por Janela:  Indique o outro canto."},
+		{"cmdSelect_msg5", "A linha nï¿½o intercepta nenhum elemento."},
+		{"cmdSelect_msg6", "Seleï¿½ï¿½o por Janela:  Indique o primeiro canto..."},
+		{"cmdSelect_msg7", "Seleï¿½ï¿½o por Janela:  Indique o outro canto."},
 		{"cmdSelect_msg8", "Todos os elementos foram selecionados."},
 		{"cmdSelect_msg9", "Todos as arestas foram selecionadas."},
 		{"cmdSelect_msg10", "Todos as faces foram selecionadas."},
-		{"cmdSelect_msg11", "Todos os vértices foram selecionados."},
-		{"cmdSelect_msg12", "As seleções foram removidas."},
+		{"cmdSelect_msg11", "Todos os vï¿½rtices foram selecionados."},
+		{"cmdSelect_msg12", "As seleï¿½ï¿½es foram removidas."},
 		{"cmdSelect_msg13", "Selecione objetos:  "},
 		{"cmdSelect_msg14", " selecionado(s)"},
 		{"cmdSelect_msg15", "Selecione as arestas que definem o contorno do furo..."},
-		{"cmdSelect_msg16", "[ Botão Direito = cria furo ]."},
+		{"cmdSelect_msg16", "[ Botï¿½o Direito = cria furo ]."},
 		
 		
 		// Command New
@@ -435,15 +435,15 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Command Distance
-		{"cmdDistance_msg1", "Distância >> Indique o primeiro ponto:  "},
-		{"cmdDistance_msg2", "Distância >> Indique o segundo ponto:  "},
+		{"cmdDistance_msg1", "Distï¿½ncia >> Indique o primeiro ponto:  "},
+		{"cmdDistance_msg2", "Distï¿½ncia >> Indique o segundo ponto:  "},
 		{"cmdDistance_msg3", "O ponto deve ser diferente..."},
-		{"cmdDistance_msg4", "Distância = "},
+		{"cmdDistance_msg4", "Distï¿½ncia = "},
 		{"cmdDistance_msg5", "Ponto:  "},
 		
 		
 		// Command Inquiry
-		{"cmdInquiry_msg1", "Vértice "},
+		{"cmdInquiry_msg1", "Vï¿½rtice "},
 		{"cmdInquiry_msg2", "Aresta "},
 		{"cmdInquiry_msg3", "Face"},
 		{"cmdInquiry_msg4", "Comprimento = "},
@@ -456,26 +456,25 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Command MakeHole
-		{"cmdMakeHole_msg0", "Instruções:" + "\n1- Selecione a face onde o furo será criado. " 
+		{"cmdMakeHole_msg0", "Instruï¿½ï¿½es:" + "\n1- Selecione a face onde o furo serï¿½ criado. " 
 			                 + "\n2- Selecione as arestas que definem o contorno do furo." 
-			                 + "\n3- Após a seleção, use o botão direito para finalizar."},
-		{"cmdMakeHole_msg1", "Selecione a face onde o furo será criado..."},
+			                 + "\n3- Apï¿½s a seleï¿½ï¿½o, use o botï¿½o direito para finalizar."},
+		{"cmdMakeHole_msg1", "Selecione a face onde o furo serï¿½ criado..."},
 		{"cmdMakeHole_msg2", "Selecione as arestas que definem o contorno do furo..."},
 		{"cmdMakeHole_msg3", "O furo foi criado."},
-		{"cmdMakeHole_msg4", "A seleção não define um poligono fechado. Selecione as arestas no sentido horário ou anti-horário."},
+		{"cmdMakeHole_msg4", "A seleï¿½ï¿½o nï¿½o define um poligono fechado. Selecione as arestas no sentido horï¿½rio ou anti-horï¿½rio."},
 		{"cmdMakeHole_msg5", "Selecione pelo menos 2 objetos."},
-		{"cmdMakeHole_msg6", "O objeto selecionado não é uma face."},
+		{"cmdMakeHole_msg6", "O objeto selecionado nï¿½o ï¿½ uma face."},
 		{"cmdMakeHole_msg7", "O furo foi removido."},
 		{"cmdMakeHole_msg8", "Desenhe o furo circular."},
-		{"cmdMakeHole_msg9", "Instruções:" + "\n1- Selecione a face onde o furo será criado. " 
-            + "\n2- Desenhe o furo circular." 
-            + "\n3- Após a seleção, use o botão direito para finalizar."},
+		{"cmdMakeHole_msg9", "Instruï¿½ï¿½es:" + "\n1- Selecione a face onde o furo serï¿½ criado. " 
+            + "\n2- Desenhe o furo circular."},
 		
 		
 		// Command RemoveHole
-		{"cmdRemoveHole_msg0", "Dê um clique dentro do furo."},
+		{"cmdRemoveHole_msg0", "Dï¿½ um clique dentro do furo ou [ botÃ£o direito para sair]."},
 		{"cmdRemoveHole_msg1", "Furo Removido "},
-		{"cmdRemoveHole_msg2", "A região indicada não representa um furo."},
+		{"cmdRemoveHole_msg2", "A regiï¿½o indicada nï¿½o representa um furo."},
 		
 		
 		// 

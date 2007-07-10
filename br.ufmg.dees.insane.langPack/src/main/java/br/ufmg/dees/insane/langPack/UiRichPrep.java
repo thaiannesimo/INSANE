@@ -468,12 +468,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMakeHole_msg7", "The hole was removed."},
 		{"cmdMakeHole_msg8", "Draw the circular hole."},
 		{"cmdMakeHole_msg9", "Instruction:" + "\n1- Select a face where the hole will be created." 
-            + "\n2- Draw the circular hole." 
-            + "\n3- After selection, use the right button to finish."},
+            + "\n2- Draw the circular hole."},
 		
 		
 		// Command RemoveHole
-		{"cmdRemoveHole_msg0", "Give a click inside the hole."},
+		{"cmdRemoveHole_msg0", "Give a click inside the hole or [ right button to exit]."},
 		{"cmdRemoveHole_msg1", "The hole was removed."},
 		{"cmdRemoveHole_msg2", "The indicated region don't represents a hole."},
 		

@@ -107,10 +107,13 @@ public class RemoveHoleCommand implements Command, Cloneable {
 	    	
 	    	// {"cmdRemoveHole_msg1", "Furo Removido "},
 	    	frame.getStatusBar().addText(bundle.getString("cmdRemoveHole_msg1"));
+	    	
+			// {"cmdRemoveHole_msg0", "DÃª um clique dentro do furo ou [ botÃ£o direito para sair]."},
+			((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRemoveHole_msg0"));
 		}
 		else
 		{
-			// {"cmdRemoveHole_msg2", "A região indicada não representa um furo."},
+			// {"cmdRemoveHole_msg2", "A regiï¿½o indicada nï¿½o representa um furo."},
         	JOptionPane.showMessageDialog(null, bundle.getString("cmdRemoveHole_msg2"),
         		bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		}

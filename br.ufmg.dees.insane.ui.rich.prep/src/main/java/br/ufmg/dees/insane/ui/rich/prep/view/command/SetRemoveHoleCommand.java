@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
- * This command sets the mouse�s click to make a hole in face.
+ * This command sets the mouse�s click to make a hole in face.
  * @author  Ferreira, Reginaldo &  Pitangueira, Roque,
  * @since 03/07/2007
  * @version 04/07/2007
@@ -63,7 +63,7 @@ public class SetRemoveHoleCommand implements Command {
 		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		
-		// {"cmdRemoveHole_msg0", "Selecione o furo a ser removido."},
+		// {"cmdRemoveHole_msg0", "Dê um clique dentro do furo ou [ botão direito para sair]."},
 		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRemoveHole_msg0"));
     	
 		JOptionPane.showMessageDialog(null, bundle.getString("cmdRemoveHole_msg0"),
