@@ -27,10 +27,18 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.ElementsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.NodesComposer;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.RestraintsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.FitCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SelectCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetMoveMouseCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationMouseCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetScaleMouseCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetSpinMouseCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.ShowSelectedEquationsCommand;
 
 // ****************************************************************************
 /**
@@ -49,7 +57,13 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		
 	
 	private Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
+	private Command showSelectedEquationsCmd = new ShowSelectedEquationsCommand(this);
 	private Command fitCmd = new FitCommand(this);
+	
+	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
+	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
+	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
+	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 	
 // ****************************************************************************
 //  								Menu IFemModel model) {
@@ -231,6 +245,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnElementDisplacements = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
 		private static CmdButton btnElementSolutionHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
 	
+		private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveIco16.gif")));
+		private static CmdButton scaleButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
+		private static CmdButton spinButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
+		private static CmdButton rotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
 	
 // ****************************************************************************
 
@@ -312,9 +330,17 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	public void setAssembler(Assembler a) 
 	{
 		this.assembler = a;
-		((LearnController)this.view.getController()).setAssembler(a);
+		LearnController controller = (LearnController)this.view.getController();
+		controller.setAssembler(a);
+		controller.setView(this.view);
 		
-		((LearnController)this.view.getController()).setView(this.view);
+		RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,this.assembler);
+		controller.addComposer(restraintsComposer);
+		ElementsComposer elementsComposer = new ElementsComposer(this.view,this.assembler);
+		controller.addComposer(elementsComposer);
+		NodesComposer nodesComposer = new NodesComposer(this.view,this.assembler);
+		controller.addComposer(nodesComposer);
+		
 		((LearnView)this.view).getDrawingArea().setZoom(((LearnViewState)this.view.getViewState()).getLimits());
 		((LearnView)this.view).getDrawingArea().setPrecision(((LearnViewState)this.view.getViewState()).getPrecision());
 		((LearnView)this.view).getDrawingArea().setSnap(false);
@@ -565,6 +591,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	public void actionPerformed(ActionEvent evt) 
 	{
 		automaticEquationsCmd = new AutomaticEquationsCommand(this);
+		showSelectedEquationsCmd = new ShowSelectedEquationsCommand(this);
 		fitCmd = new FitCommand(this);
 		CommandHolder obj = (CommandHolder)evt.getSource();
 		obj.getCommand().execute();
@@ -1208,8 +1235,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	  		btnAutoEquations.removeListeners();
 	  		btnAutoEquations.addActionListener(this);
 	  		
-  
+	  		
   		toolBarEquations.add(btnShowSelEquations);
+  			btnShowSelEquations.setCommand(showSelectedEquationsCmd);
   			btnShowSelEquations.removeListeners();
   			btnShowSelEquations.addActionListener(this);
   
@@ -1348,8 +1376,29 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
    	 */
    	private JToolBar getToolBarModelEquilibrium()
    	{   
+   		
    		toolBarModelEquilibrium.removeAll();
    		toolBarModelEquilibrium.setFloatable(true);
+   		
+   		toolBarModelEquilibrium.add(moveButton);
+   		moveButton.setCommand(setMoveMouseCmd);
+   		moveButton.removeListeners();
+   		moveButton.addActionListener(this);
+   		
+   		toolBarModelEquilibrium.add(scaleButton);
+   		scaleButton.setCommand(setScaleMouseCmd);
+   		scaleButton.removeListeners();
+   		scaleButton.addActionListener(this);
+   		
+   		toolBarModelEquilibrium.add(spinButton);
+   		spinButton.setCommand(setSpinMouseCmd);
+   		spinButton.removeListeners();
+   		spinButton.addActionListener(this);
+   		
+   		toolBarModelEquilibrium.add(rotationButton);
+   		rotationButton.setCommand(setRotationMouseCmd);
+   		rotationButton.removeListeners();
+   		rotationButton.addActionListener(this);
    		
  	  	toolBarModelEquilibrium.add(btnModelEquilibrium);
  	  		btnModelEquilibrium.removeListeners();

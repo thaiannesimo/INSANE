@@ -52,8 +52,7 @@ public class LearnViewState extends ViewState implements Serializable {
 	public Color elementColor = Color.GREEN;
 	public Color equationsColor = Color.white;
 	public int nodeSize = 5;
-	
-	
+	private GeoTransformViewState geoTransformViewState = new GeoTransformViewState();
 	
 	public LearnViewState(){
 		super.bgcolor = Color.BLACK;
@@ -64,6 +63,15 @@ public class LearnViewState extends ViewState implements Serializable {
 	    super.setDistort(false);
 	    super.setLimits(10.0,10.0);
 		
+	}
+
+	public GeoTransformViewState getGeoTransformViewState() {
+		return geoTransformViewState;
+	}
+
+
+	public void setGeoTransformViewState(GeoTransformViewState geoTransformViewState) {
+		this.geoTransformViewState = geoTransformViewState;
 	}
 	
 	

@@ -1,0 +1,156 @@
+package br.ufmg.dees.insane.ui.rich.learn.learn_controller;
+
+import java.awt.Graphics2D;
+import java.awt.Point;
+import java.awt.geom.Point2D;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.draw.FaceDraw;
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.GeometricTransformation;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
+
+public class ElementsComposer implements Composable{
+	
+	private Assembler assembler;
+	private IView view;
+	private ArrayList<Draw> elements  = new ArrayList<Draw>();
+	private GeometricTransformation geoTransform;
+	private boolean isOn = true;
+	
+	public ElementsComposer(){
+		
+	}
+	
+	public ElementsComposer(IView view, Assembler assembler){
+		this.view = view;
+		this.assembler = assembler; 
+		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+	}
+	
+	public void compose() {
+		elements = new ArrayList<Draw>();
+		
+		Element element;
+		Iterator it = assembler.getModel().getElementsList().iterator();
+		while(it.hasNext()){
+			element = (Element)it.next();
+			Iterator incid = element.getIncidence().iterator();
+			ArrayList<Point> points = new ArrayList<Point>();
+
+			while(incid.hasNext()){
+				Node node = (Node) incid.next();
+				points.add(transform(node.getPoint()));
+			}
+			elements.add(new FaceDraw(points, element));
+		}
+		
+	}
+	
+	private Point transform(IPoint3d p3d){
+		IMatrix m = geoTransform.getMatrix();
+		IMatrix pt = new IMatrix(1,4);
+		pt.setElement(0,0,p3d.x);
+		pt.setElement(0,1,p3d.y);
+		pt.setElement(0,2,p3d.z);
+		pt.setElement(0,3,1);
+		pt.mul(m);
+		double x = pt.getElement(0,0);
+		double y = pt.getElement(0,1);
+		//double z = pt.getElement(0,2);
+		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
+	}
+	
+
+	public void draw(Graphics2D g) {
+		ListIterator elms = elements.listIterator();
+		while(elms.hasNext()) {
+			FaceDraw ed = (FaceDraw)elms.next();
+			ed.setFaceColor(((LearnViewState)view.getViewState()).elementColor);
+			ed.draw(g);
+		}
+		
+	}
+
+	public Assembler getAssembler() {
+		return assembler;
+	}
+
+	public void setAssembler(Assembler assembler) {
+		this.assembler = assembler;
+	}
+
+	public IView getView() {
+		return view;
+	}
+
+	public void setView(IView view) {
+		this.view = view;
+	}
+
+	public void select(Point p, ArrayList<Object> selections) {
+		ListIterator elms = elements.listIterator();
+		while(elms.hasNext()) 
+		{
+			Draw draw = (Draw)elms.next();
+			if (draw.contains(p))
+			{ 
+				if (draw.isSelected())
+				{
+					draw.setSelected(false);
+					int index = selections.indexOf(draw.getRepresents());
+					selections.remove(index);
+					return;
+				}
+				else
+				{
+					draw.setSelected(true);
+					selections.add(draw.getRepresents());
+					return;
+				}
+			}
+		}
+
+	}
+	
+	public boolean contains(Point2D p2d){
+		
+		Point p = view.getDrawingArea().getViewPoint(p2d);
+		
+		ListIterator pts = elements.listIterator();
+		while(pts.hasNext()) {
+			Draw draw = (Draw)pts.next();
+	        if (draw.contains(p))
+	        {
+	        	return true;
+	        }
+	    }
+		return false;
+	}
+
+	public boolean isOn() {
+		return isOn;
+	}
+	
+	public void setIsOn(boolean isOn){
+		this.isOn = isOn;
+	}
+
+	public String getLabel() {
+		return "ElementComposer";
+	}
+
+	
+	
+	
+//********************************************************************************************************
+}

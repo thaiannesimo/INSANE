@@ -67,11 +67,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	*<i>true</i> = There is a restriction.<br>
 	*<i>false</i> = There is no restriction.<p>
 	*The restrictions in each position are related to these stateVariables: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>*/
-	public final String RESTRAINTS = "RESTRAINTS";
+	public static final String RESTRAINTS = "RESTRAINTS";
 	
 	/** The key for number of the equations of this Node.<br>
 	* They are related to these stateVariables: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>*/
-	public final String EQUATIONS = "EQUATIONS";
+	public static final String EQUATIONS = "EQUATIONS";
 	
 	/** The prescribed stateVariables of this Node.
 	* They are stored in this order: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>*/
@@ -88,7 +88,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	/** The possible keys for the Map. */
 	/** The possible dofLabels of this Node.<br>
 	*/
-	public final String DOF_LABELS = "DOF_LABELS";
+	public static final String DOF_LABELS = "DOF_LABELS";
 
 	/** The coeficients A,B,C */
 	public final String COEFICIENTS_A = "COEFICIENTS_A";
@@ -294,7 +294,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	*@return The number of degrees of freedom.
 	*/
 	public int getNumberOfDegreesOfFreedom() {
-		PointValues pv = this.getNodeValues(this.DOF_LABELS);
+		PointValues pv = this.getNodeValues(DOF_LABELS);
 		return pv.getSize();
   }
 	
@@ -302,7 +302,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 * 	@param dofLabels The labels of the degrees of freedom of this Node.
 	*/
 	public void init(PointValues dofLabels) {
-		this.setNodeValues(this.DOF_LABELS, dofLabels);
+		this.setNodeValues(DOF_LABELS, dofLabels);
 		DoublePointValues stateVar = new DoublePointValues();
 		DoublePointValues dualVar = new DoublePointValues();
 		DoublePointValues unknowDualVar = new DoublePointValues();

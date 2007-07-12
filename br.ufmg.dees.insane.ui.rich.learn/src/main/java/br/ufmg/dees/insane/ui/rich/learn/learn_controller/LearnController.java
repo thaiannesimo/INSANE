@@ -35,239 +35,119 @@ import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.ListIterator;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.FaceDraw;
-import br.ufmg.dees.insane.draw.PointDraw;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnView;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- * The post-processor controller for this application.
- * @author Penna, Samuel & Pitangueira, Roque
- * @since april 2005
+ * The learn processor controller for this application.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since july 2007
  */
 public class LearnController implements Controller{
+	
+	private Assembler assembler;
+	private IView view;
+	
+	private ArrayList<Composable> composers = new ArrayList<Composable>();
+	private ArrayList<Object> selections = new ArrayList<Object>();
+	
+	private Vertex baricenter; 
+	//private InternalInterfaceLearn intFrame;
+	@SuppressWarnings("unused")
+	private GeometricTransformation geoTransform;
 
-	protected IView view;
-	protected FemModel model;
-	protected Assembler assembler;
-
-	protected ArrayList<Draw> nodes = new ArrayList<Draw>();
-	protected ArrayList<Draw> elements = new ArrayList<Draw>();
-	protected ArrayList<Draw> equations = new ArrayList<Draw>();
-	protected ArrayList<Object> selections = new ArrayList<Object>();
-
-	/**
-	 * The constructor method xyplot_controller, inicializes xymodel
-	 * @param model a model
-	 * @see XYPlotInterface
-	 */
-	public LearnController(FemModel model) {
-		this.model = model;
+	public LearnController() {
+		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
-	/**
-	 * The constructor method EquationsController, inicializes XYPlot, IView 
-	 * @param model a XYPlot model
-	 * @param vs a IView
-	 * @see XYPlotInterface
-	 */
-	public LearnController(FemModel model, IView vs) {
-		this.model = model;
-		this.view = vs;
-	}
-
-	/**
-	 * The constructor method EquationsController, inicializes IView 
-	 * @param vs a IView
-	 * @see Interface
-	 */
-	public LearnController(IView vs) {
-		this.view = vs;
-	}
-
-
-	public LearnController() {}
-
-//	**************************************************************************************
-
-	public void setModel(FemModel model) {
-		this.model = model;
-	}
-
-	public FemModel getModel() {
-
-		return model;
-	}
-
-	public void setAssembler(Assembler assembler) 
-	{
+	
+	public LearnController(IView view,Assembler assembler) {
+		this.view = view;
 		this.assembler = assembler;
-		this.model = (FemModel)assembler.getModel();
+		this.assembler.init();
+		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+		computeBarycenter();
+	}
+	
+	public LearnController(IView view) {
+		this.view = view;
+		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
 
-	public Assembler getAssembler() {
-
-		return assembler;
+	public IPoint3d computeBarycenter(){
+		ArrayList nodes = this.getAssembler().getModel().getNodesList();
+		ArrayList<Vertex> vertices = new ArrayList<Vertex>();
+		Iterator it = nodes.iterator();
+		int cont = 0;
+		while(it.hasNext()){
+			Node node = (Node)it.next();
+			Vertex v = new Vertex(""+cont++,node.getPoint());
+			vertices.add(v);
+		}
+		this.baricenter = ComputationalGeometry.barycentre(vertices);
+		 
+		return this.baricenter.getCoords();
 	}
-
-	/**
-	 * The method set LearnView 
-	 * @param newView a new LearnView 
-	 */
-	public IView getView( ) {
-		return this.view;
-	}
-
-	/**
-	 * The method get LearnView 
-	 * @param newView a new LearnView 
-	 */
-	public void setView(LearnView newView){
-		this.view = newView;
-	}
+	
 	public void add(Object arg0) {
 		// TODO Auto-generated method stub
 
 	}
 
 	public void compose() {
-		nodes = new ArrayList<Draw>();
-		elements = new ArrayList<Draw>();
-		equations = new ArrayList<Draw>();
-
-		Node node;
-		Point2D po;
-		Point p;
-		Iterator it = model.getNodesList().iterator();
+		Iterator it = composers.iterator();
 		while(it.hasNext()){
-			node = (Node)it.next();
-			po = new Point2D.Double(node.getPoint().x, node.getPoint().y);
-			p = view.getDrawingArea().getViewPoint(po);
-			nodes.add(new PointDraw(p, node));	
-		}
-
-		Element element;
-		it = model.getElementsList().iterator();
-		while(it.hasNext()){
-			element = (Element)it.next();
-			Iterator incid = element.getIncidence().iterator();
-			ArrayList<Point> points = new ArrayList<Point>();
-
-			while(incid.hasNext()){
-				node = (Node) incid.next();
-				po = new Point2D.Double(node.getPoint().x, node.getPoint().y);
-				p = view.getDrawingArea().getViewPoint(po);
-				points.add(p);
+			Composable composable =	(Composable)it.next();
+			if(composable.isOn()){
+				composable.compose();
 			}
-			elements.add(new FaceDraw(points, element));
 		}
-
-//		ListIterator femnodes = model.getNodesList().listIterator();
-//		while (femnodes.hasNext()) {
-//			node = (Node) femnodes.next();
-//			if(node.getNodeValues(node.DOF_LABELS)!=null){
-//				StringPointValues doflabels = (StringPointValues)node.getNodeValues(node.DOF_LABELS);
-//				IntPointValues equs = (IntPointValues)node.getNodeValues(node.EQUATIONS);
-//
-//				for(int i = 0;i<doflabels.getSize();i++){
-//					if(doflabels.getStringPointValue(i).equals("Dx")){
-//						//Fx equations
-//						if (equs.getIntPointValue(i) > 0) {
-//							Draw draw = new EquationsDraw.Out();
-//							draw.setRepresents(node);
-//							((EquationsDraw) draw).setValue(10);
-//							draw.setAngle(node.getAngle() * Math.PI / 180);
-//							draw.setLabel(String.valueOf(equs.getIntPointValue(i)));
-//							equations.add(draw);
-//						}
-//					}
-//					if(doflabels.getStringPointValue(i).equals("Dy")){
-//						//Fx equations
-//						if (equs.getIntPointValue(i) > 0) {
-//							Draw draw = new EquationsDraw.Out();
-//							draw.setRepresents(node);
-//							((EquationsDraw) draw).setValue(10);
-//							draw.setAngle(Math.toRadians(90) + node.getAngle() * Math.PI
-//									/ 180);
-//							draw.setLabel(String.valueOf(equs.getIntPointValue(i)));
-//							equations.add(draw);
-//						}
-//					}
-//				}
-//			}
-//			//End of adding equations
-//		}
-
-	}//end of comnpose
+	}
 
 	public boolean contains(Point2D p2d) {
-		Point p = view.getDrawingArea().getViewPoint(p2d);
-        Draw draw;
+		boolean b = false; 
+		Iterator it = composers.iterator();
+		while(it.hasNext()){
+			((Composable)it.next()).contains(p2d);
+		}
 		
-        ListIterator pts = nodes.listIterator();
-        while(pts.hasNext()) {
-            draw = (Draw)pts.next();
-            if (draw.contains(p))
-            {
-                return true;
-            }
-        }
-		return false;
+		return b;
 	}
+	
 	public boolean contains(IPoint3d p3d) {
-		IPoint3d p;
-        ListIterator itr = model.getNodesList().listIterator();
-        while(itr.hasNext())
-        {
-            p = ((Node)itr.next()).getPoint();
-            if ((p.x == p3d.x) & (p.y == p3d.y) & (p.z == p3d.z))
-            {
-            	return true;
-            }
-        }
+//		IPoint3d p;
+//        ListIterator itr = model.getNodesList().listIterator();
+//        while(itr.hasNext())
+//        {
+//            p = ((Node)itr.next()).getPoint();
+//            if ((p.x == p3d.x) & (p.y == p3d.y) & (p.z == p3d.z))
+//            {
+//            	return true;
+//            }
+//        }
 		return false;
 	}
+	
 	public void draw(Graphics2D g) {
-		ListIterator elms = elements.listIterator();
-		while(elms.hasNext()) {
-			FaceDraw ed = (FaceDraw)elms.next();
-			ed.setFaceColor(((LearnViewState)view.getViewState()).elementColor);
-			ed.draw(g);
+		Composable composable;
+		Iterator it = composers.iterator();
+		while(it.hasNext()){
+			composable = (Composable)it.next();
+			if(composable.isOn()){
+				composable.draw(g);
+			}
 		}
-
-//		Node no;
-//		// Draws equations
-//		g.setColor(((LearnViewState)this.view.getViewState()).equationsColor);
-//		ListIterator ea = equations.listIterator();
-//		while (ea.hasNext()) {
-//			EquationsDraw eqDraw = (EquationsDraw) ea.next();
-//			no = (Node) eqDraw.getRepresents();
-//			IPoint3d p3 = no.getPoint();
-//			eqDraw.setLocation(this.view.getDrawingArea().getViewPoint(
-//					new Point2D.Double(p3.x, p3.y)));
-//			eqDraw.draw(g);
-//		}
-
-
-		g.setColor(((LearnViewState)view.getViewState()).pointColor);
-		ListIterator pts = nodes.listIterator();
-		while(pts.hasNext()) {
-			PointDraw pd = (PointDraw)pts.next();
-			pd.setScale(((LearnViewState)view.getViewState()).nodeSize);
-			pd.draw(g);
-		}
-
 	}
+	
 	public void fit() {
 		
 		Rectangle2D.Double limits = findMinMax();
@@ -275,13 +155,14 @@ public class LearnController implements Controller{
 		limits.y = limits.y;
 		limits.width =  limits.width;
 		limits.height = limits.height;
+		((LearnView)this.view).getViewState().setLimits(limits);
 		((LearnView)this.view).getDrawingArea().setZoom(limits);
-		
 	}
 	
+	@SuppressWarnings("unchecked")
 	public Rectangle2D.Double findMinMax(){
 		
-		ArrayList< Node> nodesList = this.model.getNodesList();
+		ArrayList<Node> nodesList = this.assembler.getModel().getNodesList();
 		IPoint3d pI = nodesList.get(0).getPoint();
 		
 		double xMin = pI.x;
@@ -291,6 +172,7 @@ public class LearnController implements Controller{
 		
 		Iterator<Node> it = nodesList.iterator();
 		while(it.hasNext()){
+			
 			Node temp = it.next();
 			
 			if(temp.getPoint().x>xMax){
@@ -318,9 +200,8 @@ public class LearnController implements Controller{
 		// TODO Auto-generated method stub
 		return null;
 	}
-	public ArrayList getSelection() {
-		// TODO Auto-generated method stub
-		return null;
+	public ArrayList<Object> getSelection() {
+		return this.selections;
 	}
 	public boolean isSelected() {
 		// TODO Auto-generated method stub
@@ -343,56 +224,13 @@ public class LearnController implements Controller{
 		return null;
 	}
 	public void select(Point p) {
-		Draw draw;
-        int index;
-
-        ListIterator pts = nodes.listIterator();
-        while(pts.hasNext()) 
-        {
-            draw = (Draw)pts.next();
-            if (draw.contains(p))
-            { 
-                if (draw.isSelected())
-                {
-                    draw.setSelected(false);
-                    index = selections.indexOf(draw.getRepresents());
-                    selections.remove(index);
-                    return;
-                }
-                else
-                {
-                    draw.setSelected(true);
-                    selections.add(draw.getRepresents());
-                    return;
-                }
-            }
-        }
-        
-        ListIterator elms = elements.listIterator();
-        while(elms.hasNext()) 
-        {
-            draw = (Draw)elms.next();
-            if (draw.contains(p))
-            { 
-                if (draw.isSelected())
-                {
-                    draw.setSelected(false);
-                    index = selections.indexOf(draw.getRepresents());
-                    selections.remove(index);
-                    return;
-                }
-                else
-                {
-                    draw.setSelected(true);
-                    selections.add(draw.getRepresents());
-                    return;
-                }
-            }
-        }
-        
-        this.view.getDrawingArea().repaint();
-
+		Iterator it = this.composers.iterator();
+		while(it.hasNext()) 
+		{
+			((Composable)it.next()).select(p, this.selections);
+		}
 	}
+	
 	public void selectAll() {
 		// TODO Auto-generated method stub
 
@@ -401,4 +239,66 @@ public class LearnController implements Controller{
 		// TODO Auto-generated method stub
 
 	}
+	
+	public ArrayList<Composable> getComposers() {
+		return composers;
+	}
+	
+	public void setComposers(ArrayList<Composable> composers) {
+		this.composers = composers;
+	}
+	
+	public void addComposer(Composable c){
+		this.composers.add(c);
+	}
+	
+	public Assembler getAssembler() {
+		return assembler;
+	}
+
+	public void setAssembler(Assembler assembler) {
+		this.assembler = assembler;
+		this.assembler.init();
+		computeBarycenter();
+	}
+
+	public IView getView() {
+		return view;
+	}
+
+	public void setView(IView view) {
+		this.view = view;
+	}
+
+	public Vertex getBaricenter() {
+		return baricenter;
+	}
+
+	public void setBaricenter(Vertex baricenter) {
+		this.baricenter = baricenter;
+	}
+	
+	public Composable getComposer(String label){
+		Iterator it = this.composers.iterator();
+		while(it.hasNext()){
+			Composable c = (Composable)it.next();
+			if(c.getLabel().trim().equals(label)){
+				return c;
+			}
+		}
+		return null;
+	}
+	
+	public void removeComposer(String label){
+		Iterator it = this.composers.iterator();
+		while(it.hasNext()){
+			Composable c = (Composable)it.next();
+			if(c.getLabel().trim().equals(label)){
+				this.composers.remove(c);
+				break;
+			}
+		}
+	}
+	
+//************************************************************************************************************************************
 }
