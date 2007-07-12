@@ -67,22 +67,22 @@ public class RestraintsComposer implements Composable{
 				
 				for(int j=0;j<labels.getSize();j++){
 					//adding supports and springs
-					if(labels.getStringPointValue(j).equals("Dx")){
+					if(labels.getStringPointValue(j).equals("Dx") && pv.getBooleanPointValue(j)){
 						Rdx = true;
 					}
-					if(labels.getStringPointValue(j).equals("Dy")){
+					if(labels.getStringPointValue(j).equals("Dy") && pv.getBooleanPointValue(j)){
 						Rdy = true;
 					}
-					if(labels.getStringPointValue(j).equals("Dz")){
+					if(labels.getStringPointValue(j).equals("Dz") && pv.getBooleanPointValue(j)){
 						Rdz = true;
 					}
-					if(labels.getStringPointValue(j).equals("Rx")){
+					if(labels.getStringPointValue(j).equals("Rx") && pv.getBooleanPointValue(j)){
 						Rrx = true;
 					}
-					if(labels.getStringPointValue(j).equals("Ry")){
+					if(labels.getStringPointValue(j).equals("Ry") && pv.getBooleanPointValue(j)){
 						Rry = true;
 					}
-					if(labels.getStringPointValue(j).equals("Rz")){
+					if(labels.getStringPointValue(j).equals("Rz") && pv.getBooleanPointValue(j)){
 						Rrz = true;
 					}
 				}
