@@ -26,6 +26,7 @@ public class ElementsComposer implements Composable{
 	private ArrayList<Draw> elements  = new ArrayList<Draw>();
 	private GeometricTransformation geoTransform;
 	private boolean isOn = true;
+	public static final String ELEMENTS_COMPOSER = "ELEMENTS_COMPOSER";
 	
 	public ElementsComposer(){
 		
@@ -145,8 +146,9 @@ public class ElementsComposer implements Composable{
 		this.isOn = isOn;
 	}
 
+	@SuppressWarnings("static-access")
 	public String getLabel() {
-		return "ElementComposer";
+		return this.ELEMENTS_COMPOSER;
 	}
 
 	

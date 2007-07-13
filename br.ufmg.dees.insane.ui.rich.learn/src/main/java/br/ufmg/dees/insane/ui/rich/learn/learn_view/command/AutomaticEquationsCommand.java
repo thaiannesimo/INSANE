@@ -45,7 +45,7 @@ public class AutomaticEquationsCommand implements Command {
 
 	/** Creates new AutomaticEquationsCommand */
 	public AutomaticEquationsCommand(InternalInterfaceLearn parent) {
-		this.parent = (InternalInterfaceLearn) parent;
+		this.parent = parent;
 	}
 	
 	/** Creates new AutomaticEquationsCommand */
@@ -57,7 +57,7 @@ public class AutomaticEquationsCommand implements Command {
 
 	/** Execute method. */
 	public void execute() {
-		((LearnController)parent.getView().getController()).removeComposer("EquationComposer");
+		((LearnController)parent.getView().getController()).removeComposer(EquationComposer.EQUATIONS_COMPOSER);
 		EquationComposer equationComposer = new EquationComposer(parent.getView(),parent.getAssembler());
 		equationComposer.setIsOn(true);
 		((LearnController)parent.getView().getController()).addComposer(equationComposer);

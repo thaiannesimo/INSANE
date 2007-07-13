@@ -25,6 +25,7 @@ public class NodesComposer implements Composable{
 	private ArrayList<Draw> nodes  = new ArrayList<Draw>();
 	private GeometricTransformation geoTransform;
 	private boolean isOn = true;
+	public static final String NODES_COMPOSER = "NODES_COMPOSER";
 	
 	public NodesComposer(){
 		
@@ -75,30 +76,29 @@ public class NodesComposer implements Composable{
 
 	public void select(Point p,ArrayList<Object> selections) {
 		Draw draw;
-      int index;
+        int index;
 
-      ListIterator pts = nodes.listIterator();
-      while(pts.hasNext()) 
-      {
-          draw = (Draw)pts.next();
-          if (draw.contains(p))
-          { 
-              if (draw.isSelected())
-              {
-                  draw.setSelected(false);
-                  index = selections.indexOf(draw.getRepresents());
-                  selections.remove(index);
-                  return;
-              }
-              else
-              {
-                  draw.setSelected(true);
-                  selections.add(draw.getRepresents());
-                  return;
-              }
-          }
-      }
-		
+        ListIterator pts = nodes.listIterator();
+        while(pts.hasNext()) 
+        {
+            draw = (Draw)pts.next();
+            if (draw.contains(p))
+            { 
+                if (draw.isSelected())
+                {
+                    draw.setSelected(false);
+                    index = selections.indexOf(draw.getRepresents());
+                    selections.remove(index);
+                    return;
+                }
+                else
+                {
+                    draw.setSelected(true);
+                    selections.add(draw.getRepresents());
+                    return;
+                }
+            }
+        }
 	}
 	
 	public boolean contains(Point2D p2d){
@@ -140,8 +140,9 @@ public class NodesComposer implements Composable{
 		this.isOn = isOn;
 	}
 
+	@SuppressWarnings("static-access")
 	public String getLabel() {
-		return "NodesComposer";
+		return this.NODES_COMPOSER;
 	}
 
 //*********************************************************************************************************************
