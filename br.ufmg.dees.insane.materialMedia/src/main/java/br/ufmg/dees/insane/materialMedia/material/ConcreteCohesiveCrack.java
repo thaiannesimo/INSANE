@@ -23,6 +23,11 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 	 * The tensile strength for this material.
 	 */
 	public final String TENSILE_STRENGTH = "TENSILE_STRENGTH";
+	
+	/**
+	 * The initial crack shear stiffness for this material.
+	 */
+	public final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
 
 	/**
 	 * 

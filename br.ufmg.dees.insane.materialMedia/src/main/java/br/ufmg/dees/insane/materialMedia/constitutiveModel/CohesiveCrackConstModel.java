@@ -29,6 +29,8 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -54,10 +56,21 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
      */
     public final String KAPA = "KAPA";
     
+    public final String ISLOADING = "ISLOADING";
+    
     /**
      * The initial crack shear stifness used in this constitutive model.
      */
     public final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#getLabel()
+	 */
+	@Override
+	public String getLabel() {
+		// TODO Auto-generated method stub
+		return "CohesiveCrackConstModel";
+	}
 
 	/**
 	 * 
@@ -72,8 +85,8 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap cv) {
 		// TODO Auto-generated method stub
-		double loadFunction = this.getLoadFunction(cv);
-		if(loadFunction >= 0)
+		//double loadFunction = this.getLoadFunction(cv);
+		if((Boolean)cv.get(this.ISLOADING))
 			return this.mountCt(am, mat, cv);
 		else
 			return this.mountCs(am, mat, cv);
@@ -92,8 +105,8 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 		double d_init = this.getInitialCrackShearStiffness(cv);
 		double t11 = -(Math.pow(f_t, 2.0)/G_f)*Math.exp(-(f_t/G_f)*kapa);
 		double t22 = d_init;
-		T.setElement(0, 0, t11);
-		T.setElement(1, 1, t22);
+		T.setElement(0, 0, t22);
+		T.setElement(1, 1, t11);
 		return T;
 	}
 
@@ -110,8 +123,8 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 		double d_init = this.getInitialCrackShearStiffness(cv);
 		double t11 = (f_t/kapa)*Math.exp(-(f_t/G_f)*kapa);
 		double t22 = d_init;
-		T.setElement(0, 0, t11);
-		T.setElement(1, 1, t22);
+		T.setElement(0, 0, t22);
+		T.setElement(1, 1, t11);
 		return T;
 	}
 
@@ -149,6 +162,35 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	}
 
 	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 */
+	@SuppressWarnings("unchecked")
+	@Override
+	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap cv, HashMap pr) {
+		// TODO Auto-generated method stub
+		IVector t = new IVector(2);
+		t.zero();
+		double G_f = ((ConcreteCohesiveCrack)mat).getMaterialValues("FRACTURE_ENERGY");
+		double f_t = ((ConcreteCohesiveCrack)mat).getMaterialValues("TENSILE_STRENGTH");
+		double updatedKapa = e.getElement(1);
+		double d_init = this.getInitialCrackShearStiffness(cv);
+		double t11 = (f_t)*Math.exp(-(f_t/G_f)*updatedKapa);
+		double t22 = d_init;
+		t.setElement(0, t22);
+		t.setElement(1, t11);
+//		double oldKapa = this.getKapa(cv);
+//		if(updatedKapa >= oldKapa){
+//			cv.put(this.ISLOADING, new Boolean(true));
+//		}
+//		else{
+//			cv.put(this.ISLOADING, new Boolean(false));
+//		}
+		cv.put(this.KAPA, updatedKapa);
+		cv.put(this.COHESIVE_CRACK_DISPLACEMENTS, e);
+		return t;
+	}
+
+	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel)
 	 */
 	public void check(ContinuousPointModel am)
@@ -163,7 +205,6 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	public void init(HashMap previous, HashMap cv, ContinuousPointModel am,
 			Material mat) {
 		// TODO Auto-generated method stub
-
 	}
 	
 	/**
@@ -255,6 +296,71 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	public void update(HashMap previous, HashMap vm) {
 		previous.put(this.COHESIVE_CRACK_DISPLACEMENTS, vm.get(this.COHESIVE_CRACK_DISPLACEMENTS));
 		previous.put(this.KAPA, vm.get(this.KAPA));
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#getNumberOfPreviousVariables()
+	 */
+	@Override
+	public int getNumberOfPreviousVariables() {
+		// TODO Auto-generated method stub
+		return 2;
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#getNumberOfVariables()
+	 */
+	@Override
+	public int getNumberOfVariables() {
+		// TODO Auto-generated method stub
+		return 3;
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
+	 */
+	@Override
+	public void check(AnalysisModel am) throws AnalysisModelNotValid {
+		// TODO Auto-generated method stub
+		if (!(am instanceof PlaneStrain ||
+	        	am instanceof PlaneStress)	) {
+	            throw new AnalysisModelNotValid(this.getLabel()+" and "+am.getLabel());
+	        }
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#check(br.ufmg.dees.insane.materialMedia.material.Material)
+	 */
+	@Override
+	public void check(Material mat) throws MaterialNotValid {
+		// TODO Auto-generated method stub
+		if (!(mat instanceof ConcreteCohesiveCrack)) {
+            throw new MaterialNotValid(this.getLabel()+" and "+mat.getClass());
+        }
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
+	 */
+	@SuppressWarnings("unchecked")
+	@Override
+	public void init(HashMap previous, HashMap cv, AnalysisModel am, Material mat) {
+		// TODO Auto-generated method stub
+		try {
+			this.check(am);
+			this.check(mat);
+		} catch (AnalysisModelNotValid e) {
+			e.printStackTrace();
+		}catch (MaterialNotValid e) {
+			e.printStackTrace();
+		}
+		previous.put(this.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
+		previous.put(this.KAPA, new Double(0.0));
+		previous.put(this.ISLOADING, new Boolean(true));
+		cv.put(this.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
+		cv.put(this.KAPA, new Double(0.0));
+		cv.put(this.INITIAL_CRACK_SHEAR_STIFFNESS, ((ConcreteCohesiveCrack)mat).getMaterialValues(this.INITIAL_CRACK_SHEAR_STIFFNESS));
+		cv.put(this.ISLOADING, new Boolean(true));
 	}
 
 }
