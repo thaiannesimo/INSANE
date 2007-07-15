@@ -1169,4 +1169,83 @@ Inverts matrix m1 and places the new values into this matrix.
 		  inv.mul(ATA.inverse(),AT);
 	      return inv;
 	 }
+	 
+	 /**
+	  * If the number of rows of this matrix is equal the number of
+	  * rows of provided follower matrix, then attaches the
+	  * provided matrix (follower) at right side of this matrix.
+	  * @param follower The provided matrix to append at right side
+	  * of this matrix.
+	  */
+	 public void followedByAtRight(IMatrix follower){
+		 IMatrix answer = null;
+		 if(this.numRow == 1 && this.numCol == 1){
+			 if(follower != null){
+				 this.setSize(follower.numRow, follower.numCol);
+				 answer = (IMatrix) follower.clone();
+			 }
+		 }
+		 else{
+			 if(follower == null)
+				 answer = (IMatrix) this.clone();
+			 else{
+				 assert this.numRow == follower.numRow : "The number of rows don't matches!";
+				 
+				 int rows = follower.getNumRow();
+				 int cols = follower.getNumCol();
+				 answer = new IMatrix(this.getNumRow(),this.getNumCol() + cols);
+				 
+				 for(int i=0; i<this.numRow; i++)
+					 for(int j=0; j<this.numCol; j++)
+						 answer.setElement(i, j, this.getElement(i, j));
+				 
+				 for(int i=0; i<rows; i++)
+					 for(int j=0; j<cols; j++)
+						 answer.setElement(i, this.numCol+j, follower.getElement(i, j)); 
+				 
+				 this.setSize(this.numRow, this.numCol + cols);
+			 } 
+		 }
+		 this.set(answer);
+	 }
+	 
+	 /**
+	  * If the number of columns of this matrix is equal the number of
+	  * columns of provided follower matrix, then attaches the
+	  * provided matrix (follower) at lower side of this matrix.
+	  * @param follower The provided matrix to append at bottom
+	  * of this matrix.
+	  */
+	 public void followedByBottom(IMatrix follower){
+		 IMatrix answer = null;
+		 if(this.numRow == 1 && this.numCol == 1){
+			 if(follower != null){
+				 this.setSize(follower.numRow, follower.numCol);
+				 answer = (IMatrix) follower.clone();
+			 }
+		 }
+		 else{
+			 if(follower == null)
+				 answer = (IMatrix) this.clone();
+			 else{
+				 assert this.numCol == follower.numCol : "The number of columns don't matches!";
+				 
+				 int rows = follower.getNumRow();
+				 int cols = follower.getNumCol();
+				 answer = new IMatrix(this.getNumRow() + rows, this.getNumCol());
+				 
+				 for(int i=0; i<this.numRow; i++)
+					 for(int j=0; j<this.numCol; j++)
+						 answer.setElement(i, j, this.getElement(i, j));
+				 
+				 for(int i=0; i<rows; i++)
+					 for(int j=0; j<cols; j++)
+						 answer.setElement(this.numRow + i, j, follower.getElement(i, j)); 
+				 
+				 this.setSize(this.numRow + rows, this.numCol);
+			 } 
+		 }
+		 this.set(answer);
+	 }
+	 
 }

@@ -597,4 +597,38 @@ public class IVector implements Serializable, Cloneable {
 		return d;
 	}
 	
+	/**
+	  * Attaches the provided vector (follower) at lower side of this vector.
+	  * @param follower The provided vector to append at bottom
+	  * of this vector.
+	  */
+	 public void followedByBottom(IVector follower){
+		 IVector answer = null;
+		 if(this.size == 0){
+			 if(follower != null){
+				 this.setSize(follower.getSize());
+				 answer = (IVector) follower.clone();
+			 }
+		 }
+		 else{
+			 if(follower == null)
+				 answer = (IVector) this.clone();
+			 else{
+				 assert this.size == follower.size : "The number of columns don't matches!";
+				 
+				 int rows = follower.getSize();
+				 answer = new IVector(this.getSize() + rows);
+				 
+				 for(int i=0; i<this.size; i++)
+					 answer.setElement(i, this.getElement(i));
+				 
+				 for(int i=0; i<rows; i++)
+						 answer.setElement(this.size + i, follower.getElement(i)); 
+				 
+				 this.setSize(this.getSize() + rows);
+			 } 
+		 }
+		 this.set(answer);
+	 }
+	
 }
