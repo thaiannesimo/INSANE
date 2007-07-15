@@ -27,20 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
 
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.ListIterator;
-
-import br.ufmg.dees.insane.commons.view.CmdButton;
-import br.ufmg.dees.insane.draw.GaussPointDraw;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /**
 *
@@ -51,8 +38,8 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 public class MatricialShapeDialog {
 	
 	private static final long serialVersionUID = 1L;
-	private InternalInterfaceLearn parent;
-	private FemModel fmodel;
+	//private InternalInterfaceLearn parent;
+	//private FemModel fmodel;
 	private MatrixViewTableDialog dlg;
 	
 	/**
@@ -62,48 +49,49 @@ public class MatricialShapeDialog {
 	 * 
 	 */
 	public MatricialShapeDialog(InternalInterfaceLearn parent) {
-		this.parent = parent;
-		fmodel = (FemModel) ((LearnController)parent.getView().getController()).getAssembler().getModel();
-		IMatrix N;
-		
-		//columns
-		int ngdl  = fmodel.getElementsList().get(0).getNumberOfDegreesOfFreedom();
-		//lines
-		//int nl = fmodel.getElementsList().get(0).getAnalysisModel().getDOFLabels().size();
-		
-		dlg = new MatrixViewTableDialog("Shape Matrix", ngdl);
-		
-        //Number Format
-		DecimalFormat fmt = new DecimalFormat();
-        DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-        fsym.setDecimalSeparator('.');
-        fmt.setDecimalFormatSymbols(fsym);
-        fmt.applyPattern("0.000E00");
-		
-		ArrayList sel = this.parent.getView().getController().getSelection();
-		ListIterator selLI = sel.listIterator();
-		while(selLI.hasNext()){
-		    GaussPointDraw ipd = (GaussPointDraw)selLI.next();
-			IntegrationPoint ip = (IntegrationPoint)ipd.getRepresents();
-			Element pelm = (Element)ipd.getOwner();
-			N = pelm.getAnalysisModel().getStateVariableOperator(null, pelm.getShape().getShapeFunction(null, null), null);			
-			CmdButton[][] nMatrix = new CmdButton[N.getNumRow()][N.getNumCol()];
-			//double[][] nMatrix = new double[N.getNumRow()][N.getNumCol()];
-			for(int i =0; i< N.getNumRow(); i++)
-				for(int j=0; j<N.getNumCol(); j++)
-					nMatrix[i][j]=  new CmdButton(String.valueOf(fmt.format(N.getElement(i,j))));
-			
-			String[] colNames = new String[N.getNumCol()];
-			int cont =0;
-			for(int l=0; l<pelm.getIncidence().size(); l++){
-			    String node = ((Node)pelm.getIncidence().get(l)).getLabel();
-			    colNames[cont] = node;
-			    colNames[cont+1] = node;
-			    cont+=ngdl;
-			}
-			
-			dlg.addOutputTable(pelm.getLabel()+"->"+ip,colNames,nMatrix);
-		}
+//		this.parent = parent;
+//		fmodel = (FemModel) ((LearnController)parent.getView().getController()).getAssembler().getModel();
+//		IMatrix N;
+//		
+//		//columns
+//		int ngdl  = fmodel.getElementsList().get(0).getNumberOfDegreesOfFreedom();
+//		//lines
+//		//int nl = fmodel.getElementsList().get(0).getAnalysisModel().getDOFLabels().size();
+//		
+//		dlg = new MatrixViewTableDialog("Shape Matrix", ngdl);
+//		
+//        //Number Format
+//		DecimalFormat fmt = new DecimalFormat();
+//        DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+//        fsym.setDecimalSeparator('.');
+//        fmt.setDecimalFormatSymbols(fsym);
+//        fmt.applyPattern("0.000E00");
+//		
+//		ArrayList sel = this.parent.getView().getController().getSelection();
+//		ListIterator selLI = sel.listIterator();
+//		while(selLI.hasNext()){
+//			Element elm = (Element) selLI.next();
+//		    GaussPointDraw ipd = (GaussPointDraw)elm;
+//			IntegrationPoint ip = (IntegrationPoint)ipd.getRepresents();
+//			Element pelm = (Element)ipd.getOwner();
+//			N = pelm.getAnalysisModel().getStateVariableOperator(null, pelm.getShape().getShapeFunction(null, null), null);			
+//			CmdButton[][] nMatrix = new CmdButton[N.getNumRow()][N.getNumCol()];
+//			//double[][] nMatrix = new double[N.getNumRow()][N.getNumCol()];
+//			for(int i =0; i< N.getNumRow(); i++)
+//				for(int j=0; j<N.getNumCol(); j++)
+//					nMatrix[i][j]=  new CmdButton(String.valueOf(fmt.format(N.getElement(i,j))));
+//			
+//			String[] colNames = new String[N.getNumCol()];
+//			int cont =0;
+//			for(int l=0; l<pelm.getIncidence().size(); l++){
+//			    String node = ((Node)pelm.getIncidence().get(l)).getLabel();
+//			    colNames[cont] = node;
+//			    colNames[cont+1] = node;
+//			    cont+=ngdl;
+//			}
+//			
+//			dlg.addOutputTable(pelm.getLabel()+"->"+ip,colNames,nMatrix);
+//		}
     }
 		
     public int showDialog(){

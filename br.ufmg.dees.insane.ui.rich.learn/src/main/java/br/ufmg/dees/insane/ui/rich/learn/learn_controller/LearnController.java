@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
@@ -151,10 +152,10 @@ public class LearnController implements Controller{
 	public void fit() {
 		
 		Rectangle2D.Double limits = findMinMax();
-		limits.x = limits.x;
-		limits.y = limits.y;
-		limits.width =  limits.width;
-		limits.height = limits.height;
+		limits.x = limits.x-0.15*limits.getWidth();
+		limits.y = limits.y-0.15*limits.getHeight();
+		limits.width =  1.15*limits.width;
+		limits.height = 1.15*limits.height;
 		((LearnView)this.view).getViewState().setLimits(limits);
 		((LearnView)this.view).getDrawingArea().setZoom(limits);
 	}
@@ -203,6 +204,29 @@ public class LearnController implements Controller{
 	public ArrayList<Object> getSelection() {
 		return this.selections;
 	}
+	
+	public ArrayList<Object> getNodesSelection() {
+		ArrayList<Object> nodesSelection = new ArrayList<Object>();
+		for(int count = 0; count < selections.size(); count++) 
+		{
+			if (selections.get(count) instanceof Node){
+				nodesSelection.add(selections.get(count));
+			}
+		}
+		return nodesSelection;
+	}
+	
+	public ArrayList<Object> getElementsSelection() {
+		ArrayList<Object> elementsSelection = new ArrayList<Object>();
+		for(int count = 0; count < selections.size(); count++) 
+		{
+			if (selections.get(count) instanceof Element){
+				elementsSelection.add(selections.get(count));
+			}
+		}
+		return elementsSelection;
+	}
+	
 	public boolean isSelected() {
 		// TODO Auto-generated method stub
 		return false;
@@ -236,7 +260,7 @@ public class LearnController implements Controller{
 
 	}
 	public void unSelectAll() {
-		// TODO Auto-generated method stub
+		selections.clear();
 
 	}
 	

@@ -41,14 +41,14 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
  */
 public class SetSpinMouseCommand implements Command {
     
-    private InternalInterfaceLearn intFrame;
+    private InternalInterfaceLearn parent;
 	
 //  ****************************************************************************
 	
     /** This constructor receives a desktop */
     public SetSpinMouseCommand(InternalInterfaceLearn parent)
     {
-    	this.intFrame = parent;   
+    	this.parent = parent;   
     } 
 
 //  ****************************************************************************
@@ -57,12 +57,13 @@ public class SetSpinMouseCommand implements Command {
 	* Prepares the Interface to receive data to add lines.
 	*/
     public void execute(){
-    	intFrame.getView().getDrawingArea().setDraggedCommand(new SpinMouseCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setReleasedCommand(new SetSpinMouseCommand(intFrame));
+    	parent.getView().getDrawingArea().setDraggedCommand(new SpinMouseCommand(parent));
+    	parent.getView().getDrawingArea().setReleasedCommand(new SetSpinMouseCommand(parent));
+    	parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
 		try{
 			Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinCursor.gif"));
 			Cursor c = Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String());
-			intFrame.getView().getDrawingArea().setCursor(c);
+			parent.getView().getDrawingArea().setCursor(c);
 		}catch(IndexOutOfBoundsException obe){
 			System.out.println(obe.toString());
 		}

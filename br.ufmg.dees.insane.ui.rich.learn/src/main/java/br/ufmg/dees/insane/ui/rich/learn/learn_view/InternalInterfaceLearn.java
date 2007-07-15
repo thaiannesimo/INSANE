@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_controller.RestraintsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.FitCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.GetMatricialShapeCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.NodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SelectCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationMouseCommand;
@@ -61,6 +62,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command showSelectedEquationsCmd = new ShowSelectedEquationsCommand(this);
 	private Command fitCmd = new FitCommand(this);
 	private Command getMatricialShapeCmd = new GetMatricialShapeCommand(this);
+	private Command nodeByNodeEquationsCmd = new NodeByNodeEquationsCommand(this);
 	
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
@@ -191,6 +193,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnDelete = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 		
 		
+	private static JToolBar toolBar3DNavigation = new JToolBar();	
+		private static CmdButton btnMove = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveIco16.gif")));
+		private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
+		private static CmdButton btnSpin = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
+		private static CmdButton btnRotation = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));	
+		
 	private static JToolBar toolBarEquations = new JToolBar();
 		private static CmdButton btnAutoEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Eq11.gif")));
 		private static CmdButton btnShowSelEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqSel.gif")));
@@ -246,11 +254,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnElementStrain = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
 		private static CmdButton btnElementDisplacements = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
 		private static CmdButton btnElementSolutionHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
-	
-		private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveIco16.gif")));
-		private static CmdButton scaleButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
-		private static CmdButton spinButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
-		private static CmdButton rotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
+		
 	
 // ****************************************************************************
 
@@ -318,7 +322,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	@Override
 	public int getModule() 
 	{
-		return InsaneConstants.MODULE_POSTPROCESSOR;
+		return InsaneConstants.MODULE_PROCESSOR;
 	}
 
 // ****************************************************************************
@@ -592,10 +596,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public void actionPerformed(ActionEvent evt) 
 	{
-		automaticEquationsCmd = new AutomaticEquationsCommand(this);
-		showSelectedEquationsCmd = new ShowSelectedEquationsCommand(this);
-		getMatricialShapeCmd = new GetMatricialShapeCommand(this);
-		fitCmd = new FitCommand(this);
 		CommandHolder obj = (CommandHolder)evt.getSource();
 		obj.getCommand().execute();
 	}
@@ -1058,7 +1058,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	@SuppressWarnings("unused")
 	private void setDimensionButtons(CmdButton btn) 
 	{
-		Dimension dim = new Dimension(50,70);
+		Dimension dim = new Dimension(28,28);
 		btn.setSize(dim);
 		btn.setPreferredSize(dim);
 		btn.setMinimumSize(dim);
@@ -1075,6 +1075,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		tbs.add(getToolBarFile());
 		tbs.add(getToolBarEdit());
 		tbs.add(getToolBarZoom());
+		tbs.add(getToolBar3DNavigation());
 		tbs.add(getToolBarEquations());
 		tbs.add(getToolBarDisplacements());
 
@@ -1116,7 +1117,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 // ****************************************************************************
 	
   	/** Makes the ToolBar File with its components.
-  	 * @return fileToolBar File ToolBar 
+  	 * @return toolBarFile File ToolBar 
   	 */
   	private JToolBar getToolBarFile()
   	{   
@@ -1145,7 +1146,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 // ****************************************************************************		
 	
   	/** Makes the ToolBar Edit with its components. 
-  	 * @return editToolBar Edit ToolBar
+  	 * @return toolBarEdit Edit ToolBar
   	 */
   	private JToolBar getToolBarEdit()
   	{   
@@ -1183,7 +1184,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 // ****************************************************************************		
 	
   	/** Makes the ToolBar Zoom with its components. 
-  	 * @return zoomToolBar Zoom ToolBar 
+  	 * @return toolBarZoom Zoom ToolBar 
   	 */
   	private JToolBar getToolBarZoom()
   	{   
@@ -1224,6 +1225,44 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   	}
   	
 // ****************************************************************************		
+	
+  	/** Makes the ToolBar 3D Navigation with its components. 
+  	 * @return toolBar3DNavigation 3D Navigation ToolBar 
+  	 */
+  	private JToolBar getToolBar3DNavigation()
+  	{   
+  		toolBar3DNavigation.removeAll();
+  		toolBar3DNavigation.setFloatable(true);
+  		
+  		toolBar3DNavigation.add(btnMove);
+  			setDimensionButtons(btnMove);
+			btnMove.setCommand(setMoveMouseCmd);
+			btnMove.removeListeners();
+			btnMove.addActionListener(this);
+   		
+   		toolBar3DNavigation.add(btnScale);
+   			setDimensionButtons(btnScale);
+	   		btnScale.setCommand(setScaleMouseCmd);
+	   		btnScale.removeListeners();
+	   		btnScale.addActionListener(this);
+   		
+   		toolBar3DNavigation.add(btnSpin);
+   			setDimensionButtons(btnSpin);
+	   		btnSpin.setCommand(setSpinMouseCmd);
+	   		btnSpin.removeListeners();
+	   		btnSpin.addActionListener(this);
+   		
+   		toolBar3DNavigation.add(btnRotation);
+   			setDimensionButtons(btnRotation);
+	   		btnRotation.setCommand(setRotationMouseCmd);
+	   		btnRotation.removeListeners();
+	   		btnRotation.addActionListener(this);
+  
+  		return toolBar3DNavigation;
+  		
+  	}
+  	
+// ****************************************************************************		
 
   	/** Makes the ToolBar Equations with its components. 
   	 * @return toolBarEquations Equations ToolBar 
@@ -1245,6 +1284,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   			btnShowSelEquations.addActionListener(this);
   
 	  	toolBarEquations.add(btnNBNEquations);
+	  		btnNBNEquations.setCommand(nodeByNodeEquationsCmd);
 	  		btnNBNEquations.removeListeners();
 	  		btnNBNEquations.addActionListener(this);
   
@@ -1383,26 +1423,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
    		
    		toolBarModelEquilibrium.removeAll();
    		toolBarModelEquilibrium.setFloatable(true);
-   		
-   		toolBarModelEquilibrium.add(moveButton);
-   		moveButton.setCommand(setMoveMouseCmd);
-   		moveButton.removeListeners();
-   		moveButton.addActionListener(this);
-   		
-   		toolBarModelEquilibrium.add(scaleButton);
-   		scaleButton.setCommand(setScaleMouseCmd);
-   		scaleButton.removeListeners();
-   		scaleButton.addActionListener(this);
-   		
-   		toolBarModelEquilibrium.add(spinButton);
-   		spinButton.setCommand(setSpinMouseCmd);
-   		spinButton.removeListeners();
-   		spinButton.addActionListener(this);
-   		
-   		toolBarModelEquilibrium.add(rotationButton);
-   		rotationButton.setCommand(setRotationMouseCmd);
-   		rotationButton.removeListeners();
-   		rotationButton.addActionListener(this);
    		
  	  	toolBarModelEquilibrium.add(btnModelEquilibrium);
  	  		btnModelEquilibrium.removeListeners();

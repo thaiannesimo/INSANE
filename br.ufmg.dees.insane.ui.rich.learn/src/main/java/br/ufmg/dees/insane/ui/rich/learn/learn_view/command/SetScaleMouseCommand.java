@@ -40,14 +40,14 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
  */
 public class SetScaleMouseCommand implements Command {
     
-    private InternalInterfaceLearn intFrame;
+    private InternalInterfaceLearn parent;
 	
 //  ****************************************************************************
 	
     /** This constructor receives a desktop */
     public SetScaleMouseCommand(InternalInterfaceLearn parent)
     {
-    	this.intFrame = parent;   
+    	this.parent = parent;   
     } 
 
 //  ****************************************************************************
@@ -57,13 +57,13 @@ public class SetScaleMouseCommand implements Command {
 	*/
     public void execute()
     {
-    	intFrame.getView().getDrawingArea().setDraggedCommand(new ScaleMouseCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setReleasedCommand(new SetScaleMouseCommand(intFrame));
-    	//intFrame.getView().getDrawingArea().setRightClickedCommand(new RedrawCommand(intFrame));
+    	parent.getView().getDrawingArea().setDraggedCommand(new ScaleMouseCommand(parent));
+    	parent.getView().getDrawingArea().setReleasedCommand(new SetScaleMouseCommand(parent));
+    	parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
     	
     	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleCursor16.gif"));
 		try{
-			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+			parent.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		}catch(IndexOutOfBoundsException obe){
 			System.out.println(obe.toString());
 		}

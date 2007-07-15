@@ -29,7 +29,7 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationComposer;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
@@ -57,11 +57,11 @@ public class AutomaticEquationsCommand implements Command {
 
 	/** Execute method. */
 	public void execute() {
-		((LearnController)parent.getView().getController()).removeComposer(EquationComposer.EQUATIONS_COMPOSER);
-		EquationComposer equationComposer = new EquationComposer(parent.getView(),parent.getAssembler());
-		equationComposer.setIsOn(true);
-		((LearnController)parent.getView().getController()).addComposer(equationComposer);
-		((LearnController) parent.getView().getController()).getAssembler().init();
+		((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
+		EquationsComposer equationsComposer = new EquationsComposer(parent.getView(),parent.getAssembler());
+		equationsComposer.setAllEquations(true);
+		equationsComposer.setIsOn(true);
+		((LearnController)parent.getView().getController()).addComposer(equationsComposer);
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();
 	}

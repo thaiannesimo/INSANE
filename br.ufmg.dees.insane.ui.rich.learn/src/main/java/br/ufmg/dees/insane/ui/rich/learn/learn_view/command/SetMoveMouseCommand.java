@@ -40,14 +40,14 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
  */
 public class SetMoveMouseCommand implements Command {
     
-    private InternalInterfaceLearn intFrame;
+    private InternalInterfaceLearn parent;
 	
 //  ****************************************************************************
 	
     /** This constructor receives a desktop */
     public SetMoveMouseCommand(InternalInterfaceLearn parent)
     {
-    	this.intFrame = parent;   
+    	this.parent = parent;   
     } 
 
 //  ****************************************************************************
@@ -57,11 +57,12 @@ public class SetMoveMouseCommand implements Command {
 	*/
     public void execute()
     {
-    	intFrame.getView().getDrawingArea().setDraggedCommand(new MoveMouseCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setReleasedCommand(new SetMoveMouseCommand(intFrame));
+    	parent.getView().getDrawingArea().setDraggedCommand(new MoveMouseCommand(parent));
+    	parent.getView().getDrawingArea().setReleasedCommand(new SetMoveMouseCommand(parent));
+    	parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
     	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveCursor.gif"));
 		try{
-			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+			parent.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		}catch(IndexOutOfBoundsException obe){
 			System.out.println(obe.toString());
 		}
