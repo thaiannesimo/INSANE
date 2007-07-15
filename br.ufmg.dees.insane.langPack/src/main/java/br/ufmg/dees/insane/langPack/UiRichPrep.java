@@ -85,23 +85,24 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		//Menu Modify
 		{"uiMnuModify", "Modify"},
-		{"uiParallel", "Parallel Copies..."},
-		{"uiMove", "Move Edges..."},
-		{"uiMoveNodes", "Move Vertex..."},
-		{"uiBreakAt", "Break at..."},
-		{"uiJoin", "Join Two Edges"},
+		{"uiParallel", "Parallel copies..."},
+		{"uiMove", "Move edges..."},
+		{"uiMoveNodes", "Move vertex..."},
+		{"uiBreakAt", "Break..."},
+		{"uiJoin", "Join"},
 		{"uiDivide", "Divide..."},
 		{"uiReflexion", "Reflexion..."},
 		{"uiRotation", "Rotation..."},
 		{"uiScale", "Scale..."},
 		{"uiRegion", "Make Region"},
-		{"uiMakeHole", "Insert hole"},
+		{"uiMakeHole", "Insert poligonal hole"},
 		{"uiMakeHoleCir", "Insert circular hole"},
+		{"uiMakeHoleRet", "Inserir retangular hole"},
 		{"uiRemoveHole", "Remove hole"},
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Inquiry"},
-		{"uiSelectElement", "Selected Element"},
+		{"uiSelectElement", "List"},
 		{"uiDistance", "Distance"},
 		{"uiPlanarSubdivision", "Planar Subdivision..."},
 		
@@ -115,7 +116,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiShowAxis", "XYZ Axis..."},
 		{"uiToolBars", "ToolBars"},
 		{"uiGridSpacing", "Grid..."},
-		{"uiDrawingArea", "Drawing Area..." },
+		{"uiDrawingArea", "Drawing area..." },
 		{"uiVEF","Vertex / Edge / Face..." },
 		{"uiColors", "Colors..."},
 			
@@ -123,8 +124,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMnuDraw", "Draw"},
 		{"uiVertex", "Point"},
 		{"uiEdge", "Line"},
-		{"uiFace", "Poligonal Face"},
-		{"uiFaceC", "Circular Face"},
+		{"uiFace", "Poligonal face"},
+		{"uiFaceC", "Circular face"},
 		{"uiPolyline", "PolyLine"},
 		{"uiRectangle", "Rectangle"},
 		{"uiQuadraticCurve", "Quadratic Curve"},
@@ -147,26 +148,26 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMnuSelect", "Select"},
 		{"uiSelect", "One by one"},
 		{"uiSelectByLine", "Select by Line"},
-		{"uiSelectByWindow", "Select by Window"},
-		{"uiSelectAllFaces", "Select All Faces"},
-		{"uiSelectAllEdges", "Select All Edges"},
-		{"uiSelectAllVertex", "Select All Vertex"},
-		{"uiSelectAll", "Select All"},
-		{"uiUnselectAll", "Unselect All"},
+		{"uiSelectByWindow", "Select by window"},
+		{"uiSelectAllFaces", "Select all faces"},
+		{"uiSelectAllEdges", "Select all Edges"},
+		{"uiSelectAllVertex", "Select all vertex"},
+		{"uiSelectAll", "Select all"},
+		{"uiUnselectAll", "Unselect all"},
 		
 		// Menu View
 		{"uiMnuView", "View"},
 		{"uiAddView", "Add a View"},
 		{"uiModelsAndViews", "Models and Views..."},
-		{"uiShowSelected", "Show Elements Selected"},
-		{"uiHideSelected", "Hide Elements Selected"},
-		{"uiShowAll", "Show All Elements"},
-		{"uiWindow", "Zoom Window"},
-		{"uiIn", "Zoom In"},
-		{"uiOut", "Zoom Out"},
-		{"uiExtents", "Zoom Extents"},
-		{"uiAll", "Zoom All"},
-		{"uiLast", "Zoom Previous"},
+		{"uiShowSelected", "Show only the selected"},
+		{"uiHideSelected", "Hide the selected"},
+		{"uiShowAll", "Show all"},
+		{"uiWindow", "Zoom window"},
+		{"uiIn", "Zoom in"},
+		{"uiOut", "Zoom out"},
+		{"uiExtents", "Zoom extents"},
+		{"uiAll", "Zoom all"},
+		{"uiLast", "Zoom previous"},
 		{"uiRedraw", "Redraw"},
 		{"uiProjectionXY", "Projection in XY plane"},
 		{"uiProjectionXZ", "Projection in XZ plane"},
@@ -221,6 +222,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgModelName_msg0", "New  Model"},
 		{"dlgModelName_msg1", "Model "},
 		{"dlgModelName_msg2", "Name:"},
+		{"dlgModelName_msg3", "Already exist a model with this name."},
 
 		
 		// Mirror Dialog
@@ -332,6 +334,46 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgColors_msg10", " Grid"},
 		
 		
+		
+		// BreakAt Dialog
+		{"dlgBreakAt_msg0", "Break at edge "},
+		{"dlgBreakAt_msg1", "Insert"},
+		{"dlgBreakAt_msg2", "Information"},
+		{"dlgBreakAt_msg3", "Features"},
+		{"dlgBreakAt_msg4", "Lenght"},
+		{"dlgBreakAt_msg5", "Start"},
+		{"dlgBreakAt_msg6", "End"},
+		{"dlgBreakAt_msg7", "Distance"},
+		{"dlgBreakAt_msg8", "Half"},
+		{"dlgBreakAt_msg9", "Reference"},
+		{"dlgBreakAt_msg10", "Start Vertex"},
+		{"dlgBreakAt_msg11", "End Vertex"},
+		{"dlgBreakAt_msg12", "Relative distance > edge's lenght."},
+		{"dlgBreakAt_msg13", "The value in not valid. Verify."},
+		{"dlgBreakAt_msg14", "The edge was broken."},
+		{"dlgBreakAt_msg15", "Select the edge to break."},
+		{"dlgBreakAt_msg16", "Break this edge at intersection."},
+
+
+		// OffSet Dialog
+		{"dlgOffSet_msg1", "Offset"},
+		{"dlgOffSet_msg2", "Distance (+/-)"},
+		{"dlgOffSet_msg3", "Num. de copies"},
+		{"dlgOffSet_msg4", "Features"},
+		{"dlgOffSet_msg5", "Offset:  Axis [ " },
+		{"dlgOffSet_msg6", " ]  /  Distance [ " },
+		{"dlgOffSet_msg7", "vertex overlap edges."},
+		{"dlgOffSet_msg8", "Axis"},
+		
+		
+		// Divide Dialog
+		{"dlgDivide_msg1", "Divide"},
+		{"dlgDivide_msg2", "Segments"},
+		{"dlgDivide_msg3", "Divide into"},
+		{"dlgDivide_msg4", "Features"},
+		{"dlgDivide_msg5", "Only insert vertex"},
+		{"dlgDivide_msg6", "Break at intersections"},
+		{"dlgDivide_msg7", "The value is not an integer."},
 		
 //------------------------------------------------------------------------------
 //                          Commands
@@ -468,7 +510,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMakeHole_msg7", "The hole was removed."},
 		{"cmdMakeHole_msg8", "Draw the circular hole."},
 		{"cmdMakeHole_msg9", "Instruction:" + "\n1- Select a face where the hole will be created." 
-            + "\n2- Draw the circular hole."},
+            + "\n2- Specify the center and radius of the circle."},
+    	{"cmdMakeHole_msg10", "Instruction:" + "\n1- Select a face where the hole will be created." 
+                + "\n2- Specify the rectangle."},
+        {"cmdMakeHole_msg11", "Rectangular Hole: specify the first corner or [ right button to exit]."},
+        {"cmdMakeHole_msg12", "Rectangular Hole: specify the other corner."},
+		{"cmdMakeHole_msg13", "Circular Hole: specify the center or [ right button to end ]."},
+		{"cmdMakeHole_msg14", "Circular Hole: specify the radius."},
 		
 		
 		// Command RemoveHole
@@ -476,6 +524,28 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdRemoveHole_msg1", "The hole was removed."},
 		{"cmdRemoveHole_msg2", "The indicated region don't represents a hole."},
 		
+		
+		// Draw Frame
+		{"cmdDrawFrame_msg1", "Frame drawed: Columns= " },
+		{"cmdDrawFrame_msg2", "  Levels= "},
+		{"cmdDrawFrame_msg3", "  Z Planes = "},
+		{"cmdDrawFrame_msg4", "  Width= "},
+		{"cmdDrawFrame_msg5", "  Height= "},
+		{"cmdDrawFrame_msg6", "  Deep= "},
+		{"cmdDrawFrame_msg7", "Edges are overlaping (at all: "},
+		{"cmdDrawFrame_msg8", " ) and won't be generated."},
+		
+		
+		// Command Open
+		{"cmdOpen_msg1", "File opened:  "},
+		{"cmdOpen_msg2", "The file"},
+		{"cmdOpen_msg3", "already is open."},
+		{"cmdOpen_msg4", "The file cant't be opened."},
+		{"cmdOpen_msg5", "dont't exist."},
+		
+		// Command Close
+		{"cmdClose_msg1", "The model "},
+		{"cmdClose_msg2", "was closed. "},
 
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

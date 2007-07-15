@@ -54,7 +54,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.geometry.Arc;
-import br.ufmg.dees.insane.util.geometry.ArcTools;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
@@ -75,7 +74,7 @@ public class FaceTools {
 	public static LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList)
 	{
 		// ETAPA 1:
-		// Monta uma lista com os vï¿½rtices, na sequï¿½ncia em que as arestas
+		// Monta uma lista com os vértices, na sequência em que as arestas
 		// foram selecionadas. O primeiro vertice eh o vStart da primeira
 		// aresta.
 		Vertex vFirst = null;
@@ -142,9 +141,9 @@ public class FaceTools {
 
 		//......................................................................
 		// ETAPA 2:
-		// Monta a lista de half edges que irï¿½o compor o Loop da face.
-		// ï¿½ calculado o produto vetorial para verificar o sentido
-		// que as arestas foram selecionadas (horï¿½rio ou anti-horï¿½rio).
+		// Monta a lista de half edges que irão compor o Loop da face.
+		// É calculado o produto vetorial para verificar o sentido
+		// que as arestas foram selecionadas (horário ou anti-horário).
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		Vertex vI, vF;
@@ -372,9 +371,10 @@ public class FaceTools {
 					Point pc = InquiryView.getPointTransformed(view,arcCurve.getCenter());
 					Point ps = InquiryView.getPointTransformed(view, arcCurve.getStart());
 					Point pe = InquiryView.getPointTransformed(view, arcCurve.getEnd());
+					Point ax = InquiryView.getPointTransformed(view, arcCurve.getAuxiliarPoint());
 					
-					Shape arcShape = ArcTools.getPreviousArcShape(pc, ps, pe);
-					gPath.append(arcShape, true);
+					Shape arcShape = ArcTools.getPreviousArcShape(pc, ps, pe, ax);
+					gPath.append(arcShape, false);
 				}
 				else if (edge.getShapeCurve() instanceof Circle)
 				{
@@ -385,7 +385,7 @@ public class FaceTools {
 			    	double x = pc.getX() - w/2;
 			    	double y = pc.getY() - h/2;
 					Shape circleShape = new Ellipse2D.Double(x,y,w,h);
-					gPath.append(circleShape, true);
+					gPath.append(circleShape, false);
 				}
 				else
 				{
@@ -410,7 +410,9 @@ public class FaceTools {
 		Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
 		Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
 
-        double w = Math.abs( ( ps.getX() - pc.getX() ) ) * 2;
+        double a = Math.pow((ps.getX() - pc.getX()),2);
+        double b = Math.pow((ps.getY() - pc.getY()),2);
+        double w = Math.sqrt(a+b) * 2;
         double h = w;
     	double x = pc.getX() - w/2;
     	double y = pc.getY() - h/2;
@@ -418,7 +420,6 @@ public class FaceTools {
 		Shape circleShape = new Ellipse2D.Double(x,y,w,h);
 		
 		gPath = new GeneralPath();
-		//gPath.moveTo((float)ps.x, (float)ps.y);
 		gPath.append(circleShape, true);
 
 		pathsList.add(gPath);

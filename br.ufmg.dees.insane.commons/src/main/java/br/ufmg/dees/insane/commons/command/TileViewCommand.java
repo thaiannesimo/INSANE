@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.view.Interface;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 14/05/2007
+ * @version 14/07/2007
  */
 
 public class TileViewCommand implements Command {
@@ -114,8 +114,6 @@ public class TileViewCommand implements Command {
 	    		intFrames[4].reshape(0+w/3,     0+h,    w/3, h);
 	    		intFrames[5].reshape(0+2*w/3,   0+h,    w/3, h);       		   
 	    	}   
-	    	
-	    	((InsaneInterface)((InsaneInternalInterface)intFrame).getOwner()).getStatusBar().addText("Views in a tile form.");
 	    	((InsaneInterface)((InsaneInternalInterface)intFrame).getOwner()).repaint();
 	    }
 		

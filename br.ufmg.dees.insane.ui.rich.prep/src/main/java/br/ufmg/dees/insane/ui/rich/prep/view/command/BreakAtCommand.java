@@ -107,7 +107,9 @@ public class BreakAtCommand implements Command, Cloneable {
 			this.intFrame.getView().getDrawingArea().repaint();
 		
 			BreakAtDialog dlg = new BreakAtDialog(intFrame);
-			dlg.setTitle("Break at edge " + edge.getId());
+			
+			// {"dlgBreakAt_msg0", "Quebrar a aresta "},
+			dlg.setTitle(bundle.getString("dlgBreakAt_msg0") + edge.getId());
 			dlg.setEdgeLenght(""+lenght);
 			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1, bundle));
 			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2, bundle));
@@ -139,21 +141,25 @@ public class BreakAtCommand implements Command, Cloneable {
 	
 				this.breakAtIntersection(edge, newVertex);
 				
-				msg = "The selected edge was broken.";
-				frame.getStatusBar().addText(msg);
+				// {"dlgBreakAt_msg14", "A aresta foi quebrada."},
+				frame.getStatusBar().addText(bundle.getString("dlgBreakAt_msg14"));
+				
+				CancelCommand cmd = new CancelCommand(intFrame);
+				cmd.execute();
 			}
 			else
 			{
-				msg = "The  [ Break at ]  command  was canceled.";
-				frame.getStatusBar().addText(msg);
+				CancelCommand cmd = new CancelCommand(intFrame);
+				cmd.execute();
 			}
     	}
     	else
     	{
-    		msg = "It's necessary to select only one edge.";
+    		// {"dlgBreakAt_msg15", "Selecione a aresta a ser quebrada."},
+    		msg = bundle.getString("dlgBreakAt_msg15");
     		frame.getStatusBar().addText(msg);
     		JOptionPane.showMessageDialog(frame, msg,
-    				"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
     	controller.renumElements();
     	controller.compose();
@@ -197,9 +203,6 @@ public class BreakAtCommand implements Command, Cloneable {
 		controller.renumElements();
 		controller.compose();
 		controller.getModel().update();
-		
-		String msg = "[Undo] The original edge was remaked.";
-		frame.getStatusBar().addText(msg);
     }
 	
 //  ****************************************************************************

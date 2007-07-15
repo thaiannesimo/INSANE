@@ -84,7 +84,6 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
-        
 	}
 	
 //  ****************************************************************************
@@ -157,7 +156,7 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 			else 
 			{
 				frame.getStatusBar().addText(bundle.getString("cmdCircle_msg4"));
-				frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
+            	frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
 				clicks = 0;
 			}
 		}

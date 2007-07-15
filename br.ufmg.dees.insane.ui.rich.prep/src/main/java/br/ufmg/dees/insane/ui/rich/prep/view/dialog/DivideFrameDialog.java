@@ -1,13 +1,12 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.dialog;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -19,13 +18,13 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
-import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 08/03/2007
+ * @version 14/07/2007
  */
 public class DivideFrameDialog extends JDialog implements ActionListener {
 
@@ -54,6 +53,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	private int nParts, divideOption;
 	
 	private InternalInterface intFrame;
+	
+	private ResourceBundle bundle;
 
 //  ****************************************************************************	
 	
@@ -62,6 +63,7 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	{
 		this.intFrame = parent;
 		this.divideOption = 2;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		initialize();
 	}
 
@@ -72,13 +74,14 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	 */
 	private void initialize() {
 		this.setResizable(false);
-		this.setSize(new Dimension(210, 180));
+		this.setSize(new Dimension(210, 190));
 		this.setLocation(new Point(0, 0));
 		this.setModal(true);
-		this.setTitle("Divide Frames");
-		this.setMaximumSize(new Dimension(210, 180));
-		this.setPreferredSize(new Dimension(210, 180));
-		this.setMinimumSize(new Dimension(210, 180));
+	    // {"dlgDivide_msg1", "Dividir"},
+		this.setTitle(bundle.getString("dlgDivide_msg1"));
+		this.setMaximumSize(new Dimension(210, 190));
+		this.setPreferredSize(new Dimension(210, 190));
+		this.setMinimumSize(new Dimension(210, 190));
 		this.setContentPane(getPanelMain());
 		this.setLocationRelativeTo(intFrame);
 		this.validate();
@@ -128,8 +131,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	private JButton getBtnOk() {
 		if (btnOk == null) {
 			btnOk = new JButton();
-			btnOk.setPreferredSize(new Dimension(75, 25));
-			btnOk.setText("Ok");
+			btnOk.setPreferredSize(new Dimension(85, 25));
+			btnOk.setText(bundle.getString("btnOk"));
 			btnOk.addActionListener(this);
 	        getRootPane().setDefaultButton(btnOk);
 		}
@@ -144,8 +147,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	private JButton getBtnCancel() {
 		if (btnCancel == null) {
 			btnCancel = new JButton();
-			btnCancel.setPreferredSize(new Dimension(75, 25));
-			btnCancel.setText("Cancel");
+			btnCancel.setPreferredSize(new Dimension(85, 25));
+			btnCancel.setText(bundle.getString("btnCancel"));
 			btnCancel.addActionListener(this);
 		}
 		return btnCancel;
@@ -159,14 +162,17 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	private JPanel getPanelFeatures() {
 		if (panelFeatures == null) {
 			lblSegments = new JLabel();
-			lblSegments.setText("segments");
-			lblSegments.setPreferredSize(new Dimension(60, 20));
+			// {"dlgDivide_msg2", "Segmentos"},
+			lblSegments.setText(bundle.getString("dlgDivide_msg2"));
+			lblSegments.setPreferredSize(new Dimension(70, 20));
 			lblDivide = new JLabel();
-			lblDivide.setText("Divide into");
+			// {"dlgDivide_msg3", "Dividir em"},
+			lblDivide.setText(bundle.getString("dlgDivide_msg3"));
 			lblDivide.setPreferredSize(new Dimension(65, 20));
 			panelFeatures = new JPanel();
 			panelFeatures.setPreferredSize(new Dimension(150, 170));
-			panelFeatures.setBorder(BorderFactory.createTitledBorder(null, "Features", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+			// {"dlgDivide_msg4", "Características"},
+			panelFeatures.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgDivide_msg4")));
 			panelFeatures.setLayout(new BoxLayout(getPanelFeatures(), BoxLayout.Y_AXIS));
 			panelFeatures.add(getPanelDivide(), null);
 			panelFeatures.add(getPanelRadioButtons(), null);
@@ -240,7 +246,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 		if (rbtnDivide == null) {
 			rbtnDivide = new JRadioButton();
 			rbtnDivide.setToolTipText("");
-			rbtnDivide.setText("Only insert nodes");
+			// {"dlgDivide_msg5", "Apenas inserir vértices"},
+			rbtnDivide.setText(bundle.getString("dlgDivide_msg5"));
 			rbtnDivide.addActionListener(this);
 		}
 		return rbtnDivide;
@@ -255,7 +262,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 		if (rbtnBreak == null) {
 			rbtnBreak = new JRadioButton();
 			rbtnBreak.setSelected(true);
-			rbtnBreak.setText("Break at nodes intersections");
+			// {"dlgDivide_msg6", "Quebrar nas interseções"},
+			rbtnBreak.setText(bundle.getString("dlgDivide_msg6"));
 			rbtnBreak.setToolTipText("");
 			rbtnBreak.addActionListener(this);
 		}
@@ -276,9 +284,10 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
     		}
     		catch (Exception exc) 
     		{
-    			String msg = "The value is not a integer.";
+    			// {"dlgDivide_msg7", "O valor não é um inteiro."},
+    			String msg = bundle.getString("dlgAlertMsg7");
     			JOptionPane.showMessageDialog(this, msg,
-    					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     			txtfParts.requestFocus();
     		}
         }

@@ -30,6 +30,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.ObjectInputStream;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -58,6 +59,7 @@ public class OpenCommand implements Command {
     private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter("geo", "INSANE-PREP Files");
     private boolean validFile;
+    private ResourceBundle bundle;
 	
 //*****************************************************************************
 	
@@ -82,6 +84,7 @@ public class OpenCommand implements Command {
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
+    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	fileChooser.setFileFilter(filter);
     	validFile = false;
     	while (!validFile)
@@ -98,7 +101,10 @@ public class OpenCommand implements Command {
     			}
     			else
     			{
-    				JOptionPane.showMessageDialog(frame, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
+    				// {"cmdOpen_msg2", "O arquivo"},  {"cmdOpen_msg5", "não existe."},
+    				JOptionPane.showMessageDialog(frame, 
+    						bundle.getString("cmdOpen_msg2") + " \"" + fileChooser.getSelectedFile().getPath() + "\" " 
+    						+ bundle.getString("cmdOpen_msg5"), bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
     			}
     		}
     		else return;
@@ -113,7 +119,9 @@ public class OpenCommand implements Command {
     	catch (Exception exc) 
     	{
     		Toolkit.getDefaultToolkit().beep();
-    		JOptionPane.showMessageDialog(frame, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+    		// {"cmdOpen_msg4", "O arquivo não pode ser aberto."},
+    		JOptionPane.showMessageDialog(frame, bundle.getString("cmdOpen_msg4"), 
+    				bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
     	}
 
     	if(objAux instanceof GeoPrepModel)
@@ -152,13 +160,16 @@ public class OpenCommand implements Command {
     			frame.nothingToUndo();
     			frame.nothingToRedo();	
     			intFrame.repaint();
-    			frame.getStatusBar().addText("File open:  " + model_to_open.getPath());
+    			// {"cmdOpen_msg1", "Arquivo aberto:  "},
+    			frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());
     		}
     		else
     		{
-    			String message = "The file  [  " + model_to_open.getName() + "  ]  already is open.";
+    			// {"cmdOpen_msg2", "O arquivo"},  {"cmdOpen_msg3", "já está aberto."},
+    			String message = bundle.getString("cmdOpen_msg2") + "  [  " + model_to_open.getName() + "  ]  " + bundle.getString("cmdOpen_msg3");
     			frame.getStatusBar().addText(message);
-    			JOptionPane.showMessageDialog(frame, message, "Information Message", JOptionPane.INFORMATION_MESSAGE);
+    			JOptionPane.showMessageDialog(frame, message, 
+    					bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
     		}
     	}
 	}

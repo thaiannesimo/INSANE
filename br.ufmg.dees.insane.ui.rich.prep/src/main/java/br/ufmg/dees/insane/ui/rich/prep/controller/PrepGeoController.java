@@ -546,14 +546,13 @@ public class PrepGeoController implements Controller {
 			  {
 				  Arc arcCurve = (Arc)shapeCurve;
 				  Point pc  = InquiryView.getPointTransformed(this.view, arcCurve.getCenter());
-				  //double[] angles = ArcTools.getArcAngles(arcCurve.getCenter(), edge.getVStart().getCoords(), edge.getVEnd().getCoords(), arcCurve.getAuxiliarPoint());
-				  //arcDrawList.add(new ArcDraw(pc, p1, p2, angles[0], angles[1], edge));
-				  arcDrawList.add(new ArcDraw(pc, p1, p2, edge));
-				  
+				  Point pax  = InquiryView.getPointTransformed(this.view, arcCurve.getAuxiliarPoint());
+				  arcDrawList.add(new ArcDraw(pc, p1, p2, pax, edge));
+
 	              int size =  this.state.getVertexViewState().getMarkSize();
 	              byte type = this.state.getVertexViewState().getCtrlType();
 	   	          ctrlptDrawList.add(new MarkDraw (pc,"",size,(byte)1,type,arcCurve.getCenter()));
-	   	          //ctrlptDrawList.add(new MarkDraw (pax,"",size,(byte)1,type,arcCurve.getAxis()));
+	   	          //ctrlptDrawList.add(new MarkDraw (pax,"",size,(byte)1,type,arcCurve.getAuxiliarPoint()));
 			  }
 			  else
 			  {

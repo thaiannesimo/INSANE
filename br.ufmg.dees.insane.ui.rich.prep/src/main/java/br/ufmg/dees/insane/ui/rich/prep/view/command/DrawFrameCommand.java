@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -67,6 +68,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     private Vertex newV;
     private Vertex[][][] arrayVertex;
     private int interferences;
+    private ResourceBundle bundle;
     
 //  ****************************************************************************
     
@@ -82,6 +84,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
+    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
@@ -135,8 +138,12 @@ public class DrawFrameCommand implements Command, Cloneable {
     		
     		frame.addToUndo((Command)this.clone());
     		
-    		msg = "Frame drawed: Columns= " + columns + "  Levels= " + levels +
-    		"  Z Planes = " + zPlane + "  Width= " + lx + "  Height= " + ly + "  Deep= " + lz;
+    		msg = bundle.getString("cmdDrawFrame_msg1") + columns + 
+    		      bundle.getString("cmdDrawFrame_msg2") + levels +
+    		      bundle.getString("cmdDrawFrame_msg3") + zPlane + 
+    		      bundle.getString("cmdDrawFrame_msg4") + lx + 
+    		      bundle.getString("cmdDrawFrame_msg5") + ly + 
+    		      bundle.getString("cmdDrawFrame_msg6") + lz;
     		frame.getStatusBar().addText(msg);
     		
     		if (zPlane > 1)
@@ -208,10 +215,10 @@ public class DrawFrameCommand implements Command, Cloneable {
 		
     	if (interferences != 0)
     	{
-    		String msg = "Edges that are overlaping (at all: " 
-    			         + interferences + " )\n will not be generated.";
+    		String msg = bundle.getString("cmdDrawFrame_msg7") + interferences + 
+    		             bundle.getString("cmdDrawFrame_msg8");
     		JOptionPane.showMessageDialog(null, msg,
-    				"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
     }
     

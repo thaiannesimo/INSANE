@@ -30,6 +30,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.ObjectInputStream;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -57,6 +58,7 @@ public class OpenGeometryCommand implements Command {
     private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter("geo", "INSANE-PREP Files");
     private boolean validFile;
+    private ResourceBundle bundle;
 	
 //*****************************************************************************
 	
@@ -69,6 +71,7 @@ public class OpenGeometryCommand implements Command {
     public OpenGeometryCommand(InsaneInterface parent)
     {
         this.frame = parent;
+        this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
     }
     
 //*****************************************************************************
@@ -149,7 +152,8 @@ public class OpenGeometryCommand implements Command {
     			ModelList.modelList.add(model_to_open);
     			frame.nothingToUndo();
     			frame.nothingToRedo();	
-    			frame.getStatusBar().addText("File open:  " + model_to_open.getPath());
+    			frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());
+    			//frame.getStatusBar().addText("File open:  " + model_to_open.getPath());
     		}
     		else
     		{

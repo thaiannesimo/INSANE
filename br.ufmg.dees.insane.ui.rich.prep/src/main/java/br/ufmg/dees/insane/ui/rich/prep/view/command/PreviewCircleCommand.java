@@ -73,17 +73,11 @@ public class PreviewCircleCommand implements Command {
         {
             fin = da.getViewPoint();
         	
-            double w, h;
-            if ( fin.getX() != cen.getX())
-            {
-            	w = Math.abs( ( fin.getX() - this.cen.getX() ) ) * 2;
-            	h = w;
-            }
-            else
-            {
-            	h = Math.abs( ( fin.getY() - this.cen.getY() ) ) * 2;
-            	w = h;
-            }
+            double a = Math.pow((fin.getX() - cen.getX()),2);
+            double b = Math.pow((fin.getY() - cen.getY()),2);
+            double w = Math.sqrt(a+b) * 2;
+            double h = w;
+            
         	double x = this.cen.getX() - w/2;
         	double y = this.cen.getY() - h/2;
   

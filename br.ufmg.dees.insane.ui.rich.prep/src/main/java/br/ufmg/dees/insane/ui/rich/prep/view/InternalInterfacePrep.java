@@ -76,6 +76,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllVertexCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetHoleCirCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetHoleCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.SetHoleRectCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetPerspectiveSECommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetPerspectiveSWCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetPlanXYCommand;
@@ -156,6 +157,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdScale = new ScaleCommand(this);
 	private Command cmdMakeHole = new SetHoleCommand(this);
 	private Command cmdMakeCircularHole = new SetHoleCirCommand(this);
+	private Command cmdMakeRetangularHole = new SetHoleRectCommand(this);
 	private Command cmdRemoveHole = new SetRemoveHoleCommand(this);
 
     
@@ -230,9 +232,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static CmdMenu itemMakeRegion = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Region.gif")));
 
 	private static CmdMenu itemMakeHole = new CmdMenu();
-	private static CmdMenu itemRemoveHole = new CmdMenu();
+	private static CmdMenu itemMakeHoleRet = new CmdMenu();
 	private static CmdMenu itemMakeHoleCir = new CmdMenu();
-	
+	private static CmdMenu itemRemoveHole = new CmdMenu();
 	
 	// Menu Inquiry
 	private static JMenu menuInquiry = new JMenu();
@@ -686,7 +688,10 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		btnScale.setToolTipText(bundle.getString("uiScale"));
 		
 		itemMakeHole.setText(bundle.getString("uiMakeHole"));
+		btnMakeHole.setToolTipText(bundle.getString("uiMakeHole"));
+		
 		itemMakeHoleCir.setText(bundle.getString("uiMakeHoleCir"));
+		itemMakeHoleRet.setText(bundle.getString("uiMakeHoleRet"));
 		itemRemoveHole.setText(bundle.getString("uiRemoveHole"));
 		
 	    itemMakeRegion.setText(bundle.getString("uiRegion"));
@@ -695,10 +700,15 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 
 		// Menu Inquiry
 		menuInquiry.setText(bundle.getString("uiMnuInquiry"));
-		itemInquiry.setText(bundle.getString("uiSelectElement"));
-		itemDist.setText(bundle.getString("uiDistance"));
-		itemListElements.setText(bundle.getString("uiPlanarSubdivision"));
 		
+		itemInquiry.setText(bundle.getString("uiSelectElement"));
+		btnListObject.setToolTipText(bundle.getString("uiSelectElement"));
+		
+		itemDist.setText(bundle.getString("uiDistance"));
+		btnDistance.setToolTipText(bundle.getString("uiDistance"));
+		
+		itemListElements.setText(bundle.getString("uiPlanarSubdivision"));
+
 		
 		// Menu Window
 		menuWindow.setText(bundle.getString("uiMnuWindow"));
@@ -708,7 +718,10 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	    
 	    // Menu Settings
 		menuSettings.setText(bundle.getString("uiMnuSettings"));
+		
 		itemShowAxis.setText(bundle.getString("uiShowAxis"));
+		btnAxis.setToolTipText(bundle.getString("uiShowAxis"));
+		
 		itemToolBars.setText(bundle.getString("uiToolBars"));
 		itemGrid.setText(bundle.getString("uiGridSpacing"));
 		itemLimits.setText(bundle.getString("uiDrawingArea"));
@@ -718,7 +731,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		
 		itemColors.setText(bundle.getString("uiColors"));
 		btnColors.setToolTipText(bundle.getString("uiColors"));
-		
 		
 		
 		// Menu Draw
@@ -916,7 +928,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
         
         menuModify.add(itemOffset);  
         	itemOffset.removeListeners();
-            itemOffset.setToolTipText("Make parallel copies.");
          	itemOffset.setCommand(cmdOffset); 
          	itemOffset.addActionListener(this);
          	itemOffset.setMnemonic(KeyEvent.VK_C);
@@ -926,7 +937,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
          		
          menuModify.add(itemMoveVertex);  
          	itemMoveVertex.removeListeners();
-         	itemMoveVertex.setToolTipText("Move the selected nodes.");
          	itemMoveVertex.setCommand(cmdMoveVertex); 
          	itemMoveVertex.addActionListener(this);
 
@@ -934,7 +944,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
          	
          menuModify.add(itemMoveEdge);  
          	itemMoveEdge.removeListeners();
-         	itemMoveEdge.setToolTipText("Move the selected frames.");
          	itemMoveEdge.setCommand(cmdMoveEdge); 
          	itemMoveEdge.addActionListener(this);
 
@@ -944,21 +953,18 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
          
          menuModify.add(itemBreakFrame); 
          	itemBreakFrame.removeListeners();
-         	itemBreakFrame.setToolTipText("Break a frame at a specified position.");
          	itemBreakFrame.setCommand(cmdBreakFrame); 
          	itemBreakFrame.addActionListener(this);
          	
 
          menuModify.add(itemDivideFrames); 
          	itemDivideFrames.removeListeners();
-         	itemDivideFrames.setToolTipText("Divide a frame in n parts.");
          	itemDivideFrames.setCommand(cmdDivideFrames); 
          	itemDivideFrames.addActionListener(this);
          	         	
                   
          menuModify.add(itemJoinFrames);  
          	itemJoinFrames.removeListeners();
-         	itemJoinFrames.setToolTipText("Join two frames.");
          	itemJoinFrames.setCommand(cmdJoinFrames); 
          	itemJoinFrames.addActionListener(this);
          	
@@ -992,6 +998,11 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
         	itemMakeHole.removeListeners();
         	itemMakeHole.setCommand(cmdMakeHole); 
         	itemMakeHole.addActionListener(this);
+        	
+       menuModify.add(itemMakeHoleRet);  
+       		itemMakeHoleRet.removeListeners();
+       		itemMakeHoleRet.setCommand(cmdMakeRetangularHole); 
+       		itemMakeHoleRet.addActionListener(this);        	
         	
         menuModify.add(itemMakeHoleCir);  
         	itemMakeHoleCir.removeListeners();

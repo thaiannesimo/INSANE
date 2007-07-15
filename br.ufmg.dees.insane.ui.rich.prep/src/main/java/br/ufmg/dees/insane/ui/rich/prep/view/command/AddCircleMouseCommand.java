@@ -1,28 +1,3 @@
-/*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.geom.Point2D;
@@ -49,7 +24,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 /** The Add Circle command.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 26/06/2007
- * @version 04/07/2007
+ * @version 10/07/2007
  */
 public class AddCircleMouseCommand implements Command, Cloneable {
 
@@ -60,7 +35,6 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 	private int clicks = 0;
 	private IPoint3d p3d1, p3d2;
 	private Vertex vIni, vFin, vTemp;
-	private Curve circleCurve;
 	private Edge edgeCurve;
 	private HalfEdgePrepModel modelHE;
 	private Boolean removeVtemp;
@@ -79,7 +53,6 @@ public class AddCircleMouseCommand implements Command, Cloneable {
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
-        
 	}
 	
 //  ****************************************************************************
@@ -91,7 +64,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 		
 		Point2D po = da.getWorldPoint();
 		
-		if (clicks % 2 != 0)
+		if (clicks == 1)
 		{
 			p3d1 = new IPoint3d(po);
     		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
@@ -110,16 +83,14 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 			if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
 			{
 		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-		    	vIni = opMVFS.makeVertex(p3d2);
-		        
-		    	if (opMVFS.isNewVertex()) { newVertex = vIni; } else {newVertex = null; }
-		        
+		    	vIni = opMVFS.makeVertex(p3d2);		        
+		    	if (opMVFS.isNewVertex()) { newVertex = vIni; } else {newVertex = null; }        
 		        vFin = vIni;
-		        
 				da.setMovedCommand(null);
 				da.setRepainting(false);
 				da.setShape(null);
-				circleCurve = new Circle(p3d1, p3d2);
+				Curve circleCurve = new Circle(p3d1, p3d2);
+				if (removeVtemp) { controller.remove(vTemp); }
 				
 				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 				edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
@@ -131,22 +102,20 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 	            		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 				}
 				
-				if (removeVtemp) { controller.remove(vTemp); }
-				
 				controller.compose();
 				controller.getModel().update();
 				
 				frame.addToUndo((Command)this.clone());
 				frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
+				clicks = 0;
 			} 
 			else 
 			{
 				frame.getStatusBar().addText(bundle.getString("cmdCircle_msg4"));
 				frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
-				clicks--;
+				clicks = 0;
 			}
 		}
-		da.setClickedCommand(this);
 	}
 	
 //  ****************************************************************************

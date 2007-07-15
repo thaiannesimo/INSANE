@@ -1,13 +1,12 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.dialog;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.ComponentOrientation;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -21,7 +20,6 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
-import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
@@ -68,12 +66,15 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	
 	private double dist;
 	
+	private ResourceBundle bundle;
+	
 	/**
 	 * @param owner
 	 */
 	public BreakAtDialog(InternalInterface parent)
 	{
 		this.intFrame = parent;
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		initialize();
 		txtfDistance.requestFocus();
 	}
@@ -89,7 +90,9 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 		this.setPreferredSize(new Dimension(300, 270));
 		this.setMinimumSize(new Dimension(300, 270));
 		this.setMaximumSize(new Dimension(300, 270));
-		this.setTitle("Insert");
+		
+		// {"dlgBreakAt_msg1", "Inserir"},
+		this.setTitle(bundle.getString("dlgBreakAt_msg1"));
 		this.setContentPane(getMainPanel());
 		this.setLocationRelativeTo(intFrame);
 		this.validate();
@@ -122,7 +125,8 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 			panelBarInfo = new JPanel();
 			panelBarInfo.setLayout(new BoxLayout(getPanelBarInfo(), BoxLayout.Y_AXIS));
 			panelBarInfo.setPreferredSize(new Dimension(300, 115));
-			panelBarInfo.setBorder(BorderFactory.createTitledBorder(null, "Edge info", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+			// {"dlgBreakAt_msg2", "Informações sobre a aresta"},
+			panelBarInfo.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgBreakAt_msg2")));
 			panelBarInfo.add(getPanelInfo1(), null);
 			panelBarInfo.add(getPanelInfo2(), null);
 			panelBarInfo.add(getPanelInfo3(), null);
@@ -140,7 +144,8 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 			panelFeatures = new JPanel();
 			panelFeatures.setLayout(new BoxLayout(getPanelFeatures(), BoxLayout.Y_AXIS));
 			panelFeatures.setPreferredSize(new Dimension(300, 60));
-			panelFeatures.setBorder(BorderFactory.createTitledBorder(null, "Features", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+			// {"dlgBreakAt_msg3", "Características"},			
+			panelFeatures.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgBreakAt_msg3")));
 			panelFeatures.add(getPanelDistance(), null);
 			panelFeatures.add(getPanelRelative(), null);
 		}
@@ -173,8 +178,8 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	private JButton getBtnOk() {
 		if (btnOk == null) {
 			btnOk = new JButton();
-			btnOk.setPreferredSize(new Dimension(75, 25));
-			btnOk.setText("Ok");
+			btnOk.setPreferredSize(new Dimension(85, 25));
+			btnOk.setText(bundle.getString("btnOk"));
 			btnOk.addActionListener(this);
 	        getRootPane().setDefaultButton(btnOk);
 		}
@@ -189,8 +194,8 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	private JButton getBtnCancel() {
 		if (btnCancel == null) {
 			btnCancel = new JButton();
-			btnCancel.setPreferredSize(new Dimension(75, 25));
-			btnCancel.setText("Cancel");
+			btnCancel.setPreferredSize(new Dimension(85, 25));
+			btnCancel.setText(bundle.getString("btnCancel"));
 			btnCancel.addActionListener(this);
 		}
 		return btnCancel;
@@ -206,8 +211,9 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 			FlowLayout flowLayout1 = new FlowLayout();
 			flowLayout1.setAlignment(FlowLayout.LEFT);
 			lblLenght = new JLabel();
-			lblLenght.setText("Lenght");
-			lblLenght.setPreferredSize(new Dimension(60, 20));
+			// {"dlgBreakAt_msg4", "Comprimento"},			
+			lblLenght.setText(bundle.getString("dlgBreakAt_msg4"));
+			lblLenght.setPreferredSize(new Dimension(80, 20));
 			lblLenght.setHorizontalAlignment(SwingConstants.LEFT);
 			panelInfo1 = new JPanel();
 			panelInfo1.setLayout(flowLayout1);
@@ -228,8 +234,9 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 			FlowLayout flowLayout2 = new FlowLayout();
 			flowLayout2.setAlignment(FlowLayout.LEFT);
 			lblStart = new JLabel();
-			lblStart.setText("Start at");
-			lblStart.setPreferredSize(new Dimension(60, 20));
+			// {"dlgBreakAt_msg5", "Início"},			
+			lblStart.setText(bundle.getString("dlgBreakAt_msg5"));
+			lblStart.setPreferredSize(new Dimension(80, 20));
 			lblStart.setHorizontalAlignment(SwingConstants.LEFT);
 			panelInfo2 = new JPanel();
 			panelInfo2.setLayout(flowLayout2);
@@ -250,8 +257,9 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 			FlowLayout flowLayout3 = new FlowLayout();
 			flowLayout3.setAlignment(FlowLayout.LEFT);
 			lblEnd = new JLabel();
-			lblEnd.setText("End at");
-			lblEnd.setPreferredSize(new Dimension(60, 20));
+			// {"dlgBreakAt_msg6", "Fim"},
+			lblEnd.setText(bundle.getString("dlgBreakAt_msg6"));
+			lblEnd.setPreferredSize(new Dimension(80, 20));
 			lblEnd.setHorizontalAlignment(SwingConstants.LEFT);
 			panelInfo3 = new JPanel();
 			panelInfo3.setLayout(flowLayout3);
@@ -270,7 +278,8 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	private JPanel getPanelDistance() {
 		if (panelDistance == null) {
 			lblDistance = new JLabel();
-			lblDistance.setText("Distance");
+			// {"dlgBreakAt_msg7", "Distância"}
+			lblDistance.setText(bundle.getString("dlgBreakAt_msg7"));
 			lblDistance.setPreferredSize(new Dimension(60, 20));
 			FlowLayout flowLayout4 = new FlowLayout();
 			flowLayout4.setAlignment(FlowLayout.LEFT);
@@ -295,7 +304,8 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 		if (chkMidPoint == null) {
 			chkMidPoint = new JCheckBox();
 			chkMidPoint.setPreferredSize(new Dimension(100, 20));
-			chkMidPoint.setText("Half");
+			// {"dlgBreakAt_msg8", "Meio"}
+			chkMidPoint.setText(bundle.getString("dlgBreakAt_msg8"));
 			chkMidPoint.setMnemonic(KeyEvent.VK_UNDEFINED);
 			chkMidPoint.setSelected(false);
 			chkMidPoint.addActionListener(this);
@@ -313,7 +323,8 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 			FlowLayout flowLayout5 = new FlowLayout();
 			flowLayout5.setAlignment(FlowLayout.LEFT);
 			lblRelative = new JLabel();
-			lblRelative.setText("Relative to");
+			// {"dlgBreakAt_msg9", "Relativo a"},
+			lblRelative.setText(bundle.getString("dlgBreakAt_msg9"));
 			lblRelative.setPreferredSize(new Dimension(70, 20));
 			panelRelative = new JPanel();
 			panelRelative.setLayout(flowLayout5);
@@ -336,7 +347,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	private JTextField getTxtfLenght() {
 		if (txtfLenght == null) {
 			txtfLenght = new JTextField();
-			txtfLenght.setPreferredSize(new Dimension(200, 20));
+			txtfLenght.setPreferredSize(new Dimension(180, 20));
 			txtfLenght.setHorizontalAlignment(JTextField.LEFT);
 			txtfLenght.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
 			txtfLenght.setEditable(false);
@@ -352,7 +363,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	private JTextField getTxtfStart() {
 		if (txtfStart == null) {
 			txtfStart = new JTextField();
-			txtfStart.setPreferredSize(new Dimension(200, 20));
+			txtfStart.setPreferredSize(new Dimension(180, 20));
 			txtfStart.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
 			txtfStart.setEditable(false);
 		}
@@ -367,7 +378,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	private JTextField getTxtfEnd() {
 		if (txtfEnd == null) {
 			txtfEnd = new JTextField();
-			txtfEnd.setPreferredSize(new Dimension(200, 20));
+			txtfEnd.setPreferredSize(new Dimension(180, 20));
 			txtfEnd.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
 			txtfEnd.setEditable(false);
 		}
@@ -398,7 +409,8 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	private JRadioButton getRdbVStart() {
 		if (rdbVStart == null) {
 			rdbVStart = new JRadioButton();
-			rdbVStart.setText("Start Vertex");
+			// {"dlgBreakAt_msg10", "Vértice Inicial"},			
+			rdbVStart.setText(bundle.getString("dlgBreakAt_msg10"));
 			rdbVStart.setSelected(true);
 			rdbVStart.addActionListener(this);
 		}
@@ -413,7 +425,8 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	private JRadioButton getRdbVEnd() {
 		if (rdbVEnd == null) {
 			rdbVEnd = new JRadioButton();
-			rdbVEnd.setText("End Vertex");
+			// {"dlgBreakAt_msg11", "Vértice Final"},	
+			rdbVEnd.setText(bundle.getString("dlgBreakAt_msg11"));
 			rdbVEnd.addActionListener(this);
 		}
 		return rdbVEnd;
@@ -432,9 +445,10 @@ public class BreakAtDialog extends JDialog implements ActionListener {
     			if (dist > max)
     			{
     				this.setVisible(true);
-        			String msg = "The relative distance > edge's lenght.";
+    				// {"dlgBreakAt_msg12", "Distância relativa > comprimento da aresta."},	
+        			String msg = bundle.getString("dlgBreakAt_msg12");
         			JOptionPane.showMessageDialog(this, msg,
-        					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+        					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     				txtfDistance.requestFocus();
     			}
     			else
@@ -446,9 +460,10 @@ public class BreakAtDialog extends JDialog implements ActionListener {
     		}
     		catch (Exception exc) 
     		{
-    			String msg = "The value is not valid. Verify !";
+				// {"dlgBreakAt_msg13", "O valor não é válido. Verifique."},
+    			String msg = bundle.getString("dlgBreakAt_msg13");
     			JOptionPane.showMessageDialog(this, msg,
-    					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     			txtfDistance.requestFocus();
     		}
         }

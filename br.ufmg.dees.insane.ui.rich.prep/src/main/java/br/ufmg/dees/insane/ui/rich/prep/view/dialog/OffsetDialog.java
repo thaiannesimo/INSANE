@@ -2,12 +2,12 @@ package br.ufmg.dees.insane.ui.rich.prep.view.dialog;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowEvent;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -20,13 +20,13 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
-import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 08/03/2007
+ * @version 12/07/2007
  */ 
 public class OffsetDialog extends JDialog implements ActionListener {
 
@@ -57,6 +57,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	private String axisDir;
 	private double dist;
 	
+	private ResourceBundle bundle;
+	
 	private InternalInterface intFrame;
 
 
@@ -67,6 +69,7 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	{
 		this.intFrame = parent;
 		this.axisDir = "Z";
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		initialize();
 	}
 
@@ -74,13 +77,15 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	 * This method initializes this
 	 * @return void
 	 */
-	private void initialize() {
-		this.setTitle("Copy Frame");
+	private void initialize() 
+	{
+		// {"dlgOffSet_msg1", "Cópia Paralela"},
+		this.setTitle(bundle.getString("dlgOffSet_msg1"));
 		this.setResizable(false);
 		this.setModal(true);
 		this.setPreferredSize(new Dimension(200, 200));
 		this.setBounds(new Rectangle(0, 0, 200, 200));
-		this.setName("dlgCopias");
+		// **** this.setName("dlgCopias");
 		this.setMinimumSize(new Dimension(200, 180));
 		this.setMaximumSize(new Dimension(200, 180));
 		this.setContentPane(getPaneMain());
@@ -118,7 +123,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 			paneRadioBtn = new JPanel();
 			paneRadioBtn.setPreferredSize(new Dimension(150, 30));
 			paneRadioBtn.setLayout(flowLayout);
-			paneRadioBtn.setBorder(BorderFactory.createTitledBorder(null, "Axis Direction", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+			// {"dlgOffSet_msg8", "Eixo"},
+			paneRadioBtn.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgOffSet_msg8")));
 	        ButtonGroup btn_grupo = new ButtonGroup();
             btn_grupo.add(getRbtnAxisX());
             btn_grupo.add(getRbtnAxisY());
@@ -182,12 +188,14 @@ public class OffsetDialog extends JDialog implements ActionListener {
 			gridLayout.setVgap(5);
 			gridLayout.setColumns(2);
 			lblDistance = new JLabel();
-			lblDistance.setText("Distance (+/-)");
+			// {"dlgOffSet_msg2", "Distância (+/-)"},
+			lblDistance.setText(bundle.getString("dlgOffSet_msg2"));
 			lblDistance.setHorizontalAlignment(SwingConstants.LEFT);
 			lblDistance.setHorizontalTextPosition(SwingConstants.LEFT);
 			lblDistance.setPreferredSize(new Dimension(80, 20));
 			lblNumCopy = new JLabel();
-			lblNumCopy.setText("Num of Copies");
+			// {"dlgOffSet_msg3", "Num. de cópias"},			
+			lblNumCopy.setText(bundle.getString("dlgOffSet_msg3"));
 			lblNumCopy.setPreferredSize(new Dimension(80, 20));
 			lblNumCopy.setHorizontalAlignment(SwingConstants.LEFT);
 			lblNumCopy.setHorizontalTextPosition(SwingConstants.LEFT);
@@ -195,7 +203,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 			panelImput = new JPanel();
 			panelImput.setLayout(gridLayout);
 			panelImput.setPreferredSize(new Dimension(150, 55));
-			panelImput.setBorder(BorderFactory.createTitledBorder(null, "Features", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Dialog", Font.BOLD, 12), new Color(51, 51, 51)));
+			// {"dlgOffSet_msg4", "Características"},
+			panelImput.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgOffSet_msg4")));
 			panelImput.setForeground(Color.black);
 			panelImput.add(lblNumCopy, null);
 			panelImput.add(getTxtfNumCopies(), null);
@@ -245,9 +254,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 		if (btnOk == null) {
 			btnOk = new JButton();
 			btnOk.setPreferredSize(new Dimension(80, 25));
-			btnOk.setText("Ok");
-			btnOk.setText("Ok");
-			btnOk.setPreferredSize(new Dimension(75, 25));
+			btnOk.setText(bundle.getString("btnOk"));
+			btnOk.setPreferredSize(new Dimension(85, 25));
 			btnOk.addActionListener(this);
 	        getRootPane().setDefaultButton(btnOk);
 		}
@@ -261,8 +269,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	private JButton getBtnCancel() {
 		if (btnCancel == null) {
 			btnCancel = new JButton();
-			btnCancel.setText("Cancel");
-			btnCancel.setPreferredSize(new Dimension(80, 25));
+			btnCancel.setText(bundle.getString("btnCancel"));
+			btnCancel.setPreferredSize(new Dimension(85, 25));
 			btnCancel.addActionListener(this);
 		}
 		return btnCancel;
@@ -296,9 +304,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
     		}
     		catch (Exception exc) 
     		{
-    			String msg = "Some value (int or double) is not valid. Verify !";
-    			JOptionPane.showMessageDialog(this, msg,
-    					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    			JOptionPane.showMessageDialog(this, bundle.getString("dlgAlertMsg2"),
+    					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     			txtfNumCopies.requestFocus();
     		}
         }
@@ -360,11 +367,6 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	{
 		return this.axisDir;
 	}	
-	
-//  ****************************************************************************
-	
-//    public static void main(String[]args)
-//    { CopyEdgesDialog app = new CopyEdgesDialog(null); }
     
 //  ****************************************************************************
 }// end of this class

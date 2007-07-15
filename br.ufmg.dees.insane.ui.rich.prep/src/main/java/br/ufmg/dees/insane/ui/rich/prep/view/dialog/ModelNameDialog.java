@@ -189,9 +189,10 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     			
     			if ( mdl.getName().equalsIgnoreCase(txtf_Model.getText()) )
     			{
-    				String message = "A model with this name already exist !";
-    				JOptionPane.showMessageDialog(frame, message, "Information", 
-						                     JOptionPane.INFORMATION_MESSAGE);
+    				
+    				String message = bundle.getString("dlgModelName_msg3");
+    				JOptionPane.showMessageDialog(frame, message, 
+    						bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
     				existModel = true;
     			}
     		}// end for

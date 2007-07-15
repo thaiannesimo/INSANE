@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 26/06/2007
- * @version 09/07/2007
+ * @version 10/07/2007
  */
 public class AddQuadMouseCommand implements Command, Cloneable {
 
@@ -88,9 +88,9 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 	/** Execute method. */
 	public void execute() 
 	{
-		clicks ++;
-		
 		Point2D po = da.getWorldPoint();
+		
+		clicks ++;
 		
 		if (clicks % 3 == 1) 
 		{
@@ -102,6 +102,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 			pl.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
+			da.repaint();
 			controller.getModel().update();
 			
 			// {"cmdQuadCurve_msg2", "Indique um ponto de controle."},
@@ -174,7 +175,6 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 				clicks--;
 			}
 		}
-		da.setClickedCommand(this);
 	}
 	
 //  ****************************************************************************

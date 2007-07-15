@@ -97,8 +97,8 @@ public class MakeHoleCir1Command implements Command, Cloneable {
     		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg8"));
     		intFrame.getView().getDrawingArea().setCursor();
     		
-    		// {"cmdCircle_msg1", "Indique o centro do círculo ou [ botão direito para finalizar ]."},
-    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
+    		// {"cmdMakeHole_msg14", "Furo Circular: indique o centro ou [ botão direito para finalizar ]."},
+    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg14"));
     		intFrame.getView().getDrawingArea().setClickedCommand(cmd);
     		intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
     	}

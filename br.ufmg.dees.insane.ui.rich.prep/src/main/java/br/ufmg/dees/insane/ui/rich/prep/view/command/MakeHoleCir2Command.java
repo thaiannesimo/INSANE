@@ -107,7 +107,9 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 			da.setMovedCommand(pc);
 			da.setRepainting(true);
 			controller.getModel().update();
-			frame.getStatusBar().addText(bundle.getString("cmdCircle_msg2"));
+			
+			// {"cmdMakeHole_msg15", "Furo Circular: indique o raio."},
+			frame.getStatusBar().addText(bundle.getString("cmdMakeHole_msg15"));
 		}
 		else
 		{
@@ -144,8 +146,8 @@ public class MakeHoleCir2Command implements Command, Cloneable {
     			// {"cmdMakeHole_msg3", "O furo foi criado."},
     			frame.getStatusBar().addText(bundle.getString("cmdMakeHole_msg3"));
     			
-        		// {"cmdCircle_msg1", "Indique o centro do círculo ou [ botão direito para finalizar ]."},
-        		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
+        		// {"cmdMakeHole_msg14", "Furo Circular: indique o centro ou [ botão direito para finalizar ]."},
+        		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg14"));
 				clicks = 0;
 			}
 		}

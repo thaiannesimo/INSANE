@@ -29,14 +29,13 @@ import java.beans.PropertyVetoException;
 
 import javax.swing.JInternalFrame;
 
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 14/05/2007
+ * @version 14/07/2007
  */
 
 public class CascadeViewCommand implements Command {
@@ -79,7 +78,6 @@ public class CascadeViewCommand implements Command {
     		x = x + 50;
     		y = y + 30;
     	}
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Views in a cascade form.");
      }
 	
 //*****************************************************************************

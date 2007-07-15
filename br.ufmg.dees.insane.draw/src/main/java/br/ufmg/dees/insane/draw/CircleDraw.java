@@ -95,23 +95,16 @@ public class CircleDraw extends Draw {
      */
     public void draw(Graphics2D g2)
     {
-        double w, h;
-        if ( pStart.getX() != center.getX())
-        {
-        	w = Math.abs( ( pStart.getX() - this.center.getX() ) ) * 2;
-        	h = w;
-        }
-        else
-        {
-        	h = Math.abs( ( pStart.getY() - this.center.getY() ) ) * 2;
-        	w = h;
-        }
+        double a = Math.pow((pStart.getX() - center.getX()),2);
+        double b = Math.pow((pStart.getY() - center.getY()),2);
+        double w = Math.sqrt(a+b) * 2;
+        double h = w;
+        
     	double x = this.center.getX() - w/2;
     	double y = this.center.getY() - h/2;
     		
     	g2.draw(new Ellipse2D.Double(x,y,w,h));
 
-    
         Color currentColor = g2.getColor();
         
         if (isSelected()) 

@@ -32,6 +32,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -63,7 +64,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 23/02/2007
- * @version 20/06/2007
+ * @version 12/07/2007
  */
 public class OffSetCommand implements Command, Cloneable {
 	
@@ -80,13 +81,14 @@ public class OffSetCommand implements Command, Cloneable {
     private int copyNun, contOverlap, numObjSelected;
     private String AxisDir;
     private double dist, dx, dy, dz;
+    private ResourceBundle bundle;
     
 //  ****************************************************************************
 	
     /** The default constructor */
     public OffSetCommand(InternalInterfacePrep parent)
     {
-        this.intFrame = parent;   
+        this.intFrame = parent;  
     } 
     
 //  ****************************************************************************
@@ -98,6 +100,7 @@ public class OffSetCommand implements Command, Cloneable {
     	Object obj;
     	int totalCopies;
     	this.frame = (InsaneInterface)intFrame.getOwner();
+    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
@@ -117,7 +120,11 @@ public class OffSetCommand implements Command, Cloneable {
 				totalCopies = dlg.getNumCopies();
 				this.dist    = dlg.getDistance();
 				this.AxisDir = dlg.getAxisDirecion();
-				msg1 = "Copy Frame:  Axis [ " + AxisDir + " ]  /  Distance [ " + dist + " ]"; 
+				
+				// {"dlgOffSet_msg5", "Cópia paralela:  Eixo [ " }, 
+				// {"dlgOffSet_msg6", " ]  /  Distância [ " }, 
+				msg1 = bundle.getString("dlgOffSet_msg5") + AxisDir + 
+				       bundle.getString("dlgOffSet_msg6") + dist +  " ]"; 
 				frame.getStatusBar().addText(msg1);
 				
 				copyNun = 1;
@@ -146,10 +153,11 @@ public class OffSetCommand implements Command, Cloneable {
     	}// if 1
     	else
     	{
-    		msg1 = "First, is necessary to select any edges.";
+    		// {"dlgSelectMsg", "Selecione alguns elementos."},
+    		msg1 = bundle.getString("dlgSelectMsg");
     		frame.getStatusBar().addText(msg1);
 			JOptionPane.showMessageDialog(frame, msg1,
-					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
 
     }
@@ -320,8 +328,6 @@ public class OffSetCommand implements Command, Cloneable {
     /** Remove the edges that was copied. */
     public void undo()
     {
-    	String msg = "";
-    	
 		for (int j=0; j<vertexList.size(); j++)
 		{
 			controller.remove(vertexList.get(j));		
@@ -334,14 +340,11 @@ public class OffSetCommand implements Command, Cloneable {
 				controller.add(edgeBroken.get(k));
 			}
 		}
-    	frame.getStatusBar().addText("selected: " + selected.size());
 		controller.renumElements();
 		controller.compose();
 		da.repaint();
 		controller.fit();
-		controller.getModel().update();	
-		msg = "[Undo] The edges was removed.";
-		frame.getStatusBar().addText(msg);    	
+		controller.getModel().update();	    	
     }
 	
 //  ****************************************************************************
@@ -385,17 +388,16 @@ public class OffSetCommand implements Command, Cloneable {
     	String msg = "";
 		if (contOverlap != 0)
 		{
-			msg = "[ " + contOverlap + " ] vertex overlap edges.";
+			msg = "[ " + contOverlap + " ] " + bundle.getString("dlgOffSet_msg7");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg,
-					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
-		}// if 3
+					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+		}
     }
     
 //  ****************************************************************************    
     
     /** Clone this command. */
-    @SuppressWarnings("unchecked")
 	public Object clone() {
         try {
         	OffSetCommand cmd = (OffSetCommand)super.clone();
