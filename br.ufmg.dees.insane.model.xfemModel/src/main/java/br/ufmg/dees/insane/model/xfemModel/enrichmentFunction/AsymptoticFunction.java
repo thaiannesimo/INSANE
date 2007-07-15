@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.xfemModel.enrichmentFunction;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
+import br.ufmg.dees.insane.util.IMatrix;
 
 /**
  * @author Kelson Wolff 
@@ -50,7 +51,7 @@ public class AsymptoticFunction extends EnrichmentFunction {
 	}
 
 	@Override
-	public double evaluateYourSelfAt(Degeneration gp) {
+	public double evaluateYourSelfAt(XFEMElement e, Degeneration gp) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
@@ -62,9 +63,9 @@ public class AsymptoticFunction extends EnrichmentFunction {
 	}
 
 	@Override
-	public double evaluateYourGradAt(Degeneration gp) {
+	public IMatrix evaluateYourGradAt(Degeneration gp) {
 		// TODO Auto-generated method stub
-		return 0;
+		return null;
 	}
 
 }

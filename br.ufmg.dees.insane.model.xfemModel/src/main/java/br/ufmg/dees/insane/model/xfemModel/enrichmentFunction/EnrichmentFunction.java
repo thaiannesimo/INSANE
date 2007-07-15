@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
+import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
@@ -171,7 +172,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	/**
 	 * 
 	 */
-	public abstract double evaluateYourSelfAt(Degeneration gp);
+	public abstract double evaluateYourSelfAt(XFEMElement e, Degeneration gp);
 	
 	/**
 	 * 
@@ -181,6 +182,6 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	/**
 	 * 
 	 */
-	public abstract double evaluateYourGradAt(Degeneration gp);
+	public abstract IMatrix evaluateYourGradAt(Degeneration gp);
 
 }

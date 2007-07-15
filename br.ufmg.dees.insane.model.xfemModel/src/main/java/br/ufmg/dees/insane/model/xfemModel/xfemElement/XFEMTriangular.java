@@ -451,16 +451,14 @@ public abstract class XFEMTriangular extends XFEMElement {
 		ListIterator enrichItems = this.getEnrichmentItemList().listIterator();
 		while(enrichItems.hasNext()){
 			EnrichmentItem enrItem = (EnrichmentItem) enrichItems.next();
-			if(enrItem instanceof CrackInterior){
-				int lastIndex = ((PiecewiseLinear)((CrackInterior)enrItem).getMyGeometry()).getVertexList().size() - 1;
-				Vertex oldTip = ((PiecewiseLinear)((CrackInterior)enrItem).getMyGeometry()).getVertexList().get(lastIndex-1);
-				Vertex currentTip = ((PiecewiseLinear)((CrackInterior)enrItem).getMyGeometry()).getVertexList().get(lastIndex);
-				IPoint3d cartPoint = new IPoint3d(oldTip.getCoordinates(0),oldTip.getCoordinates(1));
-				point[0] = cartPoint.getX();
-				point[1] = cartPoint.getY();
-				point[2] = cartPoint.getZ();
-				double x = currentTip.getCoordinates(0) - oldTip.getCoordinates(0);
-				double y = currentTip.getCoordinates(1) - oldTip.getCoordinates(1);
+			if(enrItem instanceof CrackTip){
+				IPoint3d oldTip = ((CrackTip)enrItem).getTipSegment().getFirstPoint();
+				IPoint3d currentTip = ((CrackTip)enrItem).getTipSegment().getSecondPoint();
+				point[0] = oldTip.getX();
+				point[1] = oldTip.getY();
+				point[2] = oldTip.getZ();
+				double x = currentTip.getX() - oldTip.getX();
+				double y = currentTip.getY() - oldTip.getY();
 				double norm = Math.sqrt(Math.pow(x, 2.0) + Math.pow(y, 2.0));
 				IPoint3d cartNormal = new IPoint3d(y/norm,-x/norm);
 				normal[0] = cartNormal.getX();

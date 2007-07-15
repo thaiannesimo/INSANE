@@ -27,8 +27,11 @@
 package br.ufmg.dees.insane.model.xfemModel.enrichmentFunction;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.xfemModel.geometryEntity.PiecewiseLinear;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * @author Kelson Wolff 
@@ -50,9 +53,18 @@ public class DiscontinuousFunction extends EnrichmentFunction {
 	}
 
 	@Override
-	public double evaluateYourSelfAt(Degeneration gp) {
+	public double evaluateYourSelfAt(XFEMElement e, Degeneration gp) {
 		// TODO Auto-generated method stub
-		return 0;
+        double[] naturalCoords = gp.getRepresentation().getNaturalcoords().toDouble();
+        IPoint3d gpPointNatural = new IPoint3d(naturalCoords[0],naturalCoords[1]);
+        IPoint3d gpPointCartesian = e.naturalCoordsToCartesianCoords(gpPointNatural);
+        int gpPosition = ((PiecewiseLinear)this.getActiveEnrItem().getMyGeometry()).getPositionComparedTo(gpPointCartesian);
+        if(gpPosition == 1)
+        	return 1.0;
+        else if(gpPosition == -1)
+        	return 0.0;
+        else
+        	return 0.0;
 	}
 
 	@Override
@@ -62,9 +74,11 @@ public class DiscontinuousFunction extends EnrichmentFunction {
 	}
 
 	@Override
-	public double evaluateYourGradAt(Degeneration gp) {
+	public IMatrix evaluateYourGradAt(Degeneration gp) {
 		// TODO Auto-generated method stub
-		return 0;
+		IMatrix answer = new IMatrix(2,1);
+		answer.setZero();
+		return answer;
 	}
 
 }

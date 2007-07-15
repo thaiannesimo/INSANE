@@ -36,11 +36,10 @@ import java.util.Map;
 
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -51,11 +50,13 @@ import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.integrationRule.IntegrationRule;
 import br.ufmg.dees.insane.model.xfemModel.integrationRule.SplitGaussLegendreQuadrature;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemModel.xfemProblemDriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.xfem.Line;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
@@ -656,14 +657,17 @@ public abstract class XFEMElement extends ParametricElement {
 		// If this XFEMElement is initially splited, computes new integration points and new degenerations
 		// using new Integration Rule with class SplitGaussLegendreQuadrature
 		if(this.isUpdated == true){
+//			Degeneration oldDg = super.getDegenerations().get(0);
+//			int i = 0;
+//			if(oldDg instanceof CrossSection)
+//				i = 1;
+//			else if(oldDg instanceof PrescribedDegeneration)
+//				i = 2;
+//			else if(oldDg instanceof Thickness)
+//				i = 3;
 			Degeneration oldDg = super.getDegenerations().get(0);
-			int i = 0;
-			if(oldDg instanceof CrossSection)
-				i = 1;
-			else if(oldDg instanceof PrescribedDegeneration)
-				i = 2;
-			else if(oldDg instanceof Thickness)
-				i = 3;
+			Material oldDgMaterial = oldDg.getMaterial();
+			double oldDgThickness = ((PrescribedDegeneration)oldDg).getThickness();
 			
 			this.degenerations.clear();
 			
@@ -677,12 +681,13 @@ public abstract class XFEMElement extends ParametricElement {
 			ListIterator weightsOn2dDomain = weightListOn2dDomain.listIterator();
 			int k = 1;
 			while(integrationPointsOn2dDomain.hasNext()){
-				Degeneration newDg = null;
-				switch(i){
-				case 1: newDg = new CrossSection();
-				case 2: newDg = new PrescribedDegeneration();
-				case 3: newDg = new Thickness();
-				}
+				Degeneration newDg = new PrescribedDegeneration();
+//				Degeneration newDg = null;
+//				switch(i){
+//				case 1: newDg = new CrossSection();
+//				case 2: newDg = new PrescribedDegeneration();
+//				case 3: newDg = new Thickness();
+//				}
 				IPoint3d ip = (IPoint3d) integrationPointsOn2dDomain.next();
 				double w = (Double) weightsOn2dDomain.next();
 				Representation representation = new Representation();
@@ -696,6 +701,9 @@ public abstract class XFEMElement extends ParametricElement {
 				representation.setCm(this.getConstitutiveModel());
 				newDg.setRepresentation(representation);
 				newDg.setLabel("IP-"+k);
+				newDg.setOriginalLabel("IP-"+k);
+				((PrescribedDegeneration)newDg).setMaterial(oldDgMaterial);
+				((PrescribedDegeneration)newDg).setThickness(oldDgThickness);
 				this.degenerations.add(newDg);
 				k++;
 			}
@@ -724,16 +732,13 @@ public abstract class XFEMElement extends ParametricElement {
 				representation.setAnalysisModel(this.getAnalysisModel());
 				// Sets the Cohesive Crack Constitutive Model to degeneration
 				representation.setCm(cohesiveCrackConstModel);
-				representation.setConstitutiveVariables(new HashMap<Object, Object>(1));
-				representation.setPreviousVariables(new HashMap<Object, Object>(1));
-				representation.getConstitutiveVariables().put("COHESIVE_CRACK_DISPLACEMENTS", new IVector(2));
-				representation.getPreviousVariables().put("COHESIVE_CRACK_DISPLACEMENTS", new IVector(2));
-				representation.getConstitutiveVariables().put("KAPA", 0.0);
-				representation.getPreviousVariables().put("KAPA", 0.0);
-				representation.getConstitutiveVariables().put("INITIAL_CRACK_SHEAR_STIFFNESS", 0.0);
-				representation.getPreviousVariables().put("INITIAL_CRACK_SHEAR_STIFFNESS", 0.0);
+				representation.init();
+				representation.getCm().init(representation.getPreviousVariables(), representation.getConstitutiveVariables(), representation.getAnalysisModel(), oldDgMaterial);
 				newDg.setRepresentation(representation);
 				newDg.setLabel("IP-"+k);
+				newDg.setOriginalLabel("IP-"+k);
+				((PrescribedDegeneration)newDg).setMaterial(oldDgMaterial);
+				((PrescribedDegeneration)newDg).setThickness(oldDgThickness);
 				this.degenerations.add(newDg);
 				k++;
 			}
@@ -746,14 +751,16 @@ public abstract class XFEMElement extends ParametricElement {
 	        while(dgs.hasNext()) {
 	            Degeneration degeneration = (Degeneration) dgs.next();
 	            Representation representation = degeneration.getRepresentation();
-	            IPoint3d point = new IPoint3d(representation.getNaturalcoords().getCsi1(),representation.getNaturalcoords().getCsi2());
-	            HashMap cv = representation.getConstitutiveVariables();
-	            if(cv.containsKey("COHESIVE_CRACK_DISPLACEMENTS")){
-	            	IVector cohesiveCrackDisplacements = this.getCohesiveCrackDisplacementsAt(point);
-	            	CohesiveCrackConstModel cm = (CohesiveCrackConstModel) representation.getCm();
-	            	cm.setCohesiveCrackDisplacements(cohesiveCrackDisplacements, cv);
-	            }
-	            representation.update();
+	            if(representation.getCm() instanceof CohesiveCrackConstModel){
+	            	IPoint3d point = new IPoint3d(representation.getNaturalcoords().getCsi1(),representation.getNaturalcoords().getCsi2());
+		            HashMap cv = representation.getConstitutiveVariables();
+		            if(cv.containsKey("COHESIVE_CRACK_DISPLACEMENTS")){
+		            	IVector cohesiveCrackDisplacements = this.getCohesiveCrackDisplacementsAt(point);
+		            	CohesiveCrackConstModel cm = (CohesiveCrackConstModel) representation.getCm();
+		            	cm.setCohesiveCrackDisplacements(cohesiveCrackDisplacements, cv);
+		            }
+		            representation.update();
+	            } 
 	        }
 		}
 		else{
@@ -924,11 +931,12 @@ public abstract class XFEMElement extends ParametricElement {
 	/**
 	 * If this element is splited by a cohesive crack, gets the normal 
 	 * and tangential displacements associated with cohesive crack
-	 * surfaces separation at provided point. The normal 
+	 * surfaces separation at provided point ([[u]]). The normal 
 	 * and tangential displacements are computed in a local system coordinates
 	 * relative to normal and tangencial direction, respectively, of crack surface.
 	 * This method is valid only for cohesive crack constitutive model computations.
-	 * @param aPoint The provided point in local coordinates of this element.
+	 * @param aPoint The provided point located at crack line domain (provided in 
+	 * local coordinates of this element).
 	 * @return The normal and tangential displacements associated with 
 	 * cohesive crack surfaces separation at provided point.
 	 */
@@ -940,9 +948,9 @@ public abstract class XFEMElement extends ParametricElement {
 		IVector shapeFunctions = this.getShape().getShapeFunction(point, null);
 		int j = 0;
 		
-		// Computes [[Dx]] and [[Dy]] at provided point in global coordinates
-		double globalEnrichedDx = 0.0;
-		double globalEnrichedDy = 0.0;
+		// Computes [[Dx]] and [[Dy]] at provided point in local system coordinates relative to element.
+		double localElementEnrichedDx = 0.0;
+		double localElementEnrichedDy = 0.0;
 		ListIterator nodes = this.getIncidence().listIterator();
 		while(nodes.hasNext()){
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
@@ -950,8 +958,8 @@ public abstract class XFEMElement extends ParametricElement {
 				DoublePointValues displacements = (DoublePointValues) node.getNodeValues(node.STATE_VARIABLE);
 				ArrayList<Double> displacems = displacements.getDoublePointValue();
 				int initCount = node.getNumberOfStandardDOFs();
-				globalEnrichedDx += shapeFunctions.getElement(j) * displacems.get(initCount);
-				globalEnrichedDy += shapeFunctions.getElement(j) * displacems.get(initCount+1);
+				localElementEnrichedDx += shapeFunctions.getElement(j) * displacems.get(initCount);
+				localElementEnrichedDy += shapeFunctions.getElement(j) * displacems.get(initCount+1);
 			}
 			j++;
 		}
@@ -970,15 +978,15 @@ public abstract class XFEMElement extends ParametricElement {
 		Segment crackSegment = cTip.getTipSegment();
 		IMatrix T = new IMatrix(2,2);
 		T.setZero();
-		IPoint3d vectorCrack = new IPoint3d(crackSegment.getSecondPoint().getX()-crackSegment.getFirstPoint().getX(),crackSegment.getSecondPoint().getY()-crackSegment.getFirstPoint().getY());
+		IPoint3d vectorCrack = new IPoint3d(crackSegment.getFirstPoint().getX()-crackSegment.getSecondPoint().getX(),crackSegment.getFirstPoint().getY()-crackSegment.getSecondPoint().getY());
 		double normVectorCrack = Math.sqrt(Math.pow(vectorCrack.getX(), 2.0) + Math.pow(vectorCrack.getY(), 2.0));
 		double c = vectorCrack.getX()/normVectorCrack;
 		double s = vectorCrack.getY()/normVectorCrack;
-		double localEnrichedDn = c*globalEnrichedDx + s*globalEnrichedDy;
-		double localEnrichedDt = -s*globalEnrichedDx + c*globalEnrichedDy;
+		double localCrackEnrichedDt = c*localElementEnrichedDx + s*localElementEnrichedDy;
+		double localCrackEnrichedDn = -s*localElementEnrichedDx + c*localElementEnrichedDy;
 		IVector localCrackDisplacements = new IVector(2);
-		localCrackDisplacements.setElement(0, localEnrichedDn);
-		localCrackDisplacements.setElement(1, localEnrichedDt);
+		localCrackDisplacements.setElement(0, localCrackEnrichedDt);
+		localCrackDisplacements.setElement(1, localCrackEnrichedDn);
 		
 		return localCrackDisplacements;
 	}
@@ -1000,6 +1008,49 @@ public abstract class XFEMElement extends ParametricElement {
 	public void setCohesiveCrackSplited(boolean isCohesiveCrackSplited) {
 		this.isCohesiveCrackSplited = isCohesiveCrackSplited;
 	}
-	
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.femModel.element.ParametricElement#getStateVariables()
+	 */
+	@Override
+	public double[] getStateVariables() {
+		// TODO Auto-generated method stub
+		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
+		ListIterator nodes = incidence.listIterator();
+		int j = 0;
+		while(nodes.hasNext()) {
+			int k = 0;
+			ElementNode node = (ElementNode) nodes.next();
+			PointValues pv = node.getNodeValues(Node.DOF_LABELS);
+			for(int i=0; i<pv.getSize(); i++) {
+				elmNodeStateVariables[k+j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+				k++;
+			}
+			j = (j + pv.getSize());
+		}
+		return(elmNodeStateVariables);
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.femModel.element.Element#getPointInternalVariables(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
+	 */
+	@Override
+	public IVector getPointInternalVariables(Degeneration dg) {
+		// TODO Auto-generated method stub
+		IVector displ = new IVector(this.getStateVariables()); 
+		IMatrix matrixB = null;
+		if(this.isEnriched()){
+			IMatrix matrixBu = ((CohesiveCrackProblemDriver)problemDriver).getStandardBmatrixAt(dg, this);
+			IMatrix matrixBa = ((CohesiveCrackProblemDriver)problemDriver).getEnrichedBmatrixAt(dg, this);
+			matrixBu.followedByAtRight(matrixBa);
+			matrixB = matrixBu;
+		}	
+		else
+			matrixB = ((CohesiveCrackProblemDriver)problemDriver).getStandardBmatrixAt(dg, this);
+		matrixB = dg.internalVariableOperatorModifier(matrixB);
+		return (matrixB.mul(displ));
+	}
+	
+	
+	
 }

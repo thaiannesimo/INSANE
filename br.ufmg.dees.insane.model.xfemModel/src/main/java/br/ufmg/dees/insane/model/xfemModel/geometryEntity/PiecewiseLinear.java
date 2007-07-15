@@ -150,16 +150,74 @@ public class PiecewiseLinear extends GeometryEntity {
 		return result;
 	}
 
-	public Segment getSegmentClosestTo(IPoint3d p){
-		return null;
+	/**
+	 * Gets the segment that belongs to this PiecewiseLinear geometry entity 
+	 * which is closest to provided point.
+	 * @param point The provided point.
+	 * @return The segment which is closest to provided point.
+	 */
+	public Segment getSegmentClosestTo(IPoint3d point){
+		List<Vertex> vertexList = this.getVertexList();
+		if(vertexList.size() == 2)
+			return new Segment(new IPoint3d(vertexList.get(0).getCoordinates(0),vertexList.get(0).getCoordinates(1)),
+					          new IPoint3d(vertexList.get(1).getCoordinates(0),vertexList.get(1).getCoordinates(1)));
+		else{
+			Segment closestSeg = null;
+			double dist = 1.0e99;
+			List<Segment> segList = this.getSegmentList();
+			ListIterator segments = segList.listIterator();
+			while(segments.hasNext()){
+				Segment seg = (Segment) segments.next();
+				IPoint3d normalSeg = new IPoint3d(seg.getVector().getY(),-seg.getVector().getX());
+				Line normalToSeg = new Line(point,normalSeg);
+				IPoint3d intersec = normalToSeg.intersection(seg);  
+				double d = point.distance(intersec);
+				if(d <= dist){
+					dist = d;
+					closestSeg = seg;
+				}
+			}
+			return closestSeg;
+		}
 	}
 	
 	public double getSignedDistanceOfPoint(IPoint3d p){
 		return 0;
 	}
 	
-	public int getPositionComparedTo(IPoint3d p){
-		return -1;
+	/**
+	 * Gets the position of provided point with regard to this PiecewiseLinear
+	 * geometry entity using the "Orientation Test": 
+	 * returns 1 if provided point is above this;
+	 * returns -1 if provided point is below this and
+	 * returns 0 if provided point is on this.
+	 * @param point The provided point for "Orientation Test".
+	 * @return 1, -1 or 0 if provided point is above, below or on, 
+	 * respectively, w.r.t. this geometry entity.
+	 */
+	public int getPositionComparedTo(IPoint3d point){
+		double EPSILON = 0.000001;  
+
+		Segment segment = this.getSegmentClosestTo(point);
+
+		double x1 = segment.getFirstPoint().getX();
+		double y1 = segment.getFirstPoint().getY() ;
+		double x2 = segment.getSecondPoint().getX();
+		double y2 = segment.getSecondPoint().getY();
+
+		double delta ;
+		if(x2 > x1)
+			delta = (x1-point.getX())*(y2-point.getY()) - (x2-point.getX())*(y1-point.getY()) ;
+		else
+			delta = (x2-point.getX())*(y1-point.getY()) - (x1-point.getX())*(y2-point.getY()) ;
+
+		if (delta > EPSILON)        // point is above the PiecewiseLinear
+			return 1;
+		else if (delta < -EPSILON)  // point is below the PiecewiseLinear
+			return -1;
+		else 
+			return 0;               // point is on the PiecewiseLinear
+
 	}
 	
 	/**

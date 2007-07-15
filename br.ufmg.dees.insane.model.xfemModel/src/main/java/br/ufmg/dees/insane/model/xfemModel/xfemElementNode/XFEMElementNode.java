@@ -380,7 +380,7 @@ public class XFEMElementNode extends ElementNode {
 			PointValues newDofLabels = new StringPointValues();
 			
 			ArrayList<String> stdDofLbls = new ArrayList<String>();
-			stdDofLbls.addAll(node.getNodeValues(node.DOF_LABELS).getStringPointValue());
+			stdDofLbls.addAll(node.getNodeValues(Node.DOF_LABELS).getStringPointValue());
 			
 			ArrayList<String> enrDofLbls = new ArrayList<String>();
 			ListIterator myEnrItems = this.getEnrichmentItemListOfNode().listIterator();
@@ -399,14 +399,14 @@ public class XFEMElementNode extends ElementNode {
 			enrDofLabels.setPointValueAsString(enrDofLbls);
 			newDofLabels.setPointValueAsString(newDofLbls);
 			
-			if(node.nodeValuesContainsKey(node.DOF_LABELS)){
+			if(node.nodeValuesContainsKey(Node.DOF_LABELS)){
 				node.getNodeValues().put(this.STANDARD_DOF_LABELS, stdDofLabels);
 				node.getNodeValues().put(this.ENRICHED_DOF_LABELS, enrDofLabels);
-				node.setNodeValues(node.DOF_LABELS, newDofLabels);
+				node.setNodeValues(Node.DOF_LABELS, newDofLabels);
 			}
 			this.nodeValues.put(this.STANDARD_DOF_LABELS, stdDofLabels);
 			this.nodeValues.put(this.ENRICHED_DOF_LABELS, enrDofLabels);
-			this.nodeValues.put(this.DOF_LABELS, newDofLabels);
+			this.nodeValues.put(Node.DOF_LABELS, newDofLabels);
 			
 			//Adds new State Variables, Dual Variables, Unknown Variables and new Equations to Node
 			int numberOfNewDofs = enrDofLbls.size();
@@ -418,55 +418,13 @@ public class XFEMElementNode extends ElementNode {
 				newStateVars.add(0.0);
 				newDualVars.add(0.0);
 				newUnknowDualVars.add(0.0);
-				newEquations.add(0);
+				newEquations.add(0);	
 			}
-			
 			(node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue()).addAll(newStateVars);
 			(node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue()).addAll(newDualVars);
 			(node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue()).addAll(newUnknowDualVars);
-			(node.getNodeValues(node.EQUATIONS).getIntPointValue()).addAll(newEquations);
+			(node.getNodeValues(Node.EQUATIONS).getIntPointValue()).addAll(newEquations);
 			
-			//debug
-//			ListIterator newdoflblsIt = (this.getNode().getNodeValues(node.DOF_LABELS)).getStringPointValue().listIterator();
-//			System.out.println();
-//			while(newdoflblsIt.hasNext()){
-//				String ndl = (String) newdoflblsIt.next();
-//				System.out.print(ndl+" ");	
-//			}
-//			System.out.println();
-//			
-//			ListIterator newStateVarsIt = (this.getNode().getNodeValues(Node.STATE_VARIABLE)).getDoublePointValue().listIterator();
-//			System.out.println();
-//			while(newStateVarsIt.hasNext()){
-//				double nst = (Double) newStateVarsIt.next();
-//				System.out.print(nst+" ");	
-//			}
-//			System.out.println();
-//			
-//			ListIterator newDualVarsIt = (this.getNode().getNodeValues(Node.DUAL_VARIABLE)).getDoublePointValue().listIterator();
-//			System.out.println();
-//			while(newDualVarsIt.hasNext()){
-//				double ndv = (Double) newDualVarsIt.next();
-//				System.out.print(ndv+" ");	
-//			}
-//			System.out.println();
-//			
-//			ListIterator newUnknowDualVarsIt = (this.getNode().getNodeValues(Node.UNKNOWN_DUAL_VARIABLE)).getDoublePointValue().listIterator();
-//			System.out.println();
-//			while(newUnknowDualVarsIt.hasNext()){
-//				double nudv = (Double) newUnknowDualVarsIt.next();
-//				System.out.print(nudv+" ");	
-//			}
-//			System.out.println();
-//			
-//			ListIterator newEquationsIt = (this.getNode().getNodeValues(node.EQUATIONS)).getIntPointValue().listIterator();
-//			System.out.println();
-//			while(newEquationsIt.hasNext()){
-//				int ne = (Integer) newEquationsIt.next();
-//				System.out.print(ne+" ");	
-//			}
-//			System.out.println();
-			//debug
 		}
 	}
 	

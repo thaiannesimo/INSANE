@@ -56,6 +56,8 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 	public void SetUpPointsOn1dDomain(XFEMElement e, int nPoints){
 		// get the crack segment defined in the global coordinate system
 		Segment tipSeg = null;
+		IPoint3d firstGlobalPoint = null;
+		IPoint3d secondGlobalPoint = null;
 		ListIterator enrItems = e.getEnrichmentItemList().listIterator();
 		while(enrItems.hasNext()){
 			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
@@ -67,8 +69,8 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 		// Modifies the coordinate system of crack segment from global to local system of parent triangular element.
 		List<IPoint3d> localCrackPoints = new ArrayList<IPoint3d>();
 		if(e instanceof XFEMTriangular){
-			IPoint3d firstGlobalPoint = tipSeg.getFirstPoint();
-			IPoint3d secondGlobalPoint = tipSeg.getSecondPoint();
+			firstGlobalPoint = tipSeg.getFirstPoint();
+			secondGlobalPoint = tipSeg.getSecondPoint();
 			IPoint3d firstLocalPoint = e.cartesianCoordsToNaturalCoords(firstGlobalPoint);
 			IPoint3d secondLocalPoint = e.cartesianCoordsToNaturalCoords(secondGlobalPoint);
 			localCrackPoints.add(firstLocalPoint);
@@ -128,7 +130,8 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 			}
 			IPoint3d newIntPoint = new IPoint3d(xAux,yAux);
 
-			double newWeight = weight.get(i);
+			double jac = 0.5 * firstGlobalPoint.distance(secondGlobalPoint);
+			double newWeight = jac * weight.get(i);
 
 			integrationPointVector.add(newIntPoint);
 			weightArray.add(newWeight);
