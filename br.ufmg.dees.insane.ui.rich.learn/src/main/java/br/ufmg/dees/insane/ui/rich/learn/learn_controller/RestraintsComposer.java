@@ -28,7 +28,7 @@ public class RestraintsComposer implements Composable{
 	private ArrayList<Draw> restraintsDraw  = new ArrayList<Draw>();
 	private GeometricTransformation geoTransform;
 	private boolean isOn = true;
-	public static final String RESTRAINS_COMPOSER = "RESTRAINS_COMPOSER";
+	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
 	
 	public RestraintsComposer(){
 		
@@ -206,6 +206,11 @@ public class RestraintsComposer implements Composable{
 		
 	}
 	
+	public void selectAll(ArrayList<Object> selections) {
+		// TODO Auto-generated method stub
+
+	}
+	
 	public Assembler getAssembler() {
 		return assembler;
 	}
@@ -224,7 +229,7 @@ public class RestraintsComposer implements Composable{
 
 	@SuppressWarnings("static-access")
 	public String getLabel() {
-		return this.RESTRAINS_COMPOSER;
+		return this.RESTRAINTS_COMPOSER;
 	}
 
 //***********************************************************************************************************************

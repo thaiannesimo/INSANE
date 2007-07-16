@@ -812,21 +812,21 @@ public class FemAssembler implements Assembler, Serializable {
 	 * @see br.ufmg.dees.insane.assembler.Assembler#numberEquations(java.util.ArrayList)
 	 */
 	public void numberEquations(ArrayList nodesList){
-	    	this.setSizeOfXu(0);
+		 this.setSizeOfXu(0);
 			Node node;
 			ListIterator nodes = nodesList.listIterator();
 			while (nodes.hasNext()) {
 				node = (Node)nodes.next();
 				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
-					if (!node.getNodeValues(node.RESTRAINTS).getBooleanPointValue(i) ){
+					if (!node.nodeValuesContainsKey(node.RESTRAINTS) || !node.getNodeValues(node.RESTRAINTS).getBooleanPointValue(i)){
 						this.setSizeOfXu(this.getSizeOfXu()+1);
-						node.getNodeValues(node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
+						node.getNodeValues(node.EQUATIONS).setPointValueAsInt(i,this.getSizeOfXu());
 					}
 					else {
 						this.setSizeOfXp(this.getSizeOfXp()+1);
-						node.getNodeValues(node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
+						node.getNodeValues(node.EQUATIONS).setPointValueAsInt(i,-this.getSizeOfXp());
 					};
-				}
+				};
 			};
 		};	
 	

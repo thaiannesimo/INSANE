@@ -29,6 +29,8 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 /**
@@ -37,98 +39,32 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
  */
 public class SetShowSelectedEquationsCommand implements Command{
 
-	@SuppressWarnings("unused")
-	private InternalInterfaceLearn intFrame;
+	private InternalInterfaceLearn parent;
 	
 //*****************************************************************************
 	
     /** Creates new AutomaticEquationsCommand */
-    public SetShowSelectedEquationsCommand(InternalInterfaceLearn intFrame) {
-        this.intFrame = intFrame;
+    public SetShowSelectedEquationsCommand(InternalInterfaceLearn parent) {
+        this.parent = parent;
     }
 	
 //*****************************************************************************
 	
 	/** Execute method. */
     public void execute() {
-		//FemAssembler fema = (FemAssembler) intFrame.getAssembler();
-		//EquationsController eq = new EquationsController(intFrame.getView());
-		//eq.setAssembler(fema);
-		//intFrame.getView().setController(eq);
-//		
-//		((EquationsController) intFrame.getView().getController()).getAssembler().init();
-//			ArrayList nds = intFrame.getView().getController().getSelection();
-//			
-//			System.out.print(nds.size());
-//
-//			ListIterator femnodes = nds.listIterator();
-//		
-//			Node node;
-//			while (femnodes.hasNext()) {
-//				
-//				node = (Node)femnodes.next();
-//				String gAnlType = ((EquationsController) intFrame.getView().getController()).getModel().getGlobalAnalysisModel().getLabel();
-//				
-//				if (!(gAnlType.equals("Grid"))) {
-//					//Fx equations
-//					if (node.getNodeValues(node.EQUATIONS).getIntPointValue(0) > 0) {
-//						Draw draw = new EquationsDraw.Out();
-//						draw.setRepresents(node);
-//						((EquationsDraw)draw).setValue(10);
-//						draw.setAngle(node.getAngle()*Math.PI/180);
-//						draw.setLabel(String.valueOf(node.getNodeValues(node.EQUATIONS).getIntPointValue(0)));
-//						((EquationsController) intFrame.getView().getController()).getEquations().add(draw);
-//					}
-//					//Fy equations
-//					if (node.getNodeValues(node.EQUATIONS).getIntPointValue(1) > 0) {
-//						Draw draw = new EquationsDraw.Out();
-//						draw.setRepresents(node);
-//						((EquationsDraw)draw).setValue(10);
-//						draw.setAngle(Math.toRadians(90) + node.getAngle()*Math.PI/180);
-//						draw.setLabel(String.valueOf(node.getNodeValues(node.EQUATIONS).getIntPointValue(1)));
-//						((EquationsController) intFrame.getView().getController()).getEquations().add(draw);
-//					}
-//				} else {
-//					if (node.getNodeValues(node.EQUATIONS).getIntPointValue(1) > 0) {
-//						Draw draw = new GridEquationsDraw.Out();
-//						draw.setRepresents(node);
-//						((GridEquationsDraw)draw).setValue(10);
-//						draw.setLabel(String.valueOf(node.getNodeValues(node.EQUATIONS).getIntPointValue(1)));
-//						((EquationsController) intFrame.getView().getController()).getEquations().add(draw);
-//					}
-//					//Fy equations
-//					if (node.getNodeValues(node.EQUATIONS).getIntPointValue(3) > 0) {
-//						Draw draw = new GridEquationsDraw.AntiClockwise();
-//						draw.setRepresents(node);
-//						((GridEquationsDraw)draw).setValue(10);
-//						draw.setAngle(node.getAngle()*Math.PI/180);
-//						draw.setLabel(String.valueOf(node.getNodeValues(node.EQUATIONS).getIntPointValue(3)));
-//						((EquationsController) intFrame.getView().getController()).getEquations().add(draw);
-//					}
-//					//Mz equations
-//					if (node.getNodeValues(node.EQUATIONS).getIntPointValue(5) > 0) {
-//						Draw draw = new GridEquationsDraw.AntiClockwise();
-//						draw.setRepresents(node);
-//						((GridEquationsDraw)draw).setValue(10);
-//						draw.setAngle(Math.toRadians(90) + node.getAngle()*Math.PI/180);
-//						draw.setLabel(String.valueOf(node.getNodeValues(node.EQUATIONS).getIntPointValue(5)));
-//						((EquationsController) intFrame.getView().getController()).getEquations().add(draw);
-//					}
-//				}	
-//				
-//				//if ((Controller)parent.getView().getController()).getModel().getGlobalAnalysisModel())
-//				
-//				
-//				//End of adding inelastic Equations
-//				
-//				intFrame.getView().getDrawingArea().repaint();
-//			
-//			}
+			((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
+			EquationsComposer equationsComposer = new EquationsComposer(parent.getView(),parent.getAssembler());
+			equationsComposer.setIsOn(true);
+			((LearnController)parent.getView().getController()).addComposer(equationsComposer);
+			
+			parent.getView().getController().unSelectAll();
+			parent.getView().getDrawingArea().setRightClickedCommand(new ShowSelectedEquationsCommand(parent));
+			parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
 		}
     	
 		
 //		parent.addToUndo((Command)this.clone());
-    
+	
     
 //*****************************************************************************
 	

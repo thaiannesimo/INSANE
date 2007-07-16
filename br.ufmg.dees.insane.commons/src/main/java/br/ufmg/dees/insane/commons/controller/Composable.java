@@ -27,6 +27,8 @@ public void draw(Graphics2D g2);
  
 public void select(Point p, ArrayList<Object> selections);
 
+public void selectAll(ArrayList<Object> selections);
+
 public boolean contains(Point2D p2d);
 
 public boolean isOn();

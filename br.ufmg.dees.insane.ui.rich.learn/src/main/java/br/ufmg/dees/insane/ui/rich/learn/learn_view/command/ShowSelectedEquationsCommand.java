@@ -30,7 +30,6 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
@@ -54,11 +53,6 @@ public class ShowSelectedEquationsCommand implements Command {
 	/** Execute method. */
     public void execute() {
     	if(((LearnController)parent.getView().getController()).getNodesSelection().size() > 0){
-    		((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
-    		EquationsComposer equationsComposer = new EquationsComposer(parent.getView(),parent.getAssembler());
-    		equationsComposer.setAllEquations(false);
-    		equationsComposer.setIsOn(true);
-    		((LearnController)parent.getView().getController()).addComposer(equationsComposer);
     		parent.getView().getController().compose();
     		parent.getView().getDrawingArea().repaint();
     	}
@@ -66,6 +60,7 @@ public class ShowSelectedEquationsCommand implements Command {
     		((InsaneInterface)parent.getOwner()).getStatusBar().addText("There are no nodes selected.");
     		return;
     	}
+    	parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
 	}
     
 //*****************************************************************************

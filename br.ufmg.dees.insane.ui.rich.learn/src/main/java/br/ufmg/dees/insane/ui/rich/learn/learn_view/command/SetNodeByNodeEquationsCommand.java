@@ -28,11 +28,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
@@ -56,34 +53,14 @@ public class SetNodeByNodeEquationsCommand implements Command{
 	/** Execute method. */
     public void execute() {
 		
-		ArrayList<Object> ndsSelection = ((LearnController)parent.getView().getController()).getNodesSelection();
-		ArrayList ndsList = parent.getAssembler().getModel().getNodesList();
+    	((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
+		EquationsComposer equationsComposer = new EquationsComposer(parent.getView(),parent.getAssembler());
+		equationsComposer.setIsOn(true);
+		((LearnController)parent.getView().getController()).addComposer(equationsComposer);
 		
-		if(ndsSelection.size() > 0){
-			for(int i=0; i<ndsList.size(); i++){
-				boolean add = false;
-				for(int j=0; j<ndsSelection.size(); j++){
-					if(((Node)ndsList.get(i)).getLabel().equals(((Node)ndsSelection.get(j)).getLabel())){
-						add = false;
-						break;
-					}
-					else{
-						add = true;
-					}
-				}
-				if(add){
-					ndsSelection.add((Node)ndsList.get(i));
-				}
-			}
-			parent.getAssembler().numberEquations(ndsSelection);
-		}
-		else{
-			((InsaneInterface)parent.getOwner()).getStatusBar().addText("There are no nodes selected.");
-			return;
-		}
-		
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
+		parent.getView().getController().unSelectAll();
+		parent.getView().getDrawingArea().setRightClickedCommand(new NodeByNodeEquationsCommand(parent));
+		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
 	}
     
 //*****************************************************************************

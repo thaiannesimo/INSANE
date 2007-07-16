@@ -28,7 +28,6 @@ public class EquationsComposer implements Composable{
 	private ArrayList<Draw> equationsDraw  = new ArrayList<Draw>();
 	private GeometricTransformation geoTransform;
 	private boolean isOn = true;
-	private boolean allEquations = true;
 	public static final String EQUATIONS_COMPOSER = "EQUATIONS_COMPOSER";
 	
 	public EquationsComposer(){
@@ -44,13 +43,7 @@ public class EquationsComposer implements Composable{
 	public void compose() {
 		equationsDraw = new ArrayList<Draw>();
 		
-		ArrayList nodes;
-		if (allEquations){
-			nodes = this.assembler.getModel().getNodesList();
-		}
-		else{
-			nodes = ((LearnController) view.getController()).getNodesSelection();
-		}
+		ArrayList<Node> nodes = ((LearnController) view.getController()).getNodesSelection();
 		
 		//compute the delta value
 		Node n = (Node)nodes.get(0);
@@ -296,6 +289,11 @@ public class EquationsComposer implements Composable{
 		
 	}
 	
+	public void selectAll(ArrayList<Object> selections) {
+		// TODO Auto-generated method stub
+
+	}
+	
 	public Assembler getAssembler() {
 		return assembler;
 	}
@@ -312,14 +310,6 @@ public class EquationsComposer implements Composable{
 		this.isOn = isOn;
 	}
 	
-	public boolean allEquations() {
-		return allEquations;
-	}
-	
-	public void setAllEquations(boolean allEquations){
-		this.allEquations = allEquations;
-	}
-
 	@SuppressWarnings("static-access")
 	public String getLabel() {
 		return this.EQUATIONS_COMPOSER;

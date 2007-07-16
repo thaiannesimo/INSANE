@@ -205,12 +205,12 @@ public class LearnController implements Controller{
 		return this.selections;
 	}
 	
-	public ArrayList<Object> getNodesSelection() {
-		ArrayList<Object> nodesSelection = new ArrayList<Object>();
+	public ArrayList<Node> getNodesSelection() {
+		ArrayList<Node> nodesSelection = new ArrayList<Node>();
 		for(int count = 0; count < selections.size(); count++) 
 		{
 			if (selections.get(count) instanceof Node){
-				nodesSelection.add(selections.get(count));
+				nodesSelection.add((Node)selections.get(count));
 			}
 		}
 		return nodesSelection;
@@ -256,8 +256,11 @@ public class LearnController implements Controller{
 	}
 	
 	public void selectAll() {
-		// TODO Auto-generated method stub
-
+		Iterator it = this.composers.iterator();
+		while(it.hasNext()) 
+		{
+			((Composable)it.next()).selectAll(this.selections);
+		}
 	}
 	public void unSelectAll() {
 		selections.clear();

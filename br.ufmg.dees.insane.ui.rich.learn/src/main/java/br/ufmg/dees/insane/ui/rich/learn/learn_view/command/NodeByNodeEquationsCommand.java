@@ -28,8 +28,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
@@ -53,15 +57,30 @@ public class NodeByNodeEquationsCommand implements Command {
 	
 	/** Execute method. */
     public void execute() {
-    	((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
-		EquationsComposer equationsComposer = new EquationsComposer(parent.getView(),parent.getAssembler());
-		equationsComposer.setAllEquations(true);
-		equationsComposer.setIsOn(true);
-		((LearnController)parent.getView().getController()).addComposer(equationsComposer);
+
+		ArrayList<Node> ndsSelection = ((LearnController)parent.getView().getController()).getNodesSelection();
+		ArrayList<Node> ndsList = ((FemModel)parent.getAssembler().getModel()).getNodesList();
 		
-		parent.getView().getController().unSelectAll();
-		parent.getView().getDrawingArea().setRightClickedCommand(new SetNodeByNodeEquationsCommand(parent));
-		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
+		if(ndsSelection.size() > 0){
+			for(int i = ndsSelection.size()-1; i >= 0; i--){
+				if(ndsList.contains(ndsSelection.get(i))){
+					ndsList.remove(ndsList.indexOf(ndsSelection.get(i)));
+					ndsList.add(0, ndsSelection.get(i));
+				}
+			}
+			for(int j = 0; j < ndsList.size();j++){
+				System.out.println(ndsList.get(j).getLabel());
+			}
+			parent.getAssembler().numberEquations(ndsList);
+			parent.getView().getController().selectAll();
+			parent.getView().getController().compose();
+			parent.getView().getDrawingArea().repaint();
+		}
+		else{
+			((InsaneInterface)parent.getOwner()).getStatusBar().addText("There are no nodes selected.");
+			return;
+		}
+		parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
 	}
     
 //*****************************************************************************

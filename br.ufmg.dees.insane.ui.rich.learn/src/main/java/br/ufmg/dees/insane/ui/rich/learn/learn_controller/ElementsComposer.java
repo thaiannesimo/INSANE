@@ -120,7 +120,18 @@ public class ElementsComposer implements Composable{
 				}
 			}
 		}
+	}
+	
+	public void selectAll(ArrayList<Object> selections) {
+		Draw draw;
 
+        ListIterator pts = elements.listIterator();
+        while(pts.hasNext()) 
+        {
+        	draw = (Draw)pts.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+        }
 	}
 	
 	public boolean contains(Point2D p2d){

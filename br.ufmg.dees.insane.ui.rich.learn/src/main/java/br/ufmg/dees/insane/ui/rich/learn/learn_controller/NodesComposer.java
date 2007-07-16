@@ -75,19 +75,16 @@ public class NodesComposer implements Composable{
 	}
 
 	public void select(Point p,ArrayList<Object> selections) {
-		Draw draw;
-        int index;
-
         ListIterator pts = nodes.listIterator();
         while(pts.hasNext()) 
         {
-            draw = (Draw)pts.next();
+        	Draw draw = (Draw)pts.next();
             if (draw.contains(p))
             { 
                 if (draw.isSelected())
                 {
                     draw.setSelected(false);
-                    index = selections.indexOf(draw.getRepresents());
+                    int index = selections.indexOf(draw.getRepresents());
                     selections.remove(index);
                     return;
                 }
@@ -98,6 +95,18 @@ public class NodesComposer implements Composable{
                     return;
                 }
             }
+        }
+	}
+	
+	public void selectAll(ArrayList<Object> selections) {
+		Draw draw;
+
+        ListIterator pts = nodes.listIterator();
+        while(pts.hasNext()) 
+        {
+        	draw = (Draw)pts.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
         }
 	}
 	
