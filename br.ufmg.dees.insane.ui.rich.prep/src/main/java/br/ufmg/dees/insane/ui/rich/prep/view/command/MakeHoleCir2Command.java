@@ -125,17 +125,17 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 				Curve circleCurve = new Circle(p3d1, p3d2);
 				if (removeVtemp) { controller.remove(vTemp); }
 			
-				// criação da aresta circular
+				// criaï¿½ï¿½o da aresta circular
 				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 				edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
 				
-				// criação da face
+				// criaï¿½ï¿½o da face
 	        	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 	        	heList.add(edgeCurve.getLeftHalfEdge());
 				OpEulerMF opMF = new OpEulerMF(modelHE);
 				face2 = opMF.makeFace(heList);
 				
-				// criação do furo
+				// criaï¿½ï¿½o do furo
 				OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
     			opKFMRH.makeHole(face1, face2);
     			
@@ -146,9 +146,10 @@ public class MakeHoleCir2Command implements Command, Cloneable {
     			// {"cmdMakeHole_msg3", "O furo foi criado."},
     			frame.getStatusBar().addText(bundle.getString("cmdMakeHole_msg3"));
     			
-        		// {"cmdMakeHole_msg14", "Furo Circular: indique o centro ou [ botão direito para finalizar ]."},
+        		// {"cmdMakeHole_msg14", "Furo Circular: indique o centro ou [ botï¿½o direito para finalizar ]."},
         		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg14"));
-				clicks = 0;
+				
+        		clicks = 0;
 			}
 		}
     }

@@ -74,7 +74,7 @@ public class FaceTools {
 	public static LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList)
 	{
 		// ETAPA 1:
-		// Monta uma lista com os vértices, na sequência em que as arestas
+		// Monta uma lista com os vï¿½rtices, na sequï¿½ncia em que as arestas
 		// foram selecionadas. O primeiro vertice eh o vStart da primeira
 		// aresta.
 		Vertex vFirst = null;
@@ -141,9 +141,9 @@ public class FaceTools {
 
 		//......................................................................
 		// ETAPA 2:
-		// Monta a lista de half edges que irão compor o Loop da face.
-		// É calculado o produto vetorial para verificar o sentido
-		// que as arestas foram selecionadas (horário ou anti-horário).
+		// Monta a lista de half edges que irï¿½o compor o Loop da face.
+		// ï¿½ calculado o produto vetorial para verificar o sentido
+		// que as arestas foram selecionadas (horï¿½rio ou anti-horï¿½rio).
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		Vertex vI, vF;
@@ -420,7 +420,8 @@ public class FaceTools {
 		Shape circleShape = new Ellipse2D.Double(x,y,w,h);
 		
 		gPath = new GeneralPath();
-		gPath.append(circleShape, true);
+		gPath.moveTo((float)ps.x, (float)ps.y);
+		gPath.append(circleShape, false);
 
 		pathsList.add(gPath);
 

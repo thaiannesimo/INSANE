@@ -65,6 +65,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.NewModelCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OffSetCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenHelpCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.RedrawCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.RotateCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileAsCommand;
@@ -201,6 +202,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdGridSettings = new GridSettingsCommand(this);
 	private Command cmdAxisSettings = new AxisSettingsCommand(this);
 	private Command cmdColorsSettings = new ColorsSettingsCommand(this);
+	
+	private Command cmdOpenHelp = new OpenHelpCommand(this);
 
     
 //	****************************************************************************
@@ -247,6 +250,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static JMenu menuWindow = new JMenu();
     private static CmdMenu itemCascade = new CmdMenu();
     private static CmdMenu itemTile = new CmdMenu();
+    private static CmdMenu itemHelp = new CmdMenu();
     
     
     // Menu Settings
@@ -714,6 +718,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		menuWindow.setText(bundle.getString("uiMnuWindow"));
 	    itemCascade.setText(bundle.getString("uiCascade"));
 	    itemTile.setText(bundle.getString("uiTile"));
+	    itemHelp.setText("Teste Help");
 	   
 	    
 	    // Menu Settings
@@ -1039,6 +1044,10 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
          	itemTile.setCommand(cmdTileView);
          	itemTile.addActionListener(this);
          	itemTile.setMnemonic(KeyEvent.VK_T);
+         	
+        menuWindow.add(itemHelp);
+        	itemHelp.setCommand(cmdOpenHelp);
+        	itemHelp.addActionListener(this);        	
          	
          	
   	  	return menuWindow;	

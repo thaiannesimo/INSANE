@@ -1,0 +1,301 @@
+/*Base stylesheet for InsaneWeb XML files trasnformed with XSL	*/
+
+body {
+	background-color: #FFFFFF;	
+	margin: 0;
+	padding: 0;
+	font-family:  arial, georgia, times;
+	font-size: 12pt;
+	color: #1D487B;
+}
+
+a {
+	text-decoration: none;
+	/*color: #C0C0C0;*/
+	color: #343232;
+}
+
+a:hover {
+	color: #FF9C00;
+	font-weight: bold;
+}
+
+a:visited {
+	color:#D1AD03;
+}
+
+#container {
+	text-align: center;	
+	margin: 3px;
+}
+
+/*INTRO: Insane Logo figures*/
+#intro {
+	background-image: url("../imagesCss/repeatheader.gif");
+	background-repeat: repeat-x;
+	width: 100%;
+	height: 44px;
+	margin: 0;
+	padding: 0; 
+}
+
+#pageHeader h1 {
+	display: block;	
+	width: 197px;
+	height: 44px;
+	background-image: url("../imagesCss/header1.gif");
+	background-repeat: no-repeat;
+	margin: 0px;
+	float: left; 
+}
+
+#pageHeader h2 {
+	display: block;
+	width: 399px;
+	height: 44px;
+	background-image: url("../imagesCss/header2.gif");
+	background-repeat: no-repeat;
+	margin: 0px 0 25px 5px;
+	float: right; 
+}
+
+#pageHeader h1 span,#pageHeader h2 span {
+	display: none;
+}
+
+/*SUPPORTING TEXT - area space to show informations*/
+#supportingText {	
+	margin: 0px 2% 0px 2%;
+	padding: 10px 2px 10px 2px; 
+}
+/*CONTENT TEXT - area space to show informations*/
+
+#contentText {	
+	font-family:  arial, georgia, times;
+  padding: 0px 0px 0px 0px;	
+	text-align: center;
+	margin: 2px 1% 2px 1%;
+	width: 98%;
+	font-size: 12px;
+	line-height: 150%;
+}
+
+#contentText br,p{	
+}
+
+#contentText h1 {
+	font-family: sans-serif;
+	font-size: 28px;		
+	text-align: center;
+}
+#contentText h2 {
+	display:block;
+	width: 90%;
+	font-size: 22px;
+	margin: 10px 5% 2% 5%;
+	border-top: 4px solid #808080;
+	border-bottom: 4px solid #808080;
+	padding: 5px 0 5px 0;
+	text-align: center;
+	background-color: #F2F0F0;
+}
+
+#contentText h3 {
+	display:block;
+	width: 80%;
+	font-size: 20px;
+	margin: 1% 10% 1% 10%;
+	border-top: 4px solid #808080;
+	border-bottom: 4px solid #808080;
+	padding: 5px 0 5px 0;
+	text-align: center;
+}
+
+#contentText h4 {
+	font-size: 18px;
+	margin: 1% 10% 2px 10%;	
+	text-align: center;
+}
+
+#drawResults {	
+	
+}
+
+
+/*nice css formatting for table*/
+table {
+	width: 80%;
+	background-color: #FFFFFF;
+	color: #1D487B;
+	border-collapse: collapse;
+	border: 1px solid #FFCA5E;
+	margin-top: 0px;
+	margin: 0px 10% 5px 10%;
+	border-top: 4px solid #FFCA5E;
+	float:center;
+	font-size: 12px;
+	line-height: 150%;	
+}
+
+tbody th,td {
+	padding: 3px 4px;
+	border-top: 4px solid #FFCA5E;
+	border-right: 1px solid #DDDDDD;
+	text-align: center;
+}
+
+table th,td {
+	padding: 3px 4px;
+	border-top: 4px solid #FFCA5E;
+	border-right: 1px solid #DDDDDD;
+	text-align: center;
+}
+
+table thead {
+	background-color: #FFF5E1;
+	font-size: 16px;
+	width: 80%;	
+	font-weight: bold;
+}
+/* A table to be used inside other table <td> *
+/* Used at /DegenerationPoint table and GeometricProperties */
+#degPointTable table { 
+	border: none;
+	margin: 0;
+	padding: 0;
+	table-layout: fixed;
+	width: 100%;
+	text-align: center;border-color: #DDDDDD;
+}
+
+#degPointTable thead {
+	background-color: #FFFFFF;
+	font-size: 16px;
+	width: 80%;	
+	font-weight: bold;
+	border: none;
+}
+#degPointTable tbody,tr,th{	
+	border: none; 
+	margin: 0;
+	padding: 0;
+}
+
+#degPointTable td {	
+	border: none; 
+}
+
+/* A table to be used inside a <td> *
+/* Used at ElmgDegeneration  table */
+#elmDegTable table { 
+	border: none;
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	text-align: center;border-color: #DDDDDD;
+}
+
+#elmDegTable thead {
+	background-color: #FFFFFF;
+	font-size: 14px;
+	width: 80%;	
+	font-weight: bold;
+	border: none;
+}
+
+#elmDegTable tbody,tr,th{	
+	border: none; 
+	margin: 0;
+	padding: 0;
+}
+
+#elmDegTable tr{	
+	border:#386BBB;
+	margin: 0;
+	padding: 0;
+}
+
+#elmDegTable td {	
+	border: none; 
+}
+	
+/*invisible css formatting for table*/
+#tableInvisible {	
+	margin: 0;
+	padding: 0;
+	text-align: center;
+}
+#tableInvisible table{	
+	border: none;
+	margin: 0;
+	padding: 0;
+	table-layout: fixed;
+	width: 100%;
+	text-align: center;
+}
+
+#tableInvisible tbody,tr,th{	
+	border: none;
+	margin: 0;
+	padding: 0;
+}
+
+#tableInvisible tr {	
+	
+}
+
+#tableInvisible td {	
+	border: none;
+}
+
+ul {
+	list-style-type: none;
+	padding: 0; 	
+	margin: 0 0 0 25%;
+}
+ul li{
+	text-align: left;
+	padding: 0; 
+	}
+
+/*tr:hover - o background não funciona no IE*/
+tbody tr:hover {
+	background: #FEFAE8;
+}
+
+#footMenu {
+	position: fixed;
+	bottom: 0px; left: 0;
+	width: 98%; height: 18px;
+	text-align: center;
+	margin-left: 1%;	
+	font-size: 12px;
+	border-top: 1px solid #1D487B;
+	background: url("../imagesCss/viewed.png") no-repeat 89% center;
+}
+
+	
+	#home a {
+	background: url("../imagesCss/house.png") no-repeat 30%;
+	padding-left: 37px;
+	}
+	
+	#insaneCredits a{
+	position: absolute;
+	bottom: 1px; left:0;
+	text-align: left;
+	margin-left: 1%;	
+	background: url("../imagesCss/insIcon.png") no-repeat left;
+	padding-left: 27px;
+	}
+	
+	#firefox a{
+	position: fixed;
+	bottom: 0px; right:0;
+	text-align: right;
+	margin-right: 1%;	
+	margin-bottom:0px;
+	}
+	#firefox {
+	
+	}
