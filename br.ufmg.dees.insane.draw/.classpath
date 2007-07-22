@@ -6,7 +6,7 @@
 	<classpathentry kind="var" path="M2_REPO/junit/junit/3.8.1/junit-3.8.1.jar"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model/1.0-SNAPSHOT/model-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/commons/1.0-SNAPSHOT/commons-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/commons/1.0-SNAPSHOT/commons-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SOURCE"/>
 	<classpathentry kind="src" path="/br.ufmg.dees.insane.model.geo"/>
 	<classpathentry kind="src" path="/br.ufmg.dees.insane.prep"/>
 	<classpathentry kind="src" path="/br.ufmg.dees.insane.util"/>
