@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.persistence;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.XFemAssembler;
 
 /** A class representing Solver
  * @author CENOURA!!!
@@ -61,7 +61,7 @@ public class Solver_XFEM {
             ConsoleNonLinearWriter c = new ConsoleNonLinearWriter();
             p.getSolution().addObserver(c);
         }
-        Assembler a = new FemAssembler();
+        Assembler a = new XFemAssembler();
         a.setModel(p.getModel());
         
         p.getModel().addObserver(p);
@@ -71,7 +71,7 @@ public class Solver_XFEM {
         
         o.setModel(p.getModel());
         o.setSolution(p.getSolution());
-
+        
         startTime = System.currentTimeMillis();
         try {
 			p.getSolution().execute();

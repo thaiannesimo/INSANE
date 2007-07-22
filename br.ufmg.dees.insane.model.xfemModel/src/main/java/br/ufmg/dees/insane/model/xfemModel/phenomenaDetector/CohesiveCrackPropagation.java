@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.model.xfemModel.phenomenaDetector;
 
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -83,18 +85,20 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
 		ListIterator dgns = elm.getDegenerations().listIterator();
 			while(dgns.hasNext()){
 			    Degeneration dg = (Degeneration)dgns.next();
-			    IVector stresses = elm.getDegenerationDualInternalVariables(dg);
-			    IMatrix stressTensor = elm.getAnalysisModel().expandTensor(stresses);
-			    IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor);
-			    IMatrix principalStresses = eigenValues.getD();
-			    for(int i = 0; i<principalStresses.getNumRow(); i++)
-					for(int j = 0; j<principalStresses.getNumCol(); j++)
-						if(i == j){
-							if(principalStresses.getElement(i,j) >= this.tensileStrength) {
-								return true;
+			    ConstitutiveModel cm = dg.getRepresentation().getCm();
+			    if(cm instanceof LinearElasticConstModel){
+			    	IVector stresses = elm.getDegenerationDualInternalVariables(dg);
+				    IMatrix stressTensor = elm.getAnalysisModel().expandTensor(stresses);
+				    IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor);
+				    IMatrix principalStresses = eigenValues.getD();
+				    for(int i = 0; i<principalStresses.getNumRow(); i++)
+						for(int j = 0; j<principalStresses.getNumCol(); j++)
+							if(i == j){
+								if(principalStresses.getElement(i,j) >= this.tensileStrength) {
+									return true;
+								}
 							}
-						}
-						
+			    }		
 			}	        
 		return false;
 	}

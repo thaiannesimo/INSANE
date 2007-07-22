@@ -29,6 +29,8 @@ package br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw;
 import java.util.List;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
@@ -127,12 +129,14 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 		ListIterator elms = elements.listIterator();
 		while(elms.hasNext()){
 			XFEMElement el = (XFEMElement) elms.next();
-			ListIterator dgs = el.getDegenerations().listIterator();
-			while(dgs.hasNext()){
-				Degeneration dg = (Degeneration) dgs.next();
-				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
-				double w = this.getWeightedFunction(p,cTP);
-				sumW = sumW + (w * A);
+			if(!el.isCohesiveCrackSplited()){
+				ListIterator dgs = el.getDegenerations().listIterator();
+				while(dgs.hasNext()){
+					Degeneration dg = (Degeneration) dgs.next();
+					IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+					double w = this.getWeightedFunction(p,cTP);
+					sumW = sumW + (w * A);
+				}
 			}
 		}
 		
@@ -141,17 +145,21 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 		elms = elements.listIterator();
 		while(elms.hasNext()){
 			XFEMElement el = (XFEMElement) elms.next();
-			ListIterator dgs = el.getDegenerations().listIterator();
-			while(dgs.hasNext()){
-				Degeneration dg = (Degeneration) dgs.next();
-				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
-				double w = this.getWeightedFunction(p,cTP);
-				w = w / sumW;
-				IVector stress = el.getDegenerationDualInternalVariables(dg);
-//				IVector stress = el.getStress(dg); // LINHA DE CÓDIGO PROVISÓRIA PARA TESTE
-				IMatrix sigma = el.getAnalysisModel().expandTensor(stress);
-				sigma.scale(w * A);
-				sumSigma.add(sigma);
+			if(!el.isCohesiveCrackSplited()){
+				ListIterator dgs = el.getDegenerations().listIterator();
+				while(dgs.hasNext()){
+					Degeneration dg = (Degeneration) dgs.next();
+					ConstitutiveModel cm = dg.getRepresentation().getCm();
+				    if(cm instanceof LinearElasticConstModel){
+				    	IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+						double w = this.getWeightedFunction(p,cTP);
+						w = w / sumW;
+						IVector stress = el.getDegenerationDualInternalVariables(dg);
+						IMatrix sigma = el.getAnalysisModel().expandTensor(stress);
+						sigma.scale(w * A);
+						sumSigma.add(sigma);
+				    }
+				}
 			}
 		}
 		

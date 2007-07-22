@@ -186,12 +186,7 @@ public class XFemModel extends FemModel {
      * @see br.ufmg.dees.insane.model.femModel.Model#update()
      */
     public void update() throws Exception {
-    	super.update();
-//    	ListIterator elements = this.getElementsList().listIterator();
-//        while (elements.hasNext()) {
-//            XFEMElement elm = (XFEMElement)elements.next();
-//            this.phd.enrichElement(elm);
-//        } 
+    	//super.update(); 
     	this.solveFractureMechanicsProblem();
     }
 
@@ -405,7 +400,8 @@ public class XFemModel extends FemModel {
 				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
 				enrItem.updateEnrichment(this);
 			}
-		}	
+		}
+		super.update();
 	}
 	
 //	public void terminate(){
