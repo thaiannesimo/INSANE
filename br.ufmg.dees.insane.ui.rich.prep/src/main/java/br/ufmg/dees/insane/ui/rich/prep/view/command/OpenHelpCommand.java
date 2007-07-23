@@ -30,50 +30,57 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.net.URLClassLoader;
+
+import javax.swing.JApplet;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
-/** The redraw command.
+/**
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since March 2007
- * @version 07/06/2007
+ * @since 16/07/2007
+ * @version 17/07/2007
  */
-public class OpenHelpCommand implements Command, Cloneable {
+public class OpenHelpCommand extends JApplet implements Command {
 	
-    private InternalInterfacePrep intFrame;
-    
+	private static final long serialVersionUID = 1L;
+
+
 //*****************************************************************************
 	
-    /** Cancel all commands and sets the cursor to the selection mode. */
-    public OpenHelpCommand(InternalInterfacePrep parent)
-    {
-        this.intFrame = parent;
-    }
+    /** The default constructor. */
+    public OpenHelpCommand() {}
     
 //*****************************************************************************
 	
 	/** The execute method. */
     public void execute()
     {
-		//URLClassLoader urlLoader = (URLClassLoader)this.getClass().getClassLoader();
-		//URL fileLoc = urlLoader.findResource("../br/ufmg/dees/insane/help/html/relatorio.html");
-
-		URL temp = ClassLoader.getSystemResource("br/ufmg/dees/insane/help/html/relatorio.html");
-		try {
-			try {
-				Desktop desk = Desktop.getDesktop();
-				desk.browse(temp.toURI());
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		} catch (URISyntaxException e1) {
-			e1.printStackTrace();
+    	URL url = ClassLoader.getSystemResource("br/ufmg/dees/insane/help/html/relatorio.html");
+    	
+//    	System.out.println("URL= " + url);
+//		try {
+//			BufferedReader in = new BufferedReader(new InputStreamReader(url.openStream()));
+//			String line;
+//			while ((line = in.readLine()) != null)
+//			{
+//				System.out.println(line);
+//			}
+//		} catch (IOException e) {
+//			e.printStackTrace();
+//		}
+    	
+    	
+    	Desktop desk = Desktop.getDesktop();
+    	
+    	try {
+    		URI uri = url.toURI();
+			desk.browse(uri);
+		} catch (IOException e) {
+			e.printStackTrace();
+		} catch (URISyntaxException e) {
+			e.printStackTrace();
 		}
-		
-
 	}
 	
 //*****************************************************************************
@@ -88,23 +95,7 @@ public class OpenHelpCommand implements Command, Cloneable {
     public void undo() {
     }
  
-    
-// *****************************************************************************
-	
-	/** The clone method */
-	@SuppressWarnings("unchecked")
-	public Object clone()
-	{
-        try {
-        	OpenHelpCommand cmd = (OpenHelpCommand)super.clone();
-			return cmd;
-        }
-        catch (CloneNotSupportedException e) {
-            throw new Error("Clonning ERROR - This should never happen!");
-        }
-    }    
-//  ****************************************************************************    
-    
-    
+   
+//  ****************************************************************************      
 }
 

@@ -297,15 +297,3 @@ public class OpEulerMEV {
 	
 //  ****************************************************************************
 } // end of the class
-
-
-
-
-// verificar se deve usar
-
-//if ( ((p1n.x == p1e.x) & (p1n.y == p1e.y) & (p1n.z == p1e.z)) &
-//	     ((p2n.x == p2e.x) & (p2n.y == p2e.y) & (p2n.z == p2e.z)) ||
-//	     
-//	     ((p2n.x == p1e.x) & (p2n.y == p1e.y) & (p2n.z == p1e.z)) &
-//	     ((p1n.x == p2e.x) & (p1n.y == p2e.y) & (p1n.z == p2e.z)) )
-//	

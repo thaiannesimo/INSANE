@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 18/06/2007
+ * @version 23/07/2007
  */
 public class MirrorCommand implements Command, Cloneable {
     

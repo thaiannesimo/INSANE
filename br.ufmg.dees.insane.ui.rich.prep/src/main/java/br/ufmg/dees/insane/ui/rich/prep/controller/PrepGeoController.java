@@ -574,35 +574,19 @@ public class PrepGeoController implements Controller {
     	  
     	  if(!this.state.getFaceViewState().getInvisibleList().contains(face))
 		  {
-    		  // caso geral de faces que possuem mais de uma half-edge
-    		  if (model.getDataStructure().getFaceHalfEdges(face).size() > 1)
-    		  {
-    			  ArrayList<GeneralPath> facePaths = new ArrayList<GeneralPath>();
-    			  facePaths = FaceTools.getFacePaths((PrepView)view, face);
+			  ArrayList<GeneralPath> facePaths = new ArrayList<GeneralPath>();
+			  facePaths = FaceTools.getFacePaths((PrepView)view, face);
 
-    			  ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
-    			  facePolygons = FaceTools.getFacePolygons((PrepView)view, face);
+			  ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
+			  facePolygons = FaceTools.getFacePolygons((PrepView)view, face);
 
-    			  facesDrawList.add(new AreaGPDraw(facePolygons, facePaths, face));
+			  facesDrawList.add(new AreaGPDraw(facePolygons, facePaths, face));
 
-    			  for (int i=1; i<facePaths.size(); i++)
-    			  {
-    				  HoleGPDraw hole = new HoleGPDraw(face, facePaths.get(i), i);
-    				  holesDrawList.add(hole);
-    			  }
-    		  }
-    		  else
-    		  {
-    			  // caso de face circular que possui apenas uma half-edge.
-    			  edge = model.getDataStructure().getFaceEdges(face).get(0);
-    			  ArrayList<GeneralPath> facePaths = new ArrayList<GeneralPath>();
-    			  facePaths = FaceTools.getFaceCircularPath(edge, (PrepView)view);
-    			  
-    			  ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
-    			  facePolygons = FaceTools.getFaceCircularPolygon(edge, (PrepView)view);
-    			  
-    			  facesDrawList.add(new AreaGPDraw(facePolygons, facePaths, face));
-    		  }
+			  for (int i=1; i<facePaths.size(); i++)
+			  {
+				  HoleGPDraw hole = new HoleGPDraw(face, facePaths.get(i), i);
+				  holesDrawList.add(hole);
+			  }  
 		  }
       }
       

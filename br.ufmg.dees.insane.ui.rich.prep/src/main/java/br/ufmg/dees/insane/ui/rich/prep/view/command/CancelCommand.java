@@ -36,9 +36,9 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since March 2007
- * @version 07/06/2007
+ * @version 23/07/2007
  */
-public class CancelCommand implements Command, Cloneable {
+public class CancelCommand implements Command {
 	
     private InternalInterfacePrep intFrame;
     
@@ -57,47 +57,29 @@ public class CancelCommand implements Command, Cloneable {
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
-    	intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
     	intFrame.getView().getDrawingArea().repaint();
     	intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getController().unSelectAll();
-    	//((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel_msg1"));
 
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/** Impossible to redo - Not implemented */
     public void redo() {
     }
     
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/** Impossible to undo - Not implemented */
     public void undo() {
     }
  
     
-// *****************************************************************************
-	
-	/** The clone method */
-	@SuppressWarnings("unchecked")
-	public Object clone()
-	{
-        try {
-        	CancelCommand cmd = (CancelCommand)super.clone();
-			return cmd;
-        }
-        catch (CloneNotSupportedException e) {
-            throw new Error("Clonning ERROR - This should never happen!");
-        }
-    }    
-//  ****************************************************************************    
-    
-    
+//  ****************************************************************************     
 }
 

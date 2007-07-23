@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKFMRH
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DrawCircleDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
@@ -110,49 +111,75 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 			
 			// {"cmdMakeHole_msg15", "Furo Circular: indique o raio."},
 			frame.getStatusBar().addText(bundle.getString("cmdMakeHole_msg15"));
+			
+	    	if (intFrame.isKeyboardOn())
+	    	{
+	    		DrawCircleDialog dlg = new DrawCircleDialog(frame);
+	    		if (dlg.getOptionButton() == 0)
+	    		{ 
+	    			p3d2 = new IPoint3d(p3d1.x + dlg.getRadius(), p3d1.y, p3d1.z);
+	    			this.drawCircularHole();
+	    			clicks = 0;
+	    		}
+	    		else
+	    		{ 
+	    			controller.remove(vTemp);
+	    			controller.getModel().update();
+	    			CancelCommand cmd = new CancelCommand(intFrame);
+	    			cmd.execute();
+	    		}	
+	    	}
 		}
 		else
 		{
 			p3d2 = new IPoint3d(po);
-			if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
-			{
-		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-		    	vIni = opMVFS.makeVertex(p3d2);
-		        vFin = vIni;
-				da.setMovedCommand(null);
-				da.setRepainting(false);
-				da.setShape(null);
-				Curve circleCurve = new Circle(p3d1, p3d2);
-				if (removeVtemp) { controller.remove(vTemp); }
-			
-				// cria��o da aresta circular
-				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-				edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
-				
-				// cria��o da face
-	        	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-	        	heList.add(edgeCurve.getLeftHalfEdge());
-				OpEulerMF opMF = new OpEulerMF(modelHE);
-				face2 = opMF.makeFace(heList);
-				
-				// cria��o do furo
-				OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
-    			opKFMRH.makeHole(face1, face2);
-    			
-    			controller.compose();
-    			controller.renumElements();
-    			controller.getModel().update();
-    			
-    			// {"cmdMakeHole_msg3", "O furo foi criado."},
-    			frame.getStatusBar().addText(bundle.getString("cmdMakeHole_msg3"));
-    			
-        		// {"cmdMakeHole_msg14", "Furo Circular: indique o centro ou [ bot�o direito para finalizar ]."},
-        		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg14"));
-				
-        		clicks = 0;
-			}
+			this.drawCircularHole();
 		}
     }
+    
+//  ****************************************************************************
+	
+	/** make a circular face with the points p3d1 and p3d2. */
+	private void drawCircularHole()
+	{
+		if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
+		{
+	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+	    	vIni = opMVFS.makeVertex(p3d2);
+	        vFin = vIni;
+			da.setMovedCommand(null);
+			da.setRepainting(false);
+			da.setShape(null);
+			Curve circleCurve = new Circle(p3d1, p3d2);
+			if (removeVtemp) { controller.remove(vTemp); }
+		
+			// cria��o da aresta circular
+			OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+			edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
+			
+			// cria��o da face
+        	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+        	heList.add(edgeCurve.getLeftHalfEdge());
+			OpEulerMF opMF = new OpEulerMF(modelHE);
+			face2 = opMF.makeFace(heList);
+			
+			// cria��o do furo
+			OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
+			opKFMRH.makeHole(face1, face2);
+			
+			controller.compose();
+			controller.renumElements();
+			controller.getModel().update();
+			
+			// {"cmdMakeHole_msg3", "O furo foi criado."},
+			frame.getStatusBar().addText(bundle.getString("cmdMakeHole_msg3"));
+			
+    		// {"cmdMakeHole_msg14", "Furo Circular: indique o centro ou [ bot�o direito para finalizar ]."},
+    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg14"));
+			
+    		clicks = 0;
+		}
+	}
  
     
 //  ****************************************************************************

@@ -374,6 +374,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgDivide_msg7", "O valor n\u00e3o \u00e9 um inteiro."},
 		
 		
+		// Draw Circle Dialog
+		{"dlgCircle_msg1", "Círculo"},
+		{"dlgCircle_msg2", "Raio= "},
+		{"dlgCircle_msg3", "Dimensão"},
 		
 		
 //------------------------------------------------------------------------------

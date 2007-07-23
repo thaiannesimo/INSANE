@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
@@ -54,7 +55,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 11/04/2007
- * @version 09/07/2007
+ * @version 23/07/2007
  */
 @SuppressWarnings("unused")
 public class DrawRegionCommand implements Command, Cloneable {
@@ -296,6 +297,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 	{
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+		LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
 		Vertex vI, vF;
 		Edge edge;
 		Vertex v1, v2, v3;
@@ -309,36 +311,62 @@ public class DrawRegionCommand implements Command, Cloneable {
 		
 		
 		for (int i=0; i<vertexList.size()-1; i++)
-		{
+		{	
 			vI 	 = vertexList.get(i);
 			vF   = vertexList.get(i+1);
+			
+			// Pesquisa qual aresta possui os vértices vI e VF
 			for (int j=0; j<edgeList.size(); j++)
 			{
 				edge = edgeList.get(j);
 				heL = edge.getLeftHalfEdge();
 				heR = edge.getRightHalfEdge();
-				if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
+				if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || 
+					 edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
 				{
-					if (deter > 0)
+					if (deter >= 0)
 					{
 						if (heL.getVertex().equals(vI))
-						{ heList.add(heL); }
+						{ heListTemp.add(heL); }
 						else
-						{ heList.add(heR); }
+						{ heListTemp.add(heR); }
 					}
 					else
 					{
 						if (heL.getVertex().equals(vI))
-							{ heList.add(heR); }
+							{ heListTemp.add(heR); }
 						else
-							{ heList.add(heL); }	
+							{ heListTemp.add(heL); }	
 					}
 				}				
 			}
 		}
-	
+		
+		if (deter >= 0)
+		{
+			System.out.print("Deter >= 0 ");
+			heList = heListTemp;
+		}
+		else
+		{
+			System.out.print("Deter < 0 ");
+			Iterator itr = heListTemp.descendingIterator();
+			while(itr.hasNext())
+			{
+				heList.add((HalfEdge)itr.next());
+			}
+		}
+		
+		System.out.println();
+		System.out.print("half-Edge list: ");
+		for (int i=0; i<heList.size(); i++)
+		{
+			System.out.print(" | " + heList.get(i).getId() + "(" + heList.get(i).getVertex().getId() + ")" );
+		}
+		System.out.println();
+		
 		return heList;
-	}	
+	}		
 	
 //  ****************************************************************************
 	

@@ -17,6 +17,7 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DrawCircleDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
@@ -24,7 +25,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 /** The Add Circle command.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 26/06/2007
- * @version 10/07/2007
+ * @version 23/07/2007
  */
 public class AddCircleMouseCommand implements Command, Cloneable {
 
@@ -75,46 +76,73 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 			da.setMovedCommand(pc);
 			da.setRepainting(true);
 			controller.getModel().update();
+			
 			frame.getStatusBar().addText(bundle.getString("cmdCircle_msg2"));
+			
+	    	if (intFrame.isKeyboardOn())
+	    	{
+	    		DrawCircleDialog dlg = new DrawCircleDialog(frame);
+	    		if (dlg.getOptionButton() == 0)
+	    		{ 
+	    			p3d2 = new IPoint3d(p3d1.x + dlg.getRadius(), p3d1.y, p3d1.z);
+	    			this.drawCircle();
+	    			clicks = 0;
+	    		}
+	    		else
+	    		{ 
+	    			controller.remove(vTemp);
+	    			controller.getModel().update();
+	    			CancelCommand cmd = new CancelCommand(intFrame);
+	    			cmd.execute();
+	    		}	
+	    	}
 		}
 		else
 		{
-			p3d2 = new IPoint3d(po);
-			if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
+	    	p3d2 = new IPoint3d(po);
+	    	this.drawCircle();
+		}
+	}
+	
+//  ****************************************************************************
+	
+	/** Draw a circle with the points p3d1 and p3d2. */
+	private void drawCircle()
+	{
+		if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
+		{
+	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+	    	vIni = opMVFS.makeVertex(p3d2);		        
+	    	if (opMVFS.isNewVertex()) { newVertex = vIni; } else {newVertex = null; }        
+	        vFin = vIni;
+			da.setMovedCommand(null);
+			da.setRepainting(false);
+			da.setShape(null);
+			Curve circleCurve = new Circle(p3d1, p3d2);
+			if (removeVtemp) { controller.remove(vTemp); }
+			
+			OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+			edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
+			
+			if (opMEV.isNewEdge() == false)
 			{
-		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-		    	vIni = opMVFS.makeVertex(p3d2);		        
-		    	if (opMVFS.isNewVertex()) { newVertex = vIni; } else {newVertex = null; }        
-		        vFin = vIni;
-				da.setMovedCommand(null);
-				da.setRepainting(false);
-				da.setShape(null);
-				Curve circleCurve = new Circle(p3d1, p3d2);
-				if (removeVtemp) { controller.remove(vTemp); }
-				
-				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-				edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
-				
-				if (opMEV.isNewEdge() == false)
-				{
-	            	String msg = bundle.getString("cmdCircle_msg3");
-	            	JOptionPane.showMessageDialog(null, msg,
-	            		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-				}
-				
-				controller.compose();
-				controller.getModel().update();
-				
-				frame.addToUndo((Command)this.clone());
-				frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
-				clicks = 0;
-			} 
-			else 
-			{
-				frame.getStatusBar().addText(bundle.getString("cmdCircle_msg4"));
-				frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
-				clicks = 0;
+            	String msg = bundle.getString("cmdCircle_msg3");
+            	JOptionPane.showMessageDialog(null, msg,
+            		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 			}
+			
+			controller.compose();
+			controller.getModel().update();
+			
+			frame.addToUndo((Command)this.clone());
+			frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
+			clicks = 0;
+		} 
+		else 
+		{
+			frame.getStatusBar().addText(bundle.getString("cmdCircle_msg4"));
+			frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
+			clicks = 0;
 		}
 	}
 	

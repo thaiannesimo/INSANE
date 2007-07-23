@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DrawCircleDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
@@ -54,7 +55,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  * A command to add circular face using the mouse to enter data.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 09/07/2007
- * @version 09/07/2007
+ * @version 23/07/2007
  */
 public class AddFaceCirMouseCommand implements Command, Cloneable {
     
@@ -107,58 +108,86 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 			da.setRepainting(true);
 			controller.getModel().update();
 			frame.getStatusBar().addText(bundle.getString("cmdCircle_msg2"));
+			
+	    	if (intFrame.isKeyboardOn())
+	    	{
+	    		DrawCircleDialog dlg = new DrawCircleDialog(frame);
+	    		if (dlg.getOptionButton() == 0)
+	    		{ 
+	    			p3d2 = new IPoint3d(p3d1.x + dlg.getRadius(), p3d1.y, p3d1.z);
+	    			this.drawCircularFace();
+	    			clicks = 0;
+	    		}
+	    		else
+	    		{ 
+	    			controller.remove(vTemp);
+	    			controller.getModel().update();
+	    			CancelCommand cmd = new CancelCommand(intFrame);
+	    			cmd.execute();
+	    		}	
+	    	}
+			
 		}
 		else
 		{
 			p3d2 = new IPoint3d(po);
-			if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
-			{
-		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-		    	vIni = opMVFS.makeVertex(p3d2);
-		    	if (opMVFS.isNewVertex()) { newVertex = vIni; } else {newVertex = null; }
-		        vFin = vIni;
-				da.setMovedCommand(null);
-				da.setRepainting(false);
-				da.setShape(null);
-				Curve circleCurve = new Circle(p3d1, p3d2);
-				if (removeVtemp) { controller.remove(vTemp); }
-			
-				
-				// criação da aresta circular
-				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-				edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
-				
-				
-				// criação da face
-	        	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-	        	heList.add(edgeCurve.getLeftHalfEdge());
-	        	
-				OpEulerMF opMF = new OpEulerMF(modelHE);
-				newFace = opMF.makeFace(heList);
+			this.drawCircularFace();
 
-				if (opMF.isNewFace() == true)
-				{
-					controller.renumElements();
-					controller.compose();
-					controller.getModel().update();
-				}
-				else
-				{
-	            	String msg = bundle.getString("dlgExistFace");
-	            	JOptionPane.showMessageDialog(null, msg,
-	            		bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-				}
-				
-				frame.addToUndo((Command)this.clone());
-				frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
-				clicks = 0;
-			} 
-			else 
+		}
+	}
+	
+//  ****************************************************************************
+	
+	/** Draw a circular face with the points p3d1 and p3d2. */
+	private void drawCircularFace()
+	{
+		if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
+		{
+	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+	    	vIni = opMVFS.makeVertex(p3d2);
+	    	if (opMVFS.isNewVertex()) { newVertex = vIni; } else {newVertex = null; }
+	        vFin = vIni;
+			da.setMovedCommand(null);
+			da.setRepainting(false);
+			da.setShape(null);
+			Curve circleCurve = new Circle(p3d1, p3d2);
+			if (removeVtemp) { controller.remove(vTemp); }
+		
+			
+			// criação da aresta circular
+			OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+			edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
+			
+			
+			// criação da face
+        	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+        	heList.add(edgeCurve.getLeftHalfEdge());
+        	
+			OpEulerMF opMF = new OpEulerMF(modelHE);
+			newFace = opMF.makeFace(heList);
+
+			if (opMF.isNewFace() == true)
 			{
-				frame.getStatusBar().addText(bundle.getString("cmdCircle_msg4"));
-            	frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
-				clicks = 0;
+				controller.renumElements();
+				controller.compose();
+				controller.getModel().update();
 			}
+			else
+			{
+            	String msg = bundle.getString("dlgExistFace");
+            	JOptionPane.showMessageDialog(null, msg,
+            		bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			}
+			
+			frame.addToUndo((Command)this.clone());
+			frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
+			clicks = 0;
+		} 
+		else 
+		{
+			frame.getStatusBar().addText(bundle.getString("cmdCircle_msg4"));
+        	frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
+			clicks = 0;
 		}
 	}
 	

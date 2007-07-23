@@ -375,6 +375,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgDivide_msg6", "Break at intersections"},
 		{"dlgDivide_msg7", "The value is not an integer."},
 		
+		
+		
+		// Draw Circle Dialog
+		{"dlgCircle_msg1", "Circle"},
+		{"dlgCircle_msg2", "Radius= "},
+		{"dlgCircle_msg3", "Dimension"},
+		
 //------------------------------------------------------------------------------
 //                          Commands
 //------------------------------------------------------------------------------	

@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools1;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKFMRH;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMFKRH;
@@ -107,7 +107,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     			}
     			if (edgeList.size() >= 3)
     			{
-    				face2 = opMF.makeFace(FaceTools.getHalfEdgesToFace(edgeList));
+    				face2 = opMF.makeFace(FaceTools1.getHalfEdgesToFace(edgeList));
     				opKFMRH.makeHole(face1, face2);
     			}
     			

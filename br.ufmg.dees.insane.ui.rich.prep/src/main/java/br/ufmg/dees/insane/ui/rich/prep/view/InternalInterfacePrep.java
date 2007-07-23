@@ -203,7 +203,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdAxisSettings = new AxisSettingsCommand(this);
 	private Command cmdColorsSettings = new ColorsSettingsCommand(this);
 	
-	private Command cmdOpenHelp = new OpenHelpCommand(this);
+	private Command cmdOpenHelp = new OpenHelpCommand();
 
     
 //	****************************************************************************

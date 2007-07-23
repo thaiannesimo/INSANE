@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools1;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKFMRH;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
@@ -144,7 +144,7 @@ public class MakeHoleRect2Command implements Command, Cloneable {
 			
         	// cria a face a partir das arestas filtradas acima.
         	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-        	heList = FaceTools.getHalfEdgesToFace(edgeList);
+        	heList = FaceTools1.getHalfEdgesToFace(edgeList);
 			OpEulerMF opMF = new OpEulerMF(modelHE);
 			face2 = opMF.makeFace(heList);
 			
