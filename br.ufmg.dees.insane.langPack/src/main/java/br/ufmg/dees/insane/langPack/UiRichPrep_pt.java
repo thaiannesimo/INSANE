@@ -376,8 +376,16 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Draw Circle Dialog
 		{"dlgCircle_msg1", "Círculo"},
-		{"dlgCircle_msg2", "Raio= "},
+		{"dlgCircle_msg2", "Raio ="},
 		{"dlgCircle_msg3", "Dimensão"},
+		
+		
+		// Draw Rectangle Dialog
+		{"dlgRectangle_msg1", "Retângulo"},
+		{"dlgRectangle_msg2", "Dimensões"},
+		{"dlgRectangle_msg3", "Largura"},
+		{"dlgRectangle_msg4", "   Altura"},
+		
 		
 		
 //------------------------------------------------------------------------------

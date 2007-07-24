@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DrawRectangleDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -55,13 +56,15 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class AddRectangleMouseCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
+    private InsaneInterface frame;
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
     private DrawingArea da;
-    private int click = 0;
-    private Point2D pStart, pEnd;
+    private int clicks = 0;
+    private IPoint3d pStart, pEnd;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgesList;
+    private ResourceBundle bundle;
 
     
 //*****************************************************************************
@@ -76,90 +79,113 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     
 //*****************************************************************************
     
-	/** The execute method.<br>
-	* It adds lines, or just the initial or final point of a line,
-	* using the mouse to enter data (the coords of the points).
-	*/
+	/** The execute method. */
     public void execute()
     {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.vertexList = new ArrayList<Vertex>();
+        this.edgesList = new ArrayList<Edge>();
         
-        IPoint3d p1, p2, p3, p4;
-        Vertex vert;
-        ArrayList<IPoint3d> points3d = new ArrayList<IPoint3d>();
-        vertexList = new ArrayList<Vertex>();
-        edgesList = new ArrayList<Edge>();
+        Point2D po = da.getWorldPoint();
         
-        Point2D p2d = intFrame.getView().getDrawingArea().getWorldPoint();
+        clicks ++;
         
-        click ++;
-        
-        if (click == 1)
+        if (clicks == 1)
         {
-        	pStart = p2d;
+        	pStart = new IPoint3d(po);
             PreviewZoomCommand pz = new PreviewZoomCommand(intFrame);
             pz.setInitialPoint(intFrame.getView().getDrawingArea().getViewPoint());
             da.setMovedCommand(pz);
             da.setRepainting(true);
-        	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRectangle_msg2"));   
+        	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRectangle_msg2"));
+        	
+	    	if (intFrame.isKeyboardOn())
+	    	{
+	    		DrawRectangleDialog dlg = new DrawRectangleDialog(frame);
+	    		if (dlg.getOptionButton() == 0)
+	    		{ 
+	    			pEnd = new IPoint3d(pStart.x + dlg.getRecWidth(), pStart.y + dlg.getRecHeigth(), pStart.z);
+	    			this.drawRectangle();
+	    			clicks = 0;
+	    		}
+	    		else
+	    		{ 
+	    			controller.getModel().update();
+	    			CancelCommand cmd = new CancelCommand(intFrame);
+	    			cmd.execute();
+	    		}	
+	    	}
         }
         else
         {
-        	pEnd = p2d;   
-        	da.setMovedCommand(null);
-        	da.setRepainting(false);
-        	da.setShape(null);
-        	
-        	p1 = new IPoint3d(pStart.getX(), pStart.getY());
-        	points3d.add(p1);
-        	p2 = new IPoint3d(pEnd.getX(), pStart.getY());
-        	points3d.add(p2);
-        	p3 = new IPoint3d(pEnd.getX(), pEnd.getY());
-        	points3d.add(p3);
-        	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
-        	points3d.add(p4);
-
-        	// cria os vértices
-        	for (int i=0; i<points3d.size(); i++)
-        	{
-        		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
-        		vert = opMVFS.makeVertex(points3d.get(i));
-        		vertexList.add(vert);
-        	}
-        	
-        	int cont = 0;
-			OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-			edgesList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
-			if (!opMEV.isNewEdge()) { cont ++; }
-			
-			edgesList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
-			if (!opMEV.isNewEdge()) { cont ++; }
-			
-			edgesList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
-			if (!opMEV.isNewEdge()) { cont ++; }
-			
-			edgesList.add(opMEV.makeEdge(vertexList.get(3), vertexList.get(0)));
-			if (!opMEV.isNewEdge()) { cont ++; }
-					
-			controller.compose();
-			controller.renumElements();
-			controller.getModel().update();
-			((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-        	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRectangle_msg1"));
-        	
-        	if (cont > 0)
-        	{
-        		String msg = bundle.getString("cmdLine_msg10") + cont;
-        		JOptionPane.showMessageDialog(null, msg,
-        				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-        	}
-        	click = 0;
+        	pEnd = new IPoint3d(po);
+        	this.drawRectangle();
         }    	
 
     }// execute
+    
+//	****************************************************************************
+    
+    /** Draw a rectangle. */
+    private void drawRectangle()
+    {  
+        IPoint3d p1, p2, p3, p4;
+        Vertex vert;
+        ArrayList<IPoint3d> points3d = new ArrayList<IPoint3d>();
+        
+    	da.setMovedCommand(null);
+    	da.setRepainting(false);
+    	da.setShape(null);
+    	
+    	p1 = new IPoint3d(pStart.getX(), pStart.getY());
+    	points3d.add(p1);
+    	p2 = new IPoint3d(pEnd.getX(), pStart.getY());
+    	points3d.add(p2);
+    	p3 = new IPoint3d(pEnd.getX(), pEnd.getY());
+    	points3d.add(p3);
+    	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
+    	points3d.add(p4);
+
+    	// cria os vértices
+    	for (int i=0; i<points3d.size(); i++)
+    	{
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    		vert = opMVFS.makeVertex(points3d.get(i));
+    		vertexList.add(vert);
+    	}
+    	
+    	int cont = 0;
+		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		edgesList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
+		if (!opMEV.isNewEdge()) { cont ++; }
+		
+		edgesList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
+		if (!opMEV.isNewEdge()) { cont ++; }
+		
+		edgesList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
+		if (!opMEV.isNewEdge()) { cont ++; }
+		
+		edgesList.add(opMEV.makeEdge(vertexList.get(3), vertexList.get(0)));
+		if (!opMEV.isNewEdge()) { cont ++; }
+				
+		controller.compose();
+		controller.renumElements();
+		controller.getModel().update();
+		((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRectangle_msg1"));
+    	
+    	if (cont > 0)
+    	{
+    		String msg = bundle.getString("cmdLine_msg10") + cont;
+    		JOptionPane.showMessageDialog(null, msg,
+    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+    	}
+    	clicks = 0;
+    }
   	
 //	****************************************************************************		
 	

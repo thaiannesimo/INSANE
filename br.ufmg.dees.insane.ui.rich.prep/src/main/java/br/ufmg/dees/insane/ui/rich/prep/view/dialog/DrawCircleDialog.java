@@ -16,7 +16,6 @@ import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -28,10 +27,10 @@ import javax.swing.JTextField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
- * A dialog to Mirror Commnad  <br>
+ * A dialog to imput a circle radius.  <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since 01/06/2007
- * @version 01/05/2007
+ * @since 23/07/2007
+ * @version 23/07/2007
  */
 public class DrawCircleDialog extends JDialog implements ActionListener{    
         
@@ -78,7 +77,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener{
     {   
         //----------------------------------------------------------------------
         // TextFields
-    	Dimension dimTxtFields = new Dimension(35,25);
+    	Dimension dimTxtFields = new Dimension(45,25);
     	
     	txtf_Radius = new JTextField("1.0");
         this.setDimensionComponent(txtf_Radius, dimTxtFields);
@@ -105,16 +104,10 @@ public class DrawCircleDialog extends JDialog implements ActionListener{
         // panel Radius
         JPanel panelDimCircle = new JPanel();
         panelDimCircle.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCircle_msg3")));
-        panelDimCircle.setLayout(new BoxLayout(panelDimCircle, BoxLayout.Y_AXIS));
+        panelDimCircle.setLayout(new FlowLayout(FlowLayout.CENTER));
         this.setDimensionComponent(panelDimCircle, new Dimension(240,45));
-        
-        JPanel panel_ln1 = new JPanel();
-        panel_ln1.setLayout(new FlowLayout(FlowLayout.CENTER));
-        this.setDimensionComponent(panel_ln1, new Dimension(240,30));
-        panel_ln1.add(lbl_Radius);
-        panel_ln1.add(txtf_Radius);
-
-        panelDimCircle.add(panel_ln1);
+        panelDimCircle.add(lbl_Radius);
+        panelDimCircle.add(txtf_Radius);
 
         //----------------------------------------------------------------------
         // panelButtons 

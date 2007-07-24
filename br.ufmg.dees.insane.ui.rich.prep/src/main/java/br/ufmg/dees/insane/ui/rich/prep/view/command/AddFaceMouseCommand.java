@@ -43,10 +43,11 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools1;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DrawRectangleDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -58,14 +59,16 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class AddFaceMouseCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
+    private InsaneInterface frame;
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
     private DrawingArea da;
     private Face face;
-    private int click = 0;
-    private Point2D pStart, pEnd;
+    private int clicks = 0;
+    private IPoint3d pStart, pEnd;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
+    private ResourceBundle bundle;
     
 //*****************************************************************************
 	
@@ -75,6 +78,11 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     public AddFaceMouseCommand(InternalInterfacePrep parent) 
     {
         this.intFrame = parent;
+    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	this.frame = (InsaneInterface)intFrame.getOwner();
+        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.da = this.intFrame.getView().getDrawingArea();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
     }
     
 //*****************************************************************************
@@ -85,89 +93,112 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 	*/
     public void execute()
     {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+    	this.vertexList = new ArrayList<Vertex>();
+    	this.edgeList = new ArrayList<Edge>();
         
-        IPoint3d p1, p2, p3, p4;
-        Vertex vert;
-        ArrayList<IPoint3d> points3d = new ArrayList<IPoint3d>();
-        vertexList = new ArrayList<Vertex>();
-        edgeList = new ArrayList<Edge>();
+        Point2D po = da.getWorldPoint();
         
-        Point2D p2d = intFrame.getView().getDrawingArea().getWorldPoint();
+        clicks ++;
         
-        click ++;
-        
-        if (click == 1)
+        if (clicks == 1)
         {
-        	pStart = p2d;
+        	pStart = new IPoint3d(po);
             PreviewZoomCommand pz = new PreviewZoomCommand(intFrame);
             pz.setInitialPoint(intFrame.getView().getDrawingArea().getViewPoint());
             intFrame.getView().getDrawingArea().setMovedCommand(pz);
             intFrame.getView().getDrawingArea().setRepainting(true); 
         	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdFace_msg2"));
+        	
+	    	if (intFrame.isKeyboardOn())
+	    	{
+	    		DrawRectangleDialog dlg = new DrawRectangleDialog(frame);
+	    		if (dlg.getOptionButton() == 0)
+	    		{ 
+	    			pEnd = new IPoint3d(pStart.x + dlg.getRecWidth(), pStart.y + dlg.getRecHeigth(), pStart.z);
+	    			this.drawRectangle();
+	    			clicks = 0;
+	    		}
+	    		else
+	    		{ 
+	    			controller.getModel().update();
+	    			CancelCommand cmd = new CancelCommand(intFrame);
+	    			cmd.execute();
+	    		}	
+	    	}        	
         }
         else
         {
-        	pEnd = p2d;   
-        	da.setMovedCommand(null);
-        	da.setRepainting(false);
-        	da.setShape(null);
-        	
-        	// cria os pontos 3d para os vértices.
-        	p1 = new IPoint3d(pStart.getX(), pStart.getY());
-        	points3d.add(p1);
-        	p2 = new IPoint3d(pEnd.getX(), pStart.getY());
-        	points3d.add(p2);
-        	p3 = new IPoint3d(pEnd.getX(), pEnd.getY());
-        	points3d.add(p3);
-        	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
-        	points3d.add(p4);
-        	
-        	// cria os vértices
-        	for (int i=0; i<points3d.size(); i++)
-        	{
-        		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
-        		vert = opMVFS.makeVertex(points3d.get(i));
-        		vertexList.add(vert);
-        	}
-        	
-        	// cria arestas
-			OpEulerMEV opMEV= new OpEulerMEV(modelHE);
-			edgeList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
-			edgeList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
-			edgeList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
-			edgeList.add(opMEV.makeEdge(vertexList.get(3), vertexList.get(0)));
-			
-        	// cria a face a partir das arestas filtradas acima.
-        	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-        	heList = FaceTools1.getHalfEdgesToFace(edgeList);
-        	
-			OpEulerMF opMF = new OpEulerMF(modelHE);
-			face = opMF.makeFace(heList);
+        	pEnd = new IPoint3d(po);
+        	this.drawRectangle();
 
-			if (opMF.isNewFace() == true)
-			{
-				controller.renumElements();
-				controller.compose();
-				controller.getModel().update();
-			}
-			else
-			{
-            	String msg = bundle.getString("dlgExistFace");
-            	JOptionPane.showMessageDialog(null, msg,
-            		bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			}
-        	
-
-			((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-			((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdFace_msg1"));
-        	click = 0;
         }    	
 
     }// execute
+    
+    
+//	****************************************************************************
+    
+    /** Draw a rectangle. */
+    private void drawRectangle()
+    {  
+        IPoint3d p1, p2, p3, p4;
+        Vertex vert;
+        ArrayList<IPoint3d> points3d = new ArrayList<IPoint3d>();
+        
+    	da.setMovedCommand(null);
+    	da.setRepainting(false);
+    	da.setShape(null);
+    	
+    	// cria os pontos 3d para os vértices.
+    	p1 = new IPoint3d(pStart.getX(), pStart.getY());
+    	points3d.add(p1);
+    	p2 = new IPoint3d(pEnd.getX(), pStart.getY());
+    	points3d.add(p2);
+    	p3 = new IPoint3d(pEnd.getX(), pEnd.getY());
+    	points3d.add(p3);
+    	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
+    	points3d.add(p4);
+    	
+    	// cria os vértices
+    	for (int i=0; i<points3d.size(); i++)
+    	{
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    		vert = opMVFS.makeVertex(points3d.get(i));
+    		vertexList.add(vert);
+    	}
+    	
+    	// cria arestas
+		OpEulerMEV opMEV= new OpEulerMEV(modelHE);
+		edgeList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
+		edgeList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
+		edgeList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
+		edgeList.add(opMEV.makeEdge(vertexList.get(3), vertexList.get(0)));
+		
+    	// cria a face a partir das arestas filtradas acima.
+    	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+    	heList = FaceTools.getHalfEdgesToFace(edgeList);
+    	
+		OpEulerMF opMF = new OpEulerMF(modelHE);
+		face = opMF.makeFace(heList);
+
+		if (opMF.isNewFace() == true)
+		{
+			controller.renumElements();
+			controller.compose();
+			controller.getModel().update();
+		}
+		else
+		{
+        	String msg = bundle.getString("dlgExistFace");
+        	JOptionPane.showMessageDialog(null, msg,
+        		bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+		}
+    	
+
+		((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
+		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdFace_msg1"));
+    	clicks = 0;
+    }
   
  	
 //	****************************************************************************		

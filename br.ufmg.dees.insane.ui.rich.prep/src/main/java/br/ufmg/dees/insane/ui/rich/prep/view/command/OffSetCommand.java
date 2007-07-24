@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools1;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKFMRH;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
@@ -278,7 +278,7 @@ public class OffSetCommand implements Command, Cloneable {
     		}
     		
     		newHalfEdges = new LinkedList<HalfEdge>();
-    		newHalfEdges = FaceTools1.getHalfEdgesToFace(newEdgesList);
+    		newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
     		OpEulerMF opMF = new OpEulerMF(modelHE);
     		Face newFace = opMF.makeFace(newHalfEdges);
     		holeList.add(newFace);

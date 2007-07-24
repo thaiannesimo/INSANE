@@ -41,28 +41,30 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools1;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerKFMRH;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DrawRectangleDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * A command to add retangular face using the mouse.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 09/07/2007
+ * @version 24/07/2007
  */
 public class MakeHoleRect2Command implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
+    private InsaneInterface frame;
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
     private DrawingArea da;
     private Face face1, face2;;
-    private int click = 0;
-    private Point2D pStart, pEnd;
+    private int clicks = 0;
+    private IPoint3d pStart, pEnd;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     private ResourceBundle bundle;
@@ -75,6 +77,7 @@ public class MakeHoleRect2Command implements Command, Cloneable {
     public MakeHoleRect2Command(InternalInterfacePrep parent) 
     {
         this.intFrame = parent;
+        this.frame = (InsaneInterface)intFrame.getOwner();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
@@ -83,25 +86,19 @@ public class MakeHoleRect2Command implements Command, Cloneable {
     
 //*****************************************************************************
     
-	/** The execute method.<br>
-	* It adds lines, or just the initial or final point of a line,
-	* using the mouse to enter data (the coords of the points).
-	*/
+	/** The execute method. */
     public void execute()
     {
         this.vertexList = new ArrayList<Vertex>();
         this.edgeList = new ArrayList<Edge>();
-        IPoint3d p1, p2, p3, p4;
-        Vertex vert;
-        ArrayList<IPoint3d> points3d = new ArrayList<IPoint3d>();
 
-        Point2D p2d = intFrame.getView().getDrawingArea().getWorldPoint();
+        Point2D po = da.getWorldPoint();
         
-        click ++;
+        clicks ++;
         
-        if (click == 1)
+        if (clicks == 1)
         {
-        	pStart = p2d;
+        	pStart = new IPoint3d(po);
             PreviewZoomCommand pz = new PreviewZoomCommand(intFrame);
             pz.setInitialPoint(intFrame.getView().getDrawingArea().getViewPoint());
             intFrame.getView().getDrawingArea().setMovedCommand(pz);
@@ -109,64 +106,94 @@ public class MakeHoleRect2Command implements Command, Cloneable {
             
             // {"cmdMakeHole_msg13", "Furo Retangular: indique o outro canto."},
         	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg13"));
+        	
+	    	if (intFrame.isKeyboardOn())
+	    	{
+	    		DrawRectangleDialog dlg = new DrawRectangleDialog(frame);
+	    		if (dlg.getOptionButton() == 0)
+	    		{ 
+	    			pEnd = new IPoint3d(pStart.x + dlg.getRecWidth(), pStart.y + dlg.getRecHeigth(), pStart.z);
+	    			this.drawRectangle();
+	    			clicks = 0;
+	    		}
+	    		else
+	    		{ 
+	    			controller.getModel().update();
+	    			CancelCommand cmd = new CancelCommand(intFrame);
+	    			cmd.execute();
+	    		}	
+	    	} 
         }
         else
         {
-        	pEnd = p2d;   
-        	da.setMovedCommand(null);
-        	da.setRepainting(false);
-        	da.setShape(null);
-        	
-        	// cria os pontos 3d para os vértices.
-        	p1 = new IPoint3d(pStart.getX(), pStart.getY());
-        	points3d.add(p1);
-        	p2 = new IPoint3d(pEnd.getX(), pStart.getY());
-        	points3d.add(p2);
-        	p3 = new IPoint3d(pEnd.getX(), pEnd.getY());
-        	points3d.add(p3);
-        	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
-        	points3d.add(p4);
-        	
-        	// cria os vértices
-        	for (int i=0; i<points3d.size(); i++)
-        	{
-        		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
-        		vert = opMVFS.makeVertex(points3d.get(i));
-        		vertexList.add(vert);
-        	}
-        	
-        	// cria arestas
-			OpEulerMEV opMEV= new OpEulerMEV(modelHE);
-			edgeList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
-			edgeList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
-			edgeList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
-			edgeList.add(opMEV.makeEdge(vertexList.get(3), vertexList.get(0)));
-			
-        	// cria a face a partir das arestas filtradas acima.
-        	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-        	heList = FaceTools1.getHalfEdgesToFace(edgeList);
-			OpEulerMF opMF = new OpEulerMF(modelHE);
-			face2 = opMF.makeFace(heList);
-			
-			// criação do furo
-			OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
-			opKFMRH.makeHole(face1, face2);
-
-			controller.renumElements();
-			controller.compose();
-			controller.getModel().update();
-        	
-			// {"cmdMakeHole_msg3", "O furo foi criado."},
-			((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg3"));
-			
-			((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-			
-			//{"cmdMakeHole_msg12", "Furo Retangular: indique um canto ou [ botão direito para sair]. "},
-			((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg12"));
-        	click = 0;
+        	pEnd = new IPoint3d(po);   
+        	this.drawRectangle();
         }    	
 
     }// execute
+    
+    
+//	****************************************************************************
+    
+    /** Draw a rectangle. */
+    private void drawRectangle()
+    {  
+        IPoint3d p1, p2, p3, p4;
+        Vertex vert;
+        ArrayList<IPoint3d> points3d = new ArrayList<IPoint3d>();
+        
+    	da.setMovedCommand(null);
+    	da.setRepainting(false);
+    	da.setShape(null);
+    	
+    	// cria os pontos 3d para os vértices.
+    	p1 = new IPoint3d(pStart.getX(), pStart.getY());
+    	points3d.add(p1);
+    	p2 = new IPoint3d(pEnd.getX(), pStart.getY());
+    	points3d.add(p2);
+    	p3 = new IPoint3d(pEnd.getX(), pEnd.getY());
+    	points3d.add(p3);
+    	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
+    	points3d.add(p4);
+    	
+    	// cria os vértices
+    	for (int i=0; i<points3d.size(); i++)
+    	{
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    		vert = opMVFS.makeVertex(points3d.get(i));
+    		vertexList.add(vert);
+    	}
+    	
+    	// cria arestas
+		OpEulerMEV opMEV= new OpEulerMEV(modelHE);
+		edgeList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
+		edgeList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
+		edgeList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
+		edgeList.add(opMEV.makeEdge(vertexList.get(3), vertexList.get(0)));
+		
+    	// cria a face a partir das arestas filtradas acima.
+    	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+    	heList = FaceTools.getHalfEdgesToFace(edgeList);
+		OpEulerMF opMF = new OpEulerMF(modelHE);
+		face2 = opMF.makeFace(heList);
+		
+		// criação do furo
+		OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
+		opKFMRH.makeHole(face1, face2);
+
+		controller.renumElements();
+		controller.compose();
+		controller.getModel().update();
+    	
+		// {"cmdMakeHole_msg3", "O furo foi criado."},
+		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg3"));
+		
+		((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
+		
+		//{"cmdMakeHole_msg12", "Furo Retangular: indique um canto ou [ botão direito para sair]. "},
+		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg12"));
+    	clicks = 0;
+    }
   
 //  ****************************************************************************
     
