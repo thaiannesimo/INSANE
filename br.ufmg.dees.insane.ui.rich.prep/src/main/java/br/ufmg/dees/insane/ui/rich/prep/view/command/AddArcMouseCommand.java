@@ -119,7 +119,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 			par.setStartPoint(da.getViewPoint(p3d2.x, p3d2.y));
 			
 			// ponto auxiliar para cálculo do ângulo inicial.
-			pAxis = new IPoint3d(p3d1.x + 10.0, p3d1.y);
+			pAxis = new IPoint3d(p3d1.x + 5.0, p3d1.y);
 			par.setAuxPoint(da.getViewPoint(pAxis.x, pAxis.y));
 			
 			da.setMovedCommand(par);

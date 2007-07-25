@@ -31,8 +31,6 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar;
 
 import java.awt.Point;
 import java.awt.Polygon;
-import java.awt.Shape;
-import java.awt.geom.Ellipse2D;
 import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -53,6 +51,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -62,7 +61,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * This class contains static methods used to form faces.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 25/05/2007
- * @version 23/07/2007
+ * @version 24/07/2007
  */
 public class FaceTools {
 	
@@ -303,32 +302,7 @@ public class FaceTools {
 		
 		return polygonList;	
 	}
-    
-//  ****************************************************************************    
-	
-//    /** Returns the circular polygon that forms a face. */
-//    public static ArrayList<Polygon> getFaceCircularPolygon(Edge edge, PrepView view)
-//	{
-//    	ArrayList<Polygon> polygonList = new ArrayList<Polygon>();
-//		
-//		Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
-//		Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
-//
-//    	int w = Math.abs(ps.x -pc.x) * 2;
-//    	int h = w;
-//
-//    	Polygon shape = new Polygon();
-//		shape.addPoint(pc.x - w/2, pc.y - h/2);
-//		shape.addPoint(pc.x - w/2, pc.y + h/2);
-//		shape.addPoint(pc.x + w/2, pc.y + h/2);
-//		shape.addPoint(pc.x + w/2, pc.y - h/2);
-//
-//		polygonList.add(shape);
-//
-//		return polygonList;	
-//	}    
-    
-    
+
 //  ****************************************************************************    
 	
     /** Returns the list of paths that forms a face. */
@@ -352,23 +326,9 @@ public class FaceTools {
 			
 			gPath = new GeneralPath();
 			gPath.moveTo((float)p0.x, (float)p0.y);
-			
-            //==================================================================
-			// Retirtar depois
-			
-			//DrawingArea da = view.getDrawingArea();
-			//Point pp = null;
-			//Point2D corr = null;
-            //==================================================================
 
 			for(int j=0; j<halfEdgesLoop.size(); j++)
 			{
-				//====================================================
-				// retirar depois
-				//corr = gPath.getCurrentPoint();
-				//pp = new Point((int)corr.getX(), (int)corr.getY());
-				//===================================================
-				
 				edge = halfEdgesLoop.get(j).getEdge();
 				
 				if (j == halfEdgesLoop.size()-1) { heNext = 0; } else { heNext = j+1; }
@@ -376,7 +336,6 @@ public class FaceTools {
 
 				if (edge.getShapeCurve() instanceof QuadraticCurve) 
 				{ 
-					//System.out.println("gPath current= " + da.getWorldPoint(pp) + "  edge current: " + edge.getId() + "(quadratic) next vertex: " + nextV.getId());
 					QuadraticCurve curve = (QuadraticCurve)edge.getShapeCurve();
 					Point p1 = InquiryView.getPointTransformed(view,curve.getControlPoint());
 					Point p2 = InquiryView.getPointTransformed(view,nextV.getCoords());
@@ -384,7 +343,6 @@ public class FaceTools {
 				}
 				else if (edge.getShapeCurve() instanceof CubicCurve)
 				{
-					//System.out.println("gPath current= " + da.getWorldPoint(pp) + "  edge current: " + edge.getId() + "(cubic) next vertex: " + nextV.getId());
 					CubicCurve curve = (CubicCurve)edge.getShapeCurve();
 					Point p1 = InquiryView.getPointTransformed(view,curve.getControlPoint1());
 					Point p2 = InquiryView.getPointTransformed(view,curve.getControlPoint2());
@@ -397,76 +355,68 @@ public class FaceTools {
 				}
 				else if (edge.getShapeCurve() instanceof Arc)
 				{
-					//System.out.println("gPath current= " + da.getWorldPoint(pp) + "  edge current: " + edge.getId() + "(arc) next vertex: " + nextV.getId());
 					Arc arcCurve = (Arc)edge.getShapeCurve();
-					Point pc = InquiryView.getPointTransformed(view,arcCurve.getCenter());
-					Point ps = InquiryView.getPointTransformed(view, arcCurve.getStart());
-					Point pe = InquiryView.getPointTransformed(view, arcCurve.getEnd());
-					Point ax = InquiryView.getPointTransformed(view, arcCurve.getAuxiliarPoint());
-					
-					Shape arcShape = ArcTools.getPreviousArcShape(pc, ps, pe, ax);
-					gPath.append(arcShape, false);
+					int np = arcCurve.getAuxiliarPoints().length;
+					Point[] auxPoints = new Point[np];
+					for (int i=0; i<np; i++)
+					{
+						IPoint3d pCir = arcCurve.getAuxiliarPoints()[i];
+						Point p = InquiryView.getPointTransformed(view,pCir);
+						auxPoints[i] = p;
+					}
+					Vertex vIni = halfEdgesLoop.get(j).getVertex();
+					if (vIni.equals(edge.getLeftHalfEdge().getVertex()))
+					{
+						gPath.lineTo((float)auxPoints[0].x, (float)auxPoints[0].y);
+						for(int i=0; i<np; i++)
+						{
+							if(i != np-1)
+							{ gPath.lineTo((float)auxPoints[i+1].x, (float)auxPoints[i+1].y); }
+						}
+					}
+					else
+					{
+						gPath.lineTo((float)auxPoints[np-1].x, (float)auxPoints[np-1].y);
+						for(int i=np-1; i>0; i--)
+						{
+							gPath.lineTo((float)auxPoints[i-1].x, (float)auxPoints[i-1].y);
+						}
+						Point ps = InquiryView.getPointTransformed(view,arcCurve.getStart());
+						gPath.lineTo((float)ps.x, (float)ps.y);
+					}
 				}
 				else if (edge.getShapeCurve() instanceof Circle)
-				{
-					//System.out.println("gPath current= " + da.getWorldPoint(pp) + "  edge current: " + edge.getId() + "(circle) next vertex: " + nextV.getId());
-					Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
-					Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
-			        double a = Math.pow((ps.getX() - pc.getX()),2);
-			        double b = Math.pow((ps.getY() - pc.getY()),2);
-			        double w = Math.sqrt(a+b) * 2;
-			        double h = w;
-			    	double x = pc.getX() - w/2;
-			    	double y = pc.getY() - h/2;
-					Shape circleShape = new Ellipse2D.Double(x,y,w,h);
-					gPath.append(circleShape, false);
+				{		
+					Circle circle = (Circle)edge.getShapeCurve();
+					int np = circle.getAuxiliarPoints().length;
+					Point[] auxPoints = new Point[np];
+					for (int i=0; i<np; i++)
+					{
+						IPoint3d pCir = circle.getAuxiliarPoints()[i];
+						Point p = InquiryView.getPointTransformed(view,pCir);
+						auxPoints[i] = p;
+					}
+					gPath.lineTo((float)auxPoints[0].x, (float)auxPoints[0].y);
+					
+					for(int i=0;i<np;i++)
+					{
+						if(i != np-1)
+							{ gPath.lineTo((float)auxPoints[i+1].x, (float)auxPoints[i+1].y); }
+						else
+							{ gPath.closePath(); }
+					}
 				}
 				else
 				{
-					//System.out.println("gPath current= " + da.getWorldPoint(pp) + "  edge current: " + edge.getId() + "(line) next vertex: " + nextV.getId());
 					Point p2 = InquiryView.getPointTransformed(view,nextV.getCoords());
 					gPath.lineTo((float)p2.x, (float)p2.y);
 				}  
 			}
 			pathsList.add(gPath);
-			
-			//corr = gPath.getCurrentPoint();
-			//pp = new Point((int)corr.getX(), (int)corr.getY());
-			//System.out.println("gPath current= " + da.getWorldPoint(pp));
-			//System.out.println("--------------------------------------------");
 		}
 
 		return pathsList;	
 	}
-    
-//  ****************************************************************************    
-	
-//    /** Returns the circular path that forms a face. */
-//    public static ArrayList<GeneralPath> getFaceCircularPath(Edge edge, PrepView view)
-//	{
-//    	ArrayList<GeneralPath> pathsList = new ArrayList<GeneralPath>();
-//		GeneralPath gPath;
-//		
-//		Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
-//		Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
-//
-//        double a = Math.pow((ps.getX() - pc.getX()),2);
-//        double b = Math.pow((ps.getY() - pc.getY()),2);
-//        double w = Math.sqrt(a+b) * 2;
-//        double h = w;
-//    	double x = pc.getX() - w/2;
-//    	double y = pc.getY() - h/2;
-//    	
-//		Shape circleShape = new Ellipse2D.Double(x,y,w,h);
-//		
-//		gPath = new GeneralPath();
-//		gPath.append(circleShape, false);
-//
-//		pathsList.add(gPath);
-//
-//		return pathsList;	
-//	} 
-        
-    
+
 //	****************************************************************************  
 }

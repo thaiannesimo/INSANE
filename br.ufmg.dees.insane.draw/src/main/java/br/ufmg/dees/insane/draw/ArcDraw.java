@@ -31,11 +31,8 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.Shape;
-import java.awt.geom.Arc2D;
+import java.awt.geom.GeneralPath;
 import java.util.Vector;
-
-import br.ufmg.dees.insane.util.IVector;
 
 /**
  * This class represents a draw of an arc.
@@ -48,8 +45,9 @@ public class ArcDraw extends Draw {
 	private Point pCenter;
 	private Point pStart;
 	private Point pEnd;
-	private Point pAux;
-	private Shape arcShape;
+	private Point[] drawPoints;
+	private GeneralPath gPath;
+
 	
 //  ****************************************************************************
 	
@@ -57,19 +55,32 @@ public class ArcDraw extends Draw {
 	public ArcDraw() {}
 	
 	
-	/** This constructor receives three parameters:
+	
+	/** This constructor receives five parameters:
 	 * @param c: the pCenter of the circle;
-	 * @param r: the radius of the circle;  
-	 * @param obj: the object that this class represents. 
 	 * */
-    public ArcDraw(Point c, Point ps, Point pe, Point aux, Object represents) {
+    public ArcDraw(Point c, Point ps, Point pe, Object represents) {
         this.setLocation(c);
         this.pCenter = c;
         this.pStart = ps;
         this.pEnd = pe;
-        this.pAux = aux;
         this.setRepresents(represents);
     }
+    
+    
+    
+	/** This constructor receives six parameters:
+	 * @param c: the center of the circle; 
+	 */
+    public ArcDraw(Point c, Point ps, Point pe, Point[] auxPoints , Object represents) {
+        this.setLocation(c);
+        this.pCenter = c;
+        this.pStart = ps;
+        this.pEnd = pe;
+        drawPoints = new Point[auxPoints.length];
+        this.drawPoints = auxPoints;
+        this.setRepresents(represents);
+    }  
 	
 
 //  ****************************************************************************
@@ -88,7 +99,7 @@ public class ArcDraw extends Draw {
 		return this.pStart;
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
     /** Returns the end point of the circle. */
 	public Point getEnd()
@@ -98,11 +109,19 @@ public class ArcDraw extends Draw {
 	
 //  ****************************************************************************
 	
+    /** Returns the drawPoints variable. */
+	public Point[] getDrawPoints()
+	{
+		return this.drawPoints;
+	}	
+	
+//  ****************************************************************************
+	
 	/** Returns the shape. */
     public Vector<Object> getShapes() {
         return null;
     }
-	
+    
 //  ****************************************************************************
 	
     /**
@@ -111,20 +130,36 @@ public class ArcDraw extends Draw {
      */
     public void draw(Graphics2D g2)
     {
-    	this.arcShape = this.getArcShape(pCenter, pStart, pEnd, pAux, g2);
-    	g2.draw(arcShape);
-    	
-        Color currentColor = g2.getColor();
+    	this.drawArc(g2);
+        
+    	Color currentColor = g2.getColor();
         
         if (isSelected()) 
         {
             g2.setColor(new Color(255, 0, 0));
-        	g2.draw(arcShape);
+            this.drawArc(g2);
         }
         
         g2.setColor(currentColor);
-    } 
+    }    
     
+//  ****************************************************************************
+    
+    /** Draw a circle with line segments. */
+    private void drawArc(Graphics2D g2)
+    {
+    	gPath = new GeneralPath();
+    	gPath.moveTo((float)pStart.x, (float)pStart.y);
+    	gPath.lineTo((float)drawPoints[0].x, (float)drawPoints[0].y);
+    	
+    	for(int i=0;i<drawPoints.length;i++)
+    	{
+    		if(i != drawPoints.length-1)
+    		{ gPath.lineTo((float)drawPoints[i+1].x, (float)drawPoints[i+1].y); }
+    	}
+    	g2.draw(gPath);
+    }   
+	
 //  ****************************************************************************
 	
     /**
@@ -133,143 +168,26 @@ public class ArcDraw extends Draw {
      */
     public Rectangle getBounds() 
     {
-    	Shape arcShape = this.arcShape;
-    	return arcShape.getBounds();
+		double a = Math.pow(pStart.x - pCenter.x, 2);
+		double b = Math.pow(pStart.y - pCenter.y, 2);
+		double sum = a + b;
+		int w = (int)Math.sqrt(sum);
+    	int h = w;
+    	int x = this.pCenter.x - w/2;
+    	int y = this.pCenter.y - h/2;
+    	
+    	Rectangle rect = new Rectangle(x, y, w, h);
+		
+    	return rect.getBounds();
     }
     
 //  ****************************************************************************
 	
     public boolean contains(Point p) 
     {
-    	Arc2D arc2d = (Arc2D)this.arcShape;
-    	return arc2d.intersects(p.x - 10, p.y -10, 20, 20);
+    	return gPath.intersects(p.x - 10, p.y -10, 20, 20);
+        
     }
     
-//  ****************************************************************************    
-    
-    public Shape getArcShape(Point center, Point start, Point end, Point aux, Graphics2D g2)
-    {
-    	double x, y, w, h, a, b;
-
-    	a = Math.pow((start.getX() - center.getX()), 2);
-    	b = Math.pow((start.getY() - center.getY()), 2);
-    	w = Math.sqrt(a+b) * 2;
-
-    	a = Math.pow((end.getX() - center.getX()), 2);
-    	b = Math.pow((end.getY() - center.getY()), 2);
-    	h = Math.sqrt(a+b) * 2;
-    	   	
-    	x = center.getX() - w/2;
-    	y = center.getY() - h/2;
-
-    	double distortedStartAngle
-    		= Math.toDegrees(Math.atan2(-(start.getY() - center.getY()) * w, (start.getX() - center.getX()) * h));
-    	//double angS = distortedStartAngle;
-    	
-    	double distortedEndAngle 
-    		= Math.toDegrees(Math.atan2(-(end.getY() - center.getY()) * w, (end.getX() - center.getX()) * h));
-    	//double angE = distortedEndAngle;
-    	
-    	
-    	double distortedAngleDifference = distortedEndAngle - distortedStartAngle;
-    	
-    	//double angSmod = -1;
-    	if (distortedStartAngle < 0)
-    	{ 
-    	  distortedStartAngle += 360; 
-    	  //angSmod = distortedStartAngle; 
-    	}
-    	
-    	if (distortedAngleDifference < 0) { distortedAngleDifference += 360;}
-    	
-    	
-    	//System.out.println("S: " + angS + " Smod: " + angSmod + "  E: " + angE + "  Difer: " + distortedAngleDifference);
-
-    	Shape arcShape = new Arc2D.Double(x, y, w, h, distortedStartAngle, distortedAngleDifference, Arc2D.OPEN);
-    	
-    	// retângulo temporário
-    	//g2.drawRect((int)x,(int)y, (int)w, (int)h);
- 
-		return arcShape;
-    }
-    
-    
-//  ****************************************************************************    
-    
-    // < < <   T E S T E   > > >
-    
-    public Shape getArcShape2(Point center, Point start, Point end, Point aux, Graphics2D g2)
-    {
-    	
-    	double dsc, dec, ang1, ang2, a, b;
-
-    	double angStart = 0;
-
-    	double[] vector0 = new double[2];
-    	vector0[0] = aux.getX() - center.getX();
-    	vector0[1] = aux.getY() - center.getY();
-    	IVector Iv0 = new IVector(vector0);
-
-    	double[] vector1 = new double[2];
-    	vector1[0] = end.getX() - center.getX();
-    	vector1[1] = end.getY() - center.getY();
-    	IVector Iv1 = new IVector(vector1);
-
-    	double[] vector2 = new double[2];
-    	vector2[0] = start.getX() - center.getX();
-    	vector2[1] = start.getY() - center.getY();
-    	IVector Iv2 = new IVector(vector2);
-
-    	ang1 = getAngleBetweenVectors(Iv2, Iv0);
-    	ang2 = getAngleBetweenVectors(Iv1, Iv2);
-
-    	//if (start.getY() < center.getY())
-    	{ angStart = ang1;}
-    	//else
-    	//{ angStart = 360 - ang1;}
-    	
-    	a = Math.pow((start.getX() - center.getX()), 2);
-    	b = Math.pow((start.getY() - center.getY()), 2);
-    	dsc = Math.sqrt(a+b) * 2;
-    	
-    	a = Math.pow((end.getX() - center.getX()), 2);
-    	b = Math.pow((end.getY() - center.getY()), 2);
-    	dec = Math.sqrt(a+b) * 2;
-    	
-    	double w = dec;
-    	double h = dsc; 
-    	
-    	if (dsc < dec)
-    	{
-    		w = dec;
-    		h = dsc;
-    	}
-
-    	double x = center.getX() - w/2;
-    	double y = center.getY() - h/2;
-
-    	Arc2D shape = new Arc2D.Double(x, y, w, h, angStart, ang2, 0);
-    	
-    	g2.drawRect((int)x,(int)y, (int)w, (int)h);
-		
-    	double angFinal = angStart + ang2;
-		System.out.println("ang1: " + ang1 +  "  ang2: " + ang2 + "  angStart: " + angStart + "  angFinal: " + angFinal);
-		
-		return shape;
-    }    
-    
-    
-    
-//  ****************************************************************************    
-	
-    /** Returns the angle between two vectors. */
-    public static double getAngleBetweenVectors(IVector v1,IVector v2)
-	{
-		double dot = v1.dot(v2);
-		double normV1 = v1.norm();
-		double normV2 = v2.norm();
-		double angle = Math.toDegrees(Math.acos(dot/(normV1*normV2)));
-		return angle;    
-	}     
 //  ****************************************************************************
 }

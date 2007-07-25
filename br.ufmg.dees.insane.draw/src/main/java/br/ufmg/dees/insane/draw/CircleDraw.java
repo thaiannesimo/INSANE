@@ -32,18 +32,19 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.geom.Ellipse2D;
+import java.awt.geom.GeneralPath;
 import java.util.Vector;
-
 /**
  * This class represents a draw of a circle.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 04/07/2007
- * @version 04/07/2007
+ * @version 24/07/2007
  */
 public class CircleDraw extends Draw {
 	
 	private Point center;
 	private Point pStart;
+	private Point[] drawPoints;
 	
 //  ****************************************************************************
 	
@@ -55,13 +56,29 @@ public class CircleDraw extends Draw {
 	 * @param c: the center of the circle;
 	 * @param r: the radius of the circle;  
 	 * @param obj: the object that this class represents. 
-	 * */
+	 */
     public CircleDraw(Point c, Point ps, Object represents) {
         this.setLocation(c);
         this.center = c;
         this.pStart = ps;
         this.setRepresents(represents);
     }
+    
+    
+	/** This constructor receives four parameters:
+	 * @param c: the center of the circle;
+	 * @param r: the radius of the circle;  
+	 * @param Point[]: a array of the auxiliar points.
+	 * @param obj: the object that this class represents. 
+	 */
+    public CircleDraw(Point c, Point ps, Point[] auxPoints , Object represents) {
+        this.setLocation(c);
+        this.center = c;
+        this.pStart = ps;
+        drawPoints = new Point[auxPoints.length];
+        this.drawPoints = auxPoints;
+        this.setRepresents(represents);
+    }    
 	
 
 //  ****************************************************************************
@@ -72,13 +89,21 @@ public class CircleDraw extends Draw {
         return this.center;
     }
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
     /** Returns the radius of the circle. */
 	public Point getPStart()
 	{
 		return this.pStart;
 	}
+	
+//  ****************************************************************************
+	
+    /** Returns the drawPoints variable. */
+	public Point[] getDrawPoints()
+	{
+		return this.drawPoints;
+	}	
 	
 //  ****************************************************************************
 	
@@ -95,27 +120,38 @@ public class CircleDraw extends Draw {
      */
     public void draw(Graphics2D g2)
     {
-        double a = Math.pow((pStart.getX() - center.getX()),2);
-        double b = Math.pow((pStart.getY() - center.getY()),2);
-        double w = Math.sqrt(a+b) * 2;
-        double h = w;
+    	this.drawCircle(g2);
         
-    	double x = this.center.getX() - w/2;
-    	double y = this.center.getY() - h/2;
-    		
-    	g2.draw(new Ellipse2D.Double(x,y,w,h));
-
-        Color currentColor = g2.getColor();
+    	Color currentColor = g2.getColor();
         
         if (isSelected()) 
         {
             g2.setColor(new Color(255, 0, 0));
-        	g2.draw(new Ellipse2D.Double(x,y,w,h));
+            this.drawCircle(g2);
         }
         
         g2.setColor(currentColor);
-    }    
-	
+    }  
+    
+    
+//  ****************************************************************************
+    
+    /** Draw a circle with line segments. */
+    private void drawCircle(Graphics2D g2)
+    {
+    	GeneralPath gPath = new GeneralPath();
+    	gPath.moveTo((float)pStart.x, (float)pStart.y);
+    	gPath.lineTo((float)drawPoints[0].x, (float)drawPoints[0].y);
+    	for(int i=0;i<drawPoints.length;i++)
+    	{
+    		if(i != drawPoints.length-1)
+    		{ gPath.lineTo((float)drawPoints[i+1].x, (float)drawPoints[i+1].y); }
+    		else
+    		{ gPath.closePath(); }
+    	}
+    	g2.draw(gPath);
+    }
+    
 //  ****************************************************************************
 	
     /**
@@ -209,7 +245,10 @@ public class CircleDraw extends Draw {
      */
     public Rectangle getBounds() 
     {
-    	int w = Math.abs(this.pStart.x - this.center.x) * 2;
+		double a = Math.pow(pStart.x - center.x, 2);
+		double b = Math.pow(pStart.y - center.y, 2);
+		double sum = a + b;
+		int w = (int)Math.sqrt(sum);
     	int h = w;
     	int x = this.center.x - w/2;
     	int y = this.center.y - h/2;
@@ -221,19 +260,19 @@ public class CircleDraw extends Draw {
     
 //  ****************************************************************************
 	
+    /** Verify if the point p is inside of the circle. 
+     * @return true or false
+     */
     public boolean contains(Point p) 
     {
         double w, h;
-        if ( pStart.getX() != center.getX())
-        {
-        	w = Math.abs( ( pStart.getX() - this.center.getX() ) ) * 2;
-        	h = w;
-        }
-        else
-        {
-        	h = Math.abs( ( pStart.getY() - this.center.getY() ) ) * 2;
-        	w = h;
-        }
+        
+		double a = Math.pow(pStart.x - center.x, 2);
+		double b = Math.pow(pStart.y - center.y, 2);
+		double sum = a + b;
+		w = Math.sqrt(sum);
+		h = w;
+		
     	double x = this.center.getX() - w/2;
     	double y = this.center.getY() - h/2;
     		

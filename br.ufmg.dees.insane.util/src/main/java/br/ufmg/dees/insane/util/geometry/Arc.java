@@ -3,12 +3,13 @@ package br.ufmg.dees.insane.util.geometry;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.IVector;
 
 /**
  * A class representing an arc.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   03/07/2007
- * @version 05/07/2007
+ * @version 25/07/2007
  */
 public class Arc extends Curve implements Serializable {
 
@@ -17,6 +18,7 @@ public class Arc extends Curve implements Serializable {
 	private IPoint3d start;
 	private IPoint3d end;
 	private IPoint3d aux;
+	private IPoint3d [] auxiliarPoints;
 	
 //  ****************************************************************************	
 	/**  The default constructor. */
@@ -33,6 +35,7 @@ public class Arc extends Curve implements Serializable {
 		this.start = start;
 		this.end = end;
 		this.aux = aux;
+		this.makeAuxiliarPoints();
 	}
 	
 	
@@ -95,6 +98,84 @@ public class Arc extends Curve implements Serializable {
 	public void setAuxiliarPoint(IPoint3d aux) {
 		this.aux = aux;
 	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * @return the radius
+	 */
+	public double getRadius() 
+	{
+		double r = this.center.distance(this.start);
+		return r;
+	}	
+	
+//  ****************************************************************************
+	
+	/** Returns the auxiliarPoints variable. */
+	public IPoint3d[] getAuxiliarPoints()
+	{
+		return this.auxiliarPoints;
+	}	
+	
+//  ****************************************************************************
+	
+	/** Makes an array of 3d points to mapping the arc. */
+	private void makeAuxiliarPoints()
+	{
+    	double[] vector0 = new double[2];
+    	vector0[0] = aux.getX() - center.getX();
+    	vector0[1] = aux.getY() - center.getY();
+    	IVector Iv0 = new IVector(vector0);
+
+    	double[] vector1 = new double[2];
+    	vector1[0] = end.getX() - center.getX();
+    	vector1[1] = end.getY() - center.getY();
+    	IVector Iv1 = new IVector(vector1);
+
+    	double[] vector2 = new double[2];
+    	vector2[0] = start.getX() - center.getX();
+    	vector2[1] = start.getY() - center.getY();
+    	IVector Iv2 = new IVector(vector2);
+    	
+    	double angStart = getAngleBetweenVectors(Iv2, Iv0);
+    	double angArc   = getAngleBetweenVectors(Iv1, Iv2);
+    	double angStart1 = angStart;
+    	
+    	double diferY = center.getY() - start.getY();
+    	if (diferY > 0.001) { angStart = angStart + 180; }
+    	
+    	System.out.println("pcY: " + center.getY() + "  psY: " + start.getY() + "  diferY( pcY - psY): " + diferY);
+    	System.out.println("angStart1: " + angStart1 + "  angleStart: " + angStart + "  angleArc: " + angArc);
+    	
+		double angleIncr = 5.0;
+		int np = (int)(angArc / angleIncr);
+		double x, y, angle;
+		double z = this.start.z;
+		double r = this.getRadius();
+		
+		this.auxiliarPoints = new IPoint3d[np];
+		
+		for (int i=0; i<np; i++)
+		{
+			angle = angStart + (angleIncr * (i + 1));
+			x = (r * Math.cos(angle*Math.PI/180)) + this.getCenter().x;
+			y = (r * Math.sin(angle*Math.PI/180)) + this.getCenter().y;
+			auxiliarPoints[i] = new IPoint3d(x,y,z);
+		}
+	}	
+	
+//  ****************************************************************************    
+	
+    /** Returns the angle between two vectors. */
+    private double getAngleBetweenVectors(IVector v1,IVector v2)
+	{
+		double dot = v1.dot(v2);
+		double normV1 = v1.norm();
+		double normV2 = v2.norm();
+		double angle = Math.toDegrees(Math.acos(dot/(normV1*normV2)));
+		return angle;    
+	} 	
 	
 //  ****************************************************************************
 }

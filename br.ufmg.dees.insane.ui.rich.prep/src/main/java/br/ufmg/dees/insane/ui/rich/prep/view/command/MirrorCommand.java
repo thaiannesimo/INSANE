@@ -200,7 +200,7 @@ public class MirrorCommand implements Command, Cloneable {
 		{
 			Arc arcCurve = (Arc)edge.getShapeCurve();
 			IPoint3d pcn = this.getPointReflexion(arcCurve.getCenter());
-			IPoint3d pax = this.getPointReflexion(arcCurve.getAuxiliarPoint());
+			IPoint3d pax = new IPoint3d(pcn.x + 5.0, pcn.y, pcn.z);
 			Curve newCurve = new Arc(pcn, p2, p1, pax);
 			newEdge = opMEV.makeEdge(v2, v1, newCurve);
 		}

@@ -321,6 +321,7 @@ public class PrepGeoController implements Controller {
             edge = (Edge)obj;
             g.setColor(this.state.getEdgeViewState().getLineColor());
             drawCircle.draw(g);
+
             if (this.state.getEdgeViewState().isLabelOn())
             {
             	g.setColor(this.state.getEdgeViewState().getLabelColor());
@@ -535,8 +536,16 @@ public class PrepGeoController implements Controller {
 			  else if (shapeCurve instanceof Circle)
 			  {
 				  Circle circleCurve = (Circle)shapeCurve;
+				  int np = circleCurve.getAuxiliarPoints().length;
+				  Point[] auxPoints = new Point[np];
+				  for (int i=0; i<np; i++)
+				  {
+					  IPoint3d pCir = circleCurve.getAuxiliarPoints()[i];
+					  Point p = InquiryView.getPointTransformed(this.view,pCir);
+					  auxPoints[i] = p;
+				  }
 				  Point p0 = InquiryView.getPointTransformed(this.view, circleCurve.getCenter());
-				  circleDrawList.add(new CircleDraw(p0, p1, edge));
+				  circleDrawList.add(new CircleDraw(p0, p1, auxPoints, edge));
 				  
 	              int size =  this.state.getVertexViewState().getMarkSize();
 	              byte type = this.state.getVertexViewState().getCtrlType();
@@ -545,14 +554,22 @@ public class PrepGeoController implements Controller {
 			  else if (shapeCurve instanceof Arc)
 			  {
 				  Arc arcCurve = (Arc)shapeCurve;
+				  int np = arcCurve.getAuxiliarPoints().length;
+				  Point[] auxPoints = new Point[np];
+				  for (int i=0; i<np; i++)
+				  {
+					  IPoint3d pCir = arcCurve.getAuxiliarPoints()[i];
+					  Point p = InquiryView.getPointTransformed(this.view,pCir);
+					  auxPoints[i] = p;
+				  }
 				  Point pc  = InquiryView.getPointTransformed(this.view, arcCurve.getCenter());
-				  Point pax  = InquiryView.getPointTransformed(this.view, arcCurve.getAuxiliarPoint());
-				  arcDrawList.add(new ArcDraw(pc, p1, p2, pax, edge));
+				  arcDrawList.add(new ArcDraw(pc, p1, p2, auxPoints, edge));
 
 	              int size =  this.state.getVertexViewState().getMarkSize();
 	              byte type = this.state.getVertexViewState().getCtrlType();
 	   	          ctrlptDrawList.add(new MarkDraw (pc,"",size,(byte)1,type,arcCurve.getCenter()));
-	   	          //ctrlptDrawList.add(new MarkDraw (pax,"",size,(byte)1,type,arcCurve.getAuxiliarPoint()));
+	   	          //Point aux  = InquiryView.getPointTransformed(this.view, arcCurve.getAuxiliarPoint());
+	   	          //ctrlptDrawList.add(new MarkDraw (aux,"",size,(byte)1,type,arcCurve.getAuxiliarPoint()));
 			  }
 			  else
 			  {

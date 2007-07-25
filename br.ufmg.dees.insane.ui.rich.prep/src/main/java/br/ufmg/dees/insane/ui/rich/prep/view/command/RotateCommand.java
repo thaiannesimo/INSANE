@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 06/07/2007
+ * @version 25/07/2007
  */
 public class RotateCommand implements Command, Cloneable {
     
@@ -168,6 +168,10 @@ public class RotateCommand implements Command, Cloneable {
 			p2 = this.getPointRotated(v2.getCoords());
 	    	v2.setCoords(p2);
 		}
+		
+		// atualiza a aresta
+		edge.setVStart(v1);
+		edge.setVEnd(v2);
 
 		if (edge.getShapeCurve() instanceof QuadraticCurve)
 		{
@@ -188,7 +192,7 @@ public class RotateCommand implements Command, Cloneable {
 		{
 			Arc arcCurve = (Arc)edge.getShapeCurve();
 			IPoint3d pc = this.getPointRotated(arcCurve.getCenter());
-			IPoint3d pax = this.getPointRotated(arcCurve.getAuxiliarPoint());
+			IPoint3d pax = new IPoint3d(pc.x + 5.0, pc.y, pc.z);
 			Curve newCurve = new Arc(pc, edge.getVStart().getCoords(), edge.getVEnd().getCoords(), pax);
 			edge.setShapeCurve(newCurve);
 		}
