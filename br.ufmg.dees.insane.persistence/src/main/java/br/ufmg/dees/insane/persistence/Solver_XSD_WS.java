@@ -95,6 +95,7 @@ public class Solver_XSD_WS {
 				System.out.println();
 				System.out.println("Problems runnig the solver!\n");
 				System.out.println(e.getLocalizedMessage());
+				System.exit(0);
 			}
 			endTime = System.currentTimeMillis();
 			long dif = (endTime - startTime);
