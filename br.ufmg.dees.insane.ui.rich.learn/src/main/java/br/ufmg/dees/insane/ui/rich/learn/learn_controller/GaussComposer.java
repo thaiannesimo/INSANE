@@ -63,13 +63,7 @@ public class GaussComposer implements Composable {
 				IVector shape = el.getShape().getShapeFunction(nc, el.getCartesianNodalCoordsMatrix());
 				IMatrix N = el.getAnalysisModel().getGeometricOperator(shape);
 				IVector ipCoords = N.mul(coordsVector);
-				IPoint3d po;
-				if(ipCoords.getSize()<3){
-					po = new IPoint3d(ipCoords.getElement(0),ipCoords.getElement(1));
-				}
-				else{
-					po = new IPoint3d(ipCoords.getElement(0),ipCoords.getElement(1), ipCoords.getElement(2));
-				}
+				IPoint3d po = new IPoint3d(ipCoords.getElement(0),ipCoords.getElement(1), ipCoords.getElement(2));
 			    gaussMarks.add(new GaussPointDraw(transform(po), ip, el));
 			}
 		}	

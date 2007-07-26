@@ -98,11 +98,12 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getGeometricOperator(br.ufmg.dees.insane.util.IVector)
 	 */
     public IMatrix getGeometricOperator(IVector n1) {
-    	IMatrix n = new IMatrix(3, 2*(n1.getSize()/3));
+    	IMatrix n = new IMatrix(3, 3*n1.getSize());
     	n.setZero();
-    	for(int i = 0; i < (n1.getSize()/3); i++){
-    		n.setElement(0, (i*2), n1.getElement(i*3));
-    		n.setElement(1, ((i*2)+1), n1.getElement(i*3));
+    	for(int i = 0; i < n1.getSize(); i++){
+    		n.setElement(0, (i*3), n1.getElement(i));
+    		n.setElement(1, ((i*3)+1), n1.getElement(i));
+    		n.setElement(2, ((i*3)+2), n1.getElement(i));
     	}
 		return n;
     }

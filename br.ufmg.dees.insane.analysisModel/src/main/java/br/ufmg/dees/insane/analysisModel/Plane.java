@@ -92,8 +92,17 @@ public abstract class Plane implements AnalysisModel {
     /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getGeometricOperator(br.ufmg.dees.insane.util.IVector)
 	 */
-    public IMatrix getGeometricOperator(IVector n1) {    	
-    	return this.getStateVariableOperator(null, n1, null);
+    public IMatrix getGeometricOperator(IVector n) { 
+    	  IMatrix matrixN = new IMatrix(3,(3*(n.getSize())));
+          matrixN.setZero();
+          for(int i = 0; i < (n.getSize()); i++)
+          {
+              for(int j = 0; j < 3; j++)
+              {
+                  matrixN.setElement( j, ((3*i)+j), (n.getElement(i)));
+              }
+          }
+          return matrixN;
     }
     
     /* (non-Javadoc)

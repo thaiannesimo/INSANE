@@ -222,12 +222,12 @@ public class SpaceFrame extends FrameElmAnalysis {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getGeometricOperator(br.ufmg.dees.insane.util.IVector)
      */
     public IMatrix getGeometricOperator(IVector n1) {
-        IMatrix G = new IMatrix(3,n1.getSize());
+        IMatrix G = new IMatrix(3,3*n1.getSize());
         G.setZero();
-        for(int i=0; i<(n1.getSize()/3.0); i++){
-        G.setElement(0,3*i,n1.getElement(i*3));
-        G.setElement(1,3*i+1,n1.getElement(i*3));
-        G.setElement(2,3*i+2,n1.getElement(i*3));
+        for(int i=0; i< n1.getSize(); i++){
+        G.setElement(0,3*i,n1.getElement(i));
+        G.setElement(1,3*i+1,n1.getElement(i));
+        G.setElement(2,3*i+2,n1.getElement(i));
         }
         return G;
     }

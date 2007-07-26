@@ -106,14 +106,19 @@ public class HCTKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getGeometricOperator(br.ufmg.dees.insane.util.IVector)
 	 */
     public IMatrix getGeometricOperator(IVector n1) {
-    	IMatrix n = new IMatrix(3, 12);
+    	IMatrix n = new IMatrix(3, 9);
     	n.setZero();
 		n.setElement(0,0,n1.getElement(0));
 		n.setElement(1,1, n1.getElement(0));
-		n.setElement(0,4,n1.getElement(1));
-		n.setElement(1,5, n1.getElement(1));
-		n.setElement(0,8,n1.getElement(2));
-		n.setElement(1,9, n1.getElement(2));
+		n.setElement(2,2, n1.getElement(0));
+
+		n.setElement(0,3,n1.getElement(1));
+		n.setElement(1,4, n1.getElement(1));
+		n.setElement(2,5,n1.getElement(1));
+		
+		n.setElement(0,6,n1.getElement(2));
+		n.setElement(1,7, n1.getElement(2));
+		n.setElement(2,8, n1.getElement(2));
 		return n;
     }
 

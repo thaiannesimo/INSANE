@@ -429,15 +429,15 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The cartesian nodal coordinates vector.
 	 */
 	public IVector getCartesianNodalCoordsVector(){
-		IVector elmNodeCoords = new IVector(this.getAnalysisModel().getDominion()*this.getIncidence().size());
+		IVector elmNodeCoords = new IVector(3*this.getIncidence().size());
 		ListIterator nodes = incidence.listIterator();
 		int j = 0;
 		while(nodes.hasNext()) {
 			ElementNode node = (ElementNode) nodes.next();
-			for(int i=0; i<this.getAnalysisModel().getDominion(); i++) {
+			for(int i=0; i< 3; i++) {
 				elmNodeCoords.setElement(i+j,node.getCoords()[i]);
 			}
-			j = (j + analysisModel.getDominion());
+			j = j + 3;
 		}
 		return(elmNodeCoords);
 	}
