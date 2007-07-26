@@ -257,9 +257,9 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
      * @throws MismatchedSizeException 
       */
      public IVector getProportionalLoad() throws MismatchedSizeException, Exception
-     {	
-	 IVector efv = null;
-	 IVector aux;
+     {
+     IVector efv = new IVector(this.assembler.getSizeOfXu());
+     efv.zero();
 	 LoadCombination lcomb = (LoadCombination)this.assembler.getModel().getLoadCombinationsList().get(0);
 	 Iterator ite = lcomb.getLoadCasesList().iterator();
 	 assembler.addLoading(lcomb);
@@ -267,7 +267,7 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
 	     LoadCase lcase = (LoadCase)ite.next();
 	     if (lcase.isIncremental()) {
 		 efv = this.assembler.getEp();
-		 aux = new IVector(this.assembler.getSizeOfXu());
+		 IVector aux = new IVector(this.assembler.getSizeOfXu());
 		 aux.sub(this.assembler.getNp(),this.getCupXp());
 		 efv.add(aux);
 	     }
@@ -286,7 +286,7 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
      public IVector getConstantLoad() throws MismatchedSizeException, Exception
      {
 	 IVector efv = new IVector(this.assembler.getSizeOfXu());
-	 IVector aux;
+	 efv.zero();
 	 LoadCombination lcomb = (LoadCombination)this.assembler.getModel().getLoadCombinationsList().get(0);
 	 Iterator ite = lcomb.getLoadCasesList().iterator();
 	 assembler.addLoading(lcomb);
@@ -294,7 +294,7 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
 	     LoadCase lcase = (LoadCase)ite.next();
 	     if (!lcase.isIncremental()) {
 		 efv = this.assembler.getEp();
-		 aux = new IVector(this.assembler.getSizeOfXu());
+		 IVector aux = new IVector(this.assembler.getSizeOfXu());
 		 aux.sub(this.assembler.getNp(),this.getCupXp());
 		 efv.add(aux);
 	     }
