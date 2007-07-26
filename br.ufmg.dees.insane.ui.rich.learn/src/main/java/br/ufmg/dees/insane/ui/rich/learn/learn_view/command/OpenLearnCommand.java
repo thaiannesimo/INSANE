@@ -39,6 +39,8 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
+//********************************************************************************************************
+	
 /**
  * This class is an implementation of the interface Command.
  * It's unabled to undo or redo.
@@ -56,6 +58,8 @@ public class OpenLearnCommand implements Command {
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "INSANE Files");
 
+//********************************************************************************************************
+		
 	/**
 	 * Creates new ImportXMLCommand
 	 * and sets the FileFilter of FileChooser.
@@ -68,6 +72,8 @@ public class OpenLearnCommand implements Command {
 		fileChooser.setFileFilter(filter);
 	}
 
+//********************************************************************************************************
+		
 	/**
 	 * Calls the file chooser an encode the fem model as a XML file.
 	 * @see gui.command.Command#execute()
@@ -112,23 +118,31 @@ public class OpenLearnCommand implements Command {
 		this.owner.addInternalFrame(intFrame);
 	}
 
+//********************************************************************************************************
+		
 	/**
 	 * Impossible to undo - not implemented.
 	 */
 	public void undo() {}
 
+//********************************************************************************************************
+		
 	/**
 	 * Impossible to redo - not implemented.
 	 */
 	public void redo() {}
 
+//********************************************************************************************************
+		
 	public InsaneInterface getOwner() {
 		return owner;
 	}
 
+//********************************************************************************************************
+		
 	public void setOwner(InsaneInterface owner) {
 		this.owner = owner;
 	}
 
-//	*****************************************************************************
+//********************************************************************************************************
 }

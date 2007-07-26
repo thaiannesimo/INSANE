@@ -21,6 +21,8 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
+//********************************************************************************************************
+	
 public class RestraintsComposer implements Composable{
 
 	private Assembler assembler;
@@ -29,17 +31,23 @@ public class RestraintsComposer implements Composable{
 	private GeometricTransformation geoTransform;
 	private boolean isOn = true;
 	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
-	
+
+//********************************************************************************************************
+			
 	public RestraintsComposer(){
 		
 	}
-	
+
+//********************************************************************************************************
+		
 	public RestraintsComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler; 
 		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
-	
+
+//********************************************************************************************************
+		
 	public void compose() {
 		restraintsDraw = new ArrayList<Draw>();
 		ArrayList nodes = this.assembler.getModel().getNodesList();
@@ -85,7 +93,9 @@ public class RestraintsComposer implements Composable{
 			}//end loop of vertices
 		}
 	}
-	
+
+//********************************************************************************************************
+		
 	//Restraint DX
 	public void drawDX(Node node, double delta) {
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
@@ -98,7 +108,9 @@ public class RestraintsComposer implements Composable{
 		draw.setRepresents(node);
 		restraintsDraw.add(draw);
 	}
-	
+
+//********************************************************************************************************
+		
 	//Restraint DY
 	public void drawDY(Node node, double delta) {
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
@@ -111,7 +123,9 @@ public class RestraintsComposer implements Composable{
 		draw.setRepresents(node);
 		restraintsDraw.add(draw);
 	}
-	
+
+//********************************************************************************************************
+		
 	//Restraint DZ
 	public void drawDZ(Node node, double delta) {
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
@@ -124,7 +138,9 @@ public class RestraintsComposer implements Composable{
 		draw.setRepresents(node);
 		restraintsDraw.add(draw);
 	}
-	
+
+//********************************************************************************************************
+		
 	//Restraint RX
 	public void drawRX(Node node, double delta) {
 		IPoint3d p0 = new IPoint3d(node.getPoint().x,node.getPoint().y,node.getPoint().z);
@@ -138,7 +154,9 @@ public class RestraintsComposer implements Composable{
 		draw.setRepresents(node);
 		restraintsDraw.add(draw);
 	}
-	
+
+//********************************************************************************************************
+		
 	//Restraint RY
 	public void drawRY(Node node, double delta) {
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
@@ -152,8 +170,9 @@ public class RestraintsComposer implements Composable{
 		draw.setRepresents(node);
 		restraintsDraw.add(draw);
 	}
-	
-	
+
+//********************************************************************************************************
+		
 	//Restraint RZ
 	public void drawRZ(Node node, double delta) {
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
@@ -167,7 +186,9 @@ public class RestraintsComposer implements Composable{
 		draw.setRepresents(node);
 		restraintsDraw.add(draw);
 	}
-	
+
+//********************************************************************************************************
+		
 	private Point transform(IPoint3d p3d){
 		IMatrix m = geoTransform.getMatrix();
 		IMatrix pt = new IMatrix(1,4);
@@ -182,13 +203,15 @@ public class RestraintsComposer implements Composable{
 		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
 	}
 
-	
-	
+//********************************************************************************************************
+		
 	public boolean contains(Point2D arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
+//********************************************************************************************************
+		
 	public void draw(Graphics2D g) {
 		//Draws supports
 		Draw draw;
@@ -201,32 +224,46 @@ public class RestraintsComposer implements Composable{
 		}
 	}
 
+//********************************************************************************************************
+		
 	public void select(Point arg0, ArrayList<Object> arg1) {
 		// TODO Auto-generated method stub
 		
 	}
-	
+
+//********************************************************************************************************
+		
 	public void selectAll(ArrayList<Object> selections) {
 		// TODO Auto-generated method stub
 
 	}
-	
+
+//********************************************************************************************************
+		
 	public Assembler getAssembler() {
 		return assembler;
 	}
 
+//********************************************************************************************************
+		
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
 	}
-	
+
+//********************************************************************************************************
+		
 	public boolean isOn() {
 		return isOn;
 	}
-	
+
+//********************************************************************************************************
+		
 	public void setIsOn(boolean isOn){
 		this.isOn = isOn;
 	}
 
+//********************************************************************************************************
+		
 	@SuppressWarnings("static-access")
 	public String getLabel() {
 		return this.RESTRAINTS_COMPOSER;

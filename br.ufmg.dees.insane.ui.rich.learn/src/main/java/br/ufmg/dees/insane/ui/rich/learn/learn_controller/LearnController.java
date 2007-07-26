@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.draw.GaussPointDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
@@ -48,6 +49,8 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnView;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
+
+//********************************************************************************************************
 
 /**
  * The learn processor controller for this application.
@@ -67,9 +70,13 @@ public class LearnController implements Controller{
 	@SuppressWarnings("unused")
 	private GeometricTransformation geoTransform;
 
+//********************************************************************************************************
+	
 	public LearnController() {
 		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
+	
+//********************************************************************************************************
 	
 	public LearnController(IView view,Assembler assembler) {
 		this.view = view;
@@ -79,10 +86,14 @@ public class LearnController implements Controller{
 		computeBarycenter();
 	}
 	
+//********************************************************************************************************
+	
 	public LearnController(IView view) {
 		this.view = view;
 		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
+
+//********************************************************************************************************
 
 	public IPoint3d computeBarycenter(){
 		ArrayList nodes = this.getAssembler().getModel().getNodesList();
@@ -99,11 +110,15 @@ public class LearnController implements Controller{
 		return this.baricenter.getCoords();
 	}
 	
+//********************************************************************************************************
+	
 	public void add(Object arg0) {
 		// TODO Auto-generated method stub
 
 	}
 
+//********************************************************************************************************
+	
 	public void compose() {
 		Iterator it = composers.iterator();
 		while(it.hasNext()){
@@ -114,6 +129,8 @@ public class LearnController implements Controller{
 		}
 	}
 
+//********************************************************************************************************
+	
 	public boolean contains(Point2D p2d) {
 		boolean b = false; 
 		Iterator it = composers.iterator();
@@ -123,6 +140,8 @@ public class LearnController implements Controller{
 		
 		return b;
 	}
+	
+//********************************************************************************************************	
 	
 	public boolean contains(IPoint3d p3d) {
 //		IPoint3d p;
@@ -138,6 +157,8 @@ public class LearnController implements Controller{
 		return false;
 	}
 	
+//********************************************************************************************************
+	
 	public void draw(Graphics2D g) {
 		Composable composable;
 		Iterator it = composers.iterator();
@@ -148,6 +169,8 @@ public class LearnController implements Controller{
 			}
 		}
 	}
+
+//********************************************************************************************************
 	
 	public void fit() {
 		
@@ -216,15 +239,26 @@ public class LearnController implements Controller{
 		return nodesSelection;
 	}
 	
-	public ArrayList<Object> getElementsSelection() {
-		ArrayList<Object> elementsSelection = new ArrayList<Object>();
+	public ArrayList<Element> getElementsSelection() {
+		ArrayList<Element> elementsSelection = new ArrayList<Element>();
 		for(int count = 0; count < selections.size(); count++) 
 		{
 			if (selections.get(count) instanceof Element){
-				elementsSelection.add(selections.get(count));
+				elementsSelection.add((Element) selections.get(count));
 			}
 		}
 		return elementsSelection;
+	}
+	
+	public ArrayList<Object> getGaussSelection() {
+		ArrayList<Object> gaussSelection = new ArrayList<Object>();
+		for(int count = 0; count < selections.size(); count++) 
+		{
+			if (selections.get(count) instanceof GaussPointDraw){
+				gaussSelection.add(selections.get(count));
+			}
+		}
+		return gaussSelection;
 	}
 	
 	public boolean isSelected() {
@@ -270,18 +304,27 @@ public class LearnController implements Controller{
 	public ArrayList<Composable> getComposers() {
 		return composers;
 	}
+//********************************************************************************************************
 	
 	public void setComposers(ArrayList<Composable> composers) {
 		this.composers = composers;
 	}
 	
+//********************************************************************************************************
+	
 	public void addComposer(Composable c){
 		this.composers.add(c);
 	}
 	
+	
+//********************************************************************************************************
+	
 	public Assembler getAssembler() {
 		return assembler;
 	}
+	
+//********************************************************************************************************
+	
 
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;

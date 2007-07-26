@@ -19,6 +19,8 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
+//********************************************************************************************************
+
 public class ElementsComposer implements Composable{
 	
 	private Assembler assembler;
@@ -27,16 +29,22 @@ public class ElementsComposer implements Composable{
 	private GeometricTransformation geoTransform;
 	private boolean isOn = true;
 	public static final String ELEMENTS_COMPOSER = "ELEMENTS_COMPOSER";
+
+//********************************************************************************************************	
 	
 	public ElementsComposer(){
 		
 	}
+	
+//********************************************************************************************************	
 	
 	public ElementsComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler; 
 		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
+
+//********************************************************************************************************	
 	
 	public void compose() {
 		elements = new ArrayList<Draw>();
@@ -56,6 +64,8 @@ public class ElementsComposer implements Composable{
 		}
 		
 	}
+
+//********************************************************************************************************	
 	
 	private Point transform(IPoint3d p3d){
 		IMatrix m = geoTransform.getMatrix();
@@ -71,7 +81,8 @@ public class ElementsComposer implements Composable{
 		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
 	}
 	
-
+//********************************************************************************************************	
+	
 	public void draw(Graphics2D g) {
 		ListIterator elms = elements.listIterator();
 		while(elms.hasNext()) {
@@ -82,22 +93,32 @@ public class ElementsComposer implements Composable{
 		
 	}
 
+//********************************************************************************************************	
+	
 	public Assembler getAssembler() {
 		return assembler;
 	}
 
+//********************************************************************************************************
+	
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
 	}
 
+//********************************************************************************************************
+	
 	public IView getView() {
 		return view;
 	}
 
+//********************************************************************************************************
+	
 	public void setView(IView view) {
 		this.view = view;
 	}
 
+//********************************************************************************************************
+	
 	public void select(Point p, ArrayList<Object> selections) {
 		ListIterator elms = elements.listIterator();
 		while(elms.hasNext()) 
@@ -122,6 +143,8 @@ public class ElementsComposer implements Composable{
 		}
 	}
 	
+//********************************************************************************************************
+	
 	public void selectAll(ArrayList<Object> selections) {
 		Draw draw;
 
@@ -133,6 +156,8 @@ public class ElementsComposer implements Composable{
 			selections.add(draw.getRepresents());
         }
 	}
+	
+//********************************************************************************************************
 	
 	public boolean contains(Point2D p2d){
 		
@@ -148,15 +173,21 @@ public class ElementsComposer implements Composable{
 	    }
 		return false;
 	}
-
+	
+//********************************************************************************************************
+	
 	public boolean isOn() {
 		return isOn;
 	}
+	
+//********************************************************************************************************
 	
 	public void setIsOn(boolean isOn){
 		this.isOn = isOn;
 	}
 
+//********************************************************************************************************
+	
 	@SuppressWarnings("static-access")
 	public String getLabel() {
 		return this.ELEMENTS_COMPOSER;

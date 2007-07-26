@@ -25,10 +25,15 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
+//********************************************************************************************************
+	
 /** The redraw command.
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -38,47 +43,47 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 public class CancelCommand implements Command, Cloneable {
 	
     private InternalInterfaceLearn parent;
-    
-//*****************************************************************************
-	
+
+// ********************************************************************************************************
+  		
     /** Cancel all commands and sets the cursor to the selection mode. */
     public CancelCommand(InternalInterfaceLearn parent)
     {
         this.parent = parent;
     }
-    
-//*****************************************************************************
-	
+
+// ********************************************************************************************************
+  		
 	/** The execute method. */
     public void execute()
     {
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		
     	parent.getView().getController().compose();
     	parent.getView().getDrawingArea().removeAllCommands();
-    	parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
+    	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().repaint();
     	parent.getView().getDrawingArea().setCursor();
-    	parent.getView().getController().unSelectAll();
     	//((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-    	//((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel_msg1"));
+    	((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 
 	}
-	
-//*****************************************************************************
-	
+
+// ********************************************************************************************************
+  		
 	/** Impossible to redo - Not implemented */
     public void redo() {
     }
-    
-//*****************************************************************************
-	
+
+// ********************************************************************************************************
+  		
 	/** Impossible to undo - Not implemented */
     public void undo() {
     }
- 
-    
-// *****************************************************************************
-	
+
+// ********************************************************************************************************
+  		
 	/** The clone method */
 	@SuppressWarnings("unchecked")
 	public Object clone()
@@ -91,8 +96,7 @@ public class CancelCommand implements Command, Cloneable {
             throw new Error("Clonning ERROR - This should never happen!");
         }
     }    
-//  ****************************************************************************    
-    
-    
+
+//********************************************************************************************************
 }
 

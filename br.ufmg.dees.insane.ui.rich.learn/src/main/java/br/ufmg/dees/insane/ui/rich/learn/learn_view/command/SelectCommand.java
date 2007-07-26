@@ -29,11 +29,14 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
+import java.awt.Cursor;
 import java.awt.Point;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
+//********************************************************************************************************
+	
 /**
  * This class is a implementation of the interface Command.
  * @author Penna, Samuel & Pitangueira, Roque
@@ -43,10 +46,15 @@ public class SelectCommand implements Command {
 
 	private InternalInterfaceLearn parent;
 
+//********************************************************************************************************
+		
 	public SelectCommand(InternalInterfaceLearn parent) {
 		this.parent = (InternalInterfaceLearn)parent;
+		parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 	}
 
+//********************************************************************************************************
+		
 	public void execute() {
 		try{
 			Point p = parent.getView().getDrawingArea().getViewPoint();
@@ -56,13 +64,17 @@ public class SelectCommand implements Command {
 		}
 	}
 
+//********************************************************************************************************
+		
 	public void undo(){
 
 	}
 
+//********************************************************************************************************
+		
 	public void redo(){
 
 	}
 
-//	*****************************************************************************
+//********************************************************************************************************
 }

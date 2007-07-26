@@ -35,6 +35,8 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
 
+//********************************************************************************************************
+	
 /**
  * A class representing the state of the model.
  * @author	Penna, Samuel & Pitangueira, Roque
@@ -48,7 +50,9 @@ public class GeoTransformViewState extends ViewState implements Serializable {
 	private GeometricTransformation geoTransform;
 	private Projection projection = new Axonometric(0,0);
 	private double angleStep = 5;
-    
+
+//********************************************************************************************************
+		    
 	/**
      * The class constructor 
      */
@@ -57,22 +61,30 @@ public class GeoTransformViewState extends ViewState implements Serializable {
     	geoTransform.addTransformation(projection);
     }
 
+//********************************************************************************************************
+  	
 	public GeometricTransformation getGeoTransform() {
 		return geoTransform;
 	}
 
+//********************************************************************************************************
+		
 	public void setGeoTransform(GeometricTransformation geoTransform) {
 		this.geoTransform = geoTransform;
 	}
 
+//********************************************************************************************************
+		
 	public double getAngleStep() {
 		return angleStep;
 	}
 
+//********************************************************************************************************
+		
 	public void setAngleStep(double angleStep) {
 		this.angleStep = angleStep;
 	}
     
-    
-//***********************************************************************************************  
+
+//********************************************************************************************************
 }//end of this class

@@ -21,6 +21,8 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
+//********************************************************************************************************
+
 public class EquationsComposer implements Composable{
 
 	private Assembler assembler;
@@ -30,9 +32,13 @@ public class EquationsComposer implements Composable{
 	private boolean isOn = true;
 	public static final String EQUATIONS_COMPOSER = "EQUATIONS_COMPOSER";
 	
+//********************************************************************************************************
+	
 	public EquationsComposer(){
 		
 	}
+	
+//********************************************************************************************************
 	
 	public EquationsComposer(IView view, Assembler assembler){
 		this.view = view;
@@ -40,10 +46,16 @@ public class EquationsComposer implements Composable{
 		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
 	
+//********************************************************************************************************
+	
 	public void compose() {
 		equationsDraw = new ArrayList<Draw>();
 		
 		ArrayList<Node> nodes = ((LearnController) view.getController()).getNodesSelection();
+		
+		if (nodes.size() < 1){
+			return;
+		}
 		
 		//compute the delta value
 		Node n = (Node)nodes.get(0);
@@ -97,6 +109,8 @@ public class EquationsComposer implements Composable{
 			}//end loop vertices
 		}
 	}
+
+//********************************************************************************************************
 	
 	//Equations	DX
 	public void drawDX(Node node, double delta) {
@@ -121,6 +135,8 @@ public class EquationsComposer implements Composable{
 		equationsDraw.add(draw);
 	}
 	
+//********************************************************************************************************
+	
 	//Equations	DY
 	public void drawDY(Node node, double delta) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
@@ -144,6 +160,8 @@ public class EquationsComposer implements Composable{
 		equationsDraw.add(draw);
 	}
 	
+//********************************************************************************************************
+	
 	//Equations	DZ
 	public void drawDZ(Node node, double delta) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
@@ -165,6 +183,8 @@ public class EquationsComposer implements Composable{
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
+	
+//********************************************************************************************************
 	
 	//Equations	RX
 	public void drawRX(Node node, double delta) {
@@ -195,6 +215,8 @@ public class EquationsComposer implements Composable{
 		equationsDraw.add(draw);
 	}
 	
+//********************************************************************************************************
+	
 	//Equations	RY
 	public void drawRY(Node node, double delta) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
@@ -223,6 +245,8 @@ public class EquationsComposer implements Composable{
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
+	
+//********************************************************************************************************
 	
 	//Equations	RZ
 	public void drawRZ(Node node, double delta) {
@@ -253,6 +277,8 @@ public class EquationsComposer implements Composable{
 		equationsDraw.add(draw);
 	}
 
+//********************************************************************************************************
+	
 	private Point transform(IPoint3d p3d){
 		IMatrix m = geoTransform.getMatrix();
 		IMatrix pt = new IMatrix(1,4);
@@ -267,11 +293,15 @@ public class EquationsComposer implements Composable{
 		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
 	}	
 	
+//********************************************************************************************************
+	
 	public boolean contains(Point2D arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
+//********************************************************************************************************
+	
 	public void draw(Graphics2D g) {
 		//Draws supports
 		Draw draw;
@@ -284,36 +314,50 @@ public class EquationsComposer implements Composable{
 		}
 	}
 
+//********************************************************************************************************
+	
 	public void select(Point arg0, ArrayList<Object> arg1) {
 		// TODO Auto-generated method stub
 		
 	}
+	
+//********************************************************************************************************
 	
 	public void selectAll(ArrayList<Object> selections) {
 		// TODO Auto-generated method stub
 
 	}
 	
+//********************************************************************************************************
+	
 	public Assembler getAssembler() {
 		return assembler;
 	}
 
+//********************************************************************************************************
+	
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
 	}
+	
+//********************************************************************************************************
 	
 	public boolean isOn() {
 		return isOn;
 	}
 	
+//********************************************************************************************************
+	
 	public void setIsOn(boolean isOn){
 		this.isOn = isOn;
 	}
+	
+//********************************************************************************************************
 	
 	@SuppressWarnings("static-access")
 	public String getLabel() {
 		return this.EQUATIONS_COMPOSER;
 	}
 	
-//***********************************************************************************************************************
+//********************************************************************************************************
 }

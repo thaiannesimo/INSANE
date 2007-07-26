@@ -33,6 +33,8 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IPoint3d;
 
+//********************************************************************************************************
+	
 /** The redraw command.
  *
  * @since March 2007
@@ -47,8 +49,9 @@ public class MoveMouseCommand implements Command {
 	double cY;
 	double cZ;
 	boolean first = true;
-//	*****************************************************************************
 
+//********************************************************************************************************
+		
 	/** Cancel all commands and sets the cursor to the selection mode. */
 	public MoveMouseCommand(InternalInterfaceLearn parent)
 	{
@@ -58,8 +61,8 @@ public class MoveMouseCommand implements Command {
 		cZ = ((LearnController)intFrame.getView().getController()).getBaricenter().getCoords().z;
 	}
 
-//	*****************************************************************************
-
+//********************************************************************************************************
+		
 	/** The execute method. */
 	public void execute()
 	{
@@ -123,18 +126,18 @@ public class MoveMouseCommand implements Command {
 		}
 	}
 
-//	*****************************************************************************
-
+//********************************************************************************************************
+		
 	/** Impossible to redo - Not implemented */
 	public void redo() {
 	}
 
-//	*****************************************************************************
-
+//********************************************************************************************************
+		
 	/** Impossible to undo - Not implemented */
 	public void undo() {
 	}
 
-//	****************************************************************************    
+//********************************************************************************************************
 }
 

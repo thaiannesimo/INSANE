@@ -145,6 +145,27 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiBtnZoomPrevious", "Último Zoom"},
 		{"uiBtnRedraw", "Redesenhar"},
 		
+		
+// ****************************************************************************
+//								Commands
+// ****************************************************************************
+		
+		
+		// Equations Commands
+		{"uiCmdAutomaticEquations", "Equações automaticamente numeradas."},
+		{"uiCmdShowSelectedEquations", "Selecione as equações a serem mostradas e [ botão direito ] para executar."},
+		{"uiCmdNodeByNodeEquations", "Selecione as equações na ordem a serem numeradas e [ botão direito ] para executar."},
+
+		
+// ****************************************************************************
+//								Messages
+// ****************************************************************************
+		
+		
+		{"uiMsgNoSelectedNodes", "Nenhum nó foi selecionado."},
+		{"uiMsgCommand", "Command: "},
+		
+		
 	};
 	
 }

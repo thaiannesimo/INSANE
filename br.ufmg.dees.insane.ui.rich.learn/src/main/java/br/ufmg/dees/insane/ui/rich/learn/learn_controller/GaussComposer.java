@@ -22,6 +22,8 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
+//********************************************************************************************************
+
 public class GaussComposer implements Composable {
 
 	private Assembler assembler;
@@ -31,16 +33,21 @@ public class GaussComposer implements Composable {
 	private boolean isOn = true;
 	public static final String GAUSS_COMPOSER = "GAUSS_COMPOSER";
 	
-
+//********************************************************************************************************
+	
 	public GaussComposer(){
 		
 	}
+	
+//********************************************************************************************************
 	
 	public GaussComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler;
 		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
+	
+//********************************************************************************************************	
 	
 	public void compose() {
 		gaussMarks = new ArrayList<Draw>();
@@ -56,64 +63,111 @@ public class GaussComposer implements Composable {
 				IVector shape = el.getShape().getShapeFunction(nc, el.getCartesianNodalCoordsMatrix());
 				IMatrix N = el.getAnalysisModel().getGeometricOperator(shape);
 				IVector ipCoords = N.mul(coordsVector);
-				IPoint3d po = new IPoint3d(ipCoords.getElement(0),ipCoords.getElement(1));
+				IPoint3d po;
+				if(ipCoords.getSize()<3){
+					po = new IPoint3d(ipCoords.getElement(0),ipCoords.getElement(1));
+				}
+				else{
+					po = new IPoint3d(ipCoords.getElement(0),ipCoords.getElement(1), ipCoords.getElement(2));
+				}
 			    gaussMarks.add(new GaussPointDraw(transform(po), ip, el));
 			}
 		}	
+	}
+	
+//********************************************************************************************************
+	
+	private Point transform (IPoint3d p3d) {
+		IMatrix m = geoTransform.getMatrix();
+		IMatrix pt = new IMatrix(1,4);
+		pt.setElement(0,0,p3d.x);
+		pt.setElement(0,1,p3d.y);
+		pt.setElement(0,2,p3d.z);
+		pt.setElement(0,3,1);
+		pt.mul(m);
+		double x = pt.getElement(0,0);
+		double y = pt.getElement(0,1);
+		//double z = pt.getElement(0,2);
+		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
+	}
+	
+//********************************************************************************************************
+	
+	public void draw(Graphics2D g) {
+		g.setColor(Color.WHITE);
+		ListIterator pts = gaussMarks.listIterator();
+		while(pts.hasNext()) {
+			GaussPointDraw pd = (GaussPointDraw)pts.next();
+			pd.setScale(((LearnViewState)view.getViewState()).nodeSize);
+			pd.draw(g);
 		}
-		
-		private Point transform (IPoint3d p3d) {
-			IMatrix m = geoTransform.getMatrix();
-			IMatrix pt = new IMatrix(1,4);
-			pt.setElement(0,0,p3d.x);
-			pt.setElement(0,1,p3d.y);
-			pt.setElement(0,2,p3d.z);
-			pt.setElement(0,3,1);
-			pt.mul(m);
-			double x = pt.getElement(0,0);
-			double y = pt.getElement(0,1);
-			//double z = pt.getElement(0,2);
-			return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
-		}
-		
-		public void draw(Graphics2D g) {
-			g.setColor(Color.WHITE);
-			ListIterator pts = gaussMarks.listIterator();
-			while(pts.hasNext()) {
-				GaussPointDraw pd = (GaussPointDraw)pts.next();
-				pd.setScale(((LearnViewState)view.getViewState()).nodeSize);
-				pd.draw(g);
-			}
-		}
+	}
 
+//********************************************************************************************************
+	
 	public boolean contains(Point2D arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
-	public void select(Point arg0, ArrayList<Object> arg1) {
-		// TODO Auto-generated method stub
-
+//********************************************************************************************************
+	
+	public void select(Point p,ArrayList<Object> selections) {
+        ListIterator gpts = gaussMarks.listIterator();
+        while(gpts.hasNext()) 
+        {
+        	Draw draw = (Draw)gpts.next();
+            if (draw.contains(p))
+            { 
+                if (draw.isSelected())
+                {
+                    draw.setSelected(false);
+                    int index = selections.indexOf(draw);
+                    selections.remove(index);
+                    return;
+                }
+                else
+                {
+                    draw.setSelected(true);
+                    selections.add(draw);
+                    return;
+                }
+            }
+        }
 	}
 	
+//********************************************************************************************************
+	
 	public void selectAll(ArrayList<Object> selections) {
-		// TODO Auto-generated method stub
+		Draw draw;
 
+        ListIterator pts = gaussMarks.listIterator();
+        while(pts.hasNext()) 
+        {
+        	draw = (Draw)pts.next();
+			draw.setSelected(true);
+			selections.add(draw);
+        }
 	}
+	
+//********************************************************************************************************
 	
 	@SuppressWarnings("static-access")
 	public String getLabel() {
 		return this.GAUSS_COMPOSER;
 	}
 
+//********************************************************************************************************
+	
 	public boolean isOn() {
 		return isOn;
 	}
 
-	
+//********************************************************************************************************
 
 	public void setIsOn(boolean isOn){
 		this.isOn = isOn;
 	}
 
+//********************************************************************************************************
 }

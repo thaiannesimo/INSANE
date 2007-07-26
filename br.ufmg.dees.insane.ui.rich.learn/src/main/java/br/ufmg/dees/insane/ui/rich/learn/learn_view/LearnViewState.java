@@ -34,6 +34,8 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
 
+//********************************************************************************************************
+	
 /**
  * A class representing the state of the model.
  * @author Penna, Samuel & Pitangueira, Roque
@@ -53,7 +55,9 @@ public class LearnViewState extends ViewState implements Serializable {
 	public Color equationsColor = Color.white;
 	public int nodeSize = 5;
 	private GeoTransformViewState geoTransformViewState = new GeoTransformViewState();
-	
+
+//********************************************************************************************************
+		
 	public LearnViewState(){
 		super.bgcolor = Color.BLACK;
 	    super.gridColor = Color.WHITE;
@@ -65,18 +69,17 @@ public class LearnViewState extends ViewState implements Serializable {
 		
 	}
 
+//********************************************************************************************************
+		
 	public GeoTransformViewState getGeoTransformViewState() {
 		return geoTransformViewState;
 	}
 
-
+//********************************************************************************************************
+		
 	public void setGeoTransformViewState(GeoTransformViewState geoTransformViewState) {
 		this.geoTransformViewState = geoTransformViewState;
 	}
-	
-	
-	
-	
-	
-//*****************************************************************************************  
+
+//********************************************************************************************************
 }

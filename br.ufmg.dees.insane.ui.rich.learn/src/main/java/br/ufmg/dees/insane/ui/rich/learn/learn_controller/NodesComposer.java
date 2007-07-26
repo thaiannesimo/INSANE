@@ -18,6 +18,8 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
+//********************************************************************************************************
+
 public class NodesComposer implements Composable{
 	
 	private Assembler assembler;
@@ -27,15 +29,21 @@ public class NodesComposer implements Composable{
 	private boolean isOn = true;
 	public static final String NODES_COMPOSER = "NODES_COMPOSER";
 	
+//********************************************************************************************************	
+	
 	public NodesComposer(){
 		
 	}
+	
+//********************************************************************************************************
 	
 	public NodesComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler;
 		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
+	
+//********************************************************************************************************
 	
 	public void compose() {
 		nodes = new ArrayList<Draw>();
@@ -46,6 +54,8 @@ public class NodesComposer implements Composable{
 			nodes.add(new PointDraw(transform(node.getPoint()), node));	
 		}
 	}
+	
+//********************************************************************************************************
 	
 	private Point transform(IPoint3d p3d){
 		IMatrix m = geoTransform.getMatrix();
@@ -61,7 +71,7 @@ public class NodesComposer implements Composable{
 		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
 	}
 	
-	
+//********************************************************************************************************
 
 	public void draw(Graphics2D g) {
 		g.setColor(((LearnViewState)view.getViewState()).pointColor);
@@ -74,6 +84,8 @@ public class NodesComposer implements Composable{
 		
 	}
 
+//********************************************************************************************************
+	
 	public void select(Point p,ArrayList<Object> selections) {
         ListIterator pts = nodes.listIterator();
         while(pts.hasNext()) 
@@ -97,7 +109,9 @@ public class NodesComposer implements Composable{
             }
         }
 	}
-	
+
+//********************************************************************************************************
+		
 	public void selectAll(ArrayList<Object> selections) {
 		Draw draw;
 
@@ -109,7 +123,9 @@ public class NodesComposer implements Composable{
 			selections.add(draw.getRepresents());
         }
 	}
-	
+
+//********************************************************************************************************
+		
 	public boolean contains(Point2D p2d){
 		
 		Point p = view.getDrawingArea().getViewPoint(p2d);
@@ -124,35 +140,50 @@ public class NodesComposer implements Composable{
 	    }
 		return false;
 	}
-	
+
+//********************************************************************************************************
+		
 	public Assembler getAssembler() {
 		return assembler;
 	}
 
+//********************************************************************************************************
+		
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
 	}
 
+//********************************************************************************************************
+		
 	public IView getView() {
 		return view;
 	}
 
+//********************************************************************************************************
+		
 	public void setView(IView view) {
 		this.view = view;
 	}
-	
+
+//********************************************************************************************************
+		
 	public boolean isOn() {
 		return isOn;
 	}
-	
+
+//********************************************************************************************************
+		
 	public void setIsOn(boolean isOn){
 		this.isOn = isOn;
 	}
 
+//********************************************************************************************************
+		
 	@SuppressWarnings("static-access")
 	public String getLabel() {
 		return this.NODES_COMPOSER;
 	}
 
-//*********************************************************************************************************************
+
+//********************************************************************************************************
 }

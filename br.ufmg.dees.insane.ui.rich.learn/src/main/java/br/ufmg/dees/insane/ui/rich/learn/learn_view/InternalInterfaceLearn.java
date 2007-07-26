@@ -22,26 +22,25 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.ElementsComposer;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.GaussComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.NodesComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.RestraintsComposer;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.FitCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.GetMatricialShapeCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SelectCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetMoveMouseCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetNodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetScaleMouseCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetShowSelectedEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetSpinMouseCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetMatricialShapeCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.AutomaticEquationsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetNodeByNodeEquationsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetShowSelectedEquationsCommand;
 
 // ****************************************************************************
 /**
@@ -62,7 +61,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
 	private Command setShowSelectedEquationsCmd = new SetShowSelectedEquationsCommand(this);
 	private Command fitCmd = new FitCommand(this);
-	private Command getMatricialShapeCmd = new GetMatricialShapeCommand(this);
+	private Command setMatricialShapeCmd = new SetMatricialShapeCommand(this);
 	private Command setNodeByNodeEquationsCommand = new SetNodeByNodeEquationsCommand(this);
 	
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
@@ -70,7 +69,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 // ****************************************************************************
-//  								Menu IFemModel model) {
+//  								Menus
 // ****************************************************************************	
 	
 	
@@ -163,7 +162,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	
 
 // ****************************************************************************
-//								ToolBars Butons  
+//								ToolBars 
 // ****************************************************************************	
 
 		
@@ -346,14 +345,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		controller.addComposer(elementsComposer);
 		NodesComposer nodesComposer = new NodesComposer(this.view,this.assembler);
 		controller.addComposer(nodesComposer);
-		GaussComposer gaussComposer = new GaussComposer(this.view,this.assembler);
-		controller.addComposer(gaussComposer);
 		
 		((LearnView)this.view).getDrawingArea().setZoom(((LearnViewState)this.view.getViewState()).getLimits());
 		((LearnView)this.view).getDrawingArea().setPrecision(((LearnViewState)this.view.getViewState()).getPrecision());
 		((LearnView)this.view).getDrawingArea().setSnap(false);
 		
-		((LearnView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+		((LearnView)this.view).getDrawingArea().setClickedCommand(new DoesNothingCommand());
 		
 		((LearnView)this.view).getDrawingArea().setGridColor(((LearnViewState)this.view.getViewState()).gridColor);
 		((LearnView)this.view).getDrawingArea().setGrid(((ViewState)this.view.getViewState()).isGridOn());
@@ -1291,6 +1288,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	  		btnNBNEquations.addActionListener(this);
   
 	  	toolBarEquations.add(btnEquationsHelp);
+	  		btnEquationsHelp.setEnabled(false);
 	  		btnEquationsHelp.removeListeners();
 	  		btnEquationsHelp.addActionListener(this);
   
@@ -1309,7 +1307,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarDisplacements.setFloatable(true);
   		
   		toolBarDisplacements.add(btnMatricialShape);
-  			btnMatricialShape.setCommand(getMatricialShapeCmd);
+  			btnMatricialShape.setCommand(setMatricialShapeCmd);
 	  		btnMatricialShape.removeListeners();
 	  		btnMatricialShape.addActionListener(this);
   

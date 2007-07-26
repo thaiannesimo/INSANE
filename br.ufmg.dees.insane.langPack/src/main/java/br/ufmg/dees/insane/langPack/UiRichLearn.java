@@ -146,6 +146,27 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiBtnZoomPrevious", "Zoom Last"},
 		{"uiBtnRedraw", "Redraw All"},
 		
+		
+// ****************************************************************************
+//       						Commands
+// ****************************************************************************
+		
+		
+		// Equations Commands
+		{"uiCmdAutomaticEquations", "Equations automatic numbered."},
+		{"uiCmdShowSelectedEquations", "Select the equations to be shown and [ right button ] to execute."},
+		{"uiCmdNodeByNodeEquations", "Select the equations to be numbered and [ right button ]to execute."},
+	
+		
+// ****************************************************************************
+//								Messages
+// ****************************************************************************
+		
+		
+		{"uiMsgNoSelectedNodes", "There are no selected nodes."},
+		{"uiMsgCommand", "Command: "},
+		
+		
 	};
 	
 }

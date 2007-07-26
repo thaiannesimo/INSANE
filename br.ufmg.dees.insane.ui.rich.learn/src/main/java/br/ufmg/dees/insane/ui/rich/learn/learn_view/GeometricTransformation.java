@@ -35,6 +35,8 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.util.IMatrix;
 
+//********************************************************************************************************
+	
 /**
  * A class representing the state of the model.
  * @author	Penna, Samuel & Pitangueira, Roque
@@ -47,7 +49,9 @@ public class GeometricTransformation implements Serializable {
 
 	private ArrayList<GeoTransform> transformations;
 	private IMatrix matrix;
-    
+
+//********************************************************************************************************
+		    
     /**
      * The class constructor 
      */
@@ -55,14 +59,20 @@ public class GeometricTransformation implements Serializable {
     	transformations = new ArrayList<GeoTransform>();
     }
 
+// ********************************************************************************************************
+  	
     public void addTransformation(GeoTransform transform){
     	this.transformations.add(transform);
     }
-    
+
+// ********************************************************************************************************
+  	
     public void clearTransformation(){
     	this.transformations.clear();
     }
-    
+
+// ********************************************************************************************************
+  	
     public IMatrix getMatrix(){
     	matrix = ((GeoTransform)transformations.get(0)).getMatrix();
     	for(int i=0;i<transformations.size();i++){
@@ -70,22 +80,24 @@ public class GeometricTransformation implements Serializable {
     	}
     	return matrix;
     }
-    
+
+// ********************************************************************************************************
+  	
     public IMatrix getInverseMatrix(){
     	return matrix.inverse();
     }
-    
+
+// ********************************************************************************************************
+  	
 	public ArrayList<GeoTransform> getTransformations() {
 		return transformations;
 	}
 
+//********************************************************************************************************
+		
 	public void setTransformations(ArrayList<GeoTransform> transformations) {
 		this.transformations = transformations;
 	}
 
-
-	
-    
-    
-//*******************************************************************************************   
+//********************************************************************************************************
 }//end of This Class

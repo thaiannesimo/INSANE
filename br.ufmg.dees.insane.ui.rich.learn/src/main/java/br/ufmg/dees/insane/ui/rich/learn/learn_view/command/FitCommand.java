@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
+//********************************************************************************************************
+	
 /**
  *
  * @author Fonseca, Flavio & Pitangueira, Roque
@@ -35,31 +37,31 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 public class FitCommand implements Command {
 	
     private InternalInterfaceLearn parent;
-    
-//*****************************************************************************
-	
+
+//********************************************************************************************************
+  		
     /** Creates new FitCommand */
     public FitCommand(InternalInterfaceLearn parent) {
         this.parent = (InternalInterfaceLearn)parent;
     }
-    
-//*****************************************************************************
-	
+
+//********************************************************************************************************
+  	
     public void execute() {
         parent.getView().getController().fit();
         parent.getView().getDrawingArea().repaint();
     }
-	
-//*****************************************************************************
-	
+
+//********************************************************************************************************
+  	
     public void redo() {
     }
-    
-//*****************************************************************************
-	
+
+//********************************************************************************************************
+  	
     public void undo() {
     }
-    
-//*****************************************************************************
+
+//********************************************************************************************************
 }
 

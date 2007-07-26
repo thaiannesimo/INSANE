@@ -32,6 +32,8 @@ import java.awt.Toolkit;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
+//********************************************************************************************************
+	
 /** Command which prepares the Interface to receive data to add lines.
  *
  * @author Ferreira Reginaldo &, Fonseca, Flavio & Pitangueira, Roque
@@ -41,17 +43,17 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 public class SetRotationMouseCommand implements Command {
     
     private InternalInterfaceLearn parent;
-	
-//  ****************************************************************************
-	
+
+//********************************************************************************************************
+  		
     /** This constructor receives a desktop */
     public SetRotationMouseCommand(InternalInterfaceLearn parent)
     {
     	this.parent = parent;   
     } 
 
-//  ****************************************************************************
-	
+//********************************************************************************************************
+  	
 	/** The execute method.<br>
 	* Prepares the Interface to receive data to add lines.
 	*/
@@ -66,19 +68,19 @@ public class SetRotationMouseCommand implements Command {
 		}catch(IndexOutOfBoundsException obe){
 			System.out.println(obe.toString());
 		}
-    	
+		//((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("msg"));
     }
-    
-//  ****************************************************************************
-	
+
+//********************************************************************************************************
+  	
     /** Impossible to undo - not implemented. */
     public void undo() {}
-    
-//  ****************************************************************************
-	
+
+//********************************************************************************************************
+  	
     /** Impossible to redo - not implemented. */
     public void redo() {}
- 
-//  **************************************************************************** 
+
+//********************************************************************************************************
 }
 

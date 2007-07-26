@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 
+//********************************************************************************************************
+	
 /**
  * @author roque
  * TODO To change the template for this generated type comment go to
@@ -46,7 +48,9 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 public class LearnView extends IView{
 	
 	private InternalInterfaceLearn parent; 
-	
+
+//********************************************************************************************************
+		
 	public LearnView(InternalInterfaceLearn parent){
 		this.parent = parent;
 		super.setViewState(new LearnViewState());
@@ -54,16 +58,24 @@ public class LearnView extends IView{
 		super.setController(new LearnController(this));
 	}
 
+//********************************************************************************************************
+		
 	public void setCoord(String x, String y){
     	this.parent.setCoord(x, y);
     }
 
+//********************************************************************************************************
+		
 	public InternalInterfaceLearn getParent2() {
 		return parent;
 	}
 
+//********************************************************************************************************
+		
 	public void setParent(InternalInterfaceLearn parent2) {
 		this.parent = parent2;
 	}
-//***********************************************************************************************
+	
+
+//********************************************************************************************************
 }
