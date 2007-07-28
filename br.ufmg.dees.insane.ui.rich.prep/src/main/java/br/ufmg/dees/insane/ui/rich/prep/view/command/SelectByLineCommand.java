@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/05/2007
- * @version 14/05/2007
+ * @version 26/07/2007
  */
 public class SelectByLineCommand implements Command {
     
@@ -59,6 +59,7 @@ public class SelectByLineCommand implements Command {
     private PrepGeoController controller;
     private DrawingArea da;
     private ArrayList<Draw> linesDrawList;
+    private ArrayList<Draw> arcDrawList;
     private ArrayList<Object> selection;
 	private Line2D.Double ln2d, ln2d_temp;
     private int clicks = 0;
@@ -76,6 +77,7 @@ public class SelectByLineCommand implements Command {
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
     	this.linesDrawList = this.controller.getLinesDrawList();
+    	this.arcDrawList     = this.controller.getArcDrawList();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
 	
@@ -122,12 +124,12 @@ public class SelectByLineCommand implements Command {
     	Draw draw;
     	Edge edge;
     	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
-
-    	ArrayList<Line2D> lines2dList = new ArrayList<Line2D>();
     	
     	if (state.getEdgeViewState().isSelectable())
     	{
-    		ListIterator itr = linesDrawList.listIterator();
+    		ListIterator itr;
+
+    		itr = linesDrawList.listIterator();
     		while (itr.hasNext())
     		{
     			draw = (Draw)itr.next();
@@ -135,18 +137,35 @@ public class SelectByLineCommand implements Command {
     			p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
     			p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
     			ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
-    			lines2dList.add(ln2d);
-    		}
-    		for (int i=0; i<lines2dList.size(); i++)
-    		{
-    			if (ln2d_temp.intersectsLine(lines2dList.get(i)))
+    			
+    			if (ln2d_temp.intersectsLine(ln2d) == true)	
     			{
-    				draw = linesDrawList.get(i);
-    				draw.setSelected(true);
-    				selection.add(draw.getRepresents());
+    				if (draw.isSelected())
+    				{ this.removeSelect(draw); }
+    				else
+    				{ this.addSelect(draw); }
     				cont++;
     			}
     		}
+    		
+    		itr = arcDrawList.listIterator();
+    		while (itr.hasNext())
+    		{
+    			draw = (Draw)itr.next();
+    			edge = (Edge)draw.getRepresents();
+    			p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
+    			p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
+    			ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
+    			if (ln2d_temp.intersectsLine(ln2d) == true)	
+    			{
+    				if (draw.isSelected())
+    				{ this.removeSelect(draw); }
+    				else
+    				{ this.addSelect(draw); }
+    				cont++;
+    			}
+    		}  
+    		
     	}
     	if (cont > 0)
     	{
@@ -157,6 +176,26 @@ public class SelectByLineCommand implements Command {
     		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg5"));
     	}
     }
+    
+//  ****************************************************************************
+    
+    /** Selected the draw. */
+    private void addSelect(Draw draw)
+    {
+        draw.setSelected(true);
+        selection.add(draw.getRepresents());
+    }
+   
+//  **************************************************************************** 
+    
+    /** Unselected the draw. */
+    private void removeSelect(Draw draw)
+    {
+    	int index;
+        draw.setSelected(false);
+        index = selection.indexOf(draw.getRepresents());
+        selection.remove(index);
+    }    
     
 //  ****************************************************************************
 	

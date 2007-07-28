@@ -96,10 +96,10 @@ public class Circle extends Curve implements Serializable {
     	double angStart = getAngleBetweenVectors(Iv2, Iv0);
     	double angStart1 = angStart;
     	
-    	double diferY = pCenter.getY() - pStart.getY();
-    	if (diferY > 0.001) { angStart = angStart + 180; }
+    	double diferY = pStart.getY() - pCenter.getY();
+    	if (diferY < 0) { angStart = 360 - angStart; }
     	
-    	System.out.println("pcY: " + pCenter.getY() + "  psY: " + pStart.getY() + "  diferY( pcY - psY): " + diferY);
+    	System.out.println("psY: " + pStart.getY() + "  pcY: " + pCenter.getY() + "  diferY( psY - pcY): " + diferY);
     	System.out.println("angStart1: " + angStart1 + "  angleStart: " + angStart);
     	
 		

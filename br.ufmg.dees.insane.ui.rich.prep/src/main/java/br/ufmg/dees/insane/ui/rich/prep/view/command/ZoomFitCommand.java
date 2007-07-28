@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
@@ -54,6 +55,9 @@ public class ZoomFitCommand implements Command {
 	
     public void execute() {
     	intFrame.getView().getController().fit();
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
+    	intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().repaint();
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Zoom Extents executed.");
     }

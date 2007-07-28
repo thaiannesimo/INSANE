@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since March 2007
- * @version 23/07/2007
+ * @version 27/07/2007
  */
 public class CancelCommand implements Command {
 	
@@ -60,6 +60,8 @@ public class CancelCommand implements Command {
     	intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
     	intFrame.getView().getDrawingArea().repaint();
     	intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getController().unSelectAll();

@@ -103,10 +103,8 @@ public class PrepGeoController implements Controller {
     private PrepViewState state;
     private GeometricTransformation geoTransform;
 	private Vertex baricenter; 
-	private IPoint3d lastPoint3d;
 
-    
-    
+   
 //  ****************************************************************************
     
     /**
@@ -919,24 +917,24 @@ public class PrepGeoController implements Controller {
     
 //  ****************************************************************************
 	
-	public boolean containsControl(IPoint3d p3d) 
-	{
-		IPoint3d pt;
-		Draw draw;
-		ListIterator pts = ctrlptDrawList.listIterator();
-		while(pts.hasNext()) 
-		{
-			draw = (Draw)pts.next();
-			pt = ((IPoint3d)draw.getRepresents());
-			if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
-			{
-				lastPoint3d = pt;
-				return true;
-			}
-		}
-
-		return false;
-	}     
+//	public boolean containsControl(IPoint3d p3d) 
+//	{
+//		IPoint3d pt;
+//		Draw draw;
+//		ListIterator pts = ctrlptDrawList.listIterator();
+//		while(pts.hasNext()) 
+//		{
+//			draw = (Draw)pts.next();
+//			pt = ((IPoint3d)draw.getRepresents());
+//			if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
+//			{
+//				lastPoint3d = pt;
+//				return true;
+//			}
+//		}
+//
+//		return false;
+//	}     
 
 //  ****************************************************************************
     
@@ -1672,6 +1670,14 @@ public class PrepGeoController implements Controller {
     public ArrayList<Draw> getCircleDrawList()
     {
     	return this.circleDrawList;
+    }   
+    
+//  ****************************************************************************
+    
+    /** Return the arcDrawList. */
+    public ArrayList<Draw> getArcDrawList()
+    {
+    	return this.arcDrawList;
     }     
     
 //  ****************************************************************************
@@ -1767,12 +1773,12 @@ public class PrepGeoController implements Controller {
 
 //	****************************************************************************
 	
-	/**
-	 * @return the lastCtrlPoint
-	 */
-	public IPoint3d getLastPoint3d() {
-		return lastPoint3d;
-	}
+//	/**
+//	 * @return the lastCtrlPoint
+//	 */
+//	public IPoint3d getLastPoint3d() {
+//		return lastPoint3d;
+//	}
 
 //  ****************************************************************************
 }// end of this class

@@ -56,9 +56,11 @@ public class ZoomCommand implements Command {
 //  ****************************************************************************
 	
 	/** Execute method. */
-    public void execute() {
+    public void execute() 
+    {
         intFrame.getView().getDrawingArea().setClickedCommand(new SetZoomCommand(intFrame));
         intFrame.getView().getDrawingArea().setRightClickedCommand(new LastZoomCommand(intFrame));
+    	
         Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
         try
         {

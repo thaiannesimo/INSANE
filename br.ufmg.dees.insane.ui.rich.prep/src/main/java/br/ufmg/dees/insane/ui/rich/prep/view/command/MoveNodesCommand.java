@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 02/03/2007
- * @version 15/05/2007
+ * @version 27/07/2007
  */
 
 public class MoveNodesCommand implements Command, Cloneable {
@@ -109,10 +109,10 @@ public class MoveNodesCommand implements Command, Cloneable {
     	}// if 1
     	else
     	{
-    		msg1 = "First, is necessary to select any node.";
+    		msg1 = bundle.getString("cmdSelect_msg17");
     		frame.getStatusBar().addText(msg1);
-			JOptionPane.showMessageDialog(frame, msg1,
-					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+			JOptionPane.showMessageDialog(frame, msg1, 
+			 bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
     
     }

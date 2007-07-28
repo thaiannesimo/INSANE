@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view;
 
 import java.awt.Color;
+import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
@@ -38,6 +39,7 @@ import br.ufmg.dees.insane.commons.view.ViewState;
  * This class defines the ViewState.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
+ * @version 26/07/2007
  */
 public class PrepViewState extends ViewState implements Serializable {
     
@@ -57,6 +59,7 @@ public class PrepViewState extends ViewState implements Serializable {
     private double axisXPosition;
     private double axisYPosition;
     private double axisZPosition;
+    private Rectangle2D.Double limitsIni = new Rectangle2D.Double();
 
 //  ****************************************************************************	
     /**
@@ -70,7 +73,11 @@ public class PrepViewState extends ViewState implements Serializable {
         super.setSnap(true);
         super.setGrid(true);
         super.setDistort(false);
-        super.setLimits(10.0,10.0);
+        limitsIni.x = 0.0;
+        limitsIni.y = 0.0;
+        limitsIni.width = 15.0;
+        limitsIni.height = 15.0;
+        super.setLimits(limitsIni);
         axisMarkSize = 0.5;
         axisVisible = true;
         axisAtBaricenter = false;
@@ -270,9 +277,23 @@ public class PrepViewState extends ViewState implements Serializable {
 	 */
 	public void setAxisAtBaricenter(Boolean axisAtBaricenter) {
 		this.axisAtBaricenter = axisAtBaricenter;
-	} 
+	}
+
+//  ****************************************************************************
 	
-	
+	/**
+	 * @return the limitsIni
+	 */
+	public Rectangle2D.Double getLimitsIni() {
+		return limitsIni;
+	}
+
+	/**
+	 * @param limitsIni the limitsIni to set
+	 */
+	public void setLimitsIni(Rectangle2D.Double limitsIni) {
+		this.limitsIni = limitsIni;
+	}
 
 //  ****************************************************************************    
 }   // end of this class

@@ -41,9 +41,13 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.draw.ArcDraw;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
+import br.ufmg.dees.insane.draw.CircleDraw;
+import br.ufmg.dees.insane.draw.CubicCurveDraw;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
+import br.ufmg.dees.insane.draw.QuadCurveDraw;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -51,7 +55,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque & Penna, Samuel
  * @since 07/05/2007
- * @version 30/05/2007
+ * @version 26/07/2007
  */
 public class SelectByWindowCommand implements Command {
     
@@ -61,6 +65,10 @@ public class SelectByWindowCommand implements Command {
     private DrawingArea da;
     private ArrayList<Draw> pointsDrawList;
     private ArrayList<Draw> linesDrawList;
+    private ArrayList<Draw> quadsDrawList;
+    private ArrayList<Draw> cubicsDrawList;
+    private ArrayList<Draw> circleDrawList;
+    private ArrayList<Draw> arcDrawList;
     private ArrayList<Draw> facesDrawList;
     private ArrayList<Object> selection;
 	private Rectangle2D rec2d;
@@ -77,17 +85,21 @@ public class SelectByWindowCommand implements Command {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
-    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.selection       = this.controller.getSelection();
+    	this.pointsDrawList  = this.controller.getPointsDrawList();
+    	this.linesDrawList   = this.controller.getLinesDrawList();
+    	this.quadsDrawList   = this.controller.getQuadsDrawList();
+    	this.cubicsDrawList  = this.controller.getCubicsDrawList();
+    	this.circleDrawList  = this.controller.getCircleDrawList();
+    	this.arcDrawList     = this.controller.getArcDrawList();
+    	this.facesDrawList   = this.controller.getFacesDrawList();
     }
 	
 //  ****************************************************************************
     
 	public void execute()
     {
-		this.selection      = this.controller.getSelection();
-    	this.pointsDrawList = this.controller.getPointsDrawList();
-    	this.linesDrawList  = this.controller.getLinesDrawList();
-    	this.facesDrawList  = this.controller.getFacesDrawList();
     	clicks++;
     	Point pView = new Point();
     	pView = da.getViewPoint();
@@ -151,6 +163,7 @@ public class SelectByWindowCommand implements Command {
     	if (state.getEdgeViewState().isSelectable())
     	{
     		Line2D ln2d;
+    		
     		ListIterator itrL = linesDrawList.listIterator();
     		while (itrL.hasNext())
     		{
@@ -166,6 +179,75 @@ public class SelectByWindowCommand implements Command {
     				cont++;
     			}
     		}
+
+    		QuadCurveDraw quadDraw;
+    		ListIterator itrQ = quadsDrawList.listIterator();
+    		while (itrQ.hasNext())
+    		{
+    			quadDraw = (QuadCurveDraw)itrQ.next();
+    			ln2d = new Line2D.Double(new Point2D.Double(quadDraw.getX1(),quadDraw.getY1()),
+    					new Point2D.Double(quadDraw.getX2(),quadDraw.getY2()));
+    			if (rec2d.intersectsLine(ln2d) == true)	
+    			{
+    				if (quadDraw.isSelected())
+    				{ this.removeSelect(quadDraw); }
+    				else
+    				{ this.addSelect(quadDraw); }
+    				cont++;
+    			}
+    		}
+    		
+    		CubicCurveDraw cubicDraw;
+    		ListIterator itrCb = cubicsDrawList.listIterator();
+    		while (itrCb.hasNext())
+    		{
+    			cubicDraw = (CubicCurveDraw)itrCb.next();
+    			ln2d = new Line2D.Double(new Point2D.Double(cubicDraw.getX1(),cubicDraw.getY1()),
+    					new Point2D.Double(cubicDraw.getX2(),cubicDraw.getY2()));
+    			if (rec2d.intersectsLine(ln2d) == true)	
+    			{
+    				if (cubicDraw.isSelected())
+    				{ this.removeSelect(cubicDraw); }
+    				else
+    				{ this.addSelect(cubicDraw); }
+    				cont++;
+    			}
+    		}
+    		
+    		ArcDraw arcDraw;
+    		ListIterator itrAr = arcDrawList.listIterator();
+    		while (itrAr.hasNext())
+    		{
+    			arcDraw = (ArcDraw)itrAr.next();
+    			ln2d = new Line2D.Double(new Point2D.Double(arcDraw.getStart().x,arcDraw.getStart().y),
+    					new Point2D.Double(arcDraw.getEnd().x,arcDraw.getEnd().y));
+    			if (rec2d.intersectsLine(ln2d) == true)	
+    			{
+    				if (arcDraw.isSelected())
+    				{ this.removeSelect(arcDraw); }
+    				else
+    				{ this.addSelect(arcDraw); }
+    				cont++;
+    			}
+    		}
+    		
+    		CircleDraw circleDraw;
+    		ListIterator itrCir = circleDrawList.listIterator();
+    		while (itrCir.hasNext())
+    		{
+    			circleDraw = (CircleDraw)itrCir.next();
+    			ln2d = new Line2D.Double(new Point2D.Double(circleDraw.getCenter().x,circleDraw.getCenter().y),
+    					new Point2D.Double(circleDraw.getPStart().x,circleDraw.getPStart().y));
+    			if (rec2d.intersectsLine(ln2d) == true)	
+    			{
+    				if (circleDraw.isSelected())
+    				{ this.removeSelect(circleDraw); }
+    				else
+    				{ this.addSelect(circleDraw); }
+    				cont++;
+    			}
+    		}
+    		
     	}
     	
     	

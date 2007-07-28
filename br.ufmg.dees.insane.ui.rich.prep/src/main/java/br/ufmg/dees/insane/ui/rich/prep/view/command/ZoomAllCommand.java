@@ -29,14 +29,18 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.awt.geom.Rectangle2D;
+
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
  *
- * @author Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
- * @version 15/05/2007
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @version 26/07/2007
  */
 public class ZoomAllCommand implements Command {
 	
@@ -51,9 +55,14 @@ public class ZoomAllCommand implements Command {
     
 //  ****************************************************************************
 	
-    public void execute() {
-		intFrame.getView().getViewState().setLimits(intFrame.getView().getViewState().getLimits());
-    	intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
+    public void execute()
+    {
+    	Rectangle2D.Double limitsIni = ((PrepViewState)intFrame.getView().getViewState()).getLimitsIni();
+		intFrame.getView().getViewState().setLimits(limitsIni);
+    	intFrame.getView().getDrawingArea().setZoom(limitsIni);
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
+    	intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().repaint();
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Zoom All executed.");
     }

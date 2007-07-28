@@ -95,6 +95,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiReflexion", "Espelhar..."},
 		{"uiRotation", "Rotacionar..."},
 		{"uiScale", "Escalar..."},
+		{"uiStretch", "Esticar / Mover"},
 		{"uiRegion", "Criar Regi\u00e3o"},
 		{"uiMakeHole", "Inserir furo poligonal"},
 		{"uiMakeHoleCir", "Inserir furo circular"},
@@ -164,6 +165,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiShowSelected", "Mostrar apenas os selecionados"},
 		{"uiHideSelected", "Esconde os selecionados"},
 		{"uiShowAll", "Mostra todos"},
+		{"uiPan", "Mover"},
 		{"uiWindow", "Aproximar com janela"},
 		{"uiIn", "Aproximar mais"},
 		{"uiOut", "Afastar"},
@@ -482,6 +484,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg14", " selecionado(s)"},
 		{"cmdSelect_msg15", "Selecione as arestas que definem o contorno do furo..."},
 		{"cmdSelect_msg16", "[ Bot\u00e3o Direito = cria furo ]."},
+		{"cmdSelect_msg17", "Selecione objetos antes de aplicar o comando."},
 		
 		
 		// Command New
@@ -564,7 +567,14 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdClose_msg1", "O modelo "},
 		{"cmdClose_msg2", "foi fechado. "},
 
+		// Command Pan
+		{"cmdPan_msg1", "Mover vista: clique e arraste [ botão direito para cancelar ]."},
 		
+		
+		// Command Stretch
+		{"cmdStretch_msg0", "Esticar: Selecione um vértice ou uma aresta ou [ botão direito para cancelar ]."},
+		{"cmdStretch_msg1", "Esticar: Mova e indique o ponto de destino."},
+
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 	

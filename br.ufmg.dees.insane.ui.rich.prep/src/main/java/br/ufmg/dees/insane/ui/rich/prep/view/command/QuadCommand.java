@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Fonseca, Flavio &  Pitangueira, Roque, Ferreira, Reginaldo
  * @since February 2004
- * @version 25/06/2007
+ * @version 27/07/2007
  */
 public class QuadCommand implements Command {
 	
@@ -52,7 +52,7 @@ public class QuadCommand implements Command {
 	/** Execute method.*/
 	public void execute() {
 		intFrame.getView().getDrawingArea().setClickedCommand(new AddQuadMouseCommand(intFrame));
-        intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(intFrame));
+        intFrame.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
         intFrame.getView().getDrawingArea().setCursor();
 		intFrame.getView().getDrawingArea().setShape(null);
 		intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());

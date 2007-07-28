@@ -87,7 +87,7 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
     {   
         NumberFormat numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(3);
-    	limits.setRect(state.getLimits());
+    	limits.setRect(state.getLimitsIni());
     	
         //----------------------------------------------------------------------
         // TextFields
@@ -341,6 +341,7 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
 				
 				if (intF instanceof InternalInterfacePrep)
 				{
+					((PrepViewState)intF.getView().getViewState()).setLimitsIni(limits);
 					intF.getView().getViewState().setLimits(limits);
 					intF.getView().getDrawingArea().setZoom(limits);
 					intF.getView().getDrawingArea().repaint();

@@ -84,7 +84,6 @@ public class SetPerspectiveSECommand implements Command {
 
     	controller.compose();
     	intFrame.getView().getDrawingArea().repaint();
-    	controller.fit();
 
     	viewState.setSnap(false);
     	intFrame.getView().getDrawingArea().setSnap(false);

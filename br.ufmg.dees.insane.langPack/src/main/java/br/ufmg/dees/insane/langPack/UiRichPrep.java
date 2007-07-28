@@ -94,6 +94,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiReflexion", "Reflexion..."},
 		{"uiRotation", "Rotation..."},
 		{"uiScale", "Scale..."},
+		{"uiStretch", "Stretch / Move"},
 		{"uiRegion", "Make Region"},
 		{"uiMakeHole", "Insert poligonal hole"},
 		{"uiMakeHoleCir", "Insert circular hole"},
@@ -162,6 +163,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiShowSelected", "Show only the selected"},
 		{"uiHideSelected", "Hide the selected"},
 		{"uiShowAll", "Show all"},
+		{"uiPan", "Pan"},
 		{"uiWindow", "Zoom window"},
 		{"uiIn", "Zoom in"},
 		{"uiOut", "Zoom out"},
@@ -485,6 +487,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg14", " selected)"},
 		{"cmdSelect_msg15", "Select the edges that forms the bounds of the hole..."},
 		{"cmdSelect_msg16", "[ Right Button = make hole ]."},
+		{"cmdSelect_msg17", "Select objets before apply the command."},
 		
 		
 		// Command New
@@ -561,8 +564,15 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		// Command Close
 		{"cmdClose_msg1", "The model "},
-		{"cmdClose_msg2", "was closed. "},
 
+		// Command Pan
+		{"cmdPan_msg1", "Pan: click and move [ right button to cancel ]."},
+		
+		
+		// Command Stretch
+		{"cmdStretch_msg0", "Stretch: Select one vertex or one edge  or [ right button to cancel ]."},
+		{"cmdStretch_msg1", "Stretch: Move and specify the destination point."},
+		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 	

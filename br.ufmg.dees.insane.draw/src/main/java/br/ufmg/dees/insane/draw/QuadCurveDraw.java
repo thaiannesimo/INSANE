@@ -113,15 +113,13 @@ public class QuadCurveDraw extends Draw {
 //*****************************************************************************
 	
 	public double getX2() {
-//		return getSize().width;
-		return getP2().x;
+		return getSize().width;
 	}
 	
 //*****************************************************************************
 	
 	public double getY2() {
-//		return getSize().height;
-		return getP2().y;
+		return getSize().height;
 	}
 	
 //*****************************************************************************
