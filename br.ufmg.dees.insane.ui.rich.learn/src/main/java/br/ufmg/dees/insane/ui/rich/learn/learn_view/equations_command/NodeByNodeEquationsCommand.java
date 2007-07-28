@@ -33,7 +33,6 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -68,25 +67,10 @@ public class NodeByNodeEquationsCommand implements Command {
     	parent.getView().getDrawingArea().setClickedCommand(new CancelCommand(parent));
     	parent.getView().getDrawingArea().setCursor();
     	
-    	parent.getAssembler().getModel().clean();
-    	
-    	
-    	
 		ArrayList<Node> ndsSelection = ((LearnController)parent.getView().getController()).getNodesSelection();
-		ArrayList<Node> ndsList = ((FemModel)parent.getAssembler().getModel()).getNodesList();
 		
 		if(ndsSelection.size() > 0){
-			for(int i = ndsSelection.size()-1; i >= 0; i--){
-				if(ndsList.contains(ndsSelection.get(i))){
-					ndsList.remove(ndsList.indexOf(ndsSelection.get(i)));
-					ndsList.add(0, ndsSelection.get(i));
-				}
-			}
-			for(int j = 0; j < ndsList.size();j++){
-				System.out.println(ndsList.get(j).getLabel());
-			}
-			
-			parent.getAssembler().numberEquations(ndsList);
+			parent.getAssembler().numberEquations(ndsSelection);
 			parent.getView().getController().selectAll();
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();

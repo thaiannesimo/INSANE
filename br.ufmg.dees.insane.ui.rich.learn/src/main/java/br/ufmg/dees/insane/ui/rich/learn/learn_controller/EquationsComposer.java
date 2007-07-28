@@ -13,7 +13,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.NodalLoadDraw;
+import br.ufmg.dees.insane.draw.NodalAttributesDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
@@ -130,7 +130,7 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalLoadDraw.X(pd[0],pd[1],pd[2], pd[3]);
+		Draw draw = new NodalAttributesDraw.X(pd,""+node.getNodeValues(Node.EQUATIONS).getIntPointValue(0));
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
@@ -155,7 +155,7 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalLoadDraw.Y(pd[0],pd[1],pd[2], pd[3]);
+		Draw draw = new NodalAttributesDraw.Y(pd,"");
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
@@ -179,7 +179,7 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalLoadDraw.Z(pd[0],pd[1],pd[2], pd[3]);
+		Draw draw = new NodalAttributesDraw.Z(pd,"");
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
@@ -210,7 +210,7 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalLoadDraw.MX(pd);
+		Draw draw = new NodalAttributesDraw.MX(pd,"");
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
@@ -241,7 +241,7 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalLoadDraw.MX(pd);
+		Draw draw = new NodalAttributesDraw.MY(pd,"");
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
@@ -272,7 +272,7 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalLoadDraw.MX(pd);
+		Draw draw = new NodalAttributesDraw.MZ(pd,"");
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
