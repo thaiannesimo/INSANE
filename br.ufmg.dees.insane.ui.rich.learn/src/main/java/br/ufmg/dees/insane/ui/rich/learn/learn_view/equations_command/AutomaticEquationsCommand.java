@@ -68,8 +68,8 @@ public class AutomaticEquationsCommand implements Command {
 		
 		((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
 		EquationsComposer equationsComposer = new EquationsComposer(parent.getView(),parent.getAssembler());
-		equationsComposer.setIsOn(true);
 		((LearnController)parent.getView().getController()).addComposer(equationsComposer);
+		parent.getAssembler().numberEquations();
 		parent.getView().getController().selectAll();
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();

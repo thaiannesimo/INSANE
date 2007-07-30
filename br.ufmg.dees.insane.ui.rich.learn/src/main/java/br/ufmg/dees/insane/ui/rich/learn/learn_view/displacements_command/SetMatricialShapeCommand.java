@@ -58,7 +58,6 @@ public class SetMatricialShapeCommand implements Command, Cloneable{
 				
 		((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
 		GaussComposer gaussComposer = new GaussComposer(parent.getView(),parent.getAssembler());
-		gaussComposer.setIsOn(true);
 		((LearnController)parent.getView().getController()).addComposer(gaussComposer);
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();

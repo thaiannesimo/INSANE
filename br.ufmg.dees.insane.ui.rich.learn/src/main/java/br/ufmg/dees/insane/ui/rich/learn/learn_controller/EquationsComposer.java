@@ -69,6 +69,7 @@ public class EquationsComposer implements Composable{
 		while(it.hasNext()){
 			Node node = (Node)it.next();
 			PointValues pv = node.getNodeValues(Node.EQUATIONS);
+			System.out.println("pv size = "+pv.getSize());
 			if(pv!=null){
 			
 				PointValues labels = node.getNodeValues(Node.DOF_LABELS);
@@ -77,32 +78,32 @@ public class EquationsComposer implements Composable{
 					//adding supports and springs
 					if(labels.getStringPointValue(j).equals("Dx")){
 						if(pv.getIntPointValue(j) > 0){
-							drawDX(node, delta);
+							drawDX(node, delta, pv.getIntPointValue(j));
 						}
 					}
 					if(labels.getStringPointValue(j).equals("Dy")){
 						if (pv.getIntPointValue(j) > 0){
-							drawDY(node, delta);
+							drawDY(node, delta, pv.getIntPointValue(j));
 						}
 					}
 					if(labels.getStringPointValue(j).equals("Dz")){
 						if(pv.getIntPointValue(j) > 0){
-							drawDZ(node, delta);
+							drawDZ(node, delta, pv.getIntPointValue(j));
 						}
 					}
 					if(labels.getStringPointValue(j).equals("Rx")){
 						if(pv.getIntPointValue(j) > 0){
-							drawRX(node, delta);
+							drawRX(node, delta, pv.getIntPointValue(j));
 						}
 					}
 					if(labels.getStringPointValue(j).equals("Ry")){
 						if(pv.getIntPointValue(j) > 0){
-							drawRY(node, delta);
+							drawRY(node, delta, pv.getIntPointValue(j));
 						}
 					}
 					if(labels.getStringPointValue(j).equals("Rz")){
 						if(pv.getIntPointValue(j) > 0){
-							drawRZ(node, delta);
+							drawRZ(node, delta, pv.getIntPointValue(j));
 						}
 					}
 				}
@@ -113,7 +114,7 @@ public class EquationsComposer implements Composable{
 //********************************************************************************************************
 	
 	//Equations	DX
-	public void drawDX(Node node, double delta) {
+	public void drawDX(Node node, double delta, int neq) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
 		points.add(p0);
@@ -130,7 +131,8 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalAttributesDraw.X(pd,""+node.getNodeValues(Node.EQUATIONS).getIntPointValue(0));
+		
+		Draw draw = new NodalAttributesDraw.X(pd,""+neq);
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
@@ -138,7 +140,7 @@ public class EquationsComposer implements Composable{
 //********************************************************************************************************
 	
 	//Equations	DY
-	public void drawDY(Node node, double delta) {
+	public void drawDY(Node node, double delta, int neq) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
 		points.add(p0);
@@ -155,7 +157,7 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalAttributesDraw.Y(pd,"");
+		Draw draw = new NodalAttributesDraw.Y(pd,""+neq);
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
@@ -163,7 +165,7 @@ public class EquationsComposer implements Composable{
 //********************************************************************************************************
 	
 	//Equations	DZ
-	public void drawDZ(Node node, double delta) {
+	public void drawDZ(Node node, double delta, int neq) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
 		points.add(p0);
@@ -179,7 +181,7 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalAttributesDraw.Z(pd,"");
+		Draw draw = new NodalAttributesDraw.Z(pd,""+neq);
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
@@ -187,7 +189,7 @@ public class EquationsComposer implements Composable{
 //********************************************************************************************************
 	
 	//Equations	RX
-	public void drawRX(Node node, double delta) {
+	public void drawRX(Node node, double delta, int neq) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
 		points.add(p0);
@@ -210,7 +212,7 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalAttributesDraw.MX(pd,"");
+		Draw draw = new NodalAttributesDraw.MX(pd,""+neq);
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
@@ -218,7 +220,7 @@ public class EquationsComposer implements Composable{
 //********************************************************************************************************
 	
 	//Equations	RY
-	public void drawRY(Node node, double delta) {
+	public void drawRY(Node node, double delta, int neq) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
 		points.add(p0);
@@ -241,7 +243,7 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalAttributesDraw.MY(pd,"");
+		Draw draw = new NodalAttributesDraw.MY(pd,""+neq);
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}
@@ -249,7 +251,7 @@ public class EquationsComposer implements Composable{
 //********************************************************************************************************
 	
 	//Equations	RZ
-	public void drawRZ(Node node, double delta) {
+	public void drawRZ(Node node, double delta, int neq) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
 		points.add(p0);
@@ -272,7 +274,7 @@ public class EquationsComposer implements Composable{
 			IPoint3d paux = points.get(i);
 			pd[i] = transform(paux);
 		}
-		Draw draw = new NodalAttributesDraw.MZ(pd,"");
+		Draw draw = new NodalAttributesDraw.MZ(pd,""+neq);
 		draw.setRepresents(node);
 		equationsDraw.add(draw);
 	}

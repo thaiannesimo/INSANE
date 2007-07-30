@@ -745,7 +745,7 @@ public class FemAssembler implements Assembler, Serializable {
 	 * @see br.ufmg.dees.insane.assembler.Assembler#numberEquations()
 	 */
 	public void numberEquations(){
-	    this.setSizeOfXu(0);
+	    initEquations();
 		Node node;
 		ListIterator nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {

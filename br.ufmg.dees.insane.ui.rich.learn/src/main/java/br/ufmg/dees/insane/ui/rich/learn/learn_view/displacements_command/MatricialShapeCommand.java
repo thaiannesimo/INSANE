@@ -55,10 +55,8 @@ public class MatricialShapeCommand implements Command {
 	/** Execute method. */
     public void execute() {
     	
-    	parent.getView().getController().selectAll();
-    	ArrayList gPoints = ((LearnController)parent.getView().getController()).getGaussSelection();
+    	ArrayList gPoints = ((LearnController)parent.getView().getController()).getElementsSelection();
 		
-    	System.out.println(gPoints.size());
 		if ( gPoints.size() > 0 ) {
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
@@ -66,7 +64,7 @@ public class MatricialShapeCommand implements Command {
 	        dlg.showDialog();
 		}
 		else{
-			((InsaneInterface)parent.getOwner()).getStatusBar().addText("There are no gauss point selected.");
+			((InsaneInterface)parent.getOwner()).getStatusBar().addText("There are no elements selected.");
 			return;
 		}
 		

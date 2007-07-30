@@ -58,7 +58,6 @@ public class SetShowSelectedEquationsCommand implements Command{
 		
 		((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
 		EquationsComposer equationsComposer = new EquationsComposer(parent.getView(),parent.getAssembler());
-		equationsComposer.setIsOn(true);
 		((LearnController)parent.getView().getController()).addComposer(equationsComposer);
 		
 		parent.getView().getController().unSelectAll();

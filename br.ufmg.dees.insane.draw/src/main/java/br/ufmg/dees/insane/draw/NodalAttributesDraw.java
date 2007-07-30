@@ -86,7 +86,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		Point p3;
 		
 		public X(Point[] pd, String label) {
-			this(pd[0]);
+			this(pd[3]);
 			this.p0 = pd[0];
 			this.p1 = pd[1];
 			this.p2 = pd[2];
@@ -137,7 +137,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		Point p3;
 		
 		public Y(Point[] pd, String label) {
-			this(pd[0]);
+			this(pd[3]);
 			this.p0 = pd[0];
 			this.p1 = pd[1];
 			this.p2 = pd[2];
@@ -188,7 +188,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		Point p3;
 		
 		public Z(Point[] pd, String label) {
-			this(pd[0]);
+			this(pd[3]);
 			this.p0 = pd[0];
 			this.p1 = pd[1];
 			this.p2 = pd[2];
@@ -244,7 +244,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		
 		public MX(Point[] pd, String label) {
 			this(pd[0]);
-			this.p0 = pd[0];
+			this.p0 = pd[6];
 			this.p1 = pd[1];
 			this.p2 = pd[2];
 			this.p3 = pd[3];
@@ -304,7 +304,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		Point p6;
 		
 		public MY(Point[] pd, String label) {
-			this(pd[0]);
+			this(pd[6]);
 			this.p0 = pd[0];
 			this.p1 = pd[1];
 			this.p2 = pd[2];
@@ -366,7 +366,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		
 		public MZ(Point[] pd, String label) {
 			this(pd[0]);
-			this.p0 = pd[0];
+			this.p0 = pd[6];
 			this.p1 = pd[1];
 			this.p2 = pd[2];
 			this.p3 = pd[3];

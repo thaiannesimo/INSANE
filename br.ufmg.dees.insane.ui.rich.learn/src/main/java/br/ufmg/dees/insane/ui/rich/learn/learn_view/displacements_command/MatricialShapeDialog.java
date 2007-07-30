@@ -52,10 +52,9 @@ import br.ufmg.dees.insane.util.IVector;
 
 public class MatricialShapeDialog {
 	
-	private static final long serialVersionUID = 1L;
-	//private InternalInterfaceLearn parent;
-	private FemModel fmodel;
+	private InternalInterfaceLearn parent;
 	private MatrixViewTableDialog dlg;
+	private int ngdl;
 	
 	/**
 	 * Constructor method, calling super with the especific title.
@@ -64,55 +63,61 @@ public class MatricialShapeDialog {
 	 * 
 	 */
 	public MatricialShapeDialog(InternalInterfaceLearn parent) {
-		//this.parent = parent;
-		fmodel = (FemModel) parent.getAssembler().getModel();
+		this.parent = parent;
+		this.ngdl  = ((Node) parent.getAssembler().getModel().getNodesList().get(0)).getNumberOfDegreesOfFreedom();
+		this.dlg = new MatrixViewTableDialog("Shape Matrix", ngdl);
+		init();
+    }
+	
+	private void init(){
 		IMatrix N;
-		int ngdl  = fmodel.getNodesList().get(0).getNumberOfDegreesOfFreedom();
-		System.out.println("ngdl = "+ngdl);
-		dlg = new MatrixViewTableDialog("Shape Matrix", ngdl);
-		
-        //Number Format
+		ArrayList sel = ((LearnController) parent.getView().getController()).getElementsSelection();
+		ListIterator selLI = sel.listIterator();
+		while(selLI.hasNext()){
+			Element elm = (Element) selLI.next();
+			ArrayList ip = elm.getDegenerations();
+			ListIterator ipLI = ip.listIterator();
+			
+			String[] colNames = new String[ngdl*elm.getIncidence().size()];
+			int count = 0;
+			for(int l=0; l<elm.getIncidence().size(); l++){
+				for(int i = 0;i<ngdl;i++){
+				    colNames[count] = ((Node)elm.getIncidence().get(l)).getLabel();
+				    count++;
+				}
+			}
+			
+			while (ipLI.hasNext()){
+				Degeneration deg = (Degeneration) ipLI.next();
+				double[] nc = deg.getRepresentation().getNaturalcoords().toDouble();
+				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
+				N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
+			    
+				CmdButton[][] nMatrix = new CmdButton[N.getNumRow()][N.getNumCol()];
+				//double[][] nMatrix = new double[N.getNumRow()][N.getNumCol()];
+				for(int i =0; i< N.getNumRow(); i++){
+					for(int j=0; j<N.getNumCol(); j++){
+						nMatrix[i][j]=  new CmdButton(String.valueOf(formatNumber(N.getElement(i,j))));
+					}
+				}
+				
+				dlg.addOutputTable(elm.getLabel()+"->"+deg.getLabel(),colNames,nMatrix);
+			}
+			
+		}
+	}
+	
+	//Number Format
+	private double formatNumber(double number){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
         fsym.setDecimalSeparator('.');
         fmt.setDecimalFormatSymbols(fsym);
         fmt.applyPattern("0.000E00");
-		
-		ArrayList sel = ((LearnController) parent.getView().getController()).getGaussSelection();
-		ListIterator selLI = sel.listIterator();
-		while(selLI.hasNext()){
-			GaussPointDraw draw = (GaussPointDraw) selLI.next();
-			Degeneration ip = (Degeneration) draw.getRepresents();
-			Element elm = (Element) draw.getOwner();
-			double[] nc = ip.getRepresentation().getNaturalcoords().toDouble();
-			IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-			N = elm.getAnalysisModel().getGeometricOperator(shape);
-		    
-			CmdButton[][] nMatrix = new CmdButton[N.getNumRow()][N.getNumCol()];
-			//double[][] nMatrix = new double[N.getNumRow()][N.getNumCol()];
-			for(int i =0; i< N.getNumRow(); i++){
-				for(int j=0; j<N.getNumCol(); j++){
-					nMatrix[i][j]=  new CmdButton(String.valueOf(fmt.format(N.getElement(i,j))));
-				}
-			}
-				
-			System.out.println("nMatrix = "+nMatrix.length);
-			String[] colNames = new String[N.getNumCol()];
-			System.out.println("N.getNumCol = "+N.getNumCol());
-			System.out.println("N.getNumRow = "+N.getNumRow());
-			int count =0;
-			for(int l=0; l<elm.getIncidence().size(); l++){
-			    String node = ((Node)elm.getIncidence().get(l)).getLabel();
-			    colNames[count] = node;
-			    colNames[count+1] = node;
-			    count+=2;
-			    System.out.println("cont = "+count);
-			}
-			
-			dlg.addOutputTable(elm.getLabel()+"->"+ip.getLabel(),colNames,nMatrix);
-		}
-    }
-		
+        fmt.format(number);
+        return number;
+	}
+	
     public int showDialog(){
     	return this.dlg.showDialog();
     }
