@@ -23,6 +23,9 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
+import br.ufmg.dees.insane.commons.command.ZoomInCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
+import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -68,6 +71,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
 	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
+	
+	private Command zoomInCmd = new ZoomInCommand(this);
+	private Command zoomOutCmd = new ZoomOutCommand(this);
+	
 // ****************************************************************************
 //  								Menus
 // ****************************************************************************	
@@ -351,6 +358,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		((LearnView)this.view).getDrawingArea().setSnap(false);
 		
 		((LearnView)this.view).getDrawingArea().setClickedCommand(new DoesNothingCommand());
+		((LearnView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
 		
 		((LearnView)this.view).getDrawingArea().setGridColor(((LearnViewState)this.view.getViewState()).gridColor);
 		((LearnView)this.view).getDrawingArea().setGrid(((ViewState)this.view.getViewState()).isGridOn());
@@ -1196,10 +1204,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   
   		toolBarZoom.add(btnZoomIn);
 	  		btnZoomIn.removeListeners();
+	  		btnZoomIn.setCommand(zoomInCmd);
 	  		btnZoomIn.addActionListener(this);
   
 	  	toolBarZoom.add(btnZoomOut);
 	  		btnZoomOut.removeListeners();
+	  		btnZoomOut.setCommand(zoomOutCmd);
 	  		btnZoomOut.addActionListener(this);
   
 	  	toolBarZoom.add(btnZoomAll);

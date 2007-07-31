@@ -40,6 +40,7 @@ import java.awt.RenderingHints;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
+import java.awt.event.MouseWheelListener;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
@@ -53,7 +54,7 @@ import javax.swing.JComponent;
  * @since January 2004
  */
 public abstract class PrintableGridCanvas extends JComponent implements
-        Printable, MouseListener, MouseMotionListener {
+        Printable, MouseListener, MouseMotionListener, MouseWheelListener {
 
     private Transform transform = new Transform();
 
@@ -86,6 +87,7 @@ public abstract class PrintableGridCanvas extends JComponent implements
     /** The constructor method */
     public PrintableGridCanvas() {
         this.addMouseListener(this);
+        this.addMouseWheelListener(this);
         this.addMouseMotionListener(this);
         this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
     }

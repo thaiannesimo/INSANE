@@ -18,5 +18,6 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/analysisModel/1.0-SNAPSHOT/analysisModel-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SOURCE"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.geo/1.0-SNAPSHOT/model.geo-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="src" path="/br.ufmg.dees.insane.draw"/>
+	<classpathentry kind="src" path="/br.ufmg.dees.insane.commons"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

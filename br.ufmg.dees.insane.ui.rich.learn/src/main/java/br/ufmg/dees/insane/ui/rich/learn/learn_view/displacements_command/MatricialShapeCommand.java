@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -54,6 +55,10 @@ public class MatricialShapeCommand implements Command {
   		
 	/** Execute method. */
     public void execute() {
+    	
+    	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+		parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
+		parent.getView().getDrawingArea().setCursor();
     	
     	ArrayList gPoints = ((LearnController)parent.getView().getController()).getElementsSelection();
 		

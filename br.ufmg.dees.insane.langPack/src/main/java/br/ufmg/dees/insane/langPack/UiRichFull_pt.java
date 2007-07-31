@@ -87,6 +87,11 @@ public class UiRichFull_pt extends ListResourceBundle {
 		{"gCoords", "Coordenadas"},
 		{"gGrid", "Grade"},
 		{"gSnap", "Captura"},
+		
+		//Menu View
+		{"cmdZoomIn", "Zoom In executado."},
+		{"cmdZoomOut", "Zoom Out executado."},
+		
 		//{"gSnap", "Alinhar \u00e0 grade"},
 		{"gKeyboard", "Teclado"},
 		{"gNotFound", "n\u00e3o encontrado."},

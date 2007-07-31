@@ -89,6 +89,10 @@ public class UiRichFull extends ListResourceBundle {
 		{"gSnap", "Snap"},
 		{"gKeyboard", "Keyboard"},
 		{"gNotFound", "not found."},
+		
+		//Menu View
+		{"cmdZoomIn", "Zoom In executed."},
+		{"cmdZoomOut", "Zoom Out executed."},
 
 		//Modules buttons
 		{"modGeometry", "Geometry"},

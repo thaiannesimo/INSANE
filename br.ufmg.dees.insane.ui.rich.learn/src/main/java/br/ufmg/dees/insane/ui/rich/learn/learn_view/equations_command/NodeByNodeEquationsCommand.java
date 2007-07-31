@@ -32,11 +32,11 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.CancelCommand;
 
 //********************************************************************************************************
 	
@@ -63,8 +63,8 @@ public class NodeByNodeEquationsCommand implements Command {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
     	((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiCmdNodeByNodeEquations"));
-    	parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
-    	parent.getView().getDrawingArea().setClickedCommand(new CancelCommand(parent));
+    	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+    	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().setCursor();
     	
 		ArrayList<Node> ndsSelection = ((LearnController)parent.getView().getController()).getNodesSelection();

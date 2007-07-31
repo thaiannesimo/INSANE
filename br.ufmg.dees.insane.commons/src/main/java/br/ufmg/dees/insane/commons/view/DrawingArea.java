@@ -36,6 +36,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Shape;
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseWheelEvent;
 import java.text.NumberFormat;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -60,6 +61,7 @@ public class DrawingArea extends PrintableGridCanvas {
     private Command mouseExitedCmd;
     private Command mousePressedCmd;
     private Command mouseReleasedCmd;
+    private Command mouseWheelMovedCmd;
     private boolean repainting = false;
     private Shape shp;
     //mouse cursor dragged coords
@@ -71,6 +73,8 @@ public class DrawingArea extends PrintableGridCanvas {
     //mouse cursor released coords
     private int rCX;
     private int rCY;
+    //mouse wheel rotation (1 for Down or -1 for UP)
+    private int wheelRotantion;
     
 
     /**
@@ -94,6 +98,13 @@ public class DrawingArea extends PrintableGridCanvas {
 
     public Shape getShape() {
         return shp;
+    }
+    
+    public void setWheelCommand(Command cmd) {
+    	mouseWheelMovedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void setMovedCommand(Command cmd) {
@@ -165,6 +176,7 @@ public class DrawingArea extends PrintableGridCanvas {
         mouseExitedCmd = null;
         mousePressedCmd = null;
         mouseReleasedCmd = null;
+        mouseWheelMovedCmd = null;
         setRepainting(false);
         setShape(null);
         this.repaint();
@@ -296,6 +308,20 @@ public class DrawingArea extends PrintableGridCanvas {
             mousePressedCmd.execute();
         }
     }
+    
+    /**
+     * A method necessary from implementation. It must be overwrited by
+     * subclasses.
+     * 
+     * @param e
+     *            The mouse event.
+     */
+	public void mouseWheelMoved(MouseWheelEvent e) {
+		wheelRotantion = e.getWheelRotation();
+        if (mouseWheelMovedCmd != null) {
+        	mouseWheelMovedCmd.execute();
+        }
+	}
 
     /**
      * A method necessary from implementation. It must be overwrited by
@@ -314,6 +340,14 @@ public class DrawingArea extends PrintableGridCanvas {
 
 	public Command getMouseDraggedCmd() {
 		return mouseDraggedCmd;
+	}
+	
+	public void setMouseWheelMovedCmd(Command mouseWheelMovedCmd) {
+		this.mouseWheelMovedCmd = mouseWheelMovedCmd;
+	}
+	
+	public Command getMouseWheelMovedCmd() {
+		return mouseWheelMovedCmd;
 	}
 
 	public void setMouseDraggedCmd(Command mouseDraggedCmd) {
@@ -351,5 +385,9 @@ public class DrawingArea extends PrintableGridCanvas {
 	public int getRCY() {
 		return rCY;
 	}
-    
+	
+	public int getWheelRotantion(){
+		return wheelRotantion;
+	}
+
 }// End of the Class

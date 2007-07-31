@@ -69,7 +69,6 @@ public class EquationsComposer implements Composable{
 		while(it.hasNext()){
 			Node node = (Node)it.next();
 			PointValues pv = node.getNodeValues(Node.EQUATIONS);
-			System.out.println("pv size = "+pv.getSize());
 			if(pv!=null){
 			
 				PointValues labels = node.getNodeValues(Node.DOF_LABELS);
@@ -118,11 +117,11 @@ public class EquationsComposer implements Composable{
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
 		points.add(p0);
-		IPoint3d p1 = new IPoint3d(node.getPoint().x-delta/3,node.getPoint().y-delta/10,node.getPoint().z);
+		IPoint3d p1 = new IPoint3d(node.getPoint().x+5*delta/3,node.getPoint().y-delta/10,node.getPoint().z);
 		points.add(p1);
-		IPoint3d p2 = new IPoint3d(node.getPoint().x-delta/3, node.getPoint().y+delta/10,node.getPoint().z);
+		IPoint3d p2 = new IPoint3d(node.getPoint().x+5*delta/3, node.getPoint().y+delta/10,node.getPoint().z);
 		points.add(p2);
-		IPoint3d p3 = new IPoint3d(node.getPoint().x-2*delta, node.getPoint().y,node.getPoint().z);
+		IPoint3d p3 = new IPoint3d(node.getPoint().x+2*delta, node.getPoint().y,node.getPoint().z);
 		points.add(p3);
 
 		Point[] pd = new Point[points.size()];
@@ -144,9 +143,9 @@ public class EquationsComposer implements Composable{
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
 		points.add(p0);
-		IPoint3d p1 = new IPoint3d(node.getPoint().x-delta/10,node.getPoint().y+delta/3,node.getPoint().z);
+		IPoint3d p1 = new IPoint3d(node.getPoint().x-delta/10,node.getPoint().y+5*delta/3,node.getPoint().z);
 		points.add(p1);
-		IPoint3d p2 = new IPoint3d(node.getPoint().x+delta/10, node.getPoint().y+delta/3,node.getPoint().z);
+		IPoint3d p2 = new IPoint3d(node.getPoint().x+delta/10, node.getPoint().y+5*delta/3,node.getPoint().z);
 		points.add(p2);
 		IPoint3d p3 = new IPoint3d(node.getPoint().x, node.getPoint().y+2*delta,node.getPoint().z);
 		points.add(p3);
@@ -169,9 +168,9 @@ public class EquationsComposer implements Composable{
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
 		points.add(p0);
-		IPoint3d p1 = new IPoint3d(node.getPoint().x+delta/10,node.getPoint().y+delta/10,node.getPoint().z+delta/5);
+		IPoint3d p1 = new IPoint3d(node.getPoint().x+delta/10,node.getPoint().y+delta/10,node.getPoint().z+4*delta/5);
 		points.add(p1);
-		IPoint3d p2 = new IPoint3d(node.getPoint().x-delta/10, node.getPoint().y-delta/10,node.getPoint().z+delta/5);
+		IPoint3d p2 = new IPoint3d(node.getPoint().x-delta/10, node.getPoint().y-delta/10,node.getPoint().z+4*delta/5);
 		points.add(p2);
 		IPoint3d p3 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z+delta);
 		points.add(p3);
@@ -307,7 +306,7 @@ public class EquationsComposer implements Composable{
 	public void draw(Graphics2D g) {
 		//Draws supports
 		Draw draw;
-		g.setColor(Color.GREEN);
+		g.setColor(Color.RED);
 		g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		ListIterator sts = equationsDraw.listIterator();
 		while(sts.hasNext()) {

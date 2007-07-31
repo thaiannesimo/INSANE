@@ -44,7 +44,7 @@ public abstract class NodalAttributesDraw extends Draw{
 	
 	protected boolean 	labelOn = true;
 	protected String 	label;
-	protected Color 		labelColor = Color.RED;
+	protected Color 	labelColor = Color.RED;
 	//private Color 	attributesColor = Color.RED;
 
 	public String getLabel() {
@@ -112,8 +112,8 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * @see   java.awt.Graphics
 		 */
 		public void draw(Graphics2D g2) {
-			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
-			g2.drawLine(p0.x,p0.y,p2.x,p2.y);
+			g2.drawLine(p3.x,p3.y,p1.x,p1.y);
+			g2.drawLine(p3.x,p3.y,p2.x,p2.y);
 			g2.drawLine(p0.x,p0.y,p3.x,p3.y);
 			drawLabel(g2);
 		} 
@@ -163,8 +163,8 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * @see   java.awt.Graphics
 		 */
 		public void draw(Graphics2D g2) {
-			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
-			g2.drawLine(p0.x,p0.y,p2.x,p2.y);
+			g2.drawLine(p3.x,p3.y,p1.x,p1.y);
+			g2.drawLine(p3.x,p3.y,p2.x,p2.y);
 			g2.drawLine(p0.x,p0.y,p3.x,p3.y);
 			drawLabel(g2);
 		} 
@@ -214,8 +214,8 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * @see   java.awt.Graphics
 		 */
 		public void draw(Graphics2D g2) {
-			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
-			g2.drawLine(p0.x,p0.y,p2.x,p2.y);
+			g2.drawLine(p3.x,p3.y,p1.x,p1.y);
+			g2.drawLine(p3.x,p3.y,p2.x,p2.y);
 			g2.drawLine(p0.x,p0.y,p3.x,p3.y);
 			drawLabel(g2);
 		} 
@@ -243,8 +243,8 @@ public abstract class NodalAttributesDraw extends Draw{
 		Point p6;
 		
 		public MX(Point[] pd, String label) {
-			this(pd[0]);
-			this.p0 = pd[6];
+			this(pd[6]);
+			this.p0 = pd[0];
 			this.p1 = pd[1];
 			this.p2 = pd[2];
 			this.p3 = pd[3];
@@ -272,8 +272,6 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * @see   java.awt.Graphics
 		 */
 		public void draw(Graphics2D g2) {
-			Color green = new Color(0.0f,1.0f,0.0f);
-			g2.setColor(green);
 			g2.drawLine(p0.x,p0.y,p6.x,p6.y);
 			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
 			g2.drawLine(p0.x,p0.y,p2.x,p2.y);
@@ -333,8 +331,6 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * @see   java.awt.Graphics
 		 */
 		public void draw(Graphics2D g2) {
-			Color green = new Color(0.0f,1.0f,0.0f);
-			g2.setColor(green);
 			g2.drawLine(p0.x,p0.y,p6.x,p6.y);
 			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
 			g2.drawLine(p0.x,p0.y,p2.x,p2.y);
@@ -365,8 +361,8 @@ public abstract class NodalAttributesDraw extends Draw{
 		Point p6;
 		
 		public MZ(Point[] pd, String label) {
-			this(pd[0]);
-			this.p0 = pd[6];
+			this(pd[6]);
+			this.p0 = pd[0];
 			this.p1 = pd[1];
 			this.p2 = pd[2];
 			this.p3 = pd[3];
@@ -394,8 +390,6 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * @see   java.awt.Graphics
 		 */
 		public void draw(Graphics2D g2) {
-			Color green = new Color(0.0f,1.0f,0.0f);
-			g2.setColor(green);
 			g2.drawLine(p0.x,p0.y,p6.x,p6.y);
 			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
 			g2.drawLine(p0.x,p0.y,p2.x,p2.y);

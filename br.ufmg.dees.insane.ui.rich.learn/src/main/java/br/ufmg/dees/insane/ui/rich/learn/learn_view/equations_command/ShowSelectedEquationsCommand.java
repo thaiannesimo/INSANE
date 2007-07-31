@@ -31,10 +31,10 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.CancelCommand;
 
 //********************************************************************************************************
 	
@@ -60,8 +60,8 @@ public class ShowSelectedEquationsCommand implements Command {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
     	
     	((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiCmdShowSelectedEquations"));
-    	parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
-    	parent.getView().getDrawingArea().setClickedCommand(new CancelCommand(parent));
+    	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+    	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().setCursor();
     	
     	if(((LearnController)parent.getView().getController()).getNodesSelection().size() > 0){

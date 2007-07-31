@@ -58,13 +58,13 @@ public class CancelCommand implements Command, Cloneable {
     public void execute()
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
-		
+    	
+    	parent.getView().getDrawingArea().setCursor();
     	parent.getView().getController().compose();
     	parent.getView().getDrawingArea().removeAllCommands();
     	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().repaint();
-    	parent.getView().getDrawingArea().setCursor();
     	//((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
     	((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 
