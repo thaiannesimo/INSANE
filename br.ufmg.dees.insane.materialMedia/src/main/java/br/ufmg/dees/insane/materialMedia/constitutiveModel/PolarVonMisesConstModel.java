@@ -75,7 +75,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCt(AnalysisModel am, Material mat, HashMap hm) throws Exception {
+    public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     	this.check(am,mat);
         if (Math.abs(((Double)hm.get(this.INC_PLASTIC_MULTIPLIER)).doubleValue()) <= this.PVM_TOL){
             return (am.getDualInternalVariableOperator(mat.getPt()));
@@ -105,7 +105,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCs(AnalysisModel am, Material mat, HashMap hm) throws Exception {
+    public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     	this.check(am,mat);
         return (am.getDualInternalVariableOperator(mat.getPs()));
     }
@@ -147,7 +147,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountC(AnalysisModel am, Material mat, HashMap hm) throws Exception {
+    public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     	this.check(am,mat);
         return (am.getDualInternalVariableOperator(mat.getPs()));
     }
@@ -201,7 +201,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public void init(HashMap previous, HashMap cv, ContinuousPointModel am, Material mat) {
+    public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
     }
     
     /* (non-Javadoc)
@@ -217,20 +217,20 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfVariables()
      */
     public int getNumberOfVariables() {
-        return 6;
+        return 4;
     }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfPreviousVariables()
      */
     public int getNumberOfPreviousVariables(){
-        return 4;
+        return 2;
     }
     
     /** Returns the yield function value from a given state of stress and internal variable. 
      *@return The yield function value.
      */
-    private double yieldFunction(IVector s, AnalysisModel am, Material mat, HashMap mp){
+    private double yieldFunction(IVector s, AnalysisModel am, Material mat, HashMap<Object, Object> mp){
      double J2 = 0.0;
      IMatrix P = am.getPMatrix();
        for(int i=0; i<am.getNumberOfInternalVariables(); i++)
@@ -244,7 +244,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
     /** Returns the gradient of yield surface w.r.t. the stress components. 
      *@return The gradient of yield surface w.r.t. the stress components.
      */
-    private void yieldGrad(IVector s, AnalysisModel am, HashMap mp) { 
+    private void yieldGrad(IVector s, AnalysisModel am, HashMap<Object, Object> mp) { 
         double J2 = 0.0;
        IMatrix P = am.getPMatrix();
         for(int i=0; i<am.getNumberOfInternalVariables(); i++)
@@ -275,22 +275,22 @@ public class PolarVonMisesConstModel implements ConstitutiveModel ,Serializable 
 		}
     }
     
-    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap cv) {
+    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap cv) {
+	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap cv) {
+	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap cv) {
+	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}

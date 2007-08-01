@@ -61,14 +61,14 @@ public class VonMises implements Material, Serializable {
 	/** The yielding stress of this Material.*/
 	public final String YIELDING = "YIELDING";
     	
-	/**Constructs a Linear Plastic Isotropic Material and sets its type to "LinearPlasticIsotropic".*/
+	/**Constructs a Von Mises Material and sets its type to "VonMises".*/
 	public VonMises()
 	{
 		label = "VonMises";
 		this.materialValues = new HashMap<String, Double>(4);
 	}
 	
-	/**Constructs a Von Mises Material and sets its type to "VonMises", its elasticity modulus to elast, its poisson ratio to ni and its hardening modulus to hardening.*/
+	/**Constructs a Von Mises Material and sets its type to "VonMises", its elasticity modulus to elast, its poisson ratio to ni, its yielding stress to fy and its hardening modulus to hardening.*/
 	public VonMises(double elast, double hardening, double ni, double fy)
 	{
 		label = "VonMises";
@@ -853,7 +853,7 @@ public class VonMises implements Material, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
      */
-    public HashMap getMaterialValues() {
+    public HashMap<String, Double> getMaterialValues() {
         return this.materialValues;
     }
 }
