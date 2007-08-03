@@ -91,294 +91,7 @@ public class MSpring  implements Material {
         return null;
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt11(double)
-     */
-    public double getPt11(double e11) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt12(double)
-     */
-    public double getPt12(double e12) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt13(double)
-     */
-    public double getPt13(double e13) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt14(double)
-     */
-    public double getPt14(double e14) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt15(double)
-     */
-    public double getPt15(double e15) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt16(double)
-     */
-    public double getPt16(double e16) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt21(double)
-     */
-    public double getPt21(double e21) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt22(double)
-     */
-    public double getPt22(double e22) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt23(double)
-     */
-    public double getPt23(double e23) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt24(double)
-     */
-    public double getPt24(double e24) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt25(double)
-     */
-    public double getPt25(double e25) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt26(double)
-     */
-    public double getPt26(double e26) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt31(double)
-     */
-    public double getPt31(double e31) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt32(double)
-     */
-    public double getPt32(double e32) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt33(double)
-     */
-    public double getPt33(double e33) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt34(double)
-     */
-    public double getPt34(double e34) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt35(double)
-     */
-    public double getPt35(double e35) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt36(double)
-     */
-    public double getPt36(double e36) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt41(double)
-     */
-    public double getPt41(double e41) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt42(double)
-     */
-    public double getPt42(double e42) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt43(double)
-     */
-    public double getPt43(double e43) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt44(double)
-     */
-    public double getPt44(double e44) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt45(double)
-     */
-    public double getPt45(double e45) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt46(double)
-     */
-    public double getPt46(double e46) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt51(double)
-     */
-    public double getPt51(double e51) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt52(double)
-     */
-    public double getPt52(double e52) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt53(double)
-     */
-    public double getPt53(double e53) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt54(double)
-     */
-    public double getPt54(double e54) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt55(double)
-     */
-    public double getPt55(double e55) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt56(double)
-     */
-    public double getPt56(double e56) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt61(double)
-     */
-    public double getPt61(double e61) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt62(double)
-     */
-    public double getPt62(double e62) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt63(double)
-     */
-    public double getPt63(double e63) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt64(double)
-     */
-    public double getPt64(double e64) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt65(double)
-     */
-    public double getPt65(double e65) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt66(double)
-     */
-    public double getPt66(double e66) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
+ 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
      */
@@ -393,294 +106,6 @@ public class MSpring  implements Material {
     public IMatrix getPs(IMatrix e) {
         // TODO Auto-generated method stub
         return null;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs11(double)
-     */
-    public double getPs11(double e11) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs12(double)
-     */
-    public double getPs12(double e12) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs13(double)
-     */
-    public double getPs13(double e13) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs14(double)
-     */
-    public double getPs14(double e14) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs15(double)
-     */
-    public double getPs15(double e15) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs16(double)
-     */
-    public double getPs16(double e16) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs21(double)
-     */
-    public double getPs21(double e21) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs22(double)
-     */
-    public double getPs22(double e22) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs23(double)
-     */
-    public double getPs23(double e23) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs24(double)
-     */
-    public double getPs24(double e24) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs25(double)
-     */
-    public double getPs25(double e25) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs26(double)
-     */
-    public double getPs26(double e26) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs31(double)
-     */
-    public double getPs31(double e31) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs32(double)
-     */
-    public double getPs32(double e32) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs33(double)
-     */
-    public double getPs33(double e33) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs34(double)
-     */
-    public double getPs34(double e34) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs35(double)
-     */
-    public double getPs35(double e35) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs36(double)
-     */
-    public double getPs36(double e36) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs41(double)
-     */
-    public double getPs41(double e41) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs42(double)
-     */
-    public double getPs42(double e42) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs43(double)
-     */
-    public double getPs43(double e43) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs44(double)
-     */
-    public double getPs44(double e44) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs45(double)
-     */
-    public double getPs45(double e45) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs46(double)
-     */
-    public double getPs46(double e46) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs51(double)
-     */
-    public double getPs51(double e51) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs52(double)
-     */
-    public double getPs52(double e52) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs53(double)
-     */
-    public double getPs53(double e53) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs54(double)
-     */
-    public double getPs54(double e54) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs55(double)
-     */
-    public double getPs55(double e55) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs56(double)
-     */
-    public double getPs56(double e56) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs61(double)
-     */
-    public double getPs61(double e61) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs62(double)
-     */
-    public double getPs62(double e62) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs63(double)
-     */
-    public double getPs63(double e63) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs64(double)
-     */
-    public double getPs64(double e64) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs65(double)
-     */
-    public double getPs65(double e65) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs66(double)
-     */
-    public double getPs66(double e66) {
-        // TODO Auto-generated method stub
-        return 0;
     }
 
     /* (non-Javadoc)
@@ -735,22 +160,22 @@ public class MSpring  implements Material {
     }
 
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getColor()
-	 */
-	public Color getColor() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setColor(java.awt.Color)
-	 */
-	public void setColor(Color color) {
-		// TODO Auto-generated method stub
-		
-	}
+//	/* (non-Javadoc)
+//	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getColor()
+//	 */
+//	public Color getColor() {
+//		// TODO Auto-generated method stub
+//		return null;
+//	}
+//
+//
+//	/* (non-Javadoc)
+//	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setColor(java.awt.Color)
+//	 */
+//	public void setColor(Color color) {
+//		// TODO Auto-generated method stub
+//		
+//	}
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
@@ -758,5 +183,68 @@ public class MSpring  implements Material {
     public HashMap getMaterialValues() {
         return this.materialValues;
     }
+
+
+	@Override
+	public IMatrix getPsDev(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	public IMatrix getPsShear(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	public IMatrix getPsVol(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	public IMatrix getPtDev(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	public IMatrix getPtShear(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	public IMatrix getPtVol(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	public IMatrix getPuDev(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	public IMatrix getPuShear(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	public IMatrix getPuVol(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }
