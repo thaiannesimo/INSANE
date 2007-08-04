@@ -81,14 +81,16 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
         pointCoords.setElement(0,0,((IPoint3d)cv.get(this.COORDS)).x);
         pointCoords.setElement(1,0,((IPoint3d)cv.get(this.COORDS)).y);
         pointCoords.setElement(2,0,((IPoint3d)cv.get(this.COORDS)).z);
+        IMatrix matProps = mat.getPt(am.expandTensor((IVector)cv.get(this.STRAINS)));
         IMatrix l = am.getInternalVariableOperator(null,null,null,pointCoords);
         IMatrix Ct = new IMatrix(l.getNumCol(),l.getNumCol());
         IMatrix aux = new IMatrix(l.getNumCol(),l.getNumRow());
-        aux.mulTransposeLeft(l,am.getDualInternalVariableOperator(mat.getPt(am.expandTensor((IVector)cv.get(this.STRAINS)))));
+        aux.mulTransposeLeft(l,am.getDualInternalVariableOperator(matProps));
         Ct.mul(aux,l);
+        am.modifyInternalVariableOperator(Ct,matProps);
         return Ct;
      }
-
+    
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
@@ -98,12 +100,14 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
         pointCoords.setElement(0,0,((IPoint3d)cv.get(this.COORDS)).x);
         pointCoords.setElement(1,0,((IPoint3d)cv.get(this.COORDS)).y);
         pointCoords.setElement(2,0,((IPoint3d)cv.get(this.COORDS)).z);
+        IMatrix matProps = mat.getPs(am.expandTensor((IVector)cv.get(this.STRAINS)));
         IMatrix l = am.getInternalVariableOperator(null,null,null,pointCoords);
-        IMatrix Ct = new IMatrix(l.getNumCol(),l.getNumCol());
+        IMatrix Cs = new IMatrix(l.getNumCol(),l.getNumCol());
         IMatrix aux = new IMatrix(l.getNumCol(),l.getNumRow());
-        aux.mulTransposeLeft(l,am.getDualInternalVariableOperator(mat.getPs(am.expandTensor((IVector)cv.get(this.STRAINS)))));
-        Ct.mul(aux,l);
-        return Ct;
+        aux.mulTransposeLeft(l,am.getDualInternalVariableOperator(matProps));
+        Cs.mul(aux,l);
+        am.modifyInternalVariableOperator(Cs,matProps);
+        return Cs;
     }
 
     /* (non-Javadoc)
@@ -163,15 +167,17 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
      */
     public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
     	this.check(am,mat);
-        IMatrix pointCoords = new IMatrix(3,1);
+    	IMatrix pointCoords = new IMatrix(3,1);
         pointCoords.setElement(0,0,((IPoint3d)cv.get(this.COORDS)).x);
         pointCoords.setElement(1,0,((IPoint3d)cv.get(this.COORDS)).y);
         pointCoords.setElement(2,0,((IPoint3d)cv.get(this.COORDS)).z);
+        IMatrix matProps = mat.getPs(am.expandTensor((IVector)cv.get(this.STRAINS)));
         IMatrix l = am.getInternalVariableOperator(null,null,null,pointCoords);
         IMatrix C = new IMatrix(l.getNumCol(),l.getNumCol());
         IMatrix aux = new IMatrix(l.getNumCol(),l.getNumRow());
-        aux.mulTransposeLeft(l,am.getDualInternalVariableOperator(mat.getPs(am.expandTensor((IVector)cv.get(this.STRAINS)))));
+        aux.mulTransposeLeft(l,am.getDualInternalVariableOperator(matProps));
         C.mul(aux,l);
+        am.modifyInternalVariableOperator(C,matProps);
         return C;
     }
     
