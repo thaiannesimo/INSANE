@@ -935,7 +935,13 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues("SHEAR_MODULUS", Double.parseDouble(text)); 
-						}								
+						}
+						// Read "<ShearFactor ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ShearFactor"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues("SHEAR_FACTOR", Double.parseDouble(text)); 
+						}
 						// Read "<Yielding ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Yielding"));
 						if (!(xmlElement==null)){
@@ -2076,6 +2082,13 @@ public void fillFileFromModel() {
 				OMElement elmShearModulus = fac.createOMElement("ShearModulus", null);
 				elmShearModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("SHEAR_MODULUS"))));
 				elmMaterial.addChild(elmShearModulus);										
+			}
+			
+			if (material.getMaterialValues().containsKey("SHEAR_FACTOR")) {
+				// Creating element "ShearFactor"
+				OMElement elmShearFactor = fac.createOMElement("ShearFactor", null);
+				elmShearFactor.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("SHEAR_FACTOR"))));
+				elmMaterial.addChild(elmShearFactor);										
 			}
 
 			if (material.getMaterialValues().containsKey("THERMAL_COEFF")) {
