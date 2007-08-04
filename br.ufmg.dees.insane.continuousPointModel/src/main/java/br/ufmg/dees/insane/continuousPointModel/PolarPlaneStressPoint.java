@@ -50,12 +50,12 @@ public class PolarPlaneStressPoint implements ContinuousPointModel, Serializable
         return l;
     }
 
-//     /* (non-Javadoc)
-//     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
-//     */
-//    public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
-//        return e;
-//    }
+     /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
+     */
+    public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
+        return e;
+    }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)

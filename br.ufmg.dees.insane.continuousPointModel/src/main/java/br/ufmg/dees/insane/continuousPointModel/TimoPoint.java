@@ -89,7 +89,7 @@ public class TimoPoint implements ContinuousPointModel, Serializable  {
         e.setElement(2,2,shearFactor*e.getElement(2,2));
         return e;
     }
-
+    
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
      */

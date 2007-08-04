@@ -298,10 +298,9 @@ public class PlaneStressPoint implements ContinuousPointModel, Serializable {
 //        return l;
 //	}
 
-//	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
-//		// TODO Auto-generated method stub
-//		return null;
-//	}
+	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+		return e;
+	}
 //
 //	public int getDominion() {
 //		return 2;

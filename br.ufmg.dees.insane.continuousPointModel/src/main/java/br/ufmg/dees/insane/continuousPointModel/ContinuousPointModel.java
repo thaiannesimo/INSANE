@@ -56,7 +56,7 @@ public interface ContinuousPointModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
 	 */
-//	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p);
+	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p);
 //
 //	/* (non-Javadoc)
 //	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, java.util.ArrayList)
