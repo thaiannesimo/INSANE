@@ -9,7 +9,7 @@ import br.ufmg.dees.insane.util.IVector;
  * A class representing an arc.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   03/07/2007
- * @version 25/07/2007
+ * @version 02/08/2007
  */
 public class Arc extends Curve implements Serializable {
 
@@ -19,6 +19,8 @@ public class Arc extends Curve implements Serializable {
 	private IPoint3d end;
 	private IPoint3d aux;
 	private IPoint3d [] auxiliarPoints;
+	private double angStart;
+	private double angArc;
 	
 //  ****************************************************************************	
 	/**  The default constructor. */
@@ -118,8 +120,40 @@ public class Arc extends Curve implements Serializable {
 		return this.auxiliarPoints;
 	}	
 	
+//  ****************************************************************************	
+	/**
+	 * @return the angArc
+	 */
+	public double getAngArc() {
+		return angArc;
+	}
+
+	/**
+	 * @param angArc the angArc to set
+	 */
+	public void setAngArc(double angArc) {
+		this.angArc = angArc;
+	}
+
 //  ****************************************************************************
 	
+	/**
+	 * @return the angStart
+	 */
+	public double getAngStart() {
+		return angStart;
+	}
+
+	/**
+	 * @param angStart the angStart to set
+	 */
+	public void setAngStart(double angStart) {
+		this.angStart = angStart;
+	}	
+
+//  ****************************************************************************
+
+
 	/** Makes an array of 3d points to mapping the arc. */
 	private void makeAuxiliarPoints()
 	{
@@ -138,18 +172,23 @@ public class Arc extends Curve implements Serializable {
     	vector2[1] = start.getY() - center.getY();
     	IVector Iv2 = new IVector(vector2);
     	
-    	double angStart = getAngleBetweenVectors(Iv2, Iv0);
-    	double angArc   = getAngleBetweenVectors(Iv1, Iv2);
-    	double angStart1 = angStart;
+    	angStart = getAngleBetweenVectors(Iv2, Iv0);
+    	angArc   = getAngleBetweenVectors(Iv1, Iv2);
     	
-    	double diferY = center.getY() - start.getY();
-    	if (diferY > 0.001) { angStart = angStart + 180; }
+    	//double angStart1 = angStart;
     	
-    	System.out.println("pcY: " + center.getY() + "  psY: " + start.getY() + "  diferY( pcY - psY): " + diferY);
-    	System.out.println("angStart1: " + angStart1 + "  angleStart: " + angStart + "  angleArc: " + angArc);
+    	//double diferY = start.getY() - center.getY();
+    	if (start.getY() <= center.getY())
+    		{ angStart = 360 - angStart;}
+    	
+    	if (angStart == 360.0) { angStart = 0.0;}
+    	
+    	//System.out.println("psY: " +  start.getY() + "  pcY: " + center.getY() + "  diferY( psY - pcY): " + diferY);
+    	//System.out.println("angStart1: " + angStart1 + "  angleStart: " + angStart + "  angleArc: " + angArc);
     	
 		double angleIncr = 5.0;
-		int np = (int)(angArc / angleIncr);
+		if (angArc < 5.0) {angArc = 5.0; }
+		int np = (int)Math.round(angArc / angleIncr);
 		double x, y, angle;
 		double z = this.start.z;
 		double r = this.getRadius();
@@ -163,6 +202,8 @@ public class Arc extends Curve implements Serializable {
 			y = (r * Math.sin(angle*Math.PI/180)) + this.getCenter().y;
 			auxiliarPoints[i] = new IPoint3d(x,y,z);
 		}
+		
+		this.setEnd(auxiliarPoints[np-1]);
 	}	
 	
 //  ****************************************************************************    

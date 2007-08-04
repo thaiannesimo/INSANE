@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
-import br.ufmg.dees.insane.util.geometry.Curve;
 
 /** Gets the end point to stretch an object.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -55,15 +54,19 @@ public class StretchStage2Command implements Command {
     private PrepGeoController controller;
     private DrawingArea da;
 	private IPoint3d pBase, pEnd;
+	private Object obj;
+	private Edge edgeSel;
     
 //  ****************************************************************************
 	
     /** The default constructor */
-    public StretchStage2Command(InternalInterfacePrep parent)
+    public StretchStage2Command(InternalInterfacePrep parent, Object obj, Edge edge)
     {
         this.intFrame = parent;  
     	this.da = this.intFrame.getView().getDrawingArea();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.obj = obj;
+        this.edgeSel = edge;
     } 
     
 //  ****************************************************************************
@@ -73,25 +76,51 @@ public class StretchStage2Command implements Command {
     {
     	pEnd = new IPoint3d(da.getWorldPoint());
 
-    	Object obj = controller.getSelection().get(0);
-
     	if (obj instanceof Vertex)
     	{
-    		Vertex v = (Vertex)obj;
-    		v.setCoords(pEnd);
-    		Point pAux = da.getViewPoint(pEnd.x, pEnd.y);
-    		da.setShape(new Rectangle2D.Double(pAux.x - 10, pAux.y - 10, 20, 20));
+    		Point pBox;
+    		
+    		if (edgeSel.getShapeCurve() instanceof Arc)
+    		{
+    			if (edgeSel.getVEnd() == (Vertex)obj)
+    			{
+    				Arc arcCurve = (Arc)edgeSel.getShapeCurve();
+    				IPoint3d p1 = arcCurve.getStart();
+    				IPoint3d pc  = arcCurve.getCenter();
+    				IPoint3d pax = arcCurve.getAuxiliarPoint();
+    				p1 = edgeSel.getVStart().getCoords();
+    				Arc newArc = new Arc(pc, p1, pEnd, pax);
+    				edgeSel.setShapeCurve(newArc);
+    				edgeSel.getVEnd().setCoords(newArc.getEnd());
+    				pBox = da.getViewPoint(newArc.getEnd().x, newArc.getEnd().y);
+    				da.setShape(new Rectangle2D.Double(pBox.x - 10, pBox.y - 10, 20, 20));
+    			}
+    		}
+    		else if (edgeSel.getShapeCurve() instanceof Circle)
+        	{
+    			IPoint3d pc = ((Circle)edgeSel.getShapeCurve()).getCenter();
+    			Circle newCircle = new Circle(pc, pEnd);
+    			edgeSel.setShapeCurve(newCircle);
+        		Vertex v = (Vertex)obj;
+        		v.setCoords(pEnd);
+    			pBox = da.getViewPoint(pEnd.x, pEnd.y);
+        		da.setShape(new Rectangle2D.Double(pBox.x - 10, pBox.y - 10, 20, 20));
+        	}
+    		else
+    		{
+        		Vertex v = (Vertex)obj;
+        		v.setCoords(pEnd);
+        		pBox = da.getViewPoint(pEnd.x, pEnd.y);
+        		da.setShape(new Rectangle2D.Double(pBox.x - 10, pBox.y - 10, 20, 20));
+    		}
     	}
-    	
-    	if (obj instanceof Edge)
+    	else
     	{
     		Edge edge = (Edge)obj;
-    		
     		Vertex v1 = edge.getVStart();
     		Vertex v2 = edge.getVEnd();
     		IPoint3d p1 = v1.getCoords();
     		IPoint3d p2 = v2.getCoords();
-    		
     		double dx = pEnd.x - pBase.x;
     		double dy = pEnd.y - pBase.y;
     		IPoint3d p1new = new IPoint3d(p1.x + dx, p1.y + dy, p1.z);
@@ -100,26 +129,27 @@ public class StretchStage2Command implements Command {
     		v2.setCoords(p2new);
     		edge.setVStart(v1);
     		edge.setVEnd(v2);
-    		Point pBox = da.getViewPoint((p1new.x + p2new.x)/2, (p1new.y + p2new.y)/2);
-        	
+    		
+    		Point pBox = da.getViewPoint(pBase.x, pBase.y);
+    		
     		if (edge.getShapeCurve() instanceof Arc)
     		{
     			Arc arcCurve = (Arc)edge.getShapeCurve();
     			IPoint3d pc = arcCurve.getCenter();
     			IPoint3d pcNew = new IPoint3d(pc.x + dx, pc.y + dy, pc.z);
     			IPoint3d pax = new IPoint3d(pcNew.x + 5.0, pcNew.y, pcNew.z);
-    			Curve newCurve = new Arc(pcNew, p1new, p2new, pax);
-    			edge.setShapeCurve(newCurve);
-    			pBox = da.getViewPoint(pcNew.x, pcNew.y);
+    			Arc newArc = new Arc(pcNew, p1new, p2new, pax);
+    			edge.setShapeCurve(newArc);
+    			controller.compose();
+    			da.repaint();
     		}
     		if (edge.getShapeCurve() instanceof Circle)
         	{
     			Circle circle = (Circle)edge.getShapeCurve();
     			IPoint3d pc = circle.getCenter();
     			IPoint3d pcNew = new IPoint3d(pc.x + dx, pc.y + dy, pc.z);
-    			Curve newCurve = new Circle(pcNew, p1new);
-    			edge.setShapeCurve(newCurve);
-        		pBox = da.getViewPoint(pcNew.x, pcNew.y);
+    			Circle newCircle = new Circle(pcNew, p1new);
+    			edge.setShapeCurve(newCircle);
         	}
     		da.setShape(new Rectangle2D.Double(pBox.x - 7, pBox.y - 7, 14, 14));
     		pBase = pEnd;

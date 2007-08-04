@@ -32,7 +32,7 @@ import java.util.ListResourceBundle;
  * Default (english) version.
  * 
  * @author Reginaldo
- * @since 15/05/2007
+ * @since 04/08/2007
  */
 public class UiRichPrep_pt extends ListResourceBundle {
 	
@@ -70,6 +70,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"gSnap", "Alinhar \u00e0 grade"},
 		{"gKeyboard", "Teclado"},
 		{"gNotFound", "n\u00e3o encontrado."},
+		{"gIntFrameGeo", "Geometria:  "},
+		{"gIntFrameMesh", "Malha:  "},
 		
 		//Save properties file
 		{"cmSavingFile", "Erro gravando arquivo"},
@@ -183,6 +185,16 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiTransfor", "Transforma\u00e7\u00f5es..."},
 		{"uiAngIncr", "Incremento do \u00e2ngulo"},
 		
+		
+		// ToolBars
+		{"uiFileToolBar", "Arquivo"},
+		{"uiZoomToolBar", "Ampliar"},
+		{"uiViewToolBar", "Vista"},
+		{"uiDrawToolBar", "Desenho"},
+		{"uiModifyToolBar", "Modificar"},
+		{"uiInquiryToolBar", "Investigar"},
+		{"uiSettingsToolBar", "Atribuir"},
+		
 //------------------------------------------------------------------------------
 //                          Buttons
 //------------------------------------------------------------------------------		
@@ -203,7 +215,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 //------------------------------------------------------------------------------
 //                           Dialogs
 //------------------------------------------------------------------------------
-		
+
 	    // Dialog messages
 		{"dlgAlertMsg1", "Mensagem de Alerta"},
 		{"dlgAlertMsg2", "Um valor n\u00e3o \u00e9 v\u00e1lido. Verifique!"},
@@ -278,6 +290,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMdlSelect_btn4", "Fechar Vista"},
 		{"dlgMdlSelect_btn5", "Fechar Todas"},
 		{"dlgMdlSelect_btn6", "Fechar Modelo"},
+		{"dlgMdlSelect_btn7", "Novo Modelo..."},
 		
 		
 		// FrameGenerator Dialog
@@ -377,14 +390,14 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Draw Circle Dialog
-		{"dlgCircle_msg1", "Círculo"},
+		{"dlgCircle_msg1", "C\u00edrculo"},
 		{"dlgCircle_msg2", "Raio ="},
-		{"dlgCircle_msg3", "Dimensão"},
+		{"dlgCircle_msg3", "Dimens\u00e3o"},
 		
 		
 		// Draw Rectangle Dialog
-		{"dlgRectangle_msg1", "Retângulo"},
-		{"dlgRectangle_msg2", "Dimensões"},
+		{"dlgRectangle_msg1", "Ret\u00e2ngulo"},
+		{"dlgRectangle_msg2", "Dimens\u00f5es"},
 		{"dlgRectangle_msg3", "Largura"},
 		{"dlgRectangle_msg4", "   Altura"},
 		
@@ -410,40 +423,40 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Command Draw Circle
-		{"cmdCircle_msg1", "Indique o centro do c\u00edrculo ou [ bot\u00e3o direito para finalizar ]."},
-		{"cmdCircle_msg2", "Indique o raio."},
-		{"cmdCircle_msg3", "J\u00e1 existe um c\u00edrculo nesta posi\u00e7\u00e3o."},
-		{"cmdCircle_msg4", "Os pontos para centro e raio devem ser diferentes."},
+		{"cmdCircle_msg1", "Desenhar Circulo: Indique o centro do c\u00edrculo ou [ bot\u00e3o direito para finalizar ]."},
+		{"cmdCircle_msg2", "Desenhar Circulo: Indique o raio."},
+		{"cmdCircle_msg3", "Desenhar Circulo: J\u00e1 existe um c\u00edrculo nesta posi\u00e7\u00e3o."},
+		{"cmdCircle_msg4", "Desenhar Circulo: Os pontos para centro e raio devem ser diferentes."},
 		
 		
 		// Command Draw Arc
-		{"cmdArc_msg1", "Indique o centro do arco ou [ bot\u00e3o direito para finalizar ]"},
-		{"cmdArc_msg2", "Indique o ponto de partida..."},
-		{"cmdArc_msg3", "Indique o ponto de chegada."},
-		{"cmdArc_msg4", "J\u00e1 existe um arco nesta posi\u00e7\u00e3o."},
-		{"cmdArc_msg5", "Os pontos para centro, in\u00edcio e fim devem ser diferentes."},
+		{"cmdArc_msg1", "Desenhar Arco: Indique o centro do arco ou [ bot\u00e3o direito para finalizar ]"},
+		{"cmdArc_msg2", "Desenhar Arco: Indique o ponto de partida..."},
+		{"cmdArc_msg3", "Desenhar Arco: Indique o ponto de chegada."},
+		{"cmdArc_msg4", "Desenhar Arco: J\u00e1 existe um arco nesta posi\u00e7\u00e3o."},
+		{"cmdArc_msg5", "Desenhar Arco: Os pontos para centro, in\u00edcio e fim devem ser diferentes."},
 		
 		
 		// Command Draw QuadraticCurve
-		{"cmdQuadCurve_msg1", "Indique o primeiro ponto ou [ bot\u00e3o direito para finalizar ]."},
-		{"cmdQuadCurve_msg2", "Indique um ponto de controle."},
-		{"cmdQuadCurve_msg3", "Indique o ponto final."},
-		{"cmdQuadCurve_msg4", "Os pontos inicial e final devem ser diferentes."},
+		{"cmdQuadCurve_msg1", "Desenhar Curva Quadr\u00e1tica: Indique o primeiro ponto ou [ bot\u00e3o direito para finalizar ]."},
+		{"cmdQuadCurve_msg2", "Desenhar Curva Quadr\u00e1tica: Indique um ponto de controle."},
+		{"cmdQuadCurve_msg3", "Desenhar Curva Quadr\u00e1tica: Indique o ponto final."},
+		{"cmdQuadCurve_msg4", "Desenhar Curva Quadr\u00e1tica: Os pontos inicial e final devem ser diferentes."},
 		
 		
 		// Command Draw CubicCurve
-		{"cmdCubicCurve_msg1", "Indique o primeiro ponto ou [ bot\u00e3o direito para finalizar ]."},
-		{"cmdCubicCurve_msg2", "Indique o primeiro ponto de controle."},
-		{"cmdCubicCurve_msg3", "Indique o segundo ponto de controle."},
-		{"cmdCubicCurve_msg4", "Indique o ponto final."},
-		{"cmdCubicCurve_msg5", "Os pontos inicial e final devem ser diferentes."},
+		{"cmdCubicCurve_msg1", "Desenhar Curva C\u00fabica: Indique o primeiro ponto ou [ bot\u00e3o direito para finalizar ]."},
+		{"cmdCubicCurve_msg2", "Desenhar Curva C\u00fabica: Indique o primeiro ponto de controle."},
+		{"cmdCubicCurve_msg3", "Desenhar Curva C\u00fabica: Indique o segundo ponto de controle."},
+		{"cmdCubicCurve_msg4", "Desenhar Curva C\u00fabica: Indique o ponto final."},
+		{"cmdCubicCurve_msg5", "Desenhar Curva C\u00fabica: Os pontos inicial e final devem ser diferentes."},
 		
 		
 		// Command Draw Point
-		{"cmdPoint_msg1", "Um v\u00e9rtice foi adicionado em:  "},
-		{"cmdPoint_msg2", "Este v\u00e9rtice j\u00e1 existe no modelo."},
-		{"cmdPoint_msg3", "J\u00e1 existe um v\u00e9rtice nesta posi\u00e7\u00e3o."},
-		{"cmdPoint_msg4", "Inserindo v\u00e9rtices... "},
+		{"cmdPoint_msg1", "Desenhar V\u00e9rtice: um v\u00e9rtice foi adicionado em:  "},
+		{"cmdPoint_msg2", "Desenhar V\u00e9rtice: Este v\u00e9rtice j\u00e1 existe no modelo."},
+		{"cmdPoint_msg3", "Desenhar V\u00e9rtice: J\u00e1 existe um v\u00e9rtice nesta posi\u00e7\u00e3o."},
+		{"cmdPoint_msg4", "Desenhar V\u00e9rtice: Inserindo v\u00e9rtices... "},
 		
 		
 		//Command Cancel
@@ -503,12 +516,21 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Command Inquiry
-		{"cmdInquiry_msg1", "V\u00e9rtice "},
+		{"cmdInquiry_msg1", "v"},
 		{"cmdInquiry_msg2", "Aresta "},
-		{"cmdInquiry_msg3", "Face"},
-		{"cmdInquiry_msg4", "Comprimento = "},
+		{"cmdInquiry_msg3", "Face "},
+		{"cmdInquiry_msg4", "  compr. = "},
 		{"cmdInquiry_msg5", "Investigando < "},
-		{"cmdInquiry_msg6", " > elementos:"},		
+		{"cmdInquiry_msg6", " > elementos:"},
+		{"cmdInquiry_msg7", "  /  raio = "},
+		{"cmdInquiry_msg8", "  /  \u00e2ngulo inicial = "},
+		{"cmdInquiry_msg9", "  /  \u00e2ngulo final = "},
+		{"cmdInquiry_msg10", "Curva quadr\u00e1tica."},
+		{"cmdInquiry_msg11", "Curva c\u00fabica."},
+		{"cmdInquiry_msg12", "C\u00edrculo: "},
+		{"cmdInquiry_msg13", "Arco: "},
+		{"cmdInquiry_msg14", "Linha: "},
+		{"cmdInquiry_msg15", "  centro: "},
 
 		
 		// Command Redraw
@@ -568,12 +590,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdClose_msg2", "foi fechado. "},
 
 		// Command Pan
-		{"cmdPan_msg1", "Mover vista: clique e arraste [ botão direito para cancelar ]."},
+		{"cmdPan_msg1", "Mover vista: clique e arraste [ bot\u00e3o direito para cancelar ]."},
 		
 		
 		// Command Stretch
-		{"cmdStretch_msg0", "Esticar: Selecione um vértice ou uma aresta ou [ botão direito para cancelar ]."},
-		{"cmdStretch_msg1", "Esticar: Mova e indique o ponto de destino."},
+		{"cmdStretch_msg0", "Esticar / Mover:  Selecione uma aresta ou [ bot\u00e3o direito para cancelar ]."},
+		{"cmdStretch_msg1", "Esticar / Mover:  Indique um ponto base (na aresta ou um v\u00e9rtice ou outro ponto)..."},
+		{"cmdStretch_msg2", "Esticar / Mover:  Mova e indique o ponto de destino."},
 
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

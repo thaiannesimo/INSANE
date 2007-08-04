@@ -51,10 +51,10 @@ import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DrawRectangleDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- * A command to add retangular face using the mouse.
+ * A command to add a retangular face using the mouse.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 09/07/2007
+ * @version 04/08/2007
  */
 public class AddFaceMouseCommand implements Command, Cloneable {
     
@@ -173,7 +173,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 		edgeList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
 		edgeList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
 		edgeList.add(opMEV.makeEdge(vertexList.get(3), vertexList.get(0)));
-		
+
     	// cria a face a partir das arestas filtradas acima.
     	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
     	heList = FaceTools.getHalfEdgesToFace(edgeList);

@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.dialog.NodeDialog;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since January 2004
- * @version 28/05/2007
+ * @version 31/07/2007
  */
 public class DrawPointCommand implements Command {
 	
@@ -83,7 +83,9 @@ public class DrawPointCommand implements Command {
     	}
     	
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setCursor();
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
     	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());
     }

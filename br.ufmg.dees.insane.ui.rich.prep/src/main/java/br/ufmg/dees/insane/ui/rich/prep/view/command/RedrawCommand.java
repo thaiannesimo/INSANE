@@ -29,14 +29,14 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
+import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** The redraw command.
- *
  * @author Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004
- * @version 10/05/2007
+ * @version 31/07/2007
  */
 public class RedrawCommand implements Command {
 	
@@ -44,7 +44,7 @@ public class RedrawCommand implements Command {
     
 //*****************************************************************************
 	
-    /** Constructor method */
+    /** The default constructor.*/
     public RedrawCommand(InternalInterfacePrep parent)
     {
     	this.intFrame = parent;   
@@ -60,6 +60,7 @@ public class RedrawCommand implements Command {
 		intFrame.getView().getDrawingArea().removeAllCommands();
 		intFrame.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
 		intFrame.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(intFrame));
 		intFrame.getView().getDrawingArea().repaint();
     	intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getController().unSelectAll();

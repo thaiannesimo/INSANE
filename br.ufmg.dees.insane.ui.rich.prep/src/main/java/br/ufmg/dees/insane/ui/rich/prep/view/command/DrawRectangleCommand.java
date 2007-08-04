@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira Reginaldo & Pitangueira, Roque
  * @since 23/05/2007
- * @version 23/05/2007
+ * @version 31/07/2007
  */
 public class DrawRectangleCommand implements Command {
     
@@ -61,7 +61,9 @@ public class DrawRectangleCommand implements Command {
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRectangle_msg1"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new AddRectangleMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setCursor();
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
     	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());
     }

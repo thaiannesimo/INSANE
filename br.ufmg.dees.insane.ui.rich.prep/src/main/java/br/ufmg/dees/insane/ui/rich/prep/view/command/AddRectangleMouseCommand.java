@@ -29,8 +29,6 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -46,12 +44,10 @@ import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DrawRectangleDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- * A command to add lines, or just the initial or final point of a line,
- * using the mouse to enter data (the coords of the points).
- *
+ * This command draw four lines making a rectangle.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 18/06/2007
+ * @version 04/08/2007
  */
 public class AddRectangleMouseCommand implements Command, Cloneable {
     
@@ -135,6 +131,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     {  
         IPoint3d p1, p2, p3, p4;
         Vertex vert;
+        Edge edge;
         ArrayList<IPoint3d> points3d = new ArrayList<IPoint3d>();
         
     	da.setMovedCommand(null);
@@ -158,32 +155,26 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     		vertexList.add(vert);
     	}
     	
-    	int cont = 0;
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-		edgesList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
-		if (!opMEV.isNewEdge()) { cont ++; }
 		
-		edgesList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
-		if (!opMEV.isNewEdge()) { cont ++; }
+		edge = opMEV.makeEdge(vertexList.get(0), vertexList.get(1));
+		if (opMEV.isNewEdge()) {edgesList.add(edge); }
 		
-		edgesList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
-		if (!opMEV.isNewEdge()) { cont ++; }
+		edge = opMEV.makeEdge(vertexList.get(1), vertexList.get(2));
+		if (opMEV.isNewEdge()) {edgesList.add(edge); }
 		
-		edgesList.add(opMEV.makeEdge(vertexList.get(3), vertexList.get(0)));
-		if (!opMEV.isNewEdge()) { cont ++; }
-				
+		edge = opMEV.makeEdge(vertexList.get(2), vertexList.get(3));
+		if (opMEV.isNewEdge()) {edgesList.add(edge); }
+		
+		edge = opMEV.makeEdge(vertexList.get(3), vertexList.get(0));
+		if (opMEV.isNewEdge()) {edgesList.add(edge);}
+	
 		controller.compose();
 		controller.renumElements();
 		controller.getModel().update();
 		((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRectangle_msg1"));
     	
-    	if (cont > 0)
-    	{
-    		String msg = bundle.getString("cmdLine_msg10") + cont;
-    		JOptionPane.showMessageDialog(null, msg,
-    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-    	}
     	clicks = 0;
     }
   	

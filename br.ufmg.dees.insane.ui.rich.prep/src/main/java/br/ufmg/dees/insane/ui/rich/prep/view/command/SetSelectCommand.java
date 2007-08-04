@@ -29,6 +29,7 @@ import java.awt.Cursor;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
@@ -36,7 +37,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since december 2006
- * @version 30/05/2007
+ * @version 31/07/2007
  */
 public class SetSelectCommand implements Command {
 	
@@ -63,7 +64,9 @@ public class SetSelectCommand implements Command {
     			                    "   " + bundle.getString("cmdSelect_msg0"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new SelectObjsCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new SetSelectByWindowCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     	intFrame.getView().getDrawingArea().setShape(null);
     }
 	

@@ -72,6 +72,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     private PrepViewState state;
     private ResourceBundle bundle;
     private ArrayList<Vertex> newVertex;
+    private ArrayList<Vertex> removedVertex;
     
 //*****************************************************************************
 	
@@ -86,7 +87,8 @@ public class AddLineMouseCommand implements Command, Cloneable {
         this.state = (PrepViewState)this.intFrame.getView().getViewState();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
-        newVertex = new ArrayList<Vertex>();
+        this.newVertex = new ArrayList<Vertex>();
+        this.removedVertex = new ArrayList<Vertex>();
     }
     
 //*****************************************************************************
@@ -139,7 +141,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     		vStart = (Vertex)obj;
     		vert = vStart;
     		p3d = vStart.getCoords();
-        	msg = bundle.getString("cmdLine_msg4") + InquiryView.getCoordsStr(vStart, bundle) + mouseOptions;
+        	msg = bundle.getString("cmdLine_msg4") + InquiryView.getVertexInfo(vStart, bundle) + mouseOptions;
         	validPoint = true;
     	}
     	else
@@ -153,7 +155,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     			OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
     			vert = opMVFS.makeVertex(p3d);
     			controller.getModel().update();
-    			newVertex.add(vert);
+    			if (!newVertex.contains(vert)) { newVertex.add(vert); }
     			validPoint = true;
     		}
     		else
@@ -180,8 +182,8 @@ public class AddLineMouseCommand implements Command, Cloneable {
     			InsertNodeDialog dlg = new InsertNodeDialog(intFrame);
     			dlg.setTitle(bundle.getString("cmdLine_msg6") + edge.getId());
     			dlg.setEdgeLength(""+length);
-    			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1, bundle));
-    			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2, bundle));
+    			dlg.setEdgeVStart(InquiryView.getVertexInfo(v1, bundle));
+    			dlg.setEdgeVEnd(InquiryView.getVertexInfo(v2, bundle));
     			dlg.setVisible(true);
     			
     			if (dlg.getOptionButton() == 0)
@@ -219,7 +221,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
         	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
         	    		vert = opMVFS.makeVertex(p3d);
         	    		controller.getModel().update();
-        	    		newVertex.add(vert);
+            			if (!newVertex.contains(vert)) { newVertex.add(vert); }
         	    	}
         			
         			if (dlg.getBreakOption().isSelected())
@@ -313,7 +315,18 @@ public class AddLineMouseCommand implements Command, Cloneable {
 	/** The undo method */
     public void undo()
     {
-        controller.remove(newEdge);
+    	if (!newVertex.isEmpty())
+    	{
+        	Vertex v = newVertex.get(newVertex.size()-1);
+        	removedVertex.add(v);
+        	newVertex.remove(v);
+        	controller.remove(v);
+    	}
+    	controller.remove(newEdge);
+		
+		controller.compose();
+		controller.renumElements();
+		controller.getModel().update();
     }
     
 //  ****************************************************************************
@@ -322,14 +335,22 @@ public class AddLineMouseCommand implements Command, Cloneable {
     public void redo()
     {
     	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-		
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
     	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	
+    	if (!removedVertex.isEmpty())
+    	{	
+    		Vertex v = removedVertex.get(removedVertex.size()-1);
+    		newVertex.add(v);
+    		removedVertex.remove(v);
+        	if (!plnSub.getVertexList().contains(v)) { opMVFS.addVertex(v); }
+    	}
+    	
 		if (!plnSub.getEdgeList().contains(newEdge)) { opMEV.addEdge(newEdge); }
 
 		controller.renumElements();
 		controller.compose();
 		controller.getModel().update();
-		da.repaint();
     }
     
 // *****************************************************************************

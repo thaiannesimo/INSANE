@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -48,7 +47,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 /** This command is the first stage to the stretch command.
  * @author Ferreira Reginaldo & Pitangueira, Roque
  * @since 26/07/200
- * @version 27/07/2007
+ * @version 02/08/2007
  */
 public class StretchStage1Command implements Command , Cloneable {
     
@@ -58,8 +57,9 @@ public class StretchStage1Command implements Command , Cloneable {
     private PrepGeoController controller;
     private int clicks = 0;
     private IPoint3d p3d1;
-    private PrepViewState state;
     private ResourceBundle bundle;
+    private Vertex v1, v2;
+    private Edge edgeSelected;
 	private ArrayList<IPoint3d> originalCoords;
 	private Object obj;
 	
@@ -72,7 +72,6 @@ public class StretchStage1Command implements Command , Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
     	this.da = this.intFrame.getView().getDrawingArea();
-    	this.state = (PrepViewState)intFrame.getView().getViewState();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     } 
 
@@ -85,58 +84,37 @@ public class StretchStage1Command implements Command , Cloneable {
     {
 		clicks++;
 
+		// Seleção da aresta
     	if (clicks == 1)
     	{
             this.originalCoords = new ArrayList<IPoint3d>();
-			p3d1 = new IPoint3d(da.getWorldPoint());
 			Point p = da.getViewPoint();
 			controller.select(p);
-
-			da.setShape(new Rectangle2D.Double(p.x - 10, p.y - 10, 20, 20));
 			da.repaint();
 			
 			if (!controller.getSelection().isEmpty())
 			{	
-				obj = controller.getSelection().get(0);
+				Object selectObj1 = controller.getSelection().get(0);
 
-				if ( (obj instanceof Vertex) || (obj instanceof Edge) )
+				if ( selectObj1 instanceof Edge)
 				{
-					IPoint3d base;
-					if (obj instanceof Vertex)
+					edgeSelected = (Edge)selectObj1;
+					v1 = edgeSelected.getVStart();
+					v2 = edgeSelected.getVEnd();
+					originalCoords.add(v1.getCoords());
+					originalCoords.add(v2.getCoords());
+					if (edgeSelected.getShapeCurve() instanceof Arc)
 					{
-						base = p3d1;
-						Vertex v = (Vertex)obj;
-			    		originalCoords.add(v.getCoords());
+						Arc arcCurve = (Arc)edgeSelected.getShapeCurve();
+						originalCoords.add(arcCurve.getCenter());
 					}
-					else
+					if (edgeSelected.getShapeCurve() instanceof Circle)
 					{
-						Edge edge = (Edge)obj;
-			    		Vertex v1 = edge.getVStart();
-			    		Vertex v2 = edge.getVEnd();
-			    		originalCoords.add(v1.getCoords());
-			    		originalCoords.add(v2.getCoords());
-			    		base = p3d1;
-			    		if (edge.getShapeCurve() instanceof Arc)
-			    		{
-			    			Arc arcCurve = (Arc)edge.getShapeCurve();
-			    			originalCoords.add(arcCurve.getCenter());
-			    			base = arcCurve.getCenter();
-			    		}
-			    		if (edge.getShapeCurve() instanceof Circle)
-			    		{
-			    			Circle circle = (Circle)edge.getShapeCurve();
-			    			originalCoords.add(circle.getCenter());
-			    			base = circle.getCenter();
-			    		}
+						Circle circle = (Circle)edgeSelected.getShapeCurve();
+						originalCoords.add(circle.getCenter());
 					}
-					
-					frame.getStatusBar().addText(bundle.getString("cmdStretch_msg1"));
-					StretchStage2Command cmd = new StretchStage2Command(intFrame);
-					cmd.setBasePoint(base);
-
-					da.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
-					da.setMovedCommand(cmd);
-					da.setRepainting(true);
+					// {"cmdStretch_msg1", "Esticar / Mover:  Indique um ponto base (na aresta ou um vértice ou outro ponto)...
+		    		frame.getStatusBar().addText(bundle.getString("cmdStretch_msg1"));
 				}
 				else
 					{ this.alertMessage(); }
@@ -144,10 +122,61 @@ public class StretchStage1Command implements Command , Cloneable {
 			else
 				{ this.alertMessage(); }
     	}
+    	
+    	// Indicação do ponto base
+    	else if (clicks == 2)
+    	{
+    		controller.unSelectAll();
+    		p3d1 = new IPoint3d(da.getWorldPoint());
+    		Point p = da.getViewPoint();
+    		controller.select(p);
+			
+    		IPoint3d p3dBase = null;
+    		Point pb = null;
+			if (!controller.getSelection().isEmpty())
+			{	
+				Object selectObj2 = controller.getSelection().get(0);
+				if (selectObj2 instanceof Vertex)
+				{ 
+					p3dBase = ((Vertex)selectObj2).getCoords();
+					pb = new Point(da.getViewPoint(p3dBase.x, p3dBase.y));
+					obj = (Vertex)selectObj2;
+					
+					if ((edgeSelected.getShapeCurve() instanceof Arc) &&
+						(edgeSelected.getVStart().equals((Vertex)selectObj2)))
+						{ obj = edgeSelected.getVEnd(); }
+				}
+				else
+				{
+					p3dBase = p3d1;
+					pb = p;
+					obj = edgeSelected;
+				}
+			}
+			else
+			{ 
+				p3dBase = p3d1;
+				pb = p;
+				obj = edgeSelected;
+			}
+			
+			da.setShape(new Rectangle2D.Double(pb.x - 10, pb.y - 10, 20, 20));
+			da.repaint();
+			
+			// {"cmdStretch_msg2", "Esticar / Mover:  Mova e indique o ponto de destino."},
+			frame.getStatusBar().addText(bundle.getString("cmdStretch_msg2"));
+    		StretchStage2Command cmd = new StretchStage2Command(intFrame, obj, edgeSelected);
+    		cmd.setBasePoint(p3dBase);
+    		
+    		da.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
+    		da.setMovedCommand(cmd);
+    		da.setRepainting(true);
+    	}
+    	
+    	// Finalização do comando
     	else
     	{	
 			frame.getStatusBar().addText(bundle.getString("cmdStretch_msg0"));
-        	state.getVertexViewState().setCoordsOn(false);
     		da.setMovedCommand(null);
 			da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     		da.repaint();
@@ -174,36 +203,26 @@ public class StretchStage1Command implements Command , Cloneable {
     /** Impossible to undo - not implemented. */
     public void undo()
     {
-    	if (obj instanceof Vertex)
+    	Vertex v1 = edgeSelected.getVStart();
+    	v1.setCoords(originalCoords.get(0));
+
+    	Vertex v2 = edgeSelected.getVEnd();
+    	v2.setCoords(originalCoords.get(1));
+
+    	if (edgeSelected.getShapeCurve() instanceof Arc)
     	{
-    		Vertex v = (Vertex)obj;
-    	    v.setCoords(originalCoords.get(0));			
+    		IPoint3d pc = originalCoords.get(2);
+    		IPoint3d pax = new IPoint3d(pc.x + 5.0, pc.y, pc.z);
+    		Curve newCurve = new Arc(pc, v1.getCoords(), v2.getCoords(), pax);
+    		edgeSelected.setShapeCurve(newCurve);
     	}
-    	
-    	if (obj instanceof Edge)  
+    	if (edgeSelected.getShapeCurve() instanceof Circle)
     	{
-    		Edge edge = (Edge)obj;
-    		Vertex v1 = edge.getVStart();
-    		v1.setCoords(originalCoords.get(0));
-    		
-    		Vertex v2 = edge.getVEnd();
-    		v2.setCoords(originalCoords.get(1));
-    		
-    		if (edge.getShapeCurve() instanceof Arc)
-    		{
-    			IPoint3d pc = originalCoords.get(2);
-    			IPoint3d pax = new IPoint3d(pc.x + 5.0, pc.y, pc.z);
-    			Curve newCurve = new Arc(pc, v1.getCoords(), v2.getCoords(), pax);
-    			edge.setShapeCurve(newCurve);
-    		}
-    		if (edge.getShapeCurve() instanceof Circle)
-        	{
-    			IPoint3d pc = originalCoords.get(2);
-    			Curve newCurve = new Circle(pc, v1.getCoords());
-    			edge.setShapeCurve(newCurve);
-        	}
-    		
+    		IPoint3d pc = originalCoords.get(2);
+    		Curve newCurve = new Circle(pc, v1.getCoords());
+    		edgeSelected.setShapeCurve(newCurve);
     	}
+    		
 		controller.getModel().update();
     }
     

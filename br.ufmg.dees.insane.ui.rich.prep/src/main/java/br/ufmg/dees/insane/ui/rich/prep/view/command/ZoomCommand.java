@@ -29,12 +29,7 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.awt.Image;
-import java.awt.Point;
-import java.awt.Toolkit;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** The Zoom command.
@@ -60,17 +55,19 @@ public class ZoomCommand implements Command {
     {
         intFrame.getView().getDrawingArea().setClickedCommand(new SetZoomCommand(intFrame));
         intFrame.getView().getDrawingArea().setRightClickedCommand(new LastZoomCommand(intFrame));
+        
+        intFrame.getView().getDrawingArea().setCursor();
     	
-        Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
-        try
-        {
-            intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-            ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Zoom Window: define two points...");
-        }
-        catch(IndexOutOfBoundsException obe)
-        {
-            System.out.println(obe.toString());
-        }
+//        Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
+//        try
+//        {
+//            intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+//            ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Zoom Window: define two points...");
+//        }
+//        catch(IndexOutOfBoundsException obe)
+//        {
+//            System.out.println(obe.toString());
+//        }
         
     }
     

@@ -84,7 +84,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * The geometric controller for the half-edge model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
- * @version 11/06/2007
+ * @version 31/07/2007
  */
 
 public class PrepGeoController implements Controller {

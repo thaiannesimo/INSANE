@@ -142,9 +142,9 @@ public class MoveNodesCommand implements Command, Cloneable {
 		{
 			Vertex vExist = (Vertex)obj;
 			Toolkit.getDefaultToolkit().beep();
-			msg2 = "The node at " + InquiryView.getCoordsStr(v, bundle) +
+			msg2 = "The node at " + InquiryView.getVertexInfo(v, bundle) +
 			       " can't be moved because already exist another node at " +
-			       InquiryView.getCoordsStr(vExist, bundle);
+			       InquiryView.getVertexInfo(vExist, bundle);
 			frame.getStatusBar().addText(msg2);
 		}
     }    	

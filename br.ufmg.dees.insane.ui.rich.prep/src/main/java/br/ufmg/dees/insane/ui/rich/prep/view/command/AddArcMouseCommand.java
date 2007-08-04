@@ -44,7 +44,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
-import br.ufmg.dees.insane.util.geometry.Curve;
 
 /** The AddQuadMouse command.
  *
@@ -62,7 +61,6 @@ public class AddArcMouseCommand implements Command, Cloneable {
 	private IPoint3d p3d1, p3d2, p3d3, pAxis;
 	private Vertex vIni, vFin, vTemp;
 	private ArrayList<Vertex> newVertex;
-	private Curve arcCurve;
 	private Edge edgeCurve;
 	private HalfEdgePrepModel modelHE;
 	private Boolean removeVtemp;
@@ -81,7 +79,6 @@ public class AddArcMouseCommand implements Command, Cloneable {
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
         this.newVertex = new ArrayList<Vertex>();
-        
 	}
 	
 //  ****************************************************************************
@@ -135,19 +132,21 @@ public class AddArcMouseCommand implements Command, Cloneable {
 			if ( (p3d3.getX()!=p3d1.getX() || p3d3.getY()!=p3d1.getY() || p3d3.getZ()!=p3d1.getZ() ) &&
 				 (p3d3.getX()!=p3d2.getX() || p3d3.getY()!=p3d2.getY() || p3d3.getZ()!=p3d2.getZ() ))
 			{
-		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-		    	vFin = opMVFS.makeVertex(p3d3);
-		    	if (opMVFS.isNewVertex()) { newVertex.add(vFin); }
 				da.setMovedCommand(null);
 				da.setRepainting(false);
 				da.setShape(null);
 								
 				// cria o arco
-				arcCurve = new Arc(p3d1, p3d2, p3d3, pAxis);
+				Arc arc = new Arc(p3d1, p3d2, p3d3, pAxis);
+				
+				// Recupera o final do arco para criar o vértice
+		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+		    	vFin = opMVFS.makeVertex(arc.getEnd());
+		    	if (opMVFS.isNewVertex()) { newVertex.add(vFin); }
 				
 				// cria a aresta
 				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-				edgeCurve = opMEV.makeEdge(vIni, vFin, arcCurve);
+				edgeCurve = opMEV.makeEdge(vIni, vFin, arc);
 				
 				if (opMEV.isNewEdge() == false)
 				{

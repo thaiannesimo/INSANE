@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira, Reginaldo &  Pitangueira, Roque
  * @since 26/06/2007
- * @version 09/07/2007
+ * @version 30/07/2007
  */
 public class DrawCubicCurveCommand implements Command {
 	
@@ -58,6 +58,8 @@ public class DrawCubicCurveCommand implements Command {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		intFrame.getView().getDrawingArea().setClickedCommand(new AddCubicMouseCommand(intFrame));
 		intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());		
 		intFrame.getView().getDrawingArea().setCursor();
 		intFrame.getView().getDrawingArea().setShape(null);
 		intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());

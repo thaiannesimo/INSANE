@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira Reginaldo & Pitangueira, Roque
  * @since 05/07/2007
- * @version 05/07/2007
+ * @version 30/07/2007
  */
 public class DrawArcCommand implements Command {
     
@@ -63,7 +63,10 @@ public class DrawArcCommand implements Command {
     	frame.getStatusBar().addText(bundle.getString("cmdArc_msg1"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new AddArcMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
     	intFrame.getView().getDrawingArea().setCursor();
+    	intFrame.getView().getDrawingArea().repaint();
     	intFrame.getView().getDrawingArea().setShape(null);
     	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());
     }

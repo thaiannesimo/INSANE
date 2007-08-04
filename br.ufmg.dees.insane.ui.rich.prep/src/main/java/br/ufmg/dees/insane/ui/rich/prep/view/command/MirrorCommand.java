@@ -63,10 +63,10 @@ import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
-/**
+/** This command is to mirror the selected objects.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 23/07/2007
+ * @version 31/07/2007
  */
 public class MirrorCommand implements Command, Cloneable {
     
@@ -134,8 +134,6 @@ public class MirrorCommand implements Command, Cloneable {
 				controller.compose();
 				controller.renumElements();
 				state.getVertexViewState().setCoordsOn(false);
-				da.repaint();
-				controller.getModel().update();
 				da.removeAllCommands();
 				frame.addToUndo((Command)this.clone());	
 				
@@ -208,7 +206,7 @@ public class MirrorCommand implements Command, Cloneable {
 		{
 			Circle circle = (Circle)edge.getShapeCurve();
 			IPoint3d pc = this.getPointReflexion(circle.getCenter());
-			Curve newCurve = new Circle(pc, edge.getVStart().getCoords());
+			Curve newCurve = new Circle(pc, p1);
 			newEdge = opMEV.makeEdge(v1, v2, newCurve);
 		}
 		else
@@ -218,6 +216,7 @@ public class MirrorCommand implements Command, Cloneable {
 		}
 		if (!newEdgesList.contains(newEdge)) { newEdgesList.add(newEdge); }
 
+		controller.getModel().update();
 		return newEdge;
 	}
 	
@@ -255,8 +254,17 @@ public class MirrorCommand implements Command, Cloneable {
     			newEdgesList.add(edge);
     		}
     		
+    		
+    		// Filtra as half-edges para criar a nova face.
     		newHalfEdges = new LinkedList<HalfEdge>();
-    		newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
+    		if ( (newEdgesList.size() == 1) && (newEdgesList.get(0).getShapeCurve() instanceof Circle ))
+    		{
+    			newHalfEdges.add(newEdgesList.get(0).getLeftHalfEdge());
+    		}
+    		else
+    		{
+    			newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
+    		}
     		OpEulerMF opMF = new OpEulerMF(modelHE);
     		Face tempFace = opMF.makeFace(newHalfEdges);
     		tempFaceList.add(tempFace);

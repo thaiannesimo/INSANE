@@ -29,19 +29,19 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
+import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
-/** The redraw command.
- *
+/** This class represents the cancel command.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since March 2007
- * @version 27/07/2007
+ * @version 01/08/2007
  */
 public class CancelCommand implements Command {
 	
     private InternalInterfacePrep intFrame;
-    
+	
 //*****************************************************************************
 	
     /** Cancel all commands and sets the cursor to the selection mode. */
@@ -62,6 +62,7 @@ public class CancelCommand implements Command {
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
 		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
 		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(intFrame));
     	intFrame.getView().getDrawingArea().repaint();
     	intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getController().unSelectAll();

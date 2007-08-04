@@ -91,7 +91,7 @@ public class InquiryCommand implements Command {
     			if (obj instanceof Vertex)
     			{
     				v = (Vertex)obj;
-    				msg = InquiryView.getCoordsStr(v,bundle);	
+    				msg = InquiryView.getVertexInfo(v,bundle);	
     			}
     		
     			if (obj instanceof Edge)

@@ -193,8 +193,9 @@ public class RotateCommand implements Command, Cloneable {
 			Arc arcCurve = (Arc)edge.getShapeCurve();
 			IPoint3d pc = this.getPointRotated(arcCurve.getCenter());
 			IPoint3d pax = new IPoint3d(pc.x + 5.0, pc.y, pc.z);
-			Curve newCurve = new Arc(pc, edge.getVStart().getCoords(), edge.getVEnd().getCoords(), pax);
-			edge.setShapeCurve(newCurve);
+			Arc newArc = new Arc(pc, edge.getVStart().getCoords(), edge.getVEnd().getCoords(), pax);
+			edge.getVEnd().setCoords(newArc.getEnd());
+			edge.setShapeCurve(newArc);
 		}
 		else if (edge.getShapeCurve() instanceof Circle)
 		{

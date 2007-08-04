@@ -88,7 +88,7 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
 	private JPanel panelView = new JPanel();
 	private JList  panelViewList, panelModelList; 
 	private JButton toFrontBtn, closeViewBtn, addViewBtn, deleteModelBtn,
-	                renameViewBtn, closeAllViewBtn;
+	                renameViewBtn, closeAllViewBtn, newModelBtn;
 	private JScrollPane panelScrollView, panelScrollModel;
 	private int nViewsDtk, nViewsMdl, nModels;
 	private String[] modelNames, modelViewsName;
@@ -158,7 +158,7 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
     	panelModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     	panelModelList.setAutoscrolls(true);
     	panelModelList.setAutoscrolls(true);
-       panelModelList.addListSelectionListener(
+        panelModelList.addListSelectionListener(
                new ListSelectionListener() {
             	   public void valueChanged(ListSelectionEvent e) {
 
@@ -228,25 +228,28 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
 		
 		deleteModelBtn  = new JButton(bundle.getString("dlgMdlSelect_btn6"));
 		deleteModelBtn.addActionListener(this);
+		
+        newModelBtn = new CmdButton(bundle.getString("dlgMdlSelect_btn7"));
+        newModelBtn.addActionListener(this);
         
         JPanel panelButtons1 = new JPanel();
- 		panelButtons1.setLayout(new GridLayout(2,3,5,5));
+ 		panelButtons1.setLayout(new GridLayout(2,2,5,5));
  		this.setDimensionComponent(panelButtons1, new Dimension(370,80));
  		panelButtons1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg20")));	
-		panelButtons1.add(addViewBtn);
-		panelButtons1.add(toFrontBtn);
-		panelButtons1.add(renameViewBtn);
-		panelButtons1.add(closeViewBtn);
-		panelButtons1.add(closeAllViewBtn);
+		panelButtons1.add(newModelBtn);
+ 		panelButtons1.add(addViewBtn);
 		panelButtons1.add(deleteModelBtn);
-		
+		panelButtons1.add(closeAllViewBtn);
+		//panelButtons1.add(renameViewBtn);
+		//panelButtons1.add(closeViewBtn);
+
         // -------------------------------------------------------------------		
     	Dimension dimButtons = new Dimension(120,25);
     	
-        btn_Close = new CmdButton(bundle.getString("btnClose"));
+        btn_Close = new CmdButton(bundle.getString("btnCancel"));
         this.setDimensionComponent(btn_Close, dimButtons);
         btn_Close.addActionListener(this);
-
+        
         JPanel panelButtons2 = new JPanel();
 		FlowLayout layout = new FlowLayout(FlowLayout.CENTER);
 		layout.setHgap(20);
@@ -371,7 +374,7 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
     				if (new_name != null)
     				{
     					view.setName(new_name);
-    					view.setTitle(current.getName() + " - " + new_name);
+    					view.setTitle(bundle.getString("gIntFrameGeo") + current.getName() + " - " + new_name);
     					frame.getStatusBar().addText(bundle.getString("dlgMdlSelect_msg9") + 
     							" [ " + old_name + " ] " + bundle.getString("dlgMdlSelect_msg14") + ": " + new_name);
     					updateModelViewsNames();
@@ -455,6 +458,40 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
     				bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
     	}
 	}
+    
+//  ****************************************************************************
+    
+    /** Method called from the button AddView. */
+    private void newModel()
+    {	
+		// Input the model and view name;
+		ModelNameDialog dlg = new ModelNameDialog(frame);
+
+		if (dlg.getOptionButton() == 0)
+		{
+			GeoPrepModel mdl = new GeoPrepModel();
+			mdl.setName(dlg.getModelName());
+
+			// makes the Intenal Frame
+			InternalInterfacePrep newIntFrame = new InternalInterfacePrep();
+			newIntFrame.setModel(mdl);
+	    	newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + dlg.getModelName() + " - v1");
+	    	newIntFrame.setName("v1");
+			
+			mdl.addObserver(newIntFrame);
+			frame.addInternalFrame(newIntFrame);
+			ModelList.modelList.add(mdl);
+			
+    		updateModelNames();
+    		panelModelList.setListData(modelNames);
+    		panelModelList.repaint();
+			frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + dlg.getModelName() + bundle.getString("cmdNew_msg2"));
+		}
+		else
+		{
+			this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
+		}
+    }    
        
 //  ****************************************************************************
     
@@ -472,7 +509,7 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
 
     			InternalInterfacePrep intFrame = new InternalInterfacePrep();
     			intFrame.setModel(current);
-    			intFrame.setTitle(current.getName() + " - " + view_name);
+    			intFrame.setTitle(bundle.getString("gIntFrameGeo") + current.getName() + " - " + view_name);
     			intFrame.setName(view_name);
 
     			current.addObserver(intFrame);
@@ -501,7 +538,7 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
     				bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
     	}
 	}
-
+    
 //	****************************************************************************
 	 
     /** The actionPerformed method. */
@@ -513,6 +550,7 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
         if(e.getSource() == renameViewBtn) 		{ this.renameView(); }
         if(e.getSource() == closeViewBtn)   	{ this.closeView(); }
         if(e.getSource() == closeAllViewBtn)	{ this.closeAllView(); }
+        if(e.getSource() == newModelBtn) 	    { this.newModel(); }
         if(e.getSource() == btn_Close) 	    	{ this.setVisible(false); }
     }    
     

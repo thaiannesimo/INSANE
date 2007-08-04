@@ -25,14 +25,17 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
-/**
+/** This class makes a new view to the current model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
+ * @version 04/08/2007
  */
 public class NewViewCommand implements Command {
     
@@ -54,6 +57,9 @@ public class NewViewCommand implements Command {
      */
     public void execute()
     {
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", 
+    			                               intFrame.getOwner().getLocale());
+    	
     	// Gets de current model
     	GeoPrepModel mdl_atual = intFrame.getModel();
     	int nViews = mdl_atual.countObservers();
@@ -63,7 +69,7 @@ public class NewViewCommand implements Command {
  	    // Makes a new view for the current model
     	InternalInterfacePrep newIntFrame = new InternalInterfacePrep();
     	newIntFrame.setModel(mdl_atual);
-    	newIntFrame.setTitle(mdl_name + " - " + view_name);
+    	newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + mdl_name + " - " + view_name);
     	newIntFrame.setName(view_name);
 		mdl_atual.addObserver(newIntFrame);
 		intFrame.getOwner().addInternalFrame(newIntFrame);

@@ -29,14 +29,15 @@ import java.awt.Cursor;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
-/** Sets the mouse dragged to stretch.
+/** Sets the mouse clicked to stretch an edge.
  * @author Ferreira Reginaldo & Pitangueira, Roque
  * @since 26/07/200
- * @version 28/07/2007
+ * @version 02/08/2007
  */
 public class SetStretchCommand implements Command {
     
@@ -70,6 +71,8 @@ public class SetStretchCommand implements Command {
     	frame.getStatusBar().addText(bundle.getString("cmdStretch_msg0"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new StretchStage1Command(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
     	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     }
     

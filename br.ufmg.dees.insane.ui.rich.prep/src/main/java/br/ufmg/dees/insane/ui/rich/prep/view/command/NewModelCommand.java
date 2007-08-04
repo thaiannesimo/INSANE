@@ -33,12 +33,13 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ModelNameDialog;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ModelSelectionDialog;
 
 /**
- * The class with the main method.
+ * The class creates a new geometric model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 22/05/2007
+ * @version 04/08/2007
  */
 
 public class NewModelCommand implements Command {
@@ -63,28 +64,36 @@ public class NewModelCommand implements Command {
 	{		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		
-		// Input the model and view name;
-		ModelNameDialog dlg = new ModelNameDialog(frame);
-
-		if (dlg.getOptionButton() == 0)
+		if (ModelList.modelList.size() == 0)
 		{
-			GeoPrepModel mdl = new GeoPrepModel();
-			mdl.setName(dlg.getModelName());
+			// Input the model and view name;
+			ModelNameDialog dlg = new ModelNameDialog(frame);
 
-			// makes the Intenal Frame
-			InternalInterfacePrep newIntFrame = new InternalInterfacePrep();
-			newIntFrame.setModel(mdl);
-	    	newIntFrame.setTitle(dlg.getModelName() + " - v1");
-	    	newIntFrame.setName("v1");
-			
-			mdl.addObserver(newIntFrame);
-			frame.addInternalFrame(newIntFrame);
-			ModelList.modelList.add(mdl);
-			frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + dlg.getModelName() + bundle.getString("cmdNew_msg2"));
+			if (dlg.getOptionButton() == 0)
+			{
+				GeoPrepModel mdl = new GeoPrepModel();
+				mdl.setName(dlg.getModelName());
+
+				// makes the Intenal Frame
+				InternalInterfacePrep newIntFrame = new InternalInterfacePrep();
+				newIntFrame.setModel(mdl);
+				newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + dlg.getModelName() + " - v1");
+				newIntFrame.setName("v1");
+
+				mdl.addObserver(newIntFrame);
+				frame.addInternalFrame(newIntFrame);
+				ModelList.modelList.add(mdl);
+				frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + dlg.getModelName() + bundle.getString("cmdNew_msg2"));
+			}
+			else
+			{
+				this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
+			}
 		}
 		else
 		{
-			this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
+			ModelSelectionDialog dlg = new ModelSelectionDialog(frame);
+			dlg.setVisible(true);
 		}
 
 	}

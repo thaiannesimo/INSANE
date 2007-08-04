@@ -94,30 +94,28 @@ public class Circle extends Curve implements Serializable {
     	IVector Iv2 = new IVector(vector2);
     	
     	double angStart = getAngleBetweenVectors(Iv2, Iv0);
-    	double angStart1 = angStart;
     	
     	double diferY = pStart.getY() - pCenter.getY();
     	if (diferY < 0) { angStart = 360 - angStart; }
-    	
-    	System.out.println("psY: " + pStart.getY() + "  pcY: " + pCenter.getY() + "  diferY( psY - pcY): " + diferY);
-    	System.out.println("angStart1: " + angStart1 + "  angleStart: " + angStart);
-    	
-		
+
 		double angleIncr = 5.0;
 		int np = (int)(360.0 / angleIncr);
 		double x, y, angle;
 		double z = this.pStart.z;
-		double r = this.getRadius();
 		
 		this.auxiliarPoints = new IPoint3d[np];
 		
-		for (int i=0; i<np; i++)
+		if (this.getRadius() > 0) 
 		{
-			angle = angStart + (angleIncr * (i + 1));
-			x = (r * Math.cos(angle*Math.PI/180)) + this.getCenter().x;
-			y = (r * Math.sin(angle*Math.PI/180)) + this.getCenter().y;
-			auxiliarPoints[i] = new IPoint3d(x,y,z);
+			for (int i=0; i<np; i++)
+			{
+				angle = angStart + (angleIncr * (i + 1));
+				x = (this.getRadius() * Math.cos(angle*Math.PI/180)) + this.getCenter().x;
+				y = (this.getRadius() * Math.sin(angle*Math.PI/180)) + this.getCenter().y;
+				auxiliarPoints[i] = new IPoint3d(x,y,z);
+			}
 		}
+		
 	}
 	
 //  ****************************************************************************    

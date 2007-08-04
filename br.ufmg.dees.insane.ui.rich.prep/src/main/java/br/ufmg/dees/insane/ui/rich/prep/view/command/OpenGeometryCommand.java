@@ -76,11 +76,7 @@ public class OpenGeometryCommand implements Command {
     
 //*****************************************************************************
 	
-    /**
-     * Calls the file chooser and opens a stored model.
-     *
-     * @see gui.command.AAAcommand#execute()
-     */
+    /** Calls the file chooser and opens a stored model.*/
     public void execute()
     {
     	fileChooser.setFileFilter(filter);
@@ -139,7 +135,7 @@ public class OpenGeometryCommand implements Command {
     			newIntFrame.validate();
     			newIntFrame.setModel(model_to_open);
     			newIntFrame.setName("v1");
-    			newIntFrame.setTitle(model_to_open.getName() + " - " + newIntFrame.getName());
+    			newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + model_to_open.getName() + " - " + newIntFrame.getName());
 
     			frame.addInternalFrame(newIntFrame);
     			newIntFrame.toFront();

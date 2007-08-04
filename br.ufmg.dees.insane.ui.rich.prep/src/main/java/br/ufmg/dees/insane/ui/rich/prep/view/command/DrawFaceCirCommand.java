@@ -25,6 +25,7 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.awt.Cursor;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -35,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 /** Command which prepares the Interface to receive data to add circular face.
  * @author Ferreira Reginaldo & Pitangueira, Roque
  * @since 09/07/2007
- * @version 09/07/2007
+ * @version 02/08/2007
  */
 public class DrawFaceCirCommand implements Command {
     
@@ -57,9 +58,12 @@ public class DrawFaceCirCommand implements Command {
     public void execute()
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdFace_msg1"));
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new AddFaceCirMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
+    	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
     	intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
     	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());

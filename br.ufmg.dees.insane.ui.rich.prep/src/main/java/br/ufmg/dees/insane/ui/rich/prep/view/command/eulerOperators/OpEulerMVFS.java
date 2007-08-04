@@ -85,7 +85,7 @@ public class OpEulerMVFS {
         {
         	vertexMdl = (Vertex)itr.next();
             p3de = vertexMdl.getCoords();
-            if ((p3de.x == p3dn.x) & (p3de.y == p3dn.y) & (p3de.z == p3dn.z))
+            if ((p3de.x == p3dn.x) && (p3de.y == p3dn.y) && (p3de.z == p3dn.z))
             {
             	vertexToReturn = vertexMdl;
             	return true;

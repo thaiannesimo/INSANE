@@ -111,8 +111,8 @@ public class BreakAtCommand implements Command, Cloneable {
 			// {"dlgBreakAt_msg0", "Quebrar a aresta "},
 			dlg.setTitle(bundle.getString("dlgBreakAt_msg0") + edge.getId());
 			dlg.setEdgeLenght(""+lenght);
-			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1, bundle));
-			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2, bundle));
+			dlg.setEdgeVStart(InquiryView.getVertexInfo(v1, bundle));
+			dlg.setEdgeVEnd(InquiryView.getVertexInfo(v2, bundle));
 			dlg.setVisible(true);
 		
 			if (dlg.getOptionButton() == 0)

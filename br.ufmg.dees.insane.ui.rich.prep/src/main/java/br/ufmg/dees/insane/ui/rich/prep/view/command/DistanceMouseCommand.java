@@ -131,7 +131,7 @@ public class DistanceMouseCommand implements Command, Cloneable {
     	if (vStart != null)
     	{
     		p3d = vStart.getCoords();
-        	msg = InquiryView.getCoordsStr(vStart, bundle);
+        	msg = InquiryView.getVertexInfo(vStart, bundle);
     	}
     	else
     	{

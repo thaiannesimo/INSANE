@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira Reginaldo & Pitangueira, Roque
  * @since 24/05/2007
- * @version 28/05/2007
+ * @version 31/07/2007
  */
 public class DrawFaceCommand implements Command {
     
@@ -61,7 +61,9 @@ public class DrawFaceCommand implements Command {
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdFace_msg1"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new AddFaceMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setCursor();
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
     	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());
     }

@@ -33,10 +33,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** Command which prepares the Interface to pan the view.
- *
  * @author Ferreira Reginaldo & Penna, Samuel, & Pitangueira, Roque
  * @since november 2006
- * @version 27/07/2007
+ * @version 31/07/2007
  */
 public class SetPanCommand implements Command {
     

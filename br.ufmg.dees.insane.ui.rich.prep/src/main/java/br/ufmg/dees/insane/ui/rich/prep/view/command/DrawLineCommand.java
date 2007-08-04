@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Ferreira Reginaldo &, Fonseca, Flavio & Pitangueira, Roque
  * @since november 2006
- * @version 10/05/2007
+ * @version 31/07/2007
  */
 public class DrawLineCommand implements Command {
     
@@ -64,7 +64,9 @@ public class DrawLineCommand implements Command {
     	frame.getStatusBar().addText(bundle.getString("cmdLine_msg2"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new AddLineMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setCursor();
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
     	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());
     }

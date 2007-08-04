@@ -26,36 +26,35 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
+import java.awt.Shape;
 import java.awt.Toolkit;
+import java.awt.geom.Arc2D;
 
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.ArcTools;
+import br.ufmg.dees.insane.util.IVector;
 
-/**
+/** This command genarates a previous shape of an arc.
  * @author Ferreira Reginaldo & Pitangueira, Roque
  * @since 04/07/2007
- * @version 07/07/2007
+ * @version 31/07/2007
  */
 public class PreviewArcCommand implements Command {
     
     private InternalInterfacePrep intFrame;
     private DrawingArea da;
-    private Point center, start, end, aux;
+    private Point center, start, endTemp, aux;
+    private double angStart, angArc;
  
     
 //  ****************************************************************************
 	
     /**
-     * Creates new PreviewLineCommand and gets the
+     * Creates new PreviewArcCommand and gets the
      * DrawingArea from parent.
-     *
-     * @param   parent The parent JInternalFrame
-     * @see   InsaneInternalInterface#getDrawing
      */
     public PreviewArcCommand(InternalInterfacePrep parent) {
         this.intFrame = parent;
@@ -66,13 +65,13 @@ public class PreviewArcCommand implements Command {
 	
     /**
      * Gets the DrawingArea current view point and sets
-     * its Shape as a line from the initial set point to this one.
+     * its Shape as a arc from the initial set point to this one.
      */
     public void execute() {
         try
         {
-            end = da.getViewPoint();
-            da.setShape(ArcTools.getPreviousArcShape(center, start, end, aux)); 
+        	endTemp = da.getViewPoint();
+            da.setShape(getPreviousArcShape(center, start, endTemp, aux)); 
         }
         catch (NullPointerException e)
         {
@@ -81,7 +80,78 @@ public class PreviewArcCommand implements Command {
             JOptionPane.showMessageDialog(intFrame, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
         }
     }
+ 
+//  ****************************************************************************
     
+    /** Return the shape of an arc. */
+    public Shape getPreviousArcShape(Point center, Point start, Point end, Point aux)
+    {    
+    	double a = Math.pow((start.getX() - center.getX()),2);
+    	double b = Math.pow((start.getY() - center.getY()),2);
+    	double w = Math.sqrt(a+b) * 2;
+    	double h = w;
+
+    	double x = center.getX() - w/2;
+    	double y = center.getY() - h/2;
+
+    	double[] vector0 = new double[2];
+    	vector0[0] = aux.getX() - center.getX();
+    	vector0[1] = aux.getY() - center.getY();
+
+    	IVector Iv0 = new IVector(vector0);
+
+    	double[] vector1 = new double[2];
+    	vector1[0] = end.getX() - center.getX();
+    	vector1[1] = end.getY() - center.getY();
+    	IVector Iv1 = new IVector(vector1);
+
+    	double[] vector2 = new double[2];
+    	vector2[0] = start.getX() - center.getX();
+    	vector2[1] = start.getY() - center.getY();
+    	IVector Iv2 = new IVector(vector2);
+
+    	double ang1 = this.getAngleBetweenVectors(Iv2, Iv0);
+    	angArc = this.getAngleBetweenVectors(Iv1, Iv2);
+    	
+    	if (start.getY() <= center.getY())
+    	{ angStart = ang1;}
+    	else
+    	{ angStart = 360 - ang1;}
+    	
+    	Arc2D arcShape = new Arc2D.Double(x, y, w, h, angStart, angArc, 0);    
+	
+    	return arcShape;
+    }
+    
+    
+//  ****************************************************************************    
+	
+    /** Returns the angle between two vectors. */
+    public double getAngleBetweenVectors(IVector v1,IVector v2)
+	{
+		double dot = v1.dot(v2);
+		double normV1 = v1.norm();
+		double normV2 = v2.norm();
+		double angle = Math.toDegrees(Math.acos(dot/(normV1*normV2)));
+		return angle;    
+	}     
+    
+//  ****************************************************************************
+    
+	/** @return the angStart */
+	public double getAngleArc() 
+	{
+		return angStart;
+	}
+	
+//  ****************************************************************************
+    
+	/** @return the angArc */
+	public double getAngleStart() 
+	{
+		return angArc;
+	}	
+	
 //  ****************************************************************************
 	
     /** Sets the arc center point. */
@@ -119,6 +189,6 @@ public class PreviewArcCommand implements Command {
      * Impossible to redo - not implemented.
      */
     public void redo() {}
-     
+  
 //  ****************************************************************************
 }

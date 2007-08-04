@@ -71,6 +71,8 @@ public class SetRemoveHoleCommand implements Command {
 		
 		intFrame.getView().getDrawingArea().setClickedCommand(new RemoveHoleCommand(intFrame));
         intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
         intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		intFrame.getView().getDrawingArea().setShape(null);
 		intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());

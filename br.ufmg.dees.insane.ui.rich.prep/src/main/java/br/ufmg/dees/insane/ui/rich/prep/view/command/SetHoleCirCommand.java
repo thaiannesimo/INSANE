@@ -37,10 +37,10 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
- * This command sets the mouse´s click to make a hole in face.
+ * This command sets the mouse´s click to make a circular hole in face.
  * @author  Ferreira, Reginaldo &  Pitangueira, Roque,
  * @since 03/07/2007
- * @version 04/07/2007
+ * @version 03/08/2007
  */
 public class SetHoleCirCommand implements Command {
 	
@@ -72,6 +72,8 @@ public class SetHoleCirCommand implements Command {
 		
 		intFrame.getView().getDrawingArea().setClickedCommand(new MakeHoleCir1Command(intFrame));
         intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
         intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		intFrame.getView().getDrawingArea().setShape(null);
 		intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());

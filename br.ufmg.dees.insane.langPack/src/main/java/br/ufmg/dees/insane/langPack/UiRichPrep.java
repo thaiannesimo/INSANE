@@ -32,7 +32,7 @@ import java.util.ListResourceBundle;
  * Default (english) version.
  * 
  * @author Reginaldo
- * @since 15/05/2007
+ * @since 04/08/2007
  */
 public class UiRichPrep extends ListResourceBundle {
 	
@@ -67,6 +67,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"gSnap", "Snap"},
 		{"gKeyboard", "Keyboard"},
 		{"gNotFound", "not found."},
+		{"gIntFrameGeo", "Geometry:  "},
+		{"gIntFrameMesh", "Mesh:  "},
 		
 
 		//Save properties file
@@ -181,6 +183,16 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiTransfor", "Transformations..."},
 		{"uiAngIncr", "Angle increment"},
 		
+		
+		// ToolBars
+		{"uiFileToolBar", "File"},
+		{"uiZoomToolBar", "Zoom"},
+		{"uiViewToolBar", "View"},
+		{"uiDrawToolBar", "Draw"},
+		{"uiModifyToolBar", "Modify"},
+		{"uiInquiryToolBar", "Inquiry"},
+		{"uiSettingsToolBar", "Settings"},
+		
 //------------------------------------------------------------------------------
 //                          Buttons
 //------------------------------------------------------------------------------			
@@ -279,6 +291,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMdlSelect_btn4", "Close View"},
 		{"dlgMdlSelect_btn5", "Close All"},
 		{"dlgMdlSelect_btn6", "Close Model"},
+		{"dlgMdlSelect_btn7", "New Modelo..."},
 		
 		
 		// FrameGenerator Dialog
@@ -413,40 +426,40 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// Command Draw Circle
-		{"cmdCircle_msg1", "Specify the center of the circle  or [ right button to end ]."},
-		{"cmdCircle_msg2", "Specify the radius."},
-		{"cmdCircle_msg3", "Already exist a circle in this position."},
-		{"cmdCircle_msg4", "The points for center and radius must be diferent."},
+		{"cmdCircle_msg1", "Draw Circle: Specify the center of the circle  or [ right button to end ]."},
+		{"cmdCircle_msg2", "Draw Circle: Specify the radius."},
+		{"cmdCircle_msg3", "Draw Circle: Already exist a circle in this position."},
+		{"cmdCircle_msg4", "Draw Circle: The points for center and radius must be diferent."},
 		
 		
 		// Command Draw Arc
-		{"cmdArc_msg1", "Specify the center point or [ right button to end ]."},
-		{"cmdArc_msg2", "Specify the start point..."},
-		{"cmdArc_msg3", "Specify the end point."},
-		{"cmdArc_msg4", "Already exist an arc in this position."},
-		{"cmdArc_msg5", "The points to center, start and end must be diferent."},
+		{"cmdArc_msg1", "Draw Arc: Specify the center point or [ right button to end ]."},
+		{"cmdArc_msg2", "Draw Arc: Specify the start point..."},
+		{"cmdArc_msg3", "Draw Arc: Specify the end point."},
+		{"cmdArc_msg4", "Draw Arc: Already exist an arc in this position."},
+		{"cmdArc_msg5", "Draw Arc: The points to center, start and end must be diferent."},
 		
 		
 		// Command Draw QuadraticCurve
-		{"cmdQuadCurve_msg1", "Specify the start point or [ right button to end ]."},
-		{"cmdQuadCurve_msg2", "Specify the control point..."},
-		{"cmdQuadCurve_msg3", "Specify the end point."},
-		{"cmdQuadCurve_msg4", "The initial and final points must be diferent."},
+		{"cmdQuadCurve_msg1", "Draw Quadratic Curve: Specify the start point or [ right button to end ]."},
+		{"cmdQuadCurve_msg2", "Draw Quadratic Curve: Specify the control point..."},
+		{"cmdQuadCurve_msg3", "Draw Quadratic Curve: Specify the end point."},
+		{"cmdQuadCurve_msg4", "Draw Quadratic Curve: The initial and final points must be diferent."},
 		
 		
 		// Command Draw CubicCurve
-		{"cmdCubicCurve_msg1", "Specify the start point or [ right button to end ]."},
-		{"cmdCubicCurve_msg2", "Specify the first control point..."},
-		{"cmdCubicCurve_msg3", "Specify the second control point..."},
-		{"cmdCubicCurve_msg4", "Specify the end point."},
-		{"cmdCubicCurve_msg5", "The initial and final points must be diferent."},
+		{"cmdCubicCurve_msg1", "Draw Cubic Curve: Specify the start point or [ right button to end ]."},
+		{"cmdCubicCurve_msg2", "Draw Cubic Curve: Specify the first control point..."},
+		{"cmdCubicCurve_msg3", "Draw Cubic Curve: Specify the second control point..."},
+		{"cmdCubicCurve_msg4", "Draw Cubic Curve: Specify the end point."},
+		{"cmdCubicCurve_msg5", "Draw Cubic Curve: The initial and final points must be diferent."},
 		
 		
 		// Command Draw Point
-		{"cmdPoint_msg1", "A vertex was added at:  "},
-		{"cmdPoint_msg2", "This vertex already exist in the model."},
-		{"cmdPoint_msg3", "Already exist a vertex in this position."},
-		{"cmdPoint_msg4", "Insert a vertex at... "},
+		{"cmdPoint_msg1", "Draw Vertex: one vertex was added at:  "},
+		{"cmdPoint_msg2", "Draw Vertex: This vertex already exist in the model."},
+		{"cmdPoint_msg3", "Draw Vertex: Already exist a vertex in this position."},
+		{"cmdPoint_msg4", "Draw Vertex: Insert a vertex at... "},
 		
 		
 		//Command Cancel
@@ -504,12 +517,21 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdDistance_msg5", "Point:  "},
 		
 		// Command Inquiry
-		{"cmdInquiry_msg1", "Vertex "},
+		{"cmdInquiry_msg1", "v"},
 		{"cmdInquiry_msg2", "Edge "},
-		{"cmdInquiry_msg3", "Face"},
-		{"cmdInquiry_msg4", "Lenght = "},
+		{"cmdInquiry_msg3", "Face "},
+		{"cmdInquiry_msg4", "  lenght = "},
 		{"cmdInquiry_msg5", "Inquiring < "},
 		{"cmdInquiry_msg6", " > elements:"},
+		{"cmdInquiry_msg7", "  /  radius = "},
+		{"cmdInquiry_msg8", "  /  start angle= "},
+		{"cmdInquiry_msg9", "  /  end angle = "},
+		{"cmdInquiry_msg10", "Quadratic curve."},
+		{"cmdInquiry_msg11", "Cubic curve."},
+		{"cmdInquiry_msg12", "Circle: "},
+		{"cmdInquiry_msg13", "Arc: "},
+		{"cmdInquiry_msg14", "Line: "},
+		{"cmdInquiry_msg15", "  center: "},
 		
 		
 		// Command Redraw
@@ -570,8 +592,9 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// Command Stretch
-		{"cmdStretch_msg0", "Stretch: Select one vertex or one edge  or [ right button to cancel ]."},
-		{"cmdStretch_msg1", "Stretch: Move and specify the destination point."},
+		{"cmdStretch_msg0", "Stretch / Move:  Select one edge or [ right button to cancel ]."},
+		{"cmdStretch_msg1", "Stretch / Move:  Specify a base point (at edge or a vertex or another point)..."},
+		{"cmdStretch_msg2", "Stretch / Move:  Move and specify the destination point."},
 		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

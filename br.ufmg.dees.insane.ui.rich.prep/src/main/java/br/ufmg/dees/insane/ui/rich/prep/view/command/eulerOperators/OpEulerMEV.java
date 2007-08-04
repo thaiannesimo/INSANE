@@ -228,19 +228,19 @@ public class OpEulerMEV {
         	shapeCurveMdl = edgeMdl.getShapeCurve();
         	
         	
-        	if ( (shapeCurveNewEdge instanceof QuadraticCurve) & (shapeCurveMdl instanceof QuadraticCurve) )
+        	if ( (shapeCurveNewEdge instanceof QuadraticCurve) && (shapeCurveMdl instanceof QuadraticCurve) )
         	{
         		IPoint3d ctrl1_n = ((QuadraticCurve)newEdge.getShapeCurve()).getControlPoint();
         		IPoint3d ctrl1_e = ((QuadraticCurve)shapeCurveMdl).getControlPoint();
         		
-        		if ((ctrl1_n.x == ctrl1_e.x) & (ctrl1_n.y == ctrl1_e.y) & (ctrl1_n.z == ctrl1_e.z))
+        		if ((ctrl1_n.x == ctrl1_e.x) && (ctrl1_n.y == ctrl1_e.y) && (ctrl1_n.z == ctrl1_e.z))
         			{ equalsCtrlPt = true; }
         		else 
         			{ equalsCtrlPt = false; }
         	}
         	
         	
-        	if ( (shapeCurveNewEdge instanceof CubicCurve) &  (shapeCurveMdl instanceof CubicCurve) )
+        	if ( (shapeCurveNewEdge instanceof CubicCurve) &&  (shapeCurveMdl instanceof CubicCurve) )
         	{
         		IPoint3d ctrl1_n = ((CubicCurve)newEdge.getShapeCurve()).getControlPoint1();
         		IPoint3d ctrl2_n = ((CubicCurve)newEdge.getShapeCurve()).getControlPoint2();
@@ -248,8 +248,8 @@ public class OpEulerMEV {
         		IPoint3d ctrl1_e = ((CubicCurve)shapeCurveMdl).getControlPoint1();
         		IPoint3d ctrl2_e = ((CubicCurve)shapeCurveMdl).getControlPoint2();
         		
-        		if ( ((ctrl1_n.x == ctrl1_e.x) & (ctrl1_n.y == ctrl1_e.y) & (ctrl1_n.z == ctrl1_e.z)) &
-        		     ((ctrl2_n.x == ctrl2_e.x) & (ctrl2_n.y == ctrl2_e.y) & (ctrl2_n.z == ctrl2_e.z)) )
+        		if ( ((ctrl1_n.x == ctrl1_e.x) && (ctrl1_n.y == ctrl1_e.y) && (ctrl1_n.z == ctrl1_e.z)) &&
+        		     ((ctrl2_n.x == ctrl2_e.x) && (ctrl2_n.y == ctrl2_e.y) && (ctrl2_n.z == ctrl2_e.z)) )
         			{ equalsCtrlPt = true;}
         		else
         			{ equalsCtrlPt = false; }
@@ -260,15 +260,19 @@ public class OpEulerMEV {
         		IPoint3d pc_n = ((Arc)newEdge.getShapeCurve()).getCenter();
         		IPoint3d pc_e = ((Arc)shapeCurveMdl).getCenter();
         		
-        		if ( (pc_n.x == pc_e.x) & (pc_n.y == pc_e.y) & (pc_n.z == pc_e.z))
+        		if ( (pc_n.x == pc_e.x) && (pc_n.y == pc_e.y) && (pc_n.z == pc_e.z))
            			{ equalsCtrlPt = true;}
            		else
            			{ equalsCtrlPt = false; }
         	}
 
         	
-        	if ( ((p1n.x == p1e.x) & (p1n.y == p1e.y) & (p1n.z == p1e.z)) &
-        	     ((p2n.x == p2e.x) & (p2n.y == p2e.y) & (p2n.z == p2e.z)))
+        	if ( ((p1n.x == p1e.x) && (p1n.y == p1e.y) && (p1n.z == p1e.z)) &&
+        	     ((p2n.x == p2e.x) && (p2n.y == p2e.y) && (p2n.z == p2e.z)) ||
+        	     
+        	     ((p2n.x == p1e.x) && (p2n.y == p1e.y) && (p2n.z == p1e.z)) &&
+        	     ((p1n.x == p2e.x) && (p1n.y == p2e.y) && (p1n.z == p2e.z))
+        	)
             {	
             	if ((shapeCurveMdl != null) & (equalsCtrlPt == true))
             	{

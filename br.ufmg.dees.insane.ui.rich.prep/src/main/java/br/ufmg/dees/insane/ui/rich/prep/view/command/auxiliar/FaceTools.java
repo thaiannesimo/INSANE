@@ -58,10 +58,10 @@ import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
- * This class contains static methods used to form faces.
+ * This class contains static methods used to generate faces.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 25/05/2007
- * @version 24/07/2007
+ * @version 31/07/2007
  */
 public class FaceTools {
 	

@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 02/04/2007
- * @version 08/06/2007
+ * @version 30/07/2007
  */
 public class DrawFrameCommand implements Command, Cloneable {
 	

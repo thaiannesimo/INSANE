@@ -130,7 +130,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     		vStart = (Vertex)obj;
     		vert = vStart;
     		p3d = vStart.getCoords();
-        	msg = bundle.getString("cmdLine_msg4") + InquiryView.getCoordsStr(vStart, bundle) + mouseOptions;
+        	msg = bundle.getString("cmdLine_msg4") + InquiryView.getVertexInfo(vStart, bundle) + mouseOptions;
         	validPoint = true;
     	}
     	else
@@ -170,8 +170,8 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     			InsertNodeDialog dlg = new InsertNodeDialog(intFrame);
     			dlg.setTitle(bundle.getString("cmdLine_msg6") + edge.getId());
     			dlg.setEdgeLength(""+length);
-    			dlg.setEdgeVStart(InquiryView.getCoordsStr(v1, bundle));
-    			dlg.setEdgeVEnd(InquiryView.getCoordsStr(v2, bundle));
+    			dlg.setEdgeVStart(InquiryView.getVertexInfo(v1, bundle));
+    			dlg.setEdgeVEnd(InquiryView.getVertexInfo(v2, bundle));
     			dlg.setVisible(true);
     			
     			if (dlg.getOptionButton() == 0)
