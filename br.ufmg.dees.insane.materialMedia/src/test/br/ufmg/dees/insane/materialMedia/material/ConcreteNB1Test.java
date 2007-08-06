@@ -192,32 +192,32 @@ public class ConcreteNB1Test extends TestCase {
     assertEquals(error, resp1.getElement(2,1), mat.getPt().getElement(2,1),0.0001);
     }
     
-    /*
-     * Class under test for IMatrix getPs11(1)
-     */
-    public void testGetPs111() {
-       assertEquals(error,0.0001, mat.getPs11(ep1.getElement(0,0)), 0);
-    }
-    
-    /*
-     * Class under test for IMatrix getPs44(1)
-     */
-    public void testGetPs441() throws Exception{
-       assertEquals(error,8514.9469, mat.getPs44(ep1.getElement(3,3)), 0.0001);
-    }
-    /*
-     * Class under test for IMatrix getPt11(1)
-     */
-    public void testGetPt111() {
-       assertEquals(error,0.0001, mat.getPt11(ep1.getElement(0,0)), 0);
-    }
-    
-    /*
-     * Class under test for IMatrix getPt44(1)
-     */
-    public void testGetPt441() throws Exception{
-       assertEquals(error,8514.9469, mat.getPt44(ep1.getElement(3,3)), 0.0001);
-    }
+//    /*
+//     * Class under test for IMatrix getPs11(1)
+//     */
+//    public void testGetPs111() {
+//       assertEquals(error,0.0001, mat.getPs11(ep1.getElement(0,0)), 0);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPs44(1)
+//     */
+//    public void testGetPs441() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPs44(ep1.getElement(3,3)), 0.0001);
+//    }
+//    /*
+//     * Class under test for IMatrix getPt11(1)
+//     */
+//    public void testGetPt111() {
+//       assertEquals(error,0.0001, mat.getPt11(ep1.getElement(0,0)), 0);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPt44(1)
+//     */
+//    public void testGetPt441() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPt44(ep1.getElement(3,3)), 0.0001);
+//    }
     
     /*
      * Class under test for IMatrix getPs(1)
@@ -281,32 +281,32 @@ public class ConcreteNB1Test extends TestCase {
        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep1).getElement(2,1),0.0001);
     }
     
-    /*
-     * Class under test for IMatrix getPs11(2)
-     */
-    public void testGetPs112() {
-       assertEquals(error,1493.73125, mat.getPs11(ep2.getElement(0,0)), 0.0001);
-    }
-    
-    /*
-     * Class under test for IMatrix getPs44(2)
-     */
-    public void testGetPs442() throws Exception{
-       assertEquals(error,8514.9469, mat.getPs44(ep2.getElement(3,3)), 0.0001);
-    }
-    /*
-     * Class under test for IMatrix getPt11(2)
-     */
-    public void testGetPt112() {
-      assertEquals(error,107.1239, mat.getPt11(ep2.getElement(0,0)), 0.0001);
-    }
-    
-    /*
-     * Class under test for IMatrix getPt44(2)
-     */
-    public void testGetPt442() throws Exception{
-       assertEquals(error,8514.9469, mat.getPt44(ep2.getElement(3,3)), 0.0001);
-    }
+//    /*
+//     * Class under test for IMatrix getPs11(2)
+//     */
+//    public void testGetPs112() {
+//       assertEquals(error,1493.73125, mat.getPs11(ep2.getElement(0,0)), 0.0001);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPs44(2)
+//     */
+//    public void testGetPs442() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPs44(ep2.getElement(3,3)), 0.0001);
+//    }
+//    /*
+//     * Class under test for IMatrix getPt11(2)
+//     */
+//    public void testGetPt112() {
+//      assertEquals(error,107.1239, mat.getPt11(ep2.getElement(0,0)), 0.0001);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPt44(2)
+//     */
+//    public void testGetPt442() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPt44(ep2.getElement(3,3)), 0.0001);
+//    }
     
     /*
      * Class under test for IMatrix getPs(2)
@@ -370,32 +370,32 @@ public class ConcreteNB1Test extends TestCase {
        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep2).getElement(2,1),0.0001);
     }
     
-    /*
-     * Class under test for IMatrix getPs11(3)
-     */
-    public void testGetPs113() {
-       assertEquals(error,25043.9613, mat.getPs11(ep3.getElement(0,0)), 0.0001);
-    }
-    
-    /*
-     * Class under test for IMatrix getPs44(3)
-     */
-    public void testGetPs443() throws Exception{
-       assertEquals(error,8514.9469, mat.getPs44(ep3.getElement(3,3)), 0.0001);
-    }
-    /*
-     * Class under test for IMatrix getPt11(3)
-     */
-    public void testGetPt113() {
-      assertEquals(error,25043.9613, mat.getPt11(ep3.getElement(0,0)), 0.0001);
-    }
-    
-    /*
-     * Class under test for IMatrix getPt44(3)
-     */
-    public void testGetPt443() throws Exception{
-       assertEquals(error,8514.9469, mat.getPt44(ep3.getElement(3,3)), 0.0001);
-    }
+//    /*
+//     * Class under test for IMatrix getPs11(3)
+//     */
+//    public void testGetPs113() {
+//       assertEquals(error,25043.9613, mat.getPs11(ep3.getElement(0,0)), 0.0001);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPs44(3)
+//     */
+//    public void testGetPs443() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPs44(ep3.getElement(3,3)), 0.0001);
+//    }
+//    /*
+//     * Class under test for IMatrix getPt11(3)
+//     */
+//    public void testGetPt113() {
+//      assertEquals(error,25043.9613, mat.getPt11(ep3.getElement(0,0)), 0.0001);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPt44(3)
+//     */
+//    public void testGetPt443() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPt44(ep3.getElement(3,3)), 0.0001);
+//    }
     
     /*
      * Class under test for IMatrix getPs(3)
@@ -459,32 +459,32 @@ public class ConcreteNB1Test extends TestCase {
        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep3).getElement(2,1),0.0001);
     }
     
-    /*
-     * Class under test for IMatrix getPs11(4)
-     */
-    public void testGetPs114() {
-       assertEquals(error,9107.1428, mat.getPs11(ep4.getElement(0,0)), 0.0001);
-    }
-    
-    /*
-     * Class under test for IMatrix getPs44(4)
-     */
-    public void testGetPs444() throws Exception{
-       assertEquals(error,8514.9469, mat.getPs44(ep4.getElement(3,3)), 0.0001);
-    }
-    /*
-     * Class under test for IMatrix getPt11(4)
-     */
-    public void testGetPt114() {
-      assertEquals(error,12130.7143, mat.getPt11(ep4.getElement(0,0)), 0.0001);
-    }
-    
-    /*
-     * Class under test for IMatrix getPt44(4)
-     */
-    public void testGetPt444() throws Exception{
-       assertEquals(error,8514.9469, mat.getPt44(ep4.getElement(3,3)), 0.0001);
-    }
+//    /*
+//     * Class under test for IMatrix getPs11(4)
+//     */
+//    public void testGetPs114() {
+//       assertEquals(error,9107.1428, mat.getPs11(ep4.getElement(0,0)), 0.0001);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPs44(4)
+//     */
+//    public void testGetPs444() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPs44(ep4.getElement(3,3)), 0.0001);
+//    }
+//    /*
+//     * Class under test for IMatrix getPt11(4)
+//     */
+//    public void testGetPt114() {
+//      assertEquals(error,12130.7143, mat.getPt11(ep4.getElement(0,0)), 0.0001);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPt44(4)
+//     */
+//    public void testGetPt444() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPt44(ep4.getElement(3,3)), 0.0001);
+//    }
     
     /*
      * Class under test for IMatrix getPs(4)
@@ -548,32 +548,32 @@ public class ConcreteNB1Test extends TestCase {
        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep4).getElement(2,1),0.0001);
     }
     
-    /*
-     * Class under test for IMatrix getPs11(5)
-     */
-    public void testGetPs115() {
-       assertEquals(error,4047.6190, mat.getPs11(ep5.getElement(0,0)), 0.0001);
-    }
-    
-    /*
-     * Class under test for IMatrix getPs44(5)
-     */
-    public void testGetPs445() throws Exception{
-       assertEquals(error,8514.9469, mat.getPs44(ep5.getElement(3,3)), 0.0001);
-    }
-    /*
-     * Class under test for IMatrix getPt11(5)
-     */
-    public void testGetPt115() {
-      assertEquals(error,0.0, mat.getPt11(ep5.getElement(0,0)), 0.0001);
-    }
-    
-    /*
-     * Class under test for IMatrix getPt44(5)
-     */
-    public void testGetPt445() throws Exception{
-       assertEquals(error,8514.9469, mat.getPt44(ep5.getElement(3,3)), 0.0001);
-    }
+//    /*
+//     * Class under test for IMatrix getPs11(5)
+//     */
+//    public void testGetPs115() {
+//       assertEquals(error,4047.6190, mat.getPs11(ep5.getElement(0,0)), 0.0001);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPs44(5)
+//     */
+//    public void testGetPs445() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPs44(ep5.getElement(3,3)), 0.0001);
+//    }
+//    /*
+//     * Class under test for IMatrix getPt11(5)
+//     */
+//    public void testGetPt115() {
+//      assertEquals(error,0.0, mat.getPt11(ep5.getElement(0,0)), 0.0001);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPt44(5)
+//     */
+//    public void testGetPt445() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPt44(ep5.getElement(3,3)), 0.0001);
+//    }
     
     /*
      * Class under test for IMatrix getPs(5)
@@ -637,32 +637,32 @@ public class ConcreteNB1Test extends TestCase {
        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep5).getElement(2,1),0.0001);
     }
     
-    /*
-     * Class under test for IMatrix getPs11(6)
-     */
-    public void testGetPs116() {
-       assertEquals(error,0.0001, mat.getPs11(ep6.getElement(0,0)), 0);
-    }
-    
-    /*
-     * Class under test for IMatrix getPs44(6)
-     */
-    public void testGetPs446() throws Exception{
-       assertEquals(error,8514.9469, mat.getPs44(ep6.getElement(3,3)), 0.0001);
-    }
-    /*
-     * Class under test for IMatrix getPt11(6)
-     */
-    public void testGetPt116() {
-       assertEquals(error,0.0001, mat.getPt11(ep6.getElement(0,0)), 0);
-    }
-    
-    /*
-     * Class under test for IMatrix getPt44(6)
-     */
-    public void testGetPt446() throws Exception{
-       assertEquals(error,8514.9469, mat.getPt44(ep6.getElement(3,3)), 0.0001);
-    }
+//    /*
+//     * Class under test for IMatrix getPs11(6)
+//     */
+//    public void testGetPs116() {
+//       assertEquals(error,0.0001, mat.getPs11(ep6.getElement(0,0)), 0);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPs44(6)
+//     */
+//    public void testGetPs446() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPs44(ep6.getElement(3,3)), 0.0001);
+//    }
+//    /*
+//     * Class under test for IMatrix getPt11(6)
+//     */
+//    public void testGetPt116() {
+//       assertEquals(error,0.0001, mat.getPt11(ep6.getElement(0,0)), 0);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPt44(6)
+//     */
+//    public void testGetPt446() throws Exception{
+//       assertEquals(error,8514.9469, mat.getPt44(ep6.getElement(3,3)), 0.0001);
+//    }
     
     /*
      * Class under test for IMatrix getPs(6)

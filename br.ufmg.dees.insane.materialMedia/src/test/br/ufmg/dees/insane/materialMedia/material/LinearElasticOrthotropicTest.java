@@ -67,26 +67,26 @@ public class LinearElasticOrthotropicTest extends TestCase {
     ep.setElement(5,5,0.1);
     }
    
-    /*
-     * Class under test for IMatrix getPs44()
-     */
-    public void testGetPs44() throws Exception{
-       assertEquals(error,1.0, mat.getPs44(ep.getElement(3,3)), 0);
-    }
-    
-    /*
-     * Class under test for IMatrix getPs55()
-     */
-    public void testGetPs55() throws Exception{
-       assertEquals(error,1.0, mat.getPs55(ep.getElement(4,4)), 0);
-    }
-    
-    /*
-     * Class under test for IMatrix getPs66()
-     */
-    public void testGetPs66() throws Exception{
-       assertEquals(error, 2.857142857142857, mat.getPs66(ep.getElement(5,5)), 0);
-    }
+//    /*
+//     * Class under test for IMatrix getPs44()
+//     */
+//    public void testGetPs44() throws Exception{
+//       assertEquals(error,1.0, mat.getPs44(ep.getElement(3,3)), 0);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPs55()
+//     */
+//    public void testGetPs55() throws Exception{
+//       assertEquals(error,1.0, mat.getPs55(ep.getElement(4,4)), 0);
+//    }
+//    
+//    /*
+//     * Class under test for IMatrix getPs66()
+//     */
+//    public void testGetPs66() throws Exception{
+//       assertEquals(error, 2.857142857142857, mat.getPs66(ep.getElement(5,5)), 0);
+//    }
     
     /*
      * Class under test for IMatrix getPs()
