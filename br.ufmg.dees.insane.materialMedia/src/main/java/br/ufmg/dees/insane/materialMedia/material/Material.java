@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.awt.Color;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
@@ -38,11 +37,11 @@ import br.ufmg.dees.insane.util.IMatrix;
  *@since 04/05/2005
  */
 public interface Material {
-
+	
     /** Returns the label of this Material.
 	*@return a The label of this Material.
 	*/
-	public abstract String getLabel()
+	public String getLabel()
 	;
 	
 	
@@ -170,8 +169,5 @@ public interface Material {
 	*/
 	public abstract IMatrix getPuShear(IMatrix e)
 	;
-	
-	
-	
 	
 }

@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.awt.Color;
 import java.io.Serializable;
 import java.util.HashMap;
 
@@ -58,17 +57,21 @@ public class LinearPlasticIsotropic implements Material, Serializable {
 	/** The shear modulus of this Material.*/
 	public final String SHEAR_MODULUS = "SHEAR_MODULUS";
 	
+	/** The shear factor of this Material.*/
+	public final String SHEAR_FACTOR = "SHEAR_FACTOR";
+	
 	/** The coefficient of thermal expansion of this Material. */
 	public final String THERMAL_COEFF = "THERMAL_COEFF";
 	
 	/** The yielding stress of this Material.*/
 	public final String YIELDING = "YIELDING";
-    	
+	
 	/**Constructs a Linear Plastic Isotropic Material and sets its type to "LinearPlasticIsotropic".*/
 	public LinearPlasticIsotropic()
 	{
 		label = "LinearPlasticIsotropic";
 		this.materialValues = new HashMap<String, Double>(4);
+        this.setMaterialValues(this.SHEAR_FACTOR, 1.0);
 	}
 	
 	/**Constructs a Linear Plastic Isotropic Material and sets its type to "LinearPlasticIsotropic", its elasticity modulus to elast, its poisson ratio to ni and its shear modulus to shearmod.*/
@@ -80,6 +83,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
 		this.setMaterialValues(this.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(this.POISSON, ni);
 		this.setMaterialValues(this.YIELDING, fy);
+        this.setMaterialValues(this.SHEAR_FACTOR, 1.0);
 	}
 	
 	/**Constructs a Linear Plastic Isotropic Material and sets its type to "LinearPlasticIsotropic", its elasticity modulus to elast, its poisson ratio to ni, its shear modulus to shearmod and its THERMAL_COEFF.*/
@@ -92,8 +96,9 @@ public class LinearPlasticIsotropic implements Material, Serializable {
 		this.setMaterialValues(this.POISSON, ni);
 		this.setMaterialValues(this.YIELDING, fy);
 		this.setMaterialValues(this.THERMAL_COEFF, thermalcoeff);
+        this.setMaterialValues(this.SHEAR_FACTOR, 1.0);
 	}
-	
+    	
 	  /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues(java.lang.String)
 	 */
@@ -134,6 +139,12 @@ public class LinearPlasticIsotropic implements Material, Serializable {
         Pt.setElement(3,3,this.getMaterialValues(this.SHEAR_MODULUS).doubleValue());
         Pt.setElement(4,4,this.getMaterialValues(this.SHEAR_MODULUS).doubleValue());
         Pt.setElement(5,5,this.getMaterialValues(this.SHEAR_MODULUS).doubleValue());
+        Pt.setElement(3,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(3,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(4,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(4,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(5,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(5,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
         return Pt;
     }
 
@@ -154,6 +165,12 @@ public class LinearPlasticIsotropic implements Material, Serializable {
         Pt.setElement(3,3,getPt44(e.getElement(0,1)));
         Pt.setElement(4,4,getPt55(e.getElement(0,2)));
         Pt.setElement(5,5,getPt66(e.getElement(1,2)));
+        Pt.setElement(3,4,getPt45(e.getElement(0,1)));
+        Pt.setElement(3,5,getPt46(e.getElement(0,1)));
+        Pt.setElement(4,3,getPt54(e.getElement(0,1)));
+        Pt.setElement(4,5,getPt56(e.getElement(0,1)));
+        Pt.setElement(5,3,getPt64(e.getElement(0,1)));
+        Pt.setElement(5,4,getPt65(e.getElement(0,1)));
         return Pt;
     }
     /* (non-Javadoc)
@@ -357,7 +374,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPt45(double e45) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -365,7 +382,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPt46(double e46) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -397,7 +414,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPt54(double e54) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -412,7 +429,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPt56(double e56) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -444,7 +461,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPt64(double e64) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -452,7 +469,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPt65(double e65) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -479,6 +496,12 @@ public class LinearPlasticIsotropic implements Material, Serializable {
         Pt.setElement(3,3,this.getMaterialValues(this.SHEAR_MODULUS).doubleValue());
         Pt.setElement(4,4,this.getMaterialValues(this.SHEAR_MODULUS).doubleValue());
         Pt.setElement(5,5,this.getMaterialValues(this.SHEAR_MODULUS).doubleValue());
+        Pt.setElement(3,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(3,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(4,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(4,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(5,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(5,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
         return Pt;
     }
 
@@ -499,6 +522,12 @@ public class LinearPlasticIsotropic implements Material, Serializable {
         Pt.setElement(3,3,getPt44(e.getElement(0,1)));
         Pt.setElement(4,4,getPt55(e.getElement(0,2)));
         Pt.setElement(5,5,getPt66(e.getElement(1,2)));
+        Pt.setElement(3,4,getPt45(e.getElement(0,1)));
+        Pt.setElement(3,5,getPt46(e.getElement(0,1)));
+        Pt.setElement(4,3,getPt54(e.getElement(0,1)));
+        Pt.setElement(4,5,getPt56(e.getElement(0,1)));
+        Pt.setElement(5,3,getPt64(e.getElement(0,1)));
+        Pt.setElement(5,4,getPt65(e.getElement(0,1)));
         return Pt;
     }
 
@@ -703,7 +732,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPs45(double e45) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -711,7 +740,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPs46(double e46) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -743,7 +772,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPs54(double e54) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -758,7 +787,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPs56(double e56) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -790,7 +819,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPs64(double e64) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -798,7 +827,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPs65(double e65) {
         
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -818,7 +847,13 @@ public class LinearPlasticIsotropic implements Material, Serializable {
         Unload.setElement(2,2,this.getMaterialValues(this.ELASTICITY).doubleValue());
         Unload.setElement(3,3,this.getMaterialValues(this.SHEAR_MODULUS).doubleValue());
         Unload.setElement(4,4,this.getMaterialValues(this.SHEAR_MODULUS).doubleValue());
-        Unload.setElement(5,5,this.getMaterialValues(this.SHEAR_MODULUS).doubleValue());        
+        Unload.setElement(5,5,this.getMaterialValues(this.SHEAR_MODULUS).doubleValue());
+        Unload.setElement(3,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Unload.setElement(3,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Unload.setElement(4,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Unload.setElement(4,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Unload.setElement(5,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Unload.setElement(5,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
         return Unload;
     }
 
@@ -866,58 +901,76 @@ public class LinearPlasticIsotropic implements Material, Serializable {
         return this.materialValues;
     }
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-    
+
 }

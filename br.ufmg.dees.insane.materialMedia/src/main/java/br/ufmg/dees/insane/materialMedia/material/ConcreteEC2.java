@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.awt.Color;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
@@ -907,57 +906,76 @@ public class ConcreteEC2 implements Material {
         return this.materialValues;
     }
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
 }

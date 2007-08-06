@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.awt.Color;
 import java.io.Serializable;
 import java.util.HashMap;
 
@@ -36,14 +35,12 @@ import br.ufmg.dees.insane.util.IMatrix;
  * @since 04/05/2005
  */
 public class LinearElasticIsotropic implements Material, Serializable {
-
+	
 	private static final long serialVersionUID = 1L;
 
 	/** The label of this Material.*/
 	protected String label;
 	
-	private Color color;
-    
     /** The zero value of this Material.*/
     private static final double zero = 0.0001; 
 	
@@ -338,14 +335,14 @@ public class LinearElasticIsotropic implements Material, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt45(double)
      */
-    public double getPt45(double e45) {
+    private double getPt45(double e45) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt46(double)
      */
-    public double getPt46(double e46) {
+    private double getPt46(double e46) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
@@ -373,7 +370,7 @@ public class LinearElasticIsotropic implements Material, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt54(double)
      */
-    public double getPt54(double e54) {
+    private double getPt54(double e54) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
@@ -387,7 +384,7 @@ public class LinearElasticIsotropic implements Material, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt56(double)
      */
-    public double getPt56(double e56) {
+    private double getPt56(double e56) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
@@ -415,14 +412,14 @@ public class LinearElasticIsotropic implements Material, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt64(double)
      */
-    public double getPt64(double e64) {
+    private double getPt64(double e64) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt65(double)
      */
-    public double getPt65(double e65) {
+    private double getPt65(double e65) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
@@ -641,14 +638,14 @@ public class LinearElasticIsotropic implements Material, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs45(double)
      */
-    public double getPs45(double e45) {
+    private double getPs45(double e45) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs46(double)
      */
-    public double getPs46(double e46) {
+    private double getPs46(double e46) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
@@ -676,7 +673,7 @@ public class LinearElasticIsotropic implements Material, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs54(double)
      */
-    public double getPs54(double e54) {
+    private double getPs54(double e54) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
@@ -690,7 +687,7 @@ public class LinearElasticIsotropic implements Material, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs56(double)
      */
-    public double getPs56(double e56) {
+    private double getPs56(double e56) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
@@ -718,14 +715,14 @@ public class LinearElasticIsotropic implements Material, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs64(double)
      */
-    public double getPs64(double e64) {
+    private double getPs64(double e64) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs65(double)
      */
-    public double getPs65(double e65) {
+    private double getPs65(double e65) {
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
@@ -799,57 +796,76 @@ public class LinearElasticIsotropic implements Material, Serializable {
         return this.materialValues;
     }
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
 }

@@ -184,6 +184,7 @@ public class MicroplaneDamage implements Material, Serializable {
         return Pt;
     }
     
+    //COCHAMBRO
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt(br.ufmg.dees.insane.util.IMatrix)
      */
@@ -245,6 +246,7 @@ public class MicroplaneDamage implements Material, Serializable {
         return Pt;
     }
     
+    //COCHAMBRO
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs(br.ufmg.dees.insane.util.IMatrix)
      */
@@ -309,37 +311,49 @@ public class MicroplaneDamage implements Material, Serializable {
         return this.materialValues;
     }
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtVol(IMatrix e) {
 		IMatrix PtVol = new IMatrix(6,6);
 		PtVol.setElement(0,0,getEvTan((e.getElement(0,0)+ e.getElement(1,1)+e.getElement(2,2))/3.0));
@@ -384,23 +398,28 @@ public class MicroplaneDamage implements Material, Serializable {
         return EvTan;
     }
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
 
 }

@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.awt.Color;
 import java.io.Serializable;
 import java.util.HashMap;
 
@@ -58,6 +57,9 @@ public class ConcreteCarreira implements Material, Serializable {
     
     /** The modulus of Poisson of this Material.*/
     public final String POISSON = "POISSON";
+    
+    /** The shear correction coefficient of this Material. */
+    public final String SHEAR_FACTOR = "SHEAR_FACTOR";
     
     /** The coefficient of thermal expansion of this Material. */
     public final String THERMAL_COEFF = "THERMAL_COEFF";
@@ -123,6 +125,12 @@ public class ConcreteCarreira implements Material, Serializable {
         Pt.setElement(3,3,this.getMaterialValues(this.E0).doubleValue()/(2.0*(1+this.getMaterialValues(this.POISSON).doubleValue())));
         Pt.setElement(4,4,this.getMaterialValues(this.E0).doubleValue()/(2.0*(1+this.getMaterialValues(this.POISSON).doubleValue())));
         Pt.setElement(5,5,this.getMaterialValues(this.E0).doubleValue()/(2.0*(1+this.getMaterialValues(this.POISSON).doubleValue())));
+        Pt.setElement(3,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(3,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(4,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(4,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(5,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Pt.setElement(5,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
         return Pt;
     }
 
@@ -143,6 +151,13 @@ public class ConcreteCarreira implements Material, Serializable {
         Pt.setElement(3,3,getPt44(e.getElement(0,1)));
         Pt.setElement(4,4,getPt55(e.getElement(0,2)));
         Pt.setElement(5,5,getPt66(e.getElement(1,2)));
+        Pt.setElement(5,5,getPt66(e.getElement(1,2)));
+        Pt.setElement(3,4,getPt45(e.getElement(0,1)));
+        Pt.setElement(3,5,getPt46(e.getElement(0,1)));
+        Pt.setElement(4,3,getPt54(e.getElement(0,1)));
+        Pt.setElement(4,5,getPt56(e.getElement(0,1)));
+        Pt.setElement(5,3,getPt64(e.getElement(0,1)));
+        Pt.setElement(5,4,getPt65(e.getElement(0,1)));
         return Pt;
     }
 
@@ -355,14 +370,14 @@ public class ConcreteCarreira implements Material, Serializable {
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt45(double)
      */
     private double getPt45(double e45) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt46(double)
      */
     private double getPt46(double e46) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -390,7 +405,7 @@ public class ConcreteCarreira implements Material, Serializable {
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt54(double)
      */
     private double getPt54(double e54) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -404,7 +419,7 @@ public class ConcreteCarreira implements Material, Serializable {
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt56(double)
      */
     private double getPt56(double e56) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -432,14 +447,14 @@ public class ConcreteCarreira implements Material, Serializable {
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt64(double)
      */
     private double getPt64(double e64) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt65(double)
      */
     private double getPt65(double e65) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -466,6 +481,12 @@ public class ConcreteCarreira implements Material, Serializable {
         Ps.setElement(3,3,this.getMaterialValues(this.E0).doubleValue()/(2.0*(1+this.getMaterialValues(this.POISSON).doubleValue())));
         Ps.setElement(4,4,this.getMaterialValues(this.E0).doubleValue()/(2.0*(1+this.getMaterialValues(this.POISSON).doubleValue())));
         Ps.setElement(5,5,this.getMaterialValues(this.E0).doubleValue()/(2.0*(1+this.getMaterialValues(this.POISSON).doubleValue())));
+        Ps.setElement(3,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Ps.setElement(3,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Ps.setElement(4,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Ps.setElement(4,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Ps.setElement(5,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Ps.setElement(5,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
         return Ps;
     }
 
@@ -486,6 +507,12 @@ public class ConcreteCarreira implements Material, Serializable {
         Ps.setElement(3,3,getPs44(e.getElement(0,1)));
         Ps.setElement(4,4,getPt55(e.getElement(0,2)));
         Ps.setElement(5,5,getPt66(e.getElement(1,2)));
+        Ps.setElement(3,4,getPt45(e.getElement(0,1)));
+        Ps.setElement(3,5,getPt46(e.getElement(0,1)));
+        Ps.setElement(4,3,getPt54(e.getElement(0,1)));
+        Ps.setElement(4,5,getPt56(e.getElement(0,1)));
+        Ps.setElement(5,3,getPt64(e.getElement(0,1)));
+        Ps.setElement(5,4,getPt65(e.getElement(0,1)));
         return Ps;
     }
 
@@ -709,14 +736,14 @@ public class ConcreteCarreira implements Material, Serializable {
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs45(double)
      */
     private double getPs45(double e45) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs46(double)
      */
     private double getPs46(double e46) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -744,7 +771,7 @@ public class ConcreteCarreira implements Material, Serializable {
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs54(double)
      */
     private double getPs54(double e54) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -758,7 +785,7 @@ public class ConcreteCarreira implements Material, Serializable {
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs56(double)
      */
     private double getPs56(double e56) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -786,14 +813,14 @@ public class ConcreteCarreira implements Material, Serializable {
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs64(double)
      */
     private double getPs64(double e64) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs65(double)
      */
     private double getPs65(double e65) {
-        return zero;
+    	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
     }
 
     /* (non-Javadoc)
@@ -820,7 +847,13 @@ public class ConcreteCarreira implements Material, Serializable {
         Unload.setElement(2,2,this.getMaterialValues(this.E0).doubleValue());
         Unload.setElement(3,3,this.getMaterialValues(this.E0).doubleValue()/(2.0*(1+this.getMaterialValues(this.POISSON).doubleValue())));
         Unload.setElement(4,4,this.getMaterialValues(this.E0).doubleValue()/(2.0*(1+this.getMaterialValues(this.POISSON).doubleValue())));
-        Unload.setElement(5,5,this.getMaterialValues(this.E0).doubleValue()/(2.0*(1+this.getMaterialValues(this.POISSON).doubleValue())));        
+        Unload.setElement(5,5,this.getMaterialValues(this.E0).doubleValue()/(2.0*(1+this.getMaterialValues(this.POISSON).doubleValue())));
+        Unload.setElement(3,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Unload.setElement(3,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Unload.setElement(4,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Unload.setElement(4,5,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Unload.setElement(5,3,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
+        Unload.setElement(5,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
         return Unload;
     }
 
@@ -847,55 +880,73 @@ public class ConcreteCarreira implements Material, Serializable {
         return this.materialValues;
     }
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPsVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPtVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuDev(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuShear(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuShear(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuVol(br.ufmg.dees.insane.util.IMatrix)
+	 */
 	public IMatrix getPuVol(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
