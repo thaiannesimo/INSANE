@@ -151,7 +151,7 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
     	for(int i = 0; i < n1.getSize(); i++){
     		n.setElement(0, (i*3), n1.getElement(i));
     		n.setElement(1, ((i*3)+1), n1.getElement(i));
-    		n.setElement(1, ((i*3)+2), n1.getElement(i));
+    		n.setElement(2, ((i*3)+2), n1.getElement(i));
     	}
 		return n;
     }

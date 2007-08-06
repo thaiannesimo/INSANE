@@ -116,17 +116,7 @@ public class KirchhoffPlateTest extends TestCase {
     	
     	assertEquals(N, kP.getStateVariableOperator(null,n,c));
     }
-    
-    public void testGetGeometricOperator() {
-    	IMatrix N = new IMatrix(3,8);
-    	N.setZero();
-    	
-    	N.setElement(0,0,0.25);  N.setElement(0,2,0.25);  N.setElement(0,4,0.25);  N.setElement(0,6,0.25);
-    	N.setElement(1,1,0.25);  N.setElement(1,3,0.25);  N.setElement(1,5,0.25);  N.setElement(1,7,0.25);
-    	
-    	assertEquals(N, kP.getGeometricOperator(n));
-    }
-    
+        
     public void testGetDualInternalVariableOperator(){
     	IMatrix D = new IMatrix(3,3);
 		D.setZero();

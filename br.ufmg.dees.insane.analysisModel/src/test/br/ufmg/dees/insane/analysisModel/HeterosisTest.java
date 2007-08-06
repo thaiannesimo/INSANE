@@ -92,13 +92,15 @@ public class HeterosisTest extends TestCase {
     }
 
     public void testGetGeometricOperator(){
-    	IMatrix N = new IMatrix(3, 18);
+    	IMatrix N = new IMatrix(3, 27);
     	N.setZero();
     	
-    	N.setElement(0,0,-0.25);   N.setElement(0,2,0.5);   N.setElement(0,4,-0.25);   N.setElement(0,6,0.5);
-    	N.setElement(0,8,-0.25);   N.setElement(0,10,0.5);  N.setElement(0,12,-0.25);  N.setElement(0,14,0.5);
-    	N.setElement(1,1,-0.25);   N.setElement(1,3,0.5);   N.setElement(1,5,-0.25);   N.setElement(1,7,0.5);
-    	N.setElement(1,9,-0.25);   N.setElement(1,11,0.5);  N.setElement(1,13,-0.25);  N.setElement(1,15,0.5);
+    	N.setElement(0,0,-0.25);    N.setElement(0,3,0.5);   N.setElement(0,6,-0.25);   N.setElement(0,9,0.5);
+    	N.setElement(0,12,-0.25);   N.setElement(0,15,0.5);  N.setElement(0,18,-0.25);  N.setElement(0,21,0.5);
+    	N.setElement(1,1,-0.25);    N.setElement(1,4,0.5);   N.setElement(1,7,-0.25);   N.setElement(1,10,0.5);
+    	N.setElement(1,13,-0.25);   N.setElement(1,16,0.5);  N.setElement(1,19,-0.25);  N.setElement(1,22,0.5);
+    	N.setElement(2,2,-0.25);    N.setElement(2,5,0.5);   N.setElement(2,8,-0.25);   N.setElement(2,11,0.5);
+    	N.setElement(2,14,-0.25);   N.setElement(2,17,0.5);  N.setElement(2,20,-0.25);  N.setElement(2,23,0.5);
     	
     	assertEquals(N, het.getGeometricOperator(n));
     }

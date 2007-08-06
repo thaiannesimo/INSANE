@@ -106,6 +106,17 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		return al;
 	}
 
+    public IMatrix getGeometricOperator(IVector n1) {
+    	IMatrix n = new IMatrix(3, 12);
+    	n.setZero();
+    	for(int i = 0; i < 4; i++){
+    		n.setElement(0, (i*3), n1.getElement(i*3));
+    		n.setElement(1, ((i*3)+1), n1.getElement(i*3));
+    		n.setElement(2, ((i*3)+2), n1.getElement(i*3));
+    	}
+		return n;
+    }
+
 	public ArrayList getDOFLabels() {
 		// TODO Auto-generated method stub
 		return null;

@@ -112,11 +112,12 @@ public class ReissnerMindlinPlateTest extends TestCase {
     }
     
     public void testGetGeometricOperator() {
-    	IMatrix N = new IMatrix(3,8);
+    	IMatrix N = new IMatrix(3,12);
     	N.setZero();
     	
-    	N.setElement(0,0,0.25);  N.setElement(0,2,0.25);  N.setElement(0,4,0.25);  N.setElement(0,6,0.25);
-    	N.setElement(1,1,0.25);  N.setElement(1,3,0.25);  N.setElement(1,5,0.25);  N.setElement(1,7,0.25);
+    	N.setElement(0,0,0.25);  N.setElement(0,3,0.25);  N.setElement(0,6,0.25);  N.setElement(0,9,0.25);
+    	N.setElement(1,1,0.25);  N.setElement(1,4,0.25);  N.setElement(1,7,0.25);  N.setElement(1,10,0.25);
+    	N.setElement(2,2,0.25);  N.setElement(2,5,0.25);  N.setElement(2,8,0.25);  N.setElement(2,11,0.25);
     	
     	assertEquals(N, rMP.getGeometricOperator(n));
     }
