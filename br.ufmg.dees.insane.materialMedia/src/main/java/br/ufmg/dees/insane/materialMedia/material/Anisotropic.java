@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IVector;
 
 /**
 *A class representing an anisotropic material.
@@ -168,22 +169,6 @@ public class Anisotropic implements Material
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-	public IMatrix getPtDev(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public IMatrix getPtShear(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public IMatrix getPtVol(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
 	public IMatrix getPuDev(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
@@ -195,6 +180,12 @@ public class Anisotropic implements Material
 	}
 
 	public IMatrix getPuVol(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getTangComposedProperties(double kv, double kd, IVector kt) {
 		// TODO Auto-generated method stub
 		return null;
 	}

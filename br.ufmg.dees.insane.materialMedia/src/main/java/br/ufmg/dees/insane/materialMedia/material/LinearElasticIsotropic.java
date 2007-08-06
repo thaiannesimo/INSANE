@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IVector;
 
 /** A class representing LinearElasticIsotropic
  * @author CENOURA!!!
@@ -821,30 +822,6 @@ public class LinearElasticIsotropic implements Material, Serializable {
 	}
 
 	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtDev(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getPtDev(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtShear(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getPtShear(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPtVol(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getPtVol(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuDev(br.ufmg.dees.insane.util.IMatrix)
 	 */
 	public IMatrix getPuDev(IMatrix e) {
@@ -864,6 +841,12 @@ public class LinearElasticIsotropic implements Material, Serializable {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuVol(br.ufmg.dees.insane.util.IMatrix)
 	 */
 	public IMatrix getPuVol(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getTangComposedProperties(double kv, double kd, IVector kt) {
 		// TODO Auto-generated method stub
 		return null;
 	}

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IVector;
 
 /**
  *A class representing Material.<p>
@@ -115,18 +116,20 @@ public interface Material {
 	*/
 	public abstract IMatrix getUnload()
 	;
+	/** Returns a matrix with the material tangential volumetric and desviatoric properties.
+	* @param kv The most severe volumetric strain in the history of the microplane.
+	* @param kd The most severe deviatoric strain in the history of the microplane.
+	* @param kt The most severe tangential strain vector in the history of the microplane.
+	* @return a matrix with the material tangential volumetric and desviatoric properties.
+	*/
+	public IMatrix getTangComposedProperties(double kv, double kd, IVector kt);
+	;
 	/** Returns a matrix with the secant material volumetric properties at the informed internal variable e
 	* @param e a matrix representing the material point internal variable.
 	* @return a matrix with the secant material volumetric properties at the informed internal variable e.
 	*/
 	public abstract IMatrix getPsVol(IMatrix e)
-	;
-	/** Returns a matrix with the tangent material volumetric properties at the informed internal variable e
-	* @param e a matrix representing the material point internal variable.
-	* @return a matrix with the tangent material volumetric properties at the informed internal variable e.
-	*/
-	public abstract IMatrix getPtVol(IMatrix e)
-	;
+	;	
 	/** Returns a matrix with the material volumetric properties for unloading path of this Material at the informed internal variable e
 	* @param e a matrix representing the material point internal variable.
 	* @return a matrix with the material volumetric properties for unloading path of this Material at the informed internal variable e.
@@ -138,13 +141,7 @@ public interface Material {
 	* @return a matrix with the secant material deviatoric properties at the informed internal variable e.
 	*/
 	public abstract IMatrix getPsDev(IMatrix e)
-	;
-	/** Returns a matrix with the tangent material deviatoric properties at the informed internal variable e
-	* @param e a matrix representing the material point internal variable.
-	* @return a matrix with the tangent material deviatoric properties at the informed internal variable e.
-	*/
-	public abstract IMatrix getPtDev(IMatrix e)
-	;
+	;	
 	/** Returns a matrix with the material deviatoric properties for unloading path of this Material at the informed internal variable e
 	* @param e a matrix representing the material point internal variable.
 	* @return a matrix with the material deviatoric properties for unloading path of this Material at the informed internal variable e.
@@ -156,13 +153,7 @@ public interface Material {
 	* @return a matrix with the secant material shear properties at the informed internal variable e.
 	*/
 	public abstract IMatrix getPsShear(IMatrix e)
-	;
-	/** Returns a matrix with the tangent material shear properties at the informed internal variable e
-	* @param e a matrix representing the material point internal variable.
-	* @return a matrix with the tangent material shear properties at the informed internal variable e.
-	*/
-	public abstract IMatrix getPtShear(IMatrix e)
-	;
+	;	
 	/** Returns a matrix with the material shear properties for unloading path of this Material at the informed internal variable e
 	* @param e a matrix representing the material point internal variable.
 	* @return a matrix with the material shear properties for unloading path of this Material at the informed internal variable e.
