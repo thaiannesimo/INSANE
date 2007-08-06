@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationMouseComm
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetScaleMouseCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetSpinMouseCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetMatricialShapeCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetUCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetNodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetShowSelectedEquationsCommand;
@@ -63,15 +64,16 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	
 	private Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
 	private Command setShowSelectedEquationsCmd = new SetShowSelectedEquationsCommand(this);
-	private Command fitCmd = new FitCommand(this);
-	private Command setMatricialShapeCmd = new SetMatricialShapeCommand(this);
 	private Command setNodeByNodeEquationsCommand = new SetNodeByNodeEquationsCommand(this);
+	
+	private Command setMatricialShapeCmd = new SetMatricialShapeCommand(this);
+	private Command setUCmd = new SetUCommand(this);
 	
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
 	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
-	
+	private Command fitCmd = new FitCommand(this);
 	private Command zoomInCmd = new ZoomInCommand(this);
 	private Command zoomOutCmd = new ZoomOutCommand(this);
 	
@@ -1322,6 +1324,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	  		btnMatricialShape.addActionListener(this);
   
 	  	toolBarDisplacements.add(btnGetU);
+	  		btnGetU.setCommand(setUCmd);
 	  		btnGetU.removeListeners();
 	  		btnGetU.addActionListener(this);
   

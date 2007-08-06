@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatricialShapeDialog;
 
 //********************************************************************************************************
 	
