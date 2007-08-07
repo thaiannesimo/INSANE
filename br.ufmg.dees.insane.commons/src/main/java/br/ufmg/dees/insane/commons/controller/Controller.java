@@ -35,6 +35,7 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.List;
 
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -154,5 +155,7 @@ public interface Controller {
      */
     public Point pick(Point p);
 
+    
+    public Vertex getBaricenter();
     // *****************************************************************************
 }

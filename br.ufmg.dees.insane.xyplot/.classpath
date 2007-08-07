@@ -8,5 +8,6 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/images/1.0-SNAPSHOT/images-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/junit/junit/3.8.1/junit-3.8.1.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/commons/1.0-SNAPSHOT/commons-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.geo/1.0-SNAPSHOT/model.geo-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

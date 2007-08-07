@@ -64,7 +64,6 @@ public class MoveMouseCommand implements Command {
 	/** The execute method. */
 	public void execute()
 	{
-		((PostpViewState)intFrame.getView().getViewState()).getElementsPlotContoursViewState().setContourMeshStateOnOff(false);
 		intFrame.getView().getDrawingArea().setRepainting(true);
 		
 		IPoint3d p = new IPoint3d(); 

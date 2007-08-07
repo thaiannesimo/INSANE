@@ -28,11 +28,18 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.SelectCommand;
+import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
+import br.ufmg.dees.insane.commons.command.ZoomCommand;
+import br.ufmg.dees.insane.commons.command.ZoomInCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
@@ -64,7 +71,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GaussSelectionComman
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GeneralSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GraphicCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.InformationCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LastZoomCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.MeshStateListCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.MoveCommand;
@@ -80,7 +86,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.RedrawCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ScaleColorsSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SelectCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SetPerspectiveCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SetPlanXYCommand;
@@ -97,11 +102,8 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsElement
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsNodalsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VerticesSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ViewGlobalAxisCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ZoomAllCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ZoomCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ZoomInCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ZoomOutCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.DecimalField;
+
 
 public class InternalInterfacePostp extends InsaneInternalInterface{
 	
@@ -1127,10 +1129,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	public void setInterfaceCommands() {
 		//((SetZoomAutoCommand)this.zoomAutoCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
 		((ZoomCommand)this.zoomCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
-		((ZoomInCommand)this.zoomInCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
-		((ZoomOutCommand)this.zoomOutCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
+		((ZoomInCommand)this.zoomInCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame()); 
+		((ZoomOutCommand)this.zoomOutCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame()); 
 		((FitCommand)this.fitCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
-		((ZoomAllCommand)this.zoomAllCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
+		((ZoomAllCommand)this.zoomAllCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame()); 
 		((LastZoomCommand)this.lastZoomCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
 		((RedrawCommand)this.redrawCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
 		

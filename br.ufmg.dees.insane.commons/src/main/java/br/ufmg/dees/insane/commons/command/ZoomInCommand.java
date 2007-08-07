@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * @author 	Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
+ * @author 	Penna, Samuel & Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
  * @since 	January 2004
  * @version 15/05/2007
  */
@@ -46,7 +46,10 @@ public class ZoomInCommand implements Command {
     private InternalInterface parent;
     
 //  ****************************************************************************
-	
+    public ZoomInCommand() {
+        
+    }
+    
     /** Creates new ZoomInCommand */
     public ZoomInCommand(InternalInterface parent) {
         this.parent = parent;
@@ -79,6 +82,14 @@ public class ZoomInCommand implements Command {
      * Impossible to redo - not implemented.
      */
     public void redo() {}
+
+	public InternalInterface getParent() {
+		return parent;
+	}
+
+	public void setParent(InternalInterface parent) {
+		this.parent = parent;
+	}
 	
 //	****************************************************************************
 }

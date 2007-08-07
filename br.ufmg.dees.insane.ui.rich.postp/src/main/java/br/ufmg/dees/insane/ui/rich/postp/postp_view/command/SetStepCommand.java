@@ -51,7 +51,7 @@ public class SetStepCommand implements Command {
 	private InternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
-	private ArrayList steps;
+	private ArrayList<String> steps;
 
 	/** Creates new GridCommand */
 	public SetStepCommand(JInternalFrame parent) {

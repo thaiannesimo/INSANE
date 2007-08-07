@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.xyplot.xyplot_view.command.SelectCommand;
 
 /** Command which prepares the Interface to receive data to add lines.
  *

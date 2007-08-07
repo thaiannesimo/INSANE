@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.draw.XYPlotAxisDraw;
 import br.ufmg.dees.insane.draw.XYPlotSequenceDraw;
 import br.ufmg.dees.insane.draw.XYTitleDraw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.xyplot.xyplot_model.Axis;
 import br.ufmg.dees.insane.xyplot.xyplot_model.ISequence;
@@ -1381,6 +1382,11 @@ public class XYPlotController implements Controller {
 		this.fit();
 
 	}
+	
+	public Vertex getBaricenter(){
+		return null;
+	}
+	
 //	**************************************************************************************
 
 }// end of this class
