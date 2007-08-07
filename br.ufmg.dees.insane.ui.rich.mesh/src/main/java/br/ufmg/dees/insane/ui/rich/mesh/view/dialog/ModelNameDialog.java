@@ -1,0 +1,208 @@
+/**
+ * Criado em 14/07/2005
+ * Revisado em 20/04/2007
+ * @author Reginaldo Lopes Ferreira
+ */
+
+package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
+
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.ResourceBundle;
+
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.ui.rich.mesh.view.ModelList;
+
+/**
+ * A dialog to read the model and view name <br>
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since november 2006
+ * @version 30/05/2007
+ */
+public class ModelNameDialog extends JDialog implements ActionListener{    
+        
+//-----------------------------------------------------------------------------
+// Campos
+//-----------------------------------------------------------------------------
+
+	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
+    public static final int CANCEL_OPTION = 1;
+    private JButton btn_Ok, btn_Cancel;
+    private boolean existModel;
+    private int option_Button = CANCEL_OPTION;
+    private JTextField txtf_Model;
+    private Container container;
+    private InsaneInterface frame;
+    private ResourceBundle bundle;
+    
+//-----------------------------------------------------------------------------
+//Construtor
+//-----------------------------------------------------------------------------
+    
+    /** The default Constructor. */
+    public ModelNameDialog(JFrame owner)
+    {
+        super(owner, null, true);
+        this.frame = (InsaneInterface)owner;
+        bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+        this.setTitle(bundle.getString("dlgModelName_msg0"));
+        initialize();
+        this.setDimensionComponent(this, new Dimension(240,100));
+      	this.setLocationRelativeTo(null);
+      	this.setVisible(true);
+    }
+    
+//  ****************************************************************************     
+        
+    /** Initializes the components of the dialog. */
+    public void initialize()
+    {   
+        Dimension dimPanel 		= new Dimension(240,35);
+        Dimension dimButtons 	= new Dimension(85,25);
+        Dimension dimTxtFields 	= new Dimension(30,20);
+        Dimension dimLabels 	= new Dimension(40,20);
+        
+        int n_mdl = ModelList.modelList.size() + 1;
+        
+        //----------------------------------------------------------------------
+        // TextFields
+        txtf_Model = new JTextField(bundle.getString("dlgModelName_msg1") + n_mdl,15);
+        this.setDimensionComponent(txtf_Model, dimTxtFields);
+        
+        //----------------------------------------------------------------------
+        // Labels
+        JLabel lblModel = new JLabel(bundle.getString("dlgModelName_msg2"));
+        this.setDimensionComponent(lblModel, dimLabels);
+
+        //----------------------------------------------------------------------
+        // Buttons
+        btn_Ok = new JButton(bundle.getString("btnOk"));
+        this.setDimensionComponent(btn_Ok, dimButtons);
+        btn_Ok.addActionListener(this);
+
+        btn_Cancel = new JButton(bundle.getString("btnCancel"));
+        this.setDimensionComponent(btn_Cancel, dimButtons);
+        btn_Cancel.addActionListener(this);
+        getRootPane().setDefaultButton(btn_Cancel);
+        
+        //----------------------------------------------------------------------
+        // Panels
+        JPanel panel1 = new JPanel();
+        panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+        this.setDimensionComponent(panel1, dimPanel);
+        panel1.add(lblModel);
+        panel1.add(txtf_Model);
+        
+        JPanel panelButtons = new JPanel();
+        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER));
+        this.setDimensionComponent(panelButtons, dimPanel);
+        panelButtons.add(btn_Ok);
+        panelButtons.add(btn_Cancel);
+        
+        //----------------------------------------------------------------------
+        // The Container
+        container = getContentPane();
+        container.setLayout(new BorderLayout());
+        container.add(BorderLayout.CENTER, panel1);
+        container.add(BorderLayout.SOUTH,  panelButtons);
+    }
+    
+//  ****************************************************************************
+  	
+  	/** Sets the dimensions for the components. */
+  	private void setDimensionComponent(Component comp, Dimension dim)
+  	{
+  		comp.setSize(dim);
+  		comp.setPreferredSize(dim);
+  		comp.setMinimumSize(dim);
+  		comp.setMaximumSize(dim);
+  	}    
+    
+//  ****************************************************************************
+    
+  	/** Returns the Model Name. */
+    public String getModelName()
+    {
+    	return this.txtf_Model.getText();
+    }
+   
+//  ****************************************************************************
+    
+    /** Returns the option_button. */
+    public int getOptionButton()
+    {
+    	return this.option_Button;
+    }     
+
+//  ****************************************************************************
+
+    /** The actionPerformed method. */
+    public void actionPerformed(ActionEvent e) {
+        
+        if(e.getSource() == btn_Ok)
+        {
+        	if (modelNameExist() == false)
+        	{
+    			this.setVisible(false);
+    			this.option_Button = OK_OPTION;	
+        	}
+        	else
+        		this.setVisible(true);
+        }
+        else
+        {
+        	this.setVisible(false);
+        	this.option_Button = CANCEL_OPTION;
+        }  
+    }// fim do m�todo actionPerformed
+    
+    
+//  **************************************************************************** 
+    
+    /** Verify if the name of the model already exist. */
+    private boolean modelNameExist()
+    {
+    	this.existModel = false;
+    	ArrayList lista = ModelList.modelList;
+    	
+    	if (lista.size() != 0)
+    	{
+    		for (int i=0; i<lista.size(); i++)
+    		{
+    			GeoPrepModel mdl = ModelList.modelList.get(i);
+    			
+    			if ( mdl.getName().equalsIgnoreCase(txtf_Model.getText()) )
+    			{
+    				
+    				String message = bundle.getString("dlgModelName_msg3");
+    				JOptionPane.showMessageDialog(frame, message, 
+    						bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+    				existModel = true;
+    			}
+    		}// end for
+    	}
+    	return this.existModel;
+
+    }// end modelNameExist()
+//  ****************************************************************************    
+} //end       
+        
+      
+         
+    

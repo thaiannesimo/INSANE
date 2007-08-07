@@ -13,6 +13,7 @@ import java.util.Observable;
 import java.util.ResourceBundle;
 
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
@@ -115,6 +116,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static final long serialVersionUID = 1L;
 	private Locale currentLocale;
 	private static DecimalField dcf_angIncr = new DecimalField();
+	private static DecimalField zCoord = new DecimalField();
 	
 	
     // File Commands 
@@ -416,6 +418,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private static CmdButton btnColors = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
     
     
+	// ToolBar Elevation	
+	private static JToolBar elevToolBar = new JToolBar();
+    
     //private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
     //private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
     //private static CmdButton paste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
@@ -485,7 +490,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	public void setCoord(String x, String y)
 	{
 		InsaneInterface owner = ((InsaneInterface)this.getOwner());
-		owner.setCoord(x, y, "0");
+		owner.setCoord(x, y, zCoord.getText());
 	}	
 	
 //	****************************************************************************
@@ -570,6 +575,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	{
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarFile());
+		tbs.add(getToolBarElev());
 		tbs.add(getToolBarDraw());
 		tbs.add(getToolBarSettings());
 		tbs.add(getToolBarZoom());
@@ -1552,8 +1558,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   			btnZoomPrevious.addActionListener(this);
 
   		return zoomToolBar;
-  	}  	
-
+  	} 
+  	
 //	****************************************************************************  	
 
   	/** Makes the ToolBar GeoTransform with its components. */
@@ -1676,7 +1682,46 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   			btnRotationZ.addActionListener(this);
 
   		return viewToolBar;
-  	} 
+  	}
+  	
+  	
+//	****************************************************************************  	
+
+  	/**  */
+  	private JToolBar getToolBarElev()
+  	{
+  		elevToolBar.removeAll();
+  		elevToolBar.setFloatable(true);
+  		
+  		NumberFormat numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+  		numberFormat.setMaximumFractionDigits(2);
+  		numberFormat.setMinimumFractionDigits(2);
+  		Dimension dim = new Dimension(50,28);
+  		zCoord.setFormat(numberFormat);
+  		zCoord.setColumns(6);
+  		zCoord.setValue(0.00);
+  		zCoord.setSize(dim);
+  		zCoord.setPreferredSize(dim);
+  		zCoord.setMinimumSize(dim);
+  		zCoord.setMaximumSize(dim); 
+  		
+  		//zCoord.setAlignmentX(0.0F);
+  		//zCoord.setAlignmentY(0.0F);
+  		zCoord.setHorizontalAlignment(JTextField.CENTER);
+		zCoord.removeListeners();
+  		zCoord.addActionListener(this); 
+  		
+  		JLabel lbl_zCoord = new JLabel("Z Plane ");
+  		dim = new Dimension(50,28);
+  		lbl_zCoord.setSize(dim);
+  		lbl_zCoord.setPreferredSize(dim);
+  		lbl_zCoord.setMinimumSize(dim);
+  		lbl_zCoord.setMaximumSize(dim);
+  		elevToolBar.add(lbl_zCoord);
+  		elevToolBar.add(zCoord);
+  		
+  		return elevToolBar;
+  	}  	
 
 
 //	****************************************************************************
@@ -1838,6 +1883,14 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   	{
   		return Double.valueOf(dcf_angIncr.getText());
   	}
+  	
+//  ****************************************************************************
+  	
+  	/** Return the current Z coord. */
+  	public double getZCoord()
+  	{
+  		return zCoord.getValue();
+  	}  	
   	
 //  ****************************************************************************
   	
