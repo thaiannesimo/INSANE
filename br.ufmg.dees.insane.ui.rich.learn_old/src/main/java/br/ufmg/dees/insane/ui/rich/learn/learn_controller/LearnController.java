@@ -1163,7 +1163,7 @@ public class  LearnController implements Controller{
 			g.setColor( view.getViewState().parelementColor );
 			if ( (((ParametricElement)eDraw.getRepresents()).getMaterial()) != null ) {
 				//g.setColor( view.getViewState().getColor(index) );
-				g.setColor(((ParametricElement)eDraw.getRepresents()).getMaterial().getColor() );
+			//	g.setColor(((ParametricElement)eDraw.getRepresents()).getMaterial().getColor() );
 			}
 			eDraw.draw(g);
 		}

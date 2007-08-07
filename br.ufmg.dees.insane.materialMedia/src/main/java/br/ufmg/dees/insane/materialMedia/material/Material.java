@@ -25,6 +25,7 @@
 */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.awt.Color;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
@@ -51,12 +52,6 @@ public interface Material {
 	*/
 	public abstract void setLabel(String m)
 	;
-	
-
-//	public abstract Color getColor()
-//	;
-//	
-//	public abstract void setColor(Color color);
     
     /** Returns the material values.
        * @return The material values.
@@ -116,49 +111,29 @@ public interface Material {
 	*/
 	public abstract IMatrix getUnload()
 	;
-	/** Returns a matrix with the material tangential volumetric and desviatoric properties.
+	/** Returns a matrix with the material tangential volumetric, desviatoric and shear properties.
 	* @param kv The most severe volumetric strain in the history of the microplane.
 	* @param kd The most severe deviatoric strain in the history of the microplane.
-	* @param kt The most severe tangential strain vector in the history of the microplane.
-	* @return a matrix with the material tangential volumetric and desviatoric properties.
+	* @param kt The most severe shear strain vector in the history of the microplane.
+	* @return a matrix with the material tangential volumetric, desviatoric and shear properties.
 	*/
-	public IMatrix getTangComposedProperties(double kv, double kd, IVector kt);
+	public IMatrix getTangComposedProperties(double kv, double kd, IVector kt)
 	;
-	/** Returns a matrix with the secant material volumetric properties at the informed internal variable e
-	* @param e a matrix representing the material point internal variable.
-	* @return a matrix with the secant material volumetric properties at the informed internal variable e.
+	/** Returns a matrix with the material secant volumetric, desviatoric and shear properties.
+	* @param kv The most severe volumetric strain in the history of the microplane.
+	* @param kd The most severe deviatoric strain in the history of the microplane.
+	* @param kt The most severe shear strain vector in the history of the microplane.
+	* @return a matrix with the material secant volumetric, desviatoric and shear properties.
 	*/
-	public abstract IMatrix getPsVol(IMatrix e)
+	public IMatrix getSecComposedProperties(double kv, double kd, IVector kt)
 	;	
-	/** Returns a matrix with the material volumetric properties for unloading path of this Material at the informed internal variable e
-	* @param e a matrix representing the material point internal variable.
-	* @return a matrix with the material volumetric properties for unloading path of this Material at the informed internal variable e.
+	/** Returns a matrix with the material unloading volumetric, desviatoric and shear properties.
+	* @param kv The most severe volumetric strain in the history of the microplane.
+	* @param kd The most severe deviatoric strain in the history of the microplane.
+	* @param kt The most severe shear strain vector in the history of the microplane.
+	* @return a matrix with the material unloading volumetric, desviatoric and shear properties.
 	*/
-	public abstract IMatrix getPuVol(IMatrix e)
-	;
-	/** Returns a matrix with the secant material deviatoric properties at the informed internal variable e
-	* @param e a matrix representing the material point internal variable.
-	* @return a matrix with the secant material deviatoric properties at the informed internal variable e.
-	*/
-	public abstract IMatrix getPsDev(IMatrix e)
-	;	
-	/** Returns a matrix with the material deviatoric properties for unloading path of this Material at the informed internal variable e
-	* @param e a matrix representing the material point internal variable.
-	* @return a matrix with the material deviatoric properties for unloading path of this Material at the informed internal variable e.
-	*/
-	public abstract IMatrix getPuDev(IMatrix e)
-	;
-	/** Returns a matrix with the secant material shear properties at the informed internal variable e
-	* @param e a matrix representing the material point internal variable.
-	* @return a matrix with the secant material shear properties at the informed internal variable e.
-	*/
-	public abstract IMatrix getPsShear(IMatrix e)
-	;	
-	/** Returns a matrix with the material shear properties for unloading path of this Material at the informed internal variable e
-	* @param e a matrix representing the material point internal variable.
-	* @return a matrix with the material shear properties for unloading path of this Material at the informed internal variable e.
-	*/
-	public abstract IMatrix getPuShear(IMatrix e)
+	public IMatrix getUnlComposedProperties(double kv, double kd, IVector kt)
 	;
 	
 }

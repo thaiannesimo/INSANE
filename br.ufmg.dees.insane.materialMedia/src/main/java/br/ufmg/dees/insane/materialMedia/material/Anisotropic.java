@@ -131,22 +131,6 @@ public class Anisotropic implements Material
         // TODO Auto-generated method stub
 
     }
-
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getColor()
-//	 */
-//	public Color getColor() {
-//		// TODO Auto-generated method stub
-//		return null;
-//	}
-//
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setColor(java.awt.Color)
-//	 */
-//	public void setColor(Color color) {
-//		// TODO Auto-generated method stub
-//		
-//	}
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
@@ -155,37 +139,20 @@ public class Anisotropic implements Material
         return this.materialValues;
     }
 
-	public IMatrix getPsDev(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public IMatrix getPsShear(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public IMatrix getPsVol(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	public IMatrix getPuDev(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public IMatrix getPuShear(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public IMatrix getPuVol(IMatrix e) {
+	@Override
+	public IMatrix getTangComposedProperties(double kv, double kd, IVector kt) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public IMatrix getTangComposedProperties(double kv, double kd, IVector kt) {
+	public IMatrix getSecComposedProperties(double kv, double kd, IVector kt) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getUnlComposedProperties(double kv, double kd, IVector kt) {
 		// TODO Auto-generated method stub
 		return null;
 	}

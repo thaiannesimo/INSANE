@@ -857,22 +857,6 @@ public class ConcreteCarreira implements Material, Serializable {
         Unload.setElement(5,4,this.getMaterialValues(this.SHEAR_FACTOR).doubleValue());
         return Unload;
     }
-
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getColor()
-//	 */
-//	public Color getColor() {
-//		// TODO Auto-generated method stub
-//		return null;
-//	}
-//
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setColor(java.awt.Color)
-//	 */
-//	public void setColor(Color color) {
-//		// TODO Auto-generated method stub
-//		
-//	}
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
@@ -881,56 +865,20 @@ public class ConcreteCarreira implements Material, Serializable {
         return this.materialValues;
     }
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsDev(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getPsDev(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsShear(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getPsShear(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPsVol(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getPsVol(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuDev(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getPuDev(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuShear(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getPuShear(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPuVol(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getPuVol(IMatrix e) {
+	@Override
+	public IMatrix getTangComposedProperties(double kv, double kd, IVector kt) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public IMatrix getTangComposedProperties(double kv, double kd, IVector kt) {
+	public IMatrix getSecComposedProperties(double kv, double kd, IVector kt) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getUnlComposedProperties(double kv, double kd, IVector kt) {
 		// TODO Auto-generated method stub
 		return null;
 	}
