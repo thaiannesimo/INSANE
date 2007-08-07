@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetScaleMouseCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetSpinMouseCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetWheelMoveMouseCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetMatricialShapeCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetUCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.AutomaticEquationsCommand;
@@ -361,6 +362,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		
 		((LearnView)this.view).getDrawingArea().setClickedCommand(new DoesNothingCommand());
 		((LearnView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+		((LearnView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
 		
 		((LearnView)this.view).getDrawingArea().setGridColor(((LearnViewState)this.view.getViewState()).gridColor);
 		((LearnView)this.view).getDrawingArea().setGrid(((ViewState)this.view.getViewState()).isGridOn());

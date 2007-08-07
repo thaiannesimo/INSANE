@@ -55,12 +55,17 @@ public class DrawingArea extends PrintableGridCanvas {
     protected IView view;
     private Command mouseMovedCmd;
     private Command mouseDraggedCmd;
+    private Command mouseWheelDraggedCmd;
+    private Command mouseRightDraggedCmd;
     private Command mouseClickedCmd;
+    private Command wheelMouseClickedCmd;
     private Command rigthMouseClickedCmd;
     private Command mouseEnteredCmd;
     private Command mouseExitedCmd;
     private Command mousePressedCmd;
     private Command mouseReleasedCmd;
+    private Command mouseWheelReleasedCmd;
+    private Command mouseRightReleasedCmd;
     private Command mouseWheelMovedCmd;
     private boolean repainting = false;
     private Shape shp;
@@ -138,7 +143,14 @@ public class DrawingArea extends PrintableGridCanvas {
         setShape(null);
         this.repaint();
     }
-
+    
+    public void setWheelClickedCommand(Command cmd) {
+        wheelMouseClickedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
+    }
+    
     public void setEnteredCommand(Command cmd) {
         mouseEnteredCmd = cmd;
         setRepainting(false);
@@ -170,13 +182,13 @@ public class DrawingArea extends PrintableGridCanvas {
     public void removeAllCommands() {
         mouseMovedCmd = null;
         mouseDraggedCmd = null;
+        mouseRightDraggedCmd = null;
         mouseClickedCmd = null;
         rigthMouseClickedCmd = null;
         mouseEnteredCmd = null;
         mouseExitedCmd = null;
         mousePressedCmd = null;
         mouseReleasedCmd = null;
-        mouseWheelMovedCmd = null;
         setRepainting(false);
         setShape(null);
         this.repaint();
@@ -241,11 +253,27 @@ public class DrawingArea extends PrintableGridCanvas {
      *            The mouse event.
      */
     public void mouseDragged(MouseEvent e) {
-        if (mouseDraggedCmd != null) {
-        	dCX = e.getX();
-        	dCY = e.getY();
-            mouseDraggedCmd.execute();
-        }
+    	dCX = e.getX();
+    	dCY = e.getY();
+    	switch (e.getModifiers()) {
+		case 16:
+			if(mouseDraggedCmd != null){
+				mouseDraggedCmd.execute();
+			}
+		break;
+		case 8:
+			if(mouseWheelDraggedCmd!= null){
+				mouseWheelDraggedCmd.execute();
+			}
+		break;
+		case 4:
+			if(mouseRightDraggedCmd != null){
+				mouseRightDraggedCmd.execute();
+			}
+		break;
+		default:
+			break;
+		}
     }
 
     /**
@@ -256,16 +284,25 @@ public class DrawingArea extends PrintableGridCanvas {
      *            The mouse event.
      */
     public void mouseClicked(MouseEvent e) {
-        if ((e.getModifiers() & Event.META_MASK) != 0) {
-            if (rigthMouseClickedCmd != null) {
-                rigthMouseClickedCmd.execute();
-            }
-        }
-        else {
-            if (mouseClickedCmd != null) {
-                mouseClickedCmd.execute();
-            }
-        }
+    	switch (e.getButton()) {
+		case MouseEvent.BUTTON1:
+			if(mouseClickedCmd != null){
+				mouseClickedCmd.execute();
+				break;
+			}
+		case MouseEvent.BUTTON2:
+			if(wheelMouseClickedCmd != null){
+				wheelMouseClickedCmd.execute();
+				break;
+			}
+		case MouseEvent.BUTTON3:
+			if(rigthMouseClickedCmd != null){
+				rigthMouseClickedCmd.execute();
+				break;
+			}
+		default:
+			break;
+		}
     }
 
     /**
@@ -333,9 +370,25 @@ public class DrawingArea extends PrintableGridCanvas {
     public void mouseReleased(MouseEvent e) {
     	rCX = e.getX();
     	rCY = e.getY();
-        if (mouseReleasedCmd != null) {
-            mouseReleasedCmd.execute();
-        }
+    	switch (e.getButton()) {
+		case MouseEvent.BUTTON1:
+			if(mouseReleasedCmd != null){
+				mouseReleasedCmd.execute();
+			}
+		break;
+		case MouseEvent.BUTTON2:
+			if(mouseWheelReleasedCmd!= null){
+				mouseWheelReleasedCmd.execute();
+			}
+		break;
+		case MouseEvent.BUTTON3:
+			if(mouseRightReleasedCmd != null){
+				mouseRightReleasedCmd.execute();
+			}
+		break;
+		default:
+			break;
+		}
     }
 
 	public Command getMouseDraggedCmd() {
@@ -388,6 +441,38 @@ public class DrawingArea extends PrintableGridCanvas {
 	
 	public int getWheelRotantion(){
 		return wheelRotantion;
+	}
+
+	public Command getMouseWheelDraggedCmd() {
+		return mouseWheelDraggedCmd;
+	}
+
+	public void setMouseWheelDraggedCmd(Command mouseWheelDraggedCmd) {
+		this.mouseWheelDraggedCmd = mouseWheelDraggedCmd;
+	}
+
+	public Command getMouseRightDraggedCmd() {
+		return mouseRightDraggedCmd;
+	}
+
+	public void setMouseRightDraggedCmd(Command mouseRightDraggedCmd) {
+		this.mouseRightDraggedCmd = mouseRightDraggedCmd;
+	}
+
+	public Command getMouseWheelReleasedCmd() {
+		return mouseWheelReleasedCmd;
+	}
+
+	public void setMouseWheelReleasedCmd(Command mouseWheelReleasedCmd) {
+		this.mouseWheelReleasedCmd = mouseWheelReleasedCmd;
+	}
+
+	public Command getMouseRightReleasedCmd() {
+		return mouseRightReleasedCmd;
+	}
+
+	public void setMouseRightReleasedCmd(Command mouseRightReleasedCmd) {
+		this.mouseRightReleasedCmd = mouseRightReleasedCmd;
 	}
 
 }// End of the Class
