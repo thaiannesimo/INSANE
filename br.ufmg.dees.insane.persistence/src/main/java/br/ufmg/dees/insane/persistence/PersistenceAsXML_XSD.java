@@ -131,21 +131,17 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.CKZProblemDriver;
 import br.ufmg.dees.insane.model.femModel.problemDriver.CowperProblemDriver;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FrameProblemDriver;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearSolidMech;
-import br.ufmg.dees.insane.model.femModel.problemDriver.HCTKirchhoffThinPlate;
-import br.ufmg.dees.insane.model.femModel.problemDriver.HCTProblemDriver;
 import br.ufmg.dees.insane.model.femModel.problemDriver.MZCProblemDriver;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ParametricPhysicallyNonLinearSolidMech;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.problemDriver.RMThinPlateSubstituteShearStrain;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ReissnerMindlinThinPlate;
-import br.ufmg.dees.insane.model.femModel.problemDriver.VeubekeProblemDriver;
 import br.ufmg.dees.insane.shape.BFS;
 import br.ufmg.dees.insane.shape.CKZ;
 import br.ufmg.dees.insane.shape.Cowper;
 import br.ufmg.dees.insane.shape.Cubic1DCart;
 import br.ufmg.dees.insane.shape.H20;
 import br.ufmg.dees.insane.shape.H8;
-import br.ufmg.dees.insane.shape.HCT;
 import br.ufmg.dees.insane.shape.HermiteL2;
 import br.ufmg.dees.insane.shape.L2;
 import br.ufmg.dees.insane.shape.L3;
@@ -166,7 +162,6 @@ import br.ufmg.dees.insane.shape.T10;
 import br.ufmg.dees.insane.shape.T3;
 import br.ufmg.dees.insane.shape.T6;
 import br.ufmg.dees.insane.shape.Tetra4;
-import br.ufmg.dees.insane.shape.Veubeke;
 import br.ufmg.dees.insane.solution.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.DisplacementControl;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
@@ -885,16 +880,6 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 								elm.setShape(model.getShape("CKZ"));
 								elm.setMyProblemDriver(model.getProblemDriver());
 							}
-							else if (attributes.getValue("class").equals("ParametricElement.Triangular.HCT")
-									 || attributes.getValue("class").equals("HCT")) {
-								if (model.getShape("HCT") == null) {
-									shp = new HCT();
-									model.add(shp);
-								}
-								elm = new Triangular();
-								elm.setShape(model.getShape("HCT"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
 							else if (attributes.getValue("class").equals("ParametricElement.Hexahedral.H8")
 									 || attributes.getValue("class").equals("H8")) {
 								if (model.getShape("H8") == null) {
@@ -1003,26 +988,6 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 								}
 								elm = new TriangularThinPlate();
 								elm.setShape(model.getShape("Cowper"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ThinPlateElement.HCT")
-									 || attributes.getValue("class").equals("HCT")) {
-								if (model.getShape("HCT") == null) {
-									shp = new HCT();
-									model.add(shp);
-								}
-								elm = new TriangularThinPlate();
-								elm.setShape(model.getShape("HCT"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ThinPlateElement.Veubeke")
-									 || attributes.getValue("class").equals("Veubeke")) {
-								if (model.getShape("Veubeke") == null) {
-									shp = new Veubeke();
-									model.add(shp);
-								}
-								elm = new ThinPlateElement();
-								elm.setShape(model.getShape("Veubeke"));
 								elm.setMyProblemDriver(model.getProblemDriver());
 							}
 							else if (attributes.getValue("class").equals("FrameElement.Linear1DCart")) {
@@ -1229,15 +1194,6 @@ public class PersistenceAsXML_XSD implements Persistence, Observer {
 							}
 							else if (content.toString().trim().equals("CowperProblemDriver")) {
 								probDriver = new CowperProblemDriver();
-							}
-							else if (content.toString().trim().equals("HCTKirchhoffThinPlate")) {
-								probDriver = new HCTKirchhoffThinPlate();
-							}
-							else if (content.toString().trim().equals("HCTProblemDriver")) {
-								probDriver = new HCTProblemDriver();
-							}
-							else if (content.toString().trim().equals("VeubekeProblemDriver")) {
-								probDriver = new VeubekeProblemDriver();
 							}
 							else if (content.toString().trim().equals("FrameProblemDriver")) {
 								probDriver = new FrameProblemDriver();
