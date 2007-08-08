@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
@@ -260,13 +259,6 @@ public class PlaneStress extends Plane implements Serializable{
 	 */
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
 		return e;
-	}
-
-	public ArrayList getDOFLabels() {
-		ArrayList <String> al = new ArrayList<String>();
-		al.add("Dx");
-		al.add("Dy");
-		return al;
 	}
 
 	public IMatrix getPMatrix() {

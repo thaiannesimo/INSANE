@@ -60,9 +60,9 @@ public class SplitElementDetect extends PolyLineDetector {
 		// TODO Auto-generated method stub
 		// enrItem must be CrackInterior!!!
 		List<XFEMElement> elemList = (List<XFEMElement>) enrItem.getInteractedElements();
-		Iterator itElem = elemList.listIterator();
+		Iterator<XFEMElement> itElem = elemList.listIterator();
 		while(itElem.hasNext()){
-			XFEMElement elem = (XFEMElement) itElem.next();
+			XFEMElement elem = itElem.next();
 			elem.setEnrichmentForMyNodes(enrItem,model);
 		}
 	}

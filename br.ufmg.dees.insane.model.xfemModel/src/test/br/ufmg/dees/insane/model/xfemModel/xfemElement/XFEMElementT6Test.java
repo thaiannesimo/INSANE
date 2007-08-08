@@ -97,10 +97,10 @@ public class XFEMElementT6Test extends TestCase {
 		element.initDegenerations();
 
 		InitialIncidence = "";
-		ArrayList incidenceOut = element.getIncidence();
-		ListIterator nodes = incidenceOut.listIterator();
+		ArrayList<ElementNode> incidenceOut = element.getIncidence();
+		ListIterator<ElementNode> nodes = incidenceOut.listIterator();
 		while(nodes.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			InitialIncidence += node.getLabel()+" ";
 		}
 		
@@ -117,10 +117,10 @@ public class XFEMElementT6Test extends TestCase {
 	public void testGetCCWIncidence() {
 		
 		getccwNodeLabelsTested = "";
-		ArrayList ccwIncidence = element.getCCWIncidence();
-		ListIterator nodes = ccwIncidence.listIterator();
+		ArrayList<ElementNode> ccwIncidence = element.getCCWIncidence();
+		ListIterator<ElementNode> nodes = ccwIncidence.listIterator();
 		while(nodes.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			getccwNodeLabelsTested += node.getLabel()+" ";
 		}
 		assertEquals("TEST CCW GET INCIDENCE FAILED",getccwNodeLabels,getccwNodeLabelsTested);
@@ -133,10 +133,10 @@ public class XFEMElementT6Test extends TestCase {
 		
 		element.setCCWIncidence();
 		setccwNodeLabelsTested = "";
-		ArrayList incidence = element.getIncidence();
-		ListIterator nodes = incidence.listIterator();
+		ArrayList<ElementNode> incidence = element.getIncidence();
+		ListIterator<ElementNode> nodes = incidence.listIterator();
 		while(nodes.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			setccwNodeLabelsTested += node.getLabel()+" ";
 		}
 		assertEquals("TEST CCW SET INCIDENCE FAILED",setccwNodeLabels,setccwNodeLabelsTested);
@@ -208,10 +208,10 @@ public class XFEMElementT6Test extends TestCase {
 		System.out.println("INITIAL INCIDENCE = " + InitialIncidence);
 		
 		String nodeLabels = "";
-		ArrayList incidenceOut = element.getIncidence();
-		ListIterator nodes = incidenceOut.listIterator();
+		ArrayList<ElementNode> incidenceOut = element.getIncidence();
+		ListIterator<ElementNode> nodes = incidenceOut.listIterator();
 		while(nodes.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			nodeLabels += node.getLabel()+" ";
 		}
 		System.out.println("FINAL INCIDENCE = " + nodeLabels);

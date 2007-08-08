@@ -30,7 +30,6 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing analysis model referring to the
@@ -78,13 +77,13 @@ public class HCTKirchhoffPlate extends KirchhoffPlate implements Serializable {
     /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels(int)
 	 */
-    public ArrayList getDOFLabels(int n){
-		ArrayList <PointValues> al = new ArrayList<PointValues>();
-		PointValues spv1 = new StringPointValues();
+    public ArrayList<StringPointValues> getDOFLabels(int n){
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv1 = new StringPointValues();
 	    spv1.addPointValue("Dz");
 	    spv1.addPointValue("Ry");
 	    spv1.addPointValue("Rx");
-		PointValues spv2 = new StringPointValues();
+		StringPointValues spv2 = new StringPointValues();
 	    spv2.addPointValue("Rn");
 		al.add(0,spv1);
 		al.add(1,spv1);
@@ -151,11 +150,6 @@ public class HCTKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		B.add(B3);
 		
 		return B;
-	}
-
-	public ArrayList getDOFLabels() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	public IMatrix getPMatrix() {

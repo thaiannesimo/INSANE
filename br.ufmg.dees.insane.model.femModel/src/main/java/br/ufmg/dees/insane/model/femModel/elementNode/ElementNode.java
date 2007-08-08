@@ -46,7 +46,7 @@ public class ElementNode extends Node implements java.io.Serializable {
 	protected Node node;
 	
 	/** The values of this Node. */
-	protected HashMap elementNodeValues;
+	protected HashMap<String, Object> elementNodeValues;
 	
 	/** The possible keys for the Map. */
 	public static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
@@ -62,12 +62,12 @@ public class ElementNode extends Node implements java.io.Serializable {
      */
     public ElementNode(Node n) {
         super();
-        this.elementNodeValues = new HashMap(3);
+        this.elementNodeValues = new HashMap<String, Object>(3);
         this.node = n;
     }
     
     public ElementNode() {
-        this.elementNodeValues = new HashMap(3);
+        this.elementNodeValues = new HashMap<String, Object>(3);
     }
 	
 	/**
@@ -178,7 +178,7 @@ public class ElementNode extends Node implements java.io.Serializable {
 	 * @return  Returns The elementNodeValues.
 	 * @uml.property  name="elementNodeValues"
 	 */
-	public HashMap getElementNodeValues() {
+	public HashMap<String, Object> getElementNodeValues() {
 		return elementNodeValues;
 	}
 
@@ -187,7 +187,7 @@ public class ElementNode extends Node implements java.io.Serializable {
 	 * @param elementNodeValues  The elementNodeValues to set.
 	 * @uml.property  name="elementNodeValues"
 	 */
-	public void setElementNodeValues(HashMap elementNodeValues) {
+	public void setElementNodeValues(HashMap<String, Object> elementNodeValues) {
 		this.elementNodeValues = elementNodeValues;
 	}
 	

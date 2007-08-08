@@ -57,7 +57,7 @@ public class RMThinPlateSubstituteShearStrain extends ParametricPhysicallyNonLin
 	    stiffnessMatrix.setZero();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
 	    finalStiffnessMatrix.setZero();
-		ListIterator gns = ((ParametricElement)e).getDegenerations().listIterator();
+		ListIterator<Degeneration> gns = ((ParametricElement)e).getDegenerations().listIterator();
 	    AnalysisModel analysisModel = e.getAnalysisModel();
 	    ShapeC0 shape = (ShapeC0)e.getShape();    
 	    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
@@ -65,7 +65,7 @@ public class RMThinPlateSubstituteShearStrain extends ParametricPhysicallyNonLin
 		IMatrix C = this.C(shape,samplingPoints,cartesianNodalCoordsMatrix);
 		IMatrix Bc = this.Bc(analysisModel,shape,samplingPoints,cartesianNodalCoordsMatrix);
 		while(gns.hasNext()) {
-		    Degeneration degeneration = (Degeneration) gns.next();
+		    Degeneration degeneration = gns.next();
 	        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 	        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 	        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);

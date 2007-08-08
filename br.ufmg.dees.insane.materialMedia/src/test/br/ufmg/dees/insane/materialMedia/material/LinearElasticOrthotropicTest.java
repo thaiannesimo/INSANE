@@ -44,13 +44,10 @@ public class LinearElasticOrthotropicTest extends TestCase {
     
     private Material mat; 
     private IMatrix ep; 
-    private String error;
-    
     /*
 	 * @see TestCase#setUp()
 	 */
     public void setUp(){
-    error="BURRO!!!";
     mat = new LinearElasticOrthotropic(2,8,6,.6,.5,.2);
     ep = new IMatrix (6,6);
     ep.setElement(0,0,0.1);

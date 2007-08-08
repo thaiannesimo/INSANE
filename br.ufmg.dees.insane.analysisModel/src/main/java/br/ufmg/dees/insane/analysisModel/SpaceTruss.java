@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -152,9 +151,9 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return t;
 	}
 
-	public ArrayList getDOFLabels(int n) {
-		ArrayList <PointValues> al = new ArrayList<PointValues>();
-		PointValues spv = new StringPointValues();
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = new StringPointValues();
 	    spv.addPointValue("Dx");
 	    spv.addPointValue("Dy");
 	    spv.addPointValue("Dz");
@@ -190,11 +189,6 @@ public class SpaceTruss extends FrameElmAnalysis {
 		//A SpaceTruss element do not accept inclined supports (in this program)
 		IMatrix mat = new IMatrix(6, 6);
 		return (mat);
-	}
-
-	public ArrayList getDOFLabels() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	public IMatrix getPMatrix() {

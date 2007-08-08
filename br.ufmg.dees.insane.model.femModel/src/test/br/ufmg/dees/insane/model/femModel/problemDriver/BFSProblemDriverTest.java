@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A test of class BFSProblemDriver.
  * @author Samir
@@ -53,7 +54,7 @@ public class BFSProblemDriverTest extends TestCase {
 	private PrescribedDegeneration pcs;
 	
 	private BFSKirchhoffPlate am;
-	private ArrayList dl;
+	private ArrayList<StringPointValues> dl;
 	
 	private Node n1;
 	private BooleanPointValues bpv1;
@@ -91,8 +92,8 @@ public class BFSProblemDriverTest extends TestCase {
         bpv1.addPointValue(true);
         bpv1.addPointValue(true);
         bpv1.addPointValue(true);
-        n1.setNodeValues(n1.RESTRAINTS,bpv1);
-        n1.setNodeValues(n1.DOF_LABELS,(PointValues)dl.get(0));
+        n1.setNodeValues(Node.RESTRAINTS,bpv1);
+        n1.setNodeValues(Node.DOF_LABELS,(PointValues)dl.get(0));
         
         n2 = new Node(new IPoint3d(5,0));
         n2.setLabel("2");
@@ -101,8 +102,8 @@ public class BFSProblemDriverTest extends TestCase {
         bpv2.addPointValue(true);
         bpv2.addPointValue(false);
         bpv2.addPointValue(false);
-        n2.setNodeValues(n2.RESTRAINTS,bpv2);
-        n2.setNodeValues(n2.DOF_LABELS,(PointValues)dl.get(1));
+        n2.setNodeValues(Node.RESTRAINTS,bpv2);
+        n2.setNodeValues(Node.DOF_LABELS,(PointValues)dl.get(1));
 
         n3 = new Node(new IPoint3d(5,5));
         n3.setLabel("3");
@@ -111,8 +112,8 @@ public class BFSProblemDriverTest extends TestCase {
         bpv3.addPointValue(true);
         bpv3.addPointValue(true);
         bpv3.addPointValue(true);
-        n3.setNodeValues(n3.RESTRAINTS,bpv3);
-        n3.setNodeValues(n3.DOF_LABELS,(PointValues)dl.get(2));
+        n3.setNodeValues(Node.RESTRAINTS,bpv3);
+        n3.setNodeValues(Node.DOF_LABELS,(PointValues)dl.get(2));
 
         n4 = new Node(new IPoint3d(0,5));
         n4.setLabel("4");
@@ -121,8 +122,8 @@ public class BFSProblemDriverTest extends TestCase {
         bpv4.addPointValue(false);
         bpv4.addPointValue(true);
         bpv4.addPointValue(false);
-        n4.setNodeValues(n4.RESTRAINTS,bpv4);
-        n4.setNodeValues(n4.DOF_LABELS,(PointValues)dl.get(3));
+        n4.setNodeValues(Node.RESTRAINTS,bpv4);
+        n4.setNodeValues(Node.DOF_LABELS,(PointValues)dl.get(3));
         
         shp = new BFS();
         

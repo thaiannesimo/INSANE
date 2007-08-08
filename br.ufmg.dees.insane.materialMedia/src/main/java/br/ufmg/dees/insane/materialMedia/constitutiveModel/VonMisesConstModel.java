@@ -72,7 +72,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#yieldHessian(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel)
      */
-    public IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap hm) {
+    public IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm) {
         double J2 = am.getJ2(s);     
         double seq = Math.sqrt(3.0 * J2);
         double seq3 = seq*seq*seq;
@@ -149,7 +149,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#yieldGradIntVar(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public void yieldGradIntVar(IVector s, IVector q, Material mat, HashMap hm) {
+    public void yieldGradIntVar(IVector s, IVector q, Material mat, HashMap<Object, Object> hm) {
         if(this.getNumInternalVar(mat) > 0)
             ((IVector)(hm.get(this.dFdq))).setElement(0,1.0);
     }
@@ -204,7 +204,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#getInternalVar(br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector getInternalVar(Material mat, HashMap previous, HashMap hm){
+    public IVector getInternalVar(Material mat, HashMap<Object, Object> previous, HashMap<Object, Object> hm){
         if (this.getNumInternalVar(mat) == 0) {
         	IVector alpha = new IVector(((Integer)hm.get(this.DIMA)));
         	return alpha;
@@ -215,7 +215,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#internalVarStress(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public IVector internalVarStress(IVector alpha, Material mat, HashMap hm){
+    public IVector internalVarStress(IVector alpha, Material mat, HashMap<Object, Object> hm){
         if (this.getNumInternalVar(mat) == 0) return null;        
         double H = (mat.getMaterialValues(((VonMises)(mat)).HARDENING_MODULUS).doubleValue());
         IVector q = new IVector(((Integer)hm.get(this.DIMA)));
@@ -237,7 +237,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#plasticModuli(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public IMatrix plasticModuli(IVector alpha, Material mat, HashMap hm){
+    public IMatrix plasticModuli(IVector alpha, Material mat, HashMap<Object, Object> hm){
         if(this.getNumInternalVar(mat) == 0){
         	IMatrix D = new IMatrix(((Integer)hm.get(this.DIMA)), ((Integer)hm.get(this.DIMA)));
         	D.setZero(); 

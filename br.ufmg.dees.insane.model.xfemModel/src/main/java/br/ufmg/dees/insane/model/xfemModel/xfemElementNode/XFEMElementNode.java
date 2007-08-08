@@ -106,8 +106,8 @@ public class XFEMElementNode extends ElementNode {
 	 */
 	@SuppressWarnings("unchecked")
 	public ArrayList<XFEMElement> getElementsThatIbelongTo() {
-		HashMap hm1 = this.getNode().getNodeValues();
-		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		HashMap<String, Object> hm1 = this.getNode().getNodeValues();
+		HashMap<String, Object>  hm2 = (HashMap<String, Object> ) hm1.get("XFEM_NODE_VALUES");
 		ArrayList<XFEMElement> value = (ArrayList<XFEMElement>) hm2.get("ELEMENTS_THAT_I_BELONG_TO");
 		return value;
 		//return this.elementsThatIbelongTo;
@@ -118,8 +118,8 @@ public class XFEMElementNode extends ElementNode {
 	 */
 	@SuppressWarnings("unchecked")
 	public void setElementsThatIbelongTo(XFEMElement element) {
-		HashMap hm1 = this.getNode().getNodeValues();
-		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		HashMap<String, Object>  hm1 = this.getNode().getNodeValues();
+		HashMap<String, Object>  hm2 = (HashMap<String, Object> ) hm1.get("XFEM_NODE_VALUES");
 		ArrayList<XFEMElement> value = (ArrayList<XFEMElement>) hm2.get("ELEMENTS_THAT_I_BELONG_TO");
 		value.add(element);
 		//this.elementsThatIbelongTo.add(element);
@@ -128,9 +128,10 @@ public class XFEMElementNode extends ElementNode {
 	/**
 	 * @return Returns the isUpdated.
 	 */
+	@SuppressWarnings("unchecked")
 	public boolean isUpdated() {
-		HashMap hm1 = this.getNode().getNodeValues();
-		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		HashMap<String, Object>  hm1 = this.getNode().getNodeValues();
+		HashMap<String, Object>  hm2 = (HashMap<String, Object> ) hm1.get("XFEM_NODE_VALUES");
 		Boolean value = (Boolean) hm2.get("IS_UPDATED");
 		return value;
 		//return isUpdated;
@@ -141,8 +142,8 @@ public class XFEMElementNode extends ElementNode {
 	 */
 	@SuppressWarnings("unchecked")
 	public void setUpdated(boolean isUpdated) {
-		HashMap hm1 = this.getNode().getNodeValues();
-		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		HashMap<String, Object>  hm1 = this.getNode().getNodeValues();
+		HashMap<String, Object>  hm2 = (HashMap<String, Object> ) hm1.get("XFEM_NODE_VALUES");
 		Boolean value = isUpdated;
 		hm2.put("IS_UPDATED", value);
 		//this.isUpdated = isUpdated;
@@ -159,9 +160,10 @@ public class XFEMElementNode extends ElementNode {
 	/**
 	 * @return Returns the isEnriched.
 	 */
+	@SuppressWarnings("unchecked")
 	public boolean getIsEnriched() {
-		HashMap hm1 = this.getNode().getNodeValues();
-		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		HashMap<String, Object>  hm1 = this.getNode().getNodeValues();
+		HashMap<String, Object>  hm2 = (HashMap<String, Object> ) hm1.get("XFEM_NODE_VALUES");
 		Boolean value = (Boolean) hm2.get("IS_ENRICHED");
 		return value;
 		//return isEnriched;
@@ -172,8 +174,8 @@ public class XFEMElementNode extends ElementNode {
 	 */
 	@SuppressWarnings("unchecked")
 	public void setIsEnriched(boolean isEnriched) {
-		HashMap hm1 = this.getNode().getNodeValues();
-		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		HashMap<String, Object>  hm1 = this.getNode().getNodeValues();
+		HashMap<String, Object>  hm2 = (HashMap<String, Object> ) hm1.get("XFEM_NODE_VALUES");
 		Boolean value = isEnriched;
 		hm2.put("IS_ENRICHED", value);
 		//this.isEnriched = isEnriched;
@@ -184,8 +186,8 @@ public class XFEMElementNode extends ElementNode {
 	 */
 	@SuppressWarnings("unchecked")
 	public ArrayList<EnrichmentItem> getEnrichmentItemListOfNode() {
-		HashMap hm1 = this.getNode().getNodeValues();
-		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		HashMap<String, Object>  hm1 = this.getNode().getNodeValues();
+		HashMap<String, Object>  hm2 = (HashMap<String, Object> ) hm1.get("XFEM_NODE_VALUES");
 		ArrayList<EnrichmentItem> value = (ArrayList<EnrichmentItem>) hm2.get("ENRICHMENT_ITEM_LIST_OF_NODE");
 		return value;
 		//return enrichmentItemListOfNode;
@@ -196,8 +198,8 @@ public class XFEMElementNode extends ElementNode {
 	 */
 	@SuppressWarnings("unchecked")
 	public void setEnrichmentItemListOfNode(ArrayList<EnrichmentItem> enrichmentItemListOfNode) {
-		HashMap hm1 = this.getNode().getNodeValues();
-		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		HashMap<String, Object>  hm1 = this.getNode().getNodeValues();
+		HashMap<String, Object>  hm2 = (HashMap<String, Object> ) hm1.get("XFEM_NODE_VALUES");
 		ArrayList<EnrichmentItem> value = (ArrayList<EnrichmentItem>) enrichmentItemListOfNode;
 		hm2.put("ENRICHMENT_ITEM_LIST_OF_NODE",value);
 		//this.enrichmentItemListOfNode = enrichmentItemListOfNode;
@@ -210,8 +212,8 @@ public class XFEMElementNode extends ElementNode {
 	 */
 	@SuppressWarnings("unchecked")
 	public void setEnrichmentItemListOfNode(EnrichmentItem enrichmentItem) {
-		HashMap hm1 = this.getNode().getNodeValues();
-		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		HashMap<String, Object>  hm1 = this.getNode().getNodeValues();
+		HashMap<String, Object>  hm2 = (HashMap<String, Object> ) hm1.get("XFEM_NODE_VALUES");
 		ArrayList<EnrichmentItem> value = (ArrayList<EnrichmentItem>) hm2.get("ENRICHMENT_ITEM_LIST_OF_NODE");
 		value.add(enrichmentItem);
 		//this.enrichmentItemListOfNode.add(enrichmentItem);
@@ -223,8 +225,8 @@ public class XFEMElementNode extends ElementNode {
 	 */
 	@SuppressWarnings("unchecked")
 	public void eraseListOfEnrichmentItems(){
-		HashMap hm1 = this.getNode().getNodeValues();
-		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		HashMap<String, Object>  hm1 = this.getNode().getNodeValues();
+		HashMap<String, Object>  hm2 = (HashMap<String, Object> ) hm1.get("XFEM_NODE_VALUES");
 		ArrayList<EnrichmentItem> value = (ArrayList<EnrichmentItem>) hm2.get("ENRICHMENT_ITEM_LIST_OF_NODE");
 		value.clear();
 		//this.enrichmentItemListOfNode.clear();
@@ -251,9 +253,9 @@ public class XFEMElementNode extends ElementNode {
 		}
 		int itEnrItem = 0;
 		int itEnd = this.getEnrichmentItemListOfNode().size();
-		ListIterator liEnrItem = this.getEnrichmentItemListOfNode().listIterator();
+		ListIterator<EnrichmentItem> liEnrItem = this.getEnrichmentItemListOfNode().listIterator();
 		while(liEnrItem.hasNext()){
-			EnrichmentItem eItem = (EnrichmentItem) liEnrItem.next();
+			EnrichmentItem eItem = liEnrItem.next();
 			if(eItem instanceof CrackInterior){
 				itEnrItem = itEnrItem + 1;
 			}
@@ -370,7 +372,6 @@ public class XFEMElementNode extends ElementNode {
 	 * If this Node is enriched, then adds the new
 	 * degrees of freedom at this Node.
 	 */
-	@SuppressWarnings("unchecked")
 	public void update(){
 		if(this.getIsEnriched() == true){
 			// Adds new DOF labels to Node
@@ -383,9 +384,9 @@ public class XFEMElementNode extends ElementNode {
 			stdDofLbls.addAll(node.getNodeValues(Node.DOF_LABELS).getStringPointValue());
 			
 			ArrayList<String> enrDofLbls = new ArrayList<String>();
-			ListIterator myEnrItems = this.getEnrichmentItemListOfNode().listIterator();
+			ListIterator<EnrichmentItem> myEnrItems = this.getEnrichmentItemListOfNode().listIterator();
 			while(myEnrItems.hasNext()){
-				EnrichmentItem myEnrItem = (EnrichmentItem) myEnrItems.next();
+				EnrichmentItem myEnrItem = myEnrItems.next();
 				enrDofLbls.addAll(myEnrItem.getMyEnrichedDofLabels().getStringPointValue());
 			}
 			

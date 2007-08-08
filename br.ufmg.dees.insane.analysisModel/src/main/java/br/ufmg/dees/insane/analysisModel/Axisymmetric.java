@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 
 /**
@@ -332,12 +333,7 @@ public class Axisymmetric implements AnalysisModel, Serializable
 		return null;
 	}
 
-	public ArrayList getDOFLabels(int n) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public ArrayList getDOFLabels() {
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		// TODO Auto-generated method stub
 		return null;
 	}

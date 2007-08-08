@@ -29,7 +29,6 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -133,9 +132,9 @@ public class Beam extends FrameElmAnalysis {
 		return t;
 	}
 
-	public ArrayList getDOFLabels(int n) {
-		ArrayList <PointValues> al = new ArrayList<PointValues>();
-		PointValues spv = new StringPointValues();
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = new StringPointValues();
 	    spv.addPointValue("Dy");
 	    spv.addPointValue("Rz");
 		for(int i=0; i<n; i++) {
@@ -196,11 +195,6 @@ public class Beam extends FrameElmAnalysis {
 		//A Beam element does not accept inclined supports
 		IMatrix mat = new IMatrix(4, 4);
 		return (mat);
-	}
-
-	public ArrayList getDOFLabels() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	public IMatrix getPMatrix() {

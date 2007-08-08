@@ -223,9 +223,9 @@ public class Vertex extends GeometryEntity {
 	public boolean isOnEdge(XFEMElement e){
 		List<IPoint3d> pts = new ArrayList<IPoint3d>();
 		List<ElementNode> nodesList = e.getIncidence();
-		ListIterator nodes = nodesList.listIterator();
+		ListIterator<ElementNode> nodes = nodesList.listIterator();
 		while(nodes.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			IPoint3d p = new IPoint3d(node.getX(),node.getY());
 			pts.add(p);
 		}

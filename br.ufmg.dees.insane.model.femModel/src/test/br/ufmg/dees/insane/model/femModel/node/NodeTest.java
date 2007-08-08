@@ -62,8 +62,8 @@ public class NodeTest extends TestCase {
     public void testPutNodeValues() {
     	for(int i=0; i<b.size(); i++)
     		bpv.addPointValue(b.get(i));
-        n.nodeValues.put(n.RESTRAINTS, bpv);
-        assertEquals(bpv.getBooleanPointValue(0), n.getNodeValues(n.RESTRAINTS).getBooleanPointValue(0));
+        n.nodeValues.put(Node.RESTRAINTS, bpv);
+        assertEquals(bpv.getBooleanPointValue(0), n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(0));
     }
 
 }

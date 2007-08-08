@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
@@ -163,7 +164,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 	 * Gets the Incidence List (Nodes List) of this Element setted in a counter-clock-wise order.
 	 * @return Returns the incidence List of this Element setted in a counter-clock-wise order.
 	 */
-	public abstract ArrayList getCCWIncidence();
+	public abstract ArrayList<ElementNode> getCCWIncidence();
 	
 	/**
 	 * Gets the Incidence Array (Nodes Array)of this Element that hold the label of each node
@@ -180,7 +181,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 	public abstract void setCCWIncidence();
 	
 	@Override
-	public IVector extrapolatesToNodes(ArrayList natCoords, ArrayList value) {
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
 		TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords,value);
 		IMatrix nodeNatCoords = this.Shape.getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
@@ -199,12 +200,12 @@ public abstract class XFEMTriangular extends XFEMElement {
 		// TODO Auto-generated method stub
 		if(model.getCrackPropagation() instanceof CohesiveCrackPropagation){
 			if(enrItem instanceof CrackInterior){
-				ListIterator tips = ((CrackInterior)enrItem).getMyTips().listIterator();
+				ListIterator<CrackTip> tips = ((CrackInterior)enrItem).getMyTips().listIterator();
 				while(tips.hasNext()){
-					CrackTip tip = (CrackTip) tips.next();
+					CrackTip tip = tips.next();
 					if(!tip.isStillInTipElement() && (tip.isOnElementEdge() || tip.isOnNode())){
 						// Enriches all non-conflicting nodes that belongs to this XFEMElement
-						ListIterator nodes = this.getIncidence().listIterator();
+						ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
 						List<XFEMElementNode> tipEdgeNodes = this.getTipEdgeIncidence(tip);
 						while(nodes.hasNext()){
 							XFEMElementNode node = (XFEMElementNode) nodes.next();

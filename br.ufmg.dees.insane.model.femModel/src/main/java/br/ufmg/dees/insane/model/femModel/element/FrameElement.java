@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -285,7 +286,7 @@ public class FrameElement extends Element {
 	}
 
 	@Override
-	public IVector extrapolatesToNodes(ArrayList a, ArrayList d) {
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
 		// TODO Auto-generated method stub
 		return null;
 	}

@@ -14,6 +14,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ParametricPhysicallyNonLinearSolidMech;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentFunction.EnrichmentFunction;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
@@ -110,7 +111,7 @@ public class CohesiveCrackProblemDriver extends
 			dgns2D.add(dgs.get(i));
 		for(int j=lastPosition-1; j<=lastPosition; j++)
 			dgns1D.add(dgs.get(j));
-		ListIterator gns;
+		ListIterator<Degeneration> gns;
 		if(e.isCohesiveCrackSplited())
 			gns = dgns2D.listIterator();
 		else
@@ -119,7 +120,7 @@ public class CohesiveCrackProblemDriver extends
 	    Shape shape = e.getShape();
 	    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		while(gns.hasNext()) {
-		    Degeneration degeneration = (Degeneration) gns.next();
+		    Degeneration degeneration = gns.next();
 	        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 	        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 	        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -145,9 +146,9 @@ public class CohesiveCrackProblemDriver extends
 			cohesiveCrackStiffnessMatrix.setZero();
 			IMatrix cohesiveCrackLocalStiffnessMatrix = new IMatrix(nbOfEnrDOFs,nbOfEnrDOFs);
 			cohesiveCrackLocalStiffnessMatrix.setZero();
-			ListIterator gns1D = dgns1D.listIterator();
+			ListIterator<Degeneration> gns1D = dgns1D.listIterator();
 			while(gns1D.hasNext()){
-				Degeneration degeneration = (Degeneration) gns1D.next();
+				Degeneration degeneration = gns1D.next();
 				IMatrix N = this.getEnrichedNmatrixAt1Ddomain(degeneration, e);
 				IMatrix T = degeneration.mountC();
 				
@@ -160,7 +161,7 @@ public class CohesiveCrackProblemDriver extends
 			}
 			
 			CrackInterior crackInt = null;
-			ListIterator enrItems = e.getEnrichmentItemList().listIterator();
+			ListIterator<EnrichmentItem> enrItems = e.getEnrichmentItemList().listIterator();
 			while(enrItems.hasNext()){
 				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
 				if(enrItem instanceof CrackInterior)
@@ -226,7 +227,7 @@ public class CohesiveCrackProblemDriver extends
 		IMatrix gradPhiGP = null; // gradient of enrichment function at gauss point
 		IMatrix temp = null;
 		double N, dNdX, dNdY, phiGP, dPhidXGP, dPhidYGP;
-		ArrayList nodes = e.getIncidence();
+		ArrayList<ElementNode> nodes = e.getIncidence();
 		for(int i=0; i<nodes.size(); i++){
 			XFEMElementNode node = (XFEMElementNode) nodes.get(i);
 			if(node.getIsEnriched()){
@@ -234,13 +235,13 @@ public class CohesiveCrackProblemDriver extends
 				dNdX = derivedShapeFunction.getElement(0, i);
 				dNdY = derivedShapeFunction.getElement(1, i);
 				
-				ListIterator enrItems = node.getEnrichmentItemListOfNode().listIterator();
+				ListIterator<EnrichmentItem> enrItems = node.getEnrichmentItemListOfNode().listIterator();
 				while(enrItems.hasNext()){
-					EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+					EnrichmentItem enrItem = enrItems.next();
 					
-					ListIterator enrFns = enrItem.getMyEnrichFns().listIterator();
+					ListIterator<EnrichmentFunction> enrFns = enrItem.getMyEnrichFns().listIterator();
 					while(enrFns.hasNext()){
-						EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
+						EnrichmentFunction enrFn = enrFns.next();
 						enrFn.findActiveEnrichmentItem(enrItem);
 						
 						phiGP = enrFn.evaluateYourSelfAt(e, gaussPoint);
@@ -273,7 +274,7 @@ public class CohesiveCrackProblemDriver extends
 		List<Degeneration> dgns = new ArrayList<Degeneration>();
 		for(int i=0; i<lastPosition-1; i++)
 			dgns.add(dgs.get(i));
-		ListIterator gns;
+		ListIterator<Degeneration> gns;
 		if(e.isCohesiveCrackSplited())
 			gns = dgns.listIterator();
 		else
@@ -282,7 +283,7 @@ public class CohesiveCrackProblemDriver extends
 	    Shape shape = e.getShape();
 	    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		while(gns.hasNext()) {
-	        Degeneration degeneration = (Degeneration) gns.next();
+	        Degeneration degeneration = gns.next();
 	        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 	        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 	        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -313,7 +314,7 @@ public class CohesiveCrackProblemDriver extends
 			dgns2D.add(dgs.get(i));
 		for(int j=lastPosition-1; j<=lastPosition; j++)
 			dgns1D.add(dgs.get(j));
-		ListIterator gns;
+		ListIterator<Degeneration> gns;
 		if(e.isCohesiveCrackSplited())
 			gns = dgns2D.listIterator();
 		else
@@ -343,9 +344,9 @@ public class CohesiveCrackProblemDriver extends
 			int nbOfEnrDOFs = e.getNumberOfEnrichedDOFs();
 			IVector cohesiveCrackInternalForce = new IVector(nbOfEnrDOFs);
 			cohesiveCrackInternalForce.zero();
-			ListIterator gns1D = dgns1D.listIterator();
+			ListIterator<Degeneration> gns1D = dgns1D.listIterator();
 			while(gns1D.hasNext()){
-				Degeneration degeneration = (Degeneration) gns1D.next();
+				Degeneration degeneration = gns1D.next();
 				double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 				IPoint3d gPoint = new IPoint3d(naturalCoords[0],naturalCoords[1]);
 		        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -368,9 +369,9 @@ public class CohesiveCrackProblemDriver extends
 			}
 			
 			CrackInterior crackInt = null;
-			ListIterator enrItems = e.getEnrichmentItemList().listIterator();
+			ListIterator<EnrichmentItem> enrItems = e.getEnrichmentItemList().listIterator();
 			while(enrItems.hasNext()){
-				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+				EnrichmentItem enrItem = enrItems.next();
 				if(enrItem instanceof CrackInterior)
 					crackInt = (CrackInterior) enrItem;
 			}
@@ -414,7 +415,7 @@ public class CohesiveCrackProblemDriver extends
 	    double[] naturalCoords = gaussPoint.getRepresentation().getNaturalcoords().toDouble();
 	    IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 	    double n;
-		ArrayList nodes = e.getIncidence();
+		ArrayList<ElementNode> nodes = e.getIncidence();
 		for(int i=0; i<nodes.size(); i++){
 			XFEMElementNode node = (XFEMElementNode) nodes.get(i);
 			if(node.getIsEnriched()){
@@ -435,14 +436,14 @@ public class CohesiveCrackProblemDriver extends
 	    double[] naturalCoords = gaussPoint.getRepresentation().getNaturalcoords().toDouble();
 	    IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 	    double n;
-		ArrayList nodes = e.getIncidence();
+		ArrayList<ElementNode> nodes = e.getIncidence();
 		for(int i=0; i<nodes.size(); i++){
 			XFEMElementNode node = (XFEMElementNode) nodes.get(i);
 			if(node.getIsEnriched()){
-				ListIterator enrItems = node.getEnrichmentItemListOfNode().listIterator();
+				ListIterator<EnrichmentItem> enrItems = node.getEnrichmentItemListOfNode().listIterator();
 				while(enrItems.hasNext()){
-					EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
-					ListIterator enrFns = enrItem.getMyEnrichFns().listIterator();
+					EnrichmentItem enrItem = enrItems.next();
+					ListIterator<EnrichmentFunction> enrFns = enrItem.getMyEnrichFns().listIterator();
 					while(enrFns.hasNext()){
 						EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
 						enrFn.findActiveEnrichmentItem(enrItem);

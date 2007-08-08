@@ -75,7 +75,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
+    public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     	this.check(am,mat);
     	IMatrix pointCoords = new IMatrix(3,1);
         pointCoords.setElement(0,0,((IPoint3d)cv.get(this.COORDS)).x);
@@ -94,7 +94,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
+    public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     	this.check(am,mat);
     	IMatrix pointCoords = new IMatrix(3,1);
         pointCoords.setElement(0,0,((IPoint3d)cv.get(this.COORDS)).x);
@@ -113,7 +113,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
+    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     	this.check(am,mat);
         IMatrix aux = am.getDualInternalVariableOperator(mat.getPs(am.expandTensor(e)));
         return aux.mul(e);
@@ -158,14 +158,14 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountC(AnalysisModel am, Material mat, HashMap cv) {
+    public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     	return null;
     }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
+    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     	this.check(am,mat);
     	IMatrix pointCoords = new IMatrix(3,1);
         pointCoords.setElement(0,0,((IPoint3d)cv.get(this.COORDS)).x);
@@ -235,17 +235,17 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 		}
     }
 
-	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap cv) {
+	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap cv) {
+	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap cv, HashMap pr) {
+	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) {
 		// TODO Auto-generated method stub
 		return null;
 	}

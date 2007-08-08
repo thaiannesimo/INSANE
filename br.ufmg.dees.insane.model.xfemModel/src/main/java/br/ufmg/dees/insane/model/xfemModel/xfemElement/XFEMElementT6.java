@@ -76,7 +76,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		for(int i=0; i<nbNodes; i++){
 			auxIncidence.add((this.getIncidence()).get(i));
 		}
-		ListIterator auxNodes = auxIncidence.listIterator();
+		ListIterator<ElementNode> auxNodes = auxIncidence.listIterator();
 		double xMinor = 1.0e15;
 		double yMinor = 1.0e15;
 		double lastXMinor = 0.0;
@@ -85,7 +85,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		XFEMElementNode minorInitialNode = new XFEMElementNode();
 	
 		while(auxNodes.hasNext()){
-			XFEMElementNode auxNo = (XFEMElementNode) auxNodes.next();
+			ElementNode auxNo = auxNodes.next();
 			if(auxNo.getX() <= xMinor) {
 				lastXMinor = xMinor;
 				lastYMinor = yMinor;
@@ -172,7 +172,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		ArrayList<ElementNode> inciden = this.getCCWIncidence();
 		ArrayList<ElementNode> incid = new ArrayList<ElementNode>();
 		incid.addAll(inciden);
-		ListIterator nodes = incid.listIterator();
+		ListIterator<ElementNode> nodes = incid.listIterator();
 		while(nodes.hasNext()){
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
 			ccwIncid[i] = node.getLabel();
@@ -197,13 +197,13 @@ public class XFEMElementT6 extends XFEMTriangular {
 		// TODO Auto-generated method stub
 		this.setCCWIncidence();
 		IMatrix area = new IMatrix(3,3);
-		ListIterator coordsList = this.getNodalCoords().listIterator();
+		ListIterator<double[]> coordsList = this.getNodalCoords().listIterator();
 		int counter1 = 0;
 		int counter2 = 0;
 		int index = 0;
 		while(coordsList.hasNext()){
 			double[] coords = new double[3];
-			coords = (double[]) coordsList.next();
+			coords = coordsList.next();
 			if(counter1 == counter2){
 				area.setRow(index,coords);
 				index++;

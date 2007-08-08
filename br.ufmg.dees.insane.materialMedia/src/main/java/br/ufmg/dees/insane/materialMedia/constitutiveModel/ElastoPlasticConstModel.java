@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 import java.io.Serializable;
 import java.util.HashMap;
-import java.lang.System;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
@@ -87,7 +86,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCt(AnalysisModel am, Material mat, HashMap hm) throws Exception {
+    public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     	this.check(am,mat);
         if (Math.abs(((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()) <= EP_TOL){
             return (am.getDualInternalVariableOperator(mat.getPt()));
@@ -107,7 +106,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCs(AnalysisModel am, Material mat, HashMap hm) throws Exception {
+    public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
         this.check(am,mat);
         return (am.getDualInternalVariableOperator(mat.getPs()));
     }
@@ -140,14 +139,14 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap mp) {
+    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> mp) {
     	return null;
     }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountC(AnalysisModel am, Material mat, HashMap mp) throws Exception {
+    public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> mp) throws Exception {
     	this.check(am,mat);
         return (am.getDualInternalVariableOperator(mat.getPs()));        
     }
@@ -155,7 +154,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap mp) {
+    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> mp) {
     	return null;
     }
     
@@ -358,7 +357,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /** Returns the matrix of generalized plastic moduli. 
      *@return The matrix of generalized plastic moduli.
      */
-    public abstract IMatrix plasticModuli(IVector alpha, Material mat, HashMap hm);
+    public abstract IMatrix plasticModuli(IVector alpha, Material mat, HashMap<Object, Object> hm);
     
     /** Returns the number of internal variables this constitutive model. 
      *@return The number of internal variables.
@@ -373,19 +372,19 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     /** Returns the internal variables in stress space from a given set of variables in strain space. 
      *@return The internal variables in stress space.
      */
-    public abstract IVector internalVarStress(IVector alpha, Material mat, HashMap hm);
+    public abstract IVector internalVarStress(IVector alpha, Material mat, HashMap<Object, Object> hm);
     
     /** Returns the internal variables in strain space this constitutive model. 
      *@return The internal variables in strain space.
      */
-    public abstract IVector getInternalVar(Material mat, HashMap previous, HashMap hm);
+    public abstract IVector getInternalVar(Material mat, HashMap<Object, Object> previous, HashMap<Object, Object> hm);
     
     /**Returns the Hessian of yield surface w.r.t. the stress components and internal variables in stress space.
      * @param s The stress vector.
      * @param q The internal variables in stress space. 
      * @return Returns the Hessian of yield surface.
      */
-    public abstract IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap hm);        
+    public abstract IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm);        
         
     /** Returns the gradient of yield surface w.r.t. internal variables in stress space. 
      *@return The gradient of yield surface w.r.t. internal variables in stress space.
@@ -432,12 +431,12 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
 		}
     }
 
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap cv) {
+	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap cv) {
+	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}

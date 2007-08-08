@@ -75,12 +75,12 @@ public abstract class ParametricElement extends Element
 	/**Return the nodal state variable of this Paramentric Element.*/
 	public double[] getStateVariables() {
 		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
-		ListIterator nodes = incidence.listIterator();
+		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
 		while(nodes.hasNext()) {
 			int k = 0;
-			ElementNode node = (ElementNode) nodes.next();
-			PointValues pv = node.getNodeValues(node.DOF_LABELS);
+			ElementNode node = nodes.next();
+			PointValues pv = node.getNodeValues(Node.DOF_LABELS);
 			for(int i=0; i<pv.getSize(); i++) {
 				elmNodeStateVariables[k+j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
 				k++;
@@ -133,10 +133,10 @@ public abstract class ParametricElement extends Element
 	public double[][] getDegenerationsDualInternalVariables() throws Exception{
 		Degeneration degeneration;
 		double[][] dgDualInternalVariables = new double[degenerations.size()][(analysisModel.getNumberOfDualInternalVariables())];
-		ListIterator dgs = degenerations.listIterator();
+		ListIterator<Degeneration> dgs = degenerations.listIterator();
 		int i = 0;
 		while(dgs.hasNext()){
-		    degeneration = (Degeneration) dgs.next();
+		    degeneration = dgs.next();
 			for(int j = 0; j < (analysisModel.getNumberOfDualInternalVariables()); j++){
 			    dgDualInternalVariables[i][j] = (double)(this.getDegenerationDualInternalVariables(degeneration)).getElement(j);
 			}
@@ -148,9 +148,9 @@ public abstract class ParametricElement extends Element
 	/** Updates all variables of this element based on the nodal variables state.
 	*/
 	public void update(){
-        ListIterator mps = degenerations.listIterator();
+        ListIterator<Degeneration> mps = degenerations.listIterator();
         while(mps.hasNext()) {
-            Degeneration degeneration = (Degeneration) mps.next();
+            Degeneration degeneration = mps.next();
             degeneration.update();
         }
     }

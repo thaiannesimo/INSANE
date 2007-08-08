@@ -56,12 +56,12 @@ public IMatrix getC(Element e) throws Exception {
     stiffnessMatrix.setZero();
 	IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
     finalStiffnessMatrix.setZero();
-	ListIterator gns = ((ParametricElement)e).getDegenerations().listIterator();
+	ListIterator<Degeneration> gns = ((ParametricElement)e).getDegenerations().listIterator();
     AnalysisModel analysisModel = e.getAnalysisModel();
     Shape shape = e.getShape();    
     IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 	while(gns.hasNext()) {
-	    Degeneration degeneration = (Degeneration) gns.next();
+	    Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
         IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -102,12 +102,12 @@ public IVector getF(Element e) throws MismatchedSizeException, Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 	IVector internalForce = new IVector(numberOfDegreesOfFreedom);
 	internalForce.zero();
-	ListIterator gns = ((ParametricElement)e).getDegenerations().listIterator();
+	ListIterator<Degeneration> gns = ((ParametricElement)e).getDegenerations().listIterator();
     AnalysisModel analysisModel = e.getAnalysisModel();
     Shape shape = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 	while(gns.hasNext()) {
-        Degeneration degeneration = (Degeneration) gns.next();
+        Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
         IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -138,12 +138,12 @@ public IMatrix getIncrementalC(Element e) throws Exception {
 	stiffnessMatrix.setZero();
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
     finalStiffnessMatrix.setZero();
-	ListIterator gns = ((ParametricElement)e).getDegenerations().listIterator();
+	ListIterator<Degeneration> gns = ((ParametricElement)e).getDegenerations().listIterator();
 	AnalysisModel analysisModel = e.getAnalysisModel();
     Shape shape = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 	while(gns.hasNext()) {
-	    Degeneration degeneration = (Degeneration) gns.next();
+	    Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
         IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -177,12 +177,12 @@ public IMatrix getTotalC(Element e) throws Exception {
 	stiffnessMatrix.setZero();
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
     finalStiffnessMatrix.setZero();
-	ListIterator gns = ((ParametricElement)e).getDegenerations().listIterator();
+	ListIterator<Degeneration> gns = ((ParametricElement)e).getDegenerations().listIterator();
 	AnalysisModel analysisModel = e.getAnalysisModel();
     Shape shape = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 	while(gns.hasNext()) {
-	    Degeneration degeneration = (Degeneration) gns.next();
+	    Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
         IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);

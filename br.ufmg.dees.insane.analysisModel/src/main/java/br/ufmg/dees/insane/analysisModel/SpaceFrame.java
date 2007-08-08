@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -88,9 +87,9 @@ public class SpaceFrame extends FrameElmAnalysis {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels(int)
 	 */
-	public ArrayList getDOFLabels(int n) {
-		ArrayList <PointValues> al = new ArrayList<PointValues>();
-		PointValues spv = new StringPointValues();
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = new StringPointValues();
 	    spv.addPointValue("Dx");
 	    spv.addPointValue("Dy");
 	    spv.addPointValue("Dz");
@@ -332,13 +331,6 @@ public class SpaceFrame extends FrameElmAnalysis {
      */
     public int getDominion() {
         return 3;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getIntegrationFactor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix, java.util.ArrayList)
-     */
-    public double getIntegrationFactor(IVector n, IMatrix cN, ArrayList gps) {
-        return 1.0;
     }
 
     /* (non-Javadoc)
@@ -587,11 +579,6 @@ public class SpaceFrame extends FrameElmAnalysis {
 		//A SpaceFrame element do not accept inclined supports (in this program)
 		IMatrix mat = new IMatrix(12, 12);
 		return (mat);
-	}
-
-	public ArrayList getDOFLabels() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	public IMatrix getPMatrix() {

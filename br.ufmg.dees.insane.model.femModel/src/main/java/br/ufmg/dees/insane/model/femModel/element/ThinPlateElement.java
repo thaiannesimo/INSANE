@@ -59,9 +59,9 @@ public class ThinPlateElement extends Element {
 	/** Updates all variables of this element based on the nodal variables state.
 	*/
 	public void update(){
-        ListIterator mps = degenerations.listIterator();
+        ListIterator<Degeneration> mps = degenerations.listIterator();
         while(mps.hasNext()) {
-            Degeneration degeneration = (Degeneration) mps.next();
+            Degeneration degeneration = mps.next();
             degeneration.update();
         }
     }
@@ -157,7 +157,7 @@ public class ThinPlateElement extends Element {
 	}
 
 	@Override
-	public IVector extrapolatesToNodes(ArrayList natCoords, ArrayList value) {
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
 		LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords,value);
 		IMatrix nodeNatCoords = this.Shape.getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());

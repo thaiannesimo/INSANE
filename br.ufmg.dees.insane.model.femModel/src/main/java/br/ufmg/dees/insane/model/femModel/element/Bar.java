@@ -111,7 +111,7 @@ public class Bar extends ParametricElement
 	}
 
 	@Override
-	public IVector extrapolatesToNodes(ArrayList natCoords, ArrayList value) {
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
 		//LagrangeanExtrapolation1D extra = new LagrangeanExtrapolation1D(natCoords,value);
 		IMatrix nodeNatCoords = this.Shape.getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());

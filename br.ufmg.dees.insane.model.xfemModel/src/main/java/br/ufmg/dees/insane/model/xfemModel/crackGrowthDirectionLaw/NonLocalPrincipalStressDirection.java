@@ -126,13 +126,13 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 		IPoint3d cTP = crackTipPoint;
 		double A = (Math.PI * Math.pow(this.getDeclineL(),2))/4.0;
 		double sumW = 0.0;
-		ListIterator elms = elements.listIterator();
+		ListIterator<XFEMElement> elms = elements.listIterator();
 		while(elms.hasNext()){
-			XFEMElement el = (XFEMElement) elms.next();
+			XFEMElement el = elms.next();
 			if(!el.isCohesiveCrackSplited()){
-				ListIterator dgs = el.getDegenerations().listIterator();
+				ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
 				while(dgs.hasNext()){
-					Degeneration dg = (Degeneration) dgs.next();
+					Degeneration dg = dgs.next();
 					IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
 					double w = this.getWeightedFunction(p,cTP);
 					sumW = sumW + (w * A);
@@ -146,9 +146,9 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 		while(elms.hasNext()){
 			XFEMElement el = (XFEMElement) elms.next();
 			if(!el.isCohesiveCrackSplited()){
-				ListIterator dgs = el.getDegenerations().listIterator();
+				ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
 				while(dgs.hasNext()){
-					Degeneration dg = (Degeneration) dgs.next();
+					Degeneration dg = dgs.next();
 					ConstitutiveModel cm = dg.getRepresentation().getCm();
 				    if(cm instanceof LinearElasticConstModel){
 				    	IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());

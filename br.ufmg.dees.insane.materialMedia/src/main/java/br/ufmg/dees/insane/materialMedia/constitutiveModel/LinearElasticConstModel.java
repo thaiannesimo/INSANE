@@ -72,7 +72,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountC(AnalysisModel am, Material mat, HashMap cv) throws Exception {
+    public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     	this.check(am,mat);
         return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -80,7 +80,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
+    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     	this.check(am,mat);
         return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -88,7 +88,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCt(AnalysisModel am, Material mat, HashMap cv) throws Exception {
+    public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     	this.check(am,mat);
     	return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -96,7 +96,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
+    public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     	this.check(am,mat);
     	return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -104,7 +104,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCs(AnalysisModel am, Material mat, HashMap cv) throws Exception {
+    public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     	this.check(am,mat);
     	return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -112,7 +112,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
+    public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     	this.check(am,mat);
     	return am.getDualInternalVariableOperator(mat.getPs());
     }
@@ -120,7 +120,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap cv, HashMap pr) throws Exception {
+    public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
     	this.check(am,mat);
         IVector s = new IVector(e.getSize());
         s.mul(this.mountCs(am, mat, cv), e);
@@ -130,7 +130,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap cv) throws Exception {
+    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     	this.check(am,mat);
         IVector s = new IVector(e.getSize());
         s.mul(this.mountCs(am, mat, cv), e);
@@ -179,19 +179,19 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
      */
-    public void update(HashMap previous, HashMap vm) {
+    public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public void init(HashMap previous, HashMap cv, AnalysisModel am, Material mat) {
+    public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public void init(HashMap previous, HashMap cv, ContinuousPointModel am, Material mat) {
+    public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
     }
     
     /* (non-Javadoc)

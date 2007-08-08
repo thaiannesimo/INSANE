@@ -30,7 +30,6 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing analysis model referring to the
@@ -96,9 +95,9 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
     /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels(int)
 	 */
-    public ArrayList getDOFLabels(int n){
-		ArrayList <PointValues> al = new ArrayList<PointValues>();
-		PointValues spv = new StringPointValues();
+    public ArrayList<StringPointValues> getDOFLabels(int n){
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = new StringPointValues();
 	    spv.addPointValue("Dz");
 	    spv.addPointValue("Rx");
 	    spv.addPointValue("Ry");
@@ -106,11 +105,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 			al.add(i,spv);
 		}
 		return al;
-	}
-
-	public ArrayList getDOFLabels() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	public IMatrix getPMatrix() {

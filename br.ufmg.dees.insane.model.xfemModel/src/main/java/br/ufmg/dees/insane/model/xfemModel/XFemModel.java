@@ -32,6 +32,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.CrackGrowthDirectionLaw;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.CrackGrowthIncrementLaw;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentFunction.EnrichmentFunction;
@@ -122,9 +123,9 @@ public class XFemModel extends FemModel {
 	}
 	
 	public EnrichmentFunction getEnrichmentFunctionLabel(String label){
-		ListIterator enrFns = this.getEnrichmentFunctionList().listIterator();
+		ListIterator<EnrichmentFunction> enrFns = this.getEnrichmentFunctionList().listIterator();
 		while(enrFns.hasNext()){
-			EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
+			EnrichmentFunction enrFn = enrFns.next();
 			if(enrFn.getLabel().equals(label)){
 				return (enrFn);
 			}
@@ -242,9 +243,9 @@ public class XFemModel extends FemModel {
 	 * @return
 	 */
 	public EnrichmentItem getEnrichmentItem(String label){
-		ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+		ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
 		while(enrItems.hasNext()){
-			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+			EnrichmentItem enrItem = enrItems.next();
 			if(enrItem.getLabel().equals(label))
 				return enrItem;
 		}
@@ -275,9 +276,9 @@ public class XFemModel extends FemModel {
 	 * @return
 	 */
 	public GeometryEntity getGeoEntity(String label){
-		ListIterator geoEntities = this.getGeoEntityList().listIterator();
+		ListIterator<GeometryEntity> geoEntities = this.getGeoEntityList().listIterator();
 		while(geoEntities.hasNext()){
-			GeometryEntity geoEnt = (GeometryEntity) geoEntities.next();
+			GeometryEntity geoEnt = geoEntities.next();
 			if(geoEnt.getLabel().equals(label))
 				return(geoEnt);
 		}
@@ -316,9 +317,9 @@ public class XFemModel extends FemModel {
 	 * not with crack tips.
 	 */
 	public void treatMeshGeoInteractionPhase1(){
-		ListIterator elms = this.getElementsList().listIterator();
+		ListIterator<Element> elms = this.getElementsList().listIterator();
 		while(elms.hasNext()){
-			XFEMElement e = (XFEMElement) elms.next();
+			XFEMElement e = (XFEMElement)elms.next();
 			e.treatGeoMeshInteraction(this.getEnrichmentItemList());
 		}
 	}
@@ -327,9 +328,9 @@ public class XFemModel extends FemModel {
 	 * This method find out elements interacted with the discontinuities.
 	 */
 	public void treatMeshGeoInteractionPhase2(){
-		ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+		ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
 		while(enrItems.hasNext()){
-			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+			EnrichmentItem enrItem = enrItems.next();
 			if(enrItem instanceof CrackInterior){
 				CrackInterior crackInt = (CrackInterior) enrItem;
 				crackInt.treatMeshGeoInteractionForMyTips();
@@ -342,9 +343,9 @@ public class XFemModel extends FemModel {
 	 * mesh-geo interaction
 	 */
 	public void treatEnrichment(){
-		ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+		ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
 		while(enrItems.hasNext()){
-			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+			EnrichmentItem enrItem = enrItems.next();
 			enrItem.treatEnrichment(this);
 		}
 	}
@@ -378,9 +379,9 @@ public class XFemModel extends FemModel {
 			CohesiveCrackPropagation crackPropagation = (CohesiveCrackPropagation)this.getCrackPropagation();
 			
 			XFEMElement currentTipElm = null;
-			ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+			ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
 			while(enrItems.hasNext()){
-				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+				EnrichmentItem enrItem = enrItems.next();
 				if(enrItem instanceof CrackTip){
 					int lastIndex = ((CrackTip)enrItem).getInteractedElements().size() - 1;
 					currentTipElm = ((CrackTip)enrItem).getInteractedElements().get(lastIndex);	
@@ -395,9 +396,9 @@ public class XFemModel extends FemModel {
 			// Compute Stress Intensity Factor... and
 			
 			// ...Update Enrichment
-			ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+			ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
 			while(enrItems.hasNext()){
-				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+				EnrichmentItem enrItem = enrItems.next();
 				enrItem.updateEnrichment(this);
 			}
 		}

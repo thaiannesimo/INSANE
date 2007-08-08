@@ -167,9 +167,9 @@ public abstract class EnrichmentItem implements java.io.Serializable{
 	 */
 	public void setMyEnrichFns(List<EnrichmentFunction> myEnrichFns) {
 		this.myEnrichFns = myEnrichFns;
-		ListIterator it = this.myEnrichFns.listIterator();
+		ListIterator<EnrichmentFunction> it = this.myEnrichFns.listIterator();
 		while(it.hasNext()){
-			EnrichmentFunction enrFn = (EnrichmentFunction) it.next();
+			EnrichmentFunction enrFn = it.next();
 			enrFn.setMyEnrItem(this);
 		}
 	}
@@ -296,12 +296,12 @@ public abstract class EnrichmentItem implements java.io.Serializable{
 	 */
 	public PointValues getMyEnrichedDofLabels(){
 		PointValues myEnrichedDofLabels = new StringPointValues();
-		ListIterator enrFns = this.getMyEnrichFns().listIterator();
+		ListIterator<EnrichmentFunction> enrFns = this.getMyEnrichFns().listIterator();
 		while(enrFns.hasNext()){
-			EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
-			ListIterator enrFnDofLbls = enrFn.getEnrichedDofLabels().getStringPointValue().listIterator();
+			EnrichmentFunction enrFn = enrFns.next();
+			ListIterator<String> enrFnDofLbls = enrFn.getEnrichedDofLabels().getStringPointValue().listIterator();
 			while(enrFnDofLbls.hasNext()){
-				String enrFnDofLbl = (String) enrFnDofLbls.next();
+				String enrFnDofLbl = enrFnDofLbls.next();
 				String myEnrDofLbl = new String();
 				myEnrDofLbl = myEnrDofLbl.concat(enrFnDofLbl).concat(" ").concat(this.getLabel());
 				myEnrichedDofLabels.addPointValue(myEnrDofLbl);

@@ -223,6 +223,7 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 	*@param elm The FrameElement whose local equivalent nodal force vector is desired.
 	*@return The local equivalent nodal force vector of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@SuppressWarnings("unchecked")
 	public IVector localEquivalentForceVector(FrameElement elm) {
 		int ndf = elm.getNumberOfDegreesOfFreedom();
 		int ndfByNode = elm.getAnalysisModel().getDOFLabels(1).size();
@@ -254,9 +255,9 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		
 		//Calculating equivalent forces for elmPointForces
 		PointForce elmPF;
-		ListIterator elmPFs = ((ArrayList)elm.getElementValues().get(FrameElement.ELM_POINT_FORCES)).listIterator();
+		ListIterator<PointForce> elmPFs = ((ArrayList<PointForce>)elm.getElementValues().get(FrameElement.ELM_POINT_FORCES)).listIterator();
 		while (elmPFs.hasNext()) {
-			elmPF = (PointForce) elmPFs.next();
+			elmPF = elmPFs.next();
 			
 			//Setting the values for vector a: (fe = N * a)
 			for (int i=0; i<ndfByNode; i++) {
@@ -277,9 +278,9 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		ElementForce bf;
 		PointForce pf1;
 		PointForce pf2;
-		ListIterator bfs = ((ArrayList)elm.getElementValues().get(FrameElement.ELM_LINE_FORCES)).listIterator();
+		ListIterator<ElementForce> bfs = ((ArrayList)elm.getElementValues().get(FrameElement.ELM_LINE_FORCES)).listIterator();
 		while (bfs.hasNext()) {
-			bf = (ElementForce) bfs.next();
+			bf = bfs.next();
 			pf1 = (PointForce) bf.getPointForcesList().get(0);
 			pf2 = (PointForce) bf.getPointForcesList().get(1);
 			

@@ -85,9 +85,9 @@ public class CrackInterior extends EnrichmentItem {
 	 */
 	public void setMyTips(List<CrackTip> myTips) {
 		this.myTips = myTips;
-		ListIterator tips = myTips.listIterator();
+		ListIterator<CrackTip> tips = myTips.listIterator();
 		while(tips.hasNext()){
-			CrackTip tip = (CrackTip) tips.next();
+			CrackTip tip = tips.next();
 			tip.setMyCrackInterior(this);
 		}
 	}
@@ -191,13 +191,13 @@ public class CrackInterior extends EnrichmentItem {
 	 */
 	public void treatMeshGeoInteractionForMyTips(){
 		List<XFEMElement> interactedElems = this.getInteractedElements();
-		ListIterator tips = this.getMyTips().listIterator();
+		ListIterator<CrackTip> tips = this.getMyTips().listIterator();
 		CrackTip tip;
 		
 		while(tips.hasNext()){
 			XFEMElement tipElem = null;
 			// Verifies the crack tip is inside the interacted element.
-			tip = (CrackTip) tips.next();
+			tip = tips.next();
 			for(int i=0; i<interactedElems.size(); i++){
 				if(tip.interactsWith((XFEMElement)interactedElems.get(i))){
 					tipElem = (XFEMElement) interactedElems.get(i);
@@ -207,9 +207,9 @@ public class CrackInterior extends EnrichmentItem {
 			// Verifies the crack tip is inside one interacted element neighbor.
 			if(tipElem == null){
 				List<XFEMElement> allNeighbors = new ArrayList<XFEMElement>();
-				ListIterator interacElms = interactedElems.listIterator();
+				ListIterator<XFEMElement> interacElms = interactedElems.listIterator();
 				while(interacElms.hasNext()){
-					XFEMElement interacElm = (XFEMElement) interacElms.next();
+					XFEMElement interacElm = interacElms.next();
 					allNeighbors.addAll(interacElm.getMyNeighbors());
 				}
 				Collection<XFEMElement> neighbors = new HashSet<XFEMElement>(allNeighbors);
@@ -247,16 +247,16 @@ public class CrackInterior extends EnrichmentItem {
 				boolean found = false;
 				
 				List<XFEMElement> allNeighbors = new ArrayList<XFEMElement>();
-				ListIterator interacElms = interactedElems.listIterator();
+				ListIterator<XFEMElement> interacElms = interactedElems.listIterator();
 				while(interacElms.hasNext()){
-					XFEMElement interacElm = (XFEMElement) interacElms.next();
+					XFEMElement interacElm = interacElms.next();
 					allNeighbors.addAll(interacElm.getMyNeighbors());
 				}
 				Collection<XFEMElement> neighbors = new HashSet<XFEMElement>(allNeighbors);
 				List<XFEMElement> interactedNeighbors = new ArrayList<XFEMElement>(neighbors);
-				ListIterator interacNeigh = interactedNeighbors.listIterator();
+				ListIterator<XFEMElement> interacNeigh = interactedNeighbors.listIterator();
 				while((!found) && (interacNeigh.hasNext())){
-					XFEMElement e = (XFEMElement) interacNeigh.next();
+					XFEMElement e = interacNeigh.next();
 					if(e.isOnEdge(p)){
 						tipElem = e;
 						found = true;
@@ -305,9 +305,9 @@ public class CrackInterior extends EnrichmentItem {
 	 * @param e The provided XFEMElement e.
 	 */
 	public void treatMeshGeoInteraction(XFEMElement e){
-		ListIterator cTips = this.getMyTips().listIterator();
+		ListIterator<CrackTip> cTips = this.getMyTips().listIterator();
 		while(cTips.hasNext()){
-			CrackTip cTip = (CrackTip) cTips.next();
+			CrackTip cTip = cTips.next();
 			Vertex tip = cTip.getTip();
 			if(this.interactsWith(e) && tip.isInside(e)){
 				e.isEnrichedWith(this);

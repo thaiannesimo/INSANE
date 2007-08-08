@@ -83,7 +83,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountC(AnalysisModel am, Material mat, HashMap cv) {
+	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		//double loadFunction = this.getLoadFunction(cv);
 		if((Boolean)cv.get(this.ISLOADING))
@@ -95,7 +95,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap cv) {
+	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		IMatrix T = new IMatrix(2,2);
 		T.setZero();
@@ -113,7 +113,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap cv) {
+	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		IMatrix T = new IMatrix(2,2);
 		T.setZero();
@@ -131,7 +131,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap cv) {
+	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -139,7 +139,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap cv) {
+	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -147,7 +147,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap cv) {
+	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -156,7 +156,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
 	public IVector mountDualInternalVariableVector(IVector e,
-			ContinuousPointModel am, Material mat, HashMap cv) {
+			ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -202,7 +202,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel, br.ufmg.dees.insane.materialMedia.material.Material)
 	 */
-	public void init(HashMap previous, HashMap cv, ContinuousPointModel am,
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am,
 			Material mat) {
 		// TODO Auto-generated method stub
 	}
@@ -215,7 +215,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @param cv The provided constitutive variables Map.
 	 * @return The value of load function associated with load increment.
 	 */
-	public double getLoadFunction(HashMap cv){
+	public double getLoadFunction(HashMap<Object, Object> cv){
 		double normalCrackDisplacement = this.getCohesiveCrackDisplacements(cv).getElement(0);
 		double kapa = this.getKapa(cv);
 		double loadFunction = normalCrackDisplacement - kapa;
@@ -242,7 +242,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @return The local displacements associated with 
 	 * cohesive crack surfaces separation.
 	 */
-	public IVector getCohesiveCrackDisplacements(HashMap cv){
+	public IVector getCohesiveCrackDisplacements(HashMap<Object, Object> cv){
 		return (IVector) cv.get(this.COHESIVE_CRACK_DISPLACEMENTS);
 	}
 	
@@ -265,7 +265,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @return The normal displacement associated with 
 	 * cohesive crack surfaces separation.
 	 */
-	public double getKapa(HashMap cv){
+	public double getKapa(HashMap<Object, Object> cv){
 		return (Double) cv.get(this.KAPA);
 	}
 	
@@ -284,7 +284,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @param cv The provided constitutive variables Map.
 	 * @return The initial crack shear stiffness. 
 	 */
-	public double getInitialCrackShearStiffness(HashMap cv){
+	public double getInitialCrackShearStiffness(HashMap<Object, Object> cv){
 		return (Double) cv.get(this.INITIAL_CRACK_SHEAR_STIFFNESS);
 	}
 

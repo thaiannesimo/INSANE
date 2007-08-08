@@ -56,7 +56,7 @@ public class TriangularThinPlate extends ThinPlateElement{
 
 	
 	@Override
-	public IVector extrapolatesToNodes(ArrayList natCoords, ArrayList value) {
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
 		TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords,value);
 		IMatrix nodeNatCoords = this.Shape.getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());

@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 
 /**
@@ -200,9 +201,9 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public ElementNode getNode(String a) {
 		ElementNode node;
-		ListIterator nodes = incidence.listIterator();
+		ListIterator<ElementNode> nodes = incidence.listIterator();
 		while (nodes.hasNext()) {
-			node = (ElementNode) nodes.next();
+			node = nodes.next();
 			if (node.getNode().getLabel() == a) {
 				return (node);
 			};
@@ -248,9 +249,9 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The degeneration with the specified label.
 	 */
 	public Degeneration getDegeneration(String label) {
-	    ListIterator degenerations = this.getDegenerations().listIterator();
+	    ListIterator<Degeneration> degenerations = this.getDegenerations().listIterator();
 	    while (degenerations.hasNext()) {
-		    Degeneration dg = (Degeneration) degenerations.next();
+		    Degeneration dg = degenerations.next();
 		    if (dg.getLabel().equals(label)) {
 		        return dg;
 		    }
@@ -275,7 +276,7 @@ public abstract class Element implements java.io.Serializable {
 	 * @param d The values of a set of points.
 	 * @return values The extrapolated values to the element nodes.
 	 */
-	public abstract IVector extrapolatesToNodes(ArrayList a,ArrayList d);
+	public abstract IVector extrapolatesToNodes(ArrayList<INaturalCoords> a,ArrayList<Double> d);
 	
 	/** 
 	 * Updates all variables of this element based on the nodal variables state.
@@ -287,9 +288,9 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public void init(){
 		this.initDegenerations();
-		ListIterator dgs = this.degenerations.listIterator();
+		ListIterator<Degeneration> dgs = this.degenerations.listIterator();
 		while(dgs.hasNext()){
-			Degeneration dgn = (Degeneration)dgs.next();
+			Degeneration dgn = dgs.next();
 			dgn.init();
 		}
 		this.setDOFLabels();
@@ -395,11 +396,11 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The number of degrees of freedom.
 	 */
 	public int getNumberOfDegreesOfFreedom() {
-		ListIterator nds = this.getIncidence().listIterator();
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int ndf = 0;
 		while (nds.hasNext()) 
 		{
-			Node node = (Node) nds.next();
+			Node node = nds.next();
 			ndf += node.getNumberOfDegreesOfFreedom();
 		}
 		return ndf;
@@ -411,11 +412,11 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	 public IMatrix getCartesianNodalCoordsMatrix(){
 			IMatrix cN = new IMatrix(this.getIncidence().size(),this.getAnalysisModel().getDominion());
-			ListIterator nds = this.getIncidence().listIterator();
+			ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 			int position = 0;
 			while (nds.hasNext()) 
 			{
-				Node node = (Node) nds.next();
+				Node node = nds.next();
 				for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
 				    cN.setElement((position),i,node.getCoords()[i]);
 	            }	
@@ -430,10 +431,10 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public IVector getCartesianNodalCoordsVector(){
 		IVector elmNodeCoords = new IVector(3*this.getIncidence().size());
-		ListIterator nodes = incidence.listIterator();
+		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
 		while(nodes.hasNext()) {
-			ElementNode node = (ElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			for(int i=0; i< 3; i++) {
 				elmNodeCoords.setElement(i+j,node.getCoords()[i]);
 			}
@@ -450,8 +451,8 @@ public abstract class Element implements java.io.Serializable {
 	public abstract double getElmCoefficient();
 	
 	private void setDOFLabels() {
-		ArrayList nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
-		ListIterator dofLabels = incidence.listIterator();
+		ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
+		ListIterator<ElementNode> dofLabels = incidence.listIterator();
 		int i = 0;
         while (dofLabels.hasNext()) {
         	dofLabels.next();
@@ -489,12 +490,12 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public double[] getStateVariables() {
 		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
-		ListIterator nodes = incidence.listIterator();
+		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
 		while(nodes.hasNext()) {
 			int k = 0;
-			ElementNode node = (ElementNode) nodes.next();
-			PointValues pv = node.getNodeValues(node.DOF_LABELS);
+			ElementNode node = nodes.next();
+			PointValues pv = node.getNodeValues(Node.DOF_LABELS);
 			for(int i=0; i<pv.getSize(); i++) {
 				elmNodeStateVariables[k+j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
 				k++;
@@ -588,7 +589,7 @@ public abstract class Element implements java.io.Serializable {
 		}
 		IMatrix values = new IMatrix(this.analysisModel.getNumberOfInternalVariables(),this.incidence.size());
 		for (int i = 0; i < allValues.getNumRow(); i++) {
-			ArrayList a = allValues.getRow(i);
+			ArrayList<Double> a = allValues.getRow(i);
 			IVector extrapolated = extrapolatesToNodes(coords,a);
 			values.setRow(i,extrapolated);
 		}
@@ -614,7 +615,7 @@ public abstract class Element implements java.io.Serializable {
 		}
 		IMatrix values = new IMatrix(this.analysisModel.getNumberOfInternalVariables(),this.incidence.size());
 		for (int i = 0; i < allValues.getNumRow(); i++) {
-			ArrayList a = allValues.getRow(i);
+			ArrayList<Double> a = allValues.getRow(i);
 			IVector extrapolated = extrapolatesToNodes(coords,a);
 			values.setRow(i,extrapolated);
 		}
@@ -648,10 +649,10 @@ public abstract class Element implements java.io.Serializable {
 	 * @throws Exception 
 	 */
 	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
-		Set keys = ((Node)this.incidence.get(0)).getNodeValues().keySet();
-		Iterator iter = keys.iterator();
+		Set<String> keys = ((Node)this.incidence.get(0)).getNodeValues().keySet();
+		Iterator<String> iter = keys.iterator();
 		while (iter.hasNext()) {
-			//String key = (String) iter.next();
+			//String key = iter.next();
 			iter.next();
 		}
 		

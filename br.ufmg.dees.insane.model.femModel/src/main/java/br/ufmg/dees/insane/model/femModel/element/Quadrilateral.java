@@ -119,7 +119,7 @@ public class Quadrilateral extends ParametricElement
 	}
 
 	@Override
-	public IVector extrapolatesToNodes(ArrayList natCoords, ArrayList value) {
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
 		LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords,value);
 		IMatrix nodeNatCoords = this.Shape.getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());

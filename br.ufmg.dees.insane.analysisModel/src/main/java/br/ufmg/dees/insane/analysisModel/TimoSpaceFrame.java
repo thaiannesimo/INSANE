@@ -31,7 +31,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing TimoSpaceFrame
@@ -439,9 +438,9 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels(int)
 	 */
-	public ArrayList getDOFLabels(int n){
-		ArrayList <PointValues> al = new ArrayList<PointValues>();
-		PointValues spv = new StringPointValues();
+	public ArrayList<StringPointValues> getDOFLabels(int n){
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = new StringPointValues();
 	    spv.addPointValue("Dx");
 	    spv.addPointValue("Dy");
 	    spv.addPointValue("Dz");
@@ -452,11 +451,6 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
 			al.add(i,spv);
 		}
 		return al;
-	}
-
-	public ArrayList getDOFLabels() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	public IMatrix getPMatrix() {

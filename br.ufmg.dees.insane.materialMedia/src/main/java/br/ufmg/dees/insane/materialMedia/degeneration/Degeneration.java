@@ -129,7 +129,7 @@ public class Degeneration implements Serializable{
     /** Returns the materialPoints list
      * @return Returns the materialPoints list.
      */
-    public ArrayList getMaterialPoints() {
+    public ArrayList<MaterialPoint> getMaterialPoints() {
 	return materialPoints;
     }
 
@@ -138,9 +138,9 @@ public class Degeneration implements Serializable{
      *@return The material point with the specified label.
      */
     public MaterialPoint getMaterialPoint(String label) {
-	ListIterator materialPoints = this.getMaterialPoints().listIterator();
+	ListIterator<MaterialPoint> materialPoints = this.getMaterialPoints().listIterator();
 	while (materialPoints.hasNext()) {
-	    MaterialPoint mp = (MaterialPoint) materialPoints.next();
+	    MaterialPoint mp = materialPoints.next();
 	    if (mp.getLabel().equals(label)) {
 		return mp;
 	    }
@@ -165,9 +165,9 @@ public class Degeneration implements Serializable{
      */
     public ArrayList<IGeometricPoint> getGeometricPoints() {
 	ArrayList<IGeometricPoint> aux = new ArrayList<IGeometricPoint>();
-	ListIterator materialPoints = this.getMaterialPoints().listIterator();
+	ListIterator<MaterialPoint> materialPoints = this.getMaterialPoints().listIterator();
 	while (materialPoints.hasNext()) {
-	    MaterialPoint mp = (MaterialPoint) materialPoints.next();
+	    MaterialPoint mp = materialPoints.next();
 	    aux.add(mp.getGeometricPoint());
 	}
 	return aux;

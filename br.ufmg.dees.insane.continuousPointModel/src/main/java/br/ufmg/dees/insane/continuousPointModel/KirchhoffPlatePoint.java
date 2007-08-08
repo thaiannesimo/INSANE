@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing analysis model referring to the
  *  elements of Kirchhoff Plate
@@ -225,7 +226,7 @@ public class KirchhoffPlatePoint implements ContinuousPointModel, Serializable  
 		return 0;
 	}
 
-	public ArrayList getDOFLabels(int n) {
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		// TODO Auto-generated method stub
 		return null;
 	}

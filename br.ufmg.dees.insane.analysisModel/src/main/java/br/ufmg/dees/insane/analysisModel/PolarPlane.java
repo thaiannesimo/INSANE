@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 
@@ -146,9 +145,9 @@ public abstract class PolarPlane implements AnalysisModel {
 	    /* (non-Javadoc)
 	     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels(int)
 	     */
-	    public ArrayList getDOFLabels(int n){
-			ArrayList <PointValues> al = new ArrayList<PointValues>();
-			PointValues spv = new StringPointValues();
+	    public ArrayList<StringPointValues> getDOFLabels(int n){
+			ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+			StringPointValues spv = new StringPointValues();
 		    spv.addPointValue("Dx");
 		    spv.addPointValue("Dy");
 		    spv.addPointValue("MRz");
@@ -157,18 +156,7 @@ public abstract class PolarPlane implements AnalysisModel {
 			}
 			return al;
 		}
-	    
-	    /* (non-Javadoc)
-	     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels(int)
-	     */
-	    public ArrayList getDOFLabels(){
-			ArrayList <String> al = new ArrayList<String>();
-			al.add("Dx");
-			al.add("Dy");
-			al.add("MRz");
-			return al;
-		}
-	    
+	    	    
 	    /* (non-Javadoc)
 	     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getType()
 	     */	    

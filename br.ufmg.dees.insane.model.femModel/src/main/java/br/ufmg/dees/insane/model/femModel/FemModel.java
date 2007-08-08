@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.LoadCombination;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 
 /**
@@ -130,9 +131,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
      */
     public LoadCombination getLoadCombination(String a) {
         LoadCombination lc;
-        ListIterator lcs = loadCombinations.listIterator();
+        ListIterator<LoadCombination> lcs = loadCombinations.listIterator();
         while (lcs.hasNext()) {
-            lc = (LoadCombination) lcs.next();
+            lc = lcs.next();
             if (lc.getLabel().equals(a)) {
                 return (lc);
             };
@@ -153,9 +154,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
      */
     public void remove(LoadCombination a) {
         LoadCombination lc;
-        ListIterator lcs = loadCombinations.listIterator();
+        ListIterator<LoadCombination> lcs = loadCombinations.listIterator();
         while (lcs.hasNext()) {
-            lc = (LoadCombination) lcs.next();
+            lc = lcs.next();
             if (lc.getLabel().equals(a.getLabel())) {
                 loadCombinations.remove(lc);
             };
@@ -246,9 +247,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
      */
     public Loading getLoading(String a) {
     	Loading loading;
-        ListIterator lcs = loadings.listIterator();
+        ListIterator<Loading> lcs = loadings.listIterator();
         while (lcs.hasNext()) {
-        	loading = (Loading) lcs.next();
+        	loading = lcs.next();
             if (loading.getLabel().equals(a)) {
                 return (loading);
             };
@@ -266,9 +267,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
         }
         else {
         Loading lc;
-        ListIterator lcs = loadings.listIterator();
+        ListIterator<Loading> lcs = loadings.listIterator();
         while (lcs.hasNext()) {
-            lc = (Loading) lcs.next();
+            lc = lcs.next();
             if (!lc.getLabel().equals(a.getLabel())) {
             	loadings.add(a);
                 return;
@@ -282,9 +283,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
      */
     public void remove(Loading a) {
     	Loading lc;
-        ListIterator lcs = loadings.listIterator();
+        ListIterator<Loading> lcs = loadings.listIterator();
         while (lcs.hasNext()) {
-            lc = (Loading) lcs.next();
+            lc = lcs.next();
             if (lc.getLabel().equals(a.getLabel())) {
             	loadings.remove(lc);
             };
@@ -310,9 +311,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public Element getElement(String a) {
 		Element elm;
-		ListIterator elms = elements.listIterator();
+		ListIterator<Element> elms = elements.listIterator();
 		while (elms.hasNext()) {
-			elm = (Element) elms.next();
+			elm = elms.next();
 			if (elm.getLabel().equals(a)) {
 				return (elm);
 			};
@@ -332,9 +333,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public void remove(Element a) {
 		Element elm;
-		ListIterator elms = elements.listIterator();
+		ListIterator<Element> elms = elements.listIterator();
 		while (elms.hasNext()) {
-			elm = (Element) elms.next();
+			elm = elms.next();
 			if (elm.getLabel().equals(a.getLabel())) {
 				elements.remove(elm);
 			};
@@ -360,9 +361,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public Node getNode(String a) {
 		Node node;
-		ListIterator nds = nodes.listIterator();
+		ListIterator<Node> nds = nodes.listIterator();
 		while (nds.hasNext()) {
-			node = (Node) nds.next();
+			node = nds.next();
 			if (node.getLabel().equals(a)) {
 				return (node);
 			};
@@ -375,9 +376,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public Node getNode(double x, double y) {
 		Node node;
-		ListIterator nds = nodes.listIterator();
+		ListIterator<Node> nds = nodes.listIterator();
 		while (nds.hasNext()) {
-			node = (Node) nds.next();
+			node = nds.next();
 			if (node.getPoint().x == x && node.getPoint().y == y && node.getPoint().z == 0) {
 				return (node);
 			};
@@ -390,9 +391,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public Node getNode(double x, double y, double z) {
 		Node node;
-		ListIterator nds = nodes.listIterator();
+		ListIterator<Node> nds = nodes.listIterator();
 		while (nds.hasNext()) {
-			node = (Node) nds.next();
+			node = nds.next();
 			if (node.getPoint().x == x && node.getPoint().y == y && node.getPoint().z == z) {
 				return (node);
 			};
@@ -409,9 +410,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	
 	public void remove(Node a) {
 		Node node;
-		ListIterator nds = nodes.listIterator();
+		ListIterator<Node> nds = nodes.listIterator();
 		while (nds.hasNext()) {
-			node = (Node) nds.next();
+			node = nds.next();
 			if (node.getLabel().equals(a.getLabel())) {
 				nodes.remove(node);
 			};
@@ -451,9 +452,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public AnalysisModel getAnalysisModel(String a) {
 		AnalysisModel am;
-		ListIterator ams = analysisModels.listIterator();
+		ListIterator<AnalysisModel> ams = analysisModels.listIterator();
 		while (ams.hasNext()) {
-			am = (AnalysisModel) ams.next();
+			am = ams.next();
 			if (am.getLabel().equals(a)) {
 				return (am);
 			};
@@ -466,9 +467,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public ContinuousPointModel getContinuousPointModel(String a) {
 		ContinuousPointModel am;
-		ListIterator ams = continuousPointModels.listIterator();
+		ListIterator<ContinuousPointModel> ams = continuousPointModels.listIterator();
 		while (ams.hasNext()) {
-			am = (ContinuousPointModel) ams.next();
+			am = ams.next();
 			if (am.getLabel().equals(a)) {
 				return (am);
 			};
@@ -482,7 +483,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	public void add(AnalysisModel a)
 	{
 		AnalysisModel anl;
-		ListIterator anls = analysisModels.listIterator();
+		ListIterator<AnalysisModel> anls = analysisModels.listIterator();
 		
 		if(!anls.hasNext())
 			analysisModels.add(a);
@@ -490,7 +491,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		{
 			while (anls.hasNext())
 			{
-				anl = (AnalysisModel) anls.next();
+				anl = anls.next();
 				
 				if (anl.getLabel().equals(a.getLabel()))return;
 			}
@@ -504,7 +505,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	public void add(ContinuousPointModel a)
 	{
 		ContinuousPointModel anl;
-		ListIterator anls = continuousPointModels.listIterator();
+		ListIterator<ContinuousPointModel> anls = continuousPointModels.listIterator();
 		
 		if(!anls.hasNext())
 			continuousPointModels.add(a);
@@ -512,7 +513,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		{
 			while (anls.hasNext())
 			{
-				anl = (ContinuousPointModel) anls.next();
+				anl = anls.next();
 				
 				if (anl.getLabel().equals(a.getLabel()))return;
 			}
@@ -525,9 +526,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public void remove(AnalysisModel a) {
 		AnalysisModel anl;
-		ListIterator anls = analysisModels.listIterator();
+		ListIterator<AnalysisModel> anls = analysisModels.listIterator();
 		while (anls.hasNext()) {
-			anl = (AnalysisModel) anls.next();
+			anl = anls.next();
 			if (anl.getLabel().equals(a.getLabel())) {
 				analysisModels.remove(anl);
 			};
@@ -539,9 +540,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public void remove(ContinuousPointModel a) {
 		ContinuousPointModel anl;
-		ListIterator anls = continuousPointModels.listIterator();
+		ListIterator<ContinuousPointModel> anls = continuousPointModels.listIterator();
 		while (anls.hasNext()) {
-			anl = (ContinuousPointModel) anls.next();
+			anl = anls.next();
 			if (anl.getLabel().equals(a.getLabel())) {
 				continuousPointModels.remove(anl);
 			};
@@ -561,10 +562,10 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	public Shape getShape(String a)
 	{
 		Shape shape;
-		ListIterator shps = shapes.listIterator();
+		ListIterator<Shape> shps = shapes.listIterator();
 		while (shps.hasNext())
 		{
-			shape = (Shape) shps.next();
+			shape = shps.next();
 			if (shape.getType().equals(a))
 			{
 				return (shape);
@@ -585,7 +586,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public void add(Shape a) {
 		Shape shp;
-		ListIterator shps = shapes.listIterator();
+		ListIterator<Shape> shps = shapes.listIterator();
 		
 		if(!shps.hasNext())
 			shapes.add(a);
@@ -593,7 +594,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		{
 			while (shps.hasNext())
 			{
-				shp = (Shape) shps.next();
+				shp = shps.next();
 				
 				if (shp.getType().equals(a.getType()))return;
 			}
@@ -622,7 +623,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	public void add(IntegrationOrder a)
 	{
 		IntegrationOrder integrationOrder;
-		ListIterator intOrds = integrationOrders.listIterator();
+		ListIterator<IntegrationOrder> intOrds = integrationOrders.listIterator();
 		
 		if(!intOrds.hasNext())
 			integrationOrders.add(a);
@@ -630,7 +631,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		{
 			while (intOrds.hasNext())
 			{
-				integrationOrder = (IntegrationOrder) intOrds.next();
+				integrationOrder = intOrds.next();
 				
 				if (integrationOrder.getLabel().equals(a.getLabel()))return;
 			}
@@ -644,11 +645,11 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	public IntegrationOrder getIntegrationOrder(String a)
 	{
 		IntegrationOrder integrationOrder;
-		ListIterator intOrds = integrationOrders.listIterator();
+		ListIterator<IntegrationOrder> intOrds = integrationOrders.listIterator();
 		
 		while (intOrds.hasNext())
 		{
-			integrationOrder = (IntegrationOrder) intOrds.next();
+			integrationOrder = intOrds.next();
 			if (integrationOrder.getLabel().equals(a))
 			{
 				return (integrationOrder);
@@ -711,9 +712,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 * @see br.ufmg.dees.insane.model.femModel.Model#getDegeneration(java.lang.String)
 	 */
 	public Degeneration getDegeneration(String label) {
-	    ListIterator degenerations = this.getDegenerationsList().listIterator();
+	    ListIterator<Degeneration> degenerations = this.getDegenerationsList().listIterator();
 	    while (degenerations.hasNext()) {
-		    Degeneration dg = (Degeneration) degenerations.next();
+		    Degeneration dg = degenerations.next();
 		    if (dg.getOriginalLabel().equals(label)) {
 		        return dg;
 		    }
@@ -739,9 +740,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 * @see br.ufmg.dees.insane.model.femModel.Model#getConstitutiveModel(java.lang.String)
 	 */
 	public ConstitutiveModel getConstitutiveModel(String label) {
-		ListIterator cms = this.getConstitutiveModelsList().listIterator();
+		ListIterator<ConstitutiveModel> cms = this.getConstitutiveModelsList().listIterator();
 	    while (cms.hasNext()) {
-	    	ConstitutiveModel cm = (ConstitutiveModel) cms.next();
+	    	ConstitutiveModel cm = cms.next();
 		    if (cm.getLabel().equals(label)) {
 		        return cm;
 		    }
@@ -760,9 +761,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 * @see br.ufmg.dees.insane.model.femModel.Model#getMaterial(java.lang.String)
 	 */
 	public Material getMaterial(String label) {
-		ListIterator mats = this.getMaterialsList().listIterator();
+		ListIterator<Material> mats = this.getMaterialsList().listIterator();
 	    while (mats.hasNext()) {
-	    	Material mat = (Material) mats.next();
+	    	Material mat = mats.next();
 		    if (mat.getLabel().equals(label)) {
 		        return mat;
 		    }
@@ -792,9 +793,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 * @see br.ufmg.dees.insane.model.femModel.Model#cleanResults()
 	 */
 	public void cleanResults() {
-		ListIterator i = nodes.listIterator();
+		ListIterator<Node> i = nodes.listIterator();
 		while (i.hasNext()) {
-			Node no = (Node)i.next();
+			Node no = i.next();
 			no.cleanResults();
 		}
 	}
@@ -806,9 +807,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
         this.setChanged();
         this.hasChanged();
         this.notifyObservers();
-        ListIterator elements = this.getElementsList().listIterator();
+        ListIterator<Element> elements = this.getElementsList().listIterator();
         while (elements.hasNext()) {
-            Element elm = (Element)elements.next();
+            Element elm = elements.next();
             elm.update();
         } 
     }
@@ -852,9 +853,10 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
     	ArrayList<String> keys = new ArrayList<String>();
     	for (int i = 0; i < this.analysisModels.size(); i++) {
 			AnalysisModel anl = this.analysisModels.get(i);
-    		for (int j = 0; j <anl.getDOFLabels().size(); j++) {
-    			keys.add(this.probDriver.getStateVariableLabel()+"-"+anl.getDOFLabels().get(j));
-    			keys.add(this.probDriver.getDualVariableLabel()+"-"+anl.getDOFLabels().get(j));
+			StringPointValues dofLabels = anl.getDOFLabels(1).get(0);
+    		for (int j = 0; j <dofLabels.getSize(); j++) {
+    			keys.add(this.probDriver.getStateVariableLabel()+"-"+dofLabels.getPointValue(j));
+    			keys.add(this.probDriver.getDualVariableLabel()+"-"+dofLabels.getPointValue(j));
 			}
 		}
     	return keys;
@@ -892,9 +894,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public void init() {
 		this.initKeys();
-		ListIterator i = elements.listIterator();
+		ListIterator<Element> i = elements.listIterator();
 		while (i.hasNext()) {
-			Element elem = (Element)i.next();
+			Element elem = i.next();
 			elem.init();
 		}
 	}

@@ -56,7 +56,7 @@ public interface Model {
     /** Returns this Model's LoadCombinations list.
      *@return This Model's LoadCombinations list.
      */
-    public abstract ArrayList getLoadCombinationsList();
+    public abstract ArrayList<LoadCombination> getLoadCombinationsList();
 
     /** Returns the LoadCombination with the specified label.
      *@param a The label of the desired LoadCombination.
@@ -108,7 +108,7 @@ public interface Model {
     /** Returns this Model's Loading list.
      *@return This Model's Loading list.
      */
-    public abstract ArrayList getLoadingList();
+    public abstract ArrayList<Loading> getLoadingList();
 
     /** Returns the Loading with the specified label.
      *@param a The label of the desired Loading.
@@ -135,7 +135,7 @@ public interface Model {
     /** Returns this Model's Elements list.
      *@return This Model's Elements list.
      */
-    public abstract ArrayList getElementsList();
+    public abstract ArrayList<Element> getElementsList();
 
     /** Returns the Element with the specified label.
      *@param a The label of the desired Element.
@@ -161,7 +161,7 @@ public interface Model {
     /** Returns this Model's Nodes list.
      *@return This Model's Nodes list.
      */
-    public abstract ArrayList getNodesList();
+    public abstract ArrayList<Node> getNodesList();
 
     /** Returns the Node with the specified label.
      *@param a The label of the desired Node.
@@ -202,7 +202,7 @@ public interface Model {
     /** Returns this Model's AnalysisModels list.
      *@return This Model's AnalysisModels list.
      */
-    public abstract ArrayList getAnalysisModelsList();
+    public abstract ArrayList<AnalysisModel> getAnalysisModelsList();
 
     /** Returns the AnalysisModel with the specified label.
      *@param a The label of the desired AnalysisModel.
@@ -228,7 +228,7 @@ public interface Model {
     /** Returns this Model's ContinuousPointModels list.
      *@return This Model's ContinuousPointModels list.
      */
-    public abstract ArrayList getContinuousPointModelsList();
+    public abstract ArrayList<ContinuousPointModel> getContinuousPointModelsList();
 
     /** Returns the ContinuousPointModel with the specified label.
      *@param a The label of the desired ContinuousPointModel.
@@ -260,7 +260,7 @@ public interface Model {
     /** Returns this Model's Shapes list.
      *@return This Model's Shapes list.
      */
-    public abstract ArrayList getShapesList();
+    public abstract ArrayList<Shape> getShapesList();
 
     /** Adds the specified Shape to the Shapes list.
      *@param a The Shape to be added to the Shapes list.
@@ -275,7 +275,7 @@ public interface Model {
     /** Returns this Model's IntegrationOrder list.
      *@return This Model's IntegrationOrder list.
      */
-    public abstract ArrayList getIntegrationOrdersList();
+    public abstract ArrayList<IntegrationOrder> getIntegrationOrdersList();
 
     /** Adds the specified IntegrationOrder to the IntegrationOrders list.
      *@param a The IntegrationOrder to be added to the IntegrationOrders list.
@@ -317,7 +317,7 @@ public interface Model {
     /** Returns the degeneration list of this Model.
 	*@return The degeneration list of this Model.
 	*/
-	public abstract ArrayList getDegenerationsList();
+	public abstract ArrayList<Degeneration> getDegenerationsList();
 	
 	/** Add a degeneration to this Model.
 	*@param a The degeneration of this Model.
@@ -333,7 +333,7 @@ public interface Model {
     /** Returns the material list of this Model.
 	*@return The material list of this Model.
 	*/
-	public abstract ArrayList getMaterialsList();
+	public abstract ArrayList<Material> getMaterialsList();
 	
 	/** Add a material to this Model.
 	*@param a The material of this Model.
@@ -349,7 +349,7 @@ public interface Model {
 	/** Returns the ConstitutiveModel list of this Model.
 	*@return The ConstitutiveModel list of this Model.
 	*/
-	public abstract ArrayList getConstitutiveModelsList();
+	public abstract ArrayList<ConstitutiveModel> getConstitutiveModelsList();
 	
 	/** Add a ConstitutiveModel to this Model.
 	*@param a The ConstitutiveModel of this Model.

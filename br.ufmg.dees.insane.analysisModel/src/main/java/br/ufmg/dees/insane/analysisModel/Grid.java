@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -157,9 +156,9 @@ public class Grid extends FrameElmAnalysis {
 		return t;
 	}
 
-	public ArrayList getDOFLabels(int n) {
-		ArrayList <PointValues> al = new ArrayList<PointValues>();
-		PointValues spv = new StringPointValues();
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = new StringPointValues();
 	    spv.addPointValue("Dy");
 	    spv.addPointValue("Rx");
 	    spv.addPointValue("Rz");
@@ -231,11 +230,6 @@ public class Grid extends FrameElmAnalysis {
 		mat.setElement(5, 4, -Math.sin(fa));
 		mat.setElement(5, 5, Math.cos(fa));
 		return (mat);
-	}
-
-	public ArrayList getDOFLabels() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	public IMatrix getPMatrix() {

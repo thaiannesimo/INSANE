@@ -170,9 +170,9 @@ public abstract class XFEMElement extends ParametricElement {
 	 */
 	public List<XFEMElement> getMyNeighbors(){
 		List<XFEMElement> myNeighbors = new ArrayList<XFEMElement>();
-		ListIterator myIncidence = this.getIncidence().listIterator();
+		ListIterator<ElementNode> myIncidence = this.getIncidence().listIterator();
 		while(myIncidence.hasNext()){
-			ElementNode actualNode = (ElementNode) myIncidence.next();
+			ElementNode actualNode = myIncidence.next();
 			myNeighbors.addAll(((XFEMElementNode)actualNode).getElementsThatIbelongTo());
 		}
 		// eliminates the repeated objects inside myNeighbors List
@@ -204,7 +204,7 @@ public abstract class XFEMElement extends ParametricElement {
 	 * Gets the Incidence List (Nodes List) of this Element setted in a counter-clock-wise order.
 	 * @return Returns the incidence List of this Element setted in a counter-clock-wise order.
 	 */
-	public abstract ArrayList getCCWIncidence();
+	public abstract ArrayList<ElementNode> getCCWIncidence();
 	
 	/**
 	 * Gets the Incidence Array (Nodes Array)of this Element that hold the label of each node
@@ -229,9 +229,9 @@ public abstract class XFEMElement extends ParametricElement {
 		ArrayList<double[]> coordsArray = new ArrayList<double[]>();
 		ArrayList<ElementNode> incid = new ArrayList<ElementNode>();
 		incid.addAll(this.getIncidence());
-		ListIterator nodes = incid.listIterator();
+		ListIterator<ElementNode> nodes = incid.listIterator();
 		while(nodes.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			double[] coords = new double[3];
 			coords[0] = node.getX();
 			coords[1] = node.getY();
@@ -250,10 +250,10 @@ public abstract class XFEMElement extends ParametricElement {
 		double[][] coordsArray = new double[this.getNbNodes()][3];
 		ArrayList<ElementNode> incid = new ArrayList<ElementNode>();
 		incid.addAll(this.getIncidence());
-		ListIterator nodes = incid.listIterator();
+		ListIterator<ElementNode> nodes = incid.listIterator();
 		int i = 0;
 		while(nodes.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			coordsArray[i][0] = node.getX();
 			coordsArray[i][1] = node.getY();
 			coordsArray[i][2] = node.getZ();
@@ -273,16 +273,16 @@ public abstract class XFEMElement extends ParametricElement {
 		incid.addAll(this.getIncidence());
 		incid.add((this.getIncidence()).get(0));
 		incid.trimToSize();
-		ListIterator nodes = incid.listIterator();
+		ListIterator<ElementNode> nodes = incid.listIterator();
 		while(nodes.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			labels.add(node.getNode().getLabel());
 		}
 		String[] faceLabels = new String[this.getNbNodesFace()];
-		ListIterator lbls = labels.listIterator();
+		ListIterator<String> lbls = labels.listIterator();
 		for(int i=0; i<this.getNbFaces(); i++){
 			for(int j=0; j<this.getNbNodesFace(); j++){
-				faceLabels[j] = (String) lbls.next();
+				faceLabels[j] = lbls.next();
 			}
 			facesIncidence.add(faceLabels);
 			lbls.previous();
@@ -301,15 +301,15 @@ public abstract class XFEMElement extends ParametricElement {
 		ArrayList<ElementNode> incid = new ArrayList<ElementNode>();
 		incid.addAll(this.getIncidence());
 		incid.add((this.getIncidence()).get(0));
-		ListIterator nodes = incid.listIterator();
+		ListIterator<ElementNode> nodes = incid.listIterator();
 		while(nodes.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			labels.add(node.getNode().getLabel());
 		}
-		ListIterator lbls = labels.listIterator();
+		ListIterator<String> lbls = labels.listIterator();
 		for(int i=0; i<this.getNbFaces(); i++){
 			for(int j=0; j<this.getNbNodesFace(); j++){
-				facesIncidence[i][j] = (String) lbls.next();
+				facesIncidence[i][j] = lbls.next();
 			}
 			lbls.previous();
 		}
@@ -324,9 +324,9 @@ public abstract class XFEMElement extends ParametricElement {
 		ArrayList<Degeneration> dgs = this.getDegenerations();
 		stressMap = new HashMap<Degeneration,IVector>(dgs.size());
 		int index = 0;
-		ListIterator degens = dgs.listIterator();
+		ListIterator<Degeneration> degens = dgs.listIterator();
 		while(degens.hasNext()){
-			Degeneration degen = (Degeneration) degens.next();
+			Degeneration degen = degens.next();
 			stressMap.put(degen,sigmas.get(index));
 			index++;
 		}
@@ -390,9 +390,9 @@ public abstract class XFEMElement extends ParametricElement {
 	 * @param enrItemList The List holding each enrichment item of the XFEM Model.
 	 */
 	public void treatGeoMeshInteraction(List<EnrichmentItem> enrItemList){
-		ListIterator eItemIt = enrItemList.listIterator();
+		ListIterator<EnrichmentItem> eItemIt = enrItemList.listIterator();
 		while(eItemIt.hasNext()){
-			EnrichmentItem enrItem = (EnrichmentItem) eItemIt.next();
+			EnrichmentItem enrItem = eItemIt.next();
 			if(enrItem instanceof CrackInterior){
 				CrackInterior crackInt = (CrackInterior) enrItem;
 				crackInt.treatMeshGeoInteraction(this);
@@ -407,7 +407,7 @@ public abstract class XFEMElement extends ParametricElement {
 	 */
 	public boolean isEnriched(){
 		int count = 0;
-		ListIterator nodes = this.getIncidence().listIterator();
+		ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
 		while(nodes.hasNext()){
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
 			if(node.getIsEnriched() == true)
@@ -519,9 +519,9 @@ public abstract class XFEMElement extends ParametricElement {
 	public boolean intersects(Segment seg){
 		
 		List<IPoint3d> pts = new ArrayList<IPoint3d>();
-		ListIterator incid = this.getIncidence().listIterator();
+		ListIterator<ElementNode> incid = this.getIncidence().listIterator();
 		while(incid.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) incid.next();
+			ElementNode node = incid.next();
 			IPoint3d point = new IPoint3d(node.getX(),node.getY());
 			pts.add(point);
 		}
@@ -557,9 +557,9 @@ public abstract class XFEMElement extends ParametricElement {
 	public boolean intersects(Line line){
 		
 		List<IPoint3d> pts = new ArrayList<IPoint3d>();
-		ListIterator incid = this.getIncidence().listIterator();
+		ListIterator<ElementNode> incid = this.getIncidence().listIterator();
 		while(incid.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) incid.next();
+			ElementNode node = incid.next();
 			IPoint3d point = new IPoint3d(node.getX(),node.getY());
 			pts.add(point);
 		}
@@ -597,9 +597,9 @@ public abstract class XFEMElement extends ParametricElement {
 		int nbMySegs = this.getNbNodes();
 		
 		List<IPoint3d> myPts = new ArrayList<IPoint3d>();
-		ListIterator myIncid = this.getIncidence().listIterator();
+		ListIterator<ElementNode> myIncid = this.getIncidence().listIterator();
 		while(myIncid.hasNext()){
-			XFEMElementNode myNode = (XFEMElementNode) myIncid.next();
+			ElementNode myNode = myIncid.next();
 			IPoint3d myPoint = new IPoint3d(myNode.getX(),myNode.getY());
 			myPts.add(myPoint);
 		}
@@ -617,13 +617,13 @@ public abstract class XFEMElement extends ParametricElement {
 			double y = mySeg.getSecondPoint().getY()-mySeg.getFirstPoint().getY();
 			mySeg.setVector(new IPoint3d(x,y));
 			
-			ListIterator neighbors = this.getMyNeighbors().listIterator();
+			ListIterator<XFEMElement> neighbors = this.getMyNeighbors().listIterator();
 			while(neighbors.hasNext()){
-				XFEMElement neighElm = (XFEMElement) neighbors.next();
+				XFEMElement neighElm = neighbors.next();
 				List<IPoint3d> neighPts = new ArrayList<IPoint3d>();
-				ListIterator neighIncid = neighElm.getIncidence().listIterator();
+				ListIterator<ElementNode> neighIncid = neighElm.getIncidence().listIterator();
 				while(neighIncid.hasNext()){
-					XFEMElementNode neighNode = (XFEMElementNode) neighIncid.next();
+					ElementNode neighNode = neighIncid.next();
 					IPoint3d neighPoint = new IPoint3d(neighNode.getX(),neighNode.getY());
 					neighPts.add(neighPoint);
 				}
@@ -677,8 +677,8 @@ public abstract class XFEMElement extends ParametricElement {
 			// Computes new integration points for subtriangles on 2D domain
 			List<IPoint3d> integrationPointsListOn2dDomain = ((SplitGaussLegendreQuadrature)integrationRule).getIntegrationPointsListOn2dDomain();
 			List<Double> weightListOn2dDomain = ((SplitGaussLegendreQuadrature)integrationRule).getWeightListOn2dDomain();
-			ListIterator integrationPointsOn2dDomain = integrationPointsListOn2dDomain.listIterator();
-			ListIterator weightsOn2dDomain = weightListOn2dDomain.listIterator();
+			ListIterator<IPoint3d> integrationPointsOn2dDomain = integrationPointsListOn2dDomain.listIterator();
+			ListIterator<Double> weightsOn2dDomain = weightListOn2dDomain.listIterator();
 			int k = 1;
 			while(integrationPointsOn2dDomain.hasNext()){
 				Degeneration newDg = new PrescribedDegeneration();
@@ -688,8 +688,8 @@ public abstract class XFEMElement extends ParametricElement {
 //				case 2: newDg = new PrescribedDegeneration();
 //				case 3: newDg = new Thickness();
 //				}
-				IPoint3d ip = (IPoint3d) integrationPointsOn2dDomain.next();
-				double w = (Double) weightsOn2dDomain.next();
+				IPoint3d ip = integrationPointsOn2dDomain.next();
+				double w = weightsOn2dDomain.next();
 				Representation representation = new Representation();
 				INaturalCoords nc = new INaturalCoords();
 				nc.setCsi1(ip.getX());
@@ -709,20 +709,20 @@ public abstract class XFEMElement extends ParametricElement {
 			}
 			// Computes new integration points for crack segment on 1D domain
 			ConstitutiveModel cohesiveCrackConstModel = null;
-			ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+			ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
 			while(enrItems.hasNext()){
-				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+				EnrichmentItem enrItem = enrItems.next();
 				if(enrItem instanceof CrackInterior)
 					cohesiveCrackConstModel = ((CrackInterior)enrItem).getMyConstitutiveModel();
 			}
 			List<IPoint3d> integrationPointsListOn1dDomain = ((SplitGaussLegendreQuadrature)integrationRule).getIntegrationPointsListOn1dDomain();
 			List<Double> weightListOn1dDomain = ((SplitGaussLegendreQuadrature)integrationRule).getWeightListOn1dDomain();
-			ListIterator integrationPointsOn1dDomain = integrationPointsListOn1dDomain.listIterator();
-			ListIterator weightsOn1dDomain = weightListOn1dDomain.listIterator();
+			ListIterator<IPoint3d> integrationPointsOn1dDomain = integrationPointsListOn1dDomain.listIterator();
+			ListIterator<Double> weightsOn1dDomain = weightListOn1dDomain.listIterator();
 			while(integrationPointsOn1dDomain.hasNext()){
 				Degeneration newDg = new PrescribedDegeneration();
-				IPoint3d ip = (IPoint3d) integrationPointsOn1dDomain.next();
-				double w = (Double) weightsOn1dDomain.next();
+				IPoint3d ip = integrationPointsOn1dDomain.next();
+				double w = weightsOn1dDomain.next();
 				Representation representation = new Representation();
 				INaturalCoords nc = new INaturalCoords();
 				nc.setCsi1(ip.getX());
@@ -747,13 +747,13 @@ public abstract class XFEMElement extends ParametricElement {
 		// If this element was splited and was updated (computed new integration points for numerical integration)
 		// updates the constitutive variable for its degenerations.
 		else if(this.isCohesiveCrackSplited()){
-			ListIterator dgs = this.getDegenerations().listIterator();
+			ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
 	        while(dgs.hasNext()) {
-	            Degeneration degeneration = (Degeneration) dgs.next();
+	            Degeneration degeneration = dgs.next();
 	            Representation representation = degeneration.getRepresentation();
 	            if(representation.getCm() instanceof CohesiveCrackConstModel){
 	            	IPoint3d point = new IPoint3d(representation.getNaturalcoords().getCsi1(),representation.getNaturalcoords().getCsi2());
-		            HashMap cv = representation.getConstitutiveVariables();
+		            HashMap<Object,Object> cv = representation.getConstitutiveVariables();
 		            if(cv.containsKey("COHESIVE_CRACK_DISPLACEMENTS")){
 		            	IVector cohesiveCrackDisplacements = this.getCohesiveCrackDisplacementsAt(point);
 		            	CohesiveCrackConstModel cm = (CohesiveCrackConstModel) representation.getCm();
@@ -781,9 +781,9 @@ public abstract class XFEMElement extends ParametricElement {
 		List<Segment> segments = new ArrayList<Segment>();
 		
 		List<IPoint3d> pts = new ArrayList<IPoint3d>();
-		ListIterator incid = this.getIncidence().listIterator();
+		ListIterator<ElementNode> incid = this.getIncidence().listIterator();
 		while(incid.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) incid.next();
+			ElementNode node = incid.next();
 			IPoint3d point = new IPoint3d(node.getX(),node.getY());
 			pts.add(point);
 		}
@@ -829,10 +829,10 @@ public abstract class XFEMElement extends ParametricElement {
 		int i = 0;
 		int index = 0;
 		boolean found = false;
-		ListIterator segs = this.getSegmentedEdgesCorners().listIterator();
+		ListIterator<Segment> segs = this.getSegmentedEdgesCorners().listIterator();
 		while(segs.hasNext() && !found){
 			i = i + 1;
-			Segment seg = (Segment) segs.next();
+			Segment seg = segs.next();
 			if(seg.on(cTipPoint)){
 				index = i;
 				found = true;
@@ -841,9 +841,9 @@ public abstract class XFEMElement extends ParametricElement {
 		String[][] nodeLabels = this.getFacesIncidenceArray();
 		for(int j=0; j<nodeLabels.length; j++){
 			String labelNode = nodeLabels[index - 1][j];
-			ListIterator nodes = this.getIncidence().listIterator();
+			ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
 			while(nodes.hasNext()){
-				XFEMElementNode node = (XFEMElementNode) nodes.next();	
+				XFEMElementNode node = (XFEMElementNode)nodes.next();	
 				if(labelNode.equals(node.getNode().getLabel()))
 					nodesList.add(node);
 			}
@@ -919,7 +919,7 @@ public abstract class XFEMElement extends ParametricElement {
 	 */
 	public int getNumberOfEnrichedDOFs(){
 		int count = 0;
-		ListIterator nodes = this.getIncidence().listIterator();
+		ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
 		while(nodes.hasNext()){
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
 			if(node.getIsEnriched() == true)
@@ -951,7 +951,7 @@ public abstract class XFEMElement extends ParametricElement {
 		// Computes [[Dx]] and [[Dy]] at provided point in local system coordinates relative to element.
 		double localElementEnrichedDx = 0.0;
 		double localElementEnrichedDy = 0.0;
-		ListIterator nodes = this.getIncidence().listIterator();
+		ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
 		while(nodes.hasNext()){
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
 			if(node.getIsEnriched() == true){
@@ -967,9 +967,9 @@ public abstract class XFEMElement extends ParametricElement {
 		// Computes [[Dn]] and [Dt]] in crack reference coordinates (n = normal direction; t = tangential direction)
 		
 		CrackInterior crackInt = null;
-		ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+		ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
 		while(enrItems.hasNext()){
-			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+			EnrichmentItem enrItem = enrItems.next();
 			if(enrItem instanceof CrackInterior)
 				crackInt = (CrackInterior) enrItem;
 		}
@@ -1016,11 +1016,11 @@ public abstract class XFEMElement extends ParametricElement {
 	public double[] getStateVariables() {
 		// TODO Auto-generated method stub
 		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
-		ListIterator nodes = incidence.listIterator();
+		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
 		while(nodes.hasNext()) {
 			int k = 0;
-			ElementNode node = (ElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			PointValues pv = node.getNodeValues(Node.DOF_LABELS);
 			for(int i=0; i<pv.getSize(); i++) {
 				elmNodeStateVariables[k+j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);

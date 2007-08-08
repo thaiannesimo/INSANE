@@ -60,7 +60,7 @@ public class Loading implements Serializable{
 	 * The method return the nodalValues.
 	 * @return  Returns The nodalValues.
 	 */
-	public HashMap getNodalValues() {
+	public HashMap<Node, PointValues> getNodalValues() {
 		return this.nodalValues;
 	}
 

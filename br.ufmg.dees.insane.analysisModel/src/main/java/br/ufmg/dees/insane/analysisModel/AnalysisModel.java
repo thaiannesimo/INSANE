@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
 *A class representing an analysis model.
@@ -250,12 +251,12 @@ public interface AnalysisModel {
         /** Returns the labels of this analysis model degrees of freedom.
         *@param n The number of nodes.
         */
-    	public abstract ArrayList getDOFLabels(int n);
-    	 /** Returns the labels of this analysis model degrees of freedom.
+    	public abstract ArrayList<StringPointValues> getDOFLabels(int n);
+    	 
+    	/** Returns the labels of this analysis model degrees of freedom.
          *@param n The number of nodes.
          */
-    	
-    	public abstract ArrayList getDOFLabels();
+    	//public abstract ArrayList getDOFLabels();
     	
     	/** Returns the P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 
 	     *@return The P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 

@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.model.xfemModel.geometryEntity.PiecewiseLinear;
 import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertex;
 import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropagation;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.xfem.Segment;
@@ -295,9 +294,9 @@ public class CrackTip extends EnrichmentItem {
 				this.setOnNode(true);
 				this.setOnElementEdge(false);
 				
-				ListIterator tipElms = tipElems.listIterator();
+				ListIterator<XFEMElement> tipElms = tipElems.listIterator();
 				while(tipElms.hasNext()){
-					XFEMElement currentTipElm = (XFEMElement) tipElms.next();
+					XFEMElement currentTipElm = tipElms.next();
 					CohesiveCrackPropagation crackPropagation = (CohesiveCrackPropagation)model.getCrackPropagation();
 					if(crackPropagation.verifyPhenomenonOccurrence(currentTipElm) == true){
 						IVector normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(currentTipElm,currentCrackTipPoint);
@@ -805,15 +804,15 @@ public class CrackTip extends EnrichmentItem {
 		IPoint3d updCrackTip = new IPoint3d(this.getTip().getCoordinates(0),this.getTip().getCoordinates(1));
 		
 		XFEMElement oldTipElement = this.getInteractedElements().get(this.getInteractedElements().size() - 1);
-		ListIterator oldNeighbors = oldTipElement.getMyNeighbors().listIterator();
+		ListIterator<XFEMElement> oldNeighbors = oldTipElement.getMyNeighbors().listIterator();
 		while(oldNeighbors.hasNext()){
-			XFEMElement actualNeighbor = (XFEMElement) oldNeighbors.next();
+			XFEMElement actualNeighbor = oldNeighbors.next();
 			
 			List<IPoint3d> pts = new ArrayList<IPoint3d>();
 			List<ElementNode> nodesList = actualNeighbor.getIncidence();
-			ListIterator nodes = nodesList.listIterator();
+			ListIterator<ElementNode> nodes = nodesList.listIterator();
 			while(nodes.hasNext()){
-				XFEMElementNode node = (XFEMElementNode) nodes.next();
+				ElementNode node = nodes.next();
 				IPoint3d p = new IPoint3d(node.getX(),node.getY());
 				pts.add(p);
 			}
@@ -902,9 +901,9 @@ public class CrackTip extends EnrichmentItem {
 		IPoint3d previousTgDirection = new IPoint3d(previousTgD.getX()/lengthPTgD, previousTgD.getY()/lengthPTgD);
 		double lengthPTgDir = Math.sqrt( Math.pow(previousTgDirection.getX(),2.0) + Math.pow(previousTgDirection.getY(),2.0));
 		
-		ListIterator cElms = conflictElms.listIterator();
+		ListIterator<XFEMElement> cElms = conflictElms.listIterator();
 		while(cElms.hasNext()){
-			XFEMElement candidateElm = (XFEMElement) cElms.next();
+			XFEMElement candidateElm = cElms.next();
 			IVector currentNormalDirection = dirLaw.getDirection(candidateElm,currentCrackTipPoint);
 			IPoint3d currentTgD = new IPoint3d(currentNormalDirection.getElement(1), -currentNormalDirection.getElement(0));
 			double lengthCTgD = Math.sqrt( Math.pow(currentTgD.getX(),2.0) + Math.pow(currentTgD.getY(),2.0));

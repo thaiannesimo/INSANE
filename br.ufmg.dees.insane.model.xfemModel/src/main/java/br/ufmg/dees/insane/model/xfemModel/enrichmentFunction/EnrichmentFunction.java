@@ -128,9 +128,9 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	 * sets the provided EnrichmentItem enrItem to the activeEnrItem parameter.
 	 */
 	public void findActiveEnrichmentItem(EnrichmentItem enrItem){
-		ListIterator enrItemsList = this.myEnrItems.listIterator();
+		ListIterator<EnrichmentItem> enrItemsList = this.myEnrItems.listIterator();
 		while(enrItemsList.hasNext()){
-			EnrichmentItem enrichItem = (EnrichmentItem) enrItemsList.next();
+			EnrichmentItem enrichItem = enrItemsList.next();
 			if(enrichItem.equals(enrItem))
 				this.setActiveEnrItem(enrichItem);
 		}
@@ -148,9 +148,9 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	 */
 	public PointValues getEnrichedDofLabels() {
 		PointValues enrDofLbls = new StringPointValues();
-		ListIterator enrDofLabels = this.enrichedDofLabels.getStringPointValue().listIterator();
+		ListIterator<String> enrDofLabels = this.enrichedDofLabels.getStringPointValue().listIterator();
 		while(enrDofLabels.hasNext()){
-			String enrDofLabel = (String) enrDofLabels.next();
+			String enrDofLabel = enrDofLabels.next();
 			String enrDofLbl = new String();
 			enrDofLbl = enrDofLbl.concat(enrDofLabel).concat(" ").concat(this.getLabel());
 			enrDofLbls.addPointValue(enrDofLbl);

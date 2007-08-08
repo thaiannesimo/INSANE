@@ -47,7 +47,7 @@ public abstract class CrackingConstModel implements ConstitutiveModel, Serializa
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountC(AnalysisModel am, Material mat, HashMap cv) {
+	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -55,7 +55,7 @@ public abstract class CrackingConstModel implements ConstitutiveModel, Serializa
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap cv) {
+	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -63,7 +63,7 @@ public abstract class CrackingConstModel implements ConstitutiveModel, Serializa
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap cv) {
+	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -72,7 +72,7 @@ public abstract class CrackingConstModel implements ConstitutiveModel, Serializa
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am,
-			Material mat, HashMap cv, HashMap pr) {
+			Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -104,7 +104,7 @@ public abstract class CrackingConstModel implements ConstitutiveModel, Serializa
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
 	 */
-	public void update(HashMap previous, HashMap vm) {
+	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
 		// TODO Auto-generated method stub
 
 	}
@@ -112,7 +112,7 @@ public abstract class CrackingConstModel implements ConstitutiveModel, Serializa
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
 	 */
-	public void init(HashMap previous, HashMap cv, AnalysisModel am,
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am,
 			Material mat) {
 		// TODO Auto-generated method stub
 

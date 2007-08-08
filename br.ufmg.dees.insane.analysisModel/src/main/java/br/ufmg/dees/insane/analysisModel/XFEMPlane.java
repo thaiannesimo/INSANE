@@ -4,7 +4,6 @@
 package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
@@ -239,14 +238,6 @@ public class XFEMPlane extends Plane implements Serializable{
 	 */
 	@Override
 	public IVector reduceVector(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels()
-	 */
-	public ArrayList getDOFLabels() {
 		// TODO Auto-generated method stub
 		return null;
 	}

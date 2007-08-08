@@ -58,9 +58,9 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 		Segment tipSeg = null;
 		IPoint3d firstGlobalPoint = null;
 		IPoint3d secondGlobalPoint = null;
-		ListIterator enrItems = e.getEnrichmentItemList().listIterator();
+		ListIterator<EnrichmentItem> enrItems = e.getEnrichmentItemList().listIterator();
 		while(enrItems.hasNext()){
-			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+			EnrichmentItem enrItem = enrItems.next();
 			if(enrItem instanceof CrackTip){
 				tipSeg = ((CrackTip)enrItem).getTipSegment();
 			}
@@ -158,9 +158,9 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 			while(gSubTri.hasNext()){
 				List<IPoint3d> ndsGSubTri = gSubTri.next();
 				List<IPoint3d> ndsLSubTri = new ArrayList<IPoint3d>();
-				ListIterator ndGSubTri = ndsGSubTri.listIterator();
+				ListIterator<IPoint3d> ndGSubTri = ndsGSubTri.listIterator();
 				while(ndGSubTri.hasNext()){
-					IPoint3d ndG = (IPoint3d) ndGSubTri.next();
+					IPoint3d ndG = ndGSubTri.next();
 					IPoint3d ndL = e.cartesianCoordsToNaturalCoords(ndG);
 					ndsLSubTri.add(ndL);
 				}

@@ -82,9 +82,9 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
 	 * @throws Exception 
 	 */
 	public boolean verifyPhenomenonOccurrence(XFEMElement elm) throws Exception {
-		ListIterator dgns = elm.getDegenerations().listIterator();
+		ListIterator<Degeneration> dgns = elm.getDegenerations().listIterator();
 			while(dgns.hasNext()){
-			    Degeneration dg = (Degeneration)dgns.next();
+			    Degeneration dg = dgns.next();
 			    ConstitutiveModel cm = dg.getRepresentation().getCm();
 			    if(cm instanceof LinearElasticConstModel){
 			    	IVector stresses = elm.getDegenerationDualInternalVariables(dg);

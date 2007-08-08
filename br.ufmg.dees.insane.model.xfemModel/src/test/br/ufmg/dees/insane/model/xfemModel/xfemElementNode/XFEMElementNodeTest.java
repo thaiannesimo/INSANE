@@ -2,10 +2,10 @@ package br.ufmg.dees.insane.model.xfemModel.xfemElementNode;
 
 import java.util.ListIterator;
 
+import junit.framework.TestCase;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
-import junit.framework.TestCase;
 
 public class XFEMElementNodeTest extends TestCase {
 	
@@ -36,9 +36,9 @@ public class XFEMElementNodeTest extends TestCase {
 	 * Test method for 'br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode.getEnrichmentItemListOfNode()'
 	 */
 	public void testGetEnrichmentItemListOfNode() {
-		ListIterator enrItems = this.node.getEnrichmentItemListOfNode().listIterator();
+		ListIterator<EnrichmentItem> enrItems = this.node.getEnrichmentItemListOfNode().listIterator();
 		while(enrItems.hasNext()){
-			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+			EnrichmentItem enrItem = enrItems.next();
 			this.result.concat(String.valueOf(enrItem.getLabel()));
 		}
 	}

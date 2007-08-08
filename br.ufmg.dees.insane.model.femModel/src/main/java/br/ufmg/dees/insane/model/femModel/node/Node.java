@@ -218,7 +218,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * @param hm The node hashMap to set.
    */
   
-  public void setNodeValues(String key, HashMap hm) {
+  public void setNodeValues(String key, HashMap<?,?> hm) {
       nodeValues.put(key, hm);
   }
   
@@ -278,7 +278,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 * The method return the nodeValues.
 	 * @return  Returns The nodeValues.
 	 */
-	public HashMap getNodeValues() {
+	public HashMap<String, Object> getNodeValues() {
 		return this.nodeValues;
 	}
 
@@ -315,7 +315,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	    }
 		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
 		this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
-		this.setNodeValues(this.EQUATIONS, equations);
+		this.setNodeValues(Node.EQUATIONS, equations);
 		this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
   }
 	

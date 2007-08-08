@@ -109,7 +109,7 @@ public class Hexahedral extends ParametricElement
 	}
 
 	@Override
-	public IVector extrapolatesToNodes(ArrayList a, ArrayList d) {
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
 		// TODO Auto-generated method stub
 		return null;
 	}

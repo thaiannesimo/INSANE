@@ -122,10 +122,10 @@ public class PiecewiseLinear extends GeometryEntity {
 
 	@Override
 	public boolean intersects(Segment s) {
-		ListIterator segments = this.getSegmentList().listIterator();
+		ListIterator<Segment> segments = this.getSegmentList().listIterator();
 		boolean ret = false;
 		while(segments.hasNext()){
-			Segment segment = (Segment) segments.next();
+			Segment segment = segments.next();
 			Line line = new Line(segment.getFirstPoint(),segment.getVector());
 			if(line.intersects(s)){
 				ret = true;
@@ -137,9 +137,9 @@ public class PiecewiseLinear extends GeometryEntity {
 	@Override
 	public List<IPoint3d> intersection(Segment s) {
 		List<IPoint3d> result = new ArrayList<IPoint3d>();
-		ListIterator segments = this.getSegmentList().listIterator();
+		ListIterator<Segment> segments = this.getSegmentList().listIterator();
 		while(segments.hasNext()){
-			Segment seg = (Segment) segments.next();
+			Segment seg = segments.next();
 			Line line = new Line(seg.getFirstPoint(),seg.getVector());
 			if(line.intersects(s)){
 				IPoint3d intersecPoint = line.intersection(s);
@@ -165,9 +165,9 @@ public class PiecewiseLinear extends GeometryEntity {
 			Segment closestSeg = null;
 			double dist = 1.0e99;
 			List<Segment> segList = this.getSegmentList();
-			ListIterator segments = segList.listIterator();
+			ListIterator<Segment> segments = segList.listIterator();
 			while(segments.hasNext()){
-				Segment seg = (Segment) segments.next();
+				Segment seg = segments.next();
 				IPoint3d normalSeg = new IPoint3d(seg.getVector().getY(),-seg.getVector().getX());
 				Line normalToSeg = new Line(point,normalSeg);
 				IPoint3d intersec = normalToSeg.intersection(seg);  

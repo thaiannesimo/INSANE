@@ -1,7 +1,5 @@
 package br.ufmg.dees.insane.analysisModel;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -52,11 +50,6 @@ public class Line_3D extends Line {
 
 	public String getLabel() {
 		return "Line_3D";
-	}
-
-	public ArrayList getDOFLabels() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	public IMatrix getPMatrix() {

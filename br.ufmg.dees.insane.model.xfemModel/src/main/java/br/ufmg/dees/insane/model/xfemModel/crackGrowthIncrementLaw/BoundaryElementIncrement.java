@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.xfem.Line;
@@ -77,9 +76,9 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 	public double getIncrement(XFEMElement tipElement, IVector crackDirection){
 		double xOrigin = 0.0;
 		double yOrigin = 0.0;
-		ListIterator enrItems = tipElement.getEnrichmentItemList().listIterator();
+		ListIterator<EnrichmentItem> enrItems = tipElement.getEnrichmentItemList().listIterator();
 		while(enrItems.hasNext()){
-			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+			EnrichmentItem enrItem = enrItems.next();
 			if(enrItem instanceof CrackTip){
 				CrackTip cTip = (CrackTip) enrItem;
 				xOrigin = cTip.getTip().getCoordinates(0);
@@ -98,9 +97,9 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 		
 		List<IPoint3d> pts = new ArrayList<IPoint3d>();
 		List<ElementNode> nodesList = tipElement.getIncidence();
-		ListIterator nodes = nodesList.listIterator();
+		ListIterator<ElementNode> nodes = nodesList.listIterator();
 		while(nodes.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			IPoint3d p = new IPoint3d(node.getX(),node.getY());
 			pts.add(p);
 		}
@@ -153,9 +152,9 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 		
 		List<IPoint3d> pts = new ArrayList<IPoint3d>();
 		List<ElementNode> nodesList = tipElement.getIncidence();
-		ListIterator nodes = nodesList.listIterator();
+		ListIterator<ElementNode> nodes = nodesList.listIterator();
 		while(nodes.hasNext()){
-			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ElementNode node = nodes.next();
 			IPoint3d p = new IPoint3d(node.getX(),node.getY());
 			pts.add(p);
 		}
@@ -186,9 +185,9 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 		List<IPoint3d> intersections2 = new ArrayList<IPoint3d>();
 		Segment s1 = new Segment(actualTip,oldTip);
 		Segment s2 = null;
-		ListIterator intersects = intersections1.listIterator();
+		ListIterator<IPoint3d> intersects = intersections1.listIterator();
 		while(intersects.hasNext()){
-			IPoint3d intersecPoint = (IPoint3d) intersects.next();
+			IPoint3d intersecPoint = intersects.next();
 			s2 = new Segment(actualTip,intersecPoint);
 			double dotProduct = s2.getVector().getX()*s1.getVector().getX() + s2.getVector().getY()*s1.getVector().getY();
 			if(dotProduct <= 0){

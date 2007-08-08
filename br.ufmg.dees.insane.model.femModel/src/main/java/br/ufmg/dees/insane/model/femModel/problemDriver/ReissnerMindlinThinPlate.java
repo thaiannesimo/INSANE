@@ -68,7 +68,7 @@ public class ReissnerMindlinThinPlate extends ParametricPhysicallyNonLinearSolid
 	    stiffnessMatrix.setZero();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
 	    finalStiffnessMatrix.setZero();
-		ListIterator gns = ((ParametricElement)e).getDegenerations().listIterator();
+		ListIterator<Degeneration> gns = ((ParametricElement)e).getDegenerations().listIterator();
 	    AnalysisModel analysisModel = e.getAnalysisModel();
 	    Shape shape = e.getShape();
 	    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
@@ -77,7 +77,7 @@ public class ReissnerMindlinThinPlate extends ParametricPhysicallyNonLinearSolid
 	    Representation representation = new Representation();
 		while(gns.hasNext()) {
 			stiffnessMatrix.setZero();
-		    Degeneration degeneration = (Degeneration) gns.next();
+		    Degeneration degeneration = gns.next();
 	        double[] naturalCoordsBending = degeneration.getRepresentation().getNaturalcoords().toDouble();
 	        IVector shapeFunction = shape.getShapeFunction(naturalCoordsBending,cartesianNodalCoordsMatrix);
 	        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoordsBending,cartesianNodalCoordsMatrix);

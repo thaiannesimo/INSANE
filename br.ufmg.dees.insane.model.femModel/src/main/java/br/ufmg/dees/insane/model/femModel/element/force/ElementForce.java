@@ -85,7 +85,7 @@ public class ElementForce implements java.io.Serializable {
 	/** Returns the list of PointForces of this ElementForce.
 	*@return The list of PointForces of this ElementForce.
 	*/
-	public ArrayList getPointForcesList() {
+	public ArrayList<PointForce> getPointForcesList() {
 		return (pointForces);
 	};
 	
@@ -104,9 +104,9 @@ public class ElementForce implements java.io.Serializable {
 	*@param a The desired loadCase.
 	*/
 	public void setLoadCase(LoadCase lc){
-		ListIterator pfs = pointForces.listIterator();
+		ListIterator<PointForce> pfs = pointForces.listIterator();
 		while (pfs.hasNext()) {
-			PointForce pf = (PointForce)pfs.next();
+			PointForce pf = pfs.next();
 			pf.setLoadCase(lc);
 		}
 	}
