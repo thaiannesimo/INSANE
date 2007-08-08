@@ -875,4 +875,22 @@ public class VonMises implements Material, Serializable {
 		// TODO Auto-generated method stub
 		return 0;
 	}
+
+	@Override
+	public double getEdo() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public double getEto() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public double getEvo() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
 }
