@@ -1,0 +1,82 @@
+/*
+* INSANE - Interactive Structural Analysis Environment
+*
+* Copyright (C) 2003-2007
+* Universidade Federal de Minas Gerais
+* Escola de Engenharia
+* Departamento de Engenharia de Estruturas
+* 
+* Author's email :    insane@dees.ufmg.br
+* Author's website :  http://www.dees.ufmg.br/insane
+* 
+* This program is free software; you can redistribute it and/or
+* modify it under the terms of the GNU General Public License
+* as published by the Free Software Foundation; either version 2
+* of the License, or any later version.
+* 
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+* 
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+*/
+package br.ufmg.dees.insane.langPack;
+
+import java.util.ListResourceBundle;
+
+/**
+ * Class containig localized settings for package br.dees.ufmg.insane.commons<br>
+ * Default (english) version.
+ * 
+ * @author Flavio
+ * @since April 2007
+ */
+public class Commons extends ListResourceBundle {
+	
+	/* (non-Javadoc)
+	 * @see java.util.ListResourceBundle#getContents()
+	 */
+	protected Object[][] getContents() {
+		return contents;
+	}
+	
+	static final Object[][] contents = {
+		
+		// Insert key/value pairs here
+		
+		//GUI
+		{"gLoading", "Loading"},
+		{"gClear", "Clear"},
+		{"gHistory", "History"},
+		{"gCmdHistory", "Command History"},
+
+		//About text
+		{"about1", "INSANE is brought to you by"},
+		{"about2", "The INSANE team"},
+		{"about3", "For comments, feedback and bug reports,"},
+		{"about4", "please send a mail to"},
+		{"about5", "For their financial support, we'd like to thank"},
+		{"about6", "We'd also like to thank the users for their"},
+		{"about7", "help in testing and improving this program."},
+		{"about8", "Brazil"},
+		
+		//Months names
+		{"month1", "January"},
+		{"month2", "February"},
+		{"month3", "March"},
+		{"month4", "April"},
+		{"month5", "May"},
+		{"month6", "June"},
+		{"month7", "July"},
+		{"month8", "August"},
+		{"month9", "September"},
+		{"month10", "October"},
+		{"month11", "November"},
+		{"month12", "December"},
+				
+		// END OF LOCALIZED KEY/VALUE PAIRS
+	};
+}

@@ -53,7 +53,7 @@ public class UiRichFull_pt extends ListResourceBundle {
 		{"mOpen", "Abrir"},
 		{"itmOpenGeometry", "Abrir Geometria"},
 		{"itmOpenMesh", "Abrir Malha"},
-		{"itmOpenSolution", "Abrir Solução"},
+		{"itmOpenSolution", "Abrir Solu\u00e7\u00e3o"},
 		{"itmOpenResults", "Abrir Resultados"},
 		{"itmSave", "Salvar"},
 		{"itmSaveAs", "Salvar como"},

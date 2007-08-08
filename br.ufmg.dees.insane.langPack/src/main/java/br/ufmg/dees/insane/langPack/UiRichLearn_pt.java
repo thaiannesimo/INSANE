@@ -7,7 +7,7 @@ import java.util.ListResourceBundle;
  * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.learn
  * Default (english) version.
  * 
- * @author Fernández, Luiz
+ * @author Fernandez, Luiz
  * @since 06/03/2007
  */
 public class UiRichLearn_pt extends ListResourceBundle {
@@ -41,9 +41,9 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemWindow", "Janela"},
 		{"uiItemZoomIn", "Mais Zoom"},
 		{"uiItemZoomOut", "Menos Zoom"},
-		{"uiItemExtents", "Extensão"},
+		{"uiItemExtents", "Extens\u00e3o"},
 		{"uiItemAll", "Tudo"},
-		{"uiItemLastZoom", "Último Zoom"},
+		{"uiItemLastZoom", "\u00daltimo Zoom"},
 		{"uiItemRedraw", "Redesenhar"},
 		
 		// Menu Settings
@@ -58,61 +58,61 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiMenuInteractiveProc", "Interativo"},
 		
 		// Menu Equations
-		{"uiMenuEquations", "Equações"},
-		{"uiItemAutoEquations", "Equações Automáticas"},
-		{"uiItemShowSelEquations", "Mostrar Equações Selecionadas"},
-		{"uiItemNBNEquations", "Equações Nó Por Nó"},
-		{"uiItemEquationsHelp", "Ajuda Equações"},
+		{"uiMenuEquations", "Equa\ufffd\ufffdes"},
+		{"uiItemAutoEquations", "Equa\ufffd\ufffdes Autom\ufffdticas"},
+		{"uiItemShowSelEquations", "Mostrar Equa\ufffd\ufffdes Selecionadas"},
+		{"uiItemNBNEquations", "Equa\ufffd\ufffdes N\ufffd Por N\ufffd"},
+		{"uiItemEquationsHelp", "Ajuda Equa\ufffd\ufffdes"},
 		
 		// Menu Displacements
 		{"uiMenuDisplacements", "Deslocamentos"},
-		{"uiItemMatricialShape", "Matriz Função de Forma"},
+		{"uiItemMatricialShape", "Matriz Fun\ufffd\ufffdo de Forma"},
 		{"uiItemGetU", "Matriz U"},
 		{"uiItemDisplacementsHelp", "Ajuda Deslocamentos"},
 		
 		// Menu Strain X Displacements
-		{"uiMenuStrainXDisplacements", "Deformação X Deslocamentos"},
+		{"uiMenuStrainXDisplacements", "Deforma\ufffd\ufffdo X Deslocamentos"},
 		{"uiItemBMatrix", "Matriz B"},
-		{"uiItemGetStrain", "Ver Deformação"},
-		{"uiItemStrainXDisplacementsHelp", "Ajuda Deformação X Deslocamentos"},
+		{"uiItemGetStrain", "Ver Deforma\ufffd\ufffdo"},
+		{"uiItemStrainXDisplacementsHelp", "Ajuda Deforma\ufffd\ufffdo X Deslocamentos"},
 		
 		// Menu Stress X Strain
-		{"uiMenuStressXStrain", "Tensão X Deformação"},
+		{"uiMenuStressXStrain", "Tens\ufffdo X Deforma\ufffd\ufffdo"},
 		{"uiItemCMatrix", "Matriz C"},
-		{"uiItemGetStress", "Ver Tensão"},
-		{"uiItemStressXStrainHelp", "Atuda Tensão X Deformação"},
+		{"uiItemGetStress", "Ver Tens\ufffdo"},
+		{"uiItemStressXStrainHelp", "Atuda Tens\ufffdo X Deforma\ufffd\ufffdo"},
 		
 		// Menu Element Equilibrium
-		{"uiMenuElementEquilibrium", "Equilíbrio do Elemento"},
-		{"uiItemElementEquilibrium", "Equilíbrio do Elemento"},
+		{"uiMenuElementEquilibrium", "Equil\ufffdbrio do Elemento"},
+		{"uiItemElementEquilibrium", "Equil\ufffdbrio do Elemento"},
 		{"uiItemCompleteStiffness", "Matriz de Rididez"},
 		{"uiItemReducedStiffness", "Matriz de Rididez Reduzida"},
-		{"uiItemCompleteForces", "Vetor de Forças"},
-		{"uiItemReducedForces", "Vetor de Forças Reduzido"},
-		{"uiItemElementEquilibriumHelp", "Ajuda Equilíbrio do Elemento"},
+		{"uiItemCompleteForces", "Vetor de For\ufffdas"},
+		{"uiItemReducedForces", "Vetor de For\ufffdas Reduzido"},
+		{"uiItemElementEquilibriumHelp", "Ajuda Equil\ufffdbrio do Elemento"},
 		
 		// Menu Model Equilibrium
-		{"uiMenuModelEquilibrium", "Equilíbrio do Modelo"},
-		{"uiItemModelEquilibrium", "Equilíbrio do Modelo"},
+		{"uiMenuModelEquilibrium", "Equil\ufffdbrio do Modelo"},
+		{"uiItemModelEquilibrium", "Equil\ufffdbrio do Modelo"},
 		{"uiItemModelStiffness", "Matriz de Rigidez"},
 		{"uiItemModelReducedStiffness", "Matriz de Rigidez Reduzida"},
-		{"uiItemModelForces", "Vetor de Forças"},
-		{"uiItemModelReducedForces", "Vetor de Forças Reduzido"},
-		{"uiItemModelNodalForces", "Forças Nodais"},
-		{"uiItemModelReducedNodalForces", "Vetor de Forças Nodais Reduzido"},
-		{"uiItemModelEquilibriumHelp", "Ajuda Equilíbrio do Modelo"},
+		{"uiItemModelForces", "Vetor de For\ufffdas"},
+		{"uiItemModelReducedForces", "Vetor de For\ufffdas Reduzido"},
+		{"uiItemModelNodalForces", "For\ufffdas Nodais"},
+		{"uiItemModelReducedNodalForces", "Vetor de For\ufffdas Nodais Reduzido"},
+		{"uiItemModelEquilibriumHelp", "Ajuda Equil\ufffdbrio do Modelo"},
 		
 	    // Menu Model Solution
-		{"uiMenuModelSolution", "Solução do Modelo"},
-		{"uiItemGetSolution", "Ver Solução"},
-		{"uiItemModelSolutionHelp", "Ajuda Solução do Modelo"},
+		{"uiMenuModelSolution", "Solu\ufffd\ufffdo do Modelo"},
+		{"uiItemGetSolution", "Ver Solu\ufffd\ufffdo"},
+		{"uiItemModelSolutionHelp", "Ajuda Solu\ufffd\ufffdo do Modelo"},
 		
 		// Menu Element Solution
-		{"uiMenuElementSolution", "Solução do Elemento"},
-		{"uiItemElementStress", "Tensão no Elemento"},
-		{"uiItemElementStrain", "Deformação no Elemento"},
+		{"uiMenuElementSolution", "Solu\ufffd\ufffdo do Elemento"},
+		{"uiItemElementStress", "Tens\ufffdo no Elemento"},
+		{"uiItemElementStrain", "Deforma\ufffd\ufffdo no Elemento"},
 		{"uiItemElementDisplacements", "Deslocamento no Elemento"},
-		{"uiItemElementSolutionHelp", "Ajuda Solução do Elemento"},
+		{"uiItemElementSolutionHelp", "Ajuda Solu\ufffd\ufffdo do Elemento"},
 		
 // ****************************************************************************
 //							ToolBars 
@@ -141,8 +141,8 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiBtnZoomIn", "Mais Zoom"},
 		{"uiBtnZoomOut", "Menos Zoom"},
 		{"uiBtnZoomAll", "Tudo"},
-		{"uiBtnFit", "Extensão"},
-		{"uiBtnZoomPrevious", "Último Zoom"},
+		{"uiBtnFit", "Extens\ufffdo"},
+		{"uiBtnZoomPrevious", "\ufffdltimo Zoom"},
 		{"uiBtnRedraw", "Redesenhar"},
 		
 		
@@ -152,9 +152,9 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		
 		
 		// Equations Commands
-		{"uiCmdAutomaticEquations", "Equações automaticamente numeradas."},
-		{"uiCmdShowSelectedEquations", "Selecione as equações a serem mostradas e [ botão direito ] para executar."},
-		{"uiCmdNodeByNodeEquations", "Selecione as equações na ordem a serem numeradas e [ botão direito ] para executar."},
+		{"uiCmdAutomaticEquations", "Equa\ufffd\ufffdes automaticamente numeradas."},
+		{"uiCmdShowSelectedEquations", "Selecione as equa\ufffd\ufffdes a serem mostradas e [ bot\ufffdo direito ] para executar."},
+		{"uiCmdNodeByNodeEquations", "Selecione as equa\ufffd\ufffdes na ordem a serem numeradas e [ bot\ufffdo direito ] para executar."},
 
 		
 // ****************************************************************************
@@ -162,7 +162,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 // ****************************************************************************
 		
 		
-		{"uiMsgNoSelectedNodes", "Nenhum nó foi selecionado."},
+		{"uiMsgNoSelectedNodes", "Nenhum n\ufffd foi selecionado."},
 		{"uiMsgCommand", "Command: "},
 		
 		

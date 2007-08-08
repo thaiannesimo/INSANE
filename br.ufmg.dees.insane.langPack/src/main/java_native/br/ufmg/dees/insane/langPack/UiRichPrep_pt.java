@@ -1,0 +1,604 @@
+/*
+* INSANE - Interactive Structural Analysis Environment
+*
+* Copyright (C) 2003-2007
+* Universidade Federal de Minas Gerais
+* Escola de Engenharia
+* Departamento de Engenharia de Estruturas
+* 
+* Author's email :    insane@dees.ufmg.br
+* Author's website :  http://www.dees.ufmg.br/insane
+* 
+* This program is free software; you can redistribute it and/or
+* modify it under the terms of the GNU General Public License
+* as published by the Free Software Foundation; either version 2
+* of the License, or any later version.
+* 
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+* 
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+*/
+package br.ufmg.dees.insane.langPack;
+
+import java.util.ListResourceBundle;
+
+/**
+ * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prep<br>
+ * Default (english) version.
+ * 
+ * @author Reginaldo
+ * @since 04/08/2007
+ */
+public class UiRichPrep_pt extends ListResourceBundle {
+	
+	/* (non-Javadoc)
+	 * @see java.util.ListResourceBundle#getContents()
+	 */
+	protected Object[][] getContents() {
+		return contents;
+	}
+	
+	/**
+	 * 
+	 */
+	static final Object[][] contents = {
+		
+		// Insert key/value pairs here
+		
+		//Menu Help
+		{"mHelp", "Ajuda"},
+		{"mHelpTopics", "T\u00f3picos da Ajuda"},
+		{"mLanguageS", "Idioma"},
+		{"mBugReport", "Relatar Erro"},
+		{"mAbout", "Sobre"},
+
+		//Menu Help mnemonics
+		{"mneHelp", "65"},
+		{"mneHelpTopics", "84"},
+		{"mneLanguageS", "73"},
+		{"mneBugReport", "82"},
+		{"mneAbout", "83"},
+
+		//GUI
+		{"gCoords", "Coordenadas"},
+		{"gGrid", "Grade"},
+		{"gSnap", "Alinhar \u00e0 grade"},
+		{"gKeyboard", "Teclado"},
+		{"gNotFound", "n\u00e3o encontrado."},
+		{"gIntFrameGeo", "Geometria:  "},
+		{"gIntFrameMesh", "Malha:  "},
+		
+		//Save properties file
+		{"cmSavingFile", "Erro gravando arquivo"},
+
+		//Menu File
+		{"uiMnuFile", "Arquivo"},
+		{"uiItemNew", "Novo"},
+		{"uiOpen", "Abrir..."},
+		{"uiSave", "Salvar..."},
+		{"uiSave As", "Salvar Como..."},
+		{"uiClose", "Fechar"},
+		{"uiPrint", "Imprimir..."},
+		{"uiExit", "Sair"},
+		
+		//Menu Modify
+		{"uiMnuModify", "Modificar"},
+		{"uiParallel", "C\u00f3pias parallelas..."},
+		{"uiMove", "Mover arestas..."},
+		{"uiMoveNodes", "Mover v\u00e9rtices..."},
+		{"uiBreakAt", "Quebrar..."},
+		{"uiJoin", "Juntar"},
+		{"uiDivide", "Dividir..."},
+		{"uiReflexion", "Espelhar..."},
+		{"uiRotation", "Rotacionar..."},
+		{"uiScale", "Escalar..."},
+		{"uiStretch", "Esticar / Mover"},
+		{"uiRegion", "Criar Regi\u00e3o"},
+		{"uiMakeHole", "Inserir furo poligonal"},
+		{"uiMakeHoleCir", "Inserir furo circular"},
+		{"uiMakeHoleRet", "Inserir furo retangular"},
+		{"uiRemoveHole", "Remover furo"},
+		
+		//Menu Inquiry
+		{"uiMnuInquiry", "Investigar"},
+		{"uiSelectElement", "Listar"},
+		{"uiDistance", "Dist\u00e2ncia"},
+		{"uiPlanarSubdivision", "Subdivis\u00e3o Planar..."},
+		
+		//Menu Window
+		{"uiMnuWindow", "Janela"},
+		{"uiCascade", "Cascata"},
+		{"uiTile", "Lado a Lado"},
+
+		// Menu Settings
+		{"uiMnuSettings", "Atribuir"},
+		{"uiShowAxis", "Eixos XYZ..."},
+		{"uiToolBars", "Barras de Ferramentas"},
+		{"uiGridSpacing", "Grade..."},
+		{"uiDrawingArea", "\u00c1rea de desenho..." },
+		{"uiVEF","V\u00e9rtices / Arestas / Faces..." },
+		{"uiColors", "Cores..."},
+		
+		// Menu Draw
+		{"uiMnuDraw", "Desenhar"},
+		{"uiVertex", "Ponto"},
+		{"uiEdge", "Linha"},
+		{"uiFace", "Face Poligonal"},
+		{"uiFaceC", "Face Circular"},
+		{"uiPolyline", "MultiLinha"},
+		{"uiRectangle", "Ret\u00e2ngulo"},
+		{"uiQuadraticCurve", "Curva Quadr\u00e1tica"},
+		{"uiCubicCurve", "Curva C\u00fabica"},
+		{"uiCircle", "C\u00edrculo"},
+		{"uiArc", "Arco (Centro, In\u00edcio, Fim)"},
+		{"uiFrame", "Quadro 2d / 3d..."},
+		
+		// Menu Edit
+		{"uiMnuEdit", "Editar"},
+		{"uiUndo", "Desfazer"},
+		{"uiRedo", "Refazer"},
+		{"uiCut", "Cortar"},
+		{"uiCopy", "Copiar"},
+		{"uiPaste", "Colar"},
+		{"uiErase", "Apagar"},
+		{"uiCancel", "Cancelar"},
+		
+		// Menu Select
+		{"uiMnuSelect", "Selecionar"},
+		{"uiSelect", "Um por um"},
+		{"uiSelectByLine", "Atrav\u00e9s de uma linha"},
+		{"uiSelectByWindow", "Atrav\u00e9s de uma janela"},
+		{"uiSelectAllFaces", "Todas as faces"},
+		{"uiSelectAllEdges", "Todas as arestas"},
+		{"uiSelectAllVertex", "Todos os v\u00e9rtices"},
+		{"uiSelectAll", "Todos os elementos"},
+		{"uiUnselectAll", "Desmarcar todos"},
+		
+		
+		// Menu View
+		{"uiMnuView", "Vista"},
+		{"uiAddView", "Adiciona uma vista"},
+		{"uiModelsAndViews", "Modelos e Vistas..."},
+		{"uiShowSelected", "Mostrar apenas os selecionados"},
+		{"uiHideSelected", "Esconde os selecionados"},
+		{"uiShowAll", "Mostra todos"},
+		{"uiPan", "Mover"},
+		{"uiWindow", "Aproximar com janela"},
+		{"uiIn", "Aproximar mais"},
+		{"uiOut", "Afastar"},
+		{"uiExtents", "Enquadrar nos extremos"},
+		{"uiAll", "Enquadrar nos limites"},
+		{"uiLast", "\u00daltima aproxima\u00e7\u00e3o"},
+		{"uiRedraw", "Redesenha"},
+		{"uiProjectionXY", "Proje\u00e7\u00e3o no plano XY"},
+		{"uiProjectionXZ", "Proje\u00e7\u00e3o no plano XZ"},
+		{"uiProjectionYZ", "Proje\u00e7\u00e3o no plano YZ"},
+		{"uiIsometricView", "Perspectiva"},
+		{"uiRotateinXaxis", "Rota\u00e7\u00e3o no eixo X"},
+		{"uiRotateinYaxis", "Rota\u00e7\u00e3o no eixo Y"},
+		{"uiRotateinZaxis", "Rota\u00e7\u00e3o no eixo Z"},
+		{"uiTransfor", "Transforma\u00e7\u00f5es..."},
+		{"uiAngIncr", "Incremento do \u00e2ngulo"},
+		
+		
+		// ToolBars
+		{"uiFileToolBar", "Arquivo"},
+		{"uiZoomToolBar", "Ampliar"},
+		{"uiViewToolBar", "Vista"},
+		{"uiDrawToolBar", "Desenho"},
+		{"uiModifyToolBar", "Modificar"},
+		{"uiInquiryToolBar", "Investigar"},
+		{"uiSettingsToolBar", "Atribuir"},
+		
+//------------------------------------------------------------------------------
+//                          Buttons
+//------------------------------------------------------------------------------		
+		
+		// Buttons Ok / Cancel
+		{"btnOk", "Aceitar"},
+		{"btnCancel", "Cancelar"},
+		{"btnClose", "Fechar"},
+		{"btnExample", "Exemplo"},
+		{"btnChangeColor", "Alterar..."},
+
+		//Modules buttons
+		{"modGeometry", "Geometria"},
+		{"modMesh", "Malha"},
+		{"modProcessor", "Processador"},
+		{"modPostProcessor", "P\u00f3s-Processador"},
+		
+//------------------------------------------------------------------------------
+//                           Dialogs
+//------------------------------------------------------------------------------
+
+	    // Dialog messages
+		{"dlgAlertMsg1", "Mensagem de Alerta"},
+		{"dlgAlertMsg2", "Um valor n\u00e3o \u00e9 v\u00e1lido. Verifique!"},
+		{"dlgErrorMsg", "Mensagem de Erro."},
+		{"dlgInfoMsg", "Informa\u00e7\u00e3o"},
+		{"dlgSelectMsg", "Selecione alguns elementos."},
+		{"dlgSelectFace", "Selecione duas faces para criar um furo."},
+		{"dlgSelectHole", "Selecione o furo a ser removido."},
+		{"dlgExistFace", "J\u00e1 existe uma face ou furo dentro desta regi\u00e3o."},
+		
+		//Bug report dialog
+		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},
+		{"bug2", "Relatar Erro INSANE"},
+		
+		//AboutDialog
+		{"aboutClose", "Fechar"},
+		{"aboutTitle", "Sobre o INSANE"},
+		
+		// Model Name Dialog
+		{"dlgModelName_msg0", "Novo Modelo"},
+		{"dlgModelName_msg1", "Modelo "},
+		{"dlgModelName_msg2", "Nome:"},
+		{"dlgModelName_msg3", "J\u00e1 existe um modelo com este nome."},
+		
+		// Mirror Dialog
+		{"dlgMirror_msg1", "Espelhar"},
+		{"dlgMirror_msg2", "Posicionar espelho no eixo"},
+		{"dlgMirror_msg3", "Apagar objetos selecionados."},
+		{"dlgMirror_msg4", "Plano do Espelho"},
+		{"dlgMirror_msg5", "Detalhes"},
+		
+		
+		// Rotate Dialog
+		{"dlgRotate_msg1", "Rotacionar"},
+		{"dlgRotate_msg2", "\u00c2ngulo de rota\u00e7\u00e3o:"},
+		{"dlgRotate_msg3", "Apagar objetos selecionados."},
+		{"dlgRotate_msg4", "Eixo de rota\u00e7\u00e3o"},
+		{"dlgRotate_msg5", "Posi\u00e7\u00e3o do eixo"},
+		{"dlgRotate_msg6", "Detalhes"},
+		{"dlgRotate_msg7", "graus"},
+		
+		// Scale Dialog
+		{"dlgScale_msg1", "Escalar"},
+		{"dlgScale_msg2", "Fator de escala"},
+		{"dlgScale_msg3", "Ponto base"},
+		{"dlgScale_msg4", "Escala Uniforme"},
+
+		// ModelSelection Dialog
+		{"dlgMdlSelect_msg1", "Modelos e Vistas"},
+		{"dlgMdlSelect_msg2", "O modelo atual \u00e9  "},
+		{"dlgMdlSelect_msg3", "Nova vista"},
+		{"dlgMdlSelect_msg4", " Vistas"},
+		{"dlgMdlSelect_msg5", "Uma vista"},
+		{"dlgMdlSelect_msg6", "foi adicionada para o"},
+		{"dlgMdlSelect_msg7", "Um modelo deve ser selecionado."},
+		{"dlgMdlSelect_msg8", "Uma vista deve ser selecionada."},
+		{"dlgMdlSelect_msg9", "A vista "},
+		{"dlgMdlSelect_msg10", "foi trazida para frente."},
+		{"dlgMdlSelect_msg11", "Renomear"},
+		{"dlgMdlSelect_msg12", "para"},
+		{"dlgMdlSelect_msg13", "Renomear a vista"},
+		{"dlgMdlSelect_msg14", "foi renomeada para"},
+		{"dlgMdlSelect_msg15", "O comando que renomeia a vista foi cancelado."},
+		{"dlgMdlSelect_msg16", "foi removida do modelo"},
+		{"dlgMdlSelect_msg17", "Todas as vistas do"},
+		{"dlgMdlSelect_msg18", "foram fechadas."},
+		{"dlgMdlSelect_msg19", " Modelos "},
+		{"dlgMdlSelect_msg20", "Op\u00e7\u00f5es"},
+		{"dlgMdlSelect_btn1", "Nova Vista..."},
+		{"dlgMdlSelect_btn2", "Para Frente"},
+		{"dlgMdlSelect_btn3", "Renomear..."},
+		{"dlgMdlSelect_btn4", "Fechar Vista"},
+		{"dlgMdlSelect_btn5", "Fechar Todas"},
+		{"dlgMdlSelect_btn6", "Fechar Modelo"},
+		{"dlgMdlSelect_btn7", "Novo Modelo..."},
+		
+		
+		// FrameGenerator Dialog
+		{"dlgFrameGen_msg1", "Desenha um quadro 2D / 3D"},
+		{"dlgFrameGen_msg2", "N\u00famero de Colunas"},
+		{"dlgFrameGen_msg3", "N\u00famero de N\u00edveis"},
+		{"dlgFrameGen_msg4", "N\u00famero de planos Z"},
+		{"dlgFrameGen_msg5", "Largura"},
+		{"dlgFrameGen_msg6", "Altura"},
+		{"dlgFrameGen_msg7", "Profundidade"},
+		{"dlgFrameGen_msg8", "Caracter\u00edsticas"},
+		{"dlgFrameGen_msg9", "Posicionar em"},
+		{"dlgFrameGen_msg10", ""},
+		{"dlgFrameGen_msg11", ""},
+		
+		
+		// LimitsSetting Dialog
+		{"dlgLimDialog_msg0", "\u00c1rea de Desenho"},
+		{"dlgLimDialog_msg1", "Dimens\u00f5es dos Limites"},
+		{"dlgLimDialog_msg2", "X inicial"},
+		{"dlgLimDialog_msg3", "Y inicial"},
+		{"dlgLimDialog_msg4", "Largura"},
+		{"dlgLimDialog_msg5", "Altura"},
+		{"dlgLimDialog_msg6", "Cores"},
+		{"dlgLimDialog_msg7", "Grade"},
+		{"dlgLimDialog_msg8", "Fundo"},
+		
+		
+		// Grid Dialog
+		{"dlgGrid_msg1", "Grid"},
+		{"dlgGrid_msg2", "Dimens\u00f5es do grid"},
+		{"dlgGrid_msg3", "Cor"},
+		{"dlgGrid_msg4", "Largura"},
+		{"dlgGrid_msg5", "Altura"},
+		
+		
+		// Axis Dialog
+		{"dlgAxis_msg1", "Eixos XYZ"},
+		{"dlgAxis_msg2", "Vis\u00edvel"},
+		{"dlgAxis_msg3", "Posi\u00e7\u00e3o"},
+		{"dlgAxis_msg4", "No baricentro do modelo"},
+		{"dlgAxis_msg5", "Tamanho"},
+		{"dlgAxis_msg6", "Caracter\u00edsticas"},
+		
+		
+		// Colors Dialog
+		{"dlgColors_msg1", "Atribui\u00e7\u00e3o de Cores"},
+		{"dlgColors_msg2",  "Cores"},
+		{"dlgColors_msg3",  "Elementos"},
+		{"dlgColors_msg4",  " V\u00e9rtices"},
+		{"dlgColors_msg5",  " Pontos de Controle"},
+		{"dlgColors_msg6",  " Arestas"},
+		{"dlgColors_msg7",  " Faces"},
+		{"dlgColors_msg8",  " Id Faces"},
+		{"dlgColors_msg9",  " \u00c1rea de desenho"},
+		{"dlgColors_msg10", " Grade"},
+		
+		
+		// BreakAt Dialog
+		{"dlgBreakAt_msg0", "Quebrar a aresta "},
+		{"dlgBreakAt_msg1", "Inserir"},
+		{"dlgBreakAt_msg2", "Informa\u00e7\u00f5es"},
+		{"dlgBreakAt_msg3", "Caracter\u00edsticas"},
+		{"dlgBreakAt_msg4", "Comprimento"},
+		{"dlgBreakAt_msg5", "In\u00edcio"},
+		{"dlgBreakAt_msg6", "Fim"},
+		{"dlgBreakAt_msg7", "Dist\u00e2ncia"},
+		{"dlgBreakAt_msg8", "Meio"},
+		{"dlgBreakAt_msg9", "Refer\u00eancia"},
+		{"dlgBreakAt_msg10", "V\u00e9rtice Inicial"},
+		{"dlgBreakAt_msg11", "V\u00e9rtice Final"},
+		{"dlgBreakAt_msg12", "Dist\u00e2ncia relativa > comprimento da aresta."},
+		{"dlgBreakAt_msg13", "O valor n\u00e3o \u00e9 v\u00e1lido. Verifique."},
+		{"dlgBreakAt_msg14", "A aresta foi quebrada."},
+		{"dlgBreakAt_msg15", "Selecione a aresta a ser quebrada."},
+		{"dlgBreakAt_msg16", "Quebrar esta aresta na interse\u00e7\u00e3o."},
+		
+		// OffSet Dialog
+		{"dlgOffSet_msg1", "C\u00f3pia Paralela"},
+		{"dlgOffSet_msg2", "Dist\u00e2ncia (+/-)"},
+		{"dlgOffSet_msg3", "Num. de c\u00f3pias"},
+		{"dlgOffSet_msg4", "Caracter\u00edsticas"},
+		{"dlgOffSet_msg5", "C\u00f3pia paralela:  Eixo [ " },
+		{"dlgOffSet_msg6", " ]  /  Dist\u00e2ncia [ " },
+		{"dlgOffSet_msg7", "v\u00e9rtices sobrepostos em arestas."},
+		{"dlgOffSet_msg8", "Eixo"},
+		
+		
+		// Divide Dialog
+		{"dlgDivide_msg1", "Dividir"},
+		{"dlgDivide_msg2", "Segmentos"},
+		{"dlgDivide_msg3", "Dividir em"},
+		{"dlgDivide_msg4", "Caracter\u00edsticas"},
+		{"dlgDivide_msg5", "Apenas inserir v\u00e9rtices"},
+		{"dlgDivide_msg6", "Quebrar nas interse\u00e7\u00f5es"},
+		{"dlgDivide_msg7", "O valor n\u00e3o \u00e9 um inteiro."},
+		
+		
+		// Draw Circle Dialog
+		{"dlgCircle_msg1", "C\u00edrculo"},
+		{"dlgCircle_msg2", "Raio ="},
+		{"dlgCircle_msg3", "Dimens\u00e3o"},
+		
+		
+		// Draw Rectangle Dialog
+		{"dlgRectangle_msg1", "Ret\u00e2ngulo"},
+		{"dlgRectangle_msg2", "Dimens\u00f5es"},
+		{"dlgRectangle_msg3", "Largura"},
+		{"dlgRectangle_msg4", "   Altura"},
+		
+		
+		
+//------------------------------------------------------------------------------
+//                            Commands
+//------------------------------------------------------------------------------
+		
+		// Command Draw Line / Polyline
+		{"cmdLine_msg0", "Desenhando M\u00faltiplas Arestas..."},
+		{"cmdLine_msg1", "Desenhando Arestas..."},
+		{"cmdLine_msg2", "Indique o primeiro v\u00e9rtice..."},
+		{"cmdLine_msg3", "Indique o pr\u00f3ximo v\u00e9rtice."},
+		{"cmdLine_msg4", "Existente: "},
+		{"cmdLine_msg5", "V\u00e9rtice adicionado em "},
+		{"cmdLine_msg6", "Inserir v\u00e9rtice na aresta "},
+		{"cmdLine_msg7", "Indique o segundo v\u00e9rtice: "},
+		{"cmdLine_msg8", "O v\u00e9rtice deve ser diferente..."},
+		{"cmdLine_msg9", "J\u00e1 existe uma aresta entre estes v\u00e9rtices!"},
+		{"cmdLine_msg10", "Total de arestas existentes: "},
+		{"cmdLine_msg11", "J\u00e1 existe uma curva com esses v\u00e9rtices e pontos de controle!"},
+		
+		
+		// Command Draw Circle
+		{"cmdCircle_msg1", "Desenhar Circulo: Indique o centro do c\u00edrculo ou [ bot\u00e3o direito para finalizar ]."},
+		{"cmdCircle_msg2", "Desenhar Circulo: Indique o raio."},
+		{"cmdCircle_msg3", "Desenhar Circulo: J\u00e1 existe um c\u00edrculo nesta posi\u00e7\u00e3o."},
+		{"cmdCircle_msg4", "Desenhar Circulo: Os pontos para centro e raio devem ser diferentes."},
+		
+		
+		// Command Draw Arc
+		{"cmdArc_msg1", "Desenhar Arco: Indique o centro do arco ou [ bot\u00e3o direito para finalizar ]"},
+		{"cmdArc_msg2", "Desenhar Arco: Indique o ponto de partida..."},
+		{"cmdArc_msg3", "Desenhar Arco: Indique o ponto de chegada."},
+		{"cmdArc_msg4", "Desenhar Arco: J\u00e1 existe um arco nesta posi\u00e7\u00e3o."},
+		{"cmdArc_msg5", "Desenhar Arco: Os pontos para centro, in\u00edcio e fim devem ser diferentes."},
+		
+		
+		// Command Draw QuadraticCurve
+		{"cmdQuadCurve_msg1", "Desenhar Curva Quadr\u00e1tica: Indique o primeiro ponto ou [ bot\u00e3o direito para finalizar ]."},
+		{"cmdQuadCurve_msg2", "Desenhar Curva Quadr\u00e1tica: Indique um ponto de controle."},
+		{"cmdQuadCurve_msg3", "Desenhar Curva Quadr\u00e1tica: Indique o ponto final."},
+		{"cmdQuadCurve_msg4", "Desenhar Curva Quadr\u00e1tica: Os pontos inicial e final devem ser diferentes."},
+		
+		
+		// Command Draw CubicCurve
+		{"cmdCubicCurve_msg1", "Desenhar Curva C\u00fabica: Indique o primeiro ponto ou [ bot\u00e3o direito para finalizar ]."},
+		{"cmdCubicCurve_msg2", "Desenhar Curva C\u00fabica: Indique o primeiro ponto de controle."},
+		{"cmdCubicCurve_msg3", "Desenhar Curva C\u00fabica: Indique o segundo ponto de controle."},
+		{"cmdCubicCurve_msg4", "Desenhar Curva C\u00fabica: Indique o ponto final."},
+		{"cmdCubicCurve_msg5", "Desenhar Curva C\u00fabica: Os pontos inicial e final devem ser diferentes."},
+		
+		
+		// Command Draw Point
+		{"cmdPoint_msg1", "Desenhar V\u00e9rtice: um v\u00e9rtice foi adicionado em:  "},
+		{"cmdPoint_msg2", "Desenhar V\u00e9rtice: Este v\u00e9rtice j\u00e1 existe no modelo."},
+		{"cmdPoint_msg3", "Desenhar V\u00e9rtice: J\u00e1 existe um v\u00e9rtice nesta posi\u00e7\u00e3o."},
+		{"cmdPoint_msg4", "Desenhar V\u00e9rtice: Inserindo v\u00e9rtices... "},
+		
+		
+		//Command Cancel
+		{"cmdCancel_msg1", "Comando:"},
+		{"cmdAddPtCancel_msg2",  "  [ bot\u00e3o esquerdo = Adiciona Ponto  /  bot\u00e3o direito = Cancela ]."},		
+		
+		
+		//Command Draw Rectangle
+		{"cmdRectangle_msg1", "Ret\u00e2ngulo: Primeiro Canto..."},
+		{"cmdRectangle_msg2", "Ret\u00e2ngulo: Outro Canto (Bot\u00e3o Direito para Cancelar)."},
+		{"cmdRectangle_msg3", "J\u00e1 existe uma aresta nesta posi\u00e7\u00e3o."},
+		
+		
+		//Command Draw Face
+		{"cmdFace_msg1", "Face: Primeiro Canto..."},
+		{"cmdFace_msg2", "Face: Outro Canto (Bot\u00e3o Direito para Cancelar)."},
+		
+		
+		// Command Snap
+		{"cmdSnap_msg1", "A captura foi ativada novamente."},
+				
+		
+		// Command Select
+		{"cmdSelect_msg0", "[ Bot\u00e3o Direito = sele\u00e7\u00e3o por janela ]"},
+		{"cmdSelect_msg1", "[ Bot\u00e3o Direito = sele\u00e7\u00e3o individual ]"},
+		{"cmdSelect_msg2", "Sele\u00e7\u00e3o atrav\u00e9s de uma linha:  Indique o ponto inicial..."},
+		{"cmdSelect_msg3", "Sele\u00e7\u00e3o atrav\u00e9s de uma linha:  Indique o ponto final."},
+		{"cmdSelect_msg4", " objetos foram selecionados."},
+		{"cmdSelect_msg5", "A linha n\u00e3o intercepta nenhum elemento."},
+		{"cmdSelect_msg6", "Sele\u00e7\u00e3o por Janela:  Indique o primeiro canto..."},
+		{"cmdSelect_msg7", "Sele\u00e7\u00e3o por Janela:  Indique o outro canto."},
+		{"cmdSelect_msg8", "Todos os elementos foram selecionados."},
+		{"cmdSelect_msg9", "Todas as arestas foram selecionadas."},
+		{"cmdSelect_msg10", "Todas as faces foram selecionadas."},
+		{"cmdSelect_msg11", "Todos os v\u00e9rtices foram selecionados."},
+		{"cmdSelect_msg12", "As sele\u00e7\u00f5es foram removidas."},
+		{"cmdSelect_msg13", "Selecione objetos:  "},
+		{"cmdSelect_msg14", " selecionado(s)"},
+		{"cmdSelect_msg15", "Selecione as arestas que definem o contorno do furo..."},
+		{"cmdSelect_msg16", "[ Bot\u00e3o Direito = cria furo ]."},
+		{"cmdSelect_msg17", "Selecione objetos antes de aplicar o comando."},
+		
+		
+		// Command New
+		{"cmdNew_msg1", "Um modelo  [ "},
+		{"cmdNew_msg2", " ]  foi criado."},
+		{"cmdNew_msg3", "Comando  'Novo Modelo'  cancelado."},
+		
+		
+		
+		// Command Distance
+		{"cmdDistance_msg1", "Dist\u00e2ncia >> Indique o primeiro ponto:  "},
+		{"cmdDistance_msg2", "Dist\u00e2ncia >> Indique o segundo ponto:  "},
+		{"cmdDistance_msg3", "O ponto deve ser diferente..."},
+		{"cmdDistance_msg4", "Dist\u00e2ncia = "},
+		{"cmdDistance_msg5", "Ponto:  "},
+		
+		
+		// Command Inquiry
+		{"cmdInquiry_msg1", "v"},
+		{"cmdInquiry_msg2", "Aresta "},
+		{"cmdInquiry_msg3", "Face "},
+		{"cmdInquiry_msg4", "  compr. = "},
+		{"cmdInquiry_msg5", "Investigando < "},
+		{"cmdInquiry_msg6", " > elementos:"},
+		{"cmdInquiry_msg7", "  /  raio = "},
+		{"cmdInquiry_msg8", "  /  \u00e2ngulo inicial = "},
+		{"cmdInquiry_msg9", "  /  \u00e2ngulo final = "},
+		{"cmdInquiry_msg10", "Curva quadr\u00e1tica."},
+		{"cmdInquiry_msg11", "Curva c\u00fabica."},
+		{"cmdInquiry_msg12", "C\u00edrculo: "},
+		{"cmdInquiry_msg13", "Arco: "},
+		{"cmdInquiry_msg14", "Linha: "},
+		{"cmdInquiry_msg15", "  centro: "},
+
+		
+		// Command Redraw
+		{"cmdRedraw_msg1", "Comando: Redesenha."},
+		
+		
+		// Command MakeHole
+		{"cmdMakeHole_msg0", "Instru\u00e7\u00f5es:" + "\n1- Selecione a face onde o furo ser\u00e1 criado. " 
+			                 + "\n2- Selecione as arestas que definem o contorno do furo." 
+			                 + "\n3- Ap\u00f3s a sele\u00e7\u00e3o, use o bot\u00e3o direito para finalizar."},
+		{"cmdMakeHole_msg1", "Selecione a face onde o furo ser\u00e1 criado..."},
+		{"cmdMakeHole_msg2", "Selecione as arestas que definem o contorno do furo..."},
+		{"cmdMakeHole_msg3", "O furo foi criado."},
+		{"cmdMakeHole_msg4", "A sele\u00e7\u00e3o n\u00e3o define um poligono fechado. Selecione as arestas no sentido hor\u00e1rio ou anti-hor\u00e1rio."},
+		{"cmdMakeHole_msg5", "Selecione pelo menos 2 objetos."},
+		{"cmdMakeHole_msg6", "O objeto selecionado n\u00e3o \u00e9 uma face."},
+		{"cmdMakeHole_msg7", "O furo foi removido."},
+		{"cmdMakeHole_msg8", "Desenhe o furo circular..."},
+		{"cmdMakeHole_msg9", "Instru\u00e7\u00f5es:" + "\n1- Selecione a face onde o furo ser\u00e1 criado. " 
+            + "\n2- Indique o centro e raio do c\u00edrculo."},    
+    	{"cmdMakeHole_msg10", "Instru\u00e7\u00f5es:" + "\n1- Selecione a face onde o furo ser\u00e1 criado. " 
+                + "\n2- Desenhe o ret\u00e2ngulo."},
+        {"cmdMakeHole_msg11", "Desenhe o furo retangular..."},
+        {"cmdMakeHole_msg12", "Furo Retangular: indique um canto ou [ bot\u00e3o direito para sair]. "},
+        {"cmdMakeHole_msg13", "Furo Retangular: indique o outro canto."},
+		{"cmdMakeHole_msg14", "Furo Circular: indique o centro ou [ bot\u00e3o direito para finalizar ]."},
+		{"cmdMakeHole_msg15", "Furo Circular: indique o raio."},
+        
+		
+		
+		// Command RemoveHole
+		{"cmdRemoveHole_msg0", "D\u00ea um clique dentro do furo ou [ bot\u00e3o direito para sair]."},
+		{"cmdRemoveHole_msg1", "Furo Removido "},
+		{"cmdRemoveHole_msg2", "A regi\u00e3o indicada n\u00e3o representa um furo."},
+		
+		
+		// Command Draw Frame
+		{"cmdDrawFrame_msg1", "Quadro desenhado: Colunas= " },
+		{"cmdDrawFrame_msg2", "  N\u00edveis= "},
+		{"cmdDrawFrame_msg3", "  Planos Z = "},
+		{"cmdDrawFrame_msg4", "  Largura= "},
+		{"cmdDrawFrame_msg5", "  Altura= "},
+		{"cmdDrawFrame_msg6", "  Profundidade= "},
+		{"cmdDrawFrame_msg7", "Arestas est\u00e3o se sobrepondo (ao todo: "},
+		{"cmdDrawFrame_msg8", " ) e n\u00e3o ser\u00e3o geradas."},
+		
+
+		// Command Open
+		{"cmdOpen_msg1", "Arquivo aberto:  "},
+		{"cmdOpen_msg2", "O arquivo"},
+		{"cmdOpen_msg3", "j\u00e1 est\u00e1 aberto."},
+		{"cmdOpen_msg4", "O arquivo n\u00e3o pode ser aberto."},
+		{"cmdOpen_msg5", "n\u00e3o existe."},
+		
+		// Command Close
+		{"cmdClose_msg1", "O modelo "},
+		{"cmdClose_msg2", "foi fechado. "},
+
+		// Command Pan
+		{"cmdPan_msg1", "Mover vista: clique e arraste [ bot\u00e3o direito para cancelar ]."},
+		
+		
+		// Command Stretch
+		{"cmdStretch_msg0", "Esticar / Mover:  Selecione uma aresta ou [ bot\u00e3o direito para cancelar ]."},
+		{"cmdStretch_msg1", "Esticar / Mover:  Indique um ponto base (na aresta ou um v\u00e9rtice ou outro ponto)..."},
+		{"cmdStretch_msg2", "Esticar / Mover:  Mova e indique o ponto de destino."},
+
+		// END OF LOCALIZED KEY/VALUE PAIRS
+	};
+	
+}

@@ -1,0 +1,602 @@
+/*
+* INSANE - Interactive Structural Analysis Environment
+*
+* Copyright (C) 2003-2007
+* Universidade Federal de Minas Gerais
+* Escola de Engenharia
+* Departamento de Engenharia de Estruturas
+* 
+* Author's email :    insane@dees.ufmg.br
+* Author's website :  http://www.dees.ufmg.br/insane
+* 
+* This program is free software; you can redistribute it and/or
+* modify it under the terms of the GNU General Public License
+* as published by the Free Software Foundation; either version 2
+* of the License, or any later version.
+* 
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+* 
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+*/
+package br.ufmg.dees.insane.langPack;
+
+import java.util.ListResourceBundle;
+
+/**
+ * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prep<br>
+ * Default (english) version.
+ * 
+ * @author Reginaldo
+ * @since 04/08/2007
+ */
+public class UiRichPrep extends ListResourceBundle {
+	
+	/* (non-Javadoc)
+	 * @see java.util.ListResourceBundle#getContents()
+	 */
+	protected Object[][] getContents() {
+		return contents;
+	}
+	
+	static final Object[][] contents = {
+		
+		// Insert key/value pairs here
+		
+		//Menu Help
+		{"mHelp", "Help"},
+		{"mHelpTopics", "Help Topics"},
+		{"mLanguageS", "Language"},
+		{"mBugReport", "Bug Report"},
+		{"mAbout", "About"},
+
+		//Menu Help mnemonics
+		{"mneHelp", "72"},
+		{"mneHelpTopics", "72"},
+		{"mneLanguageS", "76"},
+		{"mneBugReport", "66"},
+		{"mneAbout", "65"},
+
+		//GUI
+		{"gCoords", "Coordinates"},
+		{"gGrid", "Grid"},
+		{"gSnap", "Snap"},
+		{"gKeyboard", "Keyboard"},
+		{"gNotFound", "not found."},
+		{"gIntFrameGeo", "Geometry:  "},
+		{"gIntFrameMesh", "Mesh:  "},
+		
+
+		//Save properties file
+		{"cmSavingFile", "Error saving file"},
+		
+		
+		//Menu File
+		{"uiMnuFile", "File"},
+		{"uiItemNew", "New"},
+		{"uiOpen", "Open..."},
+		{"uiSave", "Save..."},
+		{"uiSave As", "Save As..."},
+		{"uiClose", "Close"},
+		{"uiPrint", "Print..."},
+		{"uiExit", "Exit"},
+		
+		//Menu Modify
+		{"uiMnuModify", "Modify"},
+		{"uiParallel", "Parallel copies..."},
+		{"uiMove", "Move edges..."},
+		{"uiMoveNodes", "Move vertex..."},
+		{"uiBreakAt", "Break..."},
+		{"uiJoin", "Join"},
+		{"uiDivide", "Divide..."},
+		{"uiReflexion", "Reflexion..."},
+		{"uiRotation", "Rotation..."},
+		{"uiScale", "Scale..."},
+		{"uiStretch", "Stretch / Move"},
+		{"uiRegion", "Make Region"},
+		{"uiMakeHole", "Insert poligonal hole"},
+		{"uiMakeHoleCir", "Insert circular hole"},
+		{"uiMakeHoleRet", "Inserir retangular hole"},
+		{"uiRemoveHole", "Remove hole"},
+		
+		//Menu Inquiry
+		{"uiMnuInquiry", "Inquiry"},
+		{"uiSelectElement", "List"},
+		{"uiDistance", "Distance"},
+		{"uiPlanarSubdivision", "Planar Subdivision..."},
+		
+		//Menu Window
+		{"uiMnuWindow", "Window"},
+		{"uiCascade", "Cascade"},
+		{"uiTile", "Tile"},
+		
+		// Menu Settings
+		{"uiMnuSettings", "Settings"},
+		{"uiShowAxis", "XYZ Axis..."},
+		{"uiToolBars", "ToolBars"},
+		{"uiGridSpacing", "Grid..."},
+		{"uiDrawingArea", "Drawing area..." },
+		{"uiVEF","Vertex / Edge / Face..." },
+		{"uiColors", "Colors..."},
+			
+		// Menu Draw
+		{"uiMnuDraw", "Draw"},
+		{"uiVertex", "Point"},
+		{"uiEdge", "Line"},
+		{"uiFace", "Poligonal face"},
+		{"uiFaceC", "Circular face"},
+		{"uiPolyline", "PolyLine"},
+		{"uiRectangle", "Rectangle"},
+		{"uiQuadraticCurve", "Quadratic Curve"},
+		{"uiCubicCurve", "Cubic Curve"},
+		{"uiCircle", "Circle"},
+		{"uiArc", "Arc (Center, Start, End"},
+		{"uiFrame", "2d / 3d Frame..."},
+				
+		// Menu Edit
+		{"uiMnuEdit", "Edit"},
+		{"uiUndo", "Undo"},
+		{"uiRedo", "Redo"},
+		{"uiCut", "Cut"},
+		{"uiCopy", "Copy"},
+		{"uiPaste", "Paste"},
+		{"uiErase", "Erase"},
+		{"uiCancel", "Cancel"},
+		
+		// Menu Select
+		{"uiMnuSelect", "Select"},
+		{"uiSelect", "One by one"},
+		{"uiSelectByLine", "Select by Line"},
+		{"uiSelectByWindow", "Select by window"},
+		{"uiSelectAllFaces", "Select all faces"},
+		{"uiSelectAllEdges", "Select all Edges"},
+		{"uiSelectAllVertex", "Select all vertex"},
+		{"uiSelectAll", "Select all"},
+		{"uiUnselectAll", "Unselect all"},
+		
+		// Menu View
+		{"uiMnuView", "View"},
+		{"uiAddView", "Add a View"},
+		{"uiModelsAndViews", "Models and Views..."},
+		{"uiShowSelected", "Show only the selected"},
+		{"uiHideSelected", "Hide the selected"},
+		{"uiShowAll", "Show all"},
+		{"uiPan", "Pan"},
+		{"uiWindow", "Zoom window"},
+		{"uiIn", "Zoom in"},
+		{"uiOut", "Zoom out"},
+		{"uiExtents", "Zoom extents"},
+		{"uiAll", "Zoom all"},
+		{"uiLast", "Zoom previous"},
+		{"uiRedraw", "Redraw"},
+		{"uiProjectionXY", "Projection in XY plane"},
+		{"uiProjectionXZ", "Projection in XZ plane"},
+		{"uiProjectionYZ", "Projection in YZ plane"},
+		{"uiIsometricView", "Perspective"},
+		{"uiRotateinXaxis", "Rotate in X axis"},
+		{"uiRotateinYaxis", "Rotate in Y axis"},
+		{"uiRotateinZaxis", "Rotate in Z axis"},
+		{"uiTransfor", "Transformations..."},
+		{"uiAngIncr", "Angle increment"},
+		
+		
+		// ToolBars
+		{"uiFileToolBar", "File"},
+		{"uiZoomToolBar", "Zoom"},
+		{"uiViewToolBar", "View"},
+		{"uiDrawToolBar", "Draw"},
+		{"uiModifyToolBar", "Modify"},
+		{"uiInquiryToolBar", "Inquiry"},
+		{"uiSettingsToolBar", "Settings"},
+		
+//------------------------------------------------------------------------------
+//                          Buttons
+//------------------------------------------------------------------------------			
+		
+		// Buttons Ok / Cancel
+		{"btnOk", "Ok"},
+		{"btnCancel", "Cancel"},
+		{"btnClose", "Close"},
+		{"btnExample", "Example"},
+		{"btnChangeColor", "Change..."},
+
+		//Modules buttons
+		{"modGeometry", "Geometry"},
+		{"modMesh", "Mesh"},
+		{"modProcessor", "Processor"},
+		{"modPostProcessor", "Post-Processor"},
+		
+//------------------------------------------------------------------------------
+//                          Dialogs
+//------------------------------------------------------------------------------	
+		
+	    // Dialog messages
+		{"dlgAlertMsg1", "Alert Message"},
+		{"dlgAlertMsg2", "A value is not valid. Verify!"},
+		{"dlgErrorMsg", "Error Message."},
+		{"dlgInfoMsg", "Information"},
+		{"dlgSelectMsg", "Select any elements."},
+		{"dlgSelectFace", "Select two faces to make a hole."},
+		{"dlgSelectHole", "Select the hole that will be removed."},
+		{"dlgExistFace", "Already exist a face ot hole inside this bondary."},
+		
+		//Bug report dialog
+		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},
+		{"bug2", "INSANE Bug Report"},
+		
+		//AboutDialog
+		{"aboutClose", "Close"},
+		{"aboutTitle", "About INSANE"},
+		
+		// Dialog Model Name
+		{"dlgModelName_msg0", "New  Model"},
+		{"dlgModelName_msg1", "Model "},
+		{"dlgModelName_msg2", "Name:"},
+		{"dlgModelName_msg3", "Already exist a model with this name."},
+
+		
+		// Mirror Dialog
+		{"dlgMirror_msg1", "Mirror"},
+		{"dlgMirror_msg2", "Position the mirror at axis"},
+		{"dlgMirror_msg3", "Delete the original objects."},
+		{"dlgMirror_msg4", "Plane of the Mirror"},
+		{"dlgMirror_msg5", "Details"},
+		
+		
+		// Rotate Dialog
+		{"dlgRotate_msg1", "Rotation"},
+		{"dlgRotate_msg2", "Rotation angle:"},
+		{"dlgRotate_msg3", "Delete the original objects."},
+		{"dlgRotate_msg4", "Rotate axis"},
+		{"dlgRotate_msg5", "Axis position"},
+		{"dlgRotate_msg6", "Details"},
+		{"dlgRotate_msg7", "degrees"},
+		
+		
+		// Scale Dialog
+		{"dlgScale_msg1", "Escale"},
+		{"dlgScale_msg2", "Scale factor"},
+		{"dlgScale_msg3", "Base point"},
+		{"dlgScale_msg4", "Uniform Scale"},
+	
+		
+		// ModelSelection Dialog
+		{"dlgMdlSelect_msg1", "Models and Views"},
+		{"dlgMdlSelect_msg2", "The current model is  "},
+		{"dlgMdlSelect_msg3", "New View"},
+		{"dlgMdlSelect_msg4", " Views"},
+		{"dlgMdlSelect_msg5", "One view"},
+		{"dlgMdlSelect_msg6", "was added to"},
+		{"dlgMdlSelect_msg7", "A model must be selected."},
+		{"dlgMdlSelect_msg8", "A view must be selected."},
+		{"dlgMdlSelect_msg9", "The view "},
+		{"dlgMdlSelect_msg10", "was brought to front."},
+		{"dlgMdlSelect_msg11", "Rename"},
+		{"dlgMdlSelect_msg12", "to"},
+		{"dlgMdlSelect_msg13", "Rename the view"},
+		{"dlgMdlSelect_msg14", "was renamed to"},
+		{"dlgMdlSelect_msg15", "The command that renames the view was canceled."},
+		{"dlgMdlSelect_msg16", "was removed from model"},
+		{"dlgMdlSelect_msg17", "All views from"},
+		{"dlgMdlSelect_msg18", "was closed."},
+		{"dlgMdlSelect_msg19", " Models "},
+		{"dlgMdlSelect_msg20", "Options"},
+		{"dlgMdlSelect_btn1", "New View..."},
+		{"dlgMdlSelect_btn2", "Bring to Front"},
+		{"dlgMdlSelect_btn3", "Rename..."},
+		{"dlgMdlSelect_btn4", "Close View"},
+		{"dlgMdlSelect_btn5", "Close All"},
+		{"dlgMdlSelect_btn6", "Close Model"},
+		{"dlgMdlSelect_btn7", "New Modelo..."},
+		
+		
+		// FrameGenerator Dialog
+		{"dlgFrameGen_msg1", "Draw a frame 2D / 3D"},
+		{"dlgFrameGen_msg2", "Number of Columns"},
+		{"dlgFrameGen_msg3", "Number of Levels"},
+		{"dlgFrameGen_msg4", "Number of Z Planes"},
+		{"dlgFrameGen_msg5", "Width"},
+		{"dlgFrameGen_msg6", "Height"},
+		{"dlgFrameGen_msg7", "Deep"},
+		{"dlgFrameGen_msg8", "Features"},
+		{"dlgFrameGen_msg9", "Start At"},
+		{"dlgFrameGen_msg10", ""},
+		{"dlgFrameGen_msg11", ""},
+		
+		
+		// LimitsSetting Dialog
+		{"dlgLimDialog_msg0", "Drawing Area"},
+		{"dlgLimDialog_msg1", "Limits dimension"},
+		{"dlgLimDialog_msg2", "X start"},
+		{"dlgLimDialog_msg3", "Y start"},
+		{"dlgLimDialog_msg4", "Width"},
+		{"dlgLimDialog_msg5", "Height"},
+		{"dlgLimDialog_msg6", "Colors"},
+		{"dlgLimDialog_msg7", "Grid"},
+		{"dlgLimDialog_msg8", "Background"},
+		
+		
+		// Grid Dialog
+		{"dlgGrid_msg1", "Grid"},
+		{"dlgGrid_msg2", "Grid dimension"},
+		{"dlgGrid_msg3", "Color"},
+		{"dlgGrid_msg4", "Width"},
+		{"dlgGrid_msg5", "Height"},
+		
+		
+		// Axis Dialog
+		{"dlgAxis_msg1", "Axis XYZ"},
+		{"dlgAxis_msg2", "Visible"},
+		{"dlgAxis_msg3", "Position"},
+		{"dlgAxis_msg4", "At model's baricenter"},
+		{"dlgAxis_msg5", "Size"},
+		{"dlgAxis_msg6", "Features"},
+		
+		// Colors Dialog
+		{"dlgColors_msg1",  "Colors Settings"},
+		{"dlgColors_msg2",  "Colors"},
+		{"dlgColors_msg3",  "Elements"},
+		{"dlgColors_msg4",  " Vertex"},
+		{"dlgColors_msg5",  " Control Points"},
+		{"dlgColors_msg6",  " Edges"},
+		{"dlgColors_msg7",  " Faces"},
+		{"dlgColors_msg8",  " Id Faces"},
+		{"dlgColors_msg9",  " Drawing Area"},
+		{"dlgColors_msg10", " Grid"},
+		
+		
+		
+		// BreakAt Dialog
+		{"dlgBreakAt_msg0", "Break at edge "},
+		{"dlgBreakAt_msg1", "Insert"},
+		{"dlgBreakAt_msg2", "Information"},
+		{"dlgBreakAt_msg3", "Features"},
+		{"dlgBreakAt_msg4", "Lenght"},
+		{"dlgBreakAt_msg5", "Start"},
+		{"dlgBreakAt_msg6", "End"},
+		{"dlgBreakAt_msg7", "Distance"},
+		{"dlgBreakAt_msg8", "Half"},
+		{"dlgBreakAt_msg9", "Reference"},
+		{"dlgBreakAt_msg10", "Start Vertex"},
+		{"dlgBreakAt_msg11", "End Vertex"},
+		{"dlgBreakAt_msg12", "Relative distance > edge's lenght."},
+		{"dlgBreakAt_msg13", "The value in not valid. Verify."},
+		{"dlgBreakAt_msg14", "The edge was broken."},
+		{"dlgBreakAt_msg15", "Select the edge to break."},
+		{"dlgBreakAt_msg16", "Break this edge at intersection."},
+
+
+		// OffSet Dialog
+		{"dlgOffSet_msg1", "Offset"},
+		{"dlgOffSet_msg2", "Distance (+/-)"},
+		{"dlgOffSet_msg3", "Num. de copies"},
+		{"dlgOffSet_msg4", "Features"},
+		{"dlgOffSet_msg5", "Offset:  Axis [ " },
+		{"dlgOffSet_msg6", " ]  /  Distance [ " },
+		{"dlgOffSet_msg7", "vertex overlap edges."},
+		{"dlgOffSet_msg8", "Axis"},
+		
+		
+		// Divide Dialog
+		{"dlgDivide_msg1", "Divide"},
+		{"dlgDivide_msg2", "Segments"},
+		{"dlgDivide_msg3", "Divide into"},
+		{"dlgDivide_msg4", "Features"},
+		{"dlgDivide_msg5", "Only insert vertex"},
+		{"dlgDivide_msg6", "Break at intersections"},
+		{"dlgDivide_msg7", "The value is not an integer."},
+		
+		
+		
+		// Draw Circle Dialog
+		{"dlgCircle_msg1", "Circle"},
+		{"dlgCircle_msg2", "Radius ="},
+		{"dlgCircle_msg3", "Dimension"},
+		
+		
+		// Draw Rectangle Dialog
+		{"dlgRectangle_msg1", "Rectangle"},
+		{"dlgRectangle_msg2", "Dimension"},
+		{"dlgRectangle_msg3", "Width"},
+		{"dlgRectangle_msg4", "   Height"},
+		
+		
+		
+//------------------------------------------------------------------------------
+//                          Commands
+//------------------------------------------------------------------------------	
+		
+		// Command Draw Line / Polyline
+		{"cmdLine_msg0", "Drawing PolyEdges..."},
+		{"cmdLine_msg1", "Drawing Edges..."},
+		{"cmdLine_msg2", "Especify the first vertex..."},
+		{"cmdLine_msg3", "Especify the next vertex."},
+		{"cmdLine_msg4", "Exist: "},
+		{"cmdLine_msg5", "Vertex added at "},
+		{"cmdLine_msg6", "Insert vertex at edge "},
+		{"cmdLine_msg7", "Especify the second vertex: "},
+		{"cmdLine_msg8", "The vertex must be diferent..."},
+		{"cmdLine_msg9", "Already exist a edge between this vertex!"},
+		{"cmdLine_msg10", "Total of the existent edges: "},
+		{"cmdLine_msg11", "Already exist a curve with this vertex and control points!"},
+		
+		
+		// Command Draw Circle
+		{"cmdCircle_msg1", "Draw Circle: Specify the center of the circle  or [ right button to end ]."},
+		{"cmdCircle_msg2", "Draw Circle: Specify the radius."},
+		{"cmdCircle_msg3", "Draw Circle: Already exist a circle in this position."},
+		{"cmdCircle_msg4", "Draw Circle: The points for center and radius must be diferent."},
+		
+		
+		// Command Draw Arc
+		{"cmdArc_msg1", "Draw Arc: Specify the center point or [ right button to end ]."},
+		{"cmdArc_msg2", "Draw Arc: Specify the start point..."},
+		{"cmdArc_msg3", "Draw Arc: Specify the end point."},
+		{"cmdArc_msg4", "Draw Arc: Already exist an arc in this position."},
+		{"cmdArc_msg5", "Draw Arc: The points to center, start and end must be diferent."},
+		
+		
+		// Command Draw QuadraticCurve
+		{"cmdQuadCurve_msg1", "Draw Quadratic Curve: Specify the start point or [ right button to end ]."},
+		{"cmdQuadCurve_msg2", "Draw Quadratic Curve: Specify the control point..."},
+		{"cmdQuadCurve_msg3", "Draw Quadratic Curve: Specify the end point."},
+		{"cmdQuadCurve_msg4", "Draw Quadratic Curve: The initial and final points must be diferent."},
+		
+		
+		// Command Draw CubicCurve
+		{"cmdCubicCurve_msg1", "Draw Cubic Curve: Specify the start point or [ right button to end ]."},
+		{"cmdCubicCurve_msg2", "Draw Cubic Curve: Specify the first control point..."},
+		{"cmdCubicCurve_msg3", "Draw Cubic Curve: Specify the second control point..."},
+		{"cmdCubicCurve_msg4", "Draw Cubic Curve: Specify the end point."},
+		{"cmdCubicCurve_msg5", "Draw Cubic Curve: The initial and final points must be diferent."},
+		
+		
+		// Command Draw Point
+		{"cmdPoint_msg1", "Draw Vertex: one vertex was added at:  "},
+		{"cmdPoint_msg2", "Draw Vertex: This vertex already exist in the model."},
+		{"cmdPoint_msg3", "Draw Vertex: Already exist a vertex in this position."},
+		{"cmdPoint_msg4", "Draw Vertex: Insert a vertex at... "},
+		
+		
+		//Command Cancel
+		{"cmdCancel_msg1", "Command:"},
+		{"cmdAddPtCancel_msg2",  "  [ left button = Add Point  /  right button = Cancel ]."},
+		
+		
+		//Command Draw Rectangle
+		{"cmdRectangle_msg1", "Rectangle: First Corner..."},
+		{"cmdRectangle_msg2", "Rectangle: Other Corner (Right Button to Cancel)."},
+		{"cmdRectangle_msg3", "Already exist a edge at this position."},
+		
+		
+		//Command Draw Face
+		{"cmdFace_msg1", "Face: First Corner..."},
+		{"cmdFace_msg2", "Face: Other Corner (Right Button to Cancel)."},
+		
+		
+		// Command Snap
+		{"cmdSnap_msg1", "The Snap was activated again."},
+		
+		
+		// Command Select
+		{"cmdSelect_msg0", "[ Right Button = selection by window. ]"},
+		{"cmdSelect_msg1", "[ Right Button = single selection ]"},
+		{"cmdSelect_msg2", "Select by line:  Give the start point..."},
+		{"cmdSelect_msg3", "Select by line:  Give the end point."},
+		{"cmdSelect_msg4", " objects was selected."},
+		{"cmdSelect_msg5", "The line don't cross any element."},
+		{"cmdSelect_msg6", "Select by window:  Give the first corner..."},
+		{"cmdSelect_msg7", "Select by window:  Give the other corner."},
+		{"cmdSelect_msg8", "All elements was selected."},
+		{"cmdSelect_msg9", "All edges was selected."},
+		{"cmdSelect_msg10", "All faces was selected."},
+		{"cmdSelect_msg11", "All vertex was selected."},
+		{"cmdSelect_msg12", "The selections was removed."},
+		{"cmdSelect_msg13", "Select objects:  "},
+		{"cmdSelect_msg14", " selected)"},
+		{"cmdSelect_msg15", "Select the edges that forms the bounds of the hole..."},
+		{"cmdSelect_msg16", "[ Right Button = make hole ]."},
+		{"cmdSelect_msg17", "Select objets before apply the command."},
+		
+		
+		// Command New
+		{"cmdNew_msg1", "A model  [ "},
+		{"cmdNew_msg2", " ]  was created."},
+		{"cmdNew_msg3", "Command  'New Model'  canceled."},
+		
+		
+		// Command Distance
+		{"cmdDistance_msg1", "Distance >> Especify the first point:  "},
+		{"cmdDistance_msg2", "Distance >> Especify the second point:  "},
+		{"cmdDistance_msg3", "The point must be diferent..."},
+		{"cmdDistance_msg4", "Distance = "},
+		{"cmdDistance_msg5", "Point:  "},
+		
+		// Command Inquiry
+		{"cmdInquiry_msg1", "v"},
+		{"cmdInquiry_msg2", "Edge "},
+		{"cmdInquiry_msg3", "Face "},
+		{"cmdInquiry_msg4", "  lenght = "},
+		{"cmdInquiry_msg5", "Inquiring < "},
+		{"cmdInquiry_msg6", " > elements:"},
+		{"cmdInquiry_msg7", "  /  radius = "},
+		{"cmdInquiry_msg8", "  /  start angle= "},
+		{"cmdInquiry_msg9", "  /  end angle = "},
+		{"cmdInquiry_msg10", "Quadratic curve."},
+		{"cmdInquiry_msg11", "Cubic curve."},
+		{"cmdInquiry_msg12", "Circle: "},
+		{"cmdInquiry_msg13", "Arc: "},
+		{"cmdInquiry_msg14", "Line: "},
+		{"cmdInquiry_msg15", "  center: "},
+		
+		
+		// Command Redraw
+		{"cmdRedraw_msg1", "Command: Redraw."},
+		
+		
+		// Command MakeHole
+		{"cmdMakeHole_msg0", "Instruction:" + "\n1- Select a face where the hole will be created." 
+            + "\n2- Select the edges that defines the bounds of the hole." 
+            + "\n3- After selection, use the right button to finish."},
+		{"cmdMakeHole_msg1", "Select a face where the hole will be created..."},
+		{"cmdMakeHole_msg2", "Select the edges that forms the bounds of the hole..."},
+		{"cmdMakeHole_msg3", "The hole was maked."},
+		{"cmdMakeHole_msg4", "The selection don't define a closed polygon. Select edges at sequence clockwise or counterclockwise)."},
+		{"cmdMakeHole_msg5", "Select at least 2 objects."},
+		{"cmdMakeHole_msg6", "The selected object is not a face."},
+		{"cmdMakeHole_msg7", "The hole was removed."},
+		{"cmdMakeHole_msg8", "Draw the circular hole."},
+		{"cmdMakeHole_msg9", "Instruction:" + "\n1- Select a face where the hole will be created." 
+            + "\n2- Specify the center and radius of the circle."},
+    	{"cmdMakeHole_msg10", "Instruction:" + "\n1- Select a face where the hole will be created." 
+                + "\n2- Specify the rectangle."},
+        {"cmdMakeHole_msg11", "Rectangular Hole: specify the first corner or [ right button to exit]."},
+        {"cmdMakeHole_msg12", "Rectangular Hole: specify the other corner."},
+		{"cmdMakeHole_msg13", "Circular Hole: specify the center or [ right button to end ]."},
+		{"cmdMakeHole_msg14", "Circular Hole: specify the radius."},
+		
+		
+		// Command RemoveHole
+		{"cmdRemoveHole_msg0", "Give a click inside the hole or [ right button to exit]."},
+		{"cmdRemoveHole_msg1", "The hole was removed."},
+		{"cmdRemoveHole_msg2", "The indicated region don't represents a hole."},
+		
+		
+		// Draw Frame
+		{"cmdDrawFrame_msg1", "Frame drawed: Columns= " },
+		{"cmdDrawFrame_msg2", "  Levels= "},
+		{"cmdDrawFrame_msg3", "  Z Planes = "},
+		{"cmdDrawFrame_msg4", "  Width= "},
+		{"cmdDrawFrame_msg5", "  Height= "},
+		{"cmdDrawFrame_msg6", "  Deep= "},
+		{"cmdDrawFrame_msg7", "Edges are overlaping (at all: "},
+		{"cmdDrawFrame_msg8", " ) and won't be generated."},
+		
+		
+		// Command Open
+		{"cmdOpen_msg1", "File opened:  "},
+		{"cmdOpen_msg2", "The file"},
+		{"cmdOpen_msg3", "already is open."},
+		{"cmdOpen_msg4", "The file cant't be opened."},
+		{"cmdOpen_msg5", "dont't exist."},
+		
+		// Command Close
+		{"cmdClose_msg1", "The model "},
+
+		// Command Pan
+		{"cmdPan_msg1", "Pan: click and move [ right button to cancel ]."},
+		
+		
+		// Command Stretch
+		{"cmdStretch_msg0", "Stretch / Move:  Select one edge or [ right button to cancel ]."},
+		{"cmdStretch_msg1", "Stretch / Move:  Specify a base point (at edge or a vertex or another point)..."},
+		{"cmdStretch_msg2", "Stretch / Move:  Move and specify the destination point."},
+		
+		// END OF LOCALIZED KEY/VALUE PAIRS
+	};
+	
+}

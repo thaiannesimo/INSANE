@@ -7,7 +7,7 @@ import java.util.ListResourceBundle;
  * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.learn
  * Default (english) version.
  * 
- * @author Fernández, Luiz
+ * @author Fern\ufffdndez, Luiz
  * @since 06/03/2007
  */
 public class UiRichLearn extends ListResourceBundle {
