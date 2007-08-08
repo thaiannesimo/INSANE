@@ -65,9 +65,9 @@ public class DomainDiscretizedGeometricProperties implements
 	
 	public IGeometricPoint getGeometricPoint(double y, double z) {
 		IGeometricPoint g;
-		ListIterator gs = this.geomPoints.listIterator();
+		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
 		while (gs.hasNext()) {
-			g = (IGeometricPoint) gs.next();
+			g = gs.next();
 			if (g.getPoint().y == y && g.getPoint().z == z && g.getPoint().x == 0) {
 				return (g);
 			};
@@ -77,9 +77,9 @@ public class DomainDiscretizedGeometricProperties implements
     
 	public IGeometricPoint getGeometricPoint(double x, double y, double z) {
 		IGeometricPoint g;
-		ListIterator gs = this.geomPoints.listIterator();
+		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
 		while (gs.hasNext()) {
-			g = (IGeometricPoint) gs.next();
+			g = gs.next();
 			if (g.getPoint().x == x && g.getPoint().y == y && g.getPoint().z == z) {
 				return (g);
 			};
@@ -101,9 +101,9 @@ public class DomainDiscretizedGeometricProperties implements
 	public double getArea(){
 		IGeometricPoint g;
 		double volume=0.0;
-		ListIterator gs = this.geomPoints.listIterator();
+		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
 		while (gs.hasNext()) {
-			g = (IGeometricPoint) gs.next();
+			g = gs.next();
 			volume+=g.getVolume().getDy()*g.getVolume().getDz();
 		};
 		return (volume);
@@ -115,9 +115,9 @@ public class DomainDiscretizedGeometricProperties implements
 	public double getInertiaY(){
 		IGeometricPoint g;
 		double inertiaY=0.0;
-		ListIterator gs = this.geomPoints.listIterator();
+		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
 		while (gs.hasNext()) {
-			g = (IGeometricPoint) gs.next();
+			g = gs.next();
 			inertiaY+=g.getVolume().volume()*g.getPoint().z*g.getPoint().z;
 		};
 		return (inertiaY);
@@ -129,9 +129,9 @@ public class DomainDiscretizedGeometricProperties implements
 	public double getInertiaZ(){
 		IGeometricPoint g;
 		double inertiaZ=0.0;
-		ListIterator gs = this.geomPoints.listIterator();
+		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
 		while (gs.hasNext()) {
-			g = (IGeometricPoint) gs.next();
+			g = gs.next();
 			inertiaZ+=g.getVolume().volume()*g.getPoint().y*g.getPoint().y;
 		};
 		return (inertiaZ);

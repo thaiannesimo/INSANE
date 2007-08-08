@@ -60,7 +60,7 @@ public class LoadCombination implements Serializable{
     /**
      * @return
      */
-    public ArrayList getLoadCasesList(){
+    public ArrayList<LoadCase> getLoadCasesList(){
         return (loadCases);
     };
     
@@ -70,9 +70,9 @@ public class LoadCombination implements Serializable{
      */
     public LoadCase getLoadCase(String a) {
         LoadCase lc;
-        ListIterator lcs = loadCases.listIterator();
+        ListIterator<LoadCase> lcs = loadCases.listIterator();
         while (lcs.hasNext()) {
-            lc = (LoadCase) lcs.next();
+            lc = lcs.next();
             if (lc.getLabel().equals(a)) {
                 return (lc);
             };
@@ -92,9 +92,9 @@ public class LoadCombination implements Serializable{
      */
     public void remove(LoadCase l) {
         LoadCase lc;
-        ListIterator lcs = loadCases.listIterator();
+        ListIterator<LoadCase> lcs = loadCases.listIterator();
         while (lcs.hasNext()) {
-            lc = (LoadCase) lcs.next();
+            lc = lcs.next();
             if (lc.getLabel().equals(l.getLabel())) {
                 loadCases.remove(lc);
             };

@@ -42,9 +42,9 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public abstract class LagrangeanExtrapolation{
     
     /** The natural coords of all known points. */
-    protected ArrayList naturalCoords;
+    protected ArrayList<INaturalCoords> naturalCoords;
     /** The known values to respective points. */
-    protected ArrayList values;
+    protected ArrayList<Double> values;
 	
 	/**
 	 * The default's constructor.
@@ -56,9 +56,9 @@ public abstract class LagrangeanExtrapolation{
     /**
      * Initialize the lagrangean extrapolation to it values and it coords.
      */
-	public LagrangeanExtrapolation(ArrayList natCoords,ArrayList values) {
-	    this.naturalCoords = new ArrayList();
-	    this.values = new ArrayList();
+	public LagrangeanExtrapolation(ArrayList<INaturalCoords> natCoords,ArrayList<Double> values) {
+	    this.naturalCoords = new ArrayList<INaturalCoords>();
+	    this.values = new ArrayList<Double>();
         this.naturalCoords = natCoords; 
         this.values = values;
     }
@@ -124,7 +124,7 @@ public abstract class LagrangeanExtrapolation{
         int cont =0;
         for(int i=0;i<num;i++){
             for(int j=0;j<num;j++){
-                g.setElement(i,j,fi((INaturalCoords)this.naturalCoords.get(cont)).getElement(0,j));
+                g.setElement(i,j,fi(this.naturalCoords.get(cont)).getElement(0,j));
             }
             cont++;
         }
@@ -169,7 +169,7 @@ public abstract class LagrangeanExtrapolation{
         int num = this.values.size();
         IMatrix valuesMatrix =  new IMatrix(num,1);
         for (int i = 0; i < num; i++) {
-            valuesMatrix.setElement(i,0,(Double)this.values.get(i));
+            valuesMatrix.setElement(i,0,this.values.get(i));
         }
         return valuesMatrix;
     }

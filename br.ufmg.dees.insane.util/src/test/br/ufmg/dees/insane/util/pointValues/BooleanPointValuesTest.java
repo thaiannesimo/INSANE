@@ -71,7 +71,7 @@ public class BooleanPointValuesTest extends TestCase {
      */
     public void testGetBooleanPointValue() {
        bpv.setPointValueAsBoolean(b);
-       ArrayList aux = bpv.getBooleanPointValue();
+       ArrayList<Boolean> aux = bpv.getBooleanPointValue();
        assertEquals(bpv.getBooleanPointValue(), aux);
     }
 

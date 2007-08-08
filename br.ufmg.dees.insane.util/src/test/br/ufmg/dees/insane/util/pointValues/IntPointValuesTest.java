@@ -78,7 +78,7 @@ public class IntPointValuesTest extends TestCase {
      */
     public void testGetIntPointValue() {
         ipv.setPointValueAsInt(k);
-        ArrayList aux = ipv.getIntPointValue();
+        ArrayList<Integer> aux = ipv.getIntPointValue();
         assertEquals(ipv.getIntPointValue(), aux);
     }
 

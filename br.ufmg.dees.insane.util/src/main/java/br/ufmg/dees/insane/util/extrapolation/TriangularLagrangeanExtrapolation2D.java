@@ -51,7 +51,7 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
     /**
      * Initialize the lagrangean extrapolation to it values and it coords.
      */
-	public TriangularLagrangeanExtrapolation2D(ArrayList natCoords,ArrayList values) {
+	public TriangularLagrangeanExtrapolation2D(ArrayList<INaturalCoords> natCoords,ArrayList<Double> values) {
         super(natCoords,values);
     }
 	

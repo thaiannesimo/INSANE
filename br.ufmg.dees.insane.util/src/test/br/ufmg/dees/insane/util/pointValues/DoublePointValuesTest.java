@@ -65,7 +65,7 @@ public class DoublePointValuesTest extends TestCase {
      */
     public void testGetDoublePointValue() {
         dpv.setPointValueAsDouble(d);
-        ArrayList aux = dpv.getDoublePointValue();
+        ArrayList<Double> aux = dpv.getDoublePointValue();
         assertEquals(dpv.getDoublePointValue(), aux);
     }
 

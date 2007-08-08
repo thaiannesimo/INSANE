@@ -50,7 +50,7 @@ public class LagrangeanExtrapolation1D extends LagrangeanExtrapolation{
     /**
      * Initialize the lagrangean extrapolation to it values and it coords.
      */
-	public LagrangeanExtrapolation1D(ArrayList natCoords,ArrayList values) {
+	public LagrangeanExtrapolation1D(ArrayList<INaturalCoords> natCoords,ArrayList<Double> values) {
 	   super(natCoords,values);
     }
     

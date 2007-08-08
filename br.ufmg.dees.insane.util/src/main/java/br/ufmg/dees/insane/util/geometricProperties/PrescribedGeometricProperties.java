@@ -34,26 +34,26 @@ import java.util.ArrayList;
 */
 public class PrescribedGeometricProperties implements GeometricProperties{
 	
-	private ArrayList properties;
+	private ArrayList<Double> properties;
 	
 	public PrescribedGeometricProperties(){
 	}
 	
-	public PrescribedGeometricProperties(ArrayList a){
+	public PrescribedGeometricProperties(ArrayList<Double> a){
 		this.properties=a;
 	}
 	
 	/**
 	 * @return Returns the properties.
 	 */
-	public ArrayList getProperties() {
+	public ArrayList<Double> getProperties() {
 		return properties;
 	}
 
 	/**
 	 * @param properties The properties to set.
 	 */
-	public void setProperties(ArrayList properties) {
+	public void setProperties(ArrayList<Double> properties) {
 		this.properties = properties;
 	}
 
@@ -61,34 +61,34 @@ public class PrescribedGeometricProperties implements GeometricProperties{
 	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getArea()
 	 */
 	public double getArea(){
-		return (Double)properties.get(0);
+		return properties.get(0);
 	};
 	
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getInertiaY()
 	 */
 	public double getInertiaY(){
-		return (Double)properties.get(2);
+		return properties.get(2);
 	};
 	
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getInertiaZ()
 	 */
 	public double getInertiaZ(){
-		return (Double)properties.get(3);
+		return properties.get(3);
 	};
 	
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getInertiaX()
 	 */
 	public double getInertiaX(){
-		return (Double)properties.get(1);
+		return properties.get(1);
 	};
 	
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getThickness()
 	 */
 	public double getThickness(){
-		return (Double)properties.get(4);
+		return properties.get(4);
 	}
 }

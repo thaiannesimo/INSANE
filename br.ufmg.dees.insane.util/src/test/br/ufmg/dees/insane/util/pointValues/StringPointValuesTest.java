@@ -86,7 +86,7 @@ public class StringPointValuesTest extends TestCase {
      */
     public void testGetStringPointValue() {
        spv.setPointValueAsBoolean(b);
-       ArrayList aux = spv.getBooleanPointValue();
+       ArrayList<Boolean> aux = spv.getBooleanPointValue();
        assertEquals(spv.getBooleanPointValue(), aux);
     }
 
