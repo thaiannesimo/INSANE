@@ -904,4 +904,22 @@ public class LinearPlasticIsotropic implements Material, Serializable {
 		return null;
 	}
 
+	@Override
+	public double devDamageGrad(double ed) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public double shearDamageGrad(IVector es) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public double volDamageGrad(double ev) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
 }

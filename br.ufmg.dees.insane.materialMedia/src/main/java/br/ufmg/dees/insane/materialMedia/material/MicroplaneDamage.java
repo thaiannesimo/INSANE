@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.materialMedia.material;
 
 import java.io.Serializable;
 import java.util.HashMap;
-
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -40,9 +39,6 @@ public class MicroplaneDamage implements Material, Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	
-	/** The tolerance used to verify damage.*/ 
-    private double MD_TOL = 1.0e-6;
-    
     /** The label of this Material.*/
 	protected String label;
     
@@ -318,62 +314,62 @@ public class MicroplaneDamage implements Material, Serializable {
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getTangComposedProperties(double, double, IVector)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#getTangComposedProperties(double, double,br.ufmg.dees.insane.util.IVector)
      */
-	public IMatrix getTangComposedProperties(double kv, double kd, IVector kt) {
+	public IMatrix getTangComposedProperties(double ev, double ed, IVector es) {
 		IMatrix TCP = new IMatrix(6,6);
-		TCP.setElement(0,0,getEvTan(kv));
-		TCP.setElement(1,1,getEvTan(kv));
-		TCP.setElement(2,2,getEvTan(kv));
-		TCP.setElement(3,3,getEdTan(kd));
-		TCP.setElement(4,4,getEdTan(kd));
-		TCP.setElement(5,5,getEdTan(kd));
-		TCP.setElement(0,3,getEtTan(kt));
-		TCP.setElement(1,4,getEtTan(kt));
-		TCP.setElement(2,5,getEtTan(kt));
+		TCP.setElement(0,0,getEvTan(ev));
+		TCP.setElement(1,1,getEvTan(ev));
+		TCP.setElement(2,2,getEvTan(ev));
+		TCP.setElement(3,3,getEdTan(ed));
+		TCP.setElement(4,4,getEdTan(ed));
+		TCP.setElement(5,5,getEdTan(ed));
+		TCP.setElement(0,3,getEtTan(es));
+		TCP.setElement(1,4,getEtTan(es));
+		TCP.setElement(2,5,getEtTan(es));
 		return TCP;		
 	}
 	
-	/** Returns the initial volumetric elasticity module.
-     * @return The initial volumetric elasticity module.
+	/* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#getEvo()
      */
-	private double getEvo() {        
+	public double getEvo() {        
         return (this.getMaterialValues(this.ELASTICITY).doubleValue()/(1.0 - 2.0 * this.getMaterialValues(this.POISSON).doubleValue())); 
     }
 	
-	/** Returns the initial deviatoric elasticity module.
-     * @return The initial deviatoric elasticity module.
+	/* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#getEdo()
      */
-	private double getEdo() {        
+	public double getEdo() {        
         return (this.getMaterialValues(this.No).doubleValue() * this.getEvo()); 
     }
 	
-	/** Returns the initial tangential elasticity module.
-     * @return The initial tangential elasticity module.
+	/* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#getEto()
      */
-	private double getEto() {        
+	public double getEto() {        
         return ((this.getEvo()/3.0) * (5.0 * (1.0 - 2.0 * this.getMaterialValues(this.POISSON).doubleValue())/(1.0 + this.getMaterialValues(this.POISSON).doubleValue()) - 2.0 * this.getMaterialValues(this.No).doubleValue())); 
     }
 	
 	/** Returns the volumetric tangent module.
      * @return The volumetric tangent module.
      */
-	private double getEvTan(double kv) {
-        double EvTan=0;        
+	private double getEvTan(double ev) {
+        double EvTan=0.0;        
         	// tension
-        	if ( kv >= 0 )
+        	if ( ev >= 0 )
         	{
-        		double A = Math.pow(kv/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue());
+        		double A = Math.pow(ev/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue());
         		EvTan = this.getEvo() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(this.p1).doubleValue()); 
         	} 
         	// compression
-        	if ( kv < 0 )
+        	if ( ev < 0 )
         	{
-        		double A1 = Math.pow(1-kv/this.getMaterialValues(this.a).doubleValue(),-this.getMaterialValues(this.p).doubleValue());
-        		double A2 = Math.pow(1-kv/this.getMaterialValues(this.a).doubleValue(),-this.getMaterialValues(this.p).doubleValue()-1.0);
-        		double B1 = Math.pow(-kv/this.getMaterialValues(this.b).doubleValue(),this.getMaterialValues(this.q).doubleValue());
-        		double B2 = Math.pow(-kv/this.getMaterialValues(this.b).doubleValue(),this.getMaterialValues(this.q).doubleValue()-1.0);
-        		EvTan = this.getEvo() * (A1 - B1 +  this.getMaterialValues(this.p).doubleValue() * kv/this.getMaterialValues(this.a).doubleValue() * A2 + this.getMaterialValues(this.q).doubleValue() * kv/this.getMaterialValues(this.b).doubleValue() * B2); 
+        		double A1 = Math.pow(1-ev/this.getMaterialValues(this.a).doubleValue(),-this.getMaterialValues(this.p).doubleValue());
+        		double A2 = Math.pow(1-ev/this.getMaterialValues(this.a).doubleValue(),-this.getMaterialValues(this.p).doubleValue()-1.0);
+        		double B1 = Math.pow(-ev/this.getMaterialValues(this.b).doubleValue(),this.getMaterialValues(this.q).doubleValue());
+        		double B2 = Math.pow(-ev/this.getMaterialValues(this.b).doubleValue(),this.getMaterialValues(this.q).doubleValue()-1.0);
+        		EvTan = this.getEvo() * (A1 - B1 +  this.getMaterialValues(this.p).doubleValue() * ev/this.getMaterialValues(this.a).doubleValue() * A2 + this.getMaterialValues(this.q).doubleValue() * ev/this.getMaterialValues(this.b).doubleValue() * B2); 
         	} 
         return EvTan;
     }
@@ -381,18 +377,18 @@ public class MicroplaneDamage implements Material, Serializable {
 	/** Returns the deviatoric tangent module.
      * @return The deviatoric tangent module.
      */
-	private double getEdTan(double kd) {
-        double EdTan=0;        
+	private double getEdTan(double ed) {
+        double EdTan=0.0;        
         	// tension
-        	if ( kd >= 0 )
+        	if ( ed >= 0 )
         	{
-        		double A = Math.pow(kd/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue());
+        		double A = Math.pow(ed/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue());
         		EdTan = this.getEdo() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(this.p1).doubleValue()); 
         	} 
         	// compression
-        	if ( kd < 0 )
+        	if ( ed < 0 )
         	{
-        		double A = Math.pow(kd/this.getMaterialValues(this.a2).doubleValue(),this.getMaterialValues(this.p2).doubleValue());
+        		double A = Math.pow(ed/this.getMaterialValues(this.a2).doubleValue(),this.getMaterialValues(this.p2).doubleValue());
         		EdTan = this.getEdo() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(this.p2).doubleValue());  
         	} 
         return EdTan;
@@ -401,48 +397,48 @@ public class MicroplaneDamage implements Material, Serializable {
 	/** Returns the tangential tangent module.
      * @return The tangential tangent module.
      */
-	private double getEtTan(IVector kt) {
-		double EtTan=0;
-		double  gama = Math.sqrt(kt.getElement(0) * kt.getElement(0) + kt.getElement(1) * kt.getElement(1) + kt.getElement(2) * kt.getElement(2));     
+	private double getEtTan(IVector es) {
+		double EtTan=0.0;
+		double  gama = Math.sqrt(es.getElement(0) * es.getElement(0) + es.getElement(1) * es.getElement(1) + es.getElement(2) * es.getElement(2));     
 		double A = Math.pow(gama/this.getMaterialValues(this.a3).doubleValue(),this.getMaterialValues(this.p3).doubleValue());
 		EtTan = this.getEto() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(this.p3).doubleValue()); 	
         return EtTan;
     }
 	
 	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getSecComposedProperties(double, double, IVector)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#getSecComposedProperties(double, double, br.ufmg.dees.insane.util.IVector)
      */
-	public IMatrix getSecComposedProperties(double kv, double kd, IVector kt) {
+	public IMatrix getSecComposedProperties(double ev, double ed, IVector es) {
 		IMatrix SCP = new IMatrix(6,6);
-		SCP.setElement(0,0,getEvSec(kv));
-		SCP.setElement(1,1,getEvSec(kv));
-		SCP.setElement(2,2,getEvSec(kv));
-		SCP.setElement(3,3,getEdSec(kd));
-		SCP.setElement(4,4,getEdSec(kd));
-		SCP.setElement(5,5,getEdSec(kd));
-		SCP.setElement(0,3,getEtSec(kt));
-		SCP.setElement(1,4,getEtSec(kt));
-		SCP.setElement(2,5,getEtSec(kt));
+		SCP.setElement(0,0,getEvSec(ev));
+		SCP.setElement(1,1,getEvSec(ev));
+		SCP.setElement(2,2,getEvSec(ev));
+		SCP.setElement(3,3,getEdSec(ed));
+		SCP.setElement(4,4,getEdSec(ed));
+		SCP.setElement(5,5,getEdSec(ed));
+		SCP.setElement(0,3,getEtSec(es));
+		SCP.setElement(1,4,getEtSec(es));
+		SCP.setElement(2,5,getEtSec(es));
 		return SCP;		
 	}
 	
 	/** Returns the volumetric secant module.
      * @return The volumetric secant module.
      */
-	private double getEvSec(double kv) {
-        double EvSec=0;        
+	private double getEvSec(double ev) {
+        double EvSec=0.0;        
         	// tension
-        	if ( kv >= 0 )
+        	if ( ev >= 0 )
         	{
-        		double A = Math.pow(kv/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue());
-        		EvSec = this.getEvo() * kv * Math.exp(-A); 
+        		double A = Math.pow(ev/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue());
+        		EvSec = this.getEvo() * Math.exp(-A); 
         	} 
         	// compression
-        	if ( kv < 0 )
+        	if ( ev < 0 )
         	{
-        		double A1 = Math.pow(1-kv/this.getMaterialValues(this.a).doubleValue(),-this.getMaterialValues(this.p).doubleValue());
-        		double B1 = Math.pow(-kv/this.getMaterialValues(this.b).doubleValue(),this.getMaterialValues(this.q).doubleValue());
-        		EvSec = this.getEvo() * kv * (A1 - B1); 
+        		double A1 = Math.pow(1-ev/this.getMaterialValues(this.a).doubleValue(),-this.getMaterialValues(this.p).doubleValue());
+        		double B1 = Math.pow(-ev/this.getMaterialValues(this.b).doubleValue(),this.getMaterialValues(this.q).doubleValue());
+        		EvSec = this.getEvo() * (A1 - B1); 
         	} 
         return EvSec;
     }
@@ -450,19 +446,19 @@ public class MicroplaneDamage implements Material, Serializable {
 	/** Returns the deviatoric secant module.
      * @return The deviatoric secant module.
      */
-	private double getEdSec(double kd) {
-        double EdSec=0;        
+	private double getEdSec(double ed) {
+        double EdSec=0.0;        
         	// tension
-        	if ( kd >= 0 )
+        	if ( ed >= 0 )
         	{
-        		double A = Math.pow(kd/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue());
-        		EdSec = this.getEdo() * kd * Math.exp(-A); 
+        		double A = Math.pow(ed/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue());
+        		EdSec = this.getEdo() * Math.exp(-A); 
         	} 
         	// compression
-        	if ( kd < 0 )
+        	if ( ed < 0 )
         	{
-        		double A = Math.pow(kd/this.getMaterialValues(this.a2).doubleValue(),this.getMaterialValues(this.p2).doubleValue());
-        		EdSec = this.getEdo() * kd * Math.exp(-A);  
+        		double A = Math.pow(ed/this.getMaterialValues(this.a2).doubleValue(),this.getMaterialValues(this.p2).doubleValue());
+        		EdSec = this.getEdo() * Math.exp(-A);  
         	} 
         return EdSec;
     }
@@ -470,43 +466,43 @@ public class MicroplaneDamage implements Material, Serializable {
 	/** Returns the tangential secant module.
      * @return The tangential secant module.
      */
-	private double getEtSec(IVector kt) {
-		double EtSec=0;
-		double  gama = Math.sqrt(kt.getElement(0) * kt.getElement(0) + kt.getElement(1) * kt.getElement(1) + kt.getElement(2) * kt.getElement(2));     
+	private double getEtSec(IVector es) {
+		double EtSec=0.0;
+		double  gama = Math.sqrt(es.getElement(0) * es.getElement(0) + es.getElement(1) * es.getElement(1) + es.getElement(2) * es.getElement(2));     
 		double A = Math.pow(gama/this.getMaterialValues(this.a3).doubleValue(),this.getMaterialValues(this.p3).doubleValue());
-		EtSec = this.getEto() * gama * Math.exp(-A); 	
+		EtSec = this.getEto() * Math.exp(-A); 	
         return EtSec;
     }
 	
 	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnlComposedProperties(double, double, IVector)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnlComposedProperties(double, double, br.ufmg.dees.insane.util.IVector)
      */
-	public IMatrix getUnlComposedProperties(double kv, double kd, IVector kt) {
+	public IMatrix getUnlComposedProperties(double ev, double ed, IVector es) {
 		IMatrix UCP = new IMatrix(6,6);
-		UCP.setElement(0,0,getEvUnl(kv));
-		UCP.setElement(1,1,getEvUnl(kv));
-		UCP.setElement(2,2,getEvUnl(kv));
-		UCP.setElement(3,3,getEdUnl(kd));
-		UCP.setElement(4,4,getEdUnl(kd));
-		UCP.setElement(5,5,getEdUnl(kd));
-		UCP.setElement(0,3,getEtUnl(kt));
-		UCP.setElement(1,4,getEtUnl(kt));
-		UCP.setElement(2,5,getEtUnl(kt));
+		UCP.setElement(0,0,getEvUnl(ev));
+		UCP.setElement(1,1,getEvUnl(ev));
+		UCP.setElement(2,2,getEvUnl(ev));
+		UCP.setElement(3,3,getEdUnl(ed));
+		UCP.setElement(4,4,getEdUnl(ed));
+		UCP.setElement(5,5,getEdUnl(ed));
+		UCP.setElement(0,3,getEtUnl(es));
+		UCP.setElement(1,4,getEtUnl(es));
+		UCP.setElement(2,5,getEtUnl(es));
 		return UCP;		
 	}
 	
 	/** Returns the volumetric unloading module.
      * @return The volumetric unloading module.
      */
-	private double getEvUnl(double kv) {
-        double EvUnl=0;        
+	private double getEvUnl(double ev) {
+        double EvUnl=0.0;        
         	// tension
-        	if ( kv >= 0 )
+        	if ( ev >= 0 )
         	{
-        		EvUnl = this.getEvSec(kv); 
+        		EvUnl = this.getEvSec(ev); 
         	} 
         	// compression
-        	if ( kv < 0 )
+        	if ( ev < 0 )
         	{
         		EvUnl = this.getEvo(); 
         	} 
@@ -516,15 +512,15 @@ public class MicroplaneDamage implements Material, Serializable {
 	/** Returns the deviatoric unloading module.
      * @return The deviatoric unloading module.
      */
-	private double getEdUnl(double kd) {
-        double EdUnl=0;        
+	private double getEdUnl(double ed) {
+        double EdUnl=0.0;        
         	// tension
-        	if ( kd >= 0 )
+        	if ( ed >= 0 )
         	{
-        		EdUnl = this.getEdSec(kd);
+        		EdUnl = this.getEdSec(ed);
         	} 
         	// compression
-        	if ( kd < 0 )
+        	if ( ed < 0 )
         	{
         		EdUnl = this.getEdo();
         	} 
@@ -534,10 +530,60 @@ public class MicroplaneDamage implements Material, Serializable {
 	/** Returns the tangential unloading module.
      * @return The tangential unloading module.
      */
-	private double getEtUnl(IVector kt) {
-		double EtUnl=0;
+	private double getEtUnl(IVector es) {
+		double EtUnl=0.0;
 		EtUnl = this.getEto();
         return EtUnl;
+    }
+	
+	/* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#volDamageGrad(double)
+     */
+    public double volDamageGrad(double ev) {
+        double volGrad=0.0;        
+    	// tension
+    	if ( ev >= 0 )
+    	{
+    		double A = Math.pow(ev/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue());
+    		volGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue()) * Math.pow(ev,this.getMaterialValues(this.p1).doubleValue()-1.0) * this.getMaterialValues(this.p1).doubleValue(); 
+    	} 
+    	// compression
+    	if ( ev < 0 )
+    	{
+    		double A2 = Math.pow(1-ev/this.getMaterialValues(this.a).doubleValue(),-this.getMaterialValues(this.p).doubleValue()-1.0);
+    		double B2 = Math.pow(-ev/this.getMaterialValues(this.b).doubleValue(),this.getMaterialValues(this.q).doubleValue()-1.0);
+    		volGrad = (A2 * this.getMaterialValues(this.p).doubleValue()/this.getMaterialValues(this.a).doubleValue()) - (B2 * this.getMaterialValues(this.q).doubleValue()/this.getMaterialValues(this.b).doubleValue());
+    	} 
+    return volGrad;
+}
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#devDamageGrad(double)
+     */
+    public double devDamageGrad(double ed) { 
+    	double devGrad=0.0;        
+    	// tension
+    	if ( ed >= 0 )
+    	{
+    		double A = Math.pow(ed/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue());
+    		devGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(this.a1).doubleValue(),this.getMaterialValues(this.p1).doubleValue()) * Math.pow(ed,this.getMaterialValues(this.p1).doubleValue()-1.0) * this.getMaterialValues(this.p1).doubleValue(); 
+    	} 
+    	// compression
+    	if ( ed < 0 )
+    	{
+    		double A = Math.pow(ed/this.getMaterialValues(this.a2).doubleValue(),this.getMaterialValues(this.p2).doubleValue());
+    		devGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(this.a2).doubleValue(),this.getMaterialValues(this.p2).doubleValue()) * Math.pow(ed,this.getMaterialValues(this.p2).doubleValue()-1.0) * this.getMaterialValues(this.p2).doubleValue(); 
+    	} 
+    	return devGrad;
+    }
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#shearDamageGrad(double)
+     */
+    public double shearDamageGrad(IVector es) { 
+    	double shearGrad = 0.0;
+    	double  gama = Math.sqrt(es.getElement(0) * es.getElement(0) + es.getElement(1) * es.getElement(1) + es.getElement(2) * es.getElement(2));     
+    	double A = Math.pow(gama/this.getMaterialValues(this.a3).doubleValue(),this.getMaterialValues(this.p3).doubleValue());
+    	shearGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(this.a3).doubleValue(),this.getMaterialValues(this.p3).doubleValue()) * Math.pow(gama,this.getMaterialValues(this.p3).doubleValue()-1.0) * this.getMaterialValues(this.p3).doubleValue();
+		return shearGrad;
     }
 
 }

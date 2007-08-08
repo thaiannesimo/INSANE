@@ -33,17 +33,8 @@ import br.ufmg.dees.insane.util.IVector;
 public class Microplane {
 	
 	/** The components of normal vector to microplane.*/
-	double n1,n2,n3;
+	double n1,n2,n3;	
 	
-	/** Represents the most severe volumetric strain in the history of this microplane.*/ 
-    private double kv;    
-    
-    /** Represents the most severe deviatoric strain in the history of this microplane.*/ 
-    private double kd;    
-    
-    /** Represents the most severe tangential strain in the history of this microplane.*/ 
-    private double kt;
-    
     /**The MateriaL of this Microplane.*/
 	protected Material material;
 	
@@ -58,18 +49,18 @@ public class Microplane {
 	 * @param mat The material of the constitutiveModel owner. 
      * @return The volumetric strain this microplane.
      */
-    protected double getVolDef(IVector e, AnalysisModel am, Material mat ){
+    public double getVolDef(IVector e, AnalysisModel am, Material mat ){
     	IMatrix def = am.getInternalVariablesTensor(e, mat.getPs());
     	return (def.getElement(0,0)+ def.getElement(1,1)+ def.getElement(2,2))/3.0;   	
     }
     
-    /** Returns the desviadora strain this microplane.
+    /** Returns the deviatoric strain this microplane.
 	 * @param e A vector representing the material point internal variable.
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner. 
-     * @return The desviadora strain this microplane.
+     * @return The deviatoric strain this microplane.
      */
-    protected double getDevDef(IVector e, AnalysisModel am, Material mat ){
+    public double getDevDef(IVector e, AnalysisModel am, Material mat ){
     	IMatrix def = am.getInternalVariablesTensor(e, mat.getPs());
     	double dn  =   def.getElement(0,0)*this.n1*this.n1  +   def.getElement(0,1)*this.n1*this.n2  +   def.getElement(0,2)*this.n1*this.n3  +
     	def.getElement(1,0)*this.n2*this.n1  +   def.getElement(1,1)*this.n2*this.n2  +   def.getElement(1,2)*this.n2*this.n3  +
@@ -83,7 +74,7 @@ public class Microplane {
 	 * @param mat The material of the constitutiveModel owner. 
      * @return The tangential strain vector this microplane.
      */
-    protected IVector getTanDef(IVector e, AnalysisModel am, Material mat ){
+    public IVector getTanDef(IVector e, AnalysisModel am, Material mat ){
     	IVector TanDef = new IVector(3);
     	IMatrix def = am.getInternalVariablesTensor(e, mat.getPs());
     	double dn  =   def.getElement(0,0)*this.n1*this.n1  +   def.getElement(0,1)*this.n1*this.n2  +   def.getElement(0,2)*this.n1*this.n3  +
@@ -95,46 +86,34 @@ public class Microplane {
     	return TanDef;    	
     }
     
-    /**
-     * @param newkv The kv to set.
+    /** Returns the volumetric projection tensor.
+     * @return The volumetric projection tensor.
      */
-    public void setkv(double newkv){
-    	this.kv = newkv;
+    public IMatrix getV(){
+    	IMatrix V = new IMatrix(3,3);
+    	V.setZero();
+    	for(int i=0; i<2; i++)
+    		for(int j=0; j<2; j++)
+    			if (i == j)V.setElement(i, j, 1.0/3.0); 
+    	return V;
     }
     
-    /**
-     * @return Returns the kv.
+    /** Returns the deviatoric projection tensor.
+     * @return The deviatoric projection tensor.
      */
-    public double getkv(){
-    	return kv;
-    }
-    
-    /**
-     * @param newkd The kd to set.
-     */
-    public void setkd(double newkd){
-    	this.kd = newkd;
-    }
-    
-    /**
-     * @return Returns the kd.
-     */
-    public double getkd(){
-    	return kd;
-    }
-    
-    /**
-     * @param newkt The kt to set.
-     */
-    public void setkt(double newkt){
-    	this.kt = newkt;
-    }
-    
-    /**
-     * @return Returns the kt.
-     */
-    public double getkt(){
-    	return kt;
+    public IMatrix getD(){
+    	IMatrix D = new IMatrix(3,3);
+    	D.setZero();
+    	D.setElement(0, 0, this.n1 * this.n1 - 1.0/3.0);
+    	D.setElement(0, 1, this.n1 * this.n2);
+    	D.setElement(0, 2, this.n1 * this.n3);
+    	D.setElement(1, 0, this.n2 * this.n1);
+    	D.setElement(1, 1, this.n2 * this.n2 - 1.0/3.0);
+    	D.setElement(1, 2, this.n2 * this.n3);
+    	D.setElement(2, 0, this.n3 * this.n1);
+    	D.setElement(2, 1, this.n3 * this.n2);
+    	D.setElement(2, 2, this.n3 * this.n3 - 1.0/3.0);
+    	return D;
     }
     
 
