@@ -51,16 +51,7 @@ public class Solver {
 		PersistenceAsXML p = new PersistenceAsXML();
 		PersistenceAsInsane o = new PersistenceAsInsane();
         p.fillInsaneFromFile(fileName+".xml");
-        if(p.getSolution().getClass().getName().equals("br.ufmg.dees.insane.solution.EquilibriumPath")){
-            PersistenceAsTable t = new PersistenceAsTable();
-            t.setModel(p.getModel());
-            t.setSolution(p.getSolution());
-            t.getSolution().setLabel(fileName);
-            t.fillInsaneFromFile(fileName+".xml");
-//            p.getModel().addObserver(t);
-            ConsoleNonLinearWriter c = new ConsoleNonLinearWriter();
-            p.getSolution().addObserver(c);
-        }
+        
         Assembler a = new FemAssembler();
         a.setModel(p.getModel());
         
