@@ -34,11 +34,12 @@ import java.util.ListResourceBundle;
  * @author Flavio
  * @since April 2007
  */
-public class Commons_pt extends ListResourceBundle {
+public class Commons extends ListResourceBundle {
 	
 	/* (non-Javadoc)
 	 * @see java.util.ListResourceBundle#getContents()
 	 */
+	@Override
 	protected Object[][] getContents() {
 		return contents;
 	}
@@ -48,34 +49,34 @@ public class Commons_pt extends ListResourceBundle {
 		// Insert key/value pairs here
 		
 		//GUI
-		{"gLoading", "Carregando"},
-		{"gClear", "Limpar"},
-		{"gHistory", "Hist\u00f3rico"},
-		{"gCmdHistory", "Hist\u00f3rico de Comandos"},
+		{"gLoading", "Loading"},
+		{"gClear", "Clear"},
+		{"gHistory", "History"},
+		{"gCmdHistory", "Command History"},
 
 		//About text
-		{"about1", "INSANE \u00e9 oferecido para voc\u00ea por"},
-		{"about2", "A equipe INSANE"},
-		{"about3", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros,"},
-		{"about4", "por favor envie um e-mail para"},
-		{"about5", "Pelo apoio financeiro, gostar\u00edamos de agradecer a"},
-		{"about6", "Gostar\u00edamos tamb\u00e9m de agradecer aos usu\u00e1rios pela"},
-		{"about7", "ajuda em testar e desenvolver este programa."},
-		{"about8", "Brasil"},
+		{"about1", "INSANE is brought to you by"},
+		{"about2", "The INSANE team"},
+		{"about3", "For comments, feedback and bug reports,"},
+		{"about4", "please send a mail to"},
+		{"about5", "For their financial support, we'd like to thank"},
+		{"about6", "We'd also like to thank the users for their"},
+		{"about7", "help in testing and improving this program."},
+		{"about8", "Brazil"},
 		
 		//Months names
-		{"month1", "Janeiro"},
-		{"month2", "Fevereiro"},
-		{"month3", "Mar\u00e7o"},
-		{"month4", "Abril"},
-		{"month5", "Maio"},
-		{"month6", "Junho"},
-		{"month7", "Julho"},
-		{"month8", "Agosto"},
-		{"month9", "Setembro"},
-		{"month10", "Outubro"},
-		{"month11", "Novembro"},
-		{"month12", "Dezembro"},
+		{"month1", "January"},
+		{"month2", "February"},
+		{"month3", "March"},
+		{"month4", "April"},
+		{"month5", "May"},
+		{"month6", "June"},
+		{"month7", "July"},
+		{"month8", "August"},
+		{"month9", "September"},
+		{"month10", "October"},
+		{"month11", "November"},
+		{"month12", "December"},
 				
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

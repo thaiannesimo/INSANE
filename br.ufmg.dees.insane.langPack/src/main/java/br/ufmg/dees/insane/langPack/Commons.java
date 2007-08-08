@@ -39,6 +39,7 @@ public class Commons extends ListResourceBundle {
 	/* (non-Javadoc)
 	 * @see java.util.ListResourceBundle#getContents()
 	 */
+	@Override
 	protected Object[][] getContents() {
 		return contents;
 	}

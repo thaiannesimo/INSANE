@@ -34,8 +34,8 @@
                 <native2ascii
                   encoding="UTF-8"
                   dest="src/main/java/br/ufmg/dees/insane/langPack"
-                  src="src/main/java_native/br/ufmg/dees/insane/langPack"
-                  includes="*.java" ext=".java"/>
+                  src="src/main/java_native"
+                  includes="*.java_native" ext=".java"/>
               </tasks>
             </configuration>
             <goals>

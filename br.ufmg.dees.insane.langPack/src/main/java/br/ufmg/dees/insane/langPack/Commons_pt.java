@@ -39,6 +39,7 @@ public class Commons_pt extends ListResourceBundle {
 	/* (non-Javadoc)
 	 * @see java.util.ListResourceBundle#getContents()
 	 */
+	@Override
 	protected Object[][] getContents() {
 		return contents;
 	}
