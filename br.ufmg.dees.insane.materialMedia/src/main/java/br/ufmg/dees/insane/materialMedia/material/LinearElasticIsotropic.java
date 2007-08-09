@@ -471,15 +471,15 @@ public class LinearElasticIsotropic implements Material, Serializable {
         Pt.setElement(2,0,getPs31(e.getElement(2,0)));
         Pt.setElement(2,1,getPs32(e.getElement(2,1)));
         Pt.setElement(2,2,getPs33(e.getElement(2,2)));
-        Pt.setElement(3,3,getPt44(e.getElement(0,1)));
-        Pt.setElement(4,4,getPt55(e.getElement(0,2)));
-        Pt.setElement(5,5,getPt66(e.getElement(1,2)));
-        Pt.setElement(3,4,getPt45(e.getElement(0,1)));
-        Pt.setElement(3,5,getPt46(e.getElement(0,1)));
-        Pt.setElement(4,3,getPt54(e.getElement(0,1)));
-        Pt.setElement(4,5,getPt56(e.getElement(0,1)));
-        Pt.setElement(5,3,getPt64(e.getElement(0,1)));
-        Pt.setElement(5,4,getPt65(e.getElement(0,1)));
+        Pt.setElement(3,3,getPs44(e.getElement(0,1)));
+        Pt.setElement(4,4,getPs55(e.getElement(0,2)));
+        Pt.setElement(5,5,getPs66(e.getElement(1,2)));
+        Pt.setElement(3,4,getPs45(e.getElement(0,1)));
+        Pt.setElement(3,5,getPs46(e.getElement(0,1)));
+        Pt.setElement(4,3,getPs54(e.getElement(0,1)));
+        Pt.setElement(4,5,getPs56(e.getElement(0,1)));
+        Pt.setElement(5,3,getPs64(e.getElement(0,1)));
+        Pt.setElement(5,4,getPs65(e.getElement(0,1)));
         return Pt;
     }
 

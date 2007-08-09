@@ -495,8 +495,8 @@ public class ConcreteNB1 implements Material, Serializable {
         Ps.setElement(2,1,getPs32(e.getElement(2,1)));
         Ps.setElement(2,2,getPs33(e.getElement(2,2)));
         Ps.setElement(3,3,getPs44(e.getElement(0,1)));
-        Ps.setElement(4,4,getPt55(e.getElement(0,2)));
-        Ps.setElement(5,5,getPt66(e.getElement(1,2)));
+        Ps.setElement(4,4,getPs55(e.getElement(0,2)));
+        Ps.setElement(5,5,getPs66(e.getElement(1,2)));
         return Ps;
     }
 
