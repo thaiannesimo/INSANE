@@ -1834,6 +1834,11 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							mat.setMaterialValues("SHEAR_MODULUS", Double.parseDouble(content.toString().trim()));
 						}
 						
+						// Read "</ShearFactor>"
+						else if ("ShearFactor".equals(qName)) {
+							mat.setMaterialValues("SHEAR_FACTOR", Double.parseDouble(content.toString().trim()));
+						}
+						
 						// Read "</Yielding>"
 						else if ("Yielding".equals(qName)) {
 							mat.setMaterialValues("YIELDING", Double.parseDouble(content.toString().trim()));
@@ -2806,6 +2811,13 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					org.w3c.dom.Element elmShearModulus = doc.createElement("ShearModulus");
 					elmShearModulus.appendChild(doc.createTextNode(String.valueOf(material.getMaterialValues("SHEAR_MODULUS"))));
 					elmMaterial.appendChild(elmShearModulus);
+				}
+				
+				if (material.getMaterialValues().containsKey("SHEAR_FACTOR")) {
+					// Creating DOM element "ShearFactor"
+					org.w3c.dom.Element elmShearFactor = doc.createElement("ShearFactor");
+					elmShearFactor.appendChild(doc.createTextNode(String.valueOf(material.getMaterialValues("SHEAR_FACTOR"))));
+					elmMaterial.appendChild(elmShearFactor);
 				}
 				
 				if (material.getMaterialValues().containsKey("THERMAL_COEFF")) {

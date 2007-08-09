@@ -122,6 +122,7 @@
 				<xs:element minOccurs="0" ref="Poisson13"/>
 				<xs:element minOccurs="0" ref="Poisson23"/>
                 <xs:element minOccurs="0" ref="ShearModulus"/>
+                <xs:element minOccurs="0" ref="ShearFactor"/>
 				<xs:element minOccurs="0" ref="ThermalCoeff"/>
 				<xs:element minOccurs="0" ref="Yielding"/>
 				<xs:element minOccurs="0" ref="HardeningModulus"/>
@@ -158,6 +159,7 @@
 	<xs:element name="Poisson13" type="xs:double"/>
 	<xs:element name="Poisson23" type="xs:double"/>
 	<xs:element name="ShearModulus" type="xs:double"/>
+	<xs:element name="ShearFactor" type="xs:double"/>
     <xs:element name="ThermalCoeff" type="xs:double"/>
 	<xs:element name="Yielding" type="xs:double"/>
 	<xs:element name="HardeningModulus" type="xs:double"/>
