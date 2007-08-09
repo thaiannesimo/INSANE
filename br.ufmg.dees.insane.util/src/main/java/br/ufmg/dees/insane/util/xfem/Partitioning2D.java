@@ -102,13 +102,13 @@ public class Partitioning2D {
 	
 	protected double pointX, pointY, pointZ;
 	
-	protected List<List> subElementsConnectAboveCrack;
+	protected List<List<String>> subElementsConnectAboveCrack;
 	
-	protected List<List> subElementsConnectBelowCrack;
+	protected List<List<String>> subElementsConnectBelowCrack;
 	
-	protected List<List> subElementsCoordsAboveCrack;
+	protected List<List<double[]>> subElementsCoordsAboveCrack;
 	
-	protected List<List> subElementsCoordsBelowCrack;
+	protected List<List<double[]>> subElementsCoordsBelowCrack;
 	
 	/**
  	 * 
@@ -129,18 +129,18 @@ public class Partitioning2D {
 		
 //		map definition, typedef, and const iterators for face ID to face connectivity
 		List<String[]> Face = new ArrayList<String[]>();
-		ListIterator itF;
+		ListIterator<String[]> itF;
 
 		String[] facenodes = new String[nbNodesFace]; 	  // nodal connectivity for the face
 
 //		map, typedef and const iterators for node ID to nodal coordinates
 		List<double[]> Coord = new ArrayList<double[]>();
-		ListIterator itC;
+		ListIterator<double[]> itC;
 		
 //		map definition, const iterators, and typedef for insertion for node ID to 
 //		orientation
 		List<String> Abo = new ArrayList<String>(); 
-		ListIterator itO;
+		ListIterator<String> itO;
 		
 //		segment is given by its bi-normal m and a POINT p
 		double[] p = point;
@@ -285,7 +285,7 @@ public class Partitioning2D {
 		
 		List<String> NodesPoints = new ArrayList<String>();
 		List<String[]> NewFaceConn = new ArrayList<String[]>();
-		ListIterator itN = NewFaceConn.listIterator();
+		ListIterator<String[]> itN = NewFaceConn.listIterator();
 		int counter = 1; int connVectorSize = 0;
 		
 		itF = Face.listIterator();
@@ -677,15 +677,15 @@ public class Partitioning2D {
 //		map SubElements contains the element IDs and their connectivities; all sub-elements
 //		that are a partition of the IxElement_c are contained in the map
 		
-		subElementsConnectAboveCrack = new ArrayList<List>();
-		subElementsCoordsAboveCrack = new ArrayList<List>();
-		subElementsConnectBelowCrack = new ArrayList<List>();
-		subElementsCoordsBelowCrack = new ArrayList<List>();
+		subElementsConnectAboveCrack = new ArrayList<List<String>>();
+		subElementsCoordsAboveCrack = new ArrayList<List<double[]>>();
+		subElementsConnectBelowCrack = new ArrayList<List<String>>();
+		subElementsCoordsBelowCrack = new ArrayList<List<double[]>>();
 		
 		List<String> connvec = new ArrayList<String>();
 		List<double[]> coorvec = new ArrayList<double[]>();
 		
-		ListIterator itFAC = FaceAboveCrack.listIterator();
+		ListIterator<String[]> itFAC = FaceAboveCrack.listIterator(); 
 		while(itFAC.hasNext()){
 			String[] actualNewConnA = new String[2];
 			actualNewConnA = (String[]) itFAC.next();
@@ -709,7 +709,7 @@ public class Partitioning2D {
 			coorvec.clear();
 		}
 		
-		ListIterator itFBC = FaceBelowCrack.listIterator();
+		ListIterator<String[]> itFBC = FaceBelowCrack.listIterator();
 		while(itFBC.hasNext()){
 			String[] actualNewConnB = new String[2];
 			actualNewConnB = (String[]) itFBC.next();
@@ -819,7 +819,7 @@ public class Partitioning2D {
 	/**
 	 * @return Returns the subElementsConnectAboveCrack.
 	 */
-	public List getSubElementsConnectAboveCrack() {
+	public List<List<String>> getSubElementsConnectAboveCrack() {
 		return subElementsConnectAboveCrack;
 	}
 
@@ -827,7 +827,7 @@ public class Partitioning2D {
 	/**
 	 * @return Returns the subElementsConnectBelowCrack.
 	 */
-	public List getSubElementsConnectBelowCrack() {
+	public List<List<String>> getSubElementsConnectBelowCrack() {
 		return subElementsConnectBelowCrack;
 	}
 
@@ -835,7 +835,7 @@ public class Partitioning2D {
 	/**
 	 * @return Returns the subElementsCoordsAboveCrack.
 	 */
-	public List getSubElementsCoordsAboveCrack() {
+	public List<List<double[]>> getSubElementsCoordsAboveCrack() {
 		return subElementsCoordsAboveCrack;
 	}
 
@@ -843,7 +843,7 @@ public class Partitioning2D {
 	/**
 	 * @return Returns the subElementsCoordsBelowCrack.
 	 */
-	public List getSubElementsCoordsBelowCrack() {
+	public List<List<double[]>> getSubElementsCoordsBelowCrack() {
 		return subElementsCoordsBelowCrack;
 	}
 	
@@ -853,21 +853,21 @@ public class Partitioning2D {
 		
 		String result = "";
 		
-		List sECnAC = new ArrayList();
+		List<List<String>> sECnAC = new ArrayList<List<String>>();
 		sECnAC = this.getSubElementsConnectAboveCrack();
-		ListIterator itCnAC = sECnAC.listIterator();
+		ListIterator<List<String>> itCnAC = sECnAC.listIterator();
 		
-		List sECnBC = new ArrayList();
+		List<List<String>> sECnBC = new ArrayList<List<String>>();
 		sECnBC = this.getSubElementsConnectBelowCrack();
-		ListIterator itCnBC = sECnBC.listIterator();
+		ListIterator<List<String>> itCnBC = sECnBC.listIterator();
 		
-		List sECoAC = new ArrayList();
+		List<List<double[]>> sECoAC = new ArrayList<List<double[]>>();
 		sECoAC = this.getSubElementsCoordsAboveCrack();
-		ListIterator itCoAC = sECoAC.listIterator();
+		ListIterator<List<double[]>> itCoAC = sECoAC.listIterator();
 		
-		List sECoBC = new ArrayList();
+		List<List<double[]>> sECoBC = new ArrayList<List<double[]>>();
 		sECoBC = this.getSubElementsCoordsBelowCrack();
-		ListIterator itCoBC = sECoBC.listIterator();
+		ListIterator<List<double[]>> itCoBC = sECoBC.listIterator();
 		
 		int count = 0;
 		
@@ -875,10 +875,10 @@ public class Partitioning2D {
 		result+= "\n      SUBELEMENTS ABOVE CRACK         \n\n";
 		while(itCnAC.hasNext()){
 			count++;
-			List cnac = (List) itCnAC.next();
-			List coac = (List) itCoAC.next();
-			ListIterator subItcnac = cnac.listIterator();
-			ListIterator subItcoac = coac.listIterator();
+			List<String> cnac = (List<String>) itCnAC.next();
+			List<double[]> coac = (List<double[]>) itCoAC.next();
+			ListIterator<String> subItcnac = cnac.listIterator();
+			ListIterator<double[]> subItcoac = coac.listIterator();
 			result+= "\n              SUBELEMENT "+count+"              \n\n";
 			while(subItcnac.hasNext()){
 				String subcnac = (String) subItcnac.next();
@@ -894,10 +894,10 @@ public class Partitioning2D {
 		result+= "\n      SUBELEMENTS BELOW CRACK         \n\n";
 		while(itCnBC.hasNext()){
 			count++;
-			List cnbc = (List) itCnBC.next();
-			List cobc = (List) itCoBC.next();
-			ListIterator subItcnbc = cnbc.listIterator();
-			ListIterator subItcobc = cobc.listIterator();
+			List<String> cnbc = (List<String>) itCnBC.next();
+			List<double[]> cobc = (List<double[]>) itCoBC.next();
+			ListIterator<String> subItcnbc = cnbc.listIterator();
+			ListIterator<double[]> subItcobc = cobc.listIterator();
 			result+= "\n              SUBELEMENT "+count+"              \n\n";
 			while(subItcnbc.hasNext()){
 				String subcnbc = (String) subItcnbc.next();
