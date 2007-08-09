@@ -105,8 +105,8 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 		double d_init = this.getInitialCrackShearStiffness(cv);
 		double t11 = -(Math.pow(f_t, 2.0)/G_f)*Math.exp(-(f_t/G_f)*kapa);
 		double t22 = d_init;
-		T.setElement(0, 0, t22);
-		T.setElement(1, 1, t11);
+		T.setElement(0, 0, t11);
+		T.setElement(1, 1, t22);
 		return T;
 	}
 
@@ -123,8 +123,8 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 		double d_init = this.getInitialCrackShearStiffness(cv);
 		double t11 = (f_t/kapa)*Math.exp(-(f_t/G_f)*kapa);
 		double t22 = d_init;
-		T.setElement(0, 0, t22);
-		T.setElement(1, 1, t11);
+		T.setElement(0, 0, t11);
+		T.setElement(1, 1, t22);
 		return T;
 	}
 
@@ -172,19 +172,19 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 		t.zero();
 		double G_f = ((ConcreteCohesiveCrack)mat).getMaterialValues("FRACTURE_ENERGY");
 		double f_t = ((ConcreteCohesiveCrack)mat).getMaterialValues("TENSILE_STRENGTH");
-		double updatedKapa = e.getElement(1);
+		double updatedKapa = e.getElement(0);
 		double d_init = this.getInitialCrackShearStiffness(cv);
 		double t11 = (f_t)*Math.exp(-(f_t/G_f)*updatedKapa);
 		double t22 = d_init;
-		t.setElement(0, t22);
-		t.setElement(1, t11);
-//		double oldKapa = this.getKapa(cv);
-//		if(updatedKapa >= oldKapa){
-//			cv.put(this.ISLOADING, new Boolean(true));
-//		}
-//		else{
-//			cv.put(this.ISLOADING, new Boolean(false));
-//		}
+		t.setElement(0, t11);
+		t.setElement(1, t22);
+		double oldKapa = this.getKapa(cv);
+		if(updatedKapa >= oldKapa){
+			cv.put(this.ISLOADING, new Boolean(true));
+		}
+		else{
+			cv.put(this.ISLOADING, new Boolean(false));
+		}
 		cv.put(this.KAPA, updatedKapa);
 		cv.put(this.COHESIVE_CRACK_DISPLACEMENTS, e);
 		return t;
