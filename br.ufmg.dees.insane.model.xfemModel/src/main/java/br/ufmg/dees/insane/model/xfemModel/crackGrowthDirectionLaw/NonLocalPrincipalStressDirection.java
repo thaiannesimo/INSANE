@@ -97,8 +97,10 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 			for(int j=0; j<3; j++){
 				if(i==j){
 					if(eValues.getElement(i,j) > majorValue){
-						majorValue = eValues.getElement(i,j);
-						a = i;
+						if(eValues.getElement(i,j)!=1.0){
+							majorValue = eValues.getElement(i,j);
+							a = i;
+						}
 					}
 				}
 			}

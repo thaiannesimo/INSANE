@@ -17,7 +17,6 @@ import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ParametricPhysicallyNonLinearSolidMech;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentFunction.EnrichmentFunction;
-import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
@@ -27,7 +26,6 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
-import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * @author Kelson Wolff
@@ -160,35 +158,30 @@ public class CohesiveCrackProblemDriver extends
 		        cohesiveCrackLocalStiffnessMatrix.add(cohesiveCrackStiffnessMatrix);
 			}
 			
-			CrackInterior crackInt = null;
+			CrackTip crackTip = null;
 			ListIterator<EnrichmentItem> enrItems = e.getEnrichmentItemList().listIterator();
 			while(enrItems.hasNext()){
 				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
-				if(enrItem instanceof CrackInterior)
-					crackInt = (CrackInterior) enrItem;
+				if(enrItem instanceof CrackTip)
+					crackTip = (CrackTip) enrItem;
 			}
-			int lastIndex = crackInt.getMyTips().size() - 1;
-			CrackTip cTip = crackInt.getMyTips().get(lastIndex);
-			Segment crackSegment = cTip.getTipSegment();
-			IPoint3d vectorCrack = new IPoint3d(crackSegment.getFirstPoint().getX()-crackSegment.getSecondPoint().getX(),crackSegment.getFirstPoint().getY()-crackSegment.getSecondPoint().getY());
-			double normVectorCrack = Math.sqrt(Math.pow(vectorCrack.getX(), 2.0) + Math.pow(vectorCrack.getY(), 2.0));
-			double c = vectorCrack.getX()/normVectorCrack;
-			double s = vectorCrack.getY()/normVectorCrack;
+			IVector normal = crackTip.getNormalCrackVector();
+			IVector tangent = new IVector(3);
+			tangent.setElement(0, -normal.getElement(1));
+			tangent.setElement(1, normal.getElement(0));
 			
 			IMatrix Transform = new IMatrix(nbOfEnrDOFs,nbOfEnrDOFs);
 			Transform.setZero();
 			for(int m=0; m<nbOfEnrDOFs-1; m+=2){
-				Transform.setElement(m, m, c);		Transform.setElement(m, m+1, s);
-				Transform.setElement(m+1, m, -s);	Transform.setElement(m+1, m+1, c);
+				Transform.setElement(m, m, normal.getElement(0));		Transform.setElement(m, m+1, normal.getElement(1));
+				Transform.setElement(m+1, m, tangent.getElement(0));	Transform.setElement(m+1, m+1, tangent.getElement(1));
 			}
 			
-			IMatrix TransfT = new IMatrix(nbOfEnrDOFs,nbOfEnrDOFs);
-			TransfT.setZero();
-			TransfT.transpose(Transform);
-			TransfT.mul(cohesiveCrackLocalStiffnessMatrix);
+			IMatrix inverseTransform = Transform.inverse();
+			inverseTransform.mul(cohesiveCrackLocalStiffnessMatrix);
 			IMatrix cohesiveCrackGlobalStiffnessMatrix = new IMatrix(nbOfEnrDOFs,nbOfEnrDOFs);
 			cohesiveCrackGlobalStiffnessMatrix.setZero();
-			cohesiveCrackGlobalStiffnessMatrix.mul(TransfT, Transform);
+			cohesiveCrackGlobalStiffnessMatrix.mul(inverseTransform, Transform);
 			
 			int initialPosition = e.getNumberOfStandardDOFs();
 			int finalPosition = e.getNumberOfStandardDOFs() + e.getNumberOfEnrichedDOFs();
@@ -353,12 +346,12 @@ public class CohesiveCrackProblemDriver extends
 		        IVector f2= new IVector(e.getNumberOfEnrichedDOFs());
 				double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,degeneration.getGeometricProperties());
 				IMatrix N = this.getEnrichedNmatrixAt1Ddomain(degeneration, e);
-				IVector u_t_n = e.getCohesiveCrackDisplacementsAt(gPoint);
+				IVector u_n_t = e.getCohesiveCrackDisplacementsAt(gPoint);
 				AnalysisModel aModel = degeneration.getRepresentation().getAnalysisModel();
 				Material mater = degeneration.getMaterial();
 				HashMap<Object, Object> cv = degeneration.getRepresentation().getConstitutiveVariables();
 				HashMap<Object, Object> pv = degeneration.getRepresentation().getPreviousVariables();
-		        IVector t_local = degeneration.getRepresentation().getCm().mountDualInternalVariableVector(u_t_n, aModel, mater, cv, pv);
+		        IVector t_local = degeneration.getRepresentation().getCm().mountDualInternalVariableVector(u_n_t, aModel, mater, cv, pv);
 		        N.transpose();
 				f2.mul(N, t_local);
 				double thickness = ((PrescribedDegeneration)degeneration).getThickness();
@@ -368,34 +361,27 @@ public class CohesiveCrackProblemDriver extends
 		        cohesiveCrackInternalForce.add(f2);
 			}
 			
-			CrackInterior crackInt = null;
+			CrackTip crackTip = null;
 			ListIterator<EnrichmentItem> enrItems = e.getEnrichmentItemList().listIterator();
 			while(enrItems.hasNext()){
 				EnrichmentItem enrItem = enrItems.next();
-				if(enrItem instanceof CrackInterior)
-					crackInt = (CrackInterior) enrItem;
+				if(enrItem instanceof CrackTip)
+					crackTip = (CrackTip) enrItem;
 			}
-			int lastIndex = crackInt.getMyTips().size() - 1;
-			CrackTip cTip = crackInt.getMyTips().get(lastIndex);
-			Segment crackSegment = cTip.getTipSegment();
-			IPoint3d vectorCrack = new IPoint3d(crackSegment.getFirstPoint().getX()-crackSegment.getSecondPoint().getX(),crackSegment.getFirstPoint().getY()-crackSegment.getSecondPoint().getY());
-			double normVectorCrack = Math.sqrt(Math.pow(vectorCrack.getX(), 2.0) + Math.pow(vectorCrack.getY(), 2.0));
-			double c = vectorCrack.getX()/normVectorCrack;
-			double s = vectorCrack.getY()/normVectorCrack;
-			IMatrix Transf = new IMatrix(2,2);
-			Transf.setElement(0, 0, c);		Transf.setElement(0, 1, s);
-			Transf.setElement(1, 0, -s);	Transf.setElement(1, 1, c);
-			Transf.transpose();
+			IVector normal = crackTip.getNormalCrackVector();
+			IVector tangent = new IVector(3);
+			tangent.setElement(0, -normal.getElement(1));
+			tangent.setElement(1, normal.getElement(0));
 			
 			IMatrix Transform = new IMatrix(nbOfEnrDOFs,nbOfEnrDOFs);
 			Transform.setZero();
 			for(int m=0; m<nbOfEnrDOFs-1; m+=2){
-				Transform.setElement(m, m, c);		Transform.setElement(m, m+1, s);
-				Transform.setElement(m+1, m, -s);	Transform.setElement(m+1, m+1, c);
+				Transform.setElement(m, m, normal.getElement(0));		Transform.setElement(m, m+1, normal.getElement(0));
+				Transform.setElement(m+1, m, tangent.getElement(0));	Transform.setElement(m+1, m+1, tangent.getElement(1));
 			}
 			IVector internalCrackForce = new IVector(nbOfEnrDOFs);
-			Transform.transpose();
-			internalCrackForce.mul(Transform, cohesiveCrackInternalForce);
+			IMatrix inverseTransform = Transform.inverse();
+			internalCrackForce.mul(inverseTransform, cohesiveCrackInternalForce);
 			
 			int initialPosition = 0;
 			int finalPosition = e.getNumberOfEnrichedDOFs();

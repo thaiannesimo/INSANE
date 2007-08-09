@@ -181,6 +181,22 @@ public class XFEMElementT6 extends XFEMTriangular {
 		return ccwIncid;
 	}
 	
+	public String[] getIncidenceString(){
+		
+		int i=0;
+		String[] ccwIncid = new String[this.getNbNodes()];
+		ArrayList<ElementNode> inciden = this.getIncidence();
+		ArrayList<ElementNode> incid = new ArrayList<ElementNode>();
+		incid.addAll(inciden);
+		ListIterator nodes = incid.listIterator();
+		while(nodes.hasNext()){
+			XFEMElementNode node = (XFEMElementNode) nodes.next();
+			ccwIncid[i] = node.getLabel();
+			i++;
+		}
+		return ccwIncid;
+	}
+	
 	public void setCCWIncidence(){
 		
 		ArrayList<ElementNode> inciden = this.getCCWIncidence();
@@ -195,7 +211,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 	 */
 	public double getMyArea() {
 		// TODO Auto-generated method stub
-		this.setCCWIncidence();
+		//this.setCCWIncidence();
 		IMatrix area = new IMatrix(3,3);
 		ListIterator<double[]> coordsList = this.getNodalCoords().listIterator();
 		int counter1 = 0;
@@ -270,7 +286,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 	public List<XFEMElementNode> getMyCorners() {
 		// TODO Auto-generated method stub
 		List<XFEMElementNode> corners = new ArrayList<XFEMElementNode>();
-		List<ElementNode> nodes = this.getCCWIncidence();
+		List<ElementNode> nodes = this.getIncidence();
 		corners.add(0, (XFEMElementNode) nodes.get(0));
 		corners.add(1, (XFEMElementNode) nodes.get(2));
 		corners.add(2, (XFEMElementNode) nodes.get(4));

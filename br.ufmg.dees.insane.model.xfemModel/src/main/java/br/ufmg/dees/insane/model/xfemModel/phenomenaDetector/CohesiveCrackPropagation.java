@@ -95,7 +95,8 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
 						for(int j = 0; j<principalStresses.getNumCol(); j++)
 							if(i == j){
 								if(principalStresses.getElement(i,j) >= this.tensileStrength) {
-									return true;
+									if(principalStresses.getElement(i,j)!= 1.0)
+										return true;
 								}
 							}
 			    }		

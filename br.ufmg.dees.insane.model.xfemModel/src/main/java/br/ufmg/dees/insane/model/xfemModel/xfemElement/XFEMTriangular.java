@@ -175,6 +175,14 @@ public abstract class XFEMTriangular extends XFEMElement {
 	public abstract String[] getCCWIncidenceString();
 	
 	/**
+	 * Gets the Incidence Array (Nodes Array)of this Element that hold the label of each node
+	 * getted in a counter-clock-wise order.
+	 * @return Returns the Incidence Array of this Element that hold the label of each node
+	 * getted in a counter-clock-wise order.
+	 */
+	public abstract String[] getIncidenceString();
+	
+	/**
 	 * Sets the Incidence List (Nodes List) of this Element in a 
 	 * counter-clock-wise order.
 	 */
@@ -426,10 +434,10 @@ public abstract class XFEMTriangular extends XFEMElement {
 	public List<List<IPoint3d>> partitionMySelfInGlobalCoords() {
 		// TODO Auto-generated method stub
 		// Nodal incidence labels
-		String[] nodIncid = this.getCCWIncidenceString();
+		String[] nodIncid = this.getIncidenceString();
 		// Nodal local coordinates
 		double[][] nodCoords = new double[this.getNbNodes()][3];
-		ListIterator nodes = this.getCCWIncidence().listIterator();
+		ListIterator nodes = this.getIncidence().listIterator();
 		int i = 0;
 		while(nodes.hasNext()){
 			XFEMElementNode node = (XFEMElementNode) nodes.next();

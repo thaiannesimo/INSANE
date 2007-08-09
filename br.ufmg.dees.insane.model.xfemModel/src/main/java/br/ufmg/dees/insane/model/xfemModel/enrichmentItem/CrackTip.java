@@ -89,6 +89,11 @@ public class CrackTip extends EnrichmentItem {
 	 * false, this crack tip is inside an element or on element edge.
 	 */
 	protected boolean isOnNode;
+	
+	/**
+	 * The crack surface normal vector computed at this crack tip.
+	 */
+	protected IVector normalCrackVector;
 
 	/**
 	 * 
@@ -137,6 +142,20 @@ public class CrackTip extends EnrichmentItem {
 	 */
 	public void setOnNode(boolean isOnNode) {
 		this.isOnNode = isOnNode;
+	}
+
+	/**
+	 * @return the normalCrackVector
+	 */
+	public IVector getNormalCrackVector() {
+		return normalCrackVector;
+	}
+
+	/**
+	 * @param normalCrackVector the normalCrackVector to set
+	 */
+	public void setNormalCrackVector(IVector normalCrackVector) {
+		this.normalCrackVector = normalCrackVector;
 	}
 
 	/**
@@ -241,8 +260,8 @@ public class CrackTip extends EnrichmentItem {
 		
 		IVector normalDirection = dirLaw.getDirection(currentTipElement,currentCrackTipPoint);
 		IVector tgDirection1 = new IVector(3);
-		tgDirection1.setElement(0,normalDirection.getElement(1));
-		tgDirection1.setElement(1,-normalDirection.getElement(0));
+		tgDirection1.setElement(0,-normalDirection.getElement(1));
+		tgDirection1.setElement(1,normalDirection.getElement(0));
 		tgDirection1.setElement(2,0.0);
 		
 		IPoint3d updatedCrackTipPoint = incLaw.getCrackTip(currentTipElement,tgDirection1,this);
@@ -301,8 +320,8 @@ public class CrackTip extends EnrichmentItem {
 					if(crackPropagation.verifyPhenomenonOccurrence(currentTipElm) == true){
 						IVector normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(currentTipElm,currentCrackTipPoint);
 						IVector tgDirection1 = new IVector(3);
-						tgDirection1.setElement(0,normalDirection.getElement(1));
-						tgDirection1.setElement(1,-normalDirection.getElement(0));
+						tgDirection1.setElement(0,-normalDirection.getElement(1));
+						tgDirection1.setElement(1,normalDirection.getElement(0));
 						tgDirection1.setElement(2,0.0);
 						IPoint3d updatedCrackTipPoint = ((BoundaryElementIncrement)model.getIncrementLaw()).getCrackTip(currentTipElm,tgDirection1,this);
 						double crackSegmentLength = updatedCrackTipPoint.distance(currentCrackTipPoint);
@@ -320,9 +339,10 @@ public class CrackTip extends EnrichmentItem {
 		}
 		
 		IVector normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(effectiveTipElement,currentCrackTipPoint);
+		this.setNormalCrackVector(normalDirection);
 		IVector tgDirection1 = new IVector(3);
-		tgDirection1.setElement(0,normalDirection.getElement(1));
-		tgDirection1.setElement(1,-normalDirection.getElement(0));
+		tgDirection1.setElement(0,-normalDirection.getElement(1));
+		tgDirection1.setElement(1,normalDirection.getElement(0));
 		tgDirection1.setElement(2,0.0);
 		
 		IPoint3d updatedCrackTipPoint = ((BoundaryElementIncrement)model.getIncrementLaw()).getCrackTip(effectiveTipElement,tgDirection1,this);

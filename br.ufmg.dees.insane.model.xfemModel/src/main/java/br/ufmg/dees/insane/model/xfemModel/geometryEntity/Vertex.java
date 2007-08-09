@@ -147,7 +147,7 @@ public class Vertex extends GeometryEntity {
 		
 		double delta,x1,y1,x2,y2;
 		
-		e.setCCWIncidence();
+		//e.setCCWIncidence();
 		
 		int numNodes = e.getNbNodes();
 		
@@ -188,7 +188,7 @@ public class Vertex extends GeometryEntity {
 		
 		double delta,x0,y0,x1,y1;
 		
-		e.setCCWIncidence();
+		//e.setCCWIncidence();
 		
 		int numNodes = e.getNbNodes();
 		

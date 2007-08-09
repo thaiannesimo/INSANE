@@ -963,33 +963,98 @@ public abstract class XFEMElement extends ParametricElement {
 			}
 			j++;
 		}
+		IVector dx = new IVector(3);
+		IVector dy = new IVector(3);
+		dx.zero();
+		dy.zero();
+		dx.setElement(0, localElementEnrichedDx);
+		dy.setElement(1, localElementEnrichedDy); 
+		
 		
 		// Computes [[Dn]] and [Dt]] in crack reference coordinates (n = normal direction; t = tangential direction)
-		
-		CrackInterior crackInt = null;
+		CrackTip crackTip = null;
 		ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
 		while(enrItems.hasNext()){
 			EnrichmentItem enrItem = enrItems.next();
-			if(enrItem instanceof CrackInterior)
-				crackInt = (CrackInterior) enrItem;
+			if(enrItem instanceof CrackTip)
+				crackTip = (CrackTip) enrItem;
 		}
-		int lastIndex = crackInt.getMyTips().size() - 1;
-		CrackTip cTip = crackInt.getMyTips().get(lastIndex);
-		Segment crackSegment = cTip.getTipSegment();
-		IMatrix T = new IMatrix(2,2);
-		T.setZero();
-		IPoint3d vectorCrack = new IPoint3d(crackSegment.getFirstPoint().getX()-crackSegment.getSecondPoint().getX(),crackSegment.getFirstPoint().getY()-crackSegment.getSecondPoint().getY());
-		double normVectorCrack = Math.sqrt(Math.pow(vectorCrack.getX(), 2.0) + Math.pow(vectorCrack.getY(), 2.0));
-		double c = vectorCrack.getX()/normVectorCrack;
-		double s = vectorCrack.getY()/normVectorCrack;
-		double localCrackEnrichedDt = c*localElementEnrichedDx + s*localElementEnrichedDy;
-		double localCrackEnrichedDn = -s*localElementEnrichedDx + c*localElementEnrichedDy;
+		IVector normal = crackTip.getNormalCrackVector();
+		IVector tangent = new IVector(3);
+		tangent.setElement(0, -normal.getElement(1));
+		tangent.setElement(1, normal.getElement(0));
+		
+		double localCrackEnrichedDn = dx.dot(normal) + dy.dot(normal);
+		double localCrackEnrichedDt = dx.dot(tangent) + dy.dot(tangent);
 		IVector localCrackDisplacements = new IVector(2);
-		localCrackDisplacements.setElement(0, localCrackEnrichedDt);
-		localCrackDisplacements.setElement(1, localCrackEnrichedDn);
+		localCrackDisplacements.setElement(0, localCrackEnrichedDn);
+		localCrackDisplacements.setElement(1, localCrackEnrichedDt);
 		
 		return localCrackDisplacements;
 	}
+	
+//	/**
+//	 * If this element is splited by a cohesive crack, gets the normal 
+//	 * and tangential displacements associated with cohesive crack
+//	 * surfaces separation at provided point ([[u]]). The normal 
+//	 * and tangential displacements are computed in a local system coordinates
+//	 * relative to normal and tangencial direction, respectively, of crack surface.
+//	 * This method is valid only for cohesive crack constitutive model computations.
+//	 * @param aPoint The provided point located at crack line domain (provided in 
+//	 * local coordinates of this element).
+//	 * @return The normal and tangential displacements associated with 
+//	 * cohesive crack surfaces separation at provided point.
+//	 */
+//	@SuppressWarnings("static-access")
+//	public IVector getCohesiveCrackDisplacementsAt(IPoint3d aPoint){
+//		double[] point = new double[2];
+//		point[0] = aPoint.getX();
+//		point[1] = aPoint.getY();
+//		IVector shapeFunctions = this.getShape().getShapeFunction(point, null);
+//		int j = 0;
+//		
+//		// Computes [[Dx]] and [[Dy]] at provided point in local system coordinates relative to element.
+//		double localElementEnrichedDx = 0.0;
+//		double localElementEnrichedDy = 0.0;
+//		ListIterator nodes = this.getIncidence().listIterator();
+//		while(nodes.hasNext()){
+//			XFEMElementNode node = (XFEMElementNode) nodes.next();
+//			if(node.getIsEnriched() == true){
+//				DoublePointValues displacements = (DoublePointValues) node.getNodeValues(node.STATE_VARIABLE);
+//				ArrayList<Double> displacems = displacements.getDoublePointValue();
+//				int initCount = node.getNumberOfStandardDOFs();
+//				localElementEnrichedDx += shapeFunctions.getElement(j) * displacems.get(initCount);
+//				localElementEnrichedDy += shapeFunctions.getElement(j) * displacems.get(initCount+1);
+//			}
+//			j++;
+//		}
+//		
+//		// Computes [[Dn]] and [Dt]] in crack reference coordinates (n = normal direction; t = tangential direction)
+//		
+//		CrackInterior crackInt = null;
+//		ListIterator enrItems = this.getEnrichmentItemList().listIterator();
+//		while(enrItems.hasNext()){
+//			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+//			if(enrItem instanceof CrackInterior)
+//				crackInt = (CrackInterior) enrItem;
+//		}
+//		int lastIndex = crackInt.getMyTips().size() - 1;
+//		CrackTip cTip = crackInt.getMyTips().get(lastIndex);
+//		Segment crackSegment = cTip.getTipSegment();
+//		IMatrix T = new IMatrix(2,2);
+//		T.setZero();
+//		IPoint3d vectorCrack = new IPoint3d(crackSegment.getFirstPoint().getX()-crackSegment.getSecondPoint().getX(),crackSegment.getFirstPoint().getY()-crackSegment.getSecondPoint().getY());
+//		double normVectorCrack = Math.sqrt(Math.pow(vectorCrack.getX(), 2.0) + Math.pow(vectorCrack.getY(), 2.0));
+//		double c = vectorCrack.getX()/normVectorCrack;
+//		double s = vectorCrack.getY()/normVectorCrack;
+//		double localCrackEnrichedDt = c*localElementEnrichedDx + s*localElementEnrichedDy;
+//		double localCrackEnrichedDn = -s*localElementEnrichedDx + c*localElementEnrichedDy;
+//		IVector localCrackDisplacements = new IVector(2);
+//		localCrackDisplacements.setElement(0, localCrackEnrichedDt);
+//		localCrackDisplacements.setElement(1, localCrackEnrichedDn);
+//		
+//		return localCrackDisplacements;
+//	}
 
 	/**
 	 * Returns true if this XFEMElement is splited by a cohesive crack
