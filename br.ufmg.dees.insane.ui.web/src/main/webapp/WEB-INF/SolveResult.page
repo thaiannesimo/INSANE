@@ -27,7 +27,7 @@
 
 	<component id="itemDownload" type="ServiceLink">
 		<binding name="service" value="literal:fileService" />
-		<binding name="parameters" value="currentOption.relativePath" />
+		<binding name="parameters" value="currentOption.path" />
 	</component>
 	
 	<property name="xmlFiles" persist="client"/>

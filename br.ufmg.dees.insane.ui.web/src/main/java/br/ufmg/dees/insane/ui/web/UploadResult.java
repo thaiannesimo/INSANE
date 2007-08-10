@@ -209,7 +209,7 @@ public abstract class UploadResult extends BasePage {
 			return getSolvePage();
 		}catch (Exception e) {
 			Error errorPage = getErrorPage();
-			errorPage.setErrorMessage("ERROR when generating the Solve Result Page!\n"+e.getLocalizedMessage());
+			errorPage.setErrorMessage("ERROR running the InsaneService Solve!\n"+e.getLocalizedMessage());
 			return errorPage;
 		}
 	}// end of onSOLVE
@@ -285,7 +285,7 @@ public abstract class UploadResult extends BasePage {
 			return getDrawPage();
 		}catch (Exception e) {
 			Error errorPage = getErrorPage();
-			errorPage.setErrorMessage("ERROR when generating the See Draw Page!\n"+e.getLocalizedMessage());
+			errorPage.setErrorMessage("ERROR running the InsaneService Draw!\n"+e.getLocalizedMessage());
 			return errorPage;
 		}
 	}// end of onDRAW

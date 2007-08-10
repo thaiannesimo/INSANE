@@ -28,18 +28,30 @@
               <i>The Insane Web Service</i></a> to solve an user input xml file via Internet.
               <br><br>
               <div id="contentAlt">
-              The Insane Web Service is The <a href="mailto:lucamara@ebicalho.com.br">Luciana Camara</a> Masther Thesis Work developed under orientation of the 
-              Professor Roque Luiz da Silva Pitangueira.<br>
-              <a href="http://www.dees.ufmg.br">DEES-UFMG</a>
+	              The Insane Web Service is The <a href="mailto:lucamara@ebicalho.com.br">Luciana Camara</a> Master Thesis Work developed <br>
+	              under orientation of the 
+	              Professor Roque Luiz da Silva Pitangueira.<br>
+	              <a href="http://www.dees.ufmg.br">DEES-UFMG</a>
               </div>
-              <br>
-              <h2> Use Instructions:</h2>
-                
-              <ol type="1">
-              <li> Develop a valid Insane Xml File. It must be in accordance with this <a href="" jwcid="xmlSchema">XML Schema</a>	(click <a href="" jwcid="download">here</a> to download it). </li>
-              <li> Select your xml file using the form below. </li>
-              <li> Press "ok" to send it to the Web Application.</li>
-              </ol>
+              <br>	
+              <div id="instructions">
+		              <h2> Use Instructions:</h2>		                
+		              <ol type="1">
+		              <li> Develop a valid Insane Xml File. It must be in accordance with this <a href="" jwcid="xmlSchema">XML Schema</a>	(click <a href="" jwcid="download">here</a> to download it). </li>
+		              <li> Select your xml file using the form below. </li>
+		              <li> Press "ok" to send it to the Web Application.</li>
+		              </ol>
+		           	</div>
+              	<div id="examples">
+              			<h2>Download</h2> an Insane Xml File example:
+              			<form jwcid="downXml">
+											<select	jwcid="xmlFile">
+												<option value="0">ex1.xml</option>
+												<option value="1">ex2.xml</option>
+											</select> 
+											<input type="submit" value="Download" />
+											</form>
+              	</div>
                          
                   <form jwcid="uploadForm">
                     Choose a File to upload: <br><input type="file" jwcid="upload"/>

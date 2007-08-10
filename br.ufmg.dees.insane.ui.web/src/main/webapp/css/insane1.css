@@ -30,8 +30,9 @@ acronym {
 #container {
 	text-align: center;
 	margin: 3px;
-	min-height: 305px;
-	position: relative;
+	min-height: 95%;
+	position: absolute;
+	top:0; 
 }
 
 /*INTRO: Insane Logo figures*/
@@ -82,9 +83,9 @@ acronym {
 #contentText {
 	padding: 0px 1px 0px 0px;
 	text-align: center;
-	margin: 5px 5px 0px 1px;
-	line-height: 15px;
-	font-size: 12px; 
+	margin: 5px 1px 0px 1px;
+	line-height: 15px; 
+	font-size: 12px;   
 }
 
 #contentText br {
@@ -100,8 +101,8 @@ acronym {
 
 #contentText h2 {
 	font-size: 20px;
-	margin-top: 10px;
-	margin-bottom: 2%;
+	margin-top: 1%; 
+	margin-bottom: 2%; 
 }
 
 #contentText p {
@@ -115,16 +116,55 @@ acronym {
 }
 
 #contentText ol {
-	width: 40%;
 	text-align: left;
-	margin-left: 33%;
-	padding-left: 20px;
-	margin-top: 2px;
-	font-size: 11px;
-	list-style-type: decimal;
-	margin-bottom: 0px;
+	padding: 5px 5px 5px  20px;
+	margin: 5px 0 0 0;
+	font-size: 12px;
+	list-style-type: decimal; 
 }
 #contentText li {
+	line-height: 17px;
+}
+
+#instructions {
+	width: 32%; height: 30%;
+	display: block;
+	text-align: left;
+	padding: 5px 5px 5px 5px;
+	margin-top: 2px;
+	margin-bottom: 5px;
+	position: absolute;
+	left: 10%; bottom: 15%; 
+}
+
+#instructions h2 {
+	font-size: 20px;
+	text-align: center;
+	padding-bottom: 0;
+}
+
+#examples h2 {
+	font-size: 20px;
+	text-align: center;
+	padding-bottom: 0; 
+}
+
+
+/* xmf examples files - used at Home.html */
+#examples {
+	width: 32%; height: 30%;
+	display: block;
+	text-align: center; 
+	padding: 5px 5px 5px 5px;
+	margin-top: 10px;
+	font-size: 12px;
+	margin-bottom: 5px;
+	position: absolute;
+	right: 10%; bottom: 15%; 
+}
+
+#examples input,select {
+	margin-top: 5%;
 }
 
 /* reduced space to show specific information - used at Home.html */
@@ -136,9 +176,9 @@ acronym {
 
 /* Style for pages with much text - example: InsaneWS*/
 #contentDesc {
-	margin-left: 5%;
+	margin: 0;
 	padding-right: 5%; padding-bottom:3%;
-	text-align: justify;
+	text-align: justify; 
 }
 #contentDesc h1{	
 	text-align: center;
@@ -158,23 +198,22 @@ acronym {
 	text-align: left;
 	width: 60%;
 	margin: 0 0% 2px 0%;
-	padding: 1% 10% 1% 20%; 
+	padding: 1% 10% 1% 1%; 
 }
 
 /* Style used at Java code pieces */
 #JavaCode {
-	text-align: center;
+	text-align: center; 
 	}
 #JavaCode pre {
 	display: table;
 	color: #000000;
 	background-color: #FFFFFF;
 	font-family: sans-serif, arial, times;
-	font-size: 8.0pt; 
+	font-size: 8.0pt; width: 60%;
 	text-align: left; 
-	width: 80%;
-	margin: 5px 15% 5px 7%;
-	padding: 1% 2% 1% 2%; 
+	margin: 5px 10% 5px 10%;
+	padding: 1% 1% 1% 1%; 
 	border: 1px solid #FFCA5E;
 }
 
@@ -212,104 +251,107 @@ acronym {
 #uploadForm {
 	text-align: center;
 	width: 50%;
-	padding-right: 40px;
-	padding-left: 20px;
-	margin: 8px 20% 0 20%;
-	line-height: 30px;
+	display: block;
+	padding:0;
+	position: absolute;
+	bottom: 2%;
+	left: 25%;
 }
 
 #mainInfo {
 	display: block;
 	text-align: center;
-	margin: 0px;
-	padding: 0px 5px 0px 5px;
-	width: 100%;
+	margin: 2% 0px 0px 0px;
+	padding: 0 5px 0px 5px;
+	width: 96%;
 	height: 30%;
-	position: relative;
-	float: top;
+	position: absolute;
+	top: 50px; 
+	left: 1%;
+	
 }
 
 #sourceFileDetails {
 	display: block;
 	text-align: center;
-	margin: 0px 10px 10px 10px;
 	width: 30%;
-	float: left; 
+	padding:0;
+	position: absolute;
+	left: 1%;
+	top: 0px;
 }
 
 #modelDraw {
 	display: block;
 	text-align: center;
 	margin: 0;
-	width: 30%;
-	padding:0;
+	width: 30%; height: 100%;
+	padding:0 0 0 0;
 	position: absolute;
-	left: 35%;
-	top: 0px;
+	left: 33%;
+	top: 0px; 
 }
 
 #modelDraw input {
-	margin-top: 20px;
+	margin-top: 5%;
 }
 
 #modelSolution {
 	display: block;
 	text-align: center;
 	margin: 0px 10px 10px 10px;
-	width: 30%;
-	float: right;
+	width: 30%; height: 30%;
+	padding:0;
+	position: absolute;
+	right: 1%;
+	top: 0px;
 }
 
 #modelSolution input {
-	margin-top: 7px;
+	margin-top: 5%;
 }
 
 #sourceFileContent {
-	position: fixed;
-	bottom: 19px;
-	left: 5%;
-	width: 90%; 
-	text-align: center; margin: 15px 0px -4% 0;
-	padding: 0 0px 0px 0; 
+	position: absolute;
+	width: 96%;
+	height: 50%;
+	bottom: 2px;
+	left: 2%;
+	display: block;
+	text-align: center; 
+	padding: 0; 
+	margin: 0; 
 }
 
 <!--
 [if gte IE 5.0]> <style type ="text/css">
-#sourceFileContent {
-	position: absolute;
-	bottom: 1%;
-	left: 5%;
-	display: block;
-	width: 90%; 
-	text-align: center;
-	padding: 5% 0 0 0;
-}
 
-</
-style> <![endif]-->
+</style> <![endif]-->
 
 #sourceFileContent pre{
 	margin: 0 0 0 0;
-	padding: 0 0 0 0;
+	padding: 0 0 0 0; 
 }
 
 
 textarea {
 	display: block;
-	width: 90%;
-	margin-left: 5%;
-	margin-top: -2%; margin-bottom:2px; padding:-5px 0 1px 0;
+	width: 90%; height: 97%;
+	position: absolute;
+	bottom: 3%;
+	left: 5%;
+	
 	border: 1px solid #FF9C00;
 }
 
 #isn {
-	width: 50%;
-	float: left;
+	width: 50%; margin-top: 12%;
+	float: left; min-height: 95%;
 }
 
 #xml {
-	width: 50%;
-	float: right;
+	width: 50%; margin-top: 12%;
+	float: right; min-height: 95%;
 }
 
 /*nice css formatting for table*/

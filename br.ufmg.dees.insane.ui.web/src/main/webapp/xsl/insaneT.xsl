@@ -237,8 +237,8 @@
 				<xsl:value-of select="count(child::*)" />
 			</xsl:variable>
 			<b>Number of Degenerations:</b>
-			<xsl:value-of select="$totalDeg" /><p/>
-			<xsl:for-each select="child::*">
+			<xsl:value-of select="$totalDeg" />
+			<xsl:for-each select="child::Degeneration">
 				<xsl:call-template name="Degeneration">
 					<xsl:with-param name="total">
 						<xsl:value-of select="$totalDeg" />

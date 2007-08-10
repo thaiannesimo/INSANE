@@ -97,6 +97,27 @@ public class FilesUtils {
 		}
 	}// end of loadImage
 	
+	/** reads an inputstream as a byte[]
+	 * 
+	 * @param fileName the full path to the file, with the name included.
+	 * @return the file in binary data
+	 */
+	public static byte[] loadInpStream(InputStream isName) {
+		try {
+			ByteArrayOutputStream output = new ByteArrayOutputStream();
+			byte buf[] = new byte[1024];
+			for (;;) {
+				int noBytesRead = isName.read(buf);
+				if (noBytesRead == -1) {
+					return output.toByteArray();
+				}
+				output.write(buf, 0, noBytesRead);
+			}
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
+	}// end of loadInpStream
+	
 	public static String readTxtFile(String fileName, String filesFolder){
 		String result="";
 		try {

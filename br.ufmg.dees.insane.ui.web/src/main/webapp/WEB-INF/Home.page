@@ -34,4 +34,15 @@
   <component id="InsaneWSLink" type="PageLink">
   	<binding name="page" value="literal:InsaneWS" />
   </component>
+  
+  <property name="xmlFile" persist="client"/>
+  
+  <component id="xmlFile" type="PropertySelection">
+		<binding name="model" value="availFiles"/>
+		<binding name="value" value="xmlFile"/>
+	</component>      
+	
+	<component id="downXml" type="Form">
+   <binding name="listener" value="listener:getXml" />
+  </component>
 </page-specification>

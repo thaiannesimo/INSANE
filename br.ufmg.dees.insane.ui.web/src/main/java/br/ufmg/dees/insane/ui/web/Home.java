@@ -31,10 +31,22 @@ import java.io.InputStream;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 
+import javax.servlet.ServletContext;
+
+import org.apache.axiom.om.OMElement;
+import org.apache.tapestry.IAsset;
 import org.apache.tapestry.IPage;
+import org.apache.tapestry.RedirectException;
+import org.apache.tapestry.annotations.Asset;
+import org.apache.tapestry.annotations.InjectObject;
+import org.apache.tapestry.engine.IEngineService;
+import org.apache.tapestry.form.IPropertySelectionModel;
+import org.apache.tapestry.form.StringPropertySelectionModel;
 import org.apache.tapestry.html.BasePage;
 import org.apache.tapestry.multipart.MultipartDecoderImpl;
 import org.apache.tapestry.request.IUploadFile;
+import org.apache.tapestry.web.ServletWebContext;
+import org.apache.tapestry.web.WebContext;
 
 public abstract class Home extends BasePage {
 	
@@ -49,6 +61,9 @@ public abstract class Home extends BasePage {
 	
 	/* The path to a folder where the files will be stored */
 	public abstract String getFilesFolder();
+		
+	//	 The xml file choosen at the list, to be downloaded
+	abstract public String getXmlFile();
 
 	public IPage onOk() {
 		//FilesUtils.cleanFilesFolder(getFilesFolder());
@@ -112,5 +127,31 @@ public abstract class Home extends BasePage {
 		return fmt.format(size/1024)+" KB";
 	}
 	
+	/* injection of the fileService to offer the xmlfile download! */
+	@InjectObject("engine-service:fileService")
+	public abstract IEngineService getFileService();
+	
+	public String getFileUrl(String fileId) {
+		return getFileService().getLink(false,
+		new Object[] {fileId }).getURL();
+		}
+	
+	// 3 examples files at webapp/xmlexamples directory
+	private String[] xmlFiles={"kelson1.xml","FlexPuraEquilQ8EPlast.xml","PAQ4CI.xml"};
+	 
+	public IPropertySelectionModel getAvailFiles() {		
+		return new StringPropertySelectionModel(xmlFiles);
+	}// end of getAvailFiles 
+	
+	@InjectObject("service:tapestry.globals.WebContext")
+	public abstract WebContext getContext();
+	
+	/**
+	 * When the user clicks on Download, 
+	 * the browser redirects to the file download using fileService.	 *
+	 */
+	public void getXml(){
+		throw new RedirectException(getFileUrl(getContext().getRealPath("/xmlexamples/"+getXmlFile())));		
+	}
 	
 }
