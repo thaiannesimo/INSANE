@@ -203,7 +203,7 @@ public class Arc extends Curve implements Serializable {
 			auxiliarPoints[i] = new IPoint3d(x,y,z);
 		}
 		
-		this.setEnd(auxiliarPoints[np-1]);
+		if (np >=1) { this.setEnd(auxiliarPoints[np-1]); }
 	}	
 	
 //  ****************************************************************************    

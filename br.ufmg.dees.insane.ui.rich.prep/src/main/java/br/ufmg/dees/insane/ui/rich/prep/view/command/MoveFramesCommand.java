@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -37,19 +38,23 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.CurveTools;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.MoveNodeOrFrameDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
-/**
- *
+/** This command is used to move the selected edges.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 02/03/2007
- * @version 15/05/2007
+ * @version 09/08/2007
  */
 
 public class MoveFramesCommand implements Command, Cloneable {
@@ -59,10 +64,10 @@ public class MoveFramesCommand implements Command, Cloneable {
     private PrepGeoController controller;
     private ArrayList selected = new ArrayList();
     private double deltaX, deltaY, deltaZ;
-    //private ResourceBundle bundle;
+    private ResourceBundle bundle;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
-    //private HalfEdgePrepModel modelHE;
+	private ArrayList<Edge> curveList;
     
 //  ****************************************************************************
 	
@@ -81,21 +86,23 @@ public class MoveFramesCommand implements Command, Cloneable {
     	Object obj;
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        //bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        //this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         this.vertexList = new ArrayList<Vertex>();
         this.edgeList = new ArrayList<Edge>();
+        this.curveList = new ArrayList<Edge>();
 
     	if (!selected.isEmpty())
     	{	
-    		MoveNodeOrFrameDialog dlg = new MoveNodeOrFrameDialog("Move Frame", intFrame);
+    		MoveNodeOrFrameDialog dlg = 
+    			new MoveNodeOrFrameDialog(bundle.getString("cmdMove_msg6"), intFrame);
+    		
     		if (dlg.getOptionButton() == 0 )
     		{
     			this.deltaX  = dlg.getDeltaX();
     			this.deltaY  = dlg.getDeltaY();
     			this.deltaZ  = dlg.getDeltaZ();
-    			msg1 = "Moving Frames:  dx = " + deltaX + "  | dy = " + deltaY + "  | dz = " + deltaZ;
+    			msg1 = bundle.getString("cmdMove_msg4")+ " dx = " + deltaX + "  | dy = " + deltaY + "  | dz = " + deltaZ;
     			frame.getStatusBar().addText(msg1);
     		
     			// guarda os v�rtices selecionados em uma lista.
@@ -112,10 +119,10 @@ public class MoveFramesCommand implements Command, Cloneable {
     	}// if 1
     	else
     	{
-    		msg1 = "First, is necessary to select any edges.";
+    		msg1 = bundle.getString("cmdSelect_msg19");
     		frame.getStatusBar().addText(msg1);
-			JOptionPane.showMessageDialog(frame, msg1,
-					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+			JOptionPane.showMessageDialog(frame, msg1, 
+			 bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
     	}
     	
 		// atualiza o modelo
@@ -140,25 +147,12 @@ public class MoveFramesCommand implements Command, Cloneable {
 			vertexList.add(v1);
 			p1 = this.changePointCoords(v1.getCoords());
 			v1.setCoords(p1);
-			
-//			v = controller.searchVertex(p1);
-//			if (v != null)
-//			   { v1 = v; }
-//			else
-//			   { v1.setCoords(p1); }
-
 		}
 		if (!vertexList.contains(v2)) 
 		{ 
-			vertexList.add(v2); 
+			vertexList.add(v2);
 			p2 = this.changePointCoords(v2.getCoords());
 			v2.setCoords(p2);
-			
-//			v = controller.searchVertex(p2);
-//			if (v != null)
-//			   { v2 = v; }
-//			else
-//			   { v2.setCoords(p2); }
 		}
 			
 		// atualiza a aresta
@@ -181,19 +175,48 @@ public class MoveFramesCommand implements Command, Cloneable {
 			Curve newCurve = new CubicCurve(edge.getVStart().getCoords(), ctrl1n, ctrl2n, edge.getVEnd().getCoords());
 			edge.setShapeCurve(newCurve);
 		}
-    	
-    }    
+		else if (edge.getShapeCurve() instanceof Arc)
+		{
+			Arc arcCurve = (Arc)edge.getShapeCurve();
+			IPoint3d pc = this.changePointCoords(arcCurve.getCenter());
+			IPoint3d pax = this.changePointCoords(arcCurve.getAuxiliarPoint());
+			Curve newCurve = new Arc(pc, edge.getVStart().getCoords(), edge.getVEnd().getCoords(), pax);
+			edge.setShapeCurve(newCurve);
+		}
+		else if (edge.getShapeCurve() instanceof Circle)
+		{
+			Circle circle = (Circle)edge.getShapeCurve();
+			IPoint3d pc = this.changePointCoords(circle.getCenter());
+			Curve newCurve = new Circle(pc, edge.getVStart().getCoords());
+			edge.setShapeCurve(newCurve);
+		}
+		
+		this.filterCurves(v1);
+		if (!curveList.isEmpty()) 
+			{ CurveTools.updateMovedCurve(curveList, v1, v2, deltaX, deltaY); }
+		
+		this.filterCurves(v2);
+		if (!curveList.isEmpty()) 
+			{ CurveTools.updateMovedCurve(curveList, v1, v2, deltaX, deltaY); }
+    }   
+    
+//  ****************************************************************************
+	
+	/** Filters the edges that share a vertex and represents a curve. */
+	public void filterCurves(Vertex v)
+	{
+		HalfEdgePrepModel modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+		curveList = modelHE.getCurveListAtVertex(v);
+	}      
 
 //  ****************************************************************************
 
     /** The frames will be moved back to the original position. */
     public void undo()
     {
-    	String msg = "";
-
-    	deltaX = deltaX * -1;
-    	deltaY = deltaY * -1;
-    	deltaZ = deltaZ * -1;
+    	deltaX *= -1;
+    	deltaY *= -1;
+    	deltaZ *= -1;
     	
     	this.vertexList = new ArrayList<Vertex>();
 		
@@ -203,8 +226,7 @@ public class MoveFramesCommand implements Command, Cloneable {
 		}
 		controller.compose();
 		controller.getModel().update();
-		msg = "[Undo] The frames came back to the original position.";
-		frame.getStatusBar().addText(msg);
+		frame.getStatusBar().addText(bundle.getString("cmdMove_msg3"));
     }
 
 	
@@ -213,13 +235,16 @@ public class MoveFramesCommand implements Command, Cloneable {
     /** The redo method. */
     public void redo()
     {
+    	deltaX *= -1;
+    	deltaY *= -1;
+    	deltaZ *= -1;
+    	
     	this.vertexList = new ArrayList<Vertex>();
 		
 		for (int i=0; i<edgeList.size(); i++)
 		{
 			this.moveEdge(edgeList.get(i));
 		}
-		controller.compose();
 		controller.getModel().update();
     }
     

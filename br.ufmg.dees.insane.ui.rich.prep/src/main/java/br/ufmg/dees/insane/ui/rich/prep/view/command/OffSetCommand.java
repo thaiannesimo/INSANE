@@ -157,7 +157,7 @@ public class OffSetCommand implements Command, Cloneable {
     		msg1 = bundle.getString("dlgSelectMsg");
     		frame.getStatusBar().addText(msg1);
 			JOptionPane.showMessageDialog(frame, msg1,
-					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+					bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
     	}
 
     }

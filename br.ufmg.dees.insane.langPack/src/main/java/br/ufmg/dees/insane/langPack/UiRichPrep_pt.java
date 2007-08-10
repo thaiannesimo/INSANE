@@ -91,9 +91,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiParallel", "C\u00f3pias parallelas..."},
 		{"uiMove", "Mover arestas..."},
 		{"uiMoveNodes", "Mover v\u00e9rtices..."},
-		{"uiBreakAt", "Quebrar..."},
-		{"uiJoin", "Juntar"},
-		{"uiDivide", "Dividir..."},
+		{"uiJoin", "Juntar duas arestas"},
+		{"uiDivide", "Dividir aresta..."},
 		{"uiReflexion", "Espelhar..."},
 		{"uiRotation", "Rotacionar..."},
 		{"uiScale", "Escalar..."},
@@ -103,6 +102,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMakeHoleCir", "Inserir furo circular"},
 		{"uiMakeHoleRet", "Inserir furo retangular"},
 		{"uiRemoveHole", "Remover furo"},
+		
+		// Menu Break
+		{"uiMnuBreak", "Quebrar"},
+		{"uiBreakAt", "a aresta no v\u00e9rtice indicado."},
+		{"uiBreakRelative", "a aresta na posi\u00e7\u00e3o indicada..."},
+		{"uiBreakAtLineInters", "na interse\u00e7\u00e3o de duas arestas."},
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Investigar"},
@@ -194,6 +199,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiModifyToolBar", "Modificar"},
 		{"uiInquiryToolBar", "Investigar"},
 		{"uiSettingsToolBar", "Atribuir"},
+		{"uiWorkPlaneToolBar", "Plano de Trabalho"},
 		
 //------------------------------------------------------------------------------
 //                          Buttons
@@ -246,6 +252,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMirror_msg3", "Apagar objetos selecionados."},
 		{"dlgMirror_msg4", "Plano do Espelho"},
 		{"dlgMirror_msg5", "Detalhes"},
+		
+		
+		// Work Plane Dialog
+		{"dlgWorkPlane_msg1", "Plano de Desenho"},
+		{"dlgWorkPlane_msg2", "Posicionar o plano em"},
+		{"dlgWorkPlane_msg3", "Desenhar no plano"},
+		{"dlgWorkPlane_msg4", "Detalhes"},
 		
 		
 		// Rotate Dialog
@@ -367,6 +380,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgBreakAt_msg14", "A aresta foi quebrada."},
 		{"dlgBreakAt_msg15", "Selecione a aresta a ser quebrada."},
 		{"dlgBreakAt_msg16", "Quebrar esta aresta na interse\u00e7\u00e3o."},
+		{"dlgBreakAt_msg17", "Selecione a aresta a ser quebrada e um v\u00e9rtice sobre a mesma."},
 		
 		// OffSet Dialog
 		{"dlgOffSet_msg1", "C\u00f3pia Paralela"},
@@ -498,6 +512,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg15", "Selecione as arestas que definem o contorno do furo..."},
 		{"cmdSelect_msg16", "[ Bot\u00e3o Direito = cria furo ]."},
 		{"cmdSelect_msg17", "Selecione objetos antes de aplicar o comando."},
+		{"cmdSelect_msg18", "Selecione alguns v\u00e9rtices..."},
+		{"cmdSelect_msg19", "Selecione algumas arestas..."},
 		
 		
 		// Command New
@@ -597,7 +613,28 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdStretch_msg0", "Esticar / Mover:  Selecione uma aresta ou [ bot\u00e3o direito para cancelar ]."},
 		{"cmdStretch_msg1", "Esticar / Mover:  Indique um ponto base (na aresta ou um v\u00e9rtice ou outro ponto)..."},
 		{"cmdStretch_msg2", "Esticar / Mover:  Mova e indique o ponto de destino."},
-
+		
+		
+		// Command SetWorkPlane
+		{"cmdSetWorkPlane_msg1", "Plano"},
+		
+		
+		// Command Break
+		{"cmdBreak_msg0", "Selecione duas arestas que se interceptam."},
+		{"cmdBreak_msg1", "As arestas selecionadas s\u00e3o parallelas."},
+		{"cmdBreak_msg2", "As arestas selecionadas s\u00e3o coincidentes."},
+		{"cmdBreak_msg3", "A interse\u00e7\u00e3o destas arestas est\u00e1 no ponto: "},
+		
+		
+		// Command Move Vertex
+		{"cmdMove_msg1", "O v\u00e9rtice "},
+		{"cmdMove_msg2", "n\u00e3o pode ser movido. J\u00e1 existe outro com as mesmas coordenadas."},
+		{"cmdMove_msg3", "Comando Mover desfeito."},
+		{"cmdMove_msg4", "Deslocamentos adotados >>"},
+		{"cmdMove_msg5", "Mover V\u00e9rtices"},
+		{"cmdMove_msg6", "Mover Arestas"},
+		
+		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 	

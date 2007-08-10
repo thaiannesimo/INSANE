@@ -135,7 +135,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     	}
     	else
     	{
-    		p3d = new IPoint3d(da.getWorldPoint());
+    		p3d = new IPoint3d(da.getSpacePoint());
     		po = new Point2D.Double(p3d.x, p3d.y);
     		if (!controller.contains(po))
     		{

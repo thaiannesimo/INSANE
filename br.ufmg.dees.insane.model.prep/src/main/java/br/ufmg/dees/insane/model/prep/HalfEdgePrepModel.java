@@ -1,8 +1,10 @@
 package br.ufmg.dees.insane.model.prep;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
@@ -10,14 +12,16 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
 
 /**
  * This class represents the HalfEdge data structure for the PrepModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
- * @version 21/05/2007
+ * @version 09/08/2007
  */
-public class HalfEdgePrepModel implements Serializable{
+public class HalfEdgePrepModel implements Serializable, Cloneable{
 	
 	private static final long serialVersionUID = 1L;
 	
@@ -179,7 +183,7 @@ public class HalfEdgePrepModel implements Serializable{
 
 		return	edgesLoop;
 	}	
-	
+		
 //	****************************************************************************
 
 	/** Returns the size the face's list*/
@@ -228,6 +232,29 @@ public class HalfEdgePrepModel implements Serializable{
 	{
 		return this.planarSub.getEdgeList().size();
 	}	
+	
+	
+//	****************************************************************************
+	
+	/** Returns a list of curve edge that share the same vertex. */
+	public ArrayList<Edge> getCurveListAtVertex(Vertex v)
+	{
+		ArrayList<Edge> curveList = new ArrayList<Edge>();
+		ListIterator itr = this.planarSub.getEdgeList().listIterator();
+		while (itr.hasNext())
+		{
+			Edge edge = (Edge)itr.next();
+			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
+			{
+				if ((edge.getShapeCurve() instanceof Arc) || 
+					(edge.getShapeCurve() instanceof Circle))
+				{
+				    if (!curveList.contains(edge)) { curveList.add(edge); }
+				}
+			}
+		}
+		return curveList;
+	}
 	
 //	****************************************************************************		
 //  Metodos para os Vértices

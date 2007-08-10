@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 /** This command is the first stage to the stretch command.
  * @author Ferreira Reginaldo & Pitangueira, Roque
  * @since 26/07/200
- * @version 02/08/2007
+ * @version 09/08/2007
  */
 public class StretchStage1Command implements Command , Cloneable {
     
@@ -62,6 +62,7 @@ public class StretchStage1Command implements Command , Cloneable {
     private Edge edgeSelected;
 	private ArrayList<IPoint3d> originalCoords;
 	private Object obj;
+	private StretchStage2Command cmdStretch2;
 	
 //  ****************************************************************************
 	
@@ -165,11 +166,11 @@ public class StretchStage1Command implements Command , Cloneable {
 			
 			// {"cmdStretch_msg2", "Esticar / Mover:  Mova e indique o ponto de destino."},
 			frame.getStatusBar().addText(bundle.getString("cmdStretch_msg2"));
-    		StretchStage2Command cmd = new StretchStage2Command(intFrame, obj, edgeSelected);
-    		cmd.setBasePoint(p3dBase);
+			cmdStretch2 = new StretchStage2Command(intFrame, obj, edgeSelected);
+			cmdStretch2.setBasePoint(p3dBase);
     		
     		da.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
-    		da.setMovedCommand(cmd);
+    		da.setMovedCommand(cmdStretch2);
     		da.setRepainting(true);
     	}
     	
@@ -203,6 +204,7 @@ public class StretchStage1Command implements Command , Cloneable {
     /** Impossible to undo - not implemented. */
     public void undo()
     {
+    	// Etapa 1: restaura as curvas selecionadas.
     	Vertex v1 = edgeSelected.getVStart();
     	v1.setCoords(originalCoords.get(0));
 
@@ -222,7 +224,43 @@ public class StretchStage1Command implements Command , Cloneable {
     		Curve newCurve = new Circle(pc, v1.getCoords());
     		edgeSelected.setShapeCurve(newCurve);
     	}
+    	
+    	
+    	// Etapa 2: verifica se existem e restaura as curvas originais 
+    	// que não foram selecionadas.
+    	if (!cmdStretch2.getOldEdgeList().isEmpty());
+    	{
+    		ArrayList<Edge> oldEdgeList = cmdStretch2.getOldEdgeList();
+    		ArrayList<Edge> edgesList   = cmdStretch2.getEdgesList();
+    		Edge oldEdge, newEdge;
     		
+    		for (int i=0; i<oldEdgeList.size(); i++)
+    		{
+    			oldEdge = oldEdgeList.get(i);
+    			newEdge = edgesList.get(i);
+    			
+    			if (oldEdge.getShapeCurve() instanceof Arc)
+    			{
+    				Arc arc = (Arc)oldEdge.getShapeCurve();
+    				Arc newArc = new Arc(arc.getCenter(), arc.getStart(), arc.getEnd(), arc.getAuxiliarPoint());
+    				newEdge.getVStart().setCoords(oldEdge.getVStart().getCoords());
+    				newEdge.getVEnd().setCoords(oldEdge.getVEnd().getCoords());
+    				newEdge.setShapeCurve(newArc);
+    				newEdge.setLeftHalfEdge(oldEdge.getLeftHalfEdge());
+    				newEdge.setRightHalfEdge(oldEdge.getRightHalfEdge());
+    			}
+    			else if (oldEdge.getShapeCurve() instanceof Circle)
+    			{
+    				Circle cir = (Circle)oldEdge.getShapeCurve();
+    				Circle newCircle = new Circle(cir.getCenter(), cir.getPStart());
+    				newEdge.setVStart(oldEdge.getVStart());
+    				newEdge.setVEnd(oldEdge.getVEnd());
+    				newEdge.setShapeCurve(newCircle);
+    				newEdge.setLeftHalfEdge(oldEdge.getLeftHalfEdge());
+    				newEdge.setRightHalfEdge(oldEdge.getRightHalfEdge());
+    			}
+    		}
+    	}
 		controller.getModel().update();
     }
     

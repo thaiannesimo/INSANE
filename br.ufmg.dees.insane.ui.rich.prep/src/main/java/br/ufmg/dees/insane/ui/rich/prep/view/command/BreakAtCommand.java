@@ -42,15 +42,11 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
-import br.ufmg.dees.insane.ui.rich.prep.view.dialog.BreakAtDialog;
-import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- *
+ * This command break a frame at a especified node.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 05/03/2007
  * @version 15/05/2007
@@ -68,7 +64,7 @@ public class BreakAtCommand implements Command, Cloneable {
     
 //  ****************************************************************************
 	
-    /** This command break a frame at a especified node. */
+    /** The constructor. */
     public BreakAtCommand(InternalInterfacePrep parent)
     {
         this.intFrame = parent;   
@@ -79,8 +75,6 @@ public class BreakAtCommand implements Command, Cloneable {
     /** The execute method. */
     public void execute()
     {
-    	Vertex v1, v2;
-    	IPoint3d p3d;
     	String msg = "";
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
@@ -88,75 +82,18 @@ public class BreakAtCommand implements Command, Cloneable {
         this.selected = controller.getSelection();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
-    	if ((selected.size() == 1) && ((Object)selected.get(0) instanceof Edge))
-    	{	
-            Object obj = (Object)selected.get(0);
-			Edge edge = (Edge)obj;
-			v1 = edge.getVStart();
-			v2 = edge.getVEnd();
-		
-			double deltaX = v2.getCoords().x - v1.getCoords().x;
-			double deltaY = v2.getCoords().y - v1.getCoords().y;
-			double deltaZ = v2.getCoords().z - v1.getCoords().z;
-			double lenght = v1.getCoords().distance(v2.getCoords());
-		
-			double px = deltaX / lenght;
-			double py = deltaY / lenght;
-			double pz = deltaZ / lenght;
-
-			this.intFrame.getView().getDrawingArea().repaint();
-		
-			BreakAtDialog dlg = new BreakAtDialog(intFrame);
-			
-			// {"dlgBreakAt_msg0", "Quebrar a aresta "},
-			dlg.setTitle(bundle.getString("dlgBreakAt_msg0") + edge.getId());
-			dlg.setEdgeLenght(""+lenght);
-			dlg.setEdgeVStart(InquiryView.getVertexInfo(v1, bundle));
-			dlg.setEdgeVEnd(InquiryView.getVertexInfo(v2, bundle));
-			dlg.setVisible(true);
-		
-			if (dlg.getOptionButton() == 0)
-			{
-				double dst = dlg.getRelativeDistance();
-				double a = px * dst;
-				double b = py * dst;
-				double c = pz * dst;
-			
-				int vRef = dlg.getReferenceVertex();
-				if (vRef == 1)
-				{
-					p3d = new IPoint3d(v1.getCoords().x + a, 
-						           v1.getCoords().y + b,
-    						       v1.getCoords().z + c);
-				}
-				else
-				{
-					p3d = new IPoint3d(v2.getCoords().x + -a,
-			           	               v2.getCoords().y + -b,
-					                   v2.getCoords().z + -c);
-				}
-	
-				OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-				newVertex = opMVFS.makeVertex(p3d);
-	
-				this.breakAtIntersection(edge, newVertex);
-				
-				// {"dlgBreakAt_msg14", "A aresta foi quebrada."},
-				frame.getStatusBar().addText(bundle.getString("dlgBreakAt_msg14"));
-				
-				CancelCommand cmd = new CancelCommand(intFrame);
-				cmd.execute();
-			}
-			else
-			{
-				CancelCommand cmd = new CancelCommand(intFrame);
-				cmd.execute();
-			}
+    	if ((selected.size() == 2) && 
+    			((Object)selected.get(0) instanceof Edge) &&
+    			((Object)selected.get(1) instanceof Vertex))
+    	{
+			Edge edge = (Edge)selected.get(0);
+			Vertex v = (Vertex)selected.get(1);
+			this.breakAtIntersection(edge, v);
     	}
     	else
     	{
-    		// {"dlgBreakAt_msg15", "Selecione a aresta a ser quebrada."},
-    		msg = bundle.getString("dlgBreakAt_msg15");
+    		// {"dlgBreakAt_msg17", "Selecione a aresta a ser quebrada e um vértice sobre a mesma."},
+    		msg = bundle.getString("dlgBreakAt_msg17");
     		frame.getStatusBar().addText(msg);
     		JOptionPane.showMessageDialog(frame, msg,
     				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);

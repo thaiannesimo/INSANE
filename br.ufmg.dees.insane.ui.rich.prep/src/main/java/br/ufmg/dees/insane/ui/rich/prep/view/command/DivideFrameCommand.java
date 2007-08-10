@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -65,7 +66,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     private HalfEdgePrepModel modelHE;
     private Edge newEdge;
     private int nParts;
-    //private ResourceBundle bundle;
+    private ResourceBundle bundle;
     
 //  ****************************************************************************
 	
@@ -85,7 +86,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
-        //bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+        this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         this.vertexAdded = new ArrayList<Vertex>();
         this.edgesAdded = new ArrayList<Edge>();
@@ -102,11 +103,15 @@ public class DivideFrameCommand implements Command, Cloneable {
 				{
 					obj = (Object)selected.get(i);
 					
-					if ((obj instanceof Edge) && (dlg.getDivideType() == 1))
-						this.divideOnly((Edge)obj);
-					
-					if ((obj instanceof Edge) && (dlg.getDivideType() == 2))
-						this.divideAndBreak((Edge)obj);
+					if (obj instanceof Edge) 
+					{
+						Edge edge = (Edge)obj;
+						if ((edge.getShapeCurve() == null) && (dlg.getDivideType() == 1))
+							{ this.divideOnly(edge);}
+						
+						if ((edge.getShapeCurve() == null) && (dlg.getDivideType() == 2))
+							this.divideAndBreak(edge);
+					}
 				}// for
 				selected.clear();
 				controller.getModel().update();
@@ -115,10 +120,10 @@ public class DivideFrameCommand implements Command, Cloneable {
 		}// if 1
 		else
 		{
-			msg = "It's necessary to select frames.";
+			msg = bundle.getString("cmdSelect_msg19");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg,
-					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+	        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		}
 
     }   
@@ -270,7 +275,7 @@ public class DivideFrameCommand implements Command, Cloneable {
 	
 //  ****************************************************************************
 	
-    /** Impossible to redo - not implemented yet */
+    /** The redo method. */
     public void redo()
     {
     	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();

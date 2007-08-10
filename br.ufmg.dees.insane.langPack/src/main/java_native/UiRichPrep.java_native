@@ -90,9 +90,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiParallel", "Parallel copies..."},
 		{"uiMove", "Move edges..."},
 		{"uiMoveNodes", "Move vertex..."},
-		{"uiBreakAt", "Break..."},
-		{"uiJoin", "Join"},
-		{"uiDivide", "Divide..."},
+		{"uiJoin", "Join two edges"},
+		{"uiDivide", "Divide edge..."},
 		{"uiReflexion", "Reflexion..."},
 		{"uiRotation", "Rotation..."},
 		{"uiScale", "Scale..."},
@@ -102,6 +101,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMakeHoleCir", "Insert circular hole"},
 		{"uiMakeHoleRet", "Inserir retangular hole"},
 		{"uiRemoveHole", "Remove hole"},
+		
+		// Menu Break
+		{"uiMnuBreak", "Break"},
+		{"uiBreakAt", "the edge at vertex indicated."},
+		{"uiBreakRelative", "the edge at indicated position..."},
+		{"uiBreakAtLineInters", "at intersection of two edges."},
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Inquiry"},
@@ -192,6 +197,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiModifyToolBar", "Modify"},
 		{"uiInquiryToolBar", "Inquiry"},
 		{"uiSettingsToolBar", "Settings"},
+		{"uiWorkPlaneToolBar", "Work Plane"},
 		
 //------------------------------------------------------------------------------
 //                          Buttons
@@ -245,6 +251,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMirror_msg3", "Delete the original objects."},
 		{"dlgMirror_msg4", "Plane of the Mirror"},
 		{"dlgMirror_msg5", "Details"},
+		
+		
+		// Work Plane Dialog
+		{"dlgWorkPlane_msg1", "Drawing Plane"},
+		{"dlgWorkPlane_msg2", "Put the plane at"},
+		{"dlgWorkPlane_msg3", "Drawing at plane"},
+		{"dlgWorkPlane_msg4", "Details"},		
 		
 		
 		// Rotate Dialog
@@ -368,6 +381,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgBreakAt_msg14", "The edge was broken."},
 		{"dlgBreakAt_msg15", "Select the edge to break."},
 		{"dlgBreakAt_msg16", "Break this edge at intersection."},
+		{"dlgBreakAt_msg17", "Select the edge to break and a vertex over it."},
 
 
 		// OffSet Dialog
@@ -501,6 +515,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg15", "Select the edges that forms the bounds of the hole..."},
 		{"cmdSelect_msg16", "[ Right Button = make hole ]."},
 		{"cmdSelect_msg17", "Select objets before apply the command."},
+		{"cmdSelect_msg18", "Select some vertex..."},
+		{"cmdSelect_msg19", "Select some edges..."},
 		
 		
 		// Command New
@@ -595,6 +611,25 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdStretch_msg0", "Stretch / Move:  Select one edge or [ right button to cancel ]."},
 		{"cmdStretch_msg1", "Stretch / Move:  Specify a base point (at edge or a vertex or another point)..."},
 		{"cmdStretch_msg2", "Stretch / Move:  Move and specify the destination point."},
+		
+		
+		// Command SetWorkPlane
+		{"cmdSetWorkPlane_msg1", "Plane"},
+		
+		// Command Break
+		{"cmdBreak_msg0", "Select two edes that intersection themselves."},
+		{"cmdBreak_msg1", "The selected edges are parallel."},
+		{"cmdBreak_msg2", "The selected edges are coincident."},
+		{"cmdBreak_msg3", "The intersection of this edges is at point: "},
+		
+		// Command Move Vertex / Edge
+		{"cmdMove_msg1", "the vertex "},
+		{"cmdMove_msg2", "can't be moved. Already exist another with the same coordinates."},
+		{"cmdMove_msg3", "Comando Mover desfeito."},
+		{"cmdMove_msg4", "Displacements used >>"},
+		{"cmdMove_msg5", "Move Vertex"},
+		{"cmdMove_msg6", "Move Edges"},
+
 		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

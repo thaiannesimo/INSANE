@@ -31,15 +31,16 @@ package br.ufmg.dees.insane.commons.view;
 
 import java.awt.BasicStroke;
 import java.awt.Cursor;
-import java.awt.Event;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Shape;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
+import java.awt.geom.Point2D;
 import java.text.NumberFormat;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque
@@ -80,6 +81,9 @@ public class DrawingArea extends PrintableGridCanvas {
     private int rCY;
     //mouse wheel rotation (1 for Down or -1 for UP)
     private int wheelRotantion;
+    // variables to control the work plane
+    private int workPlane = 1; // XY Plane
+    private double fixedCoord = 0.0; // X or Y or Z
     
 
     /**
@@ -473,6 +477,66 @@ public class DrawingArea extends PrintableGridCanvas {
 
 	public void setMouseRightReleasedCmd(Command mouseRightReleasedCmd) {
 		this.mouseRightReleasedCmd = mouseRightReleasedCmd;
+	}
+
+	/**
+	 * @return the fixedCoord
+	 */
+	public double getFixedCoord() {
+		return fixedCoord;
+	}
+
+	/**
+	 * @param fixedCoord the fixedCoord to set
+	 */
+	public void setFixedCoord(double fixedCoord) {
+		this.fixedCoord = fixedCoord;
+	}
+
+	/**
+	 * @return the workPlane
+	 */
+	public int getWorkPlane() {
+		return workPlane;
+	}
+
+	/**
+	 * @param workPlane the workPlane to set
+	 */
+	public void setWorkPlane(int workPlane) {
+		this.workPlane = workPlane;
+	}
+	
+	
+	/**
+	 * Its returns a 3d worldPoint.
+	 * @return: an IPoint3d
+	 */
+	public IPoint3d getSpacePoint()
+	{
+		IPoint3d wP3d = null;
+		Point2D p2d = this.getWorldPoint();
+		
+		switch (this.getWorkPlane())
+		{
+			case 1: // work plane = XY / Z = constant
+			{
+				wP3d = new IPoint3d(p2d.getX(), p2d.getY(), this.fixedCoord);
+				break;
+			}
+			case 2: // work plane = XZ / Y = constant
+			{
+				wP3d = new IPoint3d(p2d.getX(), this.fixedCoord, p2d.getY());
+				break;
+			}
+			case 3: // work plane = YZ / X = constant
+			{
+				wP3d = new IPoint3d(this.fixedCoord, p2d.getY(), -1*p2d.getX());
+				break;
+			}
+		}
+		
+		return wP3d;
 	}
 
 }// End of the Class

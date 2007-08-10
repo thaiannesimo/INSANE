@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.BreakAtCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.BreakAtLinesIntersectionCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.BreakRelativeCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.CancelCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.CascadeViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.CloseCommand;
@@ -103,6 +105,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.ZoomFitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ZoomInCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ZoomOutCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DecimalField;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 //  ****************************************************************************
 /**
@@ -117,7 +120,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Locale currentLocale;
 	private static DecimalField dcf_angIncr = new DecimalField();
 	private static DecimalField zCoord = new DecimalField();
-	
 	
     // File Commands 
     private Command cmdOpen = new OpenCommand(this);
@@ -169,7 +171,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdMoveEdge = new MoveFramesCommand(this);
 	private Command cmdMoveVertex = new MoveNodesCommand(this);
 	private Command cmdStretch = new SetStretchCommand(this);
-	private Command cmdBreakFrame = new BreakAtCommand(this);
+	private Command cmdBreakAt = new BreakAtCommand(this);
+	private Command cmdBreakRelative = new BreakRelativeCommand(this);
+	private Command cmdBreakAtLineInters = new BreakAtLinesIntersectionCommand(this);
 	private Command cmdJoinFrames = new JoinFramesCommand(this);
 	private Command cmdDivideFrames = new DivideFrameCommand(this);
 	private Command cmdMakeHole = new SetHoleCommand(this);
@@ -212,9 +216,13 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdUnSelectAll = new UnSelectAllCommand(this);
 	
 	
-	// Inqyuiry Commands
+	// Inquiry Commands
     private Command cmdList = new InquiryCommand(this);
     private Command cmdListElements = new ListElementsCommand(this);
+    
+    
+	// WorkPlane Command
+    //private Command cmdWorkPlane = new SetWorkPlaneCommand(this);
     
     
 	//private Command cmdOpenHelp = new OpenHelpCommand();
@@ -241,7 +249,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static CmdMenu itemMoveEdge = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
 	private static CmdMenu itemMoveVertex = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
 	private static CmdMenu itemStretch = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stretch.gif")));
-	private static CmdMenu itemBreakFrame = new CmdMenu();
 	private static CmdMenu itemJoinFrames = new CmdMenu();
 	private static CmdMenu itemDivideFrames = new CmdMenu();
 	private static CmdMenu itemMirror = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
@@ -259,7 +266,12 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static CmdMenu itemInquiry = new CmdMenu();
 	private static CmdMenu itemDist = new CmdMenu();
 	private static CmdMenu itemListElements = new CmdMenu();
-
+	
+	// Menu Break
+	private static JMenu menuBreak = new JMenu();
+	private static CmdMenu itemBreakAt = new CmdMenu();
+	private static CmdMenu itemBreakRelative = new CmdMenu();
+	private static CmdMenu itemBreakAtLineInters = new CmdMenu();
 	
 	// Menu Window
 	private static JMenu menuWindow = new JMenu();
@@ -271,12 +283,12 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     // Menu Settings
 	private static JMenu menuSettings = new JMenu();
     private static CmdMenu itemToolBars = new CmdMenu();
-    private static CmdMenu itemShowAxis = new CmdMenu();
+    private static CmdMenu itemShowAxis = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
     private static CmdMenu itemGrid = new CmdMenu();
     private static CmdMenu itemLimits = new CmdMenu();
-    private static CmdMenu itemVEF = new CmdMenu();
-    private static CmdMenu itemColors = new CmdMenu();
-    
+    private static CmdMenu itemVEF = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
+    private static CmdMenu itemColors = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
+ 
     
     // Menu Draw
 	private static JMenu menuDraw = new JMenu();
@@ -317,8 +329,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     
     // Menu View
 	private static JMenu menuView = new JMenu();
-	private static CmdMenu itemAddView = new CmdMenu();
-	private static CmdMenu itemViews = new CmdMenu();
+	private static CmdMenu itemAddView = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddView16.gif")));
+	private static CmdMenu itemViews = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MdlView.gif")));
 	private static CmdMenu itemShowOnly = new CmdMenu();
 	private static CmdMenu itemHideSelected = new CmdMenu();
 	private static CmdMenu itemShowAll = new CmdMenu();
@@ -330,13 +342,13 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	private static CmdMenu itemRedraw = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 	private static CmdMenu itemPan = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hand16.gif")));
-	private static CmdMenu itemXYPlan = new CmdMenu();
-	private static CmdMenu itemXZPlan = new CmdMenu();
-	private static CmdMenu itemYZPlan = new CmdMenu();
-	private static CmdMenu itemPerspect = new CmdMenu(); 
-	private static CmdMenu itemRotationX = new CmdMenu();
-	private static CmdMenu itemRotationY = new CmdMenu();
-	private static CmdMenu itemRotationZ = new CmdMenu();
+	private static CmdMenu itemXYPlan = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
+	private static CmdMenu itemXZPlan = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
+	private static CmdMenu itemYZPlan = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
+	private static CmdMenu itemPerspect = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif"))); 
+	private static CmdMenu itemRotationX = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
+	private static CmdMenu itemRotationY = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
+	private static CmdMenu itemRotationZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
 	
 	
 //	****************************************************************************
@@ -418,6 +430,10 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private static CmdButton btnColors = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
     
     
+	// ToolBar WorkPlane	
+	private static JToolBar workPlaneToolBar = new JToolBar();
+	private static CmdButton btnWorkPlane = new CmdButton("Plano XY - Z= 0.00");
+	
 	// ToolBar Elevation	
 	private static JToolBar elevToolBar = new JToolBar();
     
@@ -489,9 +505,18 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	/** Sets the coordinates to the status bar. */
 	public void setCoord(String x, String y)
 	{
+		NumberFormat nf = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+		nf.setMaximumFractionDigits(2);
+		nf.setMinimumFractionDigits(2);
+		nf.setMaximumIntegerDigits(3);
+		nf.setMinimumIntegerDigits(1);
+		IPoint3d p3d = this.getView().getDrawingArea().getSpacePoint();
 		InsaneInterface owner = ((InsaneInterface)this.getOwner());
-		owner.setCoord(x, y, zCoord.getText());
-	}	
+		owner.setCoord("X= " + nf.format(p3d.x), " |  Y= " + nf.format(p3d.y),
+				       " |  Z= " + nf.format(p3d.z));
+		//owner.setCoord(x, y, zCoord.getText());
+	}
+
 	
 //	****************************************************************************
 
@@ -575,7 +600,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	{
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarFile());
-		tbs.add(getToolBarElev());
+		//tbs.add(getToolBarElev());
+		//tbs.add(getToolBarWorkPlane());
 		tbs.add(getToolBarDraw());
 		tbs.add(getToolBarSettings());
 		tbs.add(getToolBarZoom());
@@ -694,7 +720,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		itemStretch.setText(bundle.getString("uiStretch"));
 		btnStretch.setToolTipText(bundle.getString("uiStretch"));
 		
-		itemBreakFrame.setText(bundle.getString("uiBreakAt"));
 		itemJoinFrames.setText(bundle.getString("uiJoin"));
 		itemDivideFrames.setText(bundle.getString("uiDivide"));
 		
@@ -716,6 +741,12 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		
 	    itemMakeRegion.setText(bundle.getString("uiRegion"));
 	    btnRegion.setToolTipText(bundle.getString("uiRegion"));
+	    
+	    // Menu Break
+	    menuBreak.setText(bundle.getString("uiMnuBreak"));
+		itemBreakAt.setText(bundle.getString("uiBreakAt"));
+		itemBreakRelative.setText(bundle.getString("uiBreakRelative"));
+		itemBreakAtLineInters.setText(bundle.getString("uiBreakAtLineInters"));
 
 
 		// Menu Inquiry
@@ -897,6 +928,28 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		itemShowOnly.setText(bundle.getString("uiShowSelected"));
 		itemHideSelected.setText(bundle.getString("uiHideSelected"));
 		itemShowAll.setText(bundle.getString("uiShowAll"));
+		
+		
+		// Work Plane ToolBar
+		workPlaneToolBar.setName(bundle.getString("uiWorkPlaneToolBar"));
+		
+		String msg1 = bundle.getString("cmdSetWorkPlane_msg1");
+		String msg2 = "";
+		String msg3 = "";
+
+		DrawingArea da = this.getView().getDrawingArea();
+
+		switch (da.getWorkPlane())
+		{
+			case 1: // work plane = XY / Z = constant
+				{ msg2 = " XY - Z= "; break; }
+			case 2: // work plane = XZ / Y = constant
+				{ msg2 = " XZ - Y=  "; break; }
+			case 3: // work plane = YZ / X = constant
+				{ msg2 = " YZ - X=  "; break; }
+		}
+		msg3 = "" + da.getFixedCoord();
+		btnWorkPlane.setText(msg1 + msg2 + msg3);
 	}
 	
 	
@@ -913,7 +966,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 //  ****************************************************************************
 //                                  Menus
 //  ****************************************************************************
-
+	
   	/** Makes the Models menu with its components. */
   	private JMenu getMenuInquiry()
   	{  	
@@ -940,8 +993,34 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     		itemListElements.addActionListener(this);
     		itemListElements.setMnemonic(KeyEvent.VK_L);
     		
-        
   		return menuInquiry;
+  	}
+  	
+//	****************************************************************************
+  	
+  	/** Makes the Break menu with its components. */
+  	private JMenu getMenuBreak()
+  	{  	
+		menuBreak.removeAll();
+  		menuBreak.setMnemonic(KeyEvent.VK_T);
+  		
+  		
+    	menuBreak.add(itemBreakAt);
+			itemBreakAt.removeListeners();
+			itemBreakAt.setCommand(cmdBreakAt); 
+			itemBreakAt.addActionListener(this);
+			
+    	menuBreak.add(itemBreakRelative);
+    		itemBreakRelative.removeListeners();
+    		itemBreakRelative.setCommand(cmdBreakRelative); 
+    		itemBreakRelative.addActionListener(this);
+    		  		
+        menuBreak.add(itemBreakAtLineInters); 
+        	itemBreakAtLineInters.removeListeners();
+        	itemBreakAtLineInters.setCommand(cmdBreakAtLineInters); 
+        	itemBreakAtLineInters.addActionListener(this);
+    		
+  		return menuBreak;
   	}
   	
 //	****************************************************************************
@@ -983,16 +1062,27 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
          	itemStretch.setCommand(cmdStretch); 
          	itemStretch.addActionListener(this);         	
          	
-         	
          menuModify.addSeparator();
          
+         menuModify.add(getMenuBreak()); 
+         
+//        menuModify.add(itemBreakRelative); 
+//      		itemBreakRelative.removeListeners();
+//      		itemBreakRelative.setCommand(cmdBreakRelative); 
+//      		itemBreakRelative.addActionListener(this);
+//
+//      	menuModify.add(itemBreakAt); 
+//         	itemBreakAt.removeListeners();
+//         	itemBreakAt.setCommand(cmdBreakAt); 
+//         	itemBreakAt.addActionListener(this);
+//         	
+//       menuModify.add(itemBreakAtLineInters); 
+//       	itemBreakAtLineInters.removeListeners();
+//       	itemBreakAtLineInters.setCommand(cmdBreakAtLineInters); 
+//       	itemBreakAtLineInters.addActionListener(this);         	
 
-         menuModify.add(itemBreakFrame); 
-         	itemBreakFrame.removeListeners();
-         	itemBreakFrame.setCommand(cmdBreakFrame); 
-         	itemBreakFrame.addActionListener(this);
-         	
-
+         menuModify.addSeparator();
+        
          menuModify.add(itemDivideFrames); 
          	itemDivideFrames.removeListeners();
          	itemDivideFrames.setCommand(cmdDivideFrames); 
@@ -1095,17 +1185,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
           	itemShowAxis.removeListeners();
           	itemShowAxis.setCommand(cmdAxisSettings);
           	itemShowAxis.addActionListener(this); 
-                	    
-         menuSettings.add(itemLimits);
-          	itemLimits.removeListeners();
-         	itemLimits.setCommand(cmdLimitsSettings);
-         	itemLimits.addActionListener(this);      	    
-      	     	
-         menuSettings.add(itemGrid);
-             itemGrid.removeListeners();
-             itemGrid.setCommand(cmdGridSettings);
-             itemGrid.addActionListener(this);
-             		
+                	                 		
          menuSettings.add(itemVEF);
           	itemVEF.removeListeners();
           	itemVEF.setCommand(cmdSettings);
@@ -1114,7 +1194,19 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
          menuSettings.add(itemColors);
           	itemColors.removeListeners();
           	itemColors.setCommand(cmdColorsSettings);
-          	itemColors.addActionListener(this);          	
+          	itemColors.addActionListener(this);  
+          	
+        menuSettings.addSeparator();          	
+          	
+        menuSettings.add(itemLimits);
+          	itemLimits.removeListeners();
+         	itemLimits.setCommand(cmdLimitsSettings);
+         	itemLimits.addActionListener(this);      	    
+      	     	
+         menuSettings.add(itemGrid);
+             itemGrid.removeListeners();
+             itemGrid.setCommand(cmdGridSettings);
+             itemGrid.addActionListener(this);          	
          		
     	 return menuSettings;
       }
@@ -1581,32 +1673,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   			btnAddView.setCommand(cmdAddView);
   			btnAddView.addActionListener(this);	
 
-//  		viewToolBar.addSeparator();	
-//  		
-//  		viewToolBar.add(btnLeft);
-//  			setDimensionButtons(btnLeft);
-//  			btnLeft.removeListeners();
-//  			btnLeft.setCommand(cmdTranslationLeft);
-//  			btnLeft.addActionListener(this);
-//
-//		viewToolBar.add(btnRight);
-//			setDimensionButtons(btnRight);
-//			btnRight.removeListeners();
-//			btnRight.setCommand(cmdTranslationRight);
-//			btnRight.addActionListener(this);
-//		
-//		viewToolBar.add(btnUp);
-//			setDimensionButtons(btnUp);
-//			btnUp.removeListeners();
-//			btnUp.setCommand(cmdTranslationUp);
-//			btnUp.addActionListener(this);
-//		
-//		viewToolBar.add(btnDown);
-//			setDimensionButtons(btnDown);
-//			btnDown.removeListeners();
-//			btnDown.setCommand(cmdTranslationDown);
-//			btnDown.addActionListener(this);  	
-		
+
   		viewToolBar.addSeparator();	
 
   	  	viewToolBar.add(btnXY);
@@ -1639,13 +1706,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   			btnIsoSW.setCommand(cmdPerspectiveSW);
   			btnIsoSW.addActionListener(this);   			
   			
-//  	  	viewToolBar.add(btnTransform);
-//  			setDimensionButtons(btnTransform);
-//  			btnTransform.removeListeners();
-//  			btnTransform.setCommand(cmdTransform);
-//  			btnTransform.addActionListener(this);	  			
-
-  			
+  					
   		NumberFormat numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
   		numberFormat.setMaximumFractionDigits(0);
   		Dimension dim = new Dimension(35,30);
@@ -1687,7 +1748,29 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   	
 //	****************************************************************************  	
 
-  	/**  */
+  	/** Makes the ToolBar Work Plane. */
+//  	private JToolBar getToolBarWorkPlane()
+//  	{
+//  		workPlaneToolBar.removeAll();
+//  		workPlaneToolBar.setFloatable(true);
+//  		  		
+//  		Dimension dim = new Dimension(115,30);
+//  		btnWorkPlane.setSize(dim);
+//  		btnWorkPlane.setPreferredSize(dim);
+//  		btnWorkPlane.setMinimumSize(dim);
+//  		btnWorkPlane.setMaximumSize(dim);
+//
+//  		workPlaneToolBar.add(btnWorkPlane);
+//  			btnWorkPlane.removeListeners();
+//  			btnWorkPlane.setCommand(cmdWorkPlane);
+//  			btnWorkPlane.addActionListener(this);
+//  		
+//  		return workPlaneToolBar;
+//  	} 
+  	
+//	****************************************************************************  	
+
+  	/** Makes the ToolBar Elev. */
   	private JToolBar getToolBarElev()
   	{
   		elevToolBar.removeAll();
@@ -1705,8 +1788,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   		zCoord.setMinimumSize(dim);
   		zCoord.setMaximumSize(dim); 
   		
-  		//zCoord.setAlignmentX(0.0F);
-  		//zCoord.setAlignmentY(0.0F);
   		zCoord.setHorizontalAlignment(JTextField.CENTER);
 		zCoord.removeListeners();
   		zCoord.addActionListener(this); 
@@ -1883,18 +1964,27 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   	{
   		return Double.valueOf(dcf_angIncr.getText());
   	}
+ 
+//  ****************************************************************************  	
   	
+  	/**
+	 * @return the btnWorkPlane
+	 */
+	public static CmdButton getBtnWorkPlane() {
+		return btnWorkPlane;
+	}  	
+	
 //  ****************************************************************************
   	
   	/** Return the current Z coord. */
   	public double getZCoord()
   	{
   		return zCoord.getValue();
-  	}  	
+  	}	
   	
 //  ****************************************************************************
-  	
-  	/** Sets the dimension for the buttons. */
+
+	/** Sets the dimension for the buttons. */
   	private void setDimensionButtons(CmdButton btn)
   	{
   		Dimension dim = new Dimension(35,30);

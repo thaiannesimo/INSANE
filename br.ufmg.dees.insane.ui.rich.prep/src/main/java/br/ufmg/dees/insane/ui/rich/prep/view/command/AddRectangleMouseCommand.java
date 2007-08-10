@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
-import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
@@ -86,13 +85,13 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
         this.vertexList = new ArrayList<Vertex>();
         this.edgesList = new ArrayList<Edge>();
         
-        Point2D po = da.getWorldPoint();
+        //Point2D po = da.getWorldPoint();
         
         clicks ++;
         
         if (clicks == 1)
         {
-        	pStart = new IPoint3d(po);
+        	pStart = da.getSpacePoint();
             PreviewZoomCommand pz = new PreviewZoomCommand(intFrame);
             pz.setInitialPoint(intFrame.getView().getDrawingArea().getViewPoint());
             da.setMovedCommand(pz);
@@ -118,7 +117,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
         }
         else
         {
-        	pEnd = new IPoint3d(po);
+        	pEnd = da.getSpacePoint();
         	this.drawRectangle();
         }    	
 
@@ -138,13 +137,13 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     	da.setRepainting(false);
     	da.setShape(null);
     	
-    	p1 = new IPoint3d(pStart.getX(), pStart.getY());
+    	p1 = pStart;
     	points3d.add(p1);
-    	p2 = new IPoint3d(pEnd.getX(), pStart.getY());
+    	p2 = new IPoint3d(pEnd.getX(), pStart.getY(), pStart.getZ());
     	points3d.add(p2);
-    	p3 = new IPoint3d(pEnd.getX(), pEnd.getY());
+    	p3 = pEnd;
     	points3d.add(p3);
-    	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
+    	p4 = new IPoint3d(pStart.getX(), pEnd.getY(), pStart.getZ());
     	points3d.add(p4);
 
     	// cria os vértices

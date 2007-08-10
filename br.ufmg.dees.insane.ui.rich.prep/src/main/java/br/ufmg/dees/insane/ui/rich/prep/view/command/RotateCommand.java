@@ -141,7 +141,7 @@ public class RotateCommand implements Command, Cloneable {
 		{
         	String msg = bundle.getString("dlgSelectMsg");
         	JOptionPane.showMessageDialog(null, msg,
-        		bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		}
     }
 	

@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  *
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since February 2004
+ * @version 09/08/2007
  */
 public class SetZoomCommand implements Command {
     
@@ -73,11 +74,14 @@ public class SetZoomCommand implements Command {
         }
         else
         {
-        	intFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(Math.min(po.getX(), p2d.getX()),
-				Math.min(po.getY(), p2d.getY()),
-				Math.max(po.getX(), p2d.getX()),
-				Math.max(po.getY(), p2d.getY())
-				));            
+			Rectangle2D.Double ret = new Rectangle2D.Double(Math.min(po.getX(), p2d.getX()),
+					Math.min(po.getY(), p2d.getY()),
+					Math.max(po.getX(), p2d.getX()),
+					Math.max(po.getY(), p2d.getY()));
+        	
+        	intFrame.getView().getViewState().setLimits(ret);
+        	intFrame.getView().getDrawingArea().setZoom(ret);
+			
 			intFrame.getView().getController().compose();
 			intFrame.getView().getDrawingArea().removeAllCommands();
 			intFrame.getView().getDrawingArea().setClickedCommand(new SelectObjsCommand(intFrame));
