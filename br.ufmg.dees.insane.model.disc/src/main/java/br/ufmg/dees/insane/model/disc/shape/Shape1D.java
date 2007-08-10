@@ -46,20 +46,25 @@ public abstract class Shape1D extends Shape
 	*@param g The array containing the coordinates which the shape function will be evalueted.
 	*@return The IVector containing the values of shape function evalueted in provided points.
 	*/
+	@Override
 	public abstract IVector getShapeFunction(double[] g);
 	
 	/** Returns the IMatrix containing the values of shape function derived and evalueted in provided points.
 	*@param g The array containing the coordinates which the shape function will be evalueted.
 	*@return The IMatrix containing the values of shape function derived in and evalueted in provided points.
 	*/
+	@Override
 	public abstract IMatrix getDerivedShapeFunction(double[] g);
 	
 	/** Return the IMatrix containing nodal coordinates of this shape in natural system.
 	*@return natCoords The IMatrix with nodal coordinates of this shape in natural system.
 	*/
+	@Override
 	public abstract IMatrix getNaturalNodalCoords();
 	
+	@Override
 	public IVector getShapeFunction(FrameElement elm, double a) {return null;}
 	
+	@Override
 	public IVector getDerivedShapeFunction(FrameElement elm, double a){return null;}
 }

@@ -43,7 +43,8 @@ public class HeterosisTest extends TestCase {
     /*
      * @see TestCase#setUp()
      */
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
         het = new Heterosis();
         
         d = new IMatrix(2,17);

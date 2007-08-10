@@ -51,7 +51,8 @@ public class KirchhoffPlatePointTest extends TestCase {
     /*
      * @see TestCase#setUp()
      */
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
         kPP = new KirchhoffPlatePoint();
         
         e = new IMatrix(6,6);

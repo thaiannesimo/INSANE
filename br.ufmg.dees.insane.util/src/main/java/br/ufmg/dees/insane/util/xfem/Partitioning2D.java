@@ -237,10 +237,10 @@ public class Partitioning2D {
 		
 		itC = Coord.listIterator();
 		while(itC.hasNext()){
-			xyzvec = (double[]) itC.next();
+			xyzvec = itC.next();
 			px = xyzvec[0]; py = xyzvec[1]; pz = xyzvec[2];
 			orient = this.OnAboveOrBelow(px,py,pz,p,m);
-			Abo.add((String)orient);
+			Abo.add(orient);
 		}
 		
 ////////PRINT		Abo
@@ -262,7 +262,7 @@ public class Partitioning2D {
 		String orientation;
 		itO = Abo.listIterator();
 		while(itO.hasNext()){
-			orientation = (String) itO.next();
+			orientation = itO.next();
 			if(orientation.equals("below")) nodeBelow = true;
 			if(orientation.equals("above")) nodeAbove = true;
 		}
@@ -292,12 +292,12 @@ public class Partitioning2D {
 		while (itF.hasNext()) {
 			isCut = false;
 			String[] edgenodes = new String[nbNodesFace];
-			edgenodes = (String[]) itF.next();
+			edgenodes = itF.next();
 //			(nbNodesFace) nodes per face/edge in 2D
 			String initiFaceNode = edgenodes[0];
 			String finalFaceNode = edgenodes[nbNodesFace-1];
-			orient1 = (String) Abo.get(((Integer)connect.get(initiFaceNode)).intValue());
-			orient2 = (String) Abo.get(((Integer)connect.get(finalFaceNode)).intValue());
+			orient1 = Abo.get((connect.get(initiFaceNode)).intValue());
+			orient2 = Abo.get((connect.get(finalFaceNode)).intValue());
 			if ((orient1.equals("below") && orient2.equals("above")) ||
 				(orient1.equals("above") && orient2.equals("below")))	isCut = true;		
 			   	
@@ -307,9 +307,9 @@ public class Partitioning2D {
 				
 				pointX = 0.0;	pointY = 0.0;	pointZ = 0.0;
 				
-				double[] xyzvec1 = (double[]) Coord.get(((Integer)connect.get(initiFaceNode)).intValue());
+				double[] xyzvec1 = Coord.get((connect.get(initiFaceNode)).intValue());
 				p1x = xyzvec1[0]; p1y = xyzvec1[1]; p1z = xyzvec1[2];
-				double[] xyzvec2 = (double[]) Coord.get(((Integer)connect.get(finalFaceNode)).intValue());
+				double[] xyzvec2 = Coord.get((connect.get(finalFaceNode)).intValue());
 				p2x = xyzvec2[0]; p2y = xyzvec2[1]; p2z = xyzvec2[2];
 							
 //				pointX, pointY and pointZ are the coordinates of the intersection point
@@ -345,7 +345,7 @@ public class Partitioning2D {
 //				insert previous node and the point (ID is maxNodeId) in the NEW connectivity list
 		
 				String newNodeLabel = new String();
-				newNodeLabel = "intersection ".concat(String.valueOf((int)counter));
+				newNodeLabel = "intersection ".concat(String.valueOf(counter));
 				counter++;
 				NodesPoints.add(initiFaceNode);
 				NodesPoints.add(newNodeLabel);
@@ -421,9 +421,9 @@ public class Partitioning2D {
 		
 		itN = NewFaceConn.listIterator();
 		while(itN.hasNext()) {
-			String[] actualFaceConnect = (String[]) itN.next();
+			String[] actualFaceConnect = itN.next();
 			for (i = 0; i < actualFaceConnect.length; i++) { 
-				String orientationN = (String) Abo.get(((Integer)connect.get(actualFaceConnect[i])).intValue());
+				String orientationN = Abo.get((connect.get(actualFaceConnect[i])).intValue());
 				if (orientationN.equals("below") || orientationN.equals("on") || orientationN.equals("belowEdge") || orientationN.equals("aboveEdge")) {
 //					node/point of the edge is below the (crack) segment
 					String belowNode = new String();
@@ -499,7 +499,7 @@ public class Partitioning2D {
 		counter = 0; 
 		
 		while(itO.hasNext()) {
-			String orientationN = (String)itO.next();
+			String orientationN = itO.next();
 			if (orientationN.equals("on") || orientationN.equals("belowEdge") || orientationN.equals("aboveEdge")) {
 				unsorted.add(connectMirror.get(counter));
 			}
@@ -508,8 +508,8 @@ public class Partitioning2D {
 		
 		if (unsorted.size() != 2) assert false; // *ONLY* two points on the (crack) segment
 		
-		vec1 = (double[]) Coord.get((Integer)connect.get(unsorted.get(0)));
-		vec2 = (double[]) Coord.get((Integer)connect.get(unsorted.get(1))); 
+		vec1 = Coord.get(connect.get(unsorted.get(0)));
+		vec2 = Coord.get(connect.get(unsorted.get(1))); 
 		xyz[0] = - (vec2[1] - vec1[1]);
 		xyz[1] = vec2[0] - vec1[0];
 		xyz[2] = 0.0;	
@@ -519,12 +519,12 @@ public class Partitioning2D {
 //		ccw connectivity results in a positive sense
 		
 		if (vecdotvec(xyz,m) > 0.0) { // keep the same order of the nodes
-			above.add((String) unsorted.get(0)); 
-			above.add((String) unsorted.get(1)); 
+			above.add(unsorted.get(0)); 
+			above.add(unsorted.get(1)); 
 		}
 		else { // switch the order of the nodes
-			above.add((String) unsorted.get(1));
-			above.add((String) unsorted.get(0));
+			above.add(unsorted.get(1));
+			above.add(unsorted.get(0));
 		}
 		
 //		ccw connectivity for the OnBelow surface
@@ -580,7 +580,7 @@ public class Partitioning2D {
 		itN = NewFaceConn.listIterator();
 		counter = 0;
 		while(itN.hasNext()){
-			String[] cnn = (String[]) itN.next();
+			String[] cnn = itN.next();
 			for(i=0; i<cnn.length; i++){
 				String nds = new String();
 				nds = cnn[i];
@@ -591,9 +591,9 @@ public class Partitioning2D {
 		itO = Abo.listIterator();
 		int nbabove = 0; int nbbelow = 0; counter = 0;
 		while(itO.hasNext()){
-			String ori = (String) itO.next();
+			String ori = itO.next();
 			double[] xyzVector = new double[3];
-			xyzVector = (double[]) Coord.get(counter);
+			xyzVector = Coord.get(counter);
 			String nodeCon = connectMirror.get(counter);
 			if(centroidConnect.contains(nodeCon)){
 				if(ori.equals("below") || ori.equals("on") || ori.equals("belowEdge") || ori.equals("aboveEdge")){
@@ -607,8 +607,8 @@ public class Partitioning2D {
 		}
 		
 		for (i = 0; i < 3; ++i) { 
-			below_centroid[i] /= (double) nbbelow;
-			above_centroid[i] /= (double) nbabove;
+			below_centroid[i] /= nbbelow;
+			above_centroid[i] /= nbabove;
 		}
 		
 ////////PRINT
@@ -688,14 +688,14 @@ public class Partitioning2D {
 		ListIterator<String[]> itFAC = FaceAboveCrack.listIterator(); 
 		while(itFAC.hasNext()){
 			String[] actualNewConnA = new String[2];
-			actualNewConnA = (String[]) itFAC.next();
+			actualNewConnA = itFAC.next();
 			String[] subconnA = new String[3];
 			subconnA[0] = actualNewConnA[0];
 			subconnA[1] = actualNewConnA[1];
 			subconnA[2] = aboveAreaPoint;
 			for(i=0; i<3; i++){
 				double[] subcoorA = new double[3];
-				subcoorA = (double[])Coord.get(((Integer)connect.get(subconnA[i])).intValue());
+				subcoorA = Coord.get((connect.get(subconnA[i])).intValue());
 				coorvec.add(subcoorA);
 				connvec.add(subconnA[i]);
 			} 
@@ -712,14 +712,14 @@ public class Partitioning2D {
 		ListIterator<String[]> itFBC = FaceBelowCrack.listIterator();
 		while(itFBC.hasNext()){
 			String[] actualNewConnB = new String[2];
-			actualNewConnB = (String[]) itFBC.next();
+			actualNewConnB = itFBC.next();
 			String[] subconnB = new String[3];
 			subconnB[0] = actualNewConnB[0];
 			subconnB[1] = actualNewConnB[1];
 			subconnB[2] = belowAreaPoint;
 			for(i=0; i<3; i++){
 				double[] subcoorB = new double[3];
-				subcoorB = (double[])Coord.get(((Integer)connect.get(subconnB[i])).intValue());
+				subcoorB = Coord.get((connect.get(subconnB[i])).intValue());
 				coorvec.add(subcoorB);
 				connvec.add(subconnB[i]);
 			} 
@@ -797,14 +797,14 @@ public class Partitioning2D {
 		return true;
 	}
 	
-	protected double[] getNearPoint(Map nFaceCoords){
-		Iterator itC = nFaceCoords.keySet().iterator();
-		double[] initialNode = (double[]) itC.next();
+	protected double[] getNearPoint(Map<double[], Object> nFaceCoords){
+		Iterator<double[]> itC = nFaceCoords.keySet().iterator();
+		double[] initialNode = itC.next();
 		IPoint3d initNode = new IPoint3d(initialNode);
 		double minorDist = 1.0e15;
 		double[] nextNode = new double[3];
 		while(itC.hasNext()){
-			double[] actualNode = (double[]) itC.next();
+			double[] actualNode = itC.next();
 			IPoint3d actNode = new IPoint3d(actualNode);
 			double actualDist = initNode.distance(actNode);
 			if(actualDist < minorDist){
@@ -847,6 +847,7 @@ public class Partitioning2D {
 		return subElementsCoordsBelowCrack;
 	}
 	
+	@Override
 	public String toString(){
 		
 		DecimalFormat form = new DecimalFormat ("0.00E00");
@@ -875,14 +876,14 @@ public class Partitioning2D {
 		result+= "\n      SUBELEMENTS ABOVE CRACK         \n\n";
 		while(itCnAC.hasNext()){
 			count++;
-			List<String> cnac = (List<String>) itCnAC.next();
-			List<double[]> coac = (List<double[]>) itCoAC.next();
+			List<String> cnac = itCnAC.next();
+			List<double[]> coac = itCoAC.next();
 			ListIterator<String> subItcnac = cnac.listIterator();
 			ListIterator<double[]> subItcoac = coac.listIterator();
 			result+= "\n              SUBELEMENT "+count+"              \n\n";
 			while(subItcnac.hasNext()){
-				String subcnac = (String) subItcnac.next();
-				double[] subcoac = (double[]) subItcoac.next();
+				String subcnac = subItcnac.next();
+				double[] subcoac = subItcoac.next();
 				result+= "  "+subcnac+"  ";
 				for(int i=0; i<3; i++) result+= "  "+form.format(subcoac[i]);
 				result+= "\n";
@@ -894,14 +895,14 @@ public class Partitioning2D {
 		result+= "\n      SUBELEMENTS BELOW CRACK         \n\n";
 		while(itCnBC.hasNext()){
 			count++;
-			List<String> cnbc = (List<String>) itCnBC.next();
-			List<double[]> cobc = (List<double[]>) itCoBC.next();
+			List<String> cnbc = itCnBC.next();
+			List<double[]> cobc = itCoBC.next();
 			ListIterator<String> subItcnbc = cnbc.listIterator();
 			ListIterator<double[]> subItcobc = cobc.listIterator();
 			result+= "\n              SUBELEMENT "+count+"              \n\n";
 			while(subItcnbc.hasNext()){
-				String subcnbc = (String) subItcnbc.next();
-				double[] subcobc = (double[]) subItcobc.next();
+				String subcnbc = subItcnbc.next();
+				double[] subcobc = subItcobc.next();
 				result+= "  "+subcnbc+"  ";
 				for(int i=0; i<3; i++) result+= "  "+form.format(subcobc[i]);
 				result+= "\n";

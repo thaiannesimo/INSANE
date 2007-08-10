@@ -53,6 +53,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return b;
 	}
 	
+	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c) {
 		return getInternalVariableOperator(d, d2, n, c);
 	}

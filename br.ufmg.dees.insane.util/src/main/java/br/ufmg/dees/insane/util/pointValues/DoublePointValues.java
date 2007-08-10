@@ -47,21 +47,24 @@ public class DoublePointValues extends PointValues  implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.pointValues.PointValues#getPointValue()
      */
-    public ArrayList<Double> getPointValue(){
+    @Override
+	public ArrayList<Double> getPointValue(){
     	return this.doublePointValue;
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#getDoublePointValue()
      */
-    public ArrayList<Double> getDoublePointValue() {
+    @Override
+	public ArrayList<Double> getDoublePointValue() {
         return this.doublePointValue;
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#getIntPointValue()
      */
-    public ArrayList<Integer> getIntPointValue() {
+    @Override
+	public ArrayList<Integer> getIntPointValue() {
     	ArrayList<Integer> aux = new ArrayList<Integer>();
     	for(int i=0; i<doublePointValue.size(); i++) {
         	aux.set(i, this.getIntPointValue(i));
@@ -72,7 +75,8 @@ public class DoublePointValues extends PointValues  implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#getBooleanPointValue()
      */
-    public ArrayList<Boolean> getBooleanPointValue() {
+    @Override
+	public ArrayList<Boolean> getBooleanPointValue() {
         // TODO Auto-generated method stub
         return null;
     }
@@ -80,34 +84,39 @@ public class DoublePointValues extends PointValues  implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.pointValues.PointValues#getPointValue(int)
      */
-    public Double getPointValue(int i) {
+    @Override
+	public Double getPointValue(int i) {
         return this.doublePointValue.get(i);
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#getDoublePointValue(int)
      */
-    public double getDoublePointValue(int i) {
-        return (double)this.doublePointValue.get(i);
+    @Override
+	public double getDoublePointValue(int i) {
+        return this.doublePointValue.get(i);
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#getIntPointValue(int)
      */
-    public int getIntPointValue(int i) {
-        return (int)(double)doublePointValue.get(i);
+    @Override
+	public int getIntPointValue(int i) {
+        return (int)((double)doublePointValue.get(i));
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#getBooleanPointValue(int)
      */
-    public boolean getBooleanPointValue(int i) {
+    @Override
+	public boolean getBooleanPointValue(int i) {
         return false;
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsDouble(double[])
      */
+	@Override
 	public void setPointValueAsDouble(ArrayList<Double> dpv) {
         this.doublePointValue = dpv;
         
@@ -116,10 +125,11 @@ public class DoublePointValues extends PointValues  implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsInt(int[])
      */
-    public void setPointValueAsInt(ArrayList<Integer> ipv) {
+    @Override
+	public void setPointValueAsInt(ArrayList<Integer> ipv) {
     	ArrayList<Double> aux = new ArrayList<Double>();
         for(int i=0; i<doublePointValue.size(); i++) {
-        	aux.set(i, (double)(Integer) ipv.get(i));
+        	aux.set(i, (double)ipv.get(i));
     	}
     	this.doublePointValue=aux;   
     }
@@ -127,19 +137,22 @@ public class DoublePointValues extends PointValues  implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsBoolean(boolean[])
      */
-    public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {}
+    @Override
+	public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {}
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsDouble(int, double)
      */
-    public void setPointValueAsDouble(int i, double d) {
+    @Override
+	public void setPointValueAsDouble(int i, double d) {
         this.doublePointValue.set(i, d);
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsInt(int, int)
      */
-    public void setPointValueAsInt(int i, int integer) {
+    @Override
+	public void setPointValueAsInt(int i, int integer) {
         this.doublePointValue.set(i, (double)integer);
         
     }
@@ -147,7 +160,8 @@ public class DoublePointValues extends PointValues  implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsBoolean(int, boolean)
      */
-    public void setPointValueAsBoolean(int i, boolean b) {}
+    @Override
+	public void setPointValueAsBoolean(int i, boolean b) {}
     
     /** Adds a double at position i of the double[] of Point Values.
 	*@param d The double to add.
@@ -156,21 +170,25 @@ public class DoublePointValues extends PointValues  implements Serializable{
         this.doublePointValue.add(i,d);
     }
 
+	@Override
 	public ArrayList<String> getStringPointValue() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	@Override
 	public String getStringPointValue(int i) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	@Override
 	public void setPointValueAsString(ArrayList<String> spv) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	@Override
 	public void setPointValueAsString(int i, String s) {
 		// TODO Auto-generated method stub
 		
@@ -179,6 +197,7 @@ public class DoublePointValues extends PointValues  implements Serializable{
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#addPointValue(double d)
      */
+	@Override
 	public void addPointValue(double d) {
 		this.doublePointValue.add(d);
 	}
@@ -186,6 +205,7 @@ public class DoublePointValues extends PointValues  implements Serializable{
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#addPointValue(int integer)
      */
+	@Override
 	public void addPointValue(int integer) {
 		this.doublePointValue.add((double)integer);
 	}
@@ -193,6 +213,7 @@ public class DoublePointValues extends PointValues  implements Serializable{
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#addPointValue(boolean b)
      */
+	@Override
 	public void addPointValue(boolean b) {
 		// TODO Auto-generated method stub
 	}
@@ -200,11 +221,13 @@ public class DoublePointValues extends PointValues  implements Serializable{
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.PointValues#addPointValue(String s)
      */
+	@Override
 	public void addPointValue(String s) {
 		Double aux = Double.parseDouble(s);
 		this.doublePointValue.add(aux);
 	}
 
+	@Override
 	public int getSize() {
 		return this.doublePointValue.size();
 	}

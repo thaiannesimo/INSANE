@@ -95,7 +95,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getDualInternalVariableOperator(IMatrix e) {
+    @Override
+	public IMatrix getDualInternalVariableOperator(IMatrix e) {
         IMatrix d = new IMatrix(6,6);
         d.setZero();
         double G = e.getElement(3,3);
@@ -118,14 +119,16 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfInternalVariables()
      */
-    public int getNumberOfInternalVariables() {
+    @Override
+	public int getNumberOfInternalVariables() {
         return 6;
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfDualInternalVariables()
      */
-    public int getNumberOfDualInternalVariables() {
+    @Override
+	public int getNumberOfDualInternalVariables() {
         return 6;
     }
 
@@ -154,7 +157,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
+    @Override
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     	IMatrix Tensor = new IMatrix(6,6);
 		Tensor.setZero();
         Tensor.setElement(0,0,a.getElement(0));
@@ -170,14 +174,16 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
+    @Override
+	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
         return expandTensor(a);
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
      */
-    public String[] getInternalVariablesLabels() {
+    @Override
+	public String[] getInternalVariablesLabels() {
         String[] Dlabels = {"GAMAxx", "GAMAxy", "GAMAyx", "GAMAyy", "KxzLf", "KyzLf"};
         return Dlabels;
     }
@@ -185,7 +191,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesDirLabels()
      */
-    public String[] getDualInternalVariablesLabels() {
+    @Override
+	public String[] getDualInternalVariablesLabels() {
         String[] Dlabels = {"SIGMAxx", "SIGMAxy", "SIGMAyx", "SIGMAyy", "MIxz/Lf", "MIyz/Lf"};
         return Dlabels;
     }
@@ -193,7 +200,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandVector(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector expandVector(IVector a) {
+    @Override
+	public IVector expandVector(IVector a) {
     	IVector Vector = new IVector(18);
         Vector.setElement(0,a.getElement(0));
         Vector.setElement(1,a.getElement(1));
@@ -207,7 +215,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
      */
-    public IMatrix expandTensor(IVector a) {
+    @Override
+	public IMatrix expandTensor(IVector a) {
         IMatrix Tensor = new IMatrix(6,6);
 		Tensor.setZero();
         Tensor.setElement(0,0,a.getElement(0));
@@ -222,7 +231,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector reduceVector(IVector a) {
+    @Override
+	public IVector reduceVector(IVector a) {
     	IVector Vector = new IVector(6);
         Vector.setElement(0,a.getElement(0));
         Vector.setElement(1,a.getElement(1));
@@ -236,7 +246,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
      */
-    public IVector reduceTensor(IMatrix a) {
+    @Override
+	public IVector reduceTensor(IMatrix a) {
     	IVector Vector = new IVector(6);
         Vector.setElement(0,a.getElement(0,0));
         Vector.setElement(1,a.getElement(0,1));
@@ -250,14 +261,16 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getLabel()
      */
-    public String getLabel() {
+    @Override
+	public String getLabel() {
         return "PolarPlaneStress";
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJ2(br.ufmg.dees.insane.util.IVector)
      */
-    public double getJ2(IVector s) {
+    @Override
+	public double getJ2(IVector s) {
     	double J2 = 0.0;
     	IMatrix P = this.getPMatrix();
         for(int i=0; i<this.getNumberOfInternalVariables(); i++)
@@ -270,7 +283,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdJ2dSIG(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector getdJ2dSIG(IVector s) {
+    @Override
+	public IVector getdJ2dSIG(IVector s) {
         // TODO Auto-generated method stub
         return null;
     }
@@ -278,7 +292,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJ3(br.ufmg.dees.insane.util.IVector)
      */
-    public double getJ3(IVector s) {
+    @Override
+	public double getJ3(IVector s) {
         // TODO Auto-generated method stub
         return 0;
     }
@@ -286,7 +301,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdJ3dSIG(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector getdJ3dSIG(IVector s) {
+    @Override
+	public IVector getdJ3dSIG(IVector s) {
         // TODO Auto-generated method stub
         return null;
     }
@@ -294,7 +310,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI1(br.ufmg.dees.insane.util.IVector)
      */
-    public double getI1(IVector s) {
+    @Override
+	public double getI1(IVector s) {
         // TODO Auto-generated method stub
         return 0;
     }
@@ -302,7 +319,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI1dSIG(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector getdI1dSIG(IVector s) {
+    @Override
+	public IVector getdI1dSIG(IVector s) {
         // TODO Auto-generated method stub
         return null;
     }
@@ -310,7 +328,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI2(br.ufmg.dees.insane.util.IVector)
      */
-    public double getI2(IVector s) {
+    @Override
+	public double getI2(IVector s) {
         // TODO Auto-generated method stub
         return 0;
     }
@@ -318,7 +337,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI2dSIG(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector getdI2dSIG(IVector s) {
+    @Override
+	public IVector getdI2dSIG(IVector s) {
         // TODO Auto-generated method stub
         return null;
     }
@@ -326,7 +346,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI3(br.ufmg.dees.insane.util.IVector)
      */
-    public double getI3(IVector s) {
+    @Override
+	public double getI3(IVector s) {
         // TODO Auto-generated method stub
         return 0;
     }
@@ -334,7 +355,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI3dSIG(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector getdI3dSIG(IVector s) {
+    @Override
+	public IVector getdI3dSIG(IVector s) {
         // TODO Auto-generated method stub
         return null;
     }

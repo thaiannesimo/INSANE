@@ -203,7 +203,7 @@ public class DiscretizedCrossSection implements CrossSection {
     *@return A materialpoint of this CrossSection.
 	*/
     public MaterialPoint getMaterialPoint(int i){
-    	return (MaterialPoint)this.materialPoints.get(i);
+    	return this.materialPoints.get(i);
     }
     
 //********************************************************************************

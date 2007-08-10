@@ -59,7 +59,7 @@ public class IntegrationOrder implements Serializable
 		xiDir = a;
 		etaDir = b;
 		zetaDir = c;
-		label = (String)(a+" "+b+" "+c);
+		label = (a+" "+b+" "+c);
 	}
 	
 //********************************************************************************

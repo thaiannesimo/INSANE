@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.awt.Color;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
@@ -56,7 +55,7 @@ public interface Material {
     /** Returns the material values.
        * @return The material values.
        */
-    public HashMap getMaterialValues();
+    public HashMap<String, Double> getMaterialValues();
 	
 	/** Returns the material value.
 	   * @param key The key of the material value.

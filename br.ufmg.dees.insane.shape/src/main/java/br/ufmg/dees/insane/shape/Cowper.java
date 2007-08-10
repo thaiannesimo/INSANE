@@ -43,6 +43,7 @@ public class Cowper extends ShapeC1 {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getShapeFunction(double[],IMatrix)
      */
+	@Override
 	public IVector getShapeFunction(double[] g, IMatrix cN){
 		double A1 = g[0];
 		double A2 = g[1];
@@ -82,8 +83,9 @@ public class Cowper extends ShapeC1 {
      */
 	/* Utilizado as 1as. derivadas do elemento T3.
 	 */
+	@Override
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
-		// Derivadas do elemento paramétrico de 3 nós (T3)
+		// Derivadas do elemento paramï¿½trico de 3 nï¿½s (T3)
 		IMatrix dl = new IMatrix(2,3);
 		
 		//derivadas em relacao a xi_1 (a = xi_1 e b = xi_2)
@@ -110,6 +112,7 @@ public class Cowper extends ShapeC1 {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getSecondDerivedShapeFunction(double[],IMatrix)
      */
+	@Override
 	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
 		double A1 = g[0];
 		double A2 = g[1];
@@ -169,6 +172,7 @@ public class Cowper extends ShapeC1 {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getNaturalNodalCoords()
      */
+	@Override
 	public IMatrix getNaturalNodalCoords()
 	{
 		IMatrix natCoords = new IMatrix(2,3);
@@ -189,7 +193,8 @@ public class Cowper extends ShapeC1 {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getType()
      */
-    public String getType() {
+    @Override
+	public String getType() {
         return "Cowper";
     }
 

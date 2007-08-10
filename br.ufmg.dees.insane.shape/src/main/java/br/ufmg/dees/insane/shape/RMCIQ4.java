@@ -42,11 +42,13 @@ public class RMCIQ4 extends Q4 {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape2D#getType()
      */
-    public String getType() {
+    @Override
+	public String getType() {
         return "RMCIQ4";
     }
     
-    public IMatrix getAPT(double[] g, IMatrix cN){
+    @Override
+	public IMatrix getAPT(double[] g, IMatrix cN){
 		IMatrix APT = new IMatrix(2,8);
 		APT.setZero();
 		
@@ -63,7 +65,8 @@ public class RMCIQ4 extends Q4 {
 		return APT;
     }
     
-    public IMatrix samplingPoints(){
+    @Override
+	public IMatrix samplingPoints(){
     	IMatrix sp = new IMatrix(4,2);
     	sp.setZero();
     	

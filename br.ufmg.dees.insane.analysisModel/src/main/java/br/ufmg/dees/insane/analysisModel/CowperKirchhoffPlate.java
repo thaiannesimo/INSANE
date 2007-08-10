@@ -49,7 +49,8 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getType()
      */
-    public String getLabel() {
+    @Override
+	public String getLabel() {
         return "CowperKirchhoffPlate";
     }
 
@@ -86,6 +87,7 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getTransformationMatrix(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
      */
+	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     	IMatrix transf = new IMatrix(18,18);
     	transf.setIdentity();

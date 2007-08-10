@@ -53,6 +53,7 @@ public class LinearCubic1DCart extends Shape1DCart {
 	*@param elm The specified FrameElement.
 	*@param a The specified point (local X axis).
 	*/
+	@Override
 	public IVector getShapeFunction(FrameElement elm, double a) {
 		IVector n = new IVector(6);
 		double l = elm.getLength();
@@ -78,7 +79,8 @@ public class LinearCubic1DCart extends Shape1DCart {
     *@param elm The specified FrameElement.
     *@param a The specified point (local X axis).
     */
-    public IVector getDerivedShapeFunction(FrameElement elm, double a) {
+    @Override
+	public IVector getDerivedShapeFunction(FrameElement elm, double a) {
         IVector n = new IVector(6);
         double l = elm.getLength();
         double n0 = -1/l;
@@ -103,6 +105,7 @@ public class LinearCubic1DCart extends Shape1DCart {
 	*@param elm The specified FrameElement.
 	*@param a The specified point (local X axis).
 	*/
+	@Override
 	public IVector getSecondDerivedShapeFunction(FrameElement elm, double a) {
 		IVector n = new IVector(6);
 		double l = elm.getLength();
@@ -130,6 +133,7 @@ public class LinearCubic1DCart extends Shape1DCart {
 	*@param a The initial limit of integration.
 	*@param b The final limit of integration.
 	*/
+	@Override
 	public IVector getIntegratedShapeFunction(FrameElement elm, double a, double b) {
 		IVector n = new IVector(6);
 		double l = elm.getLength();
@@ -156,6 +160,7 @@ public class LinearCubic1DCart extends Shape1DCart {
 	*@param a The initial limit of integration.
 	*@param b The final limit of integration.
 	*/
+	@Override
 	public IVector getIntegratedShapeFunctionMultX(FrameElement elm, double a, double b) {
 		IVector n = new IVector(6);
 		double l = elm.getLength();

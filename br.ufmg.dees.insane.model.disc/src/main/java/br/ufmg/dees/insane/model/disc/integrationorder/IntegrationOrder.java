@@ -55,7 +55,7 @@ public class IntegrationOrder
 		xiDir = a;
 		etaDir = b;
 		zetaDir = c;
-		label = (String)(a+" "+b+" "+c);
+		label = (a+" "+b+" "+c);
 	}
 	
 //********************************************************************************

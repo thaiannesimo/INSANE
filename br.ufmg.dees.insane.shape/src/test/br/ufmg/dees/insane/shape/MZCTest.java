@@ -43,7 +43,8 @@ public class MZCTest extends TestCase {
     private IMatrix c;
     private double[] g;
 
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
     	shp = new MZC();
     	
         d = new IMatrix(2,4);

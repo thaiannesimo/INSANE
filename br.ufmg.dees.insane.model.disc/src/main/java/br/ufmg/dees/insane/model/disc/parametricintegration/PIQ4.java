@@ -63,6 +63,7 @@ public class PIQ4 extends Area
 	/** Return the integration order of this PIQ4.
 	*@return the integration order of this PIQ4.
 	*/
+	@Override
 	public int getIntegrationOrder()
 	{
 		return 2;
@@ -73,6 +74,7 @@ public class PIQ4 extends Area
 	/** Return the integration points of this Equivalent Nodal Load.
 	*@return the integration points of this Equivalent Nodal Load.
 	*/
+	@Override
 	protected ArrayList<IntegrationPoint> getIntegrationPoints()
 	{
 		ArrayList<IntegrationPoint> integrationPoints = new ArrayList<IntegrationPoint>();

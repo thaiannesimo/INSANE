@@ -50,6 +50,7 @@ public class PIL2 extends Line
 	/** Return the integration order of this PIL2.
 	*@return the integration order of this PIL2.
 	*/
+	@Override
 	public int getIntegrationOrder()
 	{
 		return 2;

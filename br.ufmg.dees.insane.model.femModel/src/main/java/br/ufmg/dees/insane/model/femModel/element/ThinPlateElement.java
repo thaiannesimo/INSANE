@@ -58,6 +58,7 @@ public class ThinPlateElement extends Element {
 
 	/** Updates all variables of this element based on the nodal variables state.
 	*/
+	@Override
 	public void update(){
         ListIterator<Degeneration> mps = degenerations.listIterator();
         while(mps.hasNext()) {
@@ -69,14 +70,16 @@ public class ThinPlateElement extends Element {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#getElmCoefficient()
      */
-    public double getElmCoefficient(){
+    @Override
+	public double getElmCoefficient(){
     	return 1;
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
      */
-    public void addDegeneration(Degeneration dg){
+    @Override
+	public void addDegeneration(Degeneration dg){
 			try {
 				this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
 			}
@@ -88,6 +91,7 @@ public class ThinPlateElement extends Element {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#initDegeneration()
      */
+	@Override
 	public void initDegenerations(){
 		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
@@ -105,8 +109,8 @@ public class ThinPlateElement extends Element {
 				        	 ip.getWeight((cont-1),j));
 				representation.setAnalysisModel(this.getAnalysisModel());
 				representation.setCm(this.getConstitutiveModel());
-                ((Degeneration)this.getDegenerations().get(k-1)).setRepresentation(representation);
-                ((Degeneration)this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+                (this.getDegenerations().get(k-1)).setRepresentation(representation);
+                (this.getDegenerations().get(k-1)).setLabel("IP-"+k);
                 k++;
 			}
 		}
@@ -149,6 +153,7 @@ public class ThinPlateElement extends Element {
 	*@param point The natural coordinates of the point.
 	*@return The IVector containing the cartesian coordinates of a point.
 	*/
+	@Override
 	public IVector getCartesianPointCoords(double[] point) {
 	    IMatrix MatrixN = this.analysisModel.getGeometricOperator(this.Shape.getShapeFunction(point,this.getCartesianNodalCoordsMatrix()));
 	    IVector pointCoords = new IVector(MatrixN.getNumRow());

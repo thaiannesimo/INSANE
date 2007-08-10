@@ -70,9 +70,11 @@ public abstract class ParametricElement extends Element
 	}
 	
 	/** Init Degenerations, setting the Integration Points and theirs Weights factors of this ParametricElement.*/
+	@Override
 	public abstract void initDegenerations();
 	  	  
 	/**Return the nodal state variable of this Paramentric Element.*/
+	@Override
 	public double[] getStateVariables() {
 		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
 		ListIterator<ElementNode> nodes = incidence.listIterator();
@@ -94,6 +96,7 @@ public abstract class ParametricElement extends Element
 	*@param dg The degeneration.
 	*@return The IVector containing the InternalVariables in a provided degeneration
 	*/
+	@Override
 	public IVector getDegenerationInternalVariables(Degeneration dg) {
 		return this.getPointInternalVariables(dg);
 	}
@@ -112,6 +115,7 @@ public abstract class ParametricElement extends Element
 	*@param mplabel The material point label.
 	*@return The IVector containing the InternalVariables in a provided material point of a degeneration.
 	*/
+	@Override
 	public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
 		return dg.getMPInternalVariables(mplabel,this.getDegenerationInternalVariables(dg));
 	}
@@ -122,6 +126,7 @@ public abstract class ParametricElement extends Element
 	*@return sigma The IVector containing the DualInternalVariables in a provided material point of a degeneration.
 	 * @throws Exception 
 	*/
+	@Override
 	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
 		return dg.getMPDualInternalVariables(mplabel,this.getMPInternalVariables(dg,mplabel));
 	}
@@ -138,7 +143,7 @@ public abstract class ParametricElement extends Element
 		while(dgs.hasNext()){
 		    degeneration = dgs.next();
 			for(int j = 0; j < (analysisModel.getNumberOfDualInternalVariables()); j++){
-			    dgDualInternalVariables[i][j] = (double)(this.getDegenerationDualInternalVariables(degeneration)).getElement(j);
+			    dgDualInternalVariables[i][j] = (this.getDegenerationDualInternalVariables(degeneration)).getElement(j);
 			}
 			i++;
 		}
@@ -147,6 +152,7 @@ public abstract class ParametricElement extends Element
 	
 	/** Updates all variables of this element based on the nodal variables state.
 	*/
+	@Override
 	public void update(){
         ListIterator<Degeneration> mps = degenerations.listIterator();
         while(mps.hasNext()) {
@@ -159,6 +165,7 @@ public abstract class ParametricElement extends Element
 	*@param point The natural coordinates of the point.
 	*@return The IVector containing the cartesian coordinates of a point.
 	*/
+	@Override
 	public IVector getCartesianPointCoords(double[] point) {
 	    IMatrix MatrixN = this.analysisModel.getGeometricOperator(this.Shape.getShapeFunction(point,this.getCartesianNodalCoordsMatrix()));
 	    IVector pointCoords = new IVector(MatrixN.getNumRow());
@@ -169,12 +176,14 @@ public abstract class ParametricElement extends Element
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#getElmCoefficient()
      */
-    public abstract double getElmCoefficient();
+    @Override
+	public abstract double getElmCoefficient();
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
      */
-    public abstract void addDegeneration(Degeneration dg);
+    @Override
+	public abstract void addDegeneration(Degeneration dg);
     
 }//end of ParametricElement
 

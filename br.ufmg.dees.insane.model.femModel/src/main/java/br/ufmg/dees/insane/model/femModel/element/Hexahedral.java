@@ -52,7 +52,8 @@ public class Hexahedral extends ParametricElement
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(java.util.ArrayList)
      */
-    public void addDegeneration(Degeneration dg){
+    @Override
+	public void addDegeneration(Degeneration dg){
         Degeneration dgn = new Solid();
         dgn.setOriginalLabel(dg.getOriginalLabel());
         
@@ -71,6 +72,7 @@ public class Hexahedral extends ParametricElement
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#createDegenerations()
      */
+	@Override
 	public void initDegenerations()
 	{
 		int k = 1;
@@ -92,8 +94,8 @@ public class Hexahedral extends ParametricElement
 					        	 ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,m));
 					representation.setAnalysisModel(this.getAnalysisModel());
 					representation.setCm(this.getConstitutiveModel());
-                    ((Degeneration)this.getDegenerations().get(k-1)).setRepresentation(representation);
-                    ((Degeneration)this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+                    (this.getDegenerations().get(k-1)).setRepresentation(representation);
+                    (this.getDegenerations().get(k-1)).setLabel("IP-"+k);
                     k++;
 				}
 			}
@@ -103,6 +105,7 @@ public class Hexahedral extends ParametricElement
 	/** Return the element integration coefficient.
 	*@return 1
 	*/
+	@Override
 	public double getElmCoefficient() 
 	{
 		return (1.0);

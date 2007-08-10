@@ -43,7 +43,8 @@ public class CKZTest extends TestCase {
     private IMatrix c;
     private double[] g;
 
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
     	shp = new CKZ();
     	
         d = new IMatrix(2,3);

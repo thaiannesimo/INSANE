@@ -13,6 +13,7 @@ public class TimoPointTest extends TestCase {
 	private IMatrix tensor;
 	private IVector v6;
 
+	@Override
 	protected void setUp() throws Exception {
 		tp= new TimoPoint();
 		coord = new IVector(3);

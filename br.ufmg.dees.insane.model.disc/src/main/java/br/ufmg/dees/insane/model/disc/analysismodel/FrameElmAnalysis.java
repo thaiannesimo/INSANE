@@ -74,6 +74,7 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
 	*@param elm The FrameElement whose transformation matrix is desired.
 	*@return The transformation matrix of the specified FrameElement, accordingly to its AnalysisModel type.
 	*/
+	@Override
 	public abstract IMatrix transformationMatrix(FrameElement elm);
 	
 	/** Returns the local equivalent nodal force vector of the specified FrameElement, accordingly to the AnalysisModel type.
@@ -95,16 +96,19 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
 	/** Prints in the screen a table with the valid nodal displacements for the AnalysisModel type.
 	*@param mod The FemModel which contains the data to be printed.
 	*/
+	@Override
 	public abstract void printDisplacements(FemModel mod);
 	
 	/** Prints in the screen a table with the valid actions at elements' extremities for the AnalysisModel type.
 	*@param mod The FemModel which contains the data to be printed.
 	*/
+	@Override
 	public abstract void printActionsAtExtremities(FemModel mod);
 	
 	/** Prints in the screen a table with the valid support reactions for the AnalysisModel type.
 	*@param mod The Model which contains the data to be printed.
 	*/
+	@Override
 	public abstract void printReactions(FemModel mod);
 	
 //********************************************************************************
@@ -115,6 +119,7 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
 	*@param cN The matrix containing nodal coordinates in cartesian system.
 	*@return The matrix B 
 	*/
+	@Override
 	public IMatrix mountBMatrix(IMatrix dl, IVector n, IMatrix cN) {
 		
 		int nNos = dl.getNumCol();
@@ -142,7 +147,8 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
                 *@param dg The vector containing global derivates of shape functions.
                 *@return The matrix B 
                 */
-                public IMatrix mountBMatrix(IVector dg) { return null; }
+                @Override
+				public IMatrix mountBMatrix(IVector dg) { return null; }
                 
 //********************************************************************************
 	
@@ -150,6 +156,7 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
 	*@param a The matrix of material properties.
 	*@return matrix D related to analysis model type 
 	*/
+	@Override
 	public IMatrix mountDMatrix(double[][] a) {
 		IMatrix b = new IMatrix(1,1);
 		b.setElement(1, 1, a[0][0]);
@@ -162,7 +169,8 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
     *@param a The matrix of material properties.
     *@return matrix D related to analysis model type 
     */
-    public IMatrix mountDMatrix(double[][] a, CrossSection cs) {
+    @Override
+	public IMatrix mountDMatrix(double[][] a, CrossSection cs) {
         return null;
     };
 	
@@ -172,6 +180,7 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
 	*@param a The jacobian matrix.
 	*@return the inverse of jacobian matrix.
 	*/
+	@Override
 	protected IMatrix invertJacobian(IMatrix a) {return null;};
 	
 //********************************************************************************
@@ -181,16 +190,19 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
 	*@param cN The matrix of nodal coordinates.
 	*@return dl * cN The jacobian matrix.
 	*/
+	@Override
 	public IMatrix getJacobian(IMatrix dl, IMatrix cN){return null;};
 	
 //********************************************************************************
 	
 	/** Return the number of active stresses according to this Analysis model type.*/
+	@Override
 	public int getNumberOfActiveStress(){return 1;};
 	
 //********************************************************************************
 	
 	/** Return the number of active strains according to this Analysis model type.*/
+	@Override
 	public int getNumberOfActiveStrains(){return 1;};
 	
 //********************************************************************************
@@ -200,6 +212,7 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
 	*@param b The Material that will be used to obtain material properties.
 	*@return stressVector The IVector according this Analysis Model.
 	*/
+	@Override
 	public IVector getStressVector(IVector a, Material b){
 		IVector c = new IVector(1);
 		c.setElement(0, a.getElement(0));
@@ -213,6 +226,7 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
 	*@param b The Material that will be used to obtain material properties.
 	*@return strainVector The IVector according this Analysis Model.
 	*/
+	@Override
 	public IVector getStrainVector(IVector a, Material b){
 		IVector c = new IVector(1);
 		c.setElement(0, a.getElement(0));
@@ -224,6 +238,7 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
 	/** Return the String representing the non zero stresses of this Analysis Model.
 	*@return The string containing the label of non zero stresses of this Analysis Model.
 	*/
+	@Override
 	public String getStressLabels(){
 		return "sigmaXX";
 	};
@@ -233,6 +248,7 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
 	/** Return the string representing the non zero strains of thisAnalysis Model.
 	*@return The string containing the label of non zero strains of this Analysis Model.
 	*/
+	@Override
 	public String getStrainLabels(){
 		return "epsilonXX";
 	};
@@ -244,6 +260,7 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements java.io.
 	*@param cN The matrix containing the nodal coordinates in cartesian system.
 	*@return The integration factor according to analysis model type.
 	*/
+	@Override
 	public double getStiffnessFactor(IVector n, IMatrix cN){return 1;};
 	
 //********************************************************************************

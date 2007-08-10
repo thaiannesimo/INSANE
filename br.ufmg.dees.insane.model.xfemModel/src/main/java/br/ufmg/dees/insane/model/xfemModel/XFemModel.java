@@ -186,7 +186,8 @@ public class XFemModel extends FemModel {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.Model#update()
      */
-    public void update() throws Exception {
+    @Override
+	public void update() throws Exception {
     	//super.update(); 
     	this.solveFractureMechanicsProblem();
     }

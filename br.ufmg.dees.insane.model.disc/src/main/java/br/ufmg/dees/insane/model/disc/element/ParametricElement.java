@@ -92,7 +92,7 @@ public abstract class ParametricElement extends Element
 	*The utility of this method is receive the ParametricIntegration object and select its apropriated integration type method.
 	*@return The ArrayList with PointForces representing the equivalent nodal load.
 	*/
-	protected abstract ArrayList getIntegralValues(ParametricIntegration a);
+	protected abstract ArrayList<PointForce> getIntegralValues(ParametricIntegration a);
 	
 	/** Return the element integration coefficient
 	*@return thickness * (1 or 1/2) for plane elements and (1 or 1/6) for solid elements. 
@@ -151,8 +151,9 @@ public abstract class ParametricElement extends Element
 	/** Returns the Node in a provided position.
 	*@param a The position of the node in the nodes list named incidence.
 	*/
+	@Override
 	public Node getNode(int a){
-		return ((Node)incidence.get(a));
+		return (incidence.get(a));
 	}
 	
 
@@ -160,6 +161,7 @@ public abstract class ParametricElement extends Element
 	
 	/** Return the global Stiffness Matrix of this ParametricElement.
 	*/
+	@Override
 	public IMatrix globalStiffnessMatrix(){
 		int numberOfDegreesOfFreedom = this.getNumberOfDegreesOfFreedom();
 		int dominion = myAnalysisModel.getDominion();
@@ -190,13 +192,13 @@ public abstract class ParametricElement extends Element
 		double integrationCoef = 1.0;
 		double detJacobian = 1.0;
 		
-		ListIterator ips = integrationPoints.listIterator();
+		ListIterator<IntegrationPoint> ips = integrationPoints.listIterator();
 		
 int tam = integrationPoints.size();
 System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 		
 		while(ips.hasNext()) {
-			integrationPoint = (IntegrationPoint) ips.next();
+			integrationPoint = ips.next();
 			integrationPointCoords = integrationPoint.getCoords();
 			integrationPointWeight = integrationPoint.getWeights();
 			intFactor = myAnalysisModel.getStiffnessFactor(myShape.getShapeFunction(integrationPointCoords), nodesCoord);
@@ -225,10 +227,10 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 		
 		double[] elmNodeDisplacements = new double[(this.getNumberOfDegreesOfFreedom())];
 		
-		ListIterator nodes = incidence.listIterator();
+		ListIterator<Node> nodes = incidence.listIterator();
 		int j = 0;
 		while(nodes.hasNext()) {
-			Node node = (Node) nodes.next();
+			Node node = nodes.next();
 			
 			for(int i=0; i<6; i++) {
 				if(myAnalysisModel.getValidEquation(i))
@@ -362,12 +364,12 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 				
 		double[][] ipStresses = new double[integrationPoints.size()][(myAnalysisModel.getNumberOfActiveStress())];
 		
-		ListIterator ipts = integrationPoints.listIterator();
+		ListIterator<IntegrationPoint> ipts = integrationPoints.listIterator();
 		int i = 0;
 		while(ipts.hasNext()){
-			integrationPoint = (IntegrationPoint) ipts.next();
+			integrationPoint = ipts.next();
 			for(int j = 0; j < (myAnalysisModel.getNumberOfActiveStress()); j++){
-				ipStresses[i][j] = (double)(this.getPointStress(integrationPoint.getCoords())).getElement(j);
+				ipStresses[i][j] = (this.getPointStress(integrationPoint.getCoords())).getElement(j);
 			}
 			i++;
 		}
@@ -431,7 +433,7 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 	/** Return the list of integrationPoints of this Parametric Element.
 	*@return integrationPoints The arraylist with all integration points of this Parametric Element.
 	*/
-	public ArrayList getIntegrationPointsList()	{
+	public ArrayList<IntegrationPoint> getIntegrationPointsList()	{
 		return integrationPoints;
 	}
 
@@ -754,6 +756,7 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 	/** Returns the reduced equivalent nodal force vector of this Element in the global coords.
 	*@return The reduced equivalent nodal force vector of this Element in the global coords.
 	*/
+	@Override
 	public IVector globalEquivalentForceVector()
 	{
 		ArrayList<PointForce> equivNLoad = new ArrayList<PointForce>();
@@ -772,37 +775,37 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 		//LineForces
 		if(this.getElmLineForcesList().size() != 0)//verifica se a variavel elmLineForce esta vazia
 		{
-			ListIterator lineforces = this.getElmLineForcesList().listIterator();
+			ListIterator<ElementForce> lineforces = this.getElmLineForcesList().listIterator();
 			while(lineforces.hasNext())
 			{
-				ef = (ElementForce) lineforces.next();
+				ef = lineforces.next();
 				parIn = this.getLineEqLoad();//este metodo retorna o tipo apropriado de parIn
-				ListIterator pfs = ef.getPointForcesList().listIterator();
+				ListIterator<PointForce> pfs = ef.getPointForcesList().listIterator();
 				while(pfs.hasNext())
 				{
-					pf = (PointForce) pfs.next();
+					pf = pfs.next();
 					parIn.add(pf);//adiciona o pointforce na lista de parIn
 				}
 
 //parIn.getIntegralF() calcula carregamento nodal equivalente e
 //this.getIntegralValues(parIn) passa o objeto ParametricIntegration para o proprio elemento que sabera qual metodo chamar 
 //de parIn para calcular o carregamento nodal equivalente.
-				ArrayList a = this.getIntegralValues(parIn);
+				ArrayList<PointForce> a = this.getIntegralValues(parIn);
 				Node node;
 				PointForce pf3;
-				ListIterator enlis = a.listIterator();
+				ListIterator<PointForce> enlis = a.listIterator();
 				while(enlis.hasNext())
 				{
-					pf3 = (PointForce) enlis.next();
-					ListIterator nodes = this.getIncidence().listIterator();
+					pf3 = enlis.next();
+					ListIterator<Node> nodes = this.getIncidence().listIterator();
 					int i = 0;
 					while(nodes.hasNext())
 					{
-						node = (Node) nodes.next();
+						node = nodes.next();
 						if(((pf3.getCoord()).x == (node.getCoord()).x) && ((pf3.getCoord()).y == (node.getCoord()).y) && ((pf3.getCoord()).z == (node.getCoord()).z))
 						{
 							PointForce pf4;
-							pf4 = (PointForce) equivNLoad.get(i);
+							pf4 = equivNLoad.get(i);
 							pf4.addForce(pf3.getForces());
 						}
 						i++;
@@ -814,32 +817,32 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 		//SurfaceForces
 		if(this.getElmSurfaceForcesList().size() != 0)
 		{
-			ListIterator surfaceforces = this.getElmSurfaceForcesList().listIterator();
+			ListIterator<ElementForce> surfaceforces = this.getElmSurfaceForcesList().listIterator();
 			while(surfaceforces.hasNext())
 			{
-				ef = (ElementForce) surfaceforces.next();
+				ef = surfaceforces.next();
 					parIn = this.getAreaEqLoad();
-				ListIterator pfs = ef.getPointForcesList().listIterator();
+				ListIterator<PointForce> pfs = ef.getPointForcesList().listIterator();
 				while(pfs.hasNext())
 				{
-					pf = (PointForce) pfs.next();
+					pf = pfs.next();
 					parIn.add(pf);
 				}
 				
-				ArrayList a = getIntegralValues(parIn);
+				ArrayList<PointForce> a = getIntegralValues(parIn);
 				Node node;
 				PointForce pf3;
-				ListIterator pfs2 = a.listIterator();
+				ListIterator<PointForce> pfs2 = a.listIterator();
 				while(pfs2.hasNext()){
-					pf3 = (PointForce) pfs2.next();
-					ListIterator nodes = this.getIncidence().listIterator();
+					pf3 = pfs2.next();
+					ListIterator<Node> nodes = this.getIncidence().listIterator();
 					int i = 0;
 					while(nodes.hasNext())	{
-						node = (Node) nodes.next();
+						node = nodes.next();
 						if(((pf3.getCoord()).x == (node.getCoord()).x) && ((pf3.getCoord()).y == (node.getCoord()).y) && ((pf3.getCoord()).z == (node.getCoord()).z))
 						{
 							PointForce pf4;
-							pf4 = (PointForce) equivNLoad.get(i);
+							pf4 = equivNLoad.get(i);
 							pf4.addForce(pf3.getForces());
 							
 						}
@@ -853,32 +856,32 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 		//VolumeForces
 		if(this.getElmVolumeForcesList().size() != 0)
 		{
-			ListIterator volumeforces = this.getElmVolumeForcesList().listIterator();
+			ListIterator<ElementForce> volumeforces = this.getElmVolumeForcesList().listIterator();
 				while(volumeforces.hasNext())
 			{
-				ef = (ElementForce) volumeforces.next();
+				ef = volumeforces.next();
 				parIn = this.getVolumeEqLoad();
-				ListIterator pfs = ef.getPointForcesList().listIterator();
+				ListIterator<PointForce> pfs = ef.getPointForcesList().listIterator();
 				while(pfs.hasNext())
 					{
-					pf = (PointForce) pfs.next();
+					pf = pfs.next();
 					parIn.add(pf);
 				}
 				
-				ArrayList a = parIn.getIntegralF();
+				ArrayList<PointForce> a = parIn.getIntegralF();
 				Node node;
 				PointForce pf3;
-				ListIterator pfs2 = a.listIterator();
+				ListIterator<PointForce> pfs2 = a.listIterator();
 				while(pfs2.hasNext()){
-					pf3 = (PointForce) pfs2.next();
-					ListIterator nodes = this.getIncidence().listIterator();
+					pf3 = pfs2.next();
+					ListIterator<Node> nodes = this.getIncidence().listIterator();
 					int i = 0;
 					while(nodes.hasNext())	{
-						node = (Node) nodes.next();
+						node = nodes.next();
 						if(((pf3.getCoord()).x == (node.getCoord()).x) && ((pf3.getCoord()).y == (node.getCoord()).y) && ((pf3.getCoord()).z == (node.getCoord()).z))
 						{
 							PointForce pf4;
-							pf4 = (PointForce) equivNLoad.get(i);
+							pf4 = equivNLoad.get(i);
 							pf4.addForce(pf3.getForces());
 							
 						}
@@ -891,7 +894,7 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 		//Reducing Equivalent Force Vector
 		IVector equivF = new IVector(this.getIncidence().size()*myAnalysisModel.getNdf());
 		equivF.zero();
-		ListIterator nodes = this.getIncidence().listIterator();
+		ListIterator<Node> nodes = this.getIncidence().listIterator();
 		int i = 0;
 		int k = 0;
 		while(nodes.hasNext())
@@ -901,7 +904,7 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 			{
 				if(myAnalysisModel.getValidEquation(j))
 				{
-					equivF.setElement(k, (((PointForce)equivNLoad.get(i)).getForce(j)));
+					equivF.setElement(k, ((equivNLoad.get(i)).getForce(j)));
 					k++;
 				}
 			}
@@ -912,6 +915,7 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 	
 //********************************************************************************
 	
+	@Override
 	public IVector internalForces(){
 		
 			int numberOfDegreesOfFreedom = this.getNumberOfDegreesOfFreedom();
@@ -931,9 +935,9 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 			double integrationCoef = 1.0;
 			double detJacobian = 1.0;
 							
-			ListIterator ips = integrationPoints.listIterator();
+			ListIterator<IntegrationPoint> ips = integrationPoints.listIterator();
 			while(ips.hasNext()) {
-				integrationPoint = (IntegrationPoint) ips.next();
+				integrationPoint = ips.next();
 				IVector f = new IVector(numberOfDegreesOfFreedom);
 				integrationPointCoords = integrationPoint.getCoords();	
 				integrationPointWeight = integrationPoint.getWeights();
@@ -985,9 +989,9 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 	public IMatrix mountN(){
 		
 	    IMatrix N = new IMatrix(0,0);
-		ListIterator ElmGaussPts = this.getIntegrationPointsList().listIterator();
+		ListIterator<IntegrationPoint> ElmGaussPts = this.getIntegrationPointsList().listIterator();
 		while (ElmGaussPts.hasNext()){
-			IntegrationPoint ip = (IntegrationPoint)ElmGaussPts.next();
+			IntegrationPoint ip = ElmGaussPts.next();
 			System.out.println("ip"+ip);
 			N = this.getAnalysisModel().mountMatrixN(this.getShape().getShapeFunction(ip.getCoords()));
 			System.out.println("this.getShape()"+this.getShape());
@@ -1002,10 +1006,10 @@ System.out.println("tamanho da lista de pontos de Gauss :"+tam);
 	
 	public IVector mountCoords(){
 	    IVector coords = new IVector(this.getAnalysisModel().getNdf()*this.getIncidence().size());
-	    ListIterator nodes = this.getIncidence().listIterator();
+	    ListIterator<Node> nodes = this.getIncidence().listIterator();
 		int cont = 0;
 		while(nodes.hasNext()){
-			Node no = (Node)nodes.next();
+			Node no = nodes.next();
 			coords.setElement(cont,no.getCoord().x);
 			cont++;
 			coords.setElement(cont,no.getCoord().y);

@@ -58,6 +58,7 @@ public class FrameElement extends Element {
 
 	/** Updates all variables of this element based on the nodal variables state.
 	*/
+	@Override
 	public void update(){
 		
 	}
@@ -65,20 +66,23 @@ public class FrameElement extends Element {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#getElmCoefficient()
      */
-    public double getElmCoefficient(){
+    @Override
+	public double getElmCoefficient(){
     	return 1;
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
      */
-    public void addDegeneration(Degeneration dg){
+    @Override
+	public void addDegeneration(Degeneration dg){
         this.degenerations.add(dg);
     }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#initDegeneration()
      */
+	@Override
 	public void initDegenerations(){
 		
 	}
@@ -182,13 +186,13 @@ public class FrameElement extends Element {
 		int ndf = this.getNumberOfDegreesOfFreedom();
 		boolean[] lib = new boolean[ndf];
 		
-		ElementNode en = (ElementNode)incidence.get(0);
+		ElementNode en = incidence.get(0);
 		if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
 			for(int i=0; i<ndf/2; i++){
 				lib[i]= en.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(i);
 			}
 		}
-		en = (ElementNode)incidence.get(1);
+		en = incidence.get(1);
 		if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
 			for(int i=ndf/2; i<ndf; i++){
 				lib[i]= en.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(i);
@@ -205,13 +209,13 @@ public class FrameElement extends Element {
 		int ndf = this.getNumberOfDegreesOfFreedom();
 		double[] eqForce = new double[ndf];
 		
-		ElementNode en = (ElementNode)incidence.get(0);
+		ElementNode en = incidence.get(0);
 		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
 			for(int i=0; i<ndf/2; i++){
 				eqForce[i]= en.getElementNodeValues(ElementNode.INITIAL_EQ_NODAL_FORCE).getDoublePointValue(i);
 			}
 		}
-		en = (ElementNode)incidence.get(1);
+		en = incidence.get(1);
 		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
 			for(int i=ndf/2; i<ndf; i++){
 				eqForce[i]= en.getElementNodeValues(ElementNode.INITIAL_EQ_NODAL_FORCE).getDoublePointValue(i);
@@ -228,13 +232,13 @@ public class FrameElement extends Element {
 		int ndf = this.getNumberOfDegreesOfFreedom();
 		IVector preDisp = new IVector(ndf);
 		
-		ElementNode en = (ElementNode)incidence.get(0);
+		ElementNode en = incidence.get(0);
 		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
 			for(int i=0; i<ndf/2; i++){
 				preDisp.setElement(i, en.getElementNodeValues(ElementNode.INITIAL_EQ_NODAL_FORCE).getDoublePointValue(i));
 			}
 		}
-		en = (ElementNode)incidence.get(1);
+		en = incidence.get(1);
 		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
 			for(int i=ndf/2; i<ndf; i++){
 				preDisp.setElement(i, en.getElementNodeValues(ElementNode.INITIAL_EQ_NODAL_FORCE).getDoublePointValue(i));

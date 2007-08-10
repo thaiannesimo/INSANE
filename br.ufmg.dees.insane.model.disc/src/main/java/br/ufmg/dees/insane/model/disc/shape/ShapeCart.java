@@ -44,8 +44,10 @@ public abstract class ShapeCart extends Shape implements java.io.Serializable {
 	*@param g The array containing the coordinates which the shape function will be evalueted.
 	*@return The IVector containing the values of shape function evalueted in provided points.
 	*/
+	@Override
 	public IVector getShapeFunction(double[] g){return null;};
 	
+	@Override
 	public abstract IVector getShapeFunction(FrameElement elm, double a);
 	
 //********************************************************************************
@@ -54,8 +56,10 @@ public abstract class ShapeCart extends Shape implements java.io.Serializable {
 	*@param g The array containing the coordinates which the shape function will be evalueted.
 	*@return The IMatrix containing the values of shape function derived in and evalueted in provided points.
 	*/
+	@Override
 	public IMatrix getDerivedShapeFunction(double[] g){return null;};
 	
+	@Override
 	public abstract IVector getDerivedShapeFunction(FrameElement elm, double a);
 	
 //********************************************************************************
@@ -63,6 +67,7 @@ public abstract class ShapeCart extends Shape implements java.io.Serializable {
 	/** Return the IMatrix containing nodal coordinates of this shape in natural system.
 	*@return natCoords The IMatrix with nodal coordinates of this shape in natural system.
 	*/
+	@Override
 	public IMatrix getNaturalNodalCoords(){return null;};
 	
 //********************************************************************************

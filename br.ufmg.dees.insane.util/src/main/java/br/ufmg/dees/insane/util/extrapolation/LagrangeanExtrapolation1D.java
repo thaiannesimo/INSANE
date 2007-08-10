@@ -60,7 +60,8 @@ public class LagrangeanExtrapolation1D extends LagrangeanExtrapolation{
      * @param p The natural coords.
      * @return fiQsi The matrix with qsi terms.
      */
-    protected IMatrix fi(INaturalCoords p){
+    @Override
+	protected IMatrix fi(INaturalCoords p){
         IMatrix fi = fiQsi(p);
         return fi;
     }

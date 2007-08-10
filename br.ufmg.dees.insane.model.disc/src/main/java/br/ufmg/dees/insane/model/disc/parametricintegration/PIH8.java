@@ -54,6 +54,7 @@ public class PIH8 extends Volume
 	/** Return the integration order of this PIH8.
 	*@return the integration order of this PIH8.
 	*/
+	@Override
 	public int getIntegrationOrder()
 	{
 		return 2;
@@ -64,6 +65,7 @@ public class PIH8 extends Volume
 	/** Return the integration points of this Equivalent Nodal Load.
 	*@return the integration points of this Equivalent Nodal Load.
 	*/
+	@Override
 	protected ArrayList<IntegrationPoint> getIntegrationPoints()
 	{
 		ArrayList<IntegrationPoint> integrationPoints = new ArrayList<IntegrationPoint>();

@@ -43,7 +43,7 @@ public class Anisotropic implements Material
     private String label = "Anisotropic";
     
     /** The values of this Material. */
-    protected HashMap materialValues;
+    protected HashMap<String, Double> materialValues;
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt()
@@ -135,7 +135,7 @@ public class Anisotropic implements Material
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
      */
-    public HashMap getMaterialValues() {
+    public HashMap<String, Double> getMaterialValues() {
         return this.materialValues;
     }
 

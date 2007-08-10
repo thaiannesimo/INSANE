@@ -199,8 +199,8 @@ public class CrackInterior extends EnrichmentItem {
 			// Verifies the crack tip is inside the interacted element.
 			tip = tips.next();
 			for(int i=0; i<interactedElems.size(); i++){
-				if(tip.interactsWith((XFEMElement)interactedElems.get(i))){
-					tipElem = (XFEMElement) interactedElems.get(i);
+				if(tip.interactsWith(interactedElems.get(i))){
+					tipElem = interactedElems.get(i);
 					i = interactedElems.size();
 				}
 			}
@@ -215,7 +215,7 @@ public class CrackInterior extends EnrichmentItem {
 				Collection<XFEMElement> neighbors = new HashSet<XFEMElement>(allNeighbors);
 				List<XFEMElement> interactedNeighbors = new ArrayList<XFEMElement>(neighbors);
 				for(int j=0; j<interactedNeighbors.size(); j++){
-					XFEMElement e = (XFEMElement) interactedNeighbors.get(j);
+					XFEMElement e = interactedNeighbors.get(j);
 					if(tip.interactsWith(e)){
 						tipElem = e;
 						j = interactedNeighbors.size();
@@ -232,7 +232,7 @@ public class CrackInterior extends EnrichmentItem {
 				IPoint3d p = new IPoint3d(x,y);
 				for(int k=0; k<interactedElems.size(); k++){
 					if(interactedElems.get(k).isOnEdge(p)){
-						tipElem = (XFEMElement) interactedElems.get(k);
+						tipElem = interactedElems.get(k);
 						k = interactedElems.size();
 					}
 				}

@@ -21,6 +21,7 @@ public class TriangularThinPlate extends ThinPlateElement{
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#initDegeneration()
      */
+	@Override
 	public void initDegenerations()
 	{
 		int k = 1;
@@ -36,8 +37,8 @@ public class TriangularThinPlate extends ThinPlateElement{
 			representation.setWeight(ip.getWeight(cont-1,i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
-			((Degeneration)this.getDegenerations().get(k-1)).setRepresentation(representation);
-            ((Degeneration)this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+			(this.getDegenerations().get(k-1)).setRepresentation(representation);
+            (this.getDegenerations().get(k-1)).setLabel("IP-"+k);
             k++;
 		}
 	}
@@ -46,6 +47,7 @@ public class TriangularThinPlate extends ThinPlateElement{
 	*@param point The natural coordinates of the point.
 	*@return The IVector containing the cartesian coordinates of a point.
 	*/
+	@Override
 	public IVector getCartesianPointCoords(double[] point) {
 		Shape shp = new T3();
 	    IMatrix MatrixN = this.analysisModel.getGeometricOperator(shp.getShapeFunction(point,this.getCartesianNodalCoordsMatrix()));

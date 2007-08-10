@@ -42,6 +42,7 @@ public class MZC extends ShapeC1 {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getShapeFunction(double[], IMatrix)
      */
+	@Override
 	public IVector getShapeFunction(double[] g, IMatrix cN)
     {
 		IMatrix J = this.getJacobian(getDerivedShapeFunction(g,cN),cN);
@@ -91,6 +92,7 @@ public class MZC extends ShapeC1 {
 	/* Utilizado as 1as. derivadas do elemento Q4, uma vez que este elemento
 	 * deve ser utilizado somente na forma retangular.
 	 */
+	@Override
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 		double a = g[0];
 		double b = g[1];
@@ -127,6 +129,7 @@ public class MZC extends ShapeC1 {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getSecondDerivedShapeFunction(double[], IMatrix)
      */
+	@Override
 	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
 
 		IMatrix J = this.getJacobian(getDerivedShapeFunction(g,cN),cN);
@@ -204,7 +207,8 @@ public class MZC extends ShapeC1 {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getNaturalNodalCoords()
      */
-    public IMatrix getNaturalNodalCoords() {
+    @Override
+	public IMatrix getNaturalNodalCoords() {
     	IMatrix natCoords = new IMatrix(2,4);
     	
     	//coordenadas naturais de xi
@@ -226,7 +230,8 @@ public class MZC extends ShapeC1 {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getType()
      */
-    public String getType() {
+    @Override
+	public String getType() {
         return "MZC";
     }
     

@@ -53,6 +53,7 @@ public class Q9 extends Shape2D
 	*@param g The vector containing the coordinates which the shape function will be evalueted.
 	*@return The IVector containing the values of shape function evalueted in provided points.
 	*/
+	@Override
 	public IVector getShapeFunction(double[] g) 
 	{
 		double a = g[0];
@@ -89,6 +90,7 @@ public class Q9 extends Shape2D
 	*@param g The vector containing the coordinates which the shape function will be evalueted.
 	*@return The IMatrix containing the values of shape function derived in xi and eta evalueted in provided points.
 	*/
+	@Override
 	public IMatrix getDerivedShapeFunction(double[] g) 
 	{
 		double a = g[0]; //g[0] refere-se a coordenada xi
@@ -146,6 +148,7 @@ public class Q9 extends Shape2D
 	/** Return the IMatrix containing nodal coordinates of this shape in natural system.
 	*@return natCoords The IMatrix with nodal coordinates of this shape in natural system.
 	*/
+	@Override
 	public IMatrix getNaturalNodalCoords()
 	{
 		IMatrix natCoords = new IMatrix(2,9);

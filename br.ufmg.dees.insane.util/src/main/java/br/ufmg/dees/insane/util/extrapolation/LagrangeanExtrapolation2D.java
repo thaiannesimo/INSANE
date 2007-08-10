@@ -75,7 +75,8 @@ public class LagrangeanExtrapolation2D extends LagrangeanExtrapolation{
      * @param p The natural coords.
      * @return fi The matrix with the polynomial terms.
      */
-    protected IMatrix fi(INaturalCoords p){
+    @Override
+	protected IMatrix fi(INaturalCoords p){
         int num = this.naturalCoords.size();
         int numCont = (int)Math.sqrt(this.naturalCoords.size());
     	IMatrix fi = new IMatrix(1,num);

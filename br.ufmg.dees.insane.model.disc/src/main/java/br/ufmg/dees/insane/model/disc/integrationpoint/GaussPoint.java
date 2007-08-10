@@ -92,6 +92,7 @@ public class GaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the gauss coord xi of this GaussPoint .*/
+	@Override
 	public double getCoord1()
 	{ 
 		return (coord_1);
@@ -101,6 +102,7 @@ public class GaussPoint extends IntegrationPoint
 	*@param a The integration order wich this GaussPoint will be used.
 	*@param b The number of GaussPoint.
 	*/
+	@Override
 	public void setCoord1(int a, int b)
 	{
 		coord_1 = gaussCoords[a][b];
@@ -110,6 +112,7 @@ public class GaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the gauss coord eta of this GaussPoint .*/
+	@Override
 	public double getCoord2()
 	{ 
 		return (coord_2);
@@ -119,6 +122,7 @@ public class GaussPoint extends IntegrationPoint
 	*@param a The integration order wich this GaussPoint will be used.
 	*@param b The number of GaussPoint.
 	*/
+	@Override
 	public void setCoord2(int a, int b)
 	{
 		coord_2 = gaussCoords[a][b];
@@ -128,6 +132,7 @@ public class GaussPoint extends IntegrationPoint
 //********************************************************************************		
 	
 	/** Returns the gauss coord zeta of this GaussPoint .*/
+	@Override
 	public double getCoord3()
 	{
 		return (coord_3);
@@ -137,6 +142,7 @@ public class GaussPoint extends IntegrationPoint
 	*@param a The integration order wich this GaussPoint will be used.
 	*@param b The number of GaussPoint.
 	*/
+	@Override
 	public void setCoord3(int a, int b)
 	{
 		coord_3 = gaussCoords[a][b];
@@ -146,6 +152,7 @@ public class GaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the gauss coord of this GaussPoint .*/
+	@Override
 	public double getCoord4()
 	{
 		return coord_4;
@@ -155,11 +162,13 @@ public class GaussPoint extends IntegrationPoint
 	*@param a The integration order wich this GaussPoint will be used.
 	*@param b The number of GaussPoint.
 	*/
+	@Override
 	public void setCoord4(int a, int b) {}
 	
 //********************************************************************************
 	
 	/** Returns the product of gauss weights related to this GaussPoint .*/
+	@Override
 	public double getWeights()
 	{
 		return (weight1 * weight2 * weight3);
@@ -171,6 +180,7 @@ public class GaussPoint extends IntegrationPoint
 	*@param a The integration order wich this GaussPoint will be used.
 	*@param b The number of GaussPoint
 	*/
+	@Override
 	public void setWeight1(int a, int b)
 	{
 		weight1 = gaussWeights[a][b];
@@ -182,6 +192,7 @@ public class GaussPoint extends IntegrationPoint
 	*@param a The integration order wich this GaussPoint will be used.
 	*@param b The number of GaussPoint
 	*/
+	@Override
 	public void setWeight2(int a, int b)
 	{
 		weight2 = gaussWeights[a][b];
@@ -193,6 +204,7 @@ public class GaussPoint extends IntegrationPoint
 	*@param a The integration order wich this GaussPoint will be used.
 	*@param b The number of GaussPoint
 	*/
+	@Override
 	public void setWeight3(int a, int b)
 	{
 		weight3 = gaussWeights[a][b];
@@ -200,8 +212,10 @@ public class GaussPoint extends IntegrationPoint
 	
 //********************************************************************************
 	
+	@Override
 	public void setWeight4(int a, int b) {};
 	
+	@Override
 	public void setWeight(int a, int b) {};
 	
 //********************************************************************************

@@ -281,8 +281,8 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		ListIterator<ElementForce> bfs = ((ArrayList)elm.getElementValues().get(FrameElement.ELM_LINE_FORCES)).listIterator();
 		while (bfs.hasNext()) {
 			bf = bfs.next();
-			pf1 = (PointForce) bf.getPointForcesList().get(0);
-			pf2 = (PointForce) bf.getPointForcesList().get(1);
+			pf1 = bf.getPointForcesList().get(0);
+			pf2 = bf.getPointForcesList().get(1);
 			
 			//Setting the values of the vectors a and b (lEFV = IntegratedShapeFunctionMultX * a + IntegratedShapeFunction * b)
 			for (int i=0; i<ndfByNode; i++) {

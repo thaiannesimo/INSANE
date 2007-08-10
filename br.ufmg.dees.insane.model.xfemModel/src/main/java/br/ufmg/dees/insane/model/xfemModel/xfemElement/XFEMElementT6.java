@@ -56,14 +56,17 @@ public class XFEMElementT6 extends XFEMTriangular {
 		// TODO Auto-generated constructor stub
 	}
 	
+	@Override
 	public int getNbFaces(){
 		return 3;
 	}
 	
+	@Override
 	public int getNbNodesFace(){
 		return 3;
 	}
 		
+	@Override
 	public ArrayList<ElementNode> getCCWIncidence(){
 //		setting aside initial node from XFEMElement incidence. Initial node is picked up
 //		like follows: the initial node is sorted if it has minor "x" coordinate between
@@ -123,8 +126,8 @@ public class XFEMElementT6 extends XFEMTriangular {
 			yCentroid += auxNo.getY();
 			zCentroid += auxNo.getZ();
 		}
-		IPoint3d elementCentroid = new IPoint3d(xCentroid/(double)nbNodes,
-					 yCentroid/(double)nbNodes,zCentroid/(double)nbNodes);
+		IPoint3d elementCentroid = new IPoint3d(xCentroid/nbNodes,
+					 yCentroid/nbNodes,zCentroid/nbNodes);
 		IVector centroidVector = new IVector(elementCentroid.getCoords());
 		IVector auxCentroidVector = new IVector(3);
 		auxCentroidVector.zero();
@@ -165,6 +168,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		return ccwIncidence;
 	}
 	
+	@Override
 	public String[] getCCWIncidenceString(){
 		
 		int i=0;
@@ -181,6 +185,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		return ccwIncid;
 	}
 	
+	@Override
 	public String[] getIncidenceString(){
 		
 		int i=0;
@@ -197,6 +202,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		return ccwIncid;
 	}
 	
+	@Override
 	public void setCCWIncidence(){
 		
 		ArrayList<ElementNode> inciden = this.getCCWIncidence();
@@ -209,6 +215,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 	 * Gets the area of this Element.
 	 * @return Returns the area of this Element.
 	 */
+	@Override
 	public double getMyArea() {
 		// TODO Auto-generated method stub
 		//this.setCCWIncidence();
@@ -267,12 +274,12 @@ public class XFEMElementT6 extends XFEMTriangular {
 		for(int i=0; i<pts.size(); i++){
 			Segment s = new Segment();
 			if(i<(pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(i+1));
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(i+1));
 			}
 			if(i == (pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(0));	
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(0));	
 			}
 			double x = s.getSecondPoint().getX()-s.getFirstPoint().getX();
 			double y = s.getSecondPoint().getY()-s.getFirstPoint().getY();

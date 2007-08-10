@@ -91,85 +91,99 @@ public class ElementNode extends Node implements java.io.Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.node.Node#cleanResults()
      */
-    public void cleanResults() {
+    @Override
+	public void cleanResults() {
         this.getNode().cleanResults();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.node.Node#getAngle()
      */
-    public double getAngle() {
+    @Override
+	public double getAngle() {
         return this.getNode().getAngle();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.IPoint3d#getCoords()
      */
-    public double[] getCoords() {
+    @Override
+	public double[] getCoords() {
         return this.getNode().getCoords();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.node.Node#getLabel()
      */
-    public String getLabel() {
+    @Override
+	public String getLabel() {
         return this.getNode().getLabel();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.node.Node#getNodeValues(java.lang.String)
      */
-    public PointValues getNodeValues(String key) {
+    @Override
+	public PointValues getNodeValues(String key) {
         return this.getNode().getNodeValues(key);
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.node.Node#getPoint()
      */
-    public IPoint3d getPoint() {
+    @Override
+	public IPoint3d getPoint() {
         return this.getNode().getPoint();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.IPoint3d#getX()
      */
-    public double getX() {
+    @Override
+	public double getX() {
         return this.getNode().getX();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.IPoint3d#getY()
      */
-    public double getY() {
+    @Override
+	public double getY() {
         return this.getNode().getY();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.IPoint3d#getZ()
      */
-    public double getZ() {
+    @Override
+	public double getZ() {
         return this.getNode().getZ();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.node.Node#nodeValuesContainsKey(java.lang.String)
      */
-    public boolean nodeValuesContainsKey(String key) {
+    @Override
+	public boolean nodeValuesContainsKey(String key) {
         return this.getNode().nodeValuesContainsKey(key);
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.node.Node#setAngle(double)
      */
-    public void setAngle(double a) {
+    @Override
+	public void setAngle(double a) {
         this.getNode().setAngle(a);
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.node.Node#setLabel(java.lang.String)
      */
-    public void setLabel(String a) {
+    @Override
+	public void setLabel(String a) {
         this.getNode().setLabel(a);
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.node.Node#setNodeValues(java.lang.String, br.ufmg.dees.insane.util.PointValues)
      */
-    public void setNodeValues(String key, PointValues pv) {
+    @Override
+	public void setNodeValues(String key, PointValues pv) {
         this.getNode().setNodeValues(key, pv);
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.node.Node#setPoint(br.ufmg.dees.insane.util.IPoint3d)
      */
-    public void setPoint(IPoint3d a) {
+    @Override
+	public void setPoint(IPoint3d a) {
         this.getNode().setPoint(a);
     }
 

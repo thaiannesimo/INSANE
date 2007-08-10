@@ -49,7 +49,8 @@ public class VeubekeKirchhoffPlate extends KirchhoffPlate implements Serializabl
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getShapeMatrix(br.ufmg.dees.insane.util.IVector)
      */
-    public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
+    @Override
+	public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
         IMatrix matrixN = new IMatrix(1, n.getSize());
         matrixN.setZero();
         for(int i = 0; i < n.getSize(); i++){
@@ -61,13 +62,15 @@ public class VeubekeKirchhoffPlate extends KirchhoffPlate implements Serializabl
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getType()
      */
-    public String getLabel() {
+    @Override
+	public String getLabel() {
         return "VeubekeKirchhoffPlate";
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getTransformationMatrix(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
      */
+	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     	IMatrix transf = new IMatrix(16,16);
     	transf.setIdentity();
@@ -116,6 +119,7 @@ public class VeubekeKirchhoffPlate extends KirchhoffPlate implements Serializabl
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
 	 */
+	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
 		IMatrix B = new IMatrix(3,16);
 		return B;

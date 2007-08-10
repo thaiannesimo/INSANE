@@ -191,7 +191,7 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The Node in the specified position of the incidence of this Element.
 	 */
 	public ElementNode getNode(int a) {
-		return ((ElementNode) incidence.get(a));
+		return (incidence.get(a));
 	};
 	
 	/** 
@@ -456,7 +456,7 @@ public abstract class Element implements java.io.Serializable {
 		int i = 0;
         while (dofLabels.hasNext()) {
         	dofLabels.next();
-        	this.getNode(i).init((PointValues)nodalDOFlabels.get(i));
+        	this.getNode(i).init(nodalDOFlabels.get(i));
         	i++;
         }
 	}
@@ -514,7 +514,7 @@ public abstract class Element implements java.io.Serializable {
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix T = analysisModel.getTransformationMatrix(Shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()),this.getCartesianNodalCoordsMatrix()); 
 		IMatrix matrixB = analysisModel.getInternalVariableOperator(Shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), Shape.getSecondDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), Shape.getShapeFunction(a,this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
-		matrixB = ((Degeneration)this.degenerations.get(0)).internalVariableOperatorModifier(matrixB);
+		matrixB = (this.degenerations.get(0)).internalVariableOperatorModifier(matrixB);
 		return (matrixB.mul(T.mul(displ)));
 	}
 	
@@ -526,7 +526,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public IVector getPointDualInternalVariables(double[] a) throws Exception {
 //		return (((Degeneration)degenerations.get(0)).mountCs().mul(this.getPointInternalVariables(a)));
-		return (((Degeneration)degenerations.get(0)).mountDualInternalVariableVector(this.getPointInternalVariables(((a)))));
+		return ((degenerations.get(0)).mountDualInternalVariableVector(this.getPointInternalVariables(((a)))));
 	}
 	
 	/** 
@@ -580,7 +580,7 @@ public abstract class Element implements java.io.Serializable {
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
 		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfInternalVariables(),this.degenerations.size());
 		for (int i = 0; i < this.degenerations.size(); i++) {
-			Degeneration dg = ((Degeneration)this.degenerations.get(i));
+			Degeneration dg = (this.degenerations.get(i));
 			coords.add(dg.getRepresentation().getNaturalcoords());
 			IVector iv = this.getPointInternalVariables(dg);
 			for (int j = 0; j < iv.getSize(); j++) {
@@ -606,7 +606,7 @@ public abstract class Element implements java.io.Serializable {
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
 		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfInternalVariables(),this.degenerations.size());
 		for (int i = 0; i < this.degenerations.size(); i++) {
-			Degeneration dg = ((Degeneration)this.degenerations.get(i));
+			Degeneration dg = (this.degenerations.get(i));
 			coords.add(dg.getRepresentation().getNaturalcoords());
 			IVector iv = this.getPointDualInternalVariables(dg.getRepresentation().getNaturalcoords().toDouble());
 			for (int j = 0; j < iv.getSize(); j++) {

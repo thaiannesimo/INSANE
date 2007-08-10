@@ -206,30 +206,6 @@ public class LinearPlasticIsotropic implements Material, Serializable {
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt14(double)
-     */
-    private double getPt14(double e14) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt15(double)
-     */
-    private double getPt15(double e15) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt16(double)
-     */
-    private double getPt16(double e16) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt21(double)
      */
     private double getPt21(double e21) {
@@ -261,30 +237,6 @@ public class LinearPlasticIsotropic implements Material, Serializable {
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt24(double)
-     */
-    private double getPt24(double e24) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt25(double)
-     */
-    private double getPt25(double e25) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt26(double)
-     */
-    private double getPt26(double e26) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt31(double)
      */
     private double getPt31(double e31) {
@@ -313,55 +265,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
             x=zero;
             }
         return x;
-        }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt34(double)
-     */
-    private double getPt34(double e34) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt35(double)
-     */
-    private double getPt35(double e35) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt36(double)
-     */
-    private double getPt36(double e36) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt41(double)
-     */
-    private double getPt41(double e41) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt42(double)
-     */
-    private double getPt42(double e42) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt43(double)
-     */
-    private double getPt43(double e43) {
-        
-        return zero;
-    }
+	}
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt44(double)
@@ -384,30 +288,6 @@ public class LinearPlasticIsotropic implements Material, Serializable {
     private double getPt46(double e46) {
         
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt51(double)
-     */
-    private double getPt51(double e51) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt52(double)
-     */
-    private double getPt52(double e52) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt53(double)
-     */
-    private double getPt53(double e53) {
-        
-        return zero;
     }
 
     /* (non-Javadoc)
@@ -434,30 +314,6 @@ public class LinearPlasticIsotropic implements Material, Serializable {
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt61(double)
-     */
-    private double getPt61(double e61) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt62(double)
-     */
-    private double getPt62(double e62) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt63(double)
-     */
-    private double getPt63(double e63) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt64(double)
      */
     private double getPt64(double e64) {
@@ -478,7 +334,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPt66(double e66) {
         return this.getMaterialValues(this.SHEAR_MODULUS).doubleValue();
-        }
+	}
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
@@ -564,30 +420,6 @@ public class LinearPlasticIsotropic implements Material, Serializable {
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs14(double)
-     */
-    private double getPs14(double e14) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs15(double)
-     */
-    private double getPs15(double e15) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs16(double)
-     */
-    private double getPs16(double e16) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs21(double)
      */
     private double getPs21(double e21) {
@@ -616,30 +448,6 @@ public class LinearPlasticIsotropic implements Material, Serializable {
      */
     private double getPs23(double e23) {
         return this.getMaterialValues(this.POISSON).doubleValue();
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs24(double)
-     */
-    private double getPs24(double e24) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs25(double)
-     */
-    private double getPs25(double e25) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs26(double)
-     */
-    private double getPs26(double e26) {
-        
-        return zero;
     }
 
     /* (non-Javadoc)
@@ -674,54 +482,6 @@ public class LinearPlasticIsotropic implements Material, Serializable {
         }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs34(double)
-     */
-    private double getPs34(double e34) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs35(double)
-     */
-    private double getPs35(double e35) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs36(double)
-     */
-    private double getPs36(double e36) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs41(double)
-     */
-    private double getPs41(double e41) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs42(double)
-     */
-    private double getPs42(double e42) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs43(double)
-     */
-    private double getPs43(double e43) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs44(double)
      */
     private double getPs44(double e44) {
@@ -745,30 +505,6 @@ public class LinearPlasticIsotropic implements Material, Serializable {
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs51(double)
-     */
-    private double getPs51(double e51) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs52(double)
-     */
-    private double getPs52(double e52) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs53(double)
-     */
-    private double getPs53(double e53) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs54(double)
      */
     private double getPs54(double e54) {
@@ -789,30 +525,6 @@ public class LinearPlasticIsotropic implements Material, Serializable {
     private double getPs56(double e56) {
         
     	return this.getMaterialValues(this.SHEAR_FACTOR).doubleValue();
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs61(double)
-     */
-    private double getPs61(double e61) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs62(double)
-     */
-    private double getPs62(double e62) {
-        
-        return zero;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs63(double)
-     */
-    private double getPs63(double e63) {
-        
-        return zero;
     }
 
     /* (non-Javadoc)
@@ -882,7 +594,7 @@ public class LinearPlasticIsotropic implements Material, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
      */
-    public HashMap getMaterialValues() {
+    public HashMap<String, Double> getMaterialValues() {
         return this.materialValues;
     }
 

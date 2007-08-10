@@ -41,7 +41,8 @@ public class HermiteL2Test extends TestCase {
     /*
      * @see TestCase#setUp()
      */
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
         hl2 = new HermiteL2();
         a = new double[1];
         a[0]=-1;

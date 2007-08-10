@@ -51,6 +51,7 @@ public class CKZProblemDriver extends KirchhoffThinPlate implements Serializable
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
 	 */
+	@Override
 	public IMatrix getC(Element e) {
 	    int numberOfDegreesOfFreedom = ((ThinPlateElement)e).getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);

@@ -45,7 +45,8 @@ public class EulerPointTest extends TestCase {
     /*
      * @see TestCase#setUp()
      */
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
         tp= new EulerPoint();
         coord = new IVector(3);
         coord.setElement(0,1.0);

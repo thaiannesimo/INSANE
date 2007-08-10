@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.IMatrix;
  * A class mounts the stiffness matrix of one isotropic element MZC
  * (rectangular plate-bending element nonconforming of 
  * four node developed by Melosh, Zienkiewicz and Cheung), 
- * according to: Onãte, E. - Calculo de Estructuras por el Metodo
+ * according to: Onï¿½te, E. - Calculo de Estructuras por el Metodo
  * de Elementos Finitos, CIMNE, 1995.
  * K = D * ( K1 + K2 + K3 + K4 )
  *
@@ -50,6 +50,7 @@ public class MZCProblemDriver extends KirchhoffThinPlate implements Serializable
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
 	 */
+	@Override
 	public IMatrix getC(Element e) {
 	    int numberOfDegreesOfFreedom = ((ThinPlateElement)e).getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);

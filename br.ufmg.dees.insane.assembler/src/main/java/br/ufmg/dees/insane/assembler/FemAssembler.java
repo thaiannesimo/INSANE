@@ -34,6 +34,7 @@ import java.util.Set;
 
 import br.ufmg.dees.insane.model.femModel.Model;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
@@ -42,6 +43,7 @@ import br.ufmg.dees.insane.util.LoadCombination;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 
 /**
@@ -146,10 +148,10 @@ public class FemAssembler implements Assembler, Serializable {
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 		k.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext())
 		{
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -178,10 +180,10 @@ public class FemAssembler implements Assembler, Serializable {
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXu(),this.getSizeOfXp());
 		k.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext())
 		{
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -208,9 +210,9 @@ public class FemAssembler implements Assembler, Serializable {
 	public IMatrix getCpp() throws Exception{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
 		k.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -235,9 +237,9 @@ public class FemAssembler implements Assembler, Serializable {
 	public IMatrix getCuu() throws Exception{
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		kr.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -253,9 +255,9 @@ public class FemAssembler implements Assembler, Serializable {
 		}
 		
 		//Adding nodal stiffness to model's stiffness matrix
-		ListIterator nodes = femModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			Node node = (Node) nodes.next();
+			Node node = nodes.next();
 			if (node.nodeValuesContainsKey("COEFICIENTS_C")) {
 				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
 					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
@@ -273,9 +275,9 @@ public class FemAssembler implements Assembler, Serializable {
 	 */
 	public void setXu(IVector Xu){
 	    Node node;
-		ListIterator nodes = femModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext()){
-			node = (Node) nodes.next();
+			node = nodes.next();
 			for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
 				if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0)
 					node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i,Xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)-1));
@@ -289,10 +291,10 @@ public class FemAssembler implements Assembler, Serializable {
 	public IVector getXu(){
 		IVector aux = new IVector (this.getSizeOfXu());
         aux.zero();
-		ListIterator nodes = femModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		int j = 0;
 		while (nodes.hasNext()) {
-			Node node = (Node)nodes.next();
+			Node node = nodes.next();
             if(node.nodeValuesContainsKey(Node.STATE_VARIABLE)){
                 for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
                     if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)>0) {
@@ -310,10 +312,10 @@ public class FemAssembler implements Assembler, Serializable {
 	 */
 	public void setXp()
 	{
-		ListIterator nodes = femModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext())
 		{
-			Node node = (Node) nodes.next();
+			Node node = nodes.next();
 			if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)&& node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
 			    for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++)
 				{
@@ -329,10 +331,10 @@ public class FemAssembler implements Assembler, Serializable {
 	public IVector getXp()
 	{
 		IVector pdv = new IVector(this.getSizeOfXp());
-		ListIterator nodes = femModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext())
 		{
-			Node node = (Node) nodes.next();
+			Node node = nodes.next();
 //			  Storing nodes' equivalent DualVariable vector to model's prescribed X vector
 				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++)
 				{
@@ -356,9 +358,9 @@ public class FemAssembler implements Assembler, Serializable {
      */
     public IVector getNp(){
         IVector pr = new IVector(this.getSizeOfXu());
-        ListIterator nodes = femModel.getNodesList().listIterator();
+        ListIterator<Node> nodes = femModel.getNodesList().listIterator();
         while (nodes.hasNext()) {
-            Node node = (Node) nodes.next();
+            Node node = nodes.next();
             if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)){
             for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
                 if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
@@ -376,10 +378,10 @@ public class FemAssembler implements Assembler, Serializable {
 	public void setNu(IVector Ru)
 	{
 		Node node;
-		ListIterator nodes = femModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext())
 		{
-			node = (Node) nodes.next();
+			node = nodes.next();
 			for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++)
 			{
 				if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0){
@@ -396,9 +398,9 @@ public class FemAssembler implements Assembler, Serializable {
      */
     public IVector getNu(){
         IVector pr = new IVector(this.getSizeOfXp());
-        ListIterator nodes = femModel.getNodesList().listIterator();
+        ListIterator<Node> nodes = femModel.getNodesList().listIterator();
         while (nodes.hasNext()) {
-            Node node = (Node) nodes.next();
+            Node node = nodes.next();
             if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)){
             for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
                 if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
@@ -417,9 +419,9 @@ public class FemAssembler implements Assembler, Serializable {
 	public IVector getEp(){
 		IVector efv = new IVector(this.getSizeOfXu());
 		efv.zero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IVector e = element.getE();
 			//Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
@@ -440,10 +442,10 @@ public class FemAssembler implements Assembler, Serializable {
 	{
 		IVector refv = new IVector(this.getSizeOfXp());
 		refv.zero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext())
 		{
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IVector e = element.getE();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -465,9 +467,9 @@ public class FemAssembler implements Assembler, Serializable {
 	public IVector getFp() throws MismatchedSizeException, Exception{
 	    IVector efv = new IVector(this.getSizeOfXu());
 	    efv.zero();
-	    ListIterator elements = femModel.getElementsList().listIterator();
+	    ListIterator<Element> elements = femModel.getElementsList().listIterator();
 	    while (elements.hasNext()) {
-	        Element element = (Element) elements.next();
+	        Element element = elements.next();
 	        int[] redEquations = this.getElementEquations(element);
 	        //Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
 	        IVector efvLocal = element.getF();
@@ -488,10 +490,10 @@ public class FemAssembler implements Assembler, Serializable {
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 		k.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext())
 		{
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getIncrementalC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -520,10 +522,10 @@ public class FemAssembler implements Assembler, Serializable {
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 		k.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext())
 		{
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getIncrementalC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -551,9 +553,9 @@ public class FemAssembler implements Assembler, Serializable {
 	public IMatrix getIncrementalCpp() throws Exception{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
 		k.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getIncrementalC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -577,9 +579,9 @@ public class FemAssembler implements Assembler, Serializable {
 	public IMatrix getIncrementalCuu() throws Exception{
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		kr.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getIncrementalC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -595,9 +597,9 @@ public class FemAssembler implements Assembler, Serializable {
 		};
 		
 		//Adding nodal stiffness to model's stiffness matrix
-		ListIterator nodes = femModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			Node node = (Node) nodes.next();
+			Node node = nodes.next();
 			if (node.nodeValuesContainsKey("COEFICIENTS_C")) {
 			    for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
 					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
@@ -618,10 +620,10 @@ public class FemAssembler implements Assembler, Serializable {
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 		k.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext())
 		{
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getTotalC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -650,10 +652,10 @@ public class FemAssembler implements Assembler, Serializable {
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 		k.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext())
 		{
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getTotalC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -681,9 +683,9 @@ public class FemAssembler implements Assembler, Serializable {
 	public IMatrix getTotalCpp() throws Exception{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
 		k.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getTotalC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -708,9 +710,9 @@ public class FemAssembler implements Assembler, Serializable {
 	public IMatrix getTotalCuu() throws Exception{
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		kr.setZero();
-		ListIterator elements = femModel.getElementsList().listIterator();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			Element element = (Element) elements.next();
+			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
             IMatrix c = element.getTotalC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
@@ -726,9 +728,9 @@ public class FemAssembler implements Assembler, Serializable {
 		};
 		
 		//Adding nodal stiffness to model's stiffness matrix
-		ListIterator nodes = femModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			Node node = (Node) nodes.next();
+			Node node = nodes.next();
 			if (node.nodeValuesContainsKey("COEFICIENTS_C")) {
 			    for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
 					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
@@ -747,9 +749,9 @@ public class FemAssembler implements Assembler, Serializable {
 	public void numberEquations(){
 	    initEquations();
 		Node node;
-		ListIterator nodes = femModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			node = (Node)nodes.next();
+			node = nodes.next();
 			for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
 				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)){
 					this.setSizeOfXu(this.getSizeOfXu()+1);
@@ -770,10 +772,10 @@ public class FemAssembler implements Assembler, Serializable {
 	public void initEquations(){
 		this.setSizeOfXu(0);
 		Node node;
-		ListIterator nodes = femModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {
 		    IntPointValues ipv = new IntPointValues();
-			node = (Node)nodes.next();
+			node = nodes.next();
 			for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
 			    ipv.addPointValue(0);
 			}
@@ -811,12 +813,12 @@ public class FemAssembler implements Assembler, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#numberEquations(java.util.ArrayList)
 	 */
-	public void numberEquations(ArrayList nodesList){
+	public void numberEquations(ArrayList<Node> nodesList){
 		initEquations();
 		Node node;
-		ListIterator nodes = nodesList.listIterator();
+		ListIterator<Node> nodes = nodesList.listIterator();
 		while (nodes.hasNext()) {
-			node = (Node)nodes.next();
+			node = nodes.next();
 			for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
 				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)){
 					this.setSizeOfXu(this.getSizeOfXu()+1);
@@ -829,9 +831,9 @@ public class FemAssembler implements Assembler, Serializable {
 			};
 		};
 		
-		ListIterator nodesModel = femModel.getNodesList().listIterator();
+		ListIterator<Node> nodesModel = femModel.getNodesList().listIterator();
 		while (nodesModel.hasNext()) {
-			node = (Node)nodesModel.next();
+			node = nodesModel.next();
 			if(node.getNodeValues(Node.EQUATIONS).getIntPointValue(0)==0){
 				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
 					if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)){
@@ -871,10 +873,10 @@ public class FemAssembler implements Assembler, Serializable {
 	private int[] getElementEquations(Element e){
 		int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
 	    Node node;
-		ListIterator nodes = e.getIncidence().listIterator();
+		ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
 			int i=0;
 			while (nodes.hasNext()) {
-				node = (Node) nodes.next();
+				node = nodes.next();
 				for (int j=0; j<node.getNumberOfDegreesOfFreedom(); j++) {
 					equations[j+i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
 				};
@@ -884,14 +886,14 @@ public class FemAssembler implements Assembler, Serializable {
 		};
 		
 		public void setLoading(LoadCombination lc){
-			Iterator iterator = lc.getLoadCasesList().iterator();
+			Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
 			while (iterator.hasNext()) {
-				LoadCase lcase = (LoadCase) iterator.next();
-				HashMap lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
-				Set keys = lmap.keySet();
-				Iterator iter = keys.iterator();
+				LoadCase lcase = iterator.next();
+				HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
+				Set<Node> keys = lmap.keySet();
+				Iterator<Node> iter = keys.iterator();
 				while (iter.hasNext()) {
-					Node node = (Node) iter.next();
+					Node node = iter.next();
 					DoublePointValues dpv = (DoublePointValues)lmap.get(node);
 					dpv.scale(lcase.getFactor());
 					node.addNodeValues(Node.DUAL_VARIABLE, dpv);
@@ -900,14 +902,14 @@ public class FemAssembler implements Assembler, Serializable {
 		}
 			 
 		public void addLoading(LoadCombination lc){
-			Iterator iterator = lc.getLoadCasesList().iterator();
+			Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
 			while (iterator.hasNext()) {
-				LoadCase lcase = (LoadCase) iterator.next();
-				HashMap lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
-				Set keys = lmap.keySet();
-				Iterator iter = keys.iterator();
+				LoadCase lcase = iterator.next();
+				HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
+				Set<Node> keys = lmap.keySet();
+				Iterator<Node> iter = keys.iterator();
 				while (iter.hasNext()) {
-					Node node = (Node) iter.next();
+					Node node = iter.next();
 					DoublePointValues dpv = (DoublePointValues)lmap.get(node);
 					dpv.scale(lcase.getFactor());
 					node.initNodeValues(Node.DUAL_VARIABLE, dpv);
@@ -916,9 +918,9 @@ public class FemAssembler implements Assembler, Serializable {
 		}
 		
 		public void initLoading(){
-			Iterator iterator = this.getModel().getNodesList().iterator();
+			Iterator<Node> iterator = this.getModel().getNodesList().iterator();
 			while (iterator.hasNext()) {
-				Node node = (Node) iterator.next();
+				Node node = iterator.next();
 				DoublePointValues dualVar = new DoublePointValues();
 				for(int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
 					dualVar.addPointValue(0.0);

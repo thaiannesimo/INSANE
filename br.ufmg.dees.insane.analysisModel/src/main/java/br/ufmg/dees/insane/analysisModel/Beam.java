@@ -45,6 +45,7 @@ public class Beam extends FrameElmAnalysis {
 	public Beam() {
 	}
 	
+	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(2,4);
 		b.setElement(0,0, d3.getElement(0,0));

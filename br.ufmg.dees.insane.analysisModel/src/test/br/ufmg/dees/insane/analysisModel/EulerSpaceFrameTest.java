@@ -53,7 +53,8 @@ public class EulerSpaceFrameTest extends TestCase {
     /*
      * @see TestCase#setUp()
      */
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
         euler = new EulerSpaceFrame();
         d2forL2 = new IMatrix(1,6);
         d2forL2.setElement(0,0,0);

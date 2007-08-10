@@ -73,12 +73,16 @@ public class VolumeGaussPoint extends IntegrationPoint
 	
 //********************************************************************************
 
+	@Override
 	public void setWeight1(int a, int b){};
 	
+	@Override
 	public void setWeight2(int a, int b){};
 	
+	@Override
 	public void setWeight3(int a, int b){};
 	
+	@Override
 	public void setWeight4(int a, int b){};
 
 //********************************************************************************
@@ -93,6 +97,7 @@ public class VolumeGaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the gauss coord xi_1 of this VolumeGaussPoint .*/
+	@Override
 	public double getCoord1()
 	{ 
 		return (coord_1);
@@ -102,6 +107,7 @@ public class VolumeGaussPoint extends IntegrationPoint
 	*@param a The integration order wich this VolumeGaussPoint will be used.
 	*@param b The number of VolumeGaussPoint.
 	*/
+	@Override
 	public void setCoord1(int a, int b)
 	{
 		coord_1 = volumeGaussCoords[a][b];
@@ -111,6 +117,7 @@ public class VolumeGaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the gauss coord xi_2 of this VolumeGaussPoint .*/
+	@Override
 	public double getCoord2()
 	{ 
 		return (coord_2);
@@ -120,6 +127,7 @@ public class VolumeGaussPoint extends IntegrationPoint
 	*@param a The integration order wich this VolumeGaussPoint will be used.
 	*@param b The number of VolumeGaussPoint.
 	*/
+	@Override
 	public void setCoord2(int a, int b)
 	{
 		coord_2 = volumeGaussCoords[a][b];
@@ -129,6 +137,7 @@ public class VolumeGaussPoint extends IntegrationPoint
 //********************************************************************************		
 	
 	/** Returns the gauss coord xi_3 of this VolumeGaussPoint .*/
+	@Override
 	public double getCoord3()
 	{
 		return (coord_3);
@@ -138,6 +147,7 @@ public class VolumeGaussPoint extends IntegrationPoint
 	*@param a The integration order wich this VolumeGaussPoint will be used.
 	*@param b The number of VolumeGaussPoint.
 	*/
+	@Override
 	public void setCoord3(int a, int b)
 	{
 		coord_3 = volumeGaussCoords[a][b];
@@ -147,6 +157,7 @@ public class VolumeGaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the gauss coord xi_4 of this VolumeGaussPoint .*/
+	@Override
 	public double getCoord4()
 	{
 		return (coord_4);
@@ -156,6 +167,7 @@ public class VolumeGaussPoint extends IntegrationPoint
 	*@param a The integration order wich this VolumeGaussPoint will be used.
 	*@param b The number of VolumeGaussPoint.
 	*/
+	@Override
 	public void setCoord4(int a, int b) 
 	{
 		coord_4 = volumeGaussCoords[a][b];
@@ -165,6 +177,7 @@ public class VolumeGaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the array containing the coordinates of this VolumeGaussPoint .*/
+	@Override
 	public double[] getCoords()
 	{
 		return coords;
@@ -173,6 +186,7 @@ public class VolumeGaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the weight of this VolumeGaussPoint .*/
+	@Override
 	public double getWeights()
 	{
 		return weight;
@@ -182,6 +196,7 @@ public class VolumeGaussPoint extends IntegrationPoint
 	*@param a The integration order wich this VolumeGaussPoint will be used.
 	*@param b The number of VolumeGaussPoint.
 	*/
+	@Override
 	public void setWeight(int a, int b)
 	{
 		weight = volumeGaussWeights[a][b];

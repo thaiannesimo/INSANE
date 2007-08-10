@@ -161,7 +161,7 @@ public class CohesiveCrackProblemDriver extends
 			CrackTip crackTip = null;
 			ListIterator<EnrichmentItem> enrItems = e.getEnrichmentItemList().listIterator();
 			while(enrItems.hasNext()){
-				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
+				EnrichmentItem enrItem = enrItems.next();
 				if(enrItem instanceof CrackTip)
 					crackTip = (CrackTip) enrItem;
 			}
@@ -316,7 +316,7 @@ public class CohesiveCrackProblemDriver extends
 	    Shape shape = e.getShape();
 	    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		while(gns.hasNext()) {
-	        Degeneration degeneration = (Degeneration) gns.next();
+	        Degeneration degeneration = gns.next();
 	        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 	        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 	        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -431,7 +431,7 @@ public class CohesiveCrackProblemDriver extends
 					EnrichmentItem enrItem = enrItems.next();
 					ListIterator<EnrichmentFunction> enrFns = enrItem.getMyEnrichFns().listIterator();
 					while(enrFns.hasNext()){
-						EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
+						EnrichmentFunction enrFn = enrFns.next();
 						enrFn.findActiveEnrichmentItem(enrItem);
 						double phiGP = enrFn.evaluateYourSelfAt(e, gaussPoint);
 						n = shapeFunction.getElement(i);

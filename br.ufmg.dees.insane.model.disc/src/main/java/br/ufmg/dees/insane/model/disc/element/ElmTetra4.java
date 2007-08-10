@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.disc.parametricintegration.PIL2;
 import br.ufmg.dees.insane.model.disc.parametricintegration.PIT3;
 import br.ufmg.dees.insane.model.disc.parametricintegration.PITetra4;
 import br.ufmg.dees.insane.model.disc.parametricintegration.ParametricIntegration;
+import br.ufmg.dees.insane.model.disc.pointforce.PointForce;
 import br.ufmg.dees.insane.model.disc.shape.Shape;
 
 /**
@@ -59,6 +60,7 @@ public class ElmTetra4 extends Tetrahedral
 	/** Return the ParametricIntegration object related to the line loads for this ElmTetra4
 	*@return PIL2 The ParametricIntegration object related to the line loads for this ElmTetra4.
 	*/
+	@Override
 	public ParametricIntegration getLineEqLoad()
 	{
 		return (new PIL2());
@@ -68,6 +70,7 @@ public class ElmTetra4 extends Tetrahedral
 	
 	/** Return the ParametricIntegration object related to the area loads for this ElmTetra4
 	*/
+	@Override
 	protected ParametricIntegration getAreaEqLoad()
 	{
 		return (new PIT3());
@@ -78,6 +81,7 @@ public class ElmTetra4 extends Tetrahedral
 	/** Return the ParametricIntegration object related to the volume loads for this ElmTetra4
 	*@return  The ParametricIntegration object related to the volume loads for this ElmTetra4.
 	*/
+	@Override
 	protected ParametricIntegration getVolumeEqLoad()
 	{
 		return (new PITetra4());
@@ -89,7 +93,8 @@ public class ElmTetra4 extends Tetrahedral
 	*The utility of this method is receive the ParametricIntegration object and select its apropriated integration type method.
 	*@return The ArrayList with PointForces representing the equivalent nodal load.
 	*/
-	protected ArrayList getIntegralValues(ParametricIntegration a)
+	@Override
+	protected ArrayList<PointForce> getIntegralValues(ParametricIntegration a)
 	{
 		return (a.getIntegralF());
 	}

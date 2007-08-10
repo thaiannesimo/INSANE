@@ -53,6 +53,7 @@ public class L4 extends Shape1D
 	*@param g The vector containing the coordinates which the shape function will be evalueted.
 	*@return The IVector containing the values of shape function evalueted in provided points.
 	*/
+	@Override
 	public IVector getShapeFunction(double[] g) 
 	{
 		double a = g[0];
@@ -78,6 +79,7 @@ public class L4 extends Shape1D
 	*@param g The vector containing the coordinates which the shape function will be evalueted.
 	*@return The IMatrix containing the values of shape function derived with respect to xi and evalueted in provided points.
 	*/
+	@Override
 	public IMatrix getDerivedShapeFunction(double[] g) 
 	{
 		double a = g[0];
@@ -105,6 +107,7 @@ public class L4 extends Shape1D
 	/** Return the IMatrix containing nodal coordinates of this shape in natural system.
 	*@return natCoords The IMatrix with nodal coordinates of this shape in natural system.
 	*/
+	@Override
 	public IMatrix getNaturalNodalCoords()
 	{
 		IMatrix natCoords = new IMatrix(1,4);

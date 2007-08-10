@@ -105,6 +105,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.FrameAnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
+	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(6,12);
 		
@@ -180,6 +181,7 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, java.util.ArrayList)
      */
+	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps)	{
 		return e;
 	}
@@ -220,7 +222,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getGeometricOperator(br.ufmg.dees.insane.util.IVector)
      */
-    public IMatrix getGeometricOperator(IVector n1) {
+    @Override
+	public IMatrix getGeometricOperator(IVector n1) {
         IMatrix G = new IMatrix(3,3*n1.getSize());
         G.setZero();
         for(int i=0; i< n1.getSize(); i++){
@@ -248,7 +251,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
+    @Override
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
         IMatrix chiTensor = new IMatrix(3,3);
         chiTensor.setZero();
         chiTensor.setElement(0,0,a.getElement(3));
@@ -262,14 +266,16 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
+    @Override
+	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
         return expandTensor(a); 
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandVector(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector expandVector(IVector a) {
+    @Override
+	public IVector expandVector(IVector a) {
         IVector Vector = new IVector(6);
         Vector.zero();
         Vector.setElement(0,a.getElement(0));
@@ -284,7 +290,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
      */
-    public IMatrix expandTensor(IVector a) {
+    @Override
+	public IMatrix expandTensor(IVector a) {
         IMatrix Tensor = new IMatrix(3,3);
         Tensor.setZero();
         Tensor.setElement(0,0,a.getElement(1));
@@ -302,7 +309,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector reduceVector(IVector a) {
+    @Override
+	public IVector reduceVector(IVector a) {
         IVector Vector = new IVector(4);
         Vector.zero();
         Vector.setElement(0,a.getElement(0));
@@ -315,7 +323,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
      */
-    public IVector reduceTensor(IMatrix a) {
+    @Override
+	public IVector reduceTensor(IMatrix a) {
         IVector Vector = new IVector(4);
         Vector.zero();
         Vector.setElement(0,a.getElement(0,1));
@@ -329,14 +338,16 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDominion()
      */
-    public int getDominion() {
+    @Override
+	public int getDominion() {
         return 3;
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJacobianTransformation(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
      */
-    public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
+    @Override
+	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
         IMatrix aux = new IMatrix(1,3);
         IMatrix dl2 = new IMatrix(1,cN.getNumRow());
         for (int i = 0; i < cN.getNumRow(); i++) {
@@ -409,7 +420,8 @@ public class SpaceFrame extends FrameElmAnalysis {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJ2(br.ufmg.dees.insane.util.IVector)
      */
-    public double getJ2(IVector s) {
+    @Override
+	public double getJ2(IVector s) {
         // TODO Auto-generated method stub
         return 0;
     }
@@ -417,7 +429,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdJ2dSIG(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector getdJ2dSIG(IVector s) {
+    @Override
+	public IVector getdJ2dSIG(IVector s) {
         // TODO Auto-generated method stub
         return null;
     }
@@ -425,7 +438,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJ3(br.ufmg.dees.insane.util.IVector)
      */
-    public double getJ3(IVector s) {
+    @Override
+	public double getJ3(IVector s) {
         // TODO Auto-generated method stub
         return 0;
     }
@@ -433,7 +447,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdJ3dSIG(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector getdJ3dSIG(IVector s) {
+    @Override
+	public IVector getdJ3dSIG(IVector s) {
         // TODO Auto-generated method stub
         return null;
     }
@@ -441,7 +456,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI1(br.ufmg.dees.insane.util.IVector)
      */
-    public double getI1(IVector s) {
+    @Override
+	public double getI1(IVector s) {
         // TODO Auto-generated method stub
         return 0;
     }
@@ -449,7 +465,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI1dSIG(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector getdI1dSIG(IVector s) {
+    @Override
+	public IVector getdI1dSIG(IVector s) {
         // TODO Auto-generated method stub
         return null;
     }
@@ -457,7 +474,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI2(br.ufmg.dees.insane.util.IVector)
      */
-    public double getI2(IVector s) {
+    @Override
+	public double getI2(IVector s) {
         // TODO Auto-generated method stub
         return 0;
     }
@@ -465,7 +483,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI2dSIG(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector getdI2dSIG(IVector s) {
+    @Override
+	public IVector getdI2dSIG(IVector s) {
         // TODO Auto-generated method stub
         return null;
     }
@@ -473,7 +492,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI3(br.ufmg.dees.insane.util.IVector)
      */
-    public double getI3(IVector s) {
+    @Override
+	public double getI3(IVector s) {
         // TODO Auto-generated method stub
         return 0;
     }
@@ -481,7 +501,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI3dSIG(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector getdI3dSIG(IVector s) {
+    @Override
+	public IVector getdI3dSIG(IVector s) {
         // TODO Auto-generated method stub
         return null;
     }
@@ -489,6 +510,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
 	 */
+	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
 		// TODO Auto-generated method stub
 		return e;

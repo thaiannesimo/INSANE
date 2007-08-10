@@ -31,7 +31,6 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.model.disc.integrationpoint.IntegrationPoint;
 import br.ufmg.dees.insane.model.disc.pointforce.PointForce;
 import br.ufmg.dees.insane.model.disc.shape.Shape;
-import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
@@ -70,12 +69,12 @@ public abstract class ParametricIntegration
 	/** Return the parametric integration due to any load.
 	*@return parIn The ArrayList with PointForces representing the parametric integration.
 	*/
-	public abstract ArrayList getIntegralF();
+	public abstract ArrayList<PointForce> getIntegralF();
 	
 	/** Return the ArrayList containing the parametric integration due to any load.
 	*@return pointForces The ArrayList containing many PointForce according the number of nodes. Each PointForce holds one parametric integration.
 	*/
-	public abstract ArrayList getIntegralFTimesX();
+	public abstract ArrayList<PointForce> getIntegralFTimesX();
 	
 //********************************************************************************
 
@@ -118,7 +117,7 @@ public abstract class ParametricIntegration
 	/** Returns the PointForcesList of this ParametricIntegration.
 	*@return The PointForcesList of this ParametricIntegration.
 	*/
-	public ArrayList getPointForcesList()
+	public ArrayList<PointForce> getPointForcesList()
 	{
 		return (pointForces);
 	}
@@ -137,7 +136,7 @@ public abstract class ParametricIntegration
 	*/
 	public PointForce getPointForce(int a)
 	{
-		return ((PointForce) pointForces.get(a));
+		return (pointForces.get(a));
 	}
 	
 	/** Returns the PointForce with the specified label.
@@ -147,10 +146,10 @@ public abstract class ParametricIntegration
 	public PointForce getPointForce(String a)
 	{
 		PointForce pf;
-		ListIterator pfs = pointForces.listIterator();
+		ListIterator<PointForce> pfs = pointForces.listIterator();
 		while (pfs.hasNext())
 		{
-			pf = (PointForce) pfs.next();
+			pf = pfs.next();
 			if (pf.getLabel() == a)
 			{
 				return (pf);
@@ -184,11 +183,11 @@ public abstract class ParametricIntegration
 	protected IVector fillVectorX(IVector x)
 	{
 		PointForce pf;
-		ListIterator pointforces = this.getPointForcesList().listIterator();
+		ListIterator<PointForce> pointforces = this.getPointForcesList().listIterator();
 		int a = 0;
 		while(pointforces.hasNext())
 		{
-			pf = (PointForce) pointforces.next();
+			pf = pointforces.next();
 			x.setElement(a, pf.getCoord().x);
 			a++;
 		}
@@ -197,33 +196,4 @@ public abstract class ParametricIntegration
 	
 //********************************************************************************
 	
-	public static void imprimeVetor(IVector a)
-	{
-		for (int i = 0; i < a.getSize(); i++)
-		{
-			System.out.println();
-			System.out.print(a.getElement(i));
-			System.out.print("\t");
-		}
-		System.out.println("TAMANHO DO VETOR: "+a.getSize());
-	}
-	
-	
-
-	public static void imprimeMatriz(IMatrix a)
-	{
-		for (int i = 0; i < a.getNumRow(); i++)
-		{
-			System.out.println();
-			for (int j = 0; j < a.getNumCol(); j++)
-			{
-				System.out.print(a.getElement(i, j));
-				System.out.print("\t");
-			}
-		}
-		System.out.println("TAMANHO DA MATRIZ: "+a.getNumRow()+" x "+a.getNumCol());
-	}
-	
-//********************************************************************************
-
 }

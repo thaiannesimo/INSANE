@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.model.disc.parametricintegration.PIL3;
 import br.ufmg.dees.insane.model.disc.parametricintegration.PIT6;
 import br.ufmg.dees.insane.model.disc.parametricintegration.ParametricIntegration;
+import br.ufmg.dees.insane.model.disc.pointforce.PointForce;
 import br.ufmg.dees.insane.model.disc.shape.Shape;
 
 /**
@@ -58,6 +59,7 @@ public class ElmT6 extends Triangular
 	/** Return the ParametricIntegration object related to the line loads for this ElmT6
 	*@return PIL3 The ParametricIntegration object related to the line loads for this ElmT6.
 	*/
+	@Override
 	public ParametricIntegration getLineEqLoad()
 	{
 		return (new PIL3());
@@ -68,6 +70,7 @@ public class ElmT6 extends Triangular
 	/** Return the ParametricIntegration object related to the volume loads for this ElmT6
 	
 	*/
+	@Override
 	protected ParametricIntegration getAreaEqLoad()
 	{
 		return (new PIT6(this.getElmCoefficient()));
@@ -78,6 +81,7 @@ public class ElmT6 extends Triangular
 	/** Return the ParametricIntegration object related to the volume loads for this Element
 	*@return  The ParametricIntegration object related to the volume loads for this Element.
 	*/
+	@Override
 	protected ParametricIntegration getVolumeEqLoad()
 	{
 		return null;
@@ -89,7 +93,8 @@ public class ElmT6 extends Triangular
 	*The utility of this method is receive the ParametricIntegration object and select its apropriated integration type method.
 	*@return The ArrayList with PointForces representing the equivalent nodal load.
 	*/
-	protected ArrayList getIntegralValues(ParametricIntegration a)
+	@Override
+	protected ArrayList<PointForce> getIntegralValues(ParametricIntegration a)
 	{
 		return (a.getIntegralF());
 	}

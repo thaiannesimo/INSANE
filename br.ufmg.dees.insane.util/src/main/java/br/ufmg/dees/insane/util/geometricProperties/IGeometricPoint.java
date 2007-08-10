@@ -76,25 +76,29 @@ public class IGeometricPoint extends IPoint3d{
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.IPoint3d#getCoords()
      */
-    public double[] getCoords() {
+    @Override
+	public double[] getCoords() {
         return this.getPoint().getCoords();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.IPoint3d#getX()
      */
-    public double getX() {
+    @Override
+	public double getX() {
         return this.getPoint().getX();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.IPoint3d#getY()
      */
-    public double getY() {
+    @Override
+	public double getY() {
         return this.getPoint().getY();
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.IPoint3d#getZ()
      */
-    public double getZ() {
+    @Override
+	public double getZ() {
         return this.getPoint().getZ();
     }
 	

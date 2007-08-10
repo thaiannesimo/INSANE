@@ -259,7 +259,7 @@ public interface Assembler {
      *Negative numbers are related to restraints to that state variables.<br>
      *Zero is related to invalid state variable to that type of AnalysisModel.
      */
-    public abstract void numberEquations(ArrayList nodesList);
+    public abstract void numberEquations(ArrayList<Node> nodesList);
 
     public void setLoading(LoadCombination lc);
     

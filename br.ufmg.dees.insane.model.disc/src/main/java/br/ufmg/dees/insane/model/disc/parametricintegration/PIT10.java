@@ -63,6 +63,7 @@ public class PIT10 extends Area
 	/** Return the integration order of this PIT10.
 	*@return the integration order of this PIT10.
 	*/
+	@Override
 	public int getIntegrationOrder()
 	{
 		return 6;
@@ -73,6 +74,7 @@ public class PIT10 extends Area
 	/** Return the integration points of this Equivalent Nodal Load.
 	*@return the integration points of this Equivalent Nodal Load.
 	*/
+	@Override
 	protected ArrayList<IntegrationPoint> getIntegrationPoints()
 	{
 		ArrayList<IntegrationPoint> integrationPoints = new ArrayList<IntegrationPoint>();

@@ -150,7 +150,7 @@ public class DomainDiscretizedGeometricProperties implements
 	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getThickness()
 	 */
 	public double getThickness(){
-		return ((IGeometricPoint)this.geomPoints.get(0)).getPoint().distance(((IGeometricPoint)this.geomPoints.get(this.geomPoints.size()-1)).getPoint());
+		return (this.geomPoints.get(0)).getPoint().distance((this.geomPoints.get(this.geomPoints.size()-1)).getPoint());
 	}
 	
 //	/** Returns the volume of this geometricPoint.

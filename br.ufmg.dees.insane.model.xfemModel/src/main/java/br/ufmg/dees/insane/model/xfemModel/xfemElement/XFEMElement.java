@@ -338,7 +338,7 @@ public abstract class XFEMElement extends ParametricElement {
 	 * @return The stress vector associated at degeneration dg.
 	 */
 	public IVector getStress(Degeneration dg){
-		return (IVector)stressMap.get(dg);
+		return stressMap.get(dg);
 	}
 	
 	/**
@@ -460,12 +460,12 @@ public abstract class XFEMElement extends ParametricElement {
 		int i = 0;
 		while((i<pts.size()) && (!found)){
 			if(i<(pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(i+1));
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(i+1));
 			}
 			if(i == (pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(0));	
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(0));	
 			}
 			double x = s.getSecondPoint().getX()-s.getFirstPoint().getX();
 			double y = s.getSecondPoint().getY()-s.getFirstPoint().getY();
@@ -530,12 +530,12 @@ public abstract class XFEMElement extends ParametricElement {
 		Segment s = new Segment();
 		for(int i=0; i<pts.size(); i++){
 			if(i<(pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(i+1));
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(i+1));
 			}
 			if(i == (pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(0));	
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(0));	
 			}
 			double x = s.getSecondPoint().getX()-s.getFirstPoint().getX();
 			double y = s.getSecondPoint().getY()-s.getFirstPoint().getY();
@@ -568,12 +568,12 @@ public abstract class XFEMElement extends ParametricElement {
 		Segment s = new Segment();
 		for(int i=0; i<pts.size(); i++){
 			if(i<(pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(i+1));
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(i+1));
 			}
 			if(i == (pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(0));	
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(0));	
 			}
 			double x = s.getSecondPoint().getX()-s.getFirstPoint().getX();
 			double y = s.getSecondPoint().getY()-s.getFirstPoint().getY();
@@ -606,12 +606,12 @@ public abstract class XFEMElement extends ParametricElement {
 		Segment mySeg = new Segment();
 		for(int i=0; i<myPts.size(); i++){
 			if(i<(myPts.size()-1)){
-				mySeg.setFirstPoint((IPoint3d)myPts.get(i));
-				mySeg.setSecondPoint((IPoint3d)myPts.get(i+1));
+				mySeg.setFirstPoint(myPts.get(i));
+				mySeg.setSecondPoint(myPts.get(i+1));
 			}
 			if(i == (myPts.size()-1)){
-				mySeg.setFirstPoint((IPoint3d)myPts.get(i));
-				mySeg.setSecondPoint((IPoint3d)myPts.get(0));	
+				mySeg.setFirstPoint(myPts.get(i));
+				mySeg.setSecondPoint(myPts.get(0));	
 			}
 			double x = mySeg.getSecondPoint().getX()-mySeg.getFirstPoint().getX();
 			double y = mySeg.getSecondPoint().getY()-mySeg.getFirstPoint().getY();
@@ -630,12 +630,12 @@ public abstract class XFEMElement extends ParametricElement {
 				Segment neighSeg = new Segment();
 				for(int j=0; j<neighPts.size(); j++){
 					if(j<(neighPts.size()-1)){
-						neighSeg.setFirstPoint((IPoint3d)neighPts.get(j));
-						neighSeg.setSecondPoint((IPoint3d)neighPts.get(j+1));
+						neighSeg.setFirstPoint(neighPts.get(j));
+						neighSeg.setSecondPoint(neighPts.get(j+1));
 					}
 					if(j == (neighPts.size()-1)){
-						neighSeg.setFirstPoint((IPoint3d)neighPts.get(j));
-						neighSeg.setSecondPoint((IPoint3d)neighPts.get(0));	
+						neighSeg.setFirstPoint(neighPts.get(j));
+						neighSeg.setSecondPoint(neighPts.get(0));	
 					}
 					double nx = neighSeg.getSecondPoint().getX()-neighSeg.getFirstPoint().getX();
 					double ny = neighSeg.getSecondPoint().getY()-neighSeg.getFirstPoint().getY();
@@ -791,12 +791,12 @@ public abstract class XFEMElement extends ParametricElement {
 		for(int i=0; i<pts.size(); i++){
 			Segment s = new Segment();
 			if(i<(pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(i+1));
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(i+1));
 			}
 			if(i == (pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(0));	
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(0));	
 			}
 			double x = s.getSecondPoint().getX()-s.getFirstPoint().getX();
 			double y = s.getSecondPoint().getY()-s.getFirstPoint().getY();

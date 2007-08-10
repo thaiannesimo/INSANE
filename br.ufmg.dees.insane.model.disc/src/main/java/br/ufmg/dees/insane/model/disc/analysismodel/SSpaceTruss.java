@@ -66,6 +66,7 @@ public class SSpaceTruss extends SpaceTruss {
 	*@param elm The FrameElement whose nodal rotation matrix is desired.
 	*@return The nodal rotation matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix nodalRotationMatrix(FrameElement elm) {
 		//A SSpaceTruss element do not accept inclined supports
 		IMatrix mat = new IMatrix(6, 6);
@@ -79,6 +80,7 @@ public class SSpaceTruss extends SpaceTruss {
 	*@param elm The FrameElement whose local stiffness matrix is desired.
 	*@return The local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix localStiffnessMatrix(FrameElement elm){
 		IMatrix mat = new IMatrix(6, 6);
 		mat.setZero();
@@ -108,6 +110,7 @@ public class SSpaceTruss extends SpaceTruss {
 	*@param elm The FrameElement whose corrected local stiffness matrix is desired.
 	*@return The corrected local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix localCorrectedStiffnessMatrix(FrameElement elm) {
 		return (localStiffnessMatrix(elm));
 	};
@@ -118,6 +121,7 @@ public class SSpaceTruss extends SpaceTruss {
 	*@param elm The FrameElement whose transformation matrix is desired.
 	*@return The transformation matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix transformationMatrix(FrameElement elm){
 		IMatrix mat = new IMatrix(6, 6);
 		mat.setIdentity();
@@ -133,6 +137,7 @@ public class SSpaceTruss extends SpaceTruss {
 	*@param n2 A IVector containing the shape functions values which will be put in the upper part of the matrix.
 	*@return The shape function matrix accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix mountMatrixN(IVector n1, IVector n2) {
 		return (null);
 	};
@@ -145,6 +150,7 @@ public class SSpaceTruss extends SpaceTruss {
 	*@param n1 A IVector containing the shape functions values which will be put in the upper part of the matrix.
 	*@return The shape function matrix accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix mountMatrixN(IVector n1) {
 		return (null);
 	};
@@ -156,6 +162,7 @@ public class SSpaceTruss extends SpaceTruss {
 	*@param elm The FrameElement whose local equivalent nodal force vector is desired.
 	*@return The local equivalent nodal force vector of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IVector localEquivalentForceVector(FrameElement elm) {
 		return (null);
 	};
@@ -167,6 +174,7 @@ public class SSpaceTruss extends SpaceTruss {
 	*@param elm The FrameElement whose corrected local equivalent nodal force vector is desired.
 	*@return The corrected local equivalent nodal force vector of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IVector localCorrectedEquivalentForceVector(FrameElement elm) {
 		IVector vec = new IVector(6);
 		return (vec);

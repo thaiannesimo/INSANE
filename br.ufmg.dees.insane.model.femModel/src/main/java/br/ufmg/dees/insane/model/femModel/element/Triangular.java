@@ -58,7 +58,8 @@ public class Triangular extends ParametricElement
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(java.util.ArrayList)
      */
-    public void addDegeneration(Degeneration dg){
+    @Override
+	public void addDegeneration(Degeneration dg){
 	if (dg instanceof PrescribedDegeneration) {
 	    try {
 		this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
@@ -73,7 +74,7 @@ public class Triangular extends ParametricElement
 
 	    for(int i = 0; i<dg.getMaterialPoints().size(); i++){
 		try {
-		    ((Degeneration)dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+		    (dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
 		}
 		catch (CloneNotSupportedException e) {
 		    e.printStackTrace();
@@ -86,7 +87,8 @@ public class Triangular extends ParametricElement
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#createDegenerations()
      */
-    public void initDegenerations()
+    @Override
+	public void initDegenerations()
     {
 	int k = 1;
 	IntegrationPoint ip = new AreaGaussPoint();
@@ -100,8 +102,8 @@ public class Triangular extends ParametricElement
 	    representation.setWeight(ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,i));
 	    representation.setAnalysisModel(this.getAnalysisModel());
 	    representation.setCm(this.getConstitutiveModel());
-	    ((Degeneration)this.getDegenerations().get(k-1)).setRepresentation(representation);
-	    ((Degeneration)this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+	    (this.getDegenerations().get(k-1)).setRepresentation(representation);
+	    (this.getDegenerations().get(k-1)).setLabel("IP-"+k);
 	    k++;
 	}
     }
@@ -109,7 +111,8 @@ public class Triangular extends ParametricElement
     /** Return the element integrationCoefficient
      *@return The thickness * 1/2 of this triangular parametric element.
      */
-    public double getElmCoefficient()
+    @Override
+	public double getElmCoefficient()
     {
 	return 0.5;
     }

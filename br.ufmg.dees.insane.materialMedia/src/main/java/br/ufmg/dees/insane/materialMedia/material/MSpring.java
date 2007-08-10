@@ -44,7 +44,7 @@ public class MSpring  implements Material {
 	protected String label;
     
     /** The values of this Material. */
-    protected HashMap materialValues;
+    protected HashMap<String, Double> materialValues;
    
 	/** The stiffness of this MSpring.
 	* They are related to these displacements: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>*/
@@ -162,7 +162,7 @@ public class MSpring  implements Material {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
      */
-    public HashMap getMaterialValues() {
+    public HashMap<String, Double> getMaterialValues() {
         return this.materialValues;
     }
 

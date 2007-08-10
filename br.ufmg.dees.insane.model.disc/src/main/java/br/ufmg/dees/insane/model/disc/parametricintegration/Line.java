@@ -47,6 +47,7 @@ public abstract class Line extends ParametricIntegration
 	/** Return the integration order of this Equivalent Nodal Load.
 	*@return the integration order of this Equivalent Nodal Load.
 	*/
+	@Override
 	public abstract int getIntegrationOrder();
 	
 //********************************************************************************
@@ -54,7 +55,8 @@ public abstract class Line extends ParametricIntegration
 	/** Return the ArrayList containing the parametric integration due to line loads.
 	*@return pointForces The ArrayList containing many PointForce according the number of nodes. Each PointForce holds one parametric integration.
 	*/
-	public ArrayList getIntegralF()
+	@Override
+	public ArrayList<PointForce> getIntegralF()
 	{
 		PointForce pf;
 		ArrayList<IntegrationPoint> integrationPoints = new ArrayList<IntegrationPoint>();
@@ -75,10 +77,10 @@ public abstract class Line extends ParametricIntegration
 			integrationPoints.add(ip);
 		}
 		
-		ListIterator ips = integrationPoints.listIterator();
+		ListIterator<IntegrationPoint> ips = integrationPoints.listIterator();
 		while(ips.hasNext())
 		{
-			IntegrationPoint ip = (IntegrationPoint) ips.next();
+			IntegrationPoint ip = ips.next();
 			L = this.getTransformationFactor(ip);
 			n = (this.getShape()).getShapeFunction(ip.getCoords());
 			for(int i = 0; i < 6; i++) // para todos os graus de liberdade
@@ -86,11 +88,11 @@ public abstract class Line extends ParametricIntegration
 				IVector tNi = new IVector(nNos);//para um grau de liberdade i, armazena os valores de todos os pointforces
 				IVector fti = new IVector(n);//instancia fti, fazendo fti = n
 				
-				ListIterator pfs = this.getPointForcesList().listIterator();
+				ListIterator<PointForce> pfs = this.getPointForcesList().listIterator();
 				int k = 0;
 				while(pfs.hasNext())
 				{
-					pf = (PointForce) pfs.next();
+					pf = pfs.next();
 					tNi.setElement(k, ((pf.getForces()).getElement(i)));// percorre a lista de pointforces e coloca na posicao k de tNi a forca correspondente ao grau de liberdade i
 					k++;
 				}
@@ -102,16 +104,13 @@ public abstract class Line extends ParametricIntegration
 			//cada linha de ft representa um vetor com os seis graus de liberdade possiveis
 			ft.add(ftip);//adiciona a contribuicao de cada ponto de gauss
 		}
-System.out.println("MATRIZ FT: ");
-imprimeMatriz(ft);
-
 		
-		ListIterator pointfs = this.getPointForcesList().listIterator();
+		ListIterator<PointForce> pointfs = this.getPointForcesList().listIterator();
 		IVector aux = new IVector(6);
 		int b = 0;
 		while(pointfs.hasNext())
 		{
-			pf = (PointForce) pointfs.next();
+			pf = pointfs.next();
 			PointForce pf1 = new PointForce();
 			
 			pf1.setCoord(pf.getCoord());
@@ -134,7 +133,8 @@ imprimeMatriz(ft);
 	/** Return the ArrayList containing the parametric integration due to line axisymetric loads.
 	*@return pointForces The ArrayList containing many PointForce according the number of nodes. Each PointForce holds one parametric integration.
 	*/
-	public ArrayList getIntegralFTimesX()
+	@Override
+	public ArrayList<PointForce> getIntegralFTimesX()
 	{
 		PointForce pf;
 		ArrayList<IntegrationPoint> integrationPoints = new ArrayList<IntegrationPoint>();
@@ -157,10 +157,10 @@ imprimeMatriz(ft);
 			integrationPoints.add(ip);
 		}
 		
-		ListIterator ips = integrationPoints.listIterator();
+		ListIterator<IntegrationPoint> ips = integrationPoints.listIterator();
 		while(ips.hasNext())
 		{
-			IntegrationPoint ip = (IntegrationPoint) ips.next();
+			IntegrationPoint ip = ips.next();
 			L = this.getTransformationFactor(ip);
 			n = (this.getShape()).getShapeFunction(ip.getCoords());
 			for(int i = 0; i < 6; i++) // para todos os graus de liberdade
@@ -168,11 +168,11 @@ imprimeMatriz(ft);
 				IVector tNi = new IVector(nNos);//para um grau de liberdade i, armazena os valores de todos os pointforces
 				IVector fti = new IVector(n);//instancia fti, fazendo fti = n
 				
-				ListIterator pfs = this.getPointForcesList().listIterator();
+				ListIterator<PointForce> pfs = this.getPointForcesList().listIterator();
 				int k = 0;
 				while(pfs.hasNext())
 				{
-					pf = (PointForce) pfs.next();
+					pf = pfs.next();
 					tNi.setElement(k, ((pf.getForces()).getElement(i)));// percorre a lista de pointforces e coloca na posicao k de tNi a forca correspondente ao grau de liberdade i
 					k++;
 				}
@@ -184,14 +184,13 @@ imprimeMatriz(ft);
 			//cada linha de ft representa um vetor com os seis graus de liberdade possiveis
 			ft.add(ftip);//adiciona a contribuicao de cada ponto de gauss
 		}
-System.out.println("Matriz ft:");
-imprimeMatriz(ft);
-		ListIterator pointfs = this.getPointForcesList().listIterator();
+		
+		ListIterator<PointForce> pointfs = this.getPointForcesList().listIterator();
 		IVector aux = new IVector(6);
 		int b = 0;
 		while(pointfs.hasNext())
 		{
-			pf = (PointForce) pointfs.next();
+			pf = pointfs.next();
 			PointForce pf1 = new PointForce();
 			
 			pf1.setCoord(pf.getCoord());
@@ -219,6 +218,7 @@ imprimeMatriz(ft);
 	*@param ip The IntegrationPoint that will be used for the calculation of transformation factor.
 	@return double The transformation factor to the natural system and cartesian system.
 	*/
+	@Override
 	protected double getTransformationFactor(IntegrationPoint ip)
 	{
 		PointForce pf;
@@ -232,19 +232,19 @@ imprimeMatriz(ft);
 		n.zero();
 		aux = (this.getShape()).getDerivedShapeFunction(ip.getCoords());
 		aux.getRow(0,n);
-		ListIterator pfs = this.getPointForcesList().listIterator();
+		ListIterator<PointForce> pfs = this.getPointForcesList().listIterator();
 		int i = 0;
 		while(pfs.hasNext())
 		{
-			pf = (PointForce) pfs.next();
+			pf = pfs.next();
 			x.setElement(i, ((pf.getCoord()).x));
 			y.setElement(i, ((pf.getCoord()).y));
 			z.setElement(i, ((pf.getCoord()).z));
 			i++;
 		}
-		delX = (double) n.dot(x);//n x x
-		delY = (double) n.dot(y);//n x y
-		delZ = (double) n.dot(z);//n x z
+		delX = n.dot(x);//n x x
+		delY = n.dot(y);//n x y
+		delZ = n.dot(z);//n x z
 		
 		return (Math.sqrt((delX*delX)+(delY*delY)+(delZ*delZ)));
 	}

@@ -69,6 +69,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	*@param cN The matrix containing nodal coordinates in cartesian system.
 	*@return The matrix B 
 	*/
+	@Override
 	public IMatrix mountBMatrix(IMatrix dl, IVector n, IMatrix cN) 
 	{
 //dG tem uma linha e nNos colunas, portanto o mesmo tamanho de dl.
@@ -99,18 +100,19 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	/** Prints in the screen a table with the valid nodal displacements for this AnalysisModel type.
 	*@param mod The FemModel which contains the data to be printed.
 	*/
+	@Override
 	public void printDisplacements(FemModel mod)
 	{
 		DecimalFormat fmt = new DecimalFormat();
 		fmt.applyPattern("0.000E00");
 		Node node;
-		ListIterator nodes = mod.getNodesList().listIterator();
+		ListIterator<Node> nodes = mod.getNodesList().listIterator();
 		System.out.println("NODE DISPLACEMENTS:");
 		System.out.println("Node" +"\t\t"+ "Dx" +"\t\t"+ "Dy" +"\t\t\t"+ "Dz");
 
 		while (nodes.hasNext()) 
 		{
-			node = (Node) nodes.next();
+			node = nodes.next();
 			System.out.println("Node " + node.getLabel() +"\t"+ fmt.format(node.getDisplacement(0)) +"\t\t"+ fmt.format(node.getDisplacement(1)) +"\t\t"+ fmt.format(node.getDisplacement(2)));
 		}
 		System.out.println("\t");
@@ -121,16 +123,17 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	/** Prints in the screen a table with the valid support reactions for this AnalysisModel type.
 	*@param mod The FemModel which contains the data to be printed.
 	*/
+	@Override
 	public void printReactions(FemModel mod)
 	{
 		Node node;
-		ListIterator nodes = mod.getNodesList().listIterator();
+		ListIterator<Node> nodes = mod.getNodesList().listIterator();
 		System.out.println("SUPPORT REACTIONS:");
 		System.out.println("Node" +"\t"+ "Rx");
 		
 		while (nodes.hasNext())
 		{
-			node = (Node) nodes.next();
+			node = nodes.next();
 			boolean hasRestraint = false;
 			for (int i=0; i<(mod.getGlobalAnalysisModel().getNdf()); i++)
 				if (node.getRestraint(i))
@@ -146,6 +149,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	/** Prints in the screen a table with the valid actions at elements' extremities for the AnalysisModel type.
 	*@param femModel The FemModel which contains the data to be printed.
 	*/
+	@Override
 	public void printActionsAtExtremities(FemModel femModel)
 	{
 	}
@@ -158,6 +162,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	*@param cN The matrix containing the nodal coordinates in cartesian system.
 	*@return The integration factor wich for this analysis model is equals to one.
 	*/
+	@Override
 	public double getStiffnessFactor(IVector n, IMatrix cN)
 	{
 		return 1;
@@ -172,6 +177,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	*@param n2 A IVector containing the shape functions values which will be put in the upper part of the matrix.
 	*@return The shape function matrix accordingly to the AnalysisModel type.
 	*/
+	@Override
 	public IMatrix mountMatrixN(IVector n1, IVector n2)
 	{
 		return null;
@@ -181,6 +187,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	*@param n1 The IVector containing the values of shape functions evalueted in one point.
 	*@return matrixN The IMatrix with the shape functions ordered according the AnalysisModel.
 	*/
+	@Override
 	public IMatrix mountMatrixN(IVector n1)
 	{
 		IMatrix matrixN = new IMatrix(this.getNdf(),(this.getNdf()*n1.getSize()));
@@ -203,6 +210,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	*@param cN The matrix of nodal coordinates.
 	*@return jacobian The jacobian matrix.
 	*/
+	@Override
 	public IMatrix getJacobian(IMatrix dl, IMatrix cN)
 	{
 		IVector n_Xi = new IVector(dl.getNumCol());
@@ -286,6 +294,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	*@param a The matrix of material properties.
 	*@return matrix D related to analysis model type 
 	*/
+	@Override
 	public IMatrix mountDMatrix(double[][] a)
 	{
 		IMatrix d = new IMatrix(1,1);
@@ -298,6 +307,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 //********************************************************************************
 	
 	/** Return the number of active stresses according to this Analysis model type.*/	
+	@Override
 	public int getNumberOfActiveStress()
 	{
 		return 1;
@@ -306,6 +316,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 //********************************************************************************
 	
 	/** Return the number of active strains according to this Analysis model type.*/
+	@Override
 	public int getNumberOfActiveStrains()
 	{
 		return 1;
@@ -318,6 +329,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	*@param b The Material that will be used to obtain material properties.
 	*@return stressVector The IVector according this Line Analysis Model.
 	*/
+	@Override
 	public IVector getStressVector(IVector a, Material b)
 	{
 		return a;
@@ -330,6 +342,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	*@param b The Material that will be used to obtain material properties.
 	*@return strainVector The IVector according this Line Analysis Model.
 	*/
+	@Override
 	public IVector getStrainVector(IVector a, Material b)
 	{
 		return a;
@@ -340,6 +353,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	/** Return the String representing the non zero stresses of this Analysis Model.
 	*@return The string containing the label of non zero stresses of this Analysis Model.
 	*/
+	@Override
 	public String getStressLabels()
 	{
 		return ("sigmaXX");
@@ -350,6 +364,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	/** Return the string representing the non zero strains of this Plane Analysis Model.
 	*@return The string containing the label of non zero strains of this Plane Analysis Model.
 	*/
+	@Override
 	public String getStrainLabels()
 	{
 		return ("epsilonXX");
@@ -429,6 +444,7 @@ public abstract class LineAnalysisM extends AnalysisModel implements java.io.Ser
 	*@param a The jacobian matrix.
 	*@return the inverse of jacobian matrix.
 	*/
+	@Override
 	protected IMatrix invertJacobian(IMatrix a)
 	{
 		double inv = 1/(a.getElement(0,0));

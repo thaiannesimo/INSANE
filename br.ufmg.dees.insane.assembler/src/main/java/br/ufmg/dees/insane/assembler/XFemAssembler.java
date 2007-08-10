@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.assembler;
 
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
@@ -74,9 +76,9 @@ public class XFemAssembler extends FemAssembler {
 		int beginningOfIncrement = 0;
 		int endOfIncrement = 0;
 		Node node;
-		ListIterator nodes = this.getModel().getNodesList().listIterator();
+		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			node = (Node)nodes.next();
+			node = nodes.next();
 			
 			if(node.nodeValuesContainsKey("STANDARD_DOF_LABELS") && node.nodeValuesContainsKey("ENRICHED_DOF_LABELS")){
 				nbOfStandardDOFs = node.getNodeValues("STANDARD_DOF_LABELS").getSize();
@@ -99,7 +101,7 @@ public class XFemAssembler extends FemAssembler {
 		
 		nodes = this.getModel().getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			node = (Node)nodes.next();
+			node = nodes.next();
 			
 			if(node.nodeValuesContainsKey("STANDARD_DOF_LABELS") && node.nodeValuesContainsKey("ENRICHED_DOF_LABELS")){
 				nbOfStandardDOFs = node.getNodeValues("STANDARD_DOF_LABELS").getSize();
@@ -124,10 +126,11 @@ public class XFemAssembler extends FemAssembler {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalCuu()
 	 */
+	@Override
 	public IMatrix getIncrementalCuu() throws Exception{
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		kr.setZero();
-		ListIterator elements = this.getModel().getElementsList().listIterator();
+		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			XFEMElement element = (XFEMElement) elements.next();
 			int[] redStdEquations = this.getStandardElementEquations(element);
@@ -167,11 +170,10 @@ public class XFemAssembler extends FemAssembler {
 	*/
 	private int[] getStandardElementEquations(XFEMElement e){
 		int[] equations = new int[e.getNumberOfStandardDOFs()];
-		XFEMElementNode node;
-		ListIterator nodes = e.getIncidence().listIterator();
+		ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
 		int i=0;
 		while (nodes.hasNext()) {
-			node = (XFEMElementNode) nodes.next();
+			XFEMElementNode node = (XFEMElementNode) nodes.next();
 			for (int j=0; j<node.getNumberOfStandardDOFs(); j++) {
 				equations[j+i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
 			};
@@ -189,11 +191,10 @@ public class XFemAssembler extends FemAssembler {
 	*/
 	private int[] getEnrichedElementEquations(XFEMElement e){
 		int[] equations = new int[e.getNumberOfEnrichedDOFs()];
-		XFEMElementNode node;
-		ListIterator nodes = e.getIncidence().listIterator();
+		ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
 		int i=0;
 		while (nodes.hasNext()) {
-			node = (XFEMElementNode) nodes.next();
+			XFEMElementNode node = (XFEMElementNode) nodes.next();
 			for (int j=0; j<node.getNumberOfEnrichedDOFs(); j++) {
 				equations[j+i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j+node.getNumberOfStandardDOFs());
 			};
@@ -205,10 +206,11 @@ public class XFemAssembler extends FemAssembler {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getFp()
 	 */
+	@Override
 	public IVector getFp() throws MismatchedSizeException, Exception{
 	    IVector efv = new IVector(this.getSizeOfXu());
 	    efv.zero();
-	    ListIterator elements = this.getModel().getElementsList().listIterator();
+	    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 	    while (elements.hasNext()) {
 	    	XFEMElement element = (XFEMElement) elements.next();
 	        int[] redStdEquations = this.getStandardElementEquations(element);
@@ -235,13 +237,14 @@ public class XFemAssembler extends FemAssembler {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getXu()
 	 */
+	@Override
 	public IVector getXu(){
 		IVector aux = new IVector (this.getSizeOfXu());
         aux.zero();
-		ListIterator nodes = this.getModel().getNodesList().listIterator();
+		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 		int j = 0;
 		while (nodes.hasNext()) {
-			Node node = (Node)nodes.next();
+			Node node = nodes.next();
             if(node.nodeValuesContainsKey(Node.STATE_VARIABLE)){
             	if(!node.nodeValuesContainsKey("STANDARD_DOF_LABELS") && !node.nodeValuesContainsKey("ENRICHED_DOF_LABELS")){
             		for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
@@ -265,7 +268,7 @@ public class XFemAssembler extends FemAssembler {
 		
 		nodes = this.getModel().getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			Node node = (Node)nodes.next();
+			Node node = nodes.next();
             if(node.nodeValuesContainsKey(Node.STATE_VARIABLE)){
             	if(node.nodeValuesContainsKey("STANDARD_DOF_LABELS") && node.nodeValuesContainsKey("ENRICHED_DOF_LABELS")){
             		int nbOfStdDofs = node.getNodeValues("STANDARD_DOF_LABELS").getSize();
@@ -286,12 +289,13 @@ public class XFemAssembler extends FemAssembler {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getXp()
 	 */
+	@Override
 	public IVector getXp()
 	{
 		IVector pdv = new IVector(this.getSizeOfXp());
-		ListIterator nodes = this.getModel().getNodesList().listIterator();
+		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 		while (nodes.hasNext()){
-			Node node = (Node) nodes.next();
+			Node node = nodes.next();
 			// Storing nodes' equivalent DualVariable vector to model's prescribed X vector
 			if(!node.nodeValuesContainsKey("STANDARD_DOF_LABELS") && !node.nodeValuesContainsKey("ENRICHED_DOF_LABELS")){
 				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
@@ -319,7 +323,7 @@ public class XFemAssembler extends FemAssembler {
 		}
 		nodes = this.getModel().getNodesList().listIterator();
 		while (nodes.hasNext()){
-			Node node = (Node) nodes.next();
+			Node node = nodes.next();
 			if(node.nodeValuesContainsKey("STANDARD_DOF_LABELS") && node.nodeValuesContainsKey("ENRICHED_DOF_LABELS")){
 				int nbOfStdDofs = node.getNodeValues("STANDARD_DOF_LABELS").getSize();
             	int nbOfEnrDofs = node.getNodeValues("ENRICHED_DOF_LABELS").getSize();
@@ -342,11 +346,12 @@ public class XFemAssembler extends FemAssembler {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getCup()
 	 */
+	@Override
 	public IMatrix getCup() throws Exception
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXu(),this.getSizeOfXp());
 		k.setZero();
-		ListIterator elements = this.getModel().getElementsList().listIterator();
+		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext())
 		{
 			XFEMElement element = (XFEMElement) elements.next();
@@ -386,11 +391,12 @@ public class XFemAssembler extends FemAssembler {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.assembler.Assembler#getNp()
      */
-    public IVector getNp(){
+    @Override
+	public IVector getNp(){
         IVector pr = new IVector(this.getSizeOfXu());
-        ListIterator nodes = this.getModel().getNodesList().listIterator();
+        ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
         while (nodes.hasNext()) {
-            Node node = (Node) nodes.next();
+            Node node = nodes.next();
             if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)){
             	if(!node.nodeValuesContainsKey("STANDARD_DOF_LABELS") && !node.nodeValuesContainsKey("ENRICHED_DOF_LABELS")){
             		for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
@@ -409,7 +415,7 @@ public class XFemAssembler extends FemAssembler {
         }
         nodes = this.getModel().getNodesList().listIterator();
         while (nodes.hasNext()){
-        	Node node = (Node) nodes.next();
+        	Node node = nodes.next();
             if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)){
             	if(node.nodeValuesContainsKey("STANDARD_DOF_LABELS") && node.nodeValuesContainsKey("ENRICHED_DOF_LABELS")){
             		int nbOfStdDofs = node.getNodeValues("STANDARD_DOF_LABELS").getSize();
@@ -427,10 +433,11 @@ public class XFemAssembler extends FemAssembler {
     /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.Assembler#getEp()
 	 */
+	@Override
 	public IVector getEp(){
 		IVector efv = new IVector(this.getSizeOfXu());
 		efv.zero();
-		ListIterator elements = this.getModel().getElementsList().listIterator();
+		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			XFEMElement element = (XFEMElement) elements.next();
 			int[] redStdEquations = this.getStandardElementEquations(element);

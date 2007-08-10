@@ -49,7 +49,8 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c){
+    @Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c){
         IMatrix B = new IMatrix(3, n.getSize());
         B.setZero();
         for(int i = 0; i < n.getSize(); i++){
@@ -63,7 +64,8 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     /* (non-Javadoc)
      * @see lr.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVarialleOperator(lr.ufmg.dees.insane.util.IMatrix, lr.ufmg.dees.insane.util.IVector, lr.ufmg.dees.insane.util.IMatrix, lr.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u){
+    @Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u){
         IMatrix B = new IMatrix(3, n.getSize());
         B.setZero();
         for(int i = 0; i < n.getSize(); i++){
@@ -77,13 +79,15 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getType()
      */
-    public String getLabel() {
+    @Override
+	public String getLabel() {
         return "MZCKirchhoffPlate";
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getTransformationMatrix(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
      */
+	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     	IMatrix transf = new IMatrix(12,12);
     	transf.setIdentity();

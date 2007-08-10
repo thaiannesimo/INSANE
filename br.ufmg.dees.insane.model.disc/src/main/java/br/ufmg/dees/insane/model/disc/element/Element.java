@@ -105,7 +105,7 @@ public abstract class Element implements java.io.Serializable {
 	protected int[] reducedEquations;
 	
 	/** The Integration Points of this Element. */
-    protected ArrayList integrationPoints = new ArrayList();
+    protected ArrayList<IntegrationPoint> integrationPoints = new ArrayList<IntegrationPoint>();
 	
 //********************************************************************************
 	
@@ -249,7 +249,7 @@ public abstract class Element implements java.io.Serializable {
 	/** Returns the incidence of this Element.
 	*@return The incidence of this Element.
 	*/
-	public ArrayList getIncidence() {
+	public ArrayList<Node> getIncidence() {
 		return (incidence);
 	};
 	
@@ -265,7 +265,7 @@ public abstract class Element implements java.io.Serializable {
 	*@return The Node in the specified position of the incidence of this Element.
 	*/
 	public Node getNode(int a) {
-		return ((Node) incidence.get(a));
+		return (incidence.get(a));
 	};
 	
 	/** Returns the Node with the specified label.
@@ -274,9 +274,9 @@ public abstract class Element implements java.io.Serializable {
 	*/
 	public Node getNode(String a) {
 		Node node;
-		ListIterator nodes = incidence.listIterator();
+		ListIterator<Node> nodes = incidence.listIterator();
 		while (nodes.hasNext()) {
-			node = (Node) nodes.next();
+			node = nodes.next();
 			if (node.getLabel() == a) {
 				return (node);
 			};
@@ -296,7 +296,7 @@ public abstract class Element implements java.io.Serializable {
 	/** Returns the ElmLineForcesList of this Element.
 	*@return The ElmLineForcesList of this Element.
 	*/
-	public ArrayList getElmLineForcesList() {
+	public ArrayList<ElementForce> getElmLineForcesList() {
 		return (elmLineForces);
 	};
 	
@@ -312,7 +312,7 @@ public abstract class Element implements java.io.Serializable {
 	*@return The ElementForce in the specified position of the ElmLineForcesList of this Element.
 	*/
 	public ElementForce getElementForce(int a) {
-		return ((ElementForce) elmLineForces.get(a));
+		return (elmLineForces.get(a));
 	};
 	
 	/** Returns the ElementForce with the specified label.
@@ -321,9 +321,9 @@ public abstract class Element implements java.io.Serializable {
 	*/
 	public ElementForce getElementForce(String a) {
 		ElementForce ef;
-		ListIterator efs = elmLineForces.listIterator();
+		ListIterator<ElementForce> efs = elmLineForces.listIterator();
 		while (efs.hasNext()) {
-			ef = (ElementForce) efs.next();
+			ef = efs.next();
 			if (ef.getLabel() == a) {
 				return (ef);
 			};
@@ -343,7 +343,7 @@ public abstract class Element implements java.io.Serializable {
 	/** Returns the ElmPointForcesList of this Element.
 	*@return The ElmPointForcesList of this Element.
 	*/
-	public ArrayList getElmPointForcesList() {
+	public ArrayList<PointForce> getElmPointForcesList() {
 		return (elmPointForces);
 	};
 	
@@ -359,7 +359,7 @@ public abstract class Element implements java.io.Serializable {
 	*@return The PointForce on this Element in the specified position of the ElmPointForcesList of this Element.
 	*/
 	public PointForce getElmPointForce(int a) {
-		return ((PointForce) elmPointForces.get(a));
+		return (elmPointForces.get(a));
 	};
 	
 	/** Returns the PointForce on this Element with the specified label.
@@ -368,9 +368,9 @@ public abstract class Element implements java.io.Serializable {
 	*/
 	public PointForce getElmPointForce(String a) {
 		PointForce pf;
-		ListIterator pfs = elmPointForces.listIterator();
+		ListIterator<PointForce> pfs = elmPointForces.listIterator();
 		while (pfs.hasNext()) {
-			pf = (PointForce) pfs.next();
+			pf = pfs.next();
 			if (pf.getLabel() == a) {
 				return (pf);
 			};
@@ -400,7 +400,7 @@ public abstract class Element implements java.io.Serializable {
 	*@return The ElementForce in the specified position of the ElmLineForcesList of this Element.
 	*/
 	public ElementForce getElmLineElementForce(int a)	{
-		return ((ElementForce) elmLineForces.get(a));
+		return (elmLineForces.get(a));
 	}
 	
 	/** Returns the ElementForce with the specified label.
@@ -409,9 +409,9 @@ public abstract class Element implements java.io.Serializable {
 	*/
 	protected ElementForce getElmLineElementForce(String a){
 		ElementForce ef;
-		ListIterator efs = elmLineForces.listIterator();
+		ListIterator<ElementForce> efs = elmLineForces.listIterator();
 		while (efs.hasNext()){
-			ef = (ElementForce) efs.next();
+			ef = efs.next();
 			if (ef.getLabel() == a)	{
 				return (ef);
 			}
@@ -431,7 +431,7 @@ public abstract class Element implements java.io.Serializable {
 	/** Returns the elmSurfaceForcesList of this Element.
 	*@return The elmSurfaceForcesList of this Element.
 	*/
-	public ArrayList getElmSurfaceForcesList() {
+	public ArrayList<ElementForce> getElmSurfaceForcesList() {
 		return (elmSurfaceForces);
 	}
 	
@@ -447,7 +447,7 @@ public abstract class Element implements java.io.Serializable {
 	*@return The ElementForce in the specified position of the ElmSurfaceForcesList of this Element.
 	*/
 	protected ElementForce getElmSurfaceElementForce(int a){
-		return ((ElementForce) elmSurfaceForces.get(a));
+		return (elmSurfaceForces.get(a));
 	}
 	
 	/** Returns the ElementForce with the specified label.
@@ -456,9 +456,9 @@ public abstract class Element implements java.io.Serializable {
 	*/
 	protected ElementForce getElmSurfaceElementForce(String a){
 		ElementForce ef;
-		ListIterator efs = elmSurfaceForces.listIterator();
+		ListIterator<ElementForce> efs = elmSurfaceForces.listIterator();
 		while (efs.hasNext()){
-			ef = (ElementForce) efs.next();
+			ef = efs.next();
 			if (ef.getLabel() == a)	{
 				return (ef);
 			}
@@ -478,7 +478,7 @@ public abstract class Element implements java.io.Serializable {
 	/** Returns the elmVolumeForcesList of this Element.
 	*@return The elmVolumeForcesList of this Element.
 	*/
-	public ArrayList getElmVolumeForcesList() {
+	public ArrayList<ElementForce> getElmVolumeForcesList() {
 		return (elmVolumeForces);
 	}
 	
@@ -494,7 +494,7 @@ public abstract class Element implements java.io.Serializable {
 	*@return The ElementForce in the specified position of the ElmVolumeForcesList of this Element.
 	*/
 	protected ElementForce getElmVolumeElementForce(int a) {
-		return ((ElementForce) elmVolumeForces.get(a));
+		return (elmVolumeForces.get(a));
 	}
 	
 	/** Returns the ElementForce with the specified label.
@@ -503,9 +503,9 @@ public abstract class Element implements java.io.Serializable {
 	*/
 	protected ElementForce getElmVolumeElementForce(String a) {
 		ElementForce ef;
-		ListIterator efs = elmVolumeForces.listIterator();
+		ListIterator<ElementForce> efs = elmVolumeForces.listIterator();
 		while (efs.hasNext()) {
-			ef = (ElementForce) efs.next();
+			ef = efs.next();
 			if (ef.getLabel() == a)	{
 				return (ef);
 			}
@@ -521,9 +521,9 @@ public abstract class Element implements java.io.Serializable {
 	}
 //  ********************************************************************************
     public void updateState(){
-        ListIterator ips = integrationPoints.listIterator();
+        ListIterator<IntegrationPoint> ips = integrationPoints.listIterator();
         while(ips.hasNext()) {
-            IntegrationPoint integrationPoint = (IntegrationPoint) ips.next();
+            IntegrationPoint integrationPoint = ips.next();
             integrationPoint.updateState();
         }
     }	

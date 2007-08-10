@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.disc.integrationpoint.IntegrationPoint;
 import br.ufmg.dees.insane.model.disc.integrationpoint.VolumeGaussPoint;
 import br.ufmg.dees.insane.model.disc.node.Node;
 import br.ufmg.dees.insane.model.disc.parametricintegration.ParametricIntegration;
+import br.ufmg.dees.insane.model.disc.pointforce.PointForce;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -48,28 +49,33 @@ public abstract class Tetrahedral extends ParametricElement
 	/** Return the ParametricIntegration object related to the line loads for this Tetrahedral ParametricElement
 	*@return  The ParametricIntegration object related to the line loads for this Tetrahedral ParametricElement.
 	*/
+	@Override
 	public abstract ParametricIntegration getLineEqLoad();
 	
 	/** Return the ParametricIntegration object related to the volume loads for this Tetrahedral ParametricElement
 	*@return  The ParametricIntegration object related to the volume loads for this Tetrahedral ParametricElement.
 	*/
+	@Override
 	protected abstract ParametricIntegration getAreaEqLoad();
 	
 	/** Return the ParametricIntegration object related to the volume loads for this Element
 	*@return  The ParametricIntegration object related to the volume loads for this Element.
 	*/
+	@Override
 	protected abstract ParametricIntegration getVolumeEqLoad();
 	
 	/** Return a ArrayList with PointForces representing the equivalent nodal load.
 	*The utility of this method is receive the ParametricIntegration object and select its apropriated integration type method.
 	*@return The ArrayList with PointForces representing the equivalent nodal load.
 	*/
-	protected abstract ArrayList getIntegralValues(ParametricIntegration a);
+	@Override
+	protected abstract ArrayList<PointForce> getIntegralValues(ParametricIntegration a);
 	
 //********************************************************************************	
 	
 	/** Generates Gauss Points and theirs Weights factors of this Tetrahedral ParametricElement. 
 	*/
+	@Override
 	public void generateIntegrationPoints()
 	{
 		int k = 1;
@@ -91,6 +97,7 @@ public abstract class Tetrahedral extends ParametricElement
 	/** Returns the nodal coordinates matrix of this Tetrahedral ParametricElement
 	*@return The nodal coordinates matrix.
 	*/
+	@Override
 	protected IMatrix getNodesCoord()
 	{
 		Node node;
@@ -98,11 +105,11 @@ public abstract class Tetrahedral extends ParametricElement
 		int nNos = incidence.size();
 		IMatrix cN = new IMatrix(nNos,3);
 		
-		ListIterator nds = incidence.listIterator();
+		ListIterator<Node> nds = incidence.listIterator();
 		int position = 0;
 		while (nds.hasNext()) 
 		{
-			node = (Node) nds.next();
+			node = nds.next();
 			nodeCoord = node.getCoord();
 			
 			cN.setElement((position),0,nodeCoord.x);
@@ -119,6 +126,7 @@ public abstract class Tetrahedral extends ParametricElement
 	/** Return the element integration coefficient.
 	*@return 1/6.
 	*/
+	@Override
 	protected double getElmCoefficient() 
 	{
 		return (0.16666666666666667);

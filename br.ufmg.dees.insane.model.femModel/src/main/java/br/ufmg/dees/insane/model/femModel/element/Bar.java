@@ -56,7 +56,8 @@ public class Bar extends ParametricElement
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(java.util.ArrayList)
      */
-    public void addDegeneration(Degeneration dg) {
+    @Override
+	public void addDegeneration(Degeneration dg) {
 		if (dg instanceof PrescribedDegeneration) {
 			try {
 				this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
@@ -84,6 +85,7 @@ public class Bar extends ParametricElement
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.model.femModel.element.Element#createDegenerations()
 	 */
+	@Override
 	public void initDegenerations()
 	{
 		int k = 1;
@@ -97,8 +99,8 @@ public class Bar extends ParametricElement
 			representation.setWeight(ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
-			((Degeneration)this.getDegenerations().get(k-1)).setRepresentation(representation);
-            ((Degeneration)this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+			(this.getDegenerations().get(k-1)).setRepresentation(representation);
+            (this.getDegenerations().get(k-1)).setLabel("IP-"+k);
 			k++;
 		}
 	}
@@ -106,6 +108,7 @@ public class Bar extends ParametricElement
 	/** Return the element integration coefficient.
 	*@return The transversal section area of this bar parametric element.
 	*/
+	@Override
 	public double getElmCoefficient() {
 	    return 1.0;
 	}

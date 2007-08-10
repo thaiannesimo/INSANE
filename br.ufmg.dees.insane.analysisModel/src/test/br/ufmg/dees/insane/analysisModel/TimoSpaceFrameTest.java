@@ -50,7 +50,8 @@ public class TimoSpaceFrameTest extends TestCase {
     /*
      * @see TestCase#setUp()
      */
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
         timo = new TimoSpaceFrame();
         dforL2 = new IMatrix(1,2);
         nforL2 = new IVector(2);

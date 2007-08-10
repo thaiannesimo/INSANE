@@ -66,6 +66,7 @@ public class Line_1D extends LineAnalysisM implements java.io.Serializable
 	*@param b The IMatrix of nodal coordinates.
 	*@return The normal vector according this analysis model.
 	*/
+	@Override
 	protected IVector getNormalVector(IMatrix a, IMatrix b)
 	{
 		int nNos = (a.getNumCol());
@@ -89,6 +90,7 @@ public class Line_1D extends LineAnalysisM implements java.io.Serializable
 		
 		return normal;
 	}
+	@Override
 	public IMatrix transformationMatrix(FrameElement elm) {
 		return null;
 	} 

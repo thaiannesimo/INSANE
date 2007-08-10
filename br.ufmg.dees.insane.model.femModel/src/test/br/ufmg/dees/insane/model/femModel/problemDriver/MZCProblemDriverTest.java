@@ -73,7 +73,8 @@ public class MZCProblemDriverTest extends TestCase {
 	private ArrayList<ElementNode> inc;
 	
 	
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
         pd = new MZCProblemDriver();
         tpe = new ThinPlateElement();
         mat = new LinearElasticIsotropic(1092000, 420000, 0.3);
@@ -92,7 +93,7 @@ public class MZCProblemDriverTest extends TestCase {
         bpv1.addPointValue(true);
         bpv1.addPointValue(true);
         n1.setNodeValues(Node.RESTRAINTS,bpv1);
-        n1.setNodeValues(Node.DOF_LABELS,(PointValues)dl.get(0));
+        n1.setNodeValues(Node.DOF_LABELS,dl.get(0));
         
         n2 = new Node(new IPoint3d(5,0));
         n2.setLabel("2");
@@ -101,7 +102,7 @@ public class MZCProblemDriverTest extends TestCase {
         bpv2.addPointValue(true);
         bpv2.addPointValue(false);
         n2.setNodeValues(Node.RESTRAINTS,bpv2);
-        n2.setNodeValues(Node.DOF_LABELS,(PointValues)dl.get(1));
+        n2.setNodeValues(Node.DOF_LABELS,dl.get(1));
 
         n3 = new Node(new IPoint3d(5,5));
         n3.setLabel("3");
@@ -110,7 +111,7 @@ public class MZCProblemDriverTest extends TestCase {
         bpv3.addPointValue(true);
         bpv3.addPointValue(true);
         n3.setNodeValues(Node.RESTRAINTS,bpv3);
-        n3.setNodeValues(Node.DOF_LABELS,(PointValues)dl.get(2));
+        n3.setNodeValues(Node.DOF_LABELS,dl.get(2));
 
         n4 = new Node(new IPoint3d(0,5));
         n4.setLabel("4");
@@ -119,7 +120,7 @@ public class MZCProblemDriverTest extends TestCase {
         bpv4.addPointValue(false);
         bpv4.addPointValue(true);
         n4.setNodeValues(Node.RESTRAINTS,bpv4);
-        n4.setNodeValues(Node.DOF_LABELS,(PointValues)dl.get(3));
+        n4.setNodeValues(Node.DOF_LABELS,dl.get(3));
         
         shp = new MZC();
         

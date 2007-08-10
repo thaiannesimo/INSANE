@@ -77,12 +77,16 @@ public class AreaGaussPoint extends IntegrationPoint
 	
 //********************************************************************************
 
+	@Override
 	public void setWeight1(int a, int b){};
 	
+	@Override
 	public void setWeight2(int a, int b){};
 	
+	@Override
 	public void setWeight3(int a, int b){};
 	
+	@Override
 	public void setWeight4(int a, int b){};
 
 //********************************************************************************
@@ -97,6 +101,7 @@ public class AreaGaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the gauss coord xi_1 of this AreaGaussPoint .*/
+	@Override
 	public double getCoord1()
 	{ 
 		return (coord_1);
@@ -106,6 +111,7 @@ public class AreaGaussPoint extends IntegrationPoint
 	*@param a The integration order wich this AreaGaussPoint will be used.
 	*@param b The number of AreaGaussPoint.
 	*/
+	@Override
 	public void setCoord1(int a, int b)
 	{
 		coord_1 = areaGaussCoords[a][b];
@@ -115,6 +121,7 @@ public class AreaGaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the gauss coord xi_2 of this AreaGaussPoint .*/
+	@Override
 	public double getCoord2()
 	{ 
 		return (coord_2);
@@ -124,6 +131,7 @@ public class AreaGaussPoint extends IntegrationPoint
 	*@param a The integration order wich this AreaGaussPoint will be used.
 	*@param b The number of AreaGaussPoint.
 	*/
+	@Override
 	public void setCoord2(int a, int b)
 	{
 		coord_2 = areaGaussCoords[a][b];
@@ -133,6 +141,7 @@ public class AreaGaussPoint extends IntegrationPoint
 //********************************************************************************		
 	
 	/** Returns the gauss coord xi_3 of this AreaGaussPoint .*/
+	@Override
 	public double getCoord3()
 	{
 		return (coord_3);
@@ -142,6 +151,7 @@ public class AreaGaussPoint extends IntegrationPoint
 	*@param a The integration order wich this AreaGaussPoint will be used.
 	*@param b The number of AreaGaussPoint.
 	*/
+	@Override
 	public void setCoord3(int a, int b)
 	{
 		coord_3 = areaGaussCoords[a][b];
@@ -151,6 +161,7 @@ public class AreaGaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the gauss coord xi_4 of this AreaGaussPoint .*/
+	@Override
 	public double getCoord4()
 	{
 		return (coord_4);
@@ -160,6 +171,7 @@ public class AreaGaussPoint extends IntegrationPoint
 	*@param a The integration order wich this AreaGaussPoint will be used.
 	*@param b The number of AreaGaussPoint.
 	*/
+	@Override
 	public void setCoord4(int a, int b) 
 	{
 		coord_4 = areaGaussCoords[a][b];
@@ -169,6 +181,7 @@ public class AreaGaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the array containing the coordinates of this AreaGaussPoint .*/
+	@Override
 	public double[] getCoords()
 	{
 		return coords;
@@ -177,6 +190,7 @@ public class AreaGaussPoint extends IntegrationPoint
 //********************************************************************************
 	
 	/** Returns the weight of this AreaGaussPoint .*/
+	@Override
 	public double getWeights()
 	{
 		return weight;
@@ -186,6 +200,7 @@ public class AreaGaussPoint extends IntegrationPoint
 	*@param a The integration order wich this AreaGaussPoint will be used.
 	*@param b The number of AreaGaussPoint.
 	*/
+	@Override
 	public void setWeight(int a, int b)
 	{
 		weight = areaGaussWeights[a][b];

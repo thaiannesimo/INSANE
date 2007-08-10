@@ -59,11 +59,13 @@ public class RMCIT6 extends T6 {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape2D#getType()
      */
-    public String getType() {
+    @Override
+	public String getType() {
         return "RMCIT6";
     }
     
-    public IMatrix getAPT(double[] g, IMatrix cN){
+    @Override
+	public IMatrix getAPT(double[] g, IMatrix cN){
 		IMatrix APT = new IMatrix(2,12);
 		APT.setZero();
 		
@@ -81,7 +83,8 @@ public class RMCIT6 extends T6 {
 		return APT;
     }
     
-    public IMatrix samplingPoints(){
+    @Override
+	public IMatrix samplingPoints(){
     	IMatrix sp = new IMatrix(6,2);
     	sp.setZero();
     	

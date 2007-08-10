@@ -47,12 +47,13 @@ public abstract class Area extends ParametricIntegration
 	/** Return the integration order of this Equivalent Nodal Load.
 	*@return the integration order of this Equivalent Nodal Load.
 	*/
+	@Override
 	public abstract int getIntegrationOrder();
 	
 	/** Return the integration points of this Equivalent Nodal Load.
 	*@return the integration points of this Equivalent Nodal Load.
 	*/
-	protected abstract ArrayList getIntegrationPoints();
+	protected abstract ArrayList<IntegrationPoint> getIntegrationPoints();
 	
 //********************************************************************************
 	
@@ -60,6 +61,7 @@ public abstract class Area extends ParametricIntegration
 	*@param ip The IntegrationPoint that will be used for the calculation of transformation factor.
 	@return double The transformation factor to the natural system and cartesian system.
 	*/
+	@Override
 	protected double getTransformationFactor(IntegrationPoint ip)
 	{
 		PointForce pf;
@@ -73,11 +75,11 @@ public abstract class Area extends ParametricIntegration
 		IVector nXi = new IVector(this.getPointForcesList().size());
 		IVector nEta = new IVector(this.getPointForcesList().size());
 		
-		ListIterator pfs = this.getPointForcesList().listIterator();
+		ListIterator<PointForce> pfs = this.getPointForcesList().listIterator();
 		int i = 0;
 		while(pfs.hasNext())
 		{
-			pf = (PointForce) pfs.next();
+			pf = pfs.next();
 			vectorX.setElement(i,((pf.getCoord()).x));
 			vectorY.setElement(i,((pf.getCoord()).y));
 			vectorZ.setElement(i,((pf.getCoord()).z));
@@ -104,7 +106,8 @@ public abstract class Area extends ParametricIntegration
 	/** Return the ArrayList containing the parametric integration due to area loads.
 	*@return parIn The ArrayList containing some PointForce according the number of nodes. Each PointForce holds one parametric integration.
 	*/
-	public ArrayList getIntegralF()
+	@Override
+	public ArrayList<PointForce> getIntegralF()
 	{
 		PointForce pf;
 		ArrayList<PointForce> enl = new ArrayList<PointForce>();
@@ -116,10 +119,10 @@ public abstract class Area extends ParametricIntegration
 		IMatrix ft = new IMatrix(nNos, 6);
 		ft.setZero();
 		
-		ListIterator ips = this.getIntegrationPoints().listIterator();
+		ListIterator<IntegrationPoint> ips = this.getIntegrationPoints().listIterator();
 		while(ips.hasNext())
 		{
-			IntegrationPoint ip = (IntegrationPoint) ips.next();
+			IntegrationPoint ip = ips.next();
 			L = this.getTransformationFactor(ip);
 			n = (this.getShape()).getShapeFunction(ip.getCoords());
 			for(int i = 0; i < 6; i++) // para todos os graus de liberdade
@@ -127,11 +130,11 @@ public abstract class Area extends ParametricIntegration
 				IVector tNi = new IVector(nNos);//para um grau de liberdade i, armazena os valores de todos os pointforces
 				IVector fti = new IVector(n);//instancia fti, fazendo fti = n
 				
-				ListIterator pfs = this.getPointForcesList().listIterator();
+				ListIterator<PointForce> pfs = this.getPointForcesList().listIterator();
 				int k = 0;
 				while(pfs.hasNext())
 				{
-					pf = (PointForce) pfs.next();
+					pf = pfs.next();
 					tNi.setElement(k, ((pf.getForces()).getElement(i)));// percorre a lista de pointforces e coloca na posicao k de tNi a forca correspondente ao grau de liberdade i
 					k++;
 				}
@@ -142,14 +145,13 @@ public abstract class Area extends ParametricIntegration
 			//cada linha de ft representa um vetor com os seis graus de liberdade possiveis
 			ft.add(ftip);//adiciona a contribuicao de cada ponto de gauss
 		}
-imprimeMatriz(ft);
 
-		ListIterator pointfs = this.getPointForcesList().listIterator();
+		ListIterator<PointForce> pointfs = this.getPointForcesList().listIterator();
 		IVector aux = new IVector(6);
 		int b = 0;
 		while(pointfs.hasNext())
 		{
-			pf = (PointForce) pointfs.next();
+			pf = pointfs.next();
 			PointForce pf1 = new PointForce();
 			
 			pf1.setCoord(pf.getCoord());
@@ -173,7 +175,8 @@ imprimeMatriz(ft);
 	/** Return the ArrayList containing the parametric integration due to area axisymetric loads.
 	*@return parIn The ArrayList containing some PointForce according the number of nodes. Each PointForce holds one parametric integration.
 	*/
-	public ArrayList getIntegralFTimesX()
+	@Override
+	public ArrayList<PointForce> getIntegralFTimesX()
 	{
 		PointForce pf;
 		ArrayList<PointForce> enl = new ArrayList<PointForce>();
@@ -187,10 +190,10 @@ imprimeMatriz(ft);
 		ft.setZero();
 		
 		this.fillVectorX(vectorX);
-		ListIterator ips = this.getIntegrationPoints().listIterator();
+		ListIterator<IntegrationPoint> ips = this.getIntegrationPoints().listIterator();
 		while(ips.hasNext())
 		{
-			IntegrationPoint ip = (IntegrationPoint) ips.next();
+			IntegrationPoint ip = ips.next();
 			L = this.getTransformationFactor(ip);
 			n = (this.getShape()).getShapeFunction(ip.getCoords());
 			for(int i = 0; i < 6; i++) // para todos os graus de liberdade
@@ -198,11 +201,11 @@ imprimeMatriz(ft);
 				IVector tNi = new IVector(nNos);//para um grau de liberdade i, armazena os valores de todos os pointforces
 				IVector fti = new IVector(n);//instancia fti, fazendo fti = n
 				
-				ListIterator pfs = this.getPointForcesList().listIterator();
+				ListIterator<PointForce> pfs = this.getPointForcesList().listIterator();
 				int k = 0;
 				while(pfs.hasNext())
 				{
-					pf = (PointForce) pfs.next();
+					pf = pfs.next();
 					tNi.setElement(k, ((pf.getForces()).getElement(i)));// percorre a lista de pointforces e coloca na posicao k de tNi a forca correspondente ao grau de liberdade i
 					k++;
 				}
@@ -214,14 +217,13 @@ imprimeMatriz(ft);
 			//cada linha de ft representa um vetor com os seis graus de liberdade possiveis
 			ft.add(ftip);//adiciona a contribuicao de cada ponto de gauss
 		}
-imprimeMatriz(ft);
-
-		ListIterator pointfs = this.getPointForcesList().listIterator();
+		
+		ListIterator<PointForce> pointfs = this.getPointForcesList().listIterator();
 		IVector aux = new IVector(6);
 		int b = 0;
 		while(pointfs.hasNext())
 		{
-			pf = (PointForce) pointfs.next();
+			pf = pointfs.next();
 			PointForce pf1 = new PointForce();
 			
 			pf1.setCoord(pf.getCoord());

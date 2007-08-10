@@ -43,7 +43,8 @@ public class NodeTest extends TestCase {
     /*
      * @see TestCase#setUp()
      */
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
         bpv = new BooleanPointValues();
         n = new Node();
         b = new ArrayList<Boolean>(6);

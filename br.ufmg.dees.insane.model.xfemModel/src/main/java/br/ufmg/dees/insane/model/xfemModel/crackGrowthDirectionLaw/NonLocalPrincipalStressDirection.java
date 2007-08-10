@@ -146,7 +146,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 		sumSigma.setZero();
 		elms = elements.listIterator();
 		while(elms.hasNext()){
-			XFEMElement el = (XFEMElement) elms.next();
+			XFEMElement el = elms.next();
 			if(!el.isCohesiveCrackSplited()){
 				ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
 				while(dgs.hasNext()){

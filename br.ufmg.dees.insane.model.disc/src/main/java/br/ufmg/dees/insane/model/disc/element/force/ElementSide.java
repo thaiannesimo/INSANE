@@ -85,8 +85,8 @@ public class ElementSide implements java.io.Serializable {
 					sd.setLabel("Side" + cont);
 					//System.out.println("Element ="+element.getLabel());
 					//System.out.println(sd.getLabel());
-					sd.addNode((Node)element.getIncidence().get(i));
-					sd.addNode((Node)element.getIncidence().get(i+1));
+					sd.addNode(element.getIncidence().get(i));
+					sd.addNode(element.getIncidence().get(i+1));
 					sides.add(sd);
 					cont ++;
 					//System.out.println("node " +i +"=" +((Node)element.getIncidence().get(i)).getLabel());
@@ -94,8 +94,8 @@ public class ElementSide implements java.io.Serializable {
 				
 				}
 				sd = new Side(element);
-				sd.addNode((Node)element.getIncidence().get(element.getIncidence().size()-1));
-				sd.addNode((Node)element.getIncidence().get(0));
+				sd.addNode(element.getIncidence().get(element.getIncidence().size()-1));
+				sd.addNode(element.getIncidence().get(0));
 				//System.out.println("node " +(element.getIncidence().size()-1) +"=" +((Node)element.getIncidence().get(element.getIncidence().size()-1)).getLabel());
 				//System.out.println("node " +0 +"=" + ((Node)element.getIncidence().get(0)).getLabel());
 				sides.add(sd);
@@ -106,9 +106,9 @@ public class ElementSide implements java.io.Serializable {
 				for(int i=0; i<element.getIncidence().size()-2; i++){
 					sd = new Side(element);
 					sd.setLabel("Side" + cont);
-					sd.addNode((Node)element.getIncidence().get(i));
-					sd.addNode((Node)element.getIncidence().get(i+1));
-					sd.addNode((Node)element.getIncidence().get(i+2));
+					sd.addNode(element.getIncidence().get(i));
+					sd.addNode(element.getIncidence().get(i+1));
+					sd.addNode(element.getIncidence().get(i+2));
 					sides.add(sd);
 					i++;
 					cont ++;
@@ -116,9 +116,9 @@ public class ElementSide implements java.io.Serializable {
 					
 				}
 				sd = new Side(element);
-				sd.addNode((Node)element.getIncidence().get(element.getIncidence().size()-2));
-				sd.addNode((Node)element.getIncidence().get(element.getIncidence().size()-1));
-				sd.addNode((Node)element.getIncidence().get(0));
+				sd.addNode(element.getIncidence().get(element.getIncidence().size()-2));
+				sd.addNode(element.getIncidence().get(element.getIncidence().size()-1));
+				sd.addNode(element.getIncidence().get(0));
 				
 				sides.add(sd);
 				
@@ -127,20 +127,20 @@ public class ElementSide implements java.io.Serializable {
 				for(int i=0; i<element.getIncidence().size()-3; i++){
 					sd = new Side(element);
 					sd.setLabel("Side" + cont);
-					sd.addNode((Node)element.getIncidence().get(i));
-					sd.addNode((Node)element.getIncidence().get(i+1));
-					sd.addNode((Node)element.getIncidence().get(i+2));
-					sd.addNode((Node)element.getIncidence().get(i+3));
+					sd.addNode(element.getIncidence().get(i));
+					sd.addNode(element.getIncidence().get(i+1));
+					sd.addNode(element.getIncidence().get(i+2));
+					sd.addNode(element.getIncidence().get(i+3));
 					sides.add(sd);
 					i++;
 					i++;
 					cont ++;
 				}
 				sd = new Side(element);
-				sd.addNode((Node)element.getIncidence().get(element.getIncidence().size()-3));
-				sd.addNode((Node)element.getIncidence().get(element.getIncidence().size()-2));
-				sd.addNode((Node)element.getIncidence().get(element.getIncidence().size()-1));
-				sd.addNode((Node)element.getIncidence().get(0));
+				sd.addNode(element.getIncidence().get(element.getIncidence().size()-3));
+				sd.addNode(element.getIncidence().get(element.getIncidence().size()-2));
+				sd.addNode(element.getIncidence().get(element.getIncidence().size()-1));
+				sd.addNode(element.getIncidence().get(0));
 				
 				sides.add(sd);
 				
@@ -196,7 +196,7 @@ public class ElementSide implements java.io.Serializable {
 	/** Returns the list of sides of this ElementSide.
 	*@return The list of sides of this ElementSide.
 	*/
-	public ArrayList getSidesList() {
+	public ArrayList<Side> getSidesList() {
 		return (sides);
 	}
 

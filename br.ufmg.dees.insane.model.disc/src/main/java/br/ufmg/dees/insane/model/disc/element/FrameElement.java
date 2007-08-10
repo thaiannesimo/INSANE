@@ -133,10 +133,10 @@ public class FrameElement extends Element {
 		FrameElmAnalysis anl = (FrameElmAnalysis) myAnalysisModel;
 		String shpClass = anl.getDefaultShapeType();
 		boolean foundShape = false;
-		ListIterator shps = model.getShapesList().listIterator();
+		ListIterator<Shape> shps = model.getShapesList().listIterator();
 		
 		while (shps.hasNext()) {
-			shp = (Shape) shps.next();
+			shp = shps.next();
 			if (shp.getType().equals(shpClass)) {
 			myShape = shp;
 				foundShape = true;
@@ -227,7 +227,7 @@ public class FrameElement extends Element {
 	*@return The initial node of this FrameElement.
 	*/
 	public Node getInitialNode() {
-		return ((Node)incidence.get(0));
+		return (incidence.get(0));
 	};
 	
 	/** Sets the initial node of this FrameElement.
@@ -249,7 +249,7 @@ public class FrameElement extends Element {
 	*@return The final node of this FrameElement.
 	*/
 	public Node getFinalNode() {
-		return ((Node)incidence.get(1));
+		return (incidence.get(1));
 	};
 	
 	/** Sets the final node of this FrameElement.
@@ -270,6 +270,7 @@ public class FrameElement extends Element {
 	/** Returns the stiffness matrix of this FrameElement in the global coords.
 	*@return The stiffness matrix of this FrameElement in the global coords.
 	*/
+	@Override
 	public IMatrix globalStiffnessMatrix(){
 		FrameElmAnalysis anl = (FrameElmAnalysis) myAnalysisModel;
 		IMatrix t = anl.transformationMatrix(this);
@@ -305,6 +306,7 @@ public class FrameElement extends Element {
 	/** Returns the reduced equivalent nodal force vector of this FrameElement in the global coords.
 	*@return The reduced equivalent nodal force vector of this FrameElement in the global coords.
 	*/
+	@Override
 	public IVector globalEquivalentForceVector() {
 		FrameElmAnalysis anl = (FrameElmAnalysis) myAnalysisModel;
 		IMatrix t = anl.transformationMatrix(this);
@@ -324,6 +326,7 @@ public class FrameElement extends Element {
 	*In a frame element, the internal forces are the actions at extremities.
 	*The displacements of the Nodes must have been previously calculated.
 	*/
+	@Override
 	public IVector internalForces() {
 		int ndf = 2*myAnalysisModel.getNdf();
 		FrameElmAnalysis anl = (FrameElmAnalysis) myAnalysisModel;
@@ -335,8 +338,8 @@ public class FrameElement extends Element {
 		IVector aux2 = new IVector(ndf);
 		
 		//Setting the values of vector d (nodes displacements)
-		Node in = (Node)incidence.get(0);
-		Node fn = (Node)incidence.get(1);
+		Node in = incidence.get(0);
+		Node fn = incidence.get(1);
 		int j = 0;
 		for (int i=0; i<6; i++) {
 			if (myAnalysisModel.getValidEquation(i)) {
@@ -415,6 +418,7 @@ public class FrameElement extends Element {
 //*****************************************************************************
 	
 	/** Sets to zero all the results calculated. */
+	@Override
 	public void cleanResults() {
 		
 		super.cleanResults();

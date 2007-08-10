@@ -50,7 +50,8 @@ public class ReissnerMindlinPlateTest extends TestCase {
     /*
      * @see TestCase#setUp()
      */
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
         rMP = new ReissnerMindlinPlate();
         
         e = new IMatrix(6,6);

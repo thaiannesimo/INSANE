@@ -61,7 +61,8 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
      * @param p The natural coords.
      * @return fiQsi The matrix with qsi terms.
      */
-    protected IMatrix fiQsi(INaturalCoords p){
+    @Override
+	protected IMatrix fiQsi(INaturalCoords p){
         int num = this.naturalCoords.size();
         IMatrix fiQsi = new IMatrix(1,num);
         
@@ -99,7 +100,8 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
      * @param p The natural coords.
      * @return fi The matrix with the polynomial terms.
      */
-    protected IMatrix fi(INaturalCoords p){
+    @Override
+	protected IMatrix fi(INaturalCoords p){
         return fiQsi(p);
     }
     
@@ -107,13 +109,14 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
      * The method compute the G matrix.
      * @return g The G matrix of 1D extrapolation.
      */
-    public IMatrix mountG(){
+    @Override
+	public IMatrix mountG(){
         int num = this.naturalCoords.size();
         IMatrix g = new IMatrix(num,num); 
         int cont =0;
         for(int i=0;i<num;i++){
             for(int j=0;j<num;j++){
-                g.setElement(i,j,fi((INaturalCoords)this.naturalCoords.get(cont)).getElement(0,j));
+                g.setElement(i,j,fi(this.naturalCoords.get(cont)).getElement(0,j));
             }
             cont++;
         }
@@ -124,7 +127,8 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
      * The method compute the inverse of G matrix.
      * @return invG The inverse of G matrix of 1D extrapolation;
      */
-    public IMatrix invG(){
+    @Override
+	public IMatrix invG(){
         IMatrix invG = this.mountG().pseudoInverse();
         return invG;
     }
@@ -134,7 +138,8 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
      * @param coords The coords of a the point 
      * @return value The extrapolated value.
      */
-    public double extrapolateTo(IPoint3d p){
+    @Override
+	public double extrapolateTo(IPoint3d p){
         INaturalCoords in = new INaturalCoords();
         in.csi1 = p.x;
         in.csi2 = p.y;
@@ -154,11 +159,12 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
      * The method return the matrix of values.
      * @return valuesMatrix The Value matrix of this extrapolation.
      */
-    public IMatrix valuesMatrix(){
+    @Override
+	public IMatrix valuesMatrix(){
         int num = this.values.size();
         IMatrix valuesMatrix =  new IMatrix(num,1);
         for (int i = 0; i < num; i++) {
-            valuesMatrix.setElement(i,0,(Double)this.values.get(i));
+            valuesMatrix.setElement(i,0,this.values.get(i));
         }
         return valuesMatrix;
     }

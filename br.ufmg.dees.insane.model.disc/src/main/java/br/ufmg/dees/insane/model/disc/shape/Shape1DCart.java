@@ -45,6 +45,7 @@ public abstract class Shape1DCart extends ShapeCart {
 	*@param elm The specified FrameElement.
 	*@param a The specified point (local X axis).
 	*/
+	@Override
 	public abstract IVector getShapeFunction(FrameElement elm, double a);
 	
 	/** Returns the derived shape function for the type of Shape, evaluated for the specified FrameElement and point (local X axis).
@@ -52,6 +53,7 @@ public abstract class Shape1DCart extends ShapeCart {
 	*@param elm The specified FrameElement.
 	*@param a The specified point (local X axis).
 	*/
+	@Override
 	public abstract IVector getDerivedShapeFunction(FrameElement elm, double a);
 	
     /** Returns the second derivate of shape function for the type of Shape, evaluated for the specified FrameElement and point (local X axis).

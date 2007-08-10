@@ -77,7 +77,7 @@ public class Loading implements Serializable{
      * @return The node point values.
      */
     public PointValues getNodalValues(Node key) {
-        return (PointValues)nodalValues.get(key);
+        return nodalValues.get(key);
     }
     
     /** Returns true if the nodalValues has the node as key.

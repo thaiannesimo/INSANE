@@ -30,6 +30,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.crossSection.CrossSection;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.element.FrameElement;
 import br.ufmg.dees.insane.model.disc.element.force.ElementForce;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
@@ -342,9 +343,9 @@ public class SpaceFrame extends FrameElmAnalysis {
 		
 		//Calculating equivalent forces for elmPointForces
 		PointForce elmPF;
-		ListIterator elmPFs = elm.getElmPointForcesList().listIterator();
+		ListIterator<PointForce> elmPFs = elm.getElmPointForcesList().listIterator();
 		while (elmPFs.hasNext()) {
-			elmPF = (PointForce) elmPFs.next();
+			elmPF = elmPFs.next();
 			
 			//Setting the values for a vector (fe = N.transpose() * a)
 			a.setElement(0, elmPF.getForce(0));
@@ -367,9 +368,9 @@ public class SpaceFrame extends FrameElmAnalysis {
 		ElementForce bf;
 		PointForce pf1;
 		PointForce pf2;
-		ListIterator bfs = elm.getElmLineForcesList().listIterator();
+		ListIterator<ElementForce> bfs = elm.getElmLineForcesList().listIterator();
 		while (bfs.hasNext()) {
-			bf = (ElementForce) bfs.next();
+			bf = bfs.next();
 			pf1 = (PointForce) bf.getPointForcesList().get(0);
 			pf2 = (PointForce) bf.getPointForcesList().get(1);
 			
@@ -508,11 +509,11 @@ public class SpaceFrame extends FrameElmAnalysis {
 		DecimalFormat fmt = new DecimalFormat();
 		fmt.applyPattern("0.000E00");
 		Node node;
-		ListIterator nodes = mod.getNodesList().listIterator();
+		ListIterator<Node> nodes = mod.getNodesList().listIterator();
 		System.out.println("NODE DISPLACEMENTS:");
 		System.out.println("Node" +"\t"+ "Dx" +"\t\t"+ "Dy" +"\t\t"+ "Dz" +"\t\t"+ "Rx" +"\t\t"+ "Ry" +"\t\t"+ "Rz");
 		while (nodes.hasNext()) {
-			node = (Node) nodes.next();
+			node = nodes.next();
 			System.out.println("Node " + node.getLabel() +"\t"+ fmt.format(node.getDisplacement(0)) +"\t\t"+ fmt.format(node.getDisplacement(1)) +"\t\t"+ fmt.format(node.getDisplacement(2)) +"\t\t"+ fmt.format(node.getDisplacement(3)) +"\t\t"+ fmt.format(node.getDisplacement(4)) +"\t\t"+ fmt.format(node.getDisplacement(5)));
 		};
 		System.out.println("\t");
@@ -528,7 +529,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 		fmt.applyPattern("####0.000");
 		System.out.println("ACTIONS AT ELEMENTS' EXTREMITIES:");
 		FrameElement elm;
-		ListIterator elms = mod.getElementsList().listIterator();
+		ListIterator<Element> elms = mod.getElementsList().listIterator();
 		System.out.println("\t|----------------------------------------------- INITIAL NODE -----------------------------------------------|");
 		System.out.println("Elm" +"\t"+ "Fx" +"\t\t"+ "Fy" +"\t\t"+ "Fz" +"\t\t"+ "Mx" +"\t\t"+ "My" +"\t\t"+ "Mz");
 		while (elms.hasNext()) {
@@ -556,12 +557,12 @@ public class SpaceFrame extends FrameElmAnalysis {
 		Node node;
 		
 		//Forces on inelastic supports
-		ListIterator nodes = mod.getNodesList().listIterator();
+		ListIterator<Node> nodes = mod.getNodesList().listIterator();
 		System.out.println("REACTIONS ON INELASTIC SUPPORTS:");
 		System.out.println("Node" +"\t"+ "Fx" +"\t\t"+ "Fy" +"\t\t"+ "Fz" +"\t\t"+ "Mx" +"\t\t"+ "My" +"\t\t"+ "Mz");
 		boolean anyRestraint = false;
 		while (nodes.hasNext()) {
-			node = (Node) nodes.next();
+			node = nodes.next();
 			boolean hasRestraint = false;
 			for (int i=0; i<6; i++)
 				if (node.getRestraint(i)) {
@@ -581,7 +582,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 		System.out.println("Node" +"\t"+ "Fx" +"\t\t"+ "Fy" +"\t\t"+ "Fz" +"\t\t"+ "Mx" +"\t\t"+ "My" +"\t\t"+ "Mz");
 		boolean anySpring = false;
 		while (nodes.hasNext()) {
-			node = (Node) nodes.next();
+			node = nodes.next();
 			boolean hasSpring = false;
 			double[] eReac = new double[6];
 			for (int i=0; i<6; i++)

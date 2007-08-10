@@ -53,6 +53,7 @@ public class Linear1DCart extends Shape1DCart {
 	*@param elm The specified FrameElement.
 	*@param a The specified point (local X axis).
 	*/
+	@Override
 	public IVector getShapeFunction(FrameElement elm, double a) {
 		IVector n = new IVector(2);
 		n.setElement(0, 1-(a / elm.getLength()));
@@ -67,6 +68,7 @@ public class Linear1DCart extends Shape1DCart {
 	*@param elm The specified FrameElement.
 	*@param a The specified point (local X axis).
 	*/
+	@Override
 	public IVector getDerivedShapeFunction(FrameElement elm, double a) {
 		IVector n = new IVector(2);
 		n.setElement(0, -1/elm.getLength());
@@ -82,6 +84,7 @@ public class Linear1DCart extends Shape1DCart {
 	*@param a The initial limit of integration.
 	*@param b The final limit of integration.
 	*/
+	@Override
 	public IVector getIntegratedShapeFunction(FrameElement elm, double a, double b) {
 		IVector n = new IVector(2);
 		double l = elm.getLength();
@@ -100,6 +103,7 @@ public class Linear1DCart extends Shape1DCart {
 	*@param a The initial limit of integration.
 	*@param b The final limit of integration.
 	*/
+	@Override
 	public IVector getIntegratedShapeFunctionMultX(FrameElement elm, double a, double b) {
 		IVector n = new IVector(2);
 		double l = elm.getLength();
@@ -110,7 +114,8 @@ public class Linear1DCart extends Shape1DCart {
 		return (n);
 	}
 
-    public IVector getSecondDerivedShapeFunction(FrameElement elm, double a) {
+    @Override
+	public IVector getSecondDerivedShapeFunction(FrameElement elm, double a) {
         IVector n = new IVector(2);
         n.setElement(0, -1/elm.getLength());
         n.setElement(1, 1/elm.getLength());

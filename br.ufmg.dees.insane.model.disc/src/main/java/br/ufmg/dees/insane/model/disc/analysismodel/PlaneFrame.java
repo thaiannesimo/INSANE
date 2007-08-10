@@ -30,6 +30,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.crossSection.CrossSection;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.element.FrameElement;
 import br.ufmg.dees.insane.model.disc.element.force.ElementForce;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
@@ -75,6 +76,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 	/** Returns the type of the Shape adequate to this type of AnalysisModel.
 	*@return The type of the Shape adequate to this type of AnalysisModel.
 	*/
+	@Override
 	public String getDefaultShapeType() {
 		return ("LinearCubic1DCart");
 	};
@@ -85,6 +87,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 	*@param elm The FrameElement whose nodal rotation matrix is desired.
 	*@return The nodal rotation matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix nodalRotationMatrix(FrameElement elm) {
 		IMatrix mat = new IMatrix(6, 6);
 		double ia = elm.getInitialNode().getAngle() * Math.PI / 180;
@@ -107,6 +110,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 	*@param elm The FrameElement whose local stiffness matrix is desired.
 	*@return The local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix localStiffnessMatrix(FrameElement elm) {
 		IMatrix mat = new IMatrix(6,6);
 		mat.setZero();
@@ -149,6 +153,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 	*@param elm The FrameElement whose corrected local stiffness matrix is desired.
 	*@return The corrected local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix localCorrectedStiffnessMatrix(FrameElement elm) {
 		
 		IMatrix mat = new IMatrix(6, 6);
@@ -188,6 +193,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 	*@param elm The FrameElement whose transformation matrix is desired.
 	*@return The transformation matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix transformationMatrix(FrameElement elm){
 		IMatrix mat = new IMatrix(6,6);
 		mat.setZero();
@@ -224,6 +230,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 	*@param n2 A IVector containing the shape functions values which will be put in the upper part of the matrix.
 	*@return The shape function matrix accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix mountMatrixN(IVector n1, IVector n2) {
 		IMatrix n = new IMatrix(3, 6);
 		n.setZero();
@@ -248,6 +255,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 	*@param n1 A IVector containing the shape functions values which will be put in the upper part of the matrix.
 	*@return The shape function matrix accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix mountMatrixN(IVector n1) {
 		IMatrix n = new IMatrix(3, 6);
 		n.setZero();
@@ -266,7 +274,8 @@ public class PlaneFrame extends FrameElmAnalysis {
         *@param dg The vector containing global derivates of shape functions.
         *@return The matrix B 
         */
-        public IMatrix mountBMatrix(IVector dg) {       
+        @Override
+		public IMatrix mountBMatrix(IVector dg) {       
             IMatrix b = new IMatrix(2,6);
             b.setZero();
             b.setElement(0, 0, dg.getElement(0));
@@ -283,7 +292,8 @@ public class PlaneFrame extends FrameElmAnalysis {
          *@param a The matrix of material properties.
          *@return matrix D related to analysis model type 
          */
-         public IMatrix mountDMatrix(double[][] a, CrossSection cs) {
+         @Override
+		public IMatrix mountDMatrix(double[][] a, CrossSection cs) {
              IMatrix d = new IMatrix(2,2);
              d.setZero();
              d.setElement(0,0,a[0][0]*cs.getArea());
@@ -299,6 +309,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 	*@param elm The FrameElement whose local equivalent nodal force vector is desired.
 	*@return The local equivalent nodal force vector of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IVector localEquivalentForceVector(FrameElement elm) {
 		
 		IVector lEqForce = new IVector(6);
@@ -315,9 +326,9 @@ public class PlaneFrame extends FrameElmAnalysis {
 		
 		//Calculating equivalent forces for elmPointForces
 		PointForce elmPF;
-		ListIterator elmPFs = elm.getElmPointForcesList().listIterator();
+		ListIterator<PointForce> elmPFs = elm.getElmPointForcesList().listIterator();
 		while (elmPFs.hasNext()) {
-			elmPF = (PointForce) elmPFs.next();
+			elmPF = elmPFs.next();
 			
 			//Setting the values for a vector (fe = N * a)
 			a.setElement(0, elmPF.getForce(0));
@@ -337,11 +348,11 @@ public class PlaneFrame extends FrameElmAnalysis {
 		ElementForce bf;
 		PointForce pf1;
 		PointForce pf2;
-		ListIterator bfs = elm.getElmLineForcesList().listIterator();
+		ListIterator<ElementForce> bfs = elm.getElmLineForcesList().listIterator();
 		while (bfs.hasNext()) {
-			bf = (ElementForce) bfs.next();
-			pf1 = (PointForce) bf.getPointForcesList().get(0);
-			pf2 = (PointForce) bf.getPointForcesList().get(1);
+			bf = bfs.next();
+			pf1 = bf.getPointForcesList().get(0);
+			pf2 = bf.getPointForcesList().get(1);
 			
 			//Setting the values of the vectors a and b (lEFV = IntegratedShapeFunctionMultX * a + IntegratedShapeFunction * b)
 			a.setElement(0, (pf2.getForce(0) - pf1.getForce(0)) / (pf2.getCoord().x - pf1.getCoord().x));
@@ -412,6 +423,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 	*@param elm The FrameElement whose corrected local equivalent nodal force vector is desired.
 	*@return The corrected local equivalent nodal force vector of the specified FrameElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IVector localCorrectedEquivalentForceVector(FrameElement elm) {
 		
 		IVector vec = new IVector(6);
@@ -458,15 +470,16 @@ public class PlaneFrame extends FrameElmAnalysis {
 	/** Prints in the screen a table with the valid nodal displacements for this AnalysisModel type.
 	*@param mod The FemModel which contains the data to be printed.
 	*/
+	@Override
 	public void printDisplacements(FemModel mod) {
 		DecimalFormat fmt = new DecimalFormat();
 		fmt.applyPattern("0.000E00");
 		Node node;
-		ListIterator nodes = mod.getNodesList().listIterator();
+		ListIterator<Node> nodes = mod.getNodesList().listIterator();
 		System.out.println("NODE DISPLACEMENTS:");
 		System.out.println("Node" +"\t"+ "Dx" +"\t\t"+ "Dy" +"\t\t"+ "Rz");
 		while (nodes.hasNext()) {
-			node = (Node) nodes.next();
+			node = nodes.next();
 			System.out.println("Node " + node.getLabel() +"\t"+ fmt.format(node.getDisplacement(0)) +"\t\t"+ fmt.format(node.getDisplacement(1)) +"\t\t"+ fmt.format(node.getDisplacement(5)));
 		};
 		System.out.println("\t");
@@ -477,12 +490,13 @@ public class PlaneFrame extends FrameElmAnalysis {
 	/** Prints in the screen a table with the valid actions at elements' extremities for this AnalysisModel type.
 	*@param mod The FemModel which contains the data to be printed.
 	*/
+	@Override
 	public void printActionsAtExtremities(FemModel mod) {
 		DecimalFormat fmt = new DecimalFormat();
 		fmt.applyPattern("####0.000");
 		System.out.println("ACTIONS AT ELEMENTS' EXTREMITIES:");
 		FrameElement elm;
-		ListIterator elms = mod.getElementsList().listIterator();
+		ListIterator<Element> elms = mod.getElementsList().listIterator();
 		System.out.println("\t|----------------- INITIAL NODE -----------------|" + "\t\t|------------------ FINAL NODE ------------------|");
 		System.out.println("Elm" +"\t"+ "Fx" +"\t\t"+ "Fy" +"\t\t"+ "Mz" +"\t\t"+ "Fx" +"\t\t"+ "Fy" +"\t\t"+ "Mz");
 		while (elms.hasNext()) {
@@ -497,18 +511,19 @@ public class PlaneFrame extends FrameElmAnalysis {
 	/** Prints in the screen a table with the valid support reactions for this AnalysisModel type.
 	*@param mod The FemModel which contains the data to be printed.
 	*/
+	@Override
 	public  void printReactions(FemModel mod) {
 		DecimalFormat fmt = new DecimalFormat();
 		fmt.applyPattern("####0.000");
 		Node node;
 		
 		//Forces on inelastic supports
-		ListIterator nodes = mod.getNodesList().listIterator();
+		ListIterator<Node> nodes = mod.getNodesList().listIterator();
 		System.out.println("REACTIONS ON INELASTIC SUPPORTS:");
 		System.out.println("Node" +"\t"+ "Fx" +"\t\t"+ "Fy" +"\t\t"+ "Mz");
 		boolean anyRestraint = false;
 		while (nodes.hasNext()) {
-			node = (Node) nodes.next();
+			node = nodes.next();
 			boolean hasRestraint = false;
 			for (int i=0; i<6; i++)
 				if (node.getRestraint(i)) {
@@ -529,7 +544,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		boolean anySpring = false;
 		double[] eReac = new double[6];
 		while (nodes.hasNext()) {
-			node = (Node) nodes.next();
+			node = nodes.next();
 			boolean hasSpring = false;
 			for (int i=0; i<6; i++)
 			if (node.getSpring(i)!=0) {

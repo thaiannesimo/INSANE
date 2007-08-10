@@ -129,6 +129,7 @@ public class IVector implements Serializable, Cloneable {
 //*****************************************************************************
 	
 	/**Creates a new object of the same class as this object.*/
+	@Override
 	public Object clone() {
 		IVector ivec = new IVector(this);
 		return ivec;
@@ -170,6 +171,7 @@ public class IVector implements Serializable, Cloneable {
 	*@param o1 The object with which the comparison is made
 	*@return true or false
 	*/
+	@Override
 	public boolean equals(Object o1) {
 		if (o1 instanceof IVector) {
 			if (this.size != ((IVector)o1).getSize())
@@ -555,6 +557,7 @@ public class IVector implements Serializable, Cloneable {
 	/**Returns a string that contains the values of this IVector.
 	*@return the String representation
 	*/
+	@Override
 	public String toString() {
 		String str = String.valueOf(this.vector[0]);
 		for (int i=1; i<this.size; i++) {

@@ -91,8 +91,8 @@ public abstract class XFEMTriangular extends XFEMElement {
 			representation.setWeight(ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
-			((Degeneration)this.getDegenerations().get(k-1)).setRepresentation(representation);
-			((Degeneration)this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+			(this.getDegenerations().get(k-1)).setRepresentation(representation);
+			(this.getDegenerations().get(k-1)).setLabel("IP-"+k);
 			k++;
 		}
     }
@@ -128,7 +128,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 
 		    for(int i = 0; i<dg.getMaterialPoints().size(); i++){
 		    	try {
-		    		((Degeneration)dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+		    		(dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
 		    	}
 		    	catch (CloneNotSupportedException e) {
 		    		e.printStackTrace();
@@ -138,6 +138,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 		}
 	}
 	
+	@Override
 	public void addDegenerations(List<Degeneration> dgs){
 		this.degenerations.addAll(dgs);
 	}
@@ -152,18 +153,21 @@ public abstract class XFEMTriangular extends XFEMElement {
 	 * Gets the number of faces of this Element.
 	 * @return Returns the number of faces of this Element.
 	 */
+	@Override
 	public abstract int getNbFaces();
 	
 	/**
 	 * Gets the number of nodes pertaining at each face of this Element.
 	 * @return Returns the number of nodes pertaining at each face of this Element.
 	 */
+	@Override
 	public abstract int getNbNodesFace();
 	
 	/**
 	 * Gets the Incidence List (Nodes List) of this Element setted in a counter-clock-wise order.
 	 * @return Returns the incidence List of this Element setted in a counter-clock-wise order.
 	 */
+	@Override
 	public abstract ArrayList<ElementNode> getCCWIncidence();
 	
 	/**
@@ -172,6 +176,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 	 * @return Returns the Incidence Array of this Element that hold the label of each node
 	 * getted in a counter-clock-wise order.
 	 */
+	@Override
 	public abstract String[] getCCWIncidenceString();
 	
 	/**
@@ -186,6 +191,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 	 * Sets the Incidence List (Nodes List) of this Element in a 
 	 * counter-clock-wise order.
 	 */
+	@Override
 	public abstract void setCCWIncidence();
 	
 	@Override
@@ -350,6 +356,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 	 * @return The local coordinates for provided point that belongs to 
 	 * a triangular element.
 	 */
+	@Override
 	public IPoint3d cartesianCoordsToNaturalCoords(IPoint3d cartesianPoint){
 		double area = this.getMyArea();
 		XFEMElementNode node1 = this.getMyCorners().get(0);

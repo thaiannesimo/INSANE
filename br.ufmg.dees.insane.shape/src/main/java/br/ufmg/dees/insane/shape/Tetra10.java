@@ -46,6 +46,7 @@ public class Tetra10 extends ShapeC0
 	*@param cN The matrix containing nodal coordinates in cartesian system.
 	*@return The IVector containing the values of shape function evalueted in provided points.
 	*/
+	@Override
 	public IVector getShapeFunction(double[] g, IMatrix cN) 
 	{
 		double a = g[0];
@@ -84,6 +85,7 @@ public class Tetra10 extends ShapeC0
 	*@param cN The matrix containing nodal coordinates in cartesian system.
 	*@return The IMatrix containing the values of shape function derived in xi and eta evalueted in provided points.
 	*/
+	@Override
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) 
 	{
 		double a = g[0];
@@ -166,6 +168,7 @@ public class Tetra10 extends ShapeC0
 	/** Return the IMatrix containing nodal coordinates of this shape in natural system.
 	*@return natCoords The IMatrix with nodal coordinates of this shape in natural system.
 	*/
+	@Override
 	public IMatrix getNaturalNodalCoords()
 	{
 		IMatrix natCoords = new IMatrix(3,10);
@@ -210,7 +213,8 @@ public class Tetra10 extends ShapeC0
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape3D#getType()
      */
-    public String getType() {
+    @Override
+	public String getType() {
         return "Tetra10";
     }
 

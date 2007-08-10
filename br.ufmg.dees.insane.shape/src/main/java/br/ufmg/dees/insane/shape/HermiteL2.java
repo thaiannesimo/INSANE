@@ -39,7 +39,8 @@ public class HermiteL2 extends ShapeC1 {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getShapeFunction(double[], IMatrix)
      */
-    public IVector getShapeFunction(double[] g, IMatrix cN) {
+    @Override
+	public IVector getShapeFunction(double[] g, IMatrix cN) {
             double a = g[0];
             
             IVector n = new IVector(6);
@@ -64,7 +65,8 @@ public class HermiteL2 extends ShapeC1 {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getDerivedShapeFunction(double[], IMatrix)
      */
-    public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+    @Override
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
         double a = g[0];
         IMatrix dl = new IMatrix(1,6);
         
@@ -90,7 +92,8 @@ public class HermiteL2 extends ShapeC1 {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getSecondDerivedShapeFunction(double[], IMatrix)
      */
-    public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
+    @Override
+	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
         double a = g[0];
         IMatrix dll = new IMatrix(1,6);
         
@@ -116,7 +119,8 @@ public class HermiteL2 extends ShapeC1 {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getNaturalNodalCoords()
      */
-    public IMatrix getNaturalNodalCoords() {
+    @Override
+	public IMatrix getNaturalNodalCoords() {
         IMatrix natCoords = new IMatrix(1,2);
         
     //coordenadas naturais de xi
@@ -129,7 +133,8 @@ public class HermiteL2 extends ShapeC1 {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.shape.Shape#getType()
      */
-    public String getType() {
+    @Override
+	public String getType() {
         return "HermiteL2";
     }
 

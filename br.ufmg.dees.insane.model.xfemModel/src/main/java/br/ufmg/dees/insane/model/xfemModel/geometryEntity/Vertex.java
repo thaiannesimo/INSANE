@@ -237,12 +237,12 @@ public class Vertex extends GeometryEntity {
 		int i = 0;
 		while((i<pts.size()) && (!found)){
 			if(i<(pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(i+1));	
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(i+1));	
 			}
 			else if(i == (pts.size()-1)){
-				s.setFirstPoint((IPoint3d)pts.get(i));
-				s.setSecondPoint((IPoint3d)pts.get(0));
+				s.setFirstPoint(pts.get(i));
+				s.setSecondPoint(pts.get(0));
 			}
 			
 			double x = s.getSecondPoint().getX()-s.getFirstPoint().getX();

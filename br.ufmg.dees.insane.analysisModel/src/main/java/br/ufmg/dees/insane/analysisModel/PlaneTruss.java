@@ -53,6 +53,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 		return b;
 	}
 	
+	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c) {
 		return this.getInternalVariableOperator(d, d2, n, c);
 	}

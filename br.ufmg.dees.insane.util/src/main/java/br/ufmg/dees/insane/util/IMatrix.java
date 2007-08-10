@@ -152,6 +152,7 @@ public class IMatrix implements Serializable, Cloneable {
 //*****************************************************************************
 	
 	/**Creates a new object of the same class as this object.*/
+	@Override
 	public Object clone() {
 		IMatrix aux = new IMatrix(this);
 		return aux;
@@ -181,6 +182,7 @@ public class IMatrix implements Serializable, Cloneable {
 	*@param o1 The object with which the comparison is made
 	*@return true or false
 	*/
+	@Override
 	public boolean equals(Object o1) {
 		if (o1 instanceof IMatrix) {
 			if (this.numRow != ((IMatrix)o1).getNumRow())
@@ -1144,7 +1146,8 @@ Inverts matrix m1 and places the new values into this matrix.
          return Tensor;
      }
      
-     public String toString(){
+     @Override
+	public String toString(){
     	 DecimalFormat exp = new DecimalFormat ("0.00E00");
     	 String result = "";
     	 result += "\n";

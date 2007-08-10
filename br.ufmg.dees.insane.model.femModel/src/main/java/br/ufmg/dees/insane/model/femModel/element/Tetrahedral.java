@@ -51,7 +51,8 @@ public class Tetrahedral extends ParametricElement
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(java.util.ArrayList)
      */
-    public void addDegeneration(Degeneration dg){
+    @Override
+	public void addDegeneration(Degeneration dg){
         Degeneration dgn = new Solid();
         dgn.setOriginalLabel(dg.getOriginalLabel());
         
@@ -70,6 +71,7 @@ public class Tetrahedral extends ParametricElement
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.model.femModel.element.Element#createDegenerations()
 	 */
+	@Override
 	public void initDegenerations()
 	{
 		int k = 1;
@@ -85,8 +87,8 @@ public class Tetrahedral extends ParametricElement
 			representation.setWeight(ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
-			((Degeneration)this.getDegenerations().get(k-1)).setRepresentation(representation);
-            ((Degeneration)this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+			(this.getDegenerations().get(k-1)).setRepresentation(representation);
+            (this.getDegenerations().get(k-1)).setLabel("IP-"+k);
             k++;
 		}		
 	}
@@ -94,6 +96,7 @@ public class Tetrahedral extends ParametricElement
 	/** Return the element integration coefficient.
 	*@return 1/6.
 	*/
+	@Override
 	public double getElmCoefficient() 
 	{
 		return (0.16666666666666667);

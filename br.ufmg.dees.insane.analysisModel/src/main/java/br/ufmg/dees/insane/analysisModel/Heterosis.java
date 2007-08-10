@@ -52,14 +52,16 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getType()
      */
-    public String getLabel() {
+    @Override
+	public String getLabel() {
         return "Heterosis";
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    @Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     	IMatrix dG = new IMatrix(2, d.getNumCol());
         IMatrix auxB = new IMatrix(5, 27);
         
@@ -111,7 +113,8 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     /* (non-Javadoc)
      * @see lr.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVarialleOperator(lr.ufmg.dees.insane.util.IMatrix, lr.ufmg.dees.insane.util.IVector, lr.ufmg.dees.insane.util.IMatrix, lr.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+    @Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     	IMatrix dG = new IMatrix(2, d.getNumCol());
         IMatrix auxB = new IMatrix(5, 27);
         
@@ -164,7 +167,8 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getShapeMatrix(br.ufmg.dees.insane.util.IVector)
      */
-    public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c){
+    @Override
+	public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c){
         IMatrix matrixN = new IMatrix(3,26);
         matrixN.setZero();
         for(int i = 0; i < 8; i++){
@@ -180,7 +184,8 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getGeometricOperator(br.ufmg.dees.insane.util.IVector)
 	 */
-    public IMatrix getGeometricOperator(IVector n1) {
+    @Override
+	public IMatrix getGeometricOperator(IVector n1) {
     	IMatrix n = new IMatrix(3, 27);
     	n.setZero();
     	for(int i = 0; i < 8; i++){
@@ -194,7 +199,8 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJacobianTransformation(br.ufmg.dees.insane.util.IMatrix)
      */
-    public double getJacobianTransformation(IMatrix dl, IMatrix cN){
+    @Override
+	public double getJacobianTransformation(IMatrix dl, IMatrix cN){
  		IMatrix jacobian = new IMatrix(2,2);
         jacobian.setZero();
         jacobian.mul(this.getDL(dl), this.getCN(cN));
@@ -205,7 +211,8 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getTransformationMatrix(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+    @Override
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     	IMatrix transf = new IMatrix(26,26);
     	transf.setIdentity();
         return transf;
@@ -254,6 +261,7 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#ggetDOFLabels(int)
      */
+	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n){
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv1 = new StringPointValues();

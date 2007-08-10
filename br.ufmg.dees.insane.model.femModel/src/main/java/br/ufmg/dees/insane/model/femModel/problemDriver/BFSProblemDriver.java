@@ -48,6 +48,7 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
 	 */
+	@Override
 	public IMatrix getC(Element e) {
 	    int numberOfDegreesOfFreedom = ((ThinPlateElement)e).getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
@@ -76,7 +77,7 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 	 * Mounts the stiffness matrix K.
 	 * @param a half of the length of the side of the element in direction x.
 	 * @param b half of the length of the side of the element in direction y.
-	 * @param v Poisson´s ratio.
+	 * @param v Poissonï¿½s ratio.
 	 * @return k1 matrix.
 	 */
 	private IMatrix getK(double a, double b, double v){

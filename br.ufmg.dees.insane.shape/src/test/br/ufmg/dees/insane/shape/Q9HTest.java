@@ -42,7 +42,8 @@ public class Q9HTest extends TestCase {
     private IMatrix c;
     private double[] g;
 
-    protected void setUp() throws Exception {
+    @Override
+	protected void setUp() throws Exception {
     	shp = new Q9H();
     	
         d = new IMatrix(2,17);

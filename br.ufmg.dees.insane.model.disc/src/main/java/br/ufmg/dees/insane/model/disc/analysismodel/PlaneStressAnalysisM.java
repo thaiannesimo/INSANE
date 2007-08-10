@@ -57,6 +57,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	*@param a The material properties.
 	*@return matrix D related to plane stress.
 	*/
+	@Override
 	public IMatrix mountDMatrix(double[][] a) 
 	{
 		IMatrix d = new IMatrix(3,3);
@@ -82,6 +83,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 //********************************************************************************
 
 	/** Return the number of active stresses according to this Analysis model type.*/	
+	@Override
 	public int getNumberOfActiveStress()
 	{
 		return 3;
@@ -90,6 +92,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 //********************************************************************************
 
 	/** Return the number of active strains according to this Analysis model type.*/
+	@Override
 	public int getNumberOfActiveStrains()
 	{
 		return 3;
@@ -102,6 +105,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	*@param b The Material that will be used to obtain material properties.
 	*@return stressVector The IVector according this Plane Stress Analysis Model.
 	*/
+	@Override
 	public IVector getStressVector(IVector a, Material b)
 	{
 			return a;
@@ -114,6 +118,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	*@param b The Material that will be used to obtain material properties.
 	*@return strainVector The IVector according this Plane Stress Analysis Model.
 	*/
+	@Override
 	public IVector getStrainVector(IVector a, Material b)
 	{
 		IVector strainVector = new IVector(4);
@@ -133,6 +138,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	/** Return the String representing the non zero stresses of this Plane Stress Analysis Model.
 	*@return The string containing the label of non zero stresses of this Plane Stress Analysis Model.
 	*/
+	@Override
 	public String getStressLabels()
 	{
 		return ("sigmaXX sigmaYY tauXY");
@@ -143,6 +149,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	/** Return the string representing the non zero strains of this Plane Stress Analysis Model.
 	*@return The string containing the label of non zero strains of this Plane Stress Analysis Model.
 	*/
+	@Override
 	public String getStrainLabels()
 	{
 		return ("epsilonXX epsilonYY epsilonZZ gammaXY");
@@ -153,6 +160,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	/** Returns the type of the Shape adequate to this type of AnalysisModel.
 	*@return The type of the Shape adequate to this type of AnalysisModel.
 	*/
+	@Override
 	public String getDefaultShapeType()
 	{
 		return null;
@@ -164,6 +172,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	*@param elm The ParametricElement whose nodal rotation matrix is desired.
 	*@return The nodal rotation matrix of the specified ParametricElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix nodalRotationMatrix(ParametricElement elm)
 	{
 		return null;
@@ -176,6 +185,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	*@param elm The ParametricElement whose local stiffness matrix is desired.
 	*@return The local stiffness matrix of the specified ParametricElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix localStiffnessMatrix(ParametricElement elm)
 	{
 		return null;
@@ -188,6 +198,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	*@param elm The ParametricElement whose corrected local stiffness matrix is desired.
 	*@return The corrected local stiffness matrix of the specified ParametricElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix localCorrectedStiffnessMatrix(ParametricElement elm)
 	{
 		return null;
@@ -199,6 +210,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	*@param elm The ParametricElement whose transformation matrix is desired.
 	*@return The transformation matrix of the specified ParametricElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IMatrix transformationMatrix(ParametricElement elm)
 	{
 		return null;
@@ -212,6 +224,7 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	*@param elm The ParametricElement whose local equivalent nodal force vector is desired.
 	*@return The local equivalent nodal force vector of the specified ParametricElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IVector localEquivalentForceVector(ParametricElement elm)
 	{
 		return null;
@@ -224,11 +237,13 @@ public class PlaneStressAnalysisM extends PlaneAnalysisM
 	*@param elm The ParametricElement whose corrected local equivalent nodal force vector is desired.
 	*@return The corrected local equivalent nodal force vector of the specified ParametricElement, accordingly to this AnalysisModel type.
 	*/
+	@Override
 	public IVector localCorrectedEquivalentForceVector(ParametricElement elm)
 	{
 		return null;
 	}
 	
+	@Override
 	public IMatrix transformationMatrix(FrameElement elm) {
 		return null;
 	} 

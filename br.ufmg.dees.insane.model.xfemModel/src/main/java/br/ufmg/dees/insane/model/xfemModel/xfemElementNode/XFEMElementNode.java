@@ -200,7 +200,7 @@ public class XFEMElementNode extends ElementNode {
 	public void setEnrichmentItemListOfNode(ArrayList<EnrichmentItem> enrichmentItemListOfNode) {
 		HashMap<String, Object>  hm1 = this.getNode().getNodeValues();
 		HashMap<String, Object>  hm2 = (HashMap<String, Object> ) hm1.get("XFEM_NODE_VALUES");
-		ArrayList<EnrichmentItem> value = (ArrayList<EnrichmentItem>) enrichmentItemListOfNode;
+		ArrayList<EnrichmentItem> value = enrichmentItemListOfNode;
 		hm2.put("ENRICHMENT_ITEM_LIST_OF_NODE",value);
 		//this.enrichmentItemListOfNode = enrichmentItemListOfNode;
 	}

@@ -61,6 +61,7 @@ public class ReissnerMindlinThinPlateTest extends TestCase {
 */	
 
 	
+	@Override
 	protected void setUp() throws Exception {
 /*        pd = new ReissnerMindlinThinPlate();
         mat = new LinearElasticIsotropic(1092000, 420000, 0.3);

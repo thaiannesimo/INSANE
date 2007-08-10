@@ -51,6 +51,7 @@ public class PIL4 extends Line
 	/** Return the integration order of this PIL4.
 	*@return the integration order of this PIL4.
 	*/
+	@Override
 	public int getIntegrationOrder()
 	{
 		return 4;

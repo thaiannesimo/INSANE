@@ -48,6 +48,7 @@ public class BellShapedFunctionDirection extends NonLocalPrincipalStressDirectio
 		// TODO Auto-generated constructor stub
 	}
 	
+	@Override
 	public double getWeightedFunction(IVector gaussPoint, IPoint3d crackTipPoint){
 		
 		double x = gaussPoint.getElement(0);

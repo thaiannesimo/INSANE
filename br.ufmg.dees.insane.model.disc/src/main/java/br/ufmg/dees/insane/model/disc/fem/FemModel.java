@@ -108,7 +108,7 @@ public class FemModel implements java.io.Serializable {
 	/** Returns this FemModel's Elements list.
 	*@return This FemModel's Elements list.
 	*/
-	public ArrayList getElementsList(){
+	public ArrayList<Element> getElementsList(){
 		return (elements);
 	};
 	
@@ -118,9 +118,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public Element getElement(String a) {
 		Element elm;
-		ListIterator elms = elements.listIterator();
+		ListIterator<Element> elms = elements.listIterator();
 		while (elms.hasNext()) {
-			elm = (Element) elms.next();
+			elm = elms.next();
 			if (elm.getLabel().equals(a)) {
 				return (elm);
 			};
@@ -140,9 +140,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public void remove(Element a) {
 		Element elm;
-		ListIterator elms = elements.listIterator();
+		ListIterator<Element> elms = elements.listIterator();
 		while (elms.hasNext()) {
-			elm = (Element) elms.next();
+			elm = elms.next();
 			if (elm.getLabel().equals(a.getLabel())) {
 				elements.remove(elm);
 			};
@@ -154,9 +154,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public int getNumberOfRigidElements(){
 		int num = 0;
-		ListIterator elms = elements.listIterator();
+		ListIterator<Element> elms = elements.listIterator();
 		while (elms.hasNext()) {
-			Element elm = (Element)elms.next();
+			Element elm = elms.next();
 			if (elm.getMaterial() instanceof LinearElasticIsotropic)
 				num++;
 		}
@@ -168,9 +168,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public int getNumberOfElasticElements(){
 		int num = 0;
-		ListIterator elms = elements.listIterator();
+		ListIterator<Element> elms = elements.listIterator();
 		while (elms.hasNext()) {
-			Element elm = (Element)elms.next();
+			Element elm = elms.next();
 			if (elm.getMaterial() instanceof MSpring)
 				num++;
 		}
@@ -182,9 +182,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public int getNumberOfNonElasticElements(){
 		int num = 0;
-		ListIterator elms = elements.listIterator();
+		ListIterator<Element> elms = elements.listIterator();
 		while (elms.hasNext()) {
-			Element elm = (Element)elms.next();
+			Element elm = elms.next();
 			if (!(elm.getMaterial() instanceof MSpring))
 				num++;
 		}
@@ -203,7 +203,7 @@ public class FemModel implements java.io.Serializable {
 	/** Returns this FemModel's Nodes list.
 	*@return This FemModel's Nodes list.
 	*/
-	public ArrayList getNodesList(){
+	public ArrayList<Node> getNodesList(){
 		return (nodes);
 	};
 	
@@ -213,9 +213,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public Node getNode(String a) {
 		Node node;
-		ListIterator nds = nodes.listIterator();
+		ListIterator<Node> nds = nodes.listIterator();
 		while (nds.hasNext()) {
-			node = (Node) nds.next();
+			node = nds.next();
 			if (node.getLabel().equals(a)) {
 				return (node);
 			};
@@ -230,9 +230,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public Node getNode(double x, double y) {
 		Node node;
-		ListIterator nds = nodes.listIterator();
+		ListIterator<Node> nds = nodes.listIterator();
 		while (nds.hasNext()) {
-			node = (Node) nds.next();
+			node = nds.next();
 			if (node.getCoord().x == x && node.getCoord().y == y && node.getCoord().z == 0) {
 				return (node);
 			};
@@ -248,9 +248,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public Node getNode(double x, double y, double z) {
 		Node node;
-		ListIterator nds = nodes.listIterator();
+		ListIterator<Node> nds = nodes.listIterator();
 		while (nds.hasNext()) {
-			node = (Node) nds.next();
+			node = nds.next();
 			if (node.getCoord().x == x && node.getCoord().y == y && node.getCoord().z == 0) {
 				return (node);
 			};
@@ -270,9 +270,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public void remove(Node a) {
 		Node node;
-		ListIterator nds = nodes.listIterator();
+		ListIterator<Node> nds = nodes.listIterator();
 		while (nds.hasNext()) {
-			node = (Node) nds.next();
+			node = nds.next();
 			if (node.getLabel().equals(a.getLabel())) {
 				nodes.remove(node);
 			};
@@ -291,7 +291,7 @@ public class FemModel implements java.io.Serializable {
 	/** Returns this FemModel's Materials list.
 	*@return This FemModel's Materials list.
 	*/
-	public ArrayList getMaterialsList(){
+	public ArrayList<Material> getMaterialsList(){
 		return (materials);
 	};
 	
@@ -301,9 +301,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public Material getMaterial(String a) {
 		Material mat;
-		ListIterator mats = materials.listIterator();
+		ListIterator<Material> mats = materials.listIterator();
 		while (mats.hasNext()) {
-			mat = (Material) mats.next();
+			mat = mats.next();
 			if (mat.getLabel().equals(a)) {
 				return (mat);
 			};
@@ -317,7 +317,7 @@ public class FemModel implements java.io.Serializable {
 	public void add(Material a)
 	{
 		Material mat;
-		ListIterator mats = materials.listIterator();
+		ListIterator<Material> mats = materials.listIterator();
 		
 		if(!mats.hasNext())
 			materials.add(a);
@@ -325,7 +325,7 @@ public class FemModel implements java.io.Serializable {
 		{
 			while (mats.hasNext())
 			{
-				mat = (Material) mats.next();
+				mat = mats.next();
 				
 				if (mat.getLabel().equals(a.getLabel()))return;
 			}
@@ -338,9 +338,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public void remove(Material a) {
 		Material mat;
-		ListIterator mats = materials.listIterator();
+		ListIterator<Material> mats = materials.listIterator();
 		while (mats.hasNext()) {
-			mat = (Material) mats.next();
+			mat = mats.next();
 			if (mat.getLabel().equals(a.getLabel())) {
 				materials.remove(mat);
 			};
@@ -353,9 +353,9 @@ public class FemModel implements java.io.Serializable {
 	public int getNumberOfIsotropicMaterials(){
 		int num = 0;
 		Material mat;
-		ListIterator mats = materials.listIterator();
+		ListIterator<Material> mats = materials.listIterator();
 		while (mats.hasNext()) {
-			mat = (Material) mats.next();
+			mat = mats.next();
 			if (mat instanceof LinearElasticIsotropic) {
 				num++;
 			}
@@ -375,7 +375,7 @@ public class FemModel implements java.io.Serializable {
 	/** Returns this FemModel's AnalysisModels list.
 	*@return This FemModel's AnalysisModels list.
 	*/
-	public ArrayList getAnalysisModelsList(){
+	public ArrayList<AnalysisModel> getAnalysisModelsList(){
 		return (analysisModels);
 	};
 	
@@ -385,9 +385,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public AnalysisModel getAnalysisModel(String a) {
 		AnalysisModel am;
-		ListIterator ams = analysisModels.listIterator();
+		ListIterator<AnalysisModel> ams = analysisModels.listIterator();
 		while (ams.hasNext()) {
-			am = (AnalysisModel) ams.next();
+			am = ams.next();
 			if (am.getType().equals(a)) {
 				return (am);
 			};
@@ -401,7 +401,7 @@ public class FemModel implements java.io.Serializable {
 	public void add(AnalysisModel a)
 	{
 		AnalysisModel anl;
-		ListIterator anls = analysisModels.listIterator();
+		ListIterator<AnalysisModel> anls = analysisModels.listIterator();
 		
 		if(!anls.hasNext())
 			analysisModels.add(a);
@@ -409,7 +409,7 @@ public class FemModel implements java.io.Serializable {
 		{
 			while (anls.hasNext())
 			{
-				anl = (AnalysisModel) anls.next();
+				anl = anls.next();
 				
 				if (anl.getType().equals(a.getType()))return;
 			}
@@ -422,9 +422,9 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public void remove(AnalysisModel a) {
 		AnalysisModel anl;
-		ListIterator anls = analysisModels.listIterator();
+		ListIterator<AnalysisModel> anls = analysisModels.listIterator();
 		while (anls.hasNext()) {
-			anl = (AnalysisModel) anls.next();
+			anl = anls.next();
 			if (anl.getType().equals(a.getType())) {
 				analysisModels.remove(anl);
 			};
@@ -447,10 +447,10 @@ public class FemModel implements java.io.Serializable {
 	public Shape getShape(String a)
 	{
 		Shape shape;
-		ListIterator shps = shapes.listIterator();
+		ListIterator<Shape> shps = shapes.listIterator();
 		while (shps.hasNext())
 		{
-			shape = (Shape) shps.next();
+			shape = shps.next();
 			if (shape.getType().equals(a))
 			{
 				return (shape);
@@ -462,7 +462,7 @@ public class FemModel implements java.io.Serializable {
 	/** Returns this FemModel's Shapes list.
 	*@return This FemModel's Shapes list.
 	*/
-	public ArrayList getShapesList(){
+	public ArrayList<Shape> getShapesList(){
 		return (shapes);
 	};
 	
@@ -471,7 +471,7 @@ public class FemModel implements java.io.Serializable {
 	*/
 	public void add(Shape a) {
 		Shape shp;
-		ListIterator shps = shapes.listIterator();
+		ListIterator<Shape> shps = shapes.listIterator();
 		
 		if(!shps.hasNext())
 			shapes.add(a);
@@ -479,7 +479,7 @@ public class FemModel implements java.io.Serializable {
 		{
 			while (shps.hasNext())
 			{
-				shp = (Shape) shps.next();
+				shp = shps.next();
 				
 				if (shp.getType().equals(a.getType()))return;
 			}
@@ -524,7 +524,7 @@ public class FemModel implements java.io.Serializable {
 	/** Returns this FemModel's IntegrationOrder list.
 	*@return This FemModel's IntegrationOrder list.
 	*/
-	public ArrayList getIntegrationOrdersList()
+	public ArrayList<IntegrationOrder> getIntegrationOrdersList()
 	{
 		return (integrationOrders);
 	}
@@ -535,7 +535,7 @@ public class FemModel implements java.io.Serializable {
 	public void add(IntegrationOrder a)
 	{
 		IntegrationOrder integrationOrder;
-		ListIterator intOrds = integrationOrders.listIterator();
+		ListIterator<IntegrationOrder> intOrds = integrationOrders.listIterator();
 		
 		if(!intOrds.hasNext())
 			integrationOrders.add(a);
@@ -543,7 +543,7 @@ public class FemModel implements java.io.Serializable {
 		{
 			while (intOrds.hasNext())
 			{
-				integrationOrder = (IntegrationOrder) intOrds.next();
+				integrationOrder = intOrds.next();
 				
 				if (integrationOrder.getLabel().equals(a.getLabel()))return;
 			}
@@ -558,11 +558,11 @@ public class FemModel implements java.io.Serializable {
 	public IntegrationOrder getIntegrationOrder(String a)
 	{
 		IntegrationOrder integrationOrder;
-		ListIterator intOrds = integrationOrders.listIterator();
+		ListIterator<IntegrationOrder> intOrds = integrationOrders.listIterator();
 		
 		while (intOrds.hasNext())
 		{
-			integrationOrder = (IntegrationOrder) intOrds.next();
+			integrationOrder = intOrds.next();
 			if (integrationOrder.getLabel().equals(a))
 			{
 				return (integrationOrder);
@@ -600,7 +600,7 @@ public class FemModel implements java.io.Serializable {
 	/** Returns this FemModel's sections list.
 	*@return This FemModel's sections list.
 	*/
-	public ArrayList getSectionsList()
+	public ArrayList<CrossSection> getSectionsList()
 	{
 		return (sections);
 	}
@@ -612,10 +612,10 @@ public class FemModel implements java.io.Serializable {
 	public CrossSection getCrossSection(String a) 
 	{
 		CrossSection cs;
-		ListIterator css = sections.listIterator();
+		ListIterator<CrossSection> css = sections.listIterator();
 		while (css.hasNext())
 		{
-			cs = (CrossSection) css.next();
+			cs = css.next();
 			if (cs.getLabel().equals(a))
 			{
 				return (cs);
@@ -630,7 +630,7 @@ public class FemModel implements java.io.Serializable {
 	public void add(CrossSection a)
 	{
 		CrossSection cs;
-		ListIterator css = sections.listIterator();
+		ListIterator<CrossSection> css = sections.listIterator();
 		
 		if(!css.hasNext())
 			sections.add(a);
@@ -638,7 +638,7 @@ public class FemModel implements java.io.Serializable {
 		{
 			while (css.hasNext())
 			{
-				cs = (CrossSection) css.next();
+				cs = css.next();
 				
 				if (cs.getLabel().equals(a.getLabel()))return;
 			}
@@ -652,10 +652,10 @@ public class FemModel implements java.io.Serializable {
 	public void remove(CrossSection a)
 	{
 		CrossSection cs;
-		ListIterator css = sections.listIterator();
+		ListIterator<CrossSection> css = sections.listIterator();
 		while (css.hasNext())
 		{
-			cs = (CrossSection) css.next();
+			cs = css.next();
 			if (cs.getLabel().equals(a.getLabel()))
 			{
 				sections.remove(cs);
@@ -705,16 +705,16 @@ public class FemModel implements java.io.Serializable {
 		isHypostatic = false;
 		
 		//Elements results
-		ListIterator i = elements.listIterator();
+		ListIterator<Element> i = elements.listIterator();
 		while (i.hasNext()) {
-			Element elm = (Element)i.next();
+			Element elm = i.next();
 			elm.cleanResults();
 		}
 		
 		//Nodes results
-		i = nodes.listIterator();
-		while (i.hasNext()) {
-			Node no = (Node)i.next();
+		ListIterator<Node> i2 = nodes.listIterator();
+		while (i2.hasNext()) {
+			Node no = i2.next();
 			no.cleanResults();
 		}
 		
@@ -723,9 +723,9 @@ public class FemModel implements java.io.Serializable {
 //********************************************************************************
     public void updateState(){
 
-        ListIterator i = elements.listIterator();
+        ListIterator<Element> i = elements.listIterator();
         while (i.hasNext()) {
-            Element elm = (Element)i.next();
+            Element elm = i.next();
             elm.updateState();
         } 
      }
