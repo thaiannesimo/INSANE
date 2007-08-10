@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.shape.T3;

@@ -53,7 +53,7 @@ public class PopUpCommand implements Command {
 
 	/** Creates new MeshStateListCommand */
 	public PopUpCommand(InternalInterfacePostp parent) {
-		this.parent = (InternalInterfacePostp)parent;
+		this.parent = parent;
 		PopupMenu demo = new PopupMenu();
 		demo.createPopupMenu();
 
@@ -157,10 +157,12 @@ public class PopUpCommand implements Command {
 				popup = popupMenu;
 			}
 
+			@Override
 			public void mousePressed(MouseEvent e) {
 				maybeShowPopup(e);
 			}
 
+			@Override
 			public void mouseReleased(MouseEvent e) {
 				maybeShowPopup(e);
 			}

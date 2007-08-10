@@ -174,7 +174,8 @@ public class ScaleDraw extends Draw {
      *
      * @return    A Vector of shapes tha compose the diagram.
      */
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         Vector<Object> shapes = new Vector<Object>();
         
         Point2D loc = new Point2D.Double();
@@ -249,7 +250,8 @@ public class ScaleDraw extends Draw {
      *
      * @return    The bounding box rectangle
      */
-    public Rectangle getBounds() {
+    @Override
+	public Rectangle getBounds() {
         
         //Choosing the location point of the bounds;
         double scale = this.getScale();
@@ -277,9 +279,10 @@ public class ScaleDraw extends Draw {
      *
      * @see   java.awt.Graphics2D
      */
-    public void draw(Graphics2D g2) {
+    @Override
+	public void draw(Graphics2D g2) {
         
-        Vector shapes = getShapes();
+        Vector<Object> shapes = getShapes();
         Shape shp;
         
         Color currentColor = g2.getColor();
@@ -295,7 +298,7 @@ public class ScaleDraw extends Draw {
         
         int i = 1;
         int size = shapes.size();
-        ListIterator shps = shapes.listIterator();
+        ListIterator<Object> shps = shapes.listIterator();
         while(shps.hasNext()){
             shp = (Shape)shps.next();
             if (i<size) {

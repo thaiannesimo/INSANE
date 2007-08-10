@@ -49,11 +49,11 @@ public class BilinearToLagranQ extends Bilinear{
 	
 	private void mapNodes(){
 		
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete((GPoint)region.getFirstPoint());
-		GPoint[] curve2 = ((GCurve)curves.get(1)).getDiscrete(curve1[curve1.length-1]);
-		GPoint[] curve3 = ((GCurve)curves.get(2)).getDiscrete(curve2[curve2.length-1]);
-		GPoint[] curve4 = ((GCurve)curves.get(3)).getDiscrete(curve3[curve3.length-1]);
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete(region.getFirstPoint());
+		GPoint[] curve2 = curves.get(1).getDiscrete(curve1[curve1.length-1]);
+		GPoint[] curve3 = curves.get(2).getDiscrete(curve2[curve2.length-1]);
+		GPoint[] curve4 = curves.get(3).getDiscrete(curve3[curve3.length-1]);
 		
 		int nPoints1 = curve1.length;
 		int nPoints2 = curve2.length;
@@ -91,9 +91,9 @@ public class BilinearToLagranQ extends Bilinear{
 //*****************************************************************************
 	
 	private void conectivite(){
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete((GPoint)region.getFirstPoint());
-		GPoint[] curve2 = ((GCurve)curves.get(1)).getDiscrete(curve1[curve1.length-1]);
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete(region.getFirstPoint());
+		GPoint[] curve2 = curves.get(1).getDiscrete(curve1[curve1.length-1]);
 		int nPoints1 = curve1.length;
 		int nPoints2 = curve2.length;
 		int nPointsElementSide = (int)Math.sqrt(nPointsPerElement);
@@ -111,22 +111,22 @@ public class BilinearToLagranQ extends Bilinear{
 				// lado superior
 				for (int k = nPointsElementSide; k > 0; k--) {
 					no++;
-					bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+k - 1 );
+					bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+k - 1 );
 				}
 				// lado esquerdo
 				for (int k = 1; k <= (nPointsElementSide-2); k++) {
 					no++;
-					bound[no] = (MapNode)nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*j+(nPoints1)*(k-1)+1 - 1 );
+					bound[no] = nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*j+(nPoints1)*(k-1)+1 - 1 );
 				}
 				// lado inferior
 				for (int k = 1; k <= nPointsElementSide; k++) {
 					no++;
-					bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+k - 1 );
+					bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+k - 1 );
 				}
 				// lado direito
 				for (int k = (nPointsElementSide-2); k >= 1; k--) {
 					no++;
-					bound[no] = (MapNode)nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*(j+1)+(nPoints1)*(k-1)+1 - 1 );
+					bound[no] = nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*(j+1)+(nPoints1)*(k-1)+1 - 1 );
 				}
 				
 				no = -1;
@@ -134,7 +134,7 @@ public class BilinearToLagranQ extends Bilinear{
 				for (int m = 0; m < nPointsElementSide; m++) {
 					for (int n = 0; n < nPointsElementSide; n++) {
 						no++;
-						conec[no] = (MapNode)nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+m*nPoints1+n+1 - 1 );
+						conec[no] = nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+m*nPoints1+n+1 - 1 );
 					}
 				}
 				MapElement me = new MapElement(element, conec, bound);

@@ -61,9 +61,9 @@ public class MappingModel implements Serializable {
 	public void remove(MapNode nd) {
 		MapNode nod;
 		
-		ListIterator nodes = mapNodes.listIterator();
+		ListIterator<MapNode> nodes = mapNodes.listIterator();
 		while (nodes.hasNext()) {
-			nod = (MapNode)nodes.next();
+			nod = nodes.next();
 			if (nod.equals(nd)){
 //				mapNodes.remove();
 				nodes.remove();
@@ -80,7 +80,7 @@ public class MappingModel implements Serializable {
 //*****************************************************************************
 	
 	public MapNode getMapNode(int index) {
-		return (MapNode)mapNodes.get(index);
+		return mapNodes.get(index);
 	}
 	
 //*****************************************************************************
@@ -92,9 +92,9 @@ public class MappingModel implements Serializable {
 	*/
 	public MapNode getMapNode(double x, double y) {
 		MapNode node;
-		ListIterator nds = mapNodes.listIterator();
+		ListIterator<MapNode> nds = mapNodes.listIterator();
 		while (nds.hasNext()) {
-			node = (MapNode) nds.next();
+			node = nds.next();
 			if (node.getX() == x && node.getY() == y){
 				return (node);
 			};
@@ -112,11 +112,11 @@ public class MappingModel implements Serializable {
 	
     public void setMapNodes(List<MapNode> newNodes) {
 		
-        ListIterator onds = mapNodes.listIterator();
-        ListIterator nnds = newNodes.listIterator();
+        ListIterator<MapNode> onds = mapNodes.listIterator();
+        ListIterator<MapNode> nnds = newNodes.listIterator();
         while (nnds.hasNext()) {
-            MapNode nnd = (MapNode)nnds.next();
-            MapNode ond = (MapNode)onds.next();
+            MapNode nnd = nnds.next();
+            MapNode ond = onds.next();
             int index = mapNodes.indexOf(ond);
             if ( (nnd.getLabel())!=(ond.getLabel()) )
             	mapNodes.set(index, nnd);
@@ -130,9 +130,9 @@ public class MappingModel implements Serializable {
     public int indexOf(MapNode nd) {
         int index = -1;
         MapNode nod;
-        ListIterator nds = mapNodes.listIterator();
+        ListIterator<MapNode> nds = mapNodes.listIterator();
         while (nds.hasNext()) {
-            nod = (MapNode)nds.next();
+            nod = nds.next();
             if (nod.equals(nd)){
                 index = mapNodes.indexOf(nod);
             }
@@ -158,9 +158,9 @@ public class MappingModel implements Serializable {
 		MapElement ele;
 		int n1 = el.getLabel();
 		
-		ListIterator elements = mapElements.listIterator();
+		ListIterator<MapElement> elements = mapElements.listIterator();
 		while (elements.hasNext()) {
-			ele = (MapElement)elements.next();
+			ele = elements.next();
 			int n2 = ele.getLabel();
 			if (n1 == n2){
 				elements.remove();
@@ -177,7 +177,7 @@ public class MappingModel implements Serializable {
 //*****************************************************************************
 	
 	public MapElement getMapElement(int index) {
-		return (MapElement)mapElements.get(index);
+		return mapElements.get(index);
 	}
 	
 //*****************************************************************************
@@ -191,9 +191,9 @@ public class MappingModel implements Serializable {
     public int indexOf(MapElement el) {
         int index = -1;
         MapElement ele;
-        ListIterator els = mapElements.listIterator();
+        ListIterator<MapElement> els = mapElements.listIterator();
         while (els.hasNext()) {
-            ele = (MapElement)els.next();
+            ele = els.next();
             if (ele.equals(el)){
                 index = mapElements.indexOf(ele);
             }

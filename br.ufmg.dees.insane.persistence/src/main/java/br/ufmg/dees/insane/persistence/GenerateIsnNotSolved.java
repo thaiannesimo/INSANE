@@ -42,7 +42,7 @@ public class GenerateIsnNotSolved {
 		p.getSolution().setLabel(xmlFileName);		
 		o.setModel(p.getModel());
 		o.setSolution(p.getSolution());
-		o.fileName = isnFileName;
+		PersistenceAsInsane.fileName = isnFileName;
 		o.fillFileFromModel();
 		}
 		catch (Exception e) {			

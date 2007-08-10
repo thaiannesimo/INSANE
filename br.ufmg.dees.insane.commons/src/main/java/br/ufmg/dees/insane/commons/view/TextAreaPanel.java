@@ -38,6 +38,7 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.ScrollPaneConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.TextAreaDialog;
 
@@ -91,7 +92,7 @@ public class TextAreaPanel extends JPanel implements InterfaceComponent{
 		textArea.setLineWrap(true);
 		textArea.setEditable(false);
 		
-		JScrollPane scroller = new JScrollPane(textArea, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+		JScrollPane scroller = new JScrollPane(textArea, ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 		
 		this.setAllLabels(parent.getLocale());
 		this.add( scroller, BorderLayout.CENTER);

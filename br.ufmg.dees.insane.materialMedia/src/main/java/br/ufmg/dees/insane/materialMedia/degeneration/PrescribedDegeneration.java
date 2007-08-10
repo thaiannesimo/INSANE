@@ -197,6 +197,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	/** Returns the material of the Degeneration.
 	*@return The material of the Degeneration.
 	*/
+	@Override
 	public Material getMaterial()
 	{
 		return (material);
@@ -227,6 +228,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector)
 	 */
+	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 		 Representation repr = this.getRepresentation();
 		 AnalysisModel am = repr.getAnalysisModel();
@@ -237,6 +239,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountC()
 	 */
+	@Override
 	public IMatrix mountC() throws Exception{
 		 Representation repr = this.getRepresentation();
 		 AnalysisModel am = repr.getAnalysisModel();
@@ -246,6 +249,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCs()
 	 */
+	@Override
 	public IMatrix mountCs() throws Exception{
 		 Representation repr = this.getRepresentation();
 		 AnalysisModel am = repr.getAnalysisModel();
@@ -254,6 +258,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCt()
 	 */
+	@Override
 	public IMatrix mountCt() throws Exception{
 		 Representation repr = this.getRepresentation();
 		 AnalysisModel am = repr.getAnalysisModel();
@@ -271,6 +276,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#getGeometricProperties()
 	 */
+	@Override
 	public GeometricProperties getGeometricProperties () {
 			ArrayList<Double> properties = new ArrayList<Double>();
 			properties.add(this.getArea());
@@ -285,7 +291,8 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     /* (non-Javadoc)
      * @see java.lang.Object#clone()
      */
-    public Object clone() throws CloneNotSupportedException {
+    @Override
+	public Object clone() throws CloneNotSupportedException {
         PrescribedDegeneration pdg = new PrescribedDegeneration();
         pdg.label = this.label;
         pdg.originalLabel = this.originalLabel;
@@ -307,7 +314,8 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#init()
      */
-    public void init() {
+    @Override
+	public void init() {
     	Representation repr = this.getRepresentation();
     	repr.init();
     	repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), this.getMaterial());
@@ -316,7 +324,8 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#update()
      */
-    public void update(){
+    @Override
+	public void update(){
     	Representation repr = this.getRepresentation();
     	repr.update();
         }

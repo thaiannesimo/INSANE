@@ -82,7 +82,7 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	 * @uml.property  name="xAxisViewState"
 	 */
 	public AxisViewState getXAxisViewState(){
-		return (AxisViewState)this.axisView.get(0);
+		return this.axisView.get(0);
 	}
 
 	/**
@@ -105,15 +105,15 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	 * @uml.property  name="yAxisViewState"
 	 */
 	public AxisViewState getYAxisViewState(){
-		return (AxisViewState)this.axisView.get(1);
+		return this.axisView.get(1);
 	}
 
 	public AxisViewState getAxisState(int i){
-		return (AxisViewState)this.axisView.get(i);
+		return this.axisView.get(i);
 	}
 
 	public SequenceViewState getSequenceState(int i){
-		return (SequenceViewState)this.sequencesView.get(i);
+		return this.sequencesView.get(i);
 	}
 
 	/**
@@ -182,9 +182,9 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	 */ 
 	public void remove(AxisViewState axvs){
 		AxisViewState vs;
-		ListIterator axsState = axisView.listIterator();
+		ListIterator<AxisViewState> axsState = axisView.listIterator();
 		while (axsState.hasNext()) {
-			vs = (AxisViewState)axsState.next();
+			vs = axsState.next();
 			if (vs.equals(axvs)){
 				axsState.remove();
 			}
@@ -212,9 +212,9 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	public int indexOf(AxisViewState axs) {
 		int index = -1;
 		AxisViewState st;
-		ListIterator ist = axisView.listIterator();
+		ListIterator<AxisViewState> ist = axisView.listIterator();
 		while (ist.hasNext()) {
-			st = (AxisViewState)ist.next();
+			st = ist.next();
 			if (st.equals(axs)){
 				index = axisView.indexOf(st);
 			}
@@ -265,9 +265,9 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	 */ 
 	public void remove(SequenceViewState svs){
 		SequenceViewState vs;
-		ListIterator seqState = sequencesView.listIterator();
+		ListIterator<SequenceViewState> seqState = sequencesView.listIterator();
 		while (seqState.hasNext()) {
-			vs = (SequenceViewState)seqState.next();
+			vs = seqState.next();
 			if (vs.equals(svs)){
 				seqState.remove();
 			}
@@ -295,9 +295,9 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	public int indexOf(SequenceViewState ss) {
 		int index = -1;
 		SequenceViewState st;
-		ListIterator ist = sequencesView.listIterator();
+		ListIterator<SequenceViewState> ist = sequencesView.listIterator();
 		while (ist.hasNext()) {
-			st = (SequenceViewState)ist.next();
+			st = ist.next();
 			if (st.equals(ss)){
 				index = sequencesView.indexOf(st);
 			}

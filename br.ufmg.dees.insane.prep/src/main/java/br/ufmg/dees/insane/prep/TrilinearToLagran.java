@@ -54,10 +54,10 @@ public class TrilinearToLagran extends Trilinear{
 			npes = npes - k;
 		}
 		
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete((GPoint)region.getFirstPoint());
-		GPoint[] curve2 = ((GCurve)curves.get(1)).getDiscrete(curve1[curve1.length-1]);
-		GPoint[] curve3 = ((GCurve)curves.get(2)).getDiscrete(curve2[curve2.length-1]);
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = (curves.get(0)).getDiscrete(region.getFirstPoint());
+		GPoint[] curve2 = (curves.get(1)).getDiscrete(curve1[curve1.length-1]);
+		GPoint[] curve3 = (curves.get(2)).getDiscrete(curve2[curve2.length-1]);
 		
 		int nPoints1 = curve1.length;
 		
@@ -106,8 +106,8 @@ public class TrilinearToLagran extends Trilinear{
 //*****************************************************************************
 	
 	private void conectivite(){
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete((GPoint)region.getFirstPoint());
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = (curves.get(0)).getDiscrete(region.getFirstPoint());
 		int nPoints1 = curve1.length;
 		
 		int npes = nPointsPerElement;
@@ -141,7 +141,7 @@ public class TrilinearToLagran extends Trilinear{
 				// lado direito "\"
 				for (int k = (nPointsElementSide-1); k >= 0; k--) {
 					no++;
-					bound[no] = (MapNode)nodes.get( pht+pit+j*(nPointsElementSide-1)+k+1 -1 );
+					bound[no] = nodes.get( pht+pit+j*(nPointsElementSide-1)+k+1 -1 );
 				}
 				int aux1 = 0;
 				int aux2 = 0;
@@ -154,7 +154,7 @@ public class TrilinearToLagran extends Trilinear{
 						aux1 = aux1 + aux2;
 					}
 					no++;
-					bound[no] = (MapNode)nodes.get( pht+pit+pha+j*(nPointsElementSide-1)+aux1+1 -1);
+					bound[no] = nodes.get( pht+pit+pha+j*(nPointsElementSide-1)+aux1+1 -1);
 				}
 				// lado inferior "__"
 				aux1 = 0;
@@ -166,7 +166,7 @@ public class TrilinearToLagran extends Trilinear{
 				for (int k = 1; k <= (nPointsElementSide-1); k++) {
 					no++;
 					aux1 = aux1 - aux2;
-					bound[no] = (MapNode)nodes.get( pht+pit+pha+k+j*(nPointsElementSide-1)+aux1 -1);
+					bound[no] = nodes.get( pht+pit+pha+k+j*(nPointsElementSide-1)+aux1 -1);
 					aux2++;
 				}
 				
@@ -178,7 +178,7 @@ public class TrilinearToLagran extends Trilinear{
 					int k;
 					for ( k = 0; k < m; k++) {
 						no++;
-						conec[no] = (MapNode)nodes.get( pht+pit+j*(nPointsElementSide-1)+k+1+aux1 -1 );
+						conec[no] = nodes.get( pht+pit+j*(nPointsElementSide-1)+k+1+aux1 -1 );
 					}
 					aux1 = aux1 + aux2;
 					aux2--;
@@ -205,7 +205,7 @@ public class TrilinearToLagran extends Trilinear{
 					no++;
 					aux2++;
 					aux1 = aux1 - aux2;
-					bound[no] = (MapNode)nodes.get( pht+pit+(j+1)*(nPointsElementSide-1)+aux1+1 -1);
+					bound[no] = nodes.get( pht+pit+(j+1)*(nPointsElementSide-1)+aux1+1 -1);
 				}
 				// lado superior "--"
 				for (int k = 0; k <= (nPointsElementSide-3); k++) {
@@ -216,12 +216,12 @@ public class TrilinearToLagran extends Trilinear{
 						aux1 = aux1 + aux2;
 					}
 					no++;
-					bound[no] = (MapNode)nodes.get( pht+pit+(j+1)*(nPointsElementSide-1)+1+aux1 -1);
+					bound[no] = nodes.get( pht+pit+(j+1)*(nPointsElementSide-1)+1+aux1 -1);
 				}
 				// lado esquerdo "\"
 				for (int k = 1; k <= (nPointsElementSide-1); k++) {
 					no++;
-					bound[no] = (MapNode)nodes.get( pht+pit+pha+pia+j*(nPointsElementSide-1)+k -1);
+					bound[no] = nodes.get( pht+pit+pha+pia+j*(nPointsElementSide-1)+k -1);
 				}
 				
 				//	algoritimo para gerar a conectividade do elemento
@@ -232,7 +232,7 @@ public class TrilinearToLagran extends Trilinear{
 					int k;
 					for ( k = 0; k < m; k++) {
 						no++;
-						conec[no] = (MapNode)nodes.get( pht+pit+(j+1)*(nPointsElementSide-1)+k+1+aux1 -1 );
+						conec[no] = nodes.get( pht+pit+(j+1)*(nPointsElementSide-1)+k+1+aux1 -1 );
 					}
 					aux2--;
 					aux1 = aux1 + aux2;

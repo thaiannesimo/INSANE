@@ -88,6 +88,7 @@ public abstract class GridDisplaceDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public Vector<Object> getShapes() {
 			
 			Vector<Object> shapes = new Vector<Object>();
@@ -130,6 +131,7 @@ public abstract class GridDisplaceDraw extends Draw {
 		 *
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			
 			int x = this.getLocation().x;
@@ -188,6 +190,7 @@ public abstract class GridDisplaceDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public boolean equals(Object obj) {
 			if (super.equals(obj) && obj instanceof GridDisplaceDraw.Angular) {
 				GridDisplaceDraw.Angular d = (GridDisplaceDraw.Angular)obj;
@@ -200,6 +203,7 @@ public abstract class GridDisplaceDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public Vector<Object> getShapes() {
 			
 			Vector<Object> shapes = new Vector<Object>();
@@ -253,6 +257,7 @@ public abstract class GridDisplaceDraw extends Draw {
 		 *
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			
 			int x = this.getLocation().x;
@@ -260,7 +265,7 @@ public abstract class GridDisplaceDraw extends Draw {
 			int W = this.getSize().width * 4;
 			int H = this.getSize().height * 4;
 			
-			return new Rectangle((int)(x - W/2), (int)(y - H/2), W, H);
+			return new Rectangle((x - W/2), (y - H/2), W, H);
 		}
 		
 	//*****************************************************************************

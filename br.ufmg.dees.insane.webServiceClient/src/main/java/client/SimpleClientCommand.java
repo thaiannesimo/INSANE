@@ -57,6 +57,7 @@ public class SimpleClientCommand {
 	 * 
 	 * The result files will be saved at the WSResults dir
 	 */
+	@SuppressWarnings("unchecked")
 	public void execute() throws Exception {
 		String result ="";
 		 startTime = System.currentTimeMillis();
@@ -117,10 +118,10 @@ public class SimpleClientCommand {
 				modelName=getModelName(modelName);
 				File[] dirs = createDirs(modelName);
 				// gets all the results files elements
-				Iterator filesIter = elemResult.getChildElements();
+				Iterator<OMElement> filesIter = elemResult.getChildElements();
 				while (filesIter.hasNext()) {
 					// read each result file element
-					OMElement xmlElement = (OMElement) filesIter.next();
+					OMElement xmlElement = filesIter.next();
 					if (!(xmlElement==null)){						
 						// setting the name of the destination file (is the name of the omelement)
 						if (getSufix(xmlElement.getLocalName()).equals("xml")){

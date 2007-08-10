@@ -57,7 +57,8 @@ public class HoleGPDraw extends Draw{
 
 //  *****************************************************************************
 	
-    public Vector<Object> getShapes() 
+    @Override
+	public Vector<Object> getShapes() 
     {
         return null;
     }
@@ -69,7 +70,8 @@ public class HoleGPDraw extends Draw{
      *
      * @see   java.awt.Graphics
      */
-    public void draw(Graphics2D g2)
+    @Override
+	public void draw(Graphics2D g2)
     {
 		if (isSelected())
 		{ 
@@ -83,6 +85,7 @@ public class HoleGPDraw extends Draw{
 //	****************************************************************************
 	
 	/** Verify if the area contains a point. */
+	@Override
 	public boolean contains(Point p) 
 	{
 		Point2D p2d = new Point2D.Double(p.getX(), p.getY());
@@ -92,7 +95,8 @@ public class HoleGPDraw extends Draw{
 //  ****************************************************************************
 	
     /** Returns the draw bounds in device units. */
-    public Rectangle getBounds()
+    @Override
+	public Rectangle getBounds()
     {
         return null;
     }

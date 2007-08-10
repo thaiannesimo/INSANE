@@ -62,7 +62,7 @@ public final class MatrixViewTable{
 	 * Constructor method.
 	 *	 
 	 */
-	public MatrixViewTable(String name, String[] columnNames, ArrayList cells) {
+	public MatrixViewTable(String name, String[] columnNames, ArrayList<JButton> cells) {
 	    this.name = name;
 		this.columnNames = columnNames;
 		this.nRows = cells.size();

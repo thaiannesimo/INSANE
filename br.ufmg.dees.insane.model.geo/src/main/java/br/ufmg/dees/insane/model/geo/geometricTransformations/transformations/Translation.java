@@ -92,7 +92,8 @@ public class Translation extends Transformation{
        this.tz = tz;
     }
     
-    public IMatrix getMatrix(){
+    @Override
+	public IMatrix getMatrix(){
         IMatrix t = new IMatrix(4,4);
         t.setElement(0, 0, 1);
         t.setElement(0, 1, 0);

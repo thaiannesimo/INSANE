@@ -526,7 +526,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog {
 				if(this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof InternalInterfacePostp){
 					FaceViewState faceState = ((PostpViewState)((InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getViewState()).getFaceViewState();
 					faceState.setTextFont((String)this.fontComboBox.getSelectedItem());
-					faceState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
+					faceState.setTextSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 					if(plainRadioButton.isSelected()){
 						faceState.setTextStyle((byte)(Font.PLAIN));
 					}
@@ -569,7 +569,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog {
 		}else if(modifySelectedCheckBox.isSelected()){
 			FaceViewState faceState = ((PostpViewState)this.intFrame.getView().getViewState()).getFaceViewState();
 			faceState.setTextFont((String)this.fontComboBox.getSelectedItem());
-			faceState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
+			faceState.setTextSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 			if(plainRadioButton.isSelected()){
 				faceState.setTextStyle((byte)(Font.PLAIN));
 			}

@@ -75,7 +75,7 @@ public class RedoCommand implements Command {
     {
         int index = redoList.size() - 1;
         if (index >= 0) {
-            Command cmd = (Command)redoList.get(index);
+            Command cmd = redoList.get(index);
             parent.addToUndo(cmd);
             cmd.redo();
             redoList.remove(index);

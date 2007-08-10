@@ -34,7 +34,6 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -150,7 +149,8 @@ public final class GridSettingsDialog extends SimpleDialog {
      * This method is executed on OK button click.
      *
      */
-    public void approvedPerform() {
+    @Override
+	public void approvedPerform() {
         try {
             state.setGridIncrements(gridwidthField.getValue(), gridheightField.getValue());
             state.gridLineWidth = lineWidthDecimalField.getValue();
@@ -182,7 +182,7 @@ public final class GridSettingsDialog extends SimpleDialog {
      * Sets the number formater
      */
     private void setUpFormat() {
-        numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+        numberFormat = NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(3);
     }
 	

@@ -111,8 +111,8 @@ public class ExportPNGCommand implements Command {
 			else return;
 		}
 
-		Iterator writers = ImageIO.getImageWritersByFormatName("PNG");
-		ImageWriter writer = (ImageWriter)writers.next();
+		Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("PNG");
+		ImageWriter writer = writers.next();
 
 		try{
 			ImageOutputStream ios = ImageIO.createImageOutputStream(fileChooser.getSelectedFile());

@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -81,7 +80,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.vertexList = new ArrayList<Vertex>();
         this.edgesList = new ArrayList<Edge>();
         
@@ -146,7 +145,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     	p4 = new IPoint3d(pStart.getX(), pEnd.getY(), pStart.getZ());
     	points3d.add(p4);
 
-    	// cria os vértices
+    	// cria os vï¿½rtices
     	for (int i=0; i<points3d.size(); i++)
     	{
     		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
@@ -216,6 +215,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
 // *****************************************************************************
 	
 	/** The clone method */
+	@Override
 	@SuppressWarnings("unchecked")
 	public Object clone()
 	{

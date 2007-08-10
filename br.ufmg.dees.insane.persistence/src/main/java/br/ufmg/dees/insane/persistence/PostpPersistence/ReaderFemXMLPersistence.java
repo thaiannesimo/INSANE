@@ -814,11 +814,11 @@ public class ReaderFemXMLPersistence implements Persistence, Observer {
  
   }
 
-	public boolean checkPoint(PointModel point, ArrayList pointList){
+	public boolean checkPoint(PointModel point, ArrayList<PointModel> pointList){
 		boolean compare = false;
-		ListIterator itr = pointList.listIterator();	
+		ListIterator<PointModel> itr = pointList.listIterator();
 		while(itr.hasNext()){
-			PointModel p = (PointModel)itr.next();
+			PointModel p = itr.next();
 			if(p.getLabel().equals(point.getLabel())){
 				compare = true;
 				return compare;
@@ -829,11 +829,11 @@ public class ReaderFemXMLPersistence implements Persistence, Observer {
 	return compare;
 	}
 	
-	public PointModel searchElementNode(PointModel point, ArrayList pointList){
+	public PointModel searchElementNode(PointModel point, ArrayList<PointModel> pointList){
 		PointModel p = new PointModel();
-		ListIterator itr = pointList.listIterator();	
+		ListIterator<PointModel> itr = pointList.listIterator();
 		while(itr.hasNext()){
-			p = (PointModel)itr.next();
+			p = itr.next();
 			if(p.getLabel().equals(point.getLabel())){
 				return  p;
 			 }else{

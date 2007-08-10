@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -75,7 +74,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 		this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
         this.newVertex = new ArrayList<Vertex>();
@@ -115,7 +114,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 			par.setCenterPoint(da.getViewPoint(p3d1.x, p3d1.y));
 			par.setStartPoint(da.getViewPoint(p3d2.x, p3d2.y));
 			
-			// ponto auxiliar para cálculo do ângulo inicial.
+			// ponto auxiliar para cï¿½lculo do ï¿½ngulo inicial.
 			pAxis = new IPoint3d(p3d1.x + 5.0, p3d1.y);
 			par.setAuxPoint(da.getViewPoint(pAxis.x, pAxis.y));
 			
@@ -139,7 +138,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 				// cria o arco
 				Arc arc = new Arc(p3d1, p3d2, p3d3, pAxis);
 				
-				// Recupera o final do arco para criar o vértice
+				// Recupera o final do arco para criar o vï¿½rtice
 		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
 		    	vFin = opMVFS.makeVertex(arc.getEnd());
 		    	if (opMVFS.isNewVertex()) { newVertex.add(vFin); }
@@ -150,7 +149,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 				
 				if (opMEV.isNewEdge() == false)
 				{
-					// {"cmdArc_msg4", "Já existe um arco nesta posição."},
+					// {"cmdArc_msg4", "Jï¿½ existe um arco nesta posiï¿½ï¿½o."},
 	            	String msg = bundle.getString("cmdArc_msg4");
 	            	JOptionPane.showMessageDialog(null, msg,
 	            		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
@@ -170,7 +169,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 			else 
 			{
 				// {"cmdArc_msg1", "Indique o centro do arco..."},
-				// {"cmdArc_msg5", "Os pontos para centro, início e fim devem ser diferentes."},
+				// {"cmdArc_msg5", "Os pontos para centro, inï¿½cio e fim devem ser diferentes."},
 				frame.getStatusBar().addText(bundle.getString("cmdArc_msg5"));
 				frame.getStatusBar().addText(bundle.getString("cmdArc_msg1"));
 				clicks = 0;
@@ -209,6 +208,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Clone method.*/
+	@Override
 	public Object clone() {
 		try 
 		{

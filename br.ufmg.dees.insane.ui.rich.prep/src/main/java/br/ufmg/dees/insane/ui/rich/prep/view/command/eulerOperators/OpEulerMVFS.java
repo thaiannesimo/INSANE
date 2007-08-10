@@ -16,7 +16,6 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class OpEulerMVFS {
 	
-	@SuppressWarnings("unused")
 	private HalfEdgePrepModel modelHE;
 	private IPoint3d p3d;
 	private Vertex vertexToReturn;
@@ -80,10 +79,10 @@ public class OpEulerMVFS {
     	IPoint3d p3dn = newVertex.getCoords();
     	
         PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-        ListIterator itr = plnSub.getVertexList().listIterator();
+        ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
         while(itr.hasNext())
         {
-        	vertexMdl = (Vertex)itr.next();
+        	vertexMdl = itr.next();
             p3de = vertexMdl.getCoords();
             if ((p3de.x == p3dn.x) && (p3de.y == p3dn.y) && (p3de.z == p3dn.z))
             {

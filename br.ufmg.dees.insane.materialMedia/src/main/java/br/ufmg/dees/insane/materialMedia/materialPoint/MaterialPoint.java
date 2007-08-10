@@ -350,7 +350,8 @@ public class MaterialPoint implements Cloneable, Serializable{
     /* (non-Javadoc)
      * @see java.lang.Object#clone()
      */
-    public Object clone() throws CloneNotSupportedException {
+    @Override
+	public Object clone() throws CloneNotSupportedException {
         MaterialPoint mp = new MaterialPoint();
         mp.label = this.label;
         mp.point = this.point;

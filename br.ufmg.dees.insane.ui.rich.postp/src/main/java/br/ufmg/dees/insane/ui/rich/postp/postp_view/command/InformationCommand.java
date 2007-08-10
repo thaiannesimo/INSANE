@@ -52,16 +52,16 @@ public class InformationCommand implements Command {
 
 		InternalInterfacePostp intFrame = parent;
 
-		ArrayList selection = intFrame.getView().getController().getSelection();
+		ArrayList<Object> selection = intFrame.getView().getController().getSelection();
 
 		InformationDialog dlg = new InformationDialog(intFrame,selection);
 		dlg.setVisible(true);
 
 	}
 
-	public boolean checkKey(ArrayList list,String s){
+	public boolean checkKey(ArrayList<String> list,String s){
 		for(int i=0;i<list.size();i++){
-			if(((String)list.get(i)).equals(s)){
+			if((list.get(i)).equals(s)){
 				return true;
 			}
 		}

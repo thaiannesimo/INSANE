@@ -43,9 +43,9 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class GeoPostModelToHalfEdge{
 	
 	private HalfEdgeModel hEModel;
-	private ArrayList points;
-	private ArrayList boundaries;
-	private ArrayList patches;
+	private ArrayList<PointModel> points;
+	private ArrayList<Boundary> boundaries;
+	private ArrayList<Patch> patches;
 	private GeoPostpModel geoPostpModel;
     
 	public GeoPostModelToHalfEdge(){
@@ -79,21 +79,21 @@ public class GeoPostModelToHalfEdge{
         //percorre todos os patches do modelo
         for(int i= 0; i<geoPostpModel.getPatches().size();i++){
         		vertices = new LinkedList<Vertex>();
-        		//percorre todos os pontos do patch criando os vertices e adicionando à LinkedList 
-        		for(int j = 0; j<((Patch)geoPostpModel.getPatches().get(i)).getPointsLabels().length;j++){
-        			PointModel p = geoPostpModel.getPointModel((String)((Patch)geoPostpModel.getPatches().get(i)).getPointsLabels()[j]);
+        		//percorre todos os pontos do patch criando os vertices e adicionando ï¿½ LinkedList 
+        		for(int j = 0; j<(geoPostpModel.getPatches().get(i)).getPointsLabels().length;j++){
+        			PointModel p = geoPostpModel.getPointModel((geoPostpModel.getPatches().get(i)).getPointsLabels()[j]);
         			IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
         			Vertex v = new Vertex();
         			for(int k=0;k<p.getKeys().size();k++){
-        				String key = (String)p.getKeys().get(k);
-        				v.setValue(key,(Object)p.getValue(key));
+        				String key = p.getKeys().get(k);
+        				v.setValue(key,p.getValue(key));
         			}	
         			v.setId(p.getLabel());
         			v.setCoords(coords);
         			vertices.add(v);
         		}
-        		this.hEModel.fillModelFromAFace(vertices,((Patch)geoPostpModel.getPatches().get(i)).getLabel());
-        		this.hEModel.getFace(((Patch)geoPostpModel.getPatches().get(i)).getLabel()).setValues(((Patch)geoPostpModel.getPatches().get(i)).getValues());
+        		this.hEModel.fillModelFromAFace(vertices,(geoPostpModel.getPatches().get(i)).getLabel());
+        		this.hEModel.getFace((geoPostpModel.getPatches().get(i)).getLabel()).setValues((geoPostpModel.getPatches().get(i)).getValues());
         }
         
 	}
@@ -103,31 +103,31 @@ public class GeoPostModelToHalfEdge{
         //percorre todos os patches do modelo
         for(int i= 0; i<this.geoPostpModel.getBoundaries().size();i++){
         		vertices = new LinkedList<Vertex>();
-        		//percorre todos os pontos do patch criando os vertices e adicionando à LinkedList 
-        		for(int j = 0; j<((Boundary)this.geoPostpModel.getBoundaries().get(i)).getPointsLabels().length;j++){
-        			PointModel p = geoPostpModel.getPointModel((String)((Boundary)this.geoPostpModel.getBoundaries().get(i)).getPointsLabels()[j]);
+        		//percorre todos os pontos do patch criando os vertices e adicionando ï¿½ LinkedList 
+        		for(int j = 0; j<(this.geoPostpModel.getBoundaries().get(i)).getPointsLabels().length;j++){
+        			PointModel p = geoPostpModel.getPointModel((this.geoPostpModel.getBoundaries().get(i)).getPointsLabels()[j]);
         			IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
         			Vertex v = new Vertex();
         			for(int k=0;k<p.getValues().size();k++){
-        				String key = (String)p.getKeys().get(k);
+        				String key = p.getKeys().get(k);
         				v.setValue(key,p.getValue(key));
         			}	
         			v.setId(p.getLabel());
         			v.setCoords(coords);
         			vertices.add(v);
         		}
-        		this.hEModel.fillModelFromAFace(vertices,((Boundary)this.geoPostpModel.getBoundaries().get(i)).getLabel());
-        		this.hEModel.getFace(((Patch)geoPostpModel.getPatches().get(i)).getLabel()).setValues(((Patch)geoPostpModel.getPatches().get(i)).getValues());
+        		this.hEModel.fillModelFromAFace(vertices,(this.geoPostpModel.getBoundaries().get(i)).getLabel());
+        		this.hEModel.getFace((geoPostpModel.getPatches().get(i)).getLabel()).setValues((geoPostpModel.getPatches().get(i)).getValues());
         }
         this.hEModel.initModel(this.geoPostpModel.getLabel());
         
         for(int i=0;i<this.points.size();i++){
         	vertices = new LinkedList<Vertex>();
-			PointModel p = (PointModel)this.points.get(i);
+			PointModel p = this.points.get(i);
 			IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
 			Vertex v = new Vertex();
 			for(int k=0;k<p.getValues().size();k++){
-				String key = (String)p.getKeys().get(k);
+				String key = p.getKeys().get(k);
 				v.setValue(key,p.getValue(key));
 			}	
 			v.setId(p.getLabel());

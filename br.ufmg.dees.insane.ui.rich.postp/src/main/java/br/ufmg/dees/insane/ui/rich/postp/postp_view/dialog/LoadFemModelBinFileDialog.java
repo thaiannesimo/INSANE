@@ -208,7 +208,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 //      adicionando stepCountPane 
         constraints.fill = GridBagConstraints.BOTH;
         addComponent(stepCountPane,0,4,3,3);
-//      adicionando espaço
+//      adicionando espaï¿½o
         constraints.fill = GridBagConstraints.BOTH;
         addComponent(new JLabel("   "),2,0,6,1);
 //      adicionando loadButton
@@ -220,19 +220,19 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 //      adicionando pathFileField
         constraints.fill = GridBagConstraints.BOTH;
         addComponent(pathFileField,3,2,5,1);     
-//      adicionando espaço
+//      adicionando espaï¿½o
         constraints.fill = GridBagConstraints.BOTH;
         addComponent(new JLabel("   "),3,2,1,1);
-//      adicionando espaço
+//      adicionando espaï¿½o
         constraints.fill = GridBagConstraints.BOTH;
         addComponent(new JLabel("   "),4,2,4,1);
 //      adicionando okButton
         constraints.fill = GridBagConstraints.BOTH;
         addComponent(okButton,5,2,1,1);
-//      adicionando espaço
+//      adicionando espaï¿½o
         constraints.fill = GridBagConstraints.BOTH;
         addComponent(new JLabel("   "),5,3,1,1);
-//      adicionando espaço
+//      adicionando espaï¿½o
         constraints.fill = GridBagConstraints.BOTH;
         addComponent(cancelButton,5,4,1,1);
         
@@ -349,7 +349,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
      * Sets the number formater
      */
     private void setUpFormat() {
-        numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+        numberFormat = NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(3);
     }
 
@@ -500,7 +500,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
                     LoadingSplashScreen.getInstance().finish();
                     intFrame = new InternalInterfacePostp();
                     intFrame.validate();
-                    intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+                    intFrame.setModel(postpModel.getStepList().get(0));
                     intFrame.setPostpModel(postpModel);
                   
                     intFrame.setTitle(postpModel.getLabel());
@@ -575,7 +575,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
                         LoadingSplashScreen.getInstance().finish();
                         intFrame = new InternalInterfacePostp();
                         intFrame.validate();
-                        intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+                        intFrame.setModel(postpModel.getStepList().get(0));
                         intFrame.setPostpModel(postpModel);
                         intFrame.setTitle(postpModel.getLabel());
                         owner.addInternalFrame(intFrame);

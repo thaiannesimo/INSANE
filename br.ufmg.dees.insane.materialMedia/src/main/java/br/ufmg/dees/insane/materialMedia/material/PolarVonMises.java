@@ -86,6 +86,7 @@ public class PolarVonMises extends VonMises {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt()
      */
+	@Override
 	public IMatrix getPt() {
         IMatrix Pt = new IMatrix(6,6);
         Pt.setElement(0,0,(this.getMaterialValues(this.ELASTICITY).doubleValue()));
@@ -127,7 +128,8 @@ public class PolarVonMises extends VonMises {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
      */
-    public IMatrix getPs() {
+    @Override
+	public IMatrix getPs() {
     	IMatrix Pt = new IMatrix(6,6);
         Pt.setElement(0,0,(this.getMaterialValues(this.ELASTICITY).doubleValue()));
         Pt.setElement(0,1,(this.getMaterialValues(this.POISSON).doubleValue()));

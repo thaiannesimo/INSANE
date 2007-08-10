@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 
@@ -69,7 +70,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable{
      * @see br.ufmg.dees.insane.solution.IterativeStrategy#getPredictor()
      */
     public double getPredictor(){
-        eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(this.step.getAssembler().getModel().getNode(nodeControl).EQUATIONS).getIntPointValue(directionControl-1);
+        eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl-1);
 //        int sizeOfXu = this.step.getAssembler().getSizeOfXu();
 //        IVector x_i_1 = new IVector (sizeOfXu);
 //        IVector correct = new IVector (sizeOfXu);
@@ -107,7 +108,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable{
      * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
      */
     public double getCorrector() throws MismatchedSizeException, Exception{
-        eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(this.step.getAssembler().getModel().getNode(nodeControl).EQUATIONS).getIntPointValue(directionControl-1);
+        eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl-1);
     	lambda = - this.step.getUnbalancedX().getElement(eqCtrl-1) / this.step.getXP().getElement(eqCtrl-1);
     	return lambda;
     }

@@ -34,7 +34,7 @@ public final class ColorsPalette {
 	
 	public static float intesity = 0.75f;
 	
-	public static LinkedList colorsPaletteFull32(){
+	public static LinkedList<Color> colorsPaletteFull32(){
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
 
@@ -114,7 +114,7 @@ public final class ColorsPalette {
 		return colorsPalette;
 	}
 	
-	public static LinkedList colorsPaletteFull32Trans(){
+	public static LinkedList<Color> colorsPaletteFull32Trans(){
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
 
@@ -194,7 +194,7 @@ public final class ColorsPalette {
 		return colorsPalette;
 	}
 	
-	public static LinkedList colorsPaletteFull8(){
+	public static LinkedList<Color> colorsPaletteFull8(){
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
 		
@@ -226,7 +226,7 @@ public final class ColorsPalette {
 		return colorsPalette;
 	}
 	
-	public static LinkedList colorsPaletteFull8Trans(){
+	public static LinkedList<Color> colorsPaletteFull8Trans(){
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
 		

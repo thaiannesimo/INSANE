@@ -63,7 +63,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#getNumInternalVar(br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public int getNumInternalVar(Material mat){
+    @Override
+	public int getNumInternalVar(Material mat){
     	double H = (mat.getMaterialValues(((VonMises)(mat)).HARDENING_MODULUS).doubleValue());
         if(H == 0)return 0;
         else return 1; 
@@ -72,7 +73,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#yieldHessian(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel)
      */
-    public IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm) {
+    @Override
+	public IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm) {
         double J2 = am.getJ2(s);     
         double seq = Math.sqrt(3.0 * J2);
         double seq3 = seq*seq*seq;
@@ -138,7 +140,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#yieldGradStress(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, java.util.HashMap)
      */
-    public void yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm) {        
+    @Override
+	public void yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm) {        
         IVector dJ2dSIG = am.getdJ2dSIG(s);     
         double J2 = am.getJ2(s);     
         double dFdJ2 = 0.5 * Math.sqrt(3.0 / J2);
@@ -149,7 +152,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#yieldGradIntVar(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public void yieldGradIntVar(IVector s, IVector q, Material mat, HashMap<Object, Object> hm) {
+    @Override
+	public void yieldGradIntVar(IVector s, IVector q, Material mat, HashMap<Object, Object> hm) {
         if(this.getNumInternalVar(mat) > 0)
             ((IVector)(hm.get(this.dFdq))).setElement(0,1.0);
     }
@@ -157,21 +161,24 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfVariables()
      */
-    public int getNumberOfVariables() {
+    @Override
+	public int getNumberOfVariables() {
         return 9;
     }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfPreviousVariables()
      */
-    public int getNumberOfPreviousVariables(){
+    @Override
+	public int getNumberOfPreviousVariables(){
         return 4;
     }     
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    @Override
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     	cv.put(this.DIMA, new Integer(am.getNumberOfDualInternalVariables() + this.getNumInternalVar(mat)));
     	previous.put(this.PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables())); 
         previous.put(this.ALPHA, new IVector(((Integer)cv.get(this.DIMA))));
@@ -204,7 +211,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#getInternalVar(br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public IVector getInternalVar(Material mat, HashMap<Object, Object> previous, HashMap<Object, Object> hm){
+    @Override
+	public IVector getInternalVar(Material mat, HashMap<Object, Object> previous, HashMap<Object, Object> hm){
         if (this.getNumInternalVar(mat) == 0) {
         	IVector alpha = new IVector(((Integer)hm.get(this.DIMA)));
         	return alpha;
@@ -215,7 +223,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#internalVarStress(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public IVector internalVarStress(IVector alpha, Material mat, HashMap<Object, Object> hm){
+    @Override
+	public IVector internalVarStress(IVector alpha, Material mat, HashMap<Object, Object> hm){
         if (this.getNumInternalVar(mat) == 0) return null;        
         double H = (mat.getMaterialValues(((VonMises)(mat)).HARDENING_MODULUS).doubleValue());
         IVector q = new IVector(((Integer)hm.get(this.DIMA)));
@@ -226,7 +235,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#yieldFunction(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public double yieldFunction(IVector s, IVector q, AnalysisModel am, Material mat){
+    @Override
+	public double yieldFunction(IVector s, IVector q, AnalysisModel am, Material mat){
        double J2 = am.getJ2(s);     
        double fy = mat.getMaterialValues(((VonMises)(mat)).YIELDING).doubleValue();
        double f = Math.sqrt(3.0 * J2) - fy;
@@ -237,7 +247,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#plasticModuli(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public IMatrix plasticModuli(IVector alpha, Material mat, HashMap<Object, Object> hm){
+    @Override
+	public IMatrix plasticModuli(IVector alpha, Material mat, HashMap<Object, Object> hm){
         if(this.getNumInternalVar(mat) == 0){
         	IMatrix D = new IMatrix(((Integer)hm.get(this.DIMA)), ((Integer)hm.get(this.DIMA)));
         	D.setZero(); 
@@ -252,7 +263,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel#setPlasticVar(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public void setPlasticVar(IVector ep, IVector alpha, Material mat, HashMap<Object, Object> hm){
+    @Override
+	public void setPlasticVar(IVector ep, IVector alpha, Material mat, HashMap<Object, Object> hm){
         hm.put(this.ITE_PLASTIC_DEFORM,ep);
         if(this.getNumInternalVar(mat) == 0) return;
         hm.put(this.ITE_ALPHA,alpha);        
@@ -261,7 +273,8 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
      */
-    public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+    @Override
+	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     	cv.put(this.PLASTIC_MULTIPLIER, 0.0);
     	previous.put(this.PLASTIC_DEFORM, cv.get(this.ITE_PLASTIC_DEFORM));
         previous.put(this.ALPHA, cv.get(this.ITE_ALPHA));

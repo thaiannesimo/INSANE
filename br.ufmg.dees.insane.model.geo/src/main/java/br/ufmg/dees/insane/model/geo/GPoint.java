@@ -75,19 +75,22 @@ public class GPoint extends Point2D implements Serializable {
     
 //*****************************************************************************
 	
-    public double getX() {
+    @Override
+	public double getX() {
         return x;
     }
     
 //*****************************************************************************
 	
-    public double getY() {
+    @Override
+	public double getY() {
         return y;
     }
     
 //*****************************************************************************
 	
-    public void setLocation(double x, double y) {
+    @Override
+	public void setLocation(double x, double y) {
         this.x = x;
         this.y = y;
     }

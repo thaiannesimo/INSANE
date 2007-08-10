@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -74,9 +73,9 @@ public class InquiryCommand implements Command {
     	Vertex v;
     	Object obj;
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        ArrayList selections = new ArrayList();
+        ArrayList<Object> selections = new ArrayList<Object>();
         selections = controller.getSelection();
     	
     	if (!selections.isEmpty())
@@ -86,7 +85,7 @@ public class InquiryCommand implements Command {
     		
     		for (int i=0; i<selections.size(); i++)
     		{
-    			obj = (Object)selections.get(i);
+    			obj = selections.get(i);
     		
     			if (obj instanceof Vertex)
     			{

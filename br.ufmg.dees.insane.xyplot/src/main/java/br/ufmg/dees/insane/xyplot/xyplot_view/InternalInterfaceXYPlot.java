@@ -34,7 +34,6 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -43,7 +42,6 @@ import java.util.Observer;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
-import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JPanel;
 import javax.swing.JToolBar;
@@ -215,14 +213,14 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		((XYPlotController)this.view.getController()).setView(this.view);
 		((XYPlotController)this.view.getController()).setDefaultView();
 
-		((XYPlotView)this.view).getDrawingArea().setZoom(((XYPlotViewState)this.view.getViewState()).getLimits());
-		((XYPlotView)this.view).getDrawingArea().setPrecision(((XYPlotViewState)this.view.getViewState()).getPrecision());
-		((XYPlotView)this.view).getDrawingArea().setSnap(((XYPlotViewState)this.view.getViewState()).isSnapOn());
-		((XYPlotView)this.view).getDrawingArea().setGridColor(((XYPlotViewState)this.view.getViewState()).gridColor);
-		((XYPlotView)this.view).getDrawingArea().setGrid(((XYPlotViewState)this.view.getViewState()).isGridOn());
-		((XYPlotView)this.view).getDrawingArea().setGridIncs(((XYPlotViewState)this.view.getViewState()).getGridXInc(),
+		(this.view).getDrawingArea().setZoom(((XYPlotViewState)this.view.getViewState()).getLimits());
+		(this.view).getDrawingArea().setPrecision(((XYPlotViewState)this.view.getViewState()).getPrecision());
+		(this.view).getDrawingArea().setSnap(((XYPlotViewState)this.view.getViewState()).isSnapOn());
+		(this.view).getDrawingArea().setGridColor(((XYPlotViewState)this.view.getViewState()).gridColor);
+		(this.view).getDrawingArea().setGrid(((XYPlotViewState)this.view.getViewState()).isGridOn());
+		(this.view).getDrawingArea().setGridIncs(((XYPlotViewState)this.view.getViewState()).getGridXInc(),
 				((XYPlotViewState)this.view.getViewState()).getGridYInc());
-		((XYPlotView)this.view).getDrawingArea().setBackground(((XYPlotViewState)this.view.getViewState()).bgcolor);
+		(this.view).getDrawingArea().setBackground(((XYPlotViewState)this.view.getViewState()).bgcolor);
 
 		((PrintableGridCanvas)this.view.getDrawingArea()).setDistort(true);
 		this.view.getController().fit();
@@ -244,22 +242,24 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	 * @return  The current controller.
 	 * @uml.property  name="view"
 	 */
+	@Override
 	public XYPlotView getView() {
 		return this.view;
 	}
 
 	//** Sets the initial Interface. */
+	@Override
 	public void setInitialInterface() {
-		((XYPlotView)this.view).getDrawingArea().setSnap(true);
+		(this.view).getDrawingArea().setSnap(true);
 		((XYPlotViewState)this.view.getViewState()).setSnap(true);
-		((XYPlotView)this.view).getDrawingArea().setSnap(true);
-		((XYPlotView)this.view).getDrawingArea().setRepainting(true);
-		((XYPlotView)this.view).getDrawingArea().repaint();
+		(this.view).getDrawingArea().setSnap(true);
+		(this.view).getDrawingArea().setRepainting(true);
+		(this.view).getDrawingArea().repaint();
 		drawArea.removeAll();
-		drawArea.add((JComponent)(((XYPlotView)this.view).getDrawingArea()), BorderLayout.CENTER);
-		((XYPlotView)this.view).getDrawingArea().removeAllCommands();
-		((XYPlotView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
-		((XYPlotView)this.view).getDrawingArea().setCursor();
+		drawArea.add(((this.view).getDrawingArea()), BorderLayout.CENTER);
+		(this.view).getDrawingArea().removeAllCommands();
+		(this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+		(this.view).getDrawingArea().setCursor();
 		drawArea.repaint();
 		drawArea.updateUI();
 		this.repaint();
@@ -323,11 +323,12 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	 * Sets the number formater
 	 */
 	private void setUpFormat() {
-		numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(0);
 	}
 
 	/** Method which executes the desired action to each command.*/
+	@Override
 	public void actionPerformed(ActionEvent evt) {
 		CommandHolder obj = (CommandHolder)evt.getSource();
 		obj.getCommand().execute();
@@ -339,6 +340,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		//frame.getStatusBar().enableStateButtons();	
 	}
 
+	@Override
 	public void update(Observable arg0, Object arg1) {
 		try{
 			//this.setModel( ((XYPlotPathPostp)arg0).getXYPlotModel());
@@ -585,7 +587,8 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	}
 	
   	/** Updates the status for the itemMenu Undo/Redo. */
-  	public void setStateUndoRedo() {}	
+  	@Override
+	public void setStateUndoRedo() {}	
 
 //	*****************************************************************************
 }

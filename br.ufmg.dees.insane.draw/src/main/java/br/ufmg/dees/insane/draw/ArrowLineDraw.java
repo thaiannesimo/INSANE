@@ -133,6 +133,7 @@ public abstract class ArrowLineDraw extends Draw {
 	
 //*****************************************************************************
 	
+	@Override
 	public double getAngle() {
 		double theta;
 		double dx = getX2() - getX1();
@@ -148,6 +149,7 @@ public abstract class ArrowLineDraw extends Draw {
 	 *
 	 * @return the draw bounds
 	 */
+	@Override
 	public Rectangle getBounds() {
 		int x1 = this.getLocation().x;
 		int y1 = this.getLocation().y;
@@ -159,6 +161,7 @@ public abstract class ArrowLineDraw extends Draw {
 	
 //*****************************************************************************
 	
+	@Override
 	public boolean contains(Point p) {
 		int x1 = this.getLocation().x;
 		int y1 = this.getLocation().y;
@@ -175,9 +178,10 @@ public abstract class ArrowLineDraw extends Draw {
 	 *
 	 * @see   java.awt.Graphics
 	 */
+	@Override
 	public void draw(Graphics2D g2) {
-		Vector shapes = getShapes();
-		ListIterator shps = shapes.listIterator();
+		Vector<Object> shapes = getShapes();
+		ListIterator<Object> shps = shapes.listIterator();
 		while(shps.hasNext()){
 			g2.draw( ((Shape)shps.next()) );
 		}
@@ -218,6 +222,7 @@ public abstract class ArrowLineDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public boolean equals(Object obj) {
 			if (super.equals(obj) && obj instanceof ArrowLineDraw.X) {
 				ArrowLineDraw d = (ArrowLineDraw)obj;
@@ -230,6 +235,7 @@ public abstract class ArrowLineDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public Vector<Object> getShapes() {
 			Vector<Object> shapes = new Vector<Object>();
 			int x1 = this.getLocation().x;
@@ -286,6 +292,7 @@ public abstract class ArrowLineDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public boolean equals(Object obj) {
 			if (super.equals(obj) && obj instanceof ArrowLineDraw.Y) {
 				ArrowLineDraw d = (ArrowLineDraw)obj;
@@ -298,6 +305,7 @@ public abstract class ArrowLineDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public Vector<Object> getShapes() {
 			Vector<Object> shapes = new Vector<Object>();
 			int x1 = this.getLocation().x;
@@ -354,6 +362,7 @@ public abstract class ArrowLineDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public boolean equals(Object obj) {
 			if (super.equals(obj) && obj instanceof ArrowLineDraw.Z) {
 				ArrowLineDraw d = (ArrowLineDraw)obj;
@@ -366,6 +375,7 @@ public abstract class ArrowLineDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public Vector<Object> getShapes() {
 			Vector<Object> shapes = new Vector<Object>();
 			int x1 = this.getLocation().x;

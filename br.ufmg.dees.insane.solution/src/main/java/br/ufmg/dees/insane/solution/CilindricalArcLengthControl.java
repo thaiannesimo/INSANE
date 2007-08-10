@@ -48,6 +48,7 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
 	 */
+	@Override
 	public double getCorrector() throws Exception {
 		IVector aux = new IVector (step.getAssembler().getSizeOfXu());
 		IVector incX1 = new IVector (step.getAssembler().getSizeOfXu());

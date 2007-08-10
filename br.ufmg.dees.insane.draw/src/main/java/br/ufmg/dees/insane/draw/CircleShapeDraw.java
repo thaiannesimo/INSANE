@@ -83,7 +83,8 @@ public class CircleShapeDraw extends Draw {
 //  ****************************************************************************
 	
 	/** Returns the shape. */
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
 	
@@ -93,7 +94,8 @@ public class CircleShapeDraw extends Draw {
      * Draws in a given Graphics.
      * @see   java.awt.Graphics
      */
-    public void draw(Graphics2D g2)
+    @Override
+	public void draw(Graphics2D g2)
     {
         double w, h;
         if ( pStart.getX() != center.getX())
@@ -130,7 +132,8 @@ public class CircleShapeDraw extends Draw {
      * Returns the draw bounds in device units.
      * @return the draw bounds
      */
-    public Rectangle getBounds() 
+    @Override
+	public Rectangle getBounds() 
     {
     	int w = Math.abs(this.pStart.x - this.center.x) * 2;
     	int h = w;
@@ -144,7 +147,8 @@ public class CircleShapeDraw extends Draw {
     
 //  ****************************************************************************
 	
-    public boolean contains(Point p) 
+    @Override
+	public boolean contains(Point p) 
     {
         double w, h;
         if ( pStart.getX() != center.getX())

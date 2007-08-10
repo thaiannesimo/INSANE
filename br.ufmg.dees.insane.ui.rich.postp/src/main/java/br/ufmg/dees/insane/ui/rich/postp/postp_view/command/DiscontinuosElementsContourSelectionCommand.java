@@ -33,7 +33,6 @@ import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.Patch;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
@@ -56,8 +55,8 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 			ArrayList<String> keys = new ArrayList<String>();
 			this.model = this.parent.getModel();
 			this.postpModel = this.parent.getPostpModel();
-			for(int i =0;i<((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPatches().size();i++){
-				Patch p = ((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPatches().get(i);
+			for(int i =0;i<(this.model.getGeoPostpModelList().get(0)).getPatches().size();i++){
+				Patch p = (this.model.getGeoPostpModelList().get(0)).getPatches().get(i);
 				for(int j=0;j<p.getValues().size();j++){
 					String key = (String)(p.getValues()).keySet().toArray()[j];
 					if(key!="Incidence"){
@@ -70,7 +69,7 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 			}
 			String[] keysString = new String[keys.size()];
 			for(int k=0;k<keys.size();k++){
-				keysString[k]=(String)keys.get(k);
+				keysString[k]=keys.get(k);
 			}
 			DiscontinuosElementsContourDialog dlg = new DiscontinuosElementsContourDialog(parent, keysString);
 			dlg.setPostpModel(this.postpModel);
@@ -81,9 +80,9 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 		}
 	}
 
-	public boolean checkKey(ArrayList list,String s){
+	public boolean checkKey(ArrayList<String> list,String s){
 		for(int i=0;i<list.size();i++){
-			if(((String)list.get(i)).equals(s)){
+			if((list.get(i)).equals(s)){
 				return true;
 			}
 		}

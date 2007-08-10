@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -62,7 +61,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
     private ArrayList<Edge> edgeList;
 	private HalfEdgePrepModel modelHE;
 	private Boolean closedPolygon;
@@ -86,7 +85,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.selected = controller.getSelection();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         
         OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
         
@@ -126,7 +125,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     		}
     		else
     		{
-    			// {"cmdMakeHole_msg4", "A seleção não define um poligono fechado. Selecione as arestas no sentido horário ou anti-horário."},
+    			// {"cmdMakeHole_msg4", "A seleï¿½ï¿½o nï¿½o define um poligono fechado. Selecione as arestas no sentido horï¿½rio ou anti-horï¿½rio."},
     			String msg = bundle.getString("cmdMakeHole_msg4");
     			this.printMessage(msg);
                 CancelCommand cmd = new CancelCommand(intFrame);
@@ -153,7 +152,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     	
 		for (int i=0; i<selected.size(); i++)
 		{
-			obj = (Object)selected.get(i);
+			obj = selected.get(i);
 			if (obj instanceof Edge)
 			{
 				edgeList.add((Edge)obj);
@@ -239,6 +238,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	MakeHoleStage2Command cmd = (MakeHoleStage2Command)super.clone();

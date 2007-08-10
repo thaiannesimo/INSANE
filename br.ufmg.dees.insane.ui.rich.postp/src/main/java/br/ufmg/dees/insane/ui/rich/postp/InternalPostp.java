@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.ui.rich.postp;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -18,7 +17,7 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.ParserHalfEdge;
@@ -36,7 +35,7 @@ public class InternalPostp extends InsaneInternalInterface{
 	private PostpView view = new PostpView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private ParserHalfEdge parser;
-	private ArrayList halfEdgeModelList;
+	private ArrayList<HalfEdgeModel> halfEdgeModelList;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
 	private JPanel drawArea = new JPanel();
@@ -95,14 +94,14 @@ public class InternalPostp extends InsaneInternalInterface{
 			((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);     
 		}
 		((PostpController)this.view.getController()).setView(this.view);
-		((PostpView)this.view).getDrawingArea().setZoom(((PostpViewState)this.view.getViewState()).getLimits());
-		((PostpView)this.view).getDrawingArea().setPrecision(((PostpViewState)this.view.getViewState()).getPrecision());
-		((PostpView)this.view).getDrawingArea().setSnap(false);
-		((PostpView)this.view).getDrawingArea().setGridColor(((PostpViewState)this.view.getViewState()).gridColor);
-		((PostpView)this.view).getDrawingArea().setGrid(((ViewState)this.view.getViewState()).isGridOn());
-		((PostpView)this.view).getDrawingArea().setGrid(false);
-		((PostpView)this.view).getDrawingArea().setGridIncs(((PostpViewState)this.view.getViewState()).getGridXInc(),((PostpViewState)this.view.getViewState()).getGridYInc());
-		((PostpView)this.view).getDrawingArea().setBackground(((PostpViewState)this.view.getViewState()).bgcolor);
+		(this.view).getDrawingArea().setZoom(((PostpViewState)this.view.getViewState()).getLimits());
+		(this.view).getDrawingArea().setPrecision(((PostpViewState)this.view.getViewState()).getPrecision());
+		(this.view).getDrawingArea().setSnap(false);
+		(this.view).getDrawingArea().setGridColor(((PostpViewState)this.view.getViewState()).gridColor);
+		(this.view).getDrawingArea().setGrid((this.view.getViewState()).isGridOn());
+		(this.view).getDrawingArea().setGrid(false);
+		(this.view).getDrawingArea().setGridIncs(((PostpViewState)this.view.getViewState()).getGridXInc(),((PostpViewState)this.view.getViewState()).getGridYInc());
+		(this.view).getDrawingArea().setBackground(((PostpViewState)this.view.getViewState()).bgcolor);
 		this.getView().getViewState().setDistort(false);
 		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
@@ -110,8 +109,8 @@ public class InternalPostp extends InsaneInternalInterface{
 	}
 
 	public synchronized void setStep(StepPostp stepPostp){
-		parser = new ParserHalfEdge((StepPostp)stepPostp);
-		this.stepPostp = (StepPostp)stepPostp;
+		parser = new ParserHalfEdge(stepPostp);
+		this.stepPostp = stepPostp;
 		this.halfEdgeModelList = parser.getHalfEdgeList();
 		((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);     
 		this.getView().getViewState().setDistort(false);
@@ -135,6 +134,7 @@ public class InternalPostp extends InsaneInternalInterface{
 		return menus;
 	}
 
+	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		//Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -147,6 +147,7 @@ public class InternalPostp extends InsaneInternalInterface{
 		return tbs;
 	}
 
+	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		return tbs;
@@ -156,12 +157,12 @@ public class InternalPostp extends InsaneInternalInterface{
 	public void setInitialInterface() {
 		((PostpViewState)this.view.getViewState()).setDistort(true);
 		(this.view).getDrawingArea().setDistort(true);
-		((PostpView)this.view).getDrawingArea().setRepainting(true);
-		((PostpView)this.view).getDrawingArea().repaint();
+		(this.view).getDrawingArea().setRepainting(true);
+		(this.view).getDrawingArea().repaint();
 		drawArea.removeAll();
-		drawArea.add(((PostpView)this.view).getDrawingArea(), BorderLayout.CENTER);
-		((PostpView)this.view).getDrawingArea().removeAllCommands();
-		((PostpView)this.view).getDrawingArea().setCursor();
+		drawArea.add((this.view).getDrawingArea(), BorderLayout.CENTER);
+		(this.view).getDrawingArea().removeAllCommands();
+		(this.view).getDrawingArea().setCursor();
 		drawArea.repaint();
 		drawArea.updateUI(); 
 		this.repaint();
@@ -219,7 +220,7 @@ public class InternalPostp extends InsaneInternalInterface{
 	 * Sets the number formater
 	 */
 	private void setUpFormat() {
-		numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(0);
 	}
 
@@ -252,6 +253,7 @@ public class InternalPostp extends InsaneInternalInterface{
 		this.postpModel = postpModel;
 	}
 
+	@Override
 	public PostpView getView() {
 		return view;
 	}

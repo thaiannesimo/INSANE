@@ -94,7 +94,8 @@ public abstract class GridReactionDraw extends Draw {
             this.setSize(new Dimension(18, 4));
         }
         
-        public boolean equals(Object obj) {
+        @Override
+		public boolean equals(Object obj) {
             if (super.equals(obj) && obj instanceof GridArrowDraw.Out) {
                 GridArrowDraw.Out d = (GridArrowDraw.Out)obj;
                 if (d.getValue() == getValue()){
@@ -104,7 +105,8 @@ public abstract class GridReactionDraw extends Draw {
             return false;
         }
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             
             Vector<Object> shapes = new Vector<Object>();
             
@@ -134,7 +136,8 @@ public abstract class GridReactionDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -142,8 +145,8 @@ public abstract class GridReactionDraw extends Draw {
             double scale = this.getScale();
             
             int W = (int)(width * scale * Math.abs(this.getValue()));
-            int H = (int)(W/7);
-            return new Rectangle(x, (int)(y - H/2), W, H);
+            int H = (W/7);
+            return new Rectangle(x, (y - H/2), W, H);
         }
         
     }
@@ -175,7 +178,8 @@ public abstract class GridReactionDraw extends Draw {
             this.setSize(new Dimension(8, 8));
         }
 		
-        public boolean equals(Object obj) {
+        @Override
+		public boolean equals(Object obj) {
             if (super.equals(obj) && obj instanceof GridArrowDraw.AntiClockwise) {
                 GridArrowDraw.AntiClockwise d = (GridArrowDraw.AntiClockwise)obj;
                 if (d.getValue() == getValue()){
@@ -185,7 +189,8 @@ public abstract class GridReactionDraw extends Draw {
             return false;
         }
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             
             Vector<Object> shapes = new Vector<Object>();
             
@@ -227,14 +232,15 @@ public abstract class GridReactionDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
             int W = this.getSize().width * 4;
             int H = this.getSize().height * 4;
             
-            return new Rectangle((int)(x - W/2), (int)(y - H/2), W, H);
+            return new Rectangle((x - W/2), (y - H/2), W, H);
         }
         
     }

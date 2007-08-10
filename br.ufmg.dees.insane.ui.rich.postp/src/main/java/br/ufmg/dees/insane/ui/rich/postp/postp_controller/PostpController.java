@@ -115,9 +115,9 @@ public class PostpController implements Controller{
 	private ArrayList<Object> selections;
 
 	private String key = "";
-	private LinkedList polygonsList = new LinkedList();
-	private LinkedList polygonsMeshStateList = new LinkedList();
-	private LinkedList resLimits = new LinkedList();
+	private LinkedList<Contour> polygonsList = new LinkedList<Contour>();
+	private LinkedList<Contour> polygonsMeshStateList = new LinkedList<Contour>();
+	private LinkedList<Double> resLimits = new LinkedList<Double>();
 
 	private MeshStateViewState meshState;
 	private EdgeViewState edgeState;
@@ -139,7 +139,7 @@ public class PostpController implements Controller{
 	 * @param model a model
 	 * @see XYPlotInterface
 	 */
-	public PostpController(ArrayList heModelList) {
+	public PostpController(ArrayList<HalfEdgeModel> heModelList) {
 		this.modelFemMesh = (HalfEdgeModel)heModelList.get(0);
 		this.modelGaussMesh = (HalfEdgeModel)heModelList.get(1);
 		this.edges = modelFemMesh.getEdgesList();
@@ -156,7 +156,7 @@ public class PostpController implements Controller{
 	 * @param vs a IView
 	 * @see XYPlotInterface
 	 */
-	public PostpController(ArrayList heModelList, IView vs) {
+	public PostpController(ArrayList<HalfEdgeModel> heModelList, IView vs) {
 		this.modelFemMesh = (HalfEdgeModel)heModelList.get(0);
 		this.modelGaussMesh = (HalfEdgeModel)heModelList.get(1);
 		//this.modelFemMeshState = ((HalfEdgeModel)heModelList.get(0));
@@ -202,7 +202,7 @@ public class PostpController implements Controller{
 	 * The method set XYPlot model
 	 * @param newModel a new XYPlot model 
 	 */
-	public synchronized void setModel(ArrayList heModelList) {
+	public synchronized void setModel(ArrayList<HalfEdgeModel> heModelList) {
 		if(heModelList.size()==2){
 			this.modelFemMesh = (HalfEdgeModel)heModelList.get(0);
 			this.modelGaussMesh = (HalfEdgeModel)heModelList.get(1);
@@ -379,7 +379,7 @@ public class PostpController implements Controller{
 		g.setColor(Color.GREEN);
 
 		g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		ListIterator sts = restraintsDraw.listIterator();
+		ListIterator<Draw> sts = restraintsDraw.listIterator();
 		while(sts.hasNext()) {
 			draw = (Draw)sts.next();
 			draw.draw(g);
@@ -391,7 +391,7 @@ public class PostpController implements Controller{
 		Draw draw;
 		g.setColor(Color.BLUE);
 		g.setStroke(new BasicStroke((float)1.5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		ListIterator sts = nodalLoadsDraw.listIterator();
+		ListIterator<Draw> sts = nodalLoadsDraw.listIterator();
 		while(sts.hasNext()) {
 			draw = (Draw)sts.next();
 			// vertex = (Vertex)draw.getRepresents();
@@ -407,7 +407,7 @@ public class PostpController implements Controller{
 		Draw draw;
 		g.setColor(Color.GREEN);
 		g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		ListIterator sts = restraintsOnMeshStateDraw.listIterator();
+		ListIterator<Draw> sts = restraintsOnMeshStateDraw.listIterator();
 		while(sts.hasNext()) {
 			draw = (Draw)sts.next();
 			draw.draw(g);
@@ -419,7 +419,7 @@ public class PostpController implements Controller{
 		Draw draw;
 		g.setColor(Color.GREEN);
 		g.setStroke(new BasicStroke((float)2.5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		ListIterator sts = nodalLoadsOnMeshStateDraw.listIterator();
+		ListIterator<Draw> sts = nodalLoadsOnMeshStateDraw.listIterator();
 		while(sts.hasNext()) {
 			draw = (Draw)sts.next();
 			// vertex = (Vertex)draw.getRepresents();
@@ -445,7 +445,7 @@ public class PostpController implements Controller{
 			}
 
 			//drawing the contour range scale
-			LinkedList palette = this.scaleColorsState.getColorsPalette();
+			LinkedList<Color> palette = this.scaleColorsState.getColorsPalette();
 			int deltaY = 25;
 			int factor = 12;
 			for (int i = 0; i < palette.size(); i++) {
@@ -552,7 +552,7 @@ public class PostpController implements Controller{
 			}
 
 			//drawing the contour range scale
-			LinkedList palette = this.scaleColorsState.getColorsPalette();
+			LinkedList<Color> palette = this.scaleColorsState.getColorsPalette();
 			int deltaY = 25;
 			int factor = 12;
 			for (int i = 0; i < palette.size(); i++) {
@@ -657,7 +657,7 @@ public class PostpController implements Controller{
 			}
 
 			//drawing the contour range scale
-			LinkedList palette = this.scaleColorsState.getColorsPalette();
+			LinkedList<Color> palette = this.scaleColorsState.getColorsPalette();
 			int deltaX = this.view.getDrawingArea().getWidth()/2-240;
 			int factor = 15;
 			for (int i = 0; i < palette.size(); i++) {
@@ -763,7 +763,7 @@ public class PostpController implements Controller{
 			}
 
 			//drawing the contour range scale
-			LinkedList palette = this.scaleColorsState.getColorsPalette();
+			LinkedList<Color> palette = this.scaleColorsState.getColorsPalette();
 			int deltaX = this.view.getDrawingArea().getWidth()/2-240;
 			int factor = 15;
 			for (int i = 0; i < palette.size(); i++) {
@@ -854,7 +854,7 @@ public class PostpController implements Controller{
 	}
 
 	public double[] center(Face f) {
-		LinkedList verticesList = new LinkedList();
+		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 		verticesList = this.modelFemMesh.getVerticesFace((Face)f);
 		double x=0;
 		double y=0;
@@ -987,7 +987,7 @@ public class PostpController implements Controller{
 			//adding the others vertices of the fem mesh
 			Face face = (Face)fem.getFacesList().get(i);
 			for (int j = 0; j < fem.getVerticesFace(face).size()-1; j++) {
-				LinkedList aux = new LinkedList();
+				LinkedList<Vertex> aux = new LinkedList<Vertex>();
 				aux = fem.getVerticesFace(face);
 				IPoint3d p = new IPoint3d( new Double(f.format( ((Vertex)aux.get(j)).getCoords().x) )
 				,new Double(f.format(((Vertex)aux.get(j)).getCoords().y))
@@ -1024,7 +1024,7 @@ public class PostpController implements Controller{
 			//adding the others vertices of the gauss mesh
 			Face face =  (Face)gauss.getFacesList().get(i);
 			for (int j = 0; j < gauss.getVerticesFace(face).size()-1; j++) {
-				LinkedList aux = new LinkedList();
+				LinkedList<Vertex> aux = new LinkedList<Vertex>();
 				aux = fem.getVerticesFace(face);
 				IPoint3d p = new IPoint3d( new Double(f.format(((Vertex)aux.get(j)).getCoords().x))
 				,new Double(f.format(((Vertex)aux.get(j)).getCoords().y))
@@ -1052,7 +1052,7 @@ public class PostpController implements Controller{
 	public void remove(Object obj){
 	}
 
-	public List removeSelection(){
+	public List<ArrayList<Object>> removeSelection(){
 		return null;
 	}
 
@@ -1080,9 +1080,9 @@ public class PostpController implements Controller{
 		int index;
 
 		if(((PostpViewState)view.getViewState()).getSelectionViewState().isElementsSelected()){
-			ListIterator fcs = facesDraw.listIterator();
+			ListIterator<Draw> fcs = facesDraw.listIterator();
 			while(fcs.hasNext()) {
-				draw = (Draw)fcs.next();
+				draw = fcs.next();
 				if (draw.contains(p)) {	
 					if (draw.isSelected()) {
 						draw.setSelected(false);
@@ -1100,9 +1100,9 @@ public class PostpController implements Controller{
 		}
 
 		if(((PostpViewState)view.getViewState()).getSelectionViewState().isNodesSelected()){
-			ListIterator vtx = vertexDraw.listIterator();
+			ListIterator<Draw> vtx = vertexDraw.listIterator();
 			while(vtx.hasNext()) {
-				draw = (Draw)vtx.next();
+				draw = vtx.next();
 				if (draw.contains(p)) {	
 					if (draw.isSelected()) {
 						draw.setSelected(false);
@@ -1122,9 +1122,9 @@ public class PostpController implements Controller{
 		}
 
 		if(((PostpViewState)view.getViewState()).getSelectionViewState().isGaussSelected()){
-			ListIterator gvtx = gaussVertexDraw.listIterator();
+			ListIterator<Draw> gvtx = gaussVertexDraw.listIterator();
 			while(gvtx.hasNext()) {
-				draw = (Draw)gvtx.next();
+				draw = gvtx.next();
 				if (draw.contains(p)) { 
 					if (draw.isSelected()) {
 						draw.setSelected(false);
@@ -1171,7 +1171,7 @@ public class PostpController implements Controller{
 	public void unSelectAll(){
 	}
 
-	public ArrayList getSelection(){
+	public ArrayList<Object> getSelection(){
 		return selections;
 	}
 
@@ -1753,9 +1753,9 @@ public class PostpController implements Controller{
 		IPoint3d aux2 = new IPoint3d(view.getDrawingArea().getWorldPoint(auxView2));
 		double delta = aux2.distance(aux);
 		
-		Iterator itr = this.vertices.iterator();
+		Iterator<Vertex> itr = this.vertices.iterator();
 		while ( itr.hasNext()){
-			vertex = (Vertex)itr.next();
+			vertex = itr.next();
 			boolean nLFx = false;
 			boolean nLFy = false;
 			boolean nLFz = false;
@@ -2095,9 +2095,9 @@ public class PostpController implements Controller{
 		IPoint3d aux2 = new IPoint3d(view.getDrawingArea().getWorldPoint(auxView2));
 		double delta = aux2.distance(aux);
 		
-		Iterator itr = this.vertices.iterator();
+		Iterator<Vertex> itr = this.vertices.iterator();
 		while ( itr.hasNext()){
-			vertex = (Vertex)itr.next();
+			vertex = itr.next();
 			boolean Rdx = false;
 			boolean Rdy = false;
 			boolean Rdz = false; 
@@ -2562,9 +2562,9 @@ public class PostpController implements Controller{
 		IPoint3d aux2 = new IPoint3d(view.getDrawingArea().getWorldPoint(auxView2));
 		double delta = aux2.distance(aux);
 		
-		Iterator itr = this.vertices.iterator();
+		Iterator<Vertex> itr = this.vertices.iterator();
 		while ( itr.hasNext()){
-			vertex = (Vertex)itr.next();
+			vertex = itr.next();
 			boolean nLFx = false;
 			boolean nLFy = false;
 			boolean nLFz = false;
@@ -2961,7 +2961,7 @@ public class PostpController implements Controller{
 		facesDraw = new ArrayList<Draw>();
 		IMatrix m = geoTransform.getMatrix();
 		for(int k=0;k<this.faces.size();k++){
-			LinkedList verticesList = this.modelFemMesh.getVerticesFace((Face)this.faces.get(k));
+			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace((Face)this.faces.get(k));
 			ArrayList<Point> facePoints = new ArrayList<Point>();
 			for(int j=0;j<verticesList.size();j++){
 				IMatrix pt = new IMatrix(1,4);
@@ -3044,7 +3044,7 @@ public class PostpController implements Controller{
 		//creating the deformed faces draws
 
 		for(int k=0;k<this.faces.size();k++){
-			LinkedList verticesList = this.modelFemMeshState.getVerticesFace((Face)this.faces.get(k));
+			LinkedList<Vertex> verticesList = this.modelFemMeshState.getVerticesFace((Face)this.faces.get(k));
 			ArrayList<Point> deformedFacePoints = new ArrayList<Point>();
 			//deformedFacePoints.clear();
 			for(int j=0;j<verticesList.size();j++){
@@ -3149,7 +3149,7 @@ public class PostpController implements Controller{
 	public boolean isSelected(){
 		Draw draw;
 
-		ListIterator vtx = vertexDraw.listIterator();
+		ListIterator<Draw> vtx = vertexDraw.listIterator();
 		while(vtx.hasNext()) {
 			draw = (MarkDraw)vtx.next();
 			if (draw.isSelected()) {
@@ -3157,7 +3157,7 @@ public class PostpController implements Controller{
 			}
 		}
 
-		ListIterator gvtx = gaussVertexDraw.listIterator();
+		ListIterator<Draw> gvtx = gaussVertexDraw.listIterator();
 		while(gvtx.hasNext()) {
 			draw = (MarkDraw)gvtx.next();
 			if (draw.isSelected()) {
@@ -3165,7 +3165,7 @@ public class PostpController implements Controller{
 			}
 		}
 
-		ListIterator vtxD = deformedVertexDraw.listIterator();
+		ListIterator<Draw> vtxD = deformedVertexDraw.listIterator();
 		while(vtxD.hasNext()) {
 			draw = (MarkDraw)vtxD.next();
 			if (draw.isSelected()) {
@@ -3288,8 +3288,8 @@ public class PostpController implements Controller{
 		double vMax = 0;
 		for(int i=0;i<this.modelFemMesh.getFacesList().size();i++){
 			Face face = this.modelFemMesh.getFacesList().get(i);
-			for (int j = 0; j < ((ArrayList)face.getValue(key)).size(); j++) {
-				double value = (Double)((ArrayList)face.getValue(key)).get(j);
+			for (int j = 0; j < ((ArrayList<?>)face.getValue(key)).size(); j++) {
+				double value = (Double)((ArrayList<?>)face.getValue(key)).get(j);
 				if(vMax<value){
 					vMax = value;
 				}
@@ -3303,8 +3303,8 @@ public class PostpController implements Controller{
 		double vMin = 0;
 		for(int i=0;i<this.modelFemMesh.getFacesList().size();i++){
 			Face face = this.modelFemMesh.getFacesList().get(i);
-			for (int j = 0; j < ((ArrayList)face.getValue(key)).size(); j++) {
-				double value = (Double)((ArrayList)face.getValue(key)).get(j);
+			for (int j = 0; j < ((ArrayList<?>)face.getValue(key)).size(); j++) {
+				double value = (Double)((ArrayList<?>)face.getValue(key)).get(j);
 				if(vMin>value){
 					vMin = value;
 				}
@@ -3369,10 +3369,10 @@ public class PostpController implements Controller{
 	}
 
 	public void contourGaussDraw(Graphics2D g){
-		resLimits = new LinkedList();
+		resLimits = new LinkedList<Double>();
 		//creating a polygon list
 		this.triangulateGaussPoints();
-		LinkedList facesTriangle = new LinkedList();
+		LinkedList<Face> facesTriangle = new LinkedList<Face>();
 
 		double min = this.findMinGaussValue();
 		double max = this.findMaxGaussValue();
@@ -3391,7 +3391,7 @@ public class PostpController implements Controller{
 					calc.addVertex(he.getVertex().getCoords(),(Double)he.getVertex().getValue(key));
 				}
 				calc.end();
-				polygonsList = new LinkedList();
+				polygonsList = new LinkedList<Contour>();
 				polygonsList = calc.getContoursMap();
 				drawPlotContours(g);
 			}
@@ -3399,10 +3399,10 @@ public class PostpController implements Controller{
 	}
 
 	public void contourElementsDraw(Graphics2D g){
-		resLimits = new LinkedList();
+		resLimits = new LinkedList<Double>();
 		//creating a polygon list
 		this.triangulate();
-		LinkedList facesTriangle = new LinkedList();
+		LinkedList<Face> facesTriangle = new LinkedList<Face>();
 
 		double min = this.findMinValue();
 		double max = this.findMaxValue();
@@ -3421,7 +3421,7 @@ public class PostpController implements Controller{
 					calc.addVertex(he.getVertex().getCoords(),(Double)he.getVertex().getValue(key));
 				}
 				calc.end();
-				polygonsList = new LinkedList();
+				polygonsList = new LinkedList<Contour>();
 				polygonsList = calc.getContoursMap();
 				drawPlotContours(g);
 			}
@@ -3429,10 +3429,10 @@ public class PostpController implements Controller{
 	}
 
 	public void contourElementsDiscontinuosDraw(Graphics2D g){
-		resLimits = new LinkedList();
+		resLimits = new LinkedList<Double>();
 		//creating a polygon list
 		this.triangulate();
-		LinkedList facesTriangle = new LinkedList();
+		LinkedList<Face> facesTriangle = new LinkedList<Face>();
 
 		double min = this.findMinDiscontinuosValue();
 		double max = this.findMaxDiscontinuosValue();
@@ -3452,7 +3452,7 @@ public class PostpController implements Controller{
 
 				}
 				calc.end();
-				polygonsList = new LinkedList();
+				polygonsList = new LinkedList<Contour>();
 				polygonsList = calc.getContoursMap();
 				drawPlotContours(g);
 			}
@@ -3460,8 +3460,7 @@ public class PostpController implements Controller{
 	}
 
 	public void contourNodalsDiscontinuosDraw(Graphics2D g){
-		pol = new LinkedList<LinkedList>();
-		LinkedList polygons = new LinkedList();
+		LinkedList<Face> polygons = new LinkedList<Face>();
 		HalfEdgeModel triangulation = (HalfEdgeModel)modelFemMesh; 
 		polygons = triangulation.getFacesList();
 
@@ -3476,10 +3475,10 @@ public class PostpController implements Controller{
 			resLimits = calc.getRespLimits();
 			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 				HalfEdge he = (HalfEdge)loop.getHalfEdgeList().get(j);
-				calc.addVertex(he.getVertex().getCoords(),(Double)((ArrayList)t.getValue(key)).get(j));
+				calc.addVertex(he.getVertex().getCoords(),(Double)((ArrayList<?>)t.getValue(key)).get(j));
 			}
 			calc.end();
-			this.polygonsList = new LinkedList();
+			this.polygonsList = new LinkedList<Contour>();
 			this.polygonsList = calc.getContoursMap();
 			drawPlotContours(g);
 		}
@@ -3522,8 +3521,7 @@ public class PostpController implements Controller{
 	}
 
 	public void contourNodeDraw(Graphics2D g){
-		pol = new LinkedList<LinkedList>();
-		LinkedList polygons = new LinkedList();
+		LinkedList<Face> polygons = new LinkedList<Face>();
 		HalfEdgeModel triangulation = (HalfEdgeModel)modelFemMesh; 
 		polygons = triangulation.getFacesList();
 
@@ -3541,17 +3539,14 @@ public class PostpController implements Controller{
 				calc.addVertex(he.getVertex().getCoords(),(Double)he.getVertex().getValue(key));
 			}
 			calc.end();
-			this.polygonsList = new LinkedList();
+			this.polygonsList = new LinkedList<Contour>();
 			this.polygonsList = calc.getContoursMap();
 			drawPlotContours(g);
 		}
 	}
 
-	LinkedList<LinkedList> pol = new LinkedList<LinkedList>();
-
 	public void contourNodeDrawOnMeshState(Graphics2D g){
-		pol = new LinkedList<LinkedList>();
-		LinkedList polygons = new LinkedList();
+		LinkedList<Face> polygons = new LinkedList<Face>();
 		HalfEdgeModel triangulation = (HalfEdgeModel)modelFemMeshState; 
 		polygons = triangulation.getFacesList();
 
@@ -3583,7 +3578,7 @@ public class PostpController implements Controller{
 				calc.addVertex(p,(Double)v.getValue(key));
 			}
 			calc.end();
-			this.polygonsMeshStateList = new LinkedList();
+			this.polygonsMeshStateList = new LinkedList<Contour>();
 			this.polygonsMeshStateList = calc.getContoursMap();
 
 			drawPlotContourOnMeshState(g);
@@ -3676,7 +3671,7 @@ public class PostpController implements Controller{
 
 		IPoint3d vb = baricenter.getCoords();
 
-		Rectangle2D.Double axisSize = this.findMinMax();
+		//Rectangle2D.Double axisSize = this.findMinMax();
 		
 		// compute the delta value
 //		IPoint3d aux1 = new IPoint3d(vb.x, vb.y,vb.z);
@@ -3719,7 +3714,7 @@ public class PostpController implements Controller{
 			pt.mul(m);
 			double x = pt.getElement(0,0);
 			double y = pt.getElement(0,1);
-			double z = pt.getElement(0,2);
+			//double z = pt.getElement(0,2);
 			Point pd = new Point(view.getDrawingArea().getViewPoint(x,y));
 			viewPoints.add(pd);
 		}
@@ -3758,7 +3753,7 @@ public class PostpController implements Controller{
 			pt.mul(m);
 			double x = pt.getElement(0,0);
 			double y = pt.getElement(0,1);
-			double z = pt.getElement(0,2);
+			//double z = pt.getElement(0,2);
 			Point pd = new Point(view.getDrawingArea().getViewPoint(x,y));
 			viewPoints.add(pd);
 		}
@@ -3797,7 +3792,7 @@ public class PostpController implements Controller{
 			pt.mul(m);
 			double x = pt.getElement(0,0);
 			double y = pt.getElement(0,1);
-			double z = pt.getElement(0,2);
+			//double z = pt.getElement(0,2);
 			Point pd = new Point(view.getDrawingArea().getViewPoint(x,y));
 			viewPoints.add(pd);
 		}
@@ -3887,7 +3882,7 @@ public class PostpController implements Controller{
 		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
 		nf = NumberFormat.getNumberInstance();
 		IMatrix m = geoTransform.getMatrix();
-		LinkedList verticesList = new LinkedList();
+		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 
 		//Drawing the faces
 		ArrayList<Point> facePoints = new ArrayList<Point>();
@@ -4104,7 +4099,7 @@ public class PostpController implements Controller{
 		g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		g.setColor(Color.RED);
 
-		LinkedList verticesTest = this.modelFemMesh.getVerticesList();
+		LinkedList<Vertex> verticesTest = this.modelFemMesh.getVerticesList();
 		for(int i=0;i<this.modelFemMesh.getVerticesList().size();i++){
 			Vertex v = (Vertex)verticesTest.get(i);
 			if(((Vertex)v).getValue((String)meshState.getXKey())== null){

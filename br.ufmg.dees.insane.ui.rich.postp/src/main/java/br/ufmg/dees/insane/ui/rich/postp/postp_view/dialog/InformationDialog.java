@@ -65,7 +65,7 @@ public class InformationDialog extends JFrame {
 	
 	private InternalInterfacePostp intFrame;
 	
-	private ArrayList selection;
+	private ArrayList<Object> selection;
 	
 	private JTabbedPane jTabbedPane; 
 	private JScrollPane scroll; 
@@ -78,7 +78,7 @@ public class InformationDialog extends JFrame {
 	private JButton closeButton;
 	
 	
-	public InformationDialog(InternalInterfacePostp parent, ArrayList selection){
+	public InformationDialog(InternalInterfacePostp parent, ArrayList<Object> selection){
 		super("Information");
 		this.intFrame = parent;
 		this.selection = selection;
@@ -174,7 +174,7 @@ public class InformationDialog extends JFrame {
 			text+="  "+"Values:\n";
 			text+="  "+"Number of Values: "+(vertex.getKeys().size())+"\n";
 			for(int i=0;i<vertex.getKeys().size();i++){
-				text+="  "+vertex.getKeys().get(i)+": "+vertex.getValue((String)vertex.getKeys().get(i))+"\n";
+				text+="  "+vertex.getKeys().get(i)+": "+vertex.getValue(vertex.getKeys().get(i))+"\n";
 			}
 			
 			textArea.setText(text);
@@ -205,18 +205,18 @@ public class InformationDialog extends JFrame {
 			text+="  "+"Nodes: ";
 			Loop loop; 
 			for(int i=0;i<face.getLoopList().size();i++){
-				loop = (Loop)face.getLoopList().get(i);
+				loop = face.getLoopList().get(i);
 				for(int j=0;j<loop.getHalfEdgeList().size();j++){
-					HalfEdge he = (HalfEdge)loop.getHalfEdgeList().get(j);
+					HalfEdge he = loop.getHalfEdgeList().get(j);
 					Vertex v = he.getVertex();
 					text+=v.getId()+" ";
 				}
 			}
 			text+="\n\n";
 			for(int i=0;i<face.getLoopList().size();i++){
-				loop = (Loop)face.getLoopList().get(i);
+				loop = face.getLoopList().get(i);
 				for(int j=0;j<loop.getHalfEdgeList().size();j++){
-					HalfEdge he = (HalfEdge)loop.getHalfEdgeList().get(j);
+					HalfEdge he = loop.getHalfEdgeList().get(j);
 					Vertex v = he.getVertex();
 					text+="  "+"************************************\n";
 					text+="  "+"Node "+v.getId()+"\n";
@@ -226,7 +226,7 @@ public class InformationDialog extends JFrame {
 					text+="Z: "+v.getCoords().z+"  ";
 					text+="  "+"\n";
 					for(int k=0;k<v.getKeys().size();k++){
-						text+="  "+v.getKeys().get(k)+": "+v.getValue((String)v.getKeys().get(k))+"\n";
+						text+="  "+v.getKeys().get(k)+": "+v.getValue(v.getKeys().get(k))+"\n";
 					}
 				}
 				/* for(int j=0;j<face.getInternalVertex().size();j++){
@@ -264,16 +264,16 @@ public class InformationDialog extends JFrame {
 	} 
 	
 	public void close(ActionEvent e){
-		((InternalInterfacePostp)this.intFrame).getView().getController().getSelection().clear();
-		((InternalInterfacePostp)this.intFrame).getView().getController().compose();
+		(this.intFrame).getView().getController().getSelection().clear();
+		(this.intFrame).getView().getController().compose();
 		this.dispose();
 	}
 	
-	public ArrayList getSelection() {
+	public ArrayList<Object> getSelection() {
 		return selection;
 	}
 	
-	public void setSelection(ArrayList selection) {
+	public void setSelection(ArrayList<Object> selection) {
 		this.selection = selection;
 	} 
 //	***********************************************************************************	

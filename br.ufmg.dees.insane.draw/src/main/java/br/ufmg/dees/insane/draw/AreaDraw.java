@@ -68,6 +68,7 @@ public class AreaDraw extends Draw {
 	
 //	****************************************************************************
 	
+	@Override
 	public Vector<Object> getShapes() 
 	{
 		return null;
@@ -79,10 +80,11 @@ public class AreaDraw extends Draw {
 	 * Draws in a given Graphics.
 	 * @see   java.awt.Graphics
 	 */
+	@Override
 	public void draw(Graphics2D g2) 
 	{
 		faceArea = new Area();
-		faceArea.add(new Area((Polygon)facePolygons.get(0)));
+		faceArea.add(new Area(facePolygons.get(0)));
 
 		if (this.facePolygons.size() > 1)
 		{
@@ -134,11 +136,11 @@ public class AreaDraw extends Draw {
 				{
 					if(i != polyPts.size()-1)
 					{
-						line = new LineDraw ((Point)polyPts.get(i),(Point)polyPts.get(i+1));
+						line = new LineDraw (polyPts.get(i),polyPts.get(i+1));
 					}
 					else if(i==polyPts.size()-1)
 					{
-						line = new LineDraw ((Point)polyPts.get(i),(Point)polyPts.get(0));
+						line = new LineDraw (polyPts.get(i),polyPts.get(0));
 					}
 					line.draw(g2);
 				}
@@ -222,6 +224,7 @@ public class AreaDraw extends Draw {
 	 * Returns the draw bounds in device units.
 	 * @return the draw bounds
 	 */
+	@Override
 	public Rectangle getBounds() {
 		return faceArea.getBounds();
 	}
@@ -229,6 +232,7 @@ public class AreaDraw extends Draw {
 //	****************************************************************************
 	
 	/** Verify if the area contains a point. */
+	@Override
 	public boolean contains(Point p) 
 	{
 		Polygon shape = this.facePolygons.get(0);

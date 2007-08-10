@@ -40,7 +40,8 @@ public class RotationInZ extends Transformation{
         this.angulo = angulo;
     }
 
-    public IMatrix getMatrix(){
+    @Override
+	public IMatrix getMatrix(){
         IMatrix t = new IMatrix(4,4);
         t.setElement(0, 0, Math.cos(Math.toRadians(angulo)));
         t.setElement(0, 1, Math.sin(Math.toRadians(angulo)));

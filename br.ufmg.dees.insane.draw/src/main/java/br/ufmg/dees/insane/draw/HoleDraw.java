@@ -56,7 +56,8 @@ public class HoleDraw extends Draw{
 	
 //  *****************************************************************************
 	
-    public Vector<Object> getShapes() 
+    @Override
+	public Vector<Object> getShapes() 
     {
         return null;
     }
@@ -68,7 +69,8 @@ public class HoleDraw extends Draw{
      *
      * @see   java.awt.Graphics
      */
-    public void draw(Graphics2D g2)
+    @Override
+	public void draw(Graphics2D g2)
     {
     	g2.setPaint(Color.green);
     	g2.setStroke(new BasicStroke(0.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -118,6 +120,7 @@ public class HoleDraw extends Draw{
 //	****************************************************************************
 	
 	/** Verify if the area contains a point. */
+	@Override
 	public boolean contains(Point p) 
 	{
 		Polygon shape = this.facePolygon;
@@ -144,7 +147,8 @@ public class HoleDraw extends Draw{
 //  ****************************************************************************
 	
     /** Returns the draw bounds in device units. */
-    public Rectangle getBounds()
+    @Override
+	public Rectangle getBounds()
     {
         return this.facePolygon.getBounds();
     }

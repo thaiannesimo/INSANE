@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.MSpring;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.element.FrameElement;
 import br.ufmg.dees.insane.model.disc.element.force.ElementForce;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
@@ -179,31 +180,31 @@ public class ModelXMLReader extends AbstractObjectReader {
 		gAnl = String.valueOf(fmodel.getGlobalAnalysisModel().getType());
 		
 		//Nodes
-		ListIterator i = fmodel.getNodesList().listIterator();
+		ListIterator<Node> i = fmodel.getNodesList().listIterator();
         while (i.hasNext()) {
-            Node node = (Node)i.next();
+            Node node = i.next();
             generateFor(node);
         }
 		
 		//Isotropic Materials
-		i = fmodel.getMaterialsList().listIterator();
-        while (i.hasNext()) {
-            Material mat = (Material)i.next();
+        ListIterator<Material >i2 = fmodel.getMaterialsList().listIterator();
+        while (i2.hasNext()) {
+            Material mat = i2.next();
 			if (mat instanceof LinearElasticIsotropic)
 				generateFor((LinearElasticIsotropic)mat);
         }
 		
 		//Cross Sections
-        i = fmodel.getSectionsList().listIterator();
-        while (i.hasNext()) {
-            CrossSection cs = (CrossSection)i.next();
+        ListIterator<CrossSection >i3 = fmodel.getSectionsList().listIterator();
+        while (i3.hasNext()) {
+            CrossSection cs = i3.next();
             generateFor(cs);
         }
 		
 		//Elements without MSpring Material
-		i = fmodel.getElementsList().listIterator();
-        while (i.hasNext()) {
-            FrameElement elm = (FrameElement)i.next();
+        ListIterator<Element> i4 = fmodel.getElementsList().listIterator();
+        while (i4.hasNext()) {
+            FrameElement elm = (FrameElement)i4.next();
             if (!(elm.getMaterial() instanceof MSpring))
 				generateFor(elm);
         }
@@ -502,10 +503,10 @@ public class ModelXMLReader extends AbstractObjectReader {
 		handler.element("myAnalysisModel", elm.getAnalysisModel().getType());
 		
 		//Concentrated Loads
-		ListIterator i = elm.getElmPointForcesList().listIterator();
+		ListIterator<PointForce> i = elm.getElmPointForcesList().listIterator();
 		
 		while (i.hasNext()) {
-			PointForce pf = (PointForce)i.next();
+			PointForce pf = i.next();
 			boolean hasConcLoad = false;
 			if (gAnl.equals("PlaneTruss") && (pf.getForce(0)!=0 || pf.getForce(1)!=0))
 				hasConcLoad = true;
@@ -535,10 +536,10 @@ public class ModelXMLReader extends AbstractObjectReader {
 		}
 		
 		//Distributed Loads
-		i = elm.getElmLineForcesList().listIterator();
+		ListIterator<ElementForce> i2 = elm.getElmLineForcesList().listIterator();
 		
 		while (i.hasNext()) {
-			ElementForce ef = (ElementForce)i.next();
+			ElementForce ef = i2.next();
 			PointForce pfa = (PointForce)ef.getPointForcesList().get(0);
 			PointForce pfb = (PointForce)ef.getPointForcesList().get(1);
 			boolean hasDistLoad = false;

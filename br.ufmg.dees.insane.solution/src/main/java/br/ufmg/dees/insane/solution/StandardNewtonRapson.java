@@ -260,11 +260,11 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
      {
      IVector efv = new IVector(this.assembler.getSizeOfXu());
      efv.zero();
-	 LoadCombination lcomb = (LoadCombination)this.assembler.getModel().getLoadCombinationsList().get(0);
-	 Iterator ite = lcomb.getLoadCasesList().iterator();
+	 LoadCombination lcomb = this.assembler.getModel().getLoadCombinationsList().get(0);
+	 Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
 	 assembler.addLoading(lcomb);
 	 while (ite.hasNext()){
-	     LoadCase lcase = (LoadCase)ite.next();
+	     LoadCase lcase = ite.next();
 	     if (lcase.isIncremental()) {
 		 efv = this.assembler.getEp();
 		 IVector aux = new IVector(this.assembler.getSizeOfXu());
@@ -287,11 +287,11 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
      {
 	 IVector efv = new IVector(this.assembler.getSizeOfXu());
 	 efv.zero();
-	 LoadCombination lcomb = (LoadCombination)this.assembler.getModel().getLoadCombinationsList().get(0);
-	 Iterator ite = lcomb.getLoadCasesList().iterator();
+	 LoadCombination lcomb = this.assembler.getModel().getLoadCombinationsList().get(0);
+	 Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
 	 assembler.addLoading(lcomb);
 	 while (ite.hasNext()){
-	     LoadCase lcase = (LoadCase)ite.next();
+	     LoadCase lcase = ite.next();
 	     if (!lcase.isIncremental()) {
 		 efv = this.assembler.getEp();
 		 IVector aux = new IVector(this.assembler.getSizeOfXu());

@@ -39,7 +39,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -172,7 +171,7 @@ public final class GeneralSettingsDialog extends JFrame {
 		
 		constraints = new GridBagConstraints();
 		
-		//criando os componentes que serão adicionados no GridBagLayout
+		//criando os componentes que serï¿½o adicionados no GridBagLayout
 //		******set the edges Pane********
 		JPanel edgesPane = new JPanel();
 		edgesPane.setLayout(new GridLayout(7,2,2,2));          
@@ -576,7 +575,7 @@ public final class GeneralSettingsDialog extends JFrame {
 		this.edgesLabelsOnCheckBox.setSelected(this.state.getEdgeViewState().isLabelOn());
 		this.edgesLabelsOffCheckBox.setSelected(!this.state.getEdgeViewState().isLabelOn());
 		this.edgesLinesColorField.setBackground(this.state.getEdgeViewState().getLineColor());
-		this.edgesLinesWidthDecimalField.setValue(new Double(numberFormat.format((double)this.state.getEdgeViewState().getLineWindth())));
+		this.edgesLinesWidthDecimalField.setValue(new Double(numberFormat.format(this.state.getEdgeViewState().getLineWindth())));
 		
 		this.verticesLabelsFontCombo.setSelectedItem(this.state.getVertexViewState().getTextFont());
 		this.verticesLabelsFontSizeDecimalField.setValue(this.state.getVertexViewState().getTextSize());
@@ -955,7 +954,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	 * Sets the number formater
 	 */
 	private void setUpFormat() {
-		numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
 	

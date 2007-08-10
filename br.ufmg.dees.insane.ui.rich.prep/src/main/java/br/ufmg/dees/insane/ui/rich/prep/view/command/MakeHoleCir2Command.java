@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -84,7 +83,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.removeVtemp = true;
     } 
     
@@ -207,6 +206,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	MakeHoleCir2Command cmd = (MakeHoleCir2Command)super.clone();

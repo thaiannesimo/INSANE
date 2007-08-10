@@ -191,10 +191,10 @@ public class ExportXMLCommand implements Command {
 		elemStep.appendChild(elemGeoPostpModelList);
 
 		//Creating DOM elements "GeoPostpModel"
-		ListIterator geoPostpModelIT = stepPostp.getGeoPostpModelList().listIterator();
+		ListIterator<GeoPostpModel> geoPostpModelIT = stepPostp.getGeoPostpModelList().listIterator();
 
 		while (geoPostpModelIT.hasNext()){
-			GeoPostpModel geoPostpModel = (GeoPostpModel)geoPostpModelIT.next();
+			GeoPostpModel geoPostpModel = geoPostpModelIT.next();
 
 			//Creating DOM element "GeoPostpModel"
 			org.w3c.dom.Element elemGeoPostpModel = doc.createElement("GeoPostpModel");
@@ -206,9 +206,9 @@ public class ExportXMLCommand implements Command {
 			elemGeoPostpModel.appendChild(elemPointsList);
 
 			//Creating DOM elements "PointModel"
-			ListIterator pointsIT = geoPostpModel.getPoints().listIterator();
+			ListIterator<PointModel> pointsIT = geoPostpModel.getPoints().listIterator();
 			while (pointsIT.hasNext()){
-				point = (PointModel)pointsIT.next();
+				point = pointsIT.next();
 
 				org.w3c.dom.Element elemPointModel = doc.createElement("PointModel");
 				elemPointModel.setAttribute("label", "" + point.getLabel());
@@ -227,9 +227,9 @@ public class ExportXMLCommand implements Command {
 				//Creating DOM elements "value"
 				for(int j=0;j<point.getValues().keySet().size();j++){
 					org.w3c.dom.Element elemValue = doc.createElement("Value");
-					elemValue.appendChild(doc.createTextNode((String)point.getKeys().get(j)));
+					elemValue.appendChild(doc.createTextNode(point.getKeys().get(j)));
 					elemValue.appendChild(doc.createTextNode(" "));
-					elemValue.appendChild(doc.createTextNode(String.valueOf((point.getValue((String)point.getKeys().get(j))))));
+					elemValue.appendChild(doc.createTextNode(String.valueOf((point.getValue(point.getKeys().get(j))))));
 					elemValue.appendChild(doc.createTextNode(" "));
 					elemPointModel.appendChild(elemValue);
 				}
@@ -240,9 +240,9 @@ public class ExportXMLCommand implements Command {
 			elemGeoPostpModel.appendChild(elemPatchesList);
 
 			//Creating DOM elements "Patch"
-			ListIterator patchesIT = geoPostpModel.getPatches().listIterator();
+			ListIterator<Patch> patchesIT = geoPostpModel.getPatches().listIterator();
 			while (patchesIT.hasNext()){
-				patch = (Patch)patchesIT.next();
+				patch = patchesIT.next();
 				org.w3c.dom.Element elemPatch = doc.createElement("Patch");
 				elemPatch.setAttribute("label", "" + patch.getLabel());
 				elemPatchesList.appendChild(elemPatch);
@@ -262,9 +262,9 @@ public class ExportXMLCommand implements Command {
 			elemGeoPostpModel.appendChild(elemBoundariesList);
 
 			//Creating DOM elements "Boundary"
-			ListIterator boundariesIT = geoPostpModel.getBoundaries().listIterator();
+			ListIterator<Boundary> boundariesIT = geoPostpModel.getBoundaries().listIterator();
 			while (boundariesIT.hasNext()){
-				boundary = (Boundary)boundariesIT.next();
+				boundary = boundariesIT.next();
 				//Creating DOM element "Boundary"
 				org.w3c.dom.Element elemBoundary = doc.createElement("Boundary");
 				elemBoundary.setAttribute("label", "" + boundary.getLabel());
@@ -285,9 +285,9 @@ public class ExportXMLCommand implements Command {
 //		Creating DOM elements "stepAttributes"
 		for(int j=0;j<stepPostp.getKeys().size();j++){
 			org.w3c.dom.Element elemStepAttributes = doc.createElement("stepAttributes");
-			elemStepAttributes.appendChild(doc.createTextNode((String)stepPostp.getKeys().get(j)));
+			elemStepAttributes.appendChild(doc.createTextNode(stepPostp.getKeys().get(j)));
 			elemStepAttributes.appendChild(doc.createTextNode(" "));
-			elemStepAttributes.appendChild(doc.createTextNode(String.valueOf(fmt.format(stepPostp.getStepValue((String)stepPostp.getKeys().get(j))))));
+			elemStepAttributes.appendChild(doc.createTextNode(String.valueOf(fmt.format(stepPostp.getStepValue(stepPostp.getKeys().get(j))))));
 			elemStepAttributes.appendChild(doc.createTextNode(" "));
 			elemStep.appendChild(elemStepAttributes);
 		}

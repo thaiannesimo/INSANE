@@ -52,7 +52,6 @@ import br.ufmg.dees.insane.draw.XYPlotSequenceDraw;
 import br.ufmg.dees.insane.draw.XYTitleDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.xyplot.xyplot_model.Axis;
 import br.ufmg.dees.insane.xyplot.xyplot_model.ISequence;
 import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.AxisViewState;
@@ -73,7 +72,7 @@ public class XYPlotController implements Controller {
 	private IView view;
 	private ArrayList<Object> selections = new ArrayList<Object>();
 	private ArrayList<Draw> sequences = new ArrayList<Draw>();
-	private ArrayList<ArrayList> marksList = new ArrayList<ArrayList>();
+	private ArrayList<ArrayList<MarkDraw>> marksList = new ArrayList<ArrayList<MarkDraw>>();
 	private XYPlotAxisDraw xAxis;
 	private XYPlotAxisDraw yAxis;
 	private XYTitleDraw title;
@@ -156,12 +155,12 @@ public class XYPlotController implements Controller {
 		double yCentreT = ((XYPlotViewState)this.view.getViewState()).getTitleViewState().getYCenterPosition();
 
 		this.title = new XYTitleDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xCentreT, yCentreT).x,((XYPlotView)this.view).getDrawingArea().getViewPoint(xCentreT, yCentreT).y);
-		this.title.setString((String)this.model.getTitle());
+		this.title.setString(this.model.getTitle());
 		this.title.setAngle(((XYPlotViewState)this.view.getViewState()).getTitleViewState().getAngle());
 		this.title.setFontType(((XYPlotViewState)this.view.getViewState()).getTitleViewState().getTitleFont());
 		this.title.setFontSize(((XYPlotViewState)this.view.getViewState()).getTitleViewState().getTitleSize());
 		this.title.setFontStyle(((XYPlotViewState)this.view.getViewState()).getTitleViewState().getTitleStyle());
-		draw = (Draw)this.title;
+		draw = this.title;
 		g.setColor(((XYPlotViewState)this.view.getViewState()).getTitleViewState().getColor());
 		draw.draw(g);
 
@@ -262,7 +261,7 @@ public class XYPlotController implements Controller {
 							md.setLabel(lb);
 							md.setLabelOn(true);
 							md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextFont());
-							md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
+							md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
 							md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextStyle());
 							md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextSize());
 							md.draw(g);
@@ -280,7 +279,7 @@ public class XYPlotController implements Controller {
 							md.setLabel(lb);
 							md.setLabelOn(true);
 							md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextFont());
-							md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
+							md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
 							md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextStyle());
 							md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextSize());
 							md.draw(g);
@@ -299,7 +298,7 @@ public class XYPlotController implements Controller {
 						md.setLabel(lb);
 						md.setLabelOn(true);
 						md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextFont());
-						md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
+						md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
 						md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextStyle());
 						md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextSize());
 						md.draw(g);
@@ -320,7 +319,7 @@ public class XYPlotController implements Controller {
 							md.setLabel(lb);
 							md.setLabelOn(true);
 							md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextFont());
-							md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
+							md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
 							md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextStyle());
 							md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextSize());
 							md.draw(g);
@@ -339,7 +338,7 @@ public class XYPlotController implements Controller {
 							md.setLabel(lb);
 							md.setLabelOn(true);
 							md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextFont());
-							md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
+							md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
 							md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextStyle());
 							md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextSize());
 							md.draw(g);
@@ -360,7 +359,7 @@ public class XYPlotController implements Controller {
 						md.setLabel(lb);
 						md.setLabelOn(true);
 						md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextFont());
-						md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
+						md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
 						md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextStyle());
 						md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextSize());
 						md.draw(g);
@@ -380,7 +379,7 @@ public class XYPlotController implements Controller {
 						md.setLabel(lb);
 						md.setLabelOn(true);
 						md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextFont());
-						md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
+						md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
 						md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextStyle());
 						md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextSize());
 						md.draw(g);
@@ -400,7 +399,7 @@ public class XYPlotController implements Controller {
 				md.setLabel(lb);
 				md.setLabelOn(true);
 				md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextFont());
-				md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
+				md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextPlace()));
 				md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextStyle());
 				md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getMarkTextSize());
 				md.draw(g);
@@ -416,12 +415,12 @@ public class XYPlotController implements Controller {
 				double xCentreY = ((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getTitleYCenter();
 				Point locX = ((XYPlotView)this.view).getDrawingArea().getViewPoint(xCentreX, xCentreY);
 				StringDraw strX = new StringDraw(locX);
-				strX.setString((String)this.model.getAxis(0).getLabel());
+				strX.setString(this.model.getAxis(0).getLabel());
 				strX.setAngle(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getTitleTextAngle());
 				strX.setCentre(locX);
 				strX.setLocation(locX);
 				strX.setFont(((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getTitleTextFont(), ((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getTitleTextSize(), ((XYPlotViewState)this.view.getViewState()).getXAxisViewState().getTitleTextStyle());
-				draw = (Draw)strX;
+				draw = strX;
 				draw.draw(g);
 			}
 		}
@@ -459,7 +458,7 @@ public class XYPlotController implements Controller {
 							md.setLabel(lb);
 							md.setLabelOn(true);
 							md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextFont());
-							md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
+							md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
 							md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextStyle());
 							md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextSize());
 							md.draw(g);
@@ -477,7 +476,7 @@ public class XYPlotController implements Controller {
 							md.setLabel(lb);
 							md.setLabelOn(true);
 							md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextFont());
-							md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
+							md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
 							md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextStyle());
 							md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextSize());
 							md.draw(g);
@@ -496,7 +495,7 @@ public class XYPlotController implements Controller {
 						md.setLabel(lb);
 						md.setLabelOn(true);
 						md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextFont());
-						md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
+						md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
 						md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextStyle());
 						md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextSize());
 						md.draw(g);
@@ -517,7 +516,7 @@ public class XYPlotController implements Controller {
 							md.setLabel(lb);
 							md.setLabelOn(true);
 							md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextFont());
-							md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
+							md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
 							md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextStyle());
 							md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextSize());
 							md.draw(g);
@@ -536,7 +535,7 @@ public class XYPlotController implements Controller {
 							md.setLabel(lb);
 							md.setLabelOn(true);
 							md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextFont());
-							md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
+							md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
 							md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextStyle());
 							md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextSize());
 							md.draw(g);
@@ -557,7 +556,7 @@ public class XYPlotController implements Controller {
 						md.setLabel(lb);
 						md.setLabelOn(true);
 						md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextFont());
-						md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
+						md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
 						md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextStyle());
 						md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextSize());
 						md.draw(g);
@@ -577,7 +576,7 @@ public class XYPlotController implements Controller {
 						md.setLabel(lb);
 						md.setLabelOn(true);
 						md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextFont());
-						md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
+						md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
 						md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextStyle());
 						md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextSize());
 						md.draw(g);
@@ -597,7 +596,7 @@ public class XYPlotController implements Controller {
 				md.setLabel(lb);
 				md.setLabelOn(true);
 				md.setLabelFont(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextFont());
-				md.setLabelPlace((byte)(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
+				md.setLabelPlace((((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextPlace()));
 				md.setLabelStyle(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextStyle());
 				md.setLabelSize(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getMarkTextSize());
 				md.draw(g);
@@ -616,12 +615,12 @@ public class XYPlotController implements Controller {
 				double yCentreY = ((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getTitleYCenter();
 				Point locY = ((XYPlotView)this.view).getDrawingArea().getViewPoint(yCentreX, yCentreY);
 				StringDraw strY = new StringDraw(locY);
-				strY.setString((String)this.model.getAxis(1).getLabel());
+				strY.setString(this.model.getAxis(1).getLabel());
 				strY.setAngle(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getTitleTextAngle());
 				strY.setCentre(locY);
 				strY.setLocation(locY);
 				strY.setFont(((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getTitleTextFont(), ((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getTitleTextSize(), ((XYPlotViewState)this.view.getViewState()).getYAxisViewState().getTitleTextStyle());
-				draw = (Draw)strY;
+				draw = strY;
 				draw.draw(g);
 			}
 		}
@@ -654,7 +653,7 @@ public class XYPlotController implements Controller {
 
 				((MarkDraw)draw).setSize(new Dimension(seqState.getMarkSize(), seqState.getMarkSize()));
 				((MarkDraw)draw).setSize(new Dimension(10,10));
-				((MarkDraw)draw).setType((byte)(seqState.getMarkType()));
+				((MarkDraw)draw).setType((seqState.getMarkType()));
 				((MarkDraw)draw).setMarkColor(seqState.getMarkColor());
 
 				((MarkDraw)draw).setLabel("("+((IPoint3d)draw.getRepresents()).x+";"+((IPoint3d)draw.getRepresents()).y+")");
@@ -793,7 +792,7 @@ public class XYPlotController implements Controller {
 
 	}
 //	**************************************************************************************
-	public List removeSelection() {
+	public List<ArrayList<Object>> removeSelection() {
 
 		return null;
 	}
@@ -853,10 +852,10 @@ public class XYPlotController implements Controller {
 	public void selectAll() {
 		Draw draw;
 		selections = new ArrayList<Object>();
-		ListIterator sqc = sequences.listIterator();
+		ListIterator<Draw> sqc = sequences.listIterator();
 		while (sqc.hasNext())
 		{
-			draw = (Draw)sqc.next();
+			draw = sqc.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
@@ -864,42 +863,42 @@ public class XYPlotController implements Controller {
 //	**************************************************************************************
 	public void unSelectAll() {
 		Draw draw;
-		ListIterator sqc = sequences.listIterator();
+		ListIterator<Draw> sqc = sequences.listIterator();
 		while (sqc.hasNext())
 		{
-			draw = (Draw)sqc.next();
+			draw = sqc.next();
 			draw.setSelected(false);
 		}
 	}
 //	**************************************************************************************
-	public ArrayList getSelection() {
+	public ArrayList<Object> getSelection() {
 		return selections;
 	}
 //	**************************************************************************************
 
 	public void compose() {
 		sequences = new ArrayList<Draw>();
-		marksList = new ArrayList<ArrayList>();
+		marksList = new ArrayList<ArrayList<MarkDraw>>();
 
 		Point p1;
 		Point p2;
 
 		// X Axis
-		p1 = ((XYPlotView)this.view).getDrawingArea().getViewPoint(((Axis)(model.getAxisList().get(0))).getP1().getX(), ((Axis)(model.getAxisList().get(0))).getP1().getY());
-		p2 = ((XYPlotView)this.view).getDrawingArea().getViewPoint(((Axis)(model.getAxisList().get(0))).getP2().getX(), ((Axis)(model.getAxisList().get(0))).getP2().getY());
+		p1 = ((XYPlotView)this.view).getDrawingArea().getViewPoint(((model.getAxisList().get(0))).getP1().getX(), ((model.getAxisList().get(0))).getP1().getY());
+		p2 = ((XYPlotView)this.view).getDrawingArea().getViewPoint(((model.getAxisList().get(0))).getP2().getX(), ((model.getAxisList().get(0))).getP2().getY());
 		this.xAxis = new XYPlotAxisDraw(p1, p2, model.getAxisList().get(0));
 
 		// Y Axis
-		p1 = ((XYPlotView)this.view).getDrawingArea().getViewPoint(((Axis)(model.getAxisList().get(1))).getP1().getX(), ((Axis)(model.getAxisList().get(1))).getP1().getY());
-		p2 = ((XYPlotView)this.view).getDrawingArea().getViewPoint(((Axis)(model.getAxisList().get(1))).getP2().getX(), ((Axis)(model.getAxisList().get(1))).getP2().getY());
+		p1 = ((XYPlotView)this.view).getDrawingArea().getViewPoint(((model.getAxisList().get(1))).getP1().getX(), ((model.getAxisList().get(1))).getP1().getY());
+		p2 = ((XYPlotView)this.view).getDrawingArea().getViewPoint(((model.getAxisList().get(1))).getP2().getX(), ((model.getAxisList().get(1))).getP2().getY());
 		this.yAxis = new XYPlotAxisDraw(p1, p2, model.getAxisList().get(1));
 
 		// Sequences
-		ListIterator sq = model.getSequencesList().listIterator();
+		ListIterator<ISequence> sq = model.getSequencesList().listIterator();
 		while (sq.hasNext())
 		{
 			ArrayList<Point> points = new ArrayList<Point>();
-			ISequence s = (ISequence)sq.next();
+			ISequence s = sq.next();
 			for (int i = 0; i < s.getPointsList().size(); i++)
 			{
 				Point pi = ((XYPlotView)this.view).getDrawingArea().getViewPoint(s.getPoint(i).x, s.getPoint(i).y);
@@ -914,7 +913,7 @@ public class XYPlotController implements Controller {
 		{
 			//ArrayList<Point> points = new ArrayList<Point>();
 			ArrayList<MarkDraw> markDraw = new ArrayList<MarkDraw>();
-			ISequence s = (ISequence)sq.next();
+			ISequence s = sq.next();
 			IPoint3d p3d;;
 			Point pi;
 			for (int i = 0; i < s.getPointsList().size(); i++)
@@ -937,10 +936,10 @@ public class XYPlotController implements Controller {
 	public Object get(Point2D po) {
 		Point location = ((XYPlotView)this.view).getDrawingArea().getViewPoint(po);
 		Draw draw;
-		ListIterator iseq = sequences.listIterator();
+		ListIterator<Draw> iseq = sequences.listIterator();
 		while (iseq.hasNext())
 		{
-			draw = (Draw)iseq.next();
+			draw = iseq.next();
 			if(draw.contains(location))
 			{
 				return draw.getRepresents();
@@ -951,10 +950,10 @@ public class XYPlotController implements Controller {
 //	**************************************************************************************    
 	public String getPointData(Point po) {
 		Draw draw;
-		ListIterator iseq = sequences.listIterator();
+		ListIterator<Draw> iseq = sequences.listIterator();
 		while (iseq.hasNext())
 		{
-			draw = (Draw)iseq.next();
+			draw = iseq.next();
 			if(draw.contains(po))
 			{
 				String s = "" + draw.getLabel() + "\n";
@@ -1001,11 +1000,11 @@ public class XYPlotController implements Controller {
 
 		// looking for in the sequences
 		ISequence s;
-		ListIterator sq = model.getSequencesList().listIterator();
+		ListIterator<ISequence> sq = model.getSequencesList().listIterator();
 
 		while (sq.hasNext())
 		{
-			s = (ISequence)sq.next();
+			s = sq.next();
 			int np = s.getNumberOfPoints();
 			for (int i = 0; i < np; i++)
 			{
@@ -1073,10 +1072,10 @@ public class XYPlotController implements Controller {
 
 		// looking for in the sequences
 		ISequence s;
-		ListIterator sq = model.getSequencesList().listIterator();
+		ListIterator<ISequence> sq = model.getSequencesList().listIterator();
 		while (sq.hasNext())
 		{
-			s = (ISequence)sq.next();
+			s = sq.next();
 			int np = s.getNumberOfPoints();
 			for (int i = 0; i < np; i++)
 			{

@@ -67,6 +67,7 @@ public abstract class RestraintsDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -75,6 +76,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			int[] x1 = {p0.x,p1.x,p2.x};
 			int[] y1 = {p0.y,p1.y,p2.y};
@@ -114,6 +116,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}
@@ -146,6 +149,7 @@ public abstract class RestraintsDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -155,6 +159,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			int[] x1 = {p0.x,p1.x,p2.x};
 			int[] y1 = {p0.y,p1.y,p2.y};
@@ -194,6 +199,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}
@@ -226,6 +232,7 @@ public abstract class RestraintsDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -235,6 +242,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			int[] x1 = {p0.x,p1.x,p2.x};
 			int[] y1 = {p0.y,p1.y,p2.y};
@@ -275,6 +283,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}
@@ -316,6 +325,7 @@ public abstract class RestraintsDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -325,6 +335,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			int[] x1 = {p1.x,p2.x,p3.x,p4.x};
 			int[] y1 = {p1.y,p2.y,p3.y,p4.y};
@@ -375,6 +386,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}
@@ -408,6 +420,7 @@ public abstract class RestraintsDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -416,6 +429,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			int[] x = {p1.x,p2.x,p3.x,p4.x};
 			int[] y = {p1.y,p2.y,p3.y,p4.y};
@@ -439,6 +453,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}
@@ -472,6 +487,7 @@ public abstract class RestraintsDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -481,6 +497,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			int[] x = {p1.x,p2.x,p3.x,p4.x};
 			int[] y = {p1.y,p2.y,p3.y,p4.y};
@@ -504,6 +521,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}
@@ -537,6 +555,7 @@ public abstract class RestraintsDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -545,6 +564,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			int[] x = {p1.x,p2.x,p3.x,p4.x};
 			int[] y = {p1.y,p2.y,p3.y,p4.y};
@@ -568,6 +588,7 @@ public abstract class RestraintsDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}

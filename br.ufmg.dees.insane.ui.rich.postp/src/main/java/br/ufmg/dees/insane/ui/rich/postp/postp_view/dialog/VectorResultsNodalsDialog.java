@@ -50,6 +50,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.model.postp.PointModel;
@@ -186,7 +187,7 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame {
 		copyTextField1.setEditable(false);
 		copyTextField1.setFont(new Font("Arial",Font.PLAIN, 12));
 		copyTextField1.setForeground(new Color(0, 255, 0));
-		copyTextField1.setHorizontalAlignment(JTextField.CENTER);
+		copyTextField1.setHorizontalAlignment(SwingConstants.CENTER);
 		copyTextField1.setText("");
 		getContentPane().add(copyTextField1);
 		copyTextField1.setBounds(330, 20, 100, 30);
@@ -195,7 +196,7 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame {
 		copyTextField2.setEditable(false);
 		copyTextField2.setFont(new Font("Arial",Font.PLAIN, 12));
 		copyTextField2.setForeground(new Color(0, 255, 0));
-		copyTextField2.setHorizontalAlignment(JTextField.CENTER);
+		copyTextField2.setHorizontalAlignment(SwingConstants.CENTER);
 		copyTextField2.setText("");
 		getContentPane().add(copyTextField2);
 		copyTextField2.setBounds(330, 60, 100, 30);
@@ -235,7 +236,7 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame {
 		vectoV1TextField.setEditable(false);
 		vectoV1TextField.setFont(new Font("Arial",Font.PLAIN, 12));
 		vectoV1TextField.setForeground(new Color(0, 255, 0));
-		vectoV1TextField.setHorizontalAlignment(JTextField.CENTER);
+		vectoV1TextField.setHorizontalAlignment(SwingConstants.CENTER);
 		vectoV1TextField.setText("");
 		vectorPanel.add(vectoV1TextField);
 		
@@ -243,7 +244,7 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame {
 		vectoV2TextField.setEditable(false);
 		vectoV2TextField.setFont(new Font("Arial",Font.PLAIN, 12));
 		vectoV2TextField.setForeground(new Color(0, 255, 0));
-		vectoV2TextField.setHorizontalAlignment(JTextField.CENTER);
+		vectoV2TextField.setHorizontalAlignment(SwingConstants.CENTER);
 		vectoV2TextField.setText("");
 		vectorPanel.add(vectoV2TextField);
 		getContentPane().add(vectorPanel);
@@ -340,7 +341,7 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame {
 	}
 	
 	private void addValues(){
-		PostpModel postp = ((InternalInterfacePostp)this.intFrame).getPostpModel();
+		PostpModel postp = (this.intFrame).getPostpModel();
 		for(int i=0;i<postp.getStepList().size();i++){
 			StepPostp step = postp.getStepList().get(i);
 			ArrayList<PointModel> points = step.getGeoPostpModelList().get(0).getPoints();
@@ -379,7 +380,7 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame {
 			intFrame.setTitle(this.postpModel.getLabel());
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
-			this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
+			this.state = (PostpViewState)(intFrame).getView().getViewState();
 			this.state.getEdgeViewState().setLineColor(Color.WHITE);
 			this.state.getEdgeViewState().setLineWindth(0.5f);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
@@ -388,10 +389,10 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame {
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 			this.state.getNodalsPlotContoursViewState().setKeyValue((String)this.vectorValuesList.getSelectedValue());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
+			((PostpController)(this.intFrame).getView().getController()).width = 2; 
 			(intFrame).getView().getDrawingArea().repaint();    
 		}else{
-			this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
+			this.state = (PostpViewState)(intFrame).getView().getViewState();
 			this.state.getEdgeViewState().setLineColor(Color.WHITE);
 			this.state.getEdgeViewState().setLineWindth(0.5f);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
@@ -400,8 +401,8 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame {
 			this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
 			this.state.getNodalsPlotContoursViewState().setKeyValue((String)this.vectorValuesList.getSelectedValue());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
-			((InternalInterfacePostp)this.intFrame).getView().getDrawingArea().repaint();
+			((PostpController)(this.intFrame).getView().getController()).width = 2; 
+			(this.intFrame).getView().getDrawingArea().repaint();
 		}
 	}
 	

@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -82,7 +81,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
     }
     
 //*****************************************************************************
@@ -149,7 +148,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     	da.setRepainting(false);
     	da.setShape(null);
     	
-    	// cria os pontos 3d para os vértices.
+    	// cria os pontos 3d para os vï¿½rtices.
     	p1 = new IPoint3d(pStart.getX(), pStart.getY());
     	points3d.add(p1);
     	p2 = new IPoint3d(pEnd.getX(), pStart.getY());
@@ -159,7 +158,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
     	points3d.add(p4);
     	
-    	// cria os vértices
+    	// cria os vï¿½rtices
     	for (int i=0; i<points3d.size(); i++)
     	{
     		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
@@ -244,6 +243,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 // *****************************************************************************
 	
 	/** The clone method */
+	@Override
 	@SuppressWarnings("unchecked")
 	public Object clone()
 	{

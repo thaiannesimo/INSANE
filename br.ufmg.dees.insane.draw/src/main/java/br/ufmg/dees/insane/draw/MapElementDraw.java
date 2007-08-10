@@ -54,6 +54,7 @@ public class MapElementDraw extends ElementDraw {
      *
      * @see   java.awt.Graphics
      */
+	@Override
 	public void drawLabel(Graphics2D g2) {
 		MapElement me = (MapElement)getRepresents();
 		GeneralPath element = getElement();
@@ -71,6 +72,7 @@ public class MapElementDraw extends ElementDraw {
 	 *
 	 * @return the boundary of the element draw.
 	 */
+	@Override
 	public GeneralPath getElement() {
 		MapElement me = (MapElement)this.getRepresents();
 		MapNode[] conec = me.getConnectivite();
@@ -81,9 +83,9 @@ public class MapElementDraw extends ElementDraw {
 		int sideDeg = incid.size();
 		if ( me.getType(1)=='S' ) {
 			if ( me.getType(0)=='T' ) {
-				sideDeg = (int)(sideDeg/3);
+				sideDeg = (sideDeg/3);
 			} else {
-				sideDeg = (int)(sideDeg/4);
+				sideDeg = (sideDeg/4);
 			}
 		} else {
 			if ( me.getType(0)=='T' ) {
@@ -127,8 +129,8 @@ public class MapElementDraw extends ElementDraw {
 			x = x + (int)p1.getX();
 			y = y + (int)p1.getY();
 		}
-		mediumX = (int)(x/nNodes) - 5;
-		mediumY = (int)(y/nNodes) + 5;
+		mediumX = (x/nNodes) - 5;
+		mediumY = (y/nNodes) + 5;
 		element.closePath();
 		return element;
 	}
@@ -145,7 +147,7 @@ public class MapElementDraw extends ElementDraw {
 	private final GeneralPath getElementQuad() {
 		MapElement me = (MapElement)this.getRepresents();
 		MapNode[] boundary = me.getBoundary();
-		ArrayList<Object> bound = new ArrayList<Object>();
+		ArrayList<MapNode> bound = new ArrayList<MapNode>();
 		for (int i=0; i<boundary.length; i++) {
 			bound.add(boundary[i]);
 		}
@@ -154,25 +156,25 @@ public class MapElementDraw extends ElementDraw {
 		int nNodes = 0;
 		int xTot = 0;
 		int yTot = 0;
-		ListIterator nds = bound.listIterator();
-		MapNode nd = (MapNode)nds.next();
+		ListIterator<MapNode> nds = bound.listIterator();
+		MapNode nd = nds.next();
 		Point p1 = da.getViewPoint( nd.getP1() );
 		element.moveTo( p1.x, p1.y );
 		while(nds.hasNext()) {
-			nd = (MapNode)nds.next();
+			nd = nds.next();
 			Point p2 = da.getViewPoint( nd.getP1() );
-			nd = (MapNode)nds.next();
+			nd = nds.next();
 			Point p3 = da.getViewPoint( nd.getP1() );
-			int x = (int)((4*p2.x-p1.x-p3.x)/2);
-			int y = (int)((4*p2.y-p1.y-p3.y)/2);
+			int x = ((4*p2.x-p1.x-p3.x)/2);
+			int y = ((4*p2.y-p1.y-p3.y)/2);
 			element.quadTo( x, y, p3.x, p3.y );
 			xTot = xTot + p2.x + p3.x;
 			yTot = yTot + p2.y + p3.y;
 			nNodes = nNodes + 2;
 			p1 = p3;
 		}
-		mediumX = (int)(xTot/nNodes) - 5;
-		mediumY = (int)(yTot/nNodes) + 5;
+		mediumX = (xTot/nNodes) - 5;
+		mediumY = (yTot/nNodes) + 5;
 		element.closePath();
 		return element;
 	}
@@ -189,7 +191,7 @@ public class MapElementDraw extends ElementDraw {
 	private final GeneralPath getElementCubic() {
 		MapElement me = (MapElement)this.getRepresents();
 		MapNode[] boundary = me.getBoundary();
-		ArrayList<Object> bound = new ArrayList<Object>();
+		ArrayList<MapNode> bound = new ArrayList<MapNode>();
 		for (int i=0; i<boundary.length; i++) {
 			bound.add(boundary[i]);
 		}
@@ -198,29 +200,29 @@ public class MapElementDraw extends ElementDraw {
 		int nNodes = 0;
 		int xTot = 0;
 		int yTot = 0;
-		ListIterator nds = bound.listIterator();
-		MapNode nd = (MapNode)nds.next();
+		ListIterator<MapNode> nds = bound.listIterator();
+		MapNode nd = nds.next();
 		Point p1 = da.getViewPoint( nd.getP1() );
 		element.moveTo( p1.x, p1.y );
 		while(nds.hasNext()) {
-			nd = (MapNode)nds.next();
+			nd = nds.next();
 			Point p2 = da.getViewPoint( nd.getP1() );
-			nd = (MapNode)nds.next();
+			nd = nds.next();
 			Point p3 = da.getViewPoint( nd.getP1() );
-			nd = (MapNode)nds.next();
+			nd = nds.next();
 			Point p4 = da.getViewPoint( nd.getP1() );
-			int x1 = (int)(  (-5*p1.x+18*p2.x-9*p3.x+2*p4.x)/6  );
-			int y1 = (int)(  (-5*p1.y+18*p2.y-9*p3.y+2*p4.y)/6  );
-			int x2 = (int)(  (+2*p1.x-9*p2.x+18*p3.x-5*p4.x)/6  );
-			int y2 = (int)(  (+2*p1.y-9*p2.y+18*p3.y-5*p4.y)/6  );
+			int x1 = (  (-5*p1.x+18*p2.x-9*p3.x+2*p4.x)/6  );
+			int y1 = (  (-5*p1.y+18*p2.y-9*p3.y+2*p4.y)/6  );
+			int x2 = (  (+2*p1.x-9*p2.x+18*p3.x-5*p4.x)/6  );
+			int y2 = (  (+2*p1.y-9*p2.y+18*p3.y-5*p4.y)/6  );
 			element.curveTo( x1, y1, x2, y2, p4.x, p4.y );
 			xTot = xTot + p2.x + p3.x + p4.x;
 			yTot = yTot + p2.y + p3.y + p4.y;
 			nNodes = nNodes + 3;
 			p1 = p4;
 		}
-		mediumX = (int)(xTot/nNodes) - 5;
-		mediumY = (int)(yTot/nNodes) + 5;
+		mediumX = (xTot/nNodes) - 5;
+		mediumY = (yTot/nNodes) + 5;
 		element.closePath();
 		return element;
 	}

@@ -35,7 +35,6 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -51,7 +50,6 @@ import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 
@@ -138,11 +136,11 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					public void actionPerformed(ActionEvent event){
 						
 						if(panelList.getSelectedValues().length!=0){
-							postpModel = (PostpModel)(ModelList.modelList.get((String)panelList.getSelectedValues()[0]));
+							postpModel = (PostpModel)(ModelList.modelList.get(panelList.getSelectedValues()[0]));
 							InternalInterfacePostp newIntFrame = new InternalInterfacePostp();
 							newIntFrame.validate();
 							newIntFrame.setPostpModel(postpModel);
-							newIntFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+							newIntFrame.setModel(postpModel.getStepList().get(0));
 							newIntFrame.setTitle(postpModel.getLabel());
 					 	    intFrame.getOwner().addInternalFrame(newIntFrame);
 					 	    newIntFrame.toFront();
@@ -159,13 +157,13 @@ public final class ModelSelectionDialog extends SimpleDialog {
 						if(panelList.getSelectedValues().length!=0){
 							ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();						
 							for(int i=0;i<intFrame.getOwner().getDesktop().getAllFrames().length;i++){
-								if(!((InternalInterfacePostp)intFrame.getOwner().getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals((String)panelList.getSelectedValues()[0])){
+								if(!((InternalInterfacePostp)intFrame.getOwner().getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])){
 									intFramesTemp.add(intFrame.getOwner().getDesktop().getAllFrames()[i]);
 								}
 							}
 							intFrame.getOwner().getDesktop().removeAll();
 							for(int i=0;i<intFramesTemp.size();i++){
-								intFrame.getOwner().getDesktop().add((InternalInterfacePostp)intFramesTemp.get(i));
+								intFrame.getOwner().getDesktop().add(intFramesTemp.get(i));
 							}
 							intFrame.getOwner().getDesktop().repaint();
 						}else{
@@ -183,17 +181,17 @@ public final class ModelSelectionDialog extends SimpleDialog {
 							for(int i=0;i<intFrame.getOwner().getDesktop().getAllFrames().length;i++){
 								System.out.println(((InternalInterfacePostp)intFrame.getOwner().getDesktop().getAllFrames()[0]).getPostpModel().getLabel());
 								System.out.println(((String)panelList.getSelectedValues()[0]));
-								if(!((InternalInterfacePostp)intFrame.getOwner().getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals((String)panelList.getSelectedValues()[0])){
+								if(!((InternalInterfacePostp)intFrame.getOwner().getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])){
 									intFramesTemp.add(intFrame.getOwner().getDesktop().getAllFrames()[i]);
 								}
 							}
 							intFrame.getOwner().getDesktop().removeAll();
 							for(int i=0;i<intFramesTemp.size();i++){
-								intFrame.getOwner().getDesktop().add((InternalInterfacePostp)intFramesTemp.get(i));
+								intFrame.getOwner().getDesktop().add(intFramesTemp.get(i));
 							}
 							intFrame.getOwner().getDesktop().repaint();
 							
-							ModelList.modelList.remove((String)panelList.getSelectedValues()[0]);
+							ModelList.modelList.remove(panelList.getSelectedValues()[0]);
 							keysList = new String[ModelList.modelList.size()]; 
 							for(int i=0;i<keysList.length;i++){
 								keysList[i] = (String)(ModelList.modelList.keySet().toArray()[i]);
@@ -216,7 +214,8 @@ public final class ModelSelectionDialog extends SimpleDialog {
      * This method is executed on OK button click.
      *
      */
-    public void approvedPerform() {
+    @Override
+	public void approvedPerform() {
         try {
 			
         } catch (Exception err) {
@@ -229,7 +228,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
      * Sets the number formater
      */
     private void setUpFormat() {
-        numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+        numberFormat = NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(3);
     }
 	

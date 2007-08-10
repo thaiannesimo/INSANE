@@ -97,10 +97,10 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 	    if (assembler.getSizeOfXu()!=0) 
 	    {
 		IMatrix cuu = assembler.getCuu();
-		Iterator it = this.assembler.getModel().getLoadCombinationsList().iterator();
+		Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
 		while (it.hasNext()){
 		    assembler.initLoading();
-		    LoadCombination lcomb = (LoadCombination)it.next();
+		    LoadCombination lcomb = it.next();
 		    System.out.println("Solving for Load Combination "+lcomb.getLabel());
 		    sel.setAMatrix(cuu);
 		    sel.setBVector(new IVector(assembler.getSizeOfXu()));
@@ -128,10 +128,10 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 	    }
 	    else
 	    {
-		Iterator it = this.assembler.getModel().getLoadCombinationsList().iterator();
+		Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
 		while (it.hasNext()){
 		    assembler.initLoading();
-		    LoadCombination lcomb = (LoadCombination)it.next();
+		    LoadCombination lcomb = it.next();
 		    System.out.println("Solving for Load Combination "+lcomb.getLabel());
 		    sel.setBVector(new IVector(assembler.getSizeOfXp()));
 		    sel.setAMatrix(assembler.getCpu());
@@ -195,7 +195,8 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.solution.Solution#addObserver(java.util.Observer)
      */
-    public void addObserver(Observer arg0) {
+    @Override
+	public void addObserver(Observer arg0) {
     };
 
 }//end of SteadyState

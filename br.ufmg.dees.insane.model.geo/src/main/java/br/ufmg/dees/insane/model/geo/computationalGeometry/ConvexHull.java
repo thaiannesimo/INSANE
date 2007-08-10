@@ -101,8 +101,8 @@ public final class ConvexHull{
             // here, the points are collinear with p0 (i.e. p0,p1,p2 are on one line). So we reverse the compare relation to get that nearer points are greater.
             // we take the point that is nearer to p0:
             double dx1, dx2, dy1,dy2;
-            dx1 = ((Point2D.Double) p1).x - ((Point2D.Double) p0).x;         dy1 = ((Point2D.Double) p1).y - ((Point2D.Double) p0).y;  
-            dx2 = ((Point2D.Double) p2).x - ((Point2D.Double) p0).x;         dy2 = ((Point2D.Double) p2).y - ((Point2D.Double) p0).y;
+            dx1 = ((Point2D.Double) p1).x - (p0).x;         dy1 = ((Point2D.Double) p1).y - (p0).y;  
+            dx2 = ((Point2D.Double) p2).x - (p0).x;         dy2 = ((Point2D.Double) p2).y - (p0).y;
             double comp2 = (dx1 * dx1 + dy1 * dy1) - (dx2 * dx2 + dy2 * dy2);
             if (comp2 > 0) 
                 return -1;
@@ -119,7 +119,7 @@ public final class ConvexHull{
             if((dx == 0) && (dy==0))
                 t = 0;
             else
-                t = ((double) dy) / ((double) (ax+ay));
+                t = (dy) / ((ax+ay));
             if(dx < 0) 
                 t = 2f - t;
             else {
@@ -130,7 +130,7 @@ public final class ConvexHull{
         }	
 	}
 	
-	private Vector doGraham(Vector<Object> p){
+	private Vector<Point2D> doGraham(Vector<Point2D> p){
 		int i,min,M;
         Point2D.Double t;
         min = 0;
@@ -165,13 +165,13 @@ public final class ConvexHull{
         return p;
 	}
 	    
-	public Vector calculateHull(LinkedList coordinates) {
-		Vector<Object> q = new Vector<Object>();
-        ListIterator coordinates_it = coordinates.listIterator();
+	public Vector<Point2D> calculateHull(LinkedList<Point2D> coordinates) {
+		Vector<Point2D> q = new Vector<Point2D>();
+        ListIterator<Point2D> coordinates_it = coordinates.listIterator();
         while(coordinates_it.hasNext()) {
             q.add( coordinates_it.next());
         }
-        Vector res = doGraham(q);
+        Vector<Point2D> res = doGraham(q);
         return res;
 	}
 
@@ -204,7 +204,7 @@ public final class ConvexHull{
 			
 			ConvexHull comv = new ConvexHull();
 			 
-			Vector auxList = comv.calculateHull(list);
+			Vector<Point2D> auxList = comv.calculateHull(list);
 			 
 			for(int i =0;i<auxList.size();i++){
 				System.out.println("Vertice "+(auxList.get(i)));

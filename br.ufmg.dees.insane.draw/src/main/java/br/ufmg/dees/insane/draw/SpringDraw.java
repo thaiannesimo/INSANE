@@ -73,6 +73,7 @@ public abstract class SpringDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public Vector<Object> getShapes() {
 			
 			Vector<Object> shapes = new Vector<Object>();
@@ -109,7 +110,8 @@ public abstract class SpringDraw extends Draw {
 		 *
 		 * @return the draw bounds
 		 */
-		 public Rectangle getBounds() {
+		 @Override
+		public Rectangle getBounds() {
 			 
 			 int x = this.getLocation().x;
 			 int y = this.getLocation().y;
@@ -120,7 +122,7 @@ public abstract class SpringDraw extends Draw {
 			 int W = (int)(width * scale);
 			 int H = (int)(width * scale);
 			 int h = (int)(height/6 * scale);
-			 return new Rectangle((int)(x - W/2), y, W, H - h);
+			 return new Rectangle((x - W/2), y, W, H - h);
 		 }
 		 
 	}
@@ -158,6 +160,7 @@ public abstract class SpringDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public Vector<Object> getShapes() {
 			
 			Vector<Object> shapes = new Vector<Object>();
@@ -194,7 +197,8 @@ public abstract class SpringDraw extends Draw {
 		 *
 		 * @return the draw bounds
 		 */
-		 public Rectangle getBounds() {
+		 @Override
+		public Rectangle getBounds() {
 			 
 			 int x = this.getLocation().x;
 			 int y = this.getLocation().y;
@@ -205,7 +209,7 @@ public abstract class SpringDraw extends Draw {
 			 int W = (int)(width * scale);
 			 int H = (int)(width * scale);
 			 int h = (int)(height/6 * scale);
-			 return new Rectangle((int)(x - W/2), y, W, H - h);
+			 return new Rectangle((x - W/2), y, W, H - h);
 		 }
 		 
 	}
@@ -244,6 +248,7 @@ public abstract class SpringDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public Vector<Object> getShapes() {
 			
 			Vector<Object> shapes = new Vector<Object>();
@@ -325,7 +330,8 @@ public abstract class SpringDraw extends Draw {
 		 *
 		 * @return the draw bounds
 		 */
-		 public Rectangle getBounds() {
+		 @Override
+		public Rectangle getBounds() {
 			 
 			 int x = this.getLocation().x;
 			 int y = this.getLocation().y;
@@ -336,7 +342,7 @@ public abstract class SpringDraw extends Draw {
 			 int W = (int)(width * scale);
 			 int H = (int)(width * scale);
 			 int h = (int)(height/6 * scale);
-			 return new Rectangle((int)(x - W/2), y, W, H - h);
+			 return new Rectangle((x - W/2), y, W, H - h);
 		 }
 		 
 	}

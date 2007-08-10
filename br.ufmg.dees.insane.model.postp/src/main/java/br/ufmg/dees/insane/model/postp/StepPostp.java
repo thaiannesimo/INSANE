@@ -76,9 +76,9 @@ public class StepPostp implements Serializable{
 	 * @param label The label of the step to be removed
 	 */
 	public void getGeoPostpModel(String label){
-		ListIterator i = this.geoPostpModelList.listIterator();
+		ListIterator<GeoPostpModel> i = this.geoPostpModelList.listIterator();
 		while(i.hasNext()){
-			GeoPostpModel s = (GeoPostpModel)i.next();
+			GeoPostpModel s = i.next();
 			if(s.getLabel().equals(label)){
 				this.geoPostpModelList.remove(s);
 			}
@@ -90,9 +90,9 @@ public class StepPostp implements Serializable{
 	 * @param label The label of the step to be removed
 	 */
 	public void removeGeoPostpModel(String label){
-		ListIterator i = this.geoPostpModelList.listIterator();
+		ListIterator<GeoPostpModel> i = this.geoPostpModelList.listIterator();
 		while(i.hasNext()){
-			GeoPostpModel s = (GeoPostpModel)i.next();
+			GeoPostpModel s = i.next();
 			if(s.getLabel().equals(label)){
 				this.geoPostpModelList.remove(s);
 			}
@@ -147,7 +147,7 @@ public class StepPostp implements Serializable{
 	 * @return The respective value of the Key.
 	 */
 	public Double getStepValue(String key){
-		return (Double)this.stepValues.get(key);
+		return this.stepValues.get(key);
 	}
 	
 	/**

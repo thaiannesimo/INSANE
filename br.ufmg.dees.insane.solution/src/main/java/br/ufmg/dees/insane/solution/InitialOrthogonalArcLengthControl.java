@@ -48,6 +48,7 @@ public class InitialOrthogonalArcLengthControl extends ArcLengthControl {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
 	 */
+	@Override
 	public double getCorrector() throws MismatchedSizeException, Exception {
 		lambda = - incXinicial.dot(step.getUnbalancedX()) / incXinicial.dot(step.getXP());
 		return lambda;

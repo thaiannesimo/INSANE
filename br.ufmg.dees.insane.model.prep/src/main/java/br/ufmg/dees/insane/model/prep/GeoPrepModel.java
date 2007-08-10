@@ -136,19 +136,22 @@ public class GeoPrepModel extends Observable implements Serializable{
     }
     
 //  ****************************************************************************     
-    public synchronized void addObserver(Observer arg0) {
+    @Override
+	public synchronized void addObserver(Observer arg0) {
         super.addObserver(arg0);
     }
   
 //  **************************************************************************** 
     
-    public synchronized void deleteObserver(Observer arg0) {
+    @Override
+	public synchronized void deleteObserver(Observer arg0) {
         super.deleteObserver(arg0);
     }
   
 //  **************************************************************************** 
     
-    public synchronized void deleteObservers() {
+    @Override
+	public synchronized void deleteObservers() {
         super.deleteObservers();
     }
     

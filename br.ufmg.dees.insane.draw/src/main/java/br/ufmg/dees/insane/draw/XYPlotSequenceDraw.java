@@ -79,13 +79,15 @@ public class XYPlotSequenceDraw extends Draw {
 	
 //*****************************************************************************
 	
-    public boolean equals(Object obj) {
+    @Override
+	public boolean equals(Object obj) {
         return false;
     }
 	
 //*****************************************************************************
 	
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
 	
@@ -96,9 +98,10 @@ public class XYPlotSequenceDraw extends Draw {
      *
      * @see   java.awt.Graphics
      */
-    public void draw(Graphics2D g2) {
-		float x1 = (float)this.points.get(0).x;
-        float y1 = (float)this.points.get(0).y;
+    @Override
+	public void draw(Graphics2D g2) {
+		float x1 = this.points.get(0).x;
+        float y1 = this.points.get(0).y;
 		double scale = 1.0;
 		
 		int n = this.points.size();
@@ -108,8 +111,8 @@ public class XYPlotSequenceDraw extends Draw {
 		
 		for (int i=0; i<n; i++) {
 			
-			float x = (float)((float)this.points.get(i).x * scale);
-			float y = (float)((float)this.points.get(i).y * scale);
+			float x = (float)(this.points.get(i).x * scale);
+			float y = (float)(this.points.get(i).y * scale);
 			gp.lineTo(x, y);
 			
 		}
@@ -130,7 +133,8 @@ public class XYPlotSequenceDraw extends Draw {
      *
      * @return the draw bounds
      */
-    public Rectangle getBounds() {
+    @Override
+	public Rectangle getBounds() {
         
         int x1 = this.getLocation().x;
         int y1 = this.getLocation().y;
@@ -142,7 +146,8 @@ public class XYPlotSequenceDraw extends Draw {
         return rect;
     }
     
-    public Shape getRotatedBounds() {
+    @Override
+	public Shape getRotatedBounds() {
         AffineTransform rot = new AffineTransform();
         rot.rotate(this.getAngle()*(-1), this.getLocation().x, this.getLocation().y);
         return rot.createTransformedShape(getSelection());
@@ -153,7 +158,8 @@ public class XYPlotSequenceDraw extends Draw {
      *
      * @return true if bounds contains a point
      */
-    public boolean contains(Point p){
+    @Override
+	public boolean contains(Point p){
         if (getSelection().contains(p)){
             return true;
         }else{
@@ -167,8 +173,8 @@ public class XYPlotSequenceDraw extends Draw {
      * @return the draw bounds
      */
     public GeneralPath getSelection(){
-    	float x1 = (float)this.points.get(0).x;
-        float y1 = (float)this.points.get(0).y;
+    	float x1 = this.points.get(0).x;
+        float y1 = this.points.get(0).y;
 		
         //double scale = 1.0;
 		
@@ -179,8 +185,8 @@ public class XYPlotSequenceDraw extends Draw {
 		
 		for (int i=0; i<n; i++) {
 			
-			float x = (float)((float)this.points.get(i).x);
-			float y = (float)((float)this.points.get(i).y);
+			float x = (this.points.get(i).x);
+			float y = (this.points.get(i).y);
 			gp.lineTo(x, y);
 			
 		}

@@ -15,6 +15,7 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -234,7 +235,7 @@ public class ProjTransfDialog extends JFrame {
 		if (txtfTransH == null) {
 			txtfTransH = new JTextField();
 			txtfTransH.setPreferredSize(new Dimension(10, 10));
-			txtfTransH.setHorizontalAlignment(JTextField.CENTER);
+			txtfTransH.setHorizontalAlignment(SwingConstants.CENTER);
 			txtfTransH.setText("1.0");
 		}
 		return txtfTransH;
@@ -249,7 +250,7 @@ public class ProjTransfDialog extends JFrame {
 		if (txtfTransV == null) {
 			txtfTransV = new JTextField();
 			txtfTransV.setPreferredSize(new Dimension(10, 10));
-			txtfTransV.setHorizontalAlignment(JTextField.CENTER);
+			txtfTransV.setHorizontalAlignment(SwingConstants.CENTER);
 			txtfTransV.setText("1.0");
 		}
 		return txtfTransV;
@@ -594,7 +595,7 @@ public class ProjTransfDialog extends JFrame {
 		if (txtfRotX == null) {
 			txtfRotX = new JTextField();
 			txtfRotX.setPreferredSize(new Dimension(30, 30));
-			txtfRotX.setHorizontalAlignment(JTextField.CENTER);
+			txtfRotX.setHorizontalAlignment(SwingConstants.CENTER);
 			txtfRotX.setText("5");
 		}
 		return txtfRotX;
@@ -609,7 +610,7 @@ public class ProjTransfDialog extends JFrame {
 		if (txtfRotZ == null) {
 			txtfRotZ = new JTextField();
 			txtfRotZ.setPreferredSize(new Dimension(30, 30));
-			txtfRotZ.setHorizontalAlignment(JTextField.CENTER);
+			txtfRotZ.setHorizontalAlignment(SwingConstants.CENTER);
 			txtfRotZ.setText("5");
 		}
 		return txtfRotZ;
@@ -624,7 +625,7 @@ public class ProjTransfDialog extends JFrame {
 		if (txtfRotY == null) {
 			txtfRotY = new JTextField();
 			txtfRotY.setPreferredSize(new Dimension(30, 30));
-			txtfRotY.setHorizontalAlignment(JTextField.CENTER);
+			txtfRotY.setHorizontalAlignment(SwingConstants.CENTER);
 			txtfRotY.setText("5");
 		}
 		return txtfRotY;

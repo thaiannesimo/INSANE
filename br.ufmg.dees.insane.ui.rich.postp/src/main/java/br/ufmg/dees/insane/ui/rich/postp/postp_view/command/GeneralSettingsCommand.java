@@ -46,7 +46,7 @@ public class GeneralSettingsCommand implements Command {
 
 	/** Creates new MeshStateListCommand */
 	public GeneralSettingsCommand(InternalInterfacePostp parent) {
-		this.parent = (InternalInterfacePostp)parent;
+		this.parent = parent;
 		this.vs = parent.getView().getViewState();
 	}
 

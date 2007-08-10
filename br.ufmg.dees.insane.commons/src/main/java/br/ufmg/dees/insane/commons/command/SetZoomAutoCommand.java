@@ -56,7 +56,7 @@ public class SetZoomAutoCommand implements Command {
 	*/
     public void execute()
     {
-    	parent.getView().getDrawingArea().setDraggedCommand(new ZoomAutoCommand((InternalInterface)parent));
+    	parent.getView().getDrawingArea().setDraggedCommand(new ZoomAutoCommand(parent));
     	parent.getView().getDrawingArea().setReleasedCommand(new SetZoomAutoCommand(parent));
     	
     	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomCursor.gif"));

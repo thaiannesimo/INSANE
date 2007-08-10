@@ -47,7 +47,8 @@ public class CrossSection extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountC()
      */
-    public IMatrix mountC() throws Exception {
+    @Override
+	public IMatrix mountC() throws Exception {
 	IMatrix aux = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
 	aux.setZero();
 	ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
@@ -66,7 +67,8 @@ public class CrossSection extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCt()
      */
-    public IMatrix mountCt() throws Exception {
+    @Override
+	public IMatrix mountCt() throws Exception {
 	IMatrix aux = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
 	aux.setZero();
 	ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
@@ -85,7 +87,8 @@ public class CrossSection extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCs()
      */
-    public IMatrix mountCs() throws Exception {
+    @Override
+	public IMatrix mountCs() throws Exception {
 	IMatrix aux = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
 	aux.setZero();
 	ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
@@ -104,7 +107,8 @@ public class CrossSection extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+    @Override
+	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 	this.getRepresentation().getConstitutiveVariables().put(this.GENERALIZED_STRAINS, v);
 	IMatrix aux = this.mountCs();
 	return aux.mul(v);
@@ -113,7 +117,8 @@ public class CrossSection extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#update()
      */
-    public void update(){
+    @Override
+	public void update(){
 	this.getRepresentation().getPreviousVariables().put(this.GENERALIZED_STRAINS, this.getRepresentation().getConstitutiveVariables().get(this.GENERALIZED_STRAINS));
 	ListIterator<MaterialPoint> mps = materialPoints.listIterator();
 	while(mps.hasNext()) {
@@ -125,7 +130,8 @@ public class CrossSection extends Degeneration {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#init()
      */
-    public void init() {
+    @Override
+	public void init() {
 	this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
 	this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(1));
 	this.getRepresentation().getPreviousVariables().put(this.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));

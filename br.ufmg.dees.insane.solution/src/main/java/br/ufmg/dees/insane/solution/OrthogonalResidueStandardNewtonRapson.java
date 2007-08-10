@@ -40,7 +40,8 @@ public class OrthogonalResidueStandardNewtonRapson extends StandardNewtonRapson 
 		this.dXmax = dXmax;
 	}
 	
-	 public void assignStepState(double lambda){
+	 @Override
+	public void assignStepState(double lambda){
 	 	this.dIncFactor = lambda;
 	 	incX.scale(this.dIncFactor, dxp);
 	 	this.correct(incX);
@@ -58,7 +59,8 @@ public class OrthogonalResidueStandardNewtonRapson extends StandardNewtonRapson 
     	assembler.setXu(x);	
     }
 	 
-	 public IVector getUnbalancedX() throws MismatchedSizeException, Exception{
+	 @Override
+	public IVector getUnbalancedX() throws MismatchedSizeException, Exception{
     	f=assembler.getFp();
     	IVector aux1 = new IVector (numEq);
     	aux1.sub(r,f);
@@ -91,6 +93,7 @@ public class OrthogonalResidueStandardNewtonRapson extends StandardNewtonRapson 
     	return this.dIncFactor;
     }
 	
+	@Override
 	public void execute() throws Exception{    	
     	this.numEq = assembler.getSizeOfXu();
         this.incX = new IVector(numEq);

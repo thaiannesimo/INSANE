@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 
 
 /**
- * A classe RotacaoEmX descreve a rotaçao de figuras geometricas em torno do eixo  x.
+ * A classe RotacaoEmX descreve a rotaï¿½ao de figuras geometricas em torno do eixo  x.
  * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
@@ -43,7 +43,8 @@ public class RotationInX extends Transformation{
         this.angulo = angulo;
     }
 
-    public IMatrix getMatrix(){
+    @Override
+	public IMatrix getMatrix(){
        IMatrix t = new IMatrix(4,4);
        t.setElement(0, 0, 1);
        t.setElement(1, 1, Math.cos(Math.toRadians(angulo)));

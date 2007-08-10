@@ -55,7 +55,7 @@ public class XYPlotView extends IView implements Serializable{
 	public XYPlotView(InternalInterfaceXYPlot parent){
 		this.parent = parent;
 		super.setViewState(new XYPlotViewState());
-		super.setDrawingArea(new DrawingArea((IView)this));
+		super.setDrawingArea(new DrawingArea(this));
 		super.setController(new XYPlotController(this));
 	}
 
@@ -67,6 +67,7 @@ public class XYPlotView extends IView implements Serializable{
 		this.parent = (InternalInterfaceXYPlot)par;
 	}
 
+	@Override
 	public void setCoord(String x, String y){
 		this.parent.setCoord(x, y);
 	}

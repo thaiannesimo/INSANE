@@ -69,9 +69,9 @@ public class LoftingToLagranT extends Lofting{
 			aux2 = aux2 - aux1;
 		}
 		
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete();
-		GPoint[] curve2 = ((GCurve)curves.get(1)).getDiscrete();
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete();
+		GPoint[] curve2 = curves.get(1).getDiscrete();
 		
 		int nPoints1 = curve1.length;
 		
@@ -94,8 +94,8 @@ public class LoftingToLagranT extends Lofting{
 //*****************************************************************************
 	
 	private void conectivite(){
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete();
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete();
 		int nPoints1 = curve1.length;
 		
 		int aux1 = 0;
@@ -120,10 +120,10 @@ public class LoftingToLagranT extends Lofting{
 		for (int i = 0; i < nElements2; i++) {
 			for (int j = 0; j < nElements1; j++) {
 				int no;
-				corner[0] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+1 - 1 );
-				corner[1] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+nPointsElementSide - 1 );
-				corner[2] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+nPointsElementSide - 1 );
-				corner[3] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+1 - 1 );
+				corner[0] = nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+1 - 1 );
+				corner[1] = nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+nPointsElementSide - 1 );
+				corner[2] = nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+nPointsElementSide - 1 );
+				corner[3] = nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+1 - 1 );
 				double distance1 = corner[0].distance(corner[2]);
 				double distance2 = corner[1].distance(corner[3]);
 				//	algoritimo para gerar o contorno do elemento no sentido anti-horario
@@ -134,19 +134,19 @@ public class LoftingToLagranT extends Lofting{
 					// lado inferior
 					for (int k = 1; k <= nPointsElementSide; k++) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+k - 1 );
+						bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+k - 1 );
 					}
 					xx1 = bound[no].getX();
 					yy1 = bound[no].getY();
 					// diagonal "\"
 					for (int k = (nPointsElementSide-2); k >= 0; k--) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+1+(1+nPoints1)*k - 1 );
+						bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+1+(1+nPoints1)*k - 1 );
 					}
 					// lado esquerdo
 					for (int k = 1; k <= (nPointsElementSide-2); k++) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*j+(nPoints1)*(k-1)+1 - 1 );
+						bound[no] = nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*j+(nPoints1)*(k-1)+1 - 1 );
 					}
 					
 					//	algoritimo para gerar a conectividade do elemento
@@ -154,7 +154,7 @@ public class LoftingToLagranT extends Lofting{
 					for (int m = 1; m <= nPointsElementSide; m++) {
 						for (int n = 1; n <= m; n++) {
 							no++;
-							conec[no] = (MapNode)nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+(m-1)*nPoints1+(n-1)+1 - 1 );
+							conec[no] = nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+(m-1)*nPoints1+(n-1)+1 - 1 );
 						}
 					}
 					MapElement me1 = new MapElement(element, conec, bound);
@@ -166,14 +166,14 @@ public class LoftingToLagranT extends Lofting{
 					// lado superior
 					for (int k = nPointsElementSide; k > 0; k--) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+k - 1 );
+						bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+k - 1 );
 					}
 					xx2 = bound[no].getX();
 					yy2 = bound[no].getY();
 					// diagonal "\"
 					for (int k = 1; k <= (nPointsElementSide-1); k++) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+1+(1+nPoints1)*k - 1 );
+						bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+1+(1+nPoints1)*k - 1 );
 						
 						if (linearDivisor) {
 							double vv = (double)(k)/(nPointsElementSide-1);
@@ -185,7 +185,7 @@ public class LoftingToLagranT extends Lofting{
 					// lado direito
 					for (int k = (nPointsElementSide-2); k >= 1; k--) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*(j+1)+(nPoints1)*(k-1)+1 - 1 );
+						bound[no] = nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*(j+1)+(nPoints1)*(k-1)+1 - 1 );
 					}
 					
 					//	algoritimo para gerar a conectividade do elemento
@@ -193,7 +193,7 @@ public class LoftingToLagranT extends Lofting{
 					for (int m = nPointsElementSide; m >= 1; m--) {
 						for (int n = m; n <= nPointsElementSide; n++) {
 							no++;
-							conec[no] = (MapNode)nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+(m-1)*nPoints1+(n-1)+1 - 1 );
+							conec[no] = nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+(m-1)*nPoints1+(n-1)+1 - 1 );
 						}
 					}
 					MapElement me2 = new MapElement(element, conec, bound);
@@ -207,7 +207,7 @@ public class LoftingToLagranT extends Lofting{
 					// lado superior
 					for (int k = nPointsElementSide; k > 0; k--) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+k - 1 );
+						bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+k - 1 );
 						if (k == nPointsElementSide) {
 							xx1 = bound[no].getX();
 							yy1 = bound[no].getY();
@@ -216,12 +216,12 @@ public class LoftingToLagranT extends Lofting{
 					// lado esquerdo
 					for (int k = 1; k <= (nPointsElementSide-2); k++) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*j+(nPoints1)*(k-1)+1 - 1 );
+						bound[no] = nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*j+(nPoints1)*(k-1)+1 - 1 );
 					}
 					// diagonal "/"
 					for (int k = (nPointsElementSide-1); k > 0; k--) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*(j+1)+1+(nPoints1-1)*k - 1 );
+						bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*(j+1)+1+(nPoints1-1)*k - 1 );
 						
 					}
 					
@@ -230,7 +230,7 @@ public class LoftingToLagranT extends Lofting{
 					for (int m = nPointsElementSide; m >= 1; m--) {
 						for (int n = 1; n <= m; n++) {
 							no++;
-							conec[no] = (MapNode)nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+(nPointsElementSide-m)*nPoints1+(n-1)+1 - 1 );
+							conec[no] = nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+(nPointsElementSide-m)*nPoints1+(n-1)+1 - 1 );
 						}
 					}
 					MapElement me1 = new MapElement(element, conec, bound);
@@ -242,7 +242,7 @@ public class LoftingToLagranT extends Lofting{
 					// lado inferior
 					for (int k = 1; k <= nPointsElementSide; k++) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+k - 1 );
+						bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+k - 1 );
 						if (k == 1) {
 							xx2 = bound[no].getX();
 							yy2 = bound[no].getY();
@@ -251,12 +251,12 @@ public class LoftingToLagranT extends Lofting{
 					// lado direito
 					for (int k = (nPointsElementSide-2); k >= 1; k--) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*(j+1)+(nPoints1)*(k-1)+1 - 1 );
+						bound[no] = nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*(j+1)+(nPoints1)*(k-1)+1 - 1 );
 					}
 					// diagonal "/"
 					for (int k = 0; k <= (nPointsElementSide-2); k++) {
 						no++;
-						bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+nPointsElementSide+(nPoints1-1)*k - 1 );
+						bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+nPointsElementSide+(nPoints1-1)*k - 1 );
 						
 						if (linearDivisor && (k > 0) ) {
 							double vv = (double)k/(nPointsElementSide-1);
@@ -271,7 +271,7 @@ public class LoftingToLagranT extends Lofting{
 					for (int m = 1; m <= nPointsElementSide; m++) {
 						for (int n = 1; n <= m; n++) {
 							no++;
-							conec[no] = (MapNode)nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+(m-1)*nPoints1+(nPointsElementSide-m)+n - 1 );
+							conec[no] = nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+(m-1)*nPoints1+(nPointsElementSide-m)+n - 1 );
 						}
 					}
 					MapElement me2 = new MapElement(element, conec, bound);

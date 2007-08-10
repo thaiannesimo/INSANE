@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -60,7 +59,7 @@ public class MoveNodesCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected = new ArrayList();
+    private ArrayList<Object> selected = new ArrayList<Object>();
     ArrayList<Vertex> vertexMoved = new ArrayList<Vertex>();
     private double dx, dy, dz;
     private ResourceBundle bundle;
@@ -104,7 +103,7 @@ public class MoveNodesCommand implements Command, Cloneable {
     		
     			for (int i=0; i<selected.size(); i++)
     			{
-    				obj = (Object)selected.get(i);
+    				obj = selected.get(i);
     				if (obj instanceof Vertex)
     					this.moveVertex((Vertex)obj);
     			}
@@ -136,9 +135,9 @@ public class MoveNodesCommand implements Command, Cloneable {
     	pIni = v.getCoords();
     	pNew = this.changePointCoords(pIni);
     	
-    	// verifica se já existe um vértice naquela posição
+    	// verifica se jï¿½ existe um vï¿½rtice naquela posiï¿½ï¿½o
     	pView = InquiryView.getPointTransformed(intFrame.getView(), pNew);
-		obj = (Object)controller.getRepresents(pView);
+		obj = controller.getRepresents(pView);
 		if ((obj == null) || (obj instanceof Edge))
 		{
 			this.filterCurves(v);
@@ -162,7 +161,7 @@ public class MoveNodesCommand implements Command, Cloneable {
 	/** Filters the edges that share a vertex and represents a curve. */
 	public void filterCurves(Vertex v)
 	{
-		HalfEdgePrepModel modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+		HalfEdgePrepModel modelHE = (this.intFrame.getModel()).getDataStructure();
 		curveList = modelHE.getCurveListAtVertex(v);
 		if (!curveList.isEmpty())
 			{ oldCurveList = CurveTools.makeCopyOfTheCurves(curveList); }
@@ -216,7 +215,8 @@ public class MoveNodesCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-    @SuppressWarnings("unchecked")
+    @Override
+	@SuppressWarnings("unchecked")
 	public Object clone() {
         try {
         	MoveNodesCommand cmd = (MoveNodesCommand)super.clone();

@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.util.IMatrix;
  */
 public class Carbinet extends Oblique{
 	
+	@Override
 	public IMatrix getMatrix(){
 		return null;
 	}

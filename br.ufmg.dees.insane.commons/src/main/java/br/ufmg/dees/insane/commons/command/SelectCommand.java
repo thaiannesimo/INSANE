@@ -43,7 +43,7 @@ public class SelectCommand implements Command {
 	private InternalInterface parent;
 
 	public SelectCommand(InternalInterface parent) {
-		this.parent = (InternalInterface)parent;
+		this.parent = parent;
 	}
 
 	public void execute() {

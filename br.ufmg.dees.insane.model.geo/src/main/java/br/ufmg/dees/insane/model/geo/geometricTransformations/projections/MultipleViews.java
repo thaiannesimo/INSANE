@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.util.IMatrix;
  */
 public class MultipleViews extends Ortographics{
 	
+	@Override
 	public IMatrix getMatrix(){
 		return null;
 	}

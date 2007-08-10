@@ -101,7 +101,7 @@ public class OpenCommand implements Command {
     			}
     			else
     			{
-    				// {"cmdOpen_msg2", "O arquivo"},  {"cmdOpen_msg5", "não existe."},
+    				// {"cmdOpen_msg2", "O arquivo"},  {"cmdOpen_msg5", "nï¿½o existe."},
     				JOptionPane.showMessageDialog(frame, 
     						bundle.getString("cmdOpen_msg2") + " \"" + fileChooser.getSelectedFile().getPath() + "\" " 
     						+ bundle.getString("cmdOpen_msg5"), bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
@@ -119,7 +119,7 @@ public class OpenCommand implements Command {
     	catch (Exception exc) 
     	{
     		Toolkit.getDefaultToolkit().beep();
-    		// {"cmdOpen_msg4", "O arquivo não pode ser aberto."},
+    		// {"cmdOpen_msg4", "O arquivo nï¿½o pode ser aberto."},
     		JOptionPane.showMessageDialog(frame, bundle.getString("cmdOpen_msg4"), 
     				bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
     	}
@@ -130,10 +130,10 @@ public class OpenCommand implements Command {
     		GeoPrepModel model_to_open = (GeoPrepModel)objAux;
     		Boolean modelIsOpen = false;
 
-    		ListIterator it = ModelList.modelList.listIterator();
+    		ListIterator<GeoPrepModel> it = ModelList.modelList.listIterator();
     		while (it.hasNext())
     		{
-    			mdl_opened = (GeoPrepModel)it.next();
+    			mdl_opened = it.next();
     			if (model_to_open.getName().equals(mdl_opened.getName()) == true)
     			{
     				modelIsOpen = true;
@@ -165,7 +165,7 @@ public class OpenCommand implements Command {
     		}
     		else
     		{
-    			// {"cmdOpen_msg2", "O arquivo"},  {"cmdOpen_msg3", "já está aberto."},
+    			// {"cmdOpen_msg2", "O arquivo"},  {"cmdOpen_msg3", "jï¿½ estï¿½ aberto."},
     			String message = bundle.getString("cmdOpen_msg2") + "  [  " + model_to_open.getName() + "  ]  " + bundle.getString("cmdOpen_msg3");
     			frame.getStatusBar().addText(message);
     			JOptionPane.showMessageDialog(frame, message, 

@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.shape.MZC;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A test of class MZCProblemDriver.

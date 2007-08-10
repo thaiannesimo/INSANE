@@ -35,7 +35,7 @@ public class GCurve implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
     private int label = 0;
-    private ArrayList primitives = new ArrayList();
+    private ArrayList<Object> primitives = new ArrayList<Object>();
 	private Point2D firstPoint;
 	private Point2D endPoint;
 	private GPoint[] discrete;
@@ -54,10 +54,11 @@ public class GCurve implements Serializable {
 	
 //*****************************************************************************
 	
-    public GCurve(int x, ArrayList y) {
-	this.label = x;
-	this.primitives = (ArrayList)y.clone();
-	this.discrete();
+    @SuppressWarnings("unchecked")
+	public GCurve(int x, ArrayList<Object> y) {
+    	this.label = x;
+		this.primitives = (ArrayList<Object>)y.clone();
+		this.discrete();
     }
 	
 //*****************************************************************************
@@ -74,7 +75,7 @@ public class GCurve implements Serializable {
 	
 //*****************************************************************************
 	
-    public List getPrimitives( ) {
+    public List<Object> getPrimitives( ) {
         return primitives;
     }
 	
@@ -108,7 +109,7 @@ public class GCurve implements Serializable {
 		int NPoints = discret.length;
 		this.discrete = new GPoint[NPoints];
 		for (int i = 0; i<NPoints; i++) {
-			this.discrete[i] = (GPoint)discret[i];
+			this.discrete[i] = discret[i];
 		}
     }
 	
@@ -116,8 +117,8 @@ public class GCurve implements Serializable {
 	
 	private void discrete( ) {
 		int np = 0;
-		List prs = this.getPrimitives();
-		ListIterator primitives = prs.listIterator();
+		List<Object> prs = this.getPrimitives();
+		ListIterator<Object> primitives = prs.listIterator();
 		while(primitives.hasNext()) {
 			Object primitive = primitives.next();
 			if (primitive instanceof GPoint) {

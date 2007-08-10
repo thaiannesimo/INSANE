@@ -55,13 +55,14 @@ public class LoftingRegionDraw extends RegionDraw {
      *
      * @see   java.awt.Graphics
      */
+	@Override
 	public void draw(Graphics2D g2) {
 		GeneralPath region = new GeneralPath();
 		Point p1, p2, p3;
 		GRegion rg = (GRegion)getRepresents();
-		ListIterator curves = rg.getCurves().listIterator();
+		ListIterator<GCurve> curves = rg.getCurves().listIterator();
 		
-		GCurve gcv = (GCurve)curves.next();
+		GCurve gcv = curves.next();
 		p1 = da.getViewPoint(gcv.getFirstPoint());
 		float x4 = (float)p1.getX();
 		float y4 = (float)p1.getY();
@@ -69,7 +70,7 @@ public class LoftingRegionDraw extends RegionDraw {
 		int x = (int)x4;
 		int y = (int)y4;
 		int np = 1;
-		ListIterator primitives = gcv.getPrimitives().listIterator();
+		ListIterator<Object> primitives = gcv.getPrimitives().listIterator();
 		while(primitives.hasNext()) {
 			Object obj = primitives.next();
 			if (obj instanceof GPoint) {
@@ -123,7 +124,7 @@ public class LoftingRegionDraw extends RegionDraw {
 			}
        	}
 		
-		gcv = (GCurve)curves.next();
+		gcv = curves.next();
 		p1 = da.getViewPoint(gcv.getEndPoint());
 		x4 = (float)p1.getX();
 		y4 = (float)p1.getY();
@@ -186,8 +187,8 @@ public class LoftingRegionDraw extends RegionDraw {
        	}
 		region.closePath();
 		g2.fill(region);
-		mediumX = (int)(x/np) - 5;
-		mediumY = (int)(y/np) + 5;
+		mediumX = (x/np) - 5;
+		mediumY = (y/np) + 5;
 		
 		Color currentColor = g2.getColor();
 		if (isSelected()) {
@@ -203,18 +204,19 @@ public class LoftingRegionDraw extends RegionDraw {
 	
 //*****************************************************************************
 	
+	@Override
 	public void drawBoundary(Graphics2D g2) {
 		Point p1, p2, p3;
 		GRegion rg = (GRegion)getRepresents();
-		ListIterator curves = rg.getCurves().listIterator();
+		ListIterator<GCurve> curves = rg.getCurves().listIterator();
 		while(curves.hasNext()) {
-			GCurve gcv = (GCurve)curves.next();
+			GCurve gcv = curves.next();
 			GeneralPath curve = new GeneralPath();
 			p1 = da.getViewPoint(gcv.getFirstPoint());
 			float x4 = (float)p1.getX();
 			float y4 = (float)p1.getY();
 			curve.moveTo(x4,y4);
-			ListIterator primitives = gcv.getPrimitives().listIterator();
+			ListIterator<Object> primitives = gcv.getPrimitives().listIterator();
 			while(primitives.hasNext()) {
 				Object obj = primitives.next();
 				if (obj instanceof GPoint) {
@@ -266,18 +268,19 @@ public class LoftingRegionDraw extends RegionDraw {
 	 *
 	 * @return the draw bounds
 	 */
+	@Override
 	public GeneralPath getRegion() {
 		GeneralPath region = new GeneralPath();
 		Point p1, p2, p3;
 		GRegion rg = (GRegion)getRepresents();
-		ListIterator curves = rg.getCurves().listIterator();
+		ListIterator<GCurve> curves = rg.getCurves().listIterator();
 		
-		GCurve gcv = (GCurve)curves.next();
+		GCurve gcv = curves.next();
 		p1 = da.getViewPoint(gcv.getFirstPoint());
 		float x4 = (float)p1.getX();
 		float y4 = (float)p1.getY();
 		region.moveTo(x4,y4);
-		ListIterator primitives = gcv.getPrimitives().listIterator();
+		ListIterator<Object> primitives = gcv.getPrimitives().listIterator();
 		while(primitives.hasNext()) {
 			Object obj = primitives.next();
 			if (obj instanceof GPoint) {
@@ -319,7 +322,7 @@ public class LoftingRegionDraw extends RegionDraw {
 			}
        	}
 		
-		gcv = (GCurve)curves.next();
+		gcv = curves.next();
 		p1 = da.getViewPoint(gcv.getEndPoint());
 		x4 = (float)p1.getX();
 		y4 = (float)p1.getY();

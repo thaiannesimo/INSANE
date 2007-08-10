@@ -33,6 +33,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Frame;
 import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -92,13 +93,14 @@ public class DesktopXYPlot extends JFrame implements ActionListener {
 			
         this.setTitle("INSANE XYPlot " + this.getProperties().getVersion());
         this.setSize(Toolkit.getDefaultToolkit().getScreenSize().width - 100, Toolkit.getDefaultToolkit().getScreenSize().height-100);
-        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        this.setExtendedState(Frame.MAXIMIZED_BOTH);
          
         this.setFonts();
 		this.getContentPane().setLayout(new BorderLayout());
 		this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		this.addWindowListener(new WindowAdapter() {
-		    public void windowClosing(WindowEvent e) {
+		    @Override
+			public void windowClosing(WindowEvent e) {
 		        System.exit(JFrame.EXIT_ON_CLOSE);
 		    }
 		} );
@@ -214,7 +216,7 @@ public class DesktopXYPlot extends JFrame implements ActionListener {
 		F.setVisible(true);
 		F.setIconifiable(true);
 		F.setPreferredSize(new Dimension(desktop.getWidth(),desktop.getHeight()));
-		F.setSize(new Dimension((int)(this.getWidth()),(int)(this.getHeight()-30)));
+		F.setSize(new Dimension((this.getWidth()),(this.getHeight()-30)));
 		F.setResizable(true);
 		F.setMaximizable(true);
 	

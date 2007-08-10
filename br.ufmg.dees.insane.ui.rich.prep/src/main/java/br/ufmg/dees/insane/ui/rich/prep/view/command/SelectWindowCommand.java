@@ -132,10 +132,10 @@ public class SelectWindowCommand implements Command {
     	// verifica os vertices dentro da janela.
     	if (state.getVertexViewState().isSelectable())
     	{
-    		ListIterator itrP = pointsDrawList.listIterator();
+    		ListIterator<Draw> itrP = pointsDrawList.listIterator();
     		while (itrP.hasNext())
     		{
-    			draw = (Draw)itrP.next();
+    			draw = itrP.next();
     			if (rec2d.contains(draw.getLocation()))
     			{
     				if (draw.isSelected())
@@ -151,10 +151,10 @@ public class SelectWindowCommand implements Command {
     	if (state.getEdgeViewState().isSelectable())
     	{
     		Line2D ln2d;
-    		ListIterator itrL = linesDrawList.listIterator();
+    		ListIterator<Draw> itrL = linesDrawList.listIterator();
     		while (itrL.hasNext())
     		{
-    			draw = (Draw)itrL.next();
+    			draw = itrL.next();
     			ln2d = new Line2D.Double(new Point2D.Double(((LineDraw)draw).getX1(),((LineDraw)draw).getY1()),
     					new Point2D.Double(((LineDraw)draw).getX2(),((LineDraw)draw).getY2()));
     			if (rec2d.intersectsLine(ln2d) == true)	
@@ -174,16 +174,16 @@ public class SelectWindowCommand implements Command {
     	{
     		Point p;
     		int nPoints;
-    		ListIterator itrF = facesDrawList.listIterator();
+    		ListIterator<Draw> itrF = facesDrawList.listIterator();
     		while (itrF.hasNext())
     		{
     			nPoints = 0;
-    			draw = (Draw)itrF.next();
+    			draw = itrF.next();
     			ArrayList<Point> faceViewPoints = new ArrayList<Point>();
     			faceViewPoints = ((AreaGPDraw)draw).getPoints();
     			for (int i=0; i<faceViewPoints.size(); i++)
     			{
-    				p = (Point)faceViewPoints.get(i);
+    				p = faceViewPoints.get(i);
     				if (rec2d.contains(p)) { nPoints++; }
     			}
 

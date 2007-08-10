@@ -29,6 +29,7 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view;
 
+import java.awt.Color;
 import java.io.Serializable;
 import java.util.LinkedList;
 
@@ -78,8 +79,8 @@ public class ScaleColorsViewState extends ViewState implements Serializable {
     	
     }
 
-	public LinkedList getColorsPalette() {
-        LinkedList colorsPalette = new LinkedList();
+	public LinkedList<Color> getColorsPalette() {
+        LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		if(palette.equals("BWR32Colors")){
 			if(isTransparent){
 				colorsPalette = ColorsPalette.colorsPaletteBWR32Trans();

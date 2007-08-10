@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 public class TwoVanishingPoint extends Perspective
 {
 	
+	@Override
 	public IMatrix getMatrix()
 	{
 		return null;

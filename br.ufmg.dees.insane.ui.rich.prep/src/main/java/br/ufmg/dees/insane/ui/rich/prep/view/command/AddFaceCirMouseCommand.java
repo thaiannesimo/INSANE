@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -82,7 +81,7 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 		this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
 	}
@@ -154,12 +153,12 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 			if (removeVtemp) { controller.remove(vTemp); }
 		
 			
-			// criação da aresta circular
+			// criaï¿½ï¿½o da aresta circular
 			OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 			edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
 			
 			
-			// criação da face
+			// criaï¿½ï¿½o da face
         	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
         	heList.add(edgeCurve.getLeftHalfEdge());
         	
@@ -232,6 +231,7 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 // *****************************************************************************
 	
 	/** The clone method */
+	@Override
 	@SuppressWarnings("unchecked")
 	public Object clone()
 	{

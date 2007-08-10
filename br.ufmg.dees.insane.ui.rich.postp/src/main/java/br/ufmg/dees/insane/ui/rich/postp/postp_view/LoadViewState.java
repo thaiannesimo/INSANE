@@ -123,18 +123,22 @@ public class LoadViewState extends ViewState implements Serializable {
 		this.stepLoaded = stepLoaded;
 	}
 
+	@Override
 	public String getPath() {
 		return path;
 	}
 
+	@Override
 	public void setPath(String path) {
 		this.path = path;
 	}
 
+	@Override
 	public String getName() {
 		return name;
 	}
 
+	@Override
 	public void setName(String name) {
 		this.name = name;
 	}

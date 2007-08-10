@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.geo.geometricTransformations.transformations;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
- * A classe RotacaoEmY descreve a rotaçao de figuras geometricas em torno do eixo  y.
+ * A classe RotacaoEmY descreve a rotaï¿½ao de figuras geometricas em torno do eixo  y.
  * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 
@@ -42,7 +42,8 @@ public class RotationInY extends Transformation{
         this.angulo = angulo;
    }
 
-    public IMatrix getMatrix(){
+    @Override
+	public IMatrix getMatrix(){
         IMatrix t = new IMatrix(4,4);
         t.setElement(0, 0, Math.cos(Math.toRadians(angulo)));
         t.setElement(0, 2, -Math.sin(Math.toRadians(angulo)));

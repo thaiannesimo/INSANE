@@ -124,9 +124,9 @@ public class XYPlot implements Serializable{
 	 */	
 	public void remove(ISequence aSequence){
 		ISequence sqc;
-		ListIterator seq = sequencesList.listIterator();
+		ListIterator<ISequence> seq = sequencesList.listIterator();
 		while (seq.hasNext()) {
-			sqc = (ISequence)seq.next();
+			sqc = seq.next();
 			if (sqc.equals(aSequence)){
 				seq.remove();
 			}
@@ -148,7 +148,7 @@ public class XYPlot implements Serializable{
 	 *  @return The sequence specified.
 	 */
 	public ISequence getSequence(int index) {
-		return (ISequence)sequencesList.get(index);
+		return sequencesList.get(index);
 	}
 	
 	/** Sets the sequence at the specified position in this sequencesList.
@@ -167,9 +167,9 @@ public class XYPlot implements Serializable{
 	public int indexOf(ISequence aSeq) {
 		int index = -1;
 		ISequence sqc;
-		ListIterator seq = sequencesList.listIterator();
+		ListIterator<ISequence> seq = sequencesList.listIterator();
 		while (seq.hasNext()) {
-			sqc = (ISequence)seq.next();
+			sqc = seq.next();
 			if (sqc.equals(aSeq)){
 				index = sequencesList.indexOf(sqc);
 			}
@@ -220,9 +220,9 @@ public class XYPlot implements Serializable{
 	 */	
 	public void remove(Axis aAxis){
 		Axis xyz;
-		ListIterator axs = axisList.listIterator();
+		ListIterator<Axis> axs = axisList.listIterator();
 		while (axs.hasNext()) {
-			xyz = (Axis)axs.next();
+			xyz = axs.next();
 			if (xyz.equals(aAxis)){
 				axs.remove();
 			}
@@ -235,7 +235,7 @@ public class XYPlot implements Serializable{
 	 *  @return The axis specified.
 	 */
 	public Axis getAxis(int index) {
-		return (Axis)axisList.get(index);
+		return axisList.get(index);
 	}
 	
 	/** Sets the axis at the specified position in this axisList.

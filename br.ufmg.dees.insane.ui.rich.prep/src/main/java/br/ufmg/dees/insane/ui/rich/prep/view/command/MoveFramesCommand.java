@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -62,7 +61,7 @@ public class MoveFramesCommand implements Command, Cloneable {
 	private InternalInterfacePrep intFrame;
 	private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected = new ArrayList();
+    private ArrayList<Object> selected = new ArrayList<Object>();
     private double deltaX, deltaY, deltaZ;
     private ResourceBundle bundle;
     private ArrayList<Vertex> vertexList;
@@ -108,7 +107,7 @@ public class MoveFramesCommand implements Command, Cloneable {
     			// guarda os v�rtices selecionados em uma lista.
     			for (int i=0; i<selected.size(); i++)
     			{
-    				obj = (Object)selected.get(i);
+    				obj = selected.get(i);
     				if (obj instanceof Edge)
     				{
     					this.moveEdge((Edge)obj);
@@ -205,7 +204,7 @@ public class MoveFramesCommand implements Command, Cloneable {
 	/** Filters the edges that share a vertex and represents a curve. */
 	public void filterCurves(Vertex v)
 	{
-		HalfEdgePrepModel modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+		HalfEdgePrepModel modelHE = (this.intFrame.getModel()).getDataStructure();
 		curveList = modelHE.getCurveListAtVertex(v);
 	}      
 
@@ -262,7 +261,8 @@ public class MoveFramesCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-    @SuppressWarnings("unchecked")
+    @Override
+	@SuppressWarnings("unchecked")
 	public Object clone() {
         try {
         	MoveFramesCommand cmd = (MoveFramesCommand)super.clone();

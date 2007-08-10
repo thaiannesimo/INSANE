@@ -45,7 +45,7 @@ public class GraphicSettingsCommand implements Command {
 
 	/** Creates new MeshStateListCommand */
 	public GraphicSettingsCommand(InternalInterfacePostp parent) {
-		this.intFrame = (InternalInterfacePostp)parent;
+		this.intFrame = parent;
 	}
 
 	public void execute() {

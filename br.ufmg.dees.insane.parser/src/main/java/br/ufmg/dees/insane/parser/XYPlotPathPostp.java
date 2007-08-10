@@ -8,7 +8,6 @@ import java.util.Observer;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.xyplot.xyplot_model.Axis;
 import br.ufmg.dees.insane.xyplot.xyplot_model.ISequence;
@@ -106,11 +105,11 @@ public class XYPlotPathPostp extends Observable implements Observer {
 		double xp = 0.0;
 		
 		if(yValueLabel=="FinalLoadFactor"){
-			yp = (Double)((StepPostp)postpModelMesh.getStepList().get(0)).getStepValue("FinalLoadFactor");
+			yp = (postpModelMesh.getStepList().get(0)).getStepValue("FinalLoadFactor");
 		}else{
-			if(((StepPostp)postpModelMesh.getStepList().get(0)).getGeoPostpModelList().get(0)
+			if((postpModelMesh.getStepList().get(0)).getGeoPostpModelList().get(0)
 					.getPointModel(nodeLabel).getValues().containsKey(yValueLabel)){
-				yp = (Double)((StepPostp)postpModelMesh.getStepList().get(0)).getGeoPostpModelList().get(0)
+				yp = (Double)(postpModelMesh.getStepList().get(0)).getGeoPostpModelList().get(0)
 				.getPointModel(nodeLabel).getValue(yValueLabel);
 			}else{
 				yp = 0.0;
@@ -118,11 +117,11 @@ public class XYPlotPathPostp extends Observable implements Observer {
 		}
 		
 		if(xValueLabel=="FinalLoadFactor"){
-			xp = (Double)((StepPostp)postpModelMesh.getStepList().get(0)).getStepValue("FinalLoadFactor");
+			xp = (postpModelMesh.getStepList().get(0)).getStepValue("FinalLoadFactor");
 		}else{
-			if(((StepPostp)postpModelMesh.getStepList().get(0)).getGeoPostpModelList().get(0)
+			if((postpModelMesh.getStepList().get(0)).getGeoPostpModelList().get(0)
 					.getPointModel(nodeLabel).getValues().containsKey(xValueLabel)){
-				xp = (Double)((StepPostp)postpModelMesh.getStepList().get(0)).getGeoPostpModelList().get(0)
+				xp = (Double)(postpModelMesh.getStepList().get(0)).getGeoPostpModelList().get(0)
 				.getPointModel(nodeLabel).getValue(xValueLabel);
 			}else{
 				xp = 0.0;

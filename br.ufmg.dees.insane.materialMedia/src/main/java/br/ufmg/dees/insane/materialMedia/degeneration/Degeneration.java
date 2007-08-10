@@ -153,7 +153,7 @@ public class Degeneration implements Serializable{
      *@return A materialpoint of this Degeneration.
      */
     public MaterialPoint getMaterialPoint(int i){
-	return (MaterialPoint)this.materialPoints.get(i);
+	return this.materialPoints.get(i);
     }
 
     public Material getMaterial(){

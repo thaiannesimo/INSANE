@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.util.IMatrix;
  */
 public class Cavaleira extends Oblique{
 	
+	@Override
 	public IMatrix getMatrix(){
 		return null;
 	}

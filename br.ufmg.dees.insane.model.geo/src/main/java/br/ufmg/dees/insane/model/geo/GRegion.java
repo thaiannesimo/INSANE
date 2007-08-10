@@ -33,8 +33,8 @@ public class GRegion implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
     private int label = 0;
-	private List curves = new ArrayList();
-	private ArrayList elements = new ArrayList();
+	private List<GCurve> curves = new ArrayList<GCurve>();
+	private ArrayList<Object> elements = new ArrayList<Object>();
 	private GPoint firstPoint;
 	
 //*****************************************************************************
@@ -51,10 +51,11 @@ public class GRegion implements Serializable {
 	
 //*****************************************************************************
 	
-	public GRegion(int x, ArrayList y) {
+	@SuppressWarnings("unchecked")
+	public GRegion(int x, ArrayList<GCurve> y) {
 		this.label = x;
-		this.curves = (ArrayList)y.clone();
-		this.firstPoint = (GPoint)( ((GCurve)curves.get(0)).getFirstPoint() );
+		this.curves = (ArrayList<GCurve>)y.clone();
+		this.firstPoint = (GPoint)( curves.get(0).getFirstPoint() );
 	}
 	
 //*****************************************************************************
@@ -77,19 +78,19 @@ public class GRegion implements Serializable {
 	
 //*****************************************************************************
 	
-    public List getCurves( ) {
+    public List<GCurve> getCurves( ) {
         return curves;
     }
 	
 //*****************************************************************************
 	
-    public ArrayList getElements( ) {
+    public ArrayList<Object> getElements( ) {
         return elements;
     }
     
 //*****************************************************************************
 	
-    public void setElements(ArrayList els) {
+    public void setElements(ArrayList<Object> els) {
         this.elements = els;
     }
 	

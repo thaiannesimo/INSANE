@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -59,7 +58,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected = new ArrayList();
+    private ArrayList<Object> selected = new ArrayList<Object>();
     private ArrayList<Vertex> vertexAdded;
     private ArrayList<Edge> edgesAdded;
     private ArrayList<Edge> edgesRemoved;
@@ -85,7 +84,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     	Object obj;
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         this.vertexAdded = new ArrayList<Vertex>();
@@ -101,7 +100,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     		
 				for (int i=0; i<selected.size(); i++)
 				{
-					obj = (Object)selected.get(i);
+					obj = selected.get(i);
 					
 					if (obj instanceof Edge) 
 					{
@@ -155,13 +154,13 @@ public class DivideFrameCommand implements Command, Cloneable {
     	// cria os vï¿½rtices que dividem a aresta
 		for (int j=0; j<nParts-1; j++)
 		{
-	    	// cria as coordenadas do vértice final da nova aresta 
+	    	// cria as coordenadas do vï¿½rtice final da nova aresta 
 	    	xEnd = lastV.getCoords().x + incX;
 	    	yEnd = lastV.getCoords().y + incY;
 	    	zEnd = lastV.getCoords().z + incZ;
 	    	p3d = new IPoint3d(xEnd, yEnd, zEnd);
 	    	
-	    	// cria o novo vértice final
+	    	// cria o novo vï¿½rtice final
 			OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
 			newV = opMVFS.makeVertex(p3d);
 			
@@ -179,7 +178,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     
     private void divideAndBreak(Edge edge)
     {
-    	// prepara o operador que cria os novos vértices e as novas arestas
+    	// prepara o operador que cria os novos vï¿½rtices e as novas arestas
     	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
     	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
     	
@@ -210,7 +209,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     	// cria as novas arestas
 		for (int j=0; j<nParts-1; j++)
 		{
-	    	// cria as coordenadas do vértice final da nova aresta 
+	    	// cria as coordenadas do vï¿½rtice final da nova aresta 
 	    	xEnd = lastV.getCoords().x + incX;
 	    	yEnd = lastV.getCoords().y + incY;
 	    	zEnd = lastV.getCoords().z + incZ;
@@ -225,7 +224,7 @@ public class DivideFrameCommand implements Command, Cloneable {
 			
 			lastV = newV;
 		}
-		// cria a última aresta
+		// cria a ï¿½ltima aresta
 		newEdge = opMEV.makeEdge(lastV, vf);
 		edgesAdded.add(newEdge);
 		
@@ -245,10 +244,10 @@ public class DivideFrameCommand implements Command, Cloneable {
     	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
     	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
     	
-		// remove os vértices e as aresta criadas durante a divisï¿½o.
+		// remove os vï¿½rtices e as aresta criadas durante a divisï¿½o.
     	//if (vertexAdded.size() != 0)
     	//{
-    		// remove os vértices que foram criados para as novas arestas.
+    		// remove os vï¿½rtices que foram criados para as novas arestas.
     		for (int m=0; m<vertexAdded.size(); m++)
     		{ controller.remove(vertexAdded.get(m)); }
     	//}
@@ -284,7 +283,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     	Vertex vert;
     	Edge edge;
     	
-    	// adiciona os novos vértices
+    	// adiciona os novos vï¿½rtices
     	for (int m=0; m<vertexAdded.size(); m++)
     	{
     		vert = vertexAdded.get(m);
@@ -316,6 +315,7 @@ public class DivideFrameCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	DivideFrameCommand cmd = (DivideFrameCommand)super.clone();

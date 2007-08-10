@@ -64,6 +64,7 @@ public class QuadCurveDraw extends Draw {
 	
 //*****************************************************************************
 	
+	@Override
 	public boolean equals(Object obj) {
 		if (super.equals(obj) && obj instanceof QuadCurveDraw) {
 			QuadCurveDraw d = (QuadCurveDraw)obj;
@@ -136,12 +137,14 @@ public class QuadCurveDraw extends Draw {
 	
 //*****************************************************************************
 	
+	@Override
 	public Vector<Object> getShapes() {
 		return null;
 	}
 	
 //*****************************************************************************
 	
+	@Override
 	public double getAngle() {
 		double theta;
 		double dx = getX2() - getXCtrl();
@@ -157,6 +160,7 @@ public class QuadCurveDraw extends Draw {
 	 *
 	 * @see   java.awt.Graphics
 	 */
+	@Override
 	public void draw(Graphics2D g2) {
 		
 		int x1 = (int)getX1();
@@ -193,6 +197,7 @@ public class QuadCurveDraw extends Draw {
 	 *
 	 * @return the draw bounds
 	 */
+	@Override
 	public Rectangle getBounds() {
 		
 		int x1 = (int)getX1();
@@ -211,6 +216,7 @@ public class QuadCurveDraw extends Draw {
 	
 //*****************************************************************************
 	
+	@Override
 	public boolean contains(Point p) {
 		
 		int x1 = (int)getX1();

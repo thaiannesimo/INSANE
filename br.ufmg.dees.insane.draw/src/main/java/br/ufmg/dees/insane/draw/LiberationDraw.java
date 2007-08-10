@@ -93,6 +93,7 @@ public abstract class LiberationDraw extends Draw {
         
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
 			
 			Vector<Object> shapes = new Vector<Object>();
@@ -118,7 +119,7 @@ public abstract class LiberationDraw extends Draw {
 			shapes.add(new Line2D.Double(x+comp+2*dist, y+dist, x+comp+2*dist, y-dist));
 			
 			g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -126,7 +127,8 @@ public abstract class LiberationDraw extends Draw {
 		
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             return null;
         }
         
@@ -137,7 +139,8 @@ public abstract class LiberationDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -148,7 +151,7 @@ public abstract class LiberationDraw extends Draw {
             int W = (int)(width * scale);
             int H = (int)(width * scale);
             int h = (int)(height/6 * scale);
-            return new Rectangle((int)(x - W/2), y, W, H - h);
+            return new Rectangle((x - W/2), y, W, H - h);
         }
         
     }
@@ -185,6 +188,7 @@ public abstract class LiberationDraw extends Draw {
         
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
 			
 			Vector<Object> shapes = new Vector<Object>();
@@ -212,7 +216,7 @@ public abstract class LiberationDraw extends Draw {
 			shapes.add(new Ellipse2D.Double(x, y+(1.5*dist), dist, dist));
 			
 			g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -220,7 +224,8 @@ public abstract class LiberationDraw extends Draw {
 		
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             return null;
         }
         
@@ -231,7 +236,8 @@ public abstract class LiberationDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -242,7 +248,7 @@ public abstract class LiberationDraw extends Draw {
             int W = (int)(width * scale);
             int H = (int)(width * scale);
             int h = (int)(height/6 * scale);
-            return new Rectangle((int)(x - W/2), y, W, H - h);
+            return new Rectangle((x - W/2), y, W, H - h);
         }
         
     }
@@ -279,6 +285,7 @@ public abstract class LiberationDraw extends Draw {
         
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
 			
 			int x = this.getLocation().x;
@@ -301,7 +308,8 @@ public abstract class LiberationDraw extends Draw {
 		
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             return null;
         }
         
@@ -312,7 +320,8 @@ public abstract class LiberationDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -323,7 +332,7 @@ public abstract class LiberationDraw extends Draw {
             int W = (int)(width * scale);
             int H = (int)(width * scale);
             int h = (int)(height/6 * scale);
-            return new Rectangle((int)(x - W/2), y, W, H - h);
+            return new Rectangle((x - W/2), y, W, H - h);
         }
         
     }
@@ -360,6 +369,7 @@ public abstract class LiberationDraw extends Draw {
         
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
 			
 			Vector<Object> shapes = new Vector<Object>();
@@ -392,7 +402,7 @@ public abstract class LiberationDraw extends Draw {
 			shapes.add(new Ellipse2D.Double(x, y+(1.5*dist), dist, dist));
 			
 			g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -400,7 +410,8 @@ public abstract class LiberationDraw extends Draw {
 		
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             return null;
         }
         
@@ -411,7 +422,8 @@ public abstract class LiberationDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -422,7 +434,7 @@ public abstract class LiberationDraw extends Draw {
             int W = (int)(width * scale);
             int H = (int)(width * scale);
             int h = (int)(height/6 * scale);
-            return new Rectangle((int)(x - W/2), y, W, H - h);
+            return new Rectangle((x - W/2), y, W, H - h);
         }
         
     }
@@ -459,6 +471,7 @@ public abstract class LiberationDraw extends Draw {
         
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
 			
 			Vector<Object> shapes = new Vector<Object>();
@@ -486,7 +499,7 @@ public abstract class LiberationDraw extends Draw {
 			shapes.add(new Ellipse2D.Double(x+2*dist+comp, y-0.75*dist, 1.5*dist, 1.5*dist));
 			
 			g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -494,7 +507,8 @@ public abstract class LiberationDraw extends Draw {
 		
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             return null;
         }
         
@@ -505,7 +519,8 @@ public abstract class LiberationDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -516,7 +531,7 @@ public abstract class LiberationDraw extends Draw {
             int W = (int)(width * scale);
             int H = (int)(width * scale);
             int h = (int)(height/6 * scale);
-            return new Rectangle((int)(x - W/2), y, W, H - h);
+            return new Rectangle((x - W/2), y, W, H - h);
         }
         
     }
@@ -553,6 +568,7 @@ public abstract class LiberationDraw extends Draw {
         
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
 			
 			Vector<Object> shapes = new Vector<Object>();
@@ -582,7 +598,7 @@ public abstract class LiberationDraw extends Draw {
 			shapes.add(new Ellipse2D.Double(x+dist, y-dist, 2*dist, 2*dist));
 			
 			g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -590,7 +606,8 @@ public abstract class LiberationDraw extends Draw {
 		
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             return null;
         }
         
@@ -601,7 +618,8 @@ public abstract class LiberationDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -612,7 +630,7 @@ public abstract class LiberationDraw extends Draw {
             int W = (int)(width * scale);
             int H = (int)(width * scale);
             int h = (int)(height/6 * scale);
-            return new Rectangle((int)(x - W/2), y, W, H - h);
+            return new Rectangle((x - W/2), y, W, H - h);
         }
         
     }
@@ -649,6 +667,7 @@ public abstract class LiberationDraw extends Draw {
         
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
 			
 			Vector<Object> shapes = new Vector<Object>();
@@ -683,7 +702,7 @@ public abstract class LiberationDraw extends Draw {
 			shapes.add(new Ellipse2D.Double(x+3*dist+comp, y-0.75*dist, 1.5*dist, 1.5*dist));
 			
 			g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -691,7 +710,8 @@ public abstract class LiberationDraw extends Draw {
 		
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             return null;
         }
         
@@ -702,7 +722,8 @@ public abstract class LiberationDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -713,7 +734,7 @@ public abstract class LiberationDraw extends Draw {
             int W = (int)(width * scale);
             int H = (int)(width * scale);
             int h = (int)(height/6 * scale);
-            return new Rectangle((int)(x - W/2), y, W, H - h);
+            return new Rectangle((x - W/2), y, W, H - h);
         }
         
     }

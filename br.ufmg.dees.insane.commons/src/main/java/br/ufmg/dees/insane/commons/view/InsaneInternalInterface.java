@@ -34,6 +34,7 @@ package br.ufmg.dees.insane.commons.view;
  */
 public abstract class InsaneInternalInterface extends InternalInterface {
 	
+	@Override
 	public void updateOwner() {
 		super.updateOwner();
 		

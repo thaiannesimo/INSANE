@@ -107,7 +107,7 @@ public class ModelList implements Serializable{
 	 * The method set the field keys from the parameter keys.
 	 * @param keys The keys to set.
 	 */
-	public ArrayList getKeys() {
+	public ArrayList<String> getKeys() {
 		return this.keys;
 	}
 	
@@ -123,7 +123,7 @@ public class ModelList implements Serializable{
 	 * The method return the modelList.
 	 * @return Returns The modelList.
 	 */
-	public HashMap getModelList() {
+	public HashMap<String, Object> getModelList() {
 		return modelList;
 	}
 

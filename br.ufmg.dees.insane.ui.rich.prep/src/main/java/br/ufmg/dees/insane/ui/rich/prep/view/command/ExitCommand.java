@@ -84,10 +84,10 @@ public class ExitCommand implements Command {
 	{
 		GeoPrepModel model;
 		
-	    ListIterator iterator = ModelList.modelList.listIterator();
+	    ListIterator<GeoPrepModel> iterator = ModelList.modelList.listIterator();
 	    while (iterator.hasNext())
 	    {
-	    	model = (GeoPrepModel)iterator.next();  
+	    	model = iterator.next();  
 	    	if (model.isModified() == true)
 	    	{
 	        	int value = 10;

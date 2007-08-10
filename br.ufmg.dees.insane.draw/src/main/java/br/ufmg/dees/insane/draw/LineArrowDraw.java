@@ -92,7 +92,8 @@ public abstract class LineArrowDraw extends Draw {
 	
 //*****************************************************************************
 	
-    public boolean equals(Object obj) {
+    @Override
+	public boolean equals(Object obj) {
         if (obj instanceof LineArrowDraw) {
             LineArrowDraw d = (LineArrowDraw)obj;
             if (aValue == d.aValue && bValue == d.bValue && b == d.b && a == d.a && 
@@ -221,13 +222,15 @@ public abstract class LineArrowDraw extends Draw {
 	
 //*****************************************************************************
 	
+	@Override
 	public void setAngle(double theta) {
 		super.setAngle(theta - base.getAngle());
 	}
     
 //*****************************************************************************
 	
-    public Dimension getSize() {
+    @Override
+	public Dimension getSize() {
 		boolean sig;
 		
 		if ((aValue >= 0) && (bValue >= 0)) {
@@ -250,7 +253,8 @@ public abstract class LineArrowDraw extends Draw {
 	
 //*****************************************************************************
 	
-    public Rectangle getBounds() {
+    @Override
+	public Rectangle getBounds() {
 		boolean sig;
 		
 		if ((aValue >= 0) && (bValue >= 0)) {
@@ -285,7 +289,8 @@ public abstract class LineArrowDraw extends Draw {
      *
      * @return the draw bounds
      */
-    public Shape getRotatedBounds() {
+    @Override
+	public Shape getRotatedBounds() {
 		boolean sig;
 		
 		if ((aValue >= 0) && (bValue >= 0)) {
@@ -331,12 +336,13 @@ public abstract class LineArrowDraw extends Draw {
      *
      * @see   java.awt.Graphics
      */
-    public void draw(Graphics2D g2) {
+    @Override
+	public void draw(Graphics2D g2) {
         
-        Vector shapes = getShapes();
+        Vector<Object> shapes = getShapes();
 		Draw draw;
 		
-        ListIterator shps = shapes.listIterator();
+        ListIterator<Object> shps = shapes.listIterator();
         while(shps.hasNext()){
             draw = (Draw)shps.next();
 			draw.draw(g2);
@@ -391,6 +397,7 @@ public abstract class LineArrowDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public Vector<Object> getShapes() {
 			Vector<Object> shapes = new Vector<Object>();
 			
@@ -516,6 +523,7 @@ public abstract class LineArrowDraw extends Draw {
 		
 	//*****************************************************************************
 		
+		@Override
 		public Vector<Object> getShapes() {
 			Vector<Object> shapes = new Vector<Object>();
 			

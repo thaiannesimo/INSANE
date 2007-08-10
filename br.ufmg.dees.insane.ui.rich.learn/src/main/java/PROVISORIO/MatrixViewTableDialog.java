@@ -204,7 +204,7 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 		addTab(name, totalPanel);
 	} //End of addOutputTable
 	
-	public void addOutputTable(String name, String[] colNames, ArrayList cells) {
+	public void addOutputTable(String name, String[] colNames, ArrayList<JButton> cells) {
 		if(name == null || colNames == null || cells ==null){
 		this.showErrorMessage("Erron in addOutputTable method"
 					+"\nTable Name = "+name
@@ -237,9 +237,9 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 		JPanel tablePane = new JPanel();
 		tablePane.setLayout(new GridLayout(nLines,colNames.length,0,0));
 		//for(int i=0; i < nLines; i++)
-		ListIterator b = cells.listIterator();
+		ListIterator<JButton> b = cells.listIterator();
 		while(b.hasNext()){
-		      JButton but = (JButton)b.next();
+		      JButton but = b.next();
 			  tablePane.add(but);
 		}
 		
@@ -309,9 +309,9 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 	}
 	
 	private int IndexOf(String name){
-	    ListIterator tabs = tables.listIterator();
+	    ListIterator<MatrixViewTable> tabs = tables.listIterator();
 	    while(tabs.hasNext()){
-	       MatrixViewTable t = (MatrixViewTable)tabs.next();
+	       MatrixViewTable t = tabs.next();
 	       String n = t.getName();
 	       if(n.equals(name)) return tables.indexOf(t);
 	    }
@@ -346,7 +346,7 @@ public final class MatrixViewTableDialog extends TabbedDialog {
     /**
      * @return Returns the tables.
      */
-    public ArrayList getTables() {
+    public ArrayList<MatrixViewTable> getTables() {
         return tables;
     }
     /**

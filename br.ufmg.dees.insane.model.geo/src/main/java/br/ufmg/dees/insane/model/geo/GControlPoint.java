@@ -62,49 +62,57 @@ public class GControlPoint extends GPoint implements Serializable {
 	
 //*****************************************************************************
 	
-    public Point2D getP1() {
+    @Override
+	public Point2D getP1() {
         return this;
     }
     
 //*****************************************************************************
 	
-    public Point2D getP2() {
+    @Override
+	public Point2D getP2() {
         return this;
     }
     
 //*****************************************************************************
 	
-    public double getX() {
+    @Override
+	public double getX() {
         return x;
     }
     
 //*****************************************************************************
 	
-    public double getY() {
+    @Override
+	public double getY() {
         return y;
     }
     
 //*****************************************************************************
 	
-    public void setLocation(double x, double y) {
+    @Override
+	public void setLocation(double x, double y) {
         this.x = x;
         this.y = y;
     }
 	
 //*****************************************************************************
 	
+	@Override
 	public void setLabel(int lb) {
 		this.label = lb;
 	}
 	
 //*****************************************************************************
 	
+	@Override
 	public int getLabel( ) {
 		return label;
 	}
 	
 //*****************************************************************************
 	
+	@Override
 	public void setNParts(int np) {
 		this.nParts = np;
 		this.discrete();
@@ -112,12 +120,14 @@ public class GControlPoint extends GPoint implements Serializable {
 	
 //*****************************************************************************
 	
+	@Override
 	public int getNParts( ) {
 		return nParts;
 	}
 	
 //*****************************************************************************
 	
+	@Override
 	public void setDiscrete(GPoint[] discret) {
 		discrete = new GPoint[discret.length];
 		for (int count = 0; count < discret.length; count++) {
@@ -127,6 +137,7 @@ public class GControlPoint extends GPoint implements Serializable {
 	
 //*****************************************************************************
 	
+	@Override
 	public GPoint[] getDiscrete( ) {
 		return discrete;
 	}
@@ -140,19 +151,22 @@ public class GControlPoint extends GPoint implements Serializable {
 	
 //*****************************************************************************
 	
-    public void setColor(Color c) {
+    @Override
+	public void setColor(Color c) {
         this.color = c;
     }
 	
 //*****************************************************************************
 	
-    public Color getColor( ) {
+    @Override
+	public Color getColor( ) {
         return color;
     }
 	
 //*****************************************************************************
 	
-    public double getAngle( ) {
+    @Override
+	public double getAngle( ) {
         return 0;
     }
 	

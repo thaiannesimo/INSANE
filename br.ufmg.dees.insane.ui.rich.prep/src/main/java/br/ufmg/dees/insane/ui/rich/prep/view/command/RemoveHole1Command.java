@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.HoleGPDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -57,7 +56,7 @@ public class RemoveHole1Command implements Command, Cloneable {
     private InsaneInterface frame;
     private PrepGeoController controller;
     private DrawingArea da;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
     private HalfEdgePrepModel modelHE;
 
 //  *****************************************************************************
@@ -75,16 +74,16 @@ public class RemoveHole1Command implements Command, Cloneable {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
      	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-     	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+     	this.modelHE = (this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
-		this.selected = new ArrayList();
+		this.selected = new ArrayList<Object>();
 		this.selected = controller.getSelection();
 
 		Face faceMain;
 		int loopNumber;
 		
-	    if ((selected.size() == 1) && ((Object)selected.get(0) instanceof HoleGPDraw))
+	    if ((selected.size() == 1) && (selected.get(0) instanceof HoleGPDraw))
 		{
 	    	faceMain = (Face)((HoleGPDraw)selected.get(0)).getRepresents();
 	    	loopNumber = ((HoleGPDraw)selected.get(0)).getLoopNumber();
@@ -125,6 +124,7 @@ public class RemoveHole1Command implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	RemoveHole1Command cmd = (RemoveHole1Command)super.clone();

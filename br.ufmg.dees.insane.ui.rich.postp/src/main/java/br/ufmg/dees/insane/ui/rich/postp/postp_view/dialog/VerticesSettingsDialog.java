@@ -504,7 +504,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 				if((this.intFrame.getOwner().getDesktop()).getAllFrames()[i] instanceof InternalInterfacePostp){
 					VertexViewState vertexState = ((PostpViewState)((InternalInterfacePostp)(this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView().getViewState()).getVertexViewState();
 					vertexState.setTextFont((String)this.fontComboBox.getSelectedItem());
-					vertexState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
+					vertexState.setTextSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 					if(plainRadioButton.isSelected()){
 						vertexState.setTextStyle((byte)(Font.PLAIN));
 					}
@@ -539,7 +539,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 		}else if(selectedWindowCheckBox.isSelected()){
 			VertexViewState vertexState = ((PostpViewState)this.intFrame.getView().getViewState()).getVertexViewState();
 			vertexState.setTextFont((String)this.fontComboBox.getSelectedItem());
-			vertexState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
+			vertexState.setTextSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 			if(plainRadioButton.isSelected()){
 				vertexState.setTextStyle((byte)(Font.PLAIN));
 			}

@@ -50,6 +50,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.model.postp.PointModel;
@@ -192,7 +193,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 		copyTextField1.setBackground(new Color(0, 0, 0));
 		copyTextField1.setEditable(false);
 		copyTextField1.setForeground(new Color(0, 255, 0));
-		copyTextField1.setHorizontalAlignment(JTextField.CENTER);
+		copyTextField1.setHorizontalAlignment(SwingConstants.CENTER);
 		copyTextField1.setText("");
 		getContentPane().add(copyTextField1);
 		copyTextField1.setBounds(325, 20, 105, 30);
@@ -200,7 +201,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 		copyTextField2.setBackground(new Color(0, 0, 0));
 		copyTextField2.setEditable(false);
 		copyTextField2.setForeground(new Color(0, 255, 0));
-		copyTextField2.setHorizontalAlignment(JTextField.CENTER);
+		copyTextField2.setHorizontalAlignment(SwingConstants.CENTER);
 		copyTextField2.setText("");
 		getContentPane().add(copyTextField2);
 		copyTextField2.setBounds(325, 60, 105, 30);
@@ -208,7 +209,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 		copyTextField3.setBackground(new Color(0, 0, 0));
 		copyTextField3.setEditable(false);
 		copyTextField3.setForeground(new Color(0, 255, 0));
-		copyTextField3.setHorizontalAlignment(JTextField.CENTER);
+		copyTextField3.setHorizontalAlignment(SwingConstants.CENTER);
 		copyTextField3.setText("");
 		getContentPane().add(copyTextField3);
 		copyTextField3.setBounds(325, 100, 105, 30);
@@ -258,7 +259,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 		tensorXXTextField.setEditable(false);
 		tensorXXTextField.setFont(new Font("Arial", Font.PLAIN,12));
 		tensorXXTextField.setForeground(new Color(0, 255, 0));
-		tensorXXTextField.setHorizontalAlignment(JTextField.CENTER);
+		tensorXXTextField.setHorizontalAlignment(SwingConstants.CENTER);
 		tensorXXTextField.setText("");
 		tensorPanel.add(tensorXXTextField);
 		
@@ -266,7 +267,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 		tensorXYTextField.setEditable(false);
 		tensorXYTextField.setFont(new Font("Arial", Font.PLAIN,12));
 		tensorXYTextField.setForeground(new Color(0, 255, 0));
-		tensorXYTextField.setHorizontalAlignment(JTextField.CENTER);
+		tensorXYTextField.setHorizontalAlignment(SwingConstants.CENTER);
 		tensorXYTextField.setText("");
 		tensorPanel.add(tensorXYTextField);
 		
@@ -274,7 +275,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 		tensorYXTextField.setEditable(false);
 		tensorYXTextField.setFont(new Font("Arial", Font.PLAIN,12));
 		tensorYXTextField.setForeground(new Color(0, 255, 0));
-		tensorYXTextField.setHorizontalAlignment(JTextField.CENTER);
+		tensorYXTextField.setHorizontalAlignment(SwingConstants.CENTER);
 		tensorYXTextField.setText("");
 		tensorPanel.add(tensorYXTextField);
 		
@@ -282,7 +283,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 		tensorYYTextField.setEditable(false);
 		tensorYYTextField.setFont(new Font("Arial", Font.PLAIN,12));
 		tensorYYTextField.setForeground(new Color(0, 255, 0));
-		tensorYYTextField.setHorizontalAlignment(JTextField.CENTER);
+		tensorYYTextField.setHorizontalAlignment(SwingConstants.CENTER);
 		tensorYYTextField.setText("");
 		tensorPanel.add(tensorYYTextField);
 		
@@ -428,7 +429,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 	}
 	
 	private void addValues(){
-		PostpModel postp = ((InternalInterfacePostp)this.intFrame).getPostpModel();
+		PostpModel postp = (this.intFrame).getPostpModel();
 		for(int i=0;i<postp.getStepList().size();i++){
 			StepPostp step = postp.getStepList().get(i);
 			ArrayList<PointModel> points = step.getGeoPostpModelList().get(0).getPoints();
@@ -494,7 +495,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 			intFrame.setTitle(this.postpModel.getLabel());
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
-			this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
+			this.state = (PostpViewState)(intFrame).getView().getViewState();
 			this.state.getEdgeViewState().setLineColor(Color.WHITE);
 			this.state.getEdgeViewState().setLineWindth(0.5f);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
@@ -503,10 +504,10 @@ public class TensorResultsNodalsDialog extends JFrame {
 			this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
 			this.state.getNodalsPlotContoursViewState().setKeyValue((String)this.tensorList.getSelectedValue());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
+			((PostpController)(this.intFrame).getView().getController()).width = 2; 
 			(intFrame).getView().getDrawingArea().repaint();    
 		}else{
-			this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
+			this.state = (PostpViewState)(intFrame).getView().getViewState();
 			this.state.getEdgeViewState().setLineColor(Color.WHITE);
 			this.state.getEdgeViewState().setLineWindth(0.5f);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);

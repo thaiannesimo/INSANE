@@ -80,9 +80,9 @@ public class GeometricModel implements Serializable {
 	public void remove(CubicCurve2D c) {
 		CubicCurve2D cb;
 		
-		ListIterator cbs = cubics.listIterator();
+		ListIterator<GCubicCurve> cbs = cubics.listIterator();
 		while (cbs.hasNext()) {
-			cb = (CubicCurve2D)cbs.next();
+			cb = cbs.next();
 			if (cb.equals(c)){
 				cbs.remove();
 			}
@@ -104,7 +104,7 @@ public class GeometricModel implements Serializable {
 	
 //*****************************************************************************
 	
-	public List getCubics() {
+	public List<GCubicCurve> getCubics() {
 		return cubics;
 	}
 	
@@ -150,9 +150,9 @@ public class GeometricModel implements Serializable {
 	public void remove(QuadCurve2D q) {
 		QuadCurve2D qu;
 		
-		ListIterator qds = quads.listIterator();
+		ListIterator<GQuadCurve> qds = quads.listIterator();
 		while (qds.hasNext()) {
-			qu = (QuadCurve2D)qds.next();
+			qu = qds.next();
 			if (qu.equals(q)){
 				qds.remove();
 			}
@@ -175,7 +175,7 @@ public class GeometricModel implements Serializable {
 	
 //*****************************************************************************
 	
-	public List getQuads() {
+	public List<GQuadCurve> getQuads() {
 		return quads;
 	}
 	
@@ -212,7 +212,7 @@ public class GeometricModel implements Serializable {
 //*****************************************************************************
 	
 	public void add(Line2D l) {
-		lines.add((GLine)l);
+		lines.add(l);
 	}
 	
 //*****************************************************************************
@@ -220,9 +220,9 @@ public class GeometricModel implements Serializable {
 	public void remove(Line2D l) {
 		Line2D li;
 		
-		ListIterator lns = lines.listIterator();
+		ListIterator<Line2D> lns = lines.listIterator();
 		while (lns.hasNext()) {
-			li = (Line2D)lns.next();
+			li = lns.next();
 			if (li.equals(l)){
 				lns.remove();
 			}
@@ -238,12 +238,12 @@ public class GeometricModel implements Serializable {
 //*****************************************************************************
 	
 	public Line2D getLine(int index) {
-		return (Line2D)lines.get(index);
+		return lines.get(index);
 	}
 	
 //*****************************************************************************
 	
-	public List getLines() {
+	public List<Line2D> getLines() {
 		return lines;
 	}
 	
@@ -252,9 +252,9 @@ public class GeometricModel implements Serializable {
 	public int indexOf(Line2D l) {
 		int index = -1;
 		Line2D li;
-		ListIterator lns = lines.listIterator();
+		ListIterator<Line2D> lns = lines.listIterator();
 		while (lns.hasNext()) {
-			li = (Line2D)lns.next();
+			li = lns.next();
 			if (li.equals(l)){
 				index = lines.indexOf(li);
 			}
@@ -296,9 +296,9 @@ public class GeometricModel implements Serializable {
     public void remove(Point2D p) {
         
 		//Removing equal points
-        ListIterator pts = points.listIterator();
+        ListIterator<GPoint> pts = points.listIterator();
         while (pts.hasNext()) {
-            Point2D po = (Point2D)pts.next();
+            Point2D po = pts.next();
             if (po.equals(p)){
                 pts.remove();
             }
@@ -306,20 +306,20 @@ public class GeometricModel implements Serializable {
         
         //Removing lines connected to that point
         Line2D li;
-        ListIterator lns = lines.listIterator();
+        ListIterator<Line2D> lns = lines.listIterator();
         while (lns.hasNext()) {
-            li = (Line2D)lns.next();
+            li = lns.next();
             if ((li.getP1().equals(p)) || (li.getP2().equals(p))) {
                 lns.remove();
             }
         }
 		
 		//Removing equal control points
-        pts = ctrlPoints.listIterator();
-        while (pts.hasNext()) {
-            Point2D po = (Point2D)pts.next();
+        ListIterator<GControlPoint> pts2 = ctrlPoints.listIterator();
+        while (pts2.hasNext()) {
+            Point2D po = pts2.next();
             if (po.equals(p)){
-                pts.remove();
+                pts2.remove();
             }
         }
 		
@@ -352,13 +352,13 @@ public class GeometricModel implements Serializable {
 		
     public void removePoint(int index) {
         
-        Point2D p = (Point2D)points.get(index);
+        Point2D p = points.get(index);
         
         //Removing lines connected to that point
         Line2D li;
-        ListIterator lns = lines.listIterator();
+        ListIterator<Line2D> lns = lines.listIterator();
         while (lns.hasNext()) {
-            li = (Line2D)lns.next();
+            li = lns.next();
             if ((li.getP1().equals(p)) || (li.getP2().equals(p))) {
                 lns.remove();
             }
@@ -369,12 +369,12 @@ public class GeometricModel implements Serializable {
 //*****************************************************************************
 	
     public Point2D getPoint(int index) {
-        return (Point2D)points.get(index);
+        return points.get(index);
     }
     
 //*****************************************************************************
 	
-    public List getPoints() {
+    public List<GPoint> getPoints() {
         return points;
     }
     
@@ -409,13 +409,13 @@ public class GeometricModel implements Serializable {
 	
     public void removeControlPoint(int index) {
         
-        Point2D p = (Point2D)ctrlPoints.get(index);
+        Point2D p = ctrlPoints.get(index);
         
         //Removing lines connected to that control point
         Line2D li;
-        ListIterator lns = lines.listIterator();
+        ListIterator<Line2D> lns = lines.listIterator();
         while (lns.hasNext()) {
-            li = (Line2D)lns.next();
+            li = lns.next();
             if ((li.getP1().equals(p)) || (li.getP2().equals(p))) {
                 lns.remove();
             }
@@ -426,12 +426,12 @@ public class GeometricModel implements Serializable {
 //*****************************************************************************
 	
     public Point2D getControlPoint(int index) {
-        return (Point2D)ctrlPoints.get(index);
+        return ctrlPoints.get(index);
     }
     
 //*****************************************************************************
 	
-    public List getControlPoints() {
+    public List<GControlPoint> getControlPoints() {
         return ctrlPoints;
     }
     
@@ -455,7 +455,7 @@ public class GeometricModel implements Serializable {
 	
 //*****************************************************************************
 	
-	public List getCurves() {
+	public List<GCurve> getCurves() {
 		return curves;
 	}
 	
@@ -473,7 +473,7 @@ public class GeometricModel implements Serializable {
 	
 //*****************************************************************************
 	
-	public List getRegions() {
+	public List<GRegion> getRegions() {
 		return regions;
 	}
 	
@@ -506,24 +506,24 @@ public class GeometricModel implements Serializable {
 //*****************************************************************************
 	
 	public void initPartition() {
-		ListIterator cbs = cubics.listIterator();
+		ListIterator<GCubicCurve> cbs = cubics.listIterator();
 		while(cbs.hasNext()) {
-			GCubicCurve gc = (GCubicCurve)cbs.next();
+			GCubicCurve gc = cbs.next();
 			gc.setNParts(1);
 		}
-		ListIterator qds = quads.listIterator();
+		ListIterator<GQuadCurve> qds = quads.listIterator();
 		while(qds.hasNext()) {
-			GQuadCurve gq = (GQuadCurve)qds.next();
+			GQuadCurve gq = qds.next();
 			gq.setNParts(1);
 		}
-		ListIterator lns = lines.listIterator();
+		ListIterator<Line2D> lns = lines.listIterator();
 		while(lns.hasNext()) {
 			GLine gl = (GLine)lns.next();
 			gl.setNParts(1);
 		}
-		ListIterator pts = points.listIterator();
+		ListIterator<GPoint> pts = points.listIterator();
 		while(pts.hasNext()) {
-			GPoint gp = (GPoint)pts.next();
+			GPoint gp = pts.next();
 			gp.setNParts(1);
 		}
 	}

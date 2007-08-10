@@ -54,7 +54,8 @@ public class OrtographicsYZ extends Ortographics{
        this.Tx = Tx;
     }
     
-    public IMatrix getMatrix(){
+    @Override
+	public IMatrix getMatrix(){
         IMatrix t = new IMatrix(4,4);
         t.setElement(1, 1, 1);
         t.setElement(2, 2, 1);

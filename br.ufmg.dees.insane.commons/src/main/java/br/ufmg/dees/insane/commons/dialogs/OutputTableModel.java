@@ -17,7 +17,7 @@ public class OutputTableModel extends AbstractTableModel
    this.cells = new Object[nRows][nColumns];
 	for(int i=0; i<nRows; i++)
 		for(int j=0; j<nColumns; j++)
-			cells[i][j] = (Object)c[i][j];
+			cells[i][j] = c[i][j];
    this.columnNames = new String[nColumns];
 	for(int i=0; i<nColumns;i++)
 		columnNames[i] = colNames[i];
@@ -47,12 +47,14 @@ public class OutputTableModel extends AbstractTableModel
 		columnNames[i] = colNames[i];
   }
 
-  public String getColumnName(int c)
+  @Override
+public String getColumnName(int c)
    {  
      return columnNames[c];
    }
 
-   public Class<?> getColumnClass(int c)
+   @Override
+public Class<?> getColumnClass(int c)
    {  
      	return cells[0][c].getClass();
    }
@@ -72,11 +74,13 @@ public class OutputTableModel extends AbstractTableModel
 	 return cells[r][c];
    }
 
-   public void setValueAt(Object obj, int r, int c)
+   @Override
+public void setValueAt(Object obj, int r, int c)
    {  cells[r][c] = obj;
    }
 
-   public boolean isCellEditable(int r, int c)
+   @Override
+public boolean isCellEditable(int r, int c)
    {  return false;
    }
 

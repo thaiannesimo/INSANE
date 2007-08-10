@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class Triangulation {
 	 
 	public NodeD PointArray[];
-	public LinkedList edgesList = new LinkedList();
+	public LinkedList<Edge> edgesList = new LinkedList<Edge>();
 	public Delaunay del;
 	public HalfEdgeModel halfEdge;
 	 
@@ -49,12 +49,12 @@ public class Triangulation {
 	 * The constructor constructs a Delaunay triangulation from a vertices list
 	 * @param vertices The vertices list
 	 */
-	public Triangulation(LinkedList vertices){
+	public Triangulation(LinkedList<Vertex> vertices){
 		this.halfEdge = new HalfEdgeModel();
 		PointArray = new NodeD[vertices.size()];
 		for (int i = 0; i < vertices.size(); i++){
-			NodeD node = new NodeD(((Vertex)vertices.get(i)).getCoords().x,((Vertex)vertices.get(i)).getCoords().y,((Vertex)vertices.get(i)).getId());
-			node.values = ((Vertex)vertices.get(i)).getValues();
+			NodeD node = new NodeD(vertices.get(i).getCoords().x,(vertices.get(i)).getCoords().y,(vertices.get(i)).getId());
+			node.values = vertices.get(i).getValues();
 			PointArray[i] = node;
 		}
 	}
@@ -76,7 +76,7 @@ public class Triangulation {
         HalfEdgeModel he = new HalfEdgeModel();
         //int cont = 0;
         for (int i=0; i<this.del.getTris().size(); i++){ 
-            TriangleD t=(TriangleD)this.del.getTris().elementAt(i);
+            TriangleD t=this.del.getTris().elementAt(i);
             LinkedList<Vertex> vertices = new LinkedList<Vertex>();
             Vertex v1 = new Vertex(t.anEdge.p1.label,new IPoint3d(t.anEdge.p1.x,t.anEdge.p1.y,0 ));
 			v1.setValues(t.anEdge.p1.values);
@@ -98,12 +98,12 @@ public class Triangulation {
 	 * The method put the Delaunay edges in a HalfEdgeModel. 
 	 * @param edges The Delaunay Edges.
 	 */
-	public void DelaunayTrianglesToHalfEdge(LinkedList edges){
-        LinkedList triangles = composeTriangles(edges);
+	public void DelaunayTrianglesToHalfEdge(LinkedList<Edge> edges){
+        LinkedList<Triangle> triangles = composeTriangles(edges);
 		int cont =1;
 		for (int i = 0; i < triangles.size(); i++) {
 			LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-			Triangle t = (Triangle)triangles.get(i);
+			Triangle t = triangles.get(i);
 			vertices.add(t.v1);
 			vertices.add(t.v2);
 			vertices.add(t.v3);
@@ -117,10 +117,10 @@ public class Triangulation {
 	 * The method return a list with all triangles of this DelaunayTrianguation
 	 * @return A list of Delaunay Triangles
 	 */
-	private LinkedList composeTriangles(LinkedList edges){
+	private LinkedList<Triangle> composeTriangles(LinkedList<Edge> edges){
 		LinkedList<Triangle> triangles = new LinkedList<Triangle>();
 		for (int i = 0; i < edges.size(); i++) {
-			Edge e = (Edge)edges.get(i);
+			Edge e = edges.get(i);
 			Triangle t = createTriangle(e,edges);
 			if(t!=null){
 				if(!t.exist(triangles)){
@@ -139,9 +139,9 @@ public class Triangulation {
 	 * @param e The edge.
 	 * @return a Triangle;
 	 */
-	private Triangle createTriangle(Edge e,LinkedList edges){
+	private Triangle createTriangle(Edge e,LinkedList<Edge> edges){
 		for(int i =0;i<edges.size();i++){
-			Edge temp = (Edge)edges.get(i);
+			Edge temp = edges.get(i);
 			if(!edgeEquals(temp,e)){
 				if(vertexEquals(temp.getVStart(),e.getVStart())){
 					Edge last = searchEdge(temp.getVEnd(),e.getVEnd(),temp,e);
@@ -182,7 +182,7 @@ public class Triangulation {
 	 */
 	private Edge searchEdge(Vertex v1, Vertex v2,Edge e1,Edge e2){
 		for(int i =0;i<edgesList.size();i++){
-			Edge temp = (Edge)edgesList.get(i);
+			Edge temp = edgesList.get(i);
 			if(!edgeEquals(temp,e1)&&!edgeEquals(temp,e2)){
 				if(vertexEquals(temp.getVStart(),v1)&&vertexEquals(temp.getVStart(),v2)
 						   ||vertexEquals(temp.getVEnd(),v1)&&vertexEquals(temp.getVStart(),v2)){
@@ -202,8 +202,7 @@ public class Triangulation {
 	 * @param e2 The edge two.
 	 * @return a triangle
 	 */
-	@SuppressWarnings("unused")
-	private Triangle searchTriangleByEdges(Edge e1,Edge e2){
+	/*private Triangle searchTriangleByEdges(Edge e1,Edge e2){
 		for(int i =0;i<edgesList.size();i++){
 			Edge temp = (Edge)edgesList.get(i);
 			if(!temp.equals(e1)&&!temp.equals(e2)){
@@ -218,7 +217,7 @@ public class Triangulation {
 			}
 		}
 		return null;
-	}
+	}*/
 	
 	/**
 	 * The method compare two vertices by their coords. 
@@ -227,7 +226,7 @@ public class Triangulation {
 	 * @return true if the coords are equals and return false if the coords are diferets.
 	 */
 	private boolean vertexEquals(Vertex v1, Vertex v2){
-        if(((IPoint3d)v1.getCoords()).distance(v2.getCoords())<=0.001){
+        if((v1.getCoords()).distance(v2.getCoords())<=0.001){
             return true;
         }else{
             return false;
@@ -293,9 +292,9 @@ class Triangle{
     	if(!vertexEquals(e1.getVStart(),e2.getVEnd())&&!vertexEquals(e1.getVEnd(),e2.getVEnd())){
     		vertices.add(e2.getVEnd());
     	}
-    	this.v1 = (Vertex)vertices.get(0);
-    	this.v2 = (Vertex)vertices.get(1);
-    	this.v3 = (Vertex)vertices.get(2); 
+    	this.v1 = vertices.get(0);
+    	this.v2 = vertices.get(1);
+    	this.v3 = vertices.get(2); 
     }
     
     /**
@@ -303,9 +302,9 @@ class Triangle{
      * @param triangles The triangle list. 
      * @return true if The list contains the triangle or false if don't.
      */
-    public boolean exist(LinkedList triangles){
+    public boolean exist(LinkedList<Triangle> triangles){
     	for (int i = 0; i < triangles.size(); i++) {
-			Triangle t = (Triangle)triangles.get(i);
+			Triangle t = triangles.get(i);
 			if(this.triangleEquals(t)){
 				return true;
 			}
@@ -349,7 +348,7 @@ class Triangle{
 	 */
     private boolean vertexEquals(Vertex v1, Vertex v2){
         
-        if(((IPoint3d)v1.getCoords()).distance(v2.getCoords())<=0.001){
+        if((v1.getCoords()).distance(v2.getCoords())<=0.001){
             return true;
         }else{
             return false;

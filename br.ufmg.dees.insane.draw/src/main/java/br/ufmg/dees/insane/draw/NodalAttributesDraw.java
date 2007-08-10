@@ -47,10 +47,12 @@ public abstract class NodalAttributesDraw extends Draw{
 	protected Color 	labelColor = Color.RED;
 	//private Color 	attributesColor = Color.RED;
 
+	@Override
 	public String getLabel() {
 		return label;
 	}
 
+	@Override
 	public void setLabel(String label) {
 		this.label = label;
 	}
@@ -68,7 +70,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		if(this.labelOn){
 			int x = this.getLocation().x;
 			int y = this.getLocation().y;
-			int height = (int)this.getSize().height/2;
+			int height = this.getSize().height/2;
 			g2.setColor(labelColor);
 			g2.setFont(new Font("Arial", (byte)1 , 15));
 			FontMetrics metrics = g2.getFontMetrics();
@@ -103,6 +105,7 @@ public abstract class NodalAttributesDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -111,6 +114,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			g2.drawLine(p3.x,p3.y,p1.x,p1.y);
 			g2.drawLine(p3.x,p3.y,p2.x,p2.y);
@@ -122,6 +126,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}
@@ -154,6 +159,7 @@ public abstract class NodalAttributesDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -162,6 +168,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			g2.drawLine(p3.x,p3.y,p1.x,p1.y);
 			g2.drawLine(p3.x,p3.y,p2.x,p2.y);
@@ -173,6 +180,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}
@@ -205,6 +213,7 @@ public abstract class NodalAttributesDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -213,6 +222,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			g2.drawLine(p3.x,p3.y,p1.x,p1.y);
 			g2.drawLine(p3.x,p3.y,p2.x,p2.y);
@@ -224,6 +234,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}
@@ -263,6 +274,7 @@ public abstract class NodalAttributesDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -271,6 +283,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			g2.drawLine(p0.x,p0.y,p6.x,p6.y);
 			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
@@ -284,6 +297,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}
@@ -322,6 +336,7 @@ public abstract class NodalAttributesDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -330,6 +345,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			g2.drawLine(p0.x,p0.y,p6.x,p6.y);
 			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
@@ -343,6 +359,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}
@@ -381,6 +398,7 @@ public abstract class NodalAttributesDraw extends Draw{
 			this.setRepresents(represents);
 		}        
 		
+		@Override
 		public Vector<Object> getShapes() {
 			return null;
 		}
@@ -389,6 +407,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Draws in a given Graphics.
 		 * @see   java.awt.Graphics
 		 */
+		@Override
 		public void draw(Graphics2D g2) {
 			g2.drawLine(p0.x,p0.y,p6.x,p6.y);
 			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
@@ -402,6 +421,7 @@ public abstract class NodalAttributesDraw extends Draw{
 		 * Returns the draw bounds in device units.
 		 * @return the draw bounds
 		 */
+		@Override
 		public Rectangle getBounds() {
 			return null;
 		}

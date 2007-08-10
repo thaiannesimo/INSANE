@@ -1771,7 +1771,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 //	****************************************************************************  	
 
   	/** Makes the ToolBar Elev. */
-  	private JToolBar getToolBarElev()
+  	@SuppressWarnings("unused")
+	private JToolBar getToolBarElev()
   	{
   		elevToolBar.removeAll();
   		elevToolBar.setFloatable(true);

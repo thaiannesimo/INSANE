@@ -161,7 +161,7 @@ public class NodalContoursSelectionDialog extends JFrame {
 	    setColorsButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
-						new ColorsPalete32ChooserDialog((InternalInterfacePostp)intFrame,state);
+						new ColorsPalete32ChooserDialog(intFrame,state);
 					}
 				});
 	    
@@ -250,7 +250,7 @@ public class NodalContoursSelectionDialog extends JFrame {
             intFrame.setTitle(postpModel.getLabel());
             ((InsaneInterface)this.intFrame.getOwner()).addInternalFrame(intFrame);
             intFrame.toFront();
-            this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
+            this.state = (PostpViewState)(intFrame).getView().getViewState();
             this.state.getEdgeViewState().setLineColor(Color.WHITE);
             this.state.getEdgeViewState().setLineWindth(0.5f);
             this.state.getElementsPlotContoursViewState().setContourOnOff(false);
@@ -266,10 +266,10 @@ public class NodalContoursSelectionDialog extends JFrame {
             this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
             this.state.setFracDigits(this.precision.getSelectedIndex());
             this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-            ((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
+            ((PostpController)(this.intFrame).getView().getController()).width = 2; 
             (intFrame).getView().getDrawingArea().repaint();    
         }else{
-            this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
+            this.state = (PostpViewState)(intFrame).getView().getViewState();
             this.state.getEdgeViewState().setLineColor(Color.WHITE);
             this.state.getEdgeViewState().setLineWindth(0.5f);
             this.state.getElementsPlotContoursViewState().setContourOnOff(false);
@@ -285,7 +285,7 @@ public class NodalContoursSelectionDialog extends JFrame {
             this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
             this.state.setFracDigits(this.precision.getSelectedIndex());
             this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-            ((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
+            ((PostpController)(this.intFrame).getView().getController()).width = 2; 
             this.intFrame.getView().getDrawingArea().repaint();
         }
     }
@@ -304,7 +304,7 @@ public class NodalContoursSelectionDialog extends JFrame {
             intFrame.setTitle(postpModel.getLabel());
             ((InsaneInterface)this.intFrame.getOwner()).addInternalFrame(intFrame);
             intFrame.toFront();
-            this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
+            this.state = (PostpViewState)(intFrame).getView().getViewState();
             this.state.getEdgeViewState().setLineColor(Color.WHITE);
             this.state.getEdgeViewState().setLineWindth(0.5f);
             this.state.getElementsPlotContoursViewState().setContourOnOff(false);
@@ -320,10 +320,10 @@ public class NodalContoursSelectionDialog extends JFrame {
             this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
             this.state.setFracDigits(this.precision.getSelectedIndex());
             this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-            ((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
+            ((PostpController)(this.intFrame).getView().getController()).width = 2; 
             (intFrame).getView().getDrawingArea().repaint();
 		}else{
-            this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
+            this.state = (PostpViewState)(intFrame).getView().getViewState();
             this.state.getEdgeViewState().setLineColor(Color.WHITE);
             this.state.getEdgeViewState().setLineWindth(0.5f);
             this.state.getElementsPlotContoursViewState().setContourOnOff(false);
@@ -339,7 +339,7 @@ public class NodalContoursSelectionDialog extends JFrame {
             this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
             this.state.setFracDigits(this.precision.getSelectedIndex());
             this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-            ((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
+            ((PostpController)(this.intFrame).getView().getController()).width = 2; 
             this.intFrame.getView().getDrawingArea().repaint();
         }
 	}

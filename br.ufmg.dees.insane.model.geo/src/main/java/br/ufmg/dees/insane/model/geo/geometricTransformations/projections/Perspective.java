@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.util.IMatrix;
  */
 public abstract class Perspective extends Projection{
 	
-    public abstract IMatrix getMatrix();
+    @Override
+	public abstract IMatrix getMatrix();
     
 }

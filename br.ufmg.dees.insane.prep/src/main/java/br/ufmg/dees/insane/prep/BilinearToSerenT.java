@@ -53,11 +53,11 @@ public class BilinearToSerenT extends Bilinear{
 	private void mapNodes(){
 		int nPointsElementSide = nPointsPerElement/3 + 1;
 		
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete((GPoint)region.getFirstPoint());
-		GPoint[] curve2 = ((GCurve)curves.get(1)).getDiscrete(curve1[curve1.length-1]);
-		GPoint[] curve3 = ((GCurve)curves.get(2)).getDiscrete(curve2[curve2.length-1]);
-		GPoint[] curve4 = ((GCurve)curves.get(3)).getDiscrete(curve3[curve3.length-1]);
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete(region.getFirstPoint());
+		GPoint[] curve2 = curves.get(1).getDiscrete(curve1[curve1.length-1]);
+		GPoint[] curve3 = curves.get(2).getDiscrete(curve2[curve2.length-1]);
+		GPoint[] curve4 = curves.get(3).getDiscrete(curve3[curve3.length-1]);
 		
 		int nPoints1 = curve1.length;
 		int nPoints2 = curve2.length;
@@ -97,11 +97,11 @@ public class BilinearToSerenT extends Bilinear{
 //*****************************************************************************
 	
 	private void conectivite(){
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete((GPoint)region.getFirstPoint());
-		GPoint[] curve2 = ((GCurve)curves.get(1)).getDiscrete(curve1[curve1.length-1]);
-		GPoint[] curve3 = ((GCurve)curves.get(2)).getDiscrete(curve2[curve2.length-1]);
-		GPoint[] curve4 = ((GCurve)curves.get(3)).getDiscrete(curve3[curve3.length-1]);
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete(region.getFirstPoint());
+		GPoint[] curve2 = curves.get(1).getDiscrete(curve1[curve1.length-1]);
+		GPoint[] curve3 = curves.get(2).getDiscrete(curve2[curve2.length-1]);
+		GPoint[] curve4 = curves.get(3).getDiscrete(curve3[curve3.length-1]);
 		int nPoints1 = curve1.length;
 		int nPoints2 = curve2.length;
 		int nPointsElementSide = nPointsPerElement/3 + 1;
@@ -115,10 +115,10 @@ public class BilinearToSerenT extends Bilinear{
 		for (int i = 0; i < nElements2; i++) {
 			for (int j = 0; j < nElements1; j++) {
 				int no;
-				corner[0] = (MapNode)nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + 1 - 1 );
-				corner[1] = (MapNode)nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + nPointsElementSide - 1 );
-				corner[2] = (MapNode)nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + nPointsElementSide - 1 );
-				corner[3] = (MapNode)nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + 1 - 1 );
+				corner[0] = nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + 1 - 1 );
+				corner[1] = nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + nPointsElementSide - 1 );
+				corner[2] = nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + nPointsElementSide - 1 );
+				corner[3] = nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + 1 - 1 );
 				double distance1 = corner[0].distance(corner[2]);
 				double distance2 = corner[1].distance(corner[3]);
 				//	algoritimo para gerar o contorno do elemento no sentido anti-horario
@@ -129,22 +129,22 @@ public class BilinearToSerenT extends Bilinear{
 					// lado inferior
 					for (int k = 1; k <= nPointsElementSide; k++) {
 						no++;
-						conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + k - 1 );
+						conec[no] = nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + k - 1 );
 					}
 					// diagonal "\"
 					for (int k = (nPointsElementSide-3); k >= 0; k--) {
 						no++;
-						conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + (i)*(2*nElements1+1)*(nPointsElementSide-2) + (2*(j+1)) + k*(2*nElements1+1) - 1 );
+						conec[no] = nodes.get( (i+1)*(nPoints1) + (i)*(2*nElements1+1)*(nPointsElementSide-2) + (2*(j+1)) + k*(2*nElements1+1) - 1 );
 					}
 					// vertice superior esquerdo
 					no++;
-					conec[no] = (MapNode)nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + 1 - 1 );
+					conec[no] = nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + 1 - 1 );
 					xx1 = conec[no].getX();
 					yy1 = conec[no].getY();
 					// lado esquerdo
 					for (int k = 1; k <= (nPointsElementSide-2); k++) {
 						no++;
-						conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + i*(2*nElements1+1)*(nPointsElementSide-2) + (k-1)*(2*nElements1+1) + (2*j+1) - 1 );
+						conec[no] = nodes.get( (i+1)*(nPoints1) + i*(2*nElements1+1)*(nPointsElementSide-2) + (k-1)*(2*nElements1+1) + (2*j+1) - 1 );
 					}
 					
 					MapElement me1 = new MapElement(element, conec, conec);
@@ -155,23 +155,23 @@ public class BilinearToSerenT extends Bilinear{
 					no = -1;
 					// vertice inferior direito
 					no++;
-					conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + nPointsElementSide - 1 );
+					conec[no] = nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + nPointsElementSide - 1 );
 					xx2 = conec[no].getX();
 					yy2 = conec[no].getY();
 					// lado direito
 					for (int k = (nPointsElementSide-2); k >= 1; k--) {
 						no++;
-						conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + i*(nPointsElementSide-2)*(2*nElements1+1) + (k-1)*(2*nElements1+1) + (2*j+3) - 1 );
+						conec[no] = nodes.get( (i+1)*(nPoints1) + i*(nPointsElementSide-2)*(2*nElements1+1) + (k-1)*(2*nElements1+1) + (2*j+3) - 1 );
 					}
 					// lado superior
 					for (int k = nPointsElementSide; k > 0; k--) {
 						no++;
-						conec[no] = (MapNode)nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + k - 1 );
+						conec[no] = nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + k - 1 );
 					}
 					// diagonal "\"
 					for (int k = 0; k <= (nPointsElementSide-3); k++) {
 						no++;
-						conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + (i)*(2*nElements1+1)*(nPointsElementSide-2) + (2*(j+1)) + k*(2*nElements1+1) - 1 );
+						conec[no] = nodes.get( (i+1)*(nPoints1) + (i)*(2*nElements1+1)*(nPointsElementSide-2) + (2*(j+1)) + k*(2*nElements1+1) - 1 );
 						
 						if (linearDivisor) {
 							double vv = (double)(k+1)/(nPointsElementSide-1);
@@ -192,22 +192,22 @@ public class BilinearToSerenT extends Bilinear{
 					// lado superior
 					for (int k = nPointsElementSide; k > 0; k--) {
 						no++;
-						conec[no] = (MapNode)nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + k - 1 );
+						conec[no] = nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + k - 1 );
 					}
 					// lado esquerdo
 					for (int k = 1; k <= (nPointsElementSide-2); k++) {
 						no++;
-						conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + i*(2*nElements1+1)*(nPointsElementSide-2) + (k-1)*(2*nElements1+1) + (2*j+1) - 1 );
+						conec[no] = nodes.get( (i+1)*(nPoints1) + i*(2*nElements1+1)*(nPointsElementSide-2) + (k-1)*(2*nElements1+1) + (2*j+1) - 1 );
 					}
 					// vertice inferior esquerdo
 					no++;
-					conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + 1 - 1 );
+					conec[no] = nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + 1 - 1 );
 					xx2 = conec[no].getX();
 					yy2 = conec[no].getY();
 					// diagonal "/"
 					for (int k = (nPointsElementSide-3); k >= 0; k--) {
 						no++;
-						conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + (i)*(2*nElements1+1)*(nPointsElementSide-2) + (2*(j+1)) + k*(2*nElements1+1) - 1 );
+						conec[no] = nodes.get( (i+1)*(nPoints1) + (i)*(2*nElements1+1)*(nPointsElementSide-2) + (2*(j+1)) + k*(2*nElements1+1) - 1 );
 					}
 					
 					MapElement me1 = new MapElement(element, conec, conec);
@@ -219,22 +219,22 @@ public class BilinearToSerenT extends Bilinear{
 					// lado inferior
 					for (int k = 1; k <= nPointsElementSide; k++) {
 						no++;
-						conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + k - 1 );
+						conec[no] = nodes.get( (i+1)*(nPoints1) + (i+1)*(2*nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + k - 1 );
 					}
 					// lado direito
 					for (int k = (nPointsElementSide-2); k >= 1; k--) {
 						no++;
-						conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + i*(nPointsElementSide-2)*(2*nElements1+1) + (k-1)*(2*nElements1+1) + (2*j+3) - 1 );
+						conec[no] = nodes.get( (i+1)*(nPoints1) + i*(nPointsElementSide-2)*(2*nElements1+1) + (k-1)*(2*nElements1+1) + (2*j+3) - 1 );
 					}
 					// vertice superior direito
 					no++;
-					conec[no] = (MapNode)nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + nPointsElementSide - 1 );
+					conec[no] = nodes.get( i*(nPoints1+(2*nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + nPointsElementSide - 1 );
 					xx1 = conec[no].getX();
 					yy1 = conec[no].getY();
 					// diagonal "/"
 					for (int k = 0; k <= (nPointsElementSide-3); k++) {
 						no++;
-						conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + (i)*(2*nElements1+1)*(nPointsElementSide-2) + (2*(j+1)) + k*(2*nElements1+1) - 1 );
+						conec[no] = nodes.get( (i+1)*(nPoints1) + (i)*(2*nElements1+1)*(nPointsElementSide-2) + (2*(j+1)) + k*(2*nElements1+1) - 1 );
 						
 						int ii = i*(nPointsElementSide-1)+k+1;
 						int jj = j*(nPointsElementSide-1)+nPointsElementSide-1-(k+1);

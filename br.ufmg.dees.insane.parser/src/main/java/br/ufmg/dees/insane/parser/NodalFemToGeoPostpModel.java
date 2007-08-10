@@ -69,11 +69,11 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 		ArrayList<PointModel> points = new ArrayList<PointModel>();
 		ArrayList<Patch> patches = new ArrayList<Patch>();
 		ArrayList<Boundary> boundaries  = new ArrayList<Boundary>();
-		ArrayList elements = this.fem.getElementsList();
-		ArrayList nodes = this.fem.getNodesList();
+		ArrayList<Element> elements = this.fem.getElementsList();
+		ArrayList<Node> nodes = this.fem.getNodesList();
 		PointModel pointModelTemp;
 		for (int i = 0; i < nodes.size(); i++){
-			Node n = (Node)nodes.get(i);
+			Node n = nodes.get(i);
 			pointModelTemp = new PointModel(new IPoint3d(n.getPoint().getCoords()));
 			pointModelTemp.setLabel(n.getLabel());
 			points.add(pointModelTemp);
@@ -85,21 +85,21 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 		//Setting the nodal values into a PointModel
 		//covering the element list
 		for(int i=0;i<elements.size();i++){
-			Shape shape = ((Element)this.fem.getElementsList().get(i)).getShape();
+			Shape shape = this.fem.getElementsList().get(i).getShape();
 			HashMap<String,Object> patchValues = new HashMap<String,Object>();
 			//This if test the shape of element. The shapes Q9, Q9h, T10 has diferent treat
 			if(shape instanceof Q9 || shape instanceof Q9H ||shape instanceof RMCIQ9 || shape instanceof T10){
-				patchLabels = new String[((Element)elements.get(i)).getIncidence().size()-1];
-				for(int j=0;j<((Element)elements.get(i)).getIncidence().size()-1;j++){
-					ElementNode node = ((Element)elements.get(i)).getNode(j);
+				patchLabels = new String[(elements.get(i)).getIncidence().size()-1];
+				for(int j=0;j<(elements.get(i)).getIncidence().size()-1;j++){
+					ElementNode node = (elements.get(i)).getNode(j);
 					Node n = node.getNode();
 					pointModel = returnPointModel(n.getLabel(),points);
-					Set keys = n.getNodeValues().keySet();
-					Iterator iter = keys.iterator();
-					StringPointValues doflabels = (StringPointValues)n.getNodeValues(n.DOF_LABELS);
+					Set<String> keys = n.getNodeValues().keySet();
+					Iterator<String> iter = keys.iterator();
+					StringPointValues doflabels = (StringPointValues)n.getNodeValues(Node.DOF_LABELS);
 					if(doflabels!=null){
 						while (iter.hasNext()) {
-							String key = (String) iter.next();
+							String key = iter.next();
 							PointValues pv = n.getNodeValues(key);
 							//fill the degrees of freedom of this model
 							for (int k = 0; k < doflabels.getSize(); k++) {
@@ -113,22 +113,22 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 						}
 						
 						//values respective to internal variable and dual variable
-						IVector intvar = new IVector(((Element)elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
-						((Element)elements.get(i)).getNodalPointInternalVariables().getColumn(j,intvar);
-						IVector dualIntvar = new IVector(((Element)elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
-						((Element)elements.get(i)).getNodalPointDualInternalVariables().getColumn(j,dualIntvar);
+						IVector intvar = new IVector((elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
+						(elements.get(i)).getNodalPointInternalVariables().getColumn(j,intvar);
+						IVector dualIntvar = new IVector((elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
+						(elements.get(i)).getNodalPointDualInternalVariables().getColumn(j,dualIntvar);
 						
-						IVector intvarExtra = new IVector(((Element)elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
-						((Element)elements.get(i)).getExtrapolatedNodalPointInternalVariables().getColumn(j,intvarExtra);
-						IVector dualIntvarExtra = new IVector(((Element)elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
-						((Element)elements.get(i)).getExtrapolatedNodalPointDualInternalVariables().getColumn(j,dualIntvarExtra);
+						IVector intvarExtra = new IVector((elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
+						(elements.get(i)).getExtrapolatedNodalPointInternalVariables().getColumn(j,intvarExtra);
+						IVector dualIntvarExtra = new IVector((elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
+						(elements.get(i)).getExtrapolatedNodalPointDualInternalVariables().getColumn(j,dualIntvarExtra);
 						
-						for(int m=0;m<((Element)elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length;m++){
-							String keyS = ((Element)elements.get(i)).getAnalysisModel().getInternalVariablesLabels()[m];
+						for(int m=0;m<(elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length;m++){
+							String keyS = (elements.get(i)).getAnalysisModel().getInternalVariablesLabels()[m];
 							if(pointModel.getValues().containsKey(keyS)){
 								Integer cont = ((Integer)pointModel.getCont(keyS)+1);
 								pointModel.putCont(keyS,cont);
-								double value = ((Double)pointModel.getValue(keyS)+(Double)intvar.getElement(m));
+								double value = ((Double)pointModel.getValue(keyS)+intvar.getElement(m));
 								pointModel.putValue(keyS,value);
 							}else{
 								Integer cont = 1;
@@ -136,7 +136,7 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 								double value = intvar.getElement(m);
 								pointModel.putValue(keyS,value);
 							}
-							String keyT = ((Element)elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels()[m];
+							String keyT = (elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels()[m];
 							if(pointModel.getValues().containsKey(keyT)){
 								Integer cont = ((Integer)pointModel.getCont(keyT)+1);
 								pointModel.putCont(keyT,cont);
@@ -176,8 +176,8 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 //								pointModel.putValue(keyTE,value);
 //							}
 							
-							patchValues.put(keyS,((Element)elements.get(i)).getNodalPointInternalVariables().getRow(m));
-							patchValues.put(keyT,((Element)elements.get(i)).getNodalPointDualInternalVariables().getRow(m));
+							patchValues.put(keyS,(elements.get(i)).getNodalPointInternalVariables().getRow(m));
+							patchValues.put(keyT,(elements.get(i)).getNodalPointDualInternalVariables().getRow(m));
 							//patchValues.put(keySE,((Element)elements.get(i)).getExtrapolatedNodalPointInternalVariables().getRow(m));
 							//patchValues.put(keyTE,((Element)elements.get(i)).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
 							
@@ -188,26 +188,26 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 					
 				}
 				patch = new Patch(patchLabels);
-				patch.setLabel(((Element)elements.get(i)).getLabel());
+				patch.setLabel((elements.get(i)).getLabel());
 				ArrayList<String> incidence = new ArrayList<String>();
-				for(int j=0;j<((Element)elements.get(i)).getIncidence().size();j++){
-					incidence.add(((Element)elements.get(i)).getNode(j).getLabel());
+				for(int j=0;j<(elements.get(i)).getIncidence().size();j++){
+					incidence.add((elements.get(i)).getNode(j).getLabel());
 				}
 				patchValues.put("Incidence",incidence);
 				patch.setValues(patchValues);
 				patches.add(patch);
 			}else{
-				patchLabels = new String[((Element)elements.get(i)).getIncidence().size()];
-				for(int j=0;j<((Element)elements.get(i)).getIncidence().size();j++){
-					ElementNode node = ((Element)elements.get(i)).getNode(j);
+				patchLabels = new String[(elements.get(i)).getIncidence().size()];
+				for(int j=0;j<(elements.get(i)).getIncidence().size();j++){
+					ElementNode node = (elements.get(i)).getNode(j);
 					Node n = node.getNode();
 					pointModel = returnPointModel(n.getLabel(),points);
-					Set keys = n.getNodeValues().keySet();
-					Iterator iter = keys.iterator();
-					StringPointValues doflabels = (StringPointValues)n.getNodeValues(n.DOF_LABELS);
+					Set<String> keys = n.getNodeValues().keySet();
+					Iterator<String> iter = keys.iterator();
+					StringPointValues doflabels = (StringPointValues)n.getNodeValues(Node.DOF_LABELS);
 					if(doflabels!=null){
 						while (iter.hasNext()) {
-							String key = (String) iter.next();
+							String key = iter.next();
 							PointValues pv = n.getNodeValues(key);
 							for (int k = 0; k < doflabels.getSize(); k++) {
 								if(!key.equals("DOF_LABELS")){
@@ -219,18 +219,18 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 						}
 						
 						//values respective to internal variable and dual variable
-						IVector intvar = new IVector(((Element)elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
-						((Element)elements.get(i)).getNodalPointInternalVariables().getColumn(j,intvar);
-						IVector dualIntvar = new IVector(((Element)elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
-						((Element)elements.get(i)).getNodalPointDualInternalVariables().getColumn(j,dualIntvar);
+						IVector intvar = new IVector((elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
+						(elements.get(i)).getNodalPointInternalVariables().getColumn(j,intvar);
+						IVector dualIntvar = new IVector((elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
+						(elements.get(i)).getNodalPointDualInternalVariables().getColumn(j,dualIntvar);
 						
-						IVector intvarExtra = new IVector(((Element)elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
-						((Element)elements.get(i)).getExtrapolatedNodalPointInternalVariables().getColumn(j,intvarExtra);
-						IVector dualIntvarExtra = new IVector(((Element)elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
-						((Element)elements.get(i)).getExtrapolatedNodalPointDualInternalVariables().getColumn(j,dualIntvarExtra);
+						IVector intvarExtra = new IVector((elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
+						(elements.get(i)).getExtrapolatedNodalPointInternalVariables().getColumn(j,intvarExtra);
+						IVector dualIntvarExtra = new IVector((elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
+						(elements.get(i)).getExtrapolatedNodalPointDualInternalVariables().getColumn(j,dualIntvarExtra);
 						
-						for(int m=0;m<((Element)elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length;m++){
-							String keyS = ((Element)elements.get(i)).getAnalysisModel().getInternalVariablesLabels()[m];
+						for(int m=0;m<(elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length;m++){
+							String keyS = (elements.get(i)).getAnalysisModel().getInternalVariablesLabels()[m];
 							
 							if(pointModel.getValues().containsKey(keyS)){
 								Integer cont = ((Integer)pointModel.getCont(keyS)+1);
@@ -246,7 +246,7 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 								pointModel.putValue(keyS,new Double(value));
 							}
 							
-							String keyT = ((Element)elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels()[m];
+							String keyT = (elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels()[m];
 							if(pointModel.getValues().containsKey(keyT)){
 								Integer cont = ((Integer)pointModel.getCont(keyT)+1);
 								pointModel.putCont(keyT,cont);
@@ -288,8 +288,8 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 //								pointModel.putValue(keyTE,value);
 //							}
 							
-							patchValues.put(keyS,((Element)elements.get(i)).getNodalPointInternalVariables().getRow(m));
-							patchValues.put(keyT,((Element)elements.get(i)).getNodalPointDualInternalVariables().getRow(m));
+							patchValues.put(keyS,(elements.get(i)).getNodalPointInternalVariables().getRow(m));
+							patchValues.put(keyT,(elements.get(i)).getNodalPointDualInternalVariables().getRow(m));
 						//	patchValues.put(keySE,((Element)elements.get(i)).getExtrapolatedNodalPointInternalVariables().getRow(m));
 						//	patchValues.put(keyTE,((Element)elements.get(i)).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
 							
@@ -298,10 +298,10 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 					patchLabels[j] = pointModel.getLabel();
 				}
 				patch = new Patch(patchLabels);
-				patch.setLabel(((Element)elements.get(i)).getLabel());
+				patch.setLabel((elements.get(i)).getLabel());
 				ArrayList<String> incidence = new ArrayList<String>();
-				for(int j=0;j<((Element)elements.get(i)).getIncidence().size();j++){
-					incidence.add(((Element)elements.get(i)).getNode(j).getLabel());
+				for(int j=0;j<(elements.get(i)).getIncidence().size();j++){
+					incidence.add((elements.get(i)).getNode(j).getLabel());
 				}
 				patchValues.put("Incidence",incidence);
 				patch.setValues(patchValues);
@@ -322,9 +322,9 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 	@SuppressWarnings("unused")
 	private boolean checkPointModel(PointModel point, ArrayList<PointModel> pointList){
 		boolean compare = false;
-		ListIterator itr = pointList.listIterator();	
+		ListIterator<PointModel> itr = pointList.listIterator();	
 		while(itr.hasNext()){
-			PointModel p = (PointModel)itr.next();
+			PointModel p = itr.next();
 			if(p.getLabel().equals(point.getLabel())){
 				return true;
 			}else{
@@ -340,9 +340,9 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 	 * @return compare
 	 */
 	private PointModel returnPointModel(String label,ArrayList<PointModel> pointsList){
-		ListIterator itr = pointsList.listIterator();    
+		ListIterator<PointModel> itr = pointsList.listIterator();    
 		while(itr.hasNext()){
-			PointModel p = (PointModel)itr.next();
+			PointModel p = itr.next();
 			if(p.getLabel().equals(label)){
 				return p;
 			}else{
@@ -355,10 +355,10 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 	private ArrayList<PointModel> setPointModel(ArrayList<PointModel> pointsList){
 		ArrayList<PointModel> points = new ArrayList<PointModel>();
 		for (int i = 0; i < pointsList.size(); i++){
-			PointModel temp = (PointModel)pointsList.get(i);
-			Iterator itr = (temp.getContMap().keySet()).iterator();
+			PointModel temp = pointsList.get(i);
+			Iterator<String> itr = (temp.getContMap().keySet()).iterator();
 			while (itr.hasNext()) {
-				String key = (String)itr.next();
+				String key = itr.next();
 				double value = (Double)temp.getValue(key);
 				Integer aux = (Integer)temp.getCont(key);
 				double auxValue = value/aux;
@@ -374,11 +374,11 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 	 * @param verticesList
 	 * @return
 	 */
-	public PointModel searchPointModel(PointModel point, ArrayList pointList){
+	public PointModel searchPointModel(PointModel point, ArrayList<PointModel> pointList){
 		PointModel p = new PointModel();
-		ListIterator itr = pointList.listIterator();	
+		ListIterator<PointModel> itr = pointList.listIterator();	
 		while(itr.hasNext()){
-			p = (PointModel)itr.next();
+			p = itr.next();
 			if(p.getLabel().equals(point.getLabel())){
 				return  p;
 			}else{

@@ -214,14 +214,15 @@ class ColorsPalete32Panel extends JPanel{
 	
 	private static final long serialVersionUID = 1L;
 	
+	@Override
 	public void paintComponent(Graphics g){
 		//super.paintComponents(g);
 		//this.setBackground(Color.WHITE);
 		
-		LinkedList palete = ColorsPalette.colorsPaletteFull32();
+		LinkedList<Color> palete = ColorsPalette.colorsPaletteFull32();
 		int deltaY = 0;
 		for (int i = 0; i < palete.size(); i++) {
-			g.setColor((Color)palete.get(i));
+			g.setColor(palete.get(i));
 			g.fillRect(0,deltaY,40,6);
 			deltaY+=6;
 		}
@@ -231,7 +232,7 @@ class ColorsPalete32Panel extends JPanel{
 		palete = ColorsPalette.colorsPaletteBWR32();
 		deltaY = 0;
 		for (int i = 0; i < palete.size(); i++) {
-			g.setColor((Color)palete.get(i));
+			g.setColor(palete.get(i));
 			g.fillRect(140,deltaY,40,6);
 			deltaY+=6;
 		}
@@ -241,7 +242,7 @@ class ColorsPalete32Panel extends JPanel{
 		palete = ColorsPalette.colorsPaletteGrayScale32();
 		deltaY = 0;
 		for (int i = 0; i < palete.size(); i++) {
-			g.setColor((Color)palete.get(i));
+			g.setColor(palete.get(i));
 			g.fillRect(280,deltaY,40,6);
 			deltaY+=6;
 		}
@@ -257,6 +258,7 @@ class Line32ColorsPanel extends JPanel{
 	
 	private static final long serialVersionUID = 1L;
 	
+	@Override
 	public void paintComponent(Graphics g){
 		g.setColor(Color.GRAY);
 		g.drawLine(0,0,1000,0);

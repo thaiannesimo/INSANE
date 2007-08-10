@@ -106,7 +106,8 @@ public class CaptionDraw extends Draw{
      * Draws in a given Graphics.
      * @see   java.awt.Graphics
      */
-    public void draw(Graphics2D g2) {
+    @Override
+	public void draw(Graphics2D g2) {
     	
         int x = this.getLocation().x;
         int y = this.getLocation().y;
@@ -126,7 +127,7 @@ public class CaptionDraw extends Draw{
 
 			g2.setFont(new Font(this.labelFont[i], this.labelStyle[i], this.labelSize[i]));
 			FontMetrics metrics2 = g2.getFontMetrics();
-			float txtLabelHeight = (float)metrics2.getHeight();
+			float txtLabelHeight = metrics2.getHeight();
 			if(isLineOn){
 				g2.setColor(lineColor[i]);
 				g2.setStroke(gList[i]);
@@ -141,7 +142,7 @@ public class CaptionDraw extends Draw{
 				mark[i].draw(g2);
 			}
 			g2.setColor(labelColor[i]);
-			g2.drawString(this.label[i],(float)(x+35),(float)((float)y+txtLabelHeight/1.35f));
+			g2.drawString(this.label[i],(x+35),(y+txtLabelHeight/1.35f));
 			
 			y +=metrics2.getHeight()+5;
 		}
@@ -152,7 +153,8 @@ public class CaptionDraw extends Draw{
      *
      * @return the draw bounds
      */
-    public Rectangle getBounds() {
+    @Override
+	public Rectangle getBounds() {
         
         int x1 = this.getLocation().x;
         int y1 = this.getLocation().y;
@@ -164,7 +166,8 @@ public class CaptionDraw extends Draw{
         return rect;
     }
     
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
 }

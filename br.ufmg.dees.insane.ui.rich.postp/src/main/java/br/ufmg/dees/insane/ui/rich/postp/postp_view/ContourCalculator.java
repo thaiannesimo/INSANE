@@ -27,6 +27,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.postp_view;
 
+import java.awt.Color;
 import java.text.NumberFormat;
 import java.util.LinkedList;
 import java.util.Locale;
@@ -41,8 +42,8 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class ContourCalculator {
 
     private int numContoursColors;
-    private LinkedList contoursColors;
-    private LinkedList respLimits;
+    private LinkedList<Color> contoursColors;
+    private LinkedList<Double> respLimits;
     private LinkedList<Contour> contoursMap;
     private IPoint3d firstVertex;
     private double firstResp;
@@ -56,19 +57,19 @@ public class ContourCalculator {
     private String keyValue = "Mxx";
     private static int digits = 6;
     
-    public ContourCalculator(LinkedList colors, double vMax,double vMin){
+    public ContourCalculator(LinkedList<Color> colors, double vMax,double vMin){
         this.contoursColors = colors;
         this.numContoursColors = this.contoursColors.size();
-        this.respLimits = new LinkedList();
+        this.respLimits = new LinkedList<Double>();
         this.respLimits = this.initLimits(vMax, vMin);
         this.contoursMap = new LinkedList<Contour>();
         this.initContourMap();
     }
     
-    private LinkedList initLimits(double vMax, double vMin){
+    private LinkedList<Double> initLimits(double vMax, double vMin){
     	
     	NumberFormat f; 
-        f = (NumberFormat)NumberFormat.getNumberInstance(Locale.UK);
+        f = NumberFormat.getNumberInstance(Locale.UK);
         f.setGroupingUsed(false);
         f.setMaximumFractionDigits(digits);
         
@@ -120,7 +121,7 @@ public class ContourCalculator {
     
     private void insert(int level, IPoint3d v){
         for (int i = 0; i < this.contoursMap.size(); i++) {
-            Contour c = (Contour)this.contoursMap.get(i);
+            Contour c = this.contoursMap.get(i);
             if(c.getLevel()==level){
                 c.getContoursVertices().add(v);
             }else{
@@ -140,19 +141,19 @@ public class ContourCalculator {
     private void addEdge(int levelA, int levelB, IPoint3d v, double resp){
         if(levelA>this.prevLevelB){
             if(levelB>this.prevLevelA){
-               this.prevVertex = interpolate(resp,v,(Double)this.respLimits.get(this.prevLevelA));
+               this.prevVertex = interpolate(resp,v,this.respLimits.get(this.prevLevelA));
                insert(this.prevLevelA,this.prevVertex);
                insert(this.prevLevelA+1,this.prevVertex);
-               this.prevResp = (Double)this.respLimits.get(this.prevLevelA);
+               this.prevResp = this.respLimits.get(this.prevLevelA);
                this.prevLevelB = this.prevLevelA;
                this.prevLevelA = this.prevLevelA + 1;
                addEdge(levelA,levelB,v,resp);
             }
         }else if(this.prevLevelB>levelA){
-            this.prevVertex = interpolate(resp,v,(Double)this.respLimits.get(this.prevLevelB-1));
+            this.prevVertex = interpolate(resp,v,this.respLimits.get(this.prevLevelB-1));
             insert(this.prevLevelB-1,this.prevVertex);
             insert(this.prevLevelB,this.prevVertex);
-            this.prevResp = (Double)this.respLimits.get(this.prevLevelB-1);
+            this.prevResp = this.respLimits.get(this.prevLevelB-1);
             this.prevLevelA = this.prevLevelB;
             this.prevLevelB = this.prevLevelB-1;
             addEdge(levelA,levelB,v,resp);
@@ -162,7 +163,7 @@ public class ContourCalculator {
     public void addVertex(IPoint3d v, double resp){
     	
     	NumberFormat f; 
-        f = (NumberFormat)NumberFormat.getNumberInstance(Locale.UK);
+        f = NumberFormat.getNumberInstance(Locale.UK);
         f.setGroupingUsed(false);
         f.setMaximumFractionDigits(digits);
         resp = new Double(f.format(resp));
@@ -200,15 +201,15 @@ public class ContourCalculator {
     }
     
     
-    public LinkedList getContoursColors() {
+    public LinkedList<Color> getContoursColors() {
         return contoursColors;
     }
 
-    public void setContoursColors(LinkedList contoursColors) {
+    public void setContoursColors(LinkedList<Color> contoursColors) {
         this.contoursColors = contoursColors;
     }
 
-    public LinkedList getContoursMap() {
+    public LinkedList<Contour> getContoursMap() {
         return contoursMap;
     }
 
@@ -224,11 +225,11 @@ public class ContourCalculator {
         this.keyValue = keyValue;
     }
 
-    public LinkedList getRespLimits() {
+    public LinkedList<Double> getRespLimits() {
         return respLimits;
     }
 
-    public void setRespLimits(LinkedList respLimits) {
+    public void setRespLimits(LinkedList<Double> respLimits) {
         this.respLimits = respLimits;
     }
 
@@ -238,28 +239,7 @@ public class ContourCalculator {
 
 	public static void setDigits(int digitsN) {
 		digits = digitsN;
-	}
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+	}  
     
 //**********************************************************************************************    
 }//end of this class

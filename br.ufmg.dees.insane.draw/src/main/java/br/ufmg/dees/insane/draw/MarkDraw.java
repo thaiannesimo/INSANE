@@ -100,10 +100,12 @@ public class MarkDraw extends Draw{
 		return this.labelOn;
 	}
 
+	@Override
 	public void setLabel(String lab){
 		this.label = lab;
 	}
 
+	@Override
 	public String getLabel(){
 		return this.label;
 	}
@@ -152,12 +154,13 @@ public class MarkDraw extends Draw{
 	 * Draws in a given Graphics.
 	 * @see   java.awt.Graphics
 	 */
+	@Override
 	public void draw(Graphics2D g2) {
 
 		int x = this.getLocation().x;
 		int y = this.getLocation().y;
-		int width = (int)this.getSize().width/2;
-		int height = (int)this.getSize().height/2;
+		int width = this.getSize().width/2;
+		int height = this.getSize().height/2;
 
 		//drawing the mark 
 		switch (this.type){
@@ -265,6 +268,7 @@ public class MarkDraw extends Draw{
 	 *
 	 * @return the draw bounds
 	 */
+	@Override
 	public Rectangle getBounds() {
 
 		int x = this.getLocation().x;
@@ -275,10 +279,11 @@ public class MarkDraw extends Draw{
 
 		int W = (int)(4 + width * scale);
 		int H = (int)(4+ height * scale); 
-		return new Rectangle((int)(x - W/2), (int)(y - H/2), W, H);
+		return new Rectangle((x - W/2), (y - H/2), W, H);
 	}
 
 
+	@Override
 	public Vector<Object> getShapes() {
 		return null;
 	}

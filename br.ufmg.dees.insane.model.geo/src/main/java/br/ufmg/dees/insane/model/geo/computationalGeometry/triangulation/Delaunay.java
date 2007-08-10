@@ -30,6 +30,8 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Vector;
 
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+
 /**
  * 
  * @author Penna,S.S. & Pitangueira, Roque
@@ -52,7 +54,7 @@ public class Delaunay extends Triangulation{
     private EdgeD hullStart;
     private EdgeD actE;
 
-    public Delaunay(LinkedList vertices){
+    public Delaunay(LinkedList<Vertex> vertices){
     	super(vertices);
     	super.del = this;
         tris=new Vector<TriangleD>();
@@ -82,17 +84,17 @@ public class Delaunay extends Triangulation{
         }
         
         if(nodes.size()==3){    // create the first triangle
-            NodeD p1=(NodeD)nodes.elementAt(0);
-            NodeD p2=(NodeD)nodes.elementAt(1);
-            NodeD p3=(NodeD)nodes.elementAt(2);
+            NodeD p1=nodes.elementAt(0);
+            NodeD p2=nodes.elementAt(1);
+            NodeD p3=nodes.elementAt(2);
             EdgeD e1=new EdgeD(p1,p2);
             if(e1.onSide(p3)==0){
                 nodes.removeElement(nd); 
              return; 
             }
             if(e1.onSide(p3)==-1){  // right side
-                p1=(NodeD)nodes.elementAt(1);
-                p2=(NodeD)nodes.elementAt(0);
+                p1=nodes.elementAt(1);
+                p2=nodes.elementAt(0);
                 e1.update(p1,p2);
             }
             EdgeD e2=new EdgeD(p2,p3);
@@ -104,7 +106,7 @@ public class Delaunay extends Triangulation{
             tris.addElement(new TriangleD(edges,e1,e2,e3));
             return;
         }
-        actE=(EdgeD)edges.elementAt(0);
+        actE=edges.elementAt(0);
         if(actE.onSide(nd)==-1){ 
             if(actE.getInvE()==null){
                 eid=-1;
@@ -136,17 +138,17 @@ public class Delaunay extends Triangulation{
         }
         
         if(nodes.size()==3){    // create the first triangle
-            NodeD p1=(NodeD)nodes.elementAt(0);
-            NodeD p2=(NodeD)nodes.elementAt(1);
-            NodeD p3=(NodeD)nodes.elementAt(2);
+            NodeD p1=nodes.elementAt(0);
+            NodeD p2=nodes.elementAt(1);
+            NodeD p3=nodes.elementAt(2);
             EdgeD e1=new EdgeD(p1,p2);
             if(e1.onSide(p3)==0){
                 nodes.removeElement(nd); 
              return; 
             }
             if(e1.onSide(p3)==-1){  // right side
-                p1=(NodeD)nodes.elementAt(1);
-                p2=(NodeD)nodes.elementAt(0);
+                p1=nodes.elementAt(1);
+                p2=nodes.elementAt(0);
                 e1.update(p1,p2);
             }
             EdgeD e2=new EdgeD(p2,p3);
@@ -158,7 +160,7 @@ public class Delaunay extends Triangulation{
             tris.addElement(new TriangleD(edges,e1,e2,e3));
             return;
         }
-        actE=(EdgeD)edges.elementAt(0);
+        actE=edges.elementAt(0);
         if(actE.onSide(nd)==-1){ 
             if(actE.getInvE()==null){
                 eid=-1;
@@ -185,7 +187,7 @@ public class Delaunay extends Triangulation{
         if(nodes.size()<=3){
             return;   // not allow deletion for only 1 triangle
         }
-        NodeD nd=Nearest((double)px,(double)py);
+        NodeD nd=Nearest(px,py);
         if(nd==null){
             return;          // not found
         }
@@ -439,13 +441,13 @@ public class Delaunay extends Triangulation{
         NodeD nd=null;
         for(int i=0;i<nodes.size();i++)
           {
-            s=((NodeD)nodes.elementAt(i)).Distance(x,y);
-            if(s<dismin||nd==null) { dismin=s;nd=(NodeD)nodes.elementAt(i);}
+            s=(nodes.elementAt(i)).Distance(x,y);
+            if(s<dismin||nd==null) { dismin=s;nd=nodes.elementAt(i);}
           }
         return nd;
     }
     
-    public Vector getTris() {
+    public Vector<TriangleD> getTris() {
         return tris;
     }
     
@@ -461,7 +463,7 @@ public class Delaunay extends Triangulation{
         dt.Insert(0.0,1.0);
         dt.Insert(0.5,0.5);
         for (int i=0; i<dt.tris.size(); i++)
-        { TriangleD t=(TriangleD)dt.tris.elementAt(i);
+        { TriangleD t=dt.tris.elementAt(i);
           System.out.println("*********** "+  dt.tris.size()  +" *******************");
           System.out.println(t.anEdge.p1.x+" "+t.anEdge.p1.y);
           System.out.println( t.anEdge.getNextE().p1.x+" "+ t.anEdge.getNextE().p1.y);
@@ -687,19 +689,19 @@ class TriangleD {
         return nd.Distance(circumCirX,circumCirY)<circumCirR;
     }
      
-    public void RemoveEdges(Vector edges)  {
+    public void RemoveEdges(Vector<EdgeD> edges)  {
         edges.removeElement(anEdge);
         edges.removeElement(anEdge.getNextE());
         edges.removeElement(anEdge.getNextE().getNextE());
     }
      
     public void findCircle() {
-        double x1=(double) anEdge.getP1().x;
-        double y1=(double) anEdge.getP1().y;
-        double x2=(double) anEdge.getP2().x;
-        double y2=(double) anEdge.getP2().y;
-        double x3=(double) anEdge.getNextE().getP2().x;
-        double y3=(double) anEdge.getNextE().getP2().y;
+        double x1=anEdge.getP1().x;
+        double y1=anEdge.getP1().y;
+        double x2=anEdge.getP2().x;
+        double y2=anEdge.getP2().y;
+        double x3=anEdge.getNextE().getP2().x;
+        double y3=anEdge.getNextE().getP2().y;
         double a=(y2-y3)*(x2-x1)-(y2-y1)*(x2-x3);
         double a1=(x1+x2)*(x2-x1)+(y2-y1)*(y1+y2);
         double a2=(x2+x3)*(x2-x3)+(y2-y3)*(y2+y3);

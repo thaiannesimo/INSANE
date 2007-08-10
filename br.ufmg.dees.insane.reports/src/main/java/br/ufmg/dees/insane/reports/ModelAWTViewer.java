@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.reports;
 
 //Java
 import java.awt.Dimension;
+import java.awt.Frame;
 import java.awt.Image;
 import java.awt.Toolkit;
 import java.io.FileNotFoundException;
@@ -34,7 +35,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 
-import javax.swing.JFrame;
 import javax.xml.transform.Result;
 import javax.xml.transform.Source;
 import javax.xml.transform.Transformer;
@@ -92,7 +92,7 @@ public class ModelAWTViewer {
     protected PreviewDialog createPreviewDialog( AWTRenderer renderer, Translator res) throws FOPException, FileNotFoundException {
         
 		PreviewDialog frame = new PreviewDialog(renderer, res);
-        frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        frame.setExtendedState(Frame.MAXIMIZED_BOTH);
 		frame.setSize(new Dimension(800, 640));
 		frame.validate();
         

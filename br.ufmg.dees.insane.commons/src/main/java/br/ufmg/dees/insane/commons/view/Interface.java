@@ -223,6 +223,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 * Sets this interface's Locale
 	 * @param loc The Locale to be set
 	 */
+	@Override
 	public void setLocale(Locale loc){
 		currentLocale = loc;
 	}
@@ -231,6 +232,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 * Gets this interface's Locale
 	 * @return The current Locale
 	 */
+	@Override
 	public Locale getLocale(){
 		return currentLocale;
 	}

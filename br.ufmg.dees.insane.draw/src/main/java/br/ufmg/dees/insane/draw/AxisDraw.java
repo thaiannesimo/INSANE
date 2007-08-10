@@ -119,6 +119,7 @@ public class AxisDraw extends Draw {
     
 //*****************************************************************************
 	
+	@Override
 	public boolean equals(Object obj) {
 		if (super.equals(obj) && obj instanceof AxisDraw) {
 			return true;
@@ -128,10 +129,12 @@ public class AxisDraw extends Draw {
 	
 //*****************************************************************************
 	
+	@Override
 	public Vector<Object> getShapes() {return null;}
 	
 //*****************************************************************************
 	
+	@Override
 	public void draw(Graphics2D g2) {
 		
 		int x = this.getLocation().x;
@@ -176,14 +179,15 @@ public class AxisDraw extends Draw {
 	*
 	* @return the draw bounds
 	*/
+	@Override
 	public Rectangle getBounds() {
 		
 		int x = this.getLocation().x;
 		int y = this.getLocation().y;
 		
 		int W = 10;
-		int H = (int)(W/7);
-		return new Rectangle(x, (int)(y - H/2), W, H);
+		int H = (W/7);
+		return new Rectangle(x, (y - H/2), W, H);
 	}
 	
 //*****************************************************************************

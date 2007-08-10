@@ -96,12 +96,14 @@ public abstract class EnhancedDialog extends JDialog {
 	
 	// Recursively adds our key listener to sub-components
 	class ContainerHandler extends ContainerAdapter {
+		@Override
 		public void componentAdded(ContainerEvent evt) {
 			componentAdded(evt.getChild());
 		}
 		
 	//*****************************************************************************
 		
+		@Override
 		public void componentRemoved(ContainerEvent evt) {
 			componentRemoved(evt.getChild());
 		}
@@ -139,6 +141,7 @@ public abstract class EnhancedDialog extends JDialog {
 //*****************************************************************************
 	
 	class KeyHandler extends KeyAdapter {
+		@Override
 		public void keyPressed(KeyEvent evt) {
 			if(evt.isConsumed())
 				return;
@@ -174,6 +177,7 @@ public abstract class EnhancedDialog extends JDialog {
 	
 	class WindowHandler extends WindowAdapter {
 		
+		@Override
 		public void windowClosing(WindowEvent evt) {
 			cancel();
 		}

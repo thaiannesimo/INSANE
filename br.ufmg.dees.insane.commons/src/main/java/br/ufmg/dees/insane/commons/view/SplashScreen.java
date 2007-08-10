@@ -174,13 +174,15 @@ public class SplashScreen extends Window {
 
     // *****************************************************************************
 
-    public void update(Graphics g) {
+    @Override
+	public void update(Graphics g) {
         paint(g);
     }
 
     // *****************************************************************************
 
-    public synchronized void paint(Graphics g) {
+    @Override
+	public synchronized void paint(Graphics g) {
         Dimension size = getSize();
 
         if (offscreenImg == null) {
@@ -214,7 +216,8 @@ public class SplashScreen extends Window {
 
 //*****************************************************************************
   	
-  	public void setLocale(Locale loc) {
+  	@Override
+	public void setLocale(Locale loc) {
   		currentLocale = loc;
   	}
   	

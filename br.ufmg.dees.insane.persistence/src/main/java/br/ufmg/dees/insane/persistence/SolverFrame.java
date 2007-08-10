@@ -109,14 +109,14 @@ public class SolverFrame {
         System.out.println("Displacements");
         fmt.applyPattern(".0000E00");
         System.out.print("Node \t");
-        Node node1 = (Node)p.getModel().getNodesList().get(0);
+        Node node1 = p.getModel().getNodesList().get(0);
         for (int i = 0; i < node1.getNumberOfDegreesOfFreedom(); i++) {
-        	System.out.print(node1.getNodeValues(node1.DOF_LABELS).getStringPointValue(i) + "\t\t");
+        	System.out.print(node1.getNodeValues(Node.DOF_LABELS).getStringPointValue(i) + "\t\t");
     	}
         System.out.println(" ");
-        ListIterator nodes = p.getModel().getNodesList().listIterator();
+        ListIterator<Node> nodes = p.getModel().getNodesList().listIterator();
         while (nodes.hasNext()) {
-        	Node node = (Node)nodes.next();
+        	Node node = nodes.next();
         	System.out.print(node.getLabel());
         	for (int i = 0; i < node1.getNumberOfDegreesOfFreedom(); i++) {
         		System.out.print("\t" + fmt.format(node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i)));
@@ -129,14 +129,14 @@ public class SolverFrame {
         System.out.println("Reactions");
         fmt.applyPattern("##0.000");
         System.out.print("Node \t");
-        Element elm1 = (Element)p.getModel().getElementsList().get(0);
+        Element elm1 = p.getModel().getElementsList().get(0);
         for (int i = 0; i < elm1.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
         	System.out.print(elm1.getAnalysisModel().getDualInternalVariablesLabels()[i] + "\t\t");
     	}
         System.out.println(" ");
         nodes = p.getModel().getNodesList().listIterator();
         while (nodes.hasNext()) {
-        	Node node = (Node)nodes.next();
+        	Node node = nodes.next();
         	System.out.print(node.getLabel() + "\t");
         	for (int i = 0; i < node1.getNumberOfDegreesOfFreedom(); i++) {
         		System.out.print(fmt.format(node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue(i))+ "\t\t");

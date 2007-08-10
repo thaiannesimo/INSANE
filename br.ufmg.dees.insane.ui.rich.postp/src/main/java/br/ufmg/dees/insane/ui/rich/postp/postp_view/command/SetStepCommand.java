@@ -34,7 +34,6 @@ import java.util.ArrayList;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.persistence.PostpPersistence.PostpPersistenceAsXML;
@@ -66,16 +65,16 @@ public class SetStepCommand implements Command {
 	public void execute() {
 		if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
 			if(InternalInterfacePostp.getSetStepField().getValue()<=0){
-				StepPostp current = ((StepPostp)(this.parent.getPostpModel().getStepList().get(0)));
+				StepPostp current = ((this.parent.getPostpModel().getStepList().get(0)));
 				this.parent.setStep(current);
 				InternalInterfacePostp.getSetStepField().setValue(1);
 				InternalInterfacePostp.getCurrentStepField().setValue(1);
 			}else if(InternalInterfacePostp.getSetStepField().getValue()<=this.parent.getPostpModel().getStepList().size()){
-				StepPostp current = ((StepPostp)(this.parent.getPostpModel().getStepList().get((int)(InternalInterfacePostp.getSetStepField().getValue()-1))));
+				StepPostp current = ((this.parent.getPostpModel().getStepList().get((int)(InternalInterfacePostp.getSetStepField().getValue()-1))));
 				this.parent.setStep(current);
 				InternalInterfacePostp.getCurrentStepField().setValue(InternalInterfacePostp.getSetStepField().getValue());
 			}else if(InternalInterfacePostp.getSetStepField().getValue()>this.parent.getPostpModel().getStepList().size()){
-				StepPostp current = ((StepPostp)(this.parent.getPostpModel().getStepList().get((int)(this.parent.getPostpModel().getStepList().size()-1))));
+				StepPostp current = ((this.parent.getPostpModel().getStepList().get((this.parent.getPostpModel().getStepList().size()-1))));
 				this.parent.setStep(current);
 				InternalInterfacePostp.getSetStepField().setValue(this.parent.getPostpModel().getStepList().size());
 				InternalInterfacePostp.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
@@ -86,39 +85,39 @@ public class SetStepCommand implements Command {
 			if(currentStep<=0){
 				currentStep = 1;
 				PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-				p.fillInsaneFromFile((String)steps.get(currentStep-1));
+				p.fillInsaneFromFile(steps.get(currentStep-1));
 				stepPostp = new StepPostp();
-				stepPostp.addGeoPostpModel((GeoPostpModel)p.getStep().getGeoPostpModelList().get(0));
-				stepPostp.addGeoPostpModel((GeoPostpModel)p.getStep().getGeoPostpModelList().get(1));
+				stepPostp.addGeoPostpModel(p.getStep().getGeoPostpModelList().get(0));
+				stepPostp.addGeoPostpModel(p.getStep().getGeoPostpModelList().get(1));
 				postpModel = new PostpModel();
 				postpModel.addStep(stepPostp);
-				parent.setStep((StepPostp)postpModel.getStepList().get(0));
+				parent.setStep(postpModel.getStepList().get(0));
 				parent.setPostpModel(postpModel);
 				parent.toFront();
 				InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 				InternalInterfacePostp.getSetStepField().setValue(currentStep);
 			}else if(currentStep<=steps.size()){
 				PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-				p.fillInsaneFromFile((String)steps.get(currentStep-1));
+				p.fillInsaneFromFile(steps.get(currentStep-1));
 				stepPostp = new StepPostp();
-				stepPostp.addGeoPostpModel((GeoPostpModel)p.getStep().getGeoPostpModelList().get(0));
-				stepPostp.addGeoPostpModel((GeoPostpModel)p.getStep().getGeoPostpModelList().get(1));
+				stepPostp.addGeoPostpModel(p.getStep().getGeoPostpModelList().get(0));
+				stepPostp.addGeoPostpModel(p.getStep().getGeoPostpModelList().get(1));
 				postpModel = new PostpModel();
 				postpModel.addStep(stepPostp);
-				parent.setStep((StepPostp)postpModel.getStepList().get(0));
+				parent.setStep(postpModel.getStepList().get(0));
 				parent.setPostpModel(postpModel);
 				parent.toFront();
 				InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 			}else if(currentStep>steps.size()){
 				currentStep = steps.size();
 				PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-				p.fillInsaneFromFile((String)steps.get(currentStep-1));
+				p.fillInsaneFromFile(steps.get(currentStep-1));
 				stepPostp = new StepPostp();
-				stepPostp.addGeoPostpModel((GeoPostpModel)p.getStep().getGeoPostpModelList().get(0));
-				stepPostp.addGeoPostpModel((GeoPostpModel)p.getStep().getGeoPostpModelList().get(1));
+				stepPostp.addGeoPostpModel(p.getStep().getGeoPostpModelList().get(0));
+				stepPostp.addGeoPostpModel(p.getStep().getGeoPostpModelList().get(1));
 				postpModel = new PostpModel();
 				postpModel.addStep(stepPostp);
-				parent.setStep((StepPostp)postpModel.getStepList().get(0));
+				parent.setStep(postpModel.getStepList().get(0));
 				parent.setPostpModel(postpModel);
 				parent.toFront();
 				InternalInterfacePostp.getCurrentStepField().setValue(currentStep);

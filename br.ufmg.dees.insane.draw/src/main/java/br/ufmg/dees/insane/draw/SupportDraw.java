@@ -72,7 +72,8 @@ public abstract class SupportDraw extends Draw {
         
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             
             Vector<Object> shapes = new Vector<Object>();
             
@@ -100,7 +101,8 @@ public abstract class SupportDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -147,7 +149,8 @@ public abstract class SupportDraw extends Draw {
         
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             
             Vector<Object> shapes = new Vector<Object>();
             
@@ -178,7 +181,8 @@ public abstract class SupportDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -188,7 +192,7 @@ public abstract class SupportDraw extends Draw {
 			
             int W = (int)(width * scale);
             int H = (int)(height * scale);
-            return new Rectangle((int)(x - W/2), y, W, H);
+            return new Rectangle((x - W/2), y, W, H);
         }
         
     }
@@ -225,7 +229,8 @@ public abstract class SupportDraw extends Draw {
         
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             
             Vector<Object> shapes = new Vector<Object>();
             
@@ -257,7 +262,8 @@ public abstract class SupportDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -267,7 +273,7 @@ public abstract class SupportDraw extends Draw {
 			
             int W = (int)(width * scale);
             int H = (int)(height * scale);
-            return new Rectangle((int)(x - W/2 - 1), y -1, W + 1, H*2 +1);
+            return new Rectangle((x - W/2 - 1), y -1, W + 1, H*2 +1);
         }
         
     }
@@ -304,7 +310,8 @@ public abstract class SupportDraw extends Draw {
         
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             
             Vector<Object> shapes = new Vector<Object>();
             
@@ -339,7 +346,8 @@ public abstract class SupportDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -350,7 +358,7 @@ public abstract class SupportDraw extends Draw {
             int W = (int)(width * scale);
             int H = (int)(width * scale);
             int h = (int)(height/6 * scale);
-            return new Rectangle((int)(x - W/2), y, W, H - h);
+            return new Rectangle((x - W/2), y, W, H - h);
         }
         
     }
@@ -387,7 +395,8 @@ public abstract class SupportDraw extends Draw {
         
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {
+        @Override
+		public Vector<Object> getShapes() {
             
             Vector<Object> shapes = new Vector<Object>();
             
@@ -413,7 +422,8 @@ public abstract class SupportDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;

@@ -79,7 +79,7 @@ public abstract class Draw implements Drawable,
 		
 		Vector<Object> shapes = getShapes();
 		
-		ListIterator shps = shapes.listIterator();
+		ListIterator<Object> shps = shapes.listIterator();
 		AffineTransform rot = new AffineTransform();
 		rot.rotate(this.getAngle()*(-1), location.x, location.y);
 		while(shps.hasNext()){
@@ -107,6 +107,7 @@ public abstract class Draw implements Drawable,
     
 //*****************************************************************************
 	
+	@Override
 	public boolean equals(Object obj) {
         if (obj instanceof Draw) {
             Draw d = (Draw)obj;
@@ -374,7 +375,8 @@ public abstract class Draw implements Drawable,
 	
 //*****************************************************************************
 	
-    public Object clone() {
+    @Override
+	public Object clone() {
         try {
             Draw d = (Draw)super.clone();
             d.location = (Point)location.clone();

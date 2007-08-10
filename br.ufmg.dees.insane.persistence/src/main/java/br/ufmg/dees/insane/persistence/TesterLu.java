@@ -1,9 +1,7 @@
 package br.ufmg.dees.insane.persistence;
 
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-import java.io.ObjectInputStream;
 import java.io.OutputStream;
 import java.util.Iterator;
 
@@ -50,7 +48,7 @@ public class TesterLu {
         */
 		//serializeTreeIntoXMLDocument();
 		try{
-		String figFileName="modelkelson.png";
+		//String figFileName="modelkelson.png";
 		String xmlName="kelson1_xsd";
 		//String fleName="kelson1_xsd-LoadComb1.isn";
 		GenerateIsnNotSolved.generateISN(xmlName,"results/"+xmlName+".isn");
@@ -61,6 +59,7 @@ public class TesterLu {
 			}
 		
 	}
+	@SuppressWarnings("unchecked")
 	public static void serializeTreeIntoXMLDocument() {		
 		try {		
 			// preparing to write the file 
@@ -81,9 +80,9 @@ public class TesterLu {
 			// write the root element
 			doc.serialize(os);
 			doc.getOMDocumentElement().serializeAndConsume(writer);
-			Iterator it = doc.getOMDocumentElement().getChildren();
+			Iterator<OMNode> it = doc.getOMDocumentElement().getChildren();
 					while(it.hasNext()) {
-						OMNode omNode = (OMNode) it.next();
+						OMNode omNode = it.next();
 						omNode.serializeAndConsume(writer);
 					}
 

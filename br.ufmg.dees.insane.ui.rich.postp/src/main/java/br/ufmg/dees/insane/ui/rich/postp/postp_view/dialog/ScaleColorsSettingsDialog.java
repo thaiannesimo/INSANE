@@ -244,7 +244,7 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
         choose8Button.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
-						new ColorsPalete8ChooserDialog((InternalInterfacePostp)intFrame,intFrame.getView().getViewState());
+						new ColorsPalete8ChooserDialog(intFrame,intFrame.getView().getViewState());
 					}
 				});
         

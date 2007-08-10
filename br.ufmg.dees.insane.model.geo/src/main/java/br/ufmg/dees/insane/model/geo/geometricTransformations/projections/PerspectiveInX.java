@@ -51,7 +51,8 @@ public class PerspectiveInX extends Perspective{
        this.fx = fx;
     }
 
-    public IMatrix getMatrix(){
+    @Override
+	public IMatrix getMatrix(){
 		IMatrix t = new IMatrix(4,4);
         t.setElement(0, 3, -1/fx);
         t.setElement(1, 1, 1);

@@ -159,7 +159,7 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
 						//ColorsPaleteChoserDialog dlg = new ColorsPaleteChoserDialog((InternalInterfacePostp)intFrame,state);
-						new ColorsPalete32ChooserDialog((InternalInterfacePostp)intFrame,state);
+						new ColorsPalete32ChooserDialog(intFrame,state);
 					}
 				});
 	    
@@ -248,7 +248,7 @@ public class DiscontinuosElementsContourDialog extends JFrame {
             intFrame.setTitle(postpModel.getLabel());
             this.intFrame.getOwner().addInternalFrame(intFrame);
             intFrame.toFront();
-            this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
+            this.state = (PostpViewState)(intFrame).getView().getViewState();
             this.state.getEdgeViewState().setLineColor(Color.WHITE);
             this.state.getEdgeViewState().setLineWindth(0.5f);
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
@@ -259,10 +259,10 @@ public class DiscontinuosElementsContourDialog extends JFrame {
             this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
             this.state.setFracDigits(this.precision.getSelectedIndex());
             this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-            ((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
+            ((PostpController)(this.intFrame).getView().getController()).width = 2; 
             (intFrame).getView().getDrawingArea().repaint();    
         }else{
-        	 this.state = (PostpViewState)((InternalInterfacePostp)intFrame).getView().getViewState();
+        	 this.state = (PostpViewState)(intFrame).getView().getViewState();
              this.state.getEdgeViewState().setLineColor(Color.WHITE);
              this.state.getEdgeViewState().setLineWindth(0.5f);
              this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
@@ -273,7 +273,7 @@ public class DiscontinuosElementsContourDialog extends JFrame {
              this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
              this.state.setFracDigits(this.precision.getSelectedIndex());
              this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-             ((PostpController)((InternalInterfacePostp)this.intFrame).getView().getController()).width = 2; 
+             ((PostpController)(this.intFrame).getView().getController()).width = 2; 
              (intFrame).getView().getDrawingArea().repaint();    
         }
     }

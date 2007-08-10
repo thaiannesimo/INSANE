@@ -38,7 +38,6 @@ import java.util.Observer;
 import br.ufmg.dees.insane.model.femModel.Model;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.util.LoadCombination;
 
 /**
  * A class representing PersistenceAsObject
@@ -182,7 +181,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 				if (newdir2.mkdir());
 				fileName = newdir.getAbsolutePath()
 								+ File.separator + solution.getLabel()
-								+ "-LoadComb" + ((LoadCombination)model.getLoadCombinationsList().get(q)).getLabel()+".isn";
+								+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
 				q++;
 			}
 			
@@ -223,7 +222,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 				if (newdir2.mkdir());
 				fileName = newdir.getAbsolutePath()
 								+ File.separator + simpleName
-								+ "-LoadComb" + ((LoadCombination)model.getLoadCombinationsList().get(q)).getLabel()+".isn";
+								+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
 				q++;
 			}
 			

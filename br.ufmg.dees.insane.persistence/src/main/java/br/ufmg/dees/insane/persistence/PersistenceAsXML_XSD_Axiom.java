@@ -257,7 +257,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 	 *  
 	 *  Implemented by Luciana at 22/05/07
 	 */	
-	@SuppressWarnings("static-access")	 
+	@SuppressWarnings({ "static-access", "unchecked" })	 
 	public void fillInsaneFromFile(String fileName) throws Exception{	    	
 
 		// All the classes which will be instantiated are declared here
@@ -408,9 +408,9 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 			if (!(iterStragListElement==null)){
 				isList = new ArrayList<IterativeStrategy>();
 				// read each IterativeStrategy
-				Iterator iterStragListIter = iterStragListElement.getChildElements();
+				Iterator<OMElement> iterStragListIter = iterStragListElement.getChildElements();
 				while (iterStragListIter.hasNext()) {
-					OMElement isNode = (OMElement) iterStragListIter.next();
+					OMElement isNode = iterStragListIter.next();
 					if (!(isNode==null)&&(isNode.getLocalName().trim().equals("IterativeStrategy"))){
 						is=null;
 						String isClass =(isNode.getAttributeValue(new QName(null,"class"))).trim();
@@ -1957,9 +1957,9 @@ public void fillFileFromModel() {
 		elmModel.addChild(elmMaterialList);			
 
 		// Creating elements "Material"
-		ListIterator materials = model.getMaterialsList().listIterator();
+		ListIterator<Material> materials = model.getMaterialsList().listIterator();
 		while (materials.hasNext()) {
-			material = (Material) materials.next();
+			material = materials.next();
 			//				 Creating element "Material"
 			OMElement elmMaterial = fac.createOMElement("Material", null);
 			elmMaterial.addAttribute("class", "" + material.getClass().getSimpleName(), null);
@@ -2182,10 +2182,10 @@ public void fillFileFromModel() {
 		elmModel.addChild(elmDegenerationList);										
 
 		// Creating DOM elements "Degeneration"
-		ListIterator dgns = model.getDegenerationsList().listIterator();
+		ListIterator<Degeneration> dgns = model.getDegenerationsList().listIterator();
 		while (dgns.hasNext()) {
 
-			dg = (Degeneration) dgns.next();
+			dg = dgns.next();
 			//	Creating element "Degeneration"
 			OMElement elmDegeneration = fac.createOMElement("Degeneration", null);
 			elmDegeneration.addAttribute("class", "" + dg.getClass().getSimpleName(), null);
@@ -2193,10 +2193,10 @@ public void fillFileFromModel() {
 			elmDegenerationList.addChild(elmDegeneration);
 
 			// Creating elements "DegenerationPoint"
-			ListIterator pnts = dg.getMaterialPoints().listIterator();
+			ListIterator<MaterialPoint> pnts = dg.getMaterialPoints().listIterator();
 			int k = 1;
 			while (pnts.hasNext()) {
-				degenerationPoint = (MaterialPoint) pnts.next();
+				degenerationPoint = pnts.next();
 
 				OMElement elmDegenerationPoint = fac.createOMElement("DegenerationPoint", null);
 				elmDegenerationPoint.addAttribute("SectionCoord", "" + (String.valueOf(fmt.format(degenerationPoint.getPoint().y))) + " " + (String.valueOf(fmt.format(degenerationPoint.getPoint().z))), null);
@@ -2367,9 +2367,9 @@ public void fillFileFromModel() {
 		elmModel.addChild(elmNodeList);						
 
 		// Creating elements "Node"
-		ListIterator nodes = model.getNodesList().listIterator();
+		ListIterator<Node> nodes = model.getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			node = (Node) nodes.next();
+			node = nodes.next();
 			OMElement elmNode = fac.createOMElement("Node", null);
 			elmNode.addAttribute("label", "" + node.getLabel(), null);
 			elmNodeList.addChild(elmNode);
@@ -2389,10 +2389,10 @@ public void fillFileFromModel() {
 			elmNode.addChild(elmNodeValues);
 
 			// Creating elements "Labels"
-			if (node.nodeValuesContainsKey(node.DOF_LABELS)) {
+			if (node.nodeValuesContainsKey(Node.DOF_LABELS)) {
 				OMElement elmLabels = fac.createOMElement("DOFLabels", null);
 				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-					elmLabels.addChild(fac.createOMText(String.valueOf(node.getNodeValues(node.DOF_LABELS).getStringPointValue(i))));
+					elmLabels.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i))));
 					if (i != node.getNumberOfDegreesOfFreedom() - 1) {
 						elmLabels.addChild(fac.createOMText(" "));
 					}
@@ -2401,10 +2401,10 @@ public void fillFileFromModel() {
 			}
 
 			// Creating elements "Restraints"
-			if (node.nodeValuesContainsKey(node.RESTRAINTS)) {
+			if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
 				OMElement elmRestraints = fac.createOMElement("Restraints", null);
 				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-					elmRestraints.addChild(fac.createOMText(String.valueOf(node.getNodeValues(node.RESTRAINTS).getBooleanPointValue(i))));
+					elmRestraints.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i))));
 					if (i != node.getNumberOfDegreesOfFreedom() - 1) {
 						elmRestraints.addChild(fac.createOMText(" "));
 					}
@@ -2471,9 +2471,9 @@ public void fillFileFromModel() {
 		elmModel.addChild(elmElementList);
 
 		// Creating elements "Element"
-		ListIterator elms = model.getElementsList().listIterator();
+		ListIterator<Element> elms = model.getElementsList().listIterator();
 		while (elms.hasNext()) {
-			elm = (Element) elms.next();
+			elm = elms.next();
 			OMElement elmElement = fac.createOMElement("Element", null);
 			if (elm instanceof FrameElement) {
 				elmElement.addAttribute("class", "" + elm.getClass().getSimpleName() + "." + elm.getShape().getClass().getSimpleName(), null);
@@ -2485,9 +2485,9 @@ public void fillFileFromModel() {
 
 			// Creating element "Incidence"
 			OMElement elmIncidence = fac.createOMElement("Incidence", null);
-			ListIterator elementNodes = elm.getIncidence().listIterator();
+			ListIterator<ElementNode> elementNodes = elm.getIncidence().listIterator();
 			while (elementNodes.hasNext()) {
-				ElementNode en = (ElementNode) elementNodes.next();
+				ElementNode en = elementNodes.next();
 				elmIncidence.addChild(fac.createOMText(String.valueOf(en.getNode().getLabel())));
 				if (elementNodes.hasNext()) {
 					elmIncidence.addChild(fac.createOMText(" "));
@@ -2523,10 +2523,10 @@ public void fillFileFromModel() {
 
 			// Creating element "ElmDegenerations"
 			OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", null);
-			ListIterator elemDgns = elm.getDegenerations().listIterator();
+			ListIterator<Degeneration> elemDgns = elm.getDegenerations().listIterator();
 			String sections = new String();
 			while (elemDgns.hasNext()) {
-				dg = (Degeneration) elemDgns.next();
+				dg = elemDgns.next();
 				sections += dg.getOriginalLabel();
 				if (elemDgns.hasNext()) {
 					sections += " ";
@@ -2564,10 +2564,10 @@ public void fillFileFromModel() {
 				elmElement.addChild(elmElmDegenerationList);
 
 				// Creating DOM elements "ElmDegeneration"
-				ListIterator elemDgns2 = elm.getDegenerations().listIterator();
+				ListIterator<Degeneration> elemDgns2 = elm.getDegenerations().listIterator();
 				while (elemDgns2.hasNext()) {
 
-					dg = (Degeneration) elemDgns2.next();
+					dg = elemDgns2.next();
 
 					if (!(dg instanceof PrescribedDegeneration)) {
 
@@ -2624,9 +2624,9 @@ public void fillFileFromModel() {
 						elmElmDegeneration.addChild(MPDualIntVarLabels);
 
 						// Creating elements "SectionPoint"
-						ListIterator pnts = dg.getMaterialPoints().listIterator();
+						ListIterator<MaterialPoint> pnts = dg.getMaterialPoints().listIterator();
 						while (pnts.hasNext()) {
-							elemDegenerationPoint = (MaterialPoint) pnts.next();
+							elemDegenerationPoint = pnts.next();
 							OMElement elmSectionPoint = fac.createOMElement("SectionPoint", null);
 							elmSectionPoint.addAttribute("label", "" + elemDegenerationPoint.getLabel(), null);								
 							elmElmDegeneration.addChild(elmSectionPoint);
@@ -2693,10 +2693,10 @@ public void fillFileFromModel() {
 		OMElement elmLoadingList = fac.createOMElement("LoadingList", null);
 		root.addChild(elmLoadingList);
 
-		ListIterator loadings = model.getLoadingList().listIterator();
+		ListIterator<Loading> loadings = model.getLoadingList().listIterator();
 		while (loadings.hasNext()) {
 
-			loading = (Loading) loadings.next();
+			loading = loadings.next();
 
 			// Creating element "Loading"
 			OMElement elmLoading = fac.createOMElement("Loading", null);
@@ -2743,10 +2743,10 @@ public void fillFileFromModel() {
 			elmLoadCombination.addAttribute("label", "" + lcomb.getLabel(), null);	
 			elmLoadCombinations.addChild(elmLoadCombination);
 
-			ListIterator loadCases = lcomb.getLoadCasesList().listIterator();
+			ListIterator<LoadCase> loadCases = lcomb.getLoadCasesList().listIterator();
 			while (loadCases.hasNext()) {
 
-				loadcase = (LoadCase) loadCases.next();
+				loadcase = loadCases.next();
 
 				fmt.applyPattern("0.000E00");
 				// Creating element "LoadCase"

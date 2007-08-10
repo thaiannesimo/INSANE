@@ -127,12 +127,12 @@ public class SelectByLineCommand implements Command {
     	
     	if (state.getEdgeViewState().isSelectable())
     	{
-    		ListIterator itr;
+    		ListIterator<Draw> itr;
 
     		itr = linesDrawList.listIterator();
     		while (itr.hasNext())
     		{
-    			draw = (Draw)itr.next();
+    			draw = itr.next();
     			edge = (Edge)draw.getRepresents();
     			p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
     			p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
@@ -151,7 +151,7 @@ public class SelectByLineCommand implements Command {
     		itr = arcDrawList.listIterator();
     		while (itr.hasNext())
     		{
-    			draw = (Draw)itr.next();
+    			draw = itr.next();
     			edge = (Edge)draw.getRepresents();
     			p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
     			p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());

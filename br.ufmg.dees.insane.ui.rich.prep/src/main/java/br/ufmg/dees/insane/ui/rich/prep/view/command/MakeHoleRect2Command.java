@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -81,7 +80,7 @@ public class MakeHoleRect2Command implements Command, Cloneable {
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
     }
     
 //*****************************************************************************
@@ -146,7 +145,7 @@ public class MakeHoleRect2Command implements Command, Cloneable {
     	da.setRepainting(false);
     	da.setShape(null);
     	
-    	// cria os pontos 3d para os vértices.
+    	// cria os pontos 3d para os vï¿½rtices.
     	p1 = new IPoint3d(pStart.getX(), pStart.getY());
     	points3d.add(p1);
     	p2 = new IPoint3d(pEnd.getX(), pStart.getY());
@@ -156,7 +155,7 @@ public class MakeHoleRect2Command implements Command, Cloneable {
     	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
     	points3d.add(p4);
     	
-    	// cria os vértices
+    	// cria os vï¿½rtices
     	for (int i=0; i<points3d.size(); i++)
     	{
     		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
@@ -177,7 +176,7 @@ public class MakeHoleRect2Command implements Command, Cloneable {
 		OpEulerMF opMF = new OpEulerMF(modelHE);
 		face2 = opMF.makeFace(heList);
 		
-		// criação do furo
+		// criaï¿½ï¿½o do furo
 		OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
 		opKFMRH.makeHole(face1, face2);
 
@@ -190,7 +189,7 @@ public class MakeHoleRect2Command implements Command, Cloneable {
 		
 		((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
 		
-		//{"cmdMakeHole_msg12", "Furo Retangular: indique um canto ou [ botão direito para sair]. "},
+		//{"cmdMakeHole_msg12", "Furo Retangular: indique um canto ou [ botï¿½o direito para sair]. "},
 		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg12"));
     	clicks = 0;
     }
@@ -222,6 +221,7 @@ public class MakeHoleRect2Command implements Command, Cloneable {
 // *****************************************************************************
 	
 	/** The clone method */
+	@Override
 	@SuppressWarnings("unchecked")
 	public Object clone()
 	{

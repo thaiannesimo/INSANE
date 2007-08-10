@@ -63,7 +63,7 @@ public class DrawRegionCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
     private LinkedList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     private LinkedList<HalfEdge> heList;
@@ -92,11 +92,11 @@ public class DrawRegionCommand implements Command, Cloneable {
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.selected = new ArrayList();
+        this.selected = new ArrayList<Object>();
         this.selected = controller.getSelection();
         
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         
         this.vertexList = new LinkedList<Vertex>();
         this.edgeList = new ArrayList<Edge>();
@@ -139,7 +139,7 @@ public class DrawRegionCommand implements Command, Cloneable {
     	
 		for (int i=0; i<selected.size(); i++)
 		{
-			obj = (Object)selected.get(i);
+			obj = selected.get(i);
 			if (obj instanceof Edge)
 			{
 				edgeList.add((Edge)obj);
@@ -315,7 +315,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 			vI 	 = vertexList.get(i);
 			vF   = vertexList.get(i+1);
 			
-			// Pesquisa qual aresta possui os vértices vI e VF
+			// Pesquisa qual aresta possui os vï¿½rtices vI e VF
 			for (int j=0; j<edgeList.size(); j++)
 			{
 				edge = edgeList.get(j);
@@ -350,10 +350,10 @@ public class DrawRegionCommand implements Command, Cloneable {
 		else
 		{
 			System.out.print("Deter < 0 ");
-			Iterator itr = heListTemp.descendingIterator();
+			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
 			while(itr.hasNext())
 			{
-				heList.add((HalfEdge)itr.next());
+				heList.add(itr.next());
 			}
 		}
 		
@@ -435,6 +435,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	DrawRegionCommand cmd = (DrawRegionCommand)super.clone();

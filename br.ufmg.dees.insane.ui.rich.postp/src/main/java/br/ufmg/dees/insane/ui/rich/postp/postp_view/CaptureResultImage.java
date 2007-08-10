@@ -36,7 +36,6 @@ import javax.imageio.stream.ImageOutputStream;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalPostp;
@@ -85,11 +84,11 @@ public class CaptureResultImage{
 		InternalPostp intFrame = new InternalPostp();
 		intFrame.validate();
 		intFrame.setPostpModel(postpModel);
-		intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+		intFrame.setModel(postpModel.getStepList().get(0));
 		intFrame.setTitle(postpModel.getLabel());
 		intFrame.getView().getDrawingArea().setBackground(Color.WHITE);
 		
-		PostpViewState state = (PostpViewState)((InternalPostp)intFrame).getView().getViewState();
+		PostpViewState state = (PostpViewState)(intFrame).getView().getViewState();
 		state.bgcolor = Color.WHITE;
         state.getEdgeViewState().setLineColor(new Color(29,72,123));
         state.getEdgeViewState().setLineWindth(0.5f);
@@ -103,18 +102,18 @@ public class CaptureResultImage{
         state.getScaleColorsViewState().setBackgroundOnOff(false);
         state.getScaleColorsViewState().setPalette("Full32Colors");
         state.getScaleColorsViewState().setInfoPosition("TR3");
-        ((PostpController)((InternalPostp)intFrame).getView().getController()).width = 2; 
+        ((PostpController)(intFrame).getView().getController()).width = 2; 
         intFrame.getView().getDrawingArea().repaint();
 		
-		Iterator writers = ImageIO.getImageWritersByFormatName("PNG");
-		ImageWriter writer = (ImageWriter)writers.next();
+		Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("PNG");
+		ImageWriter writer = writers.next();
 
 		try{
-			ImageOutputStream ios = ImageIO.createImageOutputStream((File)figure);
+			ImageOutputStream ios = ImageIO.createImageOutputStream(figure);
 			writer.setOutput(ios);
 			//getting and writing the buffered image in the output stream
 			if( intFrame instanceof InternalPostp){
-				writer.write(((InternalPostp)intFrame).getView().getDrawingArea().getImage());
+				writer.write((intFrame).getView().getDrawingArea().getImage());
 			}else {
 				System.out.println("No image to capture");
 			}

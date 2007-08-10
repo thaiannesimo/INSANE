@@ -108,7 +108,8 @@ public class CircleDraw extends Draw {
 //  ****************************************************************************
 	
 	/** Returns the shape. */
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
     
@@ -118,7 +119,8 @@ public class CircleDraw extends Draw {
      * Draws in a given Graphics.
      * @see   java.awt.Graphics
      */
-    public void draw(Graphics2D g2)
+    @Override
+	public void draw(Graphics2D g2)
     {
     	this.drawCircle(g2);
         
@@ -140,12 +142,12 @@ public class CircleDraw extends Draw {
     private void drawCircle(Graphics2D g2)
     {
     	GeneralPath gPath = new GeneralPath();
-    	gPath.moveTo((float)pStart.x, (float)pStart.y);
-    	gPath.lineTo((float)drawPoints[0].x, (float)drawPoints[0].y);
+    	gPath.moveTo(pStart.x, pStart.y);
+    	gPath.lineTo(drawPoints[0].x, drawPoints[0].y);
     	for(int i=0;i<drawPoints.length;i++)
     	{
     		if(i != drawPoints.length-1)
-    		{ gPath.lineTo((float)drawPoints[i+1].x, (float)drawPoints[i+1].y); }
+    		{ gPath.lineTo(drawPoints[i+1].x, drawPoints[i+1].y); }
     		else
     		{ gPath.closePath(); }
     	}
@@ -243,7 +245,8 @@ public class CircleDraw extends Draw {
      * Returns the draw bounds in device units.
      * @return the draw bounds
      */
-    public Rectangle getBounds() 
+    @Override
+	public Rectangle getBounds() 
     {
 		double a = Math.pow(pStart.x - center.x, 2);
 		double b = Math.pow(pStart.y - center.y, 2);
@@ -263,7 +266,8 @@ public class CircleDraw extends Draw {
     /** Verify if the point p is inside of the circle. 
      * @return true or false
      */
-    public boolean contains(Point p) 
+    @Override
+	public boolean contains(Point p) 
     {
         double w, h;
         

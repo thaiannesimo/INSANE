@@ -26,14 +26,14 @@ public final class ComputationalGeometry{
 	 */
 	public static ArrayList<Vertex> sortBySelectionX(ArrayList<Vertex> vertices){
         ArrayList<Vertex> sort = new ArrayList<Vertex>();
-		ArrayList auxList = vertices;
-		Vertex v = (Vertex)vertices.get(0);
-		Iterator it = vertices.iterator();
+		ArrayList<Vertex> auxList = vertices;
+		Vertex v = vertices.get(0);
+		Iterator<Vertex> it = vertices.iterator();
 		while(it.hasNext()){
-			v = (Vertex)it.next();
-			Iterator itInt = auxList.iterator();
+			v = it.next();
+			Iterator<Vertex> itInt = auxList.iterator();
 			while(itInt.hasNext()){
-				Vertex cur = (Vertex)itInt.next();
+				Vertex cur = itInt.next();
 				if(v.getCoords().x>cur.getCoords().x){
 					v = cur;
 				}else if(v.getCoords().x==cur.getCoords().x){
@@ -57,14 +57,14 @@ public final class ComputationalGeometry{
 	 */
 	public static ArrayList<Vertex> sortBySelectionY(ArrayList<Vertex> vertices){
 		ArrayList<Vertex> sort = new ArrayList<Vertex>();
-		ArrayList auxList = vertices;
-		Vertex v = (Vertex)vertices.get(0);
-		Iterator it = vertices.iterator();
+		ArrayList<Vertex> auxList = vertices;
+		Vertex v = vertices.get(0);
+		Iterator<Vertex> it = vertices.iterator();
 		while(it.hasNext()){
-			v = (Vertex)it.next();
-			Iterator itInt = auxList.iterator();
+			v = it.next();
+			Iterator<Vertex> itInt = auxList.iterator();
 			while(itInt.hasNext()){
-				Vertex cur = (Vertex)itInt.next();
+				Vertex cur = itInt.next();
 				if(v.getCoords().y>cur.getCoords().y){
 					v = cur;
 				}else if(v.getCoords().y==cur.getCoords().y){
@@ -89,7 +89,7 @@ public final class ComputationalGeometry{
 	public static ArrayList<Vertex> polarSort(Vertex ov, ArrayList<Vertex> vertices){
 		ArrayList<Vertex> sort = new ArrayList<Vertex>();
 		//ArrayList<Vertex> auxList = vertices;
-		Iterator it = vertices.iterator();
+		Iterator<Vertex> it = vertices.iterator();
 		while(it.hasNext()){
 			if(vertices.size()!=1){
 			Vertex v = ComputationalGeometry.getMinAngle(ov,ComputationalGeometry.relativeAngles(ov,vertices));
@@ -103,34 +103,34 @@ public final class ComputationalGeometry{
 		return sort;
 	}
 	
-	public static HashMap relativeAngles(Vertex ov,ArrayList vertices){
-		HashMap<Object, Object> relativeAngles = new HashMap<Object, Object>();
+	public static HashMap<Vertex, Double> relativeAngles(Vertex ov,ArrayList<Vertex> vertices){
+		HashMap<Vertex, Double> relativeAngles = new HashMap<Vertex, Double>();
 		Vertex H = new Vertex("H",new IPoint3d(ov.getCoords().x+1,ov.getCoords().y));
 		for(int i=0;i<vertices.size();i++){
 			if(!ov.equals(vertices.get(i))){
-				Vertex v = (Vertex)vertices.get(i);
+				Vertex v = vertices.get(i);
 				relativeAngles.put(vertices.get(i),angle(H,ov,v));
 			}
 		}
 		return relativeAngles;
 	}
 	
-	public static Vertex getMinAngle(Vertex ov,HashMap map){
+	public static Vertex getMinAngle(Vertex ov,HashMap<Vertex, Double> map){
 		Vertex v = new Vertex();
 		
-		double angleCur = (Double)map.get(map.keySet().toArray()[0]);
+		double angleCur = map.get(map.keySet().toArray()[0]);
 		Vertex vCur = (Vertex)map.keySet().toArray()[0];
 		for(int i=0;i<map.size();i++){
 			if(vCur!= (Vertex)map.keySet().toArray()[i]){
 				
-				if(angleCur>(Double)map.get(map.keySet().toArray()[i])){
-					angleCur = (Double)map.get(map.keySet().toArray()[i]);
+				if(angleCur>map.get(map.keySet().toArray()[i])){
+					angleCur = map.get(map.keySet().toArray()[i]);
 					vCur = (Vertex)map.keySet().toArray()[i];
-				}else if(angleCur==(Double)map.get(map.keySet().toArray()[i])){
+				}else if(angleCur==map.get(map.keySet().toArray()[i])){
 					if(ov.getCoords().distanceSquared(vCur.getCoords())>ov.getCoords().distanceSquared(((Vertex)map.keySet().toArray()[i]).getCoords())){
 						continue;
 					}else{
-						angleCur = (Double)map.get(map.keySet().toArray()[i]);
+						angleCur = map.get(map.keySet().toArray()[i]);
 						vCur = (Vertex)map.keySet().toArray()[i];
 					}
 				}
@@ -266,13 +266,13 @@ public final class ComputationalGeometry{
 		double y = 0.0;
 		double z = 0.0;
 		for(int i=0;i<vertices.size();i++){
-			x+=((Vertex)vertices.get(i)).getCoords().x;
+			x+=(vertices.get(i)).getCoords().x;
 		}
 		for(int i=0;i<vertices.size();i++){
-			y+=((Vertex)vertices.get(i)).getCoords().y;
+			y+=(vertices.get(i)).getCoords().y;
 		}
 		for(int i=0;i<vertices.size();i++){
-			z+=((Vertex)vertices.get(i)).getCoords().z;
+			z+=(vertices.get(i)).getCoords().z;
 		}
 		Vertex o = new Vertex("o", new IPoint3d(x/vertices.size(),y/vertices.size(),z/vertices.size()));
 		return o;
@@ -288,13 +288,13 @@ public final class ComputationalGeometry{
 		double y = 0.0;
 		double z = 0.0;
 		for(int i=0;i<vertices.size();i++){
-			x+=((Vertex)vertices.get(i)).getCoords().x;
+			x+=(vertices.get(i)).getCoords().x;
 		}
 		for(int i=0;i<vertices.size();i++){
-			y+=((Vertex)vertices.get(i)).getCoords().y;
+			y+=(vertices.get(i)).getCoords().y;
 		}
 		for(int i=0;i<vertices.size();i++){
-			z+=((Vertex)vertices.get(i)).getCoords().z;
+			z+=(vertices.get(i)).getCoords().z;
 		}
 		Vertex o = new Vertex("o", new IPoint3d(x/vertices.size(),y/vertices.size(),z/vertices.size()));
 		return o;
@@ -304,22 +304,22 @@ public final class ComputationalGeometry{
 	public static ArrayList<Vertex> convexHullJarvis(ArrayList<Vertex> vertices){
 		ArrayList<Vertex> convex = new ArrayList<Vertex>(); 
 		//ArrayList verticesList = vertices;
-		ArrayList sortY = sortBySelectionY(vertices);
-		Vertex o = (Vertex)sortY.get(0);
+		ArrayList<Vertex> sortY = sortBySelectionY(vertices);
+		Vertex o = sortY.get(0);
 		convex.add(o);
 		
 		//ArrayList angles = new ArrayList();
 		Vertex vHull = new Vertex(); 
 		for(int i=1;i<sortY.size()-1;i++){
-			Vertex next = (Vertex)sortY.get(i);
+			Vertex next = sortY.get(i);
 			vHull = next;
 			double angle = angle(new Vertex("H",new IPoint3d(o.getCoords().x+1,o.getCoords().y)),o,next);			
 			
 			for(int j=0;j<sortY.size();j++){
 				if(!convex.contains(next)&&sortY.get(j)!=next){
-					if(angle>=angle(new Vertex("H",new IPoint3d(o.getCoords().x+1,o.getCoords().y)),o,(Vertex)sortY.get(j))){
-						angle = angle(new Vertex("H",new IPoint3d(o.getCoords().x+1,o.getCoords().y)),o,(Vertex)sortY.get(j));
-						vHull = (Vertex)sortY.get(j);
+					if(angle>=angle(new Vertex("H",new IPoint3d(o.getCoords().x+1,o.getCoords().y)),o,sortY.get(j))){
+						angle = angle(new Vertex("H",new IPoint3d(o.getCoords().x+1,o.getCoords().y)),o,sortY.get(j));
+						vHull = sortY.get(j);
 					}
 				}
 			}
@@ -331,9 +331,9 @@ public final class ComputationalGeometry{
 		return convex;
 	}	
 	
-	public static ArrayList convexHullGraham(ArrayList<Vertex> points) {
+	public static ArrayList<Vertex> convexHullGraham(ArrayList<Vertex> points) {
 		points = sortBySelectionY(points);
-		Vertex first = (Vertex)points.get(0);
+		Vertex first = points.get(0);
 		points = polarSort(first,points);
 		if (points.size() >= 3) {
 	    	ArrayList<Vertex> C = new ArrayList<Vertex>();
@@ -344,27 +344,27 @@ public final class ComputationalGeometry{
 	        int qn = 1;
 	        int k = 2;
 	        for (; k < points.size(); k++) {
-	            double result = crossProduct((Vertex)C.get(qm),(Vertex)C.get(qn),(Vertex)points.get(k));
+	            double result = crossProduct(C.get(qm),C.get(qn),points.get(k));
 	            while (result <= 0) {
 	                if (qm != 0) {
 	                    C.remove(qn);
 	                    qn--; qm--;
-	                    result = crossProduct((Vertex)C.get(qm),(Vertex)C.get(qn),(Vertex)points.get(k));
+	                    result = crossProduct(C.get(qm),C.get(qn),points.get(k));
 	                }
 	                else
 	                    break;
 	            }
 	                
-	            C.add((Vertex)points.get(k));
+	            C.add(points.get(k));
 	            qm = qn; qn++;
 	        }
 	            
-	        double result = crossProduct((Vertex)C.get(qm),(Vertex)C.get(qn),(Vertex)points.get(0));
+	        double result = crossProduct(C.get(qm),C.get(qn),points.get(0));
 	        while (result <= 0) {
 	            if (qm != 0) {
 	                C.remove(qn);
 	                qn--; qm--;
-	                result = crossProduct((Vertex)C.get(qm),(Vertex)C.get(qn),(Vertex)points.get(0));
+	                result = crossProduct(C.get(qm),C.get(qn),points.get(0));
 	            }
 	            else
 	                break;
@@ -373,7 +373,7 @@ public final class ComputationalGeometry{
 	        return C;
 	    }
 	    else
-	        return new ArrayList();
+	        return new ArrayList<Vertex>();
 	}
 
 	

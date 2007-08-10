@@ -130,7 +130,8 @@ public class PolarLinearElasticIsotropic extends LinearElasticIsotropic {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt()
      */
-    public IMatrix getPt() {
+    @Override
+	public IMatrix getPt() {
         IMatrix Pt = new IMatrix(6,6);
 		Pt.setZero();
         Pt.setElement(0,0,(this.getMaterialValues(this.ELASTICITY).doubleValue()));
@@ -170,7 +171,8 @@ public class PolarLinearElasticIsotropic extends LinearElasticIsotropic {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt(br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getPt(IMatrix e) {
+    @Override
+	public IMatrix getPt(IMatrix e) {
         IMatrix Pt = new IMatrix(6,6);
 		Pt.setZero();
         Pt.setElement(0,0,(this.getMaterialValues(this.ELASTICITY).doubleValue()));
@@ -209,7 +211,8 @@ public class PolarLinearElasticIsotropic extends LinearElasticIsotropic {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
      */
-    public IMatrix getPs() {
+    @Override
+	public IMatrix getPs() {
     	IMatrix Pt = new IMatrix(6,6);
 		Pt.setZero();
         Pt.setElement(0,0,(this.getMaterialValues(this.ELASTICITY).doubleValue()));
@@ -248,7 +251,8 @@ public class PolarLinearElasticIsotropic extends LinearElasticIsotropic {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs(br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getPs(IMatrix e) {
+    @Override
+	public IMatrix getPs(IMatrix e) {
     	IMatrix Pt = new IMatrix(6,6);
 		Pt.setZero();
         Pt.setElement(0,0,(this.getMaterialValues(this.ELASTICITY).doubleValue()));

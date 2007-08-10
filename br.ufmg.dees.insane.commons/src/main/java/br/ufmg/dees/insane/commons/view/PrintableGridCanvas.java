@@ -248,7 +248,8 @@ public abstract class PrintableGridCanvas extends JComponent implements
 
     // *****************************************************************************
 
-    public void paintComponent(Graphics g) {
+    @Override
+	public void paintComponent(Graphics g) {
 
         Graphics2D g2 = (Graphics2D) g;
 
@@ -278,7 +279,7 @@ public abstract class PrintableGridCanvas extends JComponent implements
 
         if (grid) {
 
-            Rectangle2D r = (Rectangle2D) transform.getView();
+            Rectangle2D r = transform.getView();
 
             Point2D xy = getWorldPoint(new Point((int) r.getX(), (int) r.getY()));
             Point2D wh = getWorldPoint(new Point((int) r.getWidth(), (int) r
@@ -395,7 +396,7 @@ public abstract class PrintableGridCanvas extends JComponent implements
         p.x = x * inc.x;
         p.y = y * inc.y;
 
-        return (Point2D) p;
+        return p;
     }
 
     // *****************************************************************************

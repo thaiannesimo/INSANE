@@ -213,14 +213,15 @@ class ColorsPalete8Panel extends JPanel{
 	
 	private static final long serialVersionUID = 1L;
 	
+	@Override
 	public void paintComponent(Graphics g){
 		//super.paintComponents(g);
 		//this.setBackground(Color.WHITE);
 		
-		LinkedList palete = ColorsPalette.colorsPaletteFull8();
+		LinkedList<Color> palete = ColorsPalette.colorsPaletteFull8();
 		int deltaY = 0;
 		for (int i = 0; i < palete.size(); i++) {
-			g.setColor((Color)palete.get(i));
+			g.setColor(palete.get(i));
 			g.fillRect(0,deltaY,40,24);
 			deltaY+=24;
 		}
@@ -230,7 +231,7 @@ class ColorsPalete8Panel extends JPanel{
 		palete = ColorsPalette.colorsPaletteBWR8();
 		deltaY = 0;
 		for (int i = 0; i < palete.size(); i++) {
-			g.setColor((Color)palete.get(i));
+			g.setColor(palete.get(i));
 			g.fillRect(140,deltaY,40,24);
 			deltaY+=24;
 		}
@@ -240,7 +241,7 @@ class ColorsPalete8Panel extends JPanel{
 		palete = ColorsPalette.colorsPaletteGrayScale8();
 		deltaY = 0;
 		for (int i = 0; i < palete.size(); i++) {
-			g.setColor((Color)palete.get(i));
+			g.setColor(palete.get(i));
 			g.fillRect(280,deltaY,40,24);
 			deltaY+=24;
 		}
@@ -256,6 +257,7 @@ class Line8ColorsPanel extends JPanel{
 	
 	private static final long serialVersionUID = 1L;
 	
+	@Override
 	public void paintComponent(Graphics g){
 		g.setColor(Color.GRAY);
 		g.drawLine(0,0,1000,0);

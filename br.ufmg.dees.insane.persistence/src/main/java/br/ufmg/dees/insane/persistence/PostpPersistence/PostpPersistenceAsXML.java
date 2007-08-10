@@ -125,16 +125,19 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
   			GeoPostpModel geoPostpModel;
   			IPoint3d coord;
   			
-  			public void setDocumentLocator(Locator locator){
+  			@Override
+			public void setDocumentLocator(Locator locator){
   				
   			}
   			 
-  			public void characters(char ch[], int start, int length){
+  			@Override
+			public void characters(char ch[], int start, int length){
   				this.content.append(ch, start, length);
   			}
   			
   			//todos os ifs deste metodo serao ativados quando o parser encontrar <....>
-  			public void startElement(String uri, String localName, String qName, Attributes attributes)
+  			@Override
+			public void startElement(String uri, String localName, String qName, Attributes attributes)
   			{
   				if ("PostpData".equals(qName)){
   				}
@@ -213,7 +216,8 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
   			} // END OF STAR ELEMENT*********************************************
 	    			
   			//    todos os ifs deste metodo serao ativados quando o parser encontrar </....>
-  			public void endElement(String uri, String localName, String qName)
+  			@Override
+			public void endElement(String uri, String localName, String qName)
   			{
   				
   				if ("PostpData".equals(qName)){
@@ -255,7 +259,7 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
   				//Read "</value>"
   				else if ("Value".equals(qName)){
   					StringTokenizer stk = new StringTokenizer(content.toString());
-  					Object o1 = (String)stk.nextToken();
+  					Object o1 = stk.nextToken();
   					Object o2 = stk.nextToken();
   					if(o1.equals("RESTRAINTS-Dx")||o1.equals("RESTRAINTS-Dy")||o1.equals("RESTRAINTS-Dz")
   							||o1.equals("RESTRAINTS-Dx")||o1.equals("RESTRAINTS-Dy")||o1.equals("RESTRAINTS-Rz")){
@@ -380,9 +384,9 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
 		  elemStep.appendChild(elemGeoPostpModelList);
 		  
 		  //Creating DOM elements "GeoPostpModel"
-		  ListIterator geoPostpModelIT = stepPostp.getGeoPostpModelList().listIterator();
+		  ListIterator<GeoPostpModel> geoPostpModelIT = stepPostp.getGeoPostpModelList().listIterator();
 		  while (geoPostpModelIT.hasNext()){
-			  GeoPostpModel geoPostpModel = (GeoPostpModel)geoPostpModelIT.next();
+			  GeoPostpModel geoPostpModel = geoPostpModelIT.next();
 			  
 			  //Creating DOM element "GeoPostpModel"
 			  org.w3c.dom.Element elemGeoPostpModel = doc.createElement("GeoPostpModel");
@@ -394,9 +398,9 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
 			  elemGeoPostpModel.appendChild(elemPointsList);
 			  
 			  //Creating DOM elements "PointModel"
-			  ListIterator pointsIT = geoPostpModel.getPoints().listIterator();
+			  ListIterator<PointModel> pointsIT = geoPostpModel.getPoints().listIterator();
 			  while (pointsIT.hasNext()){
-				  point = (PointModel)pointsIT.next();
+				  point = pointsIT.next();
 				  
 				  org.w3c.dom.Element elemPointModel = doc.createElement("PointModel");
 				  elemPointModel.setAttribute("label", "" + point.getLabel());
@@ -415,9 +419,9 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
 				  //Creating DOM elements "value"
 				  for(int j=0;j<point.getKeys().size();j++){
 					  org.w3c.dom.Element elemValue = doc.createElement("Value");
-					  elemValue.appendChild(doc.createTextNode((String)point.getKeys().get(j)));
+					  elemValue.appendChild(doc.createTextNode(point.getKeys().get(j)));
 					  elemValue.appendChild(doc.createTextNode(" "));
-					  elemValue.appendChild(doc.createTextNode(String.valueOf(point.getValue((String)point.getKeys().get(j)))));
+					  elemValue.appendChild(doc.createTextNode(String.valueOf(point.getValue(point.getKeys().get(j)))));
 					  elemValue.appendChild(doc.createTextNode(" "));
 					  elemPointModel.appendChild(elemValue);
 				  }
@@ -428,9 +432,9 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
 			  elemGeoPostpModel.appendChild(elemPatchesList);
 			  
 			  //Creating DOM elements "Patch"
-			  ListIterator patchesIT = geoPostpModel.getPatches().listIterator();
+			  ListIterator<Patch> patchesIT = geoPostpModel.getPatches().listIterator();
 			  while (patchesIT.hasNext()){
-				  patch = (Patch)patchesIT.next();
+				  patch = patchesIT.next();
 				  org.w3c.dom.Element elemPatch = doc.createElement("Patch");
 				  elemPatch.setAttribute("label", "" + patch.getLabel());
 				  elemPatchesList.appendChild(elemPatch);
@@ -450,9 +454,9 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
 			  elemGeoPostpModel.appendChild(elemBoundariesList);
 			  
 			  //Creating DOM elements "Boundary"
-			  ListIterator boundariesIT = geoPostpModel.getBoundaries().listIterator();
+			  ListIterator<Boundary> boundariesIT = geoPostpModel.getBoundaries().listIterator();
 			  while (boundariesIT.hasNext()){
-				  boundary = (Boundary)boundariesIT.next();
+				  boundary = boundariesIT.next();
 				  //Creating DOM element "Boundary"
 				  org.w3c.dom.Element elemBoundary = doc.createElement("Boundary");
 				  elemBoundary.setAttribute("label", "" + boundary.getLabel());
@@ -473,9 +477,9 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
 //		  Creating DOM elements "stepAttributes"
 		  for(int j=0;j<stepPostp.getKeys().size();j++){
 			  org.w3c.dom.Element elemStepAttributes = doc.createElement("StepAttributes");
-			  elemStepAttributes.appendChild(doc.createTextNode((String)stepPostp.getKeys().get(j)));
+			  elemStepAttributes.appendChild(doc.createTextNode(stepPostp.getKeys().get(j)));
 			  elemStepAttributes.appendChild(doc.createTextNode(" "));
-			  elemStepAttributes.appendChild(doc.createTextNode(String.valueOf(fmt.format(stepPostp.getStepValue((String)stepPostp.getKeys().get(j))))));
+			  elemStepAttributes.appendChild(doc.createTextNode(String.valueOf(fmt.format(stepPostp.getStepValue(stepPostp.getKeys().get(j))))));
 			  elemStepAttributes.appendChild(doc.createTextNode(" "));
 			  elemStep.appendChild(elemStepAttributes);
 		  }
@@ -560,11 +564,11 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
  
   }
 
-	public boolean checkPoint(PointModel point, ArrayList pointList){
+	public boolean checkPoint(PointModel point, ArrayList<PointModel> pointList){
 		boolean compare = false;
-		ListIterator itr = pointList.listIterator();	
+		ListIterator<PointModel> itr = pointList.listIterator();
 		while(itr.hasNext()){
-			PointModel p = (PointModel)itr.next();
+			PointModel p = itr.next();
 			if(p.getLabel().equals(point.getLabel())){
 				compare = true;
 				return compare;
@@ -575,11 +579,11 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
 	return compare;
 	}
 	
-	public PointModel searchElementNode(PointModel point, ArrayList pointList){
+	public PointModel searchElementNode(PointModel point, ArrayList<PointModel> pointList){
 		PointModel p = new PointModel();
-		ListIterator itr = pointList.listIterator();	
+		ListIterator<PointModel> itr = pointList.listIterator();
 		while(itr.hasNext()){
-			p = (PointModel)itr.next();
+			p = itr.next();
 			if(p.getLabel().equals(point.getLabel())){
 				return  p;
 			 }else{

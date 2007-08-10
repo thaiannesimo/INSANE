@@ -37,7 +37,8 @@ import br.ufmg.dees.insane.util.IMatrix;
 public class ProjectionNull extends Projection
 {
 	
-    public IMatrix getMatrix()
+    @Override
+	public IMatrix getMatrix()
     {
         IMatrix t = new IMatrix(4,4);
         t.setElement(0, 0, 1);

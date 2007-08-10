@@ -75,10 +75,10 @@ public class StructuralMech implements Driver {
 		int numEquations = myModel.getNumberOfEquations();
 		IMatrix k = new IMatrix(numRestraints, numEquations);
 		k.setZero();
-		ListIterator elements = myModel.getElementsList().listIterator();
+		ListIterator<Element> elements = myModel.getElementsList().listIterator();
 		while (elements.hasNext())
 		{
-			element = (Element) elements.next();
+			element = elements.next();
 						
 			//Adding elements' stiffness matrix to model's stiffness matrix
 			IMatrix kLocal = element.globalStiffnessMatrix();
@@ -108,9 +108,9 @@ public class StructuralMech implements Driver {
 		int numRestraints = myModel.getNumberOfRestraints();
 		IMatrix k = new IMatrix(numRestraints, numRestraints);
 		k.setZero();
-		ListIterator elements = myModel.getElementsList().listIterator();
+		ListIterator<Element> elements = myModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			element = (Element) elements.next();
+			element = elements.next();
 			
 			//Adding elements' stiffness matrix to model's stiffness matrix
 			IMatrix kLocal = element.globalStiffnessMatrix();
@@ -142,9 +142,9 @@ public class StructuralMech implements Driver {
 		int numEquations = myModel.getNumberOfEquations();
 		IMatrix kr = new IMatrix(numEquations, numEquations);
 		kr.setZero();
-		ListIterator elements = myModel.getElementsList().listIterator();
+		ListIterator<Element> elements = myModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			element = (Element) elements.next();
+			element = elements.next();
 			
 			//Adding elements' stiffness matrix to model's stiffness matrix
 			IMatrix kLocal = element.globalStiffnessMatrix();
@@ -161,11 +161,11 @@ public class StructuralMech implements Driver {
 		};
 		
 		//Adding nodal stiffness to model's stiffness matrix
-		ListIterator nodes = myModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = myModel.getNodesList().listIterator();
 		AnalysisModel anl = myModel.getGlobalAnalysisModel();
 		int pos;
 		while (nodes.hasNext()) {
-			node = (Node) nodes.next();
+			node = nodes.next();
 			for (int i=0; i<6; i++) {
 				if (anl.getValidEquation(i)) {
 					pos = node.getEquation(i);
@@ -190,9 +190,9 @@ public class StructuralMech implements Driver {
 		int numEquations = myModel.getNumberOfEquations();
 		IVector pr = new IVector(numEquations);
 		Node node;
-		ListIterator nodes = myModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = myModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			node = (Node) nodes.next();
+			node = nodes.next();
 			for (int i=0; i<6; i++){
 				if (node.getEquation(i) > 0) {
 					pr.setElement(node.getEquation(i)-1, pr.getElement(node.getEquation(i)-1) + node.getForce(i));
@@ -213,10 +213,10 @@ public class StructuralMech implements Driver {
 		int numRestraints = myModel.getNumberOfRestraints();
 		IVector pr = new IVector(numRestraints);
 		Node node;
-		ListIterator nodes = myModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = myModel.getNodesList().listIterator();
 		
 		while (nodes.hasNext()) {
-			node = (Node) nodes.next();
+			node = nodes.next();
 			for (int i=0; i<6; i++){
 				if (node.getEquation(i) < 0) {
 					pr.setElement(-node.getEquation(i)-1, pr.getElement(-node.getEquation(i)-1) + node.getForce(i));
@@ -238,10 +238,10 @@ public class StructuralMech implements Driver {
 		int numEquations = myModel.getNumberOfEquations();
 		IVector efv = new IVector(numEquations);
 		efv.zero();
-		ListIterator elements = myModel.getElementsList().listIterator();
+		ListIterator<Element> elements = myModel.getElementsList().listIterator();
 		
 		while (elements.hasNext()) {
-			element = (Element) elements.next();
+			element = elements.next();
 			
 			//Adding elements' equivalent force vector to model's equivalent force vector
 			IVector efvLocal = element.globalEquivalentForceVector();
@@ -265,9 +265,9 @@ public class StructuralMech implements Driver {
 	*/
 	public void assignKinematicState(IVector reducedDisplacementVector){
 		Node node;
-		ListIterator nodes = myModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = myModel.getNodesList().listIterator();
 		while (nodes.hasNext()){
-			node = (Node) nodes.next();
+			node = nodes.next();
 			for (int i=0; i<6; i++){
 				if (node.getEquation(i) > 0)
 					node.setDisplacement(i, reducedDisplacementVector.getElement(node.getEquation(i)-1));
@@ -285,10 +285,10 @@ public class StructuralMech implements Driver {
 	public void assignStaticState(IVector forceVector)
 	{
 		Node node;
-		ListIterator nodes = myModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = myModel.getNodesList().listIterator();
 		while (nodes.hasNext())
 		{
-			node = (Node) nodes.next();
+			node = nodes.next();
 			for (int i=0; i<6; i++)
 			{
 				if (node.getEquation(i) < 0)
@@ -307,9 +307,9 @@ public class StructuralMech implements Driver {
 	public void numberNodeEquations(){
 		myModel.setNumberOfEquations(0);
 		Node node;
-		ListIterator nodes = myModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = myModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			node = (Node)nodes.next();
+			node = nodes.next();
 			for (int i=0; i<6; i++){
 				if (myModel.getGlobalAnalysisModel().getValidEquation(i)) {
 					if (!node.getRestraint(i) ){
@@ -339,13 +339,13 @@ public class StructuralMech implements Driver {
 	public void numberElementEquations(){
 		Element element;
 		Node node;
-		ListIterator elements = myModel.getElementsList().listIterator();
+		ListIterator<Element> elements = myModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			element = (Element) elements.next();
-			ListIterator nodes = element.getIncidence().listIterator();
+			element = elements.next();
+			ListIterator<Node> nodes = element.getIncidence().listIterator();
 			int i=0;
 			while (nodes.hasNext()) {
-				node = (Node) nodes.next();
+				node = nodes.next();
 				for (int j=0; j<6; j++) {
 					element.setEquation(j+6*i, node.getEquation(j));
 				};
@@ -364,10 +364,10 @@ public class StructuralMech implements Driver {
 	public IVector reducedDisplacementVector() {
 		IVector aux = new IVector (myModel.getNumberOfEquations());
 		Node node;
-		ListIterator nodes = myModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = myModel.getNodesList().listIterator();
 		int j = 0;
 		while (nodes.hasNext()) {
-			node = (Node)nodes.next();
+			node = nodes.next();
 			for (int i=0; i<6; i++) {
 				if (myModel.getGlobalAnalysisModel().getValidEquation(i) && node.getEquation(i)>0) {
 					aux.setElement(j, node.getDisplacement(i));
@@ -387,15 +387,15 @@ public class StructuralMech implements Driver {
 	public void reduceEquationsVector() {
 		
 		Element element;
-		ListIterator elements = myModel.getElementsList().listIterator();
+		ListIterator<Element> elements = myModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			element = (Element) elements.next();
+			element = elements.next();
 			int elmNumNodes = element.getIncidence().size();
 			int[] redEq = new int[elmNumNodes*element.getAnalysisModel().getNdf()];
 			int z=0;
 			
 			int n = 0;
-			ListIterator nodes = element.getIncidence().listIterator();
+			ListIterator<Node> nodes = element.getIncidence().listIterator();
 			while(nodes.hasNext()) {
 				nodes.next();
 				for (int i=0; i<6; i++) {
@@ -420,10 +420,10 @@ public class StructuralMech implements Driver {
 		Element element;
 		int numRestraints = myModel.getNumberOfRestraints();
 		IVector refv = new IVector(numRestraints);
-		ListIterator elements = myModel.getElementsList().listIterator();
+		ListIterator<Element> elements = myModel.getElementsList().listIterator();
 		while (elements.hasNext())
 		{
-			element = (Element) elements.next();
+			element = elements.next();
 			
 			//Adding elements' stiffness matrix to model's stiffness matrix
 			IVector efvLocal = element.globalEquivalentForceVector();
@@ -466,10 +466,10 @@ public class StructuralMech implements Driver {
 		AnalysisModel anl = myModel.getGlobalAnalysisModel();
 		int numRestraints = myModel.getNumberOfRestraints();
 		IVector pdv = new IVector(numRestraints);
-		ListIterator nodes = myModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = myModel.getNodesList().listIterator();
 		while (nodes.hasNext())
 		{
-			node = (Node) nodes.next();
+			node = nodes.next();
 			//Storing nodes' equivalent force vector to model's prescribed displacements vector
 			for (int i=0; i<6; i++)
 			{
@@ -522,10 +522,10 @@ public class StructuralMech implements Driver {
 	/** Adds the value os the prescribed displacements to the calculated ones.*/
 	public void addPrescribedDisplacements()
 	{
-		ListIterator nodes = myModel.getNodesList().listIterator();
+		ListIterator<Node> nodes = myModel.getNodesList().listIterator();
 		while (nodes.hasNext())
 		{
-			Node node = (Node) nodes.next();
+			Node node = nodes.next();
 			for (int i=0; i<6; i++)
 			{
 					node.setDisplacement(i, node.getDisplacement(i) + node.getPreDisplacement(i));
@@ -539,7 +539,7 @@ public class StructuralMech implements Driver {
 		this.reduceEquationsVector();
 	}
 //********************************************************************************
-	// Este método provavelmente irá desaparecer, Roque irá decidir
+	// Este mï¿½todo provavelmente irï¿½ desaparecer, Roque irï¿½ decidir
 	/**Analyses this Driver's FemModel, using this' Solution.*/
 	/*public void analyseModel() throws SingularMatrixException
 	{
@@ -636,10 +636,10 @@ public IVector getInternalRVector(){
 	int numEquations = myModel.getNumberOfEquations();
 	IVector efv = new IVector(numEquations);
 	efv.zero();
-	ListIterator elements = myModel.getElementsList().listIterator();
+	ListIterator<Element> elements = myModel.getElementsList().listIterator();
 	
 	while (elements.hasNext()) {
-		element = (Element) elements.next();
+		element = elements.next();
 		
 		//Adding elements' equivalent force vector to model's equivalent force vector
 		IVector efvLocal = element.internalForces();
@@ -660,7 +660,7 @@ public void updateState(){
 }
 //********************************************************************************
 
-//Este metodo é igual ao reducedStiffnessMatrix que está acima nesta classe
+//Este metodo ï¿½ igual ao reducedStiffnessMatrix que estï¿½ acima nesta classe
 //roque vai decidir qual nome vai ficar
 /** Returns the reduced stiffness matrix of this Driver's FemModel.
 *@return The reduced stiffness matrix of this Driver's FemModel.
@@ -674,9 +674,9 @@ public IMatrix getTangentCMatrix(){
 	int numEquations = myModel.getNumberOfEquations();
 	IMatrix kr = new IMatrix(numEquations, numEquations);
 	kr.setZero();
-	ListIterator elements = myModel.getElementsList().listIterator();
+	ListIterator<Element> elements = myModel.getElementsList().listIterator();
 	while (elements.hasNext()) {
-		element = (Element) elements.next();
+		element = elements.next();
 		
 		//Adding elements' stiffness matrix to model's stiffness matrix
 		IMatrix kLocal = element.globalStiffnessMatrix();
@@ -693,11 +693,11 @@ public IMatrix getTangentCMatrix(){
 	};
 	
 	//Adding nodal stiffness to model's stiffness matrix
-	ListIterator nodes = myModel.getNodesList().listIterator();
+	ListIterator<Node> nodes = myModel.getNodesList().listIterator();
 	AnalysisModel anl = myModel.getGlobalAnalysisModel();
 	int pos;
 	while (nodes.hasNext()) {
-		node = (Node) nodes.next();
+		node = nodes.next();
 		for (int i=0; i<6; i++) {
 			if (anl.getValidEquation(i)) {
 				pos = node.getEquation(i);
@@ -712,7 +712,7 @@ public IMatrix getTangentCMatrix(){
 };  
 //********************************************************************************
 
-// Este metodo é igual ao assignKinematicState que está acima nesta classe
+// Este metodo ï¿½ igual ao assignKinematicState que estï¿½ acima nesta classe
 // roque vai decidir qual nome vai ficar
 /** Sets the specified displacements to their Nodes.<p>
 * The data in input vector must be stored in the same order of equations.<br>
@@ -721,9 +721,9 @@ public IMatrix getTangentCMatrix(){
 */
 public void assignState(IVector reducedDisplacementVector){
 	Node node;
-	ListIterator nodes = myModel.getNodesList().listIterator();
+	ListIterator<Node> nodes = myModel.getNodesList().listIterator();
 	while (nodes.hasNext()){
-		node = (Node) nodes.next();
+		node = nodes.next();
 		for (int i=0; i<6; i++){
 			if (node.getEquation(i) > 0)
 				node.setDisplacement(i, reducedDisplacementVector.getElement(node.getEquation(i)-1));

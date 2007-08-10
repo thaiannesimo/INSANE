@@ -64,27 +64,28 @@ public class XYPlotTest extends TestCase {
     /*
      * @see TestCase#setUp()
      */
-    protected void setUp()throws Exception {
+    @Override
+	protected void setUp()throws Exception {
 //   	 criando pontos de origen do eixo x    
     	originX = new IPoint3d(1.0, 1.0);  
     	endX = new IPoint3d(8.0, 1.0);
 //    	criando eixo x
-    	x = new Axis("Deformação (uc)",originX,endX);
-//    	definindo as marcações principais do  eixo x
+    	x = new Axis("Deformaï¿½ï¿½o (uc)",originX,endX);
+//    	definindo as marcaï¿½ï¿½es principais do  eixo x
     	x.setMainMark(1.0);
 
 //    	 criando pontos de origen do eixo y
     	originY = new IPoint3d(1.0, 1.0); 
     	endY= new IPoint3d(1.0, 8.0);  
 //    	criando eixo x
-    	y = new Axis("Tensão (uf/uc2)",originY,endY);
-//    	definindo as marcações principais do  eixo y
+    	y = new Axis("Tensï¿½o (uf/uc2)",originY,endY);
+//    	definindo as marcaï¿½ï¿½es principais do  eixo y
     	y.setMainMark(1.0);
 
 //    	criando lista de eixos
     	axisList = new ArrayList<Axis>();
 
-//    	adicionando eixos à lista
+//    	adicionando eixos ï¿½ lista
     	axisList.add(x);
     	axisList.add(y);
 
@@ -98,7 +99,7 @@ public class XYPlotTest extends TestCase {
     	pt7 = new IPoint3d(7.0,4.0);
 //    	criando lista de pontos de uma sequencias
     	pointsListOne = new ArrayList<IPoint3d>();
-//    	adicionando pontos à lista
+//    	adicionando pontos ï¿½ lista
     	pointsListOne.add(pt1);
     	pointsListOne.add(pt2);
     	pointsListOne.add(pt3);
@@ -107,7 +108,7 @@ public class XYPlotTest extends TestCase {
     	pointsListOne.add(pt7);
 //    	criando list de pontos de outra sequencia
     	pointsListTwo = new ArrayList<IPoint3d>();
-//    	adicionando pontos à lista
+//    	adicionando pontos ï¿½ lista
     	pointsListTwo.add(pt1);
     	pointsListTwo.add(pt4);
     	pointsListTwo.add(pt7);
@@ -128,15 +129,15 @@ public class XYPlotTest extends TestCase {
 //    	criando lista de sequencias
     	sequenceList = new ArrayList<ISequence>();
 
-//    	adicionando as sequencia à lista
+//    	adicionando as sequencia ï¿½ lista
     	sequenceList.add(sequenceOne);
     	sequenceList.add(sequenceTwo);
 
-//    	criando o modelo gráfico
+//    	criando o modelo grï¿½fico
     	graphicTest = new XYPlot("Exemplos", axisList, sequenceList);
     }
    
-    /*	Testa os método getFaces(). O método retorna as faces 
+    /*	Testa os mï¿½todo getFaces(). O mï¿½todo retorna as faces 
      *  incidentes em um determinado vertice. 
      */
     public void testNumbersListGraphicsElements(){
@@ -186,7 +187,7 @@ public class XYPlotTest extends TestCase {
     	assertEquals("error",1.0,this.graphicTest.getAxis(0).getP2().y,0);
     	assertEquals("error",1.0,this.graphicTest.getAxis(0).getMainMark(),0);
     	assertEquals("error",0,this.graphicTest.getAxis(0).getSecondaryMark(),0);
-    	assertEquals("error","Deformação (uc)",this.graphicTest.getAxis(0).getLabel());
+    	assertEquals("error","Deformaï¿½ï¿½o (uc)",this.graphicTest.getAxis(0).getLabel());
     	//eixo y
     	assertEquals("error",1.0,this.graphicTest.getAxis(1).getP1().x,0);
     	assertEquals("error",1.0,this.graphicTest.getAxis(1).getP1().y,0);
@@ -194,7 +195,7 @@ public class XYPlotTest extends TestCase {
     	assertEquals("error",8.0,this.graphicTest.getAxis(1).getP2().y,0);
     	assertEquals("error",1.0,this.graphicTest.getAxis(1).getMainMark(),0);
     	assertEquals("error",0,this.graphicTest.getAxis(1).getSecondaryMark(),0);
-    	assertEquals("error","Tensão (uf/uc2)",this.graphicTest.getAxis(1).getLabel());
+    	assertEquals("error","Tensï¿½o (uf/uc2)",this.graphicTest.getAxis(1).getLabel());
    
     }
 

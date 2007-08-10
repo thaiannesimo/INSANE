@@ -53,9 +53,9 @@ public class ModelSelectionCommand implements Command {
 		dlg.showDialog();
 	}
 
-	public boolean checkKey(ArrayList list,String s){
+	public boolean checkKey(ArrayList<String> list,String s){
 		for(int i=0;i<list.size();i++){
-			if(((String)list.get(i)).equals(s)){
+			if((list.get(i)).equals(s)){
 				return true;
 			}
 		}

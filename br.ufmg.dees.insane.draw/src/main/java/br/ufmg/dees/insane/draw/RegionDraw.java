@@ -60,6 +60,7 @@ public class RegionDraw extends Draw {
 	
 //*****************************************************************************
 	
+	@Override
 	public boolean equals(Object obj) {
 /*		if (super.equals(obj) && obj instanceof RegionDraw) {
 			RegionDraw d = (RegionDraw)obj;
@@ -118,12 +119,14 @@ public class RegionDraw extends Draw {
 	
 //*****************************************************************************
 	
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
 	
 //*****************************************************************************
 	
+	@Override
 	public double getAngle() {
 		double theta;
 		double dx = getX2() - getX1();
@@ -139,6 +142,7 @@ public class RegionDraw extends Draw {
      *
      * @see   java.awt.Graphics
      */
+	@Override
 	public void draw(Graphics2D g2) {
 		GRegion rg = (GRegion)getRepresents();
 		GeneralPath region = getRegion();
@@ -180,6 +184,7 @@ public class RegionDraw extends Draw {
 	 *
 	 * @return the draw bounds
 	 */
+	@Override
 	public Rectangle getBounds() {
 		GeneralPath region = getRegion();
 		return region.getBounds();
@@ -187,6 +192,7 @@ public class RegionDraw extends Draw {
     
 //*****************************************************************************
 	
+	@Override
 	public boolean contains(Point p) {
 		GeneralPath region = getRegion();
 		return region.contains(p);
@@ -203,15 +209,15 @@ public class RegionDraw extends Draw {
 		float x4 = (float)p1.getX();
 		float y4 = (float)p1.getY();
 		region.moveTo(x4,y4);
-		List curves = rg.getCurves();
+		List<GCurve> curves = rg.getCurves();
 		int x = 0;
 		int y = 0;
 		int np = 0;
 		int cv = 0;
-		ListIterator cvs = curves.listIterator();
+		ListIterator<GCurve> cvs = curves.listIterator();
        	while(cvs.hasNext()) {
 			cv++;
-			GCurve gcv = (GCurve)cvs.next();
+			GCurve gcv = cvs.next();
 			p1 = da.getViewPoint(gcv.getFirstPoint());
 			x4 = (float)p1.getX();
 			y4 = (float)p1.getY();
@@ -219,8 +225,8 @@ public class RegionDraw extends Draw {
 			x = x + (int)x4;
 			y = y + (int)y4;
 			np++;
-			List primitives = gcv.getPrimitives();
-			ListIterator prts = primitives.listIterator();
+			List<Object> primitives = gcv.getPrimitives();
+			ListIterator<Object> prts = primitives.listIterator();
 			while(prts.hasNext()) {
 				Object obj = prts.next();
 				if (obj instanceof GPoint) {
@@ -275,8 +281,8 @@ public class RegionDraw extends Draw {
 			}
 		}
 		region.closePath();
-		mediumX = (int)(x/np) - 5;
-		mediumY = (int)(y/np) + 5;
+		mediumX = (x/np) - 5;
+		mediumY = (y/np) + 5;
 		return region;
 	}
 

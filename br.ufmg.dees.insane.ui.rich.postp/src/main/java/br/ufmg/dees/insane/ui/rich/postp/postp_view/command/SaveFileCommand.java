@@ -36,9 +36,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
-import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
@@ -182,7 +180,7 @@ public class SaveFileCommand implements Command {
 						((InternalInterfacePostp)this.parent).getView().getDrawingArea().getCurrentZoom());
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				stream.writeObject((PostpModel)((InternalInterfacePostp)this.parent).getPostpModel());
+				stream.writeObject(((InternalInterfacePostp)this.parent).getPostpModel());
 				serialStream.flush();
 				parent.setTitle("INSANE " + ((InternalInterfacePostp)this.parent).getProperties().getVersion() + " - " +((InternalInterfacePostp)this.parent).getView().getViewState().getName());
 			}catch (Exception exc){
@@ -195,7 +193,7 @@ public class SaveFileCommand implements Command {
 						((InternalInterfaceXYPlot)this.parent).getView().getDrawingArea().getCurrentZoom());
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				stream.writeObject((XYPlot)((InternalInterfaceXYPlot)this.parent).getModel());
+				stream.writeObject(((InternalInterfaceXYPlot)this.parent).getModel());
 				serialStream.flush();
 				parent.setTitle("INSANE " + ((InternalInterfaceXYPlot)this.parent).getProperties().getVersion() + " - " +((InternalInterfaceXYPlot)this.parent).getView().getViewState().getName());
 			}catch (Exception exc){

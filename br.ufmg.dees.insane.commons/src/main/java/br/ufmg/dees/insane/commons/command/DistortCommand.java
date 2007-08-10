@@ -29,8 +29,6 @@
 
 package br.ufmg.dees.insane.commons.command;
 
-import java.awt.Color;
-
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
 
@@ -54,18 +52,17 @@ public class DistortCommand implements Command {
 	}
 
 	public void execute() {
-		Color c = new Color(238,238,238);
-		state = (ViewState)parent.getView().getViewState();
-		if (((InternalInterface)((InternalInterface)parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().isDistort()) {
-			((InternalInterface)((InternalInterface)parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().setDistort(false);
-			((InternalInterface)((InternalInterface)parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().setDistort(false);
-			((InternalInterface)((InternalInterface)parent).getOwner().getDesktop().getSelectedFrame()).getView().getController().fit();
+		state = parent.getView().getViewState();
+		if (((InternalInterface)(parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().isDistort()) {
+			((InternalInterface)(parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().setDistort(false);
+			((InternalInterface)(parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().setDistort(false);
+			((InternalInterface)(parent).getOwner().getDesktop().getSelectedFrame()).getView().getController().fit();
 		} else {
-			((InternalInterface)((InternalInterface)parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().setDistort(true);
-			((InternalInterface)((InternalInterface)parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().setDistort(true);
-			((InternalInterface)((InternalInterface)parent).getOwner().getDesktop().getSelectedFrame()).getView().getController().fit();
+			((InternalInterface)(parent).getOwner().getDesktop().getSelectedFrame()).getView().getViewState().setDistort(true);
+			((InternalInterface)(parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().setDistort(true);
+			((InternalInterface)(parent).getOwner().getDesktop().getSelectedFrame()).getView().getController().fit();
 		}
-		((InternalInterface)((InternalInterface)parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+		((InternalInterface)(parent).getOwner().getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 	}
 
 	public void undo() {

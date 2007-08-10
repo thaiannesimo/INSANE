@@ -34,7 +34,6 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -48,7 +47,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
-import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.LastZoomCommand;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.ZoomAllCommand;
@@ -250,7 +248,8 @@ public final class StateSettingsDialog extends TabbedDialog {
      * This method is executed on OK button click.
      *
      */
-    public void approvedPerform() {
+    @Override
+	public void approvedPerform() {
         try {
             limits.x = xField.getValue();
             limits.y = yField.getValue();
@@ -276,12 +275,12 @@ public final class StateSettingsDialog extends TabbedDialog {
 			if (svdH != limits.height) changed = true;
 			
 			if (changed) {
-				((XYPlotView)parent.getView()).getDrawingArea().repaint();
+				(parent.getView()).getDrawingArea().repaint();
 				ZoomAllCommand cmd = new ZoomAllCommand(parent);
 				cmd.execute();
 			}
 			else {
-				((XYPlotView)parent.getView()).getDrawingArea().repaint();
+				(parent.getView()).getDrawingArea().repaint();
 				LastZoomCommand cmd = new LastZoomCommand(parent);
 				cmd.execute();
 			}
@@ -322,7 +321,7 @@ public final class StateSettingsDialog extends TabbedDialog {
      * Sets the number formater
      */
     private void setUpFormat() {
-        numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+        numberFormat = NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(3);
     }
 	

@@ -49,7 +49,8 @@ public class ElementDraw extends Draw {
 	
 //*****************************************************************************
 	
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
 	
@@ -60,6 +61,7 @@ public class ElementDraw extends Draw {
      *
      * @see   java.awt.Graphics
      */
+	@Override
 	public void draw(Graphics2D g2) {
 		GeneralPath element = getElement();
 		g2.fill(element);
@@ -93,6 +95,7 @@ public class ElementDraw extends Draw {
 	 *
 	 * @return the draw bounds
 	 */
+	@Override
 	public Rectangle getBounds() {
 		GeneralPath element = getElement();
         return element.getBounds();
@@ -100,6 +103,7 @@ public class ElementDraw extends Draw {
     
 //*****************************************************************************
 	
+	@Override
 	public boolean contains(Point p) {
 		GeneralPath element = getElement();
 		return element.contains(p);

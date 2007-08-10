@@ -62,11 +62,7 @@ import javax.swing.filechooser.FileFilter;
  */
 public class ExtensionFileFilter extends FileFilter {
 
-//    private static String TYPE_UNKNOWN = "Type Unknown";
-
-//    private static String HIDDEN_FILE = "Hidden File";
-
-    private Hashtable<Object, Object> filters = null;
+    private Hashtable<String, FileFilter> filters = null;
 
     private String description = null;
 
@@ -83,7 +79,7 @@ public class ExtensionFileFilter extends FileFilter {
      * @see #addExtension
      */
     public ExtensionFileFilter() {
-        this.filters = new Hashtable<Object, Object>();
+        this.filters = new Hashtable<String, FileFilter>();
     }
 
     // *****************************************************************************
@@ -198,7 +194,8 @@ public class ExtensionFileFilter extends FileFilter {
      * @see java.io.File
      * @return A boolean if accepted or not.
      */
-    public boolean accept(File f) {
+    @Override
+	public boolean accept(File f) {
         if (f != null) {
             if (f.isDirectory()) {
                 return true;
@@ -256,7 +253,7 @@ public class ExtensionFileFilter extends FileFilter {
      */
     public void addExtension(String extension) {
         if (filters == null) {
-            filters = new Hashtable<Object, Object>(5);
+            filters = new Hashtable<String, FileFilter>(5);
         }
         filters.put(extension.toLowerCase(), this);
         fullDescription = null;
@@ -274,18 +271,18 @@ public class ExtensionFileFilter extends FileFilter {
      * @see FileFilter#getDescription
      * @return The String description of the filter.
      */
-    public String getDescription() {
+    @Override
+	public String getDescription() {
         if (fullDescription == null) {
             if (description == null || isExtensionListInDescription()) {
                 fullDescription = description == null ? "(" : description
                         + " (";
                 // build the description from the extension list
-                Enumeration extensions = filters.keys();
+                Enumeration<String> extensions = filters.keys();
                 if (extensions != null) {
-                    fullDescription += "." + (String) extensions.nextElement();
+                    fullDescription += "." + extensions.nextElement();
                     while (extensions.hasMoreElements()) {
-                        fullDescription += ", "
-                                + (String) extensions.nextElement();
+                        fullDescription += ", " + extensions.nextElement();
                     }
                 }
                 fullDescription += ")";

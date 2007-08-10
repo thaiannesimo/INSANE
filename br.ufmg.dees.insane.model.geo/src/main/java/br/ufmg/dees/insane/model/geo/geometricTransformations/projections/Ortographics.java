@@ -34,5 +34,6 @@ import br.ufmg.dees.insane.util.IMatrix;
  */
 public abstract class Ortographics extends Parallels{
 	
-    public abstract IMatrix getMatrix();
+    @Override
+	public abstract IMatrix getMatrix();
 }

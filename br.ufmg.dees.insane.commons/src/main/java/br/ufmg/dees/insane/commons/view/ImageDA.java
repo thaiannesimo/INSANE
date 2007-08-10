@@ -76,7 +76,8 @@ public class ImageDA extends JComponent {
      * @param g
      *            the graphic element.
      */
-    public void paintComponent(Graphics g) {
+    @Override
+	public void paintComponent(Graphics g) {
         Rectangle me = new Rectangle();
         me = this.getBounds();
         Rectangle img = new Rectangle();

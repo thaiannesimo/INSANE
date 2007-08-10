@@ -34,7 +34,6 @@ import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
@@ -49,7 +48,7 @@ public class ElementsContourSelectionCommand implements Command {
 
 	/** Creates new MeshStateListCommand */
 	public ElementsContourSelectionCommand(InternalInterfacePostp parent) {
-		this.parent = (InternalInterfacePostp)parent;
+		this.parent = parent;
 	}
 
 	public void execute() {
@@ -57,10 +56,10 @@ public class ElementsContourSelectionCommand implements Command {
 			ArrayList<String> keys = new ArrayList<String>();
 			this.model = this.parent.getModel();
 			this.postpModel = this.parent.getPostpModel();
-			for(int i =0;i<((GeoPostpModel)this.model.getGeoPostpModelList().get(1)).getPoints().size();i++){
-				PointModel p = ((GeoPostpModel)this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
+			for(int i =0;i<(this.model.getGeoPostpModelList().get(1)).getPoints().size();i++){
+				PointModel p = (this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
 				for(int j=0;j<p.getKeys().size();j++){
-					String key = (String)((PointModel)p).getKeys().get(j);
+					String key = (p).getKeys().get(j);
 					if(p.getValue(key)instanceof Double){
 						//add the keys if only the keys wasn't add yet.
 						if(!this.checkKey(keys,key)){
@@ -71,7 +70,7 @@ public class ElementsContourSelectionCommand implements Command {
 			}
 			String[] keysString = new String[keys.size()];
 			for(int k=0;k<keys.size();k++){
-				keysString[k]=(String)keys.get(k);
+				keysString[k]=keys.get(k);
 			}
 			ElementsContoursSelectionDialog dlg = new ElementsContoursSelectionDialog(parent,keysString);
 			dlg.setPostpModel(this.postpModel);
@@ -82,9 +81,9 @@ public class ElementsContourSelectionCommand implements Command {
 		}
 	}
 
-	public boolean checkKey(ArrayList list,String s){
+	public boolean checkKey(ArrayList<String> list,String s){
 		for(int i=0;i<list.size();i++){
-			if(((String)list.get(i)).equals(s)){
+			if((list.get(i)).equals(s)){
 				return true;
 			}
 		}

@@ -53,9 +53,9 @@ public class LoftingToLagranQ extends Lofting{
 	private void mapNodes(){
 		int nPartsBetweenCurves = this.transverseCurvePoints - 1;
 		
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete();
-		GPoint[] curve2 = ((GCurve)curves.get(1)).getDiscrete();
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete();
+		GPoint[] curve2 = curves.get(1).getDiscrete();
 		
 		int nPoints1 = curve1.length;
 		
@@ -78,8 +78,8 @@ public class LoftingToLagranQ extends Lofting{
 //*****************************************************************************
 	
 	private void conectivite(){
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete();
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete();
 		int nPoints1 = curve1.length;
 		int nPointsElementSide = (int)Math.sqrt(nPointsPerElement);
 		
@@ -96,29 +96,29 @@ public class LoftingToLagranQ extends Lofting{
 				// lado superior
 				for (int k = nPointsElementSide; k > 0; k--) {
 					no++;
-					bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+k - 1 );
+					bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*i+(nPointsElementSide-1)*j+k - 1 );
 				}
 				// lado esquerdo
 				for (int k = 1; k <= (nPointsElementSide-2); k++) {
 					no++;
-					bound[no] = (MapNode)nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*j+(nPoints1)*(k-1)+1 - 1 );
+					bound[no] = nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*j+(nPoints1)*(k-1)+1 - 1 );
 				}
 				// lado inferior
 				for (int k = 1; k <= nPointsElementSide; k++) {
 					no++;
-					bound[no] = (MapNode)nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+k - 1 );
+					bound[no] = nodes.get( (nPoints1)*(nPointsElementSide-1)*(i+1)+(nPointsElementSide-1)*j+k - 1 );
 				}
 				// lado direito
 				for (int k = (nPointsElementSide-2); k >= 1; k--) {
 					no++;
-					bound[no] = (MapNode)nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*(j+1)+(nPoints1)*(k-1)+1 - 1 );
+					bound[no] = nodes.get( (1+(nPointsElementSide-1)*i)*(nPoints1)+(nPointsElementSide-1)*(j+1)+(nPoints1)*(k-1)+1 - 1 );
 				}
 				no = -1;
 				//	algoritimo para gerar a conectividade do elemento
 				for (int m = 0; m < nPointsElementSide; m++) {
 					for (int n = 0; n < nPointsElementSide; n++) {
 						no++;
-						conec[no] = (MapNode)nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+m*nPoints1+n+1 - 1 );
+						conec[no] = nodes.get( i*(nPointsElementSide-1)*nPoints1+j*(nPointsElementSide-1)+m*nPoints1+n+1 - 1 );
 					}
 				}
 				MapElement me = new MapElement(element, conec, bound);

@@ -40,7 +40,6 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -55,7 +54,6 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
-import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
 /**
@@ -224,20 +222,21 @@ public class CaptionSettingsDialog extends SimpleDialog{
      * This method is executed on OK button click.
      *
      */
-    public void approvedPerform() {
+    @Override
+	public void approvedPerform() {
         try {
 			
-        	state.getCaptionState().setTitle((String)this.captionTitleField.getText());
+        	state.getCaptionState().setTitle(this.captionTitleField.getText());
 			state.getCaptionState().setTitleFont((String)this.titleFontCombo.getSelectedItem());
 			state.getCaptionState().setTitleSize((int)this.titleSizeDecimalField.getValue());
 			state.getCaptionState().setTitleStyle((byte)this.titleStyleCombo.getSelectedIndex());
-			state.getCaptionState().setXPosition((double)this.positionXField.getValue());
-			state.getCaptionState().setYPosition((double)this.positionYField.getValue());
+			state.getCaptionState().setXPosition(this.positionXField.getValue());
+			state.getCaptionState().setYPosition(this.positionYField.getValue());
 			state.getCaptionState().setTitleColor(this.titleColorField.getBackground());
 			
 			//parent.setModel(parent.getModel());
             this.setVisible(false);
-            ((XYPlotView)parent.getView()).getDrawingArea().repaint(); 
+            (parent.getView()).getDrawingArea().repaint(); 
 		//	LastZoomCommand cmd = new LastZoomCommand(parent);
 		//	cmd.execute();
 			
@@ -255,7 +254,7 @@ public class CaptionSettingsDialog extends SimpleDialog{
      * Sets the number formater
      */
     private void setUpFormat() {
-        numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+        numberFormat = NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(10);
     }
 

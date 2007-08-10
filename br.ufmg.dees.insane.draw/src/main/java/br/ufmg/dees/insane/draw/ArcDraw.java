@@ -118,7 +118,8 @@ public class ArcDraw extends Draw {
 //  ****************************************************************************
 	
 	/** Returns the shape. */
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
     
@@ -128,7 +129,8 @@ public class ArcDraw extends Draw {
      * Draws in a given Graphics.
      * @see   java.awt.Graphics
      */
-    public void draw(Graphics2D g2)
+    @Override
+	public void draw(Graphics2D g2)
     {
     	this.drawArc(g2);
         
@@ -149,13 +151,13 @@ public class ArcDraw extends Draw {
     private void drawArc(Graphics2D g2)
     {
     	gPath = new GeneralPath();
-    	gPath.moveTo((float)pStart.x, (float)pStart.y);
-    	gPath.lineTo((float)drawPoints[0].x, (float)drawPoints[0].y);
+    	gPath.moveTo(pStart.x, pStart.y);
+    	gPath.lineTo(drawPoints[0].x, drawPoints[0].y);
     	
     	for(int i=0;i<drawPoints.length;i++)
     	{
     		if(i != drawPoints.length-1)
-    		{ gPath.lineTo((float)drawPoints[i+1].x, (float)drawPoints[i+1].y); }
+    		{ gPath.lineTo(drawPoints[i+1].x, drawPoints[i+1].y); }
     	}
     	g2.draw(gPath);
     }   
@@ -166,7 +168,8 @@ public class ArcDraw extends Draw {
      * Returns the draw bounds in device units.
      * @return the draw bounds
      */
-    public Rectangle getBounds() 
+    @Override
+	public Rectangle getBounds() 
     {
 		double a = Math.pow(pStart.x - pCenter.x, 2);
 		double b = Math.pow(pStart.y - pCenter.y, 2);
@@ -183,7 +186,8 @@ public class ArcDraw extends Draw {
     
 //  ****************************************************************************
 	
-    public boolean contains(Point p) 
+    @Override
+	public boolean contains(Point p) 
     {
     	return gPath.intersects(p.x - 10, p.y -10, 20, 20);
         

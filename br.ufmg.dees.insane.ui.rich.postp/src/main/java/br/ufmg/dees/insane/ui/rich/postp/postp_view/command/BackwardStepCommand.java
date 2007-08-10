@@ -51,7 +51,7 @@ public class BackwardStepCommand implements Command {
 	private InternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
-	private ArrayList steps;
+	private ArrayList<String> steps;
 
 	/** Creates new GridCommand */
 	public BackwardStepCommand(JInternalFrame parent) {
@@ -67,18 +67,18 @@ public class BackwardStepCommand implements Command {
 
 		if(((PostpViewState)this.parent.getView().getViewState()).isDeformedOn()){
 			if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
-				StepPostp current = ((StepPostp)this.parent.getModel()); 
+				StepPostp current = (this.parent.getModel()); 
 				int index = this.parent.getPostpModel().getStepList().indexOf(current);
 				int cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
 				if(cont==1){
 					index = this.parent.getPostpModel().getStepList().size()-1;
 					cont = this.parent.getPostpModel().getStepList().size();
 					InternalInterfacePostp.getCurrentStepField().setValue(cont);
-					this.parent.setStep((StepPostp)(this.parent.getPostpModel().getStepList().get(index)));
+					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
 				}else{
 					cont-=1;
 					InternalInterfacePostp.getCurrentStepField().setValue(cont);
-					this.parent.setStep((StepPostp)(this.parent.getPostpModel().getStepList().get(index-1)));
+					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index-1)));
 				}
 
 			}else if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
@@ -90,24 +90,24 @@ public class BackwardStepCommand implements Command {
 					currentStep = steps.size();
 					InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 					PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-					p.fillInsaneFromFile((String)steps.get(currentStep-1));
+					p.fillInsaneFromFile(steps.get(currentStep-1));
 					stepPostp = new StepPostp();
 					stepPostp = p.getStep();
 					postpModel = new PostpModel();
 					postpModel.addStep(stepPostp);
-					parent.setStep((StepPostp)postpModel.getStepList().get(0));
+					parent.setStep(postpModel.getStepList().get(0));
 					parent.setPostpModel(postpModel);
 					parent.toFront();
 				}else{
 					currentStep--;
 					InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 					PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-					p.fillInsaneFromFile((String)steps.get(currentStep-1));
+					p.fillInsaneFromFile(steps.get(currentStep-1));
 					stepPostp = new StepPostp();
 					stepPostp = p.getStep();
 					postpModel = new PostpModel();
 					postpModel.addStep(stepPostp);
-					parent.setStep((StepPostp)postpModel.getStepList().get(0));
+					parent.setStep(postpModel.getStepList().get(0));
 					parent.setPostpModel(postpModel);
 					parent.toFront();
 				}

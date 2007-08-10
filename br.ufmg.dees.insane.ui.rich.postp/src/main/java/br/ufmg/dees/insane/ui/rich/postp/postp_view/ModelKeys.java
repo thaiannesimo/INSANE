@@ -63,7 +63,7 @@ public class ModelKeys{
 		for(int i =0;i<points.size();i++){
 			PointModel p = points.get(i);
 			for(int j=0;j<p.getKeys().size();j++){
-				String key = (String)((PointModel)p).getKeys().get(j);
+				String key = (p).getKeys().get(j);
 				if(p.getValue(key)instanceof Double){
 					if(!this.checkKey(keys,key)){
 						keys.add(key);
@@ -74,9 +74,9 @@ public class ModelKeys{
 		return keys;
 	}
 
-	public boolean checkKey(ArrayList list,String s){
+	public boolean checkKey(ArrayList<String> list,String s){
 		for(int i=0;i<list.size();i++){
-			if(((String)list.get(i)).equals(s)){
+			if((list.get(i)).equals(s)){
 				return true;
 			}
 		}

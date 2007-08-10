@@ -105,7 +105,8 @@ public class StringDraw extends Draw {
 	
 //*****************************************************************************
 	
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
 	
@@ -116,6 +117,7 @@ public class StringDraw extends Draw {
      *
      * @see   java.awt.Graphics
      */
+	@Override
 	public void draw(Graphics2D g2) {
 		
 		int x = this.getLocation().x;
@@ -154,14 +156,15 @@ public class StringDraw extends Draw {
      *
      * @return the draw bounds
      */
-    public Rectangle getBounds() {
+    @Override
+	public Rectangle getBounds() {
 		
 		int x = this.getLocation().x;
 		int y = this.getLocation().y;
 		int W = this.getSize().width * 4;
 		int H = this.getSize().height * 4;
 		
-		return new Rectangle((int)(x - W/2), (int)(y - H/2), W, H);
+		return new Rectangle((x - W/2), (y - H/2), W, H);
 	}
 	
     public void setFont(String ftype, int fsize, byte fstyle) {

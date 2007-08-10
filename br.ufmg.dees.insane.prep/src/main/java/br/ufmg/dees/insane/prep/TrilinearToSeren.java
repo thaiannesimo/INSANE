@@ -50,10 +50,10 @@ public class TrilinearToSeren extends Trilinear{
 	private void mapNodes(){
 		int nPointsElementSide = nPointsPerElement/3 + 1;
 		
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete((GPoint)region.getFirstPoint());
-		GPoint[] curve2 = ((GCurve)curves.get(1)).getDiscrete(curve1[curve1.length-1]);
-		GPoint[] curve3 = ((GCurve)curves.get(2)).getDiscrete(curve2[curve2.length-1]);
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete(region.getFirstPoint());
+		GPoint[] curve2 = curves.get(1).getDiscrete(curve1[curve1.length-1]);
+		GPoint[] curve3 = curves.get(2).getDiscrete(curve2[curve2.length-1]);
 		
 		int nPoints1 = curve1.length;
 		
@@ -104,8 +104,8 @@ public class TrilinearToSeren extends Trilinear{
 //*****************************************************************************
 	
 	private void conectivite(){
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete((GPoint)region.getFirstPoint());
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete(region.getFirstPoint());
 		int nPoints1 = curve1.length;
 		int nPointsElementSide = nPointsPerElement/3 + 1;
 		
@@ -128,20 +128,20 @@ public class TrilinearToSeren extends Trilinear{
 				// lado direito "\"
 				for (int k = (nPointsElementSide-1); k >= 0; k--) {
 					no++;
-					conec[no] = (MapNode)nodes.get( pht+pit+j*(nPointsElementSide-1)+k+1 -1 );
+					conec[no] = nodes.get( pht+pit+j*(nPointsElementSide-1)+k+1 -1 );
 				}
 				// lado esquerdo "/"
 				for (int k = 0; k < (nPointsElementSide-2); k++) {
 					no++;
-					conec[no] = (MapNode)nodes.get( pht+pit+pha+j*2+k*(2*nElements)+1 -1 );
+					conec[no] = nodes.get( pht+pit+pha+j*2+k*(2*nElements)+1 -1 );
 				}
 				// vertice inferior esquerdo ".  "
 				no++;
-				conec[no] = (MapNode)nodes.get( pht+pit+pha+pia+j*(nPointsElementSide-1)+1 -1 );
+				conec[no] = nodes.get( pht+pit+pha+pia+j*(nPointsElementSide-1)+1 -1 );
 				// lado inferior "__"
 				for (int k = (nPointsElementSide-3); k >= 0; k--) {
 					no++;
-					conec[no] = (MapNode)nodes.get( pht+pit+pha+j*2+k*(2*nElements)+2 -1 );
+					conec[no] = nodes.get( pht+pit+pha+j*2+k*(2*nElements)+2 -1 );
 				}
 				MapElement me = new MapElement(element, conec, conec);
 				me.setType('T','S');
@@ -154,20 +154,20 @@ public class TrilinearToSeren extends Trilinear{
 				// lado esquerdo "\"
 				for (int k = 1; k <= nPointsElementSide; k++) {
 					no++;
-					conec[no] = (MapNode)nodes.get( pht+pit+pha+pia+j*(nPointsElementSide-1)+k -1 );
+					conec[no] = nodes.get( pht+pit+pha+pia+j*(nPointsElementSide-1)+k -1 );
 				}
 				// lado direito "/"
 				for (int k = (nPointsElementSide-3); k >= 0; k--) {
 					no++;
-					conec[no] = (MapNode)nodes.get( pht+pit+pha+(j+1)*2+k*(2*nElements)+1 -1 );
+					conec[no] = nodes.get( pht+pit+pha+(j+1)*2+k*(2*nElements)+1 -1 );
 				}
 				// vertice superior direito "  *"
 				no++;
-				conec[no] = (MapNode)nodes.get( pht+pit+(j+1)*(nPointsElementSide-1)+1 -1 );
+				conec[no] = nodes.get( pht+pit+(j+1)*(nPointsElementSide-1)+1 -1 );
 				// lado superior "--"
 				for (int k = 0; k <= (nPointsElementSide-3); k++) {
 					no++;
-					conec[no] = (MapNode)nodes.get( pht+pit+pha+j*2+k*(2*nElements)+2 -1 );
+					conec[no] = nodes.get( pht+pit+pha+j*2+k*(2*nElements)+2 -1 );
 				}
 				MapElement me = new MapElement(element, conec, conec);
 				me.setType('T','S');

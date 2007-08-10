@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
@@ -111,7 +110,7 @@ public class OpenResultsCommand implements Command {
 				InternalInterfacePostp intFrame = new InternalInterfacePostp();
 				intFrame.validate();
 				intFrame.setPostpModel(postpModel);
-				intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+				intFrame.setModel(postpModel.getStepList().get(0));
 				intFrame.setTitle(postpModel.getLabel());
 				owner.addInternalFrame(intFrame);
 				intFrame.toFront();
@@ -125,7 +124,7 @@ public class OpenResultsCommand implements Command {
 				InternalInterfacePostp intFrame = new InternalInterfacePostp();
 				intFrame.validate();
 				intFrame.setPostpModel(postpModel);
-				intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+				intFrame.setModel(postpModel.getStepList().get(0));
 				intFrame.setTitle(postpModel.getLabel());
 				owner.addInternalFrame(intFrame);
 				intFrame.toFront();

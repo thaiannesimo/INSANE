@@ -122,15 +122,18 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
             Patch patch;
             IPoint3d coord;
    			
-   			public void setDocumentLocator(Locator locator){   				
+   			@Override
+			public void setDocumentLocator(Locator locator){   				
    			}
    			 
-   			public void characters(char ch[], int start, int length){
+   			@Override
+			public void characters(char ch[], int start, int length){
    				this.content.append(ch, start, length);
    			}
    			
    			//todos os ifs deste metodo serao ativados quando o parser encontrar <....>
-   			public void startElement(String uri, String localName, String qName, Attributes attributes)
+   			@Override
+			public void startElement(String uri, String localName, String qName, Attributes attributes)
    			{
    				if ("PostpData".equals(qName)){
    				}
@@ -200,7 +203,8 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
    			} // END OF STAR ELEMENT*********************************************
 	    			
    			//    todos os ifs deste metodo serao ativados quando o parser encontrar </....>
-   			public void endElement(String uri, String localName, String qName)
+   			@Override
+			public void endElement(String uri, String localName, String qName)
    			{
    				
    				 if ("PostpData".equals(qName)){
@@ -223,7 +227,7 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
    				
 //   				Read "</coord>"
    				else if ("coord".equals(qName)){
-   					//    StringTokenizer é apenas um quebrador de strings
+   					//    StringTokenizer ï¿½ apenas um quebrador de strings
    				    StringTokenizer stk = new StringTokenizer(content.toString()," ");
    					coord.x = Double.parseDouble(stk.nextToken());
    					coord.y = Double.parseDouble(stk.nextToken());
@@ -424,9 +428,9 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 			
 			for(int j=0;j<stepPostp.getKeys().size();j++){
 				org.w3c.dom.Element elmStepAttributes = doc.createElement("stepAttributes");
-				elmStepAttributes.appendChild(doc.createTextNode((String)stepPostp.getKeys().get(j)));
+				elmStepAttributes.appendChild(doc.createTextNode(stepPostp.getKeys().get(j)));
 				elmStepAttributes.appendChild(doc.createTextNode(" "));
-				elmStepAttributes.appendChild(doc.createTextNode(String.valueOf(fmt.format(stepPostp.getStepValue((String)stepPostp.getKeys().get(j))))));
+				elmStepAttributes.appendChild(doc.createTextNode(String.valueOf(fmt.format(stepPostp.getStepValue(stepPostp.getKeys().get(j))))));
 				elmStepAttributes.appendChild(doc.createTextNode(" "));
 				elemStep.appendChild(elmStepAttributes);
 			}
@@ -493,7 +497,7 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
    public void update(Observable arg0, Object arg) {
    	String label = stepPostp.getLabel();
    	try{
-   	stepPostp = (((StepPostp)((FemModelToPostpModel)arg0).getStepPostp()));
+   	stepPostp = ((((FemModelToPostpModel)arg0).getStepPostp()));
    	}
    	catch (Exception e) {
 		// TODO: handle exception
@@ -517,11 +521,11 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
   
    }
 
-	public boolean checkPoint(PointModel point, ArrayList pointList){
+	public boolean checkPoint(PointModel point, ArrayList<PointModel> pointList){
 		boolean compare = false;
-		ListIterator itr = pointList.listIterator();	
+		ListIterator<PointModel> itr = pointList.listIterator();
 		while(itr.hasNext()){
-			PointModel p = (PointModel)itr.next();
+			PointModel p = itr.next();
 			if(p.getLabel().equals(point.getLabel())){
 				compare = true;
 				return compare;
@@ -532,11 +536,11 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 	return compare;
 	}
 	
-	public PointModel searchElementNode(PointModel point, ArrayList pointList){
+	public PointModel searchElementNode(PointModel point, ArrayList<PointModel> pointList){
 		PointModel p = new PointModel();
-		ListIterator itr = pointList.listIterator();	
+		ListIterator<PointModel> itr = pointList.listIterator();
 		while(itr.hasNext()){
-			p = (PointModel)itr.next();
+			p = itr.next();
 			if(p.getLabel().equals(point.getLabel())){
 				return  p;
 			 }else{

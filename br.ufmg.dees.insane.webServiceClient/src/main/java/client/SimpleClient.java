@@ -67,6 +67,7 @@ public class SimpleClient {
 	}// end of main
 	
 //	 =================================  getModelSolved Client =====================================//
+	@SuppressWarnings("unchecked")
 	public static String solveWS() throws Exception
 	{	
 		//	create the stub to the InsaneServer at The Insane Server at DEES-UFMG (remotelly)
@@ -119,10 +120,10 @@ public class SimpleClient {
 			modelName=getModelName(modelName);
 			File[] dirs = createDirs(modelName);
 			// gets all the results files elements
-			Iterator filesIter = elemResult.getChildElements();
+			Iterator<OMElement> filesIter = elemResult.getChildElements();
 			while (filesIter.hasNext()) {
 				// read each result file element
-				OMElement xmlElement = (OMElement) filesIter.next();
+				OMElement xmlElement = filesIter.next();
 				if (!(xmlElement==null)){						
 					// setting the name of the destination file (is the name of the omelement)
 					if (getSufix(xmlElement.getLocalName()).equals("xml")){

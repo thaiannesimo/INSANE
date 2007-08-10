@@ -38,7 +38,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	}
 	
 	public void fillPostpModel() throws Exception{
-		ArrayList elements = new ArrayList();
+		ArrayList<Element> elements = new ArrayList<Element>();
 		ArrayList<PointModel> gaussPoints = new ArrayList<PointModel>();
 		ArrayList<Patch> patches = new ArrayList<Patch>();
 		ArrayList<Boundary> boundaries  = new ArrayList<Boundary>();
@@ -54,13 +54,13 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
         double[] ipCoords;
          
         
-        if(((Degeneration)((Element)elements.get(0)).getDegenerations().get(0)).getRepresentation()!=null){
+        if((elements.get(0).getDegenerations().get(0)).getRepresentation()!=null){
             for(int i=0;i<elements.size();i++){
-                element = (Element)elements.get(i);
+                element = elements.get(i);
                 patchLabels = new String[element.getDegenerations().size()];
                 for(int j=0;j<element.getDegenerations().size();j++){
-                    dg = (Degeneration)element.getDegenerations().get(j);
-                     ipCoords = ((Element)element).getCartesianPointCoords(
+                    dg = element.getDegenerations().get(j);
+                     ipCoords = (element).getCartesianPointCoords(
                                   dg.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray();
                     
                      if(ipCoords.length==2){
@@ -70,14 +70,14 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
                      }
                      gaussPointModel.setLabel("E"+element.getLabel()+"-IP-"+(j+1));
                      //Setting values of  GeneralizedStrains
-                     IVector intvarGS = ((Element)element).getPointInternalVariables(dg);
-                     IVector intvarGT = ((Element)element).getPointInternalVariables(dg);
+                     IVector intvarGS = (element).getPointInternalVariables(dg);
+                     IVector intvarGT = (element).getPointInternalVariables(dg);
                      for (int k=0;k<element.getAnalysisModel().getNumberOfInternalVariables(); k++){
                         gaussPointModel.putValue(element.getAnalysisModel().getInternalVariablesLabels()[k]
                                                 ,new Double(intvarGS.getElement(k)));
                         
                         gaussPointModel.putValue(element.getAnalysisModel().getDualInternalVariablesLabels()[k]
-                                                 ,new Double(((IVector)dg.mountDualInternalVariableVector(intvarGT)).getElement(k)));
+                                                 ,new Double((dg.mountDualInternalVariableVector(intvarGT)).getElement(k)));
                      }
                      
                      if(!this.checkPointModel(gaussPointModel,gaussPoints)){
@@ -89,7 +89,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
                 }
                 
                  patch = new Patch(patchLabels);
-                 patch.setLabel(((Element)elements.get(i)).getLabel());
+                 patch.setLabel((elements.get(i)).getLabel());
                  patches.add(patch);
                  this.geoPostpModel = new GeoPostpModel(gaussPoints,patches,boundaries);
                  this.geoPostpModel.setLabel("IPGeoPostp");
@@ -102,11 +102,11 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	 * @param verticesList
 	 * @return compare
 	 */
-	public boolean checkPointModel(PointModel point, ArrayList pointList){
+	public boolean checkPointModel(PointModel point, ArrayList<PointModel> pointList){
 		boolean compare = false;
-		ListIterator itr = pointList.listIterator();	
+		ListIterator<PointModel> itr = pointList.listIterator();	
 		while(itr.hasNext()){
-			PointModel p = (PointModel)itr.next();
+			PointModel p = itr.next();
 			if(p.getLabel().equals(point.getLabel())){
 				return true;
 			}else{
@@ -121,11 +121,11 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	 * @param verticesList
 	 * @return
 	 */
-	public PointModel searchPointModel(PointModel point, ArrayList pointList){
+	public PointModel searchPointModel(PointModel point, ArrayList<PointModel> pointList){
 		PointModel p = new PointModel();
-		ListIterator itr = pointList.listIterator();	
+		ListIterator<PointModel> itr = pointList.listIterator();
 		while(itr.hasNext()){
-			p = (PointModel)itr.next();
+			p = itr.next();
 			if(p.getLabel().equals(point.getLabel())){
 				return  p;
 			 }else{

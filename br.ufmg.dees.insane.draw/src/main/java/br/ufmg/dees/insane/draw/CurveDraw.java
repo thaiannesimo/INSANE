@@ -60,6 +60,7 @@ public class CurveDraw extends Draw {
 	
 //*****************************************************************************
 	
+	@Override
 	public boolean equals(Object obj) {
 		if (super.equals(obj) && obj instanceof CurveDraw) {
 			CurveDraw d = (CurveDraw)obj;
@@ -118,12 +119,14 @@ public class CurveDraw extends Draw {
 	
 //*****************************************************************************
 	
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
 	
 //*****************************************************************************
 	
+	@Override
 	public double getAngle() {
 		double theta;
 		double dx = getX2() - getX1();
@@ -139,6 +142,7 @@ public class CurveDraw extends Draw {
      *
      * @see   java.awt.Graphics
      */
+	@Override
 	public void draw(Graphics2D g2) {
 		GCurve gcv = (GCurve)getRepresents();
 		GeneralPath curve = new GeneralPath();
@@ -150,8 +154,8 @@ public class CurveDraw extends Draw {
 		curve.moveTo(x4,y4);
 		Draw draw;
 		double angle = 0;
-		List primitives = gcv.getPrimitives();
-		ListIterator prs = primitives.listIterator();
+		List<Object> primitives = gcv.getPrimitives();
+		ListIterator<Object> prs = primitives.listIterator();
 		while(prs.hasNext()) {
 			Object obj = prs.next();
 			if (obj instanceof GLine) {
@@ -160,7 +164,7 @@ public class CurveDraw extends Draw {
 				float x1 = (float)p1.getX();
 				float y1 = (float)p1.getY();
 				curve.lineTo(x1,y1);
-				draw = new LineDraw(last, p1, (GLine)obj);
+				draw = new LineDraw(last, p1, obj);
 				angle = draw.getAngle();
 				last = p1;
 			}
@@ -173,7 +177,7 @@ public class CurveDraw extends Draw {
 				float x2 = (float)p2.getX();
 				float y2 = (float)p2.getY();
 				curve.quadTo(x1,y1,x2,y2);
-				draw = new QuadCurveDraw(last, p1, p2, (GQuadCurve)obj);
+				draw = new QuadCurveDraw(last, p1, p2, obj);
 				angle = draw.getAngle();
 				last = p2;
 			}
@@ -189,7 +193,7 @@ public class CurveDraw extends Draw {
 				float x3 = (float)p3.getX();
 				float y3 = (float)p3.getY();
 				curve.curveTo(x1,y1,x2,y2,x3,y3);
-				draw = new CubicCurveDraw(last, p1, p2, p3, (GCubicCurve)obj);
+				draw = new CubicCurveDraw(last, p1, p2, p3, obj);
 				angle = draw.getAngle();
 				last = p3;
 			}
@@ -215,6 +219,7 @@ public class CurveDraw extends Draw {
 	 *
 	 * @return the draw bounds
 	 */
+	@Override
 	public Rectangle getBounds() {
         
         int x1 = this.getLocation().x;
@@ -229,6 +234,7 @@ public class CurveDraw extends Draw {
     
 //*****************************************************************************
 	
+	@Override
 	public boolean contains(Point p) {
 		GeneralPath curve = getCurve();
 		curve.closePath();
@@ -246,8 +252,8 @@ public class CurveDraw extends Draw {
 		float x4 = (float)last.getX();
 		float y4 = (float)last.getY();
 		curve.moveTo(x4,y4);
-		List primitives = gcv.getPrimitives();
-		ListIterator prs = primitives.listIterator();
+		List<Object> primitives = gcv.getPrimitives();
+		ListIterator<Object> prs = primitives.listIterator();
 		while(prs.hasNext()) {
 			Object obj = prs.next();
 			if (obj instanceof GLine) {

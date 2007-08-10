@@ -55,7 +55,8 @@ public class Axonometric extends Ortographics{
     /**
      * @return t the matrix of a axonometric projection
      */
-    public IMatrix getMatrix()
+    @Override
+	public IMatrix getMatrix()
     {
     	IMatrix t = new IMatrix(4,4);
         t.setElement(0, 0, Math.cos(Math.toRadians(angle1)));

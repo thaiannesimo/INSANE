@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.util.IMatrix;
  */
 public abstract class Oblique extends Parallels{
 	 
-    public abstract IMatrix getMatrix();
+    @Override
+	public abstract IMatrix getMatrix();
     
 }

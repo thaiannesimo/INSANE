@@ -65,9 +65,9 @@ public class PostpModel implements Serializable{
 	 * @param label The label of the step to be removed
 	 */
 	public void getStep(String label){
-		ListIterator i = this.stepList.listIterator();
+		ListIterator<StepPostp> i = this.stepList.listIterator();
 		while(i.hasNext()){
-			StepPostp s = (StepPostp)i.next();
+			StepPostp s = i.next();
 			if(s.getLabel().equals(label)){
 				this.stepList.remove(s);
 			}
@@ -79,9 +79,9 @@ public class PostpModel implements Serializable{
 	 * @param label The label of the step to be removed
 	 */
 	public void removeStep(String label){
-		ListIterator i = this.stepList.listIterator();
+		ListIterator<StepPostp> i = this.stepList.listIterator();
 		while(i.hasNext()){
-			StepPostp s = (StepPostp)i.next();
+			StepPostp s = i.next();
 			if(s.getLabel().equals(label)){
 				this.stepList.remove(s);
 			}

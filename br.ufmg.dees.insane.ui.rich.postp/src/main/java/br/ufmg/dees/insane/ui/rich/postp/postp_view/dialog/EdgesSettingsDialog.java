@@ -449,7 +449,7 @@ public class EdgesSettingsDialog extends JDialog {
 				if(this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof InternalInterfacePostp){
 					EdgeViewState edgeState = ((PostpViewState)((InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getViewState()).getEdgeViewState();
 					edgeState.setTextFont((String)this.fontComboBox.getSelectedItem());
-					edgeState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
+					edgeState.setTextSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 					if(plainRadioButton.isSelected()){
 						edgeState.setTextStyle((byte)(Font.PLAIN));
 					}
@@ -480,7 +480,7 @@ public class EdgesSettingsDialog extends JDialog {
 		}else if(selectedWindowsCheckBox.isSelected()){
 			EdgeViewState edgeState = ((PostpViewState)this.intFrame.getView().getViewState()).getEdgeViewState();
 			edgeState.setTextFont((String)this.fontComboBox.getSelectedItem());
-			edgeState.setTextSize((int)Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
+			edgeState.setTextSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 			if(plainRadioButton.isSelected()){
 				edgeState.setTextStyle((byte)(Font.PLAIN));
 			}

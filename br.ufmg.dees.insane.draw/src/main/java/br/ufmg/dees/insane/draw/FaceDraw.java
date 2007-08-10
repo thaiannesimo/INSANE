@@ -38,7 +38,7 @@ import java.util.Vector;
 public class FaceDraw extends Draw {
 	
 	private Polygon shape;
-	private ArrayList points;
+	private ArrayList<Point> points;
 	private boolean isBoundaryOn = true;
 	private boolean isFillOn = false;
 	public static final byte NONE = 1;
@@ -53,22 +53,23 @@ public class FaceDraw extends Draw {
 //	*****************************************************************************
 	
 	public FaceDraw() {
-		this.points = new ArrayList();
+		this.points = new ArrayList<Point>();
 	}
 	
-	public FaceDraw(ArrayList points) {
-		this.points = new ArrayList();
+	public FaceDraw(ArrayList<Point> points) {
+		this.points = new ArrayList<Point>();
 		this.points = points;
 	}
 	
-	public FaceDraw(ArrayList points, Object represents) {
-		this.points = new ArrayList();
+	public FaceDraw(ArrayList<Point> points, Object represents) {
+		this.points = new ArrayList<Point>();
 		this.points = points;
 		this.setRepresents(represents);
 	}
 	
 //	*****************************************************************************
 	
+	@Override
 	public boolean equals(Object obj) {
 		
 		return false;
@@ -76,12 +77,14 @@ public class FaceDraw extends Draw {
 	
 //	*****************************************************************************
 	
+	@Override
 	public Vector<Object> getShapes() {
 		return null;
 	}
 	
 //	*****************************************************************************
 	
+	@Override
 	public double getAngle() {
 		double theta=0.0;
 		
@@ -95,12 +98,13 @@ public class FaceDraw extends Draw {
 	 *
 	 * @see   java.awt.Graphics
 	 */
+	@Override
 	public void draw(Graphics2D g2) {
 		shape = new Polygon();
 		LineDraw line = new LineDraw();
 		
 		for(int j=0;j<points.size();j++){
-			((Polygon)shape).addPoint( ((Point)points.get(j)).x, ((Point)points.get(j)).y );
+			(shape).addPoint( (points.get(j)).x, (points.get(j)).y );
 			//g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			//g2.setColor(faceColor);
 			//g2.draw(shape);
@@ -133,9 +137,9 @@ public class FaceDraw extends Draw {
 			g2.setColor(faceColor);
 			for(int i=0;i<this.points.size();i++){
 				if(i!=this.points.size()-1){
-					line = new LineDraw ((Point)points.get(i),(Point)points.get(i+1));
+					line = new LineDraw (points.get(i),points.get(i+1));
 				}else if(i==this.points.size()-1){
-					line = new LineDraw ((Point)points.get(i),(Point)points.get(0));
+					line = new LineDraw (points.get(i),points.get(0));
 				}
 				line.draw(g2);
 			}
@@ -161,7 +165,7 @@ public class FaceDraw extends Draw {
 		LineDraw line = new LineDraw();
 		
 		for(int j=0;j<points.size();j++){
-			((Polygon)shape).addPoint( ((Point)points.get(j)).x, ((Point)points.get(j)).y );
+			(shape).addPoint( (points.get(j)).x, (points.get(j)).y );
 		}
 		Color trans = new Color(0.0f,1.0f,1.0f,0.5f);
 		g2.setPaint(trans);
@@ -172,9 +176,9 @@ public class FaceDraw extends Draw {
 		g2.setColor( new Color(0.0f,1.0f,1.0f));
 		for(int i=0;i<this.points.size();i++){
 			if(i!=this.points.size()-1){
-				line = new LineDraw ((Point)points.get(i),(Point)points.get(i+1));
+				line = new LineDraw (points.get(i),points.get(i+1));
 			}else if(i==this.points.size()-1){
-				line = new LineDraw ((Point)points.get(i),(Point)points.get(0));
+				line = new LineDraw (points.get(i),points.get(0));
 			}
 			line.draw(g2);
 		}
@@ -187,12 +191,14 @@ public class FaceDraw extends Draw {
 	 *
 	 * @return the draw bounds
 	 */
+	@Override
 	public Rectangle getBounds() {
 		return shape.getBounds();
 	}
 	
 //	*****************************************************************************
 	
+	@Override
 	public boolean contains(Point p) {
 		double xCenter = shape.getBounds().getCenterX();
 		double yCenter = shape.getBounds().getCenterY();
@@ -275,11 +281,11 @@ public class FaceDraw extends Draw {
 		this.lineWidth = lineWidth;
 	}
 	
-	public synchronized ArrayList getPoints() {
+	public synchronized ArrayList<Point> getPoints() {
 		return points;
 	}
 	
-	public synchronized void setPoints(ArrayList points) {
+	public synchronized void setPoints(ArrayList<Point> points) {
 		this.points.clear();
 		this.points = points;
 	}

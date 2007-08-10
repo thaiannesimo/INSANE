@@ -50,11 +50,11 @@ public class BilinearToSerenQ extends Bilinear{
 	private void mapNodes(){
 		int nPointsElementSide = nPointsPerElement/4 + 1;
 		
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete((GPoint)region.getFirstPoint());
-		GPoint[] curve2 = ((GCurve)curves.get(1)).getDiscrete(curve1[curve1.length-1]);
-		GPoint[] curve3 = ((GCurve)curves.get(2)).getDiscrete(curve2[curve2.length-1]);
-		GPoint[] curve4 = ((GCurve)curves.get(3)).getDiscrete(curve3[curve3.length-1]);
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete(region.getFirstPoint());
+		GPoint[] curve2 = curves.get(1).getDiscrete(curve1[curve1.length-1]);
+		GPoint[] curve3 = curves.get(2).getDiscrete(curve2[curve2.length-1]);
+		GPoint[] curve4 = curves.get(3).getDiscrete(curve3[curve3.length-1]);
 		
 		int nPoints1 = curve1.length;
 		int nPoints2 = curve2.length;
@@ -94,9 +94,9 @@ public class BilinearToSerenQ extends Bilinear{
 //*****************************************************************************
 	
 	private void conectivite(){
-		List curves = this.region.getCurves();
-		GPoint[] curve1 = ((GCurve)curves.get(0)).getDiscrete((GPoint)region.getFirstPoint());
-		GPoint[] curve2 = ((GCurve)curves.get(1)).getDiscrete(curve1[curve1.length-1]);
+		List<GCurve> curves = this.region.getCurves();
+		GPoint[] curve1 = curves.get(0).getDiscrete(region.getFirstPoint());
+		GPoint[] curve2 = curves.get(1).getDiscrete(curve1[curve1.length-1]);
 		int nPoints1 = curve1.length;
 		int nPoints2 = curve2.length;
 		int nPointsElementSide = nPointsPerElement/4 + 1;
@@ -113,22 +113,22 @@ public class BilinearToSerenQ extends Bilinear{
 				// lado superior
 				for (int k = nPointsElementSide; k >= 1; k--) {
 					no++;
-					conec[no] = (MapNode)nodes.get( i*(nPoints1+(nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + k - 1 );
+					conec[no] = nodes.get( i*(nPoints1+(nElements1+1)*(nPointsElementSide-2)) + j*(nPointsElementSide-1) + k - 1 );
 				}
 				// lado esquerdo
 				for (int k = 1; k <= (nPointsElementSide-2); k++) {
 					no++;
-					conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + i*(nElements1+1)*(nPointsElementSide-2) + (k-1)*(nElements1+1) + (j+1) - 1 );
+					conec[no] = nodes.get( (i+1)*(nPoints1) + i*(nElements1+1)*(nPointsElementSide-2) + (k-1)*(nElements1+1) + (j+1) - 1 );
 				}
 				// lado inferior
 				for (int k = 1; k <= nPointsElementSide; k++) {
 					no++;
-					conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + (i+1)*(nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + k - 1 );
+					conec[no] = nodes.get( (i+1)*(nPoints1) + (i+1)*(nElements1+1)*(nPointsElementSide-2) + j*(nPointsElementSide-1) + k - 1 );
 				}
 				// lado direito
 				for (int k = (nPointsElementSide-2); k >= 1; k--) {
 					no++;
-					conec[no] = (MapNode)nodes.get( (i+1)*(nPoints1) + i*(nPointsElementSide-2)*(nElements1+1) + (k-1)*(nElements1+1) + (j+2) - 1 );
+					conec[no] = nodes.get( (i+1)*(nPoints1) + i*(nPointsElementSide-2)*(nElements1+1) + (k-1)*(nElements1+1) + (j+2) - 1 );
 				}
 				MapElement me = new MapElement(element, conec, conec);
 				me.setType('Q','S');

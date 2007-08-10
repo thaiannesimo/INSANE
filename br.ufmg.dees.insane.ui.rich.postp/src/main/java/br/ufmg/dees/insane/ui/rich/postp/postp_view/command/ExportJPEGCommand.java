@@ -114,8 +114,8 @@ public class ExportJPEGCommand implements Command {
 			else return;
 		}
         
-		Iterator writers = ImageIO.getImageWritersByFormatName("jpeg");
-		ImageWriter writer = (ImageWriter)writers.next();
+		Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("jpeg");
+		ImageWriter writer = writers.next();
 		
 		try{
 			ImageOutputStream ios = ImageIO.createImageOutputStream(fileChooser.getSelectedFile());

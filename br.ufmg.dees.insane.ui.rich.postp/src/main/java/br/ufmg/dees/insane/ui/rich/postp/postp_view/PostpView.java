@@ -52,16 +52,17 @@ public class PostpView extends IView{
 	public PostpView(InternalInterfacePostp parent){
 		this.parent = parent;
 		super.setViewState(new PostpViewState());
-		super.setDrawingArea(new DrawingArea((IView)this));
+		super.setDrawingArea(new DrawingArea(this));
 		super.setController(new PostpController(this));
 	}
 	
 	public PostpView(InternalPostp parent){
 		super.setViewState(new PostpViewState());
-		super.setDrawingArea(new DrawingArea((IView)this));
+		super.setDrawingArea(new DrawingArea(this));
 		super.setController(new PostpController(this));
 	}
 
+	@Override
 	public void setCoord(String x, String y){
     	//this.parent.setCoord(x, y);
     }

@@ -34,7 +34,6 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -50,7 +49,6 @@ import javax.swing.JTextField;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_controller.XYPlotController;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
-import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
 /**
@@ -154,7 +152,7 @@ public final class GeneralSettingsDialog extends SimpleDialog {
         titleFontCombo.setPreferredSize(new Dimension(75,26));
         titleFontCombo.setMinimumSize(new Dimension(75,26));
         titleFontCombo.setSize(new Dimension(75,26));  
-        titleFontCombo.setSelectedItem((String)state.getTitleViewState().getTitleFont());
+        titleFontCombo.setSelectedItem(state.getTitleViewState().getTitleFont());
         titlePane.add(titleFontCombo); 
         // title font size
         titlePane.add(new JLabel("Size"));
@@ -306,22 +304,23 @@ public final class GeneralSettingsDialog extends SimpleDialog {
      * This method is executed on OK button click.
      *
      */
-    public void approvedPerform() {
+    @Override
+	public void approvedPerform() {
         try {
 			state.setPrecision(precision.getSelectedIndex());
-			((XYPlotController)parent.getView().getController()).getModel().setTitle((String)this.xyPlotTitleField.getText());
+			((XYPlotController)parent.getView().getController()).getModel().setTitle(this.xyPlotTitleField.getText());
 			state.getTitleViewState().setTitleFont((String)this.titleFontCombo.getSelectedItem());
 			state.getTitleViewState().setTitleSize((int)this.titleSizeDecimalField.getValue());
 			state.getTitleViewState().setTitleStyle((byte)this.titleStyleCombo.getSelectedIndex());
-			state.getTitleViewState().setXCenterPosition((double)this.positionXField.getValue());
-			state.getTitleViewState().setYCenterPosition((double)this.positionYField.getValue());
+			state.getTitleViewState().setXCenterPosition(this.positionXField.getValue());
+			state.getTitleViewState().setYCenterPosition(this.positionYField.getValue());
 			state.getTitleViewState().setColor(this.titleColorField.getBackground());
 			state.bgcolor = backColorField.getBackground();
             state.boundaryLineWidth = this.lineWidthDecimalField.getValue();
             state.boundaryColor = this.boundLineColorField.getBackground();
 			//parent.setModel(parent.getModel());
             this.setVisible(false);
-            ((XYPlotView)parent.getView()).getDrawingArea().repaint();
+            (parent.getView()).getDrawingArea().repaint();
 		//	LastZoomCommand cmd = new LastZoomCommand(parent);
 		//	cmd.execute();
 			
@@ -347,7 +346,7 @@ public final class GeneralSettingsDialog extends SimpleDialog {
      * Sets the number formater
      */
     private void setUpFormat() {
-        numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+        numberFormat = NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(10);
     }
 	

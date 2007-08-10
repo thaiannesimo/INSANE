@@ -1336,7 +1336,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								String s = stk.nextToken();
 								spv.addPointValue(s);
 							}
-							node.setNodeValues(node.DOF_LABELS, spv);
+							node.setNodeValues(Node.DOF_LABELS, spv);
 
 						}
 						
@@ -1368,7 +1368,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 									bpv.addPointValue(false);
 								}
 							}
-							node.setNodeValues(node.RESTRAINTS, bpv);
+							node.setNodeValues(Node.RESTRAINTS, bpv);
 						}
 						
 						// Read "</PreDisplacements>"
@@ -2107,9 +2107,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 			elmModel.appendChild(elmMaterialList);
 
 			// Creating DOM elements "Material"
-			ListIterator materials = model.getMaterialsList().listIterator();
+			ListIterator<Material> materials = model.getMaterialsList().listIterator();
 			while (materials.hasNext()) {
-				material = (Material) materials.next();
+				material = materials.next();
 				org.w3c.dom.Element elmMaterial = doc.createElement("Material");
 				elmMaterial.setAttribute("class", "" + material.getClass().getSimpleName());
 				elmMaterial.setAttribute("label", "" + material.getLabel());
@@ -2322,19 +2322,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 			elmModel.appendChild(elmCrossSectionList);
 
 			// Creating DOM elements "CrossSection"
-			ListIterator dgns = model.getDegenerationsList().listIterator();
+			ListIterator<Degeneration> dgns = model.getDegenerationsList().listIterator();
 			while (dgns.hasNext()) {
-				dg = (Degeneration) dgns.next();
+				dg = dgns.next();
 				org.w3c.dom.Element elmCrossSection = doc.createElement("CrossSection");
 				elmCrossSection.setAttribute("class", "" + dg.getClass().getSimpleName());
 				elmCrossSection.setAttribute("label", "" + dg.getOriginalLabel());
 				elmCrossSectionList.appendChild(elmCrossSection);
 
 				// Creating DOM elements "CrossSectionPoint"
-				ListIterator pnts = dg.getMaterialPoints().listIterator();
+				ListIterator<MaterialPoint> pnts = dg.getMaterialPoints().listIterator();
 				int k = 1;
 				while (pnts.hasNext()) {
-					crossSectionPoint = (MaterialPoint) pnts.next();
+					crossSectionPoint = pnts.next();
 
 					org.w3c.dom.Element elmCrossSectionPoint = doc.createElement("CrossSectionPoint");
 					elmCrossSectionPoint.setAttribute("SectionCoord", "" + (String.valueOf(fmt.format(crossSectionPoint.getPoint().y))) + " " + (String.valueOf(fmt.format(crossSectionPoint.getPoint().z))));
@@ -2469,9 +2469,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 			elmModel.appendChild(elmNodeList);
 
 			// Creating DOM elements "Node"
-			ListIterator nodes = model.getNodesList().listIterator();
+			ListIterator<Node> nodes = model.getNodesList().listIterator();
 			while (nodes.hasNext()) {
-				node = (Node) nodes.next();
+				node = nodes.next();
 				org.w3c.dom.Element elmNode = doc.createElement("Node");
 				elmNode.setAttribute("label", "" + node.getLabel());
 				elmNodeList.appendChild(elmNode);
@@ -2491,10 +2491,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elmNode.appendChild(elmNodeValues);
 				
 				// Creating DOM elements "Labels"
-				if (node.nodeValuesContainsKey(node.DOF_LABELS)) {
+				if (node.nodeValuesContainsKey(Node.DOF_LABELS)) {
 					org.w3c.dom.Element elmLabels = doc.createElement("DOFLabels");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-						elmLabels.appendChild(doc.createTextNode(String.valueOf(node.getNodeValues(node.DOF_LABELS).getStringPointValue(i))));
+						elmLabels.appendChild(doc.createTextNode(String.valueOf(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i))));
 						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
 							elmLabels.appendChild(doc.createTextNode(" "));
 						}
@@ -2503,10 +2503,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 				
 				// Creating DOM elements "Restraints"
-				if (node.nodeValuesContainsKey(node.RESTRAINTS)) {
+				if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
 					org.w3c.dom.Element elmRestraints = doc.createElement("Restraints");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-						elmRestraints.appendChild(doc.createTextNode(String.valueOf(node.getNodeValues(node.RESTRAINTS).getBooleanPointValue(i))));
+						elmRestraints.appendChild(doc.createTextNode(String.valueOf(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i))));
 						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
 							elmRestraints.appendChild(doc.createTextNode(" "));
 						}
@@ -2572,9 +2572,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 			elmModel.appendChild(elmElementList);
 
 			// Creating DOM elements "Element"
-			ListIterator elms = model.getElementsList().listIterator();
+			ListIterator<Element> elms = model.getElementsList().listIterator();
 			while (elms.hasNext()) {
-				elm = (Element) elms.next();
+				elm = elms.next();
 				org.w3c.dom.Element elmElement = doc.createElement("Element");
 				if (elm instanceof FrameElement) {
 					elmElement.setAttribute("class", "" + elm.getClass().getSimpleName() + "." + elm.getShape().getClass().getSimpleName());
@@ -2586,9 +2586,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				// Creating DOM element "Incidence"
 				org.w3c.dom.Element elmIncidence = doc.createElement("Incidence");
-				ListIterator elementNodes = elm.getIncidence().listIterator();
+				ListIterator<ElementNode> elementNodes = elm.getIncidence().listIterator();
 				while (elementNodes.hasNext()) {
-					ElementNode en = (ElementNode) elementNodes.next();
+					ElementNode en = elementNodes.next();
 					elmIncidence.appendChild(doc.createTextNode(String.valueOf(en.getNode().getLabel())));
 					if (elementNodes.hasNext()) {
 						elmIncidence.appendChild(doc.createTextNode(" "));
@@ -2623,10 +2623,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				// Creating DOM element "ElmCrossSections"
 				org.w3c.dom.Element elmElmCrossSections = doc.createElement("ElmCrossSections");
-				ListIterator elemDgns = elm.getDegenerations().listIterator();
+				ListIterator<Degeneration> elemDgns = elm.getDegenerations().listIterator();
 				String sections = new String();
 				while (elemDgns.hasNext()) {
-					dg = (Degeneration) elemDgns.next();
+					dg = elemDgns.next();
 					sections += dg.getOriginalLabel();
 					if (elemDgns.hasNext()) {
 						sections += " ";
@@ -2664,10 +2664,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmElement.appendChild(elmDegenerationList);
 	
 					// Creating DOM elements "Degeneration"
-					ListIterator elemDgns2 = elm.getDegenerations().listIterator();
+					ListIterator<Degeneration> elemDgns2 = elm.getDegenerations().listIterator();
 					while (elemDgns2.hasNext()) {
 	
-						dg = (Degeneration) elemDgns2.next();
+						dg = elemDgns2.next();
 	
 						if (!(dg instanceof PrescribedDegeneration)) {
 	
@@ -2723,9 +2723,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elmDegeneration.appendChild(MPDualIntVarLabels);
 	
 							// Creating DOM elements "SectionPoint"
-							ListIterator pnts = dg.getMaterialPoints().listIterator();
+							ListIterator<MaterialPoint> pnts = dg.getMaterialPoints().listIterator();
 							while (pnts.hasNext()) {
-								elemCrossSectionPoint = (MaterialPoint) pnts.next();
+								elemCrossSectionPoint = pnts.next();
 								org.w3c.dom.Element elmSectionPoint = doc.createElement("SectionPoint");
 								elmSectionPoint.setAttribute("label", "" + elemCrossSectionPoint.getLabel());
 								elmDegeneration.appendChild(elmSectionPoint);
@@ -2768,10 +2768,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 			org.w3c.dom.Element elmLoadingList = doc.createElement("LoadingList");
 			root.appendChild(elmLoadingList);
 
-			ListIterator loadings = model.getLoadingList().listIterator();
+			ListIterator<Loading> loadings = model.getLoadingList().listIterator();
 			while (loadings.hasNext()) {
 
-				loading = (Loading) loadings.next();
+				loading = loadings.next();
 
 				// Creating DOM element "Loading"
 				org.w3c.dom.Element elmLoading = doc.createElement("Loading");
@@ -2808,20 +2808,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 			org.w3c.dom.Element elmLoadCombinations = doc.createElement("LoadCombinations");
 			root.appendChild(elmLoadCombinations);
 
-			ListIterator lcombs = model.getLoadCombinationsList().listIterator();
+			ListIterator<LoadCombination> lcombs = model.getLoadCombinationsList().listIterator();
 			while (lcombs.hasNext()) {
 
-				lcomb = (LoadCombination) lcombs.next();
+				lcomb = lcombs.next();
 
 				// Creating DOM element "LoadCombination"
 				org.w3c.dom.Element elmLoadCombination = doc.createElement("LoadCombination");
 				elmLoadCombination.setAttribute("label", "" + lcomb.getLabel());
 				elmLoadCombinations.appendChild(elmLoadCombination);
 
-				ListIterator loadCases = lcomb.getLoadCasesList().listIterator();
+				ListIterator<LoadCase> loadCases = lcomb.getLoadCasesList().listIterator();
 				while (loadCases.hasNext()) {
 
-					loadcase = (LoadCase) loadCases.next();
+					loadcase = loadCases.next();
 
 					fmt.applyPattern("0.000E00");
 					// Creating DOM element "LoadCase"

@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.model.disc.element.ParametricElement;
 import br.ufmg.dees.insane.model.disc.element.Quadrilateral;
 import br.ufmg.dees.insane.model.disc.element.Tetrahedral;
 import br.ufmg.dees.insane.model.disc.element.Triangular;
-import br.ufmg.dees.insane.model.disc.node.Node;
 
 /**
 *A class representing a distributed force.<br>

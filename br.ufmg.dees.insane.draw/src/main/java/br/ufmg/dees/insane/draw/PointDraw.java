@@ -61,7 +61,8 @@ public class PointDraw extends Draw{
 	
 //*****************************************************************************
 	
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
     
@@ -72,7 +73,8 @@ public class PointDraw extends Draw{
      *
      * @see   java.awt.Graphics
      */
-    public void draw(Graphics2D g2) {
+    @Override
+	public void draw(Graphics2D g2) {
         
         int x = this.getLocation().x;
         int y = this.getLocation().y;
@@ -83,9 +85,9 @@ public class PointDraw extends Draw{
         int W = (int)(width * scale);
         int H = (int)(height * scale); 
         
-        g2.fill(new Ellipse2D.Double((int)(x - W/2), (int)(y - H/2), W, H));
+        g2.fill(new Ellipse2D.Double((x - W/2), (y - H/2), W, H));
         if (!this.getLabel().equals("")) {
-            g2.drawString(this.getLabel(), (int)(x + W), (int)(y - H));
+            g2.drawString(this.getLabel(), (x + W), (y - H));
         }
         
         Color currentColor = g2.getColor();
@@ -105,7 +107,8 @@ public class PointDraw extends Draw{
      *
      * @return the draw bounds
      */
-    public Rectangle getBounds() {
+    @Override
+	public Rectangle getBounds() {
         
         int x = this.getLocation().x;
         int y = this.getLocation().y;
@@ -115,7 +118,7 @@ public class PointDraw extends Draw{
 		
         int W = (int)(4 + width * scale);
         int H = (int)(4+ height * scale); 
-        return new Rectangle((int)(x - W/2), (int)(y - H/2), W, H);
+        return new Rectangle((x - W/2), (y - H/2), W, H);
     }
 	
 //*****************************************************************************

@@ -93,10 +93,12 @@ public abstract class GridSupportDraw extends Draw {
         
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {return null;}
+        @Override
+		public Vector<Object> getShapes() {return null;}
 		
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
             
             Vector<Object> shapes = new Vector<Object>();
@@ -135,7 +137,7 @@ public abstract class GridSupportDraw extends Draw {
 			shapes.add(new Line2D.Double(x-H/(2*Math.sqrt(2)), y+H/(2*Math.sqrt(2)), x+H/(2*Math.sqrt(2)), y-H/(2*Math.sqrt(2))));
 			
             g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -152,7 +154,8 @@ public abstract class GridSupportDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -199,10 +202,12 @@ public abstract class GridSupportDraw extends Draw {
         
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {return null;}
+        @Override
+		public Vector<Object> getShapes() {return null;}
 		
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
             
             Vector<Object> shapes = new Vector<Object>();
@@ -239,7 +244,7 @@ public abstract class GridSupportDraw extends Draw {
 			shapes.add(new Line2D.Double(x-H/(2*Math.sqrt(2)), y+H/(2*Math.sqrt(2)), x+H/(2*Math.sqrt(2)), y-H/(2*Math.sqrt(2))));
 			
             g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -256,7 +261,8 @@ public abstract class GridSupportDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -266,7 +272,7 @@ public abstract class GridSupportDraw extends Draw {
 			
             int W = (int)(width * scale);
             int H = (int)(height * scale);
-            return new Rectangle((int)(x - W/2), y, W, H);
+            return new Rectangle((x - W/2), y, W, H);
         }
         
     }
@@ -303,10 +309,12 @@ public abstract class GridSupportDraw extends Draw {
         
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {return null;}
+        @Override
+		public Vector<Object> getShapes() {return null;}
 		
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
             
             Vector<Object> shapes = new Vector<Object>();
@@ -338,7 +346,7 @@ public abstract class GridSupportDraw extends Draw {
 			shapes2.add(new Rectangle2D.Double(x+H/2-dist, y-H/2, dist, H));
 			
             g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -355,7 +363,8 @@ public abstract class GridSupportDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -365,7 +374,7 @@ public abstract class GridSupportDraw extends Draw {
 			
             int W = (int)(width * scale);
             int H = (int)(height * scale);
-            return new Rectangle((int)(x - W/2 - 1), y -1, W + 1, H*2 +1);
+            return new Rectangle((x - W/2 - 1), y -1, W + 1, H*2 +1);
         }
         
     }
@@ -402,10 +411,12 @@ public abstract class GridSupportDraw extends Draw {
         
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {return null;}
+        @Override
+		public Vector<Object> getShapes() {return null;}
 		
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
             
             Vector<Object> shapes = new Vector<Object>();
@@ -429,7 +440,7 @@ public abstract class GridSupportDraw extends Draw {
 			shapes.add(new Line2D.Double(x-H/(2*Math.sqrt(2)), y+H/(2*Math.sqrt(2)), x+H/(2*Math.sqrt(2)), y-H/(2*Math.sqrt(2))));
 			
             g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -442,7 +453,8 @@ public abstract class GridSupportDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -453,7 +465,7 @@ public abstract class GridSupportDraw extends Draw {
             int W = (int)(width * scale);
             int H = (int)(width * scale);
             int h = (int)(height/6 * scale);
-            return new Rectangle((int)(x - W/2), y, W, H - h);
+            return new Rectangle((x - W/2), y, W, H - h);
         }
         
     }
@@ -490,10 +502,12 @@ public abstract class GridSupportDraw extends Draw {
         
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {return null;}
+        @Override
+		public Vector<Object> getShapes() {return null;}
 		
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
             
             Vector<Object> shapes = new Vector<Object>();
@@ -522,7 +536,7 @@ public abstract class GridSupportDraw extends Draw {
 			shapes2.add(new Rectangle2D.Double(x-H/2, y+H/2-dist, H, dist));
 			
             g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -539,7 +553,8 @@ public abstract class GridSupportDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -589,10 +604,12 @@ public abstract class GridSupportDraw extends Draw {
         
 	//*****************************************************************************
 		
-        public Vector<Object> getShapes() {return null;}
+        @Override
+		public Vector<Object> getShapes() {return null;}
 		
 	//*****************************************************************************
 		
+		@Override
 		public void draw(Graphics2D g2) {
             
             Vector<Object> shapes = new Vector<Object>();
@@ -616,7 +633,7 @@ public abstract class GridSupportDraw extends Draw {
 			shapes.add(new Line2D.Double(x-H/(2*Math.sqrt(2)), y+H/(2*Math.sqrt(2)), x+H/(2*Math.sqrt(2)), y-H/(2*Math.sqrt(2))));
 			
             g2.setColor(state.supportColor);
-			ListIterator shps = shapes.listIterator();
+			ListIterator<Object> shps = shapes.listIterator();
 			while(shps.hasNext()){
 				g2.draw(rot.createTransformedShape((Shape)shps.next()));
 			}
@@ -629,7 +646,8 @@ public abstract class GridSupportDraw extends Draw {
          *
          * @return the draw bounds
          */
-        public Rectangle getBounds() {
+        @Override
+		public Rectangle getBounds() {
             
             int x = this.getLocation().x;
             int y = this.getLocation().y;
@@ -640,7 +658,7 @@ public abstract class GridSupportDraw extends Draw {
             int W = (int)(width * scale);
             int H = (int)(width * scale);
             int h = (int)(height/6 * scale);
-            return new Rectangle((int)(x - W/2), y, W, H - h);
+            return new Rectangle((x - W/2), y, W, H - h);
         }
         
     }

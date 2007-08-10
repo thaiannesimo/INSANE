@@ -179,7 +179,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     private boolean modelNameExist()
     {
     	this.existModel = false;
-    	ArrayList lista = ModelList.modelList;
+    	ArrayList<GeoPrepModel> lista = ModelList.modelList;
     	
     	if (lista.size() != 0)
     	{

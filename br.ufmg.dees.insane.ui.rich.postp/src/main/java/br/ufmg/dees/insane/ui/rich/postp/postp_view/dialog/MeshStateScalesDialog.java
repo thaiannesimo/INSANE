@@ -35,7 +35,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -92,7 +91,7 @@ public final class MeshStateScalesDialog extends JFrame {
 		this.setIconImage(ico);
 		
 		this.parent = parent;
-		this.state = ((MeshStateViewState)((PostpViewState)vs).getMeshStateViewState());
+		this.state = (((PostpViewState)vs).getMeshStateViewState());
 		
 		this.setSize(new Dimension(175,225));
 		this.setResizable(false);
@@ -241,7 +240,7 @@ public final class MeshStateScalesDialog extends JFrame {
 	 * Sets the number formater
 	 */
 	private void setUpFormat() {
-		numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
 	

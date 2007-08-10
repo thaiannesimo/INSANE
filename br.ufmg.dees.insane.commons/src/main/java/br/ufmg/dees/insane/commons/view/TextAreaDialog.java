@@ -34,6 +34,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JDialog;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.ScrollPaneConstants;
 
 
 /**
@@ -68,7 +69,7 @@ public class TextAreaDialog extends JDialog {
 		output.setText(ta.getText());
 		output.setCaretPosition(output.getText().length());
 
-		JScrollPane scroller = new JScrollPane(output, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+		JScrollPane scroller = new JScrollPane(output, ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
 		scroller.setBorder(BorderFactory.createLoweredBevelBorder());
 		
         tela = getContentPane();

@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.util.IMatrix;
  */
 public abstract class Transformation extends GeoTransform{
 	
+	@Override
 	public abstract IMatrix getMatrix();
 	
 }

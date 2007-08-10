@@ -40,7 +40,6 @@ import java.awt.Toolkit;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_controller.XYPlotController;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
-import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
 /**
@@ -114,6 +113,7 @@ public class AxisSettingsDialogs extends TabbedDialog {
 	 * This method is executed on OK button click.
 	 *
 	 */
+	@Override
 	public void approvedPerform() {
 		try {
 			for (int i = 0; i < state.getNumberOfAxisViewStates(); i++){
@@ -136,7 +136,7 @@ public class AxisSettingsDialogs extends TabbedDialog {
 	            state.getAxisState(i).setMarksOn(axsDialog[i].getMarksOn().isSelected());
 	        }
 	        this.setVisible(false);
-	        ((XYPlotView)parent.getView()).getDrawingArea().repaint();
+	        (parent.getView()).getDrawingArea().repaint();
 	      //  LastZoomCommand cmd = new LastZoomCommand(parent);
 	     //   cmd.execute();
 	     }catch (Exception err) {

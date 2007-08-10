@@ -193,7 +193,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		ArrayList<ElementNode> inciden = this.getIncidence();
 		ArrayList<ElementNode> incid = new ArrayList<ElementNode>();
 		incid.addAll(inciden);
-		ListIterator nodes = incid.listIterator();
+		ListIterator<ElementNode> nodes = incid.listIterator();
 		while(nodes.hasNext()){
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
 			ccwIncid[i] = node.getLabel();

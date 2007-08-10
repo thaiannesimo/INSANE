@@ -338,7 +338,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 	 * Sets the number formater
 	 */
 	private void setUpFormat() {
-		numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
 	
@@ -469,7 +469,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 					
 					intFrame = new InternalInterfacePostp();
 					intFrame.validate();
-					intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+					intFrame.setModel(postpModel.getStepList().get(0));
 					intFrame.setPostpModel(postpModel);
 					intFrame.setTitle(postpModel.getLabel());
 					owner.addInternalFrame(intFrame);
@@ -515,7 +515,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 					LoadingSplashScreen.getInstance().finish();
 					intFrame = new InternalInterfacePostp();
 					intFrame.validate();
-					intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+					intFrame.setModel(postpModel.getStepList().get(0));
 					intFrame.setPostpModel(postpModel);
 					intFrame.setTitle(postpModel.getLabel());
 					owner.addInternalFrame(intFrame);
@@ -559,7 +559,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 					stepPostp = p.getStep();
 					postpModel.addStep(stepPostp);
 					intFrame.validate();
-					intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+					intFrame.setModel(postpModel.getStepList().get(0));
 					intFrame.setPostpModel(postpModel);
 					intFrame.setTitle(postpModel.getLabel());
 					owner.addInternalFrame(intFrame);
@@ -574,7 +574,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 					stepPostp = p.getStep();
 					postpModel.addStep(stepPostp);
 					intFrame.validate();
-					intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+					intFrame.setModel(postpModel.getStepList().get(0));
 					intFrame.setPostpModel(postpModel);
 					intFrame.setTitle(postpModel.getLabel());
 					owner.addInternalFrame(intFrame);

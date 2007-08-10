@@ -44,7 +44,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -75,7 +74,7 @@ public class MirrorCommand implements Command, Cloneable {
     private PrepGeoController controller;
     private DrawingArea da;
     private HalfEdgePrepModel modelHE;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
     private PrepViewState state;
     private ArrayList<Edge> newEdgesList, edgesList;
     private ArrayList<Face> newFaceList, faceList;
@@ -99,9 +98,9 @@ public class MirrorCommand implements Command, Cloneable {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
-		this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+		this.modelHE = (this.intFrame.getModel()).getDataStructure();
 		this.state = (PrepViewState)this.intFrame.getView().getViewState();
-		this.selected = new ArrayList();
+		this.selected = new ArrayList<Object>();
 		this.selected = controller.getSelection();
 		this.newEdgesList = new ArrayList<Edge>();
 		this.edgesList = new ArrayList<Edge>();
@@ -123,7 +122,7 @@ public class MirrorCommand implements Command, Cloneable {
 				Object obj;
 				for (int i=0; i<selected.size(); i++)
 				{
-					obj = (Object)selected.get(i);
+					obj = selected.get(i);
 					if (obj instanceof Edge) { this.getEdgeReflexion((Edge)obj); }
 					if (obj instanceof Face) { this.getFaceReflexion((Face)obj); }					
 				}
@@ -162,14 +161,14 @@ public class MirrorCommand implements Command, Cloneable {
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 		
-        // guarda a aresta e os vértices originais; 
+        // guarda a aresta e os vï¿½rtices originais; 
 		Vertex vStart = edge.getVStart();
 		Vertex vEnd   = edge.getVEnd();
 		if (!vertexList.contains(vStart)) { vertexList.add(vStart); }
 		if (!vertexList.contains(vEnd)) { vertexList.add(vEnd); }
 		if (!edgesList.contains(edge)) { edgesList.add(edge); }
 		
-		// cria novos vértices função do espelhamento.
+		// cria novos vï¿½rtices funï¿½ï¿½o do espelhamento.
 		IPoint3d p1 = this.getPointReflexion(vStart.getCoords());
 		IPoint3d p2 = this.getPointReflexion(vEnd.getCoords());
 		
@@ -178,7 +177,7 @@ public class MirrorCommand implements Command, Cloneable {
 		if (!newVertexList.contains(v1)) { newVertexList.add(v1); }
 		if (!newVertexList.contains(v2)) { newVertexList.add(v2); }
 		
-    	// verifica se a aresta contém uma curva
+    	// verifica se a aresta contï¿½m uma curva
 		if (edge.getShapeCurve() instanceof QuadraticCurve)
 		{
 			QuadraticCurve quadCurve = (QuadraticCurve)edge.getShapeCurve();
@@ -326,7 +325,7 @@ public class MirrorCommand implements Command, Cloneable {
 		OpEulerMF opMF     = new OpEulerMF(modelHE);
 		PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
     	
-    	// Remove os vértices novos
+    	// Remove os vï¿½rtices novos
 		for (int i=0; i<newVertexList.size(); i++)
 			{ controller.remove(newVertexList.get(i)); }
 		
@@ -365,7 +364,7 @@ public class MirrorCommand implements Command, Cloneable {
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 		OpEulerMF opMF = new OpEulerMF(modelHE);
     	
-    	// Redesenha os vértices novos
+    	// Redesenha os vï¿½rtices novos
 		for (int i=0; i<newVertexList.size(); i++)
 			{ opMVFS.addVertex(newVertexList.get(i));}
     	
@@ -393,6 +392,7 @@ public class MirrorCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	MirrorCommand cmd = (MirrorCommand)super.clone();

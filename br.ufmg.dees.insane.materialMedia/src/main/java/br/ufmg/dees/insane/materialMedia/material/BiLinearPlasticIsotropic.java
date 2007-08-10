@@ -95,7 +95,7 @@ public class BiLinearPlasticIsotropic implements Material {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues(java.lang.String)
 	 */
 	public Double getMaterialValues(String key) {
-	      return (Double)materialValues.get(key);
+	      return materialValues.get(key);
 	  }
 	  
 	  /* (non-Javadoc)

@@ -63,43 +63,50 @@ public class GLine extends Line2D.Double implements Serializable {
     
 //*****************************************************************************
 	
-    public Point2D getP1() {
+    @Override
+	public Point2D getP1() {
         return p1;
     }
     
 //*****************************************************************************
 	
-    public Point2D getP2() {
+    @Override
+	public Point2D getP2() {
         return p2;
     }
     
 //*****************************************************************************
 	
-    public double getX1() {
+    @Override
+	public double getX1() {
         return p1.getX();
     }
     
 //*****************************************************************************
 	
-    public double getY1() {
+    @Override
+	public double getY1() {
         return p1.getY();
     }
     
 //*****************************************************************************
 	
-    public double getX2() {
+    @Override
+	public double getX2() {
         return p2.getX();
     }
     
 //*****************************************************************************
 	
-    public double getY2() {
+    @Override
+	public double getY2() {
         return p2.getY();
     }
     
 //*****************************************************************************
 	
-    public boolean equals(Object obj) {
+    @Override
+	public boolean equals(Object obj) {
         
         if (obj instanceof Line2D) {
             Line2D li = (Line2D)obj;
@@ -139,7 +146,7 @@ public class GLine extends Line2D.Double implements Serializable {
 //*****************************************************************************
 	
 	public void setDiscrete(GPoint[] discret) {
-		this.discrete = (GPoint[])discret.clone();
+		this.discrete = discret.clone();
 	}
 	
 //*****************************************************************************

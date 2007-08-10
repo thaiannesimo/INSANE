@@ -48,7 +48,8 @@ public class ShearTransform extends Transformation{
         this.Sy = Sy;       
     }
     
-    public IMatrix getMatrix(){
+    @Override
+	public IMatrix getMatrix(){
         IMatrix d = new IMatrix(4,4);
         d.setElement(0, 0, 1);
         d.setElement(1, 0, Sy);

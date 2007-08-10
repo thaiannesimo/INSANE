@@ -67,7 +67,8 @@ public class LineDraw extends Draw {
 	
 //*****************************************************************************
 	
-    public boolean equals(Object obj) {
+    @Override
+	public boolean equals(Object obj) {
         if (super.equals(obj) && obj instanceof LineDraw) {
             LineDraw d = (LineDraw)obj;
             if (d.getP2().equals(getP2())){
@@ -125,12 +126,14 @@ public class LineDraw extends Draw {
 	
 //*****************************************************************************
 	
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
 	
 //*****************************************************************************
 	
+	@Override
 	public double getAngle() {
 		double theta;
 		double dx = getX2() - getX1();
@@ -146,7 +149,8 @@ public class LineDraw extends Draw {
      *
      * @see   java.awt.Graphics
      */
-    public void draw(Graphics2D g2) {
+    @Override
+	public void draw(Graphics2D g2) {
         
         int x1 = this.getLocation().x;
         int y1 = this.getLocation().y;
@@ -181,7 +185,8 @@ public class LineDraw extends Draw {
      *
      * @return the draw bounds
      */
-    public Rectangle getBounds() {
+    @Override
+	public Rectangle getBounds() {
         
         int x1 = this.getLocation().x;
         int y1 = this.getLocation().y;
@@ -195,7 +200,8 @@ public class LineDraw extends Draw {
     
 //*****************************************************************************
 	
-    public boolean contains(Point p) {
+    @Override
+	public boolean contains(Point p) {
         
         int x1 = this.getLocation().x;
         int y1 = this.getLocation().y;

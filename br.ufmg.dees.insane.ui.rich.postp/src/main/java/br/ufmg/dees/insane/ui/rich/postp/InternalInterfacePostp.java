@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.command.CloseCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.DistortCommand;
+import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
@@ -44,6 +45,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
@@ -102,7 +104,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsNodalsC
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VerticesSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ViewGlobalAxisCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.DecimalField;
-import br.ufmg.dees.insane.commons.command.FitCommand;
 
 
 public class InternalInterfacePostp extends InsaneInternalInterface{
@@ -115,7 +116,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private PostpView view = new PostpView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private ParserHalfEdge parser;
-	private ArrayList halfEdgeModelList;
+	private ArrayList<HalfEdgeModel> halfEdgeModelList;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
 	private JPanel drawArea = new JPanel();

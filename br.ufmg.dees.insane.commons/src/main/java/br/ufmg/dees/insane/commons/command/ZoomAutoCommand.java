@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.commons.command;
 import java.awt.Point;
 import java.awt.geom.Rectangle2D;
 
-import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -52,9 +51,9 @@ public class ZoomAutoCommand implements Command {
 	public ZoomAutoCommand(InternalInterface parent)
 	{
 		this.parent = parent;
-		cX = ((Controller)parent.getView().getController()).getBaricenter().getCoords().x;
-		cY = ((Controller)parent.getView().getController()).getBaricenter().getCoords().y;
-		cZ = ((Controller)parent.getView().getController()).getBaricenter().getCoords().z;
+		cX = (parent.getView().getController()).getBaricenter().getCoords().x;
+		cY = (parent.getView().getController()).getBaricenter().getCoords().y;
+		cZ = (parent.getView().getController()).getBaricenter().getCoords().z;
 	}
 
 //	*****************************************************************************

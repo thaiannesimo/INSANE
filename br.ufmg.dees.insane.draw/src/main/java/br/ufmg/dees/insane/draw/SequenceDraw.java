@@ -79,13 +79,15 @@ public class SequenceDraw extends Draw {
 	
 //*****************************************************************************
 	
-    public boolean equals(Object obj) {
+    @Override
+	public boolean equals(Object obj) {
         return false;
     }
 	
 //*****************************************************************************
 	
-    public Vector<Object> getShapes() {
+    @Override
+	public Vector<Object> getShapes() {
         return null;
     }
 	
@@ -96,7 +98,8 @@ public class SequenceDraw extends Draw {
      *
      * @see   java.awt.Graphics
      */
-    public void draw(Graphics2D g2) {
+    @Override
+	public void draw(Graphics2D g2) {
         
 		//int x1 = this.getLocation().x;
         //int y1 = this.getLocation().y;
@@ -127,7 +130,8 @@ public class SequenceDraw extends Draw {
      *
      * @return the draw bounds
      */
-    public Rectangle getBounds() {
+    @Override
+	public Rectangle getBounds() {
         
         int x1 = this.getLocation().x;
         int y1 = this.getLocation().y;

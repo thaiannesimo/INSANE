@@ -40,7 +40,6 @@ import java.awt.Toolkit;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_controller.XYPlotController;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
-import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
 /**
@@ -85,10 +84,10 @@ public class SequenceSettingsDialog extends TabbedDialog{
             }else{
             	this.addTab("Sequence "+(i+1), seqDialog[i].addSequenceTable("Sequence "+(i+1)+":"));
             }
-            seqDialog[i].getMarkSizeDecimalField().setValue((double)state.getSequenceState(i).getMarkSize());
+            seqDialog[i].getMarkSizeDecimalField().setValue(state.getSequenceState(i).getMarkSize());
             seqDialog[i].getTitleFontCombo().setSelectedItem(state.getSequenceState(i).getTitleFont());
-            seqDialog[i].getTitleStyleCombo().setSelectedIndex((byte)state.getSequenceState(i).getTitleStyle());
-            seqDialog[i].getMarksTypeCombo().setSelectedIndex((int)state.getSequenceState(i).getMarkType());
+            seqDialog[i].getTitleStyleCombo().setSelectedIndex(state.getSequenceState(i).getTitleStyle());
+            seqDialog[i].getMarksTypeCombo().setSelectedIndex(state.getSequenceState(i).getMarkType());
             seqDialog[i].getLineTypeCombo().setSelectedIndex(state.getSequenceState(i).getLineType());
             
         }
@@ -102,7 +101,8 @@ public class SequenceSettingsDialog extends TabbedDialog{
      * This method is executed on OK button click.
      *
      */
-    public void approvedPerform() {
+    @Override
+	public void approvedPerform() {
         try {         
             for (int i = 0; i < state.getNumberOfSequencesViewStates(); i++){ 
             	this.seqDialog[i].approvedPerform();
@@ -115,7 +115,7 @@ public class SequenceSettingsDialog extends TabbedDialog{
             	 state.getSequenceState(i).setTitleColor(seqDialog[i].getSeqTitleColorField().getBackground());
             	 state.getSequenceState(i).setLineColor(seqDialog[i].getLineColorField().getBackground());
             	 state.getSequenceState(i).setMarkColor(seqDialog[i].getMarksColorField().getBackground());
-            	 state.getSequenceState(i).setLineWidth((double)seqDialog[i].getLineWidthDecimalField().getValue());
+            	 state.getSequenceState(i).setLineWidth(seqDialog[i].getLineWidthDecimalField().getValue());
             	 if(seqDialog[i].getMarksTypeIndex()==10){
             	 	state.getSequenceState(i).setMarksOn(false);             
             	 }else{
@@ -135,11 +135,11 @@ public class SequenceSettingsDialog extends TabbedDialog{
                    	state.getSequenceState(i).setLineOn(false);             
                    }else{
                    	state.getSequenceState(i).setLineOn(true);
-                   	state.getSequenceState(i).setDash((int)seqDialog[i].getLineTypeCombo().getSelectedIndex()+1);
+                   	state.getSequenceState(i).setDash(seqDialog[i].getLineTypeCombo().getSelectedIndex()+1);
                    }
             }
             this.setVisible(false);
-            ((XYPlotView)parent.getView()).getDrawingArea().repaint();
+            (parent.getView()).getDrawingArea().repaint();
           //  LastZoomCommand cmd = new LastZoomCommand(parent);
          //   cmd.execute();
        }catch (Exception err) {

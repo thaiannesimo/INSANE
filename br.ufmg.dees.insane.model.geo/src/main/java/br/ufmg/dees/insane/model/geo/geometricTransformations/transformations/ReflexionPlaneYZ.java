@@ -38,7 +38,8 @@ public class ReflexionPlaneYZ extends Transformation{
      
     public ReflexionPlaneYZ() {}
 
-    public IMatrix getMatrix(){
+    @Override
+	public IMatrix getMatrix(){
         IMatrix r = new IMatrix(4,4);
         r.setElement(0, 0, -1);
         r.setElement(1, 1, 1);

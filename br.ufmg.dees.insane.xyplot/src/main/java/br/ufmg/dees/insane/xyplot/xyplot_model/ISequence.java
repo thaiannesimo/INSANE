@@ -186,9 +186,9 @@ protected IPoint3d supLimit;
   */	
  public void remove(IPoint3d aPoint){
  	IPoint3d pt;
-	ListIterator pts = pointsList.listIterator();
+	ListIterator<IPoint3d> pts = pointsList.listIterator();
 	while (pts.hasNext()) {
-		pt = (IPoint3d)pts.next();
+		pt = pts.next();
 		if (pt.equals(aPoint)){
 			pts.remove();
 		}
@@ -210,7 +210,7 @@ protected IPoint3d supLimit;
   *  @return The point specified of this Sequence.
   */
  public IPoint3d getPoint(int index) {
-	return (IPoint3d)pointsList.get(index);
+	return pointsList.get(index);
  }
 
  /** Sets the point at the specified position in this Sequence.
@@ -229,9 +229,9 @@ protected IPoint3d supLimit;
  public int indexOf(IPoint3d p) {
 		int index = -1;
 		IPoint3d pt;
-		ListIterator pts = pointsList.listIterator();
+		ListIterator<IPoint3d> pts = pointsList.listIterator();
 		while (pts.hasNext()) {
-			pt = (IPoint3d)pts.next();
+			pt = pts.next();
 			if (pt.equals(p)){
 				index = pointsList.indexOf(pt);
 			}

@@ -36,7 +36,6 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
@@ -61,10 +60,10 @@ public class GraphicCommand implements Command {
 			this.vs = this.intFrame.getView().getViewState();
 			this.model = this.intFrame.getModel();
 			this.postpModel = this.intFrame.getPostpModel();
-			for(int i =0;i<((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().size();i++){
-				PointModel p = ((GeoPostpModel)this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
+			for(int i =0;i<(this.model.getGeoPostpModelList().get(0)).getPoints().size();i++){
+				PointModel p = (this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
 				for(int j=0;j<p.getKeys().size();j++){
-					String key = (String)((PointModel)p).getKeys().get(j);
+					String key = (p).getKeys().get(j);
 					if(p.getValue(key)instanceof Double){
 						//add the keys if only the keys wasn't add yet.
 						if(!this.checkKey(keys,key)){
@@ -75,13 +74,13 @@ public class GraphicCommand implements Command {
 			}
 			String[] keysString = new String[keys.size()+1];
 			for(int k=0;k<keys.size();k++){
-				keysString[k]=(String)keys.get(k);
+				keysString[k]=keys.get(k);
 			}
 			keysString[keys.size()]="FinalLoadFactor";
 
 			this.vs = this.intFrame.getView().getViewState();
 
-			ArrayList aux = this.intFrame.getView().getController().getSelection();
+			ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
 
 			ArrayList<Vertex> selection = new ArrayList<Vertex>();
 			for(int i=0;i<aux.size();i++){
@@ -102,9 +101,9 @@ public class GraphicCommand implements Command {
 
 	}
 
-	public boolean checkKey(ArrayList list,String s){
+	public boolean checkKey(ArrayList<String> list,String s){
 		for(int i=0;i<list.size();i++){
-			if(((String)list.get(i)).equals(s)){
+			if((list.get(i)).equals(s)){
 				return true;
 			}
 		}

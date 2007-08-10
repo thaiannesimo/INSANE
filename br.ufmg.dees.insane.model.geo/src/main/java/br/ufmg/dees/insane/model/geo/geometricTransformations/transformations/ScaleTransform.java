@@ -68,7 +68,8 @@ public class ScaleTransform extends Transformation{
         this.Sz = Sz;       
     }
 
-    public IMatrix getMatrix(){
+    @Override
+	public IMatrix getMatrix(){
         IMatrix p = new IMatrix (4,4);
         p.setElement(0,0,Sx);
         p.setElement(1,1,Sy);

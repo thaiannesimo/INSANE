@@ -65,12 +65,14 @@ public class GQuadCurve extends QuadCurve2D.Double implements Serializable {
 	
 //*****************************************************************************
 	
+	@Override
 	public Point2D getP1() {
 		return p1;
 	}
 	
 //*****************************************************************************
 	
+	@Override
 	public Point2D getP2() {
 		return p2;
 	}
@@ -83,24 +85,28 @@ public class GQuadCurve extends QuadCurve2D.Double implements Serializable {
 	
 //*****************************************************************************
 	
+	@Override
 	public double getX1() {
 		return p1.getX();
 	}
 	
 //*****************************************************************************
 	
+	@Override
 	public double getY1() {
 		return p1.getY();
 	}
 	
 //*****************************************************************************
 	
+	@Override
 	public double getX2() {
 		return p2.getX();
 	}
 	
 //*****************************************************************************
 	
+	@Override
 	public double getY2() {
 		return p2.getY();
 	}
@@ -119,6 +125,7 @@ public class GQuadCurve extends QuadCurve2D.Double implements Serializable {
 	
 //*****************************************************************************
 	
+	@Override
 	public boolean equals(Object obj) {
 		if (obj instanceof QuadCurve2D) {
 			QuadCurve2D qc = (QuadCurve2D)obj;
@@ -158,7 +165,7 @@ public class GQuadCurve extends QuadCurve2D.Double implements Serializable {
 //*****************************************************************************
 	
 	public void setDiscrete(GPoint[] discret) {
-		this.discrete = (GPoint[])discret.clone();
+		this.discrete = discret.clone();
 	}
 	
 //*****************************************************************************

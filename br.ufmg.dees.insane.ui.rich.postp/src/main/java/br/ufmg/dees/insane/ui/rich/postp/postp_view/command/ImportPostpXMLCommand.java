@@ -108,7 +108,7 @@ public class ImportPostpXMLCommand implements Command {
 				InternalInterfacePostp intFrame = new InternalInterfacePostp();
 				intFrame.validate();
 				intFrame.setPostpModel(postpModel);
-				intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+				intFrame.setModel(postpModel.getStepList().get(0));
 				intFrame.setTitle(postpModel.getLabel());
 				this.owner.addInternalFrame(intFrame);
 				intFrame.toFront();
@@ -121,7 +121,7 @@ public class ImportPostpXMLCommand implements Command {
 				InternalInterfacePostp intFrame = new InternalInterfacePostp();
 				intFrame.validate();
 				intFrame.setPostpModel(postpModel);
-				intFrame.setModel((StepPostp)postpModel.getStepList().get(0));
+				intFrame.setModel(postpModel.getStepList().get(0));
 				intFrame.setTitle(postpModel.getLabel());
 				this.owner.addInternalFrame(intFrame);
 				intFrame.toFront();

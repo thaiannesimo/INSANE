@@ -109,8 +109,8 @@ public class GeoPostpModel implements Serializable{
 	public PointModel getPointModel(String label){
 		PointModel p;
 		for(int i =0;i<this.points.size();i++){
-			if(label.equals(((PointModel)this.points.get(i)).getLabel())){
-				p = ((PointModel)this.points.get(i));
+			if(label.equals((this.points.get(i)).getLabel())){
+				p = (this.points.get(i));
 				return p;
 			}
 		}
@@ -125,9 +125,9 @@ public class GeoPostpModel implements Serializable{
 	 */
 	public void setPointModel(String label, PointModel pointModel) {
 		for(int i =0;i<this.points.size();i++){
-			if(label.equals(((PointModel)this.points.get(i)).getLabel())){
-				int cont =  this.points.indexOf((PointModel)this.points.get(i));
-				this.points.remove((PointModel)this.points.get(i));
+			if(label.equals((this.points.get(i)).getLabel())){
+				int cont =  this.points.indexOf(this.points.get(i));
+				this.points.remove(this.points.get(i));
 				this.points.set(cont,pointModel);
 			}
 		}
@@ -141,8 +141,8 @@ public class GeoPostpModel implements Serializable{
 	public Patch getPatch(String label){
 		Patch p = new Patch();
 		for(int i =0;i<this.patches.size();i++){
-			if(label.equals(((Patch)this.patches.get(i)).getLabel())){
-				p = ((Patch)this.patches.get(i));
+			if(label.equals((this.patches.get(i)).getLabel())){
+				p = (this.patches.get(i));
 			}
 		}
 			return p;
@@ -156,9 +156,9 @@ public class GeoPostpModel implements Serializable{
 	 */
 	public void setPatch(String label, Patch patch) {
 		for(int i =0;i<this.patches.size();i++){
-			if(label.equals(((Patch)this.patches.get(i)).getLabel())){
-				int cont = this.patches.indexOf((Patch)this.patches.get(i));
-				this.patches.remove((Patch)this.patches.get(i));
+			if(label.equals((this.patches.get(i)).getLabel())){
+				int cont = this.patches.indexOf(this.patches.get(i));
+				this.patches.remove(this.patches.get(i));
 				this.patches.set(cont,patch);
 			}
 		}
@@ -172,8 +172,8 @@ public class GeoPostpModel implements Serializable{
 	public Boundary getBoundaries(String label){
 		Boundary p = new Boundary();
 		for(int i =0;i<this.boundaries.size();i++){
-			if(label.equals(((Boundary)this.boundaries.get(i)).getLabel())){
-				p = ((Boundary)this.boundaries.get(i));
+			if(label.equals((this.boundaries.get(i)).getLabel())){
+				p = (this.boundaries.get(i));
 			}
 		}
 			return p;
@@ -187,9 +187,9 @@ public class GeoPostpModel implements Serializable{
 	 */
 	public void setBoundary(String label, Boundary boundary) {
 		for(int i =0;i<this.boundaries.size();i++){
-			if(label.equals(((Boundary)this.boundaries.get(i)).getLabel())){
-				int cont =  this.boundaries.indexOf((Boundary)this.boundaries.get(i));
-				this.boundaries.remove((Boundary)this.boundaries.get(i));
+			if(label.equals((this.boundaries.get(i)).getLabel())){
+				int cont =  this.boundaries.indexOf(this.boundaries.get(i));
+				this.boundaries.remove(this.boundaries.get(i));
 				this.boundaries.set(cont,boundary);
 			}
 		}
@@ -259,7 +259,7 @@ public class GeoPostpModel implements Serializable{
 	 * @return The respective value of the Key.
 	 */
 	public Double getStepValue(String key){
-		return (Double)this.stepValues.get(key);
+		return this.stepValues.get(key);
 	}
 	
 	/**

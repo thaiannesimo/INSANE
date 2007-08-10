@@ -39,14 +39,14 @@ public class MapElement implements Serializable {
 	
 	  public MapElement(int lb, MapNode[] connect, MapNode[] boundar) {
 		this.label = lb;
-		this.connectivite = (MapNode[])connect.clone();
-		this.boundary = (MapNode[])boundar.clone();
+		this.connectivite = connect.clone();
+		this.boundary = boundar.clone();
     }
 	
 //*****************************************************************************
 	
 	public MapElement(MapNode[] boundar) {
-		this.boundary = (MapNode[])boundar.clone();
+		this.boundary = boundar.clone();
 		this.connectivite = this.boundary;
     }
 	

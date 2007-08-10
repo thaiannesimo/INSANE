@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.commons.view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Frame;
 import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
@@ -46,6 +47,7 @@ import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
+import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 import javax.swing.WindowConstants;
 
@@ -142,11 +144,12 @@ public class InsaneInterface extends Interface {
 		this.setResizable(true);
 		this.setSize(Toolkit.getDefaultToolkit().getScreenSize().width - 100, Toolkit.getDefaultToolkit().getScreenSize().height-100);
 		this.setSize(new Dimension(800, 640));
-		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+		this.setExtendedState(Frame.MAXIMIZED_BOTH);
 
 		this.getContentPane().setLayout(new BorderLayout());
 		this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		this.addWindowListener(new WindowAdapter() {
+			@Override
 			public void windowClosing(WindowEvent e) {
 				System.exit(JFrame.EXIT_ON_CLOSE);
 			}
@@ -179,6 +182,7 @@ public class InsaneInterface extends Interface {
 	/**
 	 * The method sets the initial Interface
 	 */
+	@Override
 	public void setInitialInterface() {
 
 		// Makes the Menu Bar
@@ -233,6 +237,7 @@ public class InsaneInterface extends Interface {
 	/** Adds a Command to the undoList.
 	 * @param cmd a the desired command
 	 **/
+	@Override
 	public void addToUndo(Command cmd)
 	{
         cmdUndo.add(cmd);
@@ -241,18 +246,21 @@ public class InsaneInterface extends Interface {
 	/** Adds a Command to the redoList.
 	 * @param cmd a the desired command
 	 */
+	@Override
 	public void addToRedo(Command cmd)
 	{
 		cmdRedo.add(cmd);
 	}
 
 	/** Disables the redo command.*/
+	@Override
 	public void nothingToRedo() 
 	{
 		cmdRedo.clear();
 	}
 
 	/** Disables the undo command.*/
+	@Override
 	public void nothingToUndo()
 	{
 		cmdUndo.clear();
@@ -272,6 +280,7 @@ public class InsaneInterface extends Interface {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addOutputText(java.lang.String)
 	 */
+	@Override
 	public void addOutputText(String str) {
 		this.status.addText(str);
 	}
@@ -288,6 +297,7 @@ public class InsaneInterface extends Interface {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addMenu(java.util.ArrayList)
 	 */
+	@Override
 	public void addMenu(ArrayList<JMenu> menus) {
 		menuBar.setBackground(Color.WHITE);
 		menuBar.setForeground(Color.BLACK);
@@ -305,6 +315,7 @@ public class InsaneInterface extends Interface {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addMenu(javax.swing.JMenu)
 	 */
+	@Override
 	public void addMenu(JMenu menu) {
 		menuBar.add(menu);
 		menuBar.repaint();
@@ -314,11 +325,12 @@ public class InsaneInterface extends Interface {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(java.util.ArrayList)
 	 */
+	@Override
 	public void addToolbar(ArrayList<JToolBar> tbs) {
 		toolPanelN.removeAll();
 		toolPanelN.setLayout(new BoxLayout(toolPanelN, BoxLayout.LINE_AXIS));
 		for (JToolBar tb : tbs) {
-			tb.setOrientation(JToolBar.HORIZONTAL);
+			tb.setOrientation(SwingConstants.HORIZONTAL);
 			toolPanelN.add(tb);
 		}
 		toolPanelN.updateUI();
@@ -329,8 +341,9 @@ public class InsaneInterface extends Interface {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(javax.swing.JToolBar)
 	 */
+	@Override
 	public void addToolbar(JToolBar tb) {
-		tb.setOrientation(JToolBar.HORIZONTAL);
+		tb.setOrientation(SwingConstants.HORIZONTAL);
 		toolPanelN.add(tb);
 		this.repaint();
 	}
@@ -338,6 +351,7 @@ public class InsaneInterface extends Interface {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(java.util.ArrayList, int)
 	 */
+	@Override
 	public void addToolbar(ArrayList<JToolBar> tbs, int position) {
 		if (position == InsaneConstants.TOOLBAR_NORTH) {
 			toolPanelN.removeAll();
@@ -347,7 +361,7 @@ public class InsaneInterface extends Interface {
 			toolPanelE.removeAll();
 			toolPanelE.setLayout(new BoxLayout(toolPanelE, BoxLayout.Y_AXIS));
 	        for (JToolBar tb : tbs) {
-	        	tb.setOrientation(JToolBar.VERTICAL);
+	        	tb.setOrientation(SwingConstants.VERTICAL);
 				toolPanelE.add(tb);
 			}
 	        toolPanelE.updateUI();
@@ -357,7 +371,7 @@ public class InsaneInterface extends Interface {
 			toolPanelW.removeAll();
 			toolPanelW.setLayout(new BoxLayout(toolPanelW, BoxLayout.Y_AXIS));
 	        for (JToolBar tb : tbs) {
-	        	tb.setOrientation(JToolBar.VERTICAL);
+	        	tb.setOrientation(SwingConstants.VERTICAL);
 	        	toolPanelW.add(tb);
 			}
 	        toolPanelW.updateUI();
@@ -369,16 +383,17 @@ public class InsaneInterface extends Interface {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(javax.swing.JToolBar, int)
 	 */
+	@Override
 	public void addToolbar(JToolBar tb, int position) {
 		if (position == InsaneConstants.TOOLBAR_NORTH) {
 			this.addToolbar(tb);
 		}
 		else if (position == InsaneConstants.TOOLBAR_EAST) {
-			tb.setOrientation(JToolBar.VERTICAL);
+			tb.setOrientation(SwingConstants.VERTICAL);
 			toolPanelE.add(tb);
 		}
 		else if (position == InsaneConstants.TOOLBAR_WEST) {
-			tb.setOrientation(JToolBar.VERTICAL);
+			tb.setOrientation(SwingConstants.VERTICAL);
 	        toolPanelW.add(tb);
 		}
 		this.repaint();
@@ -411,6 +426,7 @@ public class InsaneInterface extends Interface {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#setAllLabels()
 	 */
+	@Override
 	public void setAllLabels(){
 		
 		this.setHelp("br/ufmg/dees/insane/help/helpset.hs");

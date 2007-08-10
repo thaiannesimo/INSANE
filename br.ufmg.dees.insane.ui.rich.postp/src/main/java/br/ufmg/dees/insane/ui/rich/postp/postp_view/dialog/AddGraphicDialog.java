@@ -59,7 +59,6 @@ import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
@@ -357,12 +356,12 @@ public class AddGraphicDialog extends JFrame {
 			
 			this.postpModel = this.intFrame.getPostpModel();
 			for(int i =0;i<this.postpModel.getStepList().size();i++){
-				step = (StepPostp)this.postpModel.getStepList().get(i);
-				if(((GeoPostpModel)step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText())!=null){
-					pointModel = ((GeoPostpModel)step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
+				step = this.postpModel.getStepList().get(i);
+				if((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText())!=null){
+					pointModel = (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
 					IPoint3d seqPoint = new IPoint3d(); 
 					
-					if(pointModel.getValues().containsKey((String)this.xAxisValuesCombo.getSelectedItem())){
+					if(pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())){
 						if((pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
 							seqPoint.x = (Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem());
 						}else{
@@ -370,7 +369,7 @@ public class AddGraphicDialog extends JFrame {
 							return false;
 						}
 					}
-					if(pointModel.getValues().containsKey((String)this.yAxisValuesCombo.getSelectedItem())){
+					if(pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())){
 						if((pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
 							seqPoint.y = (Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem());
 						}else{
@@ -379,7 +378,7 @@ public class AddGraphicDialog extends JFrame {
 						}
 					}
 					
-					if(step.getStepValues().containsKey((String)this.xAxisValuesCombo.getSelectedItem())){
+					if(step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())){
 						if((step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
 							seqPoint.x = step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem());
 						}else{
@@ -387,7 +386,7 @@ public class AddGraphicDialog extends JFrame {
 							return false;
 						}
 					}
-					if(step.getStepValues().containsKey((String)this.yAxisValuesCombo.getSelectedItem())){
+					if(step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())){
 						if((step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
 							seqPoint.y = step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem());
 						}else{
@@ -443,15 +442,15 @@ public class AddGraphicDialog extends JFrame {
 					cont++;
 				}else{
 					contFiles++;
-					cont+=(int)((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getStepGap();
+					cont+=((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getStepGap();
 				}
 				p.fillInsaneFromFile(file.getPath());
 				
-				step.getGeoPostpModelList().add((GeoPostpModel)p.getStep().getGeoPostpModelList().get(0));
-				step.getGeoPostpModelList().add((GeoPostpModel)p.getStep().getGeoPostpModelList().get(1));
+				step.getGeoPostpModelList().add(p.getStep().getGeoPostpModelList().get(0));
+				step.getGeoPostpModelList().add(p.getStep().getGeoPostpModelList().get(1));
 				
-				if(((GeoPostpModel)step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText())!=null){
-					pointModel = ((GeoPostpModel)step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
+				if((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText())!=null){
+					pointModel = (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
 					IPoint3d seqPoint = new IPoint3d(); 
 					
 					if((pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
@@ -524,7 +523,7 @@ public class AddGraphicDialog extends JFrame {
 		}else{
 			
 			for(int i=0;i<sequencesSelection.size();i++){
-				Rectangle2D.Double minMax = findMinMax((ArrayList)((ISequence)sequencesSelection.get(i)).getPointsList());
+				Rectangle2D.Double minMax = findMinMax((ArrayList<IPoint3d>)(sequencesSelection.get(i)).getPointsList());
 				if(minMax.getMinX() <= xMin)
 					xMin = minMax.getMinX();
 				if(minMax.getMinY() <= yMin)
@@ -579,7 +578,7 @@ public class AddGraphicDialog extends JFrame {
 		double yMax = 0.0;
 		
 		for(int i=0;i<sequences.size();i++){
-			Rectangle2D.Double minMax = findMinMax((ArrayList)((ISequence)sequences.get(i)).getPointsList());
+			Rectangle2D.Double minMax = findMinMax((ArrayList<IPoint3d>)(sequences.get(i)).getPointsList());
 			if(minMax.getMinX() <= xMin)
 				xMin = minMax.getMinX();
 			if(minMax.getMinY() <= yMin)
@@ -622,7 +621,7 @@ public class AddGraphicDialog extends JFrame {
 	public void setUpSequencesLabelsList(){
 		ArrayList<String> createdSequences = new ArrayList<String>();
 		for(int i=0;i<this.sequences.size();i++){
-			createdSequences.add(((ISequence)this.sequences.get(i)).getLabel());
+			createdSequences.add((this.sequences.get(i)).getLabel());
 		}
 		this.createdSequencesList.setListData(createdSequences.toArray());
 		createdSequences.clear();
@@ -632,22 +631,22 @@ public class AddGraphicDialog extends JFrame {
 	 * The method find the max and minimum to x and y coordinates of the draw's points
 	 * @return limits the draw's limits
 	 */
-	public Rectangle2D.Double findMinMax(ArrayList pointsList) {
+	public Rectangle2D.Double findMinMax(ArrayList<IPoint3d> pointsList) {
 		
-		double xMin = ((IPoint3d)pointsList.get(0)).x;
-		double yMin = ((IPoint3d)pointsList.get(0)).y;
+		double xMin = pointsList.get(0).x;
+		double yMin = pointsList.get(0).y;
 		double xMax = 0.0;
 		double yMax = 0.0;
 		
 		for(int i=0;i<pointsList.size();i++){
-			if(((IPoint3d)pointsList.get(i)).x <= xMin)
-				xMin = ((IPoint3d)pointsList.get(i)).x;
-			if(((IPoint3d)pointsList.get(i)).y <= yMin)
-				yMin = ((IPoint3d)pointsList.get(i)).y;
-			if(((IPoint3d)pointsList.get(i)).x>= xMax)
-				xMax = ((IPoint3d)pointsList.get(i)).x;
-			if(((IPoint3d)pointsList.get(i)).y >= yMax)
-				yMax = ((IPoint3d)pointsList.get(i)).y;
+			if((pointsList.get(i)).x <= xMin)
+				xMin = (pointsList.get(i)).x;
+			if((pointsList.get(i)).y <= yMin)
+				yMin = (pointsList.get(i)).y;
+			if((pointsList.get(i)).x>= xMax)
+				xMax = (pointsList.get(i)).x;
+			if((pointsList.get(i)).y >= yMax)
+				yMax = (pointsList.get(i)).y;
 		}
 		
 		if(yMax == yMin){
@@ -673,7 +672,7 @@ public class AddGraphicDialog extends JFrame {
 	
 	public void removeSequence(String seqLabel){
 		for(int i=0;i<this.sequences.size();i++){
-			if(seqLabel.equals((String)((ISequence)this.sequences.get(i)).getLabel())){
+			if(seqLabel.equals((this.sequences.get(i)).getLabel())){
 				this.sequences.remove(i);
 			}
 		}
@@ -682,8 +681,8 @@ public class AddGraphicDialog extends JFrame {
 	public ISequence getSequence(String seqLabel){
 		ISequence sequence;
 		for(int i=0;i<this.sequences.size();i++){
-			if(seqLabel.equals((String)((ISequence)this.sequences.get(i)).getLabel())){
-				sequence = (ISequence)this.sequences.get(i);
+			if(seqLabel.equals((this.sequences.get(i)).getLabel())){
+				sequence = this.sequences.get(i);
 				return sequence;
 			}
 		}
