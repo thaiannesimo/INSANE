@@ -26,9 +26,12 @@ import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.command.CloseCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.DistortCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
@@ -51,10 +54,8 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.AnimationStartStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.AnimationStopStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.BackwardStepCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.CloseCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DiscontinuosElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DisplayCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DistortCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.EdgesSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.EigenvaluesElementsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.EigenvaluesNodalsCommand;
@@ -65,7 +66,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportPNGCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportPSCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.FaceSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.FitCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ForwardStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GaussSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GeneralSettingsCommand;
@@ -82,7 +82,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.NodalContourSelectio
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.NodesSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.OpenCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.PopUpCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.RedrawCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ScaleColorsSettingsCommand;
@@ -103,6 +102,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsNodalsC
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VerticesSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ViewGlobalAxisCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.DecimalField;
+import br.ufmg.dees.insane.commons.command.FitCommand;
 
 
 public class InternalInterfacePostp extends InsaneInternalInterface{

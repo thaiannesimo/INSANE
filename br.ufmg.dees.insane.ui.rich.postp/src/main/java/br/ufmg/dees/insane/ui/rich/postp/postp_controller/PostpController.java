@@ -357,9 +357,9 @@ public class PostpController implements Controller{
 			this.drawGlobalAxis(g);
 		}
 
-		if(!this.scaleColorsState.isScaleContoursOnOff()){
+		if(((PostpViewState)this.view.getViewState()).isLocalAxisOn()){
 			this.drawLocalAxis(g);
-		}
+		} 
 
 		//drawing the nodal loads
 		if(this.vertexState.isLoadOnOff()&&this.meshState.isMeshOnOff()){
@@ -1228,7 +1228,12 @@ public class PostpController implements Controller{
 	private synchronized void composeRestraintsDraw(){
 		restraintsDraw = new ArrayList<Draw>();
 		IMatrix m = geoTransform.getMatrix();
-		Vertex vertex = this.vertices.get(0);
+		
+		Vertex vertex = new Vertex();
+		if(!this.vertices.isEmpty()){
+			vertex = this.vertices.getFirst();
+		}
+		
 		
 		//compute the delta value
 		IPoint3d aux = new IPoint3d(vertex.getCoords().x, vertex.getCoords().y,vertex.getCoords().z);
@@ -1237,7 +1242,7 @@ public class PostpController implements Controller{
 		IPoint3d aux2 = new IPoint3d(view.getDrawingArea().getWorldPoint(auxView2));
 		double delta = aux2.distance(aux);
 		
-		Iterator itr = this.vertices.iterator();
+		Iterator<Vertex> itr = this.vertices.iterator();
 		while ( itr.hasNext()){
 			vertex = (Vertex)itr.next();
 			boolean Rdx = false;
@@ -3666,7 +3671,6 @@ public class PostpController implements Controller{
 		draw.draw(g);
 	}
 
-	@SuppressWarnings("unused")
 	private synchronized void drawLocalAxis(Graphics2D g){
 		IMatrix m = geoTransform.getMatrix();
 

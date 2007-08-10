@@ -66,6 +66,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	private boolean isModelExist = false;
 	private boolean isDeformedOn = false;
 	private boolean isGlobalAxisOn = true;
+	private boolean isLocalAxisOn = true;
 	
 	private Projection projection = new Axonometric(-30,30);
 	
@@ -256,6 +257,15 @@ public class PostpViewState extends ViewState implements Serializable {
 	public void setGlobalAxisOn(boolean isGlobalAxisOn) {
 		this.isGlobalAxisOn = isGlobalAxisOn;
 	}
+
+	public boolean isLocalAxisOn() {
+		return isLocalAxisOn;
+	}
+
+	public void setLocalAxisOn(boolean isLocalAxisOn) {
+		this.isLocalAxisOn = isLocalAxisOn;
+	}
+	
     
 //*****************************************************************************************  
 }

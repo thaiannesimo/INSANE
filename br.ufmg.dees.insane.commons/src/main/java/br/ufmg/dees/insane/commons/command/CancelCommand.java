@@ -23,10 +23,9 @@
 * along with this program; if not, write to the Free Software
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
-package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
+package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /** The redraw command.
  *
@@ -35,12 +34,12 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
  */
 public class CancelCommand implements Command {
 	
-    private InternalInterfacePostp intFrame;
+    private InternalInterface intFrame;
     
 //*****************************************************************************
 	
     /** Cancel all commands and sets the cursor to the selection mode. */
-    public CancelCommand(InternalInterfacePostp parent)
+    public CancelCommand(InternalInterface parent)
     {
         this.intFrame = parent;
     }

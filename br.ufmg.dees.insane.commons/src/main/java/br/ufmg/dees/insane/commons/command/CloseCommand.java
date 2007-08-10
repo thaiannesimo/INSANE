@@ -23,7 +23,7 @@
 * along with this program; if not, write to the Free Software
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
-package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
+package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
@@ -61,17 +61,12 @@ public class CloseCommand implements Command {
     /**
      * Closes the current model.
      */
-    public void execute()
-    {
+    public void execute(){
     	((InsaneInterface)intFrame.getOwner()).getDesktop().getSelectedFrame().dispose();
-    	
-    	
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().disableStateButtons();
     	((InsaneInterface)intFrame.getOwner()).getItemClose().setCommand(new DoesNothingCommand());
     	((InsaneInterface)intFrame.getOwner()).getItemSave().setCommand(new DoesNothingCommand());
     	((InsaneInterface)intFrame.getOwner()).getItemSaveAs().setCommand(new DoesNothingCommand());
-    	
-    	
     }
  
     /**

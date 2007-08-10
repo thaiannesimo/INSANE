@@ -27,37 +27,48 @@
  *
  */
 
-package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
+package br.ufmg.dees.insane.commons.command;
 
 import javax.swing.JInternalFrame;
 
-import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
+ *
  * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
- * @since January 2005
- * @see gui.command.Command
  */
-public class DoesNothingCommand implements Command {
+public class FitCommand implements Command {
 
+	private InternalInterface parent;
 
-	/**
-	 * Creates new DoesNothingCommand
-	 *
-	 * @see gui.command.Command#execute()
-	 * @param parent The JFrame parent.
-	 */
-	public DoesNothingCommand(JInternalFrame parent) {
+	/** Creates new FitCommand */
+	public FitCommand(JInternalFrame parent) {
+		this.parent = (InternalInterface)parent;
 	}
 
+	/** Creates new FitCommand */
+	public FitCommand() {
 
-	public void execute() {}
+	}
 
+	public void execute() {
+		parent.getView().getController().fit();
+		parent.getView().getDrawingArea().repaint();
+	}
 
-	public void undo() {}
+	public void redo() {
+	}
 
+	public void undo() {
+	}
 
-	public void redo() {}
+	public InternalInterface getParent() {
+		return parent;
+	}
+
+	public void setParent(InternalInterface parent) {
+		this.parent = parent;
+	}
 
 //	*****************************************************************************
 }

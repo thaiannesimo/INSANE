@@ -23,12 +23,11 @@
 * along with this program; if not, write to the Free Software
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
-package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
+package br.ufmg.dees.insane.commons.command;
 
 import javax.swing.JInternalFrame;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * This class is a implementation of the interface Command.
@@ -37,11 +36,11 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
  */
 public class RedrawCommand implements Command {
 	
-	private InternalInterfacePostp parent;
+	private InternalInterface parent;
     
     /** Constructor method */
     public RedrawCommand(JInternalFrame parent) {
-    	this.parent = (InternalInterfacePostp)parent;
+    	this.parent = (InternalInterface)parent;
     }
     
     /** Constructor method */
@@ -63,11 +62,11 @@ public class RedrawCommand implements Command {
     public void undo() {
     }
 
-	public InternalInterfacePostp getParent() {
+	public InternalInterface getParent() {
 		return parent;
 	}
 
-	public void setParent(InternalInterfacePostp parent) {
+	public void setParent(InternalInterface parent) {
 		this.parent = parent;
 	}
     

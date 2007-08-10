@@ -27,48 +27,36 @@
  *
  */
 
-package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
+package br.ufmg.dees.insane.commons.command;
 
-import javax.swing.JInternalFrame;
-
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- *
- * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
+ * This class is a implementation of the interface Command.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class FitCommand implements Command {
+public class SelectAllCommand implements Command {
 
-	private InternalInterfacePostp parent;
+	private InternalInterface parent;
 
-	/** Creates new FitCommand */
-	public FitCommand(JInternalFrame parent) {
-		this.parent = (InternalInterfacePostp)parent;
-	}
-
-	/** Creates new FitCommand */
-	public FitCommand() {
-
+	/** Creates new SelectAllCommand */
+	public SelectAllCommand(InternalInterface parent) {
+		this.parent = parent;
 	}
 
 	public void execute() {
-		parent.getView().getController().fit();
+		parent.getView().getController().selectAll();
+		parent.getView().getDrawingArea().repaint();
+	}
+
+	public void undo() {
+		parent.getView().getController().unSelectAll();
 		parent.getView().getDrawingArea().repaint();
 	}
 
 	public void redo() {
-	}
-
-	public void undo() {
-	}
-
-	public InternalInterfacePostp getParent() {
-		return parent;
-	}
-
-	public void setParent(InternalInterfacePostp parent) {
-		this.parent = parent;
+		this.execute();
 	}
 
 //	*****************************************************************************

@@ -49,28 +49,28 @@ public class VertexViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private Color 	markColor 		= Color.RED;
-	private Color 	markStateColor 		= Color.GRAY;
-	private Color 	labelColor 		= Color.GREEN;
-	private boolean isLabelOn 		= false;
-	private boolean isCoordsOn 		= false;
+	private Color markColor = Color.RED;
+	private Color markStateColor = Color.GRAY;
+	private Color labelColor = Color.GREEN;
+	private boolean isLabelOn = false;
+	private boolean isCoordsOn = false;
 	
-	private boolean isRestraintsOnOff 		= false;
-	private boolean isLoadOnOff 		= false;
+	private boolean isRestraintsOnOff = true;
+	private boolean isLoadOnOff = false;
 	
 	private boolean vertexOnOff	= true;
 	
-	private int 	textSize 	= 10;
-	private String 	textFont 	= "Arial";
-	private byte 	textStyle 	= Font.PLAIN;
+	private int textSize = 10;
+	private String textFont = "Arial";
+	private byte textStyle = Font.PLAIN;
 	
-	private int 	markSize 	= 2;
-	private int 	markStateSize 	= 2;
-	private byte 	markType 	= MarkDraw.POINT;
+	private int markSize = 2;
+	private int markStateSize = 2;
+	private byte markType = MarkDraw.POINT;
 	
-	private double  labelXCenter 	= 2.0;
-	private double  labelYCenter 	= 2.0;
-	private double  labelTextAngle 	= Math.PI/4;
+	private double labelXCenter = 2.0;
+	private double labelYCenter = 2.0;
+	private double labelTextAngle = Math.PI/4;
 	
 	/**
      * The class constructor 
