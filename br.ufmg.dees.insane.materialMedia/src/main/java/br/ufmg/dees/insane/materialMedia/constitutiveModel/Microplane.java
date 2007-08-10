@@ -38,10 +38,28 @@ public class Microplane {
     /**The MateriaL of this Microplane.*/
 	protected Material material;
 	
+	/** The number of this microplane.*/
+	private int label;
+	
 	/**Constructs a Microplane Constitutive Model.*/    
     public Microplane()
     {
-    }	
+    }
+    
+    /** Returns the number of this microplane.
+	*@return a The number of this microplane.
+	*/
+    public int getLabel() {
+    	return this.label;
+        }
+
+    /** 
+	 * Sets the number of this microplane.
+	 * @param a  The number of this microplane.	 
+	 */  
+     public void setLabel(int lb) {
+    	 this.label = lb;
+        }
 	
 	/** Returns the volumetric strain this microplane.
 	 * @param e A vector representing the material point internal variable.
@@ -115,6 +133,24 @@ public class Microplane {
     	D.setElement(2, 2, this.n3 * this.n3 - 1.0/3.0);
     	return D;
     }
+    
+    /** Returns the tangential projection tensor.
+     * @return The tangential projection tensor.
+     */
+    public IMatrix getT(){
+    	IMatrix T = new IMatrix(3,3);         	
+    	T.setElement(0, 0, (this.n1 - this.n1 * this.n1 * this.n1) - this.n1 * this.n1 * this.n2 - this.n1 * this.n1 * this.n3);
+    	T.setElement(0, 1, 0.5 * (this.n2 - 2.0*this.n1 * this.n2 * this.n1) + 0.5 * (this.n1 - 2.0*this.n1 * this.n2 * this.n2) - this.n1 * this.n2 * this.n3);
+    	T.setElement(0, 2, 0.5 * (this.n3 - 2.0*this.n1 * this.n3 * this.n1) - this.n1 * this.n3 * this.n2 + 0.5 * (this.n1 - 2.0*this.n1 * this.n3 * this.n3));    	
+    	T.setElement(1, 0, 0.5 * (this.n2 - 2.0*this.n2 * this.n1 * this.n1) + 0.5 * (this.n1 - 2.0*this.n2 * this.n1 * this.n2) - this.n2 * this.n1 * this.n3);
+    	T.setElement(1, 1, - this.n2 * this.n2 * this.n1 + (this.n2 - this.n2 * this.n2 * this.n2) - this.n2 * this.n2 * this.n3);
+    	T.setElement(1, 2, - this.n2 * this.n3 * this.n1 + 0.5 * (this.n3 - 2.0*this.n2 * this.n3 * this.n2) + 0.5 * (this.n2 - 2.0*this.n2 * this.n3 * this.n3));    	
+    	T.setElement(2, 0, 0.5 * (this.n3 - 2.0*this.n3 * this.n1 * this.n1) - this.n3 * this.n1 * this.n2 + 0.5 * (this.n1 - 2.0*this.n3 * this.n1 * this.n3));
+    	T.setElement(2, 1, - this.n3 * this.n2 * this.n1 + 0.5 * (this.n3 - 2.0*this.n3 * this.n2 * this.n2) + 0.5 * (this.n2 - 2.0*this.n3 * this.n2 * this.n3));
+    	T.setElement(2, 2, - this.n3 * this.n3 * this.n1 - this.n3 * this.n3 * this.n2 + (this.n3 - this.n3 * this.n3 * this.n3));
+    	return T;
+    }
+    
     
 
 }

@@ -48,6 +48,12 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 	/** The tolerance used to verify damage.*/ 
     private double MD_TOL = 1.0e-6; 
     
+    /** The maximum number of microplanes.*/
+    private int numMaxMicroplanes; 
+    
+    /** The current microplane.*/
+    private int currentMicroplane;
+    
     /** The volumetric damage this microplane constitutive model.*/
     public final String VOLUMETRIC_DAMAGE = "VOLUMETRIC_DAMAGE";
     
@@ -195,6 +201,20 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
         else{
         	mp.put(this.SHEAR_DAMAGE_MULTIPLIER, 0.0);
         }
+        currentMicroplane = 1;
+        do{
+        	((Microplane)(mp.get(this.MICROPLANES))).setLabel(this.currentMicroplane);
+    	    
+    		
+    		
+    			
+    		
+    		
+     		currentMicroplane++;
+    		
+    	}
+    	while(currentMicroplane <= numMaxMicroplanes);	
+        
         
         return stress;
     }
