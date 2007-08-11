@@ -575,7 +575,6 @@ public class ImportXMLCommand implements Command {
 				
 				}
 				
-				@SuppressWarnings("unchecked")
 				public void endElement(String uri, String localName, String qName) {
 				
 					//Read "</Driver>"

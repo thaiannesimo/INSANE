@@ -95,6 +95,7 @@ public class Polinomio implements Funcao{
 	/** Retorna uma String formatada do polinomio
 	 * Ex: P(x)= 1x^2 + 2x +3
 	 * @return uma String formatada do polinomio */
+	@Override
 	public String toString() {
 	  DecimalFormat f3 = new DecimalFormat("0.0#");
 	  String res = "P(x)= ";

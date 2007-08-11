@@ -90,6 +90,7 @@ public class AboutDialog extends EnhancedDialog {
 //*****************************************************************************
 	
 	/**ok() method*/
+	@Override
 	public void ok() {
 		dispose();
 	}
@@ -97,6 +98,7 @@ public class AboutDialog extends EnhancedDialog {
 //*****************************************************************************
 	
 	/**cancel() method*/
+	@Override
 	public void cancel() {
 		dispose();
 	}
@@ -156,6 +158,7 @@ public class AboutDialog extends EnhancedDialog {
 		
 	//*****************************************************************************
 		
+		@Override
 		public void paintComponent(Graphics g) {
 			//g.setColor(new Color(96,96,96));
 			g.setColor(Color.BLACK);
@@ -179,7 +182,7 @@ public class AboutDialog extends EnhancedDialog {
 			
 			for(int i = 0; i <= lines; i++) {
 				if(i + firstLine >= 0 && i + firstLine < text.size()) {
-					String line = (String)text.get(i + firstLine);
+					String line = text.get(i + firstLine);
 					g.drawString(line,(maxWidth - fm.stringWidth(line))/2,y);
 				}
 				y += fm.getHeight();
@@ -188,6 +191,7 @@ public class AboutDialog extends EnhancedDialog {
 		
 	//*****************************************************************************
 		
+		@Override
 		public Dimension getPreferredSize() {
 			return new Dimension(1 + image.getIconWidth(),
 				1 + image.getIconHeight());
@@ -195,6 +199,7 @@ public class AboutDialog extends EnhancedDialog {
 		
 	//*****************************************************************************
 		
+		@Override
 		public void addNotify() {
 			super.addNotify();
 			thread.start();
@@ -202,6 +207,7 @@ public class AboutDialog extends EnhancedDialog {
 		
 	//*****************************************************************************
 		
+		@Override
 		public void removeNotify() {
 			super.removeNotify();
 			thread.kill();
@@ -227,6 +233,7 @@ public class AboutDialog extends EnhancedDialog {
 			
 		//*****************************************************************************
 			
+			@Override
 			public void run() {
 				FontMetrics fm = getFontMetrics(getFont());
 				int max = (text.size() * fm.getHeight());

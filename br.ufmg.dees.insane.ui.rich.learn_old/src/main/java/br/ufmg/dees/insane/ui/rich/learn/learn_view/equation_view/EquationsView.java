@@ -44,7 +44,6 @@ import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.GridEquationsController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.DrawingArea;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.IView;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnView;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SelectCommand;
@@ -91,7 +90,7 @@ public class EquationsView extends LearnView {
 	    
 		super(parent, m);
 		super.setViewState(new EquationsViewState());
-		super.setDrawingArea(new DrawingArea((IView)this));
+		super.setDrawingArea(new DrawingArea(this));
 		super.setController(new EquationsController(this));
 		
 		String gAnlType = m.getGlobalAnalysisModel().getType();
@@ -156,6 +155,7 @@ public class EquationsView extends LearnView {
         
 	}
 	
+	@Override
 	public void init(){
 	    
 		super.init();
@@ -223,19 +223,23 @@ public class EquationsView extends LearnView {
 			parent.repaint();
 	    }   
 
+	@Override
 	public  JFrame getInterface(){
     	return parent;
     }
     
+	@Override
 	public void setInterface(JFrame par){
     	this.parent = (LearnInterface)par;
     }
 
-    public void setCoord(String x, String y){
+    @Override
+	public void setCoord(String x, String y){
     	this.parent.setCoord(x, y);
     }
     
-    public void setMessage(String m){
+    @Override
+	public void setMessage(String m){
     	this.parent.setMessage(m);
     }
 

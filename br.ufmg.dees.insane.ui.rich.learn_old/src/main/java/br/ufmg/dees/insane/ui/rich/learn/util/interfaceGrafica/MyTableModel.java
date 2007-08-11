@@ -55,7 +55,8 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.OutputTableDialog;
           return dataModel.length;
       }
 
-      public String getColumnName(int col) {
+      @Override
+	public String getColumnName(int col) {
           return columnNames[col];
       }
 
@@ -69,7 +70,8 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.OutputTableDialog;
        * then the last column would contain text ("true"/"false"),
        * rather than a check box.
        */
-      public Class<?> getColumnClass(int c) {
+      @Override
+	public Class<?> getColumnClass(int c) {
           return getValueAt(0, c).getClass();
       }
 
@@ -77,7 +79,8 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.OutputTableDialog;
        * @param row linha
        * @param col coluna
        * @return true se a celula for editavel e false se nao for.       */
-      public boolean isCellEditable(int row, int col) {
+      @Override
+	public boolean isCellEditable(int row, int col) {
           //Note that the data/cell address is constant,
           //no matter where the cell appears onscreen.
           if (col < 1) {
@@ -91,7 +94,8 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.OutputTableDialog;
        * Don't need to implement this method unless your table's
        * data can change.
        */
-      public void setValueAt(Object value, int row, int col) {
+      @Override
+	public void setValueAt(Object value, int row, int col) {
           dataModel[row][col] = value;
           fireTableCellUpdated(row, col);
       }

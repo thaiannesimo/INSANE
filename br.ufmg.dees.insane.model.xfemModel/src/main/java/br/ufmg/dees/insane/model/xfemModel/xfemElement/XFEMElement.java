@@ -858,8 +858,8 @@ public abstract class XFEMElement extends ParametricElement {
 	@Override
 	public void addNode(Node a) {
 		// TODO Auto-generated method stub
-		HashMap hm1 = a.getNodeValues();
-		HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+		HashMap<String, Object> hm1 = a.getNodeValues();
+		HashMap<Object, Object> hm2 = (HashMap<Object, Object>) hm1.get("XFEM_NODE_VALUES");
 		ArrayList<XFEMElement> value = (ArrayList<XFEMElement>) hm2.get("ELEMENTS_THAT_I_BELONG_TO");
 		value.add(this);
 		XFEMElementNode nd = new XFEMElementNode(a);
@@ -940,7 +940,6 @@ public abstract class XFEMElement extends ParametricElement {
 	 * @return The normal and tangential displacements associated with 
 	 * cohesive crack surfaces separation at provided point.
 	 */
-	@SuppressWarnings("static-access")
 	public IVector getCohesiveCrackDisplacementsAt(IPoint3d aPoint){
 		double[] point = new double[2];
 		point[0] = aPoint.getX();
@@ -955,7 +954,7 @@ public abstract class XFEMElement extends ParametricElement {
 		while(nodes.hasNext()){
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
 			if(node.getIsEnriched() == true){
-				DoublePointValues displacements = (DoublePointValues) node.getNodeValues(node.STATE_VARIABLE);
+				DoublePointValues displacements = (DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE);
 				ArrayList<Double> displacems = displacements.getDoublePointValue();
 				int initCount = node.getNumberOfStandardDOFs();
 				localElementEnrichedDx += shapeFunctions.getElement(j) * displacems.get(initCount);
@@ -1005,7 +1004,6 @@ public abstract class XFEMElement extends ParametricElement {
 //	 * @return The normal and tangential displacements associated with 
 //	 * cohesive crack surfaces separation at provided point.
 //	 */
-//	@SuppressWarnings("static-access")
 //	public IVector getCohesiveCrackDisplacementsAt(IPoint3d aPoint){
 //		double[] point = new double[2];
 //		point[0] = aPoint.getX();
@@ -1020,7 +1018,7 @@ public abstract class XFEMElement extends ParametricElement {
 //		while(nodes.hasNext()){
 //			XFEMElementNode node = (XFEMElementNode) nodes.next();
 //			if(node.getIsEnriched() == true){
-//				DoublePointValues displacements = (DoublePointValues) node.getNodeValues(node.STATE_VARIABLE);
+//				DoublePointValues displacements = (DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE);
 //				ArrayList<Double> displacems = displacements.getDoublePointValue();
 //				int initCount = node.getNumberOfStandardDOFs();
 //				localElementEnrichedDx += shapeFunctions.getElement(j) * displacems.get(initCount);

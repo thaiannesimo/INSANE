@@ -84,7 +84,8 @@ public final class AttributesSettingsDialog extends SimpleDialog {
      * This method is executed on OK button click.
      *
      */
-    public void approvedPerform() {
+    @Override
+	public void approvedPerform() {
         try {
             			
 			parent.setModel(parent.getModel());

@@ -449,7 +449,7 @@ public class ViewState implements Serializable {
 			if (b < 0.5) b = b + (float)0.5;
 			colors.add( new Color(r, g, b) );
 		}
-		return (Color)colors.get(index);
+		return colors.get(index);
 	}
 
 	

@@ -47,12 +47,14 @@ class InputTableModel extends AbstractTableModel
 			editCells[i][j] = true;
   }
 
-  public String getColumnName(int c)
+  @Override
+public String getColumnName(int c)
    {  
      return columnNames[c];
    }
 
-   public Class<?> getColumnClass(int c)
+   @Override
+public Class<?> getColumnClass(int c)
    {  
      	return cells[0][c].getClass();
    }
@@ -72,12 +74,14 @@ class InputTableModel extends AbstractTableModel
 	 return cells[r][c];
    }
 
-   public void setValueAt(Object obj, int r, int c)
+   @Override
+public void setValueAt(Object obj, int r, int c)
    { 
 	 cells[r][c] = obj;
    }
 
-   public boolean isCellEditable(int r, int c)
+   @Override
+public boolean isCellEditable(int r, int c)
    {  	
 	return editCells[r][c];
    }

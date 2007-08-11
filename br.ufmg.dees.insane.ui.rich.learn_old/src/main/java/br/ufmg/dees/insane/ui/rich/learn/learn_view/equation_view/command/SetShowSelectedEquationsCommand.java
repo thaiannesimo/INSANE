@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.EquationsDraw;
 import br.ufmg.dees.insane.draw.GridEquationsDraw;
 import br.ufmg.dees.insane.model.disc.node.Node;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 
 /**
@@ -63,7 +62,7 @@ public class SetShowSelectedEquationsCommand implements Command{
     	  	
 			//StructuralMech sm = new StructuralMech();
 	    	//sm.setFemModel(parent.getView().getController().getModel());
-    	((Controller)parent.getView().getController()).getDriver().numberNodeEquations();
+    	(parent.getView().getController()).getDriver().numberNodeEquations();
 			ArrayList nds = parent.getView().getController().getSelection();
 			
 			ListIterator femnodes = nds.listIterator();
@@ -71,7 +70,7 @@ public class SetShowSelectedEquationsCommand implements Command{
 			Node node;
 			while (femnodes.hasNext()) {
 				node = (Node)femnodes.next();
-				String gAnlType = ((Controller)parent.getView().getController()).getModel().getGlobalAnalysisModel().getType();
+				String gAnlType = (parent.getView().getController()).getModel().getGlobalAnalysisModel().getType();
 				
 				if (!(gAnlType.equals("Grid"))) {
 //					Fx equations

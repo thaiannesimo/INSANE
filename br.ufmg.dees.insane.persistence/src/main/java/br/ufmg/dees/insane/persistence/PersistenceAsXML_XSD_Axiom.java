@@ -257,7 +257,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 	 *  
 	 *  Implemented by Luciana at 22/05/07
 	 */	
-	@SuppressWarnings({ "static-access", "unchecked" })	 
+	@SuppressWarnings({"unchecked" })	 
 	public void fillInsaneFromFile(String fileName) throws Exception{	    	
 
 		// All the classes which will be instantiated are declared here
@@ -313,7 +313,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"				
 			OMElement root = readXmlFile(fileName);
-			this.fileName=fileName;
+			PersistenceAsXML_XSD_Axiom.fileName=fileName;
 			
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns=root.getNamespace().getNamespaceURI();
@@ -723,7 +723,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 										String s = stk.nextToken();
 										spv.addPointValue(s);
 									}
-									node.setNodeValues(node.DOF_LABELS, spv);
+									node.setNodeValues(Node.DOF_LABELS, spv);
 								} // end of Read "<DOFLabels ...>"
 								// Read "<Restraints ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Restraints"));
@@ -739,7 +739,7 @@ public class PersistenceAsXML_XSD_Axiom implements Persistence, Observer {
 											bpv.addPointValue(false);
 										}
 									}
-									node.setNodeValues(node.RESTRAINTS, bpv);
+									node.setNodeValues(Node.RESTRAINTS, bpv);
 								}// end of Read "<Restraints ...>"
 								//	Read "<PreDisplacements ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"PreDisplacements"));

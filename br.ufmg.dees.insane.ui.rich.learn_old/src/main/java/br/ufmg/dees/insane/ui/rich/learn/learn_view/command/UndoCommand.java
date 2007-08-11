@@ -74,7 +74,7 @@ public class UndoCommand implements Command {
     public void execute() {
         int index = undoList.size() - 1;
         if (index >= 0) {
-            Command cmd = (Command)undoList.get(index);
+            Command cmd = undoList.get(index);
             parent.getView().addToRedo(cmd);
             cmd.undo();
             undoList.remove(index);

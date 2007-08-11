@@ -76,7 +76,8 @@ public class GridEquationsController extends GridController {
     public GridEquationsController() {
     }
     
-    public void setModel(FemModel newModel) {
+    @Override
+	public void setModel(FemModel newModel) {
         this.model = newModel;
     }
 
@@ -84,7 +85,8 @@ public class GridEquationsController extends GridController {
         this.view = newView;
     }
     
-    public void draw(Graphics2D g) {
+    @Override
+	public void draw(Graphics2D g) {
         super.draw(g);
         Draw draw;
         Node no;
@@ -104,7 +106,8 @@ public class GridEquationsController extends GridController {
         }
     }
     
-    public void select(Point p) {
+    @Override
+	public void select(Point p) {
 		Draw draw;
 		int index;
 		ListIterator pts = nodes.listIterator();
@@ -127,7 +130,8 @@ public class GridEquationsController extends GridController {
         }
 	}
     
-    public void selectAll() {
+    @Override
+	public void selectAll() {
         Draw draw;
 		selection.clear();
 		ListIterator pts = nodes.listIterator();
@@ -138,7 +142,8 @@ public class GridEquationsController extends GridController {
         }
 	}
     
-    public void unSelectAll() {
+    @Override
+	public void unSelectAll() {
         Draw draw;
 		selection.clear();
 		ListIterator pts = nodes.listIterator();
@@ -148,7 +153,8 @@ public class GridEquationsController extends GridController {
         }
 	}
     
-    public boolean isSelected() {
+    @Override
+	public boolean isSelected() {
         Draw draw;
         ListIterator pts = nodes.listIterator();
         while (pts.hasNext()) {
@@ -160,7 +166,8 @@ public class GridEquationsController extends GridController {
         return false;
   }
     
-    public void compose() {
+    @Override
+	public void compose() {
     	//((LearnController)this.getView().getController()).getDriver().zeroNodeEquations();
         this.removeAll();
         super.compose();
@@ -205,11 +212,13 @@ public class GridEquationsController extends GridController {
         }
 
     }
-    public void removeAll() {
+    @Override
+	public void removeAll() {
         equations.clear();
     }
 
-  public ArrayList<Draw> getEquations() {
+  @Override
+public ArrayList<Draw> getEquations() {
     return equations;
   }
 }

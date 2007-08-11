@@ -19,6 +19,7 @@ import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
+import javax.swing.WindowConstants;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
@@ -45,7 +46,7 @@ public abstract class TabbedDialog extends JComponent implements ActionListener 
         dlg = new JDialog(parent, title, true);
         dlg.setSize(new Dimension(300, 200));
         dlg.setLocationRelativeTo(parent);
-        dlg.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
+        dlg.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         dlg.setResizable(false);
         dlg.getContentPane().setLayout(new BorderLayout());
         dlg.getContentPane().add(tabbedPane, BorderLayout.CENTER);

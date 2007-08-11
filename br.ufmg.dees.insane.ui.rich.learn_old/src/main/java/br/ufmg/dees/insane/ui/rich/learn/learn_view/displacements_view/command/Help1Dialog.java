@@ -91,12 +91,14 @@ public class Help1Dialog extends EnhancedDialog {
 	}
 	
 	/**ok() method*/
+	@Override
 	public void ok() {
 		dispose();
 	}
 	
 	
 	/**cancel() method*/
+	@Override
 	public void cancel() {
 		dispose();
 	}

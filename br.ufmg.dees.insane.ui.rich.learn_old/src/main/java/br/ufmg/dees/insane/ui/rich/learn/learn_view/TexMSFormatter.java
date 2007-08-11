@@ -56,7 +56,8 @@ public class TexMSFormatter extends MatrixSystemFormatter {
         colLabels = rowLabels;
     }
     
-    public String format() {
+    @Override
+	public String format() {
         StringBuffer str = new StringBuffer("\\begin{eqnarray} \n");
         str.append("\\begin{array}{ccc} \n");
         str.append("\\left[ \n");

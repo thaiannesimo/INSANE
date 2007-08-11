@@ -319,7 +319,7 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 	 * @param verticesList
 	 * @return compare
 	 */
-	@SuppressWarnings("unused")
+	/*
 	private boolean checkPointModel(PointModel point, ArrayList<PointModel> pointList){
 		boolean compare = false;
 		ListIterator<PointModel> itr = pointList.listIterator();	
@@ -332,7 +332,7 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 			}
 		}
 		return compare;
-	}
+	}*/
 	
 	/**The method check if a node exist in a list.
 	 * @param vertice 

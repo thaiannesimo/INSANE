@@ -33,7 +33,6 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTableDialog;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -67,9 +66,9 @@ public class ElmReduceStiffnessDialog {
         fmt.setDecimalFormatSymbols(fsym);
         fmt.applyPattern("0.000E00");
 		
-		((Controller)parent.getView().getController()).getDriver().numberElementEquations();
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
-		dlg = new MatrixViewTableDialog("Element Reduce Stiffness Matrix", ((Element)fmodel.getElementsList().get(0)).globalStiffnessMatrix().getNumRow());
+		(parent.getView().getController()).getDriver().numberElementEquations();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
+		dlg = new MatrixViewTableDialog("Element Reduce Stiffness Matrix", (fmodel.getElementsList().get(0)).globalStiffnessMatrix().getNumRow());
 		ArrayList sel = this.parent.getView().getController().getSelection();
 		ListIterator selLI = sel.listIterator();
 		while(selLI.hasNext()){

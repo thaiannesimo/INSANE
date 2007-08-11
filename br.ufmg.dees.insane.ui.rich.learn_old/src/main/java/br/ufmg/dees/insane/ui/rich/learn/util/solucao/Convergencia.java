@@ -81,7 +81,8 @@ public class Convergencia {
   }
   
   /** @return um texto com os dados da convergencia */
-  public String toString() {
+  @Override
+public String toString() {
     String txt="Relatorio da iteração: \n\n";
     txt+="Erro máximo admitido= "+NotacaoCientifica.norma(this.maxerro,3);
     txt+="\nNúmero máximo de passos da iteração= "+this.maxpassos+"\n\n";

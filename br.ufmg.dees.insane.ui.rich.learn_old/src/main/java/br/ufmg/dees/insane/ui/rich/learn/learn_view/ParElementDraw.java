@@ -59,6 +59,7 @@ public class ParElementDraw extends ElementDraw {
      *
      * @see   java.awt.Graphics
      */
+	@Override
 	public void draw(Graphics2D g2) {
 		GeneralPath element = getElement();
 		g2.fill(element);
@@ -81,6 +82,7 @@ public class ParElementDraw extends ElementDraw {
 	 *
 	 * @see   java.awt.Graphics
 	 */
+	@Override
 	public void drawLabel(Graphics2D g2) {
 		ParametricElement me = (ParametricElement)getRepresents();
 		GeneralPath element = getElement();
@@ -91,15 +93,16 @@ public class ParElementDraw extends ElementDraw {
 	
 //*****************************************************************************
 	
+	@Override
 	public GeneralPath getElement() {
 		ParametricElement me = (ParametricElement)this.getRepresents();
 		ArrayList incid = me.getIncidence();
 		int sideDeg = incid.size();
 		if ( me.getType(1)=='S' ) {
 			if ( me.getType(0)=='T' ) {
-				sideDeg = (int)(sideDeg/3);
+				sideDeg = (sideDeg/3);
 			} else {
-				sideDeg = (int)(sideDeg/4);
+				sideDeg = (sideDeg/4);
 			}
 		} else {
 			if ( me.getType(0)=='T' ) {
@@ -164,8 +167,8 @@ public class ParElementDraw extends ElementDraw {
 			y = y + (int)p1.getY();
 			nNodes++;
 		}
-		mediumX = (int)(x/nNodes) - 5;
-		mediumY = (int)(y/nNodes) + 5;
+		mediumX = (x/nNodes) - 5;
+		mediumY = (y/nNodes) + 5;
 		element.closePath();
 		return element;
 	}
@@ -218,16 +221,16 @@ public class ParElementDraw extends ElementDraw {
 			nd = (Node)nds.next();
 			p3d = nd.getCoord();
 			Point p3 = da.getViewPoint( new Point2D.Double(p3d.x, p3d.y) );
-			int x = (int)((4*p2.x-p1.x-p3.x)/2);
-			int y = (int)((4*p2.y-p1.y-p3.y)/2);
+			int x = ((4*p2.x-p1.x-p3.x)/2);
+			int y = ((4*p2.y-p1.y-p3.y)/2);
 			element.quadTo( x, y, p3.x, p3.y );
 			xTot = xTot + p2.x + p3.x;
 			yTot = yTot + p2.y + p3.y;
 			nNodes = nNodes + 2;
 			p1 = p3;
 		}
-		mediumX = (int)(xTot/nNodes) - 5;
-		mediumY = (int)(yTot/nNodes) + 5;
+		mediumX = (xTot/nNodes) - 5;
+		mediumY = (yTot/nNodes) + 5;
 		element.closePath();
 		return element;
 	}
@@ -283,18 +286,18 @@ public class ParElementDraw extends ElementDraw {
 			nd = (Node)nds.next();
 			p3d = nd.getCoord();
 			Point p4 = da.getViewPoint( new Point2D.Double(p3d.x, p3d.y) );
-			int x1 = (int)(  (-5*p1.x+18*p2.x-9*p3.x+2*p4.x)/6  );
-			int y1 = (int)(  (-5*p1.y+18*p2.y-9*p3.y+2*p4.y)/6  );
-			int x2 = (int)(  (+2*p1.x-9*p2.x+18*p3.x-5*p4.x)/6  );
-			int y2 = (int)(  (+2*p1.y-9*p2.y+18*p3.y-5*p4.y)/6  );
+			int x1 = (  (-5*p1.x+18*p2.x-9*p3.x+2*p4.x)/6  );
+			int y1 = (  (-5*p1.y+18*p2.y-9*p3.y+2*p4.y)/6  );
+			int x2 = (  (+2*p1.x-9*p2.x+18*p3.x-5*p4.x)/6  );
+			int y2 = (  (+2*p1.y-9*p2.y+18*p3.y-5*p4.y)/6  );
 			element.curveTo( x1, y1, x2, y2, p4.x, p4.y );
 			xTot = xTot + p2.x + p3.x + p4.x;
 			yTot = yTot + p2.y + p3.y + p4.y;
 			nNodes = nNodes + 3;
 			p1 = p4;
 		}
-		mediumX = (int)(xTot/nNodes) - 5;
-		mediumY = (int)(yTot/nNodes) + 5;
+		mediumX = (xTot/nNodes) - 5;
+		mediumY = (yTot/nNodes) + 5;
 		element.closePath();
 		return element;
 	}

@@ -30,6 +30,7 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.Frame;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Toolkit;
@@ -59,7 +60,6 @@ import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.element.FrameElement;
 import br.ufmg.dees.insane.model.disc.element.ParametricElement;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_view.DisplacementsView;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_view.FrameDisplacementsView;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_view.ElementView;
@@ -147,14 +147,15 @@ public class LearnInterface extends JFrame implements ActionListener, TreeSelect
 			
 	        this.setTitle("INSANE " + this.getProperties().getVersion());
 			this.setSize(new Dimension(800, 640));
-			this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+			this.setExtendedState(Frame.MAXIMIZED_BOTH);
 			
 			this.messageField.setText("Escola de Engenharia da UFMG");
 			
 			this.getContentPane().setLayout(new BorderLayout());
 			this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 	        this.addWindowListener(new WindowAdapter() {
-	            public void windowClosing(WindowEvent e) {
+	            @Override
+				public void windowClosing(WindowEvent e) {
 	                view.exit();
 	            }
 	        } );
@@ -231,9 +232,9 @@ public class LearnInterface extends JFrame implements ActionListener, TreeSelect
 		*@param mdl The Model to be set.
 		*/
 	    public void setModel(FemModel mdl) {
-	        ((Controller)this.view.getController()).setDriver(new StructuralMech());
-	        ((Controller)this.view.getController()).getDriver().setFemModel(mdl);
-	        ((Controller)this.view.getController()).setModel(mdl);
+	        (this.view.getController()).setDriver(new StructuralMech());
+	        (this.view.getController()).getDriver().setFemModel(mdl);
+	        (this.view.getController()).setModel(mdl);
 	        ((LearnView)this.view).getController().setModel(model);
 	        ((LearnView)this.view).getDrawingArea().setZoom(((LearnViewState)this.view.getViewState()).getLimits());
 	        ((LearnView)this.view).getDrawingArea().setPrecision(((LearnViewState)this.view.getViewState()).getPrecision());
@@ -367,11 +368,11 @@ public class LearnInterface extends JFrame implements ActionListener, TreeSelect
 	        	    FemModel m = this.view.getController().getModel();
 	        		this.view = new EquationsView(this, model);
 	        		this.setModel(m);
-	        		((Controller)this.view.getController()).getDriver().zeroNodeEquations();
+	        		(this.view.getController()).getDriver().zeroNodeEquations();
 	        		
 				}else if (nodeObj.equals("Displacements")) {
 					FemModel m = this.view.getController().getModel();
-					Element elm = (Element)m.getElementsList().get(0);
+					Element elm = m.getElementsList().get(0);
 					if (elm instanceof FrameElement){
 						this.view = new FrameDisplacementsView(this, model);
 					    this.setModel(m);
@@ -385,7 +386,7 @@ public class LearnInterface extends JFrame implements ActionListener, TreeSelect
 					
 				}else if (nodeObj.equals("StrainXDisplacements")) {
 					FemModel m = this.view.getController().getModel();
-					Element elm = (Element)m.getElementsList().get(0);
+					Element elm = m.getElementsList().get(0);
 					
 					if (elm instanceof FrameElement){
 						this.view = new FrameStrainView(this, model);
@@ -401,7 +402,7 @@ public class LearnInterface extends JFrame implements ActionListener, TreeSelect
 					
 				}else if (nodeObj.equals("StressXStrain")) {
 					FemModel m = this.view.getController().getModel();
-					Element elm = (Element)m.getElementsList().get(0);
+					Element elm = m.getElementsList().get(0);
 					if (elm instanceof FrameElement){
 						this.view = new FrameStressView(this, model);
 					    this.setModel(m);
@@ -429,7 +430,7 @@ public class LearnInterface extends JFrame implements ActionListener, TreeSelect
 					
 				}else if (nodeObj.equals("Element Solution")) {
 					FemModel m = this.view.getController().getModel();
-					Element elm = (Element)m.getElementsList().get(0);
+					Element elm = m.getElementsList().get(0);
 				    //this.view = new DisplacementsView(this);
 				    //this.setModel(m);
 				    
@@ -527,7 +528,7 @@ public class LearnInterface extends JFrame implements ActionListener, TreeSelect
 	    public boolean closeModel() {
 	        
 			boolean ret = true;
-			FemModel model = ((Controller)this.getView().getController()).getModel();
+			FemModel model = (this.getView().getController()).getModel();
 	        if (model != null) {
 	            int value = 10;
 	            value = JOptionPane.showConfirmDialog(this,

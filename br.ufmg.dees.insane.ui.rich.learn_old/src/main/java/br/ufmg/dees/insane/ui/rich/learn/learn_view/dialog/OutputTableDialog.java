@@ -406,6 +406,7 @@ public final class OutputTableDialog extends TabbedDialog {
 	 * Method to be executed for the OK option.
 	 *
 	 */
+	@Override
 	public void approvedPerform() {
 		try {
 			this.setVisible(false);
@@ -429,37 +430,38 @@ public final class OutputTableDialog extends TabbedDialog {
 		
 	}
 	
+	@Override
 	public JTabbedPane getTablePane(){
 	    return super.getTablePane();
 	}
 
 	public JTable getTable(String name){
 	    int table = IndexOf(name);
-	    return (JTable)this.tables.get(table);
+	    return this.tables.get(table);
 	}
 	
 	public JTable getTable(int i){
-	    return (JTable)this.tables.get(i);
+	    return this.tables.get(i);
 	}
 	
 	public Color getTableColor(String name){
 	    int table = IndexOf(name);
-	    return ((JTable)this.tables.get(table)).getBackground();
+	    return (this.tables.get(table)).getBackground();
 	}
 	
 	public void setTableColor(String name, Color c){
 	    int table = IndexOf(name);
-	    ((JTable)this.tables.get(table)).setBackground(c);
+	    (this.tables.get(table)).setBackground(c);
 	}
 	
 	public Object getCell(String name, int row, int col){
 	    int table = IndexOf(name);
-	    return ((JTable)this.tables.get(table)).getModel().getValueAt(row, col);
+	    return (this.tables.get(table)).getModel().getValueAt(row, col);
 	}
 	
 	public String getColumnName(String name, int col){
 	    int table = IndexOf(name);
-	    return ((JTable)this.tables.get(table)).getModel().getColumnName(col);
+	    return (this.tables.get(table)).getModel().getColumnName(col);
 	}
 	
 	private int IndexOf(String name){

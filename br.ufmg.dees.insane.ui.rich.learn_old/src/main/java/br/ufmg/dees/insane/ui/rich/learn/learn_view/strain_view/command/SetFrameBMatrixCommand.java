@@ -171,6 +171,7 @@ public class SetFrameBMatrixCommand implements Command, Cloneable{
 //*****************************************************************************
 	
 	/** Clone method. */
+	@Override
 	public Object clone() {
 		return null;
 	}

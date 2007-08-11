@@ -58,7 +58,7 @@ public class GetUCommand implements Command {
 	* Prepares the Interface to receive data to add points.
 	*/
     public void execute() {
-    	Element elm = (Element)fmodel.getElementsList().get(0);
+    	Element elm = fmodel.getElementsList().get(0);
 		if (elm instanceof FrameElement){
 			
 			SetFrameUCommand setPar = new SetFrameUCommand(parent);

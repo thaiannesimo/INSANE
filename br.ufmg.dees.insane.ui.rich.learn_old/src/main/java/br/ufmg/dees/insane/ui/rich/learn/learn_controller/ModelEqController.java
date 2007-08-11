@@ -67,7 +67,8 @@ public class ModelEqController extends LearnController {
     public ModelEqController() {
     }
     
-    public void setModel(FemModel newModel) {
+    @Override
+	public void setModel(FemModel newModel) {
         this.model = newModel;
     }
 
@@ -75,7 +76,8 @@ public class ModelEqController extends LearnController {
         this.view = newView;
     }
     
-    public void draw(Graphics2D g) {
+    @Override
+	public void draw(Graphics2D g) {
         super.draw(g);
         //Draws the gauss Marks
 		Draw draw;
@@ -87,7 +89,8 @@ public class ModelEqController extends LearnController {
 		}
     }
     
-    public void select(Point p) {
+    @Override
+	public void select(Point p) {
 		Draw draw;
 		int index;
 		
@@ -126,7 +129,8 @@ public class ModelEqController extends LearnController {
 		
 	}
     
-    public void selectAll() {
+    @Override
+	public void selectAll() {
         Draw draw;
 		selection.clear();
         
@@ -145,7 +149,8 @@ public class ModelEqController extends LearnController {
 		
 	}
     
-    public void unSelectAll() {
+    @Override
+	public void unSelectAll() {
         Draw draw;
 		selection.clear();
         
@@ -162,7 +167,8 @@ public class ModelEqController extends LearnController {
 		
 	}
     
-    public boolean isSelected() {
+    @Override
+	public boolean isSelected() {
         Draw draw;
 
         ListIterator pts = felements.listIterator();
@@ -183,7 +189,8 @@ public class ModelEqController extends LearnController {
     
   }
     
-    public void compose() {
+    @Override
+	public void compose() {
         this.removeAll();
         super.compose();
         

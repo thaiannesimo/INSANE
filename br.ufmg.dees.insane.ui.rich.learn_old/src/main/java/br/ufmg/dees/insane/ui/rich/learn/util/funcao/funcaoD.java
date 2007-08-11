@@ -30,6 +30,7 @@ public class funcaoD implements Funcao{
 	
 	/** Retorna uma String formatada da função
 	 * @return uma String formatada da função F(x)=-x^3+2x^2-x+3 */
+	@Override
 	public String toString() {	  
 	  String res = "F(x)=-x^3+2x^2-x+3";	       
 	  return res;

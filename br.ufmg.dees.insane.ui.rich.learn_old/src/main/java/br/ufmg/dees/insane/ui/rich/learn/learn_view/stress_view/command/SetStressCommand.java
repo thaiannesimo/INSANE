@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_view.command;
 
-import java.awt.Component;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -178,7 +177,7 @@ ArrayList gPoints = controller.getSelection();
 			//dlg2.addOutputTable(pelm.getLabel()+"->"+ip.getLabel(), colNames1,t);
 			
 			StressHypothesisPanel f = new StressHypothesisPanel(2,7,1,dlg,"D * ",dlg1,"E  ",dlg2,"T = ");
-			dialog.addTab(pelm.getLabel()+"->"+ip.getLabel(), (Component)f);
+			dialog.addTab(pelm.getLabel()+"->"+ip.getLabel(), f);
 			
 		}
    
@@ -215,6 +214,7 @@ ArrayList gPoints = controller.getSelection();
 //*****************************************************************************
 	
 	/** Clone method. */
+	@Override
 	public Object clone() {
 		return null;
 	}

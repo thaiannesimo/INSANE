@@ -27,12 +27,15 @@
 package br.ufmg.dees.insane.model.xfemModel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.CrackGrowthDirectionLaw;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.CrackGrowthIncrementLaw;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentFunction.EnrichmentFunction;
@@ -464,28 +467,28 @@ public class XFemModel extends FemModel {
 	 * @param label
 	 * @return
 	 */
-/*	@SuppressWarnings("unchecked")
+	@SuppressWarnings("unchecked")
 	public XFEMElementNode getXFEMElmNodeLabel(String label){
-//		ListIterator elmNodes = this.getXFEMElmNodesList().listIterator();
+//		ListIterator<XFEMElementNode> elmNodes = this.getXFEMElmNodesList().listIterator();
 //		while(elmNodes.hasNext()){
-//			XFEMElementNode elmNode = (XFEMElementNode) elmNodes.next();
+//			XFEMElementNode elmNode = elmNodes.next();
 //			if(elmNode.getLabel().equals(label)){
 //				return (elmNode);
 //			}
 //		}
 //		return null;
 		
-		ListIterator nds = this.getNodesList().listIterator();
+		ListIterator<Node> nds = this.getNodesList().listIterator();
 		while(nds.hasNext()){
 			Node nd = (Node) nds.next();
 			if(nd.getLabel().equals(label)){
-				HashMap hm1 = nd.getNodeValues();
-				HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+				HashMap<String, Object> hm1 = nd.getNodeValues();
+				HashMap<Object, Object> hm2 = (HashMap<Object, Object>) hm1.get("XFEM_NODE_VALUES");
 				ArrayList<XFEMElement> value = (ArrayList<XFEMElement>) hm2.get("ELEMENTS_THAT_I_BELONG_TO");
-				ListIterator elms = value.listIterator();
+				ListIterator<XFEMElement> elms = value.listIterator();
 				while(elms.hasNext()){
-					XFEMElement elm = (XFEMElement) elms.next();
-					ListIterator xfemNds = elm.getIncidence().listIterator();
+					XFEMElement elm = elms.next();
+					ListIterator<ElementNode> xfemNds = elm.getIncidence().listIterator();
 					while(xfemNds.hasNext()){
 						XFEMElementNode xfemNd = (XFEMElementNode) xfemNds.next();
 						if(xfemNd.getLabel().equals(label))
@@ -495,7 +498,7 @@ public class XFemModel extends FemModel {
 			}
 		}
 		return null;
-	}*/
+	}
 
 	/**
 	 * @param xfemElmNodesList The xfemElmNodesList to set.

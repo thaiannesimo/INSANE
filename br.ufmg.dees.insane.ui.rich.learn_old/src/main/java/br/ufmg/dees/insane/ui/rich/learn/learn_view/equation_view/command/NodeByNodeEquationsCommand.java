@@ -63,7 +63,7 @@ public class NodeByNodeEquationsCommand implements Command {
 		parent.getView().getDrawingArea().removeAll();
 		parent.getView().getDrawingArea().repaint();
 		SetNodeByNodeEquationsCommand setPar = new SetNodeByNodeEquationsCommand(parent);
-		parent.getView().getDrawingArea().setRightClickedCommand((Command)setPar);
+		parent.getView().getDrawingArea().setRightClickedCommand(setPar);
 		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
 		parent.getView().getDrawingArea().setCursor();
 		setPar.execute();

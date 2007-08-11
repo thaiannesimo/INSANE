@@ -20,10 +20,8 @@ public class ValidacaoDados {
 	public static boolean eDouble(String texto) 
 	{
 	  boolean teste=true;
-	  @SuppressWarnings("unused")
-	double valor=0;	  
 	  try {
-	    valor= Double.parseDouble(texto);
+	    Double.parseDouble(texto);
 	    teste=true;
 	  }
 	  catch (Exception e)	{

@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_view.command;
 
-import java.awt.Component;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -130,7 +129,7 @@ public class SetUCommand implements Command, Cloneable{
 			String[] colNames = new String[N.getNumCol()];
 			cont =0;
 			for(int l=0; l<pelm.getIncidence().size(); l++){
-			    String node = ((Node)pelm.getIncidence().get(l)).getLabel();
+			    String node = (pelm.getIncidence().get(l)).getLabel();
 			    colNames[cont] = node;
 			    colNames[cont+1] = node;
 			    cont+=ngdl;
@@ -153,7 +152,7 @@ public class SetUCommand implements Command, Cloneable{
 		dlg2 = new NewMatrixViewTableDialog("U", ngdl, 1,u);
 			
 		HypothesisPanel f = new HypothesisPanel(2,7,1,dlg,"N * ",dlg1,"d  ",dlg2,"U = ");
-		dialog.addTab(pelm.getLabel()+"->"+ip.getLabel(), (Component)f);
+		dialog.addTab(pelm.getLabel()+"->"+ip.getLabel(), f);
 		}		
 		JFrame frame = new JFrame();
 		
@@ -176,6 +175,7 @@ public class SetUCommand implements Command, Cloneable{
 //*****************************************************************************
 	
 	/** Clone method. */
+	@Override
 	public Object clone() {
 		return null;
 	}

@@ -266,7 +266,6 @@ public abstract class XFEMTriangular extends XFEMElement {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement#partitionMySelf()
 	 */
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<List<IPoint3d>> partitionMySelfInLocalCoords() {
 		// TODO Auto-generated method stub		
@@ -291,9 +290,9 @@ public abstract class XFEMTriangular extends XFEMElement {
 		// Crack point and cracked surface normal vector 
 		double[] point = new double[3];
 		double[] normal = new double[3];
-		ListIterator enrichItems = this.getEnrichmentItemList().listIterator();
+		ListIterator<EnrichmentItem> enrichItems = this.getEnrichmentItemList().listIterator();
 		while(enrichItems.hasNext()){
-			EnrichmentItem enrItem = (EnrichmentItem) enrichItems.next();
+			EnrichmentItem enrItem = enrichItems.next();
 			if(enrItem instanceof CrackInterior){
 				int lastIndex = ((PiecewiseLinear)((CrackInterior)enrItem).getMyGeometry()).getVertexList().size() - 1;
 				Vertex oldTip = ((PiecewiseLinear)((CrackInterior)enrItem).getMyGeometry()).getVertexList().get(lastIndex-1);
@@ -319,11 +318,11 @@ public abstract class XFEMTriangular extends XFEMElement {
 		List<List<IPoint3d>> fResult = new ArrayList<List<IPoint3d>>();
 		
 		// Sets subtriangles coordinates located above the crack
-		ListIterator subTrianglesAbove = part.getSubElementsCoordsAboveCrack().listIterator();
+		ListIterator<List<double[]>> subTrianglesAbove = part.getSubElementsCoordsAboveCrack().listIterator();
 		while(subTrianglesAbove.hasNext()){
 			List<IPoint3d> pResultAbove = new ArrayList<IPoint3d>();
 			List<double[]> subTriangleAbove = (List<double[]>) subTrianglesAbove.next();
-			ListIterator subTriCoordsAbove = subTriangleAbove.listIterator();
+			ListIterator<double[]> subTriCoordsAbove = subTriangleAbove.listIterator();
 			while(subTriCoordsAbove.hasNext()){
 				double[] nodalcoordsAbove = (double[]) subTriCoordsAbove.next();
 				IPoint3d ndCoordAbove = new IPoint3d(nodalcoordsAbove[0],nodalcoordsAbove[1],nodalcoordsAbove[2]);
@@ -333,11 +332,11 @@ public abstract class XFEMTriangular extends XFEMElement {
 		}
 		
 		// Sets subtriangles coordinates located below the crack
-		ListIterator subTrianglesBelow = part.getSubElementsCoordsBelowCrack().listIterator();
+		ListIterator<List<double[]>> subTrianglesBelow = part.getSubElementsCoordsBelowCrack().listIterator();
 		while(subTrianglesBelow.hasNext()){
 			List<IPoint3d> pResultBelow = new ArrayList<IPoint3d>();
 			List<double[]> subTriangleBelow = (List<double[]>) subTrianglesBelow.next();
-			ListIterator subTriCoordsBelow = subTriangleBelow.listIterator();
+			ListIterator<double[]> subTriCoordsBelow = subTriangleBelow.listIterator();
 			while(subTriCoordsBelow.hasNext()){
 				double[] nodalcoordsBelow = (double[]) subTriCoordsBelow.next();
 				IPoint3d ndCoordBelow = new IPoint3d(nodalcoordsBelow[0],nodalcoordsBelow[1],nodalcoordsBelow[2]);
@@ -436,7 +435,6 @@ public abstract class XFEMTriangular extends XFEMElement {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement#partitionMySelfInGlobalCoords()
 	 */
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<List<IPoint3d>> partitionMySelfInGlobalCoords() {
 		// TODO Auto-generated method stub
@@ -444,7 +442,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 		String[] nodIncid = this.getIncidenceString();
 		// Nodal local coordinates
 		double[][] nodCoords = new double[this.getNbNodes()][3];
-		ListIterator nodes = this.getIncidence().listIterator();
+		ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
 		int i = 0;
 		while(nodes.hasNext()){
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
@@ -464,9 +462,9 @@ public abstract class XFEMTriangular extends XFEMElement {
 		// Crack point and cracked surface normal vector 
 		double[] point = new double[3];
 		double[] normal = new double[3];
-		ListIterator enrichItems = this.getEnrichmentItemList().listIterator();
+		ListIterator<EnrichmentItem> enrichItems = this.getEnrichmentItemList().listIterator();
 		while(enrichItems.hasNext()){
-			EnrichmentItem enrItem = (EnrichmentItem) enrichItems.next();
+			EnrichmentItem enrItem = enrichItems.next();
 			if(enrItem instanceof CrackTip){
 				IPoint3d oldTip = ((CrackTip)enrItem).getTipSegment().getFirstPoint();
 				IPoint3d currentTip = ((CrackTip)enrItem).getTipSegment().getSecondPoint();
@@ -488,13 +486,13 @@ public abstract class XFEMTriangular extends XFEMElement {
 		List<List<IPoint3d>> fResult = new ArrayList<List<IPoint3d>>();
 		
 		// Sets subtriangles coordinates located above the crack
-		ListIterator subTrianglesAbove = part.getSubElementsCoordsAboveCrack().listIterator();
+		ListIterator<List<double[]>> subTrianglesAbove = part.getSubElementsCoordsAboveCrack().listIterator();
 		while(subTrianglesAbove.hasNext()){
 			List<IPoint3d> pResultAbove = new ArrayList<IPoint3d>();
-			List<double[]> subTriangleAbove = (List<double[]>) subTrianglesAbove.next();
-			ListIterator subTriCoordsAbove = subTriangleAbove.listIterator();
+			List<double[]> subTriangleAbove = subTrianglesAbove.next();
+			ListIterator<double[]> subTriCoordsAbove = subTriangleAbove.listIterator();
 			while(subTriCoordsAbove.hasNext()){
-				double[] nodalcoordsAbove = (double[]) subTriCoordsAbove.next();
+				double[] nodalcoordsAbove = subTriCoordsAbove.next();
 				IPoint3d ndCoordAbove = new IPoint3d(nodalcoordsAbove[0],nodalcoordsAbove[1],nodalcoordsAbove[2]);
 				pResultAbove.add(ndCoordAbove);
 			}
@@ -502,13 +500,13 @@ public abstract class XFEMTriangular extends XFEMElement {
 		}
 		
 		// Sets subtriangles coordinates located below the crack
-		ListIterator subTrianglesBelow = part.getSubElementsCoordsBelowCrack().listIterator();
+		ListIterator<List<double[]>> subTrianglesBelow = part.getSubElementsCoordsBelowCrack().listIterator();
 		while(subTrianglesBelow.hasNext()){
 			List<IPoint3d> pResultBelow = new ArrayList<IPoint3d>();
-			List<double[]> subTriangleBelow = (List<double[]>) subTrianglesBelow.next();
-			ListIterator subTriCoordsBelow = subTriangleBelow.listIterator();
+			List<double[]> subTriangleBelow = subTrianglesBelow.next();
+			ListIterator<double[]> subTriCoordsBelow = subTriangleBelow.listIterator();
 			while(subTriCoordsBelow.hasNext()){
-				double[] nodalcoordsBelow = (double[]) subTriCoordsBelow.next();
+				double[] nodalcoordsBelow = subTriCoordsBelow.next();
 				IPoint3d ndCoordBelow = new IPoint3d(nodalcoordsBelow[0],nodalcoordsBelow[1],nodalcoordsBelow[2]);
 				pResultBelow.add(ndCoordBelow);
 			}

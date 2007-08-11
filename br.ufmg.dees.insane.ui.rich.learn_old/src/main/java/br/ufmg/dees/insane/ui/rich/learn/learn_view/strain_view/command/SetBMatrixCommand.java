@@ -92,6 +92,7 @@ public class SetBMatrixCommand implements Command, Cloneable{
 //*****************************************************************************
 	
 	/** Clone method. */
+	@Override
 	public Object clone() {
 		return null;
 	}

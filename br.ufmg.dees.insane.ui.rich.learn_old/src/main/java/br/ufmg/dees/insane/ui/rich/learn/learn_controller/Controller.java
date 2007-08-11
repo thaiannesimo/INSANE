@@ -114,7 +114,7 @@ public interface Controller{
      * Removes all the selected draw in the list and
      * the referent part of the model.
      */
-    public List removeSelection();
+    public List<ArrayList<Object>> removeSelection();
 	
 //*****************************************************************************
 	
@@ -148,7 +148,7 @@ public interface Controller{
 	/**
      * Returns the list of a draw selected.
      */
-	public ArrayList getSelection();
+	public ArrayList<Object> getSelection();
 	
 //*****************************************************************************
 	

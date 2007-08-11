@@ -71,7 +71,7 @@ public class NodalCompleteForcesDialog {
         
         ((LearnController)parent.getView().getController()).getDriver().numberElementEquations();
 		((LearnController)parent.getView().getController()).getDriver().reduceEquationsVector();
-		int lines = ((Element)fmodel.getElementsList().get(0)).globalEquivalentForceVector().getSize();
+		int lines = (fmodel.getElementsList().get(0)).globalEquivalentForceVector().getSize();
 		dlg = new MatrixViewTableDialog("Nodal Forces Vector",lines);
 		ArrayList sel = this.parent.getView().getController().getSelection();
 		ListIterator selLI = sel.listIterator();

@@ -31,6 +31,7 @@ public class funcaoB implements Funcao{
 
 	/** Retorna uma String formatada da função
 	 * @return uma String formatada da função F(x)=1/x-2^x */
+	@Override
 	public String toString() {	  
 	  String res = "F(x)= 1/x - 2^x";	       
 	  return res;

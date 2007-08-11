@@ -16,6 +16,7 @@ import java.net.URL;
 import javax.swing.JEditorPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.ScrollPaneConstants;
 import javax.swing.event.HyperlinkEvent;
 import javax.swing.event.HyperlinkListener;
 
@@ -70,8 +71,8 @@ public class HtmlDA extends JPanel implements HyperlinkListener {
         JScrollPane paneScrollPane = new JScrollPane(html);
 
         //Defining the policy statement to scroll pane
-        paneScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        paneScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+        paneScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+        paneScrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
 
         html.setContentType("text/html");
         html.setEditable(false);
@@ -136,7 +137,8 @@ public class HtmlDA extends JPanel implements HyperlinkListener {
     	return html;
     }
     
-    public void setVisible(boolean valor) {
+    @Override
+	public void setVisible(boolean valor) {
     	html.setVisible(valor);
     }
 

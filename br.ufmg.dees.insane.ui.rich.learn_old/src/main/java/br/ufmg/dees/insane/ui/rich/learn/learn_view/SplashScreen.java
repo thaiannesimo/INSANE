@@ -163,12 +163,14 @@ public class SplashScreen extends Window {
 		
 //*****************************************************************************
 		
+	@Override
 	public void update(Graphics g) {
 		paint(g);
 	}
 	
 //*****************************************************************************
 	
+	@Override
 	public synchronized void paint(Graphics g) {
 		Dimension size = getSize();
 		

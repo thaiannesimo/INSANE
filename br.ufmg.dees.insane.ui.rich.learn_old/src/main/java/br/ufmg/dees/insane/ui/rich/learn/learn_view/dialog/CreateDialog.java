@@ -50,6 +50,7 @@ import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.draw.Draw;
 
@@ -79,7 +80,7 @@ public abstract class CreateDialog extends JComponent implements ActionListener{
     public CreateDialog(JFrame parent, String title){
         dlg = new JDialog(parent, title, true);
         dlg.setLocationRelativeTo(parent);
-        dlg.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
+        dlg.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         dlg.setResizable(false);
         dlg.getContentPane().setLayout(new BorderLayout());
         dlg.getContentPane().add(mainPane, BorderLayout.CENTER);
@@ -157,7 +158,8 @@ class MyCanvas extends Canvas {
 	
 //*****************************************************************************
 	
-    public void paint(Graphics g) {
+    @Override
+	public void paint(Graphics g) {
         Graphics2D g2 = (Graphics2D)g;
         drawHere = g2.getClipBounds();
         g2.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -203,13 +205,14 @@ class MyCanvas extends Canvas {
 //*****************************************************************************
 	
     public Point getCenter() {
-        Point p = new Point((int)(drawHere.width/2), (int)(drawHere.height/2));
+        Point p = new Point((drawHere.width/2), (drawHere.height/2));
         return p;
     }
 	
 //*****************************************************************************
 	
-    public Dimension getSize() {
+    @Override
+	public Dimension getSize() {
         return super.getSize();
     }
 	

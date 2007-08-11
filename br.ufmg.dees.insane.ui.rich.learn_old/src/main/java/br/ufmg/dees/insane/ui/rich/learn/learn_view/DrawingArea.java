@@ -170,6 +170,7 @@ public class DrawingArea extends PrintableGridCanvas {
         this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
     }
 	
+	@Override
 	public void recompose() {
 		try {
 			view.getController().compose();
@@ -180,6 +181,7 @@ public class DrawingArea extends PrintableGridCanvas {
 		this.repaint();
 	}
 		
+	@Override
 	public void paintComponent(Graphics g) {
 		
 		super.paintComponent(g);
@@ -202,7 +204,8 @@ public class DrawingArea extends PrintableGridCanvas {
      *
      * @param e The mouse event.
      */
-    public void mouseMoved(MouseEvent e) {
+    @Override
+	public void mouseMoved(MouseEvent e) {
 		super.mouseMoved(e);
 		if (isRepainting()) {
 			repaint();

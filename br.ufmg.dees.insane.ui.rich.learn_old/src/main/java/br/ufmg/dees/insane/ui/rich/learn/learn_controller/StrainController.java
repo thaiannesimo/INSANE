@@ -73,7 +73,8 @@ public class StrainController extends LearnController {
     public StrainController() {
     }
     
-    public void setModel(FemModel newModel) {
+    @Override
+	public void setModel(FemModel newModel) {
         this.model = newModel;
     }
 
@@ -81,7 +82,8 @@ public class StrainController extends LearnController {
         this.view = newView;
     }
     
-    public void draw(Graphics2D g) {
+    @Override
+	public void draw(Graphics2D g) {
         super.draw(g);
         //Draws the gauss Marks
 		Draw draw;
@@ -99,7 +101,8 @@ public class StrainController extends LearnController {
 		}
     }
     
-    public void select(Point p) {
+    @Override
+	public void select(Point p) {
 		Draw draw;
 		int index;
 		ListIterator pts = gaussMarks.listIterator();
@@ -127,7 +130,8 @@ public class StrainController extends LearnController {
         
 	}
     
-    public void selectAll() {
+    @Override
+	public void selectAll() {
         Draw draw;
 		selection.clear();
 		ListIterator pts = gaussMarks.listIterator();
@@ -141,7 +145,8 @@ public class StrainController extends LearnController {
         
 	}
     
-    public void unSelectAll() {
+    @Override
+	public void unSelectAll() {
         Draw draw;
 		selection.clear();
 		ListIterator pts = gaussMarks.listIterator();
@@ -151,7 +156,8 @@ public class StrainController extends LearnController {
         }
 	}
     
-    public boolean isSelected() {
+    @Override
+	public boolean isSelected() {
         Draw draw;
         ListIterator pts = gaussMarks.listIterator();
         while (pts.hasNext()) {
@@ -163,7 +169,8 @@ public class StrainController extends LearnController {
         return false;
   }
     
-    public void compose() {
+    @Override
+	public void compose() {
         this.removeAll();
         super.compose();
         //Compose the Gauss Point marks for parametric elements

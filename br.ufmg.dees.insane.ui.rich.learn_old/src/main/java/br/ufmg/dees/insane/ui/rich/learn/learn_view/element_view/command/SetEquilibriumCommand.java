@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.element_view.command;
 
-import java.awt.Component;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -39,7 +38,6 @@ import br.ufmg.dees.insane.model.disc.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.model.disc.node.Node;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.NewMatrixViewTableDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.TabbedDialog;
@@ -88,9 +86,9 @@ public class SetEquilibriumCommand implements Command {
         
         
 		 //dialogo for�as nodais
-		((Controller)parent.getView().getController()).getDriver().numberElementEquations();
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
-		int lines = ((Element)fmodel.getElementsList().get(0)).globalEquivalentForceVector().getSize();
+		(parent.getView().getController()).getDriver().numberElementEquations();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
+		int lines = (fmodel.getElementsList().get(0)).globalEquivalentForceVector().getSize();
 		
 		ArrayList sel = this.parent.getView().getController().getSelection();
 				
@@ -179,7 +177,7 @@ public class SetEquilibriumCommand implements Command {
 			dlgP = new NewMatrixViewTableDialog("End Forces Vector",lines,1,p);
 			
 			EquilibriumPanel f = new EquilibriumPanel(2,7,1,dlgK,"k * ",dlgD,"d - ",dlgF, "fe", dlgP,"p = ");
-			dialog.addTab(elm.getLabel(), (Component)f);
+			dialog.addTab(elm.getLabel(), f);
 
 		}
 		

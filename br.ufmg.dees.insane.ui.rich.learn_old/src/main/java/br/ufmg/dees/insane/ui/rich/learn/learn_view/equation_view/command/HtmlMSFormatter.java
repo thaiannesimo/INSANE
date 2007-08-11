@@ -34,7 +34,8 @@ public class HtmlMSFormatter extends MatrixSystemFormatter {
         colLabels = rowLabels;
     }
     
-    public String format() {
+    @Override
+	public String format() {
         StringBuffer str = new StringBuffer("<HTML>");
         
         str.append("<HEAD>");

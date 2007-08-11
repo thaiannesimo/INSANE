@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.CrackGrowthDirectionLaw;
@@ -636,11 +637,10 @@ public class CrackTip extends EnrichmentItem {
 //	}
 	
 	@Override
-	@SuppressWarnings("unchecked")
 	public void updateEnrichment(XFemModel model) {
 		// TODO Auto-generated method stub
 		
-		ListIterator elements = model.getElementsList().listIterator();
+		ListIterator<Element> elements = model.getElementsList().listIterator();
 		while(elements.hasNext()){
 			XFEMElement element = (XFEMElement) elements.next();
 			element.reinitializeStateOfElement();
@@ -695,10 +695,10 @@ public class CrackTip extends EnrichmentItem {
 
 				IPoint3d p = new IPoint3d( Math.floor(x*1e6+0.5)/1e6 , Math.floor(y*1e6+0.5)/1e6 );
 
-				ListIterator i = newSplitElems.listIterator();
+				ListIterator<XFEMElement> i = newSplitElems.listIterator();
 				found = false;
 				while((!found) && (i.hasNext())){
-					XFEMElement e = (XFEMElement) i.next();
+					XFEMElement e = i.next();
 					if(e.isOnEdge(p)){
 						newTipElem = e;
 						found = true;

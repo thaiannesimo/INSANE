@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTableDialog;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -66,7 +65,7 @@ public class SetModelStiffnessCommand implements Command {
 		
 		//Driver
 		fmodel = parent.getView().getController().getModel();	
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
 		
 		//Number Format
 		DecimalFormat fmt = new DecimalFormat();
@@ -76,9 +75,9 @@ public class SetModelStiffnessCommand implements Command {
         fmt.applyPattern("0.000E00");
         
 		//Create the Stiffness Matrix for each element
-		((Controller)parent.getView().getController()).getDriver().numberElementEquations();
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
-		MatrixViewTableDialog dlg = new MatrixViewTableDialog("Element Global Stiffness Matrix", ((Element)fmodel.getElementsList().get(0)).globalStiffnessMatrix().getNumRow());
+		(parent.getView().getController()).getDriver().numberElementEquations();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
+		MatrixViewTableDialog dlg = new MatrixViewTableDialog("Element Global Stiffness Matrix", (fmodel.getElementsList().get(0)).globalStiffnessMatrix().getNumRow());
 		ArrayList sel = this.parent.getView().getController().getSelection();
 		if(sel.size()==0) parent.getView().getController().selectAll();
 		ListIterator selLI = sel.listIterator();
@@ -105,12 +104,12 @@ public class SetModelStiffnessCommand implements Command {
 		
 		
 		//Create the Stiffness Matrix for model
-		IMatrix kmG = ((Controller)parent.getView().getController()).getDriver().fullStiffnessMatrix();
+		IMatrix kmG = (parent.getView().getController()).getDriver().fullStiffnessMatrix();
 		kmGButtons= new CmdButton[kmG.getNumRow()][kmG.getNumCol()];
 		MatrixViewTableDialog dlg1 = new MatrixViewTableDialog("Model Global Stiffness Matrix", kmG.getNumRow());		
 		
 		String[] colNames = new String[kmG.getNumCol()];
-		int [] eqs = ((Controller)parent.getView().getController()).getDriver().getNodeEquations();
+		int [] eqs = (parent.getView().getController()).getDriver().getNodeEquations();
 		for(int k=0; k< eqs.length; k++){
 			colNames[k] = ""+eqs[k];}
 		

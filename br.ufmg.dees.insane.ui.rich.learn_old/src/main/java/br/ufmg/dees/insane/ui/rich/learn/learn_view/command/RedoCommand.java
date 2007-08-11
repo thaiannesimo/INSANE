@@ -72,7 +72,7 @@ public class RedoCommand implements Command {
     public void execute() {
         int index = redoList.size() - 1;
         if (index >= 0) {
-            Command cmd = (Command)redoList.get(index);
+            Command cmd = redoList.get(index);
             parent.getView().addToUndo(cmd);
             cmd.redo();
             redoList.remove(index);

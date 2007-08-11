@@ -58,11 +58,12 @@ public class JanelaTPGUI2 extends JFrame{
 	Dimension d = tk.getScreenSize();
 	int screenHeight=d.height;
 	int screenWidth=d.width;
-	int frameWidth=(int)8*screenWidth/10;
-	int frameHeight=(int)8*screenHeight/10;
+	int frameWidth=8*screenWidth/10;
+	int frameHeight=8*screenHeight/10;
 	setSize(frameWidth,frameHeight); 
 	addWindowListener(new WindowAdapter()
-	    { public void windowClosing(WindowEvent e)
+	    { @Override
+		public void windowClosing(WindowEvent e)
 	    { this.windowClosed(e);
 	    }
 	    } );		
@@ -87,11 +88,12 @@ public class JanelaTPGUI2 extends JFrame{
 	Dimension d = tk.getScreenSize();
 	int screenHeight=d.height;
 	int screenWidth=d.width;
-	int frameWidth=(int)8*screenWidth/10;
-	int frameHeight=(int)8*screenHeight/10;
+	int frameWidth=8*screenWidth/10;
+	int frameHeight=8*screenHeight/10;
 	setSize(frameWidth,frameHeight); 
 	addWindowListener(new WindowAdapter()
-	    { public void windowClosing(WindowEvent e)
+	    { @Override
+		public void windowClosing(WindowEvent e)
 	    { this.windowClosed(e);
 	    }
 	    } );		

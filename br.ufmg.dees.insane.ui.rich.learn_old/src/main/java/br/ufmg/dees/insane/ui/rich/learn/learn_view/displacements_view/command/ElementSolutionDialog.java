@@ -111,7 +111,7 @@ public class ElementSolutionDialog {
 			String[] colNames = new String[N.getNumCol()];
 			cont =0;
 			for(int l=0; l<pelm.getIncidence().size(); l++){
-			    String node = ((Node)pelm.getIncidence().get(l)).getLabel();
+			    String node = (pelm.getIncidence().get(l)).getLabel();
 			    colNames[cont] = node;
 			    colNames[cont+1] = node;
 			    cont+=ngdl;

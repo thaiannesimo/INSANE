@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.model.disc.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.model.disc.node.Node;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTableDialog;
 import br.ufmg.dees.insane.util.IVector;
@@ -68,7 +67,7 @@ public class SetModelNodalForcesCommand implements Command {
 		
 		//Driver
 		fmodel = parent.getView().getController().getModel();	
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
 		AnalysisModel anl = fmodel.getGlobalAnalysisModel();
 		
 		//Number Format
@@ -79,9 +78,9 @@ public class SetModelNodalForcesCommand implements Command {
         fmt.applyPattern("0.000E00");
         
 		//Create the Nodal vector for each element
-        ((Controller)parent.getView().getController()).getDriver().numberElementEquations();
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
-		int lines = ((Element)fmodel.getElementsList().get(0)).globalEquivalentForceVector().getSize();
+        (parent.getView().getController()).getDriver().numberElementEquations();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
+		int lines = (fmodel.getElementsList().get(0)).globalEquivalentForceVector().getSize();
 		MatrixViewTableDialog dlg = new MatrixViewTableDialog("Element Nodal Forces Vector",lines);
 		ArrayList sel = this.parent.getView().getController().getSelection();
 		ListIterator selLI = sel.listIterator();
@@ -118,11 +117,11 @@ public class SetModelNodalForcesCommand implements Command {
 		}
 		
 		//Create the Nodal vector for model
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
-		IVector fm = ((Controller)parent.getView().getController()).getDriver().fullEquivalentForceVector();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
+		IVector fm = (parent.getView().getController()).getDriver().fullEquivalentForceVector();
 		MatrixViewTableDialog dlg1 = new MatrixViewTableDialog("Model Global Nodal Forces Vector", fm.getSize());
 		nGButtons = new CmdButton[fm.getSize()][1];
-		int [] eqs = ((Controller)parent.getView().getController()).getDriver().getNodeEquations();
+		int [] eqs = (parent.getView().getController()).getDriver().getNodeEquations();
 		
 		String[] colNames = new String[1];
 		for(int k=0; k<1; k++)

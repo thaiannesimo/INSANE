@@ -33,7 +33,6 @@ import java.awt.Rectangle;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.text.ParseException;
 
@@ -179,7 +178,7 @@ public class Transform {
 	
     /**Sets the number formater*/
     private void setUpFormat() {
-        form = (DecimalFormat)NumberFormat.getNumberInstance();
+        form = NumberFormat.getNumberInstance();
         form.setMaximumFractionDigits(precision);
     }
 	

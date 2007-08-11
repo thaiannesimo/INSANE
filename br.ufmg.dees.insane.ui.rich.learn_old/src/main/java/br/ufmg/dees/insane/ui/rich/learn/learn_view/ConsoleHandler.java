@@ -80,7 +80,7 @@ public class ConsoleHandler extends KeyAdapter implements ActionListener {
 	* @param parent The parent Interface.
 	*/
 	public ConsoleHandler(LearnInterface parent) {
-		this.parent = (LearnInterface)parent;
+		this.parent = parent;
 		this.setToCommandMode();
 	}
 	
@@ -102,7 +102,7 @@ public class ConsoleHandler extends KeyAdapter implements ActionListener {
 			//Converts the command to up case and stores it into str
 			str = evt.getActionCommand().toUpperCase();
 			
-			if (str.equals("CLEAR")) {parent.getConsolePanel().clear(); cmd = (Command) new DoesNothingCommand();}
+			if (str.equals("CLEAR")) {parent.getConsolePanel().clear(); cmd = new DoesNothingCommand();}
 			else if (str.equals("REDRAW")) {cmd = new RedrawCommand(parent);}
 						
 			//Commands for StateButtons
@@ -174,15 +174,16 @@ public class ConsoleHandler extends KeyAdapter implements ActionListener {
 	/** Method to treat events from a key.
 	*@param evt The key event to be treated;
 	*/
+	@Override
 	public void keyReleased(KeyEvent evt) {
 		Console cons = parent.getConsolePanel();
 		if (evt.getKeyCode() == KeyEvent.VK_DOWN) {
 			if (counter > 0) {counter--;}
-			str = (String) cons.getHistory().get(counter);
+			str = cons.getHistory().get(counter);
 			cons.setPromptText(str);
 		} else if (evt.getKeyCode() == KeyEvent.VK_UP) {
 			if (counter < cons.getHistory().size()-1) {counter++;}
-			str = (String) cons.getHistory().get(counter);
+			str = cons.getHistory().get(counter);
 			cons.setPromptText(str);
 		} else if (evt.getKeyCode() == KeyEvent.VK_ESCAPE) {
 			cmd = new RedrawCommand(parent);

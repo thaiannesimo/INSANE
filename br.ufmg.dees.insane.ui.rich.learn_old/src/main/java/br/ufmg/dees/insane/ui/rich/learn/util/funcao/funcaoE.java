@@ -32,6 +32,7 @@ public class funcaoE implements Funcao{
 	
 	/** Retorna uma String formatada da função
 	 * @return uma String formatada da função F(x)=2*x^4+24x^3+61x^2-16x+1 */
+	@Override
 	public String toString() {	  
 	  String res = "F(x)=2*x^4+24x^3+61x^2-16x+1";	       
 	  return res;

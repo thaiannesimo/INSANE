@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.draw.GaussPointDraw;
 import br.ufmg.dees.insane.model.disc.element.ParametricElement;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.model.disc.integrationpoint.IntegrationPoint;
-import br.ufmg.dees.insane.model.disc.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTableDialog;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -92,7 +91,7 @@ public class MatricialShapeDialog {
 			String[] colNames = new String[N.getNumCol()];
 			int cont =0;
 			for(int l=0; l<pelm.getIncidence().size(); l++){
-			    String node = ((Node)pelm.getIncidence().get(l)).getLabel();
+			    String node = (pelm.getIncidence().get(l)).getLabel();
 			    colNames[cont] = node;
 			    colNames[cont+1] = node;
 			    cont+=ngdl;

@@ -35,6 +35,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.ScrollPaneConstants;
 
 public class Console extends JPanel {
 	
@@ -66,7 +67,7 @@ public class Console extends JPanel {
 		output = new JTextArea(2, 120);
 		output.setLineWrap(true);
 		output.setEditable(false);
-		JScrollPane scroller = new JScrollPane(output, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+		JScrollPane scroller = new JScrollPane(output, ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 		this.add(BorderLayout.NORTH, scroller);
 		
 		this.setBorder(BorderFactory.createEmptyBorder(2,3,1,3));
@@ -117,6 +118,7 @@ public class Console extends JPanel {
 	
 //*****************************************************************************
 	
+	@Override
 	public void requestFocus() {
 		prompt.requestFocus();
 	}
@@ -126,7 +128,7 @@ public class Console extends JPanel {
 	public void addToHistory(String str) {
 		if (history.size() == 0) {history.add(0, str);}
 		else {
-			String str2 = (String) history.get(0);
+			String str2 = history.get(0);
 			if (!str.equals(str2)) {history.add(0, str);}
 			}
 	}
@@ -140,7 +142,7 @@ public class Console extends JPanel {
 //*****************************************************************************
 	
 	public String getLastCommand() {
-		String str = (String) this.getHistory().get(0);
+		String str = this.getHistory().get(0);
 		return str;
 	}
 	

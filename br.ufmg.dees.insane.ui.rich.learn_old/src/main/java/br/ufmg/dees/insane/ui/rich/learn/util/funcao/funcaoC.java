@@ -31,6 +31,7 @@ public class funcaoC implements Funcao{
 	
 	/** Retorna uma String formatada da função
 	 * @return uma String formatada da função F(x)=1/x-tan(x) */
+	@Override
 	public String toString() {	  
 	  String res = "F(x)=tan(x)-x";	       
 	  return res;

@@ -33,7 +33,6 @@ import java.util.ArrayList;
 import javax.swing.JFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 
 /**
@@ -67,7 +66,7 @@ public class SetNodeByNodeEquationsCommand implements Command{
 	
     	//StructuralMech sm = new StructuralMech();
     	//sm.setFemModel(parent.getView().getController().getModel());
-		((Controller)parent.getView().getController()).getDriver().numberNodeByNodeEquations(nds);
+		(parent.getView().getController()).getDriver().numberNodeByNodeEquations(nds);
 		parent.getView().getController().compose();
 		parent.getView().getController().selectAll();
 		parent.getView().getDrawingArea().repaint();

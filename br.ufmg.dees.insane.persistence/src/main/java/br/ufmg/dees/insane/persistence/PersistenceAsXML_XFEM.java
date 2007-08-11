@@ -2731,9 +2731,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			elmModel.appendChild(elmMaterialList);
 
 			// Creating DOM elements "Material"
-			ListIterator materials = model.getMaterialsList().listIterator();
+			ListIterator<Material> materials = model.getMaterialsList().listIterator();
 			while (materials.hasNext()) {
-				material = (Material) materials.next();
+				material = materials.next();
 				org.w3c.dom.Element elmMaterial = doc.createElement("Material");
 				elmMaterial.setAttribute("class", "" + material.getClass().getSimpleName());
 				elmMaterial.setAttribute("label", "" + material.getLabel());
@@ -2954,20 +2954,20 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			elmModel.appendChild(elmDegenerationList);
 			
 			// Creating DOM elements "Degeneration"
-			ListIterator dgns = model.getDegenerationsList().listIterator();
+			ListIterator<Degeneration> dgns = model.getDegenerationsList().listIterator();
 			while (dgns.hasNext()) {
 			    	
-				dg = (Degeneration) dgns.next();
+				dg = dgns.next();
 				org.w3c.dom.Element elmDegeneration = doc.createElement("Degeneration");
 				elmDegeneration.setAttribute("class", "" + dg.getClass().getSimpleName());
 				elmDegeneration.setAttribute("label", "" + dg.getOriginalLabel());
 				elmDegenerationList.appendChild(elmDegeneration);
 
 				// Creating DOM elements "DegenerationPoint"
-				ListIterator pnts = dg.getMaterialPoints().listIterator();
+				ListIterator<MaterialPoint> pnts = dg.getMaterialPoints().listIterator();
 				int k = 1;
 				while (pnts.hasNext()) {
-					degenerationPoint = (MaterialPoint) pnts.next();
+					degenerationPoint = pnts.next();
 
 					org.w3c.dom.Element elmDegenerationPoint = doc.createElement("DegenerationPoint");
 					elmDegenerationPoint.setAttribute("SectionCoord", "" + (String.valueOf(fmt.format(degenerationPoint.getPoint().y))) + " " + (String.valueOf(fmt.format(degenerationPoint.getPoint().z))));
@@ -3126,9 +3126,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			elmModel.appendChild(elmNodeList);
 
 			// Creating DOM elements "Node"
-			ListIterator nodes = model.getNodesList().listIterator();
+			ListIterator<Node> nodes = model.getNodesList().listIterator();
 			while (nodes.hasNext()) {
-				node = (Node) nodes.next();
+				node = nodes.next();
 				org.w3c.dom.Element elmNode = doc.createElement("Node");
 				elmNode.setAttribute("label", "" + node.getLabel());
 				elmNodeList.appendChild(elmNode);
@@ -3224,8 +3224,8 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				if(model instanceof XFemModel){
 					
 					//XFEMElementNode xfemElmNode = ((XFemModel)model).getXFEMElmNodeLabel(node.getLabel());
-					HashMap hm1 = node.getNodeValues();
-					HashMap hm2 = (HashMap) hm1.get("XFEM_NODE_VALUES");
+					HashMap<String, Object> hm1 = node.getNodeValues();
+					HashMap<Object, Object> hm2 = (HashMap<Object, Object>) hm1.get("XFEM_NODE_VALUES");
 					Boolean value1 = (Boolean) hm2.get("IS_ENRICHED");
 					
 					// Creating DOM elements "IsEnriched"
@@ -3238,12 +3238,12 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						// Creating DOM elements "IsEnrichedWith"
 						org.w3c.dom.Element elmIsEnrichedWith = doc.createElement("IsEnrichedWith");
 						elmIsEnrichedWith.appendChild(doc.createTextNode(" "));
-						HashMap hm3 = node.getNodeValues();
-						HashMap hm4 = (HashMap) hm3.get("XFEM_NODE_VALUES");
+						HashMap<String, Object> hm3 = node.getNodeValues();
+						HashMap<Object, Object> hm4 = (HashMap<Object, Object>) hm3.get("XFEM_NODE_VALUES");
 						ArrayList<EnrichmentItem> value2 = (ArrayList<EnrichmentItem>) hm4.get("ENRICHMENT_ITEM_LIST_OF_NODE");
-						ListIterator enrItemsOfNode = value2.listIterator();
+						ListIterator<EnrichmentItem> enrItemsOfNode = value2.listIterator();
 						while(enrItemsOfNode.hasNext()){
-							EnrichmentItem eItem = (EnrichmentItem) enrItemsOfNode.next();
+							EnrichmentItem eItem = enrItemsOfNode.next();
 							elmIsEnrichedWith.appendChild(doc.createTextNode(String.valueOf(eItem.getLabel())));
 							elmIsEnrichedWith.appendChild(doc.createTextNode(" "));
 						}
@@ -3263,9 +3263,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			elmModel.appendChild(elmElementList);
 
 			// Creating DOM elements "Element"
-			ListIterator elms = model.getElementsList().listIterator();
+			ListIterator<Element> elms = model.getElementsList().listIterator();
 			while (elms.hasNext()) {
-				elm = (Element) elms.next();
+				elm = elms.next();
 				org.w3c.dom.Element elmElement = doc.createElement("Element");
 				if (elm instanceof FrameElement) {
 					elmElement.setAttribute("class", "" + elm.getClass().getSimpleName() + "." + elm.getShape().getClass().getSimpleName());
@@ -3277,9 +3277,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
 				// Creating DOM element "Incidence"
 				org.w3c.dom.Element elmIncidence = doc.createElement("Incidence");
-				ListIterator elementNodes = elm.getIncidence().listIterator();
+				ListIterator<ElementNode> elementNodes = elm.getIncidence().listIterator();
 				while (elementNodes.hasNext()) {
-					ElementNode en = (ElementNode) elementNodes.next();
+					ElementNode en = elementNodes.next();
 					elmIncidence.appendChild(doc.createTextNode(String.valueOf(en.getNode().getLabel())));
 					if (elementNodes.hasNext()) {
 						elmIncidence.appendChild(doc.createTextNode(" "));
@@ -3314,10 +3314,10 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
 				// Creating DOM element "ElmDegenerations"
 				org.w3c.dom.Element elmElmDegenerations = doc.createElement("ElmDegenerations");
-				ListIterator elemDgns = elm.getDegenerations().listIterator();
+				ListIterator<Degeneration> elemDgns = elm.getDegenerations().listIterator();
 				String sections = new String();
 				while (elemDgns.hasNext()) {
-					dg = (Degeneration) elemDgns.next();
+					dg = elemDgns.next();
 					sections += dg.getOriginalLabel();
 					if (elemDgns.hasNext()) {
 						sections += " ";
@@ -3355,10 +3355,10 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmElement.appendChild(elmElmDegenerationList);
 					
 					// Creating DOM elements "ElmDegeneration"
-					ListIterator elemDgns2 = elm.getDegenerations().listIterator();
+					ListIterator<Degeneration> elemDgns2 = elm.getDegenerations().listIterator();
 					while (elemDgns2.hasNext()) {
 	
-						dg = (Degeneration) elemDgns2.next();
+						dg = elemDgns2.next();
 	
 						if (!(dg instanceof PrescribedDegeneration)) {
 	
@@ -3414,9 +3414,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							elmElmDegeneration.appendChild(MPDualIntVarLabels);
 	
 							// Creating DOM elements "SectionPoint"
-							ListIterator pnts = dg.getMaterialPoints().listIterator();
+							ListIterator<MaterialPoint> pnts = dg.getMaterialPoints().listIterator();
 							while (pnts.hasNext()) {
-								elemDegenerationPoint = (MaterialPoint) pnts.next();
+								elemDegenerationPoint = pnts.next();
 								org.w3c.dom.Element elmSectionPoint = doc.createElement("SectionPoint");
 								elmSectionPoint.setAttribute("label", "" + elemDegenerationPoint.getLabel());
 								elmElmDegeneration.appendChild(elmSectionPoint);
@@ -3467,9 +3467,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				elmModel.appendChild(elmGeometryEntityList);
 				
 				//Creating DOM elements "GeometryEntity"
-				ListIterator geoEntities = ((XFemModel)model).getGeoEntityList().listIterator();
+				ListIterator<GeometryEntity> geoEntities = ((XFemModel)model).getGeoEntityList().listIterator();
 				while (geoEntities.hasNext()) {
-					GeometryEntity geoEntity = (GeometryEntity) geoEntities.next();
+					GeometryEntity geoEntity = geoEntities.next();
 					org.w3c.dom.Element elmGeometryEntity = doc.createElement("GeometryEntity");
 					if (geoEntity instanceof PiecewiseLinear) {
 						elmGeometryEntity.setAttribute("class", "" + geoEntity.getClass().getSimpleName());
@@ -3485,9 +3485,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						//Creating DOM elements "Vertices"
 						org.w3c.dom.Element elmVertices = doc.createElement("Vertices");
 						elmVertices.appendChild(doc.createTextNode(" "));
-						ListIterator pwLinearVertices = ((PiecewiseLinear)geoEntity).getVertexList().listIterator();
+						ListIterator<Vertex> pwLinearVertices = ((PiecewiseLinear)geoEntity).getVertexList().listIterator();
 						while(pwLinearVertices.hasNext()){
-							geoEntityVertex = (Vertex) pwLinearVertices.next();
+							geoEntityVertex = pwLinearVertices.next();
 							elmVertices.appendChild(doc.createTextNode(String.valueOf(geoEntityVertex.getLabel())));
 							elmVertices.appendChild(doc.createTextNode(" "));
 						}
@@ -3510,9 +3510,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				elmModel.appendChild(elmEnrichmentItemList);
 				
 				//Creating DOM elements "EnrichmentItem"
-				ListIterator enrItems = ((XFemModel)model).getEnrichmentItemList().listIterator();
+				ListIterator<EnrichmentItem> enrItems = ((XFemModel)model).getEnrichmentItemList().listIterator();
 				while (enrItems.hasNext()) {
-					enrItem = (EnrichmentItem) enrItems.next();
+					enrItem = enrItems.next();
 					org.w3c.dom.Element elmEnrichmentItem = doc.createElement("EnrichmentItem");
 					if (enrItem instanceof CrackInterior) {
 						elmEnrichmentItem.setAttribute("class", "" + enrItem.getClass().getSimpleName());
@@ -3532,9 +3532,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					//Creating DOM element "InteractedElements"
 					org.w3c.dom.Element elmInteractedElements = doc.createElement("InteractedElements");
 					elmInteractedElements.appendChild(doc.createTextNode(" "));
-					ListIterator interacElms = enrItem.getInteractedElements().listIterator();
+					ListIterator<XFEMElement> interacElms = enrItem.getInteractedElements().listIterator();
 					while(interacElms.hasNext()){
-						XFEMElement e = (XFEMElement) interacElms.next();
+						XFEMElement e = interacElms.next();
 						elmInteractedElements.appendChild(doc.createTextNode(String.valueOf(e.getLabel())));
 						elmInteractedElements.appendChild(doc.createTextNode(" "));
 					}
@@ -3549,9 +3549,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						//Creating DOM elements "Tip"
 						org.w3c.dom.Element elmTip = doc.createElement("Tip");
 						elmMyTips.appendChild(elmTip);
-						ListIterator tips = ((CrackInterior)enrItem).getMyTips().listIterator();
+						ListIterator<CrackTip> tips = ((CrackInterior)enrItem).getMyTips().listIterator();
 						while(tips.hasNext()){
-							CrackTip tip = (CrackTip) tips.next();
+							CrackTip tip = tips.next();
 							fmt.applyPattern("0.000E00");
 							elmTip.appendChild(doc.createTextNode(String.valueOf(fmt.format(tip.getTip().getCoordinates(0)))));
 							elmTip.appendChild(doc.createTextNode(" "));
@@ -3628,9 +3628,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				// Creating DOM element "EnrichedNodesList"
 				org.w3c.dom.Element elmEnrichedNodesList = doc.createElement("EnrichedNodesList");
 				elmEnrichedNodesList.appendChild(doc.createTextNode(" "));
-				ListIterator enrichedNds = ((XFemModel)model).getEnrichedNodesList().listIterator();
+				ListIterator<XFEMElementNode> enrichedNds = ((XFemModel)model).getEnrichedNodesList().listIterator();
 				while(enrichedNds.hasNext()){
-					XFEMElementNode nd = (XFEMElementNode) enrichedNds.next();
+					XFEMElementNode nd = enrichedNds.next();
 					elmEnrichedNodesList.appendChild(doc.createTextNode(String.valueOf(nd.getLabel())));
 					elmEnrichedNodesList.appendChild(doc.createTextNode(" "));
 				}
@@ -3645,10 +3645,10 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			org.w3c.dom.Element elmLoadingList = doc.createElement("LoadingList");
 			root.appendChild(elmLoadingList);
 
-			ListIterator loadings = model.getLoadingList().listIterator();
+			ListIterator<Loading> loadings = model.getLoadingList().listIterator();
 			while (loadings.hasNext()) {
 
-				loading = (Loading) loadings.next();
+				loading = loadings.next();
 
 				// Creating DOM element "Loading"
 				org.w3c.dom.Element elmLoading = doc.createElement("Loading");
@@ -3685,20 +3685,20 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			org.w3c.dom.Element elmLoadCombinations = doc.createElement("LoadCombinations");
 			root.appendChild(elmLoadCombinations);
 
-			ListIterator lcombs = model.getLoadCombinationsList().listIterator();
+			ListIterator<LoadCombination> lcombs = model.getLoadCombinationsList().listIterator();
 			while (lcombs.hasNext()) {
 
-				lcomb = (LoadCombination) lcombs.next();
+				lcomb = lcombs.next();
 
 				// Creating DOM element "LoadCombination"
 				org.w3c.dom.Element elmLoadCombination = doc.createElement("LoadCombination");
 				elmLoadCombination.setAttribute("label", "" + lcomb.getLabel());
 				elmLoadCombinations.appendChild(elmLoadCombination);
 
-				ListIterator loadCases = lcomb.getLoadCasesList().listIterator();
+				ListIterator<LoadCase> loadCases = lcomb.getLoadCasesList().listIterator();
 				while (loadCases.hasNext()) {
 
-					loadcase = (LoadCase) loadCases.next();
+					loadcase = loadCases.next();
 
 					fmt.applyPattern("0.000E00");
 					// Creating DOM element "LoadCase"

@@ -57,7 +57,8 @@ public class HtmlMSFormatter extends MatrixSystemFormatter {
         //colLabels = rowLabels;
     }
     
-    public String format() {
+    @Override
+	public String format() {
         StringBuffer str = new StringBuffer("<HTML>");
         
         str.append("<HEAD>");
@@ -121,7 +122,7 @@ public class HtmlMSFormatter extends MatrixSystemFormatter {
             }
             str.append("<TD WIDTH=1 BGCOLOR=#000000>");
             str.append("</TD>");
-            if ((int)rows/2 == i) {
+            if (rows/2 == i) {
                 str.append("<TD>");
                 str.append("<FONT SIZE='-1' COLOR=#000000 FACE='Arial, Helvetica'><B> x </B></FONT>");
                 str.append("</TD>");
@@ -136,7 +137,7 @@ public class HtmlMSFormatter extends MatrixSystemFormatter {
             str.append("</TD>");
             str.append("<TD WIDTH=1 BGCOLOR=#000000>");
             str.append("</TD>");
-            if ((int)rows/2 == i) {
+            if (rows/2 == i) {
                 str.append("<TD>");
                 str.append("<FONT SIZE='-1' COLOR=#000000 FACE='Arial, Helvetica'><B> = </B></FONT>");
                 str.append("</TD>");

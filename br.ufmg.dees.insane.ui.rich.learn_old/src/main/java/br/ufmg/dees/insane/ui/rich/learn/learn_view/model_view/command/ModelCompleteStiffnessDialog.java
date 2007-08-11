@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.model_view.command;
 import java.awt.Color;
 
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.OutputTableDialog;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -52,8 +51,8 @@ public class ModelCompleteStiffnessDialog {
 	 */
 	public ModelCompleteStiffnessDialog(LearnInterface parent) {
 		fmodel = parent.getView().getController().getModel();	
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
-		IMatrix km = ((Controller)parent.getView().getController()).getDriver().fullStiffnessMatrix();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
+		IMatrix km = (parent.getView().getController()).getDriver().fullStiffnessMatrix();
 			
 		double[][] kMatrix = new double[km.getNumRow()][km.getNumCol()];
 		for(int i =0; i< km.getNumRow(); i++)

@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.model_view.command;
 
 import java.awt.Color;
 
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.OutputTableDialog;
 import br.ufmg.dees.insane.util.IVector;
@@ -52,8 +51,8 @@ public class ModelReduceForcesDialog {
 		
 		//StructuralMech sm = new StructuralMech();
     	//sm.setFemModel(fmodel);
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
-		IVector fm = ((Controller)parent.getView().getController()).getDriver().reducedEquivalentForceVector();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
+		IVector fm = (parent.getView().getController()).getDriver().reducedEquivalentForceVector();
 			
 		double[][] fVector = new double[fm.getSize()][1];
 		for(int i =0; i< fm.getSize(); i++)

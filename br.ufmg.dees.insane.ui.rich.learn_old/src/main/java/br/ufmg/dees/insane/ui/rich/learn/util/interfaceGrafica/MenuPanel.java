@@ -453,8 +453,8 @@ ActionListener, DocumentListener,TableModelListener
 	    int column = e.getColumn();
 	    MyTableModel model = (MyTableModel)e.getSource();	    
 	    Object data = model.getValueAt(row, column);
-	    if (model==tabelaModeloA)matrizA[row][column-1]=(Double)data;	      
-	    if (model==tabelaModeloB)matrizB[row][column-1]=(Double)data;	      
+	    if (model==tabelaModeloA)matrizA[row][column-1]=data;	      
+	    if (model==tabelaModeloB)matrizB[row][column-1]=data;	      
 	    //quadroRes.setText(txt);
 	    calcula();
 	  }
@@ -506,7 +506,7 @@ public Object[][] inicializaMatriz(double va){
   Double valor=new Double(va);
   Object[][] mat=new Object[ordem][ordem];
   for (int i=0;i<ordem;i++){
-    for (int j=0;j<ordem;j++)mat[i][j]=(Object)valor;
+    for (int j=0;j<ordem;j++)mat[i][j]=valor;
   }
   return mat;  
 }
@@ -518,7 +518,7 @@ public Object[][] inicializaVetor(double va){
   Double valor=new Double(va);
   Object[][] mat=new Object[ordem][1];
   for (int i=0;i<ordem;i++){
-    mat[i][0]=(Object)valor;
+    mat[i][0]=valor;
   }
   return mat;  
 }

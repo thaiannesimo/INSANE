@@ -942,20 +942,20 @@ public class  LearnController implements Controller{
 						double cos2 = (fn.getCoord().x - in.getCoord().x) / felm.getLength();
 						double sin2 = (fn.getCoord().y - in.getCoord().y) / felm.getLength();
 						
-						double d1 = ((PointForce)force.getPointForcesList().get(0)).getCoord().x;
-						double d2 = ((PointForce)force.getPointForcesList().get(1)).getCoord().x;
+						double d1 = (force.getPointForcesList().get(0)).getCoord().x;
+						double d2 = (force.getPointForcesList().get(1)).getCoord().x;
 						double x1 = in.getCoord().x + d1*cos2;
 						double y1 = in.getCoord().y + d1*sin2;
 						double x2 = in.getCoord().x + d2*cos2;
 						double y2 = in.getCoord().y + d2*sin2;
 						
 						//Setting the values of a, b, axvalue, bxvalue, ayvalue and byvalue
-						double a = ((PointForce)force.getPointForcesList().get(0)).getCoord().x;
-						double b = ((PointForce)force.getPointForcesList().get(1)).getCoord().x;
-						double axvalue = ((PointForce)force.getPointForcesList().get(0)).getForce(0);
-						double bxvalue = ((PointForce)force.getPointForcesList().get(1)).getForce(0);
-						double ayvalue = ((PointForce)force.getPointForcesList().get(0)).getForce(1);
-						double byvalue = ((PointForce)force.getPointForcesList().get(1)).getForce(1);
+						double a = (force.getPointForcesList().get(0)).getCoord().x;
+						double b = (force.getPointForcesList().get(1)).getCoord().x;
+						double axvalue = (force.getPointForcesList().get(0)).getForce(0);
+						double bxvalue = (force.getPointForcesList().get(1)).getForce(0);
+						double ayvalue = (force.getPointForcesList().get(0)).getForce(1);
+						double byvalue = (force.getPointForcesList().get(1)).getForce(1);
 						
 						//Fx loads
 						if (axvalue != 0 || bxvalue != 0) {
@@ -1006,7 +1006,7 @@ public class  LearnController implements Controller{
 //					Adding distributed loads
 					ElementSide elmSide = new ElementSide((ParametricElement)elm);
 					elmSide.mountSide();
-					Side sd = (Side)elmSide.getSidesList().get(0);
+					Side sd = elmSide.getSidesList().get(0);
 					
 					
 					ListIterator lineForces = elm.getElmLineForcesList().listIterator();
@@ -1020,22 +1020,22 @@ public class  LearnController implements Controller{
 									
 									if (sd.getNNodes()==2){
 									
-									pf1 = (PointForce)force.getPointForcesList().get(0);
-									pf2 = (PointForce)force.getPointForcesList().get(1);
+									pf1 = force.getPointForcesList().get(0);
+									pf2 = force.getPointForcesList().get(1);
 									
 									}
 									
 									if (sd.getNNodes()==3){
 										
-										pf1 = (PointForce)force.getPointForcesList().get(0);
-										pf2 = (PointForce)force.getPointForcesList().get(2);
+										pf1 = force.getPointForcesList().get(0);
+										pf2 = force.getPointForcesList().get(2);
 										
 									}
 									
 									if (sd.getNNodes()==4){
 										
-										pf1 = (PointForce)force.getPointForcesList().get(0);
-										pf2 = (PointForce)force.getPointForcesList().get(3);
+										pf1 = force.getPointForcesList().get(0);
+										pf2 = force.getPointForcesList().get(3);
 										
 									}
 									

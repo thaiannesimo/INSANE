@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_view.command;
 
-import java.awt.Component;
 import java.awt.Dimension;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
@@ -152,7 +151,7 @@ public class SetStrainCommand implements Command, Cloneable{
 			
 			
 			HypothesisPanel f = new HypothesisPanel(2,7,1,dlg,"B * ",dlg1,"d  ",dlg2,"E = ");
-			dialog.addTab(pelm.getLabel()+"->"+ip.getLabel(), (Component)f);
+			dialog.addTab(pelm.getLabel()+"->"+ip.getLabel(), f);
 			
 		}
    
@@ -177,6 +176,7 @@ public class SetStrainCommand implements Command, Cloneable{
 //*****************************************************************************
 	
 	/** Clone method. */
+	@Override
 	public Object clone() {
 		return null;
 	}

@@ -80,7 +80,8 @@ public class DeleteCommand implements Command, Cloneable {
      */
     public void redo() {}
     
-    public Object clone() {
+    @Override
+	public Object clone() {
         try {
             DeleteCommand cmd = (DeleteCommand)super.clone();
             cmd.shps = (ArrayList)shps.clone();

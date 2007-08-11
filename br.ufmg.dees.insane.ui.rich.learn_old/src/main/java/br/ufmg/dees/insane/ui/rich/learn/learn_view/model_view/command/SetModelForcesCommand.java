@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTableDialog;
 import br.ufmg.dees.insane.util.IVector;
@@ -66,7 +65,7 @@ public class SetModelForcesCommand implements Command {
 		
 		//Driver
 		fmodel = parent.getView().getController().getModel();	
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
 		
 		//Number Format
 		DecimalFormat fmt = new DecimalFormat();
@@ -76,7 +75,7 @@ public class SetModelForcesCommand implements Command {
         fmt.applyPattern("0.000E00");
         
 		//Create the Stiffness Matrix for each element
-        MatrixViewTableDialog dlg = new MatrixViewTableDialog("Element Global Forces Vector", ((Element)fmodel.getElementsList().get(0)).globalEquivalentForceVector().getSize());
+        MatrixViewTableDialog dlg = new MatrixViewTableDialog("Element Global Forces Vector", (fmodel.getElementsList().get(0)).globalEquivalentForceVector().getSize());
 		ArrayList sel = this.parent.getView().getController().getSelection();
 		if(sel.size()==0) parent.getView().getController().selectAll();
 		ListIterator selLI = sel.listIterator();
@@ -107,11 +106,11 @@ public class SetModelForcesCommand implements Command {
 		}		
 		
 		//Create the Stiffness Matrix for model
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
-		IVector fm = ((Controller)parent.getView().getController()).getDriver().fullEquivalentForceVector();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
+		IVector fm = (parent.getView().getController()).getDriver().fullEquivalentForceVector();
 		MatrixViewTableDialog dlg1 = new MatrixViewTableDialog("Model Global Forces Vector", fm.getSize());
 		fmGButtons= new CmdButton[fm.getSize()][1];
-		int [] eqs = ((Controller)parent.getView().getController()).getDriver().getNodeEquations();
+		int [] eqs = (parent.getView().getController()).getDriver().getNodeEquations();
 		
 		String[] colNames = new String[1];
 		for(int k=0; k<1; k++)

@@ -116,7 +116,8 @@ public class ExemploJavaHelp extends JFrame implements ActionListener {
     System.exit(0); // Encerra a aplicação ao clicar no menu Arquivo/Sair
   }
   
-  public void setVisible(boolean valor) {
+  @Override
+public void setVisible(boolean valor) {
     try { // Usa o Look&Feel nativo do S.0.
       UIManager.setLookAndFeel(
           UIManager.getSystemLookAndFeelClassName());

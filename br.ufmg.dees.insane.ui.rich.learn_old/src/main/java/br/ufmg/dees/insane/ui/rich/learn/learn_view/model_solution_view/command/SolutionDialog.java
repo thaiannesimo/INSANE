@@ -37,7 +37,6 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.model.disc.node.Node;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTableDialog;
 import br.ufmg.dees.insane.util.SingularMatrixException;
@@ -74,9 +73,9 @@ public class SolutionDialog {
         
 		
 		try {
-			((Controller)parent.getView().getController()).getDriver().getFemModel().cleanResults();
+			(parent.getView().getController()).getDriver().getFemModel().cleanResults();
 			long startTime = System.currentTimeMillis();
-			((Controller)parent.getView().getController()).getDriver().analyseModel();
+			(parent.getView().getController()).getDriver().analyseModel();
 			long endTime = System.currentTimeMillis();
 			long dif = (endTime - startTime);
 			if (dif == 0) {

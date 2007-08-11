@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_view.command;
 
-import java.awt.Component;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -204,7 +203,7 @@ public class SetFrameStressCommand implements Command, Cloneable{
 					dlg2 = new NewMatrixViewTableDialog("T", Delm1.getNumRow(),Delm1.getNumCol(), T);
 					
 					HypothesisPanel f = new HypothesisPanel(2,7,1,dlg,"D * ",dlg1,"E  ",dlg2,"T = ");
-					dialog.addTab(elm.getLabel(), (Component)f);
+					dialog.addTab(elm.getLabel(), f);
 					
 	
 				}
@@ -236,6 +235,7 @@ public class SetFrameStressCommand implements Command, Cloneable{
 //*****************************************************************************
 	
 	/** Clone method. */
+	@Override
 	public Object clone() {
 		return null;
 	}

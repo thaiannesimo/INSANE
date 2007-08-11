@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_view.command;
 
-import java.awt.Component;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -189,7 +188,7 @@ public class SetFrameUCommand implements Command, Cloneable{
 				dlg2 = new NewMatrixViewTableDialog("U", N1.getNumRow(), N1.getNumCol(),u);
 					
 				HypothesisPanel f = new HypothesisPanel(1,1,1,dlg,"N * ",dlg1,"d  ",dlg2,"U = ");
-				dialog.addTab(elm.getLabel(), (Component)f);
+				dialog.addTab(elm.getLabel(), f);
 					
 	
 				}
@@ -221,6 +220,7 @@ public class SetFrameUCommand implements Command, Cloneable{
 //*****************************************************************************
 	
 	/** Clone method. */
+	@Override
 	public Object clone() {
 		return null;
 	}

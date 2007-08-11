@@ -65,7 +65,8 @@ public class NewModelFrame extends JFrame{
 	int frameHeight=500;
 	setSize(frameWidth,frameHeight); 
 	addWindowListener(new WindowAdapter()
-	    { public void windowClosing(WindowEvent e)
+	    { @Override
+		public void windowClosing(WindowEvent e)
 	    { this.windowClosed(e);
 	    }
 	    } );		
@@ -91,7 +92,8 @@ public class NewModelFrame extends JFrame{
 			int screenWidth=d.width+50;
 			setSize(screenWidth,screenHeight); 
 			addWindowListener(new WindowAdapter()
-			    { public void windowClosing(WindowEvent e)
+			    { @Override
+				public void windowClosing(WindowEvent e)
 			    { this.windowClosed(e);
 			    }
 			    } );		
@@ -116,7 +118,8 @@ public class NewModelFrame extends JFrame{
 			int screenWidth=550;
 			setSize(screenWidth,screenHeight); 
 			addWindowListener(new WindowAdapter()
-			    { public void windowClosing(WindowEvent e)
+			    { @Override
+				public void windowClosing(WindowEvent e)
 			    { this.windowClosed(e);
 			    }
 			    } );		

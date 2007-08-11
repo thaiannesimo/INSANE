@@ -81,7 +81,8 @@ public class Parametros {
   /* (non-Javadoc)
    * @see java.lang.Object#toString()
    */
-  public String toString() {
+  @Override
+public String toString() {
     DecimalFormat f = new DecimalFormat("0.00#");
     String texto="Parametros:\n";
     texto+="Xa= "+f.format(xa)+"\n";

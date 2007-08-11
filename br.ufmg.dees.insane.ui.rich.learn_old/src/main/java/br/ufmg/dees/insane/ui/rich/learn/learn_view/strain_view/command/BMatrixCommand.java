@@ -57,7 +57,7 @@ public class BMatrixCommand implements Command {
 	
 	/** Execute method. */
     public void execute() {
-    	Element elm = (Element)fmodel.getElementsList().get(0);
+    	Element elm = fmodel.getElementsList().get(0);
 		if (elm instanceof FrameElement){
 			SetFrameBMatrixCommand setPar = new SetFrameBMatrixCommand(parent);
 			parent.getView().getDrawingArea().setRightClickedCommand(setPar);

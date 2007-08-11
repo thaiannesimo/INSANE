@@ -22,7 +22,6 @@ import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.FrameDisplacementsController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.GridFrameDisplacementsController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.DrawingArea;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.IView;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnView;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
@@ -61,7 +60,7 @@ public class FrameDisplacementsView extends LearnView {
 	public FrameDisplacementsView(LearnInterface parent, FemModel m){
 	    super(parent,m);
 		super.setViewState(new LearnViewState());
-		super.setDrawingArea(new DrawingArea((IView)this));
+		super.setDrawingArea(new DrawingArea(this));
 		super.setController(new FrameDisplacementsController(this));
 		
 		
@@ -110,6 +109,7 @@ public class FrameDisplacementsView extends LearnView {
         
 	}
 	
+	@Override
 	public void init(){
 	    super.init();
 			parent.getMenuPanel().removeAll();
@@ -173,19 +173,23 @@ public class FrameDisplacementsView extends LearnView {
 			parent.repaint();
 	    }   
 
+	@Override
 	public  JFrame getInterface(){
     	return parent;
     }
     
+	@Override
 	public void setInterface(JFrame par){
     	this.parent = (LearnInterface)par;
     }
 
-    public void setCoord(String x, String y){
+    @Override
+	public void setCoord(String x, String y){
     	this.parent.setCoord(x, y);
     }
     
-    public void setMessage(String m){
+    @Override
+	public void setMessage(String m){
     	this.parent.setMessage(m);
     }
 

@@ -178,7 +178,8 @@ public class ExtensionFileFilter extends FileFilter {
      * @see   java.io.File
      * @return  A boolean if accepted or not.
      */
-    public boolean accept(File f) {
+    @Override
+	public boolean accept(File f) {
 	if(f != null) {
 	    if(f.isDirectory()) {
 		return true;
@@ -251,7 +252,8 @@ public class ExtensionFileFilter extends FileFilter {
      * @see FileFilter#getDescription
      * @return The String description of the filter.
      */
-    public String getDescription() {
+    @Override
+	public String getDescription() {
 	if(fullDescription == null) {
 	    if(description == null || isExtensionListInDescription()) {
  		fullDescription = description==null ? "(" : description + " (";

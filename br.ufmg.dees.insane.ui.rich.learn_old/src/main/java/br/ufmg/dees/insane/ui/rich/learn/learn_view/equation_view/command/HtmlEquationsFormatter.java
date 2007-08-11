@@ -28,7 +28,8 @@ public class HtmlEquationsFormatter extends MatrixSystemFormatter {
     }
     
     
-    public String format() {
+    @Override
+	public String format() {
         StringBuffer str = new StringBuffer("<HTML>");
         
         str.append("<HEAD>");

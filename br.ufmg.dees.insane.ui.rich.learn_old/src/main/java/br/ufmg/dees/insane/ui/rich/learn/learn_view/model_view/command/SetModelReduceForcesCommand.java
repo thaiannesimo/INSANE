@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.model.disc.element.Element;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatrixViewTableDialog;
 import br.ufmg.dees.insane.util.IVector;
@@ -66,7 +65,7 @@ public class SetModelReduceForcesCommand implements Command {
 		
 		//Driver
 		fmodel = parent.getView().getController().getModel();	
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
 		
 		//Number Format
 		DecimalFormat fmt = new DecimalFormat();
@@ -77,9 +76,9 @@ public class SetModelReduceForcesCommand implements Command {
         
 		//Create the Stiffness Matrix for each element
         
-        ((Controller)parent.getView().getController()).getDriver().numberElementEquations();
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
-		MatrixViewTableDialog dlg = new MatrixViewTableDialog("Element Reduce Forces Vector", ((Element)fmodel.getElementsList().get(0)).globalEquivalentForceVector().getSize());
+        (parent.getView().getController()).getDriver().numberElementEquations();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
+		MatrixViewTableDialog dlg = new MatrixViewTableDialog("Element Reduce Forces Vector", (fmodel.getElementsList().get(0)).globalEquivalentForceVector().getSize());
 		ArrayList sel = this.parent.getView().getController().getSelection();
 		if(sel.size()==0) parent.getView().getController().selectAll();
 		ListIterator selLI = sel.listIterator();
@@ -121,12 +120,12 @@ public class SetModelReduceForcesCommand implements Command {
 		
 		//Create the Stiffness Matrix for model
 		
-		((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
-		IVector fm = ((Controller)parent.getView().getController()).getDriver().reducedEquivalentForceVector();
+		(parent.getView().getController()).getDriver().reduceEquationsVector();
+		IVector fm = (parent.getView().getController()).getDriver().reducedEquivalentForceVector();
 		MatrixViewTableDialog dlg1 = new MatrixViewTableDialog("Model Reduce Forces Vector", fm.getSize());
 		fmGButtons= new CmdButton[fm.getSize()][1];
 		
-		int [] eqs = ((Controller)parent.getView().getController()).getDriver().getNodeEquations();
+		int [] eqs = (parent.getView().getController()).getDriver().getNodeEquations();
 		int [] posEqs = new int[fm.getSize()];
 		int cont=0;
 		for (int k=0; k< eqs.length; k++){

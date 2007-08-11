@@ -167,9 +167,8 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
 	 */
-	@SuppressWarnings("unchecked")
 	@Override
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap cv, HashMap pr) {
+	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) {
 		// TODO Auto-generated method stub
 		IVector t = new IVector(2);
 		t.zero();
@@ -233,8 +232,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @param cohesiveCrackDisplacements The provided cohesive crack displacements
 	 * @param cv The provided constitutive variables Map.
 	 */
-	@SuppressWarnings("unchecked")
-	public void setCohesiveCrackDisplacements(IVector cohesiveCrackDisplacements, HashMap cv){
+	public void setCohesiveCrackDisplacements(IVector cohesiveCrackDisplacements, HashMap<Object, Object> cv){
 		cv.put(this.COHESIVE_CRACK_DISPLACEMENTS, cohesiveCrackDisplacements);
 	}
 	
@@ -257,7 +255,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @param cv The provided constitutive variables Map.
 	 */
 	@SuppressWarnings("unchecked")
-	public void setKapa(double kapa, HashMap cv){
+	public void setKapa(double kapa, HashMap<Object, Object> cv){
 		cv.put(this.KAPA, kapa);
 	}
 	
@@ -277,8 +275,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @param d_init The provided initial crack shear stiffness.
 	 * @param cv The provided constitutive variables Map.
 	 */
-	@SuppressWarnings("unchecked")
-	public void setInitialCrackShearStiffness(double d_init, HashMap cv){
+	public void setInitialCrackShearStiffness(double d_init, HashMap<Object, Object> cv){
 		cv.put(this.INITIAL_CRACK_SHEAR_STIFFNESS, d_init);
 	}
 	
@@ -294,9 +291,8 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#update(java.util.HashMap, java.util.HashMap)
 	 */
-	@SuppressWarnings("unchecked")
 	@Override
-	public void update(HashMap previous, HashMap vm) {
+	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
 		previous.put(this.COHESIVE_CRACK_DISPLACEMENTS, vm.get(this.COHESIVE_CRACK_DISPLACEMENTS));
 		previous.put(this.KAPA, vm.get(this.KAPA));
 	}
@@ -345,9 +341,8 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
 	 */
-	@SuppressWarnings("unchecked")
 	@Override
-	public void init(HashMap previous, HashMap cv, AnalysisModel am, Material mat) {
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		// TODO Auto-generated method stub
 		try {
 			this.check(am);

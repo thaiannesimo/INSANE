@@ -54,7 +54,7 @@ public class CMatrixCommand implements Command {
 	/** Execute method. */
     public void execute() {
 		DoesNothingCommand setPar = new DoesNothingCommand();
-		parent.getView().getDrawingArea().setRightClickedCommand((Command) setPar);
+		parent.getView().getDrawingArea().setRightClickedCommand(setPar);
 		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
 		parent.getView().getDrawingArea().setCursor();
 		setPar.execute();

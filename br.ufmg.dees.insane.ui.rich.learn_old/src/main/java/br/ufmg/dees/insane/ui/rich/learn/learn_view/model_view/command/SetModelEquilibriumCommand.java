@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.model_view.command;
 
-import java.awt.Component;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -38,7 +37,6 @@ import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.model.disc.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.disc.fem.FemModel;
 import br.ufmg.dees.insane.model.disc.node.Node;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.Controller;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.NewMatrixViewTableDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.TabbedDialog;
@@ -88,14 +86,14 @@ public class SetModelEquilibriumCommand implements Command {
         TabbedDialog dialog = new TabbedDialog();
         
         
-        ((Controller)parent.getView().getController()).getDriver().reduceEquationsVector();
-		IVector fm = ((Controller)parent.getView().getController()).getDriver().reducedEquivalentForceVector();
+        (parent.getView().getController()).getDriver().reduceEquationsVector();
+		IVector fm = (parent.getView().getController()).getDriver().reducedEquivalentForceVector();
 		CmdButton nGButtons[][]= new CmdButton[fm.getSize()][1];
 		
 		 
         
 		
-		int [] eqs = ((Controller)parent.getView().getController()).getDriver().getNodeEquations();
+		int [] eqs = (parent.getView().getController()).getDriver().getNodeEquations();
 		int [] posEqs = new int[fm.getSize()];
 		int cont=0;
 		for (int k=0; k< eqs.length; k++){
@@ -130,7 +128,7 @@ public class SetModelEquilibriumCommand implements Command {
 		
 		
 		// dialogo da matriz K
-		IMatrix km = ((Controller)parent.getView().getController()).getDriver().reducedStiffnessMatrix();
+		IMatrix km = (parent.getView().getController()).getDriver().reducedStiffnessMatrix();
 		CmdButton kmGButtons[][]= new CmdButton[km.getNumRow()][km.getNumCol()];
 			
 		
@@ -187,7 +185,7 @@ public class SetModelEquilibriumCommand implements Command {
         dlgD = new NewMatrixViewTableDialog("Model Nodal Forces", fm.getSize(),1,dGButtons);
         
         EquilibriumPanel f = new EquilibriumPanel(2,7,1,dlgK,"K * ",dlgD,"d - ",dlgF, "Fe", dlgP,"P = ");
-		dialog.addTab("Model", (Component)f);
+		dialog.addTab("Model", f);
 		JFrame frame = new JFrame();
 		dialog.showDialog(frame, " P = K * d - Fe ");
 	

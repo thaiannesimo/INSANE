@@ -56,7 +56,7 @@ public class GetStressCommand implements Command {
 	/** Execute method. */
     public void execute() {
     	
-    	Element elm = (Element)fmodel.getElementsList().get(0);
+    	Element elm = fmodel.getElementsList().get(0);
 		if (elm instanceof FrameElement){
 			SetFrameStressCommand setPar = new SetFrameStressCommand(parent);
 			parent.getView().getDrawingArea().setRightClickedCommand(setPar);
