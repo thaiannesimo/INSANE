@@ -1066,7 +1066,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Sets the Button's Dimension. 
 	 * @param btn A Command Button 
 	 */
-	@SuppressWarnings("unused")
 	private void setDimensionButtons(CmdButton btn) 
 	{
 		Dimension dim = new Dimension(28,28);

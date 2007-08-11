@@ -63,19 +63,19 @@ public class MatricialShapeDialog {
 	 */
 	public MatricialShapeDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
-		this.ngdl  = ((Node) parent.getAssembler().getModel().getNodesList().get(0)).getNumberOfDegreesOfFreedom();
+		this.ngdl  = (parent.getAssembler().getModel().getNodesList().get(0)).getNumberOfDegreesOfFreedom();
 		this.dlg = new MatrixViewTableDialog("Shape Matrix", ngdl);
 		execute();
     }
 	
 	private void execute(){
 		IMatrix N;
-		ArrayList sel = ((LearnController) parent.getView().getController()).getElementsSelection();
-		ListIterator selLI = sel.listIterator();
+		ArrayList<Element> sel = ((LearnController) parent.getView().getController()).getElementsSelection();
+		ListIterator<Element> selLI = sel.listIterator();
 		while(selLI.hasNext()){
-			Element elm = (Element) selLI.next();
-			ArrayList ip = elm.getDegenerations();
-			ListIterator ipLI = ip.listIterator();
+			Element elm = selLI.next();
+			ArrayList<Degeneration> ip = elm.getDegenerations();
+			ListIterator<Degeneration> ipLI = ip.listIterator();
 			
 			String[] colNames = new String[ngdl*elm.getIncidence().size()];
 			int count = 0;
@@ -87,7 +87,7 @@ public class MatricialShapeDialog {
 			}
 			
 			while (ipLI.hasNext()){
-				Degeneration deg = (Degeneration) ipLI.next();
+				Degeneration deg = ipLI.next();
 				double[] nc = deg.getRepresentation().getNaturalcoords().toDouble();
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());

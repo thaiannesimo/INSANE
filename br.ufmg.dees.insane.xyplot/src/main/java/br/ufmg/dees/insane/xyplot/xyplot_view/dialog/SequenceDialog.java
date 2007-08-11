@@ -441,7 +441,7 @@ public class SequenceDialog extends SimpleDialog{
         checkTextMarksOnOff = chk;
     }
      
-    @SuppressWarnings("unused")
+    /*
 	private class ChoiceListener implements ActionListener{
         
         public void actionPerformed(ActionEvent event){
@@ -459,7 +459,7 @@ public class SequenceDialog extends SimpleDialog{
             }
         }
         
-    }
+    }*/
 
 	/**
 	 * @return  Returns the chooseLineColor.

@@ -49,7 +49,7 @@ public class SelectCommand implements Command {
 //********************************************************************************************************
 		
 	public SelectCommand(InternalInterfaceLearn parent) {
-		this.parent = (InternalInterfaceLearn)parent;
+		this.parent = parent;
 		parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 	}
 

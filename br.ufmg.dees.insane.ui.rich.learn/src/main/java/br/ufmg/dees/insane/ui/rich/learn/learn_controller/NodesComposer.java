@@ -48,9 +48,9 @@ public class NodesComposer implements Composable{
 	public void compose() {
 		nodes = new ArrayList<Draw>();
 		Node node;
-		Iterator it = assembler.getModel().getNodesList().iterator();
+		Iterator<Node> it = assembler.getModel().getNodesList().iterator();
 		while(it.hasNext()){
-			node = (Node)it.next();
+			node = it.next();
 			nodes.add(new PointDraw(transform(node.getPoint()), node));	
 		}
 	}
@@ -75,9 +75,9 @@ public class NodesComposer implements Composable{
 
 	public void draw(Graphics2D g) {
 		g.setColor(((LearnViewState)view.getViewState()).pointColor);
-		ListIterator pts = nodes.listIterator();
+		ListIterator<Draw> pts = nodes.listIterator();
 		while(pts.hasNext()) {
-			PointDraw pd = (PointDraw)pts.next();
+			Draw pd = pts.next();
 			pd.setScale(((LearnViewState)view.getViewState()).nodeSize);
 			pd.draw(g);
 		}
@@ -87,10 +87,10 @@ public class NodesComposer implements Composable{
 //********************************************************************************************************
 	
 	public void select(Point p,ArrayList<Object> selections) {
-        ListIterator pts = nodes.listIterator();
+        ListIterator<Draw> pts = nodes.listIterator();
         while(pts.hasNext()) 
         {
-        	Draw draw = (Draw)pts.next();
+        	Draw draw = pts.next();
             if (draw.contains(p))
             { 
                 if (draw.isSelected())
@@ -115,10 +115,10 @@ public class NodesComposer implements Composable{
 	public void selectAll(ArrayList<Object> selections) {
 		Draw draw;
 
-        ListIterator pts = nodes.listIterator();
+        ListIterator<Draw> pts = nodes.listIterator();
         while(pts.hasNext()) 
         {
-        	draw = (Draw)pts.next();
+        	draw = pts.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
         }
@@ -130,9 +130,9 @@ public class NodesComposer implements Composable{
 		
 		Point p = view.getDrawingArea().getViewPoint(p2d);
 		
-		ListIterator pts = nodes.listIterator();
+		ListIterator<Draw> pts = nodes.listIterator();
 		while(pts.hasNext()) {
-			Draw draw = (Draw)pts.next();
+			Draw draw = pts.next();
 	        if (draw.contains(p))
 	        {
 	        	return true;
@@ -179,9 +179,8 @@ public class NodesComposer implements Composable{
 
 //********************************************************************************************************
 		
-	@SuppressWarnings("static-access")
 	public String getLabel() {
-		return this.NODES_COMPOSER;
+		return NodesComposer.NODES_COMPOSER;
 	}
 
 

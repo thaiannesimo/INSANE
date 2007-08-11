@@ -52,13 +52,13 @@ public class GaussComposer implements Composable {
 	public void compose() {
 		gaussMarks = new ArrayList<Draw>();
 		ArrayList<Element> elmList = ((FemModel) assembler.getModel()).getElementsList();
-		Iterator elms = elmList.iterator();
+		Iterator<Element> elms = elmList.iterator();
 		while(elms.hasNext()){
-			Element el = (Element) elms.next();
+			Element el = elms.next();
 			IVector coordsVector = el.getCartesianNodalCoordsVector(); 
-			Iterator ipts = el.getDegenerations().iterator();
+			Iterator<Degeneration> ipts = el.getDegenerations().iterator();
 			while(ipts.hasNext()){
-				Degeneration ip = (Degeneration) ipts.next();
+				Degeneration ip = ipts.next();
 				double[] nc = ip.getRepresentation().getNaturalcoords().toDouble();
 				IVector shape = el.getShape().getShapeFunction(nc, el.getCartesianNodalCoordsMatrix());
 				IMatrix N = el.getAnalysisModel().getGeometricOperator(shape);
@@ -89,9 +89,9 @@ public class GaussComposer implements Composable {
 	
 	public void draw(Graphics2D g) {
 		g.setColor(Color.WHITE);
-		ListIterator pts = gaussMarks.listIterator();
+		ListIterator<Draw> pts = gaussMarks.listIterator();
 		while(pts.hasNext()) {
-			GaussPointDraw pd = (GaussPointDraw)pts.next();
+			Draw pd = pts.next();
 			pd.setScale(((LearnViewState)view.getViewState()).nodeSize);
 			pd.draw(g);
 		}
@@ -107,10 +107,10 @@ public class GaussComposer implements Composable {
 //********************************************************************************************************
 	
 	public void select(Point p,ArrayList<Object> selections) {
-        ListIterator gpts = gaussMarks.listIterator();
+        ListIterator<Draw> gpts = gaussMarks.listIterator();
         while(gpts.hasNext()) 
         {
-        	Draw draw = (Draw)gpts.next();
+        	Draw draw = gpts.next();
             if (draw.contains(p))
             { 
                 if (draw.isSelected())
@@ -135,10 +135,10 @@ public class GaussComposer implements Composable {
 	public void selectAll(ArrayList<Object> selections) {
 		Draw draw;
 
-        ListIterator pts = gaussMarks.listIterator();
+        ListIterator<Draw> pts = gaussMarks.listIterator();
         while(pts.hasNext()) 
         {
-        	draw = (Draw)pts.next();
+        	draw = pts.next();
 			draw.setSelected(true);
 			selections.add(draw);
         }
@@ -146,9 +146,8 @@ public class GaussComposer implements Composable {
 	
 //********************************************************************************************************
 	
-	@SuppressWarnings("static-access")
 	public String getLabel() {
-		return this.GAUSS_COMPOSER;
+		return GaussComposer.GAUSS_COMPOSER;
 	}
 
 //********************************************************************************************************

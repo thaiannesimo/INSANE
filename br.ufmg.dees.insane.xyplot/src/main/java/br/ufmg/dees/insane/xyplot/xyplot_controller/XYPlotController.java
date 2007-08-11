@@ -132,7 +132,6 @@ public class XYPlotController implements Controller {
 
 //	**************************************************************************************
 
-	@SuppressWarnings("unchecked")
 	public void draw(Graphics2D g) {
 		Draw draw;
 		g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -627,7 +626,7 @@ public class XYPlotController implements Controller {
 
 //		***************** Draws the sequences **********************************************
 		//Drawing the sequences
-		Iterator itSequences = sequences.iterator();
+		Iterator<Draw> itSequences = sequences.iterator();
 		int cont = 0;
 		while(itSequences.hasNext()){
 			draw = (XYPlotSequenceDraw)itSequences.next();
@@ -640,10 +639,10 @@ public class XYPlotController implements Controller {
 
 		//Drawing the marks
 		cont = 0;
-		Iterator itAMD = marksList.iterator();
+		Iterator<ArrayList<MarkDraw>> itAMD = marksList.iterator();
 		while(itAMD.hasNext()){
-			ArrayList<MarkDraw> marks = (ArrayList<MarkDraw>)itAMD.next();
-			Iterator itMD = marks.iterator();
+			ArrayList<MarkDraw> marks = itAMD.next();
+			Iterator<MarkDraw> itMD = marks.iterator();
 			while(itMD.hasNext()){
 				draw = (MarkDraw)itMD.next();
 

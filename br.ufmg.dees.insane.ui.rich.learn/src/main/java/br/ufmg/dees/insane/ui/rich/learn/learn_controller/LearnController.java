@@ -45,9 +45,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnView;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 //********************************************************************************************************
@@ -67,13 +65,12 @@ public class LearnController implements Controller{
 	
 	private Vertex baricenter; 
 	//private InternalInterfaceLearn intFrame;
-	@SuppressWarnings("unused")
-	private GeometricTransformation geoTransform;
+	//private GeometricTransformation geoTransform;
 
 //********************************************************************************************************
 	
 	public LearnController() {
-		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+		//this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
 	
 //********************************************************************************************************
@@ -82,7 +79,7 @@ public class LearnController implements Controller{
 		this.view = view;
 		this.assembler = assembler;
 		this.assembler.init();
-		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+		//this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 		computeBarycenter();
 	}
 	
@@ -90,18 +87,18 @@ public class LearnController implements Controller{
 	
 	public LearnController(IView view) {
 		this.view = view;
-		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+		//this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
 
 //********************************************************************************************************
 
 	public IPoint3d computeBarycenter(){
-		ArrayList nodes = this.getAssembler().getModel().getNodesList();
+		ArrayList<Node> nodes = this.getAssembler().getModel().getNodesList();
 		ArrayList<Vertex> vertices = new ArrayList<Vertex>();
-		Iterator it = nodes.iterator();
+		Iterator<Node> it = nodes.iterator();
 		int cont = 0;
 		while(it.hasNext()){
-			Node node = (Node)it.next();
+			Node node = it.next();
 			Vertex v = new Vertex(""+cont++,node.getPoint());
 			vertices.add(v);
 		}
@@ -120,9 +117,9 @@ public class LearnController implements Controller{
 //********************************************************************************************************
 	
 	public void compose() {
-		Iterator it = composers.iterator();
+		Iterator<Composable> it = composers.iterator();
 		while(it.hasNext()){
-			Composable composable =	(Composable)it.next();
+			Composable composable = it.next();
 			if(composable.isOn()){
 				composable.compose();
 			}
@@ -133,9 +130,9 @@ public class LearnController implements Controller{
 	
 	public boolean contains(Point2D p2d) {
 		boolean b = false; 
-		Iterator it = composers.iterator();
+		Iterator<Composable> it = composers.iterator();
 		while(it.hasNext()){
-			((Composable)it.next()).contains(p2d);
+			it.next().contains(p2d);
 		}
 		
 		return b;
@@ -161,9 +158,9 @@ public class LearnController implements Controller{
 	
 	public void draw(Graphics2D g) {
 		Composable composable;
-		Iterator it = composers.iterator();
+		Iterator<Composable> it = composers.iterator();
 		while(it.hasNext()){
-			composable = (Composable)it.next();
+			composable = it.next();
 			if(composable.isOn()){
 				composable.draw(g);
 			}
@@ -183,7 +180,6 @@ public class LearnController implements Controller{
 		((LearnView)this.view).getDrawingArea().setZoom(limits);
 	}
 	
-	@SuppressWarnings("unchecked")
 	public Rectangle2D.Double findMinMax(){
 		
 		ArrayList<Node> nodesList = this.assembler.getModel().getNodesList();
@@ -277,23 +273,23 @@ public class LearnController implements Controller{
 		// TODO Auto-generated method stub
 
 	}
-	public List removeSelection() {
+	public List<ArrayList<Object>> removeSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	public void select(Point p) {
-		Iterator it = this.composers.iterator();
+		Iterator<Composable> it = this.composers.iterator();
 		while(it.hasNext()) 
 		{
-			((Composable)it.next()).select(p, this.selections);
+			it.next().select(p, this.selections);
 		}
 	}
 	
 	public void selectAll() {
-		Iterator it = this.composers.iterator();
+		Iterator<Composable> it = this.composers.iterator();
 		while(it.hasNext()) 
 		{
-			((Composable)it.next()).selectAll(this.selections);
+			it.next().selectAll(this.selections);
 		}
 	}
 	public void unSelectAll() {
@@ -349,9 +345,9 @@ public class LearnController implements Controller{
 	}
 	
 	public Composable getComposer(String label){
-		Iterator it = this.composers.iterator();
+		Iterator<Composable> it = this.composers.iterator();
 		while(it.hasNext()){
-			Composable c = (Composable)it.next();
+			Composable c = it.next();
 			if(c.getLabel().trim().equals(label)){
 				return c;
 			}
@@ -360,9 +356,9 @@ public class LearnController implements Controller{
 	}
 	
 	public void removeComposer(String label){
-		Iterator it = this.composers.iterator();
+		Iterator<Composable> it = this.composers.iterator();
 		while(it.hasNext()){
-			Composable c = (Composable)it.next();
+			Composable c = it.next();
 			if(c.getLabel().trim().equals(label)){
 				this.composers.remove(c);
 				break;

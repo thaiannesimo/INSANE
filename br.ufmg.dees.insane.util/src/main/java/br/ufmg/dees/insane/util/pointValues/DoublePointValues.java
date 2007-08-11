@@ -102,7 +102,7 @@ public class DoublePointValues extends PointValues  implements Serializable{
      */
     @Override
 	public int getIntPointValue(int i) {
-        return (int)((double)doublePointValue.get(i));
+        return doublePointValue.get(i).intValue();
     }
 
     /* (non-Javadoc)

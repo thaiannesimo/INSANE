@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.UDialog;
@@ -60,7 +61,7 @@ public class UCommand implements Command {
 		parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
 		parent.getView().getDrawingArea().setCursor();
     	
-    	ArrayList gPoints = ((LearnController)parent.getView().getController()).getElementsSelection();
+    	ArrayList<Element> gPoints = ((LearnController)parent.getView().getController()).getElementsSelection();
 		if ( gPoints.size() > 0 ) {
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();

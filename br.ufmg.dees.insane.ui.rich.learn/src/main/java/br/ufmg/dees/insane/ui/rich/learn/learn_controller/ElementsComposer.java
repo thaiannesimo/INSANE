@@ -13,6 +13,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.FaceDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
@@ -50,14 +51,14 @@ public class ElementsComposer implements Composable{
 		elements = new ArrayList<Draw>();
 		
 		Element element;
-		Iterator it = assembler.getModel().getElementsList().iterator();
+		Iterator<Element> it = assembler.getModel().getElementsList().iterator();
 		while(it.hasNext()){
-			element = (Element)it.next();
-			Iterator incid = element.getIncidence().iterator();
+			element = it.next();
+			Iterator<ElementNode> incid = element.getIncidence().iterator();
 			ArrayList<Point> points = new ArrayList<Point>();
 
 			while(incid.hasNext()){
-				Node node = (Node) incid.next();
+				Node node = incid.next();
 				points.add(transform(node.getPoint()));
 			}
 			elements.add(new FaceDraw(points, element));
@@ -84,7 +85,7 @@ public class ElementsComposer implements Composable{
 //********************************************************************************************************	
 	
 	public void draw(Graphics2D g) {
-		ListIterator elms = elements.listIterator();
+		ListIterator<Draw> elms = elements.listIterator();
 		while(elms.hasNext()) {
 			FaceDraw ed = (FaceDraw)elms.next();
 			ed.setFaceColor(((LearnViewState)view.getViewState()).elementColor);
@@ -120,10 +121,10 @@ public class ElementsComposer implements Composable{
 //********************************************************************************************************
 	
 	public void select(Point p, ArrayList<Object> selections) {
-		ListIterator elms = elements.listIterator();
+		ListIterator<Draw> elms = elements.listIterator();
 		while(elms.hasNext()) 
 		{
-			Draw draw = (Draw)elms.next();
+			Draw draw = elms.next();
 			if (draw.contains(p))
 			{ 
 				if (draw.isSelected())
@@ -148,10 +149,10 @@ public class ElementsComposer implements Composable{
 	public void selectAll(ArrayList<Object> selections) {
 		Draw draw;
 
-        ListIterator pts = elements.listIterator();
+        ListIterator<Draw> pts = elements.listIterator();
         while(pts.hasNext()) 
         {
-        	draw = (Draw)pts.next();
+        	draw = pts.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
         }
@@ -163,9 +164,9 @@ public class ElementsComposer implements Composable{
 		
 		Point p = view.getDrawingArea().getViewPoint(p2d);
 		
-		ListIterator pts = elements.listIterator();
+		ListIterator<Draw> pts = elements.listIterator();
 		while(pts.hasNext()) {
-			Draw draw = (Draw)pts.next();
+			Draw draw = pts.next();
 	        if (draw.contains(p))
 	        {
 	        	return true;
@@ -188,9 +189,8 @@ public class ElementsComposer implements Composable{
 
 //********************************************************************************************************
 	
-	@SuppressWarnings("static-access")
 	public String getLabel() {
-		return this.ELEMENTS_COMPOSER;
+		return ElementsComposer.ELEMENTS_COMPOSER;
 	}
 
 	

@@ -54,7 +54,6 @@ public class MakeHole1Command implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    @SuppressWarnings("unused")
 	private HalfEdgePrepModel modelHE;
     private DrawingArea da;
     private int clicks = 0;

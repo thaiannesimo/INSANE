@@ -556,8 +556,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
     /** It's update the name of the Models. */
     private void updateModelNames()
     {    	    	
-   	   ArrayList modelList = new ArrayList();
-       modelList = ModelList.modelList;
+   	   ArrayList<GeoPrepModel> modelList = ModelList.modelList;
        
        nModels = modelList.size();
        
@@ -566,7 +565,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
        
        for(int i=0; i<nModels; i++)
        { 
-       	temp = (GeoPrepModel)modelList.get(i);
+       	temp = modelList.get(i);
        	modelNames[i] = temp.getName();
        }
    }    

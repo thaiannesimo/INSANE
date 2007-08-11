@@ -58,16 +58,16 @@ public class EquationsComposer implements Composable{
 		}
 		
 		//compute the delta value
-		Node n = (Node)nodes.get(0);
+		Node n = nodes.get(0);
 		IPoint3d aux = n.getPoint();
 		Point auxView = view.getDrawingArea().getViewPoint(aux.x,aux.y);
 		Point auxView2 = new Point(auxView.x+10,auxView.y+10);
 		IPoint3d aux2 = new IPoint3d(view.getDrawingArea().getWorldPoint(auxView2));
 		double delta = aux2.distance(aux);
 		
-		Iterator it = nodes.iterator();
+		Iterator<Node> it = nodes.iterator();
 		while(it.hasNext()){
-			Node node = (Node)it.next();
+			Node node = it.next();
 			PointValues pv = node.getNodeValues(Node.EQUATIONS);
 			if(pv!=null){
 			
@@ -308,9 +308,9 @@ public class EquationsComposer implements Composable{
 		Draw draw;
 		g.setColor(Color.RED);
 		g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		ListIterator sts = equationsDraw.listIterator();
+		ListIterator<Draw> sts = equationsDraw.listIterator();
 		while(sts.hasNext()) {
-			draw = (Draw)sts.next();
+			draw = sts.next();
 			draw.draw(g);
 		}
 	}
@@ -355,9 +355,8 @@ public class EquationsComposer implements Composable{
 	
 //********************************************************************************************************
 	
-	@SuppressWarnings("static-access")
 	public String getLabel() {
-		return this.EQUATIONS_COMPOSER;
+		return EquationsComposer.EQUATIONS_COMPOSER;
 	}
 	
 //********************************************************************************************************

@@ -261,6 +261,7 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 	 * Method to be executed for the OK option.
 	 *
 	 */
+	@Override
 	public void approvedPerform() {
 		try {
 			this.setVisible(false);
@@ -275,37 +276,38 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 	}//End of showErrorMessage
 	
 	
+	@Override
 	public JTabbedPane getTablePane(){
 	    return super.getTablePane();
 	}
 
 	public MatrixViewTable getTable(String name){
 	    int table = IndexOf(name);
-	    return (MatrixViewTable)this.tables.get(table);
+	    return this.tables.get(table);
 	}
 	
 	public MatrixViewTable getTable(int i){
-	    return (MatrixViewTable)this.tables.get(i);
+	    return this.tables.get(i);
 	}
 	
 	public Color getTableColor(String name){
 	    int table = IndexOf(name);
-	    return ((MatrixViewTable)this.tables.get(table)).getColor();
+	    return (this.tables.get(table)).getColor();
 	}
 	
 	public void setTableColor(String name, Color c){
 	    int table = IndexOf(name);
-	    ((MatrixViewTable)this.tables.get(table)).setColor(c);
+	    (this.tables.get(table)).setColor(c);
 	}
 	
 	public JButton getCell(String name, int row, int col){
 	    int table = IndexOf(name);
-	    return ((MatrixViewTable)this.tables.get(table)).getCells()[row][col];
+	    return (this.tables.get(table)).getCells()[row][col];
 	}
 	
 	public String getColumnName(String name, int col){
 	    int table = IndexOf(name);
-	    return ((MatrixViewTable)this.tables.get(table)).getColumnNames()[col];
+	    return (this.tables.get(table)).getColumnNames()[col];
 	}
 	
 	private int IndexOf(String name){

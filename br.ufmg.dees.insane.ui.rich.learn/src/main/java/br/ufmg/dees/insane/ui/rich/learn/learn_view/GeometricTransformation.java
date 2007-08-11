@@ -74,9 +74,9 @@ public class GeometricTransformation implements Serializable {
 // ********************************************************************************************************
   	
     public IMatrix getMatrix(){
-    	matrix = ((GeoTransform)transformations.get(0)).getMatrix();
+    	matrix = (transformations.get(0)).getMatrix();
     	for(int i=0;i<transformations.size();i++){
-    		matrix.mul(((GeoTransform)transformations.get(i)).getMatrix());
+    		matrix.mul((transformations.get(i)).getMatrix());
     	}
     	return matrix;
     }

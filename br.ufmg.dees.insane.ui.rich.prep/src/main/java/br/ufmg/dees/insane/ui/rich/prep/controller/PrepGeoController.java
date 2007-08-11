@@ -140,7 +140,6 @@ public class PrepGeoController implements Controller {
         StringDraw label;
         Object obj;
         IPoint3d p3d, p1, p2, p3, cen;
-        @SuppressWarnings("unused")
         
     	DrawingArea da = this.view.getDrawingArea();
     	da.setBackground(this.view.getViewState().bgcolor);

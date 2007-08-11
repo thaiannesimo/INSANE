@@ -232,7 +232,6 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 	
 	/** The clone method */
 	@Override
-	@SuppressWarnings("unchecked")
 	public Object clone()
 	{
         try {

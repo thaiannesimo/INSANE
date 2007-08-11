@@ -51,7 +51,6 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.AxisDrawPerspective;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.FaceDraw;
-import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.draw.PointDraw;
@@ -100,7 +99,7 @@ public class PostpController implements Controller{
 	private LinkedList<Vertex> gaussVertex;
 
 	private LinkedList<HalfEdgeModel> trianglesHalfEdgesList = new LinkedList<HalfEdgeModel>();
-	private LinkedList<Edge> triangulateEdges;
+	//private LinkedList<Edge> triangulateEdges;
 	private LinkedList<Face> tfaces ;
 
 	private ArrayList<Draw> facesDraw;
@@ -3920,8 +3919,8 @@ public class PostpController implements Controller{
 			}
 		}
 	}
-
-	@SuppressWarnings("unused")
+	
+	/*
 	private synchronized void drawFemMeshEdges(Graphics2D g){
 		Draw draw;
 		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
@@ -3973,7 +3972,7 @@ public class PostpController implements Controller{
 				draw.draw(g);
 			}
 		}
-	}
+	}*/
 
 	private synchronized void drawFemMeshVertex(Graphics2D g){
 		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
@@ -4020,7 +4019,7 @@ public class PostpController implements Controller{
 		}
 	}
 
-	@SuppressWarnings("unused")
+	/*
 	private synchronized void drawTriangulationByEdges(Graphics2D g){
 		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
 		nf = NumberFormat.getNumberInstance();
@@ -4060,7 +4059,7 @@ public class PostpController implements Controller{
 							pointLE.getElement(0,0),pointLE.getElement(0,1)));
 			line.draw(g);
 		}
-	}  
+	}*/
 
 	private synchronized void drawDeformedFemMeshFaces(Graphics2D g){
 		g.setStroke(new BasicStroke((float)this.edgeState.getLineWindth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -4085,8 +4084,7 @@ public class PostpController implements Controller{
 			}
 		}
 	}
-
-	@SuppressWarnings("unused")
+	/*
 	private synchronized void drawDeformedFemMeshEdges(Graphics2D g){
 		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
 		meshState = ((PostpViewState)((PostpView)this.view).getViewState()).getMeshStateViewState();
@@ -4187,7 +4185,7 @@ public class PostpController implements Controller{
 							pointLE.getElement(0,0),pointLE.getElement(0,1)));
 			line.draw(g);
 		}
-	}
+	}*/
 
 	private synchronized void drawDeformedFemMeshVertex(Graphics2D g){
 		g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));

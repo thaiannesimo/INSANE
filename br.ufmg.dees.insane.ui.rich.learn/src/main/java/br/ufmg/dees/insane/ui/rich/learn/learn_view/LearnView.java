@@ -54,12 +54,13 @@ public class LearnView extends IView{
 	public LearnView(InternalInterfaceLearn parent){
 		this.parent = parent;
 		super.setViewState(new LearnViewState());
-		super.setDrawingArea(new DrawingArea((IView)this));
+		super.setDrawingArea(new DrawingArea(this));
 		super.setController(new LearnController(this));
 	}
 
 //********************************************************************************************************
 		
+	@Override
 	public void setCoord(String x, String y){
     	this.parent.setCoord(x, y);
     }

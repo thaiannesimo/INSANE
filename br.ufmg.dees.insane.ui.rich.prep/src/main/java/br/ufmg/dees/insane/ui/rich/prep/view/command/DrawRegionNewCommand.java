@@ -38,14 +38,12 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.StatusBar;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -56,7 +54,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
  * @since 11/04/2007
  * @version 14/05/2007
  */
-@SuppressWarnings("unused")
 public class DrawRegionNewCommand implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
@@ -66,7 +63,7 @@ public class DrawRegionNewCommand implements Command, Cloneable {
     private LinkedList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     private LinkedList<HalfEdge> heList;
-    private StatusBar DesktopTextArea;
+    //private StatusBar DesktopTextArea;
     private DrawingArea da;
 	private HalfEdgePrepModel modelHE;
 	private Boolean edgesConected;

@@ -379,6 +379,7 @@ public class SolverInterface extends JFrame{
 					t1.start();
 					t2.start();
 					Thread n = new Thread() {
+						@Override
 						public void run() {
 							String str = "Start solve";
 							console.getConsole().getTextArea().append(str+"\n");
@@ -413,6 +414,7 @@ public class SolverInterface extends JFrame{
 					t2.start();
 					
 					Thread n = new Thread() {
+						@Override
 						public void run() {
 							String str = "Start solve";
 							console.getConsole().getTextArea().append(str+"\n");
@@ -447,6 +449,7 @@ public class SolverInterface extends JFrame{
 					t2.start();
 					
 					Thread n = new Thread() {
+						@Override
 						public void run() {
 							String str = "Start solve";
 							console.getConsole().getTextArea().append(str+"\n");

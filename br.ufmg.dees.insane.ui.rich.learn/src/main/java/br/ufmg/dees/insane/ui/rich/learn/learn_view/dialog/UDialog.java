@@ -25,7 +25,6 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
-import java.awt.Component;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -37,6 +36,7 @@ import PROVISORIO.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -60,7 +60,7 @@ public class UDialog{
 	/** Creates new SetElmAttributesCommand */
 	public UDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
-		ngdl = ((Node) parent.getAssembler().getModel().getNodesList().get(0)).getNumberOfDegreesOfFreedom();
+		ngdl = (parent.getAssembler().getModel().getNodesList().get(0)).getNumberOfDegreesOfFreedom();
 		execute();
 	}
 	
@@ -74,13 +74,13 @@ public class UDialog{
 		NewMatrixViewTableDialog UDlg;
 		
         // dialogo N
-		ArrayList sel = ((LearnController)parent.getView().getController()).getElementsSelection();
-		ListIterator selLI = sel.listIterator();
+		ArrayList<Element> sel = ((LearnController)parent.getView().getController()).getElementsSelection();
+		ListIterator<Element> selLI = sel.listIterator();
 		while(selLI.hasNext()){
 			IMatrix N;
-			Element elm = (Element) selLI.next();
-			ArrayList ip = elm.getDegenerations();
-			ListIterator ipLI = ip.listIterator();
+			Element elm = selLI.next();
+			ArrayList<Degeneration> ip = elm.getDegenerations();
+			ListIterator<Degeneration> ipLI = ip.listIterator();
 			
 			String[] colNames = new String[ngdl*elm.getIncidence().size()];
 			int count = 0;
@@ -96,7 +96,7 @@ public class UDialog{
 				lineNames[c] = " ";	
 			
 			while (ipLI.hasNext()){
-				Degeneration deg = (Degeneration) ipLI.next();
+				Degeneration deg = ipLI.next();
 				double[] nc = deg.getRepresentation().getNaturalcoords().toDouble();
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
@@ -111,11 +111,11 @@ public class UDialog{
 			
 				CmdButton[][] displacements = new CmdButton[N.getNumCol()][1];
 				IMatrix D = new IMatrix(N.getNumCol(), 1);
-				ArrayList no = elm.getIncidence();
-				ListIterator selNodes = no.listIterator();
+				ArrayList<ElementNode> no = elm.getIncidence();
+				ListIterator<ElementNode> selNodes = no.listIterator();
 				int cont =0;
 				while(selNodes.hasNext()){
-				    Node node = (Node)selNodes.next();
+				    Node node = selNodes.next();
 					for (int k=0; k<ngdl; k++) {
 							displacements[cont][0]=  new CmdButton(String.valueOf(formatNumber(node.getNodeValues(Node.STATE_VARIABLE).getIntPointValue(k))));
 							D.setElement(cont, 0, node.getNodeValues(Node.STATE_VARIABLE).getIntPointValue(k));
@@ -138,7 +138,7 @@ public class UDialog{
 				UDlg = new NewMatrixViewTableDialog("U", ngdl, 1,u);
 					
 				HypothesisPanel f = new HypothesisPanel(2,7,1,shapeMatrixDlg,"N * ",displacementsDlg,"d  ",UDlg,"U = ");
-				dialog.addTab(elm.getLabel()+"->"+deg.getLabel(), (Component)f);
+				dialog.addTab(elm.getLabel()+"->"+deg.getLabel(), f);
 			}
 		}
     }
@@ -159,6 +159,7 @@ public class UDialog{
 //*****************************************************************************
 	
 	/** Clone method. */
+	@Override
 	public Object clone() {
 		return null;
 	}

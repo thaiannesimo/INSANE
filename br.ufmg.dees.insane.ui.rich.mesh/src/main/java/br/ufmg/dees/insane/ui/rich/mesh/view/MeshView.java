@@ -20,13 +20,14 @@ public class MeshView extends IView{
 	{
 	    this.parent = parent;
 		super.setViewState(new MeshViewState());
-		super.setDrawingArea(new DrawingArea((IView)this));
-		super.setController(new PrepMeshController((IView)this));
+		super.setDrawingArea(new DrawingArea(this));
+		super.setController(new PrepMeshController(this));
 	}
 	
 //  ****************************************************************************
     
-    public void setCoord(String x, String y)
+    @Override
+	public void setCoord(String x, String y)
     {
     		parent.setCoord(x, y); 
     }

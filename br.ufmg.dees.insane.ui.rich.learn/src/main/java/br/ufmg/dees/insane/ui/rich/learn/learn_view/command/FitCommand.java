@@ -42,7 +42,7 @@ public class FitCommand implements Command {
   		
     /** Creates new FitCommand */
     public FitCommand(InternalInterfaceLearn parent) {
-        this.parent = (InternalInterfaceLearn)parent;
+        this.parent = parent;
     }
 
 //********************************************************************************************************

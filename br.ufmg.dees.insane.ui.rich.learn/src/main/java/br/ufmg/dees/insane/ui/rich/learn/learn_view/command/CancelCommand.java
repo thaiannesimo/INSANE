@@ -85,7 +85,7 @@ public class CancelCommand implements Command, Cloneable {
 // ********************************************************************************************************
   		
 	/** The clone method */
-	@SuppressWarnings("unchecked")
+	@Override
 	public Object clone()
 	{
         try {

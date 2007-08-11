@@ -262,7 +262,6 @@ public class MoveFramesCommand implements Command, Cloneable {
     
     /** Clone this command. */
     @Override
-	@SuppressWarnings("unchecked")
 	public Object clone() {
         try {
         	MoveFramesCommand cmd = (MoveFramesCommand)super.clone();

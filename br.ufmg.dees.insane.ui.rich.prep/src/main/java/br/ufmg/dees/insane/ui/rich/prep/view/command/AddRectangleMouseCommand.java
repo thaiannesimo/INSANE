@@ -216,7 +216,6 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
 	
 	/** The clone method */
 	@Override
-	@SuppressWarnings("unchecked")
 	public Object clone()
 	{
         try {

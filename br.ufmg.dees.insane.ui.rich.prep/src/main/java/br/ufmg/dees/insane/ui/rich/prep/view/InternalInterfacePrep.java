@@ -13,7 +13,6 @@ import java.util.Observable;
 import java.util.ResourceBundle;
 
 import javax.swing.ImageIcon;
-import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
@@ -435,7 +434,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static CmdButton btnWorkPlane = new CmdButton("Plano XY - Z= 0.00");
 	
 	// ToolBar Elevation	
-	private static JToolBar elevToolBar = new JToolBar();
+	//private static JToolBar elevToolBar = new JToolBar();
     
     //private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
     //private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
@@ -1771,7 +1770,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 //	****************************************************************************  	
 
   	/** Makes the ToolBar Elev. */
-  	@SuppressWarnings("unused")
+  	/*
 	private JToolBar getToolBarElev()
   	{
   		elevToolBar.removeAll();
@@ -1803,7 +1802,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   		elevToolBar.add(zCoord);
   		
   		return elevToolBar;
-  	}  	
+  	}*/
 
 
 //	****************************************************************************

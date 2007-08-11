@@ -4,7 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -19,7 +18,6 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -46,7 +44,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 	private NumberFormat numberFormat;
 
 	//Commands
-	private Command openCmd = new OpenLearnCommand((InsaneInternalInterface)this);
+	private Command openCmd = new OpenLearnCommand(this);
 	private Command loadSolverCmd = new LoadSolverCommand(this);
 	private Command loadSolverRemoteCmd = new LoadSolverRemoteCommand(this);
 	
@@ -132,6 +130,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 		return menus;
 	}
 
+	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		//Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -149,6 +148,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 		return tbs;
 	}
 
+	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -215,11 +215,12 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 	 * Sets the number formater
 	 */
 	private void setUpFormat() {
-		numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(0);
 	}
 
 	/** Method which executes the desired action to each command.*/
+	@Override
 	public void actionPerformed(ActionEvent evt) {
 		((OpenLearnCommand)openCmd).setOwner((InsaneInterface)this.getOwner());
 		
@@ -232,14 +233,14 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 
 	}
 
-	@SuppressWarnings("unused")
+	/*
 	private void setDimensionButtons(CmdButton btn){
 		Dimension dim = new Dimension(40,30);
 		btn.setSize(dim);
 		btn.setPreferredSize(dim);
 		btn.setMinimumSize(dim);
 		btn.setMaximumSize(dim);
-	}
+	}*/
 
 	
 	/**
@@ -280,6 +281,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 	}// end of this class
 
 
+	@Override
 	public IView getView() {
 		return view;
 	}

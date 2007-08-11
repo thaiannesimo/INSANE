@@ -35,7 +35,6 @@ import java.awt.Polygon;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -137,7 +136,6 @@ public class PrepMeshController implements Controller {
         StringDraw label;
         Object obj;
         IPoint3d p3d, p1, p2, p3, cen;
-        @SuppressWarnings("unused")
         
     	DrawingArea da = this.view.getDrawingArea();
     	da.setBackground(this.view.getViewState().bgcolor);
@@ -160,11 +158,11 @@ public class PrepMeshController implements Controller {
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 	 	Face face;
 	 	AreaGPDraw areaDraw;
-        ListIterator fcs = facesDrawList.listIterator();
+        ListIterator<Draw> fcs = facesDrawList.listIterator();
         while(fcs.hasNext())
         {
         	areaDraw = (AreaGPDraw)fcs.next();
-            obj = (Object)areaDraw.getRepresents();
+            obj = areaDraw.getRepresents();
             face = (Face)obj;
             areaDraw.setFaceColor(state.getEdgeViewState().getLineColor());
             areaDraw.setFillColor(state.getFaceViewState().getFillColor());
@@ -197,7 +195,7 @@ public class PrepMeshController implements Controller {
 				Point pc = FaceTools.getCenterFace(view, face);
 				label.setCentre(pc);
 				label.setLocation(new Point(pc.x, pc.y));
-				drawLbl = (Draw)label;
+				drawLbl = label;
 				drawLbl.draw(g);
 			}
 		}
@@ -206,7 +204,7 @@ public class PrepMeshController implements Controller {
 		//Drawing the holes
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         HoleGPDraw drawHole;
-        ListIterator hls = holesDrawList.listIterator();
+        ListIterator<Draw> hls = holesDrawList.listIterator();
         while(hls.hasNext())
         {
         	drawHole = (HoleGPDraw)hls.next();
@@ -219,11 +217,11 @@ public class PrepMeshController implements Controller {
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 	 	Edge edge;
         LineDraw drawLine;
-        ListIterator lns = linesDrawList.listIterator();
+        ListIterator<Draw> lns = linesDrawList.listIterator();
         while(lns.hasNext())
         {
         	drawLine = (LineDraw)lns.next();
-            obj = (Object)drawLine.getRepresents();
+            obj = drawLine.getRepresents();
             edge = (Edge)obj;
             g.setColor(this.state.getEdgeViewState().getLineColor());
             drawLine.draw(g);
@@ -238,7 +236,7 @@ public class PrepMeshController implements Controller {
             	Point pc = new Point( ((pv2.x + pv1.x)/ 2), ((pv2.y + pv1.y)/ 2) );
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         }
@@ -247,11 +245,11 @@ public class PrepMeshController implements Controller {
 	 	//Draw the QuadCurves
     	g.setStroke(new BasicStroke(0.90f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 	 	QuadCurveDraw drawQuad;
-        ListIterator qds = quadsDrawList.listIterator();
+        ListIterator<Draw> qds = quadsDrawList.listIterator();
         while(qds.hasNext())
         {
         	drawQuad = (QuadCurveDraw)qds.next();
-            obj = (Object)drawQuad.getRepresents();
+            obj = drawQuad.getRepresents();
             edge = (Edge)obj;
             g.setColor(this.state.getEdgeViewState().getLineColor());
             drawQuad.draw(g);
@@ -268,7 +266,7 @@ public class PrepMeshController implements Controller {
             	Point pc = new Point( ((p12.x + pctrl.x)/ 2), ((p12.y + pctrl.y)/ 2) );
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         } 
@@ -278,11 +276,11 @@ public class PrepMeshController implements Controller {
 	 	//Draw the CubicCurves
     	g.setStroke(new BasicStroke(0.90f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 	 	CubicCurveDraw drawCubic;
-        ListIterator cbs = cubicsDrawList.listIterator();
+        ListIterator<Draw> cbs = cubicsDrawList.listIterator();
         while(cbs.hasNext())
         {
         	drawCubic = (CubicCurveDraw)cbs.next();
-            obj = (Object)drawCubic.getRepresents();
+            obj = drawCubic.getRepresents();
             edge = (Edge)obj;
             g.setColor(this.state.getEdgeViewState().getLineColor());
             drawCubic.draw(g);
@@ -297,7 +295,7 @@ public class PrepMeshController implements Controller {
             	Point pc = new Point( ((pctrl2.x + pctrl1.x)/ 2), ((pctrl2.y + pctrl1.y)/ 2) );
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         }
@@ -307,11 +305,11 @@ public class PrepMeshController implements Controller {
 	 	//Draw the Circles
     	g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 	 	CircleDraw drawCircle;
-        ListIterator cir = circleDrawList.listIterator();
+        ListIterator<Draw> cir = circleDrawList.listIterator();
         while(cir.hasNext())
         {
         	drawCircle = (CircleDraw)cir.next();
-            obj = (Object)drawCircle.getRepresents();
+            obj = drawCircle.getRepresents();
             edge = (Edge)obj;
             g.setColor(this.state.getEdgeViewState().getLineColor());
             drawCircle.draw(g);
@@ -325,7 +323,7 @@ public class PrepMeshController implements Controller {
             	Point pc = InquiryView.getPointTransformed(this.view,((Circle)edge.getShapeCurve()).getCenter());
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         }   
@@ -335,11 +333,11 @@ public class PrepMeshController implements Controller {
 	 	//Draw the Arcs
     	g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 	 	ArcDraw drawArc;
-        ListIterator arc = arcDrawList.listIterator();
+        ListIterator<Draw> arc = arcDrawList.listIterator();
         while(arc.hasNext())
         {
         	drawArc = (ArcDraw)arc.next();
-            obj = (Object)drawArc.getRepresents();
+            obj = drawArc.getRepresents();
             edge = (Edge)obj;
             g.setColor(this.state.getEdgeViewState().getLineColor());
             drawArc.draw(g);
@@ -352,7 +350,7 @@ public class PrepMeshController implements Controller {
             	Point pc = InquiryView.getPointTransformed(this.view,((Arc)edge.getShapeCurve()).getCenter());
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         }         
@@ -362,17 +360,17 @@ public class PrepMeshController implements Controller {
 	 	// Draw the Points
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		NumberFormat nf; 
-		nf = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+		nf = NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(2);
 		nf.setMinimumFractionDigits(2);
 		
         MarkDraw markVertex = null;
         Vertex vert; 
-        ListIterator pts = pointsDrawList.listIterator();
+        ListIterator<Draw> pts = pointsDrawList.listIterator();
         while(pts.hasNext())
         {
         	markVertex = (MarkDraw)pts.next();
-            obj = (Object)markVertex.getRepresents();
+            obj = markVertex.getRepresents();
             vert = (Vertex)obj;
             g.setColor(this.state.getVertexViewState().getMarkColor());
             markVertex.draw(g);
@@ -393,7 +391,7 @@ public class PrepMeshController implements Controller {
             	label.setFontSize(state.getVertexViewState().getTextSize());
             	label.setCentre(markVertex.getLocation());
             	label.setLocation(new Point(markVertex.getLocation().x+7, markVertex.getLocation().y-7));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         }
@@ -402,7 +400,7 @@ public class PrepMeshController implements Controller {
         if (this.state.getVertexViewState().isCtrlPttOn())
         {
         	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        	ListIterator ctr = ctrlptDrawList.listIterator();
+        	ListIterator<Draw> ctr = ctrlptDrawList.listIterator();
         	while(ctr.hasNext())
         	{
         		MarkDraw markCtrl = (MarkDraw)ctr.next();
@@ -469,10 +467,10 @@ public class PrepMeshController implements Controller {
       //------------------------------------------------------------------------
       // Vertices
       pointsDrawList = new ArrayList<Draw>(); 
-      ListIterator itr_vert = plnSub.getVertexList().listIterator();
+      ListIterator<Vertex> itr_vert = plnSub.getVertexList().listIterator();
       while (itr_vert.hasNext())
       {
-    	  vert = (Vertex)itr_vert.next();
+    	  vert = itr_vert.next();
     	  if(!this.state.getVertexViewState().getInvisibleList().contains(vert))
     	  {
     		  Point p = InquiryView.getPointTransformed(this.view,vert.getCoords());
@@ -493,10 +491,10 @@ public class PrepMeshController implements Controller {
       ctrlptDrawList  = new ArrayList<Draw>();
       Edge edge;
 	  
-	  ListIterator itr_edge = plnSub.getEdgeList().listIterator();
+	  ListIterator<Edge> itr_edge = plnSub.getEdgeList().listIterator();
 	  while (itr_edge.hasNext())
 	  {
-		  edge = (Edge)itr_edge.next();
+		  edge = itr_edge.next();
 		  if(!this.state.getEdgeViewState().getInvisibleList().contains(edge))
 		  {
 			  Point p1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
@@ -578,10 +576,10 @@ public class PrepMeshController implements Controller {
       holesDrawList = new ArrayList<Draw>();
       
       Face face;
-      ListIterator itr_face = plnSub.getFaceList().listIterator();
+      ListIterator<Face> itr_face = plnSub.getFaceList().listIterator();
       while (itr_face.hasNext())
       {
-    	  face = (Face)itr_face.next();
+    	  face = itr_face.next();
     	  
     	  if(!this.state.getFaceViewState().getInvisibleList().contains(face))
 		  {
@@ -749,7 +747,7 @@ public class PrepMeshController implements Controller {
 //  ****************************************************************************
     
     /** Remove the objects that was selected. */
-    public List removeSelection()
+    public List<ArrayList<Object>> removeSelection()
     {
 		return null;
     }
@@ -821,10 +819,10 @@ public class PrepMeshController implements Controller {
     { 	
     	IPoint3d pt;
         PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-        ListIterator itr = plnSub.getVertexList().listIterator();
+        ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
         while(itr.hasNext())
         {
-            pt = ((Vertex)itr.next()).getCoords();
+            pt = (itr.next()).getCoords();
             if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
             {
             	return true;
@@ -854,66 +852,66 @@ public class PrepMeshController implements Controller {
     {
 		Draw draw;
 
-		ListIterator it_pts = pointsDrawList.listIterator();
+		ListIterator<Draw> it_pts = pointsDrawList.listIterator();
 		while(it_pts.hasNext()) {
-			draw = (Draw)it_pts.next();
+			draw = it_pts.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 		
-		ListIterator it_ctr = ctrlptDrawList.listIterator();
+		ListIterator<Draw> it_ctr = ctrlptDrawList.listIterator();
 		while(it_ctr.hasNext()) {
-			draw = (Draw)it_ctr.next();
+			draw = it_ctr.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 		
-		ListIterator it_lns = linesDrawList.listIterator();
+		ListIterator<Draw> it_lns = linesDrawList.listIterator();
 		while(it_lns.hasNext()) {
-			draw = (Draw)it_lns.next();
+			draw = it_lns.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 		
-		ListIterator it_qds = this.quadsDrawList.listIterator();
+		ListIterator<Draw> it_qds = this.quadsDrawList.listIterator();
 		while(it_qds.hasNext()) {
-			draw = (Draw)it_qds.next();
+			draw = it_qds.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 		
-		ListIterator it_cbs = this.cubicsDrawList.listIterator();
+		ListIterator<Draw> it_cbs = this.cubicsDrawList.listIterator();
 		while(it_cbs.hasNext()) {
-			draw = (Draw)it_cbs.next();
+			draw = it_cbs.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}	
 		
-		ListIterator it_cir = this.circleDrawList.listIterator();
+		ListIterator<Draw> it_cir = this.circleDrawList.listIterator();
 		while(it_cir.hasNext()) {
-			draw = (Draw)it_cir.next();
+			draw = it_cir.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 		
-		ListIterator it_arc = this.arcDrawList.listIterator();
+		ListIterator<Draw> it_arc = this.arcDrawList.listIterator();
 		while(it_arc.hasNext()) {
-			draw = (Draw)it_arc.next();
+			draw = it_arc.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 		
 		
-		ListIterator it_fcs = facesDrawList.listIterator();
+		ListIterator<Draw> it_fcs = facesDrawList.listIterator();
 		while(it_fcs.hasNext()) {
-			draw = (Draw)it_fcs.next();
+			draw = it_fcs.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -932,10 +930,10 @@ public class PrepMeshController implements Controller {
 
         if (state.getVertexViewState().isSelectable())
         {
-        	ListIterator pts = pointsDrawList.listIterator();
+        	ListIterator<Draw> pts = pointsDrawList.listIterator();
         	while(pts.hasNext()) 
         	{
-        		draw = (Draw)pts.next();
+        		draw = pts.next();
         		if (draw.contains(p))
         		{ 
         			if (draw.isSelected())
@@ -981,10 +979,10 @@ public class PrepMeshController implements Controller {
         
         if (state.getEdgeViewState().isSelectable())
         {
-        	ListIterator lns = linesDrawList.listIterator();
+        	ListIterator<Draw> lns = linesDrawList.listIterator();
         	while(lns.hasNext())
         	{
-        		draw = (Draw)lns.next();
+        		draw = lns.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1003,10 +1001,10 @@ public class PrepMeshController implements Controller {
         		}
         	}
 		
-        	ListIterator qds = quadsDrawList.listIterator();
+        	ListIterator<Draw> qds = quadsDrawList.listIterator();
         	while(qds.hasNext())
         	{
-        		draw = (Draw)qds.next();
+        		draw = qds.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1026,10 +1024,10 @@ public class PrepMeshController implements Controller {
         	}
         	
         	
-        	ListIterator cbs = cubicsDrawList.listIterator();
+        	ListIterator<Draw> cbs = cubicsDrawList.listIterator();
         	while(cbs.hasNext())
         	{
-        		draw = (Draw)cbs.next();
+        		draw = cbs.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1050,10 +1048,10 @@ public class PrepMeshController implements Controller {
         	
         	
         	
-        	ListIterator cir = circleDrawList.listIterator();
+        	ListIterator<Draw> cir = circleDrawList.listIterator();
         	while(cir.hasNext())
         	{
-        		draw = (Draw)cir.next();
+        		draw = cir.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1073,10 +1071,10 @@ public class PrepMeshController implements Controller {
         	} 
         	
         	
-        	ListIterator arc = arcDrawList.listIterator();
+        	ListIterator<Draw> arc = arcDrawList.listIterator();
         	while(arc.hasNext())
         	{
-        		draw = (Draw)arc.next();
+        		draw = arc.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1100,10 +1098,10 @@ public class PrepMeshController implements Controller {
         
         if (state.getFaceViewState().isSelectable())
         {
-        	ListIterator fcs = facesDrawList.listIterator();
+        	ListIterator<Draw> fcs = facesDrawList.listIterator();
         	while(fcs.hasNext())
         	{
-        		draw = (Draw)fcs.next();
+        		draw = fcs.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1124,7 +1122,7 @@ public class PrepMeshController implements Controller {
         }// selection faces
         
     	HoleGPDraw drawHole;
-    	ListIterator hls = holesDrawList.listIterator();
+    	ListIterator<Draw> hls = holesDrawList.listIterator();
     	while(hls.hasNext())
     	{
     		drawHole = (HoleGPDraw)hls.next();
@@ -1153,10 +1151,10 @@ public class PrepMeshController implements Controller {
     public void selectAll()
     {
     	Draw draw;
-    	ListIterator it_pts = pointsDrawList.listIterator();
+    	ListIterator<Draw> it_pts = pointsDrawList.listIterator();
 		while(it_pts.hasNext())
 		{
-			draw = (Draw)it_pts.next();
+			draw = it_pts.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		} 
@@ -1171,53 +1169,53 @@ public class PrepMeshController implements Controller {
 //		}
 		
 		
-		ListIterator it_lns = linesDrawList.listIterator();
+		ListIterator<Draw> it_lns = linesDrawList.listIterator();
 		while(it_lns.hasNext())
 		{
-			draw = (Draw)it_lns.next();
+			draw = it_lns.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
 		
 		
-		ListIterator it_qds = quadsDrawList.listIterator();
+		ListIterator<Draw> it_qds = quadsDrawList.listIterator();
 		while(it_qds.hasNext())
 		{
-			draw = (Draw)it_qds.next();
+			draw = it_qds.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
 		
 		
-		ListIterator it_cbs = cubicsDrawList.listIterator();
+		ListIterator<Draw> it_cbs = cubicsDrawList.listIterator();
 		while(it_cbs.hasNext())
 		{
-			draw = (Draw)it_cbs.next();
+			draw = it_cbs.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
 		
-		ListIterator it_cir = circleDrawList.listIterator();
+		ListIterator<Draw> it_cir = circleDrawList.listIterator();
 		while(it_cir.hasNext())
 		{
-			draw = (Draw)it_cir.next();
+			draw = it_cir.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
 		
-		ListIterator it_arc = arcDrawList.listIterator();
+		ListIterator<Draw> it_arc = arcDrawList.listIterator();
 		while(it_arc.hasNext())
 		{
-			draw = (Draw)it_arc.next();
+			draw = it_arc.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}		
 		
 		
-		ListIterator it_fcs = facesDrawList.listIterator();
+		ListIterator<Draw> it_fcs = facesDrawList.listIterator();
 		while(it_fcs.hasNext())
 		{
-			draw = (Draw)it_fcs.next();
+			draw = it_fcs.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
@@ -1230,10 +1228,10 @@ public class PrepMeshController implements Controller {
     public void unSelectAll()
     {
     	Draw draw;
-    	ListIterator pts = pointsDrawList.listIterator();
+    	ListIterator<Draw> pts = pointsDrawList.listIterator();
 		while(pts.hasNext())
 		{
-			draw = (Draw)pts.next();
+			draw = pts.next();
 			draw.setSelected(false);
 		} 
 		
@@ -1246,51 +1244,51 @@ public class PrepMeshController implements Controller {
 //		}
 		
 		
-		ListIterator lns = linesDrawList.listIterator();
+		ListIterator<Draw> lns = linesDrawList.listIterator();
 		while(lns.hasNext()) {
-			draw = (Draw)lns.next();
+			draw = lns.next();
 			draw.setSelected(false);
 		}
 		
 		
-		ListIterator qds = quadsDrawList.listIterator();
+		ListIterator<Draw> qds = quadsDrawList.listIterator();
 		while(qds.hasNext()) {
-			draw = (Draw)qds.next();
+			draw = qds.next();
 			draw.setSelected(false);
 		}
 		
 		
-		ListIterator cbs = cubicsDrawList.listIterator();
+		ListIterator<Draw> cbs = cubicsDrawList.listIterator();
 		while(cbs.hasNext()) {
-			draw = (Draw)cbs.next();
+			draw = cbs.next();
 			draw.setSelected(false);
 		}
 		
 		
-		ListIterator cir = circleDrawList.listIterator();
+		ListIterator<Draw> cir = circleDrawList.listIterator();
 		while(cir.hasNext()) {
-			draw = (Draw)cir.next();
+			draw = cir.next();
 			draw.setSelected(false);
 		}
 		
 		
-		ListIterator it_arc = arcDrawList.listIterator();
+		ListIterator<Draw> it_arc = arcDrawList.listIterator();
 		while(it_arc.hasNext())
 		{
-			draw = (Draw)it_arc.next();
+			draw = it_arc.next();
 			draw.setSelected(false);
 		}
 		
 		
-		ListIterator fcs = facesDrawList.listIterator();
+		ListIterator<Draw> fcs = facesDrawList.listIterator();
 		while(fcs.hasNext()) {
-			draw = (Draw)fcs.next();
+			draw = fcs.next();
 			draw.setSelected(false);
 		}
 		
-		ListIterator hls = holesDrawList.listIterator();
+		ListIterator<Draw> hls = holesDrawList.listIterator();
 		while(hls.hasNext()) {
-			draw = (Draw)hls.next();
+			draw = hls.next();
 			draw.setSelected(false);
 		}
 		
@@ -1313,10 +1311,10 @@ public class PrepMeshController implements Controller {
 		Draw drawObj;
 
 		// Points
-		ListIterator pts = pointsDrawList.listIterator();
+		ListIterator<Draw> pts = pointsDrawList.listIterator();
 		while(pts.hasNext())
 		{
-			drawObj = (Draw)pts.next();
+			drawObj = pts.next();
 			if (drawObj.contains(pView))
 			{
 				drawObj.setSelected(true);
@@ -1326,10 +1324,10 @@ public class PrepMeshController implements Controller {
 		
 		
 		// Lines
-		ListIterator lns = this.linesDrawList.listIterator();
+		ListIterator<Draw> lns = this.linesDrawList.listIterator();
 		while(lns.hasNext())
 		{
-			drawObj = (Draw)lns.next();
+			drawObj = lns.next();
 			if (drawObj.contains(pView))
 			{
 				drawObj.setSelected(true);
@@ -1338,10 +1336,10 @@ public class PrepMeshController implements Controller {
 		}
 		
 		// Faces
-		ListIterator fcs = this.facesDrawList.listIterator();
+		ListIterator<Draw> fcs = this.facesDrawList.listIterator();
 		while(fcs.hasNext())
 		{
-			drawObj = (Draw)fcs.next();
+			drawObj = fcs.next();
 			if (drawObj.contains(pView))
 			{
 				drawObj.setSelected(true);
@@ -1444,7 +1442,7 @@ public class PrepMeshController implements Controller {
             Point rightDown = new Point();
             MarkDraw po;
             
-            ListIterator pts = pointsDrawList.listIterator();
+            ListIterator<Draw> pts = pointsDrawList.listIterator();
             po = (MarkDraw)pts.next();
             leftUp.x = po.getLocation().x;
             leftUp.y = po.getLocation().y;

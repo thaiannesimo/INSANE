@@ -50,19 +50,19 @@ public class RestraintsComposer implements Composable{
 		
 	public void compose() {
 		restraintsDraw = new ArrayList<Draw>();
-		ArrayList nodes = this.assembler.getModel().getNodesList();
+		ArrayList<Node> nodes = this.assembler.getModel().getNodesList();
 		
 		//compute the delta value
-		Node n = (Node)nodes.get(0);
+		Node n = nodes.get(0);
 		IPoint3d aux = n.getPoint();
 		Point auxView = view.getDrawingArea().getViewPoint(aux.x,aux.y);
 		Point auxView2 = new Point(auxView.x+10,auxView.y+10);
 		IPoint3d aux2 = new IPoint3d(view.getDrawingArea().getWorldPoint(auxView2));
 		double delta = aux2.distance(aux);
 		
-		Iterator it = nodes.iterator();
+		Iterator<Node> it = nodes.iterator();
 		while(it.hasNext()){
-			Node node = (Node)it.next();
+			Node node = it.next();
 			PointValues pv = node.getNodeValues(Node.RESTRAINTS);
 			if(pv!=null){
 				
@@ -217,9 +217,9 @@ public class RestraintsComposer implements Composable{
 		Draw draw;
 		g.setColor(Color.GREEN);
 		g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		ListIterator sts = restraintsDraw.listIterator();
+		ListIterator<Draw> sts = restraintsDraw.listIterator();
 		while(sts.hasNext()) {
-			draw = (Draw)sts.next();
+			draw = sts.next();
 			draw.draw(g);
 		}
 	}
@@ -264,9 +264,8 @@ public class RestraintsComposer implements Composable{
 
 //********************************************************************************************************
 		
-	@SuppressWarnings("static-access")
 	public String getLabel() {
-		return this.RESTRAINTS_COMPOSER;
+		return RestraintsComposer.RESTRAINTS_COMPOSER;
 	}
 
 //***********************************************************************************************************************

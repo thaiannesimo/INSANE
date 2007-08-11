@@ -32,7 +32,6 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.solution.InternalInterfaceSolution;
 import client.SimpleClientCommand;
@@ -59,8 +58,7 @@ public class LoadSolverRemoteCommand implements Command {
 
 	private InternalInterfacePostp parent;
 	private JFileChooser fileChooser = new JFileChooser();
-	@SuppressWarnings("unused")
-	private ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
+	//private ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
 	private boolean validFile;
 
 	public LoadSolverRemoteCommand(InternalInterfaceSolution intFrame) {

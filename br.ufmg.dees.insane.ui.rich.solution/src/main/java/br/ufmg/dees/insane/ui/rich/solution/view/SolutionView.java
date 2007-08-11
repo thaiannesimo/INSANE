@@ -50,10 +50,11 @@ public class SolutionView extends IView{
 	public SolutionView(InternalInterfaceSolution parent){
 		this.parent = parent;
 		super.setViewState(new SolutionViewState());
-		super.setDrawingArea(new DrawingArea((IView)this));
+		super.setDrawingArea(new DrawingArea(this));
 		super.setController(null);
 	}
 
+	@Override
 	public void setCoord(String x, String y){
     	this.parent.setCoord(x, y);
     }
