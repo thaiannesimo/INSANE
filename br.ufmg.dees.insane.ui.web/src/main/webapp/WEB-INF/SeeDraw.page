@@ -7,14 +7,19 @@
 
 <asset name="stylesheet" path="css/insane1.css"/>
 
-	<property name="figFileName" persist="client"/>
-	      
-  <component id="figFileName" type="Insert">
+	<property name="figFileName" persist="client"/>		
+		
+	<component id="backForm" type="Form">
+		<binding name="listener" value="listener:onBack" />
+	</component>
+	
+	<component id="figFileName" type="Insert">
    <binding name="value" value="figFileName"/>
   </component>
   
-  <component id="goHomeLink" type="PageLink">
-  	<binding name="page" value="literal:Home" />
+  <component id="goHomeLink" type="ServiceLink">
+  	<binding name="service" value="literal:restart" />
   </component>
+
 
 </page-specification>

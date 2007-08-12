@@ -16,6 +16,9 @@
 	<inject type="object" property="response" object="service:tapestry.globals.HttpServletResponse" />
 
 	<property name="uploadFileName" persist="client"/>
+	<property name="uploadFileSize" persist="client"/>
+	<property name="fileContext" persist="client"/>
+	<property name="textContent" persist="client"/>
         
   <component id="uploadFileName" type="Insert">
    <binding name="value" value="uploadFileName"/>
@@ -26,7 +29,7 @@
   </component>
   
   <component id="uploadFileContext" type="Insert">
-   <binding name="value" value="FileContext"/>
+   <binding name="value" value="fileContext"/>
   </component>
   
   <component id="uploadFileDes" type="Insert">
@@ -39,7 +42,7 @@
   
   <component id="download" type="ServiceLink">
   	<binding name="service" value="literal:fileService" />
-  	<binding name="parameters" value="uploadFileName" />
+  	<binding name="parameters" value="ognl:getFileNameDown()" />
   </component>
   
   <component id="fileNamecomponent" type="Insert">
@@ -58,8 +61,8 @@
   	<binding name="page" value="literal:InsaneWS" />
   </component>
 
-  <component id="goHomeLink" type="PageLink">
-  	<binding name="page" value="literal:Home" />
+  <component id="goHomeLink" type="ServiceLink">
+  	<binding name="service" value="literal:restart" />
   </component>
 
 </page-specification>

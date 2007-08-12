@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Insane xmlns="http://www.dees.ufmg.br" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.dees.ufmg.br insane.xsd">
+
+<Solution class="EquilibriumPath">
+	<NumMaxSteps>120</NumMaxSteps>
+	<Step class="StandardNewtonRapson">
+		<NumMaxIterations>100</NumMaxIterations>
+		<Tolerance>0.0001</Tolerance>
+		<ConvergenceType>1</ConvergenceType>
+	</Step>
+	<IterativeStrategyList>
+		<IterativeStrategy class="CilindricalArcLengthControl" LoadFactor="0.02"/>
+	</IterativeStrategyList>
+	<ChangeLoadFactor>-0.00001</ChangeLoadFactor>
+	<ChangeTolerance>0.0001</ChangeTolerance>
+	<ChangeNumMaxIterations>100</ChangeNumMaxIterations>
+</Solution>
+
+<Model class="FemModel">
+
+	<ProblemDriver>ParametricPhysicallyNonLinearSolidMech</ProblemDriver>
+	<GlobalAnalysisModel>EulerSpaceFrame</GlobalAnalysisModel>
+	
+	<MaterialList>
+
+			<Material class="ConcreteCarreira" label="Concrete">
+				<Fc>83000</Fc>
+				<Ft>8300</Ft>
+				<ec>0.002</ec>
+				<et>0.0002</et>
+				<E0>46060000</E0>
+			</Material>
+			
+			<Material class="LinearPlasticIsotropic" label="Steel">
+								<Elasticity>200000000</Elasticity>
+								<Poisson>0.3</Poisson>
+								<ShearModulus>20000000</ShearModulus>
+								<Yielding>450000</Yielding>
+			</Material>
+			
+	</MaterialList>
+	
+	<DegenerationList>
+<Degeneration class="CrossSection" label="section1">
+<DegenerationPoint SectionCoord="4.477E-02 1.081E-01" label="1">
+<Area>1.470E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="1.081E-01 4.477E-02" label="2">
+<Area>1.470E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="1.081E-01 -4.477E-02" label="3">
+<Area>1.470E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="4.477E-02 -1.081E-01" label="4">
+<Area>1.470E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-4.477E-02 -1.081E-01" label="5">
+<Area>1.470E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-1.081E-01 -4.477E-02" label="6">
+<Area>1.470E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-1.081E-01 4.477E-02" label="7">
+<Area>1.470E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-4.477E-02 1.081E-01" label="8">
+<Area>1.470E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="4.064E-02 9.812E-02" label="9">
+<Area>2.671E-04 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="9.812E-02 4.064E-02" label="10">
+<Area>2.671E-04 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="9.812E-02 -4.064E-02" label="11">
+<Area>2.671E-04 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="4.064E-02 -9.812E-02" label="12">
+<Area>2.671E-04 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-4.064E-02 -9.812E-02" label="13">
+<Area>2.671E-04 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-9.812E-02 -4.064E-02" label="14">
+<Area>2.671E-04 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-9.812E-02 4.064E-02" label="15">
+<Area>2.671E-04 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-4.064E-02 9.812E-02" label="16">
+<Area>2.671E-04 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="2.638E-02 6.368E-02" label="17">
+<Area>4.199E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="6.368E-02 2.638E-02" label="18">
+<Area>4.199E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="6.368E-02 -2.638E-02" label="19">
+<Area>4.199E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="2.638E-02 -6.368E-02" label="20">
+<Area>4.199E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-2.638E-02 -6.368E-02" label="21">
+<Area>4.199E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-6.368E-02 -2.638E-02" label="22">
+<Area>4.199E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-6.368E-02 2.638E-02" label="23">
+<Area>4.199E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-2.638E-02 6.368E-02" label="24">
+<Area>4.199E-03 1.000E00</Area>
+<PointMaterial>Concrete</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="0.000E00 1.170E-01" label="25">
+<Area>2.000E-04 1.000E00</Area>
+<PointMaterial>Steel</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="8.273E-02 8.273E-02" label="26">
+<Area>2.000E-04 1.000E00</Area>
+<PointMaterial>Steel</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="1.170E-01 0.000E00" label="27">
+<Area>2.000E-04 1.000E00</Area>
+<PointMaterial>Steel</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="8.273E-02 -8.273E-02" label="28">
+<Area>2.000E-04 1.000E00</Area>
+<PointMaterial>Steel</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="0.000E00 -1.170E-01" label="29">
+<Area>2.000E-04 1.000E00</Area>
+<PointMaterial>Steel</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-8.273E-02 -8.273E-02" label="30">
+<Area>2.000E-04 1.000E00</Area>
+<PointMaterial>Steel</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-1.170E-01 0.000E00" label="31">
+<Area>2.000E-04 1.000E00</Area>
+<PointMaterial>Steel</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+<DegenerationPoint SectionCoord="-8.273E-02 8.273E-02" label="32">
+<Area>2.000E-04 1.000E00</Area>
+<PointMaterial>Steel</PointMaterial>
+<PointConstitutiveModel>OnePointConstModel</PointConstitutiveModel>
+<PointAnalysisModel>EulerPoint</PointAnalysisModel>
+</DegenerationPoint>
+</Degeneration>
+</DegenerationList>
+				
+			<NodeList>
+				<Node label="2">
+					<Coord>0.450 0 0</Coord>
+					<NodeValues>
+						<Restraints>false true true true true true</Restraints>
+					</NodeValues>
+				</Node>
+				<Node label="1">
+					<Coord>0 0 0</Coord>
+					<NodeValues>
+						<Restraints>true true true true true true</Restraints>
+					</NodeValues>
+				</Node>
+			</NodeList>
+				
+			<ElementList>
+				<Element class="ParametricElement.Bar.HermiteL2" label="1">
+					<Incidence>1 2</Incidence>
+					<AnalysisModel>EulerSpaceFrame</AnalysisModel>
+					<IntegrationOrder>2 1 1</IntegrationOrder>
+					<ElmDegenerations>section1 section1</ElmDegenerations>
+				</Element>
+			</ElementList>	
+			
+</Model>
+
+			<LoadingList>
+				<Loading label="1">
+				   <NodeLoad node="2">-6000 0 0 0 0 0</NodeLoad>
+				</Loading>
+			</LoadingList>
+
+			<LoadCombinations>
+				<LoadCombination label="1">
+					<LoadCase loading="1" inc="true" factor="1.0"></LoadCase>
+				</LoadCombination>
+			</LoadCombinations>
+
+
+</Insane>

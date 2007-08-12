@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!DOCTYPE page-specification PUBLIC
+"-//Apache Software Foundation//Tapestry Specification 4.0//EN"
+"http://jakarta.apache.org/tapestry/dtd/Tapestry_4_0.dtd">
+
+<page-specification class="org.apache.tapestry.html.BasePage">
+
+<asset name="stylesheet" path="css/insane1.css"/>
+
+  <asset name="figure" path="imagesCss/WebScheme.jpg"/>
+  <asset name="backFig" path="imagesCss/voltar.png"/>
+  
+  <component id="webSchema" type="Image">
+  	<binding name="image" value="asset:figure" />
+  </component>
+  
+  <component id="backFig" type="Image">
+  	<binding name="image" value="asset:backFig" />
+  </component>
+  
+  <component id="goBackLink" type="PageLink">
+  	<binding name="page" value="literal:InsaneWS" />
+  </component>
+
+  <component id="goHomeLink" type="ServiceLink">
+  	<binding name="service" value="literal:restart" />
+  </component>
+
+</page-specification>

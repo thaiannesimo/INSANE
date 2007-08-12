@@ -28,12 +28,15 @@ package br.ufmg.dees.insane.ui.web;
 import java.io.File;
 
 import org.apache.axiom.om.OMElement;
+import org.apache.tapestry.IExternalPage;
 import org.apache.tapestry.IPage;
+import org.apache.tapestry.IRequestCycle;
+import org.apache.tapestry.callback.ExternalCallback;
 import org.apache.tapestry.form.IPropertySelectionModel;
 import org.apache.tapestry.form.StringPropertySelectionModel;
 import org.apache.tapestry.html.BasePage;
 
-public abstract class SeeXmlFile extends BasePage {
+public abstract class SeeXmlFile extends BasePage implements IExternalPage{
 
 	/* The Possible error IPage */
 	public abstract Error getErrorPage();	
@@ -45,7 +48,8 @@ public abstract class SeeXmlFile extends BasePage {
 	public abstract String getFilesFolder();
 
 	// XmlFileName to be displayed 
-	abstract public void setXmlFileName(String txt);		
+	abstract public void setXmlFileName(String txt);	
+	abstract public String getXmlFileName();
 
 	//	 The Result HTML generated to be displayed inside the page
 	abstract public void setResultHtml(String txt);	
@@ -61,6 +65,12 @@ public abstract class SeeXmlFile extends BasePage {
 	// retrieves the html transformed with the xsl file
 	public String getXmlTransformed(){
 		return FilesUtils.readTxtFile(getResultHtml(), "");
+	}
+	
+	public void activateExternalPage(Object[] parameters, IRequestCycle cycle) {
+		setXmlFileName((String) parameters[0]);
+		setResultHtml((String) parameters[1]);
+		setResultIsn((String) parameters[2]);
 	}
 
 	// This method uses The Insane WebService getModelKeys method to retrieve the avaiable results labels 
@@ -97,7 +107,7 @@ public abstract class SeeXmlFile extends BasePage {
 
 			//	 getting the OMelement from the response  of the webService 
 			elemResult =res.get_return(); 
-
+			if (elemResult.length==0) throw new Exception("no keys available!");
 		}
 		catch (Exception e) {
 			elemResult[0] ="WS Error";
@@ -184,7 +194,8 @@ public abstract class SeeXmlFile extends BasePage {
 			// gets the results files
 			getDrawPage().setFigFileName(FilesUtils.getDownName(figFileName).replaceAll(".png", ""));
 			getDrawPage().setFullPattFigFileName(figFileName);
-
+			getDrawPage().setNextPage(new ExternalCallback(this, new String[] 
+			  {getXmlFileName(),getResultHtml(),getResultIsn() }));
 			return getDrawPage();
 
 		}catch (Exception e) {

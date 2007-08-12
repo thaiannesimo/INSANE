@@ -11,8 +11,8 @@
    <binding name="value" value="errorMessage"/>
   </component>
   
-  <component id="goHomeLink" type="PageLink">
-  	<binding name="page" value="literal:Home" />
+  <component id="goHomeLink" type="ServiceLink">
+  	<binding name="service" value="literal:restart" />
   </component>
 
 </page-specification>

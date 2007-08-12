@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.web;
 
-import java.io.File;
 import java.io.InputStream;
 import java.util.List;
 

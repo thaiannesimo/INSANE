@@ -7,8 +7,8 @@
 
 	<asset name="stylesheet" path="css/insane1.css" />
 
-	<component id="goHomeLink" type="PageLink">
-		<binding name="page" value="literal:Home" />
-	</component>
+	<component id="goHomeLink" type="ServiceLink">
+  	<binding name="service" value="literal:restart" />
+  </component>
 
 </page-specification>

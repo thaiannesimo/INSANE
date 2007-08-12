@@ -26,26 +26,18 @@
 package br.ufmg.dees.insane.ui.web;
 
 import java.io.File;
-import java.io.IOException;
 import java.io.InputStream;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 
-import javax.servlet.ServletContext;
-
-import org.apache.axiom.om.OMElement;
-import org.apache.tapestry.IAsset;
 import org.apache.tapestry.IPage;
 import org.apache.tapestry.RedirectException;
-import org.apache.tapestry.annotations.Asset;
 import org.apache.tapestry.annotations.InjectObject;
 import org.apache.tapestry.engine.IEngineService;
 import org.apache.tapestry.form.IPropertySelectionModel;
 import org.apache.tapestry.form.StringPropertySelectionModel;
 import org.apache.tapestry.html.BasePage;
-import org.apache.tapestry.multipart.MultipartDecoderImpl;
 import org.apache.tapestry.request.IUploadFile;
-import org.apache.tapestry.web.ServletWebContext;
 import org.apache.tapestry.web.WebContext;
 
 public abstract class Home extends BasePage {
@@ -87,9 +79,6 @@ public abstract class Home extends BasePage {
 			errorPage.setErrorMessage(msg);
 			return errorPage;
 		}
-		// Precisa dessa classe para definir o tam. max. do arquivo
-		MultipartDecoderImpl  mult = new MultipartDecoderImpl();
-		
 		int fileSize =(int) getFile().getSize();
 		InputStream fileInput = getFile().getStream();
 		try {	
@@ -101,9 +90,19 @@ public abstract class Home extends BasePage {
 
 		UploadResult resultPage = getResultPage();
 		//removing possible path names
-		resultPage.setUploadFileName(FilesUtils.getDownName(getFile().getFileName()));		
+		String fileName = FilesUtils.getDownName(getFile().getFileName());
+		resultPage.setUploadFileName(fileName);		
 		resultPage.setFileContext(txtResult);
-		resultPage.setUploadFileSize(formatSize(fileSize));		
+		resultPage.setUploadFileSize(formatSize(fileSize));	
+		String sufix = FilesUtils.getFileSufix(fileName);
+		String txt = "The file content is:\n\n\n";
+		if (sufix.equals("jpg")||sufix.equals("gif")||sufix.equals("jpeg")) {
+			txt+="";
+		}
+		else {
+			txt+=FilesUtils.readTxtFile(fileName, getFilesFolder());
+			resultPage.setTextContent(txt);
+		}
 		return resultPage; 
 	}
 	
@@ -137,7 +136,7 @@ public abstract class Home extends BasePage {
 		}
 	
 	// 3 examples files at webapp/xmlexamples directory
-	private String[] xmlFiles={"kelson1.xml","FlexPuraEquilQ8EPlast.xml","PAQ4CI.xml"};
+	private String[] xmlFiles={"kelson1_xsd.xml","colCircularEuler.xml","PlacaAnular.xml"};
 	 
 	public IPropertySelectionModel getAvailFiles() {		
 		return new StringPropertySelectionModel(xmlFiles);

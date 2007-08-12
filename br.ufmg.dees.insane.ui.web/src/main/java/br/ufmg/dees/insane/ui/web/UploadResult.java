@@ -31,12 +31,15 @@ import java.util.*;
 import javax.servlet.http.HttpServletResponse;
 
 import org.apache.axiom.om.OMElement;
+import org.apache.tapestry.IExternalPage;
 import org.apache.tapestry.IPage;
+import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.annotations.InjectObject;
+import org.apache.tapestry.callback.ExternalCallback;
 import org.apache.tapestry.engine.IEngineService;
 import org.apache.tapestry.html.BasePage;
 
-public abstract class UploadResult extends BasePage {
+public abstract class UploadResult extends BasePage implements IExternalPage{
 	/* The path to a folder where the files will be stored */
 	public abstract String getFilesFolder();
 
@@ -52,6 +55,7 @@ public abstract class UploadResult extends BasePage {
 	abstract public String getUploadFileName();
 	//	 the uploaded file Size
 	abstract public void setUploadFileSize(String txt);
+	abstract public String getUploadFileSize();
 
 	/* The page of the getModelSolved webService Result */
 	abstract public SolveResult getSolvePage();
@@ -62,31 +66,25 @@ public abstract class UploadResult extends BasePage {
 	/* The Possible error IPage */
 	public abstract Error getErrorPage();	
 
-	private String fileContext=null;
-
-	public void setFileContext(String txt){
-		this.fileContext=txt;
-	}
-
-	public String getFileContext(){
-		return this.fileContext;
-	}
-
+	abstract public void setFileContext(String txt);
+	abstract public String getFileContext();
+	
+	
 	// get the file url from the image service
 	public String getImageUrl() {
 		return getImageService().getLink(false,
 				new Object[] {getUploadFileName()}).getURL();
 	}
 
-	public String getTextContent(){
-		String sufix = FilesUtils.getFileSufix(getUploadFileName());
-		if (sufix.equals("jpg")||sufix.equals("gif")||sufix.equals("jpeg")) {
-			return "";
-		}
-		else {
-			String txt = "The file content is:\n\n\n"+FilesUtils.readTxtFile(getUploadFileName(), getFilesFolder());
-			return txt;
-		}
+	
+	abstract public void setTextContent(String txt);	
+	abstract public String getTextContent();
+	
+	public void activateExternalPage(Object[] parameters, IRequestCycle cycle) {
+		setUploadFileSize((String) parameters[0]);
+		setFileContext((String) parameters[1]);
+		setTextContent((String) parameters[2]);
+		setUploadFileName((String) parameters[3]);
 	}
 
 	//	 A file description - if figure displays it inside the page
@@ -97,7 +95,13 @@ public abstract class UploadResult extends BasePage {
 		}
 		else return "";
 	}
+	
+	public String getFileNameDown(){
+		String name= getFilesFolder()+File.separator+getUploadFileName();
+		return name;
+	}
 
+	@SuppressWarnings("unchecked")
 	public IPage onSOLVE() {
 
 		try {
@@ -281,7 +285,8 @@ public abstract class UploadResult extends BasePage {
 			// gets the results files
 			getDrawPage().setFigFileName(FilesUtils.getDownName(figFileName).replaceAll(".png", ""));
 			getDrawPage().setFullPattFigFileName(figFileName);
-
+			getDrawPage().setNextPage(new ExternalCallback(this, new String[] 
+			  { getUploadFileSize(), getFileContext(),getTextContent(),getUploadFileName() }));
 			return getDrawPage();
 		}catch (Exception e) {
 			Error errorPage = getErrorPage();

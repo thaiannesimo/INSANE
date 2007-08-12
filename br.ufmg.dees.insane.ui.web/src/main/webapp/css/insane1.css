@@ -33,6 +33,7 @@ acronym {
 	min-height: 95%;
 	position: absolute;
 	top:0; 
+	padding-bottom: 20px;
 }
 
 /*INTRO: Insane Logo figures*/
@@ -72,7 +73,7 @@ acronym {
 /*SUPPORTING TEXT - area space to show informations*/
 #supportingText {
 	margin: 0px 2% 0px 2%;
-	padding: 10px 2px 2px 2px;
+	padding: 10px 2px 2px 2px; 
 }
 
 #supportingText h1 {
@@ -80,12 +81,28 @@ acronym {
 	font-weight: bold;
 }
 
+#callback {
+	position: absolute;
+	bottom: 18px;
+	width: 10%; height: 18px;
+	left: 47%; 
+	text-align: center; vertical-align: bottom;
+	background: url("../imagesCss/voltar.png") no-repeat left;
+}
+
+#callback input{
+	background-color: #FFFFFF;
+	border: none;
+	color: #1D487B;
+}
+
+
 #contentText {
 	padding: 0px 1px 0px 0px;
 	text-align: center;
-	margin: 5px 1px 0px 1px;
+	margin: 5px 1px 1% 1px;
 	line-height: 15px; 
-	font-size: 12px;   
+	font-size: 12px;   padding-bottom: 8%; 
 }
 
 #contentText br {
@@ -103,6 +120,11 @@ acronym {
 	font-size: 20px;
 	margin-top: 1%; 
 	margin-bottom: 2%; 
+}
+
+#contentText h3{	
+	font-size: 20px;
+	text-align: center; 
 }
 
 #contentText p {
@@ -254,7 +276,7 @@ acronym {
 	display: block;
 	padding:0;
 	position: absolute;
-	bottom: 2%;
+	bottom: 8%;
 	left: 25%;
 }
 
@@ -338,20 +360,35 @@ textarea {
 	display: block;
 	width: 90%; height: 97%;
 	position: absolute;
-	bottom: 3%;
+	bottom: 8%;
 	left: 5%;
 	
 	border: 1px solid #FF9C00;
 }
 
-#isn {
-	width: 50%; margin-top: 12%;
-	float: left; min-height: 95%;
+
+/* used at solveResult to display results in tables */
+#FilesResults {
+	min-height: 95%; width: 98%;
+	margin-bottom: 30px; 
+	position: absolute; padding-bottom: 5px;
+	 top: 37%; left: 1%;
 }
 
+/* used at solveResult to display results in tables */
+#isn {
+	min-height: 95%;
+	position: absolute;
+	left: 1%;
+	width: 50%;
+}
+
+/* used at solveResult to display results in tables */
 #xml {
-	width: 50%; margin-top: 12%;
-	float: right; min-height: 95%;
+	min-height: 95%;
+	position: absolute;
+	right: 1%;
+	width: 50%;
 }
 
 /*nice css formatting for table*/
@@ -361,7 +398,7 @@ table {
 	border-collapse: collapse;
 	border: 1px solid #FFCA5E;
 	margin-top: 0px;
-	margin: 0px 5px 5px 5px;
+	margin: 0px 5px 8% 5px;
 	border-top: 4px solid #FFCA5E;
 	float: center;
 	font-size: 10px;
@@ -430,6 +467,7 @@ tbody tr a:hover {
 	background: url("../imagesCss/house.png") no-repeat 30%;
 	padding-left: 43px;
 }
+
 
 #insaneCredits a {
 	position: absolute;

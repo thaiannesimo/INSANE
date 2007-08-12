@@ -111,6 +111,7 @@ public class ImageService implements IEngineService {
 			}
 		}
 	}
+	@SuppressWarnings("unchecked")
 	public ILink getLink(boolean post, Object parameter) {
 		String fileId = (String)((Object[])parameter)[0];
 		//Map<String, String> parameters = new HashMap<String, String>();

@@ -25,11 +25,18 @@
  */
 package br.ufmg.dees.insane.ui.web;
 
+import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.annotations.InjectObject;
+import org.apache.tapestry.annotations.Persist;
+import org.apache.tapestry.callback.ICallback;
 import org.apache.tapestry.engine.IEngineService;
 import org.apache.tapestry.html.BasePage;
 
 public abstract class SeeDraw extends BasePage {
+	
+	@Persist("client")
+	public abstract void setNextPage(ICallback callback);
+	public abstract ICallback getNextPage();
 
 	// figFileName to be displayed 
 	abstract public void setFigFileName(String txt);
@@ -53,4 +60,14 @@ public abstract class SeeDraw extends BasePage {
 		return getImageService().getLink(false,
 				new Object[] {getFullPattFigFileName()}).getURL();
 	}
+	
+	public void onBack(IRequestCycle cycle) {
+		ICallback callback = getNextPage();
+		if (callback != null) {
+			callback.performCallback(cycle);
+		} else {
+			cycle.activate("Home");
+		}	
+	}
+	
 }

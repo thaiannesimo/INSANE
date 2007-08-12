@@ -61,8 +61,8 @@
 		<binding name="value" value="wSstatus" />
 	</component>
 	
-	<component id="goHomeLink" type="PageLink">
-  	<binding name="page" value="literal:Home" />
+	<component id="goHomeLink" type="ServiceLink">
+  	<binding name="service" value="literal:restart" />
   </component>
 
 </page-specification>

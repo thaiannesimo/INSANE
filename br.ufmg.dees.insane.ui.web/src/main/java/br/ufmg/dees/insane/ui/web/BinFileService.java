@@ -54,6 +54,7 @@ public class BinFileService implements IEngineService {
 
 	private HttpServletResponse response;
 
+	@SuppressWarnings("unused")
 	private Infrastructure infrastructure;
 	public void setInfrastructure(Infrastructure infrastructure) {
 		this.infrastructure = infrastructure;
@@ -78,9 +79,10 @@ public class BinFileService implements IEngineService {
 			throw new ApplicationRuntimeException(e);
 		}
 	}
+	@SuppressWarnings("unchecked")
 	public ILink getLink(boolean post, Object parameter) {
 		String fileId = (String)((Object[])parameter)[0];
-		//Map<String, String> parameters = new HashMap<String, String>();
+		//Map<String, String> parameters = new HashMap<String, String>(); //nao funcionou!!!!
 		Map parameters = new HashMap();
 		parameters.put("fileId", fileId);
 		return linkFactory.constructLink(this, post, parameters, false);
