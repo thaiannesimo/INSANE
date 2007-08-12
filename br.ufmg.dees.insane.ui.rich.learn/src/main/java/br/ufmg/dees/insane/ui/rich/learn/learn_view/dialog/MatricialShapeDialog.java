@@ -32,9 +32,7 @@ import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-
-import PROVISORIO.MatrixViewTableDialog;
-import br.ufmg.dees.insane.commons.view.CmdButton;
+import br.ufmg.dees.insane.commons.dialogs.OutputTableDialog;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -52,7 +50,7 @@ import br.ufmg.dees.insane.util.IVector;
 public class MatricialShapeDialog {
 	
 	private InternalInterfaceLearn parent;
-	private MatrixViewTableDialog dlg;
+	private OutputTableDialog dlg;
 	private int ngdl;
 	
 	/**
@@ -64,7 +62,7 @@ public class MatricialShapeDialog {
 	public MatricialShapeDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.ngdl  = (parent.getAssembler().getModel().getNodesList().get(0)).getNumberOfDegreesOfFreedom();
-		this.dlg = new MatrixViewTableDialog("Shape Matrix", ngdl);
+		this.dlg = new OutputTableDialog("Shape Matrix", ngdl);
 		execute();
     }
 	
@@ -92,11 +90,11 @@ public class MatricialShapeDialog {
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
 			    
-				CmdButton[][] nMatrix = new CmdButton[N.getNumRow()][N.getNumCol()];
+				Double[][] nMatrix = new Double[N.getNumRow()][N.getNumCol()];
 				//double[][] nMatrix = new double[N.getNumRow()][N.getNumCol()];
 				for(int i =0; i< N.getNumRow(); i++){
 					for(int j=0; j<N.getNumCol(); j++){
-						nMatrix[i][j]=  new CmdButton(String.valueOf(formatNumber(N.getElement(i,j))));
+						nMatrix[i][j]=  new Double(String.valueOf(formatNumber(N.getElement(i,j))));
 					}
 				}
 				

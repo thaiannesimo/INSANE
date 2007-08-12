@@ -25,9 +25,7 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
-import java.awt.Image;
-import java.awt.Point;
-import java.awt.Toolkit;
+import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -62,12 +60,7 @@ public class SetMoveMouseCommand implements Command {
     	parent.getView().getDrawingArea().setDraggedCommand(new MoveMouseCommand(parent));
     	parent.getView().getDrawingArea().setReleasedCommand(new SetMoveMouseCommand(parent));
     	parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
-    	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveCursor.gif"));
-		try{
-			parent.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-		}catch(IndexOutOfBoundsException obe){
-			System.out.println(obe.toString());
-		}
+    	parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.MOVE_CURSOR));
 		//((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("msg"));
     }
 

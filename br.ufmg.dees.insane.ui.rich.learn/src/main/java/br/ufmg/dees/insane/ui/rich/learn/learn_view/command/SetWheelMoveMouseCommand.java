@@ -46,6 +46,7 @@ public class SetWheelMoveMouseCommand implements Command {
     public SetWheelMoveMouseCommand(InternalInterfaceLearn parent)
     {
     	this.parent = parent;   
+    	parent.getView().getDrawingArea().setCursor();
     } 
 
 //********************************************************************************************************
@@ -57,14 +58,6 @@ public class SetWheelMoveMouseCommand implements Command {
     {
     	parent.getView().getDrawingArea().setMouseWheelDraggedCmd(new MoveMouseCommand(parent));
     	parent.getView().getDrawingArea().setMouseWheelReleasedCmd(new SetWheelMoveMouseCommand(parent));
-    	parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
-//    	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveCursor.gif"));
-//		try{
-//			parent.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-//		}catch(IndexOutOfBoundsException obe){
-//			System.out.println(obe.toString());
-//		}
-//		//((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("msg"));
     }
 
 //********************************************************************************************************

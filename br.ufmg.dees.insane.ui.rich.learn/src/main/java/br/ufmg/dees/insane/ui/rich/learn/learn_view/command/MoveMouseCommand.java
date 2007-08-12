@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
+import java.awt.Cursor;
 import java.awt.Point;
 import java.awt.geom.Rectangle2D;
 
@@ -66,6 +67,8 @@ public class MoveMouseCommand implements Command {
 	/** The execute method. */
 	public void execute()
 	{
+		intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.MOVE_CURSOR));
+		
 		intFrame.getView().getDrawingArea().setRepainting(true);
 		
 		IPoint3d p = new IPoint3d(); 

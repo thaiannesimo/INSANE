@@ -1289,7 +1289,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	  		btnAutoEquations.removeListeners();
 	  		btnAutoEquations.addActionListener(this);
 	  		
-	  		
   		toolBarEquations.add(btnShowSelEquations);
   			btnShowSelEquations.setCommand(setShowSelectedEquationsCmd);
   			btnShowSelEquations.removeListeners();
@@ -1330,6 +1329,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	  		btnGetU.addActionListener(this);
   
   		toolBarDisplacements.add(btnDisplacementsHelp);
+  			btnDisplacementsHelp.setEnabled(false);
   			btnDisplacementsHelp.removeListeners();
   			btnDisplacementsHelp.addActionListener(this);
   

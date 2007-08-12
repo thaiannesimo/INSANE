@@ -25,11 +25,11 @@
 */
 package PROVISORIO;
 
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 
-import javax.swing.JButton;
 import javax.swing.JPanel;
 
 
@@ -43,7 +43,7 @@ public final class NewMatrixViewTableDialog {
 	private String title;
 	private int nLines;
 	private int nColumns;
-	private JButton[][] cells;
+	private Component[][] cells;
 
 
 
@@ -53,7 +53,7 @@ public final class NewMatrixViewTableDialog {
 	 * @param title   a dialog title.
 	 * @see javax.swing
 	 */
-	public NewMatrixViewTableDialog(String title, int nLines, int nColumns, JButton[][] cells) {
+	public NewMatrixViewTableDialog(String title, int nLines, int nColumns, Component[][] cells) {
 		if(title == null || nLines <= 0 || nColumns <= 0){
 		System.out.println("Erron in InpOutTableDialog constructor"
 					+"\nTable Title = "+title
@@ -65,7 +65,7 @@ public final class NewMatrixViewTableDialog {
 		this.nLines = nLines;
 		this.nColumns = nColumns;
 		this.cells = cells;
-	}//End of OutputTableDialog
+		}//End of OutputTableDialog
 
 	
 	public JPanel getMatrixPanel( ) {
@@ -90,6 +90,7 @@ public final class NewMatrixViewTableDialog {
 			cells[i][j].setPreferredSize(d);
 			tablePane.add(cells[i][j]);
 		}
+		
 		tablePaneMae.add(tablePane);
 		return tablePaneMae;
 	} //End of addOutputTable

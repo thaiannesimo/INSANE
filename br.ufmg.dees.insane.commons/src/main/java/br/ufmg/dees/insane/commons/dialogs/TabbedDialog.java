@@ -49,9 +49,10 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * @see gui.InsaneInterface
  * @since January 2004
  */
-public abstract class TabbedDialog extends JComponent implements ActionListener {
+public class TabbedDialog extends JComponent implements ActionListener {
 	
-    public static final int OK_OPTION = 0;
+	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
 	
     private int command;
@@ -104,17 +105,19 @@ public abstract class TabbedDialog extends JComponent implements ActionListener 
 	
 //*****************************************************************************
 	
-    public abstract void approvedPerform();
+    public void approvedPerform(){
+    	
+    }
 	
 //*****************************************************************************
 	
-    protected void addTab(String title, Component component) {
+    public void addTab(String title, Component component) {
         tabbedPane.addTab(title, component);
     }
     
 //*****************************************************************************
 	
-    protected void cancel() {
+    public void cancel() {
         command = CANCEL_OPTION;
     }
     
@@ -125,5 +128,17 @@ public abstract class TabbedDialog extends JComponent implements ActionListener 
 		cancel.setEnabled(val);
 	}
 	
+//*****************************************************************************
+	
+	public void removeAllTabs() {
+		tabbedPane.removeAll();
+	}
+	
+//*****************************************************************************
+	 
+	public JTabbedPane getTablePane(){ 
+		return this.tabbedPane; 
+	} 
+
 //*****************************************************************************
 }
