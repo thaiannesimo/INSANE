@@ -54,7 +54,7 @@ public class DeleteCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList<Object> objectsRemoved;
+    private ArrayList<ArrayList<Object>> objectsRemoved;
     private HalfEdgePrepModel modelHE;
     
 //  ****************************************************************************
@@ -76,11 +76,11 @@ public class DeleteCommand implements Command, Cloneable {
     	frame = (InsaneInterface)intFrame.getOwner();
         controller = this.intFrame.getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
-        objectsRemoved = new ArrayList<Object>();
+        objectsRemoved = new ArrayList<ArrayList<Object>>();
         
         if (controller.isSelected()) 
         {
-            objectsRemoved = (ArrayList)controller.removeSelection();
+            objectsRemoved = (ArrayList<ArrayList<Object>>)controller.removeSelection();
             controller.renumElements();
             controller.getModel().update();
             frame.addToUndo((Command)this.clone());
@@ -100,11 +100,11 @@ public class DeleteCommand implements Command, Cloneable {
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 		OpEulerMF opMF = new OpEulerMF(modelHE);
     	
-        ListIterator<Object> itr1 = objectsRemoved.listIterator();
+        ListIterator<ArrayList<Object>> itr1 = objectsRemoved.listIterator();
         while (itr1.hasNext())
         {
         	subListObj = new ArrayList<Object>();
-        	subListObj = (ArrayList)itr1.next();
+        	subListObj = itr1.next();
         	
         	ListIterator<Object> itr2 = subListObj.listIterator();
             while (itr2.hasNext())
@@ -143,10 +143,11 @@ public class DeleteCommand implements Command, Cloneable {
     
 //  ****************************************************************************    
    
-    public Object clone() {
+    @SuppressWarnings("unchecked")
+	public Object clone() {
         try {
             DeleteCommand cmd = (DeleteCommand)super.clone();
-            cmd.objectsRemoved = (ArrayList)objectsRemoved.clone();
+            cmd.objectsRemoved = (ArrayList<ArrayList<Object>>)objectsRemoved.clone();
             return cmd;
         } catch (CloneNotSupportedException e) {
             throw new Error("Clonning ERROR - This should never happen!");

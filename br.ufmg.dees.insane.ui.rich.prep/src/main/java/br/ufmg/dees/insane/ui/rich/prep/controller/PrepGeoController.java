@@ -785,10 +785,9 @@ public class PrepGeoController implements Controller {
 //  ****************************************************************************
     
     /** Remove the objects that was selected. */
-    @SuppressWarnings("unchecked")
-	public List removeSelection()
+	public List<ArrayList<Object>> removeSelection()
     {
-        ArrayList<Object> sel = new ArrayList<Object>();
+        List<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
         
         HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
         OpEulerKVFS opKVFS = new OpEulerKVFS(mdlDataStructure);
@@ -904,7 +903,7 @@ public class PrepGeoController implements Controller {
 				index = selections.indexOf(fd.getRepresents());
 				selections.remove(index);
 				opKF.removeFace(face);
-				ArrayList<Face> faceList = new ArrayList<Face>();
+				ArrayList<Object> faceList = new ArrayList<Object>();
 				faceList.add(face);
 				sel.add(faceList);
 				obj = face;
