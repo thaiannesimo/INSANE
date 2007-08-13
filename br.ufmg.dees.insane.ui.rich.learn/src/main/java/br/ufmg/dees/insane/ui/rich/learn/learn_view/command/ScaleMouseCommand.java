@@ -113,9 +113,9 @@ public class ScaleMouseCommand implements Command {
 			cY = b.y;
 			cZ = b.z;
 			
-			((LearnViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new Translation(-cX,-cY,-cZ));
-			((LearnViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new ScaleTransform(1+(th-iniX+tv-iniY)/5,1+(tv-iniY+th-iniX)/5,1+(tv-iniY+th-iniX)/5));
-			((LearnViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new Translation(cX,cY,cZ));
+			((LearnViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation( new Translation(-cX,-cY,-cZ));
+			((LearnViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation( new ScaleTransform(1+(th-iniX+tv-iniY)/5,1+(tv-iniY+th-iniX)/5,1+(tv-iniY+th-iniX)/5));
+			((LearnViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation( new Translation(cX,cY,cZ));
 			
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
 					new Point(intFrame.getView().getDrawingArea().getDCX(),

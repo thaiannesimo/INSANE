@@ -51,7 +51,6 @@ public class PostpViewState extends ViewState implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	private MeshStateViewState meshStateViewState = new MeshStateViewState();
-	private GeoTransformViewState GeoTransformViewState = new GeoTransformViewState();
 	private LoadViewState loadViewState = new LoadViewState();
 	private VertexViewState vertexViewState = new VertexViewState();
     private GaussVertexViewState gaussVertexViewState = new GaussVertexViewState();
@@ -191,14 +190,6 @@ public class PostpViewState extends ViewState implements Serializable {
 
 	public void setProjection(Projection projection) {
 		this.projection = projection;
-	}
-
-	public GeoTransformViewState getGeoTransformViewState() {
-		return GeoTransformViewState;
-	}
-
-	public void setGeoTransformViewState(GeoTransformViewState geoTransformViewState) {
-		GeoTransformViewState = geoTransformViewState;
 	}
 
     public GaussVertexViewState getGaussVertexViewState() {

@@ -75,13 +75,13 @@ public class SetPlanYZCommand implements Command {
     	Transformation	rotation = new RotationInY(90);
     	Translation	translation2 = new Translation(T1,T2,T3);
     	
-    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
-    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new Axonometric(0,0));
+    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
+    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Axonometric(0,0));
     	intFrame.getView().getDrawingArea().setZoom(((MeshViewState)intFrame.getView().getViewState()).getLimits());
         
-    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
-    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation);
-    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation1);
+    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(rotation);
+    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation2);
     	
     	intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().repaint();

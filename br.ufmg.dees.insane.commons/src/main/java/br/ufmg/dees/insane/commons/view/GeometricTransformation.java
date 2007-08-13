@@ -27,47 +27,61 @@
  *
  */
 
-package br.ufmg.dees.insane.ui.rich.mesh.view;
+package br.ufmg.dees.insane.commons.view;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
-import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
+import br.ufmg.dees.insane.util.IMatrix;
 
 /**
  * A class representing the state of the model.
  * @author	Penna, Samuel & Pitangueira, Roque
  * @since   april 2005
  */
-public class GeoTransformViewState extends ViewState implements Serializable {
+public class GeometricTransformation implements Serializable {
 
     /**   */
 	private static final long serialVersionUID = 1L;
 
-	private GeometricTransformation geoTransform;
-	private Projection projection = new Axonometric(0,0);
+	private ArrayList<GeoTransform> transformations;
+	private IMatrix matrix;
     
-//  ****************************************************************************		
-	/**
+    /**
      * The class constructor 
      */
-    public GeoTransformViewState() {  
-    	geoTransform = new GeometricTransformation();
-    	geoTransform.addTransformation(projection);
+    public GeometricTransformation() {   
+    	transformations = new ArrayList<GeoTransform>();
+    }
+
+    public void addTransformation(GeoTransform transform){
+    	this.transformations.add(transform);
     }
     
-//  ****************************************************************************	
-	
-    public GeometricTransformation getGeoTransform() {
-		return geoTransform;
+    public void clearTransformation(){
+    	this.transformations.clear();
+    }
+    
+    public IMatrix getMatrix(){
+    	matrix = (transformations.get(0)).getMatrix();
+    	for(int i=0;i<transformations.size();i++){
+    		matrix.mul((transformations.get(i)).getMatrix());
+    	}
+    	return matrix;
+    }
+    
+    public IMatrix getInverseMatrix(){
+    	return matrix.inverse();
+    }
+    
+	public ArrayList<GeoTransform> getTransformations() {
+		return transformations;
+	}
+
+	public void setTransformations(ArrayList<GeoTransform> transformations) {
+		this.transformations = transformations;
 	}
     
-//  ****************************************************************************	
-
-	public void setGeoTransform(GeometricTransformation geoTransform) {
-		this.geoTransform = geoTransform;
-	}
-
-//***********************************************************************************************  
-}//end of this class
+//*******************************************************************************************   
+}//end of This Class

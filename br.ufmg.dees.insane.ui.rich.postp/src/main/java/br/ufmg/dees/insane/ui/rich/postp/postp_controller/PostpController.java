@@ -47,6 +47,7 @@ import java.util.ListIterator;
 import java.util.Locale;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.AxisDrawPerspective;
 import br.ufmg.dees.insane.draw.Draw;
@@ -71,7 +72,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.EdgeViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.ElementsPlotContoursViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.FaceViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.GaussVertexViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshStateViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.NodalsPlotContoursViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpView;
@@ -194,7 +194,7 @@ public class PostpController implements Controller{
 	}
 
 	public void setGeometricTransform(){
-		geoTransform = (((PostpViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+		geoTransform = ((PostpViewState)this.view.getViewState()).getGeoTransform();
 	}
 
 	/**

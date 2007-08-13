@@ -79,11 +79,11 @@ public class SetPerspectiveSECommand implements Command {
     	Projection projection = new Axonometric(-45,35.26);
     	Translation	translation2 = new Translation(t1,t2,t3);
 
-    	viewState.getGeoTransformViewState().getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
-    	viewState.getGeoTransformViewState().getGeoTransform().addTransformation(new Axonometric(0,0));
-    	viewState.getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
-    	viewState.getGeoTransformViewState().getGeoTransform().addTransformation(projection);
-    	viewState.getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+    	viewState.getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
+    	viewState.getGeoTransform().addTransformation(new Axonometric(0,0));
+    	viewState.getGeoTransform().addTransformation(translation1);
+    	viewState.getGeoTransform().addTransformation(projection);
+    	viewState.getGeoTransform().addTransformation(translation2);
 
     	controller.compose();
     	intFrame.getView().getDrawingArea().repaint();

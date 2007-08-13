@@ -45,6 +45,7 @@ import java.util.Locale;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.ArcDraw;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
@@ -65,7 +66,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -127,7 +127,7 @@ public class PrepGeoController implements Controller {
         this.selections  = new ArrayList<Object>();
         this.baricenter = new Vertex("", new IPoint3d(0,0,0));
         this.state = (PrepViewState)this.view.getViewState();
-        this.geoTransform = this.state.getGeoTransformViewState().getGeoTransform();
+        this.geoTransform = this.state.getGeoTransform();
     }
     
    
@@ -785,9 +785,10 @@ public class PrepGeoController implements Controller {
 //  ****************************************************************************
     
     /** Remove the objects that was selected. */
-	public List<ArrayList<Object>> removeSelection()
+    @SuppressWarnings("unchecked")
+	public List removeSelection()
     {
-        List<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
+        ArrayList<Object> sel = new ArrayList<Object>();
         
         HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
         OpEulerKVFS opKVFS = new OpEulerKVFS(mdlDataStructure);
@@ -903,7 +904,7 @@ public class PrepGeoController implements Controller {
 				index = selections.indexOf(fd.getRepresents());
 				selections.remove(index);
 				opKF.removeFace(face);
-				ArrayList<Object> faceList = new ArrayList<Object>();
+				ArrayList<Face> faceList = new ArrayList<Face>();
 				faceList.add(face);
 				sel.add(faceList);
 				obj = face;
@@ -1749,6 +1750,13 @@ public class PrepGeoController implements Controller {
 	public Vertex getBaricenter() 
 	{				
     	return baricenter;
+	}
+
+
+	@Override
+	public Vertex computeBaricenter() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 //  ****************************************************************************

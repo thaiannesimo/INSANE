@@ -60,8 +60,8 @@ public class SetPerspectiveCommand implements Command {
     public void execute()
     {        
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().clearTransformation();
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(projection);
     	intFrame.getView().getController().compose();
     	intFrame.getView().getController().fit();
 		intFrame.getView().getViewState().setSnap(false);

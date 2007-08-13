@@ -31,6 +31,10 @@ import java.awt.Color;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
+
+
 /**
  * A class representing the state of the view.
  * @author  	Penna, Samuel & Pitangueira, Roque
@@ -88,7 +92,14 @@ public class ViewState implements Serializable {
     public Color gridColor = Color.darkGray;   
     public Color boundaryColor = gridColor;   
     
+    //The current geometric transformation
+	private GeometricTransformation geoTransform;
+	private Projection projection = new Axonometric(0,0);
+	private double angleStep = 5;
+    
     public ViewState() {
+    	geoTransform = new GeometricTransformation();
+    	geoTransform.addTransformation(projection);
     }
      
     /**
@@ -296,5 +307,22 @@ public class ViewState implements Serializable {
 	public void setDistort(boolean distort) {
 		this.distort = distort;
 	}
+
+	public double getAngleStep() {
+		return angleStep;
+	}
+
+	public void setAngleStep(double angleStep) {
+		this.angleStep = angleStep;
+	}
+
+	public GeometricTransformation getGeoTransform() {
+		return geoTransform;
+	}
+
+	public void setGeoTransform(GeometricTransformation geoTransform) {
+		this.geoTransform = geoTransform;
+	}
 	
+//**************************************************************************************************
 }

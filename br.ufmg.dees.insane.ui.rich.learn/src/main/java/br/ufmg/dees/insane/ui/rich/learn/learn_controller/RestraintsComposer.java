@@ -11,11 +11,11 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.RestraintsDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -43,7 +43,7 @@ public class RestraintsComposer implements Composable{
 	public RestraintsComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler; 
-		this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
+		this.geoTransform = (((LearnViewState)this.view.getViewState())).getGeoTransform();
 	}
 
 //********************************************************************************************************

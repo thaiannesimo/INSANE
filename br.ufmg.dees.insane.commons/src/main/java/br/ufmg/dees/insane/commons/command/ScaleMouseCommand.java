@@ -23,16 +23,15 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
+package br.ufmg.dees.insane.commons.command;
 
 import java.awt.Point;
 
-import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.ScaleTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /** The redraw command.
@@ -42,7 +41,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class ScaleMouseCommand implements Command {
 
-	private InternalInterfacePostp intFrame;
+	private InternalInterface intFrame;
 	double iniX ;
 	double iniY;
 	double cX ;
@@ -52,12 +51,12 @@ public class ScaleMouseCommand implements Command {
 //	*****************************************************************************
 
 	/** Cancel all commands and sets the cursor to the selection mode. */
-	public ScaleMouseCommand(InternalInterfacePostp parent)
+	public ScaleMouseCommand(InternalInterface parent)
 	{
 		this.intFrame = parent;
-		cX = ((PostpController)intFrame.getView().getController()).getBaricenter().getCoords().x;
-		cY = ((PostpController)intFrame.getView().getController()).getBaricenter().getCoords().y;
-		cZ = ((PostpController)intFrame.getView().getController()).getBaricenter().getCoords().z;
+		cX = ((Controller)intFrame.getView().getController()).getBaricenter().getCoords().x;
+		cY = ((Controller)intFrame.getView().getController()).getBaricenter().getCoords().y;
+		cZ = ((Controller)intFrame.getView().getController()).getBaricenter().getCoords().z;
 	}
 
 //	*****************************************************************************
@@ -65,7 +64,6 @@ public class ScaleMouseCommand implements Command {
 	/** The execute method. */
 	public void execute()
 	{
-		((PostpViewState)intFrame.getView().getViewState()).getElementsPlotContoursViewState().setContourMeshStateOnOff(false);
 		intFrame.getView().getDrawingArea().setRepainting(true);
 		
 		IPoint3d p = new IPoint3d(); 
@@ -106,14 +104,14 @@ public class ScaleMouseCommand implements Command {
 			th = p.x;
 			tv = p.y;
 			
-			IPoint3d b =  ((PostpController)intFrame.getView().getController()).computeBaricenter().getCoords();
+			IPoint3d b =  ((Controller)intFrame.getView().getController()).computeBaricenter().getCoords();
 			cX = b.x;
 			cY = b.y;
 			cZ = b.z;
 			
-			((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new Translation(-cX,-cY,-cZ));
-			((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new ScaleTransform(1+(th-iniX+tv-iniY)/5,1+(tv-iniY+th-iniX)/5,1+(tv-iniY+th-iniX)/5));
-			((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new Translation(cX,cY,cZ));
+			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation( new Translation(-cX,-cY,-cZ));
+			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation( new ScaleTransform(1+(th-iniX+tv-iniY)/5,1+(tv-iniY+th-iniX)/5,1+(tv-iniY+th-iniX)/5));
+			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation( new Translation(cX,cY,cZ));
 			
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
 					new Point(intFrame.getView().getDrawingArea().getDCX(),

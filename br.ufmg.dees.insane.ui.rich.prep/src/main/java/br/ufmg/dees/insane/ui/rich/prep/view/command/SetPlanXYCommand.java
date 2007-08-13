@@ -55,8 +55,8 @@ public class SetPlanXYCommand implements Command {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new OrtographicsXY(Tz));
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().clearTransformation();
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new OrtographicsXY(Tz));
 		intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
 		

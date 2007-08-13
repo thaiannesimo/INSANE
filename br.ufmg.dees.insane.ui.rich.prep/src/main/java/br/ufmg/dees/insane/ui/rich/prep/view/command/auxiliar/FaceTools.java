@@ -37,6 +37,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
@@ -46,7 +47,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -213,7 +213,7 @@ public class FaceTools {
 		loop = face.getLoopList().get(0);
 		DrawingArea da = view.getDrawingArea();
 		GeoPrepModel model = ((PrepGeoController)view.getController()).getModel();
-		GeometricTransformation transform = ((PrepViewState)view.getViewState()).getGeoTransformViewState().getGeoTransform();
+		GeometricTransformation transform = ((PrepViewState)view.getViewState()).getGeoTransform();
 		
 		if (model.getDataStructure().getFaceHalfEdges(face).size() > 1)
 		{

@@ -1384,6 +1384,11 @@ public class XYPlotController implements Controller {
 	public Vertex getBaricenter(){
 		return null;
 	}
+	@Override
+	public Vertex computeBaricenter() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 //	**************************************************************************************
 

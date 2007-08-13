@@ -48,7 +48,6 @@ public class MeshViewState extends ViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 
-	private GeoTransformViewState GeoTransformViewState = new GeoTransformViewState();
     private VertexViewState vertexViewState = new VertexViewState(); 
     private EdgeViewState edgeViewState = new EdgeViewState();
     private FaceViewState faceViewState = new FaceViewState();
@@ -85,21 +84,6 @@ public class MeshViewState extends ViewState implements Serializable {
         axisYPosition = 0.0;
         axisZPosition = 0.0;
     }
-    
-//  ****************************************************************************
-	
-    /** Return the Geometric Tranform View State. */
-	public GeoTransformViewState getGeoTransformViewState()
-	{
-		return GeoTransformViewState;
-	}
-//  ****************************************************************************
-	
-	/** RSets the Geometric Tranform View State. */
-	public void setGeoTransformViewState(GeoTransformViewState geoTransformViewState)
-	{
-		GeoTransformViewState = geoTransformViewState;
-	} 
 	
 //  ****************************************************************************
 	

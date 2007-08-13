@@ -70,9 +70,9 @@ public class SetRotationYCommand implements Command {
     	Transformation	rotation = new RotationInY(intFrame.getAngIncr());
     	Translation	translation2 = new Translation(T1,T2,T3);
         
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation);
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation1);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(rotation);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation2);
     	
     	intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().repaint();

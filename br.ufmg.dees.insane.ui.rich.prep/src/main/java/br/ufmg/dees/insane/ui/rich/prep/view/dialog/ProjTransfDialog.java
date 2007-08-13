@@ -1,4 +1,5 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.dialog;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -17,13 +18,13 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
@@ -835,7 +836,7 @@ public class ProjTransfDialog extends JFrame {
 	
 	private InternalInterface getCurrentFrame()
 	{
-		geoTransform = ((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform();
+		geoTransform = ((PrepViewState)intFrame.getView().getViewState()).getGeoTransform();
 		
 		if (this.transfType == 0)
 		{

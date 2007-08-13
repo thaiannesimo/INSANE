@@ -37,6 +37,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
@@ -46,7 +47,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
-import br.ufmg.dees.insane.ui.rich.mesh.view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
@@ -73,7 +73,7 @@ public class FaceTools {
 	public static LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList)
 	{
 		// ETAPA 1:
-		// Monta uma lista com os vértices, na sequência em que as arestas
+		// Monta uma lista com os vï¿½rtices, na sequï¿½ncia em que as arestas
 		// foram selecionadas. O primeiro vertice eh o vStart da primeira
 		// aresta.
 		Vertex vFirst = null;
@@ -140,9 +140,9 @@ public class FaceTools {
 
 		//......................................................................
 		// ETAPA 2:
-		// Monta a lista de half edges que irão compor o Loop da face.
-		// É calculado o produto vetorial para verificar o sentido
-		// que as arestas foram selecionadas (horário ou anti-horário).
+		// Monta a lista de half edges que irï¿½o compor o Loop da face.
+		// ï¿½ calculado o produto vetorial para verificar o sentido
+		// que as arestas foram selecionadas (horï¿½rio ou anti-horï¿½rio).
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
@@ -213,7 +213,7 @@ public class FaceTools {
 		loop = face.getLoopList().get(0);
 		DrawingArea da = view.getDrawingArea();
 		GeoPrepModel model = ((PrepMeshController)view.getController()).getModel();
-		GeometricTransformation transform = ((MeshViewState)view.getViewState()).getGeoTransformViewState().getGeoTransform();
+		GeometricTransformation transform = ((MeshViewState)view.getViewState()).getGeoTransform();
 		
 		if (model.getDataStructure().getFaceHalfEdges(face).size() > 1)
 		{

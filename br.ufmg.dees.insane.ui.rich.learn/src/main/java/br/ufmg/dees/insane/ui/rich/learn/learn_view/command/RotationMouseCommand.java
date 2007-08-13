@@ -115,18 +115,14 @@ public class RotationMouseCommand implements Command {
 			cY = b.y;
 			cZ = b.z;
 			
-			((LearnViewState)intFrame.getView().getViewState()).getGeoTransformViewState()
-			.getGeoTransform().addTransformation(new Translation(-cX,-cY,-cZ));
+			((LearnViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(-cX,-cY,-cZ));
 			
-			((LearnViewState)intFrame.getView().getViewState()).getGeoTransformViewState()
-			.getGeoTransform().addTransformation(new RotationInX(20*(-tv+iniY)));
+			((LearnViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new RotationInX(20*(-tv+iniY)));
 			
-			((LearnViewState)intFrame.getView().getViewState()).getGeoTransformViewState()
-			.getGeoTransform().addTransformation(new RotationInY((20*(th-iniX))));
+			((LearnViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new RotationInY((20*(th-iniX))));
 
 			
-			((LearnViewState)intFrame.getView().getViewState()).getGeoTransformViewState()
-			.getGeoTransform().addTransformation(new Translation(cX,cY,cZ));
+			((LearnViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(cX,cY,cZ));
 			
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
 					new Point(intFrame.getView().getDrawingArea().getDCX(),

@@ -60,8 +60,8 @@ public class SetPlanXYCommand implements Command {
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
-    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
+    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransform().clearTransformation();
+    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(projection);
 		intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
     	intFrame.getView().getDrawingArea().repaint();

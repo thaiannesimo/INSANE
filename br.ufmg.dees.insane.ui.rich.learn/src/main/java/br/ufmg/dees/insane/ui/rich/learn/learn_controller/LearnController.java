@@ -365,6 +365,12 @@ public class LearnController implements Controller{
 			}
 		}
 	}
+
+	@Override
+	public Vertex computeBaricenter() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 //************************************************************************************************************************************
 }

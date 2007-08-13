@@ -66,9 +66,9 @@ public class SetRotationZCommand implements Command {
 		this.rotation = new RotationInZ(InternalInterfacePostp.getSetAngleStepField().getValue());
 		Translation	translation2 = new Translation(t1,t2,t3);
 
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation);
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+		((PostpViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);
+		((PostpViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(rotation);
+		((PostpViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation2);
 
 		parent.getView().getController().compose();
 		//parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());

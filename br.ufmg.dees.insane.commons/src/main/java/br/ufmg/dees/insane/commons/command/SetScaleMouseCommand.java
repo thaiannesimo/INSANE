@@ -23,15 +23,13 @@
 * along with this program; if not, write to the Free Software
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
-package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
+package br.ufmg.dees.insane.commons.command;
 
-import java.awt.Cursor;
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.Toolkit;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /** Command which prepares the Interface to receive data to add lines.
  *
@@ -39,45 +37,46 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
  * @since november 2006
  * @version 15/05/2007
  */
-public class SetSpinMouseCommand implements Command {
+public class SetScaleMouseCommand implements Command {
     
-    private InternalInterfacePostp intFrame;
+    private InternalInterface intFrame;
 	
-//  ****************************************************************************
+//*****************************************************************************************************
 	
     /** This constructor receives a desktop */
-    public SetSpinMouseCommand(InternalInterfacePostp parent)
+    public SetScaleMouseCommand(InternalInterface parent)
     {
     	this.intFrame = parent;   
     } 
 
-//  ****************************************************************************
+//*****************************************************************************************************
 	
 	/** The execute method.<br>
 	* Prepares the Interface to receive data to add lines.
 	*/
     public void execute(){
-    	intFrame.getView().getDrawingArea().setDraggedCommand(new SpinMouseCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setReleasedCommand(new SetSpinMouseCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setDraggedCommand(new ScaleMouseCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setReleasedCommand(new SetScaleMouseCommand(intFrame));
+    	
+    	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleCursor16.gif"));
 		try{
-			Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinCursor.gif"));
-			Cursor c = Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String());
-			intFrame.getView().getDrawingArea().setCursor(c);
+			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		}catch(IndexOutOfBoundsException obe){
 			System.out.println(obe.toString());
 		}
+    	
     }
     
-//  ****************************************************************************
+//*****************************************************************************************************
 	
     /** Impossible to undo - not implemented. */
     public void undo() {}
     
-//  ****************************************************************************
+//*****************************************************************************************************
 	
     /** Impossible to redo - not implemented. */
     public void redo() {}
  
-//  **************************************************************************** 
+//***************************************************************************************************** 
 }
 

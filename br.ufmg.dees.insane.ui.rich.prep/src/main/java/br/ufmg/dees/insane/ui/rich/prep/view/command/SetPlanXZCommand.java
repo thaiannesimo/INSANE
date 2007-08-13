@@ -67,14 +67,14 @@ public class SetPlanXZCommand implements Command {
     	Translation translation1 = new Translation(-T1,-T2,-T3);
     	Translation	translation2 = new Translation(T1,T2,T3);
     	
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new Axonometric(0,0));
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Axonometric(0,0));
     	intFrame.getView().getDrawingArea().setZoom(((PrepViewState)intFrame.getView().getViewState()).getLimits());
     	
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new RotationInX(90));
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new OrtographicsXZ(Ty));
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2); 
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation1);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new RotationInX(90));
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new OrtographicsXZ(Ty));
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation2); 
 
     	intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().repaint();

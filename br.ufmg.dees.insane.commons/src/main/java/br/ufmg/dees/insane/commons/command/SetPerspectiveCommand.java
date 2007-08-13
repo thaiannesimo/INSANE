@@ -23,20 +23,20 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
+package br.ufmg.dees.insane.commons.command;
 
 import java.util.ArrayList;
 
 import javax.swing.JInternalFrame;
 
-import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
  * This class is a implementation of the interface Command.
@@ -47,45 +47,47 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class SetPlanYZCommand implements Command {
+public class SetPerspectiveCommand implements Command {
 
-	private InternalInterfacePostp parent;
+	private InternalInterface parent;
 
 	/**
 	 * @see gui.command.Command#execute()
 	 * @param parent The JFrame parent.
 	 */
-	public SetPlanYZCommand(JInternalFrame parent) {
-		this.parent = (InternalInterfacePostp)parent;
+	public SetPerspectiveCommand(JInternalFrame parent) {
+		this.parent = (InternalInterface)parent;
 	}
 
-	public SetPlanYZCommand() {
+	public SetPerspectiveCommand( ) {
 	}
 
 	/**
 	 * Closes the model and exits the system.
 	 */
 	public void execute() {
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
-		((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new Axonometric(0,0));
+		((ViewState)parent.getView().getViewState()).getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
+		((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(new Axonometric(0,0));
 		
-		PostpController controller = ((PostpController)parent.getView().getController());
+		Controller controller = ((Controller)parent.getView().getController());
 		
 		double t1 = controller.getBaricenter().getCoords().x;
 		double t2 = controller.getBaricenter().getCoords().y;
 		double t3 = controller.getBaricenter().getCoords().z;
 
     	Translation translation1 = new Translation(-t1,-t2,-t3);
-    	RotationInY rotation1 = new RotationInY(90);
+    	RotationInX rotation1 = new RotationInX(-30);
+    	RotationInY rotation2 = new RotationInY(30);
     	Translation	translation2 = new Translation(t1,t2,t3);
     	
-    	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
-    	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation1);
-    	((PostpViewState)parent.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+    	((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);
+    	((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(rotation2);
+    	((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(rotation1);
+    	((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation2);
     	
     	parent.getView().getController().compose();
+    	//parent.getView().getController().fit();
 		parent.getView().getDrawingArea().repaint();
-		
 	}
 
 	/**
@@ -100,11 +102,11 @@ public class SetPlanYZCommand implements Command {
 	public void redo() {
 	}
 
-	public InternalInterfacePostp getParent() {
+	public InternalInterface getParent() {
 		return parent;
 	}
 
-	public void setParent(InternalInterfacePostp parent) {
+	public void setParent(InternalInterface parent) {
 		this.parent = parent;
 	}
 

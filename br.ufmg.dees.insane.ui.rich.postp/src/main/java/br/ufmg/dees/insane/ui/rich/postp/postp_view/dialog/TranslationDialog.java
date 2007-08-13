@@ -342,9 +342,9 @@ public class TranslationDialog extends JFrame {
 	    	ScaleTransform scale = new ScaleTransform(scl,scl,scl);
 	    	Translation	translation2 = new Translation(t1,t2,t3);
 	    	
-	    	((PostpViewState)currentIntFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
-	    	((PostpViewState)currentIntFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(scale);
-	    	((PostpViewState)currentIntFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
+	    	((PostpViewState)currentIntFrame.getView().getViewState()).getGeoTransform().addTransformation(translation1);
+	    	((PostpViewState)currentIntFrame.getView().getViewState()).getGeoTransform().addTransformation(scale);
+	    	((PostpViewState)currentIntFrame.getView().getViewState()).getGeoTransform().addTransformation(translation2);
 	    	
 	    	currentIntFrame.getView().getController().compose();
 	    	currentIntFrame.getView().getDrawingArea().repaint();

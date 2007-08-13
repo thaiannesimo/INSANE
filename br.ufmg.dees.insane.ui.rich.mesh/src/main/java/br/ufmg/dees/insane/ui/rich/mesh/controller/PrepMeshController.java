@@ -44,6 +44,7 @@ import java.util.Locale;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.ArcDraw;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
@@ -63,7 +64,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
-import br.ufmg.dees.insane.ui.rich.mesh.view.GeometricTransformation;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
@@ -122,7 +122,7 @@ public class PrepMeshController implements Controller {
         this.selections  = new ArrayList<Object>();
         this.baricenter = new Vertex("", new IPoint3d(0,0,0));
         this.state = (MeshViewState)this.view.getViewState();
-        this.geoTransform = this.state.getGeoTransformViewState().getGeoTransform();
+        this.geoTransform = this.state.getGeoTransform();
     }
     
    
@@ -1488,6 +1488,13 @@ public class PrepMeshController implements Controller {
 	public Vertex getBaricenter() 
 	{				
     	return baricenter;
+	}
+
+
+	@Override
+	public Vertex computeBaricenter() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 //  ****************************************************************************

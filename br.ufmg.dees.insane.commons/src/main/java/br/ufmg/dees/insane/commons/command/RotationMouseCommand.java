@@ -23,14 +23,16 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
+package br.ufmg.dees.insane.commons.command;
 
 import java.awt.Point;
-import java.awt.geom.Rectangle2D;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /** The redraw command.
@@ -38,9 +40,9 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @since March 2007
  * @version 23/05/2007
  */
-public class MoveMouseCommand implements Command {
+public class RotationMouseCommand implements Command {
 
-	private InternalInterfacePostp intFrame;
+	private InternalInterface intFrame;
 	double iniX ;
 	double iniY;
 	double cX ;
@@ -50,12 +52,12 @@ public class MoveMouseCommand implements Command {
 //	*****************************************************************************
 
 	/** Cancel all commands and sets the cursor to the selection mode. */
-	public MoveMouseCommand(InternalInterfacePostp parent)
+	public RotationMouseCommand(InternalInterface parent)
 	{
 		this.intFrame = parent;
-		cX = ((PostpController)intFrame.getView().getController()).getBaricenter().getCoords().x;
-		cY = ((PostpController)intFrame.getView().getController()).getBaricenter().getCoords().y;
-		cZ = ((PostpController)intFrame.getView().getController()).getBaricenter().getCoords().z;
+		cX = ((Controller)intFrame.getView().getController()).getBaricenter().getCoords().x;
+		cY = ((Controller)intFrame.getView().getController()).getBaricenter().getCoords().y;
+		cZ = ((Controller)intFrame.getView().getController()).getBaricenter().getCoords().z;
 	}
 
 //	*****************************************************************************
@@ -70,6 +72,13 @@ public class MoveMouseCommand implements Command {
 		double tv = p.y;
 
 		if(first){
+//			Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif"));
+//			try{
+//				intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+//			}catch(IndexOutOfBoundsException obe){
+//				System.out.println(obe.toString());
+//			}
+
 			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
 					new Point(intFrame.getView().getDrawingArea().getPCX(),
 							intFrame.getView().getDrawingArea().getPCY())));
@@ -103,28 +112,27 @@ public class MoveMouseCommand implements Command {
 			th = p.x;
 			tv = p.y;
 			
-			IPoint3d b =  ((PostpController)intFrame.getView().getController()).computeBaricenter().getCoords();
+			IPoint3d b =  ((Controller)intFrame.getView().getController()).computeBaricenter().getCoords();
 			cX = b.x;
 			cY = b.y;
 			cZ = b.z;
 			
-			//Using limits and reseting zoom
-			Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
-			intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX()-th+iniX,ret.getY()-tv+iniY,ret.getWidth()-th+iniX,ret.getHeight()-tv+iniY));
-			intFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX()-th+iniX,ret.getY()-tv+iniY,ret.getWidth()-th+iniX,ret.getHeight()-tv+iniY));
+			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(-cX,-cY,-cZ));
 			
-			//Using geometrical transformations...
-		//	((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new Translation(-cX,-cY,-cZ));
-		//	((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new Translation(th-iniX,tv-iniY,0));
-		//	((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation( new Translation(cX,cY,cZ));
+			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new RotationInX(20*(-tv+iniY)));
+			
+			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new RotationInY((20*(th-iniX))));
+
+			
+			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(cX,cY,cZ));
 			
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
 					new Point(intFrame.getView().getDrawingArea().getDCX(),
 							intFrame.getView().getDrawingArea().getDCY())));
 			iniX = p.x; 
 			iniY = p.y;
-			
-			//intFrame.getView().getController().compose();
+
+			intFrame.getView().getController().compose();
 			intFrame.getView().getDrawingArea().repaint();
 		}
 	}

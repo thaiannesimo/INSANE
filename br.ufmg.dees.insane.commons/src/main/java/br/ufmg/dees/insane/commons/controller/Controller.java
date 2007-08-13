@@ -157,5 +157,8 @@ public interface Controller {
 
     
     public Vertex getBaricenter();
+    
+    public Vertex computeBaricenter();
+    
     // *****************************************************************************
 }
