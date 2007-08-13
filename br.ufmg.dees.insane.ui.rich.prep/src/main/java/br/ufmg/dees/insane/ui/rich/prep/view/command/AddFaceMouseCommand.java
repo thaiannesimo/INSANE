@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -53,7 +54,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * A command to add a retangular face using the mouse.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 04/08/2007
+ * @version 10/08/2007
  */
 public class AddFaceMouseCommand implements Command, Cloneable {
     
@@ -81,7 +82,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
     }
     
 //*****************************************************************************
@@ -101,7 +102,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
         
         if (clicks == 1)
         {
-        	pStart = new IPoint3d(po);
+        	pStart = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
             PreviewZoomCommand pz = new PreviewZoomCommand(intFrame);
             pz.setInitialPoint(intFrame.getView().getDrawingArea().getViewPoint());
             intFrame.getView().getDrawingArea().setMovedCommand(pz);
@@ -127,7 +128,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
         }
         else
         {
-        	pEnd = new IPoint3d(po);
+        	pEnd = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
         	this.drawRectangle();
 
         }    	
@@ -149,13 +150,13 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     	da.setShape(null);
     	
     	// cria os pontos 3d para os v�rtices.
-    	p1 = new IPoint3d(pStart.getX(), pStart.getY());
+    	p1 = pStart;
     	points3d.add(p1);
-    	p2 = new IPoint3d(pEnd.getX(), pStart.getY());
+    	p2 = new IPoint3d(pEnd.getX(), pStart.getY(), pStart.getZ());
     	points3d.add(p2);
-    	p3 = new IPoint3d(pEnd.getX(), pEnd.getY());
+    	p3 = pEnd;
     	points3d.add(p3);
-    	p4 = new IPoint3d(pStart.getX(), pEnd.getY());
+    	p4 = new IPoint3d(pStart.getX(), pEnd.getY(), pStart.getZ());
     	points3d.add(p4);
     	
     	// cria os v�rtices
@@ -243,7 +244,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 // *****************************************************************************
 	
 	/** The clone method */
-	@Override
+	@SuppressWarnings("unchecked")
 	public Object clone()
 	{
         try {

@@ -170,7 +170,7 @@ public class SaveOnExitCommand  implements Command {
     	{
     		FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
             ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-            stream.writeObject(model);
+            stream.writeObject((GeoPrepModel)model);
             serialStream.flush();
                 
         	String path = fileChooser.getSelectedFile().getPath();

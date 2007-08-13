@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Tr
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -62,7 +63,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 25/07/2007
+ * @version 12/08/2007
  */
 public class RotateCommand implements Command, Cloneable {
     
@@ -70,7 +71,7 @@ public class RotateCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private PrepGeoController controller;
     private DrawingArea da;
-    private ArrayList<Object> selected;
+    private ArrayList selected;
     private PrepViewState state;
     private RotateDialog dlg;
     private HalfEdgePrepModel modelHE;
@@ -96,10 +97,10 @@ public class RotateCommand implements Command, Cloneable {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
 		this.state = (PrepViewState)this.intFrame.getView().getViewState();
-		this.modelHE = (this.intFrame.getModel()).getDataStructure();
+		this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
 		this.vertexList = new ArrayList<Vertex>();
 		this.edgeList = new ArrayList<Edge>();
-		this.selected = new ArrayList<Object>();
+		this.selected = new ArrayList();
 		this.selected = controller.getSelection();
 
 		if (!selected.isEmpty())
@@ -116,7 +117,7 @@ public class RotateCommand implements Command, Cloneable {
 				Object obj;
 				for (int i=0; i<selected.size(); i++)
 				{
-					obj = selected.get(i);
+					obj = (Object)selected.get(i);
 					if (obj instanceof Edge) { this.rotateEdge((Edge)obj); }
 					if (obj instanceof Face) { this.rotateFace((Face)obj); }
 				}
@@ -189,19 +190,29 @@ public class RotateCommand implements Command, Cloneable {
 		}
 		else if (edge.getShapeCurve() instanceof Arc)
 		{
-			Arc arcCurve = (Arc)edge.getShapeCurve();
-			IPoint3d pc = this.getPointRotated(arcCurve.getCenter());
-			IPoint3d pax = new IPoint3d(pc.x + 5.0, pc.y, pc.z);
-			Arc newArc = new Arc(pc, edge.getVStart().getCoords(), edge.getVEnd().getCoords(), pax);
-			edge.getVEnd().setCoords(newArc.getEnd());
-			edge.setShapeCurve(newArc);
+			Arc arc = (Arc)edge.getShapeCurve();
+			int np = arc.getAuxiliarPoints().length;
+			IPoint3d[] auxPoints = new IPoint3d[np];
+			for (int i=0; i<np; i++)
+				{ auxPoints[i] = getPointRotated(arc.getAuxiliarPoints()[i]); }
+			arc.setCenter(getPointRotated(arc.getCenter()));
+			arc.setStart(edge.getVStart().getCoords());
+			arc.setEnd(edge.getVEnd().getCoords());
+			arc.setAuxiliarPoint(getPointRotated(arc.getAuxiliarPoint()));
+			arc.setAuxiliarPoints(auxPoints);
+			edge.setShapeCurve(arc);
 		}
 		else if (edge.getShapeCurve() instanceof Circle)
 		{
 			Circle circle = (Circle)edge.getShapeCurve();
-			IPoint3d pc = this.getPointRotated(circle.getCenter());
-			Curve newCurve = new Circle(pc, edge.getVStart().getCoords());
-			edge.setShapeCurve(newCurve);
+			int np = circle.getAuxiliarPoints().length;
+			IPoint3d[] auxPoints = new IPoint3d[np];
+			for (int i=0; i<np; i++)
+				{ auxPoints[i] = getPointRotated(circle.getAuxiliarPoints()[i]); }
+			circle.setCenter(getPointRotated(circle.getCenter()));
+			circle.setPStart(edge.getVStart().getCoords());
+			circle.setAuxiliarPoints(auxPoints);
+			edge.setShapeCurve(circle);
 		}
 	}
 	
@@ -319,7 +330,6 @@ public class RotateCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	RotateCommand cmd = (RotateCommand)super.clone();

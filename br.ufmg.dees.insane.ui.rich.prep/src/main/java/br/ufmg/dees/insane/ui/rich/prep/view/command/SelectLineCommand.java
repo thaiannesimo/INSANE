@@ -127,10 +127,10 @@ public class SelectLineCommand implements Command {
     	
     	if (state.getEdgeViewState().isSelectable())
     	{
-    		ListIterator<Draw> itr = linesDrawList.listIterator();
+    		ListIterator itr = linesDrawList.listIterator();
     		while (itr.hasNext())
     		{
-    			draw = itr.next();
+    			draw = (Draw)itr.next();
     			edge = (Edge)draw.getRepresents();
     			p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
     			p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());

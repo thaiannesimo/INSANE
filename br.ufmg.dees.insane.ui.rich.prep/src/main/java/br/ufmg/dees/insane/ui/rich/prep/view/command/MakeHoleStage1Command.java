@@ -101,7 +101,7 @@ public class MakeHoleStage1Command implements Command, Cloneable {
     	}
     	else
     	{
-    		// {"cmdMakeHole_msg6", "O objeto selecionado nï¿½o ï¿½ uma face."},
+    		// {"cmdMakeHole_msg6", "O objeto selecionado não é uma face."},
     		String msg = bundle.getString("cmdMakeHole_msg6");
     		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);
         	JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
@@ -139,7 +139,6 @@ public class MakeHoleStage1Command implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	MakeHoleStage1Command cmd = (MakeHoleStage1Command)super.clone();

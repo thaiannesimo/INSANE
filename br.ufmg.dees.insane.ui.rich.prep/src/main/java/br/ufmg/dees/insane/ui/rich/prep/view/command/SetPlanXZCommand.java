@@ -30,27 +30,24 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.OrtographicsXZ;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
-/**
- * @author Fonseca, Flavio & Pitangueira, Roque & Ferreira, Reginaldo
+/** This command makes a projection at XZ plane.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
  */
 public class SetPlanXZCommand implements Command {
     
     private InternalInterfacePrep intFrame;
+    private double Ty = 0;
     
 //  ****************************************************************************
 	
-    /**
-     * Sets a XZ projection.
-     * Projection is set to: Axonometric(0,0).
-     * Rotation in X is set to: RotationInX(90).
-     */
+    /** Sets a XZ projection. */
     public SetPlanXZCommand(InternalInterfacePrep parent)
     {
         this.intFrame = parent;
@@ -58,9 +55,7 @@ public class SetPlanXZCommand implements Command {
     
 //  ****************************************************************************
 	
-    /**
-     * Closes the model and exits the system.
-     */
+    /** The execute method. */
     public void execute()
     {	
     	Vertex baricenter = intFrame.getController().getBaricenter();
@@ -70,20 +65,28 @@ public class SetPlanXZCommand implements Command {
     	double T3 = baricenter.getCoords().z;
     	
     	Translation translation1 = new Translation(-T1,-T2,-T3);
-    	Transformation	rotation = new RotationInX(90);
     	Translation	translation2 = new Translation(T1,T2,T3);
     	
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new Axonometric(0,0));
     	intFrame.getView().getDrawingArea().setZoom(((PrepViewState)intFrame.getView().getViewState()).getLimits());
-        
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(rotation);
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2);
     	
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation1);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new RotationInX(90));
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new OrtographicsXZ(Ty));
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(translation2); 
+
     	intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().repaint();
      }
+    
+//  ****************************************************************************   
+    
+    /** It receives the distance of the projection plane at Y axis. */
+	public void setTy(double ty) 
+	{
+		this.Ty = ty;
+	}      
 	
 //  ****************************************************************************
 	

@@ -7,7 +7,6 @@ import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.ScrollPaneConstants;
 import javax.swing.table.AbstractTableModel;
 
 import br.ufmg.dees.insane.commons.view.Interface;
@@ -39,8 +38,8 @@ public class TableNosDialog extends DesktopSimpleDialog {
         }
                
         JScrollPane scroller = new JScrollPane(table,
-        		                        ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS,
-        		                        ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        		                        JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
+        		                        JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scroller.setPreferredSize(new Dimension(325, 240));
         scroller.setBorder(BorderFactory.createEtchedBorder());
         
@@ -74,8 +73,7 @@ public class TableNosDialog extends DesktopSimpleDialog {
             return linesName.length;
         }
 
-        @Override
-		public String getColumnName(int col) {
+        public String getColumnName(int col) {
             return columnNames[col];
         }
 
@@ -83,13 +81,11 @@ public class TableNosDialog extends DesktopSimpleDialog {
             return linesName[row][col];
         }
 
-		@Override
 		public Class<?> getColumnClass(int c) {
             return getValueAt(0, c).getClass();
         } 
         
-        @Override
-		public boolean isCellEditable(int row, int col) {
+        public boolean isCellEditable(int row, int col) {
             if (col < 2) {
                 return false;
             } else {
@@ -97,8 +93,7 @@ public class TableNosDialog extends DesktopSimpleDialog {
             }
         }
         
-        @Override
-		public void setValueAt(Object value, int row, int col)
+        public void setValueAt(Object value, int row, int col)
         {
         	linesName[row][col] = value;
             fireTableCellUpdated(row, col);

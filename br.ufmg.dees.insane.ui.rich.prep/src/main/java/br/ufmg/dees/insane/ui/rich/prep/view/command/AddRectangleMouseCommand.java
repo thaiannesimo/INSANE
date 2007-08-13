@@ -25,6 +25,7 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
@@ -33,6 +34,7 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -45,7 +47,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * This command draw four lines making a rectangle.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 04/08/2007
+ * @version 10/08/2007
  */
 public class AddRectangleMouseCommand implements Command, Cloneable {
     
@@ -80,17 +82,17 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.vertexList = new ArrayList<Vertex>();
         this.edgesList = new ArrayList<Edge>();
         
-        //Point2D po = da.getWorldPoint();
+        Point2D po = da.getWorldPoint();
         
         clicks ++;
         
         if (clicks == 1)
         {
-        	pStart = da.getSpacePoint();
+    		pStart = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
             PreviewZoomCommand pz = new PreviewZoomCommand(intFrame);
             pz.setInitialPoint(intFrame.getView().getDrawingArea().getViewPoint());
             da.setMovedCommand(pz);
@@ -116,7 +118,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
         }
         else
         {
-        	pEnd = da.getSpacePoint();
+        	pEnd = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
         	this.drawRectangle();
         }    	
 
@@ -215,7 +217,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
 // *****************************************************************************
 	
 	/** The clone method */
-	@Override
+	@SuppressWarnings("unchecked")
 	public Object clone()
 	{
         try {

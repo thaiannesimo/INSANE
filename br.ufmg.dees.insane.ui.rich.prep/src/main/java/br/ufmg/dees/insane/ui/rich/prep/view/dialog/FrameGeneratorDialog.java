@@ -150,47 +150,47 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
 		
         txtfColumns = new JTextField("3");
 	    this.setDimensionComponent(txtfColumns, new Dimension(dimTxtf));
-        txtfColumns.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfColumns.setHorizontalAlignment(JTextField.LEFT);
         txtfColumns.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfLevels = new JTextField("3");
 	    this.setDimensionComponent(txtfLevels, new Dimension(dimTxtf));
-        txtfLevels.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfLevels.setHorizontalAlignment(JTextField.LEFT);
         txtfLevels.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfZPlane = new JTextField("1");
 	    this.setDimensionComponent(txtfZPlane, new Dimension(dimTxtf));
-        txtfZPlane.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfZPlane.setHorizontalAlignment(JTextField.LEFT);
         txtfZPlane.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfWidth = new JTextField("3.0");
 	    this.setDimensionComponent(txtfWidth, new Dimension(dimTxtf));
-        txtfWidth.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfWidth.setHorizontalAlignment(JTextField.LEFT);
         txtfWidth.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfHeight = new JTextField("3.0");
 	    this.setDimensionComponent(txtfHeight, new Dimension(dimTxtf));
-        txtfHeight.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfHeight.setHorizontalAlignment(JTextField.LEFT);
         txtfHeight.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfZDeep = new JTextField("3.0");
 	    this.setDimensionComponent(txtfZDeep, new Dimension(dimTxtf));
-        txtfZDeep.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfZDeep.setHorizontalAlignment(JTextField.LEFT);
         txtfZDeep.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfX = new JTextField("0.0");
 	    this.setDimensionComponent(txtfX, new Dimension(dimTxtf));
-        txtfX.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfX.setHorizontalAlignment(JTextField.LEFT);
         txtfX.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfY = new JTextField("0.0");
 	    this.setDimensionComponent(txtfY, new Dimension(dimTxtf));
-        txtfY.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfY.setHorizontalAlignment(JTextField.LEFT);
         txtfY.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfZ = new JTextField("0.0");
 	    this.setDimensionComponent(txtfZ, new Dimension(dimTxtf));
-        txtfZ.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfZ.setHorizontalAlignment(JTextField.LEFT);
         txtfZ.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         

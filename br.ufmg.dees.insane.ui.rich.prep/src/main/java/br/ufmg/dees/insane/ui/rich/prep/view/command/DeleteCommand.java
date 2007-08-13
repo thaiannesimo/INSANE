@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -35,6 +34,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -53,7 +53,7 @@ public class DeleteCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private List<ArrayList<Object>> objectsRemoved;
+    private ArrayList objectsRemoved;
     private HalfEdgePrepModel modelHE;
     
 //  ****************************************************************************
@@ -70,16 +70,16 @@ public class DeleteCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Execute method. */
-	public void execute()
+    public void execute()
     {
     	frame = (InsaneInterface)intFrame.getOwner();
         controller = this.intFrame.getController();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
-        objectsRemoved = new ArrayList<ArrayList<Object>>();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        objectsRemoved = new ArrayList();
         
         if (controller.isSelected()) 
         {
-            objectsRemoved = controller.removeSelection();
+            objectsRemoved = (ArrayList)controller.removeSelection();
             controller.renumElements();
             controller.getModel().update();
             frame.addToUndo((Command)this.clone());
@@ -90,22 +90,22 @@ public class DeleteCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Undo method. */
-	public void undo()
+    public void undo()
     {
-    	ArrayList<Object> subListObj;
+    	ArrayList subListObj;
     	Object obj;
     	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 		OpEulerMF opMF = new OpEulerMF(modelHE);
     	
-        ListIterator<ArrayList<Object>> itr1 = objectsRemoved.listIterator();
+        ListIterator itr1 = objectsRemoved.listIterator();
         while (itr1.hasNext())
         {
-        	subListObj = new ArrayList<Object>();
-        	subListObj = itr1.next();
+        	subListObj = new ArrayList();
+        	subListObj = (ArrayList)itr1.next();
         	
-        	ListIterator<Object> itr2 = subListObj.listIterator();
+        	ListIterator itr2 = subListObj.listIterator();
             while (itr2.hasNext())
             {
             	obj = itr2.next();
@@ -142,11 +142,10 @@ public class DeleteCommand implements Command, Cloneable {
     
 //  ****************************************************************************    
    
-    @Override
-	public Object clone() {
+    public Object clone() {
         try {
             DeleteCommand cmd = (DeleteCommand)super.clone();
-            //cmd.objectsRemoved = (List<ArrayList<Object>>)objectsRemoved.clone();
+            cmd.objectsRemoved = (ArrayList)objectsRemoved.clone();
             return cmd;
         } catch (CloneNotSupportedException e) {
             throw new Error("Clonning ERROR - This should never happen!");

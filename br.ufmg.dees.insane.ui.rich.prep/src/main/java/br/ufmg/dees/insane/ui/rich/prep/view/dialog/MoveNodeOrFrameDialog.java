@@ -130,7 +130,7 @@ public class MoveNodeOrFrameDialog extends JDialog implements ActionListener {
 		if (txtfDeltaX == null) {
 			txtfDeltaX = new JTextField();
 			txtfDeltaX.setText("0.0");
-			txtfDeltaX.setHorizontalAlignment(SwingConstants.CENTER);
+			txtfDeltaX.setHorizontalAlignment(JTextField.CENTER);
 			txtfDeltaX.setPreferredSize(new Dimension(30, 30));
 		}
 		return txtfDeltaX;
@@ -145,7 +145,7 @@ public class MoveNodeOrFrameDialog extends JDialog implements ActionListener {
 		if (txtfDeltaY == null) {
 			txtfDeltaY = new JTextField();
 			txtfDeltaY.setText("0.0");
-			txtfDeltaY.setHorizontalAlignment(SwingConstants.CENTER);
+			txtfDeltaY.setHorizontalAlignment(JTextField.CENTER);
 			txtfDeltaY.setPreferredSize(new Dimension(30, 30));
 		}
 		return txtfDeltaY;
@@ -160,7 +160,7 @@ public class MoveNodeOrFrameDialog extends JDialog implements ActionListener {
 		if (txtfDeltaZ == null) {
 			txtfDeltaZ = new JTextField();
 			txtfDeltaZ.setText("0.0");
-			txtfDeltaZ.setHorizontalAlignment(SwingConstants.CENTER);
+			txtfDeltaZ.setHorizontalAlignment(JTextField.CENTER);
 			txtfDeltaZ.setPreferredSize(new Dimension(30, 30));
 		}
 		return txtfDeltaZ;

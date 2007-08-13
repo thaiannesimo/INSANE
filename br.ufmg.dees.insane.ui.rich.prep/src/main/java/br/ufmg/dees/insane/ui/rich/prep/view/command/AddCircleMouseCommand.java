@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.util.ResourceBundle;
 
@@ -11,6 +12,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -24,7 +26,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 /** The Add Circle command.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 26/06/2007
- * @version 23/07/2007
+ * @version 11/08/2007
  */
 public class AddCircleMouseCommand implements Command, Cloneable {
 
@@ -40,6 +42,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 	private Boolean removeVtemp;
 	private ResourceBundle bundle;
 	private Vertex newVertex;
+	private int workPlane;
 
 //*****************************************************************************
 	
@@ -50,7 +53,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 		this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
 	}
@@ -66,10 +69,20 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 		
 		if (clicks == 1)
 		{
-			p3d1 = new IPoint3d(po);
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-    		vTemp = opMVFS.makeVertex(p3d1); // ponto central
+	    	Point pView = da.getViewPoint();
+	    	Object obj = (Object)controller.getRepresents(pView);
+	    	if ((obj != null) && (obj instanceof Vertex))
+	    	{
+	    		p3d1  = ((Vertex)obj).getCoords();
+	    	}
+	    	else
+	    	{
+				p3d1 = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
+	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+	    		vTemp = opMVFS.makeVertex(p3d1); // ponto central
+	    	}
     		controller.getModel().update();
+    		
 			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
 			pc.setCenterPoint(da.getViewPoint(p3d1.x, p3d1.y));
 			da.setMovedCommand(pc);
@@ -78,12 +91,17 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 			
 			frame.getStatusBar().addText(bundle.getString("cmdCircle_msg2"));
 			
+			workPlane = 1;
 	    	if (intFrame.isKeyboardOn())
 	    	{
 	    		DrawCircleDialog dlg = new DrawCircleDialog(frame);
 	    		if (dlg.getOptionButton() == 0)
 	    		{ 
-	    			p3d2 = new IPoint3d(p3d1.x + dlg.getRadius(), p3d1.y, p3d1.z);
+	    			workPlane = dlg.getWorkPlane();
+	    			if ((workPlane == 1) || (workPlane == 2))
+	    			   {p3d2 = new IPoint3d(p3d1.x + dlg.getRadius(), p3d1.y, p3d1.z); }
+	    			else
+	    			   { p3d2 = new IPoint3d(p3d1.x, p3d1.y + dlg.getRadius(), p3d1.z); }
 	    			this.drawCircle();
 	    			clicks = 0;
 	    		}
@@ -98,7 +116,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 		}
 		else
 		{
-	    	p3d2 = new IPoint3d(po);
+	    	p3d2 = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
 	    	this.drawCircle();
 		}
 	}
@@ -117,7 +135,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 			da.setMovedCommand(null);
 			da.setRepainting(false);
 			da.setShape(null);
-			Curve circleCurve = new Circle(p3d1, p3d2);
+			Curve circleCurve = new Circle(p3d1, p3d2, workPlane);
 			if (removeVtemp) { controller.remove(vTemp); }
 			
 			OpEulerMEV opMEV = new OpEulerMEV(modelHE);
@@ -176,7 +194,6 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Clone method.*/
-	@Override
 	public Object clone() {
 		try 
 		{

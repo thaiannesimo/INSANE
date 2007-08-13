@@ -212,12 +212,12 @@ public class OpEulerMEV {
 
         IPoint3d p1n, p2n, p1e, p2e;
         PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-        ListIterator<Edge> itr = plnSub.getEdgeList().listIterator();
+        ListIterator itr = plnSub.getEdgeList().listIterator();
         while(itr.hasNext())
         {
         	equalsCtrlPt = false;
         	
-        	edgeMdl = itr.next();
+        	edgeMdl = (Edge)itr.next();
         	
             p1e = edgeMdl.getVStart().getCoords();
             p2e = edgeMdl.getVEnd().getCoords();            

@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Tr
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -71,7 +72,7 @@ public class ScaleCommand implements Command, Cloneable {
     private HalfEdgePrepModel modelHE;
     private PrepViewState state;
     private DrawingArea da;
-    private ArrayList<Object> selected;
+    private ArrayList selected;
     private ScaleDialog dlg;
     private ArrayList<Edge> edgeList;
     private ArrayList<Vertex> vertexList;
@@ -93,11 +94,11 @@ public class ScaleCommand implements Command, Cloneable {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.modelHE = (this.intFrame.getModel()).getDataStructure();
+    	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
     	this.state = (PrepViewState)this.intFrame.getView().getViewState();
-		this.selected = new ArrayList<Object>();
+		this.selected = new ArrayList();
 		this.selected = controller.getSelection();
 		this.edgeList = new ArrayList<Edge>();
 		this.vertexList = new ArrayList<Vertex>();
@@ -113,13 +114,13 @@ public class ScaleCommand implements Command, Cloneable {
 
 			if (dlg.getOptionButton() == 0 )
 			{		
-				// monta a matriz de transformaï¿½ï¿½o
+				// monta a matriz de transformação
 				this.setScale(Sx, Sy, Sz);
 				
 				Object obj;
 				for (int i=0; i<selected.size(); i++)
 				{
-					obj = selected.get(i);
+					obj = (Object)selected.get(i);
 					if (obj instanceof Edge) { this.scaleEdge((Edge)obj); }
 					if (obj instanceof Face) { this.scaleFace((Face)obj); }
 				}					
@@ -297,7 +298,6 @@ public class ScaleCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	ScaleCommand cmd = (ScaleCommand)super.clone();

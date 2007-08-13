@@ -120,6 +120,14 @@ public class Arc extends Curve implements Serializable {
 		return this.auxiliarPoints;
 	}	
 	
+//  ****************************************************************************
+	
+	/** Sets the auxiliarPoints variable. */
+	public void setAuxiliarPoints(IPoint3d [] auxPoints)
+	{
+		this.auxiliarPoints = auxPoints;
+	}	
+	
 //  ****************************************************************************	
 	/**
 	 * @return the angArc

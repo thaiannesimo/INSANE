@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
@@ -37,6 +38,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -53,7 +55,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 08/08/2007
+ * @version 10/08/2007
  */
 public class AddLineMouseCommand implements Command, Cloneable {
     
@@ -84,7 +86,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.state = (PrepViewState)this.intFrame.getView().getViewState();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.newVertex = new ArrayList<Vertex>();
         this.removedVertex = new ArrayList<Vertex>();
     }
@@ -132,7 +134,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     	Vertex vStart, v1, v2;
 
     	pView = da.getViewPoint();
-    	obj = controller.getRepresents(pView);
+    	obj = (Object)controller.getRepresents(pView);
     	if ((obj != null) && (obj instanceof Vertex))
     	{
     		vStart = (Vertex)obj;
@@ -143,7 +145,8 @@ public class AddLineMouseCommand implements Command, Cloneable {
     	}
     	else if (obj == null)
     	{
-    		p3d = new IPoint3d(da.getSpacePoint());
+    		Point2D po = da.getWorldPoint();
+    		p3d = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
     		msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " + mouseOptions;
     		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
     		vert = opMVFS.makeVertex(p3d);
@@ -204,7 +207,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     			+ mouseOptions;
 
     			pView = InquiryView.getPointTransformed(intFrame.getView(), p3d);
-    			obj = controller.getRepresents(pView);
+    			obj = (Object)controller.getRepresents(pView);
     			if ((obj != null) && (obj instanceof Vertex))
     			{
     				vert = (Vertex)obj;
@@ -348,7 +351,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
 // *****************************************************************************
 	
 	/** The clone method */
-	@Override
+	@SuppressWarnings("unchecked")
 	public Object clone()
 	{
         try {

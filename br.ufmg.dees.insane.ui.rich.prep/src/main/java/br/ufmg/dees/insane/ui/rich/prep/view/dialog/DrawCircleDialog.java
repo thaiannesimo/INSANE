@@ -16,12 +16,14 @@ import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -30,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
  * A dialog to imput a circle radius.  <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 23/07/2007
- * @version 23/07/2007
+ * @version 11/08/2007
  */
 public class DrawCircleDialog extends JDialog implements ActionListener{    
         
@@ -49,6 +51,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener{
     private JTextField txtf_Radius;
     private JLabel lbl_Radius;
     private double radius;
+    private JRadioButton rdbPlaneXY, rdbPlaneXZ, rdbPlaneYZ;
+    private int workPlane = 1;
     
 //-----------------------------------------------------------------------------
 //  Construtor
@@ -62,7 +66,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener{
         this.frame = (InsaneInterface)owner;
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         this.setTitle(bundle.getString("dlgCircle_msg1"));
-        this.setDimensionComponent(this, new Dimension(240,130));
+        this.setDimensionComponent(this, new Dimension(240,180));
       	this.setLocationRelativeTo(frame);
       	this.setAlwaysOnTop(true);
       	this.setResizable(false);
@@ -99,6 +103,44 @@ public class DrawCircleDialog extends JDialog implements ActionListener{
         this.setDimensionComponent(btn_Cancel, dimButtons);
         btn_Cancel.addActionListener(this);
         getRootPane().setDefaultButton(btn_Cancel);
+        
+        
+        //----------------------------------------------------------------------
+        // Radio Buttons
+    	Dimension dimRadioBtn = new Dimension(65,25);
+    	
+        rdbPlaneXY = new JRadioButton();
+        this.setDimensionComponent(rdbPlaneXY, dimRadioBtn);
+        rdbPlaneXY.setText("XY");
+        rdbPlaneXY.setSelected(true);
+        rdbPlaneXY.addActionListener(this);
+        
+        rdbPlaneXZ = new JRadioButton();
+        this.setDimensionComponent(rdbPlaneXZ, dimRadioBtn);
+        rdbPlaneXZ.setText("XZ");
+        rdbPlaneXZ.setSelected(false);
+        rdbPlaneXZ.addActionListener(this);
+        
+        rdbPlaneYZ = new JRadioButton();
+        this.setDimensionComponent(rdbPlaneXZ, dimRadioBtn);
+        rdbPlaneYZ.setText("YZ");
+        rdbPlaneYZ.setSelected(false);
+        rdbPlaneYZ.addActionListener(this);
+       
+        ButtonGroup radioGroup1 = new ButtonGroup();
+        radioGroup1.add(rdbPlaneXY);
+        radioGroup1.add(rdbPlaneXZ);
+        radioGroup1.add(rdbPlaneYZ);  
+        
+        //----------------------------------------------------------------------
+        // panelRadioGroup1
+        JPanel panelRadioGroup1 = new JPanel();
+        panelRadioGroup1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgWorkPlane_msg3")));
+        panelRadioGroup1.setLayout(new FlowLayout(FlowLayout.CENTER));
+        this.setDimensionComponent(panelRadioGroup1, new Dimension(240,55));
+        panelRadioGroup1.add(rdbPlaneXY);
+        panelRadioGroup1.add(rdbPlaneXZ);
+        panelRadioGroup1.add(rdbPlaneYZ);        
                 
         //----------------------------------------------------------------------
         // panel Radius
@@ -124,6 +166,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener{
         // The Container
         container = getContentPane();
         container.setLayout(new BorderLayout());
+        container.add(BorderLayout.NORTH, panelRadioGroup1);
         container.add(BorderLayout.CENTER, panelDimCircle);
         container.add(BorderLayout.SOUTH,  panelButtons);
     }
@@ -160,6 +203,9 @@ public class DrawCircleDialog extends JDialog implements ActionListener{
     			txtf_Radius.requestFocus();
     		}    		
         }
+        else if (e.getSource() == rdbPlaneXY) { workPlane = 1; }
+        else if (e.getSource() == rdbPlaneXZ) { workPlane = 2; }
+        else if (e.getSource() == rdbPlaneYZ) { workPlane = 3; }
         else
         {
         	this.option_Button = CANCEL_OPTION;
@@ -182,9 +228,16 @@ public class DrawCircleDialog extends JDialog implements ActionListener{
     public int getOptionButton()
     {
     	return this.option_Button;
-    }		
+    }
 
-
+//	****************************************************************************
+    
+	/**
+	 * @return the workPlane
+	 */
+	public int getWorkPlane() {
+		return workPlane;
+	}	
  
 //  ****************************************************************************    
 } //end       

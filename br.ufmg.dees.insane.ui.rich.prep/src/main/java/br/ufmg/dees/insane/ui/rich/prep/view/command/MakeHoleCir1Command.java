@@ -97,14 +97,14 @@ public class MakeHoleCir1Command implements Command, Cloneable {
     		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg8"));
     		intFrame.getView().getDrawingArea().setCursor();
     		
-    		// {"cmdMakeHole_msg14", "Furo Circular: indique o centro ou [ botï¿½o direito para finalizar ]."},
+    		// {"cmdMakeHole_msg14", "Furo Circular: indique o centro ou [ botão direito para finalizar ]."},
     		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg14"));
     		intFrame.getView().getDrawingArea().setClickedCommand(cmd);
     		intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
     	}
     	else
     	{
-    		// {"cmdMakeHole_msg6", "O objeto selecionado nï¿½o ï¿½ uma face."},
+    		// {"cmdMakeHole_msg6", "O objeto selecionado não é uma face."},
     		String msg = bundle.getString("cmdMakeHole_msg6");
     		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);
         	JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
@@ -142,7 +142,6 @@ public class MakeHoleCir1Command implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	MakeHoleCir1Command cmd = (MakeHoleCir1Command)super.clone();

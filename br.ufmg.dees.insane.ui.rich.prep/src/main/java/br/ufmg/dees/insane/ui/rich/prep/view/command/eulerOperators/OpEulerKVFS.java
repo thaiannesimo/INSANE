@@ -42,10 +42,10 @@ public class OpEulerKVFS {
 	{
 		// verifica se alguma aresta cont�m esse v�rtice
 		Edge edge;
-		ListIterator<Edge> itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext())
 		{
-			edge = itr.next();
+			edge = (Edge)itr.next();
 			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
 			{
 				objectsRemoved.add(edge);

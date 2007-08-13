@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -54,6 +55,7 @@ public class MakeHole1Command implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
+    @SuppressWarnings("unused")
 	private HalfEdgePrepModel modelHE;
     private DrawingArea da;
     private int clicks = 0;
@@ -74,7 +76,7 @@ public class MakeHole1Command implements Command, Cloneable {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.modelHE = (this.intFrame.getModel()).getDataStructure();
+    	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
 
@@ -150,7 +152,6 @@ public class MakeHole1Command implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	MakeHole1Command cmd = (MakeHole1Command)super.clone();

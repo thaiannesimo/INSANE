@@ -33,6 +33,7 @@ import java.util.ListResourceBundle;
  * 
  * @author Reginaldo
  * @since 04/08/2007
+ * @version 11/08/2007
  */
 public class UiRichPrep extends ListResourceBundle {
 	
@@ -141,6 +142,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiCircle", "Circle"},
 		{"uiArc", "Arc (Center, Start, End"},
 		{"uiFrame", "2d / 3d Frame..."},
+		{"uiZPlane", "Lock Z= "},
 				
 		// Menu Edit
 		{"uiMnuEdit", "Edit"},
@@ -449,7 +451,7 @@ public class UiRichPrep extends ListResourceBundle {
 		// Command Draw Arc
 		{"cmdArc_msg1", "Draw Arc: Specify the center point or [ right button to end ]."},
 		{"cmdArc_msg2", "Draw Arc: Specify the start point..."},
-		{"cmdArc_msg3", "Draw Arc: Specify the end point."},
+		{"cmdArc_msg3", "Draw Arc: Specify the end point (counter-clockwise)."},
 		{"cmdArc_msg4", "Draw Arc: Already exist an arc in this position."},
 		{"cmdArc_msg5", "Draw Arc: The points to center, start and end must be diferent."},
 		
@@ -490,6 +492,9 @@ public class UiRichPrep extends ListResourceBundle {
 		//Command Draw Face
 		{"cmdFace_msg1", "Face: First Corner..."},
 		{"cmdFace_msg2", "Face: Other Corner (Right Button to Cancel)."},
+		{"cmdFace_msg3", "The selected edges doesn't form a closed polygon."},
+		{"cmdFace_msg4", "Select the edges in a sequence clockwise or counter-clockwise."},
+		{"cmdFace_msg5", "Select at least 3 edges."},
 		
 		
 		// Command Snap

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
 import java.awt.geom.Point2D;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -36,6 +37,7 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -63,6 +65,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     private Point pView;
     private Edge newEdge;
     private Vertex v1, v2, vert;
+    private ArrayList<Vertex> newVertex;
 	private boolean validPoint;
     private PrepViewState state;
     private ResourceBundle bundle;
@@ -78,8 +81,9 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.state = (PrepViewState)this.intFrame.getView().getViewState();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure(); 
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure(); 
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+        this.newVertex = new ArrayList<Vertex>();
     }
     
 //*****************************************************************************
@@ -116,14 +120,13 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     private void getPoint()
     {
     	validPoint = false;
-    	Point2D po = null;
     	String msg = "";
     	String mouseOptions = bundle.getString("cmdAddPtCancel_msg2");
     	Object obj = null;
     	Vertex vStart, v1, v2;
 
     	pView = da.getViewPoint();
-    	obj = controller.getRepresents(pView);
+    	obj = (Object)controller.getRepresents(pView);
     	if ((obj != null) && (obj instanceof Vertex))
     	{
     		vStart = (Vertex)obj;
@@ -132,96 +135,94 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
         	msg = bundle.getString("cmdLine_msg4") + InquiryView.getVertexInfo(vStart, bundle) + mouseOptions;
         	validPoint = true;
     	}
+    	else if (obj == null)
+    	{
+    		Point2D po = da.getWorldPoint();
+    		p3d = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
+    		msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " + mouseOptions;
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    		vert = opMVFS.makeVertex(p3d);
+    		controller.getModel().update();
+    		if (!newVertex.contains(vert)) { newVertex.add(vert); }
+    		validPoint = true;
+    	}
     	else
     	{
-    		p3d = new IPoint3d(da.getSpacePoint());
-    		po = new Point2D.Double(p3d.x, p3d.y);
-    		if (!controller.contains(po))
+    		Edge edge = (Edge)obj;
+    		v1 = edge.getVStart();
+    		v2 = edge.getVEnd();
+
+    		double deltaX = v2.getCoords().x - v1.getCoords().x;
+    		double deltaY = v2.getCoords().y - v1.getCoords().y;
+    		double deltaZ = v2.getCoords().z - v1.getCoords().z;
+    		double length = v1.getCoords().distance(v2.getCoords());
+
+    		double px = deltaX / length;
+    		double py = deltaY / length;
+    		double pz = deltaZ / length;
+
+    		if (!state.getVertexViewState().isLabelOn())
     		{
+    			state.getVertexViewState().setLabelOn(true);
+    			da.repaint();
+    		}
+
+    		InsertNodeDialog dlg = new InsertNodeDialog(intFrame);
+    		dlg.setTitle(bundle.getString("cmdLine_msg6") + edge.getId());
+    		dlg.setEdgeLength(""+length);
+    		dlg.setEdgeVStart(InquiryView.getVertexInfo(v1, bundle));
+    		dlg.setEdgeVEnd(InquiryView.getVertexInfo(v2, bundle));
+    		dlg.setVisible(true);
+
+    		if (dlg.getOptionButton() == 0)
+    		{
+    			double dst = dlg.getRelativeDistance();
+    			double a = px * dst;
+    			double b = py * dst;
+    			double c = pz * dst;
+
+    			int vRef = dlg.getReferenceVertex();
+    			if (vRef == 1)
+    			{
+    				p3d = new IPoint3d(v1.getCoords().x + a, 
+    						v1.getCoords().y + b,
+    						v1.getCoords().z + c);
+    			}
+    			else
+    			{
+    				p3d = new IPoint3d(v2.getCoords().x + -a,
+    						v2.getCoords().y + -b,
+    						v2.getCoords().z + -c);
+    			}
+
     			msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
-    			      + mouseOptions;
-    			OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-    			vert = opMVFS.makeVertex(p3d);
-    			controller.getModel().update();
+    			+ mouseOptions;
+
+    			pView = InquiryView.getPointTransformed(intFrame.getView(), p3d);
+    			obj = (Object)controller.getRepresents(pView);
+    			if ((obj != null) && (obj instanceof Vertex))
+    			{
+    				vert = (Vertex)obj;
+    			}
+    			else
+    			{
+    				OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    				vert = opMVFS.makeVertex(p3d);
+    				controller.getModel().update();
+    				if (!newVertex.contains(vert)) { newVertex.add(vert); }
+    			}
+
+    			if (dlg.getBreakOption().isSelected())
+    			{
+    				this.breakAtIntersection(edge, vert);
+    			}
     			validPoint = true;
     		}
     		else
     		{
-    			Edge edge = (Edge)obj;
-    			v1 = edge.getVStart();
-    			v2 = edge.getVEnd();
-    			
-    			double deltaX = v2.getCoords().x - v1.getCoords().x;
-    			double deltaY = v2.getCoords().y - v1.getCoords().y;
-    			double deltaZ = v2.getCoords().z - v1.getCoords().z;
-    			double length = v1.getCoords().distance(v2.getCoords());
-    			
-    			double px = deltaX / length;
-    			double py = deltaY / length;
-    			double pz = deltaZ / length;
-
-    			if (!state.getVertexViewState().isLabelOn())
-    			{
-    				state.getVertexViewState().setLabelOn(true);
-    				da.repaint();
-    			}
-    			
-    			InsertNodeDialog dlg = new InsertNodeDialog(intFrame);
-    			dlg.setTitle(bundle.getString("cmdLine_msg6") + edge.getId());
-    			dlg.setEdgeLength(""+length);
-    			dlg.setEdgeVStart(InquiryView.getVertexInfo(v1, bundle));
-    			dlg.setEdgeVEnd(InquiryView.getVertexInfo(v2, bundle));
-    			dlg.setVisible(true);
-    			
-    			if (dlg.getOptionButton() == 0)
-    			{
-    				double dst = dlg.getRelativeDistance();
-    				double a = px * dst;
-    				double b = py * dst;
-    				double c = pz * dst;
-    				
-    				int vRef = dlg.getReferenceVertex();
-    				if (vRef == 1)
-    				{
-    					p3d = new IPoint3d(v1.getCoords().x + a, 
-    							           v1.getCoords().y + b,
-    	    						       v1.getCoords().z + c);
-    				}
-    				else
-    				{
-    					p3d = new IPoint3d(v2.getCoords().x + -a,
- 				           	               v2.getCoords().y + -b,
- 						                   v2.getCoords().z + -c);
-    				}
-        			
-    	    		msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
-  			               + mouseOptions;
-    	    		
-    	    		pView = InquiryView.getPointTransformed(intFrame.getView(), p3d);
-        	    	obj = controller.getRepresents(pView);
-        	    	if ((obj != null) && (obj instanceof Vertex))
-        	    	{
-        	    		vert = (Vertex)obj;
-        	    	}
-        	    	else
-        	    	{
-        	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-        	    		vert = opMVFS.makeVertex(p3d);
-        	    		controller.getModel().update();
-        	    	}
-        			
-        			if (dlg.getBreakOption().isSelected())
-        			{
-        				this.breakAtIntersection(edge, vert);
-        			}
-    				validPoint = true;
-    			}
-    			else
-    			{
-    				msg = mouseOptions;
-        			validPoint = false;	
-    			}
-    		}// else
+    			msg = mouseOptions;
+    			validPoint = false;	
+    		}
     	}// else
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg); 
     }
@@ -327,7 +328,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
 // *****************************************************************************
 	
 	/** The clone method */
-	@Override
+	@SuppressWarnings("unchecked")
 	public Object clone()
 	{
         try {

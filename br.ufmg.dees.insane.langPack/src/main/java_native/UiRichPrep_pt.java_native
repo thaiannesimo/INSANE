@@ -33,6 +33,7 @@ import java.util.ListResourceBundle;
  * 
  * @author Reginaldo
  * @since 04/08/2007
+ * @version 11/08/2007
  */
 public class UiRichPrep_pt extends ListResourceBundle {
 	
@@ -142,6 +143,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiCircle", "C\u00edrculo"},
 		{"uiArc", "Arco (Centro, In\u00edcio, Fim)"},
 		{"uiFrame", "Quadro 2d / 3d..."},
+		{"uiZPlane", "Fixar Z= "},
 		
 		// Menu Edit
 		{"uiMnuEdit", "Editar"},
@@ -446,7 +448,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Command Draw Arc
 		{"cmdArc_msg1", "Desenhar Arco: Indique o centro do arco ou [ bot\u00e3o direito para finalizar ]"},
 		{"cmdArc_msg2", "Desenhar Arco: Indique o ponto de partida..."},
-		{"cmdArc_msg3", "Desenhar Arco: Indique o ponto de chegada."},
+		{"cmdArc_msg3", "Desenhar Arco: Indique o ponto de chegada (anti-horário)."},
 		{"cmdArc_msg4", "Desenhar Arco: J\u00e1 existe um arco nesta posi\u00e7\u00e3o."},
 		{"cmdArc_msg5", "Desenhar Arco: Os pontos para centro, in\u00edcio e fim devem ser diferentes."},
 		
@@ -484,10 +486,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdRectangle_msg3", "J\u00e1 existe uma aresta nesta posi\u00e7\u00e3o."},
 		
 		
-		//Command Draw Face
+		//Command Draw Face / Draw Region
 		{"cmdFace_msg1", "Face: Primeiro Canto..."},
 		{"cmdFace_msg2", "Face: Outro Canto (Bot\u00e3o Direito para Cancelar)."},
-		
+		{"cmdFace_msg3", "As arestas selecionadas não formam um polígono fechado."},
+		{"cmdFace_msg4", "Selecione as arestas numa sequência horária ou anti-horária."},
+		{"cmdFace_msg5", "Selecione pelo menos 3 arestas."},
 		
 		// Command Snap
 		{"cmdSnap_msg1", "A captura foi ativada novamente."},

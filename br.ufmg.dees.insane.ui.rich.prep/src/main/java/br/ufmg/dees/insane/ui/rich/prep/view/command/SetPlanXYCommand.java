@@ -27,59 +27,60 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.OrtographicsXY;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
-/**
- * This class is a implementation of the interface Command.
- * its unabled to undo or redo.
- * its "execute" method simple closes the current model and
- * exits the system by calling <pre>System.exit(0);</pre>
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @see gui.command.AAAcommand
+/** This command makes a projection at XY plane.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
  */
 public class SetPlanXYCommand implements Command {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private Projection projection;
+    private double Tz = 0;
     
 //  ****************************************************************************
 	
-    /**
-     * Sets a XY projection.
-     */
-    public SetPlanXYCommand(InternalInterfacePrep parent) {
+    /** Sets a XY projection. */
+    public SetPlanXYCommand(InternalInterfacePrep parent) 
+    {
         this.intFrame = parent;
-        this.projection = new Axonometric(0,0);
     }
 	
 //  ****************************************************************************
 	
-    /**
-     * Closes the model and exits the system.
-     */
+    /** The execute method. */
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
+    	
     	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().clearTransformation();
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(projection);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(new OrtographicsXY(Tz));
 		intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
-		intFrame.getView().getViewState().setSnap(true);
+		
+    	intFrame.getView().getViewState().setSnap(true);
 		intFrame.getView().getDrawingArea().setSnap(true);
     	intFrame.getView().getViewState().setGrid(true);
     	intFrame.getView().getDrawingArea().setGrid(true);
     	intFrame.getView().getDrawingArea().repaint();
     	frame.getStatusBar().setStateButtons();
      }
+    
+//  ****************************************************************************   
+    
+    /** It receives the distance of the projection plane at Z axis. */
+	public void setTz(double tz) 
+	{
+		this.Tz = tz;
+	}    
 	
 //  ****************************************************************************
 	
-    /**
+
+
+	/**
      * Impossible to undo - Not implemented.
      */
     public void undo() {

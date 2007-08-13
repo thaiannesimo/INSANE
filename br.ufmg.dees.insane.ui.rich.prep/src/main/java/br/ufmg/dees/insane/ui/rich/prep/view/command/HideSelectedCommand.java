@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -55,7 +56,7 @@ public class HideSelectedCommand implements Command {
     private DrawingArea da;
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
-    private ArrayList<Object> selected;
+    private ArrayList selected;
     private ArrayList<Edge> edgeList;
     private ArrayList<Face> faceList;
    
@@ -76,13 +77,13 @@ public class HideSelectedCommand implements Command {
     	Face face;
     	Edge edge;
     	Vertex v;
-        selected = new ArrayList<Object>();
+        selected = new ArrayList();
         edgeList = new ArrayList<Edge>();
         faceList = new ArrayList<Face>();
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
-    	this.modelHE = (this.intFrame.getModel()).getDataStructure();
+    	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.da = this.intFrame.getView().getDrawingArea();
         this.selected = controller.getSelection();
         
@@ -90,7 +91,7 @@ public class HideSelectedCommand implements Command {
         {
         	for (int i=0; i<selected.size(); i++)
         	{
-        		obj = selected.get(i);
+        		obj = (Object)selected.get(i);
         		
         		if (obj instanceof Face)
         		{
@@ -176,10 +177,10 @@ public class HideSelectedCommand implements Command {
     private void edgesToHidden(Vertex v)
     {
 		Edge edge;
-		ListIterator<Edge> itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext())
 		{
-			edge = itr.next();
+			edge = (Edge)itr.next();
 			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
 			{
 				edgeList.add(edge);

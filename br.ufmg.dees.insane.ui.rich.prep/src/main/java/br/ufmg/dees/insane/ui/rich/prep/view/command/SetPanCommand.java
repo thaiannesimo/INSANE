@@ -56,7 +56,7 @@ public class SetPanCommand implements Command {
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
-    	//{"cmdPan_msg1", "Mover vista: clique e arraste [ botão direito para cancelar ]."},
+    	//{"cmdPan_msg1", "Mover vista: clique e arraste [ botï¿½o direito para cancelar ]."},
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdPan_msg1"));
     	
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));

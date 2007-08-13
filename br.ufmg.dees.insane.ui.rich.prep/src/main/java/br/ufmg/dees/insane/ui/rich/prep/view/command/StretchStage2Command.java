@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -174,12 +175,12 @@ public class StretchStage2Command implements Command {
 	{		
 		Edge edge;
 
-		HalfEdgePrepModel modelHE = (this.intFrame.getModel()).getDataStructure();
+		HalfEdgePrepModel modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
 		
-		ListIterator<Edge> itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext())
 		{
-			edge = itr.next();
+			edge = (Edge)itr.next();
 			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
 			{
 				if ((edge.getShapeCurve() instanceof Arc)  || (edge.getShapeCurve() instanceof Circle))

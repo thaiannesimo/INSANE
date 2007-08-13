@@ -13,6 +13,7 @@ import java.util.Observable;
 import java.util.ResourceBundle;
 
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
@@ -68,6 +69,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.NewModelCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OffSetCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.PanCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.RedrawCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.RotateCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileAsCommand;
@@ -104,7 +106,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.ZoomFitCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ZoomInCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ZoomOutCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DecimalField;
-import br.ufmg.dees.insane.util.IPoint3d;
 
 //  ****************************************************************************
 /**
@@ -119,6 +120,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Locale currentLocale;
 	private static DecimalField dcf_angIncr = new DecimalField();
 	private static DecimalField zCoord = new DecimalField();
+	private static JLabel lbl_zCoord = new JLabel();
 	
     // File Commands 
     private Command cmdOpen = new OpenCommand(this);
@@ -434,7 +436,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private static CmdButton btnWorkPlane = new CmdButton("Plano XY - Z= 0.00");
 	
 	// ToolBar Elevation	
-	//private static JToolBar elevToolBar = new JToolBar();
+	private static JToolBar elevToolBar = new JToolBar();
     
     //private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
     //private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
@@ -487,6 +489,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		da.setBackground(Color.black);
         da.removeAllCommands();
         da.setWheelCommand(cmdZoomWheel);
+        da.setMouseWheelDraggedCmd(new PanCommand(this));
         da.setCursor();
         da.setClickedCommand(null);
         da.setZoom(((PrepViewState)this.view.getViewState()).getLimits());
@@ -509,11 +512,14 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		nf.setMinimumFractionDigits(2);
 		nf.setMaximumIntegerDigits(3);
 		nf.setMinimumIntegerDigits(1);
-		IPoint3d p3d = this.getView().getDrawingArea().getSpacePoint();
+
 		InsaneInterface owner = ((InsaneInterface)this.getOwner());
-		owner.setCoord("X= " + nf.format(p3d.x), " |  Y= " + nf.format(p3d.y),
-				       " |  Z= " + nf.format(p3d.z));
-		//owner.setCoord(x, y, zCoord.getText());
+		owner.setCoord("X= " + x, " |  Y= " + y, " |  Z= " + zCoord.getText());
+		
+		//IPoint3d p3d = this.getView().getDrawingArea().getSpacePoint();
+		//owner.setCoord("X= " + nf.format(p3d.x), " |  Y= " + nf.format(p3d.y),
+		//		       " |  Z= " + nf.format(p3d.z));
+
 	}
 
 	
@@ -599,7 +605,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	{
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarFile());
-		//tbs.add(getToolBarElev());
+		tbs.add(getToolBarZPlane());
 		//tbs.add(getToolBarWorkPlane());
 		tbs.add(getToolBarDraw());
 		tbs.add(getToolBarSettings());
@@ -826,7 +832,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		itemDrawFrame.setText(bundle.getString("uiFrame"));
 		btnFrame.setToolTipText(bundle.getString("uiFrame"));
 		
-		
+		lbl_zCoord.setText(bundle.getString("uiZPlane"));
 		
 		
 		// Menu Edit
@@ -1770,8 +1776,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 //	****************************************************************************  	
 
   	/** Makes the ToolBar Elev. */
-  	/*
-	private JToolBar getToolBarElev()
+  	private JToolBar getToolBarZPlane()
   	{
   		elevToolBar.removeAll();
   		elevToolBar.setFloatable(true);
@@ -1792,7 +1797,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		zCoord.removeListeners();
   		zCoord.addActionListener(this); 
   		
-  		JLabel lbl_zCoord = new JLabel("Z Plane ");
   		dim = new Dimension(50,28);
   		lbl_zCoord.setSize(dim);
   		lbl_zCoord.setPreferredSize(dim);
@@ -1802,7 +1806,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   		elevToolBar.add(zCoord);
   		
   		return elevToolBar;
-  	}*/
+  	}  	
 
 
 //	****************************************************************************

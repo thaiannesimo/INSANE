@@ -9,7 +9,7 @@ import br.ufmg.dees.insane.util.IVector;
  * A class representing a circle.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   03/07/2007
- * @version 25/07/2007
+ * @version 11/08/2007
  */
 public class Circle extends Curve implements Serializable {
 	
@@ -17,6 +17,7 @@ public class Circle extends Curve implements Serializable {
 	private IPoint3d pCenter;
 	private IPoint3d pStart;
 	private IPoint3d [] auxiliarPoints;
+	private int drawPlane = 1;
 	
 //  ****************************************************************************
 	
@@ -33,6 +34,19 @@ public class Circle extends Curve implements Serializable {
 		this.pStart = pStart;
 		this.makeAuxiliarPoints();
 	}
+	
+	
+	/**
+	 * @param pcenter
+	 * @param pStart
+	 */
+	public Circle(IPoint3d center, IPoint3d pStart, int dp) 
+	{
+		this.pCenter = center;
+		this.pStart = pStart;
+		this.drawPlane = dp;
+		this.makeAuxiliarPoints();
+	}	
 	
 //  ****************************************************************************
 	
@@ -100,8 +114,8 @@ public class Circle extends Curve implements Serializable {
 
 		double angleIncr = 5.0;
 		int np = (int)(360.0 / angleIncr);
-		double x, y, angle;
-		double z = this.pStart.z;
+		double x = 0;  double y = 0;  double z = 0;
+		double c1, c2, angle;
 		
 		this.auxiliarPoints = new IPoint3d[np];
 		
@@ -110,12 +124,23 @@ public class Circle extends Curve implements Serializable {
 			for (int i=0; i<np; i++)
 			{
 				angle = angStart + (angleIncr * (i + 1));
-				x = (this.getRadius() * Math.cos(angle*Math.PI/180)) + this.getCenter().x;
-				y = (this.getRadius() * Math.sin(angle*Math.PI/180)) + this.getCenter().y;
+				c1 = this.getRadius() * Math.cos(angle*Math.PI/180);
+				c2 = this.getRadius() * Math.sin(angle*Math.PI/180);
+				
+				switch (drawPlane)
+				{
+					case 1: // draw plane = XY
+					{ x = c1 + pCenter.x;  y = c2 + pCenter.y;  z = pCenter.z;  break; }
+					
+					case 2: // draw plane = XZ
+					{ x = c1 + pCenter.x;  y = pCenter.y;  z = c2 + pCenter.z;  break; }
+					
+					case 3: // draw plane = YZ
+					{ x = pCenter.x;  y = c2 + pCenter.y;  z = c1 + pCenter.z;  break; }
+				}
 				auxiliarPoints[i] = new IPoint3d(x,y,z);
-			}
-		}
-		
+			}// for
+		} // if
 	}
 	
 //  ****************************************************************************    
@@ -137,6 +162,33 @@ public class Circle extends Curve implements Serializable {
 	{
 		return this.auxiliarPoints;
 	}
+	
+//  ****************************************************************************
+	
+	/** Sets the auxiliarPoints variable. */
+	public void setAuxiliarPoints(IPoint3d [] auxPoints)
+	{
+		this.auxiliarPoints = auxPoints;
+	}	
 
+//  ****************************************************************************	
+	/**
+	 * @return the drawPlane
+	 */
+	public int getDrawPlane() {
+		return drawPlane;
+	}
+
+//  ****************************************************************************	
+	
+	/**
+	 * @param drawPlane the drawPlane to set
+	 */
+	public void setDrawPlane(int drawPlane) {
+		this.drawPlane = drawPlane;
+	}
+	
 //  ****************************************************************************
 }
+
+

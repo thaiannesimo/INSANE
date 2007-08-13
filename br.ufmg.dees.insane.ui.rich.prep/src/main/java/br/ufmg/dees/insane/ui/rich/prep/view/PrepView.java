@@ -20,14 +20,13 @@ public class PrepView extends IView{
 	{
 	    this.parent = parent;
 		super.setViewState(new PrepViewState());
-		super.setDrawingArea(new DrawingArea(this));
-		super.setController(new PrepGeoController(this));
+		super.setDrawingArea(new DrawingArea((IView)this));
+		super.setController(new PrepGeoController((IView)this));
 	}
 	
 //  ****************************************************************************
     
-    @Override
-	public void setCoord(String x, String y)
+    public void setCoord(String x, String y)
     {
     		parent.setCoord(x, y); 
     }

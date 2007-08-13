@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -76,7 +77,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 		this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
         this.newVertex = new ArrayList<Vertex>();
@@ -93,7 +94,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 		
 		if (clicks % 3 == 1) 
 		{
-			p3d1 = new IPoint3d(po);
+			p3d1 = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
     		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
     		vIni = opMVFS.makeVertex(p3d1);
     		if (opMVFS.isNewVertex()) { newVertex.add(vIni); }
@@ -109,7 +110,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 		}
 		else if (clicks % 3 == 2) 
 		{
-			p3d = new IPoint3d(po);
+			p3d = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
     		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
     		vTemp = opMVFS.makeVertex(p3d);
     		controller.getModel().update();
@@ -136,7 +137,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 		}
 		else
 		{
-			p3d2 = new IPoint3d(po);
+			p3d2 = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
 			if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
 			{
 		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
@@ -209,7 +210,6 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Clone method.*/
-	@Override
 	public Object clone() {
 		try 
 		{

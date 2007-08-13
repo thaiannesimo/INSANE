@@ -89,10 +89,10 @@ public class OpEulerMF {
         PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
     	
         List<HalfEdge> halfEdgesFaceMdl;
-        ListIterator<Face> itr = plnSub.getFaceList().listIterator();
+        ListIterator itr = plnSub.getFaceList().listIterator();
         while(itr.hasNext())
         {
-        	faceMdl = itr.next();
+        	faceMdl = (Face)itr.next();
         	halfEdgesFaceMdl = new LinkedList<HalfEdge>();
         	halfEdgesFaceMdl = modelHE.getFaceHalfEdges(faceMdl);
         	cont = 0;

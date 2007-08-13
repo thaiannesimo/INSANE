@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -59,7 +60,7 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList<Object> selected = new ArrayList<Object>();
+    private ArrayList selected = new ArrayList();
     private HalfEdgePrepModel modelHE;
     private Edge oldEdge, newEdge1, newEdge2;
     private Vertex newVertex;
@@ -81,13 +82,13 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
     	String msg = "";
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
     	if ((selected.size() == 2) && 
-    			(selected.get(0) instanceof Edge) &&
-    			(selected.get(1) instanceof Edge))
+    			((Object)selected.get(0) instanceof Edge) &&
+    			((Object)selected.get(1) instanceof Edge))
     	{
 			Edge edge1 = (Edge)selected.get(0);
 			Edge edge2 = (Edge)selected.get(1);
@@ -140,7 +141,7 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
         
         if (denom == 0.0)
         {
-        	// {"cmdBreak_msg1", "As arestas selecionadas sï¿½o parallelas."},
+        	// {"cmdBreak_msg1", "As arestas selecionadas são parallelas."},
     		String msg = bundle.getString("cmdBreak_msg1");
     		frame.getStatusBar().addText(msg);
     		JOptionPane.showMessageDialog(frame, msg,
@@ -155,7 +156,7 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
         
         if ((ua == 0.0) || (ub == 0.0))
         {
-        	// {"cmdBreak_msg2", "As arestas selecionadas sï¿½o coincidentes."},
+        	// {"cmdBreak_msg2", "As arestas selecionadas são coincidentes."},
     		String msg = bundle.getString("cmdBreak_msg2");
     		frame.getStatusBar().addText(msg);
     		JOptionPane.showMessageDialog(frame, msg,
@@ -225,7 +226,6 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	BreakAtLinesIntersectionCommand cmd = (BreakAtLinesIntersectionCommand)super.clone();

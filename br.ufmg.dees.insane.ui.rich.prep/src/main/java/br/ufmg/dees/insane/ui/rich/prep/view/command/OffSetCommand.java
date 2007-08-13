@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -72,7 +73,7 @@ public class OffSetCommand implements Command, Cloneable {
     private DrawingArea da;
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
-    private ArrayList<Object> selected = new ArrayList<Object>();
+    private ArrayList selected = new ArrayList();
     private Vertex newV1, newV2;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeBroken;
@@ -102,7 +103,7 @@ public class OffSetCommand implements Command, Cloneable {
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
         this.contOverlap = 0;
         this.vertexList = new ArrayList<Vertex>();
@@ -120,8 +121,8 @@ public class OffSetCommand implements Command, Cloneable {
 				this.dist    = dlg.getDistance();
 				this.AxisDir = dlg.getAxisDirecion();
 				
-				// {"dlgOffSet_msg5", "Cï¿½pia paralela:  Eixo [ " }, 
-				// {"dlgOffSet_msg6", " ]  /  Distï¿½ncia [ " }, 
+				// {"dlgOffSet_msg5", "Cópia paralela:  Eixo [ " }, 
+				// {"dlgOffSet_msg6", " ]  /  Distância [ " }, 
 				msg1 = bundle.getString("dlgOffSet_msg5") + AxisDir + 
 				       bundle.getString("dlgOffSet_msg6") + dist +  " ]"; 
 				frame.getStatusBar().addText(msg1);
@@ -132,7 +133,7 @@ public class OffSetCommand implements Command, Cloneable {
 				{
 					for (int i=0; i<selected.size(); i++)
 					{
-						obj = selected.get(i);
+						obj = (Object)selected.get(i);
 						if (obj instanceof Edge)
 							{ this.copyEdge((Edge)obj); }
 						if (obj instanceof Face)
@@ -189,7 +190,7 @@ public class OffSetCommand implements Command, Cloneable {
     	IPoint3d p2n = changePointCoords(p2e);
     		
     	
-		// cria novos vï¿½rtices com os pontos transladados.
+		// cria novos vértices com os pontos transladados.
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
     	
 		newV1 = opMVFS.makeVertex(p1n);
@@ -397,7 +398,6 @@ public class OffSetCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	OffSetCommand cmd = (OffSetCommand)super.clone();

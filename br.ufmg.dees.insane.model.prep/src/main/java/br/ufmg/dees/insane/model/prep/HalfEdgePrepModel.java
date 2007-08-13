@@ -36,7 +36,7 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
     public HalfEdgePrepModel() {}
     
 //	****************************************************************************		
-//  Metodos para manipular a Subdivisï¿½o Planar
+//  Metodos para manipular a Subdivisão Planar
 //	****************************************************************************	
 
 	/** Return the planarSubdivision of the model.*/
@@ -47,14 +47,14 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 
 //  ****************************************************************************	
 	
-	/** Retorna uma face da subdivisï¿½o planar atravï¿½s do id. */
+	/** Retorna uma face da subdivisão planar através do id. */
 	public Object getFacePlanSub(String idF)
 	{
 		for(int i=0;i<this.planarSub.getFaceList().size();i++)
 		{
-			if((this.planarSub.getFaceList().get(i)).getId().equals(idF))
+			if(((Face)this.planarSub.getFaceList().get(i)).getId().equals(idF))
 			{
-				return this.planarSub.getFaceList().get(i);
+				return (Face)this.planarSub.getFaceList().get(i);
 			}
 		}
 		String m = "The model don't contains this Face";
@@ -85,9 +85,9 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 	public Face getFace(String idf) {
 		Face f = new Face();
 		for(int i =0;i<this.getNumberOfFaces();i++){
-			if(idf.equals((this.planarSub.getFaceList().get(i)).getId()))
+			if(idf.equals(((Face)this.planarSub.getFaceList().get(i)).getId()))
 			{
-				f = (this.planarSub.getFaceList().get(i));
+				f = ((Face)this.planarSub.getFaceList().get(i));
 			}
 		}
 		return f;
@@ -100,14 +100,14 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 	{
 		Loop loop = new Loop();
 		LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>();
-		Iterator<Loop> it1 = f.getLoopList().iterator();
+		Iterator it1 = f.getLoopList().iterator();
 		while(it1.hasNext())
 		{
-			loop = it1.next();
-			Iterator<HalfEdge> it2 = (loop.getHalfEdgeList()).iterator(); 
+			loop =(Loop)it1.next();
+			Iterator it2 = (loop.getHalfEdgeList()).iterator(); 
 			while(it2.hasNext())
 			{
-				halfEdgesFace.add(it2.next());
+				halfEdgesFace.add((HalfEdge)it2.next());
 			}
 		}
 		return	halfEdgesFace;
@@ -120,14 +120,14 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 	{
 		Loop loop = new Loop();
 		LinkedList<Edge> edgesFace = new LinkedList<Edge>();
-		Iterator<Loop> it1 = f.getLoopList().iterator();
+		Iterator it1 = f.getLoopList().iterator();
 		while(it1.hasNext())
 		{
-			loop = it1.next();
-			Iterator<HalfEdge> it2 = (loop.getHalfEdgeList()).iterator(); 
+			loop =(Loop)it1.next();
+			Iterator it2 = (loop.getHalfEdgeList()).iterator(); 
 			while(it2.hasNext())
 			{
-				edgesFace.add(it2.next().getEdge());
+				edgesFace.add(((HalfEdge)it2.next()).getEdge());
 			}
 		}
 		return	edgesFace;
@@ -140,14 +140,14 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 	{
 		Loop loop = new Loop();
 		LinkedList<Vertex> verticesFace = new LinkedList<Vertex>();
-		Iterator<Loop> it1 = f.getLoopList().iterator();
+		Iterator it1 = f.getLoopList().iterator();
 		while(it1.hasNext())
 		{
-			loop = it1.next();
-			Iterator<HalfEdge> it2 = (loop.getHalfEdgeList()).iterator(); 
+			loop =(Loop)it1.next();
+			Iterator it2 = (loop.getHalfEdgeList()).iterator(); 
 			while(it2.hasNext())
 			{
-				verticesFace.add(it2.next().getVertex());
+				verticesFace.add(((HalfEdge)it2.next()).getVertex());
 			}
 		}
 		return	verticesFace;
@@ -155,15 +155,15 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 		
 //	  ****************************************************************************
 		
-	/** Retorna a lista de vï¿½rtices de um determinado loop. */
+	/** Retorna a lista de vértices de um determinado loop. */
 	public LinkedList<Vertex> getVertexFromLoop(Loop loop)
 	{
 		LinkedList<Vertex> verticesLoop = new LinkedList<Vertex>();
 
-		Iterator<HalfEdge> itr = loop.getHalfEdgeList().iterator(); 
+		Iterator itr = loop.getHalfEdgeList().iterator(); 
 		while(itr.hasNext())
 		{
-			verticesLoop.add(itr.next().getVertex());
+			verticesLoop.add(((HalfEdge)itr.next()).getVertex());
 		}
 		return	verticesLoop;
 	}	
@@ -175,10 +175,10 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 	{
 		LinkedList<Edge> edgesLoop = new LinkedList<Edge>();
 		
-		Iterator<HalfEdge> itr = loop.getHalfEdgeList().iterator(); 
+		Iterator itr = loop.getHalfEdgeList().iterator(); 
 		while(itr.hasNext())
 		{
-			edgesLoop.add(itr.next().getEdge());
+			edgesLoop.add(((HalfEdge)itr.next()).getEdge());
 		}
 
 		return	edgesLoop;
@@ -216,9 +216,9 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 	public Edge getEdge(String ide) {
 		Edge e = new Edge();
 		for(int i =0;i<this.getNumberOfEdge();i++){
-			if(ide.equals((this.planarSub.getEdgeList().get(i)).getId()))
+			if(ide.equals(((Edge)this.planarSub.getEdgeList().get(i)).getId()))
 			{
-				e = (this.planarSub.getEdgeList().get(i));
+				e = ((Edge)this.planarSub.getEdgeList().get(i));
 			}
 		}
 		return e;
@@ -240,10 +240,10 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 	public ArrayList<Edge> getCurveListAtVertex(Vertex v)
 	{
 		ArrayList<Edge> curveList = new ArrayList<Edge>();
-		ListIterator<Edge> itr = this.planarSub.getEdgeList().listIterator();
+		ListIterator itr = this.planarSub.getEdgeList().listIterator();
 		while (itr.hasNext())
 		{
-			Edge edge = itr.next();
+			Edge edge = (Edge)itr.next();
 			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
 			{
 				if ((edge.getShapeCurve() instanceof Arc) || 
@@ -257,7 +257,7 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 	}
 	
 //	****************************************************************************		
-//  Metodos para os Vï¿½rtices
+//  Metodos para os Vértices
 //	****************************************************************************
 
 	/** This method adds one vertex to the vertex's list. */
@@ -281,9 +281,9 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 	{
 		Vertex v = new Vertex();
 		for(int i =0;i<this.getNumberOfVertex();i++){
-			if(idv.equals((this.planarSub.getVertexList().get(i)).getId()))
+			if(idv.equals(((Vertex)this.planarSub.getVertexList().get(i)).getId()))
 			{
-				v = (this.planarSub.getVertexList().get(i));
+				v = ((Vertex)this.planarSub.getVertexList().get(i));
 			}
 		}
 		return v;
@@ -306,7 +306,7 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 		Vertex v;
 		for(int i=0; i<this.getNumberOfVertex(); i++)
 		{
-			v = (this.planarSub.getVertexList().get(i));
+			v = ((Vertex)this.planarSub.getVertexList().get(i));
 			resume += "\n Vertex " + v.getId() + " ( " + v.getCoords().x + " , "
      		                 + v.getCoords().y + " , " + v.getCoords().z + " )";
 		}
@@ -320,7 +320,7 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 		Vertex vI, vF;
 		for(int j=0; j<this.getNumberOfEdge(); j++)
 		{
-			ed = (this.planarSub.getEdgeList().get(j));
+			ed = ((Edge)this.planarSub.getEdgeList().get(j));
 			vI = ed.getVStart();
 			vF = ed.getVEnd();
 			resume += "\n Edge " + ed.getId() + 
@@ -340,7 +340,7 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 		
 		for(int k=0; k<this.getNumberOfFaces(); k++)
 		{
-			fc = (this.planarSub.getFaceList().get(k));
+			fc = ((Face)this.planarSub.getFaceList().get(k));
 			resume += "\n Face " + fc.getId(); 
 
 			loopList = fc.getLoopList();

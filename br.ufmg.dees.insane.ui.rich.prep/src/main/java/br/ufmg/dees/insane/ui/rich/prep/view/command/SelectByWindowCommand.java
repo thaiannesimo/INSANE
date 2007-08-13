@@ -144,10 +144,10 @@ public class SelectByWindowCommand implements Command {
     	// verifica os vertices dentro da janela.
     	if (state.getVertexViewState().isSelectable())
     	{
-    		ListIterator<Draw> itrP = pointsDrawList.listIterator();
+    		ListIterator itrP = pointsDrawList.listIterator();
     		while (itrP.hasNext())
     		{
-    			draw = itrP.next();
+    			draw = (Draw)itrP.next();
     			if (rec2d.contains(draw.getLocation()))
     			{
     				if (draw.isSelected())
@@ -164,10 +164,10 @@ public class SelectByWindowCommand implements Command {
     	{
     		Line2D ln2d;
     		
-    		ListIterator<Draw> itrL = linesDrawList.listIterator();
+    		ListIterator itrL = linesDrawList.listIterator();
     		while (itrL.hasNext())
     		{
-    			draw = itrL.next();
+    			draw = (Draw)itrL.next();
     			ln2d = new Line2D.Double(new Point2D.Double(((LineDraw)draw).getX1(),((LineDraw)draw).getY1()),
     					new Point2D.Double(((LineDraw)draw).getX2(),((LineDraw)draw).getY2()));
     			if (rec2d.intersectsLine(ln2d) == true)	
@@ -181,7 +181,7 @@ public class SelectByWindowCommand implements Command {
     		}
 
     		QuadCurveDraw quadDraw;
-    		ListIterator<Draw> itrQ = quadsDrawList.listIterator();
+    		ListIterator itrQ = quadsDrawList.listIterator();
     		while (itrQ.hasNext())
     		{
     			quadDraw = (QuadCurveDraw)itrQ.next();
@@ -198,7 +198,7 @@ public class SelectByWindowCommand implements Command {
     		}
     		
     		CubicCurveDraw cubicDraw;
-    		ListIterator<Draw> itrCb = cubicsDrawList.listIterator();
+    		ListIterator itrCb = cubicsDrawList.listIterator();
     		while (itrCb.hasNext())
     		{
     			cubicDraw = (CubicCurveDraw)itrCb.next();
@@ -215,7 +215,7 @@ public class SelectByWindowCommand implements Command {
     		}
     		
     		ArcDraw arcDraw;
-    		ListIterator<Draw> itrAr = arcDrawList.listIterator();
+    		ListIterator itrAr = arcDrawList.listIterator();
     		while (itrAr.hasNext())
     		{
     			arcDraw = (ArcDraw)itrAr.next();
@@ -232,7 +232,7 @@ public class SelectByWindowCommand implements Command {
     		}
     		
     		CircleDraw circleDraw;
-    		ListIterator<Draw> itrCir = circleDrawList.listIterator();
+    		ListIterator itrCir = circleDrawList.listIterator();
     		while (itrCir.hasNext())
     		{
     			circleDraw = (CircleDraw)itrCir.next();
@@ -256,16 +256,16 @@ public class SelectByWindowCommand implements Command {
     	{
     		Point p;
     		int nPoints;
-    		ListIterator<Draw> itrF = facesDrawList.listIterator();
+    		ListIterator itrF = facesDrawList.listIterator();
     		while (itrF.hasNext())
     		{
     			nPoints = 0;
-    			draw = itrF.next();
+    			draw = (Draw)itrF.next();
     			ArrayList<Point> faceViewPoints = new ArrayList<Point>();
     			faceViewPoints = ((AreaGPDraw)draw).getPoints();
     			for (int i=0; i<faceViewPoints.size(); i++)
     			{
-    				p = faceViewPoints.get(i);
+    				p = (Point)faceViewPoints.get(i);
     				if (rec2d.contains(p)) { nPoints++; }
     			}
 

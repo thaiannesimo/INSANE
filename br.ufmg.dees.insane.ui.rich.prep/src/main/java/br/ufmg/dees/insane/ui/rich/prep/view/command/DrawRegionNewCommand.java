@@ -38,12 +38,14 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.StatusBar;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -54,16 +56,17 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
  * @since 11/04/2007
  * @version 14/05/2007
  */
+@SuppressWarnings("unused")
 public class DrawRegionNewCommand implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList<Object> selected;
+    private ArrayList selected;
     private LinkedList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     private LinkedList<HalfEdge> heList;
-    //private StatusBar DesktopTextArea;
+    private StatusBar DesktopTextArea;
     private DrawingArea da;
 	private HalfEdgePrepModel modelHE;
 	private Boolean edgesConected;
@@ -88,11 +91,11 @@ public class DrawRegionNewCommand implements Command, Cloneable {
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.selected = new ArrayList<Object>();
+        this.selected = new ArrayList();
         this.selected = controller.getSelection();
         
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         
         this.vertexList = new LinkedList<Vertex>();
         this.edgeList = new ArrayList<Edge>();
@@ -135,7 +138,7 @@ public class DrawRegionNewCommand implements Command, Cloneable {
     	
 		for (int i=0; i<selected.size(); i++)
 		{
-			obj = selected.get(i);
+			obj = (Object)selected.get(i);
 			if (obj instanceof Edge)
 			{
 				edgeList.add((Edge)obj);
@@ -455,7 +458,6 @@ public class DrawRegionNewCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	DrawRegionNewCommand cmd = (DrawRegionNewCommand)super.clone();

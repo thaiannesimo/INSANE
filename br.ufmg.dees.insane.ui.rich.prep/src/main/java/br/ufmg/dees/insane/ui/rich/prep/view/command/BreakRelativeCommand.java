@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -59,7 +60,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList<Object> selected = new ArrayList<Object>();
+    private ArrayList selected = new ArrayList();
     private HalfEdgePrepModel modelHE;
     private Edge oldEdge, newEdge1, newEdge2;
     private Vertex newVertex;
@@ -83,13 +84,13 @@ public class BreakRelativeCommand implements Command, Cloneable {
     	String msg = "";
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
-    	if ((selected.size() == 1) && (selected.get(0) instanceof Edge))
+    	if ((selected.size() == 1) && ((Object)selected.get(0) instanceof Edge))
     	{	
-            Object obj = selected.get(0);
+            Object obj = (Object)selected.get(0);
 			Edge edge = (Edge)obj;
 			v1 = edge.getVStart();
 			v2 = edge.getVEnd();
@@ -215,7 +216,6 @@ public class BreakRelativeCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	BreakRelativeCommand cmd = (BreakRelativeCommand)super.clone();

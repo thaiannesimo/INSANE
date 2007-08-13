@@ -29,6 +29,7 @@
 
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
@@ -40,6 +41,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -56,7 +58,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  * This command creates a circular hole in a face.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 04/07/2007
- * @version 09/07/2007
+ * @version 11/08/2007
  */
 public class MakeHoleCir2Command implements Command, Cloneable {
 	
@@ -72,6 +74,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 	private Vertex vIni, vFin, vTemp;
 	private Edge edgeCurve;
 	private Boolean removeVtemp;
+	private int workPlane;
     
 //  ****************************************************************************
 	
@@ -83,7 +86,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.removeVtemp = true;
     } 
     
@@ -98,10 +101,20 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 		
 		if (clicks == 1)
 		{
-			p3d1 = new IPoint3d(po);
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-    		vTemp = opMVFS.makeVertex(p3d1); // ponto central
+	    	Point pView = da.getViewPoint();
+	    	Object obj = (Object)controller.getRepresents(pView);
+	    	if ((obj != null) && (obj instanceof Vertex))
+	    	{
+	    		p3d1  = ((Vertex)obj).getCoords();
+	    	}
+	    	else
+	    	{
+	    		p3d1 = new IPoint3d(po);
+	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+	    		vTemp = opMVFS.makeVertex(p3d1); // ponto central
+	    	}
     		controller.getModel().update();
+    		
 			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
 			pc.setCenterPoint(da.getViewPoint(p3d1.x, p3d1.y));
 			da.setMovedCommand(pc);
@@ -116,7 +129,12 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 	    		DrawCircleDialog dlg = new DrawCircleDialog(frame);
 	    		if (dlg.getOptionButton() == 0)
 	    		{ 
-	    			p3d2 = new IPoint3d(p3d1.x + dlg.getRadius(), p3d1.y, p3d1.z);
+	    			workPlane = dlg.getWorkPlane();
+	    			if ((workPlane == 1) || (workPlane == 2))
+	    			   {p3d2 = new IPoint3d(p3d1.x + dlg.getRadius(), p3d1.y, p3d1.z); }
+	    			else
+	    			   { p3d2 = new IPoint3d(p3d1.x, p3d1.y + dlg.getRadius(), p3d1.z); }
+	    			
 	    			this.drawCircularHole();
 	    			clicks = 0;
 	    		}
@@ -149,7 +167,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 			da.setMovedCommand(null);
 			da.setRepainting(false);
 			da.setShape(null);
-			Curve circleCurve = new Circle(p3d1, p3d2);
+			Curve circleCurve = new Circle(p3d1, p3d2, workPlane);
 			if (removeVtemp) { controller.remove(vTemp); }
 		
 			// cria��o da aresta circular
@@ -206,7 +224,6 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	MakeHoleCir2Command cmd = (MakeHoleCir2Command)super.clone();

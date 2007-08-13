@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -53,18 +54,18 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMF;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 11/04/2007
- * @version 23/07/2007
+ * @version 11/08/2007
  */
+
 public class DrawRegionCommand implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList<Object> selected;
+    private ArrayList selected;
     private LinkedList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     private LinkedList<HalfEdge> heList;
-    //private StatusBar DesktopTextArea;
     private DrawingArea da;
 	private HalfEdgePrepModel modelHE;
 	private Boolean edgesConected;
@@ -89,11 +90,11 @@ public class DrawRegionCommand implements Command, Cloneable {
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.selected = new ArrayList<Object>();
+        this.selected = new ArrayList();
         this.selected = controller.getSelection();
         
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         
         this.vertexList = new LinkedList<Vertex>();
         this.edgeList = new ArrayList<Edge>();
@@ -109,8 +110,8 @@ public class DrawRegionCommand implements Command, Cloneable {
     		}
     		else
     		{
-            	String msg = "The selection don't define a closed polygon. You must" +
-            	           "\nselect the edges in sequence (Clockwise or Counterclockwise).";
+            	String msg = bundle.getString("cmdFace_msg3") + "\n" + 
+            	             bundle.getString("cmdFace_msg4");
             	this.printMessage(msg);
                 controller.unSelectAll();
                 da.repaint();
@@ -118,7 +119,7 @@ public class DrawRegionCommand implements Command, Cloneable {
     	}
     	else
     	{
-        	String msg = "You must select at least 3 edges.";
+        	String msg = bundle.getString("cmdFace_msg5");
         	this.printMessage(msg);
         	controller.unSelectAll();
         	da.repaint();
@@ -136,7 +137,7 @@ public class DrawRegionCommand implements Command, Cloneable {
     	
 		for (int i=0; i<selected.size(); i++)
 		{
-			obj = selected.get(i);
+			obj = (Object)selected.get(i);
 			if (obj instanceof Edge)
 			{
 				edgeList.add((Edge)obj);
@@ -204,8 +205,8 @@ public class DrawRegionCommand implements Command, Cloneable {
 		}
 		else
 		{
-        	String msg = "The selection don't define a closed polygon. You must" +
-	           "\nselect the edges in sequence (Clockwise or Counterclockwise).";
+        	String msg = bundle.getString("cmdFace_msg3") + "\n" + 
+            bundle.getString("cmdFace_msg4");
         	this.printMessage(msg);
         	controller.unSelectAll();
         	da.repaint();
@@ -347,10 +348,10 @@ public class DrawRegionCommand implements Command, Cloneable {
 		else
 		{
 			System.out.print("Deter < 0 ");
-			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
+			Iterator itr = heListTemp.descendingIterator();
 			while(itr.hasNext())
 			{
-				heList.add(itr.next());
+				heList.add((HalfEdge)itr.next());
 			}
 		}
 		
@@ -432,7 +433,6 @@ public class DrawRegionCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	DrawRegionCommand cmd = (DrawRegionCommand)super.clone();

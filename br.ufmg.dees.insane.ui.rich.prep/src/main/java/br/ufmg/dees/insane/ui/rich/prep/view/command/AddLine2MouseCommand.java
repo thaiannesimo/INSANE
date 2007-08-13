@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -84,7 +85,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.state = (PrepViewState)this.intFrame.getView().getViewState();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.newVertex = new ArrayList<Vertex>();
         this.removedVertex = new ArrayList<Vertex>();
     }
@@ -133,7 +134,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
 
     	pView = da.getViewPoint();
     	
-    	obj = controller.getRepresents(pView);
+    	obj = (Object)controller.getRepresents(pView);
     	
     	if ((obj == null) || (obj instanceof Vertex))
     	{
@@ -340,7 +341,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
 // *****************************************************************************
 	
 	/** The clone method */
-	@Override
+	@SuppressWarnings("unchecked")
 	public Object clone()
 	{
         try {

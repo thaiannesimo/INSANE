@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -54,7 +55,7 @@ public class ShowOnlyCommand implements Command {
     private DrawingArea da;
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
-    private ArrayList<Object> selected;
+    private ArrayList selected;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     private LinkedList<HalfEdge> halfEdgesList;
@@ -76,14 +77,14 @@ public class ShowOnlyCommand implements Command {
     	Face face;
     	Edge edge;
     	Vertex v;
-        selected = new ArrayList<Object>();
+        selected = new ArrayList();
         vertexList = new ArrayList<Vertex>();
         edgeList = new ArrayList<Edge>();
         halfEdgesList = new LinkedList<HalfEdge>();
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
-    	this.modelHE = (this.intFrame.getModel()).getDataStructure();
+    	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.da = this.intFrame.getView().getDrawingArea();
         this.selected = controller.getSelection();
         
@@ -93,7 +94,7 @@ public class ShowOnlyCommand implements Command {
         	
         	for (int i=0; i<selected.size(); i++)
         	{
-        		obj = selected.get(i);
+        		obj = (Object)selected.get(i);
         		
         		if (obj instanceof Face)
         		{
@@ -190,28 +191,28 @@ public class ShowOnlyCommand implements Command {
     private void turnAllInvisible()
     {
     	Face face;
-		ListIterator<Face> itrf = modelHE.getPlanarSubdivision().getFaceList().listIterator();
+		ListIterator itrf = modelHE.getPlanarSubdivision().getFaceList().listIterator();
 		while (itrf.hasNext())
 		{
-			face = itrf.next();
+			face = (Face)itrf.next();
 			((PrepViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
 		}
     	
     	
     	Edge edge;
-		ListIterator<Edge> itre = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator itre = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itre.hasNext())
 		{
-			edge = itre.next();
+			edge = (Edge)itre.next();
 			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
 		}
     	
 		
 		Vertex v;
-		ListIterator<Vertex> itrv = modelHE.getPlanarSubdivision().getVertexList().listIterator();
+		ListIterator itrv = modelHE.getPlanarSubdivision().getVertexList().listIterator();
 		while (itrv.hasNext())
 		{
-			v = itrv.next();
+			v = (Vertex)itrv.next();
 			((PrepViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().add(v);
 		}
 		da.repaint();

@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -55,7 +56,7 @@ public class BreakAtCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList<Object> selected = new ArrayList<Object>();
+    private ArrayList selected = new ArrayList();
     private HalfEdgePrepModel modelHE;
     private Edge oldEdge, newEdge1, newEdge2;
     private Vertex newVertex;
@@ -77,13 +78,13 @@ public class BreakAtCommand implements Command, Cloneable {
     	String msg = "";
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
     	if ((selected.size() == 2) && 
-    			(selected.get(0) instanceof Edge) &&
-    			(selected.get(1) instanceof Vertex))
+    			((Object)selected.get(0) instanceof Edge) &&
+    			((Object)selected.get(1) instanceof Vertex))
     	{
 			Edge edge = (Edge)selected.get(0);
 			Vertex v = (Vertex)selected.get(1);
@@ -91,7 +92,7 @@ public class BreakAtCommand implements Command, Cloneable {
     	}
     	else
     	{
-    		// {"dlgBreakAt_msg17", "Selecione a aresta a ser quebrada e um vï¿½rtice sobre a mesma."},
+    		// {"dlgBreakAt_msg17", "Selecione a aresta a ser quebrada e um vértice sobre a mesma."},
     		msg = bundle.getString("dlgBreakAt_msg17");
     		frame.getStatusBar().addText(msg);
     		JOptionPane.showMessageDialog(frame, msg,
@@ -152,7 +153,6 @@ public class BreakAtCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
 	public Object clone() {
         try {
         	BreakAtCommand cmd = (BreakAtCommand)super.clone();
