@@ -94,13 +94,13 @@ public abstract class PolarPlane implements AnalysisModel {
 		 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getGeometricOperator(br.ufmg.dees.insane.util.IVector)
 		 */
 	    public IMatrix getGeometricOperator(IVector n1) {    	
-	    	IMatrix matrixN = new IMatrix(2,(2*(n1.getSize())));
+	    	IMatrix matrixN = new IMatrix(3,(3*(n1.getSize())));
 	        matrixN.setZero();
 	        for(int i = 0; i < (n1.getSize()); i++)
 	        {
-	            for(int j = 0; j < 2; j++)
+	            for(int j = 0; j < 3; j++)
 	            {
-	                matrixN.setElement( j, (2*i)+j, (n1.getElement(i)));
+	                matrixN.setElement( j, (3*i)+j, (n1.getElement(i)));
 	            }
 	        }
 	        return matrixN;
