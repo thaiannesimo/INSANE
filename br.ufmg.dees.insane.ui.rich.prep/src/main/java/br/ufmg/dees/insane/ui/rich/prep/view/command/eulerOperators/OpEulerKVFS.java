@@ -15,7 +15,7 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
  * This class represents the Euler operator KVFS (Kill Vertex, Face, SubdivPlanar).
  * @author Ferreira, Reginaldo
  * @since 14/02/2007
- * @version 07/05/2007
+ * @version 13/08/2007
  */
 public class OpEulerKVFS {
 	
@@ -42,7 +42,7 @@ public class OpEulerKVFS {
 	{
 		// verifica se alguma aresta cont�m esse v�rtice
 		Edge edge;
-		ListIterator itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator<Edge> itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext())
 		{
 			edge = (Edge)itr.next();

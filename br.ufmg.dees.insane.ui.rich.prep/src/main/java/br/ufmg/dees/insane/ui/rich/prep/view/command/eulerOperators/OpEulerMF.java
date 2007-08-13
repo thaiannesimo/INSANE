@@ -14,6 +14,7 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
  * This class represents the Euler operator MF (Make Face).
  * @author Ferreira, Reginaldo & Pitangueira, Roque.
  * @since 11/04/2007
+ * @version 13/08/2007
  */
 public class OpEulerMF {
 	
@@ -89,7 +90,7 @@ public class OpEulerMF {
         PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
     	
         List<HalfEdge> halfEdgesFaceMdl;
-        ListIterator itr = plnSub.getFaceList().listIterator();
+        ListIterator<Face> itr = plnSub.getFaceList().listIterator();
         while(itr.hasNext())
         {
         	faceMdl = (Face)itr.next();

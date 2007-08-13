@@ -71,7 +71,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveOnExitCommand;
  * A class representing creation dialog on screen.<br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 04/06/2007
+ * @version 13/08/2007
  */
 public final class ModelSelectionDialog extends JDialog implements ActionListener{
 
@@ -559,7 +559,7 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
     /** It's update the name of the Models. */
     private void updateModelNames()
     {    	    	
-   	   ArrayList modelList = new ArrayList();
+   	   ArrayList<GeoPrepModel> modelList = new ArrayList<GeoPrepModel>();
        modelList = ModelList.modelList;
        
        nModels = modelList.size();

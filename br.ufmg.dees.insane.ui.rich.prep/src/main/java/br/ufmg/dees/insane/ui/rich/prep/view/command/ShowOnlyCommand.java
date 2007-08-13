@@ -55,7 +55,7 @@ public class ShowOnlyCommand implements Command {
     private DrawingArea da;
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     private LinkedList<HalfEdge> halfEdgesList;
@@ -77,7 +77,7 @@ public class ShowOnlyCommand implements Command {
     	Face face;
     	Edge edge;
     	Vertex v;
-        selected = new ArrayList();
+        selected = new ArrayList<Object>();
         vertexList = new ArrayList<Vertex>();
         edgeList = new ArrayList<Edge>();
         halfEdgesList = new LinkedList<HalfEdge>();
@@ -86,7 +86,7 @@ public class ShowOnlyCommand implements Command {
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
     	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.selected = controller.getSelection();
+        this.selected = (ArrayList<Object>)controller.getSelection();
         
         if (!selected.isEmpty())
         {
@@ -191,7 +191,7 @@ public class ShowOnlyCommand implements Command {
     private void turnAllInvisible()
     {
     	Face face;
-		ListIterator itrf = modelHE.getPlanarSubdivision().getFaceList().listIterator();
+		ListIterator<Face> itrf = modelHE.getPlanarSubdivision().getFaceList().listIterator();
 		while (itrf.hasNext())
 		{
 			face = (Face)itrf.next();
@@ -200,7 +200,7 @@ public class ShowOnlyCommand implements Command {
     	
     	
     	Edge edge;
-		ListIterator itre = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator<Edge> itre = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itre.hasNext())
 		{
 			edge = (Edge)itre.next();
@@ -209,7 +209,7 @@ public class ShowOnlyCommand implements Command {
     	
 		
 		Vertex v;
-		ListIterator itrv = modelHE.getPlanarSubdivision().getVertexList().listIterator();
+		ListIterator<Vertex> itrv = modelHE.getPlanarSubdivision().getVertexList().listIterator();
 		while (itrv.hasNext())
 		{
 			v = (Vertex)itrv.next();

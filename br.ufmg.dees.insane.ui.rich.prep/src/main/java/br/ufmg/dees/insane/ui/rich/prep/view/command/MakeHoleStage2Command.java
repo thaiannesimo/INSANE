@@ -62,7 +62,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
     private ArrayList<Edge> edgeList;
 	private HalfEdgePrepModel modelHE;
 	private Boolean closedPolygon;
@@ -126,7 +126,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     		}
     		else
     		{
-    			// {"cmdMakeHole_msg4", "A seleção não define um poligono fechado. Selecione as arestas no sentido horário ou anti-horário."},
+    			// {"cmdMakeHole_msg4", "A seleï¿½ï¿½o nï¿½o define um poligono fechado. Selecione as arestas no sentido horï¿½rio ou anti-horï¿½rio."},
     			String msg = bundle.getString("cmdMakeHole_msg4");
     			this.printMessage(msg);
                 CancelCommand cmd = new CancelCommand(intFrame);

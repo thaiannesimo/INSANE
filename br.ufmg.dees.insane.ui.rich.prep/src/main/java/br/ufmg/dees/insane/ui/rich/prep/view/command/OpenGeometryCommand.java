@@ -119,7 +119,7 @@ public class OpenGeometryCommand implements Command {
     		GeoPrepModel model_to_open = (GeoPrepModel)objAux;
     		Boolean modelIsOpen = false;
 
-    		ListIterator it = ModelList.modelList.listIterator();
+    		ListIterator<GeoPrepModel> it = ModelList.modelList.listIterator();
     		while (it.hasNext())
     		{
     			mdl_opened = (GeoPrepModel)it.next();

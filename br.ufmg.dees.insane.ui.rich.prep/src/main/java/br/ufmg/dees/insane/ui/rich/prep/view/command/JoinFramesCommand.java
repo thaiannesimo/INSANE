@@ -57,7 +57,7 @@ public class JoinFramesCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected = new ArrayList();
+    private ArrayList<Object> selected = new ArrayList<Object>();
     private HalfEdgePrepModel modelHE;
     private Edge edge1, edge2, newEdge;
     private Vertex vertexRemoved;

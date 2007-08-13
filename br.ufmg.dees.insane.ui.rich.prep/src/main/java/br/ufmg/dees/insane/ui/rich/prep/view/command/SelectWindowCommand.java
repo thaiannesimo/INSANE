@@ -132,7 +132,7 @@ public class SelectWindowCommand implements Command {
     	// verifica os vertices dentro da janela.
     	if (state.getVertexViewState().isSelectable())
     	{
-    		ListIterator itrP = pointsDrawList.listIterator();
+    		ListIterator<Draw> itrP = pointsDrawList.listIterator();
     		while (itrP.hasNext())
     		{
     			draw = (Draw)itrP.next();
@@ -151,7 +151,7 @@ public class SelectWindowCommand implements Command {
     	if (state.getEdgeViewState().isSelectable())
     	{
     		Line2D ln2d;
-    		ListIterator itrL = linesDrawList.listIterator();
+    		ListIterator<Draw> itrL = linesDrawList.listIterator();
     		while (itrL.hasNext())
     		{
     			draw = (Draw)itrL.next();
@@ -174,7 +174,7 @@ public class SelectWindowCommand implements Command {
     	{
     		Point p;
     		int nPoints;
-    		ListIterator itrF = facesDrawList.listIterator();
+    		ListIterator<Draw> itrF = facesDrawList.listIterator();
     		while (itrF.hasNext())
     		{
     			nPoints = 0;

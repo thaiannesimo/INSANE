@@ -25,6 +25,7 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -53,7 +54,7 @@ public class DeleteCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList objectsRemoved;
+    private ArrayList<Object> objectsRemoved;
     private HalfEdgePrepModel modelHE;
     
 //  ****************************************************************************
@@ -70,12 +71,12 @@ public class DeleteCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Execute method. */
-    public void execute()
+	public void execute()
     {
     	frame = (InsaneInterface)intFrame.getOwner();
         controller = this.intFrame.getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
-        objectsRemoved = new ArrayList();
+        objectsRemoved = new ArrayList<Object>();
         
         if (controller.isSelected()) 
         {
@@ -92,20 +93,20 @@ public class DeleteCommand implements Command, Cloneable {
 	/** Undo method. */
     public void undo()
     {
-    	ArrayList subListObj;
+    	ArrayList<Object> subListObj;
     	Object obj;
     	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
 		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
 		OpEulerMF opMF = new OpEulerMF(modelHE);
     	
-        ListIterator itr1 = objectsRemoved.listIterator();
+        ListIterator<Object> itr1 = objectsRemoved.listIterator();
         while (itr1.hasNext())
         {
-        	subListObj = new ArrayList();
+        	subListObj = new ArrayList<Object>();
         	subListObj = (ArrayList)itr1.next();
         	
-        	ListIterator itr2 = subListObj.listIterator();
+        	ListIterator<Object> itr2 = subListObj.listIterator();
             while (itr2.hasNext())
             {
             	obj = itr2.next();

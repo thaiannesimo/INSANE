@@ -177,7 +177,7 @@ public class StretchStage2Command implements Command {
 
 		HalfEdgePrepModel modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
 		
-		ListIterator itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator<Edge> itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext())
 		{
 			edge = (Edge)itr.next();

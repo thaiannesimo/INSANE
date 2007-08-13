@@ -62,7 +62,7 @@ public class MoveFramesCommand implements Command, Cloneable {
 	private InternalInterfacePrep intFrame;
 	private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected = new ArrayList();
+    private ArrayList<Object> selected = new ArrayList<Object>();
     private double deltaX, deltaY, deltaZ;
     private ResourceBundle bundle;
     private ArrayList<Vertex> vertexList;

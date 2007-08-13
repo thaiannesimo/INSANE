@@ -127,7 +127,7 @@ public class SelectLineCommand implements Command {
     	
     	if (state.getEdgeViewState().isSelectable())
     	{
-    		ListIterator itr = linesDrawList.listIterator();
+    		ListIterator<Draw> itr = linesDrawList.listIterator();
     		while (itr.hasNext())
     		{
     			draw = (Draw)itr.next();

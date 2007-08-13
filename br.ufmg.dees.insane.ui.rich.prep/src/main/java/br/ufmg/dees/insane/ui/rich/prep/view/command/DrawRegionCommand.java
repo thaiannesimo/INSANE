@@ -62,7 +62,7 @@ public class DrawRegionCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
     private LinkedList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     private LinkedList<HalfEdge> heList;
@@ -90,7 +90,7 @@ public class DrawRegionCommand implements Command, Cloneable {
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.selected = new ArrayList();
+        this.selected = new ArrayList<Object>();
         this.selected = controller.getSelection();
         
         this.da = this.intFrame.getView().getDrawingArea();
@@ -348,7 +348,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 		else
 		{
 			System.out.print("Deter < 0 ");
-			Iterator itr = heListTemp.descendingIterator();
+			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
 			while(itr.hasNext())
 			{
 				heList.add((HalfEdge)itr.next());

@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
  * A dialog to read the model and view name <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since november 2006
- * @version 30/05/2007
+ * @version 13/08/2007
  */
 public class ModelNameDialog extends JDialog implements ActionListener{    
         
@@ -179,7 +179,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     private boolean modelNameExist()
     {
     	this.existModel = false;
-    	ArrayList lista = ModelList.modelList;
+    	ArrayList<GeoPrepModel> lista = ModelList.modelList;
     	
     	if (lista.size() != 0)
     	{

@@ -60,7 +60,7 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected = new ArrayList();
+    private ArrayList<Object> selected = new ArrayList<Object>();
     private HalfEdgePrepModel modelHE;
     private Edge oldEdge, newEdge1, newEdge2;
     private Vertex newVertex;
@@ -141,7 +141,7 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
         
         if (denom == 0.0)
         {
-        	// {"cmdBreak_msg1", "As arestas selecionadas são parallelas."},
+        	// {"cmdBreak_msg1", "As arestas selecionadas sï¿½o parallelas."},
     		String msg = bundle.getString("cmdBreak_msg1");
     		frame.getStatusBar().addText(msg);
     		JOptionPane.showMessageDialog(frame, msg,
@@ -156,7 +156,7 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
         
         if ((ua == 0.0) || (ub == 0.0))
         {
-        	// {"cmdBreak_msg2", "As arestas selecionadas são coincidentes."},
+        	// {"cmdBreak_msg2", "As arestas selecionadas sï¿½o coincidentes."},
     		String msg = bundle.getString("cmdBreak_msg2");
     		frame.getStatusBar().addText(msg);
     		JOptionPane.showMessageDialog(frame, msg,

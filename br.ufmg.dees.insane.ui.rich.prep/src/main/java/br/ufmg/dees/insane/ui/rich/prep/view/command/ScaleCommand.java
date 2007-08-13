@@ -72,7 +72,7 @@ public class ScaleCommand implements Command, Cloneable {
     private HalfEdgePrepModel modelHE;
     private PrepViewState state;
     private DrawingArea da;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
     private ScaleDialog dlg;
     private ArrayList<Edge> edgeList;
     private ArrayList<Vertex> vertexList;
@@ -98,7 +98,7 @@ public class ScaleCommand implements Command, Cloneable {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
     	this.state = (PrepViewState)this.intFrame.getView().getViewState();
-		this.selected = new ArrayList();
+		this.selected = new ArrayList<Object>();
 		this.selected = controller.getSelection();
 		this.edgeList = new ArrayList<Edge>();
 		this.vertexList = new ArrayList<Vertex>();
@@ -114,7 +114,7 @@ public class ScaleCommand implements Command, Cloneable {
 
 			if (dlg.getOptionButton() == 0 )
 			{		
-				// monta a matriz de transformação
+				// monta a matriz de transformaï¿½ï¿½o
 				this.setScale(Sx, Sy, Sz);
 				
 				Object obj;

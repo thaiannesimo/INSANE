@@ -71,7 +71,7 @@ public class RotateCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private PrepGeoController controller;
     private DrawingArea da;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
     private PrepViewState state;
     private RotateDialog dlg;
     private HalfEdgePrepModel modelHE;
@@ -100,7 +100,7 @@ public class RotateCommand implements Command, Cloneable {
 		this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
 		this.vertexList = new ArrayList<Vertex>();
 		this.edgeList = new ArrayList<Edge>();
-		this.selected = new ArrayList();
+		this.selected = new ArrayList<Object>();
 		this.selected = controller.getSelection();
 
 		if (!selected.isEmpty())

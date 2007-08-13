@@ -56,7 +56,7 @@ public class HideSelectedCommand implements Command {
     private DrawingArea da;
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
     private ArrayList<Edge> edgeList;
     private ArrayList<Face> faceList;
    
@@ -77,7 +77,7 @@ public class HideSelectedCommand implements Command {
     	Face face;
     	Edge edge;
     	Vertex v;
-        selected = new ArrayList();
+        selected = new ArrayList<Object>();
         edgeList = new ArrayList<Edge>();
         faceList = new ArrayList<Face>();
     	
@@ -177,7 +177,7 @@ public class HideSelectedCommand implements Command {
     private void edgesToHidden(Vertex v)
     {
 		Edge edge;
-		ListIterator itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator<Edge> itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext())
 		{
 			edge = (Edge)itr.next();

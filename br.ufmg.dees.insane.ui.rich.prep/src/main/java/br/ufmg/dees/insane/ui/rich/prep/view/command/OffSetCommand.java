@@ -73,7 +73,7 @@ public class OffSetCommand implements Command, Cloneable {
     private DrawingArea da;
     private PrepGeoController controller;
     private HalfEdgePrepModel modelHE;
-    private ArrayList selected = new ArrayList();
+    private ArrayList<Object> selected = new ArrayList<Object>();
     private Vertex newV1, newV2;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeBroken;
@@ -121,8 +121,8 @@ public class OffSetCommand implements Command, Cloneable {
 				this.dist    = dlg.getDistance();
 				this.AxisDir = dlg.getAxisDirecion();
 				
-				// {"dlgOffSet_msg5", "Cópia paralela:  Eixo [ " }, 
-				// {"dlgOffSet_msg6", " ]  /  Distância [ " }, 
+				// {"dlgOffSet_msg5", "Cï¿½pia paralela:  Eixo [ " }, 
+				// {"dlgOffSet_msg6", " ]  /  Distï¿½ncia [ " }, 
 				msg1 = bundle.getString("dlgOffSet_msg5") + AxisDir + 
 				       bundle.getString("dlgOffSet_msg6") + dist +  " ]"; 
 				frame.getStatusBar().addText(msg1);
@@ -190,7 +190,7 @@ public class OffSetCommand implements Command, Cloneable {
     	IPoint3d p2n = changePointCoords(p2e);
     		
     	
-		// cria novos vértices com os pontos transladados.
+		// cria novos vï¿½rtices com os pontos transladados.
 		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
     	
 		newV1 = opMVFS.makeVertex(p1n);

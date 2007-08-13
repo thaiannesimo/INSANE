@@ -1797,7 +1797,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		zCoord.removeListeners();
   		zCoord.addActionListener(this); 
   		
-  		dim = new Dimension(50,28);
+  		dim = new Dimension(55,28);
   		lbl_zCoord.setSize(dim);
   		lbl_zCoord.setPreferredSize(dim);
   		lbl_zCoord.setMinimumSize(dim);

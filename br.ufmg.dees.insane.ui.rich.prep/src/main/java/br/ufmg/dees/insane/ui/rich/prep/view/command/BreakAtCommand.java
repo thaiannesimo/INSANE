@@ -56,7 +56,7 @@ public class BreakAtCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected = new ArrayList();
+    private ArrayList<Object> selected = new ArrayList<Object>();
     private HalfEdgePrepModel modelHE;
     private Edge oldEdge, newEdge1, newEdge2;
     private Vertex newVertex;
@@ -92,7 +92,7 @@ public class BreakAtCommand implements Command, Cloneable {
     	}
     	else
     	{
-    		// {"dlgBreakAt_msg17", "Selecione a aresta a ser quebrada e um vértice sobre a mesma."},
+    		// {"dlgBreakAt_msg17", "Selecione a aresta a ser quebrada e um vï¿½rtice sobre a mesma."},
     		msg = bundle.getString("dlgBreakAt_msg17");
     		frame.getStatusBar().addText(msg);
     		JOptionPane.showMessageDialog(frame, msg,

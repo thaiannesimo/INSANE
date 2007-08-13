@@ -58,7 +58,7 @@ public class MakeHoleCommand implements Command, Cloneable {
     @SuppressWarnings("unused")
 	private HalfEdgePrepModel modelHE;
     private DrawingArea da;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
 
 //  *****************************************************************************
     
@@ -78,7 +78,7 @@ public class MakeHoleCommand implements Command, Cloneable {
     	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
-		this.selected = new ArrayList();
+		this.selected = new ArrayList<Object>();
 		this.selected = controller.getSelection();
 
 		Face face1, face2;

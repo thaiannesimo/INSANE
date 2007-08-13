@@ -144,7 +144,7 @@ public class SelectByWindowCommand implements Command {
     	// verifica os vertices dentro da janela.
     	if (state.getVertexViewState().isSelectable())
     	{
-    		ListIterator itrP = pointsDrawList.listIterator();
+    		ListIterator<Draw> itrP = pointsDrawList.listIterator();
     		while (itrP.hasNext())
     		{
     			draw = (Draw)itrP.next();
@@ -164,7 +164,7 @@ public class SelectByWindowCommand implements Command {
     	{
     		Line2D ln2d;
     		
-    		ListIterator itrL = linesDrawList.listIterator();
+    		ListIterator<Draw> itrL = linesDrawList.listIterator();
     		while (itrL.hasNext())
     		{
     			draw = (Draw)itrL.next();
@@ -181,7 +181,7 @@ public class SelectByWindowCommand implements Command {
     		}
 
     		QuadCurveDraw quadDraw;
-    		ListIterator itrQ = quadsDrawList.listIterator();
+    		ListIterator<Draw> itrQ = quadsDrawList.listIterator();
     		while (itrQ.hasNext())
     		{
     			quadDraw = (QuadCurveDraw)itrQ.next();
@@ -198,7 +198,7 @@ public class SelectByWindowCommand implements Command {
     		}
     		
     		CubicCurveDraw cubicDraw;
-    		ListIterator itrCb = cubicsDrawList.listIterator();
+    		ListIterator<Draw> itrCb = cubicsDrawList.listIterator();
     		while (itrCb.hasNext())
     		{
     			cubicDraw = (CubicCurveDraw)itrCb.next();
@@ -215,7 +215,7 @@ public class SelectByWindowCommand implements Command {
     		}
     		
     		ArcDraw arcDraw;
-    		ListIterator itrAr = arcDrawList.listIterator();
+    		ListIterator<Draw> itrAr = arcDrawList.listIterator();
     		while (itrAr.hasNext())
     		{
     			arcDraw = (ArcDraw)itrAr.next();
@@ -232,7 +232,7 @@ public class SelectByWindowCommand implements Command {
     		}
     		
     		CircleDraw circleDraw;
-    		ListIterator itrCir = circleDrawList.listIterator();
+    		ListIterator<Draw> itrCir = circleDrawList.listIterator();
     		while (itrCir.hasNext())
     		{
     			circleDraw = (CircleDraw)itrCir.next();
@@ -256,7 +256,7 @@ public class SelectByWindowCommand implements Command {
     	{
     		Point p;
     		int nPoints;
-    		ListIterator itrF = facesDrawList.listIterator();
+    		ListIterator<Draw> itrF = facesDrawList.listIterator();
     		while (itrF.hasNext())
     		{
     			nPoints = 0;

@@ -17,7 +17,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * This class represents the Euler operator MEV (Make Edge, Vertex).
  * @author Ferreira, Reginaldo
  * @since 14/02/2007
- * @version 09/07/2007
+ * @version 13/08/2007
  */
 public class OpEulerMEV {
 	
@@ -212,7 +212,7 @@ public class OpEulerMEV {
 
         IPoint3d p1n, p2n, p1e, p2e;
         PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-        ListIterator itr = plnSub.getEdgeList().listIterator();
+        ListIterator<Edge> itr = plnSub.getEdgeList().listIterator();
         while(itr.hasNext())
         {
         	equalsCtrlPt = false;

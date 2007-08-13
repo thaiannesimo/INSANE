@@ -12,7 +12,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * This class represents the Euler operator MVFS (Make Vertex, Face, SubdivPlanar).
  * @author Ferreira, Reginaldo
  * @since 07/02/2007
- * @version 20/06/2007
+ * @version 13/08/2007
  */
 public class OpEulerMVFS {
 	
@@ -80,7 +80,7 @@ public class OpEulerMVFS {
     	IPoint3d p3dn = newVertex.getCoords();
     	
         PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-        ListIterator itr = plnSub.getVertexList().listIterator();
+        ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
         while(itr.hasNext())
         {
         	vertexMdl = (Vertex)itr.next();

@@ -57,7 +57,7 @@ public class RemoveHole1Command implements Command, Cloneable {
     private InsaneInterface frame;
     private PrepGeoController controller;
     private DrawingArea da;
-    private ArrayList selected;
+    private ArrayList<Object> selected;
     private HalfEdgePrepModel modelHE;
 
 //  *****************************************************************************
@@ -78,7 +78,7 @@ public class RemoveHole1Command implements Command, Cloneable {
      	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
-		this.selected = new ArrayList();
+		this.selected = new ArrayList<Object>();
 		this.selected = controller.getSelection();
 
 		Face faceMain;

@@ -76,7 +76,7 @@ public class InquiryCommand implements Command {
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        ArrayList selections = new ArrayList();
+        ArrayList<Object> selections = new ArrayList<Object>();
         selections = controller.getSelection();
     	
     	if (!selections.isEmpty())

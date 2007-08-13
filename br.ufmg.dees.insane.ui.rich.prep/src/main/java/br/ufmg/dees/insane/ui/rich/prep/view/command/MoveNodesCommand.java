@@ -60,7 +60,7 @@ public class MoveNodesCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private PrepGeoController controller;
-    private ArrayList selected = new ArrayList();
+    private ArrayList<Object> selected = new ArrayList<Object>();
     ArrayList<Vertex> vertexMoved = new ArrayList<Vertex>();
     private double dx, dy, dz;
     private ResourceBundle bundle;
@@ -136,7 +136,7 @@ public class MoveNodesCommand implements Command, Cloneable {
     	pIni = v.getCoords();
     	pNew = this.changePointCoords(pIni);
     	
-    	// verifica se já existe um vértice naquela posição
+    	// verifica se jï¿½ existe um vï¿½rtice naquela posiï¿½ï¿½o
     	pView = InquiryView.getPointTransformed(intFrame.getView(), pNew);
 		obj = (Object)controller.getRepresents(pView);
 		if ((obj == null) || (obj instanceof Edge))

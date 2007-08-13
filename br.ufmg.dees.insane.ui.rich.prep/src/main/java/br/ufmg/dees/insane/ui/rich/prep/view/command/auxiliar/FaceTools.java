@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * This class contains static methods used to generate faces.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 25/05/2007
- * @version 31/07/2007
+ * @version 13/08/2007
  */
 public class FaceTools {
 	
@@ -73,7 +73,7 @@ public class FaceTools {
 	public static LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList)
 	{
 		// ETAPA 1:
-		// Monta uma lista com os vértices, na sequência em que as arestas
+		// Monta uma lista com os vï¿½rtices, na sequï¿½ncia em que as arestas
 		// foram selecionadas. O primeiro vertice eh o vStart da primeira
 		// aresta.
 		Vertex vFirst = null;
@@ -140,9 +140,9 @@ public class FaceTools {
 
 		//......................................................................
 		// ETAPA 2:
-		// Monta a lista de half edges que irão compor o Loop da face.
-		// É calculado o produto vetorial para verificar o sentido
-		// que as arestas foram selecionadas (horário ou anti-horário).
+		// Monta a lista de half edges que irï¿½o compor o Loop da face.
+		// ï¿½ calculado o produto vetorial para verificar o sentido
+		// que as arestas foram selecionadas (horï¿½rio ou anti-horï¿½rio).
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
@@ -193,7 +193,7 @@ public class FaceTools {
 		}
 		else
 		{
-			Iterator itr = heListTemp.descendingIterator();
+			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
 			while(itr.hasNext())
 			{
 				heList.add((HalfEdge)itr.next());
@@ -262,7 +262,7 @@ public class FaceTools {
 		Loop loop;
 		Polygon shape;
 		
-		Iterator itr1 = face.getLoopList().iterator();
+		Iterator<Loop> itr1 = face.getLoopList().iterator();
 		while(itr1.hasNext())
 		{
 			loop = new Loop();
@@ -316,7 +316,7 @@ public class FaceTools {
 		GeneralPath gPath;
 		int heNext;
 		
-		Iterator itr1 = face.getLoopList().iterator();
+		Iterator<Loop> itr1 = face.getLoopList().iterator();
 		while(itr1.hasNext())
 		{
 			loop =(Loop)itr1.next();
