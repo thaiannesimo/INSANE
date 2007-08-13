@@ -125,7 +125,7 @@ public interface ConstitutiveModel {
 	*/
     public abstract IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
     
-    /** Checks the the AnalysisModel of the constitutiveModel owner.
+    /** Checks the AnalysisModel of the constitutiveModel owner.
      *@param am The AnalysisModel to check.
      */
     public abstract void check(AnalysisModel am) throws AnalysisModelNotValid;

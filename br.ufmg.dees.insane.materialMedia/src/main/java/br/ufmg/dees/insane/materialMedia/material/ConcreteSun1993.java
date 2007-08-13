@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
 
 /** A class representing ConcreteSun1993
  * @author CENOURA!!!
@@ -508,59 +507,5 @@ public class ConcreteSun1993 implements Material {
     public HashMap<String, Double> getMaterialValues() {
         return this.materialValues;
     }
-
-	@Override
-	public IMatrix getTangComposedProperties(double kv, double kd, IVector kt) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IMatrix getSecComposedProperties(double kv, double kd, IVector kt) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IMatrix getUnlComposedProperties(double kv, double kd, IVector kt) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public double devDamageGrad(double ed) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public double shearDamageGrad(IVector es) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public double volDamageGrad(double ev) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public double getEdo() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public double getEto() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public double getEvo() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
 
 }

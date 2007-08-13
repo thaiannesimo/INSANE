@@ -134,14 +134,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
         }   
             }
             return stress;
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
-     */
-    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> mp) {
-    	return null;
-    }
+    } 
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
@@ -151,12 +144,6 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
         return (am.getDualInternalVariableOperator(mat.getPs()));        
     }
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
-     */
-    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> mp) {
-    	return null;
-    }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
@@ -168,13 +155,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
             am instanceof PolarPlaneStress)) {
             throw new AnalysisModelNotValid(this.getLabel()+" and "+am.getLabel());
         }
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
-     */
-    public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
-    }
+    } 
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.materialMedia.material.Material)
@@ -183,6 +164,24 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
         if (!(mat instanceof VonMises)) {
             throw new MaterialNotValid(this.getLabel()+" and "+mat.getClass());
         }
+    }
+    /** Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
+     *@param am The AnalysisModel to check.
+     *@param mat The Material to check.
+     */
+    private void check(AnalysisModel am, Material mat) throws Exception{
+    	try {
+			this.check(am);
+			this.check(mat);
+		} catch (AnalysisModelNotValid e) {
+			e.printStackTrace();
+            //System.exit(0);
+			throw new Exception("Error AnalysisModelNotValid: "+e.getLocalizedMessage());
+		}catch (MaterialNotValid e) {
+			e.printStackTrace();
+			 //System.exit(0);
+			throw new Exception("Error AnalysisModelNotValid: "+e.getLocalizedMessage());
+		}
     }
  
     /**Returns the state of stress from a given state of strain using the Closest-Point Projection Algorithm. Evaluates the plastic strains and the internal variables. 
@@ -395,51 +394,38 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
      *@return The gradient of yield surface w.r.t. the stress components.
      */
     public abstract void yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm);
-       
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfVariables()
-     */
-    public abstract int getNumberOfVariables();
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfPreviousVariables()
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public abstract int getNumberOfPreviousVariables();
-    
+    public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> mp) {
+    	return null;
+    }    
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    public abstract void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv);
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
-     */
-    public abstract void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat);
-    
-    private void check(AnalysisModel am, Material mat) throws Exception{
-    	try {
-			this.check(am);
-			this.check(mat);
-		} catch (AnalysisModelNotValid e) {
-			e.printStackTrace();
-            //System.exit(0);
-			throw new Exception("Error AnalysisModelNotValid: "+e.getLocalizedMessage());
-		}catch (MaterialNotValid e) {
-			e.printStackTrace();
-			 //System.exit(0);
-			throw new Exception("Error AnalysisModelNotValid: "+e.getLocalizedMessage());
-		}
-    }
-
 	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	/* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+     */
 	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
-	}
+	}	
+	/* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+     */
+    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> mp) {
+    	return null;
+    }
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
+     */
+    public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
+    }    
     
 }
 

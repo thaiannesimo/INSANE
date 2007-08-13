@@ -32,8 +32,8 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialMedia.material.Kuhl;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MicroplaneDamage;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Jamile Fuina
  * 01/08/2007
  */
-public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
+public abstract class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
     
 	private static final long serialVersionUID = 1L;
 	
@@ -111,13 +111,6 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getLabel()
-     */
-    public String getLabel() {
-        return "MicroplaneConstModel";
-    }
-    
-    /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
     public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
@@ -165,12 +158,12 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
         double fv = this.volLoadFunction(et, am, mat, mp, dv);
         double fd = this.devLoadFunction(et, am, mat, mp, dd);
         double fs = this.shearLoadFunction(et, am, mat, mp, dt);
-        volStress = ((Microplane)(mp.get(this.MICROPLANES))).getVolDef(et, am, mat) * ((Microplane)(mp.get(this.MICROPLANES))).material.getEvo();
-        devStress = ((Microplane)(mp.get(this.MICROPLANES))).getDevDef(et, am, mat) * ((Microplane)(mp.get(this.MICROPLANES))).material.getEdo();
-        shearStress.scale(((Microplane)(mp.get(this.MICROPLANES))).material.getSecComposedProperties(((Microplane)(mp.get(this.MICROPLANES))).getVolDef(et, am, mat), ((Microplane)(mp.get(this.MICROPLANES))).getDevDef(et, am, mat), ((Microplane)(mp.get(this.MICROPLANES))).getTanDef(et, am, mat)).getElement(0,3), ((Microplane)(mp.get(this.MICROPLANES))).getTanDef(et, am, mat)) ;
+        volStress = this.volInitialStress(et, am, mat, mp);
+        devStress = this.devInitialStress(et, am, mat, mp);
+        shearStress = this.shearInitialStress(et, am, mat, mp);
         if(fv > this.MD_TOL){
-        	mp.put(this.dFdkv, ((Microplane)(mp.get(this.MICROPLANES))).material.volDamageGrad(((Microplane)(mp.get(this.MICROPLANES))).getVolDef(et, am, mat)));
-        	mp.put(this.INC_VOL_DAMAGE_MULTIPLIER, ((Microplane)(mp.get(this.MICROPLANES))).getVolDef(et, am, mat) * ((Microplane)(mp.get(this.MICROPLANES))).material.getEvo());
+        	mp.put(this.dFdkv, this.volDamageGrad(((Microplane)(mp.get(this.MICROPLANES))).getVolDef(et, am, mat),mat));
+        	mp.put(this.INC_VOL_DAMAGE_MULTIPLIER, ((Microplane)(mp.get(this.MICROPLANES))).getVolDef(et, am, mat) * this.getEvo(mat));
         	mp.put(this.VOL_DAMAGE_MULTIPLIER, ((Double)mp.get(this.VOL_DAMAGE_MULTIPLIER)).doubleValue() + ((Double)mp.get(this.INC_VOL_DAMAGE_MULTIPLIER)).doubleValue());
         	dv = dv + ((Double)mp.get(this.INC_VOL_DAMAGE_MULTIPLIER)).doubleValue() * ((Double)mp.get(this.dFdkv)).doubleValue();
         	volStress = (1.0 - dv) * volStress;
@@ -180,8 +173,8 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
         	mp.put(this.INC_VOL_DAMAGE_MULTIPLIER, 0.0);
         }
         if(fd > this.MD_TOL){
-        	mp.put(this.dFdkd, ((Microplane)(mp.get(this.MICROPLANES))).material.devDamageGrad(((Microplane)(mp.get(this.MICROPLANES))).getDevDef(et, am, mat))); 
-        	mp.put(this.INC_DEV_DAMAGE_MULTIPLIER, ((Microplane)(mp.get(this.MICROPLANES))).getDevDef(et, am, mat) * ((Microplane)(mp.get(this.MICROPLANES))).material.getEdo());
+        	mp.put(this.dFdkd, this.devDamageGrad(((Microplane)(mp.get(this.MICROPLANES))).getDevDef(et, am, mat),mat));
+        	mp.put(this.INC_DEV_DAMAGE_MULTIPLIER, ((Microplane)(mp.get(this.MICROPLANES))).getDevDef(et, am, mat) * this.getEdo(mat));
         	mp.put(this.DEV_DAMAGE_MULTIPLIER, ((Double)mp.get(this.DEV_DAMAGE_MULTIPLIER)).doubleValue() + ((Double)mp.get(this.INC_DEV_DAMAGE_MULTIPLIER)).doubleValue());
         	dd = dd + ((Double)mp.get(this.INC_DEV_DAMAGE_MULTIPLIER)).doubleValue() * ((Double)mp.get(this.dFdkd)).doubleValue();
         	devStress = (1.0 - dd) * devStress;
@@ -191,8 +184,8 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
         	mp.put(this.INC_DEV_DAMAGE_MULTIPLIER, 0.0);
         }
         if(fs > this.MD_TOL){
-        	mp.put(this.dFdkt, ((Microplane)(mp.get(this.MICROPLANES))).material.shearDamageGrad(((Microplane)(mp.get(this.MICROPLANES))).getTanDef(et, am, mat)));
-        	mp.put(this.INC_SHEAR_DAMAGE_MULTIPLIER, ((Microplane)(mp.get(this.MICROPLANES))).getTanDef(et, am, mat).norm() *  ((Microplane)(mp.get(this.MICROPLANES))).material.getEto());
+        	mp.put(this.dFdkt, this.shearDamageGrad(((Microplane)(mp.get(this.MICROPLANES))).getTanDef(et, am, mat), mat));
+        	mp.put(this.INC_SHEAR_DAMAGE_MULTIPLIER, ((Microplane)(mp.get(this.MICROPLANES))).getTanDef(et, am, mat).norm() * this.getEto(mat));
         	mp.put(this.SHEAR_DAMAGE_MULTIPLIER, ((Double)mp.get(this.SHEAR_DAMAGE_MULTIPLIER)).doubleValue() + ((Double)mp.get(this.INC_SHEAR_DAMAGE_MULTIPLIER)).doubleValue());
         	dt = dt + ((Double)mp.get(this.INC_SHEAR_DAMAGE_MULTIPLIER)).doubleValue() * ((Double)mp.get(this.dFdkt)).doubleValue();
         	shearStress.scale(1.0 - dt);
@@ -239,115 +232,17 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
-     */
-    public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
-    }
-    
-    /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.materialMedia.material.Material)
      */
     public void check(Material mat) throws MaterialNotValid {
-        if (!(mat instanceof MicroplaneDamage)) {
+        if (!(mat instanceof Kuhl)) {
             throw new MaterialNotValid(this.getLabel()+" and "+mat.getClass());
         }
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
-     */
-    public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    	try {
-			this.check(am);
-			this.check(mat);
-		} catch (AnalysisModelNotValid e) {
-			e.printStackTrace();
-		}catch (MaterialNotValid e) {
-			e.printStackTrace();
-		}
-        previous.put(this.VOLUMETRIC_DAMAGE, new Double(0.0));
-        previous.put(this.DEVIATORIC_DAMAGE, new Double(0.0));
-        previous.put(this.SHEAR_DAMAGE, new Double(0.0));
-        previous.put(this.VOL_DAMAGE_MULTIPLIER, new Double(0.0));
-        previous.put(this.DEV_DAMAGE_MULTIPLIER, new Double(0.0));
-        previous.put(this.SHEAR_DAMAGE_MULTIPLIER, new Double(0.0));
-        cv.put(this.VOLUMETRIC_DAMAGE, new Double(0.0));
-        cv.put(this.DEVIATORIC_DAMAGE, new Double(0.0));
-        cv.put(this.SHEAR_DAMAGE, new Double(0.0));
-        cv.put(this.VOL_DAMAGE_MULTIPLIER, new Double(0.0));
-        cv.put(this.DEV_DAMAGE_MULTIPLIER, new Double(0.0));
-        cv.put(this.SHEAR_DAMAGE_MULTIPLIER, new Double(0.0));
-        cv.put(this.INC_VOL_DAMAGE_MULTIPLIER, new Double(0.0));
-        cv.put(this.INC_DEV_DAMAGE_MULTIPLIER, new Double(0.0));
-        cv.put(this.INC_SHEAR_DAMAGE_MULTIPLIER, new Double(0.0));
-        cv.put(this.dFdkv, new Double(0.0));	// verificar a dimensao dessas variaveis
-        cv.put(this.dFdkd, new Double(0.0));
-        cv.put(this.dFdkt, new Double(0.0));
-        cv.put(this.VOL_ENERGY, new Double(0.0)); // verificar a dimensao dessas variaveis
-        cv.put(this.DEV_ENERGY, new Double(0.0));
-        cv.put(this.SHEAR_ENERGY, new Double(0.0));
-        cv.put(this.MICROPLANES, new Microplane());
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
-     */
-    public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
-     */
-    public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    	cv.put(this.INC_VOL_DAMAGE_MULTIPLIER, 0.0);
-    	cv.put(this.INC_DEV_DAMAGE_MULTIPLIER, 0.0);
-    	cv.put(this.INC_SHEAR_DAMAGE_MULTIPLIER, 0.0);
-    	previous.put(this.VOLUMETRIC_DAMAGE, cv.get(this.VOLUMETRIC_DAMAGE));
-        previous.put(this.DEVIATORIC_DAMAGE, cv.get(this.DEVIATORIC_DAMAGE));
-        previous.put(this.SHEAR_DAMAGE, cv.get(this.SHEAR_DAMAGE));
-        previous.put(this.VOL_DAMAGE_MULTIPLIER, cv.get(this.VOL_DAMAGE_MULTIPLIER));
-        previous.put(this.DEV_DAMAGE_MULTIPLIER, cv.get(this.DEV_DAMAGE_MULTIPLIER));
-        previous.put(this.SHEAR_DAMAGE_MULTIPLIER, cv.get(this.SHEAR_DAMAGE_MULTIPLIER));
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfVariables()
-     */
-    public int getNumberOfVariables() {
-        return 16;
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfPreviousVariables()
-     */
-    public int getNumberOfPreviousVariables(){
-        return 6;
-    }
-    
-    /** Returns the volumetric damage loading function value. 
-     *@return The volumetric damage loading function value.
-     */
-    private double volLoadFunction(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, double dv){
-       double fv = ((Microplane)(mp.get(this.MICROPLANES))).material.getSecComposedProperties(((Microplane)(mp.get(this.MICROPLANES))).getVolDef(e, am, mat), ((Microplane)(mp.get(this.MICROPLANES))).getDevDef(e, am, mat), ((Microplane)(mp.get(this.MICROPLANES))).getTanDef(e, am, mat)).getElement(0,0) - dv;
-       return fv;
-    }
-    
-    /** Returns the deviatoric damage loading function value. 
-     *@return The deviatoric damage loading function value.
-     */
-    private double devLoadFunction(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, double dd){
-       double fd = ((Microplane)(mp.get(this.MICROPLANES))).material.getSecComposedProperties(((Microplane)(mp.get(this.MICROPLANES))).getVolDef(e, am, mat), ((Microplane)(mp.get(this.MICROPLANES))).getDevDef(e, am, mat), ((Microplane)(mp.get(this.MICROPLANES))).getTanDef(e, am, mat)).getElement(3,3) - dd;
-       return fd;
-    }
-    
-    /** Returns the shear damage loading function value. 
-     *@return The shear damage loading function value.
-     */
-    private double shearLoadFunction(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, double dt){
-       double fs = ((Microplane)(mp.get(this.MICROPLANES))).material.getSecComposedProperties(((Microplane)(mp.get(this.MICROPLANES))).getVolDef(e, am, mat), ((Microplane)(mp.get(this.MICROPLANES))).getDevDef(e, am, mat), ((Microplane)(mp.get(this.MICROPLANES))).getTanDef(e, am, mat)).getElement(0,3) - dt;
-       return fs;
     } 
-    
+    /** Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
+     *@param am The AnalysisModel to check.
+     *@param mat The Material to check.
+     */
     private void check(AnalysisModel am, Material mat) throws Exception{
     	try {
 			this.check(am);
@@ -362,25 +257,91 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 			throw new Exception("Error MaterialNotValid: "+e.getLocalizedMessage());
 		}
     }
-    
-    public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+     */
 	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	/* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+     */
 	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	/* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+     */
 	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	/* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+     */
+	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	/* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
+     */
+    public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
+    }
+    /** Returns the initial volumetric elasticity module.
+     * @return the initial volumetric elasticity module.
+     */
+    public abstract double getEvo(Material mat)
+    ;
+    /** Returns the initial deviatoric elasticity module.
+     * @return the initial deviatoric elasticity module.
+     */
+    public abstract double getEdo(Material mat)
+    ;
+    /** Returns the initial tangential elasticity module.
+     * @return the initial tangential elasticity module.
+     */
+    public abstract double getEto(Material mat)
+    ;    
+    /** Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters. 
+     *@return The partial derivative of the volumetric damage loading function w.r.t. their history parameters.
+     */
+    public abstract double volDamageGrad(double ev, Material mat)
+    ;
+    /** Returns the partial derivative of the deviatoric damage loading function w.r.t. their history parameters. 
+     *@return The partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
+     */
+    public abstract double devDamageGrad(double ed, Material mat)
+    ;
+    /** Returns the partial derivative of the shear damage loading function w.r.t. their history parameters. 
+     *@return The partial derivative of the shear damage loading function w.r.t. their history parameters.
+     */
+    public abstract double shearDamageGrad(IVector es, Material mat)
+    ;    
+    /** Returns the volumetric initial stress this microplane. 
+     *@return The volumetric stress this microplane.
+     */
+    protected abstract double volInitialStress(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp);
+    /** Returns the deviatoric initial stress this microplane. 
+     *@return The deviatoric stress this microplane.
+     */
+    protected abstract double devInitialStress(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp);
+    /** Returns the tangential initial stress vector this microplane. 
+     *@return The tangential initial stress vector this microplane.
+     */
+    protected abstract IVector shearInitialStress(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp);
+    /** Returns the volumetric damage loading function value. 
+     *@return The volumetric damage loading function value.
+     */
+    protected abstract double volLoadFunction(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, double dv);
+    /** Returns the deviatoric damage loading function value. 
+     *@return The deviatoric damage loading function value.
+     */
+    protected abstract double devLoadFunction(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, double dd);
+    /** Returns the shear damage loading function value. 
+     *@return The shear damage loading function value.
+     */
+    protected abstract double shearLoadFunction(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, double dt);
 }

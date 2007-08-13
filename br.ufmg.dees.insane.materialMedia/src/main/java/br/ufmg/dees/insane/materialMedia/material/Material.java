@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
 
 /**
  *A class representing Material.<p>
@@ -110,59 +109,4 @@ public interface Material {
 	*/
 	public abstract IMatrix getUnload()
 	;
-	/** Returns a matrix with the material tangential volumetric, desviatoric and shear properties.
-	* @param kv The most severe volumetric strain in the history of the microplane.
-	* @param kd The most severe deviatoric strain in the history of the microplane.
-	* @param kt The most severe shear strain vector in the history of the microplane.
-	* @return a matrix with the material tangential volumetric, desviatoric and shear properties.
-	*/
-	public abstract IMatrix getTangComposedProperties(double kv, double kd, IVector kt)
-	;
-	/** Returns a matrix with the material secant volumetric, desviatoric and shear properties.
-	* @param kv The most severe volumetric strain in the history of the microplane.
-	* @param kd The most severe deviatoric strain in the history of the microplane.
-	* @param kt The most severe shear strain vector in the history of the microplane.
-	* @return a matrix with the material secant volumetric, desviatoric and shear properties.
-	*/
-	public abstract IMatrix getSecComposedProperties(double kv, double kd, IVector kt)
-	;	
-	/** Returns a matrix with the material unloading volumetric, desviatoric and shear properties.
-	* @param kv The most severe volumetric strain in the history of the microplane.
-	* @param kd The most severe deviatoric strain in the history of the microplane.
-	* @param kt The most severe shear strain vector in the history of the microplane.
-	* @return a matrix with the material unloading volumetric, desviatoric and shear properties.
-	*/
-	public abstract IMatrix getUnlComposedProperties(double kv, double kd, IVector kt)
-	;
-	/** Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters. 
-     *@return The partial derivative of the volumetric damage loading function w.r.t. their history parameters.
-     */
-    public abstract double volDamageGrad(double ev)
-    ;
-    /** Returns the partial derivative of the deviatoric damage loading function w.r.t. their history parameters. 
-     *@return The partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
-     */
-    public abstract double devDamageGrad(double ed)
-    ;
-    /** Returns the partial derivative of the shear damage loading function w.r.t. their history parameters. 
-     *@return The partial derivative of the shear damage loading function w.r.t. their history parameters.
-     */
-    public abstract double shearDamageGrad(IVector es)
-    ;
-    /** Returns the initial volumetric elasticity module.
-     * @return The initial volumetric elasticity module.
-     */
-	public abstract double getEvo()
-	;
-	/** Returns the initial deviatoric elasticity module.
-     * @return The initial deviatoric elasticity module.
-     */
-	public abstract double getEdo()
-	;
-	/** Returns the initial tangential elasticity module.
-     * @return The initial tangential elasticity module.
-     */
-	public double getEto()
-	;
-	
 }

@@ -33,10 +33,7 @@ import br.ufmg.dees.insane.util.IVector;
 public class Microplane {
 	
 	/** The components of normal vector to microplane.*/
-	double n1,n2,n3;	
-	
-    /**The MateriaL of this Microplane.*/
-	protected Material material;
+	double n1,n2,n3;
 	
 	/** The number of this microplane.*/
 	private int label;
