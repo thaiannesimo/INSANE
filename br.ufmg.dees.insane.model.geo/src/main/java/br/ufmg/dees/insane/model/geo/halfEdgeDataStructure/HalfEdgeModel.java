@@ -80,22 +80,22 @@ public class HalfEdgeModel implements Serializable, Cloneable{
     }
 //  *********************************************************************************************   
     /*	
-     * Caso duas edges possuam os mesmos vertices é porque elas são iguais:
-     * Isto é:
+     * Caso duas edges possuam os mesmos vertices ï¿½ porque elas sï¿½o iguais:
+     * Isto ï¿½:
      *  edge1.vStart == edge2.vEnd 
      *               e
      *  edge1.vEnd == edge2.vStart  
      */
-	/**O método compara duas arestas, se elas forem iguais retorna true, se não retorna false
+	/**O mï¿½todo compara duas arestas, se elas forem iguais retorna true, se nï¿½o retorna false
 	 * @param edge
 	 * @param edgesList
 	 * @return compare
 	 */
-	public boolean checkEdge(Edge edge, LinkedList edgesList){
+	public boolean checkEdge(Edge edge, LinkedList<Edge> edgesList){
 		boolean compare = false;
-		ListIterator itr = edgesList.listIterator();	
+		ListIterator<Edge> itr = edgesList.listIterator();	
 		while(itr.hasNext()){
-			Edge ed = (Edge)itr.next();
+			Edge ed = itr.next();
 			if(ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())){
 				return true;
 			}else if(ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())){
@@ -107,16 +107,16 @@ public class HalfEdgeModel implements Serializable, Cloneable{
 	return compare;
 	}
 	
-	/** O método busca, na lista do modelo, uma aresta igual a aresta passada de parametro, e a retorna
+	/** O mï¿½todo busca, na lista do modelo, uma aresta igual a aresta passada de parametro, e a retorna
 	 * @param edge
 	 * @param edgesList
 	 * @return
 	 */
-	public Edge searchEdge(Edge edge, LinkedList edgesList){
+	public Edge searchEdge(Edge edge, LinkedList<Edge> edgesList){
 		Edge edgeReturn = edge;
-		ListIterator itr = edgesList.listIterator();	
+		ListIterator<Edge> itr = edgesList.listIterator();	
 		while(itr.hasNext()){
-			Edge ed = (Edge)itr.next();
+			Edge ed = itr.next();
 			if(ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())){
 				edgeReturn = ed;
 			}else if(ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())){
@@ -127,16 +127,16 @@ public class HalfEdgeModel implements Serializable, Cloneable{
 	}
 	
 	 
-	/**O método compara dois vértices, se eles forem iguais retorna true, se não retorna false
+	/**O mï¿½todo compara dois vï¿½rtices, se eles forem iguais retorna true, se nï¿½o retorna false
 	 * @param vertice
 	 * @param verticesList
 	 * @return compare
 	 */
-	public boolean checkVertex(Vertex vertex, LinkedList verticesList){
+	public boolean checkVertex(Vertex vertex, LinkedList<Vertex> verticesList){
 		boolean compare = false;
-		ListIterator itr = verticesList.listIterator();	
+		ListIterator<Vertex> itr = verticesList.listIterator();	
 		while(itr.hasNext()){
-			Vertex v = (Vertex)itr.next();
+			Vertex v = itr.next();
 			if(v.getId().equals(vertex.getId())){
 				return true;
 			}else{
@@ -146,16 +146,16 @@ public class HalfEdgeModel implements Serializable, Cloneable{
 	return compare;
 	}
 	
-	/** O método busca, na lista do modelo, um vértice igual ao vertice passado de parametro, e o retorna
+	/** O mï¿½todo busca, na lista do modelo, um vï¿½rtice igual ao vertice passado de parametro, e o retorna
 	 * @param vertex
 	 * @param verticesList
 	 * @return
 	 */
-	public Vertex searchVertex(Vertex vertex, LinkedList verticesList){
+	public Vertex searchVertex(Vertex vertex, LinkedList<Vertex> verticesList){
 		Vertex v = new Vertex();
-		ListIterator itr = verticesList.listIterator();	
+		ListIterator<Vertex> itr = verticesList.listIterator();	
 		while(itr.hasNext()){
-			v = (Vertex)itr.next();
+			v = itr.next();
 			if(v.getId().equals(vertex.getId())){
 				return  v;
 			 }else{
@@ -166,7 +166,7 @@ public class HalfEdgeModel implements Serializable, Cloneable{
 	}
 	
 
-    /** inicializa as lista da determinada subdivisão planar, com o id passado de parametro
+    /** inicializa as lista da determinada subdivisï¿½o planar, com o id passado de parametro
      * @param id
      * @return
      */
@@ -183,7 +183,7 @@ public class HalfEdgeModel implements Serializable, Cloneable{
     	return modelo;
     }
 //*********************************************************************************************
-// métodos para a manipulação das subdivisões planares do modelo
+// mï¿½todos para a manipulaï¿½ï¿½o das subdivisï¿½es planares do modelo
     
 	/** Retorna a planarSubdivision com a id passada
 	 * @return Returns the planarSubdivision.
@@ -209,7 +209,7 @@ public class HalfEdgeModel implements Serializable, Cloneable{
 		}
 	}
 	
-	/** Retorna a face com o determinado id, da subdivisão planar passada como parametro
+	/** Retorna a face com o determinado id, da subdivisï¿½o planar passada como parametro
 	 * @param plnSub
 	 * @param id
 	 * @return
@@ -228,7 +228,7 @@ public class HalfEdgeModel implements Serializable, Cloneable{
 	}
 	
 	/** troca a face da lista com o determinado id, pela face passada como parmetro
-	 * ,da determinada subdivisão planar também passada como parametro
+	 * ,da determinada subdivisï¿½o planar tambï¿½m passada como parametro
 	 * @param plnSub
 	 * @param id
 	 * @return
@@ -251,12 +251,12 @@ public class HalfEdgeModel implements Serializable, Cloneable{
 	public LinkedList<HalfEdge> getHalfEdgesFace(Face f){
 		Loop loop = new Loop();
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-		Iterator it1 = f.getLoopList().iterator();
+		Iterator<Loop> it1 = f.getLoopList().iterator();
 		while(it1.hasNext()){
-			loop =(Loop)it1.next();
-			Iterator it2 = loop.getHalfEdgeList().iterator(); 
+			loop = it1.next();
+			Iterator<HalfEdge> it2 = loop.getHalfEdgeList().iterator(); 
 			while(it2.hasNext()){
-				heList.add((HalfEdge)it2.next());
+				heList.add(it2.next());
 			}
 		}
 		return	heList;
@@ -266,15 +266,15 @@ public class HalfEdgeModel implements Serializable, Cloneable{
 	 * @param f
 	 * @return
 	 */
-	public LinkedList getEdgesFace(Face f){
+	public LinkedList<Edge> getEdgesFace(Face f){
 		LinkedList<Edge> edgesFace = new LinkedList<Edge>();
 		Loop loop = new Loop();
-		Iterator it1 = f.getLoopList().iterator();
+		Iterator<Loop> it1 = f.getLoopList().iterator();
 		while(it1.hasNext()){
-			loop =(Loop)it1.next();
-			Iterator it2 = loop.getHalfEdgeList().iterator(); 
+			loop = it1.next();
+			Iterator<HalfEdge> it2 = loop.getHalfEdgeList().iterator(); 
 			while(it2.hasNext()){
-				edgesFace.add(((HalfEdge)it2.next()).getEdge());
+				edgesFace.add(it2.next().getEdge());
 			}
 		}
 		return	edgesFace;
@@ -287,12 +287,12 @@ public class HalfEdgeModel implements Serializable, Cloneable{
 	public LinkedList<Vertex> getVerticesFace(Face f){
 		LinkedList<Vertex> verticesFace = new LinkedList<Vertex>();
 		Loop loop = new Loop();
-		Iterator it1 = f.getLoopList().iterator();
+		Iterator<Loop> it1 = f.getLoopList().iterator();
 		while(it1.hasNext()){
-			loop =(Loop)it1.next();
-			Iterator it2 = (loop.getHalfEdgeList()).iterator(); 
+			loop = it1.next();
+			Iterator<HalfEdge> it2 = (loop.getHalfEdgeList()).iterator(); 
 			while(it2.hasNext()){
-				verticesFace.add(((HalfEdge)it2.next()).getVertex());
+				verticesFace.add(it2.next().getVertex());
 			}
 		}
 		return	verticesFace;
@@ -301,17 +301,17 @@ public class HalfEdgeModel implements Serializable, Cloneable{
 // metodos de pesquisa na estrutura de dados
 	
 	
-	/** retorna uma lista de faces que contém um determinado vertex
+	/** retorna uma lista de faces que contï¿½m um determinado vertex
 	 * @param edge
 	 * @return
 	 */
-	public LinkedList getFaces(Vertex vertex, PlanarSubdivision ps){
+	public LinkedList<Face> getFaces(Vertex vertex, PlanarSubdivision ps){
 		LinkedList<Face> faces = new LinkedList<Face>();
 		LinkedList<Vertex> aux = new LinkedList<Vertex>();
 		for(int i=0;i<ps.getFaceList().size();i++){
 			aux = this.getVerticesFace((Face)this.facesList.get(i));
 			for(int j=0;j<aux.size();j++){
-				if(((Vertex)aux.get(j)).getId().equals(vertex.getId())){
+				if(aux.get(j).getId().equals(vertex.getId())){
 					faces.add(ps.getFaceList().get(i));
 				}
 			}
