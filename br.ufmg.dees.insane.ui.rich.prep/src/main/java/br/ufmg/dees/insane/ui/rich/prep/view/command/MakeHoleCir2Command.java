@@ -34,6 +34,7 @@ import java.awt.geom.Point2D;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
+import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;

@@ -30,6 +30,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -37,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
- * This command sets the mouse´s click to make a hole in face.
+ * This command sets the mouseï¿½s click to make a hole in face.
  * @author  Ferreira, Reginaldo &  Pitangueira, Roque,
  * @since 03/07/2007
  * @version 04/07/2007
@@ -63,10 +64,10 @@ public class SetHoleCommand implements Command {
 		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		
-		// {"cmdMakeHole_msg1", "Selecione a face onde o furo será criado..."},
+		// {"cmdMakeHole_msg1", "Selecione a face onde o furo serï¿½ criado..."},
 		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg1"));
     	
-		// {"cmdMakeHole_msg0", "Instruções:"},
+		// {"cmdMakeHole_msg0", "Instruï¿½ï¿½es:"},
 		JOptionPane.showMessageDialog(null, bundle.getString("cmdMakeHole_msg0"),
     			bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 		

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 import java.awt.Cursor;
 import java.util.ResourceBundle;
 
+import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -67,7 +68,7 @@ public class SetStretchCommand implements Command {
 
     	controller.unSelectAll();
     	
-    	// {"cmdStretch_msg0", "Esticar/Mover: Selecione um vértice ou uma aresta."},
+    	// {"cmdStretch_msg0", "Esticar/Mover: Selecione um vï¿½rtice ou uma aresta."},
     	frame.getStatusBar().addText(bundle.getString("cmdStretch_msg0"));
     	intFrame.getView().getDrawingArea().setClickedCommand(new StretchStage1Command(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ResourceBundle;
 
+import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -65,7 +66,7 @@ public class DrawQuadCurveCommand implements Command {
 		intFrame.getView().getDrawingArea().setShape(null);
 		intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());
 		
-		// {"cmdQuadCurve_msg1", "Indique o primeiro ponto [ botão direito para finalizar ]."},
+		// {"cmdQuadCurve_msg1", "Indique o primeiro ponto [ botï¿½o direito para finalizar ]."},
 		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdQuadCurve_msg1"));
 	}
 	

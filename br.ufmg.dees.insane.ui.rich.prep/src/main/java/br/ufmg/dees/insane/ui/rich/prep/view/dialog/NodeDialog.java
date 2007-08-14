@@ -156,14 +156,18 @@ public class NodeDialog extends JDialog implements ActionListener {
         }  
     }// fim do m�todo actionPerformed
     
-//	****************************************************************************
-    /* Test the dialog */
-    /*
-    public static void main(String[]args){
-    	new NodeDialog(null);
-    }
-    */
     
+//  ****************************************************************************
+  	
+//  	/** Sets the dimensions for the components. */
+//  	private void setDimensionComponent(Component comp, Dimension dim)
+//  	{
+//  		comp.setSize(dim);
+//  		comp.setPreferredSize(dim);
+//  		comp.setMinimumSize(dim);
+//  		comp.setMaximumSize(dim);
+//  	} 
+  	
 //	****************************************************************************   
 }//end of this class
 
