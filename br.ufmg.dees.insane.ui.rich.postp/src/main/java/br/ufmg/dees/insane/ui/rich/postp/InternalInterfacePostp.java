@@ -42,10 +42,13 @@ import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetScaleMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetWheelMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
 import br.ufmg.dees.insane.commons.command.ZoomInCommand;
 import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
+import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
@@ -103,7 +106,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsElement
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsNodalsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VerticesSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ViewGlobalAxisCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.DecimalField;
 
 
 public class InternalInterfacePostp extends InsaneInternalInterface{
@@ -349,6 +351,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		((PostpController)this.view.getController()).setView(this.view);
 		((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
 		((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+		((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+		((PostpView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
 		((PostpView)this.view).getDrawingArea().setZoom(((PostpViewState)this.view.getViewState()).getLimits());
 		((PostpView)this.view).getDrawingArea().setPrecision(((PostpViewState)this.view.getViewState()).getPrecision());
 		((PostpView)this.view).getDrawingArea().setSnap(false);
@@ -370,6 +374,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);     
 		((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
 		((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
+		((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+		((PostpView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
 		this.getView().getViewState().setDistort(false);
     	this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();

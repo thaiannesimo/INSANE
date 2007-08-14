@@ -46,6 +46,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 

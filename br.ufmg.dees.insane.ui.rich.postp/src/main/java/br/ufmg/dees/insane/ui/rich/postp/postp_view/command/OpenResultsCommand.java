@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
  * a file chooser to get the file.
  *
  * @author Penna, Samuel & Fonseca, Flavio & Pitangueira, Roque
- * @since 04/07/2006
+ * @since 07/04/2007
  * @see gui.command.Command
  */
 public class OpenResultsCommand implements Command {

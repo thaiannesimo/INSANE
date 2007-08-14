@@ -28,12 +28,17 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
@@ -44,6 +49,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
@@ -67,27 +73,17 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
     private JCheckBox scaleOnOffCheckBox;
     private JCheckBox boundOnOffCheckBox;
     private JCheckBox backGroundOnOffCheckBox;
-//    private JCheckBox scaleLocationCheckBox;
-//    private JCheckBox infLocationCheckBox;
     private JComboBox scalePositionComboBox;
     private JComboBox infoPositionComboBox;
+    private DecimalField rangeWidth;
     private JLabel jLabel1;
-   // private JLabel jLabel10;
     private JLabel jLabel2;
     private JLabel jLabel3;
     private JLabel jLabel4;
-//    private JLabel jLabel5;
-//    private JLabel jLabel6;
-//    private JLabel jLabel7;
-//    private JLabel jLabel8;
-//    private JLabel jLabel9;
     private JPanel jPanel1;
     private JPanel jPanel2;
-//    private JTextField yLocScaleTextField;
-//    private JTextField xLocScaleTextField;
-//    private JTextField xLocInfoTextField;
-//    private JTextField yLocInfoTextField;
-    // End of variables declaration
+    
+    private NumberFormat numberFormat;
 	
     private InternalInterfacePostp intFrame;
 	
@@ -119,7 +115,9 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
 		this.setResizable(false);
 		this.setLocationRelativeTo(intFrame.getOwner());
 		this.setAlwaysOnTop(true);
-       
+		
+		setUpFormat(); 
+		
 		jPanel1 = new JPanel();
         jLabel1 = new JLabel();
         scalePositionComboBox = new JComboBox();
@@ -131,6 +129,7 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
         scaleOnOffCheckBox = new JCheckBox();
         boundOnOffCheckBox = new JCheckBox();
         backGroundOnOffCheckBox = new JCheckBox();
+        rangeWidth = new DecimalField(1,1,numberFormat);
         choose8Button = new JButton();
         jLabel4 = new JLabel();
         viewButton = new JButton();
@@ -208,13 +207,27 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
         jPanel2.add(backGroundOnOffCheckBox);
         backGroundOnOffCheckBox.setBounds(165, 80, 125, 15);
         
-        boundOnOffCheckBox.setText("Boundary On/Off");
-        boundOnOffCheckBox.setFont(new Font("Arial", 0, 12));
-        boundOnOffCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        boundOnOffCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        jPanel2.add(boundOnOffCheckBox);
-        boundOnOffCheckBox.setBounds(310, 80, 110, 15);
+//        boundOnOffCheckBox.setText("Boundary On/Off");
+//        boundOnOffCheckBox.setFont(new Font("Arial", 0, 12));
+//        boundOnOffCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+//        boundOnOffCheckBox.setMargin(new Insets(0, 0, 0, 0));
+//        jPanel2.add(boundOnOffCheckBox);
+//        boundOnOffCheckBox.setBounds(310, 80, 110, 15);
 
+        
+        JPanel pnl = new JPanel(); 
+        pnl.setLayout(new GridLayout(1,2,2,2));
+        rangeWidth.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION,
+        		TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 12)));
+        rangeWidth.setForeground(Color.GREEN);
+        rangeWidth.setBackground(Color.BLACK);
+        rangeWidth.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        rangeWidth.setMargin(new Insets(0, 0, 0, 0));
+        pnl.add(new JLabel("R.Width"));
+        pnl.add(rangeWidth);
+        jPanel2.add(pnl);
+        pnl.setBounds(310, 75, 110, 25);
+        
         getContentPane().add(jPanel2);
         jPanel2.setBounds(0, 60, 440, 110);
 
@@ -273,6 +286,11 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
         setUp();
     }// </editor-fold>
     
+    private void setUpFormat() {
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(3);
+	}
+    
     public void close(){
 		this.dispose();
 	}
@@ -283,6 +301,7 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
     	this.scaleOnOffCheckBox.setSelected(((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().isScaleContoursOnOff());
     	this.backGroundOnOffCheckBox.setSelected(((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().isBackgroundOnOff());
     	this.boundOnOffCheckBox.setSelected(((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().isBoundaryOnOff());
+    	this.rangeWidth.setValue(((PostpViewState)intFrame.getView().getViewState()).getRangeWidth());
     }
     
     private void view(){
@@ -291,6 +310,7 @@ public class ScaleColorsSettingsDialog extends javax.swing.JFrame {
     	((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(this.scaleOnOffCheckBox.isSelected());
     	((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().setBackgroundOnOff(this.backGroundOnOffCheckBox.isSelected());
     	((PostpViewState)intFrame.getView().getViewState()).getScaleColorsViewState().setBoundaryOnOff(this.boundOnOffCheckBox.isSelected());
+    	((PostpViewState)intFrame.getView().getViewState()).setRangeWidth(this.rangeWidth.getValue());
     	intFrame.getView().getController().compose();
 		intFrame.getView().getDrawingArea().repaint();
     }

@@ -64,6 +64,9 @@ public class DecimalField extends JTextField {
         format = f;
         setValue(value);
     }
+    
+    public DecimalField() {
+    }
 	
 //*****************************************************************************
 	
@@ -125,5 +128,13 @@ public class DecimalField extends JTextField {
     	}
     }
 //*****************************************************************************
+
+	public NumberFormat getFormat() {
+		return format;
+	}
+
+	public void setFormat(NumberFormat format) {
+		this.format = format;
+	}
 }
 

@@ -66,6 +66,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	private boolean isDeformedOn = false;
 	private boolean isGlobalAxisOn = true;
 	private boolean isLocalAxisOn = true;
+	private double rangeWidth = 2.0;
 	
 	private Projection projection = new Axonometric(-30,30);
 	
@@ -255,6 +256,14 @@ public class PostpViewState extends ViewState implements Serializable {
 
 	public void setLocalAxisOn(boolean isLocalAxisOn) {
 		this.isLocalAxisOn = isLocalAxisOn;
+	}
+
+	public double getRangeWidth() {
+		return rangeWidth;
+	}
+
+	public void setRangeWidth(double rangeWidth) {
+		this.rangeWidth = rangeWidth;
 	}
 	
     

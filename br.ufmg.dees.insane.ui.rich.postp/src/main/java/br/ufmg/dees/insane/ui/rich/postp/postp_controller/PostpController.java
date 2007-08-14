@@ -1826,7 +1826,6 @@ public class PostpController implements Controller{
 					points.add(p3);
 
 					Point[] pd = new Point[points.size()];
-
 					for (int i = 0; i < points.size(); i++) {
 						IPoint3d paux = points.get(i);
 						IMatrix pt = new IMatrix(1,4);
@@ -1856,7 +1855,6 @@ public class PostpController implements Controller{
 					points.add(p3);
 
 					Point[] pd = new Point[points.size()];
-
 					for (int i = 0; i < points.size(); i++) {
 						IPoint3d paux = points.get(i);
 						IMatrix pt = new IMatrix(1,4);
@@ -1889,7 +1887,6 @@ public class PostpController implements Controller{
 					points.add(p3);
 
 					Point[] pd = new Point[points.size()];
-
 					for (int i = 0; i < points.size(); i++) {
 						IPoint3d paux = points.get(i);
 						IMatrix pt = new IMatrix(1,4);
@@ -1919,7 +1916,6 @@ public class PostpController implements Controller{
 					points.add(p3);
 
 					Point[] pd = new Point[points.size()];
-
 					for (int i = 0; i < points.size(); i++) {
 						IPoint3d paux = points.get(i);
 						IMatrix pt = new IMatrix(1,4);
@@ -1938,6 +1934,7 @@ public class PostpController implements Controller{
 					nodalLoadsDraw.add(draw);
 				}
 			}
+			
 			if (nLFz) { 
 				ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 				IPoint3d p0 = new IPoint3d(vertex.getCoords().x, vertex.getCoords().y,vertex.getCoords().z);
@@ -1986,7 +1983,6 @@ public class PostpController implements Controller{
 				points.add(p6);
 
 				Point[] pd = new Point[points.size()];
-
 				for (int i = 0; i < points.size(); i++) {
 					IPoint3d paux = points.get(i);
 					IMatrix pt = new IMatrix(1,4);
@@ -2023,7 +2019,6 @@ public class PostpController implements Controller{
 				points.add(p6);
 
 				Point[] pd = new Point[points.size()];
-
 				for (int i = 0; i < points.size(); i++) {
 					IPoint3d paux = points.get(i);
 					IMatrix pt = new IMatrix(1,4);
@@ -2060,7 +2055,6 @@ public class PostpController implements Controller{
 				points.add(p6);
 
 				Point[] pd = new Point[points.size()];
-
 				for (int i = 0; i < points.size(); i++) {
 					IPoint3d paux = points.get(i);
 					IMatrix pt = new IMatrix(1,4);
@@ -2078,7 +2072,6 @@ public class PostpController implements Controller{
 				draw.setRepresents(vertex);
 				nodalLoadsDraw.add(draw);
 			}
-
 		}//end loop vertices
 	}
 
@@ -3605,7 +3598,7 @@ public class PostpController implements Controller{
 			Polygon s = new Polygon(ax,ay,((Contour)this.polygonsList.get(j)).getContoursVertices().size()); 
 			Color color = ((Color)this.scaleColorsState.getColorsPalette().get(j));
 			g.setColor(color);
-			g.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g.setStroke(new BasicStroke((float)((PostpViewState)this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			if(!this.scaleColorsState.isTransparent()){
 				g.draw(s);
 			}
@@ -3634,7 +3627,7 @@ public class PostpController implements Controller{
 			Polygon s = new Polygon(ax,ay,((Contour)this.polygonsMeshStateList.get(j)).getContoursVertices().size()); 
 			Color color = ((Color)this.scaleColorsState.getColorsPalette().get(j));
 			g.setColor(color);						
-			g.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g.setStroke(new BasicStroke((float)((PostpViewState)this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			if(!this.scaleColorsState.isTransparent()){
 				g.draw(s);
 			}
