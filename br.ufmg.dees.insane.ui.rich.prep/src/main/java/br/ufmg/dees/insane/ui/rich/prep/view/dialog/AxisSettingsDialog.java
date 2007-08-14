@@ -13,7 +13,6 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -74,7 +73,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     	this.state = (PrepViewState)this.intFrame.getView().getViewState();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         this.setTitle(bundle.getString("dlgAxis_msg1"));
-		NumberFormat nf = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+		NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
   		nf.setMaximumFractionDigits(3);
         
         initialize(); 

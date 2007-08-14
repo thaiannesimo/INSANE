@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -75,7 +74,7 @@ public class DeleteCommand implements Command, Cloneable {
     {
     	frame = (InsaneInterface)intFrame.getOwner();
         controller = this.intFrame.getController();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         objectsRemoved = new ArrayList<ArrayList<Object>>();
         
         if (controller.isSelected()) 
@@ -143,7 +142,8 @@ public class DeleteCommand implements Command, Cloneable {
     
 //  ****************************************************************************    
    
-    @SuppressWarnings("unchecked")
+    @Override
+	@SuppressWarnings("unchecked")
 	public Object clone() {
         try {
             DeleteCommand cmd = (DeleteCommand)super.clone();

@@ -45,7 +45,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -94,7 +93,7 @@ public class DrawRegionCommand implements Command, Cloneable {
         this.selected = controller.getSelection();
         
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         
         this.vertexList = new LinkedList<Vertex>();
         this.edgeList = new ArrayList<Edge>();
@@ -137,7 +136,7 @@ public class DrawRegionCommand implements Command, Cloneable {
     	
 		for (int i=0; i<selected.size(); i++)
 		{
-			obj = (Object)selected.get(i);
+			obj = selected.get(i);
 			if (obj instanceof Edge)
 			{
 				edgeList.add((Edge)obj);
@@ -351,7 +350,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
 			while(itr.hasNext())
 			{
-				heList.add((HalfEdge)itr.next());
+				heList.add(itr.next());
 			}
 		}
 		
@@ -433,6 +432,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	DrawRegionCommand cmd = (DrawRegionCommand)super.clone();

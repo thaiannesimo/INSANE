@@ -8,7 +8,6 @@ import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.Rectangle2D;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -85,7 +84,7 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
     /** Initializes the components of the dialog. */
     public void initialize()
     {   
-        NumberFormat numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+        NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(3);
     	limits.setRect(state.getLimitsIni());
     	

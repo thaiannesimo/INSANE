@@ -35,7 +35,6 @@ import java.awt.Polygon;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -168,7 +167,7 @@ public class PrepGeoController implements Controller {
         while(fcs.hasNext())
         {
         	areaDraw = (AreaGPDraw)fcs.next();
-            obj = (Object)areaDraw.getRepresents();
+            obj = areaDraw.getRepresents();
             face = (Face)obj;
             areaDraw.setFaceColor(state.getEdgeViewState().getLineColor());
             areaDraw.setFillColor(state.getFaceViewState().getFillColor());
@@ -201,7 +200,7 @@ public class PrepGeoController implements Controller {
 				Point pc = FaceTools.getCenterFace(view, face);
 				label.setCentre(pc);
 				label.setLocation(new Point(pc.x, pc.y));
-				drawLbl = (Draw)label;
+				drawLbl = label;
 				drawLbl.draw(g);
 			}
 		}
@@ -227,7 +226,7 @@ public class PrepGeoController implements Controller {
         while(lns.hasNext())
         {
         	drawLine = (LineDraw)lns.next();
-            obj = (Object)drawLine.getRepresents();
+            obj = drawLine.getRepresents();
             edge = (Edge)obj;
             g.setColor(this.state.getEdgeViewState().getLineColor());
             drawLine.draw(g);
@@ -242,7 +241,7 @@ public class PrepGeoController implements Controller {
             	Point pc = new Point( ((pv2.x + pv1.x)/ 2), ((pv2.y + pv1.y)/ 2) );
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         }
@@ -255,7 +254,7 @@ public class PrepGeoController implements Controller {
         while(qds.hasNext())
         {
         	drawQuad = (QuadCurveDraw)qds.next();
-            obj = (Object)drawQuad.getRepresents();
+            obj = drawQuad.getRepresents();
             edge = (Edge)obj;
             g.setColor(this.state.getEdgeViewState().getLineColor());
             drawQuad.draw(g);
@@ -272,7 +271,7 @@ public class PrepGeoController implements Controller {
             	Point pc = new Point( ((p12.x + pctrl.x)/ 2), ((p12.y + pctrl.y)/ 2) );
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         } 
@@ -286,7 +285,7 @@ public class PrepGeoController implements Controller {
         while(cbs.hasNext())
         {
         	drawCubic = (CubicCurveDraw)cbs.next();
-            obj = (Object)drawCubic.getRepresents();
+            obj = drawCubic.getRepresents();
             edge = (Edge)obj;
             g.setColor(this.state.getEdgeViewState().getLineColor());
             drawCubic.draw(g);
@@ -301,7 +300,7 @@ public class PrepGeoController implements Controller {
             	Point pc = new Point( ((pctrl2.x + pctrl1.x)/ 2), ((pctrl2.y + pctrl1.y)/ 2) );
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         }
@@ -315,7 +314,7 @@ public class PrepGeoController implements Controller {
         while(cir.hasNext())
         {
         	drawCircle = (CircleDraw)cir.next();
-            obj = (Object)drawCircle.getRepresents();
+            obj = drawCircle.getRepresents();
             edge = (Edge)obj;
             g.setColor(this.state.getEdgeViewState().getLineColor());
             drawCircle.draw(g);
@@ -329,7 +328,7 @@ public class PrepGeoController implements Controller {
             	Point pc = InquiryView.getPointTransformed(this.view,((Circle)edge.getShapeCurve()).getCenter());
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         }   
@@ -343,7 +342,7 @@ public class PrepGeoController implements Controller {
         while(arc.hasNext())
         {
         	drawArc = (ArcDraw)arc.next();
-            obj = (Object)drawArc.getRepresents();
+            obj = drawArc.getRepresents();
             edge = (Edge)obj;
             g.setColor(this.state.getEdgeViewState().getLineColor());
             drawArc.draw(g);
@@ -356,7 +355,7 @@ public class PrepGeoController implements Controller {
             	Point pc = InquiryView.getPointTransformed(this.view,((Arc)edge.getShapeCurve()).getCenter());
             	label.setCentre(pc);
             	label.setLocation(new Point(pc.x+10, pc.y-5));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         }         
@@ -366,7 +365,7 @@ public class PrepGeoController implements Controller {
 	 	// Draw the Points
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		NumberFormat nf; 
-		nf = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+		nf = NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(2);
 		nf.setMinimumFractionDigits(2);
 		
@@ -376,7 +375,7 @@ public class PrepGeoController implements Controller {
         while(pts.hasNext())
         {
         	markVertex = (MarkDraw)pts.next();
-            obj = (Object)markVertex.getRepresents();
+            obj = markVertex.getRepresents();
             vert = (Vertex)obj;
             g.setColor(this.state.getVertexViewState().getMarkColor());
             markVertex.draw(g);
@@ -397,7 +396,7 @@ public class PrepGeoController implements Controller {
             	label.setFontSize(state.getVertexViewState().getTextSize());
             	label.setCentre(markVertex.getLocation());
             	label.setLocation(new Point(markVertex.getLocation().x+7, markVertex.getLocation().y-7));
-            	drawLbl = (Draw)label;
+            	drawLbl = label;
             	drawLbl.draw(g);
             }
         }
@@ -476,7 +475,7 @@ public class PrepGeoController implements Controller {
       ListIterator<Vertex> itr_vert = plnSub.getVertexList().listIterator();
       while (itr_vert.hasNext())
       {
-    	  vert = (Vertex)itr_vert.next();
+    	  vert = itr_vert.next();
     	  if(!this.state.getVertexViewState().getInvisibleList().contains(vert))
     	  {
     		  Point p = InquiryView.getPointTransformed(this.view,vert.getCoords());
@@ -500,7 +499,7 @@ public class PrepGeoController implements Controller {
 	  ListIterator<Edge> itr_edge = plnSub.getEdgeList().listIterator();
 	  while (itr_edge.hasNext())
 	  {
-		  edge = (Edge)itr_edge.next();
+		  edge = itr_edge.next();
 		  if(!this.state.getEdgeViewState().getInvisibleList().contains(edge))
 		  {
 			  Point p1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
@@ -585,7 +584,7 @@ public class PrepGeoController implements Controller {
       ListIterator<Face> itr_face = plnSub.getFaceList().listIterator();
       while (itr_face.hasNext())
       {
-    	  face = (Face)itr_face.next();
+    	  face = itr_face.next();
     	  
     	  if(!this.state.getFaceViewState().getInvisibleList().contains(face))
 		  {
@@ -639,7 +638,7 @@ public class PrepGeoController implements Controller {
     /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
     public void renumElements()
     {
-    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
+    	HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
     	int cont;
     	
     	
@@ -649,7 +648,7 @@ public class PrepGeoController implements Controller {
     	ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
     	while (itrV.hasNext())
     	{
-    		v = (Vertex)itrV.next();
+    		v = itrV.next();
     		v.setId("" + cont);
     		cont++;
     	}
@@ -661,7 +660,7 @@ public class PrepGeoController implements Controller {
     	ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
     	while (itrE.hasNext())
     	{
-    		edge = (Edge)itrE.next();
+    		edge = itrE.next();
     		edge.setId("" + cont);
 			edge.getLeftHalfEdge().setId("he" + cont + "L");
 			edge.getRightHalfEdge().setId("he" + cont + "R");
@@ -674,7 +673,7 @@ public class PrepGeoController implements Controller {
     	ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
     	while (itrF.hasNext())
     	{
-    		face = (Face)itrF.next();
+    		face = itrF.next();
     		face.setIndex("F" + cont);
     		cont++;
     	}    	
@@ -685,7 +684,7 @@ public class PrepGeoController implements Controller {
     /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
     public void renumerate(Object obj)
     {
-    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
+    	HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
     	int cont;
     	
     	
@@ -697,7 +696,7 @@ public class PrepGeoController implements Controller {
     		ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
     		while (itrV.hasNext())
     		{
-    			v = (Vertex)itrV.next();
+    			v = itrV.next();
     			v.setId("" + cont);
     			cont++;
     		}
@@ -712,7 +711,7 @@ public class PrepGeoController implements Controller {
     		ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
     		while (itrE.hasNext())
     		{
-    			edge = (Edge)itrE.next();
+    			edge = itrE.next();
     			edge.setId("" + cont);
     			edge.getLeftHalfEdge().setId("he" + cont + "L");
     			edge.getRightHalfEdge().setId("he" + cont + "R");
@@ -728,7 +727,7 @@ public class PrepGeoController implements Controller {
     		ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
     		while (itrF.hasNext())
     		{
-    			face = (Face)itrF.next();
+    			face = itrF.next();
     			face.setIndex("F" + cont);
     			cont++;
     		}
@@ -741,7 +740,7 @@ public class PrepGeoController implements Controller {
     /** Remove an especified object. */
     public void remove(Object obj)
     {
-        HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
+        HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
 
     	if (obj instanceof Vertex)
     	{
@@ -790,7 +789,7 @@ public class PrepGeoController implements Controller {
     {
         ArrayList<Object> sel = new ArrayList<Object>();
         
-        HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
+        HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
         OpEulerKVFS opKVFS = new OpEulerKVFS(mdlDataStructure);
         OpEulerKEV  opKEV= new OpEulerKEV(mdlDataStructure);
         OpEulerKF   opKF = new OpEulerKF(mdlDataStructure);
@@ -927,7 +926,7 @@ public class PrepGeoController implements Controller {
 		
         ListIterator<Draw> pts = pointsDrawList.listIterator();
         while(pts.hasNext()) {
-            draw = (Draw)pts.next();
+            draw = pts.next();
             if (draw.contains(p))
             {
                 return true;
@@ -936,7 +935,7 @@ public class PrepGeoController implements Controller {
         
         ListIterator<Draw> lns = linesDrawList.listIterator();
         while(lns.hasNext()) {
-            draw = (Draw)lns.next();
+            draw = lns.next();
             if (draw.contains(p))
             {
                 return true;
@@ -945,7 +944,7 @@ public class PrepGeoController implements Controller {
         
         ListIterator<Draw> fcs = facesDrawList.listIterator();
         while(fcs.hasNext()) {
-            draw = (Draw)fcs.next();
+            draw = fcs.next();
             if (draw.contains(p))
             {
                 return true;
@@ -965,7 +964,7 @@ public class PrepGeoController implements Controller {
         ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
         while(itr.hasNext())
         {
-        	Vertex v = (Vertex)itr.next();
+        	Vertex v = itr.next();
             pt = v.getCoords();
             if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
             {
@@ -986,7 +985,7 @@ public class PrepGeoController implements Controller {
         ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
         while(itr.hasNext())
         {
-            pt = ((Vertex)itr.next()).getCoords();
+            pt = (itr.next()).getCoords();
             if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
             {
             	return true;
@@ -1018,7 +1017,7 @@ public class PrepGeoController implements Controller {
 
 		ListIterator<Draw> it_pts = pointsDrawList.listIterator();
 		while(it_pts.hasNext()) {
-			draw = (Draw)it_pts.next();
+			draw = it_pts.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -1026,7 +1025,7 @@ public class PrepGeoController implements Controller {
 		
 		ListIterator<Draw> it_ctr = ctrlptDrawList.listIterator();
 		while(it_ctr.hasNext()) {
-			draw = (Draw)it_ctr.next();
+			draw = it_ctr.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -1034,7 +1033,7 @@ public class PrepGeoController implements Controller {
 		
 		ListIterator<Draw> it_lns = linesDrawList.listIterator();
 		while(it_lns.hasNext()) {
-			draw = (Draw)it_lns.next();
+			draw = it_lns.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -1042,7 +1041,7 @@ public class PrepGeoController implements Controller {
 		
 		ListIterator<Draw> it_qds = this.quadsDrawList.listIterator();
 		while(it_qds.hasNext()) {
-			draw = (Draw)it_qds.next();
+			draw = it_qds.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -1050,7 +1049,7 @@ public class PrepGeoController implements Controller {
 		
 		ListIterator<Draw> it_cbs = this.cubicsDrawList.listIterator();
 		while(it_cbs.hasNext()) {
-			draw = (Draw)it_cbs.next();
+			draw = it_cbs.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -1058,7 +1057,7 @@ public class PrepGeoController implements Controller {
 		
 		ListIterator<Draw> it_cir = this.circleDrawList.listIterator();
 		while(it_cir.hasNext()) {
-			draw = (Draw)it_cir.next();
+			draw = it_cir.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -1066,7 +1065,7 @@ public class PrepGeoController implements Controller {
 		
 		ListIterator<Draw> it_arc = this.arcDrawList.listIterator();
 		while(it_arc.hasNext()) {
-			draw = (Draw)it_arc.next();
+			draw = it_arc.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -1075,7 +1074,7 @@ public class PrepGeoController implements Controller {
 		
 		ListIterator<Draw> it_fcs = facesDrawList.listIterator();
 		while(it_fcs.hasNext()) {
-			draw = (Draw)it_fcs.next();
+			draw = it_fcs.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -1097,7 +1096,7 @@ public class PrepGeoController implements Controller {
         	ListIterator<Draw> pts = pointsDrawList.listIterator();
         	while(pts.hasNext()) 
         	{
-        		draw = (Draw)pts.next();
+        		draw = pts.next();
         		if (draw.contains(p))
         		{ 
         			if (draw.isSelected())
@@ -1146,7 +1145,7 @@ public class PrepGeoController implements Controller {
         	ListIterator<Draw> lns = linesDrawList.listIterator();
         	while(lns.hasNext())
         	{
-        		draw = (Draw)lns.next();
+        		draw = lns.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1168,7 +1167,7 @@ public class PrepGeoController implements Controller {
         	ListIterator<Draw> qds = quadsDrawList.listIterator();
         	while(qds.hasNext())
         	{
-        		draw = (Draw)qds.next();
+        		draw = qds.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1191,7 +1190,7 @@ public class PrepGeoController implements Controller {
         	ListIterator<Draw> cbs = cubicsDrawList.listIterator();
         	while(cbs.hasNext())
         	{
-        		draw = (Draw)cbs.next();
+        		draw = cbs.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1215,7 +1214,7 @@ public class PrepGeoController implements Controller {
         	ListIterator<Draw> cir = circleDrawList.listIterator();
         	while(cir.hasNext())
         	{
-        		draw = (Draw)cir.next();
+        		draw = cir.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1238,7 +1237,7 @@ public class PrepGeoController implements Controller {
         	ListIterator<Draw> arc = arcDrawList.listIterator();
         	while(arc.hasNext())
         	{
-        		draw = (Draw)arc.next();
+        		draw = arc.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1265,7 +1264,7 @@ public class PrepGeoController implements Controller {
         	ListIterator<Draw> fcs = facesDrawList.listIterator();
         	while(fcs.hasNext())
         	{
-        		draw = (Draw)fcs.next();
+        		draw = fcs.next();
         		if (draw.contains(p))
         		{
         			if (draw.isSelected())
@@ -1318,7 +1317,7 @@ public class PrepGeoController implements Controller {
     	ListIterator<Draw> it_pts = pointsDrawList.listIterator();
 		while(it_pts.hasNext())
 		{
-			draw = (Draw)it_pts.next();
+			draw = it_pts.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		} 
@@ -1336,7 +1335,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> it_lns = linesDrawList.listIterator();
 		while(it_lns.hasNext())
 		{
-			draw = (Draw)it_lns.next();
+			draw = it_lns.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
@@ -1345,7 +1344,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> it_qds = quadsDrawList.listIterator();
 		while(it_qds.hasNext())
 		{
-			draw = (Draw)it_qds.next();
+			draw = it_qds.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
@@ -1354,7 +1353,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> it_cbs = cubicsDrawList.listIterator();
 		while(it_cbs.hasNext())
 		{
-			draw = (Draw)it_cbs.next();
+			draw = it_cbs.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
@@ -1362,7 +1361,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> it_cir = circleDrawList.listIterator();
 		while(it_cir.hasNext())
 		{
-			draw = (Draw)it_cir.next();
+			draw = it_cir.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
@@ -1370,7 +1369,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> it_arc = arcDrawList.listIterator();
 		while(it_arc.hasNext())
 		{
-			draw = (Draw)it_arc.next();
+			draw = it_arc.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}		
@@ -1379,7 +1378,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> it_fcs = facesDrawList.listIterator();
 		while(it_fcs.hasNext())
 		{
-			draw = (Draw)it_fcs.next();
+			draw = it_fcs.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
@@ -1395,7 +1394,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> lns = linesDrawList.listIterator();
 		while(lns.hasNext())
 		{
-			draw = (Draw)lns.next();
+			draw = lns.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
@@ -1403,7 +1402,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> it_qds = quadsDrawList.listIterator();
 		while(it_qds.hasNext())
 		{
-			draw = (Draw)it_qds.next();
+			draw = it_qds.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
@@ -1412,7 +1411,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> it_cbs = cubicsDrawList.listIterator();
 		while(it_cbs.hasNext())
 		{
-			draw = (Draw)it_cbs.next();
+			draw = it_cbs.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
@@ -1420,7 +1419,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> it_cir = circleDrawList.listIterator();
 		while(it_cir.hasNext())
 		{
-			draw = (Draw)it_cir.next();
+			draw = it_cir.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}
@@ -1428,7 +1427,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> it_arc = arcDrawList.listIterator();
 		while(it_arc.hasNext())
 		{
-			draw = (Draw)it_arc.next();
+			draw = it_arc.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}		
@@ -1443,7 +1442,7 @@ public class PrepGeoController implements Controller {
     	ListIterator<Draw> pts = pointsDrawList.listIterator();
 		while(pts.hasNext())
 		{
-			draw = (Draw)pts.next();
+			draw = pts.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}  
@@ -1458,7 +1457,7 @@ public class PrepGeoController implements Controller {
     	ListIterator<Draw> fcs = facesDrawList.listIterator();
 		while(fcs.hasNext())
 		{
-			draw = (Draw)fcs.next();
+			draw = fcs.next();
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}  
@@ -1473,7 +1472,7 @@ public class PrepGeoController implements Controller {
     	ListIterator<Draw> pts = pointsDrawList.listIterator();
 		while(pts.hasNext())
 		{
-			draw = (Draw)pts.next();
+			draw = pts.next();
 			draw.setSelected(false);
 		} 
 		
@@ -1488,28 +1487,28 @@ public class PrepGeoController implements Controller {
 		
 		ListIterator<Draw> lns = linesDrawList.listIterator();
 		while(lns.hasNext()) {
-			draw = (Draw)lns.next();
+			draw = lns.next();
 			draw.setSelected(false);
 		}
 		
 		
 		ListIterator<Draw> qds = quadsDrawList.listIterator();
 		while(qds.hasNext()) {
-			draw = (Draw)qds.next();
+			draw = qds.next();
 			draw.setSelected(false);
 		}
 		
 		
 		ListIterator<Draw> cbs = cubicsDrawList.listIterator();
 		while(cbs.hasNext()) {
-			draw = (Draw)cbs.next();
+			draw = cbs.next();
 			draw.setSelected(false);
 		}
 		
 		
 		ListIterator<Draw> cir = circleDrawList.listIterator();
 		while(cir.hasNext()) {
-			draw = (Draw)cir.next();
+			draw = cir.next();
 			draw.setSelected(false);
 		}
 		
@@ -1517,20 +1516,20 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> it_arc = arcDrawList.listIterator();
 		while(it_arc.hasNext())
 		{
-			draw = (Draw)it_arc.next();
+			draw = it_arc.next();
 			draw.setSelected(false);
 		}
 		
 		
 		ListIterator<Draw> fcs = facesDrawList.listIterator();
 		while(fcs.hasNext()) {
-			draw = (Draw)fcs.next();
+			draw = fcs.next();
 			draw.setSelected(false);
 		}
 		
 		ListIterator<Draw> hls = holesDrawList.listIterator();
 		while(hls.hasNext()) {
-			draw = (Draw)hls.next();
+			draw = hls.next();
 			draw.setSelected(false);
 		}
 		
@@ -1576,7 +1575,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> pts = pointsDrawList.listIterator();
 		while(pts.hasNext())
 		{
-			drawObj = (Draw)pts.next();
+			drawObj = pts.next();
 			if (drawObj.contains(pView))
 			{
 				drawObj.setSelected(true);
@@ -1589,7 +1588,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> lns = this.linesDrawList.listIterator();
 		while(lns.hasNext())
 		{
-			drawObj = (Draw)lns.next();
+			drawObj = lns.next();
 			if (drawObj.contains(pView))
 			{
 				drawObj.setSelected(true);
@@ -1601,7 +1600,7 @@ public class PrepGeoController implements Controller {
 		ListIterator<Draw> fcs = this.facesDrawList.listIterator();
 		while(fcs.hasNext())
 		{
-			drawObj = (Draw)fcs.next();
+			drawObj = fcs.next();
 			if (drawObj.contains(pView))
 			{
 				drawObj.setSelected(true);

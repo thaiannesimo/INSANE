@@ -217,7 +217,7 @@ public class OpEulerMEV {
         {
         	equalsCtrlPt = false;
         	
-        	edgeMdl = (Edge)itr.next();
+        	edgeMdl = itr.next();
         	
             p1e = edgeMdl.getVStart().getCoords();
             p2e = edgeMdl.getVEnd().getCoords();            

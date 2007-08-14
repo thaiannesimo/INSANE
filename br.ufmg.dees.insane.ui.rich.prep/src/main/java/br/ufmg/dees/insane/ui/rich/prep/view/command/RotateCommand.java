@@ -46,7 +46,6 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Tr
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -97,7 +96,7 @@ public class RotateCommand implements Command, Cloneable {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
 		this.state = (PrepViewState)this.intFrame.getView().getViewState();
-		this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+		this.modelHE = (this.intFrame.getModel()).getDataStructure();
 		this.vertexList = new ArrayList<Vertex>();
 		this.edgeList = new ArrayList<Edge>();
 		this.selected = new ArrayList<Object>();
@@ -117,7 +116,7 @@ public class RotateCommand implements Command, Cloneable {
 				Object obj;
 				for (int i=0; i<selected.size(); i++)
 				{
-					obj = (Object)selected.get(i);
+					obj = selected.get(i);
 					if (obj instanceof Edge) { this.rotateEdge((Edge)obj); }
 					if (obj instanceof Face) { this.rotateFace((Face)obj); }
 				}
@@ -330,6 +329,7 @@ public class RotateCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	RotateCommand cmd = (RotateCommand)super.clone();

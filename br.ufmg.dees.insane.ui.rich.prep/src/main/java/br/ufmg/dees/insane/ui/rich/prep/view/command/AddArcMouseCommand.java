@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -75,7 +74,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 		this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
         this.newVertex = new ArrayList<Vertex>();
@@ -209,6 +208,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Clone method.*/
+	@Override
 	public Object clone() {
 		try 
 		{

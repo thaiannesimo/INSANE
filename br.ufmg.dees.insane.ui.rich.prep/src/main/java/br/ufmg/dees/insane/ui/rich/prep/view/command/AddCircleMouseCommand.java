@@ -12,7 +12,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -53,7 +52,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 		this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
 	}
@@ -70,7 +69,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 		if (clicks == 1)
 		{
 	    	Point pView = da.getViewPoint();
-	    	Object obj = (Object)controller.getRepresents(pView);
+	    	Object obj = controller.getRepresents(pView);
 	    	if ((obj != null) && (obj instanceof Vertex))
 	    	{
 	    		p3d1  = ((Vertex)obj).getCoords();
@@ -194,6 +193,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Clone method.*/
+	@Override
 	public Object clone() {
 		try 
 		{

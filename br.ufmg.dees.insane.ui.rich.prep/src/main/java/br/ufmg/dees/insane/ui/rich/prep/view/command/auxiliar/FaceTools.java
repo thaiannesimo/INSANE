@@ -196,7 +196,7 @@ public class FaceTools {
 			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
 			while(itr.hasNext())
 			{
-				heList.add((HalfEdge)itr.next());
+				heList.add(itr.next());
 			}
 		}
 	
@@ -226,9 +226,9 @@ public class FaceTools {
 			{
 				IMatrix matPt = new IMatrix(4,4);
 				IMatrix matTransf = transform.getMatrix();
-				matPt.setElement(0,0,((Vertex)verticesList.get(i)).getCoords().x);
-				matPt.setElement(0,1,((Vertex)verticesList.get(i)).getCoords().y);
-				matPt.setElement(0,2,((Vertex)verticesList.get(i)).getCoords().z);
+				matPt.setElement(0,0,(verticesList.get(i)).getCoords().x);
+				matPt.setElement(0,1,(verticesList.get(i)).getCoords().y);
+				matPt.setElement(0,2,(verticesList.get(i)).getCoords().z);
 				matPt.setElement(0,3,1);
 				matPt.mul(matTransf);
 				x+= matPt.getElement(0,0);
@@ -266,7 +266,7 @@ public class FaceTools {
 		while(itr1.hasNext())
 		{
 			loop = new Loop();
-			loop =(Loop)itr1.next();
+			loop =itr1.next();
 
 			
 			if (loop.getHalfEdgeList().size() >= 3)
@@ -319,13 +319,13 @@ public class FaceTools {
 		Iterator<Loop> itr1 = face.getLoopList().iterator();
 		while(itr1.hasNext())
 		{
-			loop =(Loop)itr1.next();
+			loop =itr1.next();
 			halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList();
 	
 			Point p0 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(0).getVertex().getCoords());
 			
 			gPath = new GeneralPath();
-			gPath.moveTo((float)p0.x, (float)p0.y);
+			gPath.moveTo(p0.x, p0.y);
 
 			for(int j=0; j<halfEdgesLoop.size(); j++)
 			{
@@ -339,7 +339,7 @@ public class FaceTools {
 					QuadraticCurve curve = (QuadraticCurve)edge.getShapeCurve();
 					Point p1 = InquiryView.getPointTransformed(view,curve.getControlPoint());
 					Point p2 = InquiryView.getPointTransformed(view,nextV.getCoords());
-					gPath.quadTo((float)p1.x, (float)p1.y, (float)p2.x, (float)p2.y);
+					gPath.quadTo(p1.x, p1.y, p2.x, p2.y);
 				}
 				else if (edge.getShapeCurve() instanceof CubicCurve)
 				{
@@ -349,9 +349,9 @@ public class FaceTools {
 					Point p3 = InquiryView.getPointTransformed(view,nextV.getCoords());
 					
 					if (nextV.equals(edge.getRightHalfEdge().getVertex()))
-					{ gPath.curveTo((float)p1.x, (float)p1.y, (float)p2.x, (float)p2.y, (float)p3.x, (float)p3.y); }
+					{ gPath.curveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y); }
 					else
-					{ gPath.curveTo((float)p2.x, (float)p2.y, (float)p1.x, (float)p1.y, (float)p3.x, (float)p3.y); }
+					{ gPath.curveTo(p2.x, p2.y, p1.x, p1.y, p3.x, p3.y); }
 				}
 				else if (edge.getShapeCurve() instanceof Arc)
 				{
@@ -367,22 +367,22 @@ public class FaceTools {
 					Vertex vIni = halfEdgesLoop.get(j).getVertex();
 					if (vIni.equals(edge.getLeftHalfEdge().getVertex()))
 					{
-						gPath.lineTo((float)auxPoints[0].x, (float)auxPoints[0].y);
+						gPath.lineTo(auxPoints[0].x, auxPoints[0].y);
 						for(int i=0; i<np; i++)
 						{
 							if(i != np-1)
-							{ gPath.lineTo((float)auxPoints[i+1].x, (float)auxPoints[i+1].y); }
+							{ gPath.lineTo(auxPoints[i+1].x, auxPoints[i+1].y); }
 						}
 					}
 					else
 					{
-						gPath.lineTo((float)auxPoints[np-1].x, (float)auxPoints[np-1].y);
+						gPath.lineTo(auxPoints[np-1].x, auxPoints[np-1].y);
 						for(int i=np-1; i>0; i--)
 						{
-							gPath.lineTo((float)auxPoints[i-1].x, (float)auxPoints[i-1].y);
+							gPath.lineTo(auxPoints[i-1].x, auxPoints[i-1].y);
 						}
 						Point ps = InquiryView.getPointTransformed(view,arcCurve.getStart());
-						gPath.lineTo((float)ps.x, (float)ps.y);
+						gPath.lineTo(ps.x, ps.y);
 					}
 				}
 				else if (edge.getShapeCurve() instanceof Circle)
@@ -396,12 +396,12 @@ public class FaceTools {
 						Point p = InquiryView.getPointTransformed(view,pCir);
 						auxPoints[i] = p;
 					}
-					gPath.lineTo((float)auxPoints[0].x, (float)auxPoints[0].y);
+					gPath.lineTo(auxPoints[0].x, auxPoints[0].y);
 					
 					for(int i=0;i<np;i++)
 					{
 						if(i != np-1)
-							{ gPath.lineTo((float)auxPoints[i+1].x, (float)auxPoints[i+1].y); }
+							{ gPath.lineTo(auxPoints[i+1].x, auxPoints[i+1].y); }
 						else
 							{ gPath.closePath(); }
 					}
@@ -409,7 +409,7 @@ public class FaceTools {
 				else
 				{
 					Point p2 = InquiryView.getPointTransformed(view,nextV.getCoords());
-					gPath.lineTo((float)p2.x, (float)p2.y);
+					gPath.lineTo(p2.x, p2.y);
 				}  
 			}
 			pathsList.add(gPath);

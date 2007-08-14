@@ -45,7 +45,7 @@ public class OpEulerKVFS {
 		ListIterator<Edge> itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext())
 		{
-			edge = (Edge)itr.next();
+			edge = itr.next();
 			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
 			{
 				objectsRemoved.add(edge);

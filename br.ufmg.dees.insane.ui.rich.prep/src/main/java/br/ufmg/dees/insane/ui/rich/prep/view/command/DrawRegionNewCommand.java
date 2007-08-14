@@ -95,7 +95,7 @@ public class DrawRegionNewCommand implements Command, Cloneable {
         this.selected = controller.getSelection();
         
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         
         this.vertexList = new LinkedList<Vertex>();
         this.edgeList = new ArrayList<Edge>();
@@ -138,7 +138,7 @@ public class DrawRegionNewCommand implements Command, Cloneable {
     	
 		for (int i=0; i<selected.size(); i++)
 		{
-			obj = (Object)selected.get(i);
+			obj = selected.get(i);
 			if (obj instanceof Edge)
 			{
 				edgeList.add((Edge)obj);
@@ -458,6 +458,7 @@ public class DrawRegionNewCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	DrawRegionNewCommand cmd = (DrawRegionNewCommand)super.clone();

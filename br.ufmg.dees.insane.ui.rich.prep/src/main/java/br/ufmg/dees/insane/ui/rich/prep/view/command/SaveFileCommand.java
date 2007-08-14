@@ -186,8 +186,8 @@ public class SaveFileCommand implements Command {
     {
     	try
     	{
-    		((InternalInterfacePrep)intFrame).getView().getViewState().setCurrentZoom(
-    				((InternalInterfacePrep)intFrame).getView().getDrawingArea().getCurrentZoom());
+    		(intFrame).getView().getViewState().setCurrentZoom(
+    				(intFrame).getView().getDrawingArea().getCurrentZoom());
 
     		FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
     		ObjectOutputStream stream = new ObjectOutputStream(serialStream);

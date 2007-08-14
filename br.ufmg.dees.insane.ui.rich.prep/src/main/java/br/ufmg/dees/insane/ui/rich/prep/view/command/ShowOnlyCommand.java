@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -84,9 +83,9 @@ public class ShowOnlyCommand implements Command {
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
-    	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+    	this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.selected = (ArrayList<Object>)controller.getSelection();
+        this.selected = controller.getSelection();
         
         if (!selected.isEmpty())
         {
@@ -94,7 +93,7 @@ public class ShowOnlyCommand implements Command {
         	
         	for (int i=0; i<selected.size(); i++)
         	{
-        		obj = (Object)selected.get(i);
+        		obj = selected.get(i);
         		
         		if (obj instanceof Face)
         		{
@@ -194,7 +193,7 @@ public class ShowOnlyCommand implements Command {
 		ListIterator<Face> itrf = modelHE.getPlanarSubdivision().getFaceList().listIterator();
 		while (itrf.hasNext())
 		{
-			face = (Face)itrf.next();
+			face = itrf.next();
 			((PrepViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
 		}
     	
@@ -203,7 +202,7 @@ public class ShowOnlyCommand implements Command {
 		ListIterator<Edge> itre = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itre.hasNext())
 		{
-			edge = (Edge)itre.next();
+			edge = itre.next();
 			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
 		}
     	
@@ -212,7 +211,7 @@ public class ShowOnlyCommand implements Command {
 		ListIterator<Vertex> itrv = modelHE.getPlanarSubdivision().getVertexList().listIterator();
 		while (itrv.hasNext())
 		{
-			v = (Vertex)itrv.next();
+			v = itrv.next();
 			((PrepViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().add(v);
 		}
 		da.repaint();

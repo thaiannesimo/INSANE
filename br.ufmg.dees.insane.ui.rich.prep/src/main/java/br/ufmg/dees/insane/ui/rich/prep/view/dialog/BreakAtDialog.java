@@ -125,7 +125,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 			panelBarInfo = new JPanel();
 			panelBarInfo.setLayout(new BoxLayout(getPanelBarInfo(), BoxLayout.Y_AXIS));
 			panelBarInfo.setPreferredSize(new Dimension(300, 115));
-			// {"dlgBreakAt_msg2", "Informações sobre a aresta"},
+			// {"dlgBreakAt_msg2", "Informaï¿½ï¿½es sobre a aresta"},
 			panelBarInfo.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgBreakAt_msg2")));
 			panelBarInfo.add(getPanelInfo1(), null);
 			panelBarInfo.add(getPanelInfo2(), null);
@@ -144,7 +144,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 			panelFeatures = new JPanel();
 			panelFeatures.setLayout(new BoxLayout(getPanelFeatures(), BoxLayout.Y_AXIS));
 			panelFeatures.setPreferredSize(new Dimension(300, 60));
-			// {"dlgBreakAt_msg3", "Características"},			
+			// {"dlgBreakAt_msg3", "Caracterï¿½sticas"},			
 			panelFeatures.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgBreakAt_msg3")));
 			panelFeatures.add(getPanelDistance(), null);
 			panelFeatures.add(getPanelRelative(), null);
@@ -234,7 +234,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 			FlowLayout flowLayout2 = new FlowLayout();
 			flowLayout2.setAlignment(FlowLayout.LEFT);
 			lblStart = new JLabel();
-			// {"dlgBreakAt_msg5", "Início"},			
+			// {"dlgBreakAt_msg5", "Inï¿½cio"},			
 			lblStart.setText(bundle.getString("dlgBreakAt_msg5"));
 			lblStart.setPreferredSize(new Dimension(80, 20));
 			lblStart.setHorizontalAlignment(SwingConstants.LEFT);
@@ -278,7 +278,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	private JPanel getPanelDistance() {
 		if (panelDistance == null) {
 			lblDistance = new JLabel();
-			// {"dlgBreakAt_msg7", "Distância"}
+			// {"dlgBreakAt_msg7", "Distï¿½ncia"}
 			lblDistance.setText(bundle.getString("dlgBreakAt_msg7"));
 			lblDistance.setPreferredSize(new Dimension(60, 20));
 			FlowLayout flowLayout4 = new FlowLayout();
@@ -348,7 +348,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 		if (txtfLenght == null) {
 			txtfLenght = new JTextField();
 			txtfLenght.setPreferredSize(new Dimension(180, 20));
-			txtfLenght.setHorizontalAlignment(JTextField.LEFT);
+			txtfLenght.setHorizontalAlignment(SwingConstants.LEFT);
 			txtfLenght.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
 			txtfLenght.setEditable(false);
 		}
@@ -394,7 +394,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 		if (txtfDistance == null) {
 			txtfDistance = new JTextField();
 			txtfDistance.setPreferredSize(new Dimension(80, 20));
-			txtfDistance.setHorizontalAlignment(JTextField.LEFT);
+			txtfDistance.setHorizontalAlignment(SwingConstants.LEFT);
 			txtfDistance.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
 			txtfDistance.setText("1.0");
 		}
@@ -409,7 +409,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	private JRadioButton getRdbVStart() {
 		if (rdbVStart == null) {
 			rdbVStart = new JRadioButton();
-			// {"dlgBreakAt_msg10", "Vértice Inicial"},			
+			// {"dlgBreakAt_msg10", "Vï¿½rtice Inicial"},			
 			rdbVStart.setText(bundle.getString("dlgBreakAt_msg10"));
 			rdbVStart.setSelected(true);
 			rdbVStart.addActionListener(this);
@@ -425,7 +425,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	private JRadioButton getRdbVEnd() {
 		if (rdbVEnd == null) {
 			rdbVEnd = new JRadioButton();
-			// {"dlgBreakAt_msg11", "Vértice Final"},	
+			// {"dlgBreakAt_msg11", "Vï¿½rtice Final"},	
 			rdbVEnd.setText(bundle.getString("dlgBreakAt_msg11"));
 			rdbVEnd.addActionListener(this);
 		}
@@ -445,7 +445,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
     			if (dist > max)
     			{
     				this.setVisible(true);
-    				// {"dlgBreakAt_msg12", "Distância relativa > comprimento da aresta."},	
+    				// {"dlgBreakAt_msg12", "Distï¿½ncia relativa > comprimento da aresta."},	
         			String msg = bundle.getString("dlgBreakAt_msg12");
         			JOptionPane.showMessageDialog(this, msg,
         					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
@@ -460,7 +460,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
     		}
     		catch (Exception exc) 
     		{
-				// {"dlgBreakAt_msg13", "O valor não é válido. Verifique."},
+				// {"dlgBreakAt_msg13", "O valor nï¿½o ï¿½ vï¿½lido. Verifique."},
     			String msg = bundle.getString("dlgBreakAt_msg13");
     			JOptionPane.showMessageDialog(this, msg,
     					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);

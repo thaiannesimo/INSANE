@@ -569,7 +569,7 @@ public final class ModelSelectionDialog extends JDialog implements ActionListene
        
        for(int i=0; i<nModels; i++)
        { 
-       	temp = (GeoPrepModel)modelList.get(i);
+       	temp = modelList.get(i);
        	modelNames[i] = temp.getName();
        }
    }    

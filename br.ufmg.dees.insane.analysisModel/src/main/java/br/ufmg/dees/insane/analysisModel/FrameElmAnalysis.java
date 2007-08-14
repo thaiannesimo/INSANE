@@ -85,16 +85,6 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		return null;
 	}
 
-//	public IVector getInternalVariablesVector(IVector a, IMatrix b) {
-//		// TODO Auto-generated method stub
-//		return null;
-//	}
-//
-//	public IVector getDualInternalVariablesVector(IVector a, IMatrix b) {
-//		// TODO Auto-generated method stub
-//		return null;
-//	}
-
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		// TODO Auto-generated method stub
 		return null;
@@ -126,8 +116,7 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	}
 
 	public int getDominion() {
-		// TODO Auto-generated method stub
-		return 0;
+		return 3;
 	}
 
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {

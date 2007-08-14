@@ -85,7 +85,7 @@ public class StretchStage1Command implements Command , Cloneable {
     {
 		clicks++;
 
-		// Seleção da aresta
+		// Seleï¿½ï¿½o da aresta
     	if (clicks == 1)
     	{
             this.originalCoords = new ArrayList<IPoint3d>();
@@ -114,7 +114,7 @@ public class StretchStage1Command implements Command , Cloneable {
 						Circle circle = (Circle)edgeSelected.getShapeCurve();
 						originalCoords.add(circle.getCenter());
 					}
-					// {"cmdStretch_msg1", "Esticar / Mover:  Indique um ponto base (na aresta ou um vértice ou outro ponto)...
+					// {"cmdStretch_msg1", "Esticar / Mover:  Indique um ponto base (na aresta ou um vï¿½rtice ou outro ponto)...
 		    		frame.getStatusBar().addText(bundle.getString("cmdStretch_msg1"));
 				}
 				else
@@ -124,7 +124,7 @@ public class StretchStage1Command implements Command , Cloneable {
 				{ this.alertMessage(); }
     	}
     	
-    	// Indicação do ponto base
+    	// Indicaï¿½ï¿½o do ponto base
     	else if (clicks == 2)
     	{
     		controller.unSelectAll();
@@ -141,10 +141,10 @@ public class StretchStage1Command implements Command , Cloneable {
 				{ 
 					p3dBase = ((Vertex)selectObj2).getCoords();
 					pb = new Point(da.getViewPoint(p3dBase.x, p3dBase.y));
-					obj = (Vertex)selectObj2;
+					obj = selectObj2;
 					
 					if ((edgeSelected.getShapeCurve() instanceof Arc) &&
-						(edgeSelected.getVStart().equals((Vertex)selectObj2)))
+						(edgeSelected.getVStart().equals(selectObj2)))
 						{ obj = edgeSelected.getVEnd(); }
 				}
 				else
@@ -174,7 +174,7 @@ public class StretchStage1Command implements Command , Cloneable {
     		da.setRepainting(true);
     	}
     	
-    	// Finalização do comando
+    	// Finalizaï¿½ï¿½o do comando
     	else
     	{	
 			frame.getStatusBar().addText(bundle.getString("cmdStretch_msg0"));
@@ -227,7 +227,7 @@ public class StretchStage1Command implements Command , Cloneable {
     	
     	
     	// Etapa 2: verifica se existem e restaura as curvas originais 
-    	// que não foram selecionadas.
+    	// que nï¿½o foram selecionadas.
     	if (!cmdStretch2.getOldEdgeList().isEmpty());
     	{
     		ArrayList<Edge> oldEdgeList = cmdStretch2.getOldEdgeList();
@@ -272,6 +272,7 @@ public class StretchStage1Command implements Command , Cloneable {
 //  **************************************************************************** 
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	StretchStage1Command cmd = (StretchStage1Command)super.clone();

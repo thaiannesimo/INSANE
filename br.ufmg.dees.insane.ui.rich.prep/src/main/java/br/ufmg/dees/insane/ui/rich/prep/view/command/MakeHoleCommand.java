@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -75,7 +74,7 @@ public class MakeHoleCommand implements Command, Cloneable {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+    	this.modelHE = (this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
 		this.selected = new ArrayList<Object>();
@@ -84,8 +83,8 @@ public class MakeHoleCommand implements Command, Cloneable {
 		Face face1, face2;
         int cont = 0;
 		
-	    if ((selected.size() == 2) && ((Object)selected.get(0) instanceof Face)
-	    	                       && ((Object)selected.get(1) instanceof Face))
+	    if ((selected.size() == 2) && (selected.get(0) instanceof Face)
+	    	                       && (selected.get(1) instanceof Face))
 		{
 	    	face1 = (Face)selected.get(0);
 	    	face2 = (Face)selected.get(1);
@@ -145,6 +144,7 @@ public class MakeHoleCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	MakeHoleCommand cmd = (MakeHoleCommand)super.clone();

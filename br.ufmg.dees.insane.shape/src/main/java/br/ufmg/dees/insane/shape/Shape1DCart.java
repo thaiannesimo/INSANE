@@ -41,7 +41,12 @@ public abstract class Shape1DCart implements ShapeCart, Serializable {
 
 	//No natural coords for ShapeCart
 	public IMatrix getNaturalNodalCoords() {
-		return null;
+		IMatrix natCoords = new IMatrix(1,2);
+		
+		natCoords.setElement(0,0,-1);
+		natCoords.setElement(0,1,1);
+		
+		return natCoords;
 	}
 
 }

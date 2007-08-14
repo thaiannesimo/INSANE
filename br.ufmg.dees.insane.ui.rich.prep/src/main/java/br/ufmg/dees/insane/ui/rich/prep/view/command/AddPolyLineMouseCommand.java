@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -81,7 +80,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
         this.state = (PrepViewState)this.intFrame.getView().getViewState();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure(); 
+        this.modelHE = (this.intFrame.getModel()).getDataStructure(); 
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.newVertex = new ArrayList<Vertex>();
     }
@@ -126,7 +125,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     	Vertex vStart, v1, v2;
 
     	pView = da.getViewPoint();
-    	obj = (Object)controller.getRepresents(pView);
+    	obj = controller.getRepresents(pView);
     	if ((obj != null) && (obj instanceof Vertex))
     	{
     		vStart = (Vertex)obj;
@@ -199,7 +198,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     			+ mouseOptions;
 
     			pView = InquiryView.getPointTransformed(intFrame.getView(), p3d);
-    			obj = (Object)controller.getRepresents(pView);
+    			obj = controller.getRepresents(pView);
     			if ((obj != null) && (obj instanceof Vertex))
     			{
     				vert = (Vertex)obj;
@@ -328,6 +327,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
 // *****************************************************************************
 	
 	/** The clone method */
+	@Override
 	@SuppressWarnings("unchecked")
 	public Object clone()
 	{

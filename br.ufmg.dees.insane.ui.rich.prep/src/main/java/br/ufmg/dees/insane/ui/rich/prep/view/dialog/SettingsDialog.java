@@ -179,25 +179,25 @@ public class SettingsDialog extends JDialog implements ActionListener {
         txtfFontV = new JTextField("" + state.getVertexViewState().getTextSize());
         txtfFontV.setMinimumSize(new Dimension(w1, h1));
         txtfFontV.setPreferredSize(new Dimension(w1, h1));
-        txtfFontV.setHorizontalAlignment(JTextField.LEFT);
+        txtfFontV.setHorizontalAlignment(SwingConstants.LEFT);
         txtfFontV.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT); 
         
         txtfSizeV = new JTextField("" + state.getVertexViewState().getMarkSize());
         txtfSizeV.setMinimumSize(new Dimension(w1, h1));
         txtfSizeV.setPreferredSize(new Dimension(w1, h1));
-        txtfSizeV.setHorizontalAlignment(JTextField.LEFT);
+        txtfSizeV.setHorizontalAlignment(SwingConstants.LEFT);
         txtfSizeV.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfFontE = new JTextField("" + state.getEdgeViewState().getTextSize());
         txtfFontE.setMinimumSize(new Dimension(w1, h1));
         txtfFontE.setPreferredSize(new Dimension(w1, h1));
-        txtfFontE.setHorizontalAlignment(JTextField.LEFT);
+        txtfFontE.setHorizontalAlignment(SwingConstants.LEFT);
         txtfFontE.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         txtfFontF = new JTextField("" + state.getFaceViewState().getTextSize());
         txtfFontF.setMinimumSize(new Dimension(w1, h1));
         txtfFontF.setPreferredSize(new Dimension(w1, h1));
-        txtfFontF.setHorizontalAlignment(JTextField.LEFT);
+        txtfFontF.setHorizontalAlignment(SwingConstants.LEFT);
         txtfFontF.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
         //----------------------------------------------------------------------

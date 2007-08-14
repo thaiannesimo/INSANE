@@ -133,7 +133,7 @@ public class OpenCommand implements Command {
     		ListIterator<GeoPrepModel> it = ModelList.modelList.listIterator();
     		while (it.hasNext())
     		{
-    			mdl_opened = (GeoPrepModel)it.next();
+    			mdl_opened = it.next();
     			if (model_to_open.getName().equals(mdl_opened.getName()) == true)
     			{
     				modelIsOpen = true;

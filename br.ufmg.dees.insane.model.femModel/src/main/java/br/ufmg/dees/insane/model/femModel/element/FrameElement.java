@@ -29,6 +29,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -85,6 +86,25 @@ public class FrameElement extends Element {
 	@Override
 	public void initDegenerations(){
 		
+		int k = 1;
+		//IntegrationPoint ip = new GaussPoint();
+		for(int i = 0; i < 2; i++) 
+		{
+			Representation representation = new Representation();
+			INaturalCoords nc = new INaturalCoords();
+			if (i==0) {
+				nc.setCsi1(-1.0);
+			} else if (i == 1) {
+				nc.setCsi1(1.0);
+			}
+			representation.setNaturalcoords(nc);
+			representation.setWeight(0.5);
+			representation.setAnalysisModel(this.getAnalysisModel());
+			representation.setCm(this.getConstitutiveModel());
+			(this.getDegenerations().get(k-1)).setRepresentation(representation);
+            (this.getDegenerations().get(k-1)).setLabel("NODE-"+k);
+			k++;
+		}
 	}
 	
 	/**

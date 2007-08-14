@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
@@ -54,31 +54,31 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 
 public abstract class Element implements java.io.Serializable {
-	
-    /**The label of this Element.*/
+
+	/**The label of this Element.*/
 	protected String label;
-    
+
 	/**The incidence of this Element.*/
 	protected ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
-		
+
 	/**The AnalysisModel of this Element.*/
 	protected AnalysisModel analysisModel;
-	
+
 	/**The ConstitutiveModel of this Element.*/
 	protected ConstitutiveModel constitutiveModel;
-	
+
 	/**The Shape of this Element.*/
 	protected Shape Shape;
-	
+
 	/**The Problem drive of this Element.*/
 	protected ProblemDriver problemDriver;
-	
+
 	/**The Degeneration list of this Element.*/
 	protected ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
-	
+
 	/** The values of this Element. */
 	protected HashMap<String, Object> elementValues;
-	
+
 	/** 
 	 * Returns the label of this Element.
 	 * @return  The label of this Element.
@@ -87,7 +87,7 @@ public abstract class Element implements java.io.Serializable {
 	public String getLabel(){
 		return (label);
 	};
-	
+
 	/** 
 	 * Sets the label of this Element.
 	 * @param a  The label of this Element.
@@ -96,7 +96,7 @@ public abstract class Element implements java.io.Serializable {
 	public void setLabel(String a){
 		label = a;
 	};
-	
+
 	/** 
 	 * Returns the AnalysisModel of this Element.
 	 * @return  The AnalysisModel of this Element.
@@ -105,7 +105,7 @@ public abstract class Element implements java.io.Serializable {
 	public AnalysisModel getAnalysisModel() {
 		return (this.analysisModel);
 	};
-	
+
 	/** 
 	 * Sets the AnalysisModel of this Element.
 	 * @param a  The AnalysisModel of this Element.
@@ -114,7 +114,7 @@ public abstract class Element implements java.io.Serializable {
 	public void setAnalysisModel(AnalysisModel a) {
 		this.analysisModel = a;
 	};
-	
+
 	/** 
 	 * Returns the constitutiveModel of this Element.
 	 * @return  Returns the constitutiveModel.
@@ -123,7 +123,7 @@ public abstract class Element implements java.io.Serializable {
 	public ConstitutiveModel getConstitutiveModel() {
 		return constitutiveModel;
 	}
-	
+
 	/** 
 	 * Sets the constitutiveModel of this Element.
 	 * @param constitutiveModel  The constitutiveModel to set.
@@ -132,7 +132,7 @@ public abstract class Element implements java.io.Serializable {
 	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
 		this.constitutiveModel = constitutiveModel;
 	}
-	
+
 	/** 
 	 * Returns the Shape of this Element.
 	 * @return  The Shape of this Element.
@@ -141,7 +141,7 @@ public abstract class Element implements java.io.Serializable {
 	public Shape getShape() {
 		return (Shape);
 	};
-	
+
 	/** 
 	 * Sets the Shape of this Element.
 	 * @param a  The Shape of this Element.
@@ -150,32 +150,32 @@ public abstract class Element implements java.io.Serializable {
 	public void setShape(Shape a) {
 		Shape = a;
 	};
-	
+
 	/** 
 	 * Gets the problem driver of this element
 	 * @return Returns the problem driver of this element. 
 	 */
 	public ProblemDriver getMyProblemDriver() {
-	  return this.problemDriver;
+		return this.problemDriver;
 	}
-	
+
 	/** 
 	 * Sets the problem driver of this element
 	 * @param myProblemDriver The ProblemDriver to set. 
 	 */
 	public void setMyProblemDriver(ProblemDriver myProblemDriver) {
-	  this.problemDriver = myProblemDriver;
+		this.problemDriver = myProblemDriver;
 	}
-		  	
-    /** 
-     * Returns the incidence of this Element.
+
+	/** 
+	 * Returns the incidence of this Element.
 	 * @return  The incidence of this Element.
 	 * @uml.property  name="incidence"
 	 */
 	public ArrayList<ElementNode> getIncidence() {
 		return (incidence);
 	};
-	
+
 	/** 
 	 * Sets the incidence of this Element.
 	 * @param a  The incidence of this Element.
@@ -184,7 +184,7 @@ public abstract class Element implements java.io.Serializable {
 	public void setIncidence(ArrayList<ElementNode> a) {
 		incidence = a;
 	};
-	
+
 	/** 
 	 * Returns the Node in the specified position of the incidence of this Element.
 	 * @param a The position of the desired Node in the incidence.
@@ -193,7 +193,7 @@ public abstract class Element implements java.io.Serializable {
 	public ElementNode getNode(int a) {
 		return (incidence.get(a));
 	};
-	
+
 	/** 
 	 * Returns the Node with the specified label.
 	 * @param a The label of the desired Node.
@@ -210,7 +210,7 @@ public abstract class Element implements java.io.Serializable {
 		};
 		return (null);
 	};
-	
+
 	/** 
 	 * Sets the node to this Element.
 	 * @param a A Node a in a specified position b.
@@ -225,7 +225,7 @@ public abstract class Element implements java.io.Serializable {
 			incidence.add(a);
 		}
 	}
-	
+
 	/** 
 	 * Adds the specified Node to the incidence.
 	 * @param a The Node to be added to the incidence.
@@ -233,7 +233,7 @@ public abstract class Element implements java.io.Serializable {
 	public void addNode(Node a) {
 		incidence.add(new ElementNode(a));
 	};
-	
+
 	/** 
 	 * Returns the degeneration list of this Element.
 	 * @return  The degeneration list of this Element.
@@ -242,34 +242,34 @@ public abstract class Element implements java.io.Serializable {
 	public ArrayList<Degeneration> getDegenerations() {
 		return (degenerations);
 	}
-	
+
 	/** 
 	 * Returns the degeneration with the specified label.
 	 * @param label The specified label.
 	 * @return The degeneration with the specified label.
 	 */
 	public Degeneration getDegeneration(String label) {
-	    ListIterator<Degeneration> degenerations = this.getDegenerations().listIterator();
-	    while (degenerations.hasNext()) {
-		    Degeneration dg = degenerations.next();
-		    if (dg.getLabel().equals(label)) {
-		        return dg;
-		    }
+		ListIterator<Degeneration> degenerations = this.getDegenerations().listIterator();
+		while (degenerations.hasNext()) {
+			Degeneration dg = degenerations.next();
+			if (dg.getLabel().equals(label)) {
+				return dg;
+			}
 		}
-	    return null;
+		return null;
 	}
-	
-    /** 
-     * Add a degeneration to this Element(cloned from model).
-     * @param a The Degeneration to clone.
-     */
-    public abstract void addDegeneration(Degeneration dg);
-    
+
+	/** 
+	 * Add a degeneration to this Element(cloned from model).
+	 * @param a The Degeneration to clone.
+	 */
+	public abstract void addDegeneration(Degeneration dg);
+
 	/** Init Degenerations of this Element.*/
 	public abstract void initDegenerations();
 
 
-	
+
 	/** 
 	 * The method return a IVector with the extrapolated values.
 	 * @param a The natural coords of a set of points. 
@@ -277,12 +277,12 @@ public abstract class Element implements java.io.Serializable {
 	 * @return values The extrapolated values to the element nodes.
 	 */
 	public abstract IVector extrapolatesToNodes(ArrayList<INaturalCoords> a,ArrayList<Double> d);
-	
+
 	/** 
 	 * Updates all variables of this element based on the nodal variables state.
 	 */
 	public abstract void update();
-	
+
 	/** 
 	 * Inits this element.
 	 */
@@ -294,9 +294,9 @@ public abstract class Element implements java.io.Serializable {
 			dgn.init();
 		}
 		this.setDOFLabels();
-		
+
 	}
-	
+
 	/** 
 	 * Returns the matrix A of this Element in the global coords.
 	 * @return The matrix A of this Element in the global coords.
@@ -304,7 +304,7 @@ public abstract class Element implements java.io.Serializable {
 	public IMatrix getA(){
 		return this.problemDriver.getA(this);
 	}
-	
+
 	/** 
 	 * Returns the matrix B of this Element in the global coords.
 	 * @return The matrix B of this Element in the global coords.
@@ -312,7 +312,7 @@ public abstract class Element implements java.io.Serializable {
 	public IMatrix getB(){
 		return this.problemDriver.getB(this);
 	}
-	
+
 	/** 
 	 * Returns the matrix C of this Element in the global coords.
 	 * @return The matrix C of this Element in the global coords.
@@ -321,7 +321,7 @@ public abstract class Element implements java.io.Serializable {
 	public IMatrix getC() throws Exception{
 		return this.problemDriver.getC(this);
 	}
-	
+
 	/** 
 	 * Returns the vector E of this Element in the global coords.
 	 * @return The vector E of this Element in the global coords.
@@ -329,18 +329,18 @@ public abstract class Element implements java.io.Serializable {
 	public IVector getE(){
 		return this.problemDriver.getE(this);
 	}
-	
+
 	/** 
 	 * Returns the vector F of this Element in the global coords.
 	 * @return The vector F of this Element in the global coords.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
+	 * by web Service - substitution of system.exit)
 	 * @throws MismatchedSizeException 
 	 */
 	public IVector getF() throws MismatchedSizeException, Exception{
 		return this.problemDriver.getF(this);
 	}
-	
+
 	/** 
 	 * Returns the incremental form of matrix A of this Element in the global coords.
 	 * @return The incremental form of matrix A of this Element in the global coords.
@@ -348,7 +348,7 @@ public abstract class Element implements java.io.Serializable {
 	public IMatrix getIncrementalA( ) {
 		return this.problemDriver.getIncrementalA(this);
 	}
-	
+
 	/** 
 	 * Returns the incremental form of matrix B of this Element in the global coords.
 	 * @return The incremental form of matrix B of this Element in the global coords.
@@ -356,7 +356,7 @@ public abstract class Element implements java.io.Serializable {
 	public IMatrix getIncrementalB( ) {
 		return this.problemDriver.getIncrementalB(this);
 	}
-	
+
 	/** 
 	 * Returns the incremental form of matrix C of this Element in the global coords.
 	 * @return The incremental form of matrix C of this Element in the global coords.
@@ -365,7 +365,7 @@ public abstract class Element implements java.io.Serializable {
 	public IMatrix getIncrementalC( ) throws Exception {
 		return this.problemDriver.getIncrementalC(this);
 	}
-	
+
 	/** 
 	 * Returns the total form of matrix A of this Element in the global coords.
 	 * @return The total form of matrix A of this Element in the global coords.
@@ -373,7 +373,7 @@ public abstract class Element implements java.io.Serializable {
 	public IMatrix getTotalA( ) {
 		return this.problemDriver.getTotalA(this);
 	}
-	
+
 	/** 
 	 * Returns the total form of matrix B of this Element in the global coords.
 	 * @return The total form of matrix B of this Element in the global coords.
@@ -381,7 +381,7 @@ public abstract class Element implements java.io.Serializable {
 	public IMatrix getTotalB( ) {
 		return this.problemDriver.getTotalB(this);
 	}
-	
+
 	/** 
 	 * Returns the total form of matrix C of this Element in the global coords.
 	 * @return The total form of matrix C of this Element in the global coords.
@@ -390,7 +390,7 @@ public abstract class Element implements java.io.Serializable {
 	public IMatrix getTotalC( ) throws Exception {
 		return this.problemDriver.getTotalC(this);
 	}
-	
+
 	/** 
 	 * Return the number of degress of freedom of this Element.
 	 * @return The number of degrees of freedom.
@@ -405,26 +405,26 @@ public abstract class Element implements java.io.Serializable {
 		}
 		return ndf;
 	}
-	
+
 	/** 
 	 * Returns the cartesian nodal coordinates matrix of this Element
 	 * @return The cartesian nodal coordinates matrix.
 	 */
-	 public IMatrix getCartesianNodalCoordsMatrix(){
-			IMatrix cN = new IMatrix(this.getIncidence().size(),this.getAnalysisModel().getDominion());
-			ListIterator<ElementNode> nds = this.getIncidence().listIterator();
-			int position = 0;
-			while (nds.hasNext()) 
-			{
-				Node node = nds.next();
-				for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
-				    cN.setElement((position),i,node.getCoords()[i]);
-	            }	
-				position++;
+	public IMatrix getCartesianNodalCoordsMatrix(){
+		IMatrix cN = new IMatrix(this.getIncidence().size(),this.getAnalysisModel().getDominion());
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		int position = 0;
+		while (nds.hasNext()) 
+		{
+			Node node = nds.next();
+			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+				cN.setElement((position),i,node.getCoords()[i]);
 			}
-				return(cN);
+			position++;
 		}
-	
+		return(cN);
+	}
+
 	/** 
 	 * Returns the cartesian nodal coordinates vector of this Element
 	 * @return The cartesian nodal coordinates vector.
@@ -442,26 +442,26 @@ public abstract class Element implements java.io.Serializable {
 		}
 		return(elmNodeCoords);
 	}
-	
+
 	/**
 	 * Return the element integration coefficient
 	 * @return thickness * (1 or 1/2) for plane elements and (1 or 1/6) for solid elements. 
 	 * For bar elements returns the area of transversal section.
 	 */
 	public abstract double getElmCoefficient();
-	
+
 	private void setDOFLabels() {
 		ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
 		ListIterator<ElementNode> dofLabels = incidence.listIterator();
 		int i = 0;
-        while (dofLabels.hasNext()) {
-        	dofLabels.next();
-        	this.getNode(i).init(nodalDOFlabels.get(i));
-        	i++;
-        }
+		while (dofLabels.hasNext()) {
+			dofLabels.next();
+			this.getNode(i).init(nodalDOFlabels.get(i));
+			i++;
+		}
 	}
-	
-	
+
+
 	/** 
 	 * Return the IVector containing the cartesian coordinates of a point.
 	 * @param point The natural coordinates of the point.
@@ -470,7 +470,7 @@ public abstract class Element implements java.io.Serializable {
 	public IVector getCartesianPointCoords(double[] point) {
 		return null;
 	}
-	
+
 	/** 
 	 * Return the Internal Variables in a provided point.
 	 * @param a The array containing the three coordinates of point.
@@ -484,7 +484,7 @@ public abstract class Element implements java.io.Serializable {
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
 		return (matrixB.mul(T.mul(displ)));
 	}	
-	
+
 	/**
 	 * Return the nodal state variable of this Element.
 	 */
@@ -504,7 +504,7 @@ public abstract class Element implements java.io.Serializable {
 		}
 		return(elmNodeStateVariables);
 	}
-	
+
 	/** 
 	 * Return the Internal Variables in a provided point.
 	 * @param a The array containing the tree natural coordinates of the point.
@@ -514,10 +514,10 @@ public abstract class Element implements java.io.Serializable {
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix T = analysisModel.getTransformationMatrix(Shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()),this.getCartesianNodalCoordsMatrix()); 
 		IMatrix matrixB = analysisModel.getInternalVariableOperator(Shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), Shape.getSecondDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), Shape.getShapeFunction(a,this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
-		matrixB = (this.degenerations.get(0)).internalVariableOperatorModifier(matrixB);
+		matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
 		return (matrixB.mul(T.mul(displ)));
 	}
-	
+
 	/** 
 	 * Return the Stresses in a provided point.
 	 * @param a The array containing the tree natural coordinates of point.
@@ -528,11 +528,11 @@ public abstract class Element implements java.io.Serializable {
 //		return (((Degeneration)degenerations.get(0)).mountCs().mul(this.getPointInternalVariables(a)));
 		return ((degenerations.get(0)).mountDualInternalVariableVector(this.getPointInternalVariables(((a)))));
 	}
-	
+
 	/** 
 	 * Return the IMatrix containing the Internal Variables in all element nodes.
 	 * This method places all Internal Variables at each node in one column of output matrix.
-     * @return nodalInternalVar The Internal Variables in all element nodes.
+	 * @return nodalInternalVar The Internal Variables in all element nodes.
 	 */
 	public IMatrix getNodalPointInternalVariables(){
 		IMatrix natCoords = Shape.getNaturalNodalCoords();
@@ -546,13 +546,13 @@ public abstract class Element implements java.io.Serializable {
 			}
 			nodalInternalVar.setColumn(i,this.getPointInternalVariables(aNodeNatCoord));
 		}
-			return nodalInternalVar;
+		return nodalInternalVar;
 	}
-	
+
 	/** 
 	 * Return the IMatrix containing the Internal Variables in all element nodes.
 	 * This method places all Internal Variables at each node in one column of output matrix.
-     * @return nodalInternalVar The Internal Variables in all element nodes.
+	 * @return nodalInternalVar The Internal Variables in all element nodes.
 	 * @throws Exception 
 	 */	
 	public IMatrix getNodalPointDualInternalVariables() throws Exception{
@@ -566,15 +566,15 @@ public abstract class Element implements java.io.Serializable {
 				aNodeNatCoord[j] = natCoords.getElement(j,i);
 			}
 			nodalDualInternalVar.setColumn(i,this.getPointDualInternalVariables(aNodeNatCoord));
-					
+
 		}
 		return nodalDualInternalVar;
 	}
-	
+
 	/** 
 	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes.
 	 * This method places all Extrapolated Internal Variables at each node in one column of output matrix.
-     * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
 	 */
 	public IMatrix getExtrapolatedNodalPointInternalVariables(){
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
@@ -595,11 +595,11 @@ public abstract class Element implements java.io.Serializable {
 		}
 		return values;
 	}
-	
+
 	/** 
 	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes.
 	 * This method places all Extrapolated Internal Variables at each node in one column of output matrix.
-     * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
 	 * @throws Exception 
 	 */
 	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception{
@@ -621,7 +621,7 @@ public abstract class Element implements java.io.Serializable {
 		}
 		return values;
 	}
-	
+
 	/** 
 	 * Return the Internal Variables in a provided degeneration.
 	 * @param dg The degeneration.
@@ -630,7 +630,7 @@ public abstract class Element implements java.io.Serializable {
 	public IVector getDegenerationInternalVariables(Degeneration dg) {
 		return this.getPointInternalVariables(dg);
 	}
-	
+
 	/** 
 	 * Return the Internal Variables in a provided material point of a degeneration.
 	 * @param dg The degeneration.
@@ -640,7 +640,7 @@ public abstract class Element implements java.io.Serializable {
 	public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
 		return dg.getMPInternalVariables(mplabel,this.getDegenerationInternalVariables(dg));
 	}
-	
+
 	/**
 	 * Return the Dual Internal Variables in a provided material point of a degeneration.
 	 * @param dg The degeneration.
@@ -655,11 +655,11 @@ public abstract class Element implements java.io.Serializable {
 			//String key = iter.next();
 			iter.next();
 		}
-		
+
 		return dg.getMPDualInternalVariables(mplabel,this.getMPInternalVariables(dg,mplabel));
-		
+
 	}
-	
+
 	/**
 	 * The method returns the elementValues.
 	 * @return  Returns The elementValues.
@@ -677,15 +677,15 @@ public abstract class Element implements java.io.Serializable {
 	public void setElementValues(HashMap<String, Object> elementValues) {
 		this.elementValues = elementValues;
 	}
-	
+
 	/** Returns the element point values.
 	 * @param key The key of the point values.
 	 * @return The node point values.
 	 */
-	  public PointValues getElementValues(String key) {
-	      return (PointValues)elementValues.get(key);
-	  }
-	  
-//**************************************************************************************************	
+	public PointValues getElementValues(String key) {
+		return (PointValues)elementValues.get(key);
+	}
+
+//	**************************************************************************************************	
 }//end of this class
 

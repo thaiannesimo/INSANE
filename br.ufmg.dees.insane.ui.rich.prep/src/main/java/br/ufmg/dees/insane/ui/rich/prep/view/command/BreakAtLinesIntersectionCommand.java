@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -82,13 +81,13 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
     	String msg = "";
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (PrepGeoController)this.intFrame.getView().getController();
-        this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+        this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
     	if ((selected.size() == 2) && 
-    			((Object)selected.get(0) instanceof Edge) &&
-    			((Object)selected.get(1) instanceof Edge))
+    			(selected.get(0) instanceof Edge) &&
+    			(selected.get(1) instanceof Edge))
     	{
 			Edge edge1 = (Edge)selected.get(0);
 			Edge edge2 = (Edge)selected.get(1);
@@ -226,6 +225,7 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	BreakAtLinesIntersectionCommand cmd = (BreakAtLinesIntersectionCommand)super.clone();

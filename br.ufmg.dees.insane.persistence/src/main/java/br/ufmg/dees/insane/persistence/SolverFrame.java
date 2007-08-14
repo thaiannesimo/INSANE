@@ -77,7 +77,7 @@ public class SolverFrame {
         o.setModel(p.getModel());
         o.setSolution(p.getSolution());
         
-        //a.init();
+        a.init();
         /*
         FrameElement elm0 = (FrameElement) p.getModel().getElementsList().get(0);
         //FrameProblemDriver pd1 = (FrameProblemDriver)elm1.getMyProblemDriver();

@@ -44,7 +44,6 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Tr
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -94,7 +93,7 @@ public class ScaleCommand implements Command, Cloneable {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+    	this.modelHE = (this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
     	this.state = (PrepViewState)this.intFrame.getView().getViewState();
@@ -120,7 +119,7 @@ public class ScaleCommand implements Command, Cloneable {
 				Object obj;
 				for (int i=0; i<selected.size(); i++)
 				{
-					obj = (Object)selected.get(i);
+					obj = selected.get(i);
 					if (obj instanceof Edge) { this.scaleEdge((Edge)obj); }
 					if (obj instanceof Face) { this.scaleFace((Face)obj); }
 				}					
@@ -298,6 +297,7 @@ public class ScaleCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	ScaleCommand cmd = (ScaleCommand)super.clone();

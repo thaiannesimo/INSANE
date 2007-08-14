@@ -83,7 +83,7 @@ public class OpEulerMVFS {
         ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
         while(itr.hasNext())
         {
-        	vertexMdl = (Vertex)itr.next();
+        	vertexMdl = itr.next();
             p3de = vertexMdl.getCoords();
             if ((p3de.x == p3dn.x) && (p3de.y == p3dn.y) && (p3de.z == p3dn.z))
             {

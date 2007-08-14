@@ -44,7 +44,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -99,7 +98,7 @@ public class MirrorCommand implements Command, Cloneable {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (PrepGeoController)this.intFrame.getView().getController();
-		this.modelHE = ((GeoPrepModel)this.intFrame.getModel()).getDataStructure();
+		this.modelHE = (this.intFrame.getModel()).getDataStructure();
 		this.state = (PrepViewState)this.intFrame.getView().getViewState();
 		this.selected = new ArrayList<Object>();
 		this.selected = controller.getSelection();
@@ -123,7 +122,7 @@ public class MirrorCommand implements Command, Cloneable {
 				Object obj;
 				for (int i=0; i<selected.size(); i++)
 				{
-					obj = (Object)selected.get(i);
+					obj = selected.get(i);
 					if (obj instanceof Edge) { this.getEdgeReflexion((Edge)obj); }
 					if (obj instanceof Face) { this.getFaceReflexion((Face)obj); }					
 				}
@@ -393,6 +392,7 @@ public class MirrorCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
+	@Override
 	public Object clone() {
         try {
         	MirrorCommand cmd = (MirrorCommand)super.clone();
