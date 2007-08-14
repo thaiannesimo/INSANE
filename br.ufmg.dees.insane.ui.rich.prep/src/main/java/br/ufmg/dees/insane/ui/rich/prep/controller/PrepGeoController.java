@@ -101,7 +101,7 @@ public class PrepGeoController implements Controller {
     private ArrayList<Object> selections;
     private PrepViewState state;
     private GeometricTransformation geoTransform;
-	private Vertex baricenter; 
+	private Vertex barycenter; 
 
    
 //  ****************************************************************************
@@ -124,7 +124,7 @@ public class PrepGeoController implements Controller {
         this.circleDrawList = new ArrayList<Draw>();
         this.arcDrawList = new ArrayList<Draw>();
         this.selections  = new ArrayList<Object>();
-        this.baricenter = new Vertex("", new IPoint3d(0,0,0));
+        this.barycenter = new Vertex("", new IPoint3d(0,0,0));
         this.state = (PrepViewState)this.view.getViewState();
         this.geoTransform = this.state.getGeoTransform();
     }
@@ -424,9 +424,9 @@ public class PrepGeoController implements Controller {
         	
         	if (state.getAxisAtBaricenter())
         	{
-        		x = this.baricenter.getCoords().x;
-        		y = this.baricenter.getCoords().y;
-        		z = this.baricenter.getCoords().z;
+        		x = this.barycenter.getCoords().x;
+        		y = this.barycenter.getCoords().y;
+        		z = this.barycenter.getCoords().z;
         	}
         	else
         	{
@@ -604,10 +604,10 @@ public class PrepGeoController implements Controller {
 		  }
       }
       
-      baricenter = new Vertex();
-      baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
-      IPoint3d p3d = baricenter.getCoords();
-      this.baricenter.setCoords(InquiryView.getPoint3dTransformed(view, p3d));  
+      barycenter = new Vertex();
+      barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
+      IPoint3d p3d = barycenter.getCoords();
+      this.barycenter.setCoords(InquiryView.getPoint3dTransformed(view, p3d));  
       
     }// end Compose
     
@@ -621,8 +621,8 @@ public class PrepGeoController implements Controller {
     {
         this.model = mdl;
 		PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-		baricenter = new Vertex();
-    	baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
+		barycenter = new Vertex();
+    	barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
     }
     
 //  ****************************************************************************
@@ -1748,14 +1748,25 @@ public class PrepGeoController implements Controller {
 	/** Return the variable baricenter. */
 	public Vertex getBaricenter() 
 	{				
-    	return baricenter;
+    	return barycenter;
 	}
 
-
 	@Override
-	public Vertex computeBaricenter() {
+	public Vertex computeBarycenter() {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	@Override
+	public Vertex getBarycenter() {
+		// TODO Auto-generated method stub
+		return barycenter;
+	}
+
+	@Override
+	public void setBarycenter(Vertex arg0) {
+		// TODO Auto-generated method stub
+		
 	}
 
 //  ****************************************************************************

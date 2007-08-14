@@ -51,9 +51,9 @@ public class ZoomAutoCommand implements Command {
 	public ZoomAutoCommand(InternalInterface parent)
 	{
 		this.parent = parent;
-		cX = (parent.getView().getController()).getBaricenter().getCoords().x;
-		cY = (parent.getView().getController()).getBaricenter().getCoords().y;
-		cZ = (parent.getView().getController()).getBaricenter().getCoords().z;
+		cX = (parent.getView().getController()).getBarycenter().getCoords().x;
+		cY = (parent.getView().getController()).getBarycenter().getCoords().y;
+		cZ = (parent.getView().getController()).getBarycenter().getCoords().z;
 	}
 
 //	*****************************************************************************

@@ -156,9 +156,11 @@ public interface Controller {
     public Point pick(Point p);
 
     
-    public Vertex getBaricenter();
+    public Vertex getBarycenter();
     
-    public Vertex computeBaricenter();
+    public void setBarycenter(Vertex baricenter);
+    
+    public Vertex computeBarycenter();
     
     // *****************************************************************************
 }

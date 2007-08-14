@@ -70,9 +70,9 @@ public class SetPlanYZCommand implements Command {
 		
 		Controller controller = ((Controller)parent.getView().getController());
 		
-		double t1 = controller.getBaricenter().getCoords().x;
-		double t2 = controller.getBaricenter().getCoords().y;
-		double t3 = controller.getBaricenter().getCoords().z;
+		double t1 = controller.getBarycenter().getCoords().x;
+		double t2 = controller.getBarycenter().getCoords().y;
+		double t3 = controller.getBarycenter().getCoords().z;
 
     	Translation translation1 = new Translation(-t1,-t2,-t3);
     	RotationInY rotation1 = new RotationInY(90);

@@ -130,7 +130,7 @@ public class PostpController implements Controller{
 	public int width = 0;
 	public int height = 0;
 	private NumberFormat nf;
-	private Vertex baricenter; 
+	private Vertex barycenter; 
 	private InternalInterfacePostp intFrame;
 
 	/**
@@ -145,7 +145,7 @@ public class PostpController implements Controller{
 		this.vertices = modelFemMesh.getVerticesList();
 		this.gaussVertex = modelGaussMesh.getVerticesList();
 		this.faces = modelFemMesh.getFacesList();
-		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+		this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 		setGeometricTransform();
 	}
 
@@ -164,7 +164,7 @@ public class PostpController implements Controller{
 		this.gaussVertex = modelGaussMesh.getVerticesList();
 		this.faces = modelFemMesh.getFacesList();
 		this.view = vs;
-		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+		this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 		setGeometricTransform();
 	}
 
@@ -180,7 +180,7 @@ public class PostpController implements Controller{
 		gaussVertex = new LinkedList<Vertex>();
 		selections = new ArrayList<Object>();
 		this.view = vs;
-		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+		this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 		setGeometricTransform();
 	}
 
@@ -188,7 +188,7 @@ public class PostpController implements Controller{
 	 * The constructor default, inicializes geoTransform 
 	 */
 	public PostpController() {
-		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+		this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 		setGeometricTransform();
 
 	}
@@ -209,7 +209,7 @@ public class PostpController implements Controller{
 			this.edges = modelFemMesh.getEdgesList();
 			this.vertices = modelFemMesh.getVerticesList();
 			this.faces = modelFemMesh.getFacesList();
-			this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+			this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 			this.computeDeformedHalfEdge();
 		}else{
 			this.modelFemMesh = (HalfEdgeModel)heModelList.get(0);
@@ -218,7 +218,7 @@ public class PostpController implements Controller{
 			this.edges = modelFemMesh.getEdgesList();
 			this.vertices = modelFemMesh.getVerticesList();
 			this.faces = modelFemMesh.getFacesList();
-			this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+			this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 			this.computeDeformedHalfEdge();
 		}
 
@@ -246,15 +246,15 @@ public class PostpController implements Controller{
 
 		IMatrix m = geoTransform.getMatrix();
 		IMatrix pt = new IMatrix(1,4);
-		pt.setElement(0,0,this.baricenter.getCoords().x);
-		pt.setElement(0,1,this.baricenter.getCoords().y);
-		pt.setElement(0,2,this.baricenter.getCoords().z);
+		pt.setElement(0,0,this.barycenter.getCoords().x);
+		pt.setElement(0,1,this.barycenter.getCoords().y);
+		pt.setElement(0,2,this.barycenter.getCoords().z);
 		pt.setElement(0,3,1);
 		pt.mul(m);
 		double x = pt.getElement(0,0);
 		double y = pt.getElement(0,1);
 		double z = pt.getElement(0,2);
-		this.baricenter.setCoords(new IPoint3d(x,y,z));
+		this.barycenter.setCoords(new IPoint3d(x,y,z));
 		PointDraw bar = new PointDraw(this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y))); 
 		bar.setSize(new Dimension(10,10));
 		bar.draw(g);
@@ -3668,7 +3668,7 @@ public class PostpController implements Controller{
 	private synchronized void drawLocalAxis(Graphics2D g){
 		IMatrix m = geoTransform.getMatrix();
 
-		IPoint3d vb = baricenter.getCoords();
+		IPoint3d vb = barycenter.getCoords();
 
 		//Rectangle2D.Double axisSize = this.findMinMax();
 		
@@ -4246,17 +4246,17 @@ public class PostpController implements Controller{
 		} 
 	}
 
-	public Vertex getBaricenter() {
-		return baricenter;
+	public Vertex getBarycenter() {
+		return barycenter;
 	}
 	
-	public Vertex computeBaricenter() {
-		this.baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
-		return this.baricenter;
+	public Vertex computeBarycenter() {
+		this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+		return this.barycenter;
 	}
 
-	public void setBaricenter(Vertex baricenter) {
-		this.baricenter = baricenter;
+	public void setBarycenter(Vertex baricenter) {
+		this.barycenter = baricenter;
 	}
 
 	public InternalInterfacePostp getIntFrame() {

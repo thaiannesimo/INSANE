@@ -92,7 +92,7 @@ public class LearnController implements Controller{
 
 //********************************************************************************************************
 
-	public IPoint3d computeBarycenter(){
+	public Vertex computeBarycenter(){
 		ArrayList<Node> nodes = this.getAssembler().getModel().getNodesList();
 		ArrayList<Vertex> vertices = new ArrayList<Vertex>();
 		Iterator<Node> it = nodes.iterator();
@@ -104,7 +104,7 @@ public class LearnController implements Controller{
 		}
 		this.baricenter = ComputationalGeometry.barycentre(vertices);
 		 
-		return this.baricenter.getCoords();
+		return this.baricenter;
 	}
 	
 //********************************************************************************************************
@@ -367,9 +367,14 @@ public class LearnController implements Controller{
 	}
 
 	@Override
-	public Vertex computeBaricenter() {
+	public Vertex getBarycenter() {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	@Override
+	public void setBarycenter(Vertex arg0) {
+		// TODO Auto-generated method stub
 	}
 	
 //************************************************************************************************************************************

@@ -1491,11 +1491,27 @@ public class PrepMeshController implements Controller {
 	}
 
 
-	@Override
-	public Vertex computeBaricenter() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+@Override
+public Vertex computeBarycenter() {
+	// TODO Auto-generated method stub
+	return null;
+}
+
+
+@Override
+public Vertex getBarycenter() {
+	// TODO Auto-generated method stub
+	return null;
+}
+
+
+@Override
+public void setBarycenter(Vertex arg0) {
+	// TODO Auto-generated method stub
+	
+}
+
+
 
 //  ****************************************************************************
 }// end of this class

@@ -52,9 +52,9 @@ public class MoveMouseCommand implements Command {
 	public MoveMouseCommand(InternalInterface parent)
 	{
 		this.intFrame = parent;
-		cX = ((Controller)intFrame.getView().getController()).getBaricenter().getCoords().x;
-		cY = ((Controller)intFrame.getView().getController()).getBaricenter().getCoords().y;
-		cZ = ((Controller)intFrame.getView().getController()).getBaricenter().getCoords().z;
+		cX = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().x;
+		cY = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().y;
+		cZ = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().z;
 	}
 
 //	*****************************************************************************
@@ -110,7 +110,7 @@ public class MoveMouseCommand implements Command {
 			th = p.x;
 			tv = p.y;
 			
-			IPoint3d b =  ((Controller)intFrame.getView().getController()).computeBaricenter().getCoords();
+			IPoint3d b =  ((Controller)intFrame.getView().getController()).computeBarycenter().getCoords();
 			cX = b.x;
 			cY = b.y;
 			cZ = b.z;
