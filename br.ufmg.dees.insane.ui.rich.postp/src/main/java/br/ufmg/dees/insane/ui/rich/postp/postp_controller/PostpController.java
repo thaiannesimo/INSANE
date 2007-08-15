@@ -190,7 +190,6 @@ public class PostpController implements Controller{
 	public PostpController() {
 		this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 		setGeometricTransform();
-
 	}
 
 	public void setGeometricTransform(){
@@ -221,12 +220,11 @@ public class PostpController implements Controller{
 			this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 			this.computeDeformedHalfEdge();
 		}
-
 	}
 
 	/**
-	 * The method set XYPlotView 
-	 * @param newView a new XYPlotView 
+	 * The method set 
+	 * @param newView a new  
 	 */
 	public void setView(PostpView newView) {
 		this.view = newView;
@@ -258,19 +256,19 @@ public class PostpController implements Controller{
 		PointDraw bar = new PointDraw(this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y))); 
 		bar.setSize(new Dimension(10,10));
 		bar.draw(g);
-
+		
 		//drawing the restraints
-		if(this.vertexState.isRestraintsOnOff()&&this.meshState.isMeshOnOff()){
+		if(this.vertexState.isRestraintsOnOff() && this.meshState.isMeshOnOff() && !this.view.getViewState().isMoving()){
 			drawRestraints(g);
 		}
 
 		//drawing the restraints on the mesh State
-		if(this.vertexState.isRestraintsOnOff()&&this.meshState.isMeshStateOnOff()){
+		if(this.vertexState.isRestraintsOnOff() && this.meshState.isMeshStateOnOff() && !this.view.getViewState().isMoving()){
 			drawRestraintsOnMeshState(g);
 		}
 
 		//drawing the elements plot contours
-		if(this.elementsPlotContoursState.isContourOnOff()){
+		if(this.elementsPlotContoursState.isContourOnOff()&& !this.view.getViewState().isMoving()){
 			this.key = this.elementsPlotContoursState.getKeyValue();
 			if(this.elementsPlotContoursState.isTriangulateWithNodesOnOff()){
 				contourElementsDraw(g);
@@ -282,31 +280,31 @@ public class PostpController implements Controller{
 		}
 
 		//drawing the elements plot contours on deformed shape
-		if(this.elementsPlotContoursState.isContourMeshStateOnOff()){
+		if(this.elementsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewState().isMoving()){
 			this.key = this.elementsPlotContoursState.getKeyValue();
 			contourElementsDraw(g);
 		}
 
 		//drawing the elements plot contours
-		if(this.elementsPlotContoursState.isDiscontinuosContourOnOff()){
+		if(this.elementsPlotContoursState.isDiscontinuosContourOnOff()&& !this.view.getViewState().isMoving()){
 			this.key = this.elementsPlotContoursState.getKeyValue();
 			contourNodalsDiscontinuosDraw(g);
 		}
 
 		//drawing the nodal plot contours
-		if(this.nodalsPlotContoursState.isContourOnOff()){
+		if(this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewState().isMoving()){
 			this.key = this.nodalsPlotContoursState.getKeyValue();
 			contourNodeDraw(g);
 		}
 
 		//drawing the nodal plot contours on deformed shape
-		if(this.nodalsPlotContoursState.isContourMeshStateOnOff()){
+		if(this.nodalsPlotContoursState.isContourMeshStateOnOff()&& !this.view.getViewState().isMoving()){
 			this.key = this.nodalsPlotContoursState.getKeyValue();
 			contourNodeDrawOnMeshState(g);
 		}
 
 		//drawing the triangulation
-		if(this.gaussVertexState.isGaussMeshOn()){
+		if(this.gaussVertexState.isGaussMeshOn() && !this.view.getViewState().isMoving()){
 			drawTriangulation(g);
 		}
 
@@ -316,22 +314,22 @@ public class PostpController implements Controller{
 		}
 
 		//Drawing the fem mesh vertex
-		if(this.vertexState.isVertexOnOff()){
+		if(this.vertexState.isVertexOnOff() && !this.view.getViewState().isMoving()){
 			this.drawFemMeshVertex(g);
 		}
 
 		//Drawing the the gauss vertex
-		if(this.gaussVertexState.isGaussPointsOn()){
+		if(this.gaussVertexState.isGaussPointsOn() && !this.view.getViewState().isMoving()){
 			this.drawGaussMeshVertex(g);
 		}
 
 		//drawing the deformed mesh
-		if(meshState.isMeshStateOnOff()){  
+		if(meshState.isMeshStateOnOff()&& !this.view.getViewState().isMoving()){  
 			this.drawDeformedFemMeshFaces(g);
 		}
 
 		//Drawing the fem mesh vertex state
-		if(this.vertexState.isVertexOnOff()&&meshState.isMeshStateOnOff()){
+		if(this.vertexState.isVertexOnOff() && meshState.isMeshStateOnOff() && !this.view.getViewState().isMoving()){
 			this.drawDeformedFemMeshVertex(g);
 		}
 
@@ -361,12 +359,12 @@ public class PostpController implements Controller{
 		} 
 
 		//drawing the nodal loads
-		if(this.vertexState.isLoadOnOff()&&this.meshState.isMeshOnOff()){
+		if(this.vertexState.isLoadOnOff() && this.meshState.isMeshOnOff() && !this.view.getViewState().isMoving()){
 			drawNodalLoads(g);
 		}
 
 		//drawing the nodal loads
-		if(this.vertexState.isLoadOnOff()&&this.meshState.isMeshStateOnOff()){
+		if(this.vertexState.isLoadOnOff() && this.meshState.isMeshStateOnOff() && !this.view.getViewState().isMoving()){
 			drawNodalLoadsOnMeshState(g);
 		}
 

@@ -55,16 +55,17 @@ public class SetScaleMouseCommand implements Command {
 	* Prepares the Interface to receive data to add lines.
 	*/
     public void execute(){
-    	intFrame.getView().getDrawingArea().setDraggedCommand(new ScaleMouseCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setReleasedCommand(new SetScaleMouseCommand(intFrame));
-    	
     	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleCursor16.gif"));
 		try{
 			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		}catch(IndexOutOfBoundsException obe){
 			System.out.println(obe.toString());
 		}
-    	
+		intFrame.getView().getDrawingArea().setPressedCommand(new DoesNothingCommand());
+    	intFrame.getView().getDrawingArea().setDraggedCommand(new ScaleMouseCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setReleasedCommand(new SetScaleMouseCommand(intFrame));
+    	SetRelasedMouseCommand rlsCmd =  new SetRelasedMouseCommand(intFrame, new SetScaleMouseCommand(intFrame));
+    	rlsCmd.execute();
     }
     
 //*****************************************************************************************************

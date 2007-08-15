@@ -96,6 +96,8 @@ public class ViewState implements Serializable {
 	private GeometricTransformation geoTransform;
 	private Projection projection = new Axonometric(0,0);
 	private double angleStep = 5;
+	
+	private boolean isMoving = false;
     
     public ViewState() {
     	geoTransform = new GeometricTransformation();
@@ -322,6 +324,14 @@ public class ViewState implements Serializable {
 
 	public void setGeoTransform(GeometricTransformation geoTransform) {
 		this.geoTransform = geoTransform;
+	}
+
+	public boolean isMoving() {
+		return isMoving;
+	}
+
+	public void setMoving(boolean isMoving) {
+		this.isMoving = isMoving;
 	}
 	
 //**************************************************************************************************

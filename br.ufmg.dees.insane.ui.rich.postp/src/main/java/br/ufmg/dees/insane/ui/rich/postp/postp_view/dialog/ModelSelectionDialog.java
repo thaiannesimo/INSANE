@@ -49,6 +49,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 
+import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;

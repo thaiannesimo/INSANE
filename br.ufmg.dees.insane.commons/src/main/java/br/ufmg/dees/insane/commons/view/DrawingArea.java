@@ -64,6 +64,8 @@ public class DrawingArea extends PrintableGridCanvas {
     private Command mouseEnteredCmd;
     private Command mouseExitedCmd;
     private Command mousePressedCmd;
+    private Command wheelMousePressedCmd;
+    private Command rigthMousePressedCmd;
     private Command mouseReleasedCmd;
     private Command mouseWheelReleasedCmd;
     private Command mouseRightReleasedCmd;
@@ -171,6 +173,13 @@ public class DrawingArea extends PrintableGridCanvas {
 
     public void setPressedCommand(Command cmd) {
         mousePressedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
+    }
+    
+    public void setWheelMousePressedCommand(Command cmd) {
+    	wheelMousePressedCmd = cmd;
         setRepainting(false);
         setShape(null);
         this.repaint();
@@ -348,9 +357,23 @@ public class DrawingArea extends PrintableGridCanvas {
     public void mousePressed(MouseEvent e) {
     	pCX = e.getX();
     	pCY = e.getY();
-        if (mousePressedCmd != null) {
-            mousePressedCmd.execute();
-        }
+        switch (e.getButton()) {
+		case 1:
+			if(mousePressedCmd != null){
+				mousePressedCmd.execute();
+				break;
+			}
+		case 2:
+			if(wheelMousePressedCmd != null){
+				wheelMousePressedCmd.execute();
+				break;
+			}
+		case 3:
+			if(rigthMousePressedCmd != null){
+				rigthMousePressedCmd.execute();
+				break;
+			}
+		}
     }
     
     /**

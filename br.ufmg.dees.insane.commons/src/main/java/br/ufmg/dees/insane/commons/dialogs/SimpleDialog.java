@@ -59,9 +59,33 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
     private JButton cancel = new JButton("Cancel");
 	
 //*****************************************************************************
-	
+
     public int showDialog(InternalInterface parent, String title) {
-    	return this.showDialog(parent.getOwner(), title);    	
+		dlg = new JDialog(parent.getOwner(), title, true);
+		dlg.setModal(true);
+		dlg.setTitle(title);
+		dlg.setSize(new Dimension(300, 200));
+		
+		dlg.setLocationRelativeTo(parent);
+		
+		dlg.setResizable(false);
+        dlg.getContentPane().setLayout(new BorderLayout());
+        dlg.getContentPane().add(mainPane, BorderLayout.CENTER);
+        dlg.getContentPane().add(confirmationPane, BorderLayout.SOUTH);
+        dlg.getRootPane().setDefaultButton(ok);
+		
+        //Sets up confirmation pane
+        confirmationPane.add(ok);
+        ok.addActionListener(this);
+		
+        cancel.setMnemonic(KeyEvent.VK_C);
+        confirmationPane.add(cancel);
+        cancel.addActionListener(this);
+        
+		dlg.pack();
+        dlg.setVisible(true);
+        
+        return command;
     }
     
 	/** Shows this dialog.
@@ -70,7 +94,6 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
 	*/
 	public int showDialog(JFrame parent, String title) {
 		dlg = new JDialog(parent, title, true);
-		
 		dlg.setSize(new Dimension(300, 200));
 		
 		dlg.setLocationRelativeTo(parent);

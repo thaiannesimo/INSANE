@@ -37,14 +37,14 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class SetWheelMoveMouseCommand implements Command {
     
-    private InternalInterface parent;
+    private InternalInterface intFrame;
 
 //********************************************************************************************************
   		
     /** This constructor receives a desktop */
     public SetWheelMoveMouseCommand(InternalInterface parent)
     {
-    	this.parent = parent;   
+    	this.intFrame = parent;   
     	parent.getView().getDrawingArea().setCursor();
     } 
 
@@ -55,8 +55,11 @@ public class SetWheelMoveMouseCommand implements Command {
 	*/
     public void execute()
     {
-    	parent.getView().getDrawingArea().setMouseWheelDraggedCmd(new MoveMouseCommand(parent));
-    	parent.getView().getDrawingArea().setMouseWheelReleasedCmd(new SetWheelMoveMouseCommand(parent));
+    	intFrame.getView().getDrawingArea().setWheelMousePressedCommand(new PanCursorCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setMouseWheelReleasedCmd(new SetWheelMoveMouseCommand(intFrame));
+    	SetRelasedMouseCommand rlsCmd =  new SetRelasedMouseCommand(intFrame, new SetWheelMoveMouseCommand(intFrame));
+    	rlsCmd.execute();
     }
 
 //********************************************************************************************************

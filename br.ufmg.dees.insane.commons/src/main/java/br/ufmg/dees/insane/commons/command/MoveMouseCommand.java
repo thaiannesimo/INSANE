@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.util.IPoint3d;
 
+
+
 /** The redraw command.
  *
  * @since March 2007
@@ -60,22 +62,16 @@ public class MoveMouseCommand implements Command {
 //	*****************************************************************************
 
 	/** The execute method. */
-	public void execute()
-	{
+	public void execute(){
 		intFrame.getView().getDrawingArea().setRepainting(true);
 		
 		IPoint3d p = new IPoint3d(); 
 		double th = p.x;
 		double tv = p.y;
 
+		intFrame.getView().getViewState().setMoving(true);
+		
 		if(first){
-			
-//			Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif"));
-//			try{
-//				intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-//			}catch(IndexOutOfBoundsException obe){
-//				System.out.println(obe.toString());
-//			}
 			
 			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
 					new Point(intFrame.getView().getDrawingArea().getPCX(),
@@ -132,8 +128,8 @@ public class MoveMouseCommand implements Command {
 			iniY = p.y;
 			
 			//intFrame.getView().getController().compose();
-			intFrame.getView().getDrawingArea().repaint();
 		}
+		intFrame.getView().getDrawingArea().repaint();
 	}
 
 //	*****************************************************************************

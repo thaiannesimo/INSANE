@@ -56,15 +56,17 @@ public class SetSpinMouseCommand implements Command {
 	* Prepares the Interface to receive data to add lines.
 	*/
     public void execute(){
-    	intFrame.getView().getDrawingArea().setDraggedCommand(new SpinMouseCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setReleasedCommand(new SetSpinMouseCommand(intFrame));
-		try{
+    	try{
 			Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinCursor.gif"));
 			Cursor c = Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String());
 			intFrame.getView().getDrawingArea().setCursor(c);
 		}catch(IndexOutOfBoundsException obe){
 			System.out.println(obe.toString());
 		}
+    	intFrame.getView().getDrawingArea().setDraggedCommand(new SpinMouseCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setPressedCommand(new DoesNothingCommand());
+    	SetRelasedMouseCommand rlsCmd =  new SetRelasedMouseCommand(intFrame, new SetSpinMouseCommand(intFrame));
+    	rlsCmd.execute();
     }
     
 //  ****************************************************************************

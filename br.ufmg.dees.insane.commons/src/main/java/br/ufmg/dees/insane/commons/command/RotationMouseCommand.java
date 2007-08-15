@@ -71,13 +71,9 @@ public class RotationMouseCommand implements Command {
 		double th = p.x;
 		double tv = p.y;
 
+		intFrame.getView().getViewState().setMoving(true);
+		
 		if(first){
-//			Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif"));
-//			try{
-//				intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-//			}catch(IndexOutOfBoundsException obe){
-//				System.out.println(obe.toString());
-//			}
 
 			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
 					new Point(intFrame.getView().getDrawingArea().getPCX(),

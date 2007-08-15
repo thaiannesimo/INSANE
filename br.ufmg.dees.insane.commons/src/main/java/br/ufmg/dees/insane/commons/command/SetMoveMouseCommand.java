@@ -54,18 +54,17 @@ public class SetMoveMouseCommand implements Command {
 	/** The execute method.<br>
 	* Prepares the Interface to receive data to add lines.
 	*/
-    public void execute()
-    {
-    	intFrame.getView().getDrawingArea().setDraggedCommand(new MoveMouseCommand(intFrame));
-    	intFrame.getView().getDrawingArea().setReleasedCommand(new SetMoveMouseCommand(intFrame));
-    	
-    	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveCursor.gif"));
+    public void execute(){
+    	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
 		try{
 			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		}catch(IndexOutOfBoundsException obe){
 			System.out.println(obe.toString());
 		}
-    	
+		intFrame.getView().getDrawingArea().setPressedCommand(new PanCursorCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setDraggedCommand(new MoveMouseCommand(intFrame));
+    	SetRelasedMouseCommand rlsCmd =  new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommand(intFrame));
+    	rlsCmd.execute();
     }
     
 //  ****************************************************************************

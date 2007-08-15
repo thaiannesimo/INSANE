@@ -70,6 +70,8 @@ public class ScaleMouseCommand implements Command {
 		double th = p.x;
 		double tv = p.y;
 
+		intFrame.getView().getViewState().setMoving(true);
+		
 		if(first){
 			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
 					new Point(intFrame.getView().getDrawingArea().getPCX(),
