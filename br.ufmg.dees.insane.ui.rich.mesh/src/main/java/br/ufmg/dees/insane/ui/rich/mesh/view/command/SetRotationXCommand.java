@@ -62,7 +62,7 @@ public class SetRotationXCommand implements Command {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
   
-    	Vertex baricenter = intFrame.getController().getBaricenter();
+    	Vertex baricenter = intFrame.getController().computeBarycenter();
     	   
     	double T1 = baricenter.getCoords().x;
     	double T2 = baricenter.getCoords().y;

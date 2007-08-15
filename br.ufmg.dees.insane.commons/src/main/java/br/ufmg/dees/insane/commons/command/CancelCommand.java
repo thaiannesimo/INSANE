@@ -25,9 +25,12 @@
 */
 package br.ufmg.dees.insane.commons.command;
 
+import java.util.ResourceBundle;
+
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
-/** The redraw command.
+/** The cancel command.
  *
  * @since March 2007
  * @version 23/05/2007
@@ -49,8 +52,12 @@ public class CancelCommand implements Command {
 	/** The execute method. */
     public void execute()
     {
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         intFrame.getView().getController().compose();
 		intFrame.getView().getDrawingArea().removeAllCommands();
+		intFrame.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setCursor();
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel_msg1"));
 	}
 	
 //*****************************************************************************

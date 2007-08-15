@@ -280,7 +280,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     {
     	if (chk_Baricenter.isSelected())
     	{
-    		IPoint3d p3d = intFrame.getController().getBaricenter().getCoords();
+    		IPoint3d p3d = intFrame.getController().computeBarycenter().getCoords();
     		txtf_CoordX.setEnabled(false);
     		txtf_CoordY.setEnabled(false);
     		txtf_CoordZ.setEnabled(false);

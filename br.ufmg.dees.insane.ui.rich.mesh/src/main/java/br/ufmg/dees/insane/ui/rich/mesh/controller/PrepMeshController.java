@@ -64,6 +64,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
@@ -76,10 +77,10 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
- * The geometric controller for the half-edge model.
+ * The mesh controller for the model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
- * @version 31/07/2007
+ * @version 15/08/2007
  */
 
 public class PrepMeshController implements Controller {
@@ -97,7 +98,7 @@ public class PrepMeshController implements Controller {
     private ArrayList<Object> selections;
     private MeshViewState state;
     private GeometricTransformation geoTransform;
-	private Vertex baricenter; 
+	private Vertex barycenter; 
 
    
 //  ****************************************************************************
@@ -120,7 +121,7 @@ public class PrepMeshController implements Controller {
         this.circleDrawList = new ArrayList<Draw>();
         this.arcDrawList = new ArrayList<Draw>();
         this.selections  = new ArrayList<Object>();
-        this.baricenter = new Vertex("", new IPoint3d(0,0,0));
+        this.barycenter = new Vertex("", new IPoint3d(0,0,0));
         this.state = (MeshViewState)this.view.getViewState();
         this.geoTransform = this.state.getGeoTransform();
     }
@@ -411,7 +412,7 @@ public class PrepMeshController implements Controller {
         
         
     	//----------------------------------------------------------------------
-    	// Draw the Axis3D at baricenter
+    	// Draw the Axis3D at barycenter
         if (state.getAxisVisible())
         {
     		double x, y, z;
@@ -419,9 +420,9 @@ public class PrepMeshController implements Controller {
         	
         	if (state.getAxisAtBaricenter())
         	{
-        		x = this.baricenter.getCoords().x;
-        		y = this.baricenter.getCoords().y;
-        		z = this.baricenter.getCoords().z;
+        		x = this.barycenter.getCoords().x;
+        		y = this.barycenter.getCoords().y;
+        		z = this.barycenter.getCoords().z;
         	}
         	else
         	{
@@ -451,11 +452,8 @@ public class PrepMeshController implements Controller {
 //  ****************************************************************************
     
     /** Adds objects in the half-edge model and in a list of drawings */
-    public void add(Object obj)
-    {
-    }// end Add
+    public void add(Object obj) {}
     
-  
 //  ****************************************************************************
     
     /** Makes drawing objects from model. */
@@ -507,11 +505,6 @@ public class PrepMeshController implements Controller {
 				  QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
 				  Point pCrtl1 = InquiryView.getPointTransformed(this.view,quadCurve.getControlPoint());
 				  quadsDrawList.add(new QuadCurveDraw(p1, pCrtl1, p2, edge));
-				  
-	              //int size =  this.state.getVertexViewState().getMarkSize();
-	              //byte type = this.state.getVertexViewState().getCtrlType();
-	   	          //ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,quadCurve.getControlPoint()));
-				  
 			  }
 			  else if (shapeCurve instanceof CubicCurve)
 			  {
@@ -519,11 +512,6 @@ public class PrepMeshController implements Controller {
 				  Point pCrtl1 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint1());
 				  Point pCrtl2 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint2());
 				  cubicsDrawList.add(new CubicCurveDraw(p1, pCrtl1, pCrtl2, p2, edge));
-				  
-	              //int size =  this.state.getVertexViewState().getMarkSize();
-	              //byte type = this.state.getVertexViewState().getCtrlType();
-	   	          //ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,cubicCurve.getControlPoint1()));
-	   	          //ctrlptDrawList.add(new MarkDraw (pCrtl2,"",size,(byte)1,type,cubicCurve.getControlPoint2()));
 			  }
 			  else if (shapeCurve instanceof Circle)
 			  {
@@ -538,10 +526,6 @@ public class PrepMeshController implements Controller {
 				  }
 				  Point p0 = InquiryView.getPointTransformed(this.view, circleCurve.getCenter());
 				  circleDrawList.add(new CircleDraw(p0, p1, auxPoints, edge));
-				  
-	              //int size =  this.state.getVertexViewState().getMarkSize();
-	              //byte type = this.state.getVertexViewState().getCtrlType();
-	   	          //ctrlptDrawList.add(new MarkDraw (p0,"",size,(byte)1,type,circleCurve.getCenter()));
 			  }
 			  else if (shapeCurve instanceof Arc)
 			  {
@@ -556,12 +540,6 @@ public class PrepMeshController implements Controller {
 				  }
 				  Point pc  = InquiryView.getPointTransformed(this.view, arcCurve.getCenter());
 				  arcDrawList.add(new ArcDraw(pc, p1, p2, auxPoints, edge));
-
-	              //int size =  this.state.getVertexViewState().getMarkSize();
-	              //byte type = this.state.getVertexViewState().getCtrlType();
-	   	          //ctrlptDrawList.add(new MarkDraw (pc,"",size,(byte)1,type,arcCurve.getCenter()));
-	   	          //Point aux  = InquiryView.getPointTransformed(this.view, arcCurve.getAuxiliarPoint());
-	   	          //ctrlptDrawList.add(new MarkDraw (aux,"",size,(byte)1,type,arcCurve.getAuxiliarPoint()));
 			  }
 			  else
 			  {
@@ -599,10 +577,10 @@ public class PrepMeshController implements Controller {
 		  }
       }
       
-      baricenter = new Vertex();
-      baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
-      IPoint3d p3d = baricenter.getCoords();
-      this.baricenter.setCoords(InquiryView.getPoint3dTransformed(view, p3d));  
+      barycenter = new Vertex();
+      barycenter = this.computeBarycenter();
+      IPoint3d p3d = barycenter.getCoords();
+      this.barycenter.setCoords(InquiryView.getPoint3dTransformed(view, p3d));  
       
     }// end Compose
     
@@ -611,13 +589,12 @@ public class PrepMeshController implements Controller {
 
 //  ****************************************************************************
     
-    /** Sets the model and calculates its baricenter. */
+    /** Sets the model and calculates its barycenter. */
     public void setModel(GeoPrepModel mdl)
     {
-        this.model = mdl;
-		PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-		baricenter = new Vertex();
-    	baricenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
+    	this.model = mdl;
+		barycenter = new Vertex();
+    	barycenter = this.computeBarycenter();
     }
     
 //  ****************************************************************************
@@ -630,105 +607,105 @@ public class PrepMeshController implements Controller {
     
 //  ****************************************************************************
     
-//    /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
-//    public void renumElements()
-//    {
-//    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
-//    	int cont;
-//    	
-//    	
-//    	// Renumerate Vertex
-//    	Vertex v;
-//    	cont = 1;
-//    	ListIterator itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
-//    	while (itrV.hasNext())
-//    	{
-//    		v = (Vertex)itrV.next();
-//    		v.setId("" + cont);
-//    		cont++;
-//    	}
-//    		
-//    	
-//    	// Renumerate Edges
-//    	Edge edge;
-//    	cont = 1;
-//    	ListIterator itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
-//    	while (itrE.hasNext())
-//    	{
-//    		edge = (Edge)itrE.next();
-//    		edge.setId("" + cont);
-//			edge.getLeftHalfEdge().setId("he" + cont + "L");
-//			edge.getRightHalfEdge().setId("he" + cont + "R");
-//    		cont++;
-//    	}
-//    	
-//    	// Renumerate Faces
-//    	Face face;
-//    	cont = 1;
-//    	ListIterator itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
-//    	while (itrF.hasNext())
-//    	{
-//    		face = (Face)itrF.next();
-//    		face.setIndex("F" + cont);
-//    		cont++;
-//    	}    	
-//    }    
-//    
-////  ****************************************************************************
-//    
-//    /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
-//    public void renumerate(Object obj)
-//    {
-//    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
-//    	int cont;
-//    	
-//    	
-//    	// Renumerate Vertex
-//    	if (obj instanceof Vertex)
-//    	{
-//    		Vertex v;
-//    		cont = 1;
-//    		ListIterator itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
-//    		while (itrV.hasNext())
-//    		{
-//    			v = (Vertex)itrV.next();
-//    			v.setId("" + cont);
-//    			cont++;
-//    		}
-//    	}
-//    		
-//    	
-//    	// Renumerate Edges
-//    	if (obj instanceof Edge)
-//    	{
-//    		Edge edge;
-//    		cont = 1;
-//    		ListIterator itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
-//    		while (itrE.hasNext())
-//    		{
-//    			edge = (Edge)itrE.next();
-//    			edge.setId("" + cont);
-//    			edge.getLeftHalfEdge().setId("he" + cont + "L");
-//    			edge.getRightHalfEdge().setId("he" + cont + "R");
-//    			cont++;
-//    		}
-//    	}
-//    	
-//    	// Renumerate Face
-//    	if (obj instanceof Face)
-//    	{
-//    		Face face;
-//    		cont = 1;
-//    		ListIterator itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
-//    		while (itrF.hasNext())
-//    		{
-//    			face = (Face)itrF.next();
-//    			face.setIndex("F" + cont);
-//    			cont++;
-//    		}
-//    	}    	
-//
-//    }
+    /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
+    public void renumElements()
+    {
+    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
+    	int cont;
+    	
+    	
+    	// Renumerate Vertex
+    	Vertex v;
+    	cont = 1;
+    	ListIterator itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+    	while (itrV.hasNext())
+    	{
+    		v = (Vertex)itrV.next();
+    		v.setId("" + cont);
+    		cont++;
+    	}
+    		
+    	
+    	// Renumerate Edges
+    	Edge edge;
+    	cont = 1;
+    	ListIterator itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+    	while (itrE.hasNext())
+    	{
+    		edge = (Edge)itrE.next();
+    		edge.setId("" + cont);
+			edge.getLeftHalfEdge().setId("he" + cont + "L");
+			edge.getRightHalfEdge().setId("he" + cont + "R");
+    		cont++;
+    	}
+    	
+    	// Renumerate Faces
+    	Face face;
+    	cont = 1;
+    	ListIterator itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+    	while (itrF.hasNext())
+    	{
+    		face = (Face)itrF.next();
+    		face.setIndex("F" + cont);
+    		cont++;
+    	}    	
+    }    
+    
+//  ****************************************************************************
+    
+    /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
+    public void renumerate(Object obj)
+    {
+    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)model.getDataStructure();
+    	int cont;
+    	
+    	
+    	// Renumerate Vertex
+    	if (obj instanceof Vertex)
+    	{
+    		Vertex v;
+    		cont = 1;
+    		ListIterator itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+    		while (itrV.hasNext())
+    		{
+    			v = (Vertex)itrV.next();
+    			v.setId("" + cont);
+    			cont++;
+    		}
+    	}
+    		
+    	
+    	// Renumerate Edges
+    	if (obj instanceof Edge)
+    	{
+    		Edge edge;
+    		cont = 1;
+    		ListIterator itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+    		while (itrE.hasNext())
+    		{
+    			edge = (Edge)itrE.next();
+    			edge.setId("" + cont);
+    			edge.getLeftHalfEdge().setId("he" + cont + "L");
+    			edge.getRightHalfEdge().setId("he" + cont + "R");
+    			cont++;
+    		}
+    	}
+    	
+    	// Renumerate Face
+    	if (obj instanceof Face)
+    	{
+    		Face face;
+    		cont = 1;
+    		ListIterator itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+    		while (itrF.hasNext())
+    		{
+    			face = (Face)itrF.next();
+    			face.setIndex("F" + cont);
+    			cont++;
+    		}
+    	}    	
+
+    }
     
 //  ****************************************************************************  
     
@@ -757,60 +734,9 @@ public class PrepMeshController implements Controller {
     
     /** Verify if the model already contains one point 2d. */
     public boolean contains(Point2D p2d)
-    {
-//        Point p = view.getDrawingArea().getViewPoint(p2d);
-//        Draw draw;
-//		
-//        ListIterator pts = pointsDrawList.listIterator();
-//        while(pts.hasNext()) {
-//            draw = (Draw)pts.next();
-//            if (draw.contains(p))
-//            {
-//                return true;
-//            }
-//        }
-//        
-//        ListIterator lns = linesDrawList.listIterator();
-//        while(lns.hasNext()) {
-//            draw = (Draw)lns.next();
-//            if (draw.contains(p))
-//            {
-//                return true;
-//            }
-//        }
-//        
-//        ListIterator fcs = facesDrawList.listIterator();
-//        while(fcs.hasNext()) {
-//            draw = (Draw)fcs.next();
-//            if (draw.contains(p))
-//            {
-//                return true;
-//            }
-//        }        
-        
+    { 
 		return false;
     }
-    
-//  ****************************************************************************
-    
-//    /** Verify if the model already contains a vertex with the 3d point. */
-//    public Vertex searchVertex(IPoint3d p3d)
-//    { 	
-//    	IPoint3d pt;
-//        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-//        ListIterator itr = plnSub.getVertexList().listIterator();
-//        while(itr.hasNext())
-//        {
-//        	Vertex v = (Vertex)itr.next();
-//            pt = v.getCoords();
-//            if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
-//            {
-//            	return v;
-//            }
-//        }
-//        
-//        return null;
-//    }    
         
 //  ****************************************************************************
     
@@ -952,30 +878,6 @@ public class PrepMeshController implements Controller {
         		}
         	}
         }// selection vertex 
-        
-        
-//        ListIterator ctr = ctrlptDrawList.listIterator();
-//        while(ctr.hasNext()) 
-//        {
-//            draw = (Draw)ctr.next();
-//            if (draw.contains(p))
-//            { 
-//                if (draw.isSelected())
-//                {
-//                    draw.setSelected(false);
-//                    index = selections.indexOf(draw.getRepresents());
-//                    selections.remove(index);
-//                    return;
-//                }
-//                else
-//                {
-//                    draw.setSelected(true);
-//                    selections.add(draw.getRepresents());
-//                    return;
-//                }
-//            }
-//        }       
-        
         
         if (state.getEdgeViewState().isSelectable())
         {
@@ -1144,7 +1046,7 @@ public class PrepMeshController implements Controller {
     		}
     	}
     }
-    
+
 //  ****************************************************************************
        
     /** All objects are selected. */
@@ -1158,17 +1060,7 @@ public class PrepMeshController implements Controller {
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		} 
-		
-		
-//    	ListIterator it_ctr = ctrlptDrawList.listIterator();
-//		while(it_ctr.hasNext())
-//		{
-//			draw = (Draw)it_ctr.next();
-//			draw.setSelected(true);
-//			selections.add(draw.getRepresents());
-//		}
-		
-		
+
 		ListIterator<Draw> it_lns = linesDrawList.listIterator();
 		while(it_lns.hasNext())
 		{
@@ -1224,6 +1116,84 @@ public class PrepMeshController implements Controller {
     
 //  ****************************************************************************
     
+    /** Select only all edges. */
+    public void selectAllEdges()
+    {
+    	Draw draw;
+		ListIterator<Draw> lns = linesDrawList.listIterator();
+		while(lns.hasNext())
+		{
+			draw = lns.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}
+		
+		ListIterator<Draw> it_qds = quadsDrawList.listIterator();
+		while(it_qds.hasNext())
+		{
+			draw = it_qds.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}
+		
+		
+		ListIterator<Draw> it_cbs = cubicsDrawList.listIterator();
+		while(it_cbs.hasNext())
+		{
+			draw = it_cbs.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}
+		
+		ListIterator<Draw> it_cir = circleDrawList.listIterator();
+		while(it_cir.hasNext())
+		{
+			draw = it_cir.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}
+		
+		ListIterator<Draw> it_arc = arcDrawList.listIterator();
+		while(it_arc.hasNext())
+		{
+			draw = it_arc.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}		
+    } 
+    
+//  ****************************************************************************
+    
+    /** Select only all vertex. */
+    public void selectAllVertex()
+    {
+    	Draw draw;
+    	ListIterator<Draw> pts = pointsDrawList.listIterator();
+		while(pts.hasNext())
+		{
+			draw = pts.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}  
+    } 
+    
+//  ****************************************************************************
+    
+    /** Select only all faces. */
+    public void selectAllFaces()
+    {
+    	Draw draw;
+    	ListIterator<Draw> fcs = facesDrawList.listIterator();
+		while(fcs.hasNext())
+		{
+			draw = fcs.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}  
+    }                
+    
+//  ****************************************************************************
+    
     /** Remove the selection marks */
     public void unSelectAll()
     {
@@ -1234,16 +1204,8 @@ public class PrepMeshController implements Controller {
 			draw = pts.next();
 			draw.setSelected(false);
 		} 
-		
-		
-//    	ListIterator ctr = ctrlptDrawList.listIterator();
-//		while(ctr.hasNext())
-//		{
-//			draw = (Draw)ctr.next();
-//			draw.setSelected(false);
-//		}
-		
-		
+
+
 		ListIterator<Draw> lns = linesDrawList.listIterator();
 		while(lns.hasNext()) {
 			draw = lns.next();
@@ -1483,33 +1445,26 @@ public class PrepMeshController implements Controller {
     }
     
 //	****************************************************************************	
+		
+	/** Return the barycenter variable . */
+	public Vertex getBarycenter() 
+	{
+		return barycenter;
+	}
 	
-	/** Return the variable baricenter. */
-	public Vertex getBaricenter() 
-	{				
-    	return baricenter;
+	/** Compute the model barycenter from the vertex list. */
+	public Vertex computeBarycenter() 
+	{
+		PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+		this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
+		return this.barycenter;
 	}
 
-
-@Override
-public Vertex computeBarycenter() {
-	// TODO Auto-generated method stub
-	return null;
-}
-
-
-@Override
-public Vertex getBarycenter() {
-	// TODO Auto-generated method stub
-	return null;
-}
-
-
-@Override
-public void setBarycenter(Vertex arg0) {
-	// TODO Auto-generated method stub
-	
-}
+	/** Sets the barycenter variable. */
+	public void setBarycenter(Vertex barycenter) 
+	{
+		this.barycenter = barycenter;
+	}
 
 
 

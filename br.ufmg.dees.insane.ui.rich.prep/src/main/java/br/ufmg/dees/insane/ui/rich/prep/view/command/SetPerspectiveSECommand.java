@@ -66,7 +66,7 @@ public class SetPerspectiveSECommand implements Command {
     	PrepGeoController controller = (PrepGeoController)intFrame.getView().getController();
     	PrepViewState viewState = (PrepViewState)intFrame.getView().getViewState();
 
-    	Vertex baricenter = controller.getBaricenter();
+    	Vertex baricenter = controller.computeBarycenter();
     	
     	double t1 = baricenter.getCoords().x;
     	double t2 = baricenter.getCoords().y;

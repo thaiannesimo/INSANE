@@ -69,7 +69,7 @@ public class SetPerspectiveSECommand implements Command {
     	PrepMeshController controller = (PrepMeshController)intFrame.getView().getController();
     	MeshViewState viewState = (MeshViewState)intFrame.getView().getViewState();
 
-    	Vertex baricenter = controller.getBaricenter();
+    	Vertex baricenter = controller.computeBarycenter();
     	
     	double t1 = baricenter.getCoords().x;
     	double t2 = baricenter.getCoords().y;
