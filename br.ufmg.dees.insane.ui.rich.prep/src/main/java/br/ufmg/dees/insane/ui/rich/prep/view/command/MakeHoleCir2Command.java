@@ -124,6 +124,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 			// {"cmdMakeHole_msg15", "Furo Circular: indique o raio."},
 			frame.getStatusBar().addText(bundle.getString("cmdMakeHole_msg15"));
 			
+			workPlane = 1;
 	    	if (intFrame.isKeyboardOn())
 	    	{
 	    		DrawCircleDialog dlg = new DrawCircleDialog(frame);

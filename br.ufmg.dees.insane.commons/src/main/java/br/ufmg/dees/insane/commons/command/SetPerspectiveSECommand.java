@@ -23,30 +23,29 @@
 * along with this program; if not, write to the Free Software
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
-package br.ufmg.dees.insane.ui.rich.mesh.view.command;
+package br.ufmg.dees.insane.commons.command;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
-import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
 /** 
  * This class is used to aplly a geometric transformation over the elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque.
  * @since 04/08/2007
- * @version 04/08/2007
+ * @version 15/08/2007
  */
 public class SetPerspectiveSECommand implements Command {
     
-    private InternalInterfaceMesh intFrame;
+    private InternalInterface intFrame;
     private InsaneInterface frame;
     
 //  ****************************************************************************
@@ -54,7 +53,7 @@ public class SetPerspectiveSECommand implements Command {
     /**
      * Sets a Axonometric Projection (angle 1: -45,  angle 2: 35.26).
      */
-    public SetPerspectiveSECommand(InternalInterfaceMesh parent)
+    public SetPerspectiveSECommand(InternalInterface parent)
     {
         this.intFrame = parent;
     }
@@ -66,8 +65,8 @@ public class SetPerspectiveSECommand implements Command {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
 
-    	PrepMeshController controller = (PrepMeshController)intFrame.getView().getController();
-    	MeshViewState viewState = (MeshViewState)intFrame.getView().getViewState();
+    	Controller controller = (Controller)intFrame.getView().getController();
+    	ViewState viewState = (ViewState)intFrame.getView().getViewState();
 
     	Vertex baricenter = controller.computeBarycenter();
     	
@@ -91,7 +90,6 @@ public class SetPerspectiveSECommand implements Command {
     	viewState.setSnap(false);
     	intFrame.getView().getDrawingArea().setSnap(false);
     	frame.getStatusBar().setStateButtons();		
-    	((MeshViewState)intFrame.getView().getViewState()).setIdLastTransform(" Last transform: Projection [ SE ].");
     }
     
 	
