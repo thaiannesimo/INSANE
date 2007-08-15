@@ -33,14 +33,73 @@ import br.ufmg.dees.insane.util.IVector;
 public class Microplane {
 	
 	/** The components of normal vector to microplane.*/
-	double n1,n2,n3;
+	double n1,n2,n3, wgt;
 	
 	/** The number of this microplane.*/
 	private int label;
 	
+	double[][] mtrx21 = new double[21][4];{
+	mtrx21[0][0] = 1.000000000000;   mtrx21[0][1] =0.000000000000;  mtrx21[0][2] =0.000000000000;  mtrx21[0][3] =0.0265214244093;
+	mtrx21[1][0] = 0.000000000000;   mtrx21[1][1] =1.000000000000;  mtrx21[1][2] =0.000000000000;  mtrx21[1][3] =0.0265214244093;
+	mtrx21[2][0] = 0.000000000000;   mtrx21[2][1] =0.000000000000;  mtrx21[2][2] =1.000000000000;  mtrx21[2][3] =0.0265214244093;
+	mtrx21[3][0] = 0.707106781187;   mtrx21[3][1] =0.707106781187;  mtrx21[3][2] =0.000000000000;  mtrx21[3][3] =0.0199301476312;
+	mtrx21[4][0] = 0.707106781187;   mtrx21[4][1] =-0.707106781187; mtrx21[4][2] =0.000000000000;  mtrx21[4][3] =0.0199301476312;
+	mtrx21[5][0] = 0.707106781187;   mtrx21[5][1] =0.000000000000;  mtrx21[5][2] =0.707106781187;  mtrx21[5][3] =0.0199301476312;
+	mtrx21[6][0] = 0.707106781187;   mtrx21[6][1] =0.000000000000;  mtrx21[6][2] =-0.707106781187; mtrx21[6][3] =0.0199301476312;
+	mtrx21[7][0] = 0.000000000000;   mtrx21[7][1] =0.707106781187;  mtrx21[7][2] =0.707106781187;  mtrx21[7][3] =0.0199301476312;
+	mtrx21[8][0] = 0.000000000000;   mtrx21[8][1] =0.707106781187;  mtrx21[8][2] =-0.707106781187; mtrx21[8][3] =0.0199301476312;
+	mtrx21[9][0] = 0.387907304067;   mtrx21[9][1] =0.387907304067;  mtrx21[9][2] =0.836095596749;  mtrx21[9][3] =0.0250712367487;
+	mtrx21[10][0] = 0.387907304067;  mtrx21[10][1] =0.387907304067; mtrx21[10][2] =-0.836095596749;mtrx21[10][3] =0.0250712367487;
+	mtrx21[11][0] = 0.387907304067;  mtrx21[11][1] =-0.387907304067;mtrx21[11][2] =0.836095596749; mtrx21[11][3] =0.0250712367487;
+	mtrx21[12][0] = 0.387907304067;  mtrx21[12][1] =-0.387907304067;mtrx21[12][2] =-0.836095596749;mtrx21[12][3] =0.0250712367487;
+	mtrx21[13][0] = 0.387907304067;  mtrx21[13][1] =0.836095596749; mtrx21[13][2] =0.387907304067; mtrx21[13][3] =0.0250712367487;
+	mtrx21[14][0] = 0.387907304067;  mtrx21[14][1] =0.836095596749; mtrx21[14][2] =-0.387907304067;mtrx21[14][3] =0.0250712367487;
+	mtrx21[15][0] = 0.387907304067;  mtrx21[15][1] =-0.836095596749;mtrx21[15][2] =0.387907304067; mtrx21[15][3] =0.0250712367487;
+	mtrx21[16][0] = 0.387907304067;  mtrx21[16][1] =-0.836095596749;mtrx21[16][2] =-0.387907304067;mtrx21[16][3] =0.0250712367487;
+	mtrx21[17][0] = 0.836095596749;  mtrx21[17][1] =0.387907304067; mtrx21[17][2] =0.387907304067; mtrx21[17][3] =0.0250712367487;
+	mtrx21[18][0] = 0.836095596749;  mtrx21[18][1] =0.387907304067; mtrx21[18][2] =-0.387907304067;mtrx21[18][3] =0.0250712367487;
+	mtrx21[19][0] = 0.836095596749;  mtrx21[19][1] =-0.387907304067;mtrx21[19][2] =0.387907304067; mtrx21[19][3] =0.0250712367487;
+	mtrx21[20][0] = 0.836095596749;  mtrx21[20][1] =-0.387907304067;mtrx21[20][2] =-0.387907304067;mtrx21[20][3] =0.0250712367487;}
+	
+	double[][] mtrx33 = new double[33][4];{
+    mtrx33[0][0] = 1.000000000000;   mtrx33[0][1] =0.000000000000;  mtrx33[0][2] =0.000000000000;  mtrx33[0][3] =0.0098535399343;
+    mtrx33[1][0] = 0.000000000000;   mtrx33[1][1] =1.000000000000;  mtrx33[1][2] =0.000000000000;  mtrx33[1][3] =0.0098535399343;
+    mtrx33[2][0] = 0.000000000000;   mtrx33[2][1] =0.000000000000;  mtrx33[2][2] =1.000000000000;  mtrx33[2][3] =0.0098535399343;
+    mtrx33[3][0] = 0.707106781187;   mtrx33[3][1] =0.707106781187;  mtrx33[3][2] =0.000000000000;  mtrx33[3][3] =0.0162969685886;
+    mtrx33[4][0] = 0.707106781187;   mtrx33[4][1] =-0.707106781187; mtrx33[4][2] =0.000000000000;  mtrx33[4][3] =0.0162969685886;
+    mtrx33[5][0] = 0.707106781187;   mtrx33[5][1] =0.000000000000;  mtrx33[5][2] =0.707106781187;  mtrx33[5][3] =0.0162969685886;
+    mtrx33[6][0] = 0.707106781187;   mtrx33[6][1] =0.000000000000;  mtrx33[6][2] =-0.707106781187; mtrx33[6][3] =0.0162969685886;
+    mtrx33[7][0] = 0.000000000000;   mtrx33[7][1] =0.707106781187;  mtrx33[7][2] =0.707106781187;  mtrx33[7][3] =0.0162969685886;
+    mtrx33[8][0] = 0.000000000000;   mtrx33[8][1] =0.707106781187;  mtrx33[8][2] =-0.707106781187; mtrx33[8][3] =0.0162969685886;
+    mtrx33[9][0] = 0.933898956394;   mtrx33[9][1] =0.357537045978;  mtrx33[9][2] =0.000000000000;  mtrx33[9][3] =0.0134788844008;
+    mtrx33[10][0] = 0.933898956394;  mtrx33[10][1] =-0.357537045978;mtrx33[10][2] =0.000000000000; mtrx33[10][3] =0.0134788844008;
+    mtrx33[11][0] = 0.357537045978;  mtrx33[11][1] =0.933898956394; mtrx33[11][2] =0.000000000000; mtrx33[11][3] =0.0134788844008;
+    mtrx33[12][0] = 0.357537045978;  mtrx33[12][1] =-0.933898956394;mtrx33[12][2] =0.000000000000; mtrx33[12][3] =0.0134788844008;
+    mtrx33[13][0] = 0.933898956394;  mtrx33[13][1] =0.000000000000; mtrx33[13][2] =0.357537045978; mtrx33[13][3] =0.0134788844008;
+    mtrx33[14][0] = 0.933898956394;  mtrx33[14][1] =0.000000000000; mtrx33[14][2] =-0.357537045978;mtrx33[14][3] =0.0134788844008;
+    mtrx33[15][0] = 0.357537045978;  mtrx33[15][1] =0.000000000000; mtrx33[15][2] =0.933898956394; mtrx33[15][3] =0.0134788844008;
+    mtrx33[16][0] = 0.357537045978;  mtrx33[16][1] =0.000000000000; mtrx33[16][2] =-0.933898956394;mtrx33[16][3] =0.0134788844008;
+    mtrx33[17][0] = 0.000000000000;  mtrx33[17][1] =0.933898956394; mtrx33[17][2] =0.357537045978; mtrx33[17][3] =0.0134788844008;
+    mtrx33[18][0] = 0.000000000000;  mtrx33[18][1] =0.933898956394; mtrx33[18][2] =-0.357537045978;mtrx33[18][3] =0.0134788844008;
+    mtrx33[19][0] = 0.000000000000;  mtrx33[19][1] =0.357537045978; mtrx33[19][2] =0.933898956394; mtrx33[19][3] =0.0134788844008;
+    mtrx33[20][0] = 0.000000000000;  mtrx33[20][1] =0.357537045978; mtrx33[20][2] =-0.933898956394;mtrx33[20][3] =0.0134788844008;
+    mtrx33[21][0] = 0.437263676092;  mtrx33[21][1] =0.437263676092; mtrx33[21][2] =0.785875915868; mtrx33[21][3] =0.0175759912988;
+    mtrx33[22][0] = 0.437263676092;  mtrx33[22][1] =0.437263676092; mtrx33[22][2] =-0.785875915868;mtrx33[22][3] =0.0175759912988;
+    mtrx33[23][0] = 0.437263676092;  mtrx33[23][1] =-0.437263676092;mtrx33[23][2] =0.785875915868; mtrx33[23][3] =0.0175759912988;
+    mtrx33[24][0] = 0.437263676092;  mtrx33[24][1] =-0.437263676092;mtrx33[24][2] =-0.785875915868;mtrx33[24][3] =0.0175759912988;
+    mtrx33[25][0] = 0.437263676092;  mtrx33[25][1] =0.785875915868; mtrx33[25][2] =0.437263676092; mtrx33[25][3] =0.0175759912988;
+    mtrx33[26][0] = 0.437263676092;  mtrx33[26][1] =0.785875915868; mtrx33[26][2] =-0.437263676092;mtrx33[26][3] =0.0175759912988;
+    mtrx33[27][0] = 0.437263676092;  mtrx33[27][1] =-0.785875915868;mtrx33[27][2] =0.437263676092; mtrx33[27][3] =0.0175759912988;
+    mtrx33[28][0] = 0.437263676092;  mtrx33[28][1] =-0.785875915868;mtrx33[28][2] =-0.437263676092;mtrx33[28][3] =0.0175759912988;
+    mtrx33[29][0] = 0.785875915868;  mtrx33[29][1] =0.437263676092; mtrx33[29][2] =0.437263676092; mtrx33[29][3] =0.0175759912988;
+    mtrx33[30][0] = 0.785875915868;  mtrx33[30][1] =0.437263676092; mtrx33[30][2] =-0.437263676092;mtrx33[30][3] =0.0175759912988;
+    mtrx33[31][0] = 0.785875915868;  mtrx33[31][1] =-0.437263676092;mtrx33[31][2] =0.437263676092; mtrx33[31][3] =0.0175759912988;
+    mtrx33[32][0] = 0.785875915868;  mtrx33[32][1] =-0.437263676092;mtrx33[32][2] =-0.437263676092;mtrx33[32][3] =0.0175759912988;}
+	
 	/**Constructs a Microplane Constitutive Model.*/    
     public Microplane()
     {
+    	
     }
     
     /** Returns the number of this microplane.
@@ -131,23 +190,21 @@ public class Microplane {
     	return D;
     }
     
-    /** Returns the tangential projection tensor.
-     * @return The tangential projection tensor.
+    /** Returns the result of multiplying the tangential projection tensor with stress tensor.
+     * @return The result of multiplying the tangential projection tensor with stress tensor.
      */
-    public IMatrix getT(){
-    	IMatrix T = new IMatrix(3,3);         	
-    	T.setElement(0, 0, (this.n1 - this.n1 * this.n1 * this.n1) - this.n1 * this.n1 * this.n2 - this.n1 * this.n1 * this.n3);
-    	T.setElement(0, 1, 0.5 * (this.n2 - 2.0*this.n1 * this.n2 * this.n1) + 0.5 * (this.n1 - 2.0*this.n1 * this.n2 * this.n2) - this.n1 * this.n2 * this.n3);
-    	T.setElement(0, 2, 0.5 * (this.n3 - 2.0*this.n1 * this.n3 * this.n1) - this.n1 * this.n3 * this.n2 + 0.5 * (this.n1 - 2.0*this.n1 * this.n3 * this.n3));    	
-    	T.setElement(1, 0, 0.5 * (this.n2 - 2.0*this.n2 * this.n1 * this.n1) + 0.5 * (this.n1 - 2.0*this.n2 * this.n1 * this.n2) - this.n2 * this.n1 * this.n3);
-    	T.setElement(1, 1, - this.n2 * this.n2 * this.n1 + (this.n2 - this.n2 * this.n2 * this.n2) - this.n2 * this.n2 * this.n3);
-    	T.setElement(1, 2, - this.n2 * this.n3 * this.n1 + 0.5 * (this.n3 - 2.0*this.n2 * this.n3 * this.n2) + 0.5 * (this.n2 - 2.0*this.n2 * this.n3 * this.n3));    	
-    	T.setElement(2, 0, 0.5 * (this.n3 - 2.0*this.n3 * this.n1 * this.n1) - this.n3 * this.n1 * this.n2 + 0.5 * (this.n1 - 2.0*this.n3 * this.n1 * this.n3));
-    	T.setElement(2, 1, - this.n3 * this.n2 * this.n1 + 0.5 * (this.n3 - 2.0*this.n3 * this.n2 * this.n2) + 0.5 * (this.n2 - 2.0*this.n3 * this.n2 * this.n3));
-    	T.setElement(2, 2, - this.n3 * this.n3 * this.n1 - this.n3 * this.n3 * this.n2 + (this.n3 - this.n3 * this.n3 * this.n3));
-    	return T;
+    public IMatrix getTmulStress(IVector e, AnalysisModel am, Material mat){
+    	IMatrix TmulStress = new IMatrix(3,3);         	
+    	TmulStress.setElement(0, 0, (this.n1 - this.n1 * this.n1 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (-this.n1 * this.n1 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (-this.n1 * this.n1 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(0, 1, (0.5 * (this.n2 - 2.0*this.n1 * this.n2 * this.n1))*this.getTanDef(e, am, mat).getElement(0) + (0.5 * (this.n1 - 2.0*this.n1 * this.n2 * this.n2))*this.getTanDef(e, am, mat).getElement(1) + (-this.n1 * this.n2 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(0, 2, (0.5 * (this.n3 - 2.0*this.n1 * this.n3 * this.n1))*this.getTanDef(e, am, mat).getElement(0) +  (-this.n1 * this.n3 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (0.5 * (this.n1 - 2.0*this.n1 * this.n3 * this.n3))*this.getTanDef(e, am, mat).getElement(2));    	
+    	TmulStress.setElement(1, 0, (0.5 * (this.n2 - 2.0*this.n2 * this.n1 * this.n1))*this.getTanDef(e, am, mat).getElement(0) + (0.5 * (this.n1 - 2.0*this.n2 * this.n1 * this.n2))*this.getTanDef(e, am, mat).getElement(1) + (-this.n2 * this.n1 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(1, 1, (-this.n2 * this.n2 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (this.n2 - this.n2 * this.n2 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (-this.n2 * this.n2 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(1, 2, (-this.n2 * this.n3 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (0.5 * (this.n3 - 2.0*this.n2 * this.n3 * this.n2))*this.getTanDef(e, am, mat).getElement(1) + (0.5 * (this.n2 - 2.0*this.n2 * this.n3 * this.n3))*this.getTanDef(e, am, mat).getElement(2));    	
+    	TmulStress.setElement(2, 0, (0.5 * (this.n3 - 2.0*this.n3 * this.n1 * this.n1))*this.getTanDef(e, am, mat).getElement(0) + (-this.n3 * this.n1 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (0.5 * (this.n1 - 2.0*this.n3 * this.n1 * this.n3))*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(2, 1, (-this.n3 * this.n2 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (0.5 * (this.n3 - 2.0*this.n3 * this.n2 * this.n2))*this.getTanDef(e, am, mat).getElement(1) + (0.5 * (this.n2 - 2.0*this.n3 * this.n2 * this.n3))*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(2, 2, (-this.n3 * this.n3 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (-this.n3 * this.n3 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (this.n3 - this.n3 * this.n3 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
+    	return TmulStress;
     }
-    
-    
 
 }

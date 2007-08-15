@@ -77,7 +77,7 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
         cv.put(this.VOL_ENERGY, new Double(0.0)); // verificar a dimensao dessas variaveis
         cv.put(this.DEV_ENERGY, new Double(0.0));
         cv.put(this.SHEAR_ENERGY, new Double(0.0));
-        cv.put(this.MICROPLANES, new Microplane());
+        cv.put(this.MICROPLANE, new Microplane());
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
@@ -115,41 +115,41 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#volLoadFunction(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, double)
      */
     public double volLoadFunction(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, double dv){
-       double fv = this.getEvSec(((Microplane)(mp.get(this.MICROPLANES))).getVolDef(e, am, mat), mat) - dv;
+       double fv = this.getEvSec(((Double)mp.get(this.VOL_DAMAGE_MULTIPLIER)).doubleValue(), mat) - dv;
        return fv;
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#devLoadFunction(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, double)
      */
     public double devLoadFunction(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, double dd){
-       double fd = this.getEdSec(((Microplane)(mp.get(this.MICROPLANES))).getDevDef(e, am, mat), mat) - dd;
+       double fd = this.getEdSec(((Microplane)(mp.get(this.MICROPLANE))).getDevDef(e, am, mat), mat) - dd;
        return fd;
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#shearLoadFunction(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, double)
      */
     public double shearLoadFunction(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, double dt){
-       double fs = this.getEtSec(((Microplane)(mp.get(this.MICROPLANES))).getTanDef(e, am, mat), mat) - dt;
+       double fs = this.getEtSec(((Double)mp.get(this.SHEAR_DAMAGE_MULTIPLIER)).doubleValue(), mat) - dt;
        return fs;
     } 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#volInitialStress(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    protected double volInitialStress(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp){
-    	return ((Microplane)(mp.get(this.MICROPLANES))).getVolDef(e, am, mat) * this.getEvo(mat) ;
+    protected double volStress(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp){
+    	return ((Microplane)(mp.get(this.MICROPLANE))).getVolDef(e, am, mat) * this.getEvo(mat) ;
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#devInitialStress(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    protected double devInitialStress(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp){
-    	return ((Microplane)(mp.get(this.MICROPLANES))).getDevDef(e, am, mat) * this.getEdo(mat);
+    protected double devStress(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp){
+    	return ((Microplane)(mp.get(this.MICROPLANE))).getDevDef(e, am, mat) * this.getEdo(mat);
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#shearInitialStress(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
      */
-    protected IVector shearInitialStress(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp){
+    protected IVector shearStress(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp){
     	IVector shearInitialStress = new IVector(3);
-    	shearInitialStress.scale(this.getEvo(mat),((Microplane)(mp.get(this.MICROPLANES))).getTanDef(e, am, mat));
+    	shearInitialStress.scale(this.getEto(mat),((Microplane)(mp.get(this.MICROPLANE))).getTanDef(e, am, mat));
     	return shearInitialStress;
     }
     /* (non-Javadoc)
@@ -194,11 +194,10 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#shearDamageGrad(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public double shearDamageGrad(IVector es, Material mat) {
+    public double shearDamageGrad(double es, Material mat) {
     	double shearGrad = 0.0;
-    	double  gama = Math.sqrt(es.getElement(0) * es.getElement(0) + es.getElement(1) * es.getElement(1) + es.getElement(2) * es.getElement(2));     
-    	double A = Math.pow(gama/mat.getMaterialValues(((Kuhl)(mat)).a3).doubleValue(),mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue());
-    	shearGrad = Math.exp(-A)* Math.pow(1.0/mat.getMaterialValues(((Kuhl)(mat)).a3).doubleValue(),mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue()) * Math.pow(gama,mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue()-1.0) * mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue();
+    	double A = Math.pow(es/mat.getMaterialValues(((Kuhl)(mat)).a3).doubleValue(),mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue());
+    	shearGrad = Math.exp(-A)* Math.pow(1.0/mat.getMaterialValues(((Kuhl)(mat)).a3).doubleValue(),mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue()) * Math.pow(es,mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue()-1.0) * mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue();
 		return shearGrad;
     }
     /* (non-Javadoc)
@@ -265,10 +264,9 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
 	/** Returns the tangential tangent module.
      * @return The tangential tangent module.
      */
-	public double getEtTan(IVector es, Material mat) {
+	public double getEtTan(double es, Material mat) {
 		double EtTan=0.0;
-		double  gama = Math.sqrt(es.getElement(0) * es.getElement(0) + es.getElement(1) * es.getElement(1) + es.getElement(2) * es.getElement(2));     
-		double A = Math.pow(gama/mat.getMaterialValues(((Kuhl)(mat)).a3).doubleValue(),mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue());
+		double A = Math.pow(es/mat.getMaterialValues(((Kuhl)(mat)).a3).doubleValue(),mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue());
 		EtTan = this.getEto(mat) * (Math.exp(-A) - Math.exp(-A) * A * mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue()); 	
         return EtTan;
     }
@@ -314,10 +312,9 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
 	/** Returns the tangential secant module.
      * @return The tangential secant module.
      */
-	public double getEtSec(IVector es, Material mat) {
+	public double getEtSec(double es, Material mat) {
 		double EtSec=0.0;
-		double  gama = Math.sqrt(es.getElement(0) * es.getElement(0) + es.getElement(1) * es.getElement(1) + es.getElement(2) * es.getElement(2));     
-		double A = Math.pow(gama/mat.getMaterialValues(((Kuhl)(mat)).a3).doubleValue(),mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue());
+		double A = Math.pow(es/mat.getMaterialValues(((Kuhl)(mat)).a3).doubleValue(),mat.getMaterialValues(((Kuhl)(mat)).p3).doubleValue());
 		EtSec = this.getEto(mat) * Math.exp(-A); 	
         return EtSec;
     }
