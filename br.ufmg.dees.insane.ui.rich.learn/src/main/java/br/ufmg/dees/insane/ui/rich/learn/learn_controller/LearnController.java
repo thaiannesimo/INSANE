@@ -63,7 +63,7 @@ public class LearnController implements Controller{
 	private ArrayList<Composable> composers = new ArrayList<Composable>();
 	private ArrayList<Object> selections = new ArrayList<Object>();
 	
-	private Vertex baricenter; 
+	private Vertex barycenter; 
 	//private InternalInterfaceLearn intFrame;
 	//private GeometricTransformation geoTransform;
 
@@ -102,9 +102,9 @@ public class LearnController implements Controller{
 			Vertex v = new Vertex(""+cont++,node.getPoint());
 			vertices.add(v);
 		}
-		this.baricenter = ComputationalGeometry.barycentre(vertices);
+		this.barycenter = ComputationalGeometry.barycentre(vertices);
 		 
-		return this.baricenter;
+		return this.barycenter;
 	}
 	
 //********************************************************************************************************
@@ -336,14 +336,6 @@ public class LearnController implements Controller{
 		this.view = view;
 	}
 
-	public Vertex getBaricenter() {
-		return baricenter;
-	}
-
-	public void setBaricenter(Vertex baricenter) {
-		this.baricenter = baricenter;
-	}
-	
 	public Composable getComposer(String label){
 		Iterator<Composable> it = this.composers.iterator();
 		while(it.hasNext()){
@@ -368,13 +360,12 @@ public class LearnController implements Controller{
 
 	@Override
 	public Vertex getBarycenter() {
-		// TODO Auto-generated method stub
-		return null;
+		return barycenter;
 	}
 
 	@Override
-	public void setBarycenter(Vertex arg0) {
-		// TODO Auto-generated method stub
+	public void setBarycenter(Vertex barycenter) {
+		this.barycenter = barycenter;
 	}
 	
 //************************************************************************************************************************************

@@ -29,10 +29,15 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.commons.dialogs.OutputTableDialog;
+import javax.swing.BorderFactory;
+import javax.swing.SwingConstants;
+
+import PROVISORIO.MatrixViewTableDialog;
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -50,7 +55,7 @@ import br.ufmg.dees.insane.util.IVector;
 public class MatricialShapeDialog {
 	
 	private InternalInterfaceLearn parent;
-	private OutputTableDialog dlg;
+	private MatrixViewTableDialog dlg;
 	private int ngdl;
 	
 	/**
@@ -61,8 +66,8 @@ public class MatricialShapeDialog {
 	 */
 	public MatricialShapeDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
-		this.ngdl  = (parent.getAssembler().getModel().getNodesList().get(0)).getNumberOfDegreesOfFreedom();
-		this.dlg = new OutputTableDialog("Shape Matrix", ngdl);
+		this.ngdl = (parent.getAssembler().getModel().getNodesList().get(0)).getNumberOfDegreesOfFreedom();
+		this.dlg = new MatrixViewTableDialog("Shape Matrix", ngdl);
 		execute();
     }
 	
@@ -90,11 +95,13 @@ public class MatricialShapeDialog {
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
 			    
-				Double[][] nMatrix = new Double[N.getNumRow()][N.getNumCol()];
-				//double[][] nMatrix = new double[N.getNumRow()][N.getNumCol()];
+				DecimalField[][] nMatrix = new DecimalField[N.getNumRow()][N.getNumCol()];
 				for(int i =0; i< N.getNumRow(); i++){
 					for(int j=0; j<N.getNumCol(); j++){
-						nMatrix[i][j]=  new Double(String.valueOf(formatNumber(N.getElement(i,j))));
+						nMatrix[i][j] = new DecimalField(N.getElement(i,j), 7, formatNumber());
+						nMatrix[i][j].setBorder(BorderFactory.createEmptyBorder());
+						nMatrix[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+						nMatrix[i][j].setEditable(false);
 					}
 				}
 				
@@ -105,14 +112,13 @@ public class MatricialShapeDialog {
 	}
 	
 	//Number Format
-	private double formatNumber(double number){
+	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
         fsym.setDecimalSeparator('.');
         fmt.setDecimalFormatSymbols(fsym);
         fmt.applyPattern("0.000E00");
-        fmt.format(number);
-        return number;
+        return fmt;
 	}
 	
     public int showDialog(){

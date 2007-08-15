@@ -83,12 +83,12 @@ public class UDialog{
 		
         
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
-		IMatrix N;
 		ArrayList<Degeneration> ip = elm.getDegenerations();
 		ListIterator<Degeneration> ipLI = ip.listIterator();
 		
 		while (ipLI.hasNext()){
 			//dialog N
+			IMatrix N;
 			Degeneration deg = ipLI.next();
 			double[] nc = deg.getRepresentation().getNaturalcoords().toDouble();
 			IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
@@ -140,27 +140,6 @@ public class UDialog{
 			dialog.addTab(elm.getLabel()+"->"+deg.getLabel(), f);
 		}
     }
-	
-	
-//*****************************************************************************
-	
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
-	
-//*****************************************************************************
-	
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
-	
-//*****************************************************************************
-	
-	/** Clone method. */
-	@Override
-	public Object clone() {
-		return null;
-	}
 	
 //*****************************************************************************
 	

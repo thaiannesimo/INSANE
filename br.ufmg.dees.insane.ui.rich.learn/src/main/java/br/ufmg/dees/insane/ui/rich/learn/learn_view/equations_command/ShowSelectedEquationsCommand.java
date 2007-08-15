@@ -70,6 +70,8 @@ public class ShowSelectedEquationsCommand implements Command {
     		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
     	}
     	else{
+    		parent.getView().getController().compose();
+    		parent.getView().getDrawingArea().repaint();
     		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoSelectedNodes"));
     		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
     		return;

@@ -27,6 +27,7 @@ package PROVISORIO;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
@@ -77,7 +78,7 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 	}//End of OutputTableDialog
 
 	
-	public void addOutputTable(String name, String[] colNames, JButton[][] cells) {
+	public void addOutputTable(String name, String[] colNames, Component[][] cells) {
 		if(name == null || colNames == null || cells ==null){
 		this.showErrorMessage("Erron in addOutputTable method"
 					+"\nTable Name = "+name
@@ -112,7 +113,7 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 		{
 			JButton button = new JButton(colNames[i]);
 			Dimension d = new Dimension();
-			d.width=110;
+			d.width=77;
 			d.height=25;
 			button.setPreferredSize(d);
 			button.setMaximumSize(d);
@@ -135,7 +136,7 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 		for(int j=0; j < colNames.length; j++)
 		{
 			Dimension d = new Dimension();
-			d.width=110;
+			d.width=90;
 			d.height=25;
 			cells[i][j].setPreferredSize(d);
 			cells[i][j].setMaximumSize(d);
@@ -147,7 +148,7 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 	} //End of addOutputTable
     
 	
-	public void addOutputTable(String name, String[] lineNames, String[] colNames, JButton[][] cells) {
+	public void addOutputTable(String name, String[] lineNames, String[] colNames, Component[][] cells) {
 		if(name == null || colNames == null || lineNames == null || cells ==null){
 		this.showErrorMessage("Erron in addOutputTable method"
 					+"\nTable Name = "+name
@@ -205,7 +206,7 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 		addTab(name, totalPanel);
 	} //End of addOutputTable
 	
-	public void addOutputTable(String name, String[] colNames, ArrayList<JButton> cells) {
+	public void addOutputTable(String name, String[] colNames, ArrayList<Component> cells) {
 		if(name == null || colNames == null || cells ==null){
 		this.showErrorMessage("Erron in addOutputTable method"
 					+"\nTable Name = "+name
@@ -238,10 +239,10 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 		JPanel tablePane = new JPanel();
 		tablePane.setLayout(new GridLayout(nLines,colNames.length,0,0));
 		//for(int i=0; i < nLines; i++)
-		ListIterator<JButton> b = cells.listIterator();
+		ListIterator<Component> b = cells.listIterator();
 		while(b.hasNext()){
-		      JButton but = b.next();
-			  tablePane.add(but);
+			Component but = b.next();
+			tablePane.add(but);
 		}
 		
 		mainPane.add(tablePane);
@@ -301,7 +302,7 @@ public final class MatrixViewTableDialog extends TabbedDialog {
 	    (this.tables.get(table)).setColor(c);
 	}
 	
-	public JButton getCell(String name, int row, int col){
+	public Component getCell(String name, int row, int col){
 	    int table = IndexOf(name);
 	    return (this.tables.get(table)).getCells()[row][col];
 	}

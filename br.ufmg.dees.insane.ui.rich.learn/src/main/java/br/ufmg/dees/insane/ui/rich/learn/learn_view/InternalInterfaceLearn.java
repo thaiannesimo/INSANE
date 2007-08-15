@@ -46,6 +46,9 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetUCo
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetNodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetShowSelectedEquationsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetBMatrixCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetStrainCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_command.SetDMatrixCommand;
 
 // ****************************************************************************
 /**
@@ -69,6 +72,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	
 	private Command setMatricialShapeCmd = new SetMatricialShapeCommand(this);
 	private Command setUCmd = new SetUCommand(this);
+	
+	private Command setBMatrixCmd = new SetBMatrixCommand(this);
+	private Command setStrainCmd = new SetStrainCommand(this);
+	
+	private Command setDMatrixCmd = new SetDMatrixCommand(this) ;
 	
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
@@ -1348,14 +1356,17 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarStrainXDisplacements.setFloatable(true);
   		
 	  	toolBarStrainXDisplacements.add(btnBMatrix);
+	  		btnBMatrix.setCommand(setBMatrixCmd);
 	  		btnBMatrix.removeListeners();
 	  		btnBMatrix.addActionListener(this);
   
   		toolBarStrainXDisplacements.add(btnGetStrain);
+  			btnGetStrain.setCommand(setStrainCmd);
   			btnGetStrain.removeListeners();
   			btnGetStrain.addActionListener(this);
   
 	  	toolBarStrainXDisplacements.add(btnStrainXDisplacementsHelp);
+	  		btnStrainXDisplacementsHelp.setEnabled(false);
 	  		btnStrainXDisplacementsHelp.removeListeners();
 	  		btnStrainXDisplacementsHelp.addActionListener(this);
   
@@ -1374,6 +1385,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarStressXStrain.setFloatable(true);
   		
   		toolBarStressXStrain.add(btnCMatrix);
+  			btnCMatrix.setCommand(setDMatrixCmd);
 	  		btnCMatrix.removeListeners();
 	  		btnCMatrix.addActionListener(this);
   
@@ -1382,6 +1394,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	  		btnGetStress.addActionListener(this);
   
   		toolBarStressXStrain.add(btnStressXStrainHelp);
+  			btnStressXStrainHelp.setEnabled(false);
   			btnStressXStrainHelp.removeListeners();
   			btnStressXStrainHelp.addActionListener(this);
   

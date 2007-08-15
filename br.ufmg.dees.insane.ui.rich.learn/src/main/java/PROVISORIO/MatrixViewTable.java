@@ -26,9 +26,8 @@
 package PROVISORIO;
 
 import java.awt.Color;
+import java.awt.Component;
 import java.util.ArrayList;
-
-import javax.swing.JButton;
 
 
 /**
@@ -43,7 +42,7 @@ public final class MatrixViewTable{
 	private int nColumns;
 	private String[] columnNames;
 	private String[] lineNames;
-	private JButton[][] cells;
+	private Component[][] cells;
 	private Color color;
 	
 	
@@ -51,7 +50,7 @@ public final class MatrixViewTable{
 	 * Constructor method.
 	 *	 
 	 */
-	public MatrixViewTable(String name, String[] columnNames, JButton[][] cells) {
+	public MatrixViewTable(String name, String[] columnNames, Component[][] cells) {
 	    this.name =name;
 		this.cells = cells;
 		this.columnNames = columnNames;
@@ -62,7 +61,7 @@ public final class MatrixViewTable{
 	 * Constructor method.
 	 *	 
 	 */
-	public MatrixViewTable(String name, String[] columnNames, ArrayList<JButton> cells) {
+	public MatrixViewTable(String name, String[] columnNames, ArrayList<Component> cells) {
 	    this.name = name;
 		this.columnNames = columnNames;
 		this.nRows = cells.size();
@@ -73,7 +72,7 @@ public final class MatrixViewTable{
 	 * Constructor method.
 	 *	 
 	 */
-	public MatrixViewTable(String name, String[] lineNames, String[] columnNames, JButton[][] cells) {
+	public MatrixViewTable(String name, String[] lineNames, String[] columnNames, Component[][] cells) {
 	    this.name =name;
 		this.cells = cells;
 		this.columnNames = columnNames;
@@ -96,13 +95,13 @@ public final class MatrixViewTable{
 	    /**
      * @return Returns the cells.
      */
-    public JButton[][] getCells() {
+    public Component[][] getCells() {
         return cells;
     }
     /**
      * @param cells The cells to set.
      */
-    public void setCells(JButton[][] cells) {
+    public void setCells(Component[][] cells) {
         this.cells = cells;
     }
     /**

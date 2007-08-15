@@ -69,6 +69,8 @@ public class UCommand implements Command {
 			dlg.showDialog();
 		}
 		else{
+			parent.getView().getController().compose();
+			parent.getView().getDrawingArea().repaint();
 			((InsaneInterface)parent.getOwner()).getStatusBar().addText("There are no elements selected.");
 			return;
 		}
