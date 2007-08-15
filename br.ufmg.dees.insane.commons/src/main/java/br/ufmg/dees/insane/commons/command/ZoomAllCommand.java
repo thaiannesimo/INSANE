@@ -52,7 +52,8 @@ public class ZoomAllCommand implements Command {
 	}
 
 	public void execute() {
-		parent.getView().getDrawingArea().setZoom(parent.getView().getViewState().getLimits());
+		parent.getView().getViewState().setLimits(parent.getView().getViewState().getLimitsInitial());
+		parent.getView().getDrawingArea().setZoom(parent.getView().getViewState().getLimitsInitial());
 		parent.getView().getDrawingArea().repaint();
 	}
 

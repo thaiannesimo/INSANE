@@ -56,6 +56,9 @@ public class ViewState implements Serializable {
     //  The number view precision
     private int precision = 2;
 
+    // Set Initial Limits
+    private Rectangle2D.Double limitsInitial = new Rectangle2D.Double();
+    
     //  The limits of the view
     private double vx = 0;
     private double vy = 0;
@@ -332,6 +335,14 @@ public class ViewState implements Serializable {
 
 	public void setMoving(boolean isMoving) {
 		this.isMoving = isMoving;
+	}
+
+	public Rectangle2D.Double getLimitsInitial() {
+		return limitsInitial;
+	}
+
+	public void setLimitsInitial(Rectangle2D.Double limitsInitial) {
+		this.limitsInitial = limitsInitial;
 	}
 	
 //**************************************************************************************************
