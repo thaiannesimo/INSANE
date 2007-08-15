@@ -91,4 +91,14 @@ public class PrescribedGeometricProperties implements GeometricProperties{
 	public double getThickness(){
 		return properties.get(4);
 	}
+
+	@Override
+	public double getFormFactorY() {
+		return properties.get(5);
+	}
+
+	@Override
+	public double getFormFactorZ() {
+		return properties.get(6);
+	}
 }

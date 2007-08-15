@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -80,15 +81,24 @@ public class PlaneFrame extends FrameElmAnalysis {
 	}
 
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		//Matrix e must be FrameElement.getPropertiesMatrix()
 		IMatrix d = new IMatrix(3,3);
-		double ea = e.getElement(1, 0)*e.getElement(7, 0);
-		double ei = e.getElement(1, 0)*e.getElement(6, 0);
-		double ga = e.getElement(2, 0)*e.getElement(7, 0);
-		d.setElement(0, 0, ea);
-		d.setElement(1, 1, ei*ei*e.getElement(9, 0)/ga);
-		d.setElement(2, 2, ei);
+		double elast = e.getElement(0,0);
+		double g = e.getElement(3,3);
+		d.setElement(0, 0, elast);
+		d.setElement(1, 1, elast*elast/g);
+		d.setElement(2, 2, elast);
 		return d;
+	}
+	
+	@Override
+	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+		double area = gps.getArea();
+		double iz = gps.getInertiaZ();
+		double fy = gps.getFormFactorY();
+		e.setElement(0,0,e.getElement(0,0)*area);
+		e.setElement(1,1,e.getElement(1,1)*iz*iz*fy/area);
+		e.setElement(2,2,e.getElement(2,2)*iz);
+		return e;
 	}
 
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {

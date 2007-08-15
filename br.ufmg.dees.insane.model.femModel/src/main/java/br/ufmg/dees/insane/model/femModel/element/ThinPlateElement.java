@@ -155,7 +155,7 @@ public class ThinPlateElement extends Element {
 	*/
 	@Override
 	public IVector getCartesianPointCoords(double[] point) {
-	    IMatrix MatrixN = this.analysisModel.getGeometricOperator(this.Shape.getShapeFunction(point,this.getCartesianNodalCoordsMatrix()));
+	    IMatrix MatrixN = this.analysisModel.getGeometricOperator(this.shape.getShapeFunction(point,this.getCartesianNodalCoordsMatrix()));
 	    IVector pointCoords = new IVector(MatrixN.getNumRow());
 		pointCoords.mul(MatrixN, this.getCartesianNodalCoordsVector());
 	    return pointCoords;
@@ -164,7 +164,7 @@ public class ThinPlateElement extends Element {
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
 		LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords,value);
-		IMatrix nodeNatCoords = this.Shape.getNaturalNodalCoords();
+		IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
 		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
 			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0,i),nodeNatCoords.getElement(1,i));

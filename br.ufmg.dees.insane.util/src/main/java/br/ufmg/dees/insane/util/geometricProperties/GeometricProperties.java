@@ -55,5 +55,15 @@ public interface GeometricProperties {
 	 *  @return the thickness of this Degeneration.
 	 */
 	public double getThickness();
-		
+	
+	/** Returns the form factor related to displament in y direction of this Degeneration.
+	 *  @return the form factor related to displament in y direction of this Degeneration.
+	 */
+	public double getFormFactorY();
+	
+	/** Returns the form factor related to displament in z direction of this Degeneration.
+	 *  @return the form factor related to displament in z direction of this Degeneration.
+	 */
+	public double getFormFactorZ();
+	
 }

@@ -30,6 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
@@ -148,6 +149,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
             am instanceof KirchhoffPlate ||
             am instanceof PolarPlaneStrain ||
             am instanceof PolarPlaneStress ||
+            am instanceof FrameElmAnalysis ||
             am instanceof TimoSpaceFrame ||
             am instanceof EulerSpaceFrame )) {
                 throw new AnalysisModelNotValid(this.getLabel()+" and "+am.getLabel());

@@ -152,6 +152,18 @@ public class DomainDiscretizedGeometricProperties implements
 	public double getThickness(){
 		return (this.geomPoints.get(0)).getPoint().distance((this.geomPoints.get(this.geomPoints.size()-1)).getPoint());
 	}
+
+	@Override
+	public double getFormFactorY() {
+		// TODO Auto-generated method stub
+		return 1;
+	}
+
+	@Override
+	public double getFormFactorZ() {
+		// TODO Auto-generated method stub
+		return 1;
+	}
 	
 //	/** Returns the volume of this geometricPoint.
 //	 *  @return the volume of this geometricPoint.

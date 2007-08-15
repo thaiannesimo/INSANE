@@ -66,8 +66,7 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	public abstract IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c);
 	
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
-		return null;
+		return e;
 	}
 
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
@@ -76,8 +75,7 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	}
 	
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return null;
+		return s;
 	}
 
 	public IMatrix getGeometricOperator(IVector n1) {

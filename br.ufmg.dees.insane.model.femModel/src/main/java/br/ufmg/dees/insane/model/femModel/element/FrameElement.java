@@ -27,11 +27,13 @@ package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.shape.ShapeCart;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -313,6 +315,29 @@ public class FrameElement extends Element {
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+	
+	@Override
+	public IVector getPointInternalVariables(double[] a) {
+		IVector displ = new IVector(this.getStateVariables());
+		ShapeCart shapeC = (ShapeCart) shape;
+		FrameElmAnalysis analysisModelC = (FrameElmAnalysis) analysisModel;
+		IMatrix T = analysisModelC.getTransformationMatrix(shapeC.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()),this.getCartesianNodalCoordsMatrix()); 
+		IMatrix matrixB = analysisModelC.getInternalVariableOperator(shapeC.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shapeC.getSecondDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shapeC.getThirdDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shapeC.getShapeFunction(a,this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
+		return (matrixB.mul(T.mul(displ)));
+	}
+	
+	@Override
+	public IVector getPointInternalVariables(Degeneration dg) {
+		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+		ShapeCart shapeC = (ShapeCart) shape;
+		FrameElmAnalysis analysisModelC = (FrameElmAnalysis) analysisModel;
+		IVector displ = new IVector(this.getStateVariables());
+		IMatrix T = analysisModelC.getTransformationMatrix(shapeC.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()),this.getCartesianNodalCoordsMatrix()); 
+		IMatrix matrixB = analysisModelC.getInternalVariableOperator(shapeC.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shapeC.getSecondDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shapeC.getThirdDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shapeC.getShapeFunction(a,this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		matrixB = dg.internalVariableOperatorModifier(matrixB);
+		return (matrixB.mul(T.mul(displ)));
 	}
 	
 }
