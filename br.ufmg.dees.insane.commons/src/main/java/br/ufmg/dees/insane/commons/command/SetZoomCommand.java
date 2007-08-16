@@ -31,9 +31,11 @@ package br.ufmg.dees.insane.commons.command;
 
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
+import java.util.ResourceBundle;
 
 import javax.swing.JInternalFrame;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
@@ -58,6 +60,8 @@ public class SetZoomCommand implements Command {
 	 * Execute method. 
 	 */
 	public void execute() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
+		
 		Point2D point = parent.getView().getDrawingArea().getWorldPoint();
 		click ++;
 		if (click % 2 != 0){
@@ -66,6 +70,7 @@ public class SetZoomCommand implements Command {
 			pz.setInitialPoint(parent.getView().getDrawingArea().getViewPoint());
 			parent.getView().getDrawingArea().setMovedCommand(pz);
 			parent.getView().getDrawingArea().setRepainting(true);
+			((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
 		}else{
 			
 			Rectangle2D.Double ret = new Rectangle2D.Double(Math.min(po.getX(), point.getX()),

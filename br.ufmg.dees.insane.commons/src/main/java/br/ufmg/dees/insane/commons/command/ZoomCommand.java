@@ -32,9 +32,11 @@ package br.ufmg.dees.insane.commons.command;
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.Toolkit;
+import java.util.ResourceBundle;
 
 import javax.swing.JInternalFrame;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
@@ -58,6 +60,8 @@ public class ZoomCommand implements Command {
 
 	/** Execute method. */
 	public void execute() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
+		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
 		parent.getView().getDrawingArea().setClickedCommand(new SetZoomCommand(parent));
 		parent.getView().getDrawingArea().setRightClickedCommand(new LastZoomCommand(parent));
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));

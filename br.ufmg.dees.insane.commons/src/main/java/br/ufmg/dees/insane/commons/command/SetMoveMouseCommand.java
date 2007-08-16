@@ -54,8 +54,8 @@ public class SetMoveMouseCommand implements Command {
 	/** The execute method.<br>
 	* Prepares the Interface to receive data to add lines.
 	*/
-    public void execute(){
-    	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
+    public void execute(){	
+		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
 		try{
 			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		}catch(IndexOutOfBoundsException obe){

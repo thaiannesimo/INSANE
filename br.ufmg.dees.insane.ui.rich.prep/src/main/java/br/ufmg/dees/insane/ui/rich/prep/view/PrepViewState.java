@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.view.ViewState;
  * This class defines the ViewState.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 26/07/2007
+ * @version 16/08/2007
  */
 public class PrepViewState extends ViewState implements Serializable {
     
@@ -76,7 +76,7 @@ public class PrepViewState extends ViewState implements Serializable {
         limitsIni.y = 0.0;
         limitsIni.width = 15.0;
         limitsIni.height = 15.0;
-        super.setLimits(limitsIni);
+        super.setLimitsInitial(limitsIni);
         axisMarkSize = 0.5;
         axisVisible = true;
         axisAtBaricenter = true;
@@ -85,13 +85,6 @@ public class PrepViewState extends ViewState implements Serializable {
         axisZPosition = 0.0;
     }
     
-//  ****************************************************************************
-	
-//    /** Return the Geometric Tranform View State. */
-//	public GeoTransformViewState getGeoTransformViewState()
-//	{
-//		return GeoTransformViewState;
-//	}
 //  ****************************************************************************
 	
 	public void setIdLastTransform(String msg)
@@ -268,22 +261,6 @@ public class PrepViewState extends ViewState implements Serializable {
 	 */
 	public void setAxisAtBaricenter(Boolean axisAtBaricenter) {
 		this.axisAtBaricenter = axisAtBaricenter;
-	}
-
-//  ****************************************************************************
-	
-	/**
-	 * @return the limitsIni
-	 */
-	public Rectangle2D.Double getLimitsIni() {
-		return limitsIni;
-	}
-
-	/**
-	 * @param limitsIni the limitsIni to set
-	 */
-	public void setLimitsIni(Rectangle2D.Double limitsIni) {
-		this.limitsIni = limitsIni;
 	}
 
 //  ****************************************************************************    

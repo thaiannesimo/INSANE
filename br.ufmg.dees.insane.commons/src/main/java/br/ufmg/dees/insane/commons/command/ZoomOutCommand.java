@@ -61,7 +61,8 @@ public class ZoomOutCommand implements Command {
 //  ****************************************************************************
 	
     public void execute() {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getOwner().getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
+		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomOut"));
     	
         Rectangle2D curr = parent.getView().getDrawingArea().getCurrentZoom();
         double w = (curr.getWidth() - curr.getX())/4;

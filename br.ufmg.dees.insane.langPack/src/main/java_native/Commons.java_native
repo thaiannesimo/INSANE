@@ -77,6 +77,17 @@ public class Commons extends ListResourceBundle {
 		{"month10", "October"},
 		{"month11", "November"},
 		{"month12", "December"},
+		
+		
+		// Zoom Command
+		{"cmdZoomWindow_msg1", "Zoom Window: Specify a corner..."},
+		{"cmdZoomWindow_msg2", "Zoom Window: Specify another corner."},
+		{"cmdZoomIn",  "Zoom In."},
+		{"cmdZoomOut", "Zoom Out."},
+		{"cmdZoomAll", "Zoom All."},
+		{"cmdZoomExtents", "Zoom Extents."},
+		{"cmdZoomPrevious", "Zoom Previous."},
+		{"cmdPan", "Pan: Click and drag..."},
 				
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

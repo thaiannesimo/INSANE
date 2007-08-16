@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  * A dialog to Grid Commanad  <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 22/06/2007
- * @version 22/06/2007
+ * @version 16/08/2007
  */
 public class LimitsSettingsDialog extends JDialog implements ActionListener{    
         
@@ -86,7 +86,7 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
     {   
         NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(3);
-    	limits.setRect(state.getLimitsIni());
+    	limits.setRect(state.getLimitsInitial());
     	
         //----------------------------------------------------------------------
         // TextFields
@@ -340,7 +340,7 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
 				
 				if (intF instanceof InternalInterfacePrep)
 				{
-					((PrepViewState)intF.getView().getViewState()).setLimitsIni(limits);
+					intF.getView().getViewState().setLimitsInitial(limits);
 					intF.getView().getViewState().setLimits(limits);
 					intF.getView().getDrawingArea().setZoom(limits);
 					intF.getView().getDrawingArea().repaint();

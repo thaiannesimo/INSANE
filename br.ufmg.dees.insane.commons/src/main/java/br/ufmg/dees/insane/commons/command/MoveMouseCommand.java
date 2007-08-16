@@ -62,7 +62,7 @@ public class MoveMouseCommand implements Command {
 //	*****************************************************************************
 
 	/** The execute method. */
-	public void execute(){
+	public void execute(){	
 		intFrame.getView().getDrawingArea().setRepainting(true);
 		
 		IPoint3d p = new IPoint3d(); 

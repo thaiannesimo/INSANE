@@ -104,6 +104,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMakeHoleRet", "Inserir furo retangular"},
 		{"uiRemoveHole", "Remover furo"},
 		
+		// Menu Mesh
+		{"uiMesh_Divide", "Dividir..."},
+		{"uiMesh_Break", "Quebrar"},
+		{"uiMesh_TransfToFEM", "Transformar para FEM..."},
+		
 		// Menu Break
 		{"uiMnuBreak", "Quebrar"},
 		{"uiBreakAt", "a aresta no v\u00e9rtice indicado."},

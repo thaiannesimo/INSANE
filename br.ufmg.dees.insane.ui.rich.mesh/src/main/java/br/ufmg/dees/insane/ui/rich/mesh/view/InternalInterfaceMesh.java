@@ -24,7 +24,7 @@ import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
-import br.ufmg.dees.insane.commons.command.SetPanCommand;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
@@ -86,7 +86,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 
     // View Commands
-	private Command cmdPan = new SetPanCommand(this);
+	private Command cmdPan = new SetMoveMouseCommand(this);
 	private Command cmdZoom = new ZoomCommand(this);
 	private Command cmdZoomIn = new ZoomInCommand(this);
 	private Command cmdZoomOut = new ZoomOutCommand(this);
@@ -212,6 +212,13 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdMenu itemRotationX = new CmdMenu();
 	private static CmdMenu itemRotationY = new CmdMenu();
 	private static CmdMenu itemRotationZ = new CmdMenu();
+	
+	
+	// Menu Mesh
+    private static JMenu menuMesh = new JMenu("Malha");
+    private static CmdMenu itemDivide = new CmdMenu();
+    private static CmdMenu itemBreak = new CmdMenu();
+    private static CmdMenu itemTransformToFEM = new CmdMenu();
 	
 	
 	// Menu Nó
@@ -424,6 +431,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		menus.add(getMenuEdit());
 		menus.add(getMenuSelect());
 		menus.add(getMenuView());
+		menus.add(getMenuMesh());
 		menus.add(getMenuNode());
 		menus.add(getMenuElement());
 		menus.add(getMenuSettings());
@@ -556,6 +564,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemDist.setText(bundle.getString("uiDistance"));
 		btnDistance.setToolTipText(bundle.getString("uiDistance"));
 		
+		
+		// Menu Mesh
+		itemDivide.setText(bundle.getString("uiMesh_Divide"));
+		itemBreak.setText(bundle.getString("uiMesh_Break"));
+		itemTransformToFEM.setText(bundle.getString("uiMesh_TransfToFEM"));
 		
 		
 		// Menu Window
@@ -973,6 +986,33 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		return menuSelect;
   	}	
   	
+//  ****************************************************************************
+  	
+	 /** Makes the Mesh menu with its components. */
+	 private JMenu getMenuMesh()
+	 {
+		menuMesh.removeAll();
+		menuMesh.setMnemonic(KeyEvent.VK_N);
+		 
+		menuMesh.add(itemDivide);
+    		itemDivide.removeListeners();
+    		itemDivide.setCommand(cmdInformation);
+    		itemDivide.addActionListener(this);
+    		
+    	menuMesh.add(itemBreak);
+  	     	itemBreak.removeListeners();
+  	     	itemBreak.setCommand(cmdInformation);
+  	     	itemBreak.addActionListener(this);   
+  	     	 	
+  	    menuMesh.addSeparator();
+  	     
+  	    menuMesh.add(itemTransformToFEM);
+		   	itemTransformToFEM.removeListeners();
+		   	itemTransformToFEM.setCommand(cmdInformation);
+		   	itemTransformToFEM.addActionListener(this);   	     
+
+		 return menuMesh;
+	 }
   	
 //  ****************************************************************************
   	

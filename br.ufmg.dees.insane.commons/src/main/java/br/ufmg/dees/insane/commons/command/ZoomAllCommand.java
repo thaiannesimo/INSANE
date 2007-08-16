@@ -29,8 +29,11 @@
 
 package br.ufmg.dees.insane.commons.command;
 
+import java.util.ResourceBundle;
+
 import javax.swing.JInternalFrame;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
@@ -52,6 +55,8 @@ public class ZoomAllCommand implements Command {
 	}
 
 	public void execute() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
+		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomAll"));
 		parent.getView().getViewState().setLimits(parent.getView().getViewState().getLimitsInitial());
 		parent.getView().getDrawingArea().setZoom(parent.getView().getViewState().getLimitsInitial());
 		parent.getView().getDrawingArea().repaint();

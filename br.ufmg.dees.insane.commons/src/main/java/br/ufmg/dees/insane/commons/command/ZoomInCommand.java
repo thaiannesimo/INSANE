@@ -58,7 +58,8 @@ public class ZoomInCommand implements Command {
 //  ****************************************************************************
 	
     public void execute() {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getOwner().getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
+		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomIn"));
     	
         Rectangle2D curr = parent.getView().getDrawingArea().getCurrentZoom();
         double w = (curr.getWidth() - curr.getX())/4;
@@ -66,7 +67,6 @@ public class ZoomInCommand implements Command {
         curr = new Rectangle2D.Double(curr.getX() + w, curr.getY() + h, curr.getWidth() - w, curr.getHeight() - h);
         parent.getView().getViewState().setLimits(curr);
         parent.getView().getDrawingArea().setZoom(curr);
-		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomIn"));
     }
     
 //  ****************************************************************************

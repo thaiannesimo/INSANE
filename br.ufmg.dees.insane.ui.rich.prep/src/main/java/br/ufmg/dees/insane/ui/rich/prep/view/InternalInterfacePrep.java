@@ -27,7 +27,7 @@ import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.MoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
-import br.ufmg.dees.insane.commons.command.SetPanCommand;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
@@ -139,7 +139,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     
     
     // View Commands
-	private Command cmdPan = new SetPanCommand(this);
+	private Command cmdPan = new SetMoveMouseCommand(this);
 	private Command cmdZoom = new ZoomCommand(this);
 	private Command cmdZoomIn = new ZoomInCommand(this);
 	private Command cmdZoomOut = new ZoomOutCommand(this);

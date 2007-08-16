@@ -103,6 +103,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMakeHoleRet", "Inserir retangular hole"},
 		{"uiRemoveHole", "Remove hole"},
 		
+	    // Menu Mesh
+		{"uiMesh_Divide", "Dividir..."},
+		{"uiMesh_Break", "Quebrar"},
+		{"uiMesh_TransfToFEM", "Transformar para FEM..."},
+		
 		// Menu Break
 		{"uiMnuBreak", "Break"},
 		{"uiBreakAt", "the edge at vertex indicated."},

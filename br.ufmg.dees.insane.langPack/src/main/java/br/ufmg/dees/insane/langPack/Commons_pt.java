@@ -77,6 +77,18 @@ public class Commons_pt extends ListResourceBundle {
 		{"month10", "Outubro"},
 		{"month11", "Novembro"},
 		{"month12", "Dezembro"},
+		
+		
+		// Zoom Command
+		{"cmdZoomWindow_msg1", "Vista c/ janela: Indique um canto..."},
+		{"cmdZoomWindow_msg2", "Vista c/ janela: Indique o outro canto."},
+		{"cmdZoomIn",  "Ampliar vista."},
+		{"cmdZoomOut", "Reduzir vista."},
+		{"cmdZoomAll", "Vista: Enquadrar nos limites."},
+		{"cmdZoomExtents", "Vista: Enquadrar nos extremos."},
+		{"cmdZoomPrevious", "Vista: Anterior."},
+		{"cmdPan", "Enquadrar: Clique e arraste..."},
+				
 				
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

@@ -38,6 +38,7 @@ import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshModuleCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportFemBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadFemModelBinCommand;
@@ -88,6 +89,7 @@ public class Insane {
 		frame.getItemOpenGeometry().setCommand(new OpenGeometryCommand(frame));
 		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
 		frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
+		frame.getItemOpenMesh().setCommand(new OpenMeshModuleCommand(frame));
     	
     	frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
     	frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommand(frame));
