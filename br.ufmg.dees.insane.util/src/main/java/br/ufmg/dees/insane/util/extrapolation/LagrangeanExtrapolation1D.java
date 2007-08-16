@@ -54,6 +54,21 @@ public class LagrangeanExtrapolation1D extends LagrangeanExtrapolation{
 	   super(natCoords,values);
     }
     
+	/** 
+     * The method return the qsi terms matrix of lagrangean's polynomial 
+     * respective to it natural coords.
+     * @param p The natural coords.
+     * @return fiQsi The matrix with qsi terms.
+     */
+    protected IMatrix fiQsi(INaturalCoords p){
+        int num = (int)this.naturalCoords.size();
+        IMatrix fiQsi = new IMatrix(1,num);
+        for(int i=0;i<num;i++){
+            fiQsi.setElement(0,i,Math.pow(p.getCsi1(),i));
+        }
+        return fiQsi;
+    }
+	
     /** 
      * The method return the qsi terms matrix of lagrangean's polynomial 
      * respective to it natural coords.

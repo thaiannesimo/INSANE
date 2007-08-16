@@ -3,12 +3,12 @@
 
     <xs:element name="Insane">
         <xs:complexType>
-            <xs:sequence>
+            <xs:all minOccurs="1">
                 <xs:element ref="Solution"/>
                 <xs:element ref="Model"/>
                 <xs:element ref="LoadingList"/>
                 <xs:element ref="LoadCombinations"/>
-            </xs:sequence>
+            </xs:all>
         </xs:complexType>
     </xs:element>
 
@@ -16,7 +16,7 @@
 	
 	<xs:element name="Solution">
 	        <xs:complexType>
-	            <xs:sequence>
+	            <xs:all>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
                 	<xs:element minOccurs="0" ref="IterativeStrategyList"/>
@@ -25,18 +25,18 @@
                 	<xs:element minOccurs="0" ref="ChangeNumMaxIterations"/>
                 	<xs:element minOccurs="0" ref="StepNumber"/>
                 	<xs:element minOccurs="0" ref="FinalLoadFactor"/>
-	            </xs:sequence>
+	            </xs:all>
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
 	        </xs:complexType>
 	    </xs:element>
 	    <xs:element name="NumMaxSteps" type="xs:integer"/>
 	    <xs:element name="Step">
 	        <xs:complexType>
-	            <xs:sequence>
+	            <xs:all>
 	                <xs:element ref="NumMaxIterations"/>
 	                <xs:element ref="Tolerance"/>
 	                <xs:element ref="ConvergenceType"/>
-	            </xs:sequence>
+	            </xs:all>
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
 	        </xs:complexType>
 	    </xs:element>
@@ -52,10 +52,10 @@
 	    </xs:element>
 	    <xs:element name="IterativeStrategy">
 	        <xs:complexType>
-	            <xs:sequence>
+	            <xs:all>
 	                <xs:element minOccurs="0" ref="NodeControl"/>
 	                <xs:element minOccurs="0" ref="DirectionControl"/>
-	            </xs:sequence>
+	            </xs:all>
 	            <xs:attribute name="LoadFactor" type="xs:decimal" use="required"/>
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
 	        </xs:complexType>
@@ -72,14 +72,14 @@
 
     <xs:element name="Model">
         <xs:complexType>
-            <xs:sequence>
+            <xs:all>
                 <xs:element ref="ProblemDriver"/>
                 <xs:element ref="GlobalAnalysisModel"/>
                 <xs:element ref="MaterialList"/>
                 <xs:element ref="DegenerationList"/>
                 <xs:element ref="NodeList"/>
                 <xs:element ref="ElementList"/>
-            </xs:sequence>
+            </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
         </xs:complexType>
     </xs:element>
@@ -103,7 +103,7 @@
     </xs:element>
     <xs:element name="Material">
         <xs:complexType>
-            <xs:sequence>
+            <xs:all>
                 <xs:element minOccurs="0" ref="Elasticity"/>
                 <xs:element minOccurs="0" ref="Elasticity2"/>
                 <xs:element minOccurs="0" ref="Elasticity11"/>
@@ -114,6 +114,7 @@
 				<xs:element minOccurs="0" ref="Poisson13"/>
 				<xs:element minOccurs="0" ref="Poisson23"/>
                 <xs:element minOccurs="0" ref="ShearModulus"/>
+                <xs:element minOccurs="0" ref="ShearFactor"/>
 				<xs:element minOccurs="0" ref="ThermalCoeff"/>
 				<xs:element minOccurs="0" ref="Yielding"/>
 				<xs:element minOccurs="0" ref="HardeningModulus"/>
@@ -132,7 +133,7 @@
                 <xs:element minOccurs="0" ref="LengthTorsion"/>
 				<xs:element minOccurs="0" ref="Alpha"/>
 				<xs:element minOccurs="0" ref="Eta"/>
-            </xs:sequence>
+            </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
         </xs:complexType>
@@ -147,6 +148,7 @@
 	<xs:element name="Poisson13" type="xs:double"/>
 	<xs:element name="Poisson23" type="xs:double"/>
 	<xs:element name="ShearModulus" type="xs:double"/>
+	<xs:element name="ShearFactor" type="xs:double"/>
     <xs:element name="ThermalCoeff" type="xs:double"/>
 	<xs:element name="Yielding" type="xs:double"/>
 	<xs:element name="HardeningModulus" type="xs:double"/>
@@ -177,7 +179,7 @@
     </xs:element>
     <xs:element name="Degeneration">
         <xs:complexType>
-            <xs:sequence>
+            <xs:choice  minOccurs="0" maxOccurs="unbounded">
                 <xs:element minOccurs="0" ref="Area"/>
                 <xs:element minOccurs="0" ref="Ix"/>
                 <xs:element minOccurs="0" ref="Iy"/>
@@ -189,7 +191,7 @@
                 <xs:element minOccurs="0" ref="FormFactorZ"/>
                 <xs:element maxOccurs="unbounded" minOccurs="0" ref="DegenerationPoint"/>
                 <xs:element minOccurs="0" ref="GeometricProperties"/>
-            </xs:sequence>
+            </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
         </xs:complexType>
@@ -205,12 +207,12 @@
     <xs:element name="FormFactorZ" type="xs:double"/>
 	<xs:element name="DegenerationPoint">
         <xs:complexType>
-            <xs:sequence>
+            <xs:all>
                 <xs:element ref="PointMaterial"/>
                 <xs:element ref="PointAnalysisModel"/>
                 <xs:element ref="PointConstitutiveModel"/>
                 <xs:element ref="Area"/>
-            </xs:sequence>
+            </xs:all>
             <xs:attribute name="SectionCoord" use="required"/>
             <xs:attribute name="label" type="xs:integer" use="required"/>
         </xs:complexType>
@@ -220,13 +222,13 @@
     <xs:element name="PointConstitutiveModel" type="xs:NCName"/>
     <xs:element name="GeometricProperties">
         <xs:complexType>
-            <xs:sequence>
+            <xs:all>
                 <xs:element minOccurs="0" ref="SectionArea"/>
                 <xs:element minOccurs="0" ref="InertiaX"/>
                 <xs:element minOccurs="0" ref="InertiaY"/>
                 <xs:element minOccurs="0" ref="InertiaZ"/>
                 <xs:element minOccurs="0" ref="SectionThickness"/>
-            </xs:sequence>
+            </xs:all>
         </xs:complexType>
     </xs:element>
     <xs:element name="SectionArea" type="xs:double"/>
@@ -246,24 +248,24 @@
     </xs:element>
     <xs:element name="Node">
         <xs:complexType>
-            <xs:sequence>
+            <xs:all>
                 <xs:element ref="Coord"/>
                 <xs:element minOccurs="0" ref="NodeValues"/>
-            </xs:sequence>
+            </xs:all>
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
     <xs:element name="Coord" type="xs:string"/>
     <xs:element name="NodeValues">
         <xs:complexType>
-            <xs:sequence>
+            <xs:all>
                 <xs:element minOccurs="0" ref="DOFLabels"/>
                 <xs:element minOccurs="0" ref="Restraints"/>
                 <xs:element minOccurs="0" ref="PreDisplacements"/>
 				<xs:element minOccurs="0" ref="Coeficients"/>
 				<xs:element minOccurs="0" ref="Displacements"/>
                 <xs:element minOccurs="0" ref="Reactions"/>
-            </xs:sequence>
+            </xs:all>
         </xs:complexType>
     </xs:element>
     <xs:element name="DOFLabels" type="xs:string"/>
@@ -284,16 +286,16 @@
     </xs:element>
     <xs:element name="Element">
         <xs:complexType>
-            <xs:sequence>
+            <xs:all>
                 <xs:element ref="Incidence"/>
                 <xs:element ref="AnalysisModel"/>
                 <xs:element minOccurs="0" ref="IntegrationOrder"/>
-                <xs:element ref="ConstitutiveModel"/>
+                <xs:element minOccurs="0" ref="ConstitutiveModel"/>
                 <xs:element ref="ElmDegenerations"/>
                 <xs:element minOccurs="0" ref="IntVarLabels"/>
                 <xs:element minOccurs="0" ref="DualIntVarLabels"/>
                 <xs:element minOccurs="0" ref="ElmDegenerationList"/>
-            </xs:sequence>
+            </xs:all>
             <xs:attribute name="class" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
@@ -314,14 +316,14 @@
     </xs:element>
     <xs:element name="ElmDegeneration">
         <xs:complexType>
-        	<xs:sequence>
+        	<xs:choice  minOccurs="0" maxOccurs="unbounded">
                 <xs:element ref="IPCoord"/>
                 <xs:element ref="GeneralizedStrains"/>
                 <xs:element ref="GeneralizedStresses"/>
                 <xs:element ref="MPIntVarLabels"/>
                 <xs:element ref="MPDualIntVarLabels"/>
                 <xs:element maxOccurs="unbounded" ref="SectionPoint"/>
-            </xs:sequence>
+            </xs:choice>
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
@@ -332,10 +334,10 @@
     <xs:element name="MPDualIntVarLabels" type="xs:string"/>
     <xs:element name="SectionPoint">
         <xs:complexType>
-        	<xs:sequence>
+        	<xs:all>
                 <xs:element ref="Strains"/>
                 <xs:element ref="Stresses"/>
-            </xs:sequence>
+            </xs:all>
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>

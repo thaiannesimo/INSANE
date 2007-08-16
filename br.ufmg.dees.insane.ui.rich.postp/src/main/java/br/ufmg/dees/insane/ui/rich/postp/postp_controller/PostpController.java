@@ -1760,19 +1760,14 @@ public class PostpController implements Controller{
 			boolean nLMy = false;
 			boolean nLMz = false;
 
-			if(vertex.getValues().containsKey("Force-Dx")){
-				if(((Double)vertex.getValue("Force-Dx"))!=0.0){
+			if(vertex.getValues().containsKey("Loads-Dx")){
+				if(((Double)vertex.getValue("Loads-Dx"))!=0.0){
 					nLFx = true;
 				}
 			}
-			if(vertex.getValues().containsKey("Force-Dy")){
-				if(((Double)vertex.getValue("Force-Dy"))!=0.0){
+			if(vertex.getValues().containsKey("Loads-Dy")){
+				if(((Double)vertex.getValue("Loads-Dy"))!=0.0){
 					nLFy = true;
-				}
-			}
-			if(vertex.getValues().containsKey("Force-Dz")){
-				if(((Double)vertex.getValue("Force-Dz"))!=0.0){
-					nLFz = true;
 				}
 			}
 			if(vertex.getValues().containsKey("Loads-Dz")){
@@ -1780,29 +1775,14 @@ public class PostpController implements Controller{
 					nLFz = true;
 				}
 			}
-			if(vertex.getValues().containsKey("Force-Mx")){
-				if(((Double)vertex.getValue("Force-Mx"))!=0.0){
-					nLMx = true;
-				}
-			}
 			if(vertex.getValues().containsKey("Loads-Mx")){
 				if(((Double)vertex.getValue("Loads-Mx"))!=0.0){
 					nLMx = true;
 				}
 			}
-			if(vertex.getValues().containsKey("Force-My")){
-				if(((Double)vertex.getValue("Force-My"))!=0.0){
-					nLMy = true;
-				}
-			}
 			if(vertex.getValues().containsKey("Loads-My")){
 				if(((Double)vertex.getValue("Loads-My"))!=0.0){
 					nLMy = true;
-				}
-			}
-			if(vertex.getValues().containsKey("Force-Mz")){
-				if(((Double)vertex.getValue("Force-Mz"))!=0.0){
-					nLMz = true;
 				}
 			}
 			if(vertex.getValues().containsKey("Loads-Mz")){
@@ -1812,7 +1792,7 @@ public class PostpController implements Controller{
 			}
 
 			if (nLFx) { 
-				if(((Double)vertex.getValue("Force-Dx"))>0){
+				if(((Double)vertex.getValue("Loads-Dx"))>0){
 					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 					IPoint3d p0 = new IPoint3d(vertex.getCoords().x, vertex.getCoords().y,vertex.getCoords().z);
 					points.add(p0);
@@ -1841,7 +1821,7 @@ public class PostpController implements Controller{
 					draw.setRepresents(vertex);
 					nodalLoadsDraw.add(draw);
 
-				}else if(((Double)vertex.getValue("Force-Dx"))<0){
+				}else if(((Double)vertex.getValue("Loads-Dx"))<0){
 					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 					IPoint3d p0 = new IPoint3d(vertex.getCoords().x, vertex.getCoords().y,vertex.getCoords().z);
 					points.add(p0);
@@ -1873,7 +1853,7 @@ public class PostpController implements Controller{
 			}
 
 			if (nLFy) { 
-				if(((Double)vertex.getValue("Force-Dy"))<0){
+				if(((Double)vertex.getValue("Loads-Dy"))<0){
 					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 					IPoint3d p0 = new IPoint3d(vertex.getCoords().x, vertex.getCoords().y,vertex.getCoords().z);
 					points.add(p0);
@@ -1902,7 +1882,7 @@ public class PostpController implements Controller{
 					draw.setRepresents(vertex);
 					nodalLoadsDraw.add(draw);
 
-				}else if(((Double)vertex.getValue("Force-Dy"))>0){
+				}else if(((Double)vertex.getValue("Loads-Dy"))>0){
 					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 					IPoint3d p0 = new IPoint3d(vertex.getCoords().x, vertex.getCoords().y+2*delta,vertex.getCoords().z);
 					points.add(p0);
@@ -2559,22 +2539,37 @@ public class PostpController implements Controller{
 			boolean nLFy = false;
 			boolean nLFz = false;
 			boolean nLMx = false;
-			//	boolean nLMy = false;
-			//	boolean nLMz = false;
+			//boolean nLMy = false;
+			//boolean nLMz = false;
 
-			if(vertex.getValues().containsKey("Force-Dx")){
-				if(((Double)vertex.getValue("Force-Dx"))!=0.0){
+			if(vertex.getValues().containsKey("Loads-Dx")){
+				if(((Double)vertex.getValue("Loads-Dx"))!=0.0){
 					nLFx = true;
 				}
 			}
-			if(vertex.getValues().containsKey("Force-Dy")){
-				if(((Double)vertex.getValue("Force-Dy"))!=0.0){
+			if(vertex.getValues().containsKey("Loads-Dy")){
+				if(((Double)vertex.getValue("Loads-Dy"))!=0.0){
 					nLFy = true;
 				}
 			}
-			if(vertex.getValues().containsKey("Force-Dz")){
-				if(((Double)vertex.getValue("Force-Dz"))!=0.0){
+			if(vertex.getValues().containsKey("Loads-Dz")){
+				if(((Double)vertex.getValue("Loads-Dz"))!=0.0){
 					nLFz = true;
+				}
+			}
+			if(vertex.getValues().containsKey("Loads-Mx")){
+				if(((Double)vertex.getValue("Loads-Mx"))!=0.0){
+					nLMx = true;
+				}
+			}
+			if(vertex.getValues().containsKey("Loads-My")){
+				if(((Double)vertex.getValue("Loads-My"))!=0.0){
+				//	nLMy = true;
+				}
+			}
+			if(vertex.getValues().containsKey("Loads-Mz")){
+				if(((Double)vertex.getValue("Loads-Mz"))!=0.0){
+				//	nLMz = true;
 				}
 			}
 
