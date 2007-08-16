@@ -42,5 +42,6 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/InsaneWebServiceClient/1.0-SNAPSHOT/InsaneWebServiceClient-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.learn/1.0-SNAPSHOT/ui.rich.learn-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.mesh/1.0-SNAPSHOT/ui.rich.mesh-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/net/java/dev/stax-utils/stax-utils/20060502/stax-utils-20060502.jar"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD_Axiom;
 import br.ufmg.dees.insane.ui.rich.solution.ShowGraphic;
 import br.ufmg.dees.insane.ui.rich.solution.ShowMeshState;
 import br.ufmg.dees.insane.ui.rich.solution.ShowMeshValue;
@@ -92,7 +92,7 @@ public class SolverInterface extends JFrame{
 	private String saveName;
 	private String solutionType;
 	private SynchronizedSettings synchSettings = new SynchronizedSettings();
-	private PersistenceAsXML_XSD persistence = new PersistenceAsXML_XSD();
+	private PersistenceAsXML_XSD_Axiom persistence = new PersistenceAsXML_XSD_Axiom();
 	private boolean isPathSet = false;
 
 	/** Creates new form InsaneInterface */
@@ -181,7 +181,12 @@ public class SolverInterface extends JFrame{
 							parentPath = fileChooser.getSelectedFile().getParent();
 							name = fileChooser.getSelectedFile().getName();
 							loadPathTextField.setText(path);
-							persistence.fillInsaneFromFile(path);
+							try {
+								persistence.fillInsaneFromFile(path);
+							} catch (Exception e) {
+								// TODO Auto-generated catch block
+								e.printStackTrace();
+							}
 						}
 
 					}
@@ -363,8 +368,8 @@ public class SolverInterface extends JFrame{
 			if(path!=null){
 				PersistenceAsInsane o = new PersistenceAsInsane();
 				String aux = saveName.replace(".xml","");
-				PersistenceAsXML_XSD.path = savePath;
-				PersistenceAsXML_XSD.fileName = aux;
+				PersistenceAsXML_XSD_Axiom.path = savePath;
+				PersistenceAsXML_XSD_Axiom.fileName = aux;
 				PersistenceAsInsane.path = savePath;
 				PersistenceAsInsane.fileName = aux;
 				PersistenceAsInsane.simpleName = aux;
@@ -496,7 +501,7 @@ public class SolverInterface extends JFrame{
 		frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
 		frame.setVisible(true);
 
-		PersistenceAsXML_XSD p = new PersistenceAsXML_XSD();
+		PersistenceAsXML_XSD_Axiom p = new PersistenceAsXML_XSD_Axiom();
 		PersistenceAsInsane o = new PersistenceAsInsane();
 		if(isPathSet){
 			String aux = saveName.replace(".xml","");
@@ -506,7 +511,12 @@ public class SolverInterface extends JFrame{
 			PersistenceAsInsane.fileName = aux;
 			PersistenceAsInsane.simpleName = aux;
 		}
-		p.fillInsaneFromFile(path);
+		try {
+			p.fillInsaneFromFile(path);
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 
 		if(p.getSolution().getClass().getSimpleName().equals("EquilibriumPath")
 				||p.getSolution().getClass().getSimpleName().equals("SteadyState")){
@@ -569,11 +579,11 @@ public class SolverInterface extends JFrame{
 		this.synchSettings = synchSettings;
 	}
 
-	public PersistenceAsXML_XSD getPersistence() {
+	public PersistenceAsXML_XSD_Axiom getPersistence() {
 		return persistence;
 	}
 
-	public void setPersistence(PersistenceAsXML_XSD persistence) {
+	public void setPersistence(PersistenceAsXML_XSD_Axiom persistence) {
 		this.persistence = persistence;
 	}
 

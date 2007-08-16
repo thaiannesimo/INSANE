@@ -31,7 +31,7 @@ package br.ufmg.dees.insane.ui.rich.solution;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD_Axiom;
 
 /**
  * This Class starts the solver in case of non-synchronized process
@@ -39,12 +39,12 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
  * @since 14/12/2006
  */
 public class SolverClass implements Runnable{
-	private PersistenceAsXML_XSD p;
+	private PersistenceAsXML_XSD_Axiom p;
 	private PersistenceAsInsane o;
 	private boolean isXML = true;
 	private boolean isBinObj = true;
 
-	public SolverClass(PersistenceAsXML_XSD p,  PersistenceAsInsane o){
+	public SolverClass(PersistenceAsXML_XSD_Axiom p,  PersistenceAsInsane o){
 		this.p = p;
 		this.o = o;
 	}
