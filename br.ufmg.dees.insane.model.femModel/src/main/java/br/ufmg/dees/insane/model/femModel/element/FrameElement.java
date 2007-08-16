@@ -313,8 +313,8 @@ public class FrameElement extends Element {
 
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
-		// TODO Auto-generated method stub
-		return null;
+		IVector values = new IVector(3);
+		return values;
 	}
 	
 	@Override
@@ -340,5 +340,16 @@ public class FrameElement extends Element {
 		return (matrixB.mul(T.mul(displ)));
 	}
 	
+	@Override
+	public IVector getCartesianPointCoords(double[] point) {
+		IVector pointCoords = new IVector(3);
+		ElementNode node = this.getIncidence().get(0);
+		if (point[0] == 1) {
+			node = this.getIncidence().get(1);
+		}
+		pointCoords.setElement(0, node.getX());
+		pointCoords.setElement(1, node.getY());
+		pointCoords.setElement(2, node.getZ());
+	    return pointCoords;
+	}
 }
-
