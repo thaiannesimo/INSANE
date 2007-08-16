@@ -46,7 +46,7 @@ public class Solver_XSD_WS {
 	 */
 	public static void solveInsane(String fileName) throws Exception{
 		try{
-		PersistenceAsXML_XSD_Axiom p = new PersistenceAsXML_XSD_Axiom();
+		PersistenceAsXML p = new PersistenceAsXML();
 		PersistenceAsInsane o = new PersistenceAsInsane();
 		p.fillInsaneFromFile(fileName+".xml");
 		

@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 //********************************************************************************************************
@@ -101,7 +101,7 @@ public class OpenLearnCommand implements Command {
 
 		InternalInterfaceLearn intFrame = new InternalInterfaceLearn();
 		
-		PersistenceAsXML_XSD persistence = new PersistenceAsXML_XSD();
+		PersistenceAsXML persistence = new PersistenceAsXML();
 		try {
 			persistence.fillInsaneFromFile(fileChooser.getSelectedFile().getPath());
 		} catch (Exception e) {

@@ -55,7 +55,6 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD_Axiom;
 import br.ufmg.dees.insane.ui.rich.solution.ShowGraphic;
 import br.ufmg.dees.insane.ui.rich.solution.ShowMeshState;
 import br.ufmg.dees.insane.ui.rich.solution.ShowMeshValue;
@@ -92,7 +91,7 @@ public class SolverInterface extends JFrame{
 	private String saveName;
 	private String solutionType;
 	private SynchronizedSettings synchSettings = new SynchronizedSettings();
-	private PersistenceAsXML_XSD_Axiom persistence = new PersistenceAsXML_XSD_Axiom();
+	private PersistenceAsXML persistence = new PersistenceAsXML();
 	private boolean isPathSet = false;
 
 	/** Creates new form InsaneInterface */
@@ -368,8 +367,8 @@ public class SolverInterface extends JFrame{
 			if(path!=null){
 				PersistenceAsInsane o = new PersistenceAsInsane();
 				String aux = saveName.replace(".xml","");
-				PersistenceAsXML_XSD_Axiom.path = savePath;
-				PersistenceAsXML_XSD_Axiom.fileName = aux;
+				PersistenceAsXML.path = savePath;
+				PersistenceAsXML.fileName = aux;
 				PersistenceAsInsane.path = savePath;
 				PersistenceAsInsane.fileName = aux;
 				PersistenceAsInsane.simpleName = aux;
@@ -501,7 +500,7 @@ public class SolverInterface extends JFrame{
 		frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
 		frame.setVisible(true);
 
-		PersistenceAsXML_XSD_Axiom p = new PersistenceAsXML_XSD_Axiom();
+		PersistenceAsXML p = new PersistenceAsXML();
 		PersistenceAsInsane o = new PersistenceAsInsane();
 		if(isPathSet){
 			String aux = saveName.replace(".xml","");
@@ -579,11 +578,11 @@ public class SolverInterface extends JFrame{
 		this.synchSettings = synchSettings;
 	}
 
-	public PersistenceAsXML_XSD_Axiom getPersistence() {
+	public PersistenceAsXML getPersistence() {
 		return persistence;
 	}
 
-	public void setPersistence(PersistenceAsXML_XSD_Axiom persistence) {
+	public void setPersistence(PersistenceAsXML persistence) {
 		this.persistence = persistence;
 	}
 

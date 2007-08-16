@@ -46,7 +46,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 
 
@@ -161,14 +161,14 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 				s+="\t***CONVERGENCE***\n";
 			}
 
-			s+= "File \"" + PersistenceAsXML_XSD.fileName + "\" successfully saved.\n";
+			s+= "File \"" + PersistenceAsXML.fileName + "\" successfully saved.\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
 			this.textArea.append(s);
 		}else{
 			s = "Steady State \n";
 			s+= "Solved for load Case no. "+((FemModel)o).getLoadCombinationsList().get(cont).getLabel()+"\n";
-			s+= "File \"" + PersistenceAsXML_XSD.fileName + "\" successfully saved.\n";
+			s+= "File \"" + PersistenceAsXML.fileName + "\" successfully saved.\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
 			this.textArea.append(s);

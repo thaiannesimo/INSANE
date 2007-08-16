@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.XYPlotPathPostp;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD_Axiom;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.solution.view.SynchronizedSettings;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
@@ -43,10 +43,10 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 public class ShowGraphic implements Runnable{
 	private FemModelToPostpModel parser;
 	private InsaneInterface parent;
-	private PersistenceAsXML_XSD_Axiom p;
+	private PersistenceAsXML p;
 	private SynchronizedSettings synchSettings;
 	
-	public ShowGraphic(InsaneInterface parent, PersistenceAsXML_XSD_Axiom p){
+	public ShowGraphic(InsaneInterface parent, PersistenceAsXML p){
 		this.parent = parent;
 		this.p = p;
 	}

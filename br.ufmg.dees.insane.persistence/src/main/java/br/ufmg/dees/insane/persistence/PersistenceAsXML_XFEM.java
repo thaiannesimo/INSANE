@@ -3754,7 +3754,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 	 *  @see java.util.Observer#update(java.util.Observable, java.lang.Object)
 	 */
 	public void update(Observable o, Object arg) {
-		Solver.endTime = System.currentTimeMillis();
+		Solver_XFEM.endTime = System.currentTimeMillis();
 		if(path.equals("")){
 			File newdir0 = new File("RESULTS");
 			if (newdir0.mkdir()) {

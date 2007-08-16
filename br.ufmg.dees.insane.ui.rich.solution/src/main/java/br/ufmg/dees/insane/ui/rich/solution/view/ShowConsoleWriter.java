@@ -30,7 +30,7 @@ package br.ufmg.dees.insane.ui.rich.solution.view;
 
 import javax.swing.JFrame;
 
-import br.ufmg.dees.insane.persistence.PersistenceAsXML_XSD_Axiom;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 
 /**
@@ -39,11 +39,11 @@ import br.ufmg.dees.insane.solution.EquilibriumPath;
  * @since 14/12/2006
  */
 public class ShowConsoleWriter implements Runnable{
-	private PersistenceAsXML_XSD_Axiom p;
+	private PersistenceAsXML p;
 	private JFrame parent;
 	private InsaneStepConsoleWriter console;
 
-	public ShowConsoleWriter(JFrame parent, PersistenceAsXML_XSD_Axiom p){
+	public ShowConsoleWriter(JFrame parent, PersistenceAsXML p){
 		this.p = p;
 		this.parent = parent;
 		this.console = new InsaneStepConsoleWriter();

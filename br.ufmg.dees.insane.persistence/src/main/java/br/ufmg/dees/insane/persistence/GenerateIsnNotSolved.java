@@ -36,7 +36,7 @@ public class GenerateIsnNotSolved {
 	
 	public static void generateISN(String xmlFileName,String isnFileName) throws Exception{
 		try{
-		PersistenceAsXML_XSD_Axiom p = new PersistenceAsXML_XSD_Axiom();
+		PersistenceAsXML p = new PersistenceAsXML();
 		PersistenceAsInsane o = new PersistenceAsInsane();
 		p.fillInsaneFromFile(xmlFileName+".xml");		
 		p.getSolution().setLabel(xmlFileName);		
