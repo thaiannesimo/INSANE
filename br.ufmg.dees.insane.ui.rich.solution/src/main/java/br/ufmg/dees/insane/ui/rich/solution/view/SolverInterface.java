@@ -179,6 +179,7 @@ public class SolverInterface extends JFrame{
 							path = fileChooser.getSelectedFile().getAbsolutePath();
 							parentPath = fileChooser.getSelectedFile().getParent();
 							name = fileChooser.getSelectedFile().getName();
+							saveToPathTextField.setText(parentPath);
 							loadPathTextField.setText(path);
 							try {
 								persistence.fillInsaneFromFile(path);
@@ -277,6 +278,7 @@ public class SolverInterface extends JFrame{
 		xmlCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		xmlCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0)); 
 		persistencePanel.add(xmlCheckBox);
+		xmlCheckBox.setSelected(true);
 		xmlCheckBox.setBounds(135, 25, 115, 20);
 
 		getContentPane().add(persistencePanel);
