@@ -250,6 +250,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgModelName_msg1", "Model "},
 		{"dlgModelName_msg2", "Name:"},
 		{"dlgModelName_msg3", "Already exist a model with this name."},
+		{"dlgModelName_msg4", "Mesh "},
 
 		
 		// Mirror Dialog
@@ -631,6 +632,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdBreak_msg1", "The selected edges are parallel."},
 		{"cmdBreak_msg2", "The selected edges are coincident."},
 		{"cmdBreak_msg3", "The intersection of this edges is at point: "},
+		{"cmdBreak_msg4", "It's not possible to break curve edges."},
+		{"cmdBreak_msg5", "The break at intersection is only valid to edges without curve."},
+		
 		
 		// Command Move Vertex / Edge
 		{"cmdMove_msg1", "the vertex "},

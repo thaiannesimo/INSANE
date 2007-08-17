@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.ModelList;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshModelList;
 
 /**
  * This class is an implementation of the interface Command.
@@ -101,7 +101,7 @@ public class OpenMeshCommand implements Command {
     			}
     			else
     			{
-    				// {"cmdOpen_msg2", "O arquivo"},  {"cmdOpen_msg5", "não existe."},
+    				// {"cmdOpen_msg2", "O arquivo"},  {"cmdOpen_msg5", "nï¿½o existe."},
     				JOptionPane.showMessageDialog(frame, 
     						bundle.getString("cmdOpen_msg2") + " \"" + fileChooser.getSelectedFile().getPath() + "\" " 
     						+ bundle.getString("cmdOpen_msg5"), bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
@@ -119,7 +119,7 @@ public class OpenMeshCommand implements Command {
     	catch (Exception exc) 
     	{
     		Toolkit.getDefaultToolkit().beep();
-    		// {"cmdOpen_msg4", "O arquivo não pode ser aberto."},
+    		// {"cmdOpen_msg4", "O arquivo nï¿½o pode ser aberto."},
     		JOptionPane.showMessageDialog(frame, bundle.getString("cmdOpen_msg4"), 
     				bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
     	}
@@ -130,7 +130,7 @@ public class OpenMeshCommand implements Command {
     		GeoPrepModel model_to_open = (GeoPrepModel)objAux;
     		Boolean modelIsOpen = false;
 
-    		ListIterator<GeoPrepModel> it = ModelList.modelList.listIterator();
+    		ListIterator<GeoPrepModel> it = MeshModelList.modelList.listIterator();
     		while (it.hasNext())
     		{
     			mdl_opened = it.next();
@@ -156,7 +156,7 @@ public class OpenMeshCommand implements Command {
     			model_to_open.setHasFile(true);
     			model_to_open.setPath(fileChooser.getSelectedFile().getPath());
 
-    			ModelList.modelList.add(model_to_open);
+    			MeshModelList.modelList.add(model_to_open);
     			frame.nothingToUndo();
     			frame.nothingToRedo();	
     			intFrame.repaint();
@@ -165,7 +165,7 @@ public class OpenMeshCommand implements Command {
     		}
     		else
     		{
-    			// {"cmdOpen_msg2", "O arquivo"},  {"cmdOpen_msg3", "já está aberto."},
+    			// {"cmdOpen_msg2", "O arquivo"},  {"cmdOpen_msg3", "jï¿½ estï¿½ aberto."},
     			String message = bundle.getString("cmdOpen_msg2") + "  [  " + model_to_open.getName() + "  ]  " + bundle.getString("cmdOpen_msg3");
     			frame.getStatusBar().addText(message);
     			JOptionPane.showMessageDialog(frame, message, 

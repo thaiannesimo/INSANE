@@ -40,9 +40,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
 
 /**
  * This command break a frame at a especified node.

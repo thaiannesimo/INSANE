@@ -65,6 +65,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKEV;
+import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKF;
+import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
@@ -617,10 +620,10 @@ public class PrepMeshController implements Controller {
     	// Renumerate Vertex
     	Vertex v;
     	cont = 1;
-    	ListIterator itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+    	ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
     	while (itrV.hasNext())
     	{
-    		v = (Vertex)itrV.next();
+    		v = itrV.next();
     		v.setId("" + cont);
     		cont++;
     	}
@@ -629,10 +632,10 @@ public class PrepMeshController implements Controller {
     	// Renumerate Edges
     	Edge edge;
     	cont = 1;
-    	ListIterator itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+    	ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
     	while (itrE.hasNext())
     	{
-    		edge = (Edge)itrE.next();
+    		edge = itrE.next();
     		edge.setId("" + cont);
 			edge.getLeftHalfEdge().setId("he" + cont + "L");
 			edge.getRightHalfEdge().setId("he" + cont + "R");
@@ -642,10 +645,10 @@ public class PrepMeshController implements Controller {
     	// Renumerate Faces
     	Face face;
     	cont = 1;
-    	ListIterator itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+    	ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
     	while (itrF.hasNext())
     	{
-    		face = (Face)itrF.next();
+    		face = itrF.next();
     		face.setIndex("F" + cont);
     		cont++;
     	}    	
@@ -665,10 +668,10 @@ public class PrepMeshController implements Controller {
     	{
     		Vertex v;
     		cont = 1;
-    		ListIterator itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+    		ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
     		while (itrV.hasNext())
     		{
-    			v = (Vertex)itrV.next();
+    			v = itrV.next();
     			v.setId("" + cont);
     			cont++;
     		}
@@ -680,10 +683,10 @@ public class PrepMeshController implements Controller {
     	{
     		Edge edge;
     		cont = 1;
-    		ListIterator itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+    		ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
     		while (itrE.hasNext())
     		{
-    			edge = (Edge)itrE.next();
+    			edge = itrE.next();
     			edge.setId("" + cont);
     			edge.getLeftHalfEdge().setId("he" + cont + "L");
     			edge.getRightHalfEdge().setId("he" + cont + "R");
@@ -696,10 +699,10 @@ public class PrepMeshController implements Controller {
     	{
     		Face face;
     		cont = 1;
-    		ListIterator itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+    		ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
     		while (itrF.hasNext())
     		{
-    			face = (Face)itrF.next();
+    			face = itrF.next();
     			face.setIndex("F" + cont);
     			cont++;
     		}
@@ -712,6 +715,28 @@ public class PrepMeshController implements Controller {
     /** Remove an especified object. */
     public void remove(Object obj)
     {
+        HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
+
+    	if (obj instanceof Vertex)
+    	{
+    		OpEulerKVFS Op1 = new OpEulerKVFS(mdlDataStructure);
+        	Op1.removeVertex((Vertex)obj);
+    	}  
+    	
+    	if (obj instanceof Edge)
+    	{
+    		OpEulerKEV  Op2 = new OpEulerKEV(mdlDataStructure); 
+        	Op2.removeEdge((Edge)obj);
+    	}
+    	
+    	if (obj instanceof Face)
+    	{
+    		OpEulerKF  Op3 = new OpEulerKF(mdlDataStructure); 
+        	Op3.removeFace((Face)obj);
+    	}
+    	
+    	this.renumerate(obj);
+    	this.compose();
     }
     
 //  ****************************************************************************
@@ -719,6 +744,14 @@ public class PrepMeshController implements Controller {
     /** Remove all draw elements. */
     public void removeAll()
     {
+    	pointsDrawList.clear();
+    	ctrlptDrawList.clear();
+    	linesDrawList.clear();
+    	quadsDrawList.clear();
+    	cubicsDrawList.clear();
+    	circleDrawList.clear();
+    	arcDrawList.clear();
+    	facesDrawList.clear();
     }    
 
 //  ****************************************************************************

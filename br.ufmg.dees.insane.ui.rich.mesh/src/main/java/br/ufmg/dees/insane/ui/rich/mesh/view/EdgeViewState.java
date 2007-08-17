@@ -51,7 +51,7 @@ public class EdgeViewState implements Serializable {
 	
 	private Color 	lineColor 		= Color.WHITE;
 	private Color 	labelColor 		= Color.WHITE;
-	private boolean isLabelOn 		= false;
+	private boolean isLabelOn 		= true;
 	private boolean isSelectable 	= true;
 	
 	private float 	lineWindth      = 4.0f;

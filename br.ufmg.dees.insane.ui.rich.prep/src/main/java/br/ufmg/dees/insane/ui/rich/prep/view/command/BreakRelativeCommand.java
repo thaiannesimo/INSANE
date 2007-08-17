@@ -41,11 +41,11 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.BreakAtDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -92,65 +92,75 @@ public class BreakRelativeCommand implements Command, Cloneable {
     	{	
             Object obj = selected.get(0);
 			Edge edge = (Edge)obj;
-			v1 = edge.getVStart();
-			v2 = edge.getVEnd();
-		
-			double deltaX = v2.getCoords().x - v1.getCoords().x;
-			double deltaY = v2.getCoords().y - v1.getCoords().y;
-			double deltaZ = v2.getCoords().z - v1.getCoords().z;
-			double lenght = v1.getCoords().distance(v2.getCoords());
-		
-			double px = deltaX / lenght;
-			double py = deltaY / lenght;
-			double pz = deltaZ / lenght;
-
-			this.intFrame.getView().getDrawingArea().repaint();
-		
-			BreakAtDialog dlg = new BreakAtDialog(intFrame);
-			
-			// {"dlgBreakAt_msg0", "Quebrar a aresta "},
-			dlg.setTitle(bundle.getString("dlgBreakAt_msg0") + edge.getId());
-			dlg.setEdgeLenght(""+lenght);
-			dlg.setEdgeVStart(InquiryView.getVertexInfo(v1, bundle));
-			dlg.setEdgeVEnd(InquiryView.getVertexInfo(v2, bundle));
-			dlg.setVisible(true);
-		
-			if (dlg.getOptionButton() == 0)
+			if (edge.getShapeCurve() == null)
 			{
-				double dst = dlg.getRelativeDistance();
-				double a = px * dst;
-				double b = py * dst;
-				double c = pz * dst;
-			
-				int vRef = dlg.getReferenceVertex();
-				if (vRef == 1)
+				v1 = edge.getVStart();
+				v2 = edge.getVEnd();
+
+				double deltaX = v2.getCoords().x - v1.getCoords().x;
+				double deltaY = v2.getCoords().y - v1.getCoords().y;
+				double deltaZ = v2.getCoords().z - v1.getCoords().z;
+				double lenght = v1.getCoords().distance(v2.getCoords());
+
+				double px = deltaX / lenght;
+				double py = deltaY / lenght;
+				double pz = deltaZ / lenght;
+
+				this.intFrame.getView().getDrawingArea().repaint();
+
+				BreakAtDialog dlg = new BreakAtDialog(intFrame);
+
+				// {"dlgBreakAt_msg0", "Quebrar a aresta "},
+				dlg.setTitle(bundle.getString("dlgBreakAt_msg0") + edge.getId());
+				dlg.setEdgeLenght(""+lenght);
+				dlg.setEdgeVStart(InquiryView.getVertexInfo(v1, bundle));
+				dlg.setEdgeVEnd(InquiryView.getVertexInfo(v2, bundle));
+				dlg.setVisible(true);
+
+				if (dlg.getOptionButton() == 0)
 				{
-					p3d = new IPoint3d(v1.getCoords().x + a, 
-						           v1.getCoords().y + b,
-    						       v1.getCoords().z + c);
+					double dst = dlg.getRelativeDistance();
+					double a = px * dst;
+					double b = py * dst;
+					double c = pz * dst;
+
+					int vRef = dlg.getReferenceVertex();
+					if (vRef == 1)
+					{
+						p3d = new IPoint3d(v1.getCoords().x + a, 
+								v1.getCoords().y + b,
+								v1.getCoords().z + c);
+					}
+					else
+					{
+						p3d = new IPoint3d(v2.getCoords().x + -a,
+								v2.getCoords().y + -b,
+								v2.getCoords().z + -c);
+					}
+
+					OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+					newVertex = opMVFS.makeVertex(p3d);
+
+					this.breakAtIntersection(edge, newVertex);
+
+					// {"dlgBreakAt_msg14", "A aresta foi quebrada."},
+					frame.getStatusBar().addText(bundle.getString("dlgBreakAt_msg14"));
+
+					CancelCommand cmd = new CancelCommand(intFrame);
+					cmd.execute();
 				}
 				else
 				{
-					p3d = new IPoint3d(v2.getCoords().x + -a,
-			           	               v2.getCoords().y + -b,
-					                   v2.getCoords().z + -c);
+					CancelCommand cmd = new CancelCommand(intFrame);
+					cmd.execute();
 				}
-	
-				OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-				newVertex = opMVFS.makeVertex(p3d);
-	
-				this.breakAtIntersection(edge, newVertex);
-				
-				// {"dlgBreakAt_msg14", "A aresta foi quebrada."},
-				frame.getStatusBar().addText(bundle.getString("dlgBreakAt_msg14"));
-				
-				CancelCommand cmd = new CancelCommand(intFrame);
-				cmd.execute();
 			}
 			else
 			{
-				CancelCommand cmd = new CancelCommand(intFrame);
-				cmd.execute();
+	    		msg = bundle.getString("cmdBreak_msg4");
+	    		frame.getStatusBar().addText(msg);
+	    		JOptionPane.showMessageDialog(frame, msg,
+	    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 			}
     	}
     	else
@@ -162,7 +172,6 @@ public class BreakRelativeCommand implements Command, Cloneable {
     				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
     	controller.renumElements();
-    	controller.compose();
 		controller.getModel().update();
 		selected.clear();
     }

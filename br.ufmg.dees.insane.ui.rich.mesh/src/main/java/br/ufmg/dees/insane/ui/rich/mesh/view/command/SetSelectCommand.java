@@ -25,64 +25,61 @@
 */
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
+import java.awt.Cursor;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
-import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
-/** This class represents the cancel command.
+/** Command which prepares the Interface to select objects.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since March 2007
- * @version 01/08/2007
+ * @since december 2006
+ * @version 31/07/2007
  */
-public class CancelCommand implements Command {
+public class SetSelectCommand implements Command {
 	
     private InternalInterfaceMesh intFrame;
 	
-//*****************************************************************************
+// *****************************************************************************
 	
-    /** Cancel all commands and sets the cursor to the selection mode. */
-    public CancelCommand(InternalInterfaceMesh parent)
+    /** This constructor receives a InternalFrame */
+    public SetSelectCommand(InternalInterfaceMesh parent)
     {
         this.intFrame = parent;
     }
     
-//*****************************************************************************
 	
-	/** The execute method. */
+//  ***************************************************************************
+	
+	/** The execute method.<br>
+	* Prepares the Interface to select objects.
+	*/
     public void execute()
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-
-    	intFrame.getView().getDrawingArea().removeAllCommands();
-    	intFrame.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
-    	intFrame.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13") +
+    			                    "   " + bundle.getString("cmdSelect_msg0"));
+    	intFrame.getView().getDrawingArea().setClickedCommand(new SelectObjsCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setRightClickedCommand(new SetSelectByWindowCommand(intFrame));
 		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
 		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
-		intFrame.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(intFrame));
-    	intFrame.getView().getDrawingArea().repaint();
-    	intFrame.getView().getDrawingArea().setCursor();
-    	intFrame.getController().unSelectAll();
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel_msg1"));
-
-	}
-	
-//  ****************************************************************************
-	
-	/** Impossible to redo - Not implemented */
-    public void redo() {
+		intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+    	intFrame.getView().getDrawingArea().setShape(null);
     }
-    
+	
 //  ****************************************************************************
 	
-	/** Impossible to undo - Not implemented */
+	/** Impossible to undo - not implemented. */
     public void undo() {
     }
- 
-    
-//  ****************************************************************************     
-}
-
+	
+//  ****************************************************************************
+	
+	/** Impossible to redo - not implemented. */
+    public void redo() {
+    }
+   
+//  ****************************************************************************
+}  // end of this class

@@ -67,6 +67,12 @@
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>ui.rich.mesh</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency> 
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
       <artifactId>langPack</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>

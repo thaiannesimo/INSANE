@@ -29,56 +29,55 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
-import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
-/** The redraw command.
- * @author Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
- * @version 31/07/2007
+/** This command sets the mouse clickled to read a distance from two points.
+ * @author Ferreira Reginaldo &, Pitangueira, Roque
+ * @since november 2006
+ * @version 16/08/2007
  */
-public class RedrawCommand implements Command {
-	
-    private InternalInterfaceMesh intFrame;
+public class SetDistanceCommand implements Command {
     
-//*****************************************************************************
+    private InternalInterfaceMesh intFrame;
+    private InsaneInterface frame;
 	
-    /** The default constructor.*/
-    public RedrawCommand(InternalInterfaceMesh parent)
+//  ****************************************************************************
+	
+    /** This constructor receives a desktop */
+    public SetDistanceCommand(InternalInterfaceMesh parent)
     {
     	this.intFrame = parent;   
     } 
-    
-//*****************************************************************************
+
+//  ****************************************************************************
 	
-	/** The execute method. */
+	/** The execute method.<br>
+	* Prepares the Interface to receive data to add lines.
+	*/
     public void execute()
     {
+    	this.frame = (InsaneInterface)intFrame.getOwner();
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        intFrame.getView().getController().compose();
-		intFrame.getView().getDrawingArea().removeAllCommands();
-		intFrame.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
-		intFrame.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
-		intFrame.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(intFrame));
-		intFrame.getView().getDrawingArea().repaint();
+
+    	frame.getStatusBar().addText(bundle.getString("cmdDistance_msg1"));
+    	intFrame.getView().getDrawingArea().setClickedCommand(new DistanceMouseCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectObjsCommand(intFrame));
     	intFrame.getView().getDrawingArea().setCursor();
-    	intFrame.getController().unSelectAll();
-		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel_msg1"));
-	}
-	
-//*****************************************************************************
-	
-	/** Impossible to redo - Not implemented */
-    public void redo() {
+    	intFrame.getView().getDrawingArea().setShape(null);
+    	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());
     }
     
-//*****************************************************************************
+//  ****************************************************************************
 	
-	/** Impossible to undo - Not implemented */
-    public void undo() {
-    }
+    /** Impossible to undo - not implemented. */
+    public void undo() {}
     
-//  ****************************************************************************      
+//  ****************************************************************************
+	
+    /** Impossible to redo - not implemented. */
+    public void redo() {}
+ 
+//  **************************************************************************** 
 }
 

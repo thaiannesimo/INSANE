@@ -34,16 +34,17 @@ import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DivideFrameDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -116,6 +117,11 @@ public class DivideFrameCommand implements Command, Cloneable {
 				controller.getModel().update();
 				frame.addToUndo((Command)this.clone());
 			}// if 2
+			else
+			{
+				CancelCommand cmd = new CancelCommand(intFrame);
+				cmd.execute();
+			}
 		}// if 1
 		else
 		{

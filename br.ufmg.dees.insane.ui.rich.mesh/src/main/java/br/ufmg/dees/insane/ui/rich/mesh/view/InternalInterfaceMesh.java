@@ -24,6 +24,7 @@ import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
@@ -31,6 +32,7 @@ import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
+import br.ufmg.dees.insane.commons.command.UnSelectAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
 import br.ufmg.dees.insane.commons.command.ZoomInCommand;
@@ -43,14 +45,25 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakRelativeCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.CloseCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideEdgesCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelsAndViewsCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.NewModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NotImplementedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetDistanceCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetRotationZCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetSelectByLineCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetSelectByWindowCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetSelectCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowAllCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowOnlyCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DecimalField;
 
 //  ****************************************************************************
@@ -73,9 +86,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private Command cmdOpenMesh = new OpenMeshCommand(this);
     // private Command cmdSaveFile = new SaveFileCommand(this);
     // private Command cmdSaveFileAs = new SaveFileAsCommand(this);
-    // private Command cmdClose = new CloseCommand(this);
-    // private Command cmdExit = new ExitCommand(this);
-    private Command cmdNewModel = new NewModelCommand((InsaneInterface)this.getOwner());
+    private Command cmdClose = new CloseCommand(this);
+    private Command cmdExit = new ExitCommand(this);
 	
     
     // Windows Commands
@@ -104,22 +116,26 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdRotationZ = new SetRotationZCommand(this);
 	private Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
 	private Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
-	//	private Command cmdHideSelected = new HideSelectedCommand(this);
-	//	private Command cmdShowOnly = new ShowOnlyCommand(this);
-	//	private Command cmdShowAll = new ShowAllCommand(this);
+	private Command cmdHideSelected = new HideSelectedCommand(this);
+	private Command cmdShowOnly = new ShowOnlyCommand(this);
+	private Command cmdShowAll = new ShowAllCommand(this);
 
 	
     // Select Commands
-	//	private Command cmdSelectObj = new SetSelectCommand(this);
-	//	private Command cmdSelectByLine = new SetSelectByLineCommand(this);
-	//	private Command cmdSelectByWindow = new SetSelectByWindowCommand(this);
-	//	private Command cmdSelectAll = new SelectAllCommand(this);
-	//	private Command cmdUnSelectAll = new UnSelectAllCommand(this);
+	private Command cmdSelectObj = new SetSelectCommand(this);
+	private Command cmdSelectByLine = new SetSelectByLineCommand(this);
+	private Command cmdSelectByWindow = new SetSelectByWindowCommand(this);
+	private Command cmdSelectAll = new SelectAllCommand(this);
+	private Command cmdUnSelectAll = new UnSelectAllCommand(this);
+	
+	// Mesh Command
+	private Command cmdBreakRelative = new BreakRelativeCommand(this);
+	private Command cmdDivideFrames = new DivideEdgesCommand(this);
 
 	
 	// Inqyuiry Commands
 	//  private Command cmdList = new InquiryCommand(this);
-	//	private Command cmdDistance = new DistanceCommand(this);
+	private Command cmdDistance = new SetDistanceCommand(this);
 
 	
     // Settings Commands
@@ -130,8 +146,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	//	private Command cmdColorsSettings = new ColorsSettingsCommand(this);
 	
 	
-    //	private Command cmdListElements = new ListElementsCommand(this);
-	//	private Command cmdCancel = new CancelCommand(this);
+    private Command cmdListElements = new ListElementsCommand(this);
 	
     
 //	****************************************************************************
@@ -153,6 +168,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static JMenu menuInquiry = new JMenu();
 	private static CmdMenu itemInquiry = new CmdMenu();
 	private static CmdMenu itemDist = new CmdMenu();
+	private static CmdMenu itemListElements = new CmdMenu();
 
 	
 	// Menu Window
@@ -221,8 +237,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private static CmdMenu itemTransformToFEM = new CmdMenu();
 	
 	
-	// Menu Nó
-    private static JMenu menuNode = new JMenu("Nó");
+	// Menu Nï¿½
+    private static JMenu menuNode = new JMenu("Nï¿½");
     private static CmdMenu itemNAngle = new CmdMenu("Angle", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAngle16.gif")));
 	private static CmdMenu itemNRestraints = new CmdMenu("Restraints", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Restraint16.gif")));
 	private static CmdMenu itemNForces = new CmdMenu("Forces", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalLoad16.gif")));
@@ -375,17 +391,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	{
         ((PrepMeshController)this.view.getController()).setModel(mdl); 
 	}
-	
-//	****************************************************************************
-
-//	/** Gets the Geometric Model. */
-//	public GeoPrepModel getModel()
-//	{
-//		GeoPrepModel mdl;
-//        mdl = ((PrepMeshController)this.view.getController()).getModel();
-//        return mdl;
-//	}
-	
+		
 //  ****************************************************************************
 	
 	/** Returns the current controller.
@@ -485,8 +491,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		InsaneInterface frame = (InsaneInterface)this.getOwner();
   		frame.getItemSave().setCommand(cmdInformation);//cmdSaveFile);
   		frame.getItemSaveAs().setCommand(cmdInformation);//cmdSaveFileAs);
-  		frame.getItemClose().setCommand(cmdInformation);//cmdClose);
-  		frame.getItemExit().setCommand(cmdInformation);//cmdExit);
+  		frame.getItemClose().setCommand(cmdClose);
+  		frame.getItemExit().setCommand(cmdExit);
   		frame.getItemOpenMesh().setCommand(cmdOpenMesh);
   	}
 	
@@ -563,6 +569,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		
 		itemDist.setText(bundle.getString("uiDistance"));
 		btnDistance.setToolTipText(bundle.getString("uiDistance"));
+		
+		itemListElements.setText(bundle.getString("uiPlanarSubdivision"));
 		
 		
 		// Menu Mesh
@@ -684,7 +692,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	/** Method which executes the desired action to each command.*/
 	public void actionPerformed(ActionEvent evt)
 	{
-		((NewModelCommand)this.cmdNewModel).setFrame((InsaneInterface)this.getOwner());
+		//((NewModelMeshCommand)this.cmdNewModel).setFrame((InsaneInterface)this.getOwner());
 		CommandHolder obj = (CommandHolder)evt.getSource();
 		obj.getCommand().execute();
 	}
@@ -799,70 +807,70 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		
   		menuView.add(itemRedraw);
 			itemRedraw.removeListeners();
-			itemRedraw.setCommand(cmdInformation);//cmdRedraw);
+			itemRedraw.setCommand(cmdRedraw);
 			itemRedraw.addActionListener(this);
 			
 			
 	  	menuView.add(itemPan);
 	  		itemPan.removeListeners();
-	  		itemPan.setCommand(cmdInformation);//cmdPan);
+	  		itemPan.setCommand(cmdPan);
 	  		itemPan.addActionListener(this);			
   		
   		
   		menuView.add(itemWindow);
   			itemWindow.removeListeners();
-  			itemWindow.setCommand(cmdInformation);//cmdZoom);
+  			itemWindow.setCommand(cmdZoom);
   			itemWindow.addActionListener(this);
   			
   			
   		menuView.add(itemZoomIn);
   			itemZoomIn.removeListeners();
-  			itemZoomIn.setCommand(cmdInformation);//cmdZoomIn);
+  			itemZoomIn.setCommand(cmdZoomIn);
   			itemZoomIn.addActionListener(this);
   			
 
   		menuView.add(itemZoomOut);
   			itemZoomOut.removeListeners();
-  			itemZoomOut.setCommand(cmdInformation);//cmdZoomOut);
+  			itemZoomOut.setCommand(cmdZoomOut);
   			itemZoomOut.addActionListener(this);
   			
   			
   		menuView.add(itemAll);
   			itemAll.removeListeners();
-  			itemAll.setCommand(cmdInformation);//cmdZoomAll);
+  			itemAll.setCommand(cmdZoomAll);
   			itemAll.addActionListener(this);
   			
   			
   		menuView.add(itemExtents);
   			itemExtents.removeListeners();
-  			itemExtents.setCommand(cmdInformation);//cmdZoomFit);
+  			itemExtents.setCommand(cmdZoomFit);
   			itemExtents.addActionListener(this);
   			
   			
   		menuView.add(itemLastZoom);
   			itemLastZoom.removeListeners();
-  			itemLastZoom.setCommand(cmdInformation);//cmdLastZoom);
+  			itemLastZoom.setCommand(cmdLastZoom);
   			itemLastZoom.addActionListener(this);
 	
   	  	menuView.addSeparator();  	  	  		
   	  	
   	  	menuView.add(itemShowOnly);
   	  		itemShowOnly.removeListeners();
-  	  		itemShowOnly.setCommand(cmdInformation);//cmdShowOnly);
+  	  		itemShowOnly.setCommand(cmdShowOnly);
   	  		itemShowOnly.addActionListener(this);
   	  		
   	  		
   	  			
   	    menuView.add(itemHideSelected);
   	    	itemHideSelected.removeListeners();
-  	    	itemHideSelected.setCommand(cmdInformation);//cmdHideSelected);
+  	    	itemHideSelected.setCommand(cmdHideSelected);
   	    	itemHideSelected.addActionListener(this);
   	    	
   	    	  	  			
   	  		
   	  	menuView.add(itemShowAll);
   	  		itemShowAll.removeListeners();
-  	  		itemShowAll.setCommand(cmdInformation);//cmdShowAll);
+  	  		itemShowAll.setCommand(cmdShowAll);
   	  		itemShowAll.addActionListener(this);
   	  		
   	  		 
@@ -956,30 +964,30 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		
   		menuSelect.add(itemSelect);
   		    itemSelect.removeListeners();
-  			itemSelect.setCommand(cmdInformation);//cmdSelectObj);
+  			itemSelect.setCommand(cmdSelectObj);
   			itemSelect.addActionListener(this);
   			
   		menuSelect.add(itemSelectByLine); 			
   			itemSelectByLine.removeListeners();
-  			itemSelectByLine.setCommand(cmdInformation);//cmdSelectByLine);
+  			itemSelectByLine.setCommand(cmdSelectByLine);
   			itemSelectByLine.addActionListener(this);
   			
   	  	menuSelect.add(itemSelectByWindow); 			
   			itemSelectByWindow.removeListeners();
-  			itemSelectByWindow.setCommand(cmdInformation);//cmdSelectByWindow);
+  			itemSelectByWindow.setCommand(cmdSelectByWindow);
   			itemSelectByWindow.addActionListener(this); 	  			
 	
       	menuSelect.addSeparator();
       	
       	menuSelect.add(itemSelectAll);
   		itemSelectAll.removeListeners();
-			itemSelectAll.setCommand(cmdInformation);//cmdSelectAll);
+			itemSelectAll.setCommand(cmdSelectAll);
 			itemSelectAll.addActionListener(this);
 			
       	
         menuSelect.add(itemUnSelectAll);
         	itemUnSelectAll.removeListeners();
-      		itemUnSelectAll.setCommand(cmdInformation);//cmdUnSelectAll);
+      		itemUnSelectAll.setCommand(cmdUnSelectAll);
       		itemUnSelectAll.addActionListener(this);
       		      		
       		
@@ -996,12 +1004,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		 
 		menuMesh.add(itemDivide);
     		itemDivide.removeListeners();
-    		itemDivide.setCommand(cmdInformation);
+    		itemDivide.setCommand(cmdDivideFrames);
     		itemDivide.addActionListener(this);
     		
     	menuMesh.add(itemBreak);
   	     	itemBreak.removeListeners();
-  	     	itemBreak.setCommand(cmdInformation);
+  	     	itemBreak.setCommand(cmdBreakRelative);
   	     	itemBreak.addActionListener(this);   
   	     	 	
   	    menuMesh.addSeparator();
@@ -1009,7 +1017,13 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   	    menuMesh.add(itemTransformToFEM);
 		   	itemTransformToFEM.removeListeners();
 		   	itemTransformToFEM.setCommand(cmdInformation);
-		   	itemTransformToFEM.addActionListener(this);   	     
+		   	itemTransformToFEM.addActionListener(this);  
+		   
+		menuMesh.addSeparator();		   	
+		menuMesh.add(itemListElements); 
+        	itemListElements.removeListeners();
+    		itemListElements.setCommand(cmdListElements); 
+    		itemListElements.addActionListener(this);		   	
 
 		 return menuMesh;
 	 }
@@ -1338,7 +1352,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		
   		inquiryToolBar.add(btnDistance);
   			btnDistance.removeListeners();
-  			btnDistance.setCommand(cmdInformation);//cmdDistance);
+  			btnDistance.setCommand(cmdDistance);
   			btnDistance.addActionListener(this);
   			
   	  	inquiryToolBar.add(btnListObject);
@@ -1359,7 +1373,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
   		editToolBar.add(btnSelect);
   			btnSelect.removeListeners();
-  			btnSelect.setCommand(cmdInformation);//cmdSelectObj);
+  			btnSelect.setCommand(cmdSelectObj);
   			btnSelect.addActionListener(this);
 
  	

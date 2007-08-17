@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.ModelList;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshModelList;
 
 /**
  * This class is an implementation of the interface Command.
@@ -119,7 +119,7 @@ public class OpenMeshModuleCommand implements Command {
     		GeoPrepModel model_to_open = (GeoPrepModel)objAux;
     		Boolean modelIsOpen = false;
 
-    		ListIterator<GeoPrepModel> it = ModelList.modelList.listIterator();
+    		ListIterator<GeoPrepModel> it = MeshModelList.modelList.listIterator();
     		while (it.hasNext())
     		{
     			mdl_opened = it.next();
@@ -145,7 +145,7 @@ public class OpenMeshModuleCommand implements Command {
     			model_to_open.setHasFile(true);
     			model_to_open.setPath(fileChooser.getSelectedFile().getPath());
 
-    			ModelList.modelList.add(model_to_open);
+    			MeshModelList.modelList.add(model_to_open);
     			frame.nothingToUndo();
     			frame.nothingToRedo();	
     			frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());

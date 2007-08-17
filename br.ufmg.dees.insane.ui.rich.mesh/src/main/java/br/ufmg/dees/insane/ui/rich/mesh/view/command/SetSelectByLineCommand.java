@@ -29,49 +29,60 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
-/**
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
+/** Sets the mouse to select objects by a line.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 07/05/2007
+ * @version 16/08/2007
  */
-public class LastZoomCommand implements Command {
+public class SetSelectByLineCommand implements Command {
     
     private InternalInterfaceMesh intFrame;
-	
-//  ****************************************************************************
-	
-    /** Creates new LastZoomCommand */
-    public LastZoomCommand(InternalInterfaceMesh parent)
+    
+//  *****************************************************************************
+    
+    /** The empty contructor */
+    public SetSelectByLineCommand() {}
+    
+    /** This constructor receives an internal frame. */
+    public SetSelectByLineCommand(InternalInterfaceMesh parent)
     {
         this.intFrame = parent;
     }
-    
-    public LastZoomCommand() {}
 	
 //  ****************************************************************************
-	
+    
     public void execute()
-    {
-        intFrame.getView().getDrawingArea().lastZoom();
-        ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Zoom Previous executed.");
+    {    	
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg2"));
+    	intFrame.getView().getDrawingArea().setClickedCommand(new SelectByLineCommand(intFrame));
+    	intFrame.getView().getDrawingArea().setRightClickedCommand(new SetSelectCommand(intFrame));
+		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setCursor();
+    	intFrame.getView().getDrawingArea().setShape(null);
     }
     
-//  ****************************************************************************
+//*****************************************************************************
 	
     /**
      * Impossible to undo - not implemented.
      */
     public void undo() {}
     
-//  ****************************************************************************
+//*****************************************************************************
 	
     /**
      * Impossible to redo - not implemented.
      */
     public void redo() {}
-	
+    
 //  ****************************************************************************
-}
+}  // end of this class

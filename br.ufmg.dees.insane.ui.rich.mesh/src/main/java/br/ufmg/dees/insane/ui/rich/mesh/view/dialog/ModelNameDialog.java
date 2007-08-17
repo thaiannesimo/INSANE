@@ -26,13 +26,12 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
-import br.ufmg.dees.insane.ui.rich.mesh.view.ModelList;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshModelList;
 
-/**
- * A dialog to read the model and view name <br>
+/** A dialog to read the model name <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since november 2006
- * @version 30/05/2007
+ * @version 17/08/2007
  */
 public class ModelNameDialog extends JDialog implements ActionListener{    
         
@@ -55,7 +54,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
 //Construtor
 //-----------------------------------------------------------------------------
     
-    /** The default Constructor. */
+	/** The default Constructor. */
     public ModelNameDialog(JFrame owner)
     {
         super(owner, null, true);
@@ -78,11 +77,11 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         Dimension dimTxtFields 	= new Dimension(30,20);
         Dimension dimLabels 	= new Dimension(40,20);
         
-        int n_mdl = ModelList.modelList.size() + 1;
+        int n_mdl = MeshModelList.modelList.size() + 1;
         
         //----------------------------------------------------------------------
         // TextFields
-        txtf_Model = new JTextField(bundle.getString("dlgModelName_msg1") + n_mdl,15);
+        txtf_Model = new JTextField(bundle.getString("dlgModelName_msg4") + n_mdl,15);
         this.setDimensionComponent(txtf_Model, dimTxtFields);
         
         //----------------------------------------------------------------------
@@ -179,13 +178,13 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     private boolean modelNameExist()
     {
     	this.existModel = false;
-    	ArrayList<GeoPrepModel> lista = ModelList.modelList;
+    	ArrayList<GeoPrepModel> lista = MeshModelList.modelList;
     	
     	if (lista.size() != 0)
     	{
     		for (int i=0; i<lista.size(); i++)
     		{
-    			GeoPrepModel mdl = ModelList.modelList.get(i);
+    			GeoPrepModel mdl = MeshModelList.modelList.get(i);
     			
     			if ( mdl.getName().equalsIgnoreCase(txtf_Model.getText()) )
     			{
@@ -200,6 +199,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     	return this.existModel;
 
     }// end modelNameExist()
+    
 //  ****************************************************************************    
 } //end       
         

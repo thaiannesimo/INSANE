@@ -23,13 +23,16 @@ public class Arc extends Curve implements Serializable {
 	private double angArc;
 	
 //  ****************************************************************************	
+	
 	/**  The default constructor. */
 	public Arc() {}
 	
-	/**
-	 * @param center
-	 * @param start
-	 * @param end
+	
+	/** The constructor that receives four points.
+	 * @param center: the center of the arc.
+	 * @param start: the start point.
+	 * @param end: the end point.
+	 * @param aux: an auxiliar point.
 	 */
 	public Arc(IPoint3d center, IPoint3d start, IPoint3d end, IPoint3d aux) 
 	{
@@ -40,72 +43,64 @@ public class Arc extends Curve implements Serializable {
 		this.makeAuxiliarPoints();
 	}
 	
-	
 //  ****************************************************************************	
-	/**
-	 * @return the center
-	 */
-	public IPoint3d getCenter() {
+	
+	/** It returns the center of the arc. */
+	public IPoint3d getCenter() 
+	{
 		return center;
 	}
-	/**
-	 * @param center the center to set
-	 */
-	public void setCenter(IPoint3d center) {
+	
+	/** Sets the center of the arc. */
+	public void setCenter(IPoint3d center) 
+	{
 		this.center = center;
 	}
 	
 //  ****************************************************************************	
-	/**
-	 * @return the end
-	 */
-	public IPoint3d getEnd() {
+
+	/** It returns the end point of the arc. */
+	public IPoint3d getEnd() 
+	{
 		return end;
 	}
-	/**
-	 * @param end the end to set
-	 */
+	
+	
+	/** Sets the end point of the arc. */
 	public void setEnd(IPoint3d end) {
 		this.end = end;
 	}
 	
 //  ****************************************************************************	
 	
-	/**
-	 * @return the start
-	 */
-	public IPoint3d getStart() {
+	/** It returns the start point of the arc. */
+	public IPoint3d getStart()
+	{
 		return start;
 	}
-	/**
-	 * @param start the start to set
-	 */
-	public void setStart(IPoint3d start) {
+	
+	/** Sets the start point of the arc. */
+	public void setStart(IPoint3d start) 
+	{
 		this.start = start;
 	}
 
 
 //  ****************************************************************************
 	
-	/**
-	 * @return the auxiliar point
-	 */
+	/** It returns the auxiliar point of the arc. */
 	public IPoint3d getAuxiliarPoint() {
 		return aux;
 	}
 
-	/**
-	 * @param aux the auxiliar point to set
-	 */
+	/** Sets the auxiliar point of the arc. */
 	public void setAuxiliarPoint(IPoint3d aux) {
 		this.aux = aux;
 	}
 	
 //  ****************************************************************************
 	
-	/**
-	 * @return the radius
-	 */
+	/** Its returns the radius of the arc. */
 	public double getRadius() 
 	{
 		double r = this.center.distance(this.start);
@@ -114,7 +109,7 @@ public class Arc extends Curve implements Serializable {
 	
 //  ****************************************************************************
 	
-	/** Returns the auxiliarPoints variable. */
+	/** It returns an array of IPoint3d with the points that mapping the arc. */
 	public IPoint3d[] getAuxiliarPoints()
 	{
 		return this.auxiliarPoints;
@@ -122,45 +117,37 @@ public class Arc extends Curve implements Serializable {
 	
 //  ****************************************************************************
 	
-	/** Sets the auxiliarPoints variable. */
+	/** Sets an array of IPoint3d with the points that mapping the arc. */
 	public void setAuxiliarPoints(IPoint3d [] auxPoints)
 	{
 		this.auxiliarPoints = auxPoints;
 	}	
 	
 //  ****************************************************************************	
-	/**
-	 * @return the angArc
-	 */
+	
+	/** Its returns the angle between the start and the end points of the arc. */
 	public double getAngArc() {
 		return angArc;
 	}
 
-	/**
-	 * @param angArc the angArc to set
-	 */
+	/** Sets the angle between the start and the end points of the arc. */
 	public void setAngArc(double angArc) {
 		this.angArc = angArc;
 	}
 
 //  ****************************************************************************
 	
-	/**
-	 * @return the angStart
-	 */
+	/** Its returns the start angle of the arc relative to the X axis. */
 	public double getAngStart() {
 		return angStart;
 	}
 
-	/**
-	 * @param angStart the angStart to set
-	 */
+	/** Sets the start angle of the arc relative to the X axis. */
 	public void setAngStart(double angStart) {
 		this.angStart = angStart;
 	}	
 
 //  ****************************************************************************
-
 
 	/** Makes an array of 3d points to mapping the arc. */
 	private void makeAuxiliarPoints()

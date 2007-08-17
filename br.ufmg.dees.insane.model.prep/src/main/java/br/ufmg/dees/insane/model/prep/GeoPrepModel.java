@@ -29,8 +29,6 @@
 
 package br.ufmg.dees.insane.model.prep;
 
-import java.io.Serializable;
-import java.util.Observable;
 import java.util.Observer;
 
 /**
@@ -39,7 +37,7 @@ import java.util.Observer;
  * @since february 2007
  */
 
-public class GeoPrepModel extends Observable implements Serializable{
+public class GeoPrepModel extends PrepModel {
 
 	private static final long serialVersionUID = 1L;
 	private String name;
@@ -120,10 +118,19 @@ public class GeoPrepModel extends Observable implements Serializable{
     
 //  ****************************************************************************
     
+    /** Returns the data structure (HalfEdge) of the model. */
     public HalfEdgePrepModel getDataStructure()
     {
     	return this.dataStructure;
     }
+    
+//  ****************************************************************************
+    
+    /** It sets the data structure (HalfEdge) to the model. */
+    public void setDataStructure(HalfEdgePrepModel heds)
+    {
+    	this.dataStructure = heds;
+    }    
      
 //  ****************************************************************************    
 

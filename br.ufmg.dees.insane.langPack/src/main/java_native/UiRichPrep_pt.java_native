@@ -252,6 +252,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgModelName_msg1", "Modelo "},
 		{"dlgModelName_msg2", "Nome:"},
 		{"dlgModelName_msg3", "J\u00e1 existe um modelo com este nome."},
+		{"dlgModelName_msg4", "Malha "},
 		
 		// Mirror Dialog
 		{"dlgMirror_msg1", "Espelhar"},
@@ -633,6 +634,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdBreak_msg1", "As arestas selecionadas s\u00e3o parallelas."},
 		{"cmdBreak_msg2", "As arestas selecionadas s\u00e3o coincidentes."},
 		{"cmdBreak_msg3", "A interse\u00e7\u00e3o destas arestas est\u00e1 no ponto: "},
+		{"cmdBreak_msg4", "Não é possível quebrar arestas curvas."},
+		{"cmdBreak_msg5", "A quebra na interseção vale somente para arestas sem curva."},
 		
 		
 		// Command Move Vertex

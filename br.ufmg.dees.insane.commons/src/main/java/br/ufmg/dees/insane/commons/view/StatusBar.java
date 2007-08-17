@@ -277,8 +277,6 @@ public class StatusBar extends JPanel implements InterfaceComponent {
      * @param z The third "Z" coordinate.
      */
 	public void setCoord(String x, String y, String z) {
-		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
-		//this.coordField.setText(bundle.getString("gCoords") + ": " + x + ", " + y + ", " + z);
 		this.coordField.setText(" [  " + x + " " + y + " " + z + "  ]");
 	}
 	
@@ -340,4 +338,9 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		
 	}
 	
+	/** Sets a command to the Toggle Button Mesh. */
+	public CmdToggleButton getMeshBtn()
+	{
+		return this.mesh;
+	}
 }

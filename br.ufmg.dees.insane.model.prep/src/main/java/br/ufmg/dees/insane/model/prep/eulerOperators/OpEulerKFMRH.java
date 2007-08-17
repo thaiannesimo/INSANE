@@ -1,39 +1,42 @@
-package br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators;
+package br.ufmg.dees.insane.model.prep.eulerOperators;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 
 /**
- * This class represents the Euler operator KF (KillFace).
+ * This class represents the Euler operator KFMRH (Kill Face Make Ring Hole).
  * @author Ferreira, Reginaldo & Pitangueira, Roque.
- * @since 14/04/2007
+ * @since 13/06/2007
+ * @version 13/06/2007
  */
-public class OpEulerKF {
+public class OpEulerKFMRH {
 	
 	private HalfEdgePrepModel modelHE;
-	private Face face;
-
 
 //  ****************************************************************************
 //  Constructor(s)
 //  ****************************************************************************
 
-	/** This operator removes one face of the model.
+	/** This operator adds a new face in the model.
 	 * @param mdlHE: the half-edge data structure of the model.
 	 */
-	public OpEulerKF(HalfEdgePrepModel mdlHE)
+	public OpEulerKFMRH(HalfEdgePrepModel mdlHE)
 	{
 		this.modelHE = mdlHE;
 	}
 	
 //  ****************************************************************************
 	
-	/** Removes the face from the Planar Subdivision. */
-	public void removeFace(Face fc)
+	/** Add the face2's loop to the face1's list loops. */
+	public Face makeHole(Face face1, Face face2)
 	{
-		face = fc;
-		modelHE.removeFaceList(face);
-	}	
-		
+		Loop loopF2 = face2.getLoopList().get(0);
+    	face1.getLoopList().add(loopF2);
+    	modelHE.removeFaceList(face2);
+   
+		return face1;
+	}
+
 //  ****************************************************************************
 } // end of the class

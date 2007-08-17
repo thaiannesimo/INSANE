@@ -29,48 +29,57 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
+import javax.swing.JTextArea;
+
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
+import br.ufmg.dees.insane.commons.dialogs.TextAreaDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.StatusBar;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
-/**
- *
- * @author Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
- * @version 15/05/2007
- */
-public class ZoomFitCommand implements Command {
-	
+/** This command lists the elements of the half-edge structure.
+* @author Ferreira Reginaldo & Pitangueira, Roque
+* @since november 2006
+* @version 17/08/2007
+*/
+public class ListElementsCommand implements Command {
+	 
+
 	private InternalInterfaceMesh intFrame;
+	
+//  ****************************************************************************
+	
+	/** This command prints in the desktop's message field the list of nodes. */
+	public ListElementsCommand(InternalInterfaceMesh parent)
+	{
+        this.intFrame = parent;
+	}
+
+//  ****************************************************************************	
+	
+	public void execute()
+	{
+		StatusBar statusBar = ((InsaneInterface)intFrame.getOwner()).getStatusBar();
+		String resumeDataStructure = this.intFrame.getController().getModel().getDataStructure().getResume();
+		
+		statusBar.addText(resumeDataStructure);
+		JTextArea results = statusBar.getTextArea().getTextArea();
+
+    	new TextAreaDialog(intFrame.getOwner(), true, results);
+	}
+	
+//  ****************************************************************************
+	
+	public void undo() {
+	}
 
 //  ****************************************************************************
 	
-    /** Creates new FitCommand */
-    public ZoomFitCommand(InternalInterfaceMesh parent)
-    {
-        this.intFrame = parent;
-    }
-  
-//  ****************************************************************************
-	
-    public void execute() {
-    	intFrame.getView().getController().fit();
-		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
-		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
-    	intFrame.getView().getDrawingArea().setCursor();
-    	intFrame.getView().getDrawingArea().repaint();
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Zoom Extents executed.");
-    }
-	
-//  ****************************************************************************
-	
-    public void redo() {
-    }
-    
-//  ****************************************************************************
-	
-    public void undo() {
-    }
-    
+	public void redo() {
+	}
+
 //  ****************************************************************************	
 }
+
+
+

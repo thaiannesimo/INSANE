@@ -30,26 +30,34 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
 *
-* @author Fonseca, Flavio & Pitangueira, Roque
+* @author Fonseca, Flavio & Pitangueira, Roque & Ferreira Reginaldo.
 * @since  April 2007
+* @version 17/08/2007
 */
 public class MeshCommand implements Command {
 	
 	private InsaneInterface parent;
 
+//  ****************************************************************************	
 	/** Creates new MeshCommand */
-	public MeshCommand(InsaneInterface parent) {
+	public MeshCommand(InsaneInterface parent) 
+	{
 		this.parent = parent;
 	}  
 
-	public void execute() {
+//  ****************************************************************************	
+	public void execute() 
+	{
 		parent.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 	}
 
+//  ****************************************************************************	
 	public void undo() {
 	}
 
+//  ****************************************************************************	
 	public void redo() {
 	}
 	
+//  ****************************************************************************	
 }

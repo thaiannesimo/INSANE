@@ -52,8 +52,8 @@ public class NotImplementedCommand implements Command {
 	/** The execute method. */
     public void execute()
     {
-    	String msg = "Este comando ainda não está implementado.";
-		JOptionPane.showMessageDialog(intFrame, msg, "Informação", JOptionPane.INFORMATION_MESSAGE);
+    	String msg = "This command is not implemented yet.";
+		JOptionPane.showMessageDialog(intFrame, msg, "Information", JOptionPane.INFORMATION_MESSAGE);
 	}
 	
 //  ****************************************************************************

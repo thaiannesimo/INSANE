@@ -41,11 +41,11 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -91,17 +91,28 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
     	{
 			Edge edge1 = (Edge)selected.get(0);
 			Edge edge2 = (Edge)selected.get(1);
-			Point2D po = getIntersectionPoint(edge1, edge2);
 			
-			if (po != null)
+			if ((edge1.getShapeCurve() == null) && (edge2.getShapeCurve() == null))
 			{
-				OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-				IPoint3d p3d = new IPoint3d(po.getX(), po.getY(), edge1.getVStart().getCoords().getZ());
-				newVertex = opMVFS.makeVertex(p3d);
-				this.breakAtIntersection(edge1, newVertex);
-				this.breakAtIntersection(edge2, newVertex);
-				msg = bundle.getString("cmdBreak_msg3") + InquiryView.getCoordsStr(p3d);
-				frame.getStatusBar().addText(msg);
+				Point2D po = getIntersectionPoint(edge1, edge2);
+
+				if (po != null)
+				{
+					OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+					IPoint3d p3d = new IPoint3d(po.getX(), po.getY(), edge1.getVStart().getCoords().getZ());
+					newVertex = opMVFS.makeVertex(p3d);
+					this.breakAtIntersection(edge1, newVertex);
+					this.breakAtIntersection(edge2, newVertex);
+					msg = bundle.getString("cmdBreak_msg3") + InquiryView.getCoordsStr(p3d);
+					frame.getStatusBar().addText(msg);
+				}
+			}
+			else
+			{
+	    		msg = bundle.getString("cmdBreak_msg5");
+	    		frame.getStatusBar().addText(msg);
+	    		JOptionPane.showMessageDialog(frame, msg,
+	    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 			}
     	}
     	else

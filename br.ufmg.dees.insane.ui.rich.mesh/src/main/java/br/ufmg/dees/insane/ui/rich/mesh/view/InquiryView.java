@@ -15,13 +15,17 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 public class InquiryView {
 		
 //  ****************************************************************************	
 	
 	/** Returns a string with the vertex coordinates. */
-	public static String getCoordsStr(Vertex v, ResourceBundle bundle)
+	public static String getVertexInfo(Vertex v, ResourceBundle bundle)
 	{
 		String strP3d = bundle.getString("cmdInquiry_msg1") + v.getId() + " ( " + v.getCoords().x + " , "
       		  + v.getCoords().y + " , " + v.getCoords().z + " )";
@@ -30,19 +34,67 @@ public class InquiryView {
 	
 //  ****************************************************************************	
 	
+	/** Returns a string with the coordinates of a 3d point. */
+	public static String getCoordsStr(IPoint3d p3d)
+	{
+		String strP3d = "(" + p3d.x + " , " + p3d.y + " , " + p3d.z + ")";
+		return strP3d;
+	}	
+	
+//  ****************************************************************************	
+	
 	/** Returns a string with the edge's vertex coordinates. */
 	public static String getEdgeInfo(Edge edge, ResourceBundle bundle)
 	{
-		String vS, vF, strEdge;
+		String vS, vF;
+		String strEdge = "";
+		String details = "";
 		double length;
 		
 		Vertex v1 = edge.getVStart();
 		Vertex v2 = edge.getVEnd();
-		vS = InquiryView.getCoordsStr(v1, bundle);
-		vF = InquiryView.getCoordsStr(v2, bundle);
-		length = v1.getCoords().distance(v2.getCoords());
+		vS = InquiryView.getVertexInfo(v1, bundle);
+		vF = InquiryView.getVertexInfo(v2, bundle);
+		
+		if (edge.getShapeCurve() instanceof QuadraticCurve)
+		{
+			//QuadraticCurve quadCurve = (QuadraticCurve)edge.getShapeCurve();
+			details = bundle.getString("cmdInquiry_msg10");
+
+		}
+		else if (edge.getShapeCurve() instanceof CubicCurve)
+		{
+			//CubicCurve cubCurve = (CubicCurve)edge.getShapeCurve();
+			details = bundle.getString("cmdInquiry_msg11");
+
+		}
+		else if (edge.getShapeCurve() instanceof Arc)
+		{
+			Arc arcCurve = (Arc)edge.getShapeCurve();
+			details = bundle.getString("cmdInquiry_msg13") + 
+			          bundle.getString("cmdInquiry_msg15") + InquiryView.getCoordsStr(arcCurve.getCenter()) + 
+				      bundle.getString("cmdInquiry_msg7") + arcCurve.getRadius() + 
+				      bundle.getString("cmdInquiry_msg8") + arcCurve.getAngStart() +
+			          bundle.getString("cmdInquiry_msg9") + (arcCurve.getAngStart() + arcCurve.getAngArc());
+
+		}
+		else if (edge.getShapeCurve() instanceof Circle)
+		{
+			Circle circle = (Circle)edge.getShapeCurve();
+			details =  bundle.getString("cmdInquiry_msg12") +
+	                   bundle.getString("cmdInquiry_msg15") + InquiryView.getCoordsStr(circle.getCenter()) + 
+				       bundle.getString("cmdInquiry_msg7") + circle.getRadius();
+
+		}
+		else
+		{
+			length = v1.getCoords().distance(v2.getCoords());
+			details = bundle.getString("cmdInquiry_msg14") + bundle.getString("cmdInquiry_msg4") + length;
+
+		}
 		strEdge = bundle.getString("cmdInquiry_msg2") + edge.getId() +  
-		          " [  " + vS + "  ,  " + vF + "  ]   " + bundle.getString("cmdInquiry_msg4") + length;
+        " [  " + vS + "  ,  " + vF + "  ]   " + details;
+		
 		return strEdge;
 	}
 	
@@ -88,7 +140,7 @@ public class InquiryView {
 	{
     	double x, y;
     	MeshView view = (MeshView)vs;
-    	PrepMeshController controller = (PrepMeshController)view.getController();
+		PrepMeshController controller = (PrepMeshController)view.getController();
 		DrawingArea da = view.getDrawingArea();
 		IMatrix matPt = new IMatrix(1,4);
 		IMatrix matTransf = controller.getCurrentTransform().getMatrix();
@@ -111,7 +163,7 @@ public class InquiryView {
 	{
     	double x, y, z;
     	MeshView view = (MeshView)vs;
-    	PrepMeshController controller = (PrepMeshController)view.getController();
+		PrepMeshController controller = (PrepMeshController)view.getController();
 		IMatrix matPt = new IMatrix(1,4);
 		IMatrix matTransf = controller.getCurrentTransform().getMatrix();
         matPt.setElement(0,0,p3d.x);

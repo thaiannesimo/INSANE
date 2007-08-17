@@ -55,7 +55,7 @@ public class VertexViewState implements Serializable {
 	private Color 	ctrlColor 		= Color.MAGENTA;
 	private Color 	labelColor 		= Color.YELLOW;
 	
-	private boolean isLabelOn 		= false;
+	private boolean isLabelOn 		= true;
 	private boolean isCoordsOn 		= false;
 	private boolean isSelectable 	= true;
 	private boolean isCtrlPttOn 	= true;

@@ -64,7 +64,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.ModelList;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshModelList;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveOnExitCommand;
 
 /**
@@ -111,10 +111,10 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
 
         this.setTitle(bundle.getString("dlgMdlSelect_msg1"));
 
-        if (ModelList.modelList.size() == 0)
+        if (MeshModelList.modelList.size() == 0)
         	current = null;
         else
-        	current = ModelList.modelList.get(0);
+        	current = MeshModelList.modelList.get(0);
         
         initialize();
     }
@@ -162,7 +162,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
 						if(panelModelList.getSelectedValues().length!=0)
 					    {
 							int i = panelModelList.getSelectedIndex();
-					        current = ModelList.modelList.get(i);
+					        current = MeshModelList.modelList.get(i);
 					        updateModelViewsNames();
 					        panelModelList.repaint();
 							panelViewList.setListData(modelViewsName);
@@ -272,7 +272,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
     	if(panelModelList.getSelectedValues().length!=0)
     	{
     		int i = panelModelList.getSelectedIndex();
-    		current = ModelList.modelList.get(i);
+    		current = MeshModelList.modelList.get(i);
 
     		InternalInterface view;
 
@@ -433,10 +433,10 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
     	{
     		closeModel(current);
 
-    		if (ModelList.modelList.size() == 0)
+    		if (MeshModelList.modelList.size() == 0)
     			current = null;
     		else
-    			current = ModelList.modelList.get(0);
+    			current = MeshModelList.modelList.get(0);
 
     		updateModelNames();
     		panelModelList.setListData(modelNames);
@@ -477,7 +477,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
 			
 			mdl.addObserver(newIntFrame);
 			frame.addInternalFrame(newIntFrame);
-			ModelList.modelList.add(mdl);
+			MeshModelList.modelList.add(mdl);
 			
     		updateModelNames();
     		panelModelList.setListData(modelNames);
@@ -556,7 +556,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
     /** It's update the name of the Models. */
     private void updateModelNames()
     {    	    	
-   	   ArrayList<GeoPrepModel> modelList = ModelList.modelList;
+   	   ArrayList<GeoPrepModel> modelList = MeshModelList.modelList;
        
        nModels = modelList.size();
        
@@ -648,7 +648,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
     		}
     	}
     	model.deleteObservers();
-    	ModelList.modelList.remove(model);
+    	MeshModelList.modelList.remove(model);
 
     	frame.getDesktop().repaint();
     	frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
@@ -665,7 +665,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
     		}
     	}
 
-    	if (ModelList.modelList.size() == 0)
+    	if (MeshModelList.modelList.size() == 0)
     	{
     		frame.getStatusBar().disableStateButtons();
     		frame.getItemClose().setCommand(new DoesNothingCommand());

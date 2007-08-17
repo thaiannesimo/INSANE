@@ -27,6 +27,7 @@ import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.MoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
@@ -34,6 +35,7 @@ import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
+import br.ufmg.dees.insane.commons.command.UnSelectAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
 import br.ufmg.dees.insane.commons.command.ZoomInCommand;
@@ -53,7 +55,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.BreakRelativeCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.CloseCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ColorsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DeleteCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.DistanceCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DivideFrameCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawArcCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.DrawCircleCommand;
@@ -78,7 +79,8 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.MirrorCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.MoveFramesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.MoveNodesCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.NewModelCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.NewMeshModelCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.NewGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OffSetCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenCommand;
@@ -86,10 +88,10 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.RotateCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ScaleCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SelectAllVertexCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.SetDistanceCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetHoleCirCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetHoleCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SetHoleRectCommand;
@@ -104,7 +106,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.SetStretchCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ShowAllCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.ShowOnlyCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.UnSelectAllCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DecimalField;
 
 //  ****************************************************************************
@@ -128,7 +129,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private Command cmdSaveFileAs = new SaveFileAsCommand(this);
     private Command cmdClose = new CloseCommand(this);
     private Command cmdExit = new ExitCommand(this);
-    private Command cmdNewModel = new NewModelCommand((InsaneInterface)this.getOwner());
+    private Command cmdNewModel = new NewGeoModelCommand((InsaneInterface)this.getOwner());
+    private Command cmdNewMeshModel = new NewMeshModelCommand(this);
 
    
     // Windows Commands
@@ -167,7 +169,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	private Command cmdRotate = new RotateCommand(this);
 	private Command cmdScale = new ScaleCommand(this);
 	private Command cmdDelete = new DeleteCommand(this);
-	private Command cmdDistance = new DistanceCommand(this);
+	private Command cmdDistance = new SetDistanceCommand(this);
 	private Command cmdOffset = new OffSetCommand(this);
 	private Command cmdMoveEdge = new MoveFramesCommand(this);
 	private Command cmdMoveVertex = new MoveNodesCommand(this);
@@ -594,6 +596,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		menus.add(getMenuWindow());
 		this.setMenuFile();
 		this.stateButtons();
+		this.setCommandToMeshButton();
 		
 		return menus;
 	}
@@ -647,6 +650,15 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   		frame.getItemClose().setCommand(cmdClose);
   		frame.getItemExit().setCommand(cmdExit);
   		frame.getItemOpenGeometry().setCommand(cmdOpen);
+  	}
+	
+//  ****************************************************************************
+    
+  	/** Sets a command to the Status Bar Mesh Button. */
+	private void setCommandToMeshButton()
+  	{	
+		InsaneInterface frame = (InsaneInterface)this.getOwner();
+		frame.getStatusBar().getMeshBtn().setCommand(cmdNewMeshModel);
   	}
 	
 //  ****************************************************************************
@@ -963,7 +975,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	/** Method which executes the desired action to each command.*/
 	public void actionPerformed(ActionEvent evt)
 	{
-		((NewModelCommand)this.cmdNewModel).setFrame((InsaneInterface)this.getOwner());
+		((NewGeoModelCommand)this.cmdNewModel).setFrame((InsaneInterface)this.getOwner());
 		CommandHolder obj = (CommandHolder)evt.getSource();
 		obj.getCommand().execute();
 	}
@@ -1996,6 +2008,14 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   		btn.setPreferredSize(dim);
   		btn.setMinimumSize(dim);
   		btn.setMaximumSize(dim);
+  	}
+  	
+//  ****************************************************************************
+  	
+  	/** Return the NewMeshModel Command. */
+  	public Command getCmdNewMeshModel()
+  	{
+  		return this.cmdNewMeshModel;
   	}
 	
 //  ****************************************************************************
