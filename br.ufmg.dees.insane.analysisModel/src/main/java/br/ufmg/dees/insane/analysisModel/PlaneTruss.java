@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -37,7 +38,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 *
 *@author Fonseca, Flavio & Pitangueira, Roque
 *@version 1.1
-*@since September 2003, modified October 2006
+*@since September 2003, modified modified August 2007
 */
 public class PlaneTruss extends FrameElmAnalysis {
 
@@ -46,6 +47,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 	public PlaneTruss() {
 	}
 	
+	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(1,4);
 		b.setElement(0,0, d.getElement(0,0));
@@ -58,17 +60,23 @@ public class PlaneTruss extends FrameElmAnalysis {
 		return this.getInternalVariableOperator(d, d2, n, c);
 	}
 	
+	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		return this.getInternalVariableOperator(d, d2, n, c);
 	}
 
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		//Matrix e must be FrameElement.getPropertiesMatrix()
 		IMatrix d = new IMatrix(1,1);
-		d.setElement(0, 0, e.getElement(1, 0)*e.getElement(7, 0));
+		d.setElement(0, 0, e.getElement(0, 0));
 		return d;
 	}
 
+	@Override
+	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+		e.setElement(0, 0, e.getElement(0, 0)*gps.getArea());
+		return e;
+	}
+	
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
 		if (n2 == null) {
 			n2 = new IMatrix(2,1);
@@ -92,7 +100,8 @@ public class PlaneTruss extends FrameElmAnalysis {
 	}
 
 	public String[] getInternalVariablesLabels() {
-		String[] Dlabels = {"Ea"};
+		//EPSILONa
+		String[] Dlabels = {"\u03b5a"};
         return Dlabels;
 	}
 
@@ -174,11 +183,6 @@ public class PlaneTruss extends FrameElmAnalysis {
 		mat.setElement(3, 2, -Math.sin(fa));
 		mat.setElement(3, 3, Math.cos(fa));
 		return (mat);
-	}
-
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 }

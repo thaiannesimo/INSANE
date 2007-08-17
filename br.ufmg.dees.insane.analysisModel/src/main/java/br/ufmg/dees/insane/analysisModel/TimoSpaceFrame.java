@@ -202,7 +202,7 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
      */
     public String[] getInternalVariablesLabels() {
-    	String[] Dlabels = {"Ea", "GAMAy", "GAMAz", "PSIx", "Ky", "Kz"};
+    	String[] Dlabels = {"\u03b5a", "\u03b3y", "\u03b3z", "\u03c8x", "\u03bay", "\u03baz"};
         return Dlabels;
     }
 

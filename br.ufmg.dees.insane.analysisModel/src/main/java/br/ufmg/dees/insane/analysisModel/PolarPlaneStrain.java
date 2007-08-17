@@ -173,7 +173,7 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
      */
     @Override
 	public String[] getInternalVariablesLabels() {
-        String[] Dlabels = {"xx", "xy", "yx", "yy", "zz", "xz", "yz"};
+    	String[] Dlabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03baxzLf", "\u03bayzLf"};
         return Dlabels;
     }
 
@@ -182,7 +182,7 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
      */
     @Override
 	public String[] getDualInternalVariablesLabels() {
-        String[] Dlabels = {"xx", "xy", "yx", "yy", "zz", "xz", "yz"};
+    	String[] Dlabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03bcxz/Lf", "\u03bcyz/Lf"};
         return Dlabels;
     }
 

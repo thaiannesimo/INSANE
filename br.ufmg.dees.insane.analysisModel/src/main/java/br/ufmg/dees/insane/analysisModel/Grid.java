@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -37,7 +38,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 *
 *@author Fonseca, Flavio & Pitangueira, Roque
 *@version 1.1
-*@since September 2003, modified October 2006
+*@since September 2003, modified August 2007
 */
 public class Grid extends FrameElmAnalysis {
 
@@ -49,47 +50,43 @@ public class Grid extends FrameElmAnalysis {
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3,6);
-		b.setElement(0,0, d3.getElement(1,0));
-		b.setElement(0,2, d3.getElement(2,0));
-		b.setElement(0,3, d3.getElement(4,0));
-		b.setElement(0,5, d3.getElement(5,0));
+		b.setElement(0,0, d3.getElement(0,0));
+		b.setElement(0,2, d3.getElement(1,0));
+		b.setElement(0,3, d3.getElement(2,0));
+		b.setElement(0,5, d3.getElement(3,0));
 		
-		b.setElement(1,1, d.getElement(1,0));
-		b.setElement(1,4, d.getElement(3,0));
+		b.setElement(1,1, d.getElement(0,0));
+		b.setElement(1,4, d.getElement(2,0));
 		
-		b.setElement(2,0, d2.getElement(1,0));
-		b.setElement(2,2, d2.getElement(2,0));
-		b.setElement(2,3, d2.getElement(4,0));
-		b.setElement(2,5, d2.getElement(5,0));
+		b.setElement(2,0, d2.getElement(0,0));
+		b.setElement(2,2, d2.getElement(1,0));
+		b.setElement(2,3, d2.getElement(2,0));
+		b.setElement(2,5, d2.getElement(3,0));
 		return b;
 	}
 	
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		//This method should not be used
-		//because it is needed the third order shape functions derivates
-		//to form the B matrix for a Grid element
-		return null;
-	}
-
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		//This method should not be used
-		//because it is needed the third order shape functions derivates
-		//to form the B matrix for a Grid element
-		return null;
-	}
-
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		//Matrix e must be FrameElement.getPropertiesMatrix()
 		IMatrix d = new IMatrix(3,3);
-		double ei = e.getElement(1, 0)*e.getElement(6, 0);
-		double ga = e.getElement(2, 0)*e.getElement(7, 0);
-		double gj = e.getElement(2, 0)*e.getElement(4, 0);
-		d.setElement(0, 0, ei*ei*e.getElement(9, 0)/ga);
-		d.setElement(1, 1, gj);
-		d.setElement(2, 2, ei);
+		double elast = e.getElement(0, 0);
+		double g = e.getElement(3, 3);
+		d.setElement(0, 0, elast*elast/g);
+		d.setElement(1, 1, g);
+		d.setElement(2, 2, elast);
 		return d;
 	}
 
+	@Override
+	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+		double area = gps.getArea();
+		double iz = gps.getInertiaZ();
+		double fy = gps.getFormFactorY();
+		double j = gps.getInertiaX();
+		e.setElement(0,0,e.getElement(0,0) * iz*iz*fy/area);
+		e.setElement(1,1,e.getElement(1,1) * j);
+		e.setElement(2,2,e.getElement(2,2) * iz);
+		return e;
+	}
+	
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
 		if (n2 == null) {
 			n2 = new IMatrix(6,1);
@@ -119,7 +116,8 @@ public class Grid extends FrameElmAnalysis {
 	}
 
 	public String[] getInternalVariablesLabels() {
-		String[] Dlabels = {"GAMAy", "PSIx", "Kz"};
+		//GAMAy, PSIx, KAPAz
+		String[] Dlabels = {"\u03b3y", "\u03c8x", "\u03baz"};
         return Dlabels;
 	}
 
@@ -231,11 +229,6 @@ public class Grid extends FrameElmAnalysis {
 		mat.setElement(5, 4, -Math.sin(fa));
 		mat.setElement(5, 5, Math.cos(fa));
 		return (mat);
-	}
-
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 }

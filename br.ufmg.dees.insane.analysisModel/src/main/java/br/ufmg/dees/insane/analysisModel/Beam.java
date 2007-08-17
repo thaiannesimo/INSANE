@@ -29,6 +29,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -36,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 *
 *@author Fonseca, Flavio & Pitangueira, Roque
 *@version 1.1
-*@since September 2003, modified October 2006
+*@since September 2003, modified August 2007
 */
 public class Beam extends FrameElmAnalysis {
 
@@ -60,30 +61,25 @@ public class Beam extends FrameElmAnalysis {
 		return b;
 	}
 	
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		//This method should not be used
-		//because it is needed the third order shape functions derivates
-		//to form the B matrix for a Beam element
-		return null;
-	}
-
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		//This method should not be used
-		//because it is needed the third order shape functions derivates
-		//to form the B matrix for a Beam element
-		return null;
-	}
-
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		//Matrix e must be FrameElement.getPropertiesMatrix()
 		IMatrix d = new IMatrix(2,2);
-		double ei = e.getElement(1, 0)*e.getElement(6, 0);
-		double ga = e.getElement(2, 0)*e.getElement(7, 0);
-		d.setElement(0, 0, ei*ei*e.getElement(9, 0)/ga);
-		d.setElement(1, 1, ei);
+		double elast = e.getElement(0,0);
+		double g = e.getElement(3,3);
+		d.setElement(0, 0, elast*elast/g);
+		d.setElement(1, 1, elast);
 		return d;
 	}
-
+	
+	@Override
+	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+		double area = gps.getArea();
+		double iz = gps.getInertiaZ();
+		double fy = gps.getFormFactorY();
+		e.setElement(0, 0, e.getElement(0,0) * iz*iz*fy/area);
+		e.setElement(1, 1, e.getElement(1,1) * iz);
+		return e;
+	}
+	
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
 		if (n2 == null) {
 			n2 = new IMatrix(4,1);
@@ -111,7 +107,8 @@ public class Beam extends FrameElmAnalysis {
 	}
 
 	public String[] getInternalVariablesLabels() {
-		String[] Dlabels = {"GAMAy", "Kz"};
+		//GAMAy, KAPAz
+		String[] Dlabels = {"\u03b3y", "\u03baz"};
         return Dlabels;
 	}
 
@@ -198,9 +195,4 @@ public class Beam extends FrameElmAnalysis {
 		return (mat);
 	}
 
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
 }

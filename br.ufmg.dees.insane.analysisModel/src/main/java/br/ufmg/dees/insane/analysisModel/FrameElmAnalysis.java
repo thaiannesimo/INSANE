@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 *
 *@author Fonseca, Flavio & Pitangueira, Roque
 *@version 1.1
-*@since September 2003, modified October 2006
+*@since September 2003, modified August 2007
 */
 public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	
@@ -65,114 +65,151 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	*/
 	public abstract IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c);
 	
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
-		return e;
-	}
-
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return null;
+	public int getDominion() {
+		return 3;
 	}
 	
+	@Override
+	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+		//Does not modify the specified IMatrix
+		return e;
+	}
+	
+
+	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		//Does not modify the specified IMatrix
 		return s;
 	}
-
-	public IMatrix getGeometricOperator(IVector n1) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public IVector expandVector(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	
+	@Override
 	public IMatrix expandTensor(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public IVector reduceVector(IVector a) {
+	@Override
+	public IVector expandVector(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public IVector reduceTensor(IMatrix a) {
+	@Override
+	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public int getDominion() {
-		return 3;
-	}
-
-	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	public double getJ2(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	public IVector getdJ2dSIG(IVector s) {
+	@Override
+	public IMatrix getGeometricOperator(IVector n1) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public double getJ3(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	public IVector getdJ3dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	@Override
 	public double getI1(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
-	public IVector getdI1dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	@Override
 	public double getI2(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
-	public IVector getdI2dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	@Override
 	public double getI3(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+	@Override
+	public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public double getJ2(IVector s) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public double getJ3(IVector s) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public double getJacobianTransformation(IMatrix dl, IMatrix cn) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public IMatrix getPMatrix() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getdI1dSIG(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getdI2dSIG(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
 	public IVector getdI3dSIG(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getdJ2dSIG(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getdJ3dSIG(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector reduceTensor(IMatrix a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector reduceVector(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}

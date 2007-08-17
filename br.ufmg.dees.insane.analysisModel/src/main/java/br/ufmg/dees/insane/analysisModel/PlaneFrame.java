@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 *
 *@author Fonseca, Flavio & Pitangueira, Roque
 *@version 1.1
-*@since September 2003, modified October 2006
+*@since September 2003, modified August 2007
 */
 public class PlaneFrame extends FrameElmAnalysis {
 
@@ -66,20 +66,6 @@ public class PlaneFrame extends FrameElmAnalysis {
 		return b;
 	}
 	
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		//This method should not be used
-		//because it is needed the third order shape functions derivates
-		//to form the B matrix for a PlaneFrame element
-		return null;
-	}
-
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		//This method should not be used
-		//because it is needed the third order shape functions derivates
-		//to form the B matrix for a PlaneFrame element
-		return null;
-	}
-
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3,3);
 		double elast = e.getElement(0,0);
@@ -130,7 +116,8 @@ public class PlaneFrame extends FrameElmAnalysis {
 	}
 
 	public String[] getInternalVariablesLabels() {
-		String[] Dlabels = {"Ea", "GAMAy", "Kz"};
+		//EPSILONa, GAMAy, GAMAz
+		String[] Dlabels = {"\u03b5a", "\u03b3y", "\u03baz"};
         return Dlabels;
 	}
 
@@ -243,11 +230,6 @@ public class PlaneFrame extends FrameElmAnalysis {
 		mat.setElement(4, 3, -Math.sin(fa));
 		mat.setElement(4, 4, Math.cos(fa));
 		return (mat);
-	}
-
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 	
 }

@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 *
 *@author Fonseca, Flavio & Pitangueira, Roque
 *@version 1.1
-*@since September 2003, modified October 2006
+*@since September 2003, modified August 2007
 */
 public class SpaceFrame extends FrameElmAnalysis {
 	
@@ -57,7 +57,8 @@ public class SpaceFrame extends FrameElmAnalysis {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
      */
     public String[] getInternalVariablesLabels() {
-        String[] Dlabels = {"Ea", "GAMAy", "GAMAz", "PSIx", "Ky", "Kz"};
+    	//EPSILONa, GAMAy, GAMAz, PSIx, KAPAy, KAPAz
+        String[] Dlabels = {"\u03b5a", "\u03b3y", "\u03b3z", "\u03c8x", "\u03bay", "\u03baz"};
         return Dlabels;
     }
 
@@ -138,55 +139,40 @@ public class SpaceFrame extends FrameElmAnalysis {
 		return b;
 	}
 	
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-     */
-    public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-    	//This method should not be used
-		//because it is needed the third order shape functions derivates
-		//to form the B matrix for a PlaneFrame element
-    	return null;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
-     */
-    public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-    	//This method should not be used
-		//because it is needed the third order shape functions derivates
-		//to form the B matrix for a PlaneFrame element
-    	return null;
-    }
-
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
      */
     public IMatrix getDualInternalVariableOperator(IMatrix e) {
-    	//Matrix e must be FrameElement.getPropertiesMatrix()
 		IMatrix d = new IMatrix(6,6);
-		double ea = e.getElement(1, 0)*e.getElement(7, 0);
-		double eiy = e.getElement(1, 0)*e.getElement(5, 0);
-		double eiz = e.getElement(1, 0)*e.getElement(6, 0);
-		double ga = e.getElement(2, 0)*e.getElement(7, 0);
-		double gj = e.getElement(2, 0)*e.getElement(4, 0);
-		d.setElement(0, 0, ea);
-		d.setElement(1, 1, eiz*eiz*e.getElement(9, 0)/ga);
-		d.setElement(2, 2, eiy*eiy*e.getElement(10, 0)/ga);
-		d.setElement(3, 3, gj);
-		d.setElement(4, 4, eiy);
-		d.setElement(5, 5, eiz);
+		double elast = e.getElement(0, 0);
+		double g = e.getElement(3,3);
+		d.setElement(0, 0, elast);
+		d.setElement(1, 1, elast*elast/g);
+		d.setElement(2, 2, elast*elast/g);
+		d.setElement(3, 3, g);
+		d.setElement(4, 4, elast);
+		d.setElement(5, 5, elast);
 		return d;
     }
+    
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, java.util.ArrayList)
-     */
 	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps)	{
+	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+		double area = gps.getArea();
+		double j = gps.getInertiaX();
+		double iy = gps.getInertiaY();
+		double iz = gps.getInertiaZ();
+		double fy = gps.getFormFactorY();
+		double fz = gps.getFormFactorZ();
+		e.setElement(0,0, e.getElement(0,0) * area);
+		e.setElement(1,1, e.getElement(1,1) * iz*iz*fy/area);
+		e.setElement(2,2, e.getElement(2,2) * iy*iy*fz/area);
+		e.setElement(3,3, e.getElement(3,3) * j);
+		e.setElement(4,4, e.getElement(4,4) * iy);
+		e.setElement(4,4, e.getElement(4,4) * iz);
 		return e;
 	}
-
-    
+	
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getStateVariableOperator(br.ufmg.dees.insane.util.IVector)
      */
@@ -235,126 +221,11 @@ public class SpaceFrame extends FrameElmAnalysis {
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-     */
-    public IVector getInternalVariablesVector(IVector a, IMatrix b) {
-        return a;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-     */
-    public IVector getDualInternalVariablesVector(IVector a, IMatrix b) {
-        return a;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-     */
-    @Override
-	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-        IMatrix chiTensor = new IMatrix(3,3);
-        chiTensor.setZero();
-        chiTensor.setElement(0,0,a.getElement(3));
-        chiTensor.setElement(0,1,a.getElement(0));
-        chiTensor.setElement(1,0,a.getElement(0));
-        chiTensor.setElement(1,1,a.getElement(4));
-        chiTensor.setElement(2,2,a.getElement(5));
-        return chiTensor; 
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-     */
-    @Override
-	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-        return expandTensor(a); 
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandVector(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public IVector expandVector(IVector a) {
-        IVector Vector = new IVector(6);
-        Vector.zero();
-        Vector.setElement(0,a.getElement(0));
-        Vector.setElement(1,0);
-        Vector.setElement(2,0);
-        Vector.setElement(3,a.getElement(1));
-        Vector.setElement(4,a.getElement(2));
-        Vector.setElement(5,a.getElement(3));
-        return Vector; 
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public IMatrix expandTensor(IVector a) {
-        IMatrix Tensor = new IMatrix(3,3);
-        Tensor.setZero();
-        Tensor.setElement(0,0,a.getElement(1));
-        Tensor.setElement(0,1,a.getElement(0));
-        Tensor.setElement(0,2,0);
-        Tensor.setElement(1,0,a.getElement(0));
-        Tensor.setElement(1,1,a.getElement(2));
-        Tensor.setElement(1,2,0);
-        Tensor.setElement(2,0,0);
-        Tensor.setElement(2,1,0);
-        Tensor.setElement(2,2,a.getElement(3));
-        return Tensor; 
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public IVector reduceVector(IVector a) {
-        IVector Vector = new IVector(4);
-        Vector.zero();
-        Vector.setElement(0,a.getElement(0));
-        Vector.setElement(1,a.getElement(3));
-        Vector.setElement(2,a.getElement(4));
-        Vector.setElement(3,a.getElement(5));
-        return Vector; 
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
-     */
-    @Override
-	public IVector reduceTensor(IMatrix a) {
-        IVector Vector = new IVector(4);
-        Vector.zero();
-        Vector.setElement(0,a.getElement(0,1));
-        Vector.setElement(1,a.getElement(0,0));
-        Vector.setElement(2,a.getElement(1,1));
-        Vector.setElement(3,a.getElement(2,2));
-        return Vector;
-    }
-
-
-    /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDominion()
      */
     @Override
 	public int getDominion() {
         return 3;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJacobianTransformation(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
-     */
-    @Override
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-        IMatrix aux = new IMatrix(1,3);
-        IMatrix dl2 = new IMatrix(1,cN.getNumRow());
-        for (int i = 0; i < cN.getNumRow(); i++) {
-            dl2.setElement(0,i,dl.getElement(0,3*i));
-        }
-        aux.mul(dl2,cN);
-        return Math.sqrt(Math.pow(aux.getElement(0,0),2.0)+Math.pow(aux.getElement(0,1),2.0)+Math.pow(aux.getElement(0,2),2.0));
     }
 
     /* (non-Javadoc)
@@ -417,105 +288,6 @@ public class SpaceFrame extends FrameElmAnalysis {
         return (transf);
     }
 	
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJ2(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public double getJ2(IVector s) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdJ2dSIG(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public IVector getdJ2dSIG(IVector s) {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJ3(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public double getJ3(IVector s) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdJ3dSIG(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public IVector getdJ3dSIG(IVector s) {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI1(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public double getI1(IVector s) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI1dSIG(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public IVector getdI1dSIG(IVector s) {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI2(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public double getI2(IVector s) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI2dSIG(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public IVector getdI2dSIG(IVector s) {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI3(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public double getI3(IVector s) {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI3dSIG(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
-	public IVector getdI3dSIG(IVector s) {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
-	 */
-	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
-		return e;
-	}
-
 	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(12,12);
@@ -601,11 +373,6 @@ public class SpaceFrame extends FrameElmAnalysis {
 		//A SpaceFrame element do not accept inclined supports (in this program)
 		IMatrix mat = new IMatrix(12, 12);
 		return (mat);
-	}
-
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 	
 }

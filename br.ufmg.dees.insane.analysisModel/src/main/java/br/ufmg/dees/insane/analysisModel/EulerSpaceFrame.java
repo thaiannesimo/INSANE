@@ -194,7 +194,7 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
      */
     public String[] getInternalVariablesLabels() {
-        String[] Dlabels = {"Ea", "PSIx", "Ky", "Kz"};
+        String[] Dlabels = {"\u03b5a", "\u03c8x", "\u03bay", "\u03baz"};
         return Dlabels;
     }
 
