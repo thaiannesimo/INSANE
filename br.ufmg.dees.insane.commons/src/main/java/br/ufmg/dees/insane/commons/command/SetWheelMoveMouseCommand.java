@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 	
 /** Command which prepares the Interface to receive data to add lines.
  *
- * @author Ferreira Reginaldo &, Fonseca, Flavio & Pitangueira, Roque
+ * @author Ferreira Reginaldo & Fonseca, Flavio & Pitangueira, Roque
  * @since november 2006
  * @version 15/05/2007
  */
@@ -42,8 +42,7 @@ public class SetWheelMoveMouseCommand implements Command {
 //********************************************************************************************************
   		
     /** This constructor receives a desktop */
-    public SetWheelMoveMouseCommand(InternalInterface parent)
-    {
+    public SetWheelMoveMouseCommand(InternalInterface parent){
     	this.intFrame = parent;   
     	parent.getView().getDrawingArea().setCursor();
     } 

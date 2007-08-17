@@ -53,7 +53,7 @@ public class SetRelasedMouseCommand implements Command {
 	*/
     public void execute(){
     	intFrame.getView().getDrawingArea().setReleasedCommand(cmd);
-    	intFrame.getView().getViewState().setMoving(false);
+    	intFrame.getView().getViewState().setInAction(false);
     	intFrame.getView().getDrawingArea().repaint();
     }
     

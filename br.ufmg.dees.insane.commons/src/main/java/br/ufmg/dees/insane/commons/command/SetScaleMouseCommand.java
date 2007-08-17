@@ -64,7 +64,7 @@ public class SetScaleMouseCommand implements Command {
 		intFrame.getView().getDrawingArea().setPressedCommand(new DoesNothingCommand());
     	intFrame.getView().getDrawingArea().setDraggedCommand(new ScaleMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setReleasedCommand(new SetScaleMouseCommand(intFrame));
-    	SetRelasedMouseCommand rlsCmd =  new SetRelasedMouseCommand(intFrame, new SetScaleMouseCommand(intFrame));
+    	SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetScaleMouseCommand(intFrame));
     	rlsCmd.execute();
     }
     

@@ -71,7 +71,7 @@ public class RotationMouseCommand implements Command {
 		double th = p.x;
 		double tv = p.y;
 
-		intFrame.getView().getViewState().setMoving(true);
+		intFrame.getView().getViewState().setInAction(true);
 		
 		if(first){
 

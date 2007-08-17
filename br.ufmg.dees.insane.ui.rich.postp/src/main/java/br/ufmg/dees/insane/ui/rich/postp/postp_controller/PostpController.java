@@ -258,17 +258,17 @@ public class PostpController implements Controller{
 		bar.draw(g);
 		
 		//drawing the restraints
-		if(this.vertexState.isRestraintsOnOff() && this.meshState.isMeshOnOff() && !this.view.getViewState().isMoving()){
+		if(this.vertexState.isRestraintsOnOff() && this.meshState.isMeshOnOff() && !this.view.getViewState().isInAction()){
 			drawRestraints(g);
 		}
 
 		//drawing the restraints on the mesh State
-		if(this.vertexState.isRestraintsOnOff() && this.meshState.isMeshStateOnOff() && !this.view.getViewState().isMoving()){
+		if(this.vertexState.isRestraintsOnOff() && this.meshState.isMeshStateOnOff() && !this.view.getViewState().isInAction()){
 			drawRestraintsOnMeshState(g);
 		}
 
 		//drawing the elements plot contours
-		if(this.elementsPlotContoursState.isContourOnOff()&& !this.view.getViewState().isMoving()){
+		if(this.elementsPlotContoursState.isContourOnOff()&& !this.view.getViewState().isInAction()){
 			this.key = this.elementsPlotContoursState.getKeyValue();
 			if(this.elementsPlotContoursState.isTriangulateWithNodesOnOff()){
 				contourElementsDraw(g);
@@ -280,31 +280,31 @@ public class PostpController implements Controller{
 		}
 
 		//drawing the elements plot contours on deformed shape
-		if(this.elementsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewState().isMoving()){
+		if(this.elementsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewState().isInAction()){
 			this.key = this.elementsPlotContoursState.getKeyValue();
 			contourElementsDraw(g);
 		}
 
 		//drawing the elements plot contours
-		if(this.elementsPlotContoursState.isDiscontinuosContourOnOff()&& !this.view.getViewState().isMoving()){
+		if(this.elementsPlotContoursState.isDiscontinuosContourOnOff()&& !this.view.getViewState().isInAction()){
 			this.key = this.elementsPlotContoursState.getKeyValue();
 			contourNodalsDiscontinuosDraw(g);
 		}
 
 		//drawing the nodal plot contours
-		if(this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewState().isMoving()){
+		if(this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewState().isInAction()){
 			this.key = this.nodalsPlotContoursState.getKeyValue();
 			contourNodeDraw(g);
 		}
 
 		//drawing the nodal plot contours on deformed shape
-		if(this.nodalsPlotContoursState.isContourMeshStateOnOff()&& !this.view.getViewState().isMoving()){
+		if(this.nodalsPlotContoursState.isContourMeshStateOnOff()&& !this.view.getViewState().isInAction()){
 			this.key = this.nodalsPlotContoursState.getKeyValue();
 			contourNodeDrawOnMeshState(g);
 		}
 
 		//drawing the triangulation
-		if(this.gaussVertexState.isGaussMeshOn() && !this.view.getViewState().isMoving()){
+		if(this.gaussVertexState.isGaussMeshOn() && !this.view.getViewState().isInAction()){
 			drawTriangulation(g);
 		}
 
@@ -314,22 +314,22 @@ public class PostpController implements Controller{
 		}
 
 		//Drawing the fem mesh vertex
-		if(this.vertexState.isVertexOnOff() && !this.view.getViewState().isMoving()){
+		if(this.vertexState.isVertexOnOff() && !this.view.getViewState().isInAction()){
 			this.drawFemMeshVertex(g);
 		}
 
 		//Drawing the the gauss vertex
-		if(this.gaussVertexState.isGaussPointsOn() && !this.view.getViewState().isMoving()){
+		if(this.gaussVertexState.isGaussPointsOn() && !this.view.getViewState().isInAction()){
 			this.drawGaussMeshVertex(g);
 		}
 
 		//drawing the deformed mesh
-		if(meshState.isMeshStateOnOff()&& !this.view.getViewState().isMoving()){  
+		if(meshState.isMeshStateOnOff()&& !this.view.getViewState().isInAction()){  
 			this.drawDeformedFemMeshFaces(g);
 		}
 
 		//Drawing the fem mesh vertex state
-		if(this.vertexState.isVertexOnOff() && meshState.isMeshStateOnOff() && !this.view.getViewState().isMoving()){
+		if(this.vertexState.isVertexOnOff() && meshState.isMeshStateOnOff() && !this.view.getViewState().isInAction()){
 			this.drawDeformedFemMeshVertex(g);
 		}
 
@@ -359,12 +359,12 @@ public class PostpController implements Controller{
 		} 
 
 		//drawing the nodal loads
-		if(this.vertexState.isLoadOnOff() && this.meshState.isMeshOnOff() && !this.view.getViewState().isMoving()){
+		if(this.vertexState.isLoadOnOff() && this.meshState.isMeshOnOff() && !this.view.getViewState().isInAction()){
 			drawNodalLoads(g);
 		}
 
 		//drawing the nodal loads
-		if(this.vertexState.isLoadOnOff() && this.meshState.isMeshStateOnOff() && !this.view.getViewState().isMoving()){
+		if(this.vertexState.isLoadOnOff() && this.meshState.isMeshStateOnOff() && !this.view.getViewState().isInAction()){
 			drawNodalLoadsOnMeshState(g);
 		}
 
@@ -1760,14 +1760,19 @@ public class PostpController implements Controller{
 			boolean nLMy = false;
 			boolean nLMz = false;
 
-			if(vertex.getValues().containsKey("Loads-Dx")){
-				if(((Double)vertex.getValue("Loads-Dx"))!=0.0){
+			if(vertex.getValues().containsKey("Force-Dx")){
+				if(((Double)vertex.getValue("Force-Dx"))!=0.0){
 					nLFx = true;
 				}
 			}
-			if(vertex.getValues().containsKey("Loads-Dy")){
-				if(((Double)vertex.getValue("Loads-Dy"))!=0.0){
+			if(vertex.getValues().containsKey("Force-Dy")){
+				if(((Double)vertex.getValue("Force-Dy"))!=0.0){
 					nLFy = true;
+				}
+			}
+			if(vertex.getValues().containsKey("Force-Dz")){
+				if(((Double)vertex.getValue("Force-Dz"))!=0.0){
+					nLFz = true;
 				}
 			}
 			if(vertex.getValues().containsKey("Loads-Dz")){
@@ -1775,14 +1780,29 @@ public class PostpController implements Controller{
 					nLFz = true;
 				}
 			}
+			if(vertex.getValues().containsKey("Force-Mx")){
+				if(((Double)vertex.getValue("Force-Mx"))!=0.0){
+					nLMx = true;
+				}
+			}
 			if(vertex.getValues().containsKey("Loads-Mx")){
 				if(((Double)vertex.getValue("Loads-Mx"))!=0.0){
 					nLMx = true;
 				}
 			}
+			if(vertex.getValues().containsKey("Force-My")){
+				if(((Double)vertex.getValue("Force-My"))!=0.0){
+					nLMy = true;
+				}
+			}
 			if(vertex.getValues().containsKey("Loads-My")){
 				if(((Double)vertex.getValue("Loads-My"))!=0.0){
 					nLMy = true;
+				}
+			}
+			if(vertex.getValues().containsKey("Force-Mz")){
+				if(((Double)vertex.getValue("Force-Mz"))!=0.0){
+					nLMz = true;
 				}
 			}
 			if(vertex.getValues().containsKey("Loads-Mz")){
@@ -1792,7 +1812,7 @@ public class PostpController implements Controller{
 			}
 
 			if (nLFx) { 
-				if(((Double)vertex.getValue("Loads-Dx"))>0){
+				if(((Double)vertex.getValue("Force-Dx"))>0){
 					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 					IPoint3d p0 = new IPoint3d(vertex.getCoords().x, vertex.getCoords().y,vertex.getCoords().z);
 					points.add(p0);
@@ -1821,7 +1841,7 @@ public class PostpController implements Controller{
 					draw.setRepresents(vertex);
 					nodalLoadsDraw.add(draw);
 
-				}else if(((Double)vertex.getValue("Loads-Dx"))<0){
+				}else if(((Double)vertex.getValue("Force-Dx"))<0){
 					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 					IPoint3d p0 = new IPoint3d(vertex.getCoords().x, vertex.getCoords().y,vertex.getCoords().z);
 					points.add(p0);
@@ -1853,7 +1873,7 @@ public class PostpController implements Controller{
 			}
 
 			if (nLFy) { 
-				if(((Double)vertex.getValue("Loads-Dy"))<0){
+				if(((Double)vertex.getValue("Force-Dy"))<0){
 					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 					IPoint3d p0 = new IPoint3d(vertex.getCoords().x, vertex.getCoords().y,vertex.getCoords().z);
 					points.add(p0);
@@ -1882,7 +1902,7 @@ public class PostpController implements Controller{
 					draw.setRepresents(vertex);
 					nodalLoadsDraw.add(draw);
 
-				}else if(((Double)vertex.getValue("Loads-Dy"))>0){
+				}else if(((Double)vertex.getValue("Force-Dy"))>0){
 					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 					IPoint3d p0 = new IPoint3d(vertex.getCoords().x, vertex.getCoords().y+2*delta,vertex.getCoords().z);
 					points.add(p0);
@@ -2539,37 +2559,22 @@ public class PostpController implements Controller{
 			boolean nLFy = false;
 			boolean nLFz = false;
 			boolean nLMx = false;
-			//boolean nLMy = false;
-			//boolean nLMz = false;
+			//	boolean nLMy = false;
+			//	boolean nLMz = false;
 
-			if(vertex.getValues().containsKey("Loads-Dx")){
-				if(((Double)vertex.getValue("Loads-Dx"))!=0.0){
+			if(vertex.getValues().containsKey("Force-Dx")){
+				if(((Double)vertex.getValue("Force-Dx"))!=0.0){
 					nLFx = true;
 				}
 			}
-			if(vertex.getValues().containsKey("Loads-Dy")){
-				if(((Double)vertex.getValue("Loads-Dy"))!=0.0){
+			if(vertex.getValues().containsKey("Force-Dy")){
+				if(((Double)vertex.getValue("Force-Dy"))!=0.0){
 					nLFy = true;
 				}
 			}
-			if(vertex.getValues().containsKey("Loads-Dz")){
-				if(((Double)vertex.getValue("Loads-Dz"))!=0.0){
+			if(vertex.getValues().containsKey("Force-Dz")){
+				if(((Double)vertex.getValue("Force-Dz"))!=0.0){
 					nLFz = true;
-				}
-			}
-			if(vertex.getValues().containsKey("Loads-Mx")){
-				if(((Double)vertex.getValue("Loads-Mx"))!=0.0){
-					nLMx = true;
-				}
-			}
-			if(vertex.getValues().containsKey("Loads-My")){
-				if(((Double)vertex.getValue("Loads-My"))!=0.0){
-				//	nLMy = true;
-				}
-			}
-			if(vertex.getValues().containsKey("Loads-Mz")){
-				if(((Double)vertex.getValue("Loads-Mz"))!=0.0){
-				//	nLMz = true;
 				}
 			}
 

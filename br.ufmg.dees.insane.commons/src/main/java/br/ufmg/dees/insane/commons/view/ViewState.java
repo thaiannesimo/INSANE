@@ -37,9 +37,7 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projec
 
 /**
  * A class representing the state of the view.
- * @author  	Penna, Samuel & Pitangueira, Roque
- * @see xyplot_view.InterfaceXYPlot
- * @see xyplot_view.DrawingArea
+ * @author 	Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel 
  * @since    april 2005
  */
 public class ViewState implements Serializable {
@@ -100,7 +98,7 @@ public class ViewState implements Serializable {
 	private Projection projection = new Axonometric(0,0);
 	private double angleStep = 5;
 	
-	private boolean isMoving = false;
+	private boolean isInAction = false;
     
     public ViewState() {
     	geoTransform = new GeometricTransformation();
@@ -329,12 +327,12 @@ public class ViewState implements Serializable {
 		this.geoTransform = geoTransform;
 	}
 
-	public boolean isMoving() {
-		return isMoving;
+	public boolean isInAction() {
+		return isInAction;
 	}
-
-	public void setMoving(boolean isMoving) {
-		this.isMoving = isMoving;
+	
+	public void setInAction(boolean isInAction) {
+		this.isInAction = isInAction;
 	}
 
 	public Rectangle2D.Double getLimitsInitial() {
@@ -344,6 +342,8 @@ public class ViewState implements Serializable {
 	public void setLimitsInitial(Rectangle2D.Double limitsInitial) {
 		this.limitsInitial = limitsInitial;
 	}
+
+	
 	
 //**************************************************************************************************
 }
