@@ -118,14 +118,14 @@ public abstract class KirchhoffThinPlate implements ProblemDriver {
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getStateVariable()
      */
     public String getStateVariableLabel() {
-      return "Displacements";
+      return "Displacement";
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getDualVariable()
      */
     public String getDualVariableLabel() {
-      return "Loads";
+      return "Load";
     }
 
     /* (non-Javadoc)
@@ -146,7 +146,7 @@ public abstract class KirchhoffThinPlate implements ProblemDriver {
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getMPInternalVariableLabel()
      */
 	public String getMPInternalVariableLabel() {
-		return "Strains";
+		return "Strain";
 	}
 
     /* (non-Javadoc)

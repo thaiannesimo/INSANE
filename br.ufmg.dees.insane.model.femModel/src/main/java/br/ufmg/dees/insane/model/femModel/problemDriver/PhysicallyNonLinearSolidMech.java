@@ -117,7 +117,7 @@ public abstract class PhysicallyNonLinearSolidMech implements ProblemDriver, Ser
      * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getDualVariable()
      */
     public String getDualVariableLabel() {
-      return "Force";
+      return "Load";
     }
     
     /* (non-Javadoc)
@@ -142,7 +142,7 @@ public abstract class PhysicallyNonLinearSolidMech implements ProblemDriver, Ser
     }
 
 	public String getMPInternalVariableLabel() {
-		return "Strains";
+		return "Strain";
 	}
 
 	public String getMPInternalDualVariableLabel() {

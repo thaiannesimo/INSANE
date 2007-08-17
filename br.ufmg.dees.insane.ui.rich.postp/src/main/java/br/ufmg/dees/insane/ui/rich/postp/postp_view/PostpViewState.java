@@ -44,43 +44,43 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projec
  * @since april 2005
  */
 public class PostpViewState extends ViewState implements Serializable {
-    
+
 	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	
+
 	private MeshStateViewState meshStateViewState = new MeshStateViewState();
 	private LoadViewState loadViewState = new LoadViewState();
 	private VertexViewState vertexViewState = new VertexViewState();
-    private GaussVertexViewState gaussVertexViewState = new GaussVertexViewState();
+	private GaussVertexViewState gaussVertexViewState = new GaussVertexViewState();
 	private EdgeViewState edgeViewState = new EdgeViewState();
 	private FaceViewState FaceViewState = new FaceViewState();
 	private StepViewState stepState = new StepViewState();
 	private SelectionViewState selectionViewState = new SelectionViewState();
 	private ElementsPlotContoursViewState elementsPlotContoursViewState = new ElementsPlotContoursViewState();
-    private NodalsPlotContoursViewState nodalsPlotContoursViewState = new NodalsPlotContoursViewState();
-    private ScaleColorsViewState scaleColorsViewState = new ScaleColorsViewState();
-    private int fracDigits = 6;
+	private NodalsPlotContoursViewState nodalsPlotContoursViewState = new NodalsPlotContoursViewState();
+	private ScaleColorsViewState scaleColorsViewState = new ScaleColorsViewState();
+	private int fracDigits = 6;
 	private boolean isModelExist = false;
 	private boolean isDeformedOn = false;
 	private boolean isGlobalAxisOn = true;
 	private boolean isLocalAxisOn = true;
 	private double rangeWidth = 2.0;
-	
+
 	private Projection projection = new Axonometric(-30,30);
-	
-    /**
-     * The class constructor 
-     */
-    public PostpViewState() {   
-        super.bgcolor = Color.BLACK;
-        super.gridColor = Color.GRAY;
-        super.setGridIncrements(0.5,0.5);
-        super.setSnap(true);
-        super.setGrid(true);
-    }
-	
+
+	/**
+	 * The class constructor 
+	 */
+	public PostpViewState() {   
+		super.bgcolor = Color.BLACK;
+		super.gridColor = Color.GRAY;
+		super.setGridIncrements(0.5,0.5);
+		super.setSnap(true);
+		super.setGrid(true);
+	}
+
 	/**
 	 * The method return the edgeViewState.
 	 * @return Returns The edgeViewState.
@@ -184,7 +184,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	public void setModelExist(boolean isModelExist) {
 		this.isModelExist = isModelExist;
 	}
-	
+
 	public Projection getProjection() {
 		return projection;
 	}
@@ -193,13 +193,13 @@ public class PostpViewState extends ViewState implements Serializable {
 		this.projection = projection;
 	}
 
-    public GaussVertexViewState getGaussVertexViewState() {
-        return gaussVertexViewState;
-    }
+	public GaussVertexViewState getGaussVertexViewState() {
+		return gaussVertexViewState;
+	}
 
-    public void setGaussVertexViewState(GaussVertexViewState gaussVertexViewState) {
-        this.gaussVertexViewState = gaussVertexViewState;
-    }
+	public void setGaussVertexViewState(GaussVertexViewState gaussVertexViewState) {
+		this.gaussVertexViewState = gaussVertexViewState;
+	}
 
 	public SelectionViewState getSelectionViewState() {
 		return selectionViewState;
@@ -213,22 +213,22 @@ public class PostpViewState extends ViewState implements Serializable {
 		this.elementsPlotContoursViewState = elementsPlotContoursViewState;
 	}
 
-    public NodalsPlotContoursViewState getNodalsPlotContoursViewState() {
-        return nodalsPlotContoursViewState;
-    }
+	public NodalsPlotContoursViewState getNodalsPlotContoursViewState() {
+		return nodalsPlotContoursViewState;
+	}
 
-    public void setNodalsPlotContoursViewState(
-            NodalsPlotContoursViewState nodalsPlotContoursViewState) {
-        this.nodalsPlotContoursViewState = nodalsPlotContoursViewState;
-    }
+	public void setNodalsPlotContoursViewState(
+			NodalsPlotContoursViewState nodalsPlotContoursViewState) {
+		this.nodalsPlotContoursViewState = nodalsPlotContoursViewState;
+	}
 
-    public int getFracDigits() {
-        return fracDigits;
-    }
+	public int getFracDigits() {
+		return fracDigits;
+	}
 
-    public void setFracDigits(int fracDigits) {
-        this.fracDigits = fracDigits;
-    }
+	public void setFracDigits(int fracDigits) {
+		this.fracDigits = fracDigits;
+	}
 
 	public ScaleColorsViewState getScaleColorsViewState() {
 		return scaleColorsViewState;
@@ -265,7 +265,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	public void setRangeWidth(double rangeWidth) {
 		this.rangeWidth = rangeWidth;
 	}
-	
-    
-//*****************************************************************************************  
+
+
+//	*****************************************************************************************  
 }

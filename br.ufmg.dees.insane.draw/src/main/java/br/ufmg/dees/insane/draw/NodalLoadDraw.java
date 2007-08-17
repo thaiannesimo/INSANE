@@ -27,10 +27,15 @@
 
 package br.ufmg.dees.insane.draw;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.Rectangle;
+import java.awt.Shape;
+import java.awt.Stroke;
+import java.util.ArrayList;
 import java.util.Vector;
 
 /**
@@ -46,13 +51,19 @@ public abstract class NodalLoadDraw extends Draw{
 		Point p1;
 		Point p2;
 		Point p3;
+		Point p4;
+		Point p5;
+		Point paux;
 		
-		public X(Point p0,Point p1,Point p2, Point p3) {
-			this(p0);
-			this.p0 = p0;
-			this.p1 = p1;
-			this.p2 = p2;
-			this.p3 = p3;
+		public X(ArrayList<Point> points) {
+			this(points.get(0));
+			this.p0 = points.get(0);
+			this.p1 = points.get(1);
+			this.p2 = points.get(2);
+			this.p3 = points.get(3);
+			this.p4 = points.get(4);
+			this.p5 = points.get(5);
+			this.paux = points.get(6);
 		}
 		
 		public X(Point loc) {
@@ -76,9 +87,52 @@ public abstract class NodalLoadDraw extends Draw{
 		 */
 		@Override
 		public void draw(Graphics2D g2) {
-			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
-			g2.drawLine(p0.x,p0.y,p2.x,p2.y);
-			g2.drawLine(p0.x,p0.y,p3.x,p3.y);
+			int[] x1 = {p1.x,p2.x,p4.x};
+			int[] y1 = {p1.y,p2.y,p4.y};
+			int[] x2 = {p1.x,p4.x,p3.x};
+			int[] y2 = {p1.y,p4.y,p3.y};
+			int[] x3 = {p1.x,p3.x,p5.x};
+			int[] y3 = {p1.y,p3.y,p5.y};
+			int[] x4 = {p1.x,p5.x,p2.x};
+			int[] y4 = {p1.y,p5.y,p2.y};
+			int[] x5 = {p2.x,p4.x,p3.x,p5.x};
+			int[] y5 = {p2.y,p4.y,p3.y,p5.y};
+			Shape s1 = new Polygon(x1,y1,3);
+			Shape s2 = new Polygon(x2,y2,3);
+			Shape s3 = new Polygon(x3,y3,3);
+			Shape s4 = new Polygon(x4,y4,3);
+			Shape s5 = new Polygon(x5,y5,4);
+			
+			Color temp = g2.getColor();
+			Color blue = new Color(0.0f,0.0f,0.4f,0.4f);
+			g2.setColor(blue);
+			g2.fill(s1);
+			g2.fill(s2);
+			g2.fill(s3);
+			g2.fill(s4);
+			g2.fill(s5);
+			blue = new Color(0.0f,0.0f,0.7f);
+			g2.setColor(blue);
+			
+			Stroke stk = g2.getStroke();
+			
+			g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g2.drawLine(p0.x,p0.y,paux.x,paux.y);
+			
+			g2.setStroke(stk);
+			
+			g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			
+			g2.drawLine(p1.x,p1.y,p2.x,p2.y);
+			g2.drawLine(p1.x,p1.y,p3.x,p3.y);
+			g2.drawLine(p1.x,p1.y,p4.x,p4.y);
+			g2.drawLine(p1.x,p1.y,p5.x,p5.y);
+			g2.drawLine(p4.x,p4.y,p2.x,p2.y);
+			g2.drawLine(p2.x,p2.y,p5.x,p5.y);
+			g2.drawLine(p5.x,p5.y,p3.x,p3.y);
+			g2.drawLine(p3.x,p3.y,p4.x,p4.y);
+			
+			g2.setColor(temp);
 		} 
 		
 		/**
@@ -99,13 +153,19 @@ public abstract class NodalLoadDraw extends Draw{
 		Point p1;
 		Point p2;
 		Point p3;
+		Point p4;
+		Point p5;
+		Point paux;
 		
-		public Y(Point p0,Point p1,Point p2, Point p3) {
-			this(p0);
-			this.p0 = p0;
-			this.p1 = p1;
-			this.p2 = p2;
-			this.p3 = p3;
+		public Y(ArrayList<Point> points) {
+			this(points.get(0));
+			this.p0 = points.get(0);
+			this.p1 = points.get(1);
+			this.p2 = points.get(2);
+			this.p3 = points.get(3);
+			this.p4 = points.get(4);
+			this.p5 = points.get(5);
+			this.paux = points.get(6);
 		}
 		
 		public Y(Point loc) {
@@ -129,9 +189,52 @@ public abstract class NodalLoadDraw extends Draw{
 		 */
 		@Override
 		public void draw(Graphics2D g2) {
-			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
-			g2.drawLine(p0.x,p0.y,p2.x,p2.y);
-			g2.drawLine(p0.x,p0.y,p3.x,p3.y);
+			int[] x1 = {p1.x,p2.x,p4.x};
+			int[] y1 = {p1.y,p2.y,p4.y};
+			int[] x2 = {p1.x,p4.x,p3.x};
+			int[] y2 = {p1.y,p4.y,p3.y};
+			int[] x3 = {p1.x,p3.x,p5.x};
+			int[] y3 = {p1.y,p3.y,p5.y};
+			int[] x4 = {p1.x,p5.x,p2.x};
+			int[] y4 = {p1.y,p5.y,p2.y};
+			int[] x5 = {p2.x,p4.x,p3.x,p5.x};
+			int[] y5 = {p2.y,p4.y,p3.y,p5.y};
+			Shape s1 = new Polygon(x1,y1,3);
+			Shape s2 = new Polygon(x2,y2,3);
+			Shape s3 = new Polygon(x3,y3,3);
+			Shape s4 = new Polygon(x4,y4,3);
+			Shape s5 = new Polygon(x5,y5,4);
+			
+			Color temp = g2.getColor();
+			Color blue = new Color(0.0f,0.0f,0.4f,0.25f);
+			g2.setColor(blue);
+			g2.fill(s1);
+			g2.fill(s2);
+			g2.fill(s3);
+			g2.fill(s4);
+			g2.fill(s5);
+			blue = new Color(0.0f,0.0f,0.7f);
+			g2.setColor(blue);
+			
+			Stroke stk = g2.getStroke();
+			
+			g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g2.drawLine(p0.x,p0.y,paux.x,paux.y);
+			
+			g2.setStroke(stk);
+			
+			g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			
+			g2.drawLine(p1.x,p1.y,p2.x,p2.y);
+			g2.drawLine(p1.x,p1.y,p3.x,p3.y);
+			g2.drawLine(p1.x,p1.y,p4.x,p4.y);
+			g2.drawLine(p1.x,p1.y,p5.x,p5.y);
+			g2.drawLine(p4.x,p4.y,p2.x,p2.y);
+			g2.drawLine(p2.x,p2.y,p5.x,p5.y);
+			g2.drawLine(p5.x,p5.y,p3.x,p3.y);
+			g2.drawLine(p3.x,p3.y,p4.x,p4.y);
+			
+			g2.setColor(temp);
 		} 
 		
 		/**
@@ -152,13 +255,19 @@ public abstract class NodalLoadDraw extends Draw{
 		Point p1;
 		Point p2;
 		Point p3;
+		Point p4;
+		Point p5;
+		Point paux;
 		
-		public Z(Point p0,Point p1,Point p2, Point p3) {
-			this(p0);
-			this.p0 = p0;
-			this.p1 = p1;
-			this.p2 = p2;
-			this.p3 = p3;
+		public Z(ArrayList<Point> points) {
+			this(points.get(0));
+			this.p0 = points.get(0);
+			this.p1 = points.get(1);
+			this.p2 = points.get(2);
+			this.p3 = points.get(3);
+			this.p4 = points.get(4);
+			this.p5 = points.get(5);
+			this.paux = points.get(6);
 		}
 		
 		public Z(Point loc) {
@@ -182,9 +291,52 @@ public abstract class NodalLoadDraw extends Draw{
 		 */
 		@Override
 		public void draw(Graphics2D g2) {
-			g2.drawLine(p0.x,p0.y,p1.x,p1.y);
-			g2.drawLine(p0.x,p0.y,p2.x,p2.y);
-			g2.drawLine(p0.x,p0.y,p3.x,p3.y);
+			int[] x1 = {p1.x,p2.x,p4.x};
+			int[] y1 = {p1.y,p2.y,p4.y};
+			int[] x2 = {p1.x,p4.x,p3.x};
+			int[] y2 = {p1.y,p4.y,p3.y};
+			int[] x3 = {p1.x,p3.x,p5.x};
+			int[] y3 = {p1.y,p3.y,p5.y};
+			int[] x4 = {p1.x,p5.x,p2.x};
+			int[] y4 = {p1.y,p5.y,p2.y};
+			int[] x5 = {p2.x,p4.x,p3.x,p5.x};
+			int[] y5 = {p2.y,p4.y,p3.y,p5.y};
+			Shape s1 = new Polygon(x1,y1,3);
+			Shape s2 = new Polygon(x2,y2,3);
+			Shape s3 = new Polygon(x3,y3,3);
+			Shape s4 = new Polygon(x4,y4,3);
+			Shape s5 = new Polygon(x5,y5,4);
+			
+			Color temp = g2.getColor();
+			Color blue = new Color(0.0f,0.0f,0.4f,0.25f);
+			g2.setColor(blue);
+			g2.fill(s1);
+			g2.fill(s2);
+			g2.fill(s3);
+			g2.fill(s4);
+			g2.fill(s5);
+			blue = new Color(0.0f,0.0f,0.7f);
+			g2.setColor(blue);
+			
+			Stroke stk = g2.getStroke();
+			
+			g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g2.drawLine(p0.x,p0.y,paux.x,paux.y);
+			
+			g2.setStroke(stk);
+			
+			g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			
+			g2.drawLine(p1.x,p1.y,p2.x,p2.y);
+			g2.drawLine(p1.x,p1.y,p3.x,p3.y);
+			g2.drawLine(p1.x,p1.y,p4.x,p4.y);
+			g2.drawLine(p1.x,p1.y,p5.x,p5.y);
+			g2.drawLine(p4.x,p4.y,p2.x,p2.y);
+			g2.drawLine(p2.x,p2.y,p5.x,p5.y);
+			g2.drawLine(p5.x,p5.y,p3.x,p3.y);
+			g2.drawLine(p3.x,p3.y,p4.x,p4.y);
+			
+			g2.setColor(temp);
 		} 
 		
 		/**
@@ -195,7 +347,6 @@ public abstract class NodalLoadDraw extends Draw{
 		public Rectangle getBounds() {
 			return null;
 		}
-		
 	}//end of this class
 
 //	*****************************************************************************	
