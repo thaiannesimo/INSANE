@@ -112,7 +112,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 	}
 
 	public String getLabel() {
-		return "PlaneTruss";
+		return "SpaceTruss";
 	}
 
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {

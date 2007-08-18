@@ -525,7 +525,6 @@ public abstract class Element implements java.io.Serializable {
 	 * @throws Exception 
 	 */
 	public IVector getPointDualInternalVariables(double[] a) throws Exception {
-//		return (((Degeneration)degenerations.get(0)).mountCs().mul(this.getPointInternalVariables(a)));
 		return degenerations.get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
 	}
 
@@ -565,10 +564,7 @@ public abstract class Element implements java.io.Serializable {
 			{
 				aNodeNatCoord[j] = natCoords.getElement(j,i);
 			}
-			IVector temp = this.getPointDualInternalVariables(aNodeNatCoord);
-			//nodalDualInternalVar.setColumn(i,this.getPointDualInternalVariables(aNodeNatCoord));
-			nodalDualInternalVar.setColumn(i,temp);
-
+			nodalDualInternalVar.setColumn(i,this.getPointDualInternalVariables(aNodeNatCoord));
 		}
 		return nodalDualInternalVar;
 	}
@@ -690,4 +686,3 @@ public abstract class Element implements java.io.Serializable {
 
 //	**************************************************************************************************	
 }//end of this class
-

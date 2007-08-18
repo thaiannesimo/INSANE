@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.analysisModel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -232,7 +233,8 @@ public class SpaceFrame extends FrameElmAnalysis {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getTransformationMatrix(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
      */
     public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-        IMatrix transf = new IMatrix((dl.getNumCol()/3)*6,(dl.getNumCol()/3)*6);
+        /*
+    	IMatrix transf = new IMatrix((dl.getNumCol()/3)*6,(dl.getNumCol()/3)*6);
         transf.setZero();
         IMatrix dl2 = new IMatrix(1,cN.getNumRow());
         for (int i = 0; i < cN.getNumRow(); i++) {
@@ -286,6 +288,71 @@ public class SpaceFrame extends FrameElmAnalysis {
                 aux.copySubMatrix(0, 0, 3, 3, 3*i, 3*i, transf);
             }
         return (transf);
+        */
+    	
+    	IMatrix mat = new IMatrix(12,12);
+		mat.setZero();
+		IMatrix aux = new IMatrix(3,3);
+		aux.setZero();
+		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+		double lenght = point1.distance(point2);
+		
+		//Setting the value of the variable l, m, n and d
+		double l = (point2.getX() - point1.getX()) / lenght;
+		double m = (point2.getY() - point1.getY()) / lenght;
+		double n = (point2.getZ() - point1.getZ()) / lenght;
+		double d = Math.sqrt(Math.pow(l, 2) + Math.pow(m, 2));
+		
+		//Setting the value of the matrix for an element whose local x axis is not parallel to the global z axis
+		if (n!=1 && n!=-1) {
+			//Setting the value of the aux matrix
+			aux.setElement(0, 0, l);
+			aux.setElement(0, 1, m);
+			aux.setElement(0, 2, n);
+			aux.setElement(1, 0, -m/d);
+			aux.setElement(1, 1, l/d);
+			aux.setElement(2, 0, -l*n/d);
+			aux.setElement(2, 1, -m*n/d);
+			aux.setElement(2, 2, d);
+			
+			//Inserting the aux matrix at the postions (0,0), (3,3), (6,6) and (9,9) of the matrix
+			aux.copySubMatrix(0, 0, 3, 3, 0, 0, mat);
+			aux.copySubMatrix(0, 0, 3, 3, 3, 3, mat);
+			aux.copySubMatrix(0, 0, 3, 3, 6, 6, mat);
+			aux.copySubMatrix(0, 0, 3, 3, 9, 9, mat);
+		}
+		
+		//Setting the value of the matrix for an element whose positive local x axis is parallel to the global positive z axis
+		else if(n==1) {
+			//Setting the value of the aux matrix
+			aux.setElement(0, 2, 1);
+			aux.setElement(1, 1, 1);
+			aux.setElement(2, 0, -1);
+			
+			//Inserting the aux matrix at the postions (0,0), (3,3), (6,6) and (9,9) of the matrix
+			aux.copySubMatrix(0, 0, 3, 3, 0, 0, mat);
+			aux.copySubMatrix(0, 0, 3, 3, 3, 3, mat);
+			aux.copySubMatrix(0, 0, 3, 3, 6, 6, mat);
+			aux.copySubMatrix(0, 0, 3, 3, 9, 9, mat);
+		}
+		
+		//Setting the value of the matrix for an element whose positive local x axis opposites the global positive z axis
+		else {
+			//Setting the value of the aux matrix
+			aux.setElement(0, 0, -1);
+			aux.setElement(1, 1, 0);
+			aux.setElement(2, 0, 1);
+			
+			//Inserting the aux matrix at the postions (0,0), (3,3), (6,6) and (9,9) of the matrix
+			aux.copySubMatrix(0, 0, 3, 3, 0, 0, mat);
+			aux.copySubMatrix(0, 0, 3, 3, 3, 3, mat);
+			aux.copySubMatrix(0, 0, 3, 3, 6, 6, mat);
+			aux.copySubMatrix(0, 0, 3, 3, 9, 9, mat);
+		};
+		
+		return (mat);
+		
     }
 	
 	@Override

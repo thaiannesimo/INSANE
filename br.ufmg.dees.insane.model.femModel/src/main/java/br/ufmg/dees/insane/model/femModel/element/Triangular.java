@@ -50,83 +50,83 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 public class Triangular extends ParametricElement
 {
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
-    private static final long serialVersionUID = 1L;
+	/**
+	 * Comment for <code>serialVersionUID</code>
+	 */
+	private static final long serialVersionUID = 1L;
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(java.util.ArrayList)
-     */
-    @Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(java.util.ArrayList)
+	 */
+	@Override
 	public void addDegeneration(Degeneration dg){
-	if (dg instanceof PrescribedDegeneration) {
-	    try {
-		this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
-	    }
-	    catch (CloneNotSupportedException e) {
-		e.printStackTrace();
-	    }
-	}
-	else {
-	    Degeneration dgn = new Thickness();
-	    dgn.setOriginalLabel(dg.getOriginalLabel());
-
-	    for(int i = 0; i<dg.getMaterialPoints().size(); i++){
-		try {
-		    (dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+		if (dg instanceof PrescribedDegeneration) {
+			try {
+				this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
+			}
+			catch (CloneNotSupportedException e) {
+				e.printStackTrace();
+			}
 		}
-		catch (CloneNotSupportedException e) {
-		    e.printStackTrace();
-		}
-	    }
-	    this.degenerations.add(dgn);
-	}
-    }
+		else {
+			Degeneration dgn = new Thickness();
+			dgn.setOriginalLabel(dg.getOriginalLabel());
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.model.femModel.element.Element#createDegenerations()
-     */
-    @Override
+			for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+				try {
+					(dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+				}
+				catch (CloneNotSupportedException e) {
+					e.printStackTrace();
+				}
+			}
+			this.degenerations.add(dgn);
+		}
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.femModel.element.Element#createDegenerations()
+	 */
+	@Override
 	public void initDegenerations()
-    {
-	int k = 1;
-	IntegrationPoint ip = new AreaGaussPoint();
-	for(int i = 0; i < (this.integrationOrder.getXiIntegOrder()); i++)
 	{
-	    Representation representation = new Representation();
-	    INaturalCoords nc = new INaturalCoords();
-	    nc.setCsi1(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,(3*i)));
-	    nc.setCsi2(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,(3*i+1)));
-	    representation.setNaturalcoords(nc);
-	    representation.setWeight(ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,i));
-	    representation.setAnalysisModel(this.getAnalysisModel());
-	    representation.setCm(this.getConstitutiveModel());
-	    (this.getDegenerations().get(k-1)).setRepresentation(representation);
-	    (this.getDegenerations().get(k-1)).setLabel("IP-"+k);
-	    k++;
+		int k = 1;
+		IntegrationPoint ip = new AreaGaussPoint();
+		for(int i = 0; i < (this.integrationOrder.getXiIntegOrder()); i++)
+		{
+			Representation representation = new Representation();
+			INaturalCoords nc = new INaturalCoords();
+			nc.setCsi1(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,(3*i)));
+			nc.setCsi2(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,(3*i+1)));
+			representation.setNaturalcoords(nc);
+			representation.setWeight(ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,i));
+			representation.setAnalysisModel(this.getAnalysisModel());
+			representation.setCm(this.getConstitutiveModel());
+			(this.getDegenerations().get(k-1)).setRepresentation(representation);
+			(this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+			k++;
+		}
 	}
-    }
 
-    /** Return the element integrationCoefficient
-     *@return The thickness * 1/2 of this triangular parametric element.
-     */
-    @Override
+	/** Return the element integrationCoefficient
+	 *@return The thickness * 1/2 of this triangular parametric element.
+	 */
+	@Override
 	public double getElmCoefficient()
-    {
-	return 0.5;
-    }
-
-    @Override
-    public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
-	TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords,value);
-	IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
-	IVector values = new IVector(nodeNatCoords.getNumCol());
-	for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
-	    IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0,i),nodeNatCoords.getElement(1,i));
-	    values.setElement(i,extra.extrapolateTo(p));
+	{
+		return 0.5;
 	}
-	return values;
-    }
+
+	@Override
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
+		TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords,value);
+		IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
+		IVector values = new IVector(nodeNatCoords.getNumCol());
+		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
+			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0,i),nodeNatCoords.getElement(1,i));
+			values.setElement(i,extra.extrapolateTo(p));
+		}
+		return values;
+	}
 
 }

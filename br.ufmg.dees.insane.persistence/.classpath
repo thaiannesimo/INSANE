@@ -13,7 +13,7 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/assembler/1.0-SNAPSHOT/assembler-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/analysisModel/1.0-SNAPSHOT/analysisModel-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.postp/1.0-SNAPSHOT/model.postp-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/parser/1.0-SNAPSHOT/parser-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/parser/1.0-SNAPSHOT/parser-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SOURCE/br.ufmg.dees.insane.parser"/>
 	<classpathentry kind="var" path="M2_REPO/org/apache/axis2/axis2/1.2/axis2-1.2.jar"/>
 	<classpathentry kind="var" path="M2_REPO/org/apache/axis2/axis2-adb/1.2/axis2-adb-1.2.jar"/>
 	<classpathentry kind="var" path="M2_REPO/org/apache/ws/commons/axiom/axiom-api/1.2.4/axiom-api-1.2.4.jar"/>

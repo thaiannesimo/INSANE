@@ -1,36 +1,39 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
+import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.shape.ShapeCart;
@@ -47,49 +50,69 @@ import br.ufmg.dees.insane.util.IVector;
  */
 
 public class FrameElement extends Element {
-	
+
 	private static final long serialVersionUID = 1L;
 
 	/** The possible keys for the Map. */
 	public static final String DELTA_TEMP = "DELTA_TEMP";
 	public static final String ELM_POINT_FORCES = "ELM_POINT_FORCES";
 	public static final String ELM_LINE_FORCES = "ELM_LINE_FORCES";
-	
+
 	/**Constructs a FrameElement.*/	
 	public FrameElement(){
 	}
 
 	/** Updates all variables of this element based on the nodal variables state.
-	*/
+	 */
 	@Override
 	public void update(){
-		
-	}
-	
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.model.femModel.element.Element#getElmCoefficient()
-     */
-    @Override
-	public double getElmCoefficient(){
-    	return 1;
-    }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
-     */
-    @Override
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.femModel.element.Element#getElmCoefficient()
+	 */
+	@Override
+	public double getElmCoefficient(){
+		return 1;
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
+	 */
+	@Override
 	public void addDegeneration(Degeneration dg){
-        this.degenerations.add(dg);
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.model.femModel.element.Element#initDegeneration()
-     */
+		if (dg instanceof PrescribedDegeneration) {
+			try {
+				this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
+			}
+			catch (CloneNotSupportedException e) {
+                e.printStackTrace();
+            }
+		}
+		//It must be tested for CrossSection Degeneration
+		else {
+		Degeneration dgn = new CrossSection();
+        dgn.setOriginalLabel(dg.getOriginalLabel());
+        
+        for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+            try {
+                dgn.add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+            }
+            catch (CloneNotSupportedException e) {
+                e.printStackTrace();
+            }
+        }
+        this.degenerations.add(dgn);
+		}
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.femModel.element.Element#initDegeneration()
+	 */
 	@Override
 	public void initDegenerations(){
-		
-		int k = 1;
-		//IntegrationPoint ip = new GaussPoint();
+
 		for(int i = 0; i < 2; i++) 
 		{
 			Representation representation = new Representation();
@@ -103,12 +126,15 @@ public class FrameElement extends Element {
 			representation.setWeight(0.5);
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
-			(this.getDegenerations().get(k-1)).setRepresentation(representation);
-            (this.getDegenerations().get(k-1)).setLabel("NODE-"+k);
-			k++;
+			this.getDegenerations().get(i).setRepresentation(representation);
+			if (i==0) {
+				this.getDegenerations().get(i).setLabel("INITIAL NODE");
+			} else if (i==1) {
+				this.getDegenerations().get(i).setLabel("FINAL NODE");
+			}
 		}
 	}
-	
+
 	/**
 	 * Returns this FrameElement's length
 	 * @return This FrameElement's length
@@ -119,7 +145,7 @@ public class FrameElement extends Element {
 		double length = point1.distance(point2);
 		return length;
 	}
-	
+
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Ix
 	 * @return This FrameElement's PrescribedDegeneration's Ix
@@ -127,7 +153,7 @@ public class FrameElement extends Element {
 	public double getIx(){
 		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getIx());
 	}
-	
+
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Iy
 	 * @return This FrameElement's PrescribedDegeneration's Iy
@@ -135,7 +161,7 @@ public class FrameElement extends Element {
 	public double getIy(){
 		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getIy());
 	}
-	
+
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Iz
 	 * @return This FrameElement's PrescribedDegeneration's Iz
@@ -143,7 +169,7 @@ public class FrameElement extends Element {
 	public double getIz(){
 		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getIz());
 	}
-	
+
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Area
 	 * @return This FrameElement's PrescribedDegeneration's Area
@@ -151,7 +177,7 @@ public class FrameElement extends Element {
 	public double getArea(){
 		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getArea());
 	}
-	
+
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Height
 	 * @return This FrameElement's PrescribedDegeneration's Height
@@ -159,7 +185,7 @@ public class FrameElement extends Element {
 	public double getHeight(){
 		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getHeight());
 	}
-	
+
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Form Factor for Y direction
 	 * @return This FrameElement's PrescribedDegeneration's Form Factor for Y direction
@@ -167,7 +193,7 @@ public class FrameElement extends Element {
 	public double getFormFactorY(){
 		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getFormFactorY());
 	}
-	
+
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Form Factor for Z direction
 	 * @return This FrameElement's PrescribedDegeneration's Form Factor for Z direction
@@ -175,7 +201,7 @@ public class FrameElement extends Element {
 	public double getFormFactorZ(){
 		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getFormFactorZ());
 	}
-	
+
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Material's Elasticity
 	 * @return This FrameElement's PrescribedDegeneration's Material's Elasticity
@@ -183,7 +209,7 @@ public class FrameElement extends Element {
 	public double getElasticity(){
 		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues("ELASTICITY"));
 	}
-	
+
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Material's Shear Modulus
 	 * @return This FrameElement's PrescribedDegeneration's Material's Shear Modulus
@@ -191,7 +217,7 @@ public class FrameElement extends Element {
 	public double getShearModulus(){
 		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues("SHEAR_MODULUS"));
 	}
-	
+
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Material's Thermal Coefficient
 	 * @return This FrameElement's PrescribedDegeneration's Material's Thermal Coefficient
@@ -199,7 +225,7 @@ public class FrameElement extends Element {
 	public double getThermalCoefficient(){
 		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues("THERMAL_COEFF"));
 	}
-	
+
 	/**
 	 * Returns this FrameElement's liberations
 	 * @return This FrameElement's liberations
@@ -207,7 +233,7 @@ public class FrameElement extends Element {
 	public boolean[] getLiberations(){
 		int ndf = this.getNumberOfDegreesOfFreedom();
 		boolean[] lib = new boolean[ndf];
-		
+
 		ElementNode en = incidence.get(0);
 		if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
 			for(int i=0; i<ndf/2; i++){
@@ -222,7 +248,7 @@ public class FrameElement extends Element {
 		}
 		return lib;
 	}
-	
+
 	/**
 	 * Returns this FrameElement's liberations
 	 * @return This FrameElement's liberations
@@ -230,7 +256,7 @@ public class FrameElement extends Element {
 	public double[] getInitialEquivalentNodalForce(){
 		int ndf = this.getNumberOfDegreesOfFreedom();
 		double[] eqForce = new double[ndf];
-		
+
 		ElementNode en = incidence.get(0);
 		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
 			for(int i=0; i<ndf/2; i++){
@@ -245,7 +271,7 @@ public class FrameElement extends Element {
 		}
 		return eqForce;
 	}
-	
+
 	/**
 	 * Returns this FrameElement's liberations
 	 * @return This FrameElement's liberations
@@ -253,7 +279,7 @@ public class FrameElement extends Element {
 	public IVector getElmPreDisplacement(){
 		int ndf = this.getNumberOfDegreesOfFreedom();
 		IVector preDisp = new IVector(ndf);
-		
+
 		ElementNode en = incidence.get(0);
 		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
 			for(int i=0; i<ndf/2; i++){
@@ -268,7 +294,7 @@ public class FrameElement extends Element {
 		}
 		return preDisp;
 	}
-	
+
 	/**
 	 * Returns an array with this FrameElement's properties
 	 * @return An array with this FrameElement's properties
@@ -288,7 +314,7 @@ public class FrameElement extends Element {
 		prop[10] = this.getFormFactorZ();
 		return prop;
 	}
-	
+
 	/**
 	 * Returns an IMatrix (column) with this FrameElement's properties
 	 * @return An IMatrix (column) with this FrameElement's properties
@@ -313,10 +339,17 @@ public class FrameElement extends Element {
 
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
-		IVector values = new IVector(3);
+		IVector values = new IVector(d.size());
+		int i = 0;
+		ListIterator<Double> val = d.listIterator();
+		while (val.hasNext()) {
+			double d1 = val.next();
+			values.setElement(i, d1);
+			i++;
+		}
 		return values;
 	}
-	
+
 	@Override
 	public IVector getPointInternalVariables(double[] a) {
 		IVector displ = new IVector(this.getStateVariables());
@@ -327,7 +360,7 @@ public class FrameElement extends Element {
 		matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
 		return (matrixB.mul(T.mul(displ)));
 	}
-	
+
 	@Override
 	public IVector getPointInternalVariables(Degeneration dg) {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
@@ -339,7 +372,7 @@ public class FrameElement extends Element {
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
 		return (matrixB.mul(T.mul(displ)));
 	}
-	
+
 	@Override
 	public IVector getCartesianPointCoords(double[] point) {
 		IVector pointCoords = new IVector(3);
@@ -350,6 +383,6 @@ public class FrameElement extends Element {
 		pointCoords.setElement(0, node.getX());
 		pointCoords.setElement(1, node.getY());
 		pointCoords.setElement(2, node.getZ());
-	    return pointCoords;
+		return pointCoords;
 	}
 }
