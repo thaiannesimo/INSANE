@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
+import br.ufmg.dees.insane.commons.command.SelectMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
@@ -158,11 +159,11 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
 	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
+	private Command selectCmd = new SelectMouseCommand(this);
 	private Command elementsSelectionCmd = new ElementsSelectionCommand();
 	private Command nodesSelectionCmd = new NodesSelectionCommand();
 	private Command gaussSelectionCmd = new GaussSelectionCommand();
 	private Command distortCmd = new DistortCommand();
-//	private Command zoomAutoCmd = new SetZoomAutoCommand(this);
 	private Command zoomCmd = new ZoomCommand();
 	private Command zoomInCmd = new ZoomInCommand();
 	private Command zoomOutCmd = new ZoomOutCommand();
@@ -243,9 +244,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	//private CmdMenu itemModelReport = new CmdMenu("Model Report");
 	
 	//Tool bar components
+	private static JToolBar modifyToolBar = new JToolBar();
+	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static JToolBar zoomToolBar = new JToolBar();
 	private static CmdButton fit = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
-//	private static CmdButton zoomAuto = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomCursor.gif")));
 	private static CmdButton zoom = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
 	private static CmdButton zoomIn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
 	private static CmdButton zoomOut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
@@ -1049,16 +1051,22 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		
+		modifyToolBar.removeAll();
+		modifyToolBar.setFloatable(false);
+		
+		modifyToolBar.add(selectButton);
+		setDimensionButtons(selectButton);
+		selectButton.setToolTipText("Select");
+		selectButton.setCommand(selectCmd);
+		selectButton.removeListeners();
+		selectButton.addActionListener(this);
+		
+		
+		
+		
 		//Setting Zoom bar
 		zoomToolBar.removeAll();
 		zoomToolBar.setFloatable(false);
-		
-//		zoomToolBar.add(zoomAuto);
-//		setDimensionButtons(zoomAuto);
-//		zoomAuto.setToolTipText("Zoom Auto");
-//		zoomAuto.setCommand(zoomAutoCmd);
-//		zoomAuto.removeListeners();
-//		zoomAuto.addActionListener(this);
 		
 		zoomToolBar.add(zoom);
 		setDimensionButtons(zoom);
@@ -1109,6 +1117,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		redraw.removeListeners();
 		redraw.addActionListener(this);
 		
+		tbs.add(modifyToolBar);
 		tbs.add(zoomToolBar);
 		
 		return tbs;
