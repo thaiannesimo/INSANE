@@ -153,13 +153,11 @@ public class DomainDiscretizedGeometricProperties implements
 		return (this.geomPoints.get(0)).getPoint().distance((this.geomPoints.get(this.geomPoints.size()-1)).getPoint());
 	}
 
-	@Override
 	public double getFormFactorY() {
 		// TODO Auto-generated method stub
 		return 1;
 	}
 
-	@Override
 	public double getFormFactorZ() {
 		// TODO Auto-generated method stub
 		return 1;

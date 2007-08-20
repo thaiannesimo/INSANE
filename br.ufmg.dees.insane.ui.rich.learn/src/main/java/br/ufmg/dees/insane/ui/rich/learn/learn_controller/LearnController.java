@@ -358,12 +358,10 @@ public class LearnController implements Controller{
 		}
 	}
 
-	@Override
 	public Vertex getBarycenter() {
 		return barycenter;
 	}
 
-	@Override
 	public void setBarycenter(Vertex barycenter) {
 		this.barycenter = barycenter;
 	}
