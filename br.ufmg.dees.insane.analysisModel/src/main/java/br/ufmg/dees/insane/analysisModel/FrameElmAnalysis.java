@@ -74,12 +74,6 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		return e;
 	}
 	
-
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		//Does not modify the specified IMatrix
-		return s;
-	}
-	
 	public IMatrix expandTensor(IVector a) {
 		// TODO Auto-generated method stub
 		return null;

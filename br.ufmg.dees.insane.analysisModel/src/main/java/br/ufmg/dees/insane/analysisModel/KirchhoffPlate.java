@@ -177,7 +177,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
      */
     public String[] getInternalVariablesLabels(){
-    	String[] Dlabels = {"Wxx", "Wyy", "2Wxy"};
+    	String[] Dlabels = {"\u03c7xx", "\u03c7yy", "2\u03c7xy"};
         return Dlabels;
     }
 

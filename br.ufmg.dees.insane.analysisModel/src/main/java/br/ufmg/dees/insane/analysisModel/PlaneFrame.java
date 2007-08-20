@@ -231,4 +231,10 @@ public class PlaneFrame extends FrameElmAnalysis {
 		return (mat);
 	}
 	
+	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		s.setElement(0,s.getElement(0)*gps.getArea());
+		s.setElement(1,s.getElement(1)*gps.getInertiaZ()*gps.getInertiaZ()*gps.getFormFactorY()/gps.getArea());
+		s.setElement(2,s.getElement(2)*gps.getInertiaZ());
+		return s;
+	}
 }

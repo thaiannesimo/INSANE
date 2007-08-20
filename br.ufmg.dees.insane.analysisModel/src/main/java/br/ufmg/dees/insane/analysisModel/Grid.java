@@ -229,5 +229,11 @@ public class Grid extends FrameElmAnalysis {
 		mat.setElement(5, 5, Math.cos(fa));
 		return (mat);
 	}
-
+	
+	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		s.setElement(0,s.getElement(0)*gps.getInertiaZ()*gps.getInertiaZ()*gps.getFormFactorY()/gps.getArea());
+		s.setElement(1,s.getElement(1)*gps.getInertiaX());
+		s.setElement(2,s.getElement(2)*gps.getInertiaZ());
+		return s;
+	}
 }

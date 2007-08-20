@@ -247,7 +247,7 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
      */
     public String[] getInternalVariablesLabels() {
-        String[] Dlabels = {"Wxx", "Wyy", "2Wxy", "\u03b3xz", "\u03b3yz"};
+        String[] Dlabels = {"\u03c7xx", "\u03c7yy", "2\u03c7xy", "\u03b3xz", "\u03b3yz"};
         return Dlabels;
     }
 

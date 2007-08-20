@@ -49,7 +49,7 @@ public class LinearCubic1DCart extends Shape1DCart {
      * @see br.ufmg.dees.insane.Shape.Shape#getShapeFunction
      */
 	public IVector getShapeFunction(double[] g, IMatrix cN) {
-		double l = cN.getElement(0,0) - cN.getElement(1,0);
+		double l = this.getLenght(cN);
 		double a = g[0];
 		IVector n = new IVector(6);
 		double n0 = 1-(a/l);
@@ -71,7 +71,7 @@ public class LinearCubic1DCart extends Shape1DCart {
      * @see br.ufmg.dees.insane.Shape.Shape#getDerivedShapeFunction
      */
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
-		double l = cN.getElement(0,0) - cN.getElement(1,0);
+		double l = this.getLenght(cN);
 		double a = g[0];
 		IMatrix n = new IMatrix(6, 1);
         double n0 = -1/l;
@@ -94,7 +94,7 @@ public class LinearCubic1DCart extends Shape1DCart {
      * @see br.ufmg.dees.insane.Shape.Shape#getSecondDerivedShapeFunction
      */
     public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
-    	double l = cN.getElement(0,0) - cN.getElement(1,0);
+    	double l = this.getLenght(cN);
     	double a = g[0];
     	IMatrix n = new IMatrix(6, 1);
 		double n0 = -1/l;
@@ -117,7 +117,7 @@ public class LinearCubic1DCart extends Shape1DCart {
      * @see br.ufmg.dees.insane.Shape.Shape#getThirdDerivedShapeFunction
      */
     public IMatrix getThirdDerivedShapeFunction(double[] g, IMatrix cN) {
-    	double l = cN.getElement(0,0) - cN.getElement(1,0);
+    	double l = this.getLenght(cN);
     	IMatrix n = new IMatrix(6, 1);
 		double n0 = -1/l;
 		double n1 = 12 / (l*l*l);
@@ -139,7 +139,7 @@ public class LinearCubic1DCart extends Shape1DCart {
      * @see br.ufmg.dees.insane.Shape.ShapeCart#getIntegratedShapeFunction
      */
 	public IVector getIntegratedShapeFunction(double[] a, double[] b, IMatrix cN) {
-		double l = cN.getElement(0,0) - cN.getElement(1,0);
+		double l = this.getLenght(cN);
 		double x1 = a[0];
 		double x2 = b[0];
 		IVector n = new IVector(6);
@@ -162,7 +162,7 @@ public class LinearCubic1DCart extends Shape1DCart {
      * @see br.ufmg.dees.insane.Shape.ShapeCart#getIntegratedShapeFunctionTimesX
      */
 	public IVector getIntegratedShapeFunctionTimesX(double[] a, double[] b, IMatrix cN) {
-		double l = cN.getElement(0,0) - cN.getElement(1,0);
+		double l = this.getLenght(cN);
 		double x1 = a[0];
 		double x2 = b[0];
 		IVector n = new IVector(6);

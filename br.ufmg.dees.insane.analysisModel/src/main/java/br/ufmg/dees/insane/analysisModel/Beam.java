@@ -193,5 +193,11 @@ public class Beam extends FrameElmAnalysis {
 		IMatrix mat = new IMatrix(4, 4);
 		return (mat);
 	}
-
+	
+	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		s.setElement(0,s.getElement(0)*gps.getInertiaZ()*gps.getInertiaZ()*gps.getFormFactorY()/gps.getArea());
+		s.setElement(1,s.getElement(1)*gps.getInertiaZ());
+		return s;
+	}
+	
 }

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.shape;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
 *A class representing a shape in one dimension and cartesian coordinates.
@@ -36,9 +37,22 @@ import br.ufmg.dees.insane.util.IMatrix;
 *@version 1.0
 *@since September 2003
 */
-
 public abstract class Shape1DCart implements ShapeCart, Serializable {
-
+	
+	
+	/**
+	 * Return the lenght of an 1D element
+	 * @param cN A matrix containing the nodal coordinates of the initial and final nodes
+	 * @return the length of the 1D element (ex.: FrameElement)
+	 */
+	protected double getLenght(IMatrix cN) {
+		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+		double length = point1.distance(point2);
+		return length;
+	}
+	
+	
 	//No natural coords for ShapeCart
 	public IMatrix getNaturalNodalCoords() {
 		IMatrix natCoords = new IMatrix(1,2);

@@ -184,4 +184,9 @@ public class PlaneTruss extends FrameElmAnalysis {
 		return (mat);
 	}
 
+	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		s.setElement(0,s.getElement(0)*gps.getArea());
+		return s;
+	}
+
 }

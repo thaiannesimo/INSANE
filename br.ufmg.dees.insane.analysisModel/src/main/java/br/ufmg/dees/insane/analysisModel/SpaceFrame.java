@@ -441,4 +441,14 @@ public class SpaceFrame extends FrameElmAnalysis {
 		return (mat);
 	}
 	
+	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		s.setElement(0,s.getElement(0)*gps.getArea());
+		s.setElement(1,s.getElement(1)*gps.getInertiaZ()*gps.getInertiaZ()*gps.getFormFactorY()/gps.getArea());
+		s.setElement(2,s.getElement(2)*gps.getInertiaY()*gps.getInertiaY()*gps.getFormFactorZ()/gps.getArea());
+		s.setElement(3,s.getElement(3)*gps.getInertiaX());
+		s.setElement(4,s.getElement(4)*gps.getInertiaY());
+		s.setElement(5,s.getElement(5)*gps.getInertiaZ());
+		return s;
+	}
+	
 }
