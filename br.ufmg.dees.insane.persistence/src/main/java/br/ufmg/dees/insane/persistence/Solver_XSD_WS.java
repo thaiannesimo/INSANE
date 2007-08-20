@@ -50,6 +50,11 @@ public class Solver_XSD_WS {
 		PersistenceAsInsane o = new PersistenceAsInsane();
 		p.fillInsaneFromFile(fileName+".xml");
 		
+        if(p.getSolution().getClass().getName().equals("br.ufmg.dees.insane.solution.EquilibriumPath")){
+            ConsoleNonLinearWriter c = new ConsoleNonLinearWriter();
+            p.getSolution().addObserver(c);
+        }
+		
 		Assembler a = new FemAssembler();
 		a.setModel(p.getModel());
 
