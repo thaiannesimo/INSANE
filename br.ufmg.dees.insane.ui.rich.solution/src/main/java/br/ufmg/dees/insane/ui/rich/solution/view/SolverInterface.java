@@ -114,6 +114,7 @@ public class SolverInterface extends JFrame{
 		this.setResizable(false);
 		this.setTitle("INSANE SOLVER");
 		this.toFront();
+		this.setAlwaysOnTop(true);
 		//this.setAlwaysOnTop(true);
 
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -153,6 +154,7 @@ public class SolverInterface extends JFrame{
 		loadFileButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
+						persistence = new PersistenceAsXML();
 						fileChooser = new JFileChooser();
 						fileChooser.setFileFilter(filter);
 						fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
@@ -352,8 +354,15 @@ public class SolverInterface extends JFrame{
 				});
 	}// </editor-fold>                        
 
+	@SuppressWarnings("deprecation")
 	public void close(ActionEvent event){
+		//t2.interrupt();
+		//t2.destroy();
+		t2.stop();
 		this.dispose();
+		
+		
+		
 	}
 
 	public void approvedPerform(){
@@ -364,6 +373,8 @@ public class SolverInterface extends JFrame{
 		new SynchronizedSolverSettingsDialog(this).setVisible(true);
 	}
 
+	Thread t2 = new Thread();
+	
 	private void solve(){
 		if(!synchronizedCheckBox.isSelected()){
 			if(path!=null){
@@ -381,7 +392,7 @@ public class SolverInterface extends JFrame{
 					solver.setXML(true);
 					solutionType = persistence.getSolution().getClass().getSimpleName();
 					Thread t1 = new Thread(console);
-					final Thread t2 = new Thread(solver);
+					t2 = new Thread(solver);
 					t1.start();
 					t2.start();
 					Thread n = new Thread() {
@@ -415,7 +426,7 @@ public class SolverInterface extends JFrame{
 					solver.setXML(false);
 					solutionType = persistence.getSolution().getClass().getSimpleName();
 					Thread t1 = new Thread(console);
-					final Thread t2 = new Thread(solver);
+					t2 = new Thread(solver);
 					t1.start();
 					t2.start();
 					

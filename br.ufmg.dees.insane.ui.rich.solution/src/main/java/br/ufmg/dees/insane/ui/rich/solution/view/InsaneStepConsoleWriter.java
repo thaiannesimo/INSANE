@@ -88,6 +88,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		this.setPreferredSize(new Dimension(630,365));
 		this.setResizable(false);
 		this.toFront();
+		this.setAlwaysOnTop(true);
 
 		jPanel2 = new JPanel();
 		jPanel1 = new JPanel();
