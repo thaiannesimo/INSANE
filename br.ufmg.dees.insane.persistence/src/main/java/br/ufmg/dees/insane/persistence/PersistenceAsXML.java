@@ -311,7 +311,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		// ***********************************************************************************************************			
 
 		try {
-			// getting the root element: "Insane"				
+			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
 			PersistenceAsXML.fileName=fileName;
 
@@ -2910,7 +2910,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		XMLStreamReader parser;
 		try {
 			// Validates The XML file
-			String validationMsg = ValidateSAXStream.validateXml(filename);
+			String validationMsg = ValidateSAXStream.validateXml("file:///"+filename);
 			if (validationMsg.startsWith("Not validated!")) throw new Exception(validationMsg);
 			parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename)); 
 
