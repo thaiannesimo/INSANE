@@ -71,7 +71,6 @@ public class PlaneTruss extends FrameElmAnalysis {
 		return d;
 	}
 
-	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(0, 0, e.getElement(0, 0)*gps.getArea());
 		return e;

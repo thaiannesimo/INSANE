@@ -70,7 +70,6 @@ public class Beam extends FrameElmAnalysis {
 		return d;
 	}
 	
-	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
 		double area = gps.getArea();
 		double iz = gps.getInertiaZ();

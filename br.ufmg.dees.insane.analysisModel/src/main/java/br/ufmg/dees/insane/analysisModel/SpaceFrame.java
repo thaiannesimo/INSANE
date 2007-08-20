@@ -157,7 +157,6 @@ public class SpaceFrame extends FrameElmAnalysis {
     }
     
 
-	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
 		double area = gps.getArea();
 		double j = gps.getInertiaX();

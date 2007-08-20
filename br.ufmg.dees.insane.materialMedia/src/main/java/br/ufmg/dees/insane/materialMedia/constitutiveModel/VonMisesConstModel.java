@@ -161,7 +161,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfVariables()
      */
-    @Override
 	public int getNumberOfVariables() {
         return 9;
     }
@@ -169,7 +168,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfPreviousVariables()
      */
-    @Override
 	public int getNumberOfPreviousVariables(){
         return 4;
     }     
@@ -177,7 +175,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    @Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     	cv.put(this.DIMA, new Integer(am.getNumberOfDualInternalVariables() + this.getNumInternalVar(mat)));
     	previous.put(this.PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables())); 
@@ -273,7 +270,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
      */
-    @Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     	cv.put(this.PLASTIC_MULTIPLIER, 0.0);
     	previous.put(this.PLASTIC_DEFORM, cv.get(this.ITE_PLASTIC_DEFORM));
