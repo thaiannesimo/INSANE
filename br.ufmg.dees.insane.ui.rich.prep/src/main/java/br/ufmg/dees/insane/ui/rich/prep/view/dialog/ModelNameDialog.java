@@ -26,7 +26,8 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
+import br.ufmg.dees.insane.model.prep.ModelList;
+import br.ufmg.dees.insane.model.prep.PrepModel;
 
 /**
  * A dialog to read the model and view name <br>
@@ -179,13 +180,13 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     private boolean modelNameExist()
     {
     	this.existModel = false;
-    	ArrayList<GeoPrepModel> lista = ModelList.modelList;
+    	ArrayList<PrepModel> lista = ModelList.modelList;
     	
     	if (lista.size() != 0)
     	{
     		for (int i=0; i<lista.size(); i++)
     		{
-    			GeoPrepModel mdl = ModelList.modelList.get(i);
+    			GeoPrepModel mdl = (GeoPrepModel)ModelList.modelList.get(i);
     			
     			if ( mdl.getName().equalsIgnoreCase(txtf_Model.getText()) )
     			{

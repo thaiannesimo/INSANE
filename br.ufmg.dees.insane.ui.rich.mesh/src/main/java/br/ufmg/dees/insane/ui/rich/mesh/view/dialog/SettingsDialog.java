@@ -1,0 +1,493 @@
+package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
+
+import java.awt.BorderLayout;
+import java.awt.ComponentOrientation;
+import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JColorChooser;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JInternalFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
+
+/**
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 30/03/2007
+ */ 
+public class SettingsDialog extends JDialog implements ActionListener {
+
+	private static final long serialVersionUID = 1L;
+    private JButton btnCancel, btnOk, btnApply;
+    private JCheckBox chkVertexId = null;
+    private JCheckBox chkCoords = null;
+    private JCheckBox chkEdgeId = null;
+    private JCheckBox chkCtrlPt = null;
+    private JCheckBox chkFaceId = null;
+    private JCheckBox chkVertexSel = null;
+    private JCheckBox chkEdgeSel = null;
+    private JCheckBox chkFaceSel = null;
+    private JButton btnColorV = null;
+    private JButton btnColorE = null;
+    private JButton btnColorF = null;
+    private JTextField txtfFontV = null;
+    private JTextField txtfFontE = null;
+    private JTextField txtfFontF = null;
+    private JTextField txtfSizeV = null;
+    private JLabel lblFontV = null;
+    private JLabel lblFontE = null;
+    private JLabel lblFontF = null;
+    private JLabel lblFillType = null;
+    private JLabel lblSizeV = null;
+    private String fillType[] = {"Transparent", "Opaque", "None"};
+    private JComboBox cmb_fillType;
+    private Container container;
+    private InternalInterface intFrame;
+    private MeshViewState state;
+    private static final Dimension DimPanel = new Dimension(170, 70);
+
+//	****************************************************************************  	
+    
+    public SettingsDialog(JInternalFrame parent)
+	{
+    	this.intFrame = (InternalInterface)parent;
+    	this.state = (MeshViewState)this.intFrame.getView().getViewState();
+    	initialize();
+        this.setTitle("Element Settings");
+        int w = 510;
+        int h = 250;
+        this.setSize(w, h);
+        this.setPreferredSize(new Dimension(w, h));
+		this.setMinimumSize(new Dimension(w, h));
+		this.setMaximumSize(new Dimension(w, h));
+        this.setLocationRelativeTo(this.intFrame.getOwner());
+        this.setVisible(true);  
+        this.setResizable(false);
+        this.setModal(true);
+        this.validate();
+        this.setAlwaysOnTop(true);
+	}
+    
+//	****************************************************************************     
+    
+    public void initialize()
+    {
+        // ComboBox
+    	cmb_fillType = new JComboBox(fillType);
+    	cmb_fillType.setPreferredSize(new Dimension(75,20));
+    	cmb_fillType.add(new Container());
+    	
+    	String fillType = state.getFaceViewState().getFillType();
+    	int sel = 0;
+    	if (fillType == "Transparent") { sel = 0;}
+    	else if (fillType == "Opaque") { sel = 1;}
+    	else { sel = 2;}
+    	cmb_fillType.setSelectedIndex(sel);
+    	
+        //----------------------------------------------------------------------
+    	// CheckBox
+    	chkVertexId = new JCheckBox();
+    	chkVertexId.setSelected(state.getVertexViewState().isLabelOn());
+    	chkVertexId.setPreferredSize(new Dimension(70, 20));
+    	chkVertexId.setText("Id on");
+    	
+    	chkCoords = new JCheckBox();
+    	chkCoords.setSelected(state.getVertexViewState().isCoordsOn());
+    	chkCoords.setPreferredSize(new Dimension(90, 20));
+    	chkCoords.setText("Coords on");
+    	
+    	chkEdgeId = new JCheckBox();
+    	chkEdgeId.setSelected(state.getEdgeViewState().isLabelOn());
+    	chkEdgeId.setPreferredSize(new Dimension(70, 20));
+    	chkEdgeId.setText("Id on");
+    	
+    	chkFaceId = new JCheckBox();
+    	chkFaceId.setSelected(state.getFaceViewState().isLabelOn());
+    	chkFaceId.setPreferredSize(new Dimension(70, 20));
+    	chkFaceId.setText("Id on");
+    	
+    	chkVertexSel = new JCheckBox();
+    	chkVertexSel.setSelected(state.getVertexViewState().isSelectable());
+    	chkVertexSel.setPreferredSize(new Dimension(90, 20));
+    	chkVertexSel.setText("Can select");
+    	
+    	chkEdgeSel = new JCheckBox();
+    	chkEdgeSel.setSelected(state.getEdgeViewState().isSelectable());
+    	chkEdgeSel.setPreferredSize(new Dimension(90, 20));
+    	chkEdgeSel.setText("Can select");
+    	
+      	chkFaceSel = new JCheckBox();
+    	chkFaceSel.setSelected(state.getFaceViewState().isSelectable());
+    	chkFaceSel.setPreferredSize(new Dimension(90, 20));
+    	chkFaceSel.setText("Can select");
+    	
+    	chkCtrlPt = new JCheckBox();
+    	chkCtrlPt.setSelected(state.getVertexViewState().isCtrlPttOn());
+    	chkCtrlPt.setPreferredSize(new Dimension(140, 20));
+    	chkCtrlPt.setText("Control Points on");
+
+        //----------------------------------------------------------------------
+        // Buttons
+        btnOk = new JButton("Ok");
+        btnOk.setPreferredSize(new Dimension(75, 25));
+        btnOk.addActionListener(this);
+        getRootPane().setDefaultButton(btnOk);
+        
+        btnCancel = new JButton("Cancel");
+        btnCancel.setPreferredSize(new Dimension(75, 25));
+        btnCancel.addActionListener(this);
+        
+        btnApply = new JButton("Apply");
+        btnApply.setPreferredSize(new Dimension(75, 25));
+        btnApply.addActionListener(this);
+        
+        btnColorV = new JButton();
+        btnColorV.setPreferredSize(new Dimension(75, 20));
+        btnColorV.setBackground(state.getVertexViewState().getLabelColor());
+        btnColorV.addActionListener(this);
+        
+        btnColorE = new JButton();
+        btnColorE.setPreferredSize(new Dimension(75, 20));
+        btnColorE.setBackground(state.getEdgeViewState().getLabelColor());
+        btnColorE.addActionListener(this);
+        
+        btnColorF = new JButton();
+        btnColorF.setPreferredSize(new Dimension(75, 20));
+        btnColorF.setBackground(state.getFaceViewState().getFillColor());
+        btnColorF.addActionListener(this);
+        
+        
+        //----------------------------------------------------------------------
+        // TextFields
+        int w1 = 30;
+        int h1 = 20;
+		
+        txtfFontV = new JTextField("" + state.getVertexViewState().getTextSize());
+        txtfFontV.setMinimumSize(new Dimension(w1, h1));
+        txtfFontV.setPreferredSize(new Dimension(w1, h1));
+        txtfFontV.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfFontV.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT); 
+        
+        txtfSizeV = new JTextField("" + state.getVertexViewState().getMarkSize());
+        txtfSizeV.setMinimumSize(new Dimension(w1, h1));
+        txtfSizeV.setPreferredSize(new Dimension(w1, h1));
+        txtfSizeV.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfSizeV.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        
+        txtfFontE = new JTextField("" + state.getEdgeViewState().getTextSize());
+        txtfFontE.setMinimumSize(new Dimension(w1, h1));
+        txtfFontE.setPreferredSize(new Dimension(w1, h1));
+        txtfFontE.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfFontE.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        
+        txtfFontF = new JTextField("" + state.getFaceViewState().getTextSize());
+        txtfFontF.setMinimumSize(new Dimension(w1, h1));
+        txtfFontF.setPreferredSize(new Dimension(w1, h1));
+        txtfFontF.setHorizontalAlignment(SwingConstants.LEFT);
+        txtfFontF.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        
+        //----------------------------------------------------------------------
+        // Labels 
+        int lblW = 70;
+        int lblH = 20;
+
+		lblFontV = new JLabel();
+		lblFontV.setText("Font Size");
+		lblFontV.setMinimumSize(new Dimension(lblW, lblH));
+		lblFontV.setPreferredSize(new Dimension(lblW, lblH));
+		lblFontV.setHorizontalAlignment(SwingConstants.LEFT);  
+		
+		lblSizeV = new JLabel();
+		lblSizeV.setText("Mark Size");
+		lblSizeV.setMinimumSize(new Dimension(lblW, lblH));
+		lblSizeV.setPreferredSize(new Dimension(lblW, lblH));
+		lblSizeV.setHorizontalAlignment(SwingConstants.LEFT);
+		
+		lblFontE = new JLabel();
+		lblFontE.setText("Font Size");
+		lblFontE.setMinimumSize(new Dimension(lblW, lblH));
+		lblFontE.setPreferredSize(new Dimension(lblW, lblH));
+		lblFontE.setHorizontalAlignment(SwingConstants.LEFT);    
+		
+		lblFontF = new JLabel();
+		lblFontF.setText("Font Size");
+		lblFontF.setMinimumSize(new Dimension(lblW, lblH));
+		lblFontF.setPreferredSize(new Dimension(lblW, lblH));
+		lblFontF.setHorizontalAlignment(SwingConstants.LEFT);
+		
+		lblFillType = new JLabel();
+		lblFillType.setText("Fill Type");
+		lblFillType.setMinimumSize(new Dimension(lblW, lblH));
+		lblFillType.setPreferredSize(new Dimension(lblW, lblH));
+		lblFillType.setHorizontalAlignment(SwingConstants.LEFT);
+
+        //----------------------------------------------------------------------
+        // Container
+        container = getContentPane();
+        container.add(BorderLayout.CENTER, this.getPanelMain());
+        container.add(BorderLayout.SOUTH,  this.getPanelButtons());
+	} 
+    
+//  ****************************************************************************    
+    
+    private JPanel getPanelButtons()
+    {
+        JPanel panelButtons = new JPanel();
+        FlowLayout flow1 = new FlowLayout();
+        flow1.setAlignment(FlowLayout.CENTER);
+        flow1.setHgap(15);
+        panelButtons.setLayout(flow1);
+        panelButtons.add(btnApply);
+        panelButtons.add(btnOk);
+        panelButtons.add(btnCancel);
+        
+    	return panelButtons;
+    }
+    
+//  **************************************************************************** 
+    
+    private JPanel getPanelVertex()
+    {
+        JPanel panelVertex = new JPanel();
+        panelVertex.setLayout(new BoxLayout(panelVertex, BoxLayout.Y_AXIS));
+		panelVertex.setBorder(BorderFactory.createTitledBorder("Vertex"));
+		panelVertex.setPreferredSize(DimPanel);
+		
+    	FlowLayout flow1 = new FlowLayout();
+    	flow1.setAlignment(FlowLayout.LEFT);
+        flow1.setHgap(0);
+        flow1.setVgap(0);
+		
+        JPanel pVertexRow1 = new JPanel();
+        pVertexRow1.setLayout(flow1);
+        pVertexRow1.add(chkVertexId);
+        pVertexRow1.add(btnColorV);
+                
+        JPanel pVertexRow2 = new JPanel();
+        pVertexRow2.setLayout(flow1);
+        pVertexRow2.add(chkVertexSel);
+        
+        JPanel pVertexRow3 = new JPanel();
+        pVertexRow3.setLayout(flow1);
+        pVertexRow3.add(lblFontV);
+        pVertexRow3.add(txtfFontV);
+        
+        JPanel pVertexRow4 = new JPanel();
+        pVertexRow4.setLayout(flow1);
+        pVertexRow4.add(lblSizeV);
+        pVertexRow4.add(txtfSizeV);
+       
+        JPanel pVertexRow5 = new JPanel();
+        pVertexRow5.setLayout(flow1);
+        pVertexRow5.add(chkCoords);
+        
+        panelVertex.add(pVertexRow1);
+		panelVertex.add(pVertexRow2);
+		panelVertex.add(pVertexRow3);
+		panelVertex.add(pVertexRow4);
+		panelVertex.add(pVertexRow5);
+
+    	return panelVertex;
+    }
+    
+//  ****************************************************************************    
+
+    private JPanel getPanelEdge()
+    {
+    	JPanel panelEdge = new JPanel();
+    	panelEdge.setLayout(new BoxLayout(panelEdge, BoxLayout.Y_AXIS));
+    	panelEdge.setBorder(BorderFactory.createTitledBorder("Edge"));
+    	panelEdge.setPreferredSize(DimPanel);
+    	
+    	FlowLayout flow2 = new FlowLayout();
+    	flow2.setAlignment(FlowLayout.LEFT);
+        flow2.setHgap(0);
+        flow2.setVgap(0);
+    	
+        JPanel pEdgeRow1 = new JPanel();
+        pEdgeRow1.setLayout(flow2);
+        pEdgeRow1.add(chkEdgeId);
+        pEdgeRow1.add(btnColorE);
+        
+        JPanel pEdgeRow2 = new JPanel();
+        pEdgeRow2.setLayout(flow2);
+        pEdgeRow2.add(chkEdgeSel);
+  
+        JPanel pEdgeRow3 = new JPanel();
+        pEdgeRow3.setLayout(flow2);
+        pEdgeRow3.add(lblFontE);
+        pEdgeRow3.add(txtfFontE); 
+        
+        JPanel pEdgeRow4 = new JPanel();
+        pEdgeRow4.setLayout(flow2);
+        pEdgeRow4.add(new JLabel(" "));
+        
+        JPanel pEdgeRow5 = new JPanel();
+        pEdgeRow5.setLayout(flow2);
+        pEdgeRow5.add(chkCtrlPt);
+        
+
+        panelEdge.add(pEdgeRow1);
+        panelEdge.add(pEdgeRow2);
+        panelEdge.add(pEdgeRow3);
+        panelEdge.add(pEdgeRow4);
+        panelEdge.add(pEdgeRow5);
+        
+    	return panelEdge;
+    }
+    
+//  ****************************************************************************
+	
+    private JPanel getPanelFace()
+    {
+    	JPanel panelFace = new JPanel();
+    	panelFace.setLayout(new BoxLayout(panelFace, BoxLayout.Y_AXIS));
+    	panelFace.setBorder(BorderFactory.createTitledBorder("Face"));
+    	panelFace.setPreferredSize(DimPanel);
+    	
+    	FlowLayout flow3 = new FlowLayout();
+    	flow3.setAlignment(FlowLayout.LEFT);
+        flow3.setHgap(0);
+        flow3.setVgap(0);
+        
+        JPanel pFaceRow1 = new JPanel();
+        pFaceRow1.setLayout(flow3);
+        pFaceRow1.add(chkFaceId);
+        pFaceRow1.add(btnColorF); 
+        
+        JPanel pFaceRow2 = new JPanel();
+        pFaceRow2.setLayout(flow3);
+        pFaceRow2.add(chkFaceSel);
+        
+        JPanel pFaceRow3 = new JPanel();
+        pFaceRow3.setLayout(flow3);
+        pFaceRow3.add(lblFontF);
+        pFaceRow3.add(txtfFontF); 
+        
+        JPanel pFaceRow4 = new JPanel();
+        pFaceRow4.setLayout(flow3);
+        pFaceRow4.add(lblFillType);
+        pFaceRow4.add(cmb_fillType);
+        
+        JPanel pFaceRow5 = new JPanel();
+        pFaceRow5.setLayout(flow3);
+        pFaceRow5.add(new JLabel(" "));
+        
+
+    	panelFace.add(pFaceRow1);
+    	panelFace.add(pFaceRow2);
+    	panelFace.add(pFaceRow3);
+    	panelFace.add(pFaceRow4);
+    	panelFace.add(pFaceRow5);
+    	
+    	return panelFace;
+    }  
+    
+//  ****************************************************************************
+    
+    private JPanel getPanelMain()
+    {
+        JPanel panelMain = new JPanel();
+        panelMain.setLayout(new BoxLayout(panelMain, BoxLayout.X_AXIS));
+        panelMain.add(this.getPanelVertex());
+        panelMain.add(this.getPanelEdge());
+        panelMain.add(this.getPanelFace());
+
+    	return panelMain;
+    }
+    
+//  ****************************************************************************
+
+    public void actionPerformed(ActionEvent e) {
+        
+        if (e.getSource() == btnOk)
+        {
+        	this.applySettings();
+        	this.setVisible(false);
+        }
+        else if (e.getSource() == btnApply)
+        {
+        	this.applySettings();
+        	this.setVisible(true);
+        }
+        else if (e.getSource() == btnColorV)
+        {
+        	btnColorV.setBackground(JColorChooser.showDialog(this, "Vertex Id Color", btnColorV.getBackground()));
+        }
+        else if (e.getSource() == btnColorE)
+        {
+        	btnColorE.setBackground(JColorChooser.showDialog(this, "Vertex Id Color", btnColorE.getBackground()));
+        }
+        else if (e.getSource() == btnColorF)
+        {
+        	btnColorF.setBackground(JColorChooser.showDialog(this, "Face Id Color", btnColorF.getBackground()));
+        }
+        else
+        {
+        	this.setVisible(false);
+        }  
+    }// fim do m�todo actionPerformed
+    
+//	****************************************************************************
+    
+    private void applySettings()
+    {
+		try 
+		{
+			state.getVertexViewState().setSelectable(chkVertexSel.isSelected());
+			state.getVertexViewState().setCtrlPttOn(chkCtrlPt.isSelected());
+			state.getVertexViewState().setLabelOn(chkVertexId.isSelected());
+			state.getVertexViewState().setCoordsOn(chkCoords.isSelected());
+			state.getVertexViewState().setLabelColor(btnColorV.getBackground());
+			state.getVertexViewState().setMarkColor(btnColorV.getBackground());
+			state.getVertexViewState().setTextSize(Integer.valueOf(txtfFontV.getText()));
+			state.getVertexViewState().setMarkSize(Integer.valueOf(txtfSizeV.getText()));
+
+			state.getEdgeViewState().setSelectable(chkEdgeSel.isSelected());
+			state.getEdgeViewState().setLabelOn(chkEdgeId.isSelected());
+			state.getEdgeViewState().setLabelColor(btnColorE.getBackground());
+			state.getEdgeViewState().setLineColor(btnColorE.getBackground());
+			state.getEdgeViewState().setTextSize(Integer.valueOf(txtfFontE.getText()));
+
+			state.getFaceViewState().setSelectable(chkFaceSel.isSelected());
+			state.getFaceViewState().setFillColor(btnColorF.getBackground());
+			state.getFaceViewState().setTextSize(Integer.valueOf(txtfFontF.getText()));
+			state.getFaceViewState().setFillType((String)cmb_fillType.getSelectedItem());
+
+			intFrame.getView().getController().compose();
+			intFrame.getView().getDrawingArea().repaint();
+		}
+    	catch (Exception exc) 
+    	{
+    			String msg = "Any font size is not valid. Verify !";
+    			JOptionPane.showMessageDialog(this, msg,
+    					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    	}
+    }
+    
+//	****************************************************************************
+    
+    /** The main method to test this dialog. */
+    public static void main(String[]args)
+    {
+    	new SettingsDialog(null);
+    }
+    
+//	****************************************************************************   
+}//end of this class
+
+

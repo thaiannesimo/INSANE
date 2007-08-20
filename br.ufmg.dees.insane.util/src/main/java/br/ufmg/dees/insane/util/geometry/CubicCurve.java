@@ -4,11 +4,10 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.IPoint3d;
 
-/**
- * A class representing a cubic curve.
+/** A class representing a cubic curve.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   30/06/2007
- * @version 16/08/2007
+ * @version 20/08/2007
  */
 public class CubicCurve extends Curve implements Serializable {
 

@@ -39,6 +39,7 @@ import javax.swing.plaf.FontUIResource;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.ModelList;
 
 /**
  * This is the main class of INSANE.

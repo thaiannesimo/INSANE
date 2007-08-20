@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
 
 /**
  * This class is an implementation of the interface Command.
@@ -130,7 +130,7 @@ public class OpenCommand implements Command {
     		GeoPrepModel model_to_open = (GeoPrepModel)objAux;
     		Boolean modelIsOpen = false;
 
-    		ListIterator<GeoPrepModel> it = ModelList.modelList.listIterator();
+    		ListIterator<GeoPrepModel> it = ModelList.geoModelList.listIterator();
     		while (it.hasNext())
     		{
     			mdl_opened = it.next();
@@ -156,9 +156,11 @@ public class OpenCommand implements Command {
     			model_to_open.setHasFile(true);
     			model_to_open.setPath(fileChooser.getSelectedFile().getPath());
 
-    			ModelList.modelList.add(model_to_open);
+    			ModelList.geoModelList.add(model_to_open);
     			frame.nothingToUndo();
-    			frame.nothingToRedo();	
+    			frame.nothingToRedo();
+    			intFrame.getView().getViewState().setLimits(intFrame.getView().getViewState().getLimitsInitial());
+    			intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimitsInitial());
     			intFrame.repaint();
     			// {"cmdOpen_msg1", "Arquivo aberto:  "},
     			frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());

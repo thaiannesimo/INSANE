@@ -5,11 +5,10 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
-/**
- * A class representing a circle.
+/** A class representing a circle.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   03/07/2007
- * @version 11/08/2007
+ * @version 20/08/2007
  */
 public class Circle extends Curve implements Serializable {
 	
@@ -92,6 +91,15 @@ public class Circle extends Curve implements Serializable {
 	
 //  ****************************************************************************
 	
+	/** Sets the number of parts to discrete this curve. */
+	public void setNParts(int np) 
+	{
+		super.setNParts(np);
+		this.discrete();
+	}	
+	
+//  ****************************************************************************
+	
 	/** Makes an array of 3d points to mapping the circle. */
 	private void makeAuxiliarPoints()
 	{
@@ -142,6 +150,43 @@ public class Circle extends Curve implements Serializable {
 			}// for
 		} // if
 	}
+	
+//  ****************************************************************************
+	
+	/** Its discretize this curve. */
+	private void discrete() 
+	{
+		double angleIncr = 360.0 / this.getNParts();
+		double x = 0;  double y = 0;  double z = 0;
+		double c1, c2, angle;
+		
+		IPoint3d[] mapping = new IPoint3d[this.getNParts()];
+		
+		if (this.getRadius() > 0) 
+		{
+			for (int i=0; i<this.getNParts(); i++)
+			{
+				angle = angleIncr * i;
+				c1 = this.getRadius() * Math.cos(angle*Math.PI/180);
+				c2 = this.getRadius() * Math.sin(angle*Math.PI/180);
+				
+				switch (drawPlane)
+				{
+					case 1: // draw plane = XY
+					{ x = c1 + pCenter.x;  y = c2 + pCenter.y;  z = pCenter.z;  break; }
+					
+					case 2: // draw plane = XZ
+					{ x = c1 + pCenter.x;  y = pCenter.y;  z = c2 + pCenter.z;  break; }
+					
+					case 3: // draw plane = YZ
+					{ x = pCenter.x;  y = c2 + pCenter.y;  z = c1 + pCenter.z;  break; }
+				}
+				mapping[i] = new IPoint3d(x,y,z);
+			}// for
+		} // if
+
+		this.setDiscrete(mapping);
+	}	
 	
 //  ****************************************************************************    
 	

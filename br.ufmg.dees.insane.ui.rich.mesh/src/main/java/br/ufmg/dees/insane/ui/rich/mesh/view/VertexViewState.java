@@ -55,7 +55,7 @@ public class VertexViewState implements Serializable {
 	private Color 	ctrlColor 		= Color.MAGENTA;
 	private Color 	labelColor 		= Color.YELLOW;
 	
-	private boolean isLabelOn 		= true;
+	private boolean isLabelOn 		= false;
 	private boolean isCoordsOn 		= false;
 	private boolean isSelectable 	= true;
 	private boolean isCtrlPttOn 	= true;
@@ -64,7 +64,7 @@ public class VertexViewState implements Serializable {
 	private String 	textFont 	= "Arial";
 	private byte 	textStyle 	= Font.PLAIN;
 	
-	private int 	markSize 	= 7;
+	private int 	markSize 	= 5;
 	private byte 	markType 	= MarkDraw.POINT;
 	private byte 	ctrlType 	= MarkDraw.TIMES;
 	

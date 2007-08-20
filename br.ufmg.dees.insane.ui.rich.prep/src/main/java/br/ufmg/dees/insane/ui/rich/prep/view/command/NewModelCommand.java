@@ -30,10 +30,10 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.GeoModelListDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ModelNameDialog;
-import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ModelSelectionDialog;
 
 /**
  * The class creates a new geometric model.
@@ -83,6 +83,7 @@ public class NewModelCommand implements Command {
 				mdl.addObserver(newIntFrame);
 				frame.addInternalFrame(newIntFrame);
 				ModelList.modelList.add(mdl);
+				ModelList.geoModelList.add(mdl);
 				frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + dlg.getModelName() + bundle.getString("cmdNew_msg2"));
 			}
 			else
@@ -92,7 +93,7 @@ public class NewModelCommand implements Command {
 		}
 		else
 		{
-			ModelSelectionDialog dlg = new ModelSelectionDialog(frame);
+			GeoModelListDialog dlg = new GeoModelListDialog(frame);
 			dlg.setVisible(true);
 		}
 

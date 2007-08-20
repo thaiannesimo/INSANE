@@ -32,8 +32,9 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.ModelList;
+import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
 
 /**
  * This class is a implementation of the interface Command.
@@ -84,10 +85,10 @@ public class ExitCommand implements Command {
 	{
 		GeoPrepModel model;
 		
-	    ListIterator<GeoPrepModel> iterator = ModelList.modelList.listIterator();
+	    ListIterator<PrepModel> iterator = ModelList.modelList.listIterator();
 	    while (iterator.hasNext())
 	    {
-	    	model = iterator.next();  
+	    	model = (GeoPrepModel)iterator.next();  
 	    	if (model.isModified() == true)
 	    	{
 	        	int value = 10;

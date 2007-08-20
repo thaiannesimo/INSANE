@@ -35,9 +35,10 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshModelList;
+
 
 
 /**
@@ -75,14 +76,14 @@ public class CloseCommand implements Command {
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	GeoPrepModel model = intFrame.getController().getModel();
+    	MeshPrepModel model = intFrame.getController().getModel();
     	this.closeModel(model);
     }
  
 //  ****************************************************************************    
     
     /** Closes the Model. */
-    private void closeModel(GeoPrepModel model)
+    private void closeModel(MeshPrepModel model)
     {
 
     	if (model.isModified() == true)
@@ -114,7 +115,7 @@ public class CloseCommand implements Command {
     		}
     	}
     	model.deleteObservers();
-    	MeshModelList.modelList.remove(model);
+    	ModelList.meshModelList.remove(model);
 
     	frame.getDesktop().repaint();
     	frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
@@ -131,7 +132,7 @@ public class CloseCommand implements Command {
     		}
     	}
 
-    	if (MeshModelList.modelList.size() == 0)
+    	if (ModelList.meshModelList.size() == 0)
     	{
     		frame.getStatusBar().disableStateButtons();
     		frame.getItemClose().setCommand(new DoesNothingCommand());

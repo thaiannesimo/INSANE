@@ -36,7 +36,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.PrepModel;
 
 /**
  * This class is a implementation of the interface Command.
@@ -55,7 +55,7 @@ public class SaveOnExitCommand  implements Command {
     private JFileChooser fileChooser;
     private ExtensionFileFilter filter = new ExtensionFileFilter("geo", "INSANE-PREP Files");
 	private boolean validFile;
-	private GeoPrepModel model;
+	private PrepModel model;
 	
 //*****************************************************************************
 	
@@ -65,7 +65,7 @@ public class SaveOnExitCommand  implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public SaveOnExitCommand(InsaneInterface parent, GeoPrepModel mdl) {
+    public SaveOnExitCommand(InsaneInterface parent, PrepModel mdl) {
         this.frame = parent;
         this.model = mdl;
         fileChooser = new JFileChooser();

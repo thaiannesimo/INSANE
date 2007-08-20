@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshView;
@@ -212,7 +212,7 @@ public class FaceTools {
 		Loop loop = new Loop();
 		loop = face.getLoopList().get(0);
 		DrawingArea da = view.getDrawingArea();
-		GeoPrepModel model = ((PrepMeshController)view.getController()).getModel();
+		MeshPrepModel model = ((PrepMeshController)view.getController()).getModel();
 		GeometricTransformation transform = ((MeshViewState)view.getViewState()).getGeoTransform();
 		
 		if (model.getDataStructure().getFaceHalfEdges(face).size() > 1)
@@ -256,7 +256,7 @@ public class FaceTools {
 	{
     	ArrayList<Polygon> polygonList = new ArrayList<Polygon>();
 		LinkedList<Vertex> verticesLoop;
-		GeoPrepModel model = ((PrepMeshController)view.getController()).getModel(); 
+		MeshPrepModel model = ((PrepMeshController)view.getController()).getModel(); 
 		Point p;
 		Vertex v;
 		Loop loop;

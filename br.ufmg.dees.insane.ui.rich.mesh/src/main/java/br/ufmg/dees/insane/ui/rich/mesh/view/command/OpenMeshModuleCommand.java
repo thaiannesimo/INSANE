@@ -38,9 +38,9 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshModelList;
 
 /**
  * This class is an implementation of the interface Command.
@@ -56,7 +56,7 @@ public class OpenMeshModuleCommand implements Command {
     
     private InsaneInterface frame;
     private JFileChooser fileChooser = new JFileChooser();
-    private ExtensionFileFilter filter = new ExtensionFileFilter("geo", "INSANE-PREP Files");
+    private ExtensionFileFilter filter = new ExtensionFileFilter("msh", "INSANE-PREP Files");
     private boolean validFile;
     private ResourceBundle bundle;
 	
@@ -113,13 +113,13 @@ public class OpenMeshModuleCommand implements Command {
     		JOptionPane.showMessageDialog(frame, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
     	}
 
-    	if(objAux instanceof GeoPrepModel)
+    	if(objAux instanceof MeshPrepModel)
     	{
-    		GeoPrepModel mdl_opened;
-    		GeoPrepModel model_to_open = (GeoPrepModel)objAux;
+    		MeshPrepModel mdl_opened;
+    		MeshPrepModel model_to_open = (MeshPrepModel)objAux;
     		Boolean modelIsOpen = false;
 
-    		ListIterator<GeoPrepModel> it = MeshModelList.modelList.listIterator();
+    		ListIterator<MeshPrepModel> it = ModelList.meshModelList.listIterator();
     		while (it.hasNext())
     		{
     			mdl_opened = it.next();
@@ -130,12 +130,12 @@ public class OpenMeshModuleCommand implements Command {
     		}
     		if (modelIsOpen == false)
     		{
-    			model_to_open.setName(fileChooser.getSelectedFile().getName().replaceAll(".geo",""));
+    			model_to_open.setName(fileChooser.getSelectedFile().getName().replaceAll(".msh",""));
     			InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
     			newIntFrame.validate();
     			newIntFrame.setModel(model_to_open);
     			newIntFrame.setName("v1");
-    			newIntFrame.setTitle(model_to_open.getName() + " - " + newIntFrame.getName());
+    			newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + model_to_open.getName() + " - " + newIntFrame.getName());
 
     			frame.addInternalFrame(newIntFrame);
     			newIntFrame.toFront();
@@ -145,9 +145,11 @@ public class OpenMeshModuleCommand implements Command {
     			model_to_open.setHasFile(true);
     			model_to_open.setPath(fileChooser.getSelectedFile().getPath());
 
-    			MeshModelList.modelList.add(model_to_open);
+    			ModelList.meshModelList.add(model_to_open);
     			frame.nothingToUndo();
     			frame.nothingToRedo();	
+    			newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getLimitsInitial());
+    			newIntFrame.getView().getDrawingArea().setZoom(newIntFrame.getView().getViewState().getLimitsInitial());
     			frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());
     			//frame.getStatusBar().addText("File open:  " + model_to_open.getPath());
     		}

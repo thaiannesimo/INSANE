@@ -7,7 +7,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 /** A class representing a quadratic curve.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   30/06/2007
- * @version 16/08/2007
+ * @version 20/08/2007
  */
 public class QuadraticCurve extends Curve implements Serializable {
 	

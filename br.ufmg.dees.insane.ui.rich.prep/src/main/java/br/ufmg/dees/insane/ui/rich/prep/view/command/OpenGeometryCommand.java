@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
 
 /**
  * This class is an implementation of the interface Command.
@@ -119,7 +119,7 @@ public class OpenGeometryCommand implements Command {
     		GeoPrepModel model_to_open = (GeoPrepModel)objAux;
     		Boolean modelIsOpen = false;
 
-    		ListIterator<GeoPrepModel> it = ModelList.modelList.listIterator();
+    		ListIterator<GeoPrepModel> it = ModelList.geoModelList.listIterator();
     		while (it.hasNext())
     		{
     			mdl_opened = it.next();
@@ -145,11 +145,14 @@ public class OpenGeometryCommand implements Command {
     			model_to_open.setHasFile(true);
     			model_to_open.setPath(fileChooser.getSelectedFile().getPath());
 
-    			ModelList.modelList.add(model_to_open);
+    			ModelList.geoModelList.add(model_to_open);
     			frame.nothingToUndo();
     			frame.nothingToRedo();	
     			frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());
     			//frame.getStatusBar().addText("File open:  " + model_to_open.getPath());
+    			
+    			newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getLimitsInitial());
+    			newIntFrame.getView().getDrawingArea().setZoom(newIntFrame.getView().getViewState().getLimitsInitial());
     		}
     		else
     		{

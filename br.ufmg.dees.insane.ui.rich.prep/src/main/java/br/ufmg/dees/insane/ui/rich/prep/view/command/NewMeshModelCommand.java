@@ -25,17 +25,21 @@
  */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshModelList;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ModelNameDialog;
-import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ModelsAndViewsDialog;
 
 /**
  * The class with the main method.
@@ -69,39 +73,69 @@ public class NewMeshModelCommand implements Command {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		
 		frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+		GeoPrepModel geoModel = intFrame.getController().getModel();
+		PlanarSubdivision geoPlnSub = geoModel.getDataStructure().getPlanarSubdivision();
 		
-		if (MeshModelList.modelList.size() == 0)
+		// makes a new MeshPrepModel
+		MeshPrepModel meshModel = new MeshPrepModel();
+		meshModel.getDataStructure().setPlanarSubdivision(copyPlanarSubdivision(geoPlnSub));
+		meshModel.setIsModified(true);
+		int n_mdl = ModelList.meshModelList.size() + 1;
+		meshModel.setName(geoModel.getName() + " [" + n_mdl + "]");
+
+
+		// makes the Intenal Interface Mesh
+		InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
+		newIntFrame.setModel(meshModel);
+		newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
+		newIntFrame.setName("v1");
+
+		meshModel.addObserver(newIntFrame);
+		frame.addInternalFrame(newIntFrame);
+		ModelList.modelList.add(meshModel);
+		ModelList.meshModelList.add(meshModel);
+		frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getName() + bundle.getString("cmdNew_msg2"));
+	}
+	
+//	****************************************************************************
+	
+	private PlanarSubdivision copyPlanarSubdivision(PlanarSubdivision oldPlnSub)
+	{
+		PlanarSubdivision newPlnSub = new PlanarSubdivision();
+		LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
+		LinkedList<Edge> edgeList = new LinkedList<Edge>();
+		LinkedList<Face> faceList = new LinkedList<Face>();
+		
+		// Copy the vertex list.
+		for (int i=0; i<oldPlnSub.getVertexList().size(); i++)
 		{
-			// Input the model and view name;
-			ModelNameDialog dlg = new ModelNameDialog(frame);
-
-			if (dlg.getOptionButton() == 0)
-			{
-				GeoPrepModel mdl = new GeoPrepModel();
-				mdl.setName(dlg.getModelName());
-
-				// makes the Intenal Frame
-				InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
-				newIntFrame.setModel(mdl);
-				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + dlg.getModelName() + " - v1");
-				newIntFrame.setName("v1");
-
-				mdl.addObserver(newIntFrame);
-				frame.addInternalFrame(newIntFrame);
-				MeshModelList.modelList.add(mdl);
-				frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + dlg.getModelName() + bundle.getString("cmdNew_msg2"));
-			}
-			else
-			{
-				this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
-			}
+			Vertex oldV = oldPlnSub.getVertexList().get(i);
+			Vertex newV = (Vertex)oldV.clone();
+			vertexList.add(newV);
 		}
-		else
+		newPlnSub.setVertexList(vertexList);
+		
+		
+		// Copy the edge list.
+		for (int i=0; i<oldPlnSub.getEdgeList().size(); i++)
 		{
-			ModelsAndViewsDialog dlg = new ModelsAndViewsDialog(frame);
-			dlg.setVisible(true);
+			Edge oldEd = oldPlnSub.getEdgeList().get(i);
+			Edge newEd = (Edge)oldEd.clone();
+			edgeList.add(newEd);
 		}
-
+		newPlnSub.setEdgeList(edgeList);
+		
+		
+		// Copy the face list.
+		for (int i=0; i<oldPlnSub.getFaceList().size(); i++)
+		{
+			Face oldFace = oldPlnSub.getFaceList().get(i);
+			Face newFace = (Face)oldFace.clone();
+			faceList.add(newFace);
+		}
+		newPlnSub.setFaceList(faceList);		
+		
+		return newPlnSub;
 	}
 
 //	****************************************************************************

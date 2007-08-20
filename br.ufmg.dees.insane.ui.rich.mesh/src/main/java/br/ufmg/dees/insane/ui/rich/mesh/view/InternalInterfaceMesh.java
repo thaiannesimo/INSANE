@@ -23,6 +23,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.MoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
@@ -31,6 +32,9 @@ import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetScaleMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.commons.command.UnSelectAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
@@ -43,18 +47,22 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakRelativeCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.CloseCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ColorsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelsAndViewsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshModelListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NotImplementedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileAsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetDistanceCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetRotationYCommand;
@@ -62,6 +70,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetRotationZCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetSelectByLineCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetSelectByWindowCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetSelectCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowAllCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowOnlyCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DecimalField;
@@ -84,8 +93,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
     // File Commands 
     private Command cmdOpenMesh = new OpenMeshCommand(this);
-    // private Command cmdSaveFile = new SaveFileCommand(this);
-    // private Command cmdSaveFileAs = new SaveFileAsCommand(this);
+    private Command cmdSaveFile = new SaveFileCommand(this);
+    private Command cmdSaveFileAs = new SaveFileAsCommand(this);
     private Command cmdClose = new CloseCommand(this);
     private Command cmdExit = new ExitCommand(this);
 	
@@ -94,7 +103,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private Command cmdTileView = new TileViewCommand(this);
 	private Command cmdCascadeView = new CascadeViewCommand(this);
     private Command cmdAddView = new NewViewCommand(this);
-    private Command cmdModelsAndViews = new ModelsAndViewsCommand(this);
+    private Command cmdModelsAndViews = new MeshModelListCommand(this);
 
 
     // View Commands
@@ -107,6 +116,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdZoomAll = new ZoomAllCommand(this);
 	private Command cmdLastZoom = new LastZoomCommand(this);
 	private Command cmdRedraw = new RedrawCommand(this);
+	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
+	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
+	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 
 	private Command cmdSetPlanXY = new SetPlanXYCommand(this);
 	private Command cmdSetPlanXZ = new SetPlanXZCommand(this);
@@ -139,11 +151,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 	
     // Settings Commands
-	//	private Command cmdSettings = new SettingsCommand(this);
-	//	private Command cmdLimitsSettings = new LimitsSettingsCommand(this);
-	//	private Command cmdGridSettings = new GridSettingsCommand(this);
-	//	private Command cmdAxisSettings = new AxisSettingsCommand(this);
-	//	private Command cmdColorsSettings = new ColorsSettingsCommand(this);
+		private Command cmdSettings = new SettingsCommand(this);
+		private Command cmdAxisSettings = new AxisSettingsCommand(this);
+		private Command cmdColorsSettings = new ColorsSettingsCommand(this);
 	
 	
     private Command cmdListElements = new ListElementsCommand(this);
@@ -155,7 +165,6 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	// Menu File
 	private static JMenu menuFile = new JMenu();
-	private static CmdMenu itemNewModel = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
 	private static CmdMenu itemOpen = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
     private static CmdMenu itemSave = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
     private static CmdMenu itemSaveAs = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
@@ -232,13 +241,17 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	// Menu Mesh
     private static JMenu menuMesh = new JMenu("Malha");
-    private static CmdMenu itemDivide = new CmdMenu();
-    private static CmdMenu itemBreak = new CmdMenu();
+    private static CmdMenu itemBreak = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
+    private static CmdMenu itemDivide = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
     private static CmdMenu itemTransformToFEM = new CmdMenu();
+    private static CmdMenu itemMkCurve = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
+	private static CmdMenu itemMkRegion2 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
+	private static CmdMenu itemMkRegion3 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
+	private static CmdMenu itemMkRegion4 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif")));    
 	
 	
 	// Menu N�
-    private static JMenu menuNode = new JMenu("N�");
+    private static JMenu menuNode = new JMenu("No");
     private static CmdMenu itemNAngle = new CmdMenu("Angle", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAngle16.gif")));
 	private static CmdMenu itemNRestraints = new CmdMenu("Restraints", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Restraint16.gif")));
 	private static CmdMenu itemNForces = new CmdMenu("Forces", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalLoad16.gif")));
@@ -266,7 +279,6 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	// ToolBar File
 	private static JToolBar fileToolBar = new JToolBar("File");
-	private static CmdButton btnNewMdl = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
 	private static CmdButton btnOpen = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
 	private static CmdButton btnSave = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private static CmdButton btnSaveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
@@ -283,6 +295,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
     private static CmdButton btnRedraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
     private static CmdButton btnPan = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hand16.gif")));
+	private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
+	private static CmdButton btnSpin = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
+	private static CmdButton btnRotation = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));	
+	    
 	
 	// ToolBar View
 	private static JToolBar viewToolBar = new JToolBar("View");
@@ -315,7 +331,16 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private static CmdButton btnVEF    = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
     private static CmdButton btnColors = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
     
-  
+    
+    // ToolBar Mesh
+    private static JToolBar meshToolBar = new JToolBar("Mesh"); 
+    private static CmdButton btnBreak = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
+    private static CmdButton btnDivide = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));    
+	private static CmdButton btnMkCurve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
+	private static CmdButton btnMkRegion2 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
+	private static CmdButton btnMkRegion3 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
+	private static CmdButton btnMkRegion4 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif")));
+	  
 // *****************************************************************************
     
 	/**
@@ -362,10 +387,13 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		da.setBackground(Color.black);
         da.removeAllCommands();
         da.setWheelCommand(cmdZoomWheel);
+        da.setMouseWheelDraggedCmd(new MoveMouseCommand(this));
         da.setCursor();
         da.setClickedCommand(null);
         da.setZoom(((MeshViewState)this.view.getViewState()).getLimits());
 		da.setRepainting(true);
+		da.setGrid(false);
+		da.setSnap(false);
 		da.recompose();
 		da.repaint();
 				
@@ -387,7 +415,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	/** Sets the Model.
 	*  @param mdl The Model to be set.
 	*/
-	public void setModel(GeoPrepModel mdl)
+	public void setModel(PrepModel mdl)
 	{
         ((PrepMeshController)this.view.getController()).setModel(mdl); 
 	}
@@ -455,6 +483,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	{
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarFile());
+		tbs.add(getToolBarMesh());
 		tbs.add(getToolBarSettings());
 		tbs.add(getToolBarZoom());
 		
@@ -489,8 +518,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private void setMenuFile()
   	{
   		InsaneInterface frame = (InsaneInterface)this.getOwner();
-  		frame.getItemSave().setCommand(cmdInformation);//cmdSaveFile);
-  		frame.getItemSaveAs().setCommand(cmdInformation);//cmdSaveFileAs);
+  		frame.getItemSave().setCommand(cmdSaveFile);
+  		frame.getItemSaveAs().setCommand(cmdSaveFileAs);
   		frame.getItemClose().setCommand(cmdClose);
   		frame.getItemExit().setCommand(cmdExit);
   		frame.getItemOpenMesh().setCommand(cmdOpenMesh);
@@ -533,11 +562,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 //  ****************************************************************************
 	
-  	/** Makes the File menu with its components. */
+	/** Sets the state of the buttons Grid / Snap / Keyboard. */
 	private void stateButtons()
   	{
   		InsaneInterface frame = (InsaneInterface)this.getOwner();
-  		frame.getStatusBar().disableStateButtons();
+  		frame.getStatusBar().enableStateButtons();
   	}		
 	
 //  ****************************************************************************
@@ -552,7 +581,6 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		
 	    // Menu File
 		menuFile.setText(bundle.getString("uiMnuFile"));
-		itemNewModel.setText(bundle.getString("uiItemNew"));
 		itemOpen.setText(bundle.getString("uiOpen"));
 		itemSave.setText(bundle.getString("uiSave"));
 		itemSaveAs.setText(bundle.getString("uiSave As"));
@@ -573,10 +601,28 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemListElements.setText(bundle.getString("uiPlanarSubdivision"));
 		
 		
+		
 		// Menu Mesh
-		itemDivide.setText(bundle.getString("uiMesh_Divide"));
-		itemBreak.setText(bundle.getString("uiMesh_Break"));
+		itemDivide.setText(bundle.getString("uiDivide"));
+		btnDivide.setToolTipText(bundle.getString("uiDivide"));
+		
+		itemBreak.setText(bundle.getString("uiBreak"));
+		btnBreak.setToolTipText(bundle.getString("uiBreak"));
+		
 		itemTransformToFEM.setText(bundle.getString("uiMesh_TransfToFEM"));
+		
+		itemMkCurve.setText(bundle.getString("uiMesh_MkCurve")); 
+		btnMkCurve.setToolTipText(bundle.getString("uiMesh_MkCurve"));
+		
+		itemMkRegion2.setText(bundle.getString("uiMesh_MkRegion2"));
+		btnMkRegion2.setToolTipText(bundle.getString("uiMesh_MkRegion2"));
+		
+		itemMkRegion3.setText(bundle.getString("uiMesh_MkRegion3"));
+		btnMkRegion3.setToolTipText(bundle.getString("uiMesh_MkRegion3"));
+		
+		itemMkRegion4.setText(bundle.getString("uiMesh_MkRegion4"));
+		btnMkRegion4.setToolTipText(bundle.getString("uiMesh_MkRegion4"));
+		
 		
 		
 		// Menu Window
@@ -757,7 +803,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
           
          menuSettings.add(itemShowAxis);
           	itemShowAxis.removeListeners();
-          	itemShowAxis.setCommand(cmdInformation);//cmdAxisSettings);
+          	itemShowAxis.setCommand(cmdAxisSettings);
           	itemShowAxis.addActionListener(this); 
                 	    
          menuSettings.add(itemLimits);
@@ -772,12 +818,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
              		
          menuSettings.add(itemVEF);
           	itemVEF.removeListeners();
-          	itemVEF.setCommand(cmdInformation);//cmdSettings);
+          	itemVEF.setCommand(cmdSettings);
           	itemVEF.addActionListener(this); 
           	
          menuSettings.add(itemColors);
           	itemColors.removeListeners();
-          	itemColors.setCommand(cmdInformation);//cmdColorsSettings);
+          	itemColors.setCommand(cmdColorsSettings);
           	itemColors.addActionListener(this);          	
          		
     	 return menuSettings;
@@ -1001,17 +1047,39 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	 {
 		menuMesh.removeAll();
 		menuMesh.setMnemonic(KeyEvent.VK_N);
+		
+    	menuMesh.add(itemBreak);
+	     	itemBreak.removeListeners();
+	     	itemBreak.setCommand(cmdBreakRelative);
+	     	itemBreak.addActionListener(this);   
 		 
 		menuMesh.add(itemDivide);
     		itemDivide.removeListeners();
     		itemDivide.setCommand(cmdDivideFrames);
     		itemDivide.addActionListener(this);
     		
-    	menuMesh.add(itemBreak);
-  	     	itemBreak.removeListeners();
-  	     	itemBreak.setCommand(cmdBreakRelative);
-  	     	itemBreak.addActionListener(this);   
-  	     	 	
+    	menuMesh.addSeparator();  
+    	
+    	menuMesh.add(itemMkCurve);
+    		itemMkCurve.removeListeners();
+    		itemMkCurve.setCommand(cmdInformation);
+    		itemMkCurve.addActionListener(this);    
+
+    	menuMesh.add(itemMkRegion2);
+    		itemMkRegion2.removeListeners();
+    		itemMkRegion2.setCommand(cmdInformation);
+    		itemMkRegion2.addActionListener(this);  
+
+    	menuMesh.add(itemMkRegion3);
+    		itemMkRegion3.removeListeners();
+    		itemMkRegion3.setCommand(cmdInformation);
+    		itemMkRegion3.addActionListener(this);  
+
+    	menuMesh.add(itemMkRegion4);
+    		itemMkRegion4.removeListeners();
+    		itemMkRegion4.setCommand(cmdInformation);
+    		itemMkRegion4.addActionListener(this);  
+    	
   	    menuMesh.addSeparator();
   	     
   	    menuMesh.add(itemTransformToFEM);
@@ -1019,7 +1087,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		   	itemTransformToFEM.setCommand(cmdInformation);
 		   	itemTransformToFEM.addActionListener(this);  
 		   
-		menuMesh.addSeparator();		   	
+		menuMesh.addSeparator();		
+		
 		menuMesh.add(itemListElements); 
         	itemListElements.removeListeners();
     		itemListElements.setCommand(cmdListElements); 
@@ -1138,11 +1207,6 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		fileToolBar.removeAll();
   		fileToolBar.setFloatable(true);
 
-  		fileToolBar.add(btnNewMdl);
-	  		btnNewMdl.removeListeners();
-	  		btnNewMdl.setCommand(cmdInformation);//cmdNewModel);
-	  		btnNewMdl.addActionListener(this);    	  
-
   		fileToolBar.add(btnOpen);
   			btnOpen.removeListeners();
 	  		btnOpen.setCommand(cmdOpenMesh);
@@ -1150,12 +1214,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
   		fileToolBar.add(btnSave);
   			btnSave.removeListeners();
-	  		btnSave.setCommand(cmdInformation);//cmdSaveFile);
+	  		btnSave.setCommand(cmdSaveFile);
 	  		btnSave.addActionListener(this);
 
   		fileToolBar.add(btnSaveAs);
   			btnSaveAs.removeListeners();
-	  		btnSaveAs.setCommand(cmdInformation);//cmdSaveFileAs);
+	  		btnSaveAs.setCommand(cmdSaveFileAs);
 	  		btnSaveAs.addActionListener(this);
 	  		
 	    fileToolBar.addSeparator();	  		
@@ -1176,6 +1240,37 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   	
 //	****************************************************************************  	
 
+  	/** Makes the ToolBar Mesh1 with its components. */
+  	private JToolBar getToolBarMesh()
+  	{
+  		meshToolBar.removeAll();
+  		meshToolBar.setFloatable(true);
+
+  		meshToolBar.add(btnMkCurve);
+  			btnMkCurve.removeListeners();
+  			btnMkCurve.setCommand(cmdInformation);
+  			btnMkCurve.addActionListener(this);
+
+  		meshToolBar.add(btnMkRegion2);
+  			btnMkRegion2.removeListeners();
+  			btnMkRegion2.setCommand(cmdInformation);
+  			btnMkRegion2.addActionListener(this);
+
+  		meshToolBar.add(btnMkRegion3);
+  			btnMkRegion3.removeListeners();
+  			btnMkRegion3.setCommand(cmdInformation);
+  			btnMkRegion3.addActionListener(this);
+
+  		meshToolBar.add(btnMkRegion4);
+  			btnMkRegion4.removeListeners();
+  			btnMkRegion4.setCommand(cmdInformation);
+  			btnMkRegion4.addActionListener(this);
+  	
+  		return meshToolBar;
+  	}
+  	
+//	****************************************************************************  	
+
   	/** Makes the ToolBar Zoom with its components. */
   	private JToolBar getToolBarSettings()
   	{	
@@ -1184,17 +1279,17 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		
   		settingsToolBar.add(btnAxis);
   			btnAxis.removeListeners();
-  			btnAxis.setCommand(cmdInformation);//cmdAxisSettings);
+  			btnAxis.setCommand(cmdAxisSettings);
   			btnAxis.addActionListener(this);
   	
   		settingsToolBar.add(btnVEF);
   			btnVEF.removeListeners();
-  			btnVEF.setCommand(cmdInformation);//cmdSettings);
+  			btnVEF.setCommand(cmdSettings);
   			btnVEF.addActionListener(this); 
   			
   	  	settingsToolBar.add(btnColors);
   	  		btnColors.removeListeners();
-  	  		btnColors.setCommand(cmdInformation);//cmdColorsSettings);
+  	  		btnColors.setCommand(cmdColorsSettings);
   	  		btnColors.addActionListener(this);   			
   			
   	    return settingsToolBar;  			
@@ -1247,6 +1342,25 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   			btnZoomPrevious.removeListeners();
   			btnZoomPrevious.setCommand(cmdLastZoom);
   			btnZoomPrevious.addActionListener(this);
+  			
+  			
+  		zoomToolBar.add(btnScale);
+  			setDimensionButtons(btnScale);
+	   		btnScale.removeListeners();
+	   		btnScale.setCommand(setScaleMouseCmd);
+	   		btnScale.addActionListener(this);
+   		
+	   	zoomToolBar.add(btnSpin);
+	   		setDimensionButtons(btnSpin);
+	   		btnSpin.removeListeners();
+	   		btnSpin.setCommand(setSpinMouseCmd);
+	   		btnSpin.addActionListener(this);
+   		
+	   	zoomToolBar.add(btnRotation);
+	   		setDimensionButtons(btnRotation);
+	   		btnRotation.removeListeners();
+	   		btnRotation.setCommand(setRotationMouseCmd);
+	   		btnRotation.addActionListener(this);  			
 
   		return zoomToolBar;
   	}  	
@@ -1375,6 +1489,16 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   			btnSelect.removeListeners();
   			btnSelect.setCommand(cmdSelectObj);
   			btnSelect.addActionListener(this);
+  			
+  		editToolBar.add(btnBreak);
+  			btnBreak.removeListeners();
+  			btnBreak.setCommand(cmdBreakRelative);
+  			btnBreak.addActionListener(this);
+  		
+  		editToolBar.add(btnDivide);
+  			btnDivide.removeListeners();
+  			btnDivide.setCommand(cmdDivideFrames);
+  			btnDivide.addActionListener(this);  			
 
  	
   		return editToolBar;

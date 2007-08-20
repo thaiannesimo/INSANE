@@ -5,7 +5,7 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.geometry.Curve;
 
 
-public class Edge implements Serializable{
+public class Edge implements Serializable, Cloneable{
 
 	private static final long serialVersionUID = 1L;
 	
@@ -182,6 +182,21 @@ public boolean compareEdges(Edge edge){
 	}
 	
 	
-   
-//************************************************************************************
+//  ****************************************************************************
+	
+	/** Clone method.*/
+	@Override
+	public Object clone() {
+		try 
+		{
+			Edge newEdge = (Edge)super.clone();
+			return newEdge;
+		}
+		catch (CloneNotSupportedException e) 
+		{
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}	
+	
+//  ****************************************************************************
 }

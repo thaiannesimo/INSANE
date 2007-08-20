@@ -65,6 +65,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKEV;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKF;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKVFS;
@@ -609,9 +610,9 @@ public class PrepGeoController implements Controller {
 //  ****************************************************************************
     
     /** Sets the model and calculates its baricenter. */
-    public void setModel(GeoPrepModel mdl)
+    public void setModel(PrepModel mdl)
     {
-    	this.model = mdl;
+    	this.model = (GeoPrepModel)mdl;
 		barycenter = new Vertex();
     	barycenter = this.computeBarycenter();
     }

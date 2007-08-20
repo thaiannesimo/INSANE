@@ -5,11 +5,10 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
-/**
- * A class representing an arc.
+/** A class representing an arc.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   03/07/2007
- * @version 02/08/2007
+ * @version 20/08/2007
  */
 public class Arc extends Curve implements Serializable {
 
@@ -146,6 +145,15 @@ public class Arc extends Curve implements Serializable {
 	public void setAngStart(double angStart) {
 		this.angStart = angStart;
 	}	
+	
+//  ****************************************************************************
+	
+	/** Sets the number of parts to discrete this curve. */
+	public void setNParts(int np) 
+	{
+		super.setNParts(np);
+		this.discrete();
+	}	
 
 //  ****************************************************************************
 
@@ -199,6 +207,30 @@ public class Arc extends Curve implements Serializable {
 		}
 		
 		if (np >=1) { this.setEnd(auxiliarPoints[np-1]); }
+	}
+	
+//  ****************************************************************************
+	
+	/** Its discretize this curve. */	
+	private void discrete() 
+	{
+		double angleIncr = angArc / this.getNParts();
+		double x = 0;  double y = 0;
+		double angle;
+		double z = this.start.z;
+		double r = this.getRadius();
+		
+		IPoint3d[] mapping = new IPoint3d[this.getNParts()+1];
+
+		for (int i=0; i<=this.getNParts(); i++)
+		{
+			angle = angStart + (angleIncr * i);
+			x = (r * Math.cos(angle*Math.PI/180)) + this.getCenter().x;
+			y = (r * Math.sin(angle*Math.PI/180)) + this.getCenter().y;
+			mapping[i] = new IPoint3d(x,y,z);
+		}// for
+
+		this.setDiscrete(mapping);
 	}	
 	
 //  ****************************************************************************    

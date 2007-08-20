@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
 
-public class PlanarSubdivision implements Serializable{
+public class PlanarSubdivision implements Serializable {
 	
 	/**   */
 	private static final long serialVersionUID = 1L;
@@ -68,8 +68,7 @@ public class PlanarSubdivision implements Serializable{
 	public void setFaceList(LinkedList<Face> faceList) {
 		this.faceList = faceList;
 	}
-	
-	
+		
 //	***********************************************************************************************		
 
 }

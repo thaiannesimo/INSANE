@@ -47,11 +47,13 @@ import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DivideEdgesDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.Curve;
 
 /** This command is used to divide a frame.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/03/2007
- * @version 16/08/2007
+ * @version 20/08/2007
  */
 public class DivideEdgesCommand implements Command, Cloneable {
 	
@@ -100,7 +102,15 @@ public class DivideEdgesCommand implements Command, Cloneable {
 				for (int i=0; i<selected.size(); i++)
 				{
 					obj = selected.get(i);
-					if (obj instanceof Edge) { this.divideAndBreak((Edge)obj); }
+					if (obj instanceof Edge)
+					{
+						Edge edge = (Edge)obj;
+						Curve curve = edge.getShapeCurve();
+						if (curve == null)
+							{ this.divideEdge(edge); }
+						else
+							{ this.divideEdgeWithCurve(edge, curve); }
+					}
 				}
 				selected.clear();
 				controller.getModel().update();
@@ -124,7 +134,8 @@ public class DivideEdgesCommand implements Command, Cloneable {
     
 //  ****************************************************************************
     
-    private void divideAndBreak(Edge edge)
+    /** Divides a edge in nParts and creates new edges.*/
+    private void divideEdge(Edge edge)
     {
     	// prepara o operador que cria os novos v�rtices e as novas arestas
     	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
@@ -180,9 +191,50 @@ public class DivideEdgesCommand implements Command, Cloneable {
 		controller.renumElements();
 		String msg = "The bar was divided into [ " + this.nParts + " ] segments."; 
 		frame.getStatusBar().addText(msg);		
-		
     }
-     
+    
+//  ****************************************************************************     
+    
+    /** Divides a curve edge in nParts and creates new edges.*/
+    private void divideEdgeWithCurve(Edge edge, Curve cv)
+    { 
+       	cv.setNParts(this.nParts);
+
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+
+    	ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+
+    	for (int i=0; i<cv.getDiscrete().length; i++)
+    	{ 
+    		Vertex newV = opMVFS.makeVertex(cv.getDiscrete()[i]);
+    		if (opMVFS.isNewVertex()) { vertexAdded.add(newV); } 
+    		vertexList.add(newV);	
+    	}
+
+    	for (int i=0; i<vertexList.size()-1; i++)
+    	{
+    		Vertex v1 = vertexList.get(i);
+    		Vertex v2 = vertexList.get(i+1);
+    		newEdge = opMEV.makeEdge(v1, v2);
+    		edgesAdded.add(newEdge);
+    	}
+    	if (cv instanceof Circle)
+    	{
+			Vertex v1 = vertexList.get(vertexList.size()-1);
+			Vertex v2 = vertexList.get(0);
+			newEdge = opMEV.makeEdge(v1, v2);
+			edgesAdded.add(newEdge);
+    	}
+    		
+        // remove a aresta selecionada;
+        edgesRemoved.add(edge);
+        controller.remove(edge);
+
+        controller.compose();
+        controller.renumElements();
+    }
+    
 //  ****************************************************************************
 	
     /** Remake the old edge. */
@@ -192,21 +244,14 @@ public class DivideEdgesCommand implements Command, Cloneable {
     	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
     	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
     	
-		// remove os v�rtices e as aresta criadas durante a divis�o.
-    	//if (vertexAdded.size() != 0)
-    	//{
-    		// remove os v�rtices que foram criados para as novas arestas.
-    		for (int m=0; m<vertexAdded.size(); m++)
-    		{ controller.remove(vertexAdded.get(m)); }
-    	//}
-    	//else
-    	//{
-    		// remove as arestas que foram adicionadas.
-    		for (int n=0; n<edgesAdded.size(); n++)
-    		{ controller.remove(edgesAdded.get(n)); }
-    	//}
-    	
-    	
+    	// remove os v�rtices que foram criados para as novas arestas.
+    	for (int m=0; m<vertexAdded.size(); m++)
+    	{ controller.remove(vertexAdded.get(m)); }
+
+    	// remove as arestas que foram adicionadas.
+    	for (int n=0; n<edgesAdded.size(); n++)
+    	{ controller.remove(edgesAdded.get(n)); }
+
     	// recompoe as arestas originais
     	for (int p=0; p<edgesRemoved.size(); p++)
 		{

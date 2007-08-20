@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /** 
@@ -55,7 +55,7 @@ public class NewViewCommand implements Command {
     public void execute()
     {
     	// Gets de current model
-    	GeoPrepModel mdl_atual = intFrame.getController().getModel();
+    	MeshPrepModel mdl_atual = intFrame.getController().getModel();
     	int nViews = mdl_atual.countObservers();
 		String mdl_name = mdl_atual.getName();
  	    String view_name = "v" + (nViews+1);

@@ -29,6 +29,7 @@ import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JInternalFrame;
@@ -37,7 +38,9 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -58,6 +61,7 @@ public class SaveFileAsCommand implements Command {
     private ExtensionFileFilter filter = new ExtensionFileFilter("geo", "INSANE-PREP Files");
 	private boolean validFile;
 	private GeoPrepModel model;
+	private ResourceBundle bundle;
     
 //*****************************************************************************
 	
@@ -185,17 +189,23 @@ public class SaveFileAsCommand implements Command {
     private void updateIntFrameTitle()
     {
     	JInternalFrame desktopViews[] = ((InsaneInterface)intFrame.getOwner()).getDesktop().getAllFrames();
-        InternalInterfacePrep view;
+        InternalInterface view;
         
         for (int i=0; i<desktopViews.length; i++)
         {
-        	view = ((InternalInterfacePrep)desktopViews[i]);
-        	if (view.getModel().equals(model) == true)
-        	{
-        		view.setTitle(model.getName() + " - " + view.getName());
-        	}
-        }        	
-    }    
+        	view = ((InternalInterface)desktopViews[i]);
+        	
+			if (view instanceof InternalInterfacePrep)
+			{ 
+				PrepModel mdl = ((InternalInterfacePrep)view).getModel();
+	        	if (mdl.equals(model) == true)
+	        	{ 
+	        		view.setTitle(bundle.getString("gIntFrameGeo") 
+	        			+ model.getName() + " - " + view.getName());
+	        	}
+			}
+        }
+    }
     
 //  ****************************************************************************
 	

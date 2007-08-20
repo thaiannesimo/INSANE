@@ -19,47 +19,45 @@ import br.ufmg.dees.insane.util.geometry.Circle;
  * This class represents the HalfEdge data structure for the PrepModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
- * @version 09/08/2007
+ * @version 18/08/2007
  */
-public class HalfEdgePrepModel implements Serializable, Cloneable{
+public class HalfEdgePrepModel implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	
-    private PlanarSubdivision planarSub = new PlanarSubdivision("PS1");
-    private String id = new String();
+    private PlanarSubdivision planarSub;
+    private String id;
 
 //  ****************************************************************************
 //  Construtor(s)    
 //  ****************************************************************************    
     
     /** The default constructor */
-    public HalfEdgePrepModel() {}
+    public HalfEdgePrepModel()
+    {
+        this.planarSub = new PlanarSubdivision();
+        this.id = new String();
+    }
     
 //	****************************************************************************		
 //  Metodos para manipular a Subdivis�o Planar
 //	****************************************************************************	
 
-	/** Return the planarSubdivision of the model.*/
+	/** Returns the planarSubdivision of the model.*/
 	public PlanarSubdivision getPlanarSubdivision()
 	{
 		return this.planarSub;
 	}
+	
+	/** Sets the planarSubdivision to the model.*/
+	public void setPlanarSubdivision(PlanarSubdivision plnSub)
+	{
+		this.planarSub = plnSub;
+	}	
 
 //  ****************************************************************************	
 	
-	/** Retorna uma face da subdivis�o planar atrav�s do id. */
-	public Object getFacePlanSub(String idF)
-	{
-		for(int i=0;i<this.planarSub.getFaceList().size();i++)
-		{
-			if(((Face)this.planarSub.getFaceList().get(i)).getId().equals(idF))
-			{
-				return (Face)this.planarSub.getFaceList().get(i);
-			}
-		}
-		String m = "The model don't contains this Face";
-		return m;
-	}	
+
 	
 //	****************************************************************************		
 //  Metodos para as Faces
@@ -77,7 +75,23 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 	public void removeFaceList(Face f)
 	{
 		this.planarSub.getFaceList().remove(f);
-	}		
+	}	
+	
+//	****************************************************************************	
+	
+	/** Retorna uma face da subdivis�o planar atrav�s do id. */
+	public Object getFacePlanSub(String idF)
+	{
+		for(int i=0;i<this.planarSub.getFaceList().size();i++)
+		{
+			if(((Face)this.planarSub.getFaceList().get(i)).getId().equals(idF))
+			{
+				return (Face)this.planarSub.getFaceList().get(i);
+			}
+		}
+		String m = "The model don't contains this Face";
+		return m;
+	}	
 	
 //	****************************************************************************	
 
@@ -152,38 +166,7 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 		}
 		return	verticesFace;
 	}
-		
-//	  ****************************************************************************
-		
-	/** Retorna a lista de v�rtices de um determinado loop. */
-	public LinkedList<Vertex> getVertexFromLoop(Loop loop)
-	{
-		LinkedList<Vertex> verticesLoop = new LinkedList<Vertex>();
-
-		Iterator<HalfEdge> itr = loop.getHalfEdgeList().iterator(); 
-		while(itr.hasNext())
-		{
-			verticesLoop.add(itr.next().getVertex());
-		}
-		return	verticesLoop;
-	}	
-	
-//	****************************************************************************
-
-	/** Retorna a lista de edges de um determinado loop. */
-	public LinkedList<Edge> getEdgesFromLoop(Loop loop)
-	{
-		LinkedList<Edge> edgesLoop = new LinkedList<Edge>();
-		
-		Iterator<HalfEdge> itr = loop.getHalfEdgeList().iterator(); 
-		while(itr.hasNext())
-		{
-			edgesLoop.add(itr.next().getEdge());
-		}
-
-		return	edgesLoop;
-	}	
-		
+			
 //	****************************************************************************
 
 	/** Returns the size the face's list*/
@@ -224,7 +207,6 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 		return e;
 	}
 	
-
 //  ****************************************************************************
 	
 	/** Returns the size the edge's list*/
@@ -255,6 +237,23 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 		}
 		return curveList;
 	}
+	
+//	****************************************************************************
+
+	/** Retorna a lista de edges de um determinado loop. */
+	public LinkedList<Edge> getEdgesFromLoop(Loop loop)
+	{
+		LinkedList<Edge> edgesLoop = new LinkedList<Edge>();
+		
+		Iterator<HalfEdge> itr = loop.getHalfEdgeList().iterator(); 
+		while(itr.hasNext())
+		{
+			edgesLoop.add(itr.next().getEdge());
+		}
+
+		return	edgesLoop;
+	}	
+	
 	
 //	****************************************************************************		
 //  Metodos para os V�rtices
@@ -288,6 +287,21 @@ public class HalfEdgePrepModel implements Serializable, Cloneable{
 		}
 		return v;
 	}
+	
+//	  ****************************************************************************
+	
+	/** Retorna a lista de v�rtices de um determinado loop. */
+	public LinkedList<Vertex> getVertexFromLoop(Loop loop)
+	{
+		LinkedList<Vertex> verticesLoop = new LinkedList<Vertex>();
+
+		Iterator<HalfEdge> itr = loop.getHalfEdgeList().iterator(); 
+		while(itr.hasNext())
+		{
+			verticesLoop.add(itr.next().getVertex());
+		}
+		return	verticesLoop;
+	}		
 	
 //  ****************************************************************************
 	

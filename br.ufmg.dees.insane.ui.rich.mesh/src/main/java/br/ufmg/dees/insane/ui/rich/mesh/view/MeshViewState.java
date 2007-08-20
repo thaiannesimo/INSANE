@@ -78,7 +78,7 @@ public class MeshViewState extends ViewState implements Serializable {
         limitsIni.height = 15.0;
         super.setLimitsInitial(limitsIni);
         axisMarkSize = 0.5;
-        axisVisible = true;
+        axisVisible = false;
         axisAtBaricenter = true;
         axisXPosition = 0.0;
         axisYPosition = 0.0;

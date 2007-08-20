@@ -179,7 +179,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 	private JTextField getTxtfParts() {
 		if (txtfParts == null) {
 			txtfParts = new JTextField();
-			txtfParts.setText("2");
+			txtfParts.setText("10");
 			txtfParts.setPreferredSize(new Dimension(35, 20));
 		}
 		return txtfParts;

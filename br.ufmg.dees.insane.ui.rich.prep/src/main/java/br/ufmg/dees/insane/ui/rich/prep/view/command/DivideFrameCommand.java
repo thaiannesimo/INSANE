@@ -47,12 +47,13 @@ import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DivideFrameDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.Curve;
 
-/**
- *
+/** This command is used to divide a frame.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/03/2007
- * @version 23/06/2007
+ * @version 20/08/2007
  */
 public class DivideFrameCommand implements Command, Cloneable {
 	
@@ -106,11 +107,17 @@ public class DivideFrameCommand implements Command, Cloneable {
 					if (obj instanceof Edge) 
 					{
 						Edge edge = (Edge)obj;
-						if ((edge.getShapeCurve() == null) && (dlg.getDivideType() == 1))
-							{ this.divideOnly(edge);}
-						
-						if ((edge.getShapeCurve() == null) && (dlg.getDivideType() == 2))
-							this.divideAndBreak(edge);
+						Curve curve = edge.getShapeCurve();
+						if (curve == null)
+						{
+							if (dlg.getDivideType() == 1) { this.divideOnly(edge);}
+							if (dlg.getDivideType() == 2) { this.divideAndBreak(edge); }
+						}
+						else
+						{
+							if (dlg.getDivideType() == 1) { this.divideOnlyCurve(edge, curve);}
+							if (dlg.getDivideType() == 2) { this.divideAndBreakCurve(edge, curve); }
+						}
 					}
 				}// for
 				selected.clear();
@@ -135,6 +142,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     
 //  ****************************************************************************
     
+    /** Divides a edge in nParts and creates only new vertex.*/
     private void divideOnly(Edge edge)
     {
     	Vertex vi, vf, lastV, newV;
@@ -182,6 +190,7 @@ public class DivideFrameCommand implements Command, Cloneable {
     
 //  ****************************************************************************
     
+    /** Divides a edge in nParts and creates new edges.*/
     private void divideAndBreak(Edge edge)
     {
     	// prepara o operador que cria os novos v�rtices e as novas arestas
@@ -240,6 +249,66 @@ public class DivideFrameCommand implements Command, Cloneable {
 		frame.getStatusBar().addText(msg);		
 		
     }
+    
+//  ****************************************************************************     
+    
+    /** Divides a curve edge in nParts and creates new edges.*/
+    private void divideAndBreakCurve(Edge edge, Curve cv)
+    { 
+    	cv.setNParts(this.nParts);
+
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+
+    	ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+
+    	for (int i=0; i<cv.getDiscrete().length; i++)
+    	{ 
+    		Vertex newV = opMVFS.makeVertex(cv.getDiscrete()[i]);
+    		if (opMVFS.isNewVertex()) { vertexAdded.add(newV); } 
+    		vertexList.add(newV);	
+    	}
+
+    	for (int i=0; i<vertexList.size()-1; i++)
+    	{
+    		Vertex v1 = vertexList.get(i);
+    		Vertex v2 = vertexList.get(i+1);
+    		newEdge = opMEV.makeEdge(v1, v2);
+    		edgesAdded.add(newEdge);
+    	}
+    	if (cv instanceof Circle)
+    	{
+			Vertex v1 = vertexList.get(vertexList.size()-1);
+			Vertex v2 = vertexList.get(0);
+			newEdge = opMEV.makeEdge(v1, v2);
+			edgesAdded.add(newEdge);
+    	}
+    		
+        // remove a aresta selecionada;
+        edgesRemoved.add(edge);
+        controller.remove(edge);
+
+        controller.compose();
+        controller.renumElements();
+    }
+    
+//  ****************************************************************************     
+    
+    /** Divides a curve edge in nParts and creates new edges.*/
+    private void divideOnlyCurve(Edge edge, Curve cv)
+    { 
+    	cv.setNParts(this.nParts);
+
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+
+    	for (int i=0; i<cv.getDiscrete().length; i++)
+    	{ 
+    		Vertex newV = opMVFS.makeVertex(cv.getDiscrete()[i]);
+    		if (opMVFS.isNewVertex()) { vertexAdded.add(newV); } 	
+    	}
+    	controller.compose();
+    	controller.renumElements();
+    }    
      
 //  ****************************************************************************
 	
@@ -250,21 +319,14 @@ public class DivideFrameCommand implements Command, Cloneable {
     	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
     	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
     	
-		// remove os v�rtices e as aresta criadas durante a divis�o.
-    	//if (vertexAdded.size() != 0)
-    	//{
-    		// remove os v�rtices que foram criados para as novas arestas.
-    		for (int m=0; m<vertexAdded.size(); m++)
-    		{ controller.remove(vertexAdded.get(m)); }
-    	//}
-    	//else
-    	//{
-    		// remove as arestas que foram adicionadas.
-    		for (int n=0; n<edgesAdded.size(); n++)
-    		{ controller.remove(edgesAdded.get(n)); }
-    	//}
-    	
-    	
+    	// remove os v�rtices que foram criados para as novas arestas.
+    	for (int m=0; m<vertexAdded.size(); m++)
+    	{ controller.remove(vertexAdded.get(m)); }
+
+    	// remove as arestas que foram adicionadas.
+    	for (int n=0; n<edgesAdded.size(); n++)
+    	{ controller.remove(edgesAdded.get(n)); }
+
     	// recompoe as arestas originais
     	for (int p=0; p<edgesRemoved.size(); p++)
 		{

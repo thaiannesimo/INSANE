@@ -63,8 +63,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKEV;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKF;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKVFS;
@@ -88,7 +89,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 public class PrepMeshController implements Controller {
     private IView view;
-    private GeoPrepModel model;
+    private MeshPrepModel model;
     private ArrayList<Draw> ctrlptDrawList;
     private ArrayList<Draw> pointsDrawList;
     private ArrayList<Draw> linesDrawList;
@@ -593,9 +594,9 @@ public class PrepMeshController implements Controller {
 //  ****************************************************************************
     
     /** Sets the model and calculates its barycenter. */
-    public void setModel(GeoPrepModel mdl)
+    public void setModel(PrepModel mdl)
     {
-    	this.model = mdl;
+    	this.model = (MeshPrepModel)mdl;
 		barycenter = new Vertex();
     	barycenter = this.computeBarycenter();
     }
@@ -603,7 +604,7 @@ public class PrepMeshController implements Controller {
 //  ****************************************************************************
     
     /** Return the model. */
-    public GeoPrepModel getModel()
+    public MeshPrepModel getModel()
     {
         return this.model;	
     }

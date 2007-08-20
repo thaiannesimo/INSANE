@@ -63,8 +63,10 @@ import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.ModelList;
+import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.ModelList;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveOnExitCommand;
 
 /**
@@ -92,7 +94,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
 	private JScrollPane panelScrollView, panelScrollModel;
 	private int nViewsDtk, nViewsMdl, nModels;
 	private String[] modelNames, modelViewsName;
-	private GeoPrepModel current;
+	private PrepModel current;
 	private JInternalFrame desktopViews[];
     private ResourceBundle bundle;
     private Container container;
@@ -239,9 +241,10 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
 		panelButtons1.add(newModelBtn);
  		panelButtons1.add(addViewBtn);
 		panelButtons1.add(deleteModelBtn);
-		panelButtons1.add(closeAllViewBtn);
+		panelButtons1.add(closeViewBtn);
+		//panelButtons1.add(closeAllViewBtn);
 		//panelButtons1.add(renameViewBtn);
-		//panelButtons1.add(closeViewBtn);
+
 
         // -------------------------------------------------------------------		
     	Dimension dimButtons = new Dimension(120,25);
@@ -461,7 +464,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
     
 //  ****************************************************************************
     
-    /** Method called from the button AddView. */
+    /** Method called from the button AddModel. */
     private void newModel()
     {	
 		// Input the model and view name;
@@ -483,6 +486,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
 			ModelList.modelList.add(mdl);
 			
     		updateModelNames();
+    		updateModelViewsNames();
     		panelModelList.setListData(modelNames);
     		panelModelList.repaint();
 			frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + dlg.getModelName() + bundle.getString("cmdNew_msg2"));
@@ -559,19 +563,21 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
     /** It's update the name of the Models. */
     private void updateModelNames()
     {    	    	
-   	   ArrayList<GeoPrepModel> modelList = new ArrayList<GeoPrepModel>();
-       modelList = ModelList.modelList;
-       
-       nModels = modelList.size();
-       
-       modelNames = new String[nModels];
-       GeoPrepModel temp;
-       
-       for(int i=0; i<nModels; i++)
-       { 
-       	temp = modelList.get(i);
-       	modelNames[i] = temp.getName();
-       }
+    	   ArrayList<PrepModel> modelList = ModelList.modelList;
+           
+           nModels = modelList.size();
+           
+           modelNames = new String[nModels];
+           PrepModel model;
+           
+           for(int i=0; i<nModels; i++)
+           { 
+           		model = modelList.get(i);
+           		String type = "";
+           		if (model instanceof GeoPrepModel)  { type = " < geo >"; }
+           		if (model instanceof MeshPrepModel) { type = " < msh >"; }
+           		modelNames[i] = model.getName() + type; 
+           }
    }    
     
 //  ****************************************************************************
@@ -621,7 +627,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
 //  ****************************************************************************
     
     /** Closes the Model. */
-    private void closeModel(GeoPrepModel model)
+    private void closeModel(PrepModel model)
     {
     	if (model.isModified() == true)
     	{

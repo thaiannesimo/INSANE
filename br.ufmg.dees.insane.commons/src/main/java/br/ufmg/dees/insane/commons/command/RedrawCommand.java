@@ -25,8 +25,11 @@
 */
 package br.ufmg.dees.insane.commons.command;
 
+import java.util.ResourceBundle;
+
 import javax.swing.JInternalFrame;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
@@ -54,6 +57,9 @@ public class RedrawCommand implements Command {
 		parent.getView().getDrawingArea().removeAllCommands();
 		parent.getView().getDrawingArea().repaint();
 		parent.getView().getDrawingArea().setCursor();
+		
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
+		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("cmdRedraw"));
 	}
 	
     public void redo() {

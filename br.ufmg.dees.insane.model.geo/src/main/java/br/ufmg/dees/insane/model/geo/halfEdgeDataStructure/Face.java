@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.LinkedList;
 
-public class Face implements Serializable{
+public class Face implements Serializable, Cloneable{
 
 	/**   */
 	private static final long serialVersionUID = 1L;
@@ -110,5 +110,20 @@ public class Face implements Serializable{
 		this.values = values;
 	}
 	
-//*****************************************************************************************
+//  ****************************************************************************	
+	/** Clone method.*/
+	@Override
+	public Object clone() {
+		try 
+		{
+			Face newFace = (Face)super.clone();
+			return newFace;
+		}
+		catch (CloneNotSupportedException e) 
+		{
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}		
+	
+//  ****************************************************************************
 }

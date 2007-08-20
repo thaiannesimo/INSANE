@@ -9,7 +9,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @author Penna, Samuel
  *
  */
-public class Vertex implements Serializable{
+public class Vertex implements Serializable, Cloneable{
 	
 	/**   */
 	private static final long serialVersionUID = 1L;
@@ -148,6 +148,22 @@ public class Vertex implements Serializable{
 		this.keys = keys;
 	}
 	
+//  ****************************************************************************
 	
-//***************************************************************************************
+	/** Clone method.*/
+	@Override
+	public Object clone() {
+		try 
+		{
+			Vertex newVertex = (Vertex)super.clone();
+			return newVertex;
+		}
+		catch (CloneNotSupportedException e) 
+		{
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}	
+	
+	
+//  ****************************************************************************
 }// end of this class

@@ -31,9 +31,9 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.ModelList;
+import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshModelList;
 
 
 /**
@@ -83,9 +83,9 @@ public class ExitCommand implements Command {
 	  */
 	public void closeAllModels()
 	{
-		GeoPrepModel model;
+		PrepModel model;
 		
-	    ListIterator<GeoPrepModel> iterator = MeshModelList.modelList.listIterator();
+	    ListIterator<PrepModel> iterator = ModelList.modelList.listIterator();
 	    while (iterator.hasNext())
 	    {
 	    	model = iterator.next();  

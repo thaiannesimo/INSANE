@@ -92,7 +92,6 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMove", "Move edges..."},
 		{"uiMoveNodes", "Move vertex..."},
 		{"uiJoin", "Join two edges"},
-		{"uiDivide", "Divide edge..."},
 		{"uiReflexion", "Reflexion..."},
 		{"uiRotation", "Rotation..."},
 		{"uiScale", "Scale..."},
@@ -102,11 +101,15 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMakeHoleCir", "Insert circular hole"},
 		{"uiMakeHoleRet", "Inserir retangular hole"},
 		{"uiRemoveHole", "Remove hole"},
+		{"uiDivide", "Divide in N parts..."},
+		{"uiBreak", "Break at position..."},
 		
 	    // Menu Mesh
-		{"uiMesh_Divide", "Dividir..."},
-		{"uiMesh_Break", "Quebrar"},
-		{"uiMesh_TransfToFEM", "Transformar para FEM..."},
+		{"uiMesh_TransfToFEM", "Transform to FEM..."},
+		{"uiMesh_MkCurve", "Define curv"},
+		{"uiMesh_MkRegion2", "Region Lofting"},
+		{"uiMesh_MkRegion3", "Region Trilinear"},
+		{"uiMesh_MkRegion4", "Region Bilinear"},	
 		
 		// Menu Break
 		{"uiMnuBreak", "Break"},
