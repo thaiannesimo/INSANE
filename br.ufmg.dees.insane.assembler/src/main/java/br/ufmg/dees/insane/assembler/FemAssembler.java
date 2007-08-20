@@ -901,10 +901,7 @@ public class FemAssembler implements Assembler, Serializable {
 			}
 		}
 			 
-		public void addLoading(LoadCombination lc){
-			Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
-			while (iterator.hasNext()) {
-				LoadCase lcase = iterator.next();
+		public void addLoading(LoadCase lcase){
 				HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
 				Set<Node> keys = lmap.keySet();
 				Iterator<Node> iter = keys.iterator();
@@ -914,7 +911,6 @@ public class FemAssembler implements Assembler, Serializable {
 					dpv.scale(lcase.getFactor());
 					node.initNodeValues(Node.DUAL_VARIABLE, dpv);
 				}
-			}
 		}
 		
 		public void initLoading(){

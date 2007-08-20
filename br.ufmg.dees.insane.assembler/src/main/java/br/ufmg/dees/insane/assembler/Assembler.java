@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.femModel.Model;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.LoadCase;
 import br.ufmg.dees.insane.util.LoadCombination;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 
@@ -263,7 +264,7 @@ public interface Assembler {
 
     public void setLoading(LoadCombination lc);
     
-    public void addLoading(LoadCombination lc);
+    public void addLoading(LoadCase lcase);
     
     public void initLoading();
 
