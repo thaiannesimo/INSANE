@@ -81,7 +81,7 @@ public class NewMeshModelCommand implements Command {
 		meshModel.getDataStructure().setPlanarSubdivision(copyPlanarSubdivision(geoPlnSub));
 		meshModel.setIsModified(false);
 		int n_mdl = ModelList.meshModelList.size() + 1;
-		meshModel.setName(geoModel.getName() + "@R" + n_mdl);
+		meshModel.setName(geoModel.getName() + "@M" + n_mdl);
 
 
 		// makes the Intenal Interface Mesh
