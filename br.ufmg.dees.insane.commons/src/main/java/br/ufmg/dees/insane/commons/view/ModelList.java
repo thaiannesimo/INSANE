@@ -30,12 +30,11 @@
 package br.ufmg.dees.insane.commons.view;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 
 /**
- * The class represents a StepList, that is composed of many steps
+ * The class represents a ModelList, that is composed by many Models.
  * @author Samuel Silva Penna
  * @since 13/06/2006
  */
@@ -43,100 +42,10 @@ public class ModelList implements Serializable{
 
 	/**   */
 	private static final long serialVersionUID = 1L;
-	/** The label of this list */
-	private String label;
+ 
 	/** The list of steps */
-	private HashMap<String, Object> modelList;
+	public static HashMap<String,Object> modelList = new HashMap<String,Object>();
 	
-	private ArrayList<String> keys;
-	
-	/** 
-	 * The Default constructor 
-	 */
-	public ModelList(){
-		this.modelList = new HashMap<String, Object>();
-		this.keys = new ArrayList<String>();
-	}
-	
-	/**
-	 * The method return the label.
-	 * @return Returns The label.
-	 */
-	public String getLabel() {
-		return this.label;
-	}
 
-	/**
-	 * The method set the field Label from the parameter label.
-	 * @param label The label to set.
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
-
-	/** 
-	 * The method put a value with respective key, in values HashMap.
-	 * @param key The key of the value.
-	 * @param value The respective value.
-	 */
-	public void putModel(String key, Object obj){
-		this.modelList.put(key,obj);
-		this.keys.add(key);
-	}
-	
-	/** 
-	 * The method put a value with respective key, in values HashMap.
-	 * @param key The key of the value.
-	 * @param value The respective value.
-	 */
-	public void removeModel(String key){
-		this.modelList.remove(key);
-		this.keys.remove(key);
-	}
-	
-	/**
-	 * The method return a value relative to the passed key
-	 * @param key The key of the value that will be the return. 
-	 * @return The respective value of the Key.
-	 */
-	public Object getModel(String key){
-		return this.modelList.get(key);
-	}
-	
-	/**
-	 * The method set the field keys from the parameter keys.
-	 * @param keys The keys to set.
-	 */
-	public ArrayList<String> getKeys() {
-		return this.keys;
-	}
-	
-	/**
-	 * The method set the field keys from the parameter keys.
-	 * @param keys The keys to set.
-	 */
-	public void setKeys(ArrayList<String> keys) {
-		this.keys = keys;
-	}
-	
-	/**
-	 * The method return the modelList.
-	 * @return Returns The modelList.
-	 */
-	public HashMap<String, Object> getModelList() {
-		return modelList;
-	}
-
-	/**
-	 * The method set the field modelList from the parameter modelList.
-	 * @param modelList The modelList to set.
-	 */
-	public void setModelList(HashMap<String, Object> modelList) {
-		this.modelList = modelList;
-		for(int i=0;i<modelList.keySet().size();i++){
-			this.keys.add((String)modelList.keySet().toArray()[i]);
-		}
-	}
-	
 //******************************************************************************************
 }//end of this class

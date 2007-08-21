@@ -32,25 +32,40 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.ModelSelectionDialog;
 
 public class ModelSelectionCommand implements Command {
 
-	private InternalInterfacePostp parent;
+	private InsaneInterface parent;
+	private InternalInterface intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
 
 	/** Creates new MeshStateListCommand */
-	public ModelSelectionCommand(InternalInterfacePostp parent) {
+	public ModelSelectionCommand(InternalInterface intFrame) {
+		this.intFrame = intFrame;
+	}
+
+	/** Creates new MeshStateListCommand */
+	public ModelSelectionCommand(InsaneInterface parent) {
 		this.parent = parent;
 	}
 
 	public void execute() {
-		ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
-		dlg.showDialog();
+		if(parent!=null){
+			if(parent.getDesktop().getSelectedFrame()!=null){
+				ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
+				dlg.showDialog();
+			}
+		}
+		if(intFrame!=null){
+			ModelSelectionDialog dlg = new ModelSelectionDialog((InsaneInterface)intFrame.getOwner());
+			dlg.showDialog();
+		}
 	}
 
 	public boolean checkKey(ArrayList<String> list,String s){

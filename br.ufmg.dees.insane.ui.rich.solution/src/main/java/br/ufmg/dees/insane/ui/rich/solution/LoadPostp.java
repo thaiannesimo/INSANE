@@ -36,13 +36,13 @@ import java.io.ObjectInputStream;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 
 /**
  * This Class loads the insane postprocessor

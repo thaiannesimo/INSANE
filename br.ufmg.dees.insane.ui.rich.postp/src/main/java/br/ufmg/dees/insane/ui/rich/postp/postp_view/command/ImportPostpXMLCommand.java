@@ -33,11 +33,11 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.persistence.PostpPersistence.PostpPersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 
 /**
  * This class is an implementation of the interface Command.

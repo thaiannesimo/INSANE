@@ -56,7 +56,7 @@ public abstract class NodalLoadDraw extends Draw{
 		Point paux;
 		
 		public F(ArrayList<Point> points) {
-			this(points.get(0));
+			this(points.get(1));
 			this.p0 = points.get(0);
 			this.p1 = points.get(1);
 			this.p2 = points.get(2);
@@ -163,7 +163,7 @@ public abstract class NodalLoadDraw extends Draw{
 		Point paux;
 		
 		public M(ArrayList<Point> points) {
-			this(points.get(0));
+			this(points.get(1));
 			this.p0 = points.get(0);
 			this.p1 = points.get(1);
 			this.p2 = points.get(2);
@@ -175,7 +175,7 @@ public abstract class NodalLoadDraw extends Draw{
 			this.p8 = points.get(8);
 			this.p9 = points.get(9);
 			this.p10 = points.get(10);
-			this.paux = points.get(6);
+			this.paux = points.get(11);
 		}
 		
 		public M(Point loc) {

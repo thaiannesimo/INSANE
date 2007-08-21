@@ -96,6 +96,7 @@ public class InsaneInterface extends Interface {
 	private JMenu menuLoad = new JMenu("Load Data");
 	private static CmdMenu itemLoadFemBinFiles = new CmdMenu("...  Fem Model Binary Files", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemLoadPostpXMLFile = new CmdMenu("...  Postp Model XML Files", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+	private CmdMenu itemPostpModelList = new CmdMenu("Postp Models");
 	private CmdMenu itemClose = new CmdMenu("Close");
 	private CmdMenu itemExit = new CmdMenu("Exit");
 	// Menu Help
@@ -456,6 +457,7 @@ public class InsaneInterface extends Interface {
 		itemPostpXMLFiles.setText(bundle.getString("itmPostpXMLFiles"));
 		itemLoadFemBinFiles.setText(bundle.getString("itmLoadFemBinFiles"));
 		itemLoadPostpXMLFile.setText(bundle.getString("itmLoadPostpXMLFiles"));
+		itemPostpModelList.setText(bundle.getString("itmPostpModelList"));
 		itemClose.setText(bundle.getString("itmClose"));
 		itemExit.setText(bundle.getString("itmExits"));
 		menuHelp.setMnemonic(Integer.parseInt(bundle.getString("mneHelp")));
@@ -546,6 +548,13 @@ public class InsaneInterface extends Interface {
 		menuFile.add(menuLoad);
 		menuFile.addActionListener(this);
 		menuFile.setMnemonic(KeyEvent.VK_L);
+		
+		menuFile.addSeparator();
+		
+		menuFile.add(itemPostpModelList);
+		itemPostpModelList.removeListeners();
+		itemPostpModelList.addActionListener(this);
+		itemPostpModelList.setMnemonic(KeyEvent.VK_M);
 		
 		menuFile.addSeparator();
 		
@@ -729,6 +738,14 @@ public class InsaneInterface extends Interface {
 
 	public void setItemPostpXMLFiles(CmdMenu itemPostpXMLFiles) {
 		InsaneInterface.itemPostpXMLFiles = itemPostpXMLFiles;
+	}
+
+	public CmdMenu getItemPostpModelList() {
+		return itemPostpModelList;
+	}
+
+	public void setItemPostpModelList(CmdMenu itemPostpModelList) {
+		this.itemPostpModelList = itemPostpModelList;
 	}
 	
 //  ****************************************************************************	

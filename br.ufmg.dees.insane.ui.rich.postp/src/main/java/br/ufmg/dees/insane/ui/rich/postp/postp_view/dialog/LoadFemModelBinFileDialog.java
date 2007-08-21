@@ -58,6 +58,7 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
@@ -67,7 +68,6 @@ import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadingSplashScreen;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_view.dialog.DecimalField;
 

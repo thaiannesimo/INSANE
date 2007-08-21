@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportFemBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadFemModelBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.OpenResultsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.NewGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenGeometryCommand;
@@ -96,6 +97,8 @@ public class Insane {
     	
     	frame.getItemLoadFemBinFiles().setCommand(new LoadFemModelBinCommand(frame));
     	frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
+    	
+    	frame.getItemPostpModelList().setCommand(new ModelSelectionCommand(frame));
     	
     }
     

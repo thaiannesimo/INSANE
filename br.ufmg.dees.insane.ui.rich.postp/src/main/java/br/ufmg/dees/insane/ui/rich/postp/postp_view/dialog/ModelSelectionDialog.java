@@ -50,9 +50,11 @@ import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.ModelList;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -66,7 +68,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private InternalInterfacePostp intFrame;
+	private InternalInterface intFrame;
 	private JPanel modelPane = new JPanel();
 	private JPanel buttonPane = new JPanel();
 	private JList panelList;
@@ -84,8 +86,8 @@ public final class ModelSelectionDialog extends SimpleDialog {
      * @param parent The parent of the class.
      * @see gui.Interface
      */
-    public ModelSelectionDialog(InternalInterfacePostp parent) {
-        this.intFrame = parent;
+    public ModelSelectionDialog(InsaneInterface parent) {
+        this.intFrame = (InternalInterface)parent.getDesktop().getSelectedFrame();
         //state = s;
         keysList = new String[ModelList.modelList.size()]; 
         for(int i=0;i<keysList.length;i++){
@@ -135,7 +137,6 @@ public final class ModelSelectionDialog extends SimpleDialog {
         viewButton.addActionListener(
 				new ActionListener(){
 					public void actionPerformed(ActionEvent event){
-						
 						if(panelList.getSelectedValues().length!=0){
 							postpModel = (PostpModel)(ModelList.modelList.get(panelList.getSelectedValues()[0]));
 							InternalInterfacePostp newIntFrame = new InternalInterfacePostp();

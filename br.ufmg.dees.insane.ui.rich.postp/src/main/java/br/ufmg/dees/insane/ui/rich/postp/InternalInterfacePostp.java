@@ -107,6 +107,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsElement
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsNodalsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VerticesSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ViewGlobalAxisCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ViewLocalAxisCommand;
 
 
 public class InternalInterfacePostp extends InsaneInternalInterface{
@@ -155,6 +156,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private Command displayCmd = new DisplayCommand(this);
 	private Command moveCmd = new MoveCommand(this);
 	private Command viewGlobalAxisCmd = new ViewGlobalAxisCommand(this);
+	private Command viewLocalAxisCmd = new ViewLocalAxisCommand(this);
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
 	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
@@ -204,7 +206,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	//private static CmdMenu itemRotation = new CmdMenu("Rotation");
 	private static CmdMenu itemMove = new CmdMenu("Move");
 	private static CmdCheckBoxMenu itemViewGlobalAxis = new CmdCheckBoxMenu("View Global Axis");
-	//private CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu();
+	private CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu("View Local Axis");
 	
 	//Menu Settings
 	private static JMenu menuSettings = new JMenu("Settings");
@@ -503,6 +505,12 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		itemMove.addActionListener(this);
 		
 		menuView.addSeparator();
+		
+		menuView.add(itemViewLocalAxis);
+		itemViewLocalAxis.setCommand(viewLocalAxisCmd);
+		itemViewLocalAxis.setMnemonic(KeyEvent.VK_M);
+		itemViewLocalAxis.removeListeners();
+		itemViewLocalAxis.addActionListener(this);
 		
 		menuView.add(itemViewGlobalAxis);
 		itemViewGlobalAxis.setCommand(viewGlobalAxisCmd);
@@ -1271,6 +1279,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	/** Sets the AxisCheckBoxes of this Interface. */
 	public void setAxisCheckBoxes(){
 		itemViewGlobalAxis.setSelected(((PostpViewState)view.getViewState()).isGlobalAxisOn());
+		itemViewLocalAxis.setSelected(((PostpViewState)view.getViewState()).isLocalAxisOn());
 	}
 	
 	private void setDimensionButtons(CmdButton btn){

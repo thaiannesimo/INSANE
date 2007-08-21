@@ -63,6 +63,7 @@ public class UiRichFull_pt extends ListResourceBundle {
 		{"mLoad", "Carregar"},
 		{"itmLoadFemBinFiles", "Carregar FEM arquivos"},
 		{"itmLoadPostpXMLFiles", "Carregar Postp XML"},
+		{"itmPostpModelList", "Modelos Postp"},
 		{"itmClose", "Fechar"},
 		{"itmExits", "Sair"},
 		

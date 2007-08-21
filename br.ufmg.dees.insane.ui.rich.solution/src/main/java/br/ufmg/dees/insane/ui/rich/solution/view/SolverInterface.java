@@ -114,8 +114,6 @@ public class SolverInterface extends JFrame{
 		this.setResizable(false);
 		this.setTitle("INSANE SOLVER");
 		this.toFront();
-		this.setAlwaysOnTop(true);
-		//this.setAlwaysOnTop(true);
 
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
