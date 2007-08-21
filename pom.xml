@@ -16,12 +16,10 @@
 	<module>br.ufmg.dees.insane.continuousPointModel</module>
 	<module>br.ufmg.dees.insane.crossSection</module>
 	<module>br.ufmg.dees.insane.draw</module>
-	<module>br.ufmg.dees.insane.drivers</module>
 	<module>br.ufmg.dees.insane.help</module>
 	<module>br.ufmg.dees.insane.images</module>
 	<module>br.ufmg.dees.insane.langPack</module>
 	<module>br.ufmg.dees.insane.materialMedia</module>
-	<module>br.ufmg.dees.insane.model</module>
 	<module>br.ufmg.dees.insane.model.disc</module>
 	<module>br.ufmg.dees.insane.model.femModel</module>
 	<module>br.ufmg.dees.insane.model.geo</module>
