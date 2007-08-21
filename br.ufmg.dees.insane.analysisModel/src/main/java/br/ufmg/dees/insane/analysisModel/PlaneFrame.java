@@ -48,49 +48,46 @@ public class PlaneFrame extends FrameElmAnalysis {
 	}
 	
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c) {
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3,6);
 		
 		b.setElement(0,0, d.getElement(0,0));
 		b.setElement(0,3, d.getElement(3,0));
 		
-		b.setElement(1,1, d3.getElement(1,0));
-		b.setElement(1,2, d3.getElement(2,0));
-		b.setElement(1,4, d3.getElement(4,0));
-		b.setElement(1,5, d3.getElement(5,0));
+		b.setElement(1,1, d.getElement(1,0));
+		b.setElement(1,2, d.getElement(2,0));
+		b.setElement(1,4, d.getElement(4,0));
+		b.setElement(1,5, d.getElement(5,0));
 		
 		b.setElement(2,1, d2.getElement(1,0));
 		b.setElement(2,2, d2.getElement(2,0));
-		b.setElement(2,4, d2.getElement(3,0));
-		b.setElement(2,5, d2.getElement(4,0));
+		b.setElement(2,4, d2.getElement(4,0));
+		b.setElement(2,5, d2.getElement(5,0));
 		return b;
 	}
 	
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3,3);
-		double elast = e.getElement(0,0);
-		double g = e.getElement(3,3);
-		d.setElement(0, 0, elast);
-		d.setElement(1, 1, elast*elast/g);
-		d.setElement(2, 2, elast);
+		d.setElement(0, 0, e.getElement(0,0));
+		d.setElement(2, 2, e.getElement(0,0));
 		return d;
 	}
 	
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
-		double area = gps.getArea();
-		double iz = gps.getInertiaZ();
-		double fy = gps.getFormFactorY();
-		e.setElement(0,0,e.getElement(0,0)*area);
-		e.setElement(1,1,e.getElement(1,1)*iz*iz*fy/area);
-		e.setElement(2,2,e.getElement(2,2)*iz);
+		e.setElement(0,0,e.getElement(0,0)*gps.getArea());
+		e.setElement(2,2,e.getElement(2,2)*gps.getInertiaZ());
 		return e;
 	}
 
+	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		s.setElement(0,s.getElement(0)*gps.getArea());
+		s.setElement(1,s.getElement(1)*0);
+		s.setElement(2,s.getElement(2)*gps.getInertiaZ());
+		return s;
+	}
+	
+	@Override
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
-		if (n2 == null) {
-			n2 = new IMatrix(6,1);
-		}
-		
 		IMatrix n = new IMatrix(3, 6);
 		n.setZero();
 		n.setElement(0, 0, n1.getElement(0));
@@ -173,39 +170,31 @@ public class PlaneFrame extends FrameElmAnalysis {
 		
 		double l = properties [0];
 		double e = properties[1];
-		double g = properties[2];
 		double iz = properties[6];
 		double a = properties[7];
-		double fy = properties[9];
 		
-		//Setting the value of ei = (E*Iz)
+		//Setting the value of ei = E*Iz
 		double ei = e * iz;
-		//Setting the value of eal = E * a /l
-		double eal = e * a / l;
-		//Setting the value of gy = 6*fy*ei/(g*a*l)
-		double gy = 0;
-		if (fy!=0)
-			gy = 6*fy*ei/(g*a*l);
+		//Setting the value of ea = E*a
+		double ea = e * a;
 		//Setting the value of l3 = l^3 and l2 = l^2
 		double l3 = Math.pow(l, 3);
 		double l2 = Math.pow(l, 2);
-		//Setting the value of factor = 1 + 2*gy
-		double factor = 1 + 2*gy;
 		
 		//Setting the value of the upper triangular part of the matrix
-		mat.setElement(0, 0, eal);
-		mat.setElement(0, 3, -eal);
-		mat.setElement(1, 1, 12.0*ei/(l3*factor));
-		mat.setElement(1, 2, 6.0*ei/(l2*factor));
-		mat.setElement(1, 4, -12.0*ei/(l3*factor));
-		mat.setElement(1, 5, 6.0*ei/(l2*factor));
-		mat.setElement(2, 2, 4.0*ei*(1+gy/2)/(l*factor));
-		mat.setElement(2, 4, -6.0*ei/(l2*factor));
-		mat.setElement(2, 5, 2.0*ei*(1-gy)/(l*factor));
-		mat.setElement(3, 3, eal);
-		mat.setElement(4, 4, 12.0*ei/(l3*factor));
-		mat.setElement(4, 5, -6.0*ei/(l2*factor));
-		mat.setElement(5, 5, 4.0*ei*(1+gy/2)/(l*factor));
+		mat.setElement(0, 0, ea/l);
+		mat.setElement(0, 3, -ea/l);
+		mat.setElement(1, 1, 12.0*ei/l3);
+		mat.setElement(1, 2, 6.0*ei/l2);
+		mat.setElement(1, 4, -12.0*ei/l3);
+		mat.setElement(1, 5, 6.0*ei/l2);
+		mat.setElement(2, 2, 4.0*ei/1);
+		mat.setElement(2, 4, -6.0*ei/l2);
+		mat.setElement(2, 5, 2.0*ei/l);
+		mat.setElement(3, 3, ea/l);
+		mat.setElement(4, 4, 12.0*ei/l3);
+		mat.setElement(4, 5, -6.0*ei/l2);
+		mat.setElement(5, 5, 4.0*ei/l);
 		
 		//Setting the value of the lower triangular part od the matrix (symmetry)
 		for (int i=0; i<6; i++)
@@ -231,10 +220,4 @@ public class PlaneFrame extends FrameElmAnalysis {
 		return (mat);
 	}
 	
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		s.setElement(0,s.getElement(0)*gps.getArea());
-		s.setElement(1,s.getElement(1)*gps.getInertiaZ()*gps.getInertiaZ()*gps.getFormFactorY()/gps.getArea());
-		s.setElement(2,s.getElement(2)*gps.getInertiaZ());
-		return s;
-	}
 }

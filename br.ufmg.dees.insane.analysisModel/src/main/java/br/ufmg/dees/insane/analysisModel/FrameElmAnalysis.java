@@ -54,16 +54,13 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	*/
 	public abstract IMatrix nodalRotationMatrix(double angle1, double angle2);
 	
-	/** Returns the Internal Variable Operator matrix related to 
-	 * analysis model type (Ex: matrix B)
-	*@param d The matrix containing local derivates of shape functions.
-	*@param d2 The matrix containing local second derivates of shape functions.
-	*@param d3 The matrix containing local third derivates of shape functions.
-	*@param n The vector containing shape functions in natural coordinates.
+	/** Mounts the State Variable operator matrix accordingly to the AnalysisModel.
+	*@param n2 The matrix containing second local derivates of shape functions.
+	*@param n1 The vector containing first local derivates of shape functions.
 	*@param c The matrix containing nodal coordinates in cartesian system.
-	*@return The matrix representing the transformation between internal variable and state variable (B) 
+	*@return The State Variable operator matrix accordingly to the AnalysisModel type.
 	*/
-	public abstract IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c);
+	public abstract IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c);
 	
 	public int getDominion() {
 		return 3;
@@ -72,6 +69,10 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
 		//Does not modify the specified IMatrix
 		return e;
+	}
+	
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		return this.getInternalVariableOperator(d, d2, n, c);
 	}
 	
 	public IMatrix expandTensor(IVector a) {
@@ -112,16 +113,6 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
 		// TODO Auto-generated method stub
 		return 0;
-	}
-
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {

@@ -54,12 +54,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 		b.setElement(0,2, d.getElement(1,0));
 		return b;
 	}
-	
-	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c) {
-		return this.getInternalVariableOperator(d, d2, n, c);
-	}
-	
+		
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		return this.getInternalVariableOperator(d, d2, n, c);
@@ -74,6 +69,11 @@ public class PlaneTruss extends FrameElmAnalysis {
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(0, 0, e.getElement(0, 0)*gps.getArea());
 		return e;
+	}
+	
+	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		s.setElement(0,s.getElement(0)*gps.getArea());
+		return s;
 	}
 	
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
@@ -182,11 +182,6 @@ public class PlaneTruss extends FrameElmAnalysis {
 		mat.setElement(3, 2, -Math.sin(fa));
 		mat.setElement(3, 3, Math.cos(fa));
 		return (mat);
-	}
-
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		s.setElement(0,s.getElement(0)*gps.getArea());
-		return s;
 	}
 
 }

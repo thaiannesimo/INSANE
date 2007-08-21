@@ -48,49 +48,46 @@ public class Grid extends FrameElmAnalysis {
 	}
 	
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c) {
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3,6);
-		b.setElement(0,0, d3.getElement(0,0));
-		b.setElement(0,2, d3.getElement(1,0));
-		b.setElement(0,3, d3.getElement(2,0));
-		b.setElement(0,5, d3.getElement(3,0));
+		b.setElement(0,0, d.getElement(1,0));
+		b.setElement(0,2, d.getElement(2,0));
+		b.setElement(0,3, d.getElement(4,0));
+		b.setElement(0,5, d.getElement(5,0));
 		
 		b.setElement(1,1, d.getElement(0,0));
-		b.setElement(1,4, d.getElement(2,0));
+		b.setElement(1,4, d.getElement(3,0));
 		
-		b.setElement(2,0, d2.getElement(0,0));
-		b.setElement(2,2, d2.getElement(1,0));
-		b.setElement(2,3, d2.getElement(2,0));
-		b.setElement(2,5, d2.getElement(3,0));
+		b.setElement(2,0, d2.getElement(1,0));
+		b.setElement(2,2, d2.getElement(2,0));
+		b.setElement(2,3, d2.getElement(4,0));
+		b.setElement(2,5, d2.getElement(5,0));
 		return b;
 	}
 	
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3,3);
-		double elast = e.getElement(0, 0);
-		double g = e.getElement(3, 3);
-		d.setElement(0, 0, elast*elast/g);
-		d.setElement(1, 1, g);
-		d.setElement(2, 2, elast);
+		d.setElement(1, 1, e.getElement(3, 3));
+		d.setElement(2, 2, e.getElement(0, 0));
 		return d;
 	}
 
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
-		double area = gps.getArea();
-		double iz = gps.getInertiaZ();
-		double fy = gps.getFormFactorY();
-		double j = gps.getInertiaX();
-		e.setElement(0,0,e.getElement(0,0) * iz*iz*fy/area);
-		e.setElement(1,1,e.getElement(1,1) * j);
-		e.setElement(2,2,e.getElement(2,2) * iz);
+		e.setElement(1,1,e.getElement(1,1) * gps.getInertiaX());
+		e.setElement(2,2,e.getElement(2,2) * gps.getInertiaZ());
 		return e;
 	}
 	
+	
+	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		s.setElement(0,0);
+		s.setElement(1,s.getElement(1)*gps.getInertiaX());
+		s.setElement(2,s.getElement(2)*gps.getInertiaZ());
+		return s;
+	}
+	
+	@Override
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
-		if (n2 == null) {
-			n2 = new IMatrix(6,1);
-		}
-		
 		IMatrix n = new IMatrix(3, 6);
 		n.setZero();
 		n.setElement(0, 0, n1.getElement(1));
@@ -176,35 +173,29 @@ public class Grid extends FrameElmAnalysis {
 		double g = properties[2];
 		double ix = properties[4];
 		double iz = properties[6];
-		double a = properties[7];
-		double fy = properties[9];
 		
 		//Setting the value of gj = (G*Ix)
 		double gj = g * ix;
 		//Setting the value of ei = (E*Iz)
 		double ei = e * iz;
-		//Setting the value of gy = 6*fy*ei/(g*a*l)
-		double gy = 6*fy*ei/(g*a*l);
 		//Setting the value of l3 = l^3 and l2 = l^2
 		double l3 = Math.pow(l, 3);
 		double l2 = Math.pow(l, 2);
-		//Setting the value of factor = 1/(1 + 2*gy)
-		double factor = 1 + 2*gy;
 		
 		//Setting the value of the upper triangular part of the matrix
-		mat.setElement(0, 0, 12*ei/l3*factor);
-		mat.setElement(0, 2, 6*ei/l2*factor);
-		mat.setElement(0, 3, -12*ei/l3*factor);
-		mat.setElement(0, 5, 6*ei/l2*factor);
+		mat.setElement(0, 0, 12*ei/l3);
+		mat.setElement(0, 2, 6*ei/l2);
+		mat.setElement(0, 3, -12*ei/l3);
+		mat.setElement(0, 5, 6*ei/l2);
 		mat.setElement(1, 1, gj/l);
 		mat.setElement(1, 4, -gj/l);
-		mat.setElement(2, 2, 4*ei/l*factor*(1+gy/2));
-		mat.setElement(2, 3, -6*ei/l2*factor);
-		mat.setElement(2, 5, 2*ei/l*factor*(1-gy));
-		mat.setElement(3, 3, 12*ei/l3*factor);
-		mat.setElement(3, 5, -6*ei/l2*factor);
+		mat.setElement(2, 2, 4*ei/l);
+		mat.setElement(2, 3, -6*ei/l2);
+		mat.setElement(2, 5, 2*ei/l);
+		mat.setElement(3, 3, 12*ei/l3);
+		mat.setElement(3, 5, -6*ei/l2);
 		mat.setElement(4, 4, gj/l);
-		mat.setElement(5, 5, 4*ei/l*factor*(1+gy/2));
+		mat.setElement(5, 5, 4*ei/l);
 		
 		//Setting the value of the lower triangular part of the matrix (symmetry)
 		for (int i=0; i<6; i++)
@@ -229,11 +220,5 @@ public class Grid extends FrameElmAnalysis {
 		mat.setElement(5, 5, Math.cos(fa));
 		return (mat);
 	}
-	
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		s.setElement(0,s.getElement(0)*gps.getInertiaZ()*gps.getInertiaZ()*gps.getFormFactorY()/gps.getArea());
-		s.setElement(1,s.getElement(1)*gps.getInertiaX());
-		s.setElement(2,s.getElement(2)*gps.getInertiaZ());
-		return s;
-	}
+
 }

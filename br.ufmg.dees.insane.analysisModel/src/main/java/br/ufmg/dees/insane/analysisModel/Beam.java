@@ -47,12 +47,12 @@ public class Beam extends FrameElmAnalysis {
 	}
 	
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c) {
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(2,4);
-		b.setElement(0,0, d3.getElement(0,0));
-		b.setElement(0,1, d3.getElement(1,0));
-		b.setElement(0,2, d3.getElement(2,0));
-		b.setElement(0,3, d3.getElement(3,0));
+		b.setElement(0,0, d.getElement(0,0));
+		b.setElement(0,1, d.getElement(1,0));
+		b.setElement(0,2, d.getElement(2,0));
+		b.setElement(0,3, d.getElement(3,0));
 		
 		b.setElement(1,0, d2.getElement(0,0));
 		b.setElement(1,1, d2.getElement(1,0));
@@ -63,27 +63,23 @@ public class Beam extends FrameElmAnalysis {
 	
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(2,2);
-		double elast = e.getElement(0,0);
-		double g = e.getElement(3,3);
-		d.setElement(0, 0, elast*elast/g);
-		d.setElement(1, 1, elast);
+		d.setElement(1, 1, e.getElement(0,0));
 		return d;
 	}
 	
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
-		double area = gps.getArea();
-		double iz = gps.getInertiaZ();
-		double fy = gps.getFormFactorY();
-		e.setElement(0, 0, e.getElement(0,0) * iz*iz*fy/area);
-		e.setElement(1, 1, e.getElement(1,1) * iz);
+		e.setElement(1, 1, e.getElement(1,1) * gps.getInertiaZ());
 		return e;
 	}
 	
+	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		s.setElement(0, 0);
+		s.setElement(1,s.getElement(1)*gps.getInertiaZ());
+		return s;
+	}
+	
+	@Override
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
-		if (n2 == null) {
-			n2 = new IMatrix(4,1);
-		}
-		
 		IMatrix n = new IMatrix(2, 4);
 		n.setZero();
 		n.setElement(0, 0, n1.getElement(0));
@@ -147,17 +143,10 @@ public class Beam extends FrameElmAnalysis {
 		
 		double l = properties [0];
 		double e = properties[1];
-		double g = properties[2];
 		double iz = properties[6];
-		double a = properties[7];
-		double fy = properties[9];
 		
 		//Setting the value of ei = (E*Iz)
 		double ei = e * iz;
-		//Setting the value of gy = 6*fy*ei/(g*a*l)
-		double gy = 6*fy*ei/(g*a*l);
-		//Setting the value of the factor = ei / (1+2*gy)
-		double factor = ei / (1+2*gy);
 		//Setting the value of l3 = l^3 and l2 = l^2
 		double l3 = Math.pow(l, 3);
 		double l2 = Math.pow(l, 2);
@@ -167,17 +156,17 @@ public class Beam extends FrameElmAnalysis {
 		mat.setElement(0, 1, 6.0/l2);
 		mat.setElement(0, 2, -12.0/l3);
 		mat.setElement(0, 3, 6.0/l2);
-		mat.setElement(1, 1, 4.0/l*(1+2*gy));
+		mat.setElement(1, 1, 4.0/l);
 		mat.setElement(1, 2, -6.0/l2);
-		mat.setElement(1, 3, 2/l*(1-gy));
+		mat.setElement(1, 3, 2/l);
 		mat.setElement(2, 2, 12.0/l3);
 		mat.setElement(2, 3, -6.0/l2);
-		mat.setElement(3, 3, 4.0/l*(1+gy/2));
+		mat.setElement(3, 3, 4.0/l);
 		
-		//Multiplying the matrix by the factor E*Ix/(1+2*gy)
+		//Multiplying the matrix by the factor EIz
 		for (int i=0; i<4; i++)
 			for (int j=i; j<4; j++)
-				mat.setElement(i, j, factor*mat.getElement(i, j));
+				mat.setElement(i, j, ei*mat.getElement(i, j));
 		
 		//Setting the value of the lower triangular part of the matrix (symmetry)
 		for (int i=0; i<4; i++)
@@ -193,11 +182,5 @@ public class Beam extends FrameElmAnalysis {
 		IMatrix mat = new IMatrix(4, 4);
 		return (mat);
 	}
-	
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		s.setElement(0,s.getElement(0)*gps.getInertiaZ()*gps.getInertiaZ()*gps.getFormFactorY()/gps.getArea());
-		s.setElement(1,s.getElement(1)*gps.getInertiaZ());
-		return s;
-	}
-	
+		
 }

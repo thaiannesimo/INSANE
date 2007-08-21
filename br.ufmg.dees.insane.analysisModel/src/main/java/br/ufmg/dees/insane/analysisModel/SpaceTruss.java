@@ -54,12 +54,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		b.setElement(0,3, d.getElement(1,0));
 		return b;
 	}
-	
-	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IMatrix d3, IVector n, IMatrix c) {
-		return getInternalVariableOperator(d, d2, n, c);
-	}
-	
+		
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		return getInternalVariableOperator(d, d2, n, c);
@@ -75,7 +70,12 @@ public class SpaceTruss extends FrameElmAnalysis {
 		e.setElement(0, 0, e.getElement(0, 0)*gps.getArea());
 		return e;
 	}
-
+	
+	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		s.setElement(0,s.getElement(0)*gps.getArea());
+		return s;
+	}
+	
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
 		if (n2 == null) {
 			n2 = new IMatrix(2,1);
@@ -198,11 +198,6 @@ public class SpaceTruss extends FrameElmAnalysis {
 		//A SpaceTruss element do not accept inclined supports (in this program)
 		IMatrix mat = new IMatrix(6, 6);
 		return (mat);
-	}
-	
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		s.setElement(0,s.getElement(0)*gps.getArea());
-		return s;
 	}
 	
 }
