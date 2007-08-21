@@ -1925,22 +1925,22 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   			
   	  	modifyToolBar.add(btnParalela);
   	  		btnParalela.removeListeners();
-  			btnParalela.setCommand(this.cmdOffset);
+  			btnParalela.setCommand(cmdOffset);
   			btnParalela.addActionListener(this);  
   			
   		modifyToolBar.add(btnMoveV);
   			btnMoveV.removeListeners();
-  			btnMoveV.setCommand(this.cmdMoveVertex);
+  			btnMoveV.setCommand(cmdMoveVertex);
   			btnMoveV.addActionListener(this);  
   			
   	  	modifyToolBar.add(btnMoveE);
   	  		btnMoveE.removeListeners();
-  	  		btnMoveE.setCommand(this.cmdMoveEdge);
+  	  		btnMoveE.setCommand(cmdMoveEdge);
   	  		btnMoveE.addActionListener(this);
   	  		  	  		  		
   	  	modifyToolBar.add(btnStretch);
   	  		btnStretch.removeListeners();
-  	  		btnStretch.setCommand(this.cmdStretch);
+  	  		btnStretch.setCommand(cmdStretch);
   	  		btnStretch.addActionListener(this);   	  		
   	  		
   	  	modifyToolBar.add(btnMirror);
@@ -1950,22 +1950,22 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   	  		
   	  	 modifyToolBar.add(btnRotate);
   	  	 	btnRotate.removeListeners();
-  	  	 	btnRotate.setCommand(this.cmdRotate);
+  	  	 	btnRotate.setCommand(cmdRotate);
   	  	 	btnRotate.addActionListener(this); 
   	  	 	
   	  	 modifyToolBar.add(btnScale);
   	  	 	btnScale.removeListeners();
-  	  	 	btnScale.setCommand(this.cmdScale);
+  	  	 	btnScale.setCommand(cmdScale);
   	  	 	btnScale.addActionListener(this); 
   	  	 	
   	  	 modifyToolBar.add(btnDivide);
   	  	 	btnDivide.removeListeners();
-  	  	 	btnDivide.setCommand(this.cmdScale);
+  	  	 	btnDivide.setCommand(cmdDivideFrames);
   	  	 	btnDivide.addActionListener(this); 
    	  	 	
      	modifyToolBar.add(btnBreakRelative);
      		btnBreakRelative.removeListeners();
-     		btnBreakRelative.setCommand(this.cmdScale);
+     		btnBreakRelative.setCommand(this.cmdBreakRelative);
      		btnBreakRelative.addActionListener(this);    	  	 	
   	  	 	
   	  	 modifyToolBar.add(btnRegion);
