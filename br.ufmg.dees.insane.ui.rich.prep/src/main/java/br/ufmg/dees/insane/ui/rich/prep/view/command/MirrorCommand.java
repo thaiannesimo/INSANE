@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKFMRH;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMVFS;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
@@ -72,7 +72,7 @@ public class MirrorCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private DrawingArea da;
     private HalfEdgePrepModel modelHE;
     private ArrayList<Object> selected;
@@ -98,7 +98,7 @@ public class MirrorCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.da = this.intFrame.getView().getDrawingArea();
-    	this.controller = (PrepGeoController)this.intFrame.getView().getController();
+    	this.controller = (GeoPrepController)this.intFrame.getView().getController();
 		this.modelHE = (this.intFrame.getModel()).getDataStructure();
 		this.state = (PrepViewState)this.intFrame.getView().getViewState();
 		this.selected = new ArrayList<Object>();

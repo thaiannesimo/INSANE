@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMFKRH;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -54,7 +54,7 @@ public class RemoveHole1Command implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private DrawingArea da;
     private ArrayList<Object> selected;
     private HalfEdgePrepModel modelHE;
@@ -76,7 +76,7 @@ public class RemoveHole1Command implements Command, Cloneable {
      	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
      	this.modelHE = (this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
-    	this.controller = (PrepGeoController)this.intFrame.getView().getController();
+    	this.controller = (GeoPrepController)this.intFrame.getView().getController();
 		this.selected = new ArrayList<Object>();
 		this.selected = controller.getSelection();
 

@@ -87,7 +87,7 @@ public class SaveFileAsCommand implements Command {
     public void execute()
     {
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", ((InsaneInterface)intFrame.getOwner()).getLocale());
-    	model = intFrame.getController().getModel();
+    	model = intFrame.getController().getMeshModel();
 
     	validFile = false;
     	while (!validFile)
@@ -169,7 +169,7 @@ public class SaveFileAsCommand implements Command {
     		{
                 FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
                 ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-                stream.writeObject(intFrame.getController().getModel());
+                stream.writeObject(intFrame.getController().getMeshModel());
                 serialStream.flush();
                 
                 // Rename the title of the views
@@ -198,7 +198,7 @@ public class SaveFileAsCommand implements Command {
         	
 			if (view instanceof InternalInterfaceMesh)
 			{ 
-				PrepModel mdl = ((InternalInterfaceMesh)view).getController().getModel();
+				PrepModel mdl = ((InternalInterfaceMesh)view).getController().getMeshModel();
 	        	if (mdl.equals(model) == true)
 	        	{ 
 	        		view.setTitle(bundle.getString("gIntFrameMesh") 

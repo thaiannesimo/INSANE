@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKFMRH;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMVFS;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DrawCircleDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -66,7 +66,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
     private InsaneInterface frame;
 	private DrawingArea da;
 	private int clicks = 0;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
 	private HalfEdgePrepModel modelHE;
 	private ResourceBundle bundle;
 	private Face face1, face2;
@@ -85,7 +85,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.removeVtemp = true;
     } 

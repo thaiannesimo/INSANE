@@ -76,7 +76,7 @@ public class CloseCommand implements Command {
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	MeshPrepModel model = intFrame.getController().getModel();
+    	MeshPrepModel model = intFrame.getController().getMeshModel();
     	this.closeModel(model);
     }
  
@@ -110,7 +110,7 @@ public class CloseCommand implements Command {
 
     		if (view instanceof InternalInterfaceMesh)
     		{
-    			if ( ((InternalInterfaceMesh)view).getController().getModel().equals(model) == true)
+    			if ( ((InternalInterfaceMesh)view).getController().getMeshModel().equals(model) == true)
     				frame.getDesktop().remove(view);
     		}
     	}

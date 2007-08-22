@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.command.PreviewLineCommand;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -52,7 +52,7 @@ public class DistanceMouseCommand implements Command, Cloneable {
     
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
-    private PrepMeshController controller;
+    private MeshPrepController controller;
     private DrawingArea da;
     private int clicks = 0;
     private IPoint3d last, p3d;
@@ -74,7 +74,7 @@ public class DistanceMouseCommand implements Command, Cloneable {
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.controller = (PrepMeshController)this.intFrame.getView().getController();
+        this.controller = (MeshPrepController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea(); 
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	

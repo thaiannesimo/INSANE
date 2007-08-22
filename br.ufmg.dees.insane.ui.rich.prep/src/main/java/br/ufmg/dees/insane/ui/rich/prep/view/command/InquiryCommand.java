@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 public class InquiryCommand implements Command {
 	
     private InternalInterfacePrep intFrame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private HalfEdgePrepModel modelHE;
     private ResourceBundle bundle;
     
@@ -72,7 +72,7 @@ public class InquiryCommand implements Command {
     	String msg = "";
     	Vertex v;
     	Object obj;
-        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.modelHE = (this.intFrame.getModel()).getDataStructure();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         ArrayList<Object> selections = new ArrayList<Object>();

@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKFMRH;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMFKRH;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -61,7 +61,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private ArrayList<Object> selected;
     private ArrayList<Edge> edgeList;
 	private HalfEdgePrepModel modelHE;
@@ -84,7 +84,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.selected = controller.getSelection();
         this.modelHE = (this.intFrame.getModel()).getDataStructure();
         

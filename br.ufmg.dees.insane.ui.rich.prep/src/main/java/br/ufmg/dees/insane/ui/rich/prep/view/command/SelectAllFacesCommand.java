@@ -29,7 +29,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 
@@ -59,7 +59,7 @@ public class SelectAllFacesCommand implements Command {
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg10"));
-    	((PrepGeoController)intFrame.getView().getController()).selectAllFaces();
+    	((GeoPrepController)intFrame.getView().getController()).selectAllFaces();
     	intFrame.getView().getDrawingArea().repaint();
     }
 	

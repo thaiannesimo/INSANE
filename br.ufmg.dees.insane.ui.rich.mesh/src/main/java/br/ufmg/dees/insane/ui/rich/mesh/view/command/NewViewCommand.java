@@ -55,14 +55,14 @@ public class NewViewCommand implements Command {
     public void execute()
     {
     	// Gets de current model
-    	MeshPrepModel mdl_atual = intFrame.getController().getModel();
+    	MeshPrepModel mdl_atual = intFrame.getController().getMeshModel();
     	int nViews = mdl_atual.countObservers();
 		String mdl_name = mdl_atual.getName();
  	    String view_name = "v" + (nViews+1);
  	   
  	    // Makes a new view for the current model
     	InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
-    	newIntFrame.setModel(mdl_atual);
+    	newIntFrame.setMeshModel(mdl_atual);
     	newIntFrame.setTitle(mdl_name + " - " + view_name);
     	newIntFrame.setName(view_name);
 		mdl_atual.addObserver(newIntFrame);

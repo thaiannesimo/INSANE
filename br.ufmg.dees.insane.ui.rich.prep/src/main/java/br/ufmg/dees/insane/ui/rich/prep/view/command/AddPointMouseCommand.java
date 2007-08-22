@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMVFS;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 public class AddPointMouseCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private DrawingArea da;
     private HalfEdgePrepModel modelHE;
     private Vertex newVertex;
@@ -56,7 +56,7 @@ public class AddPointMouseCommand implements Command, Cloneable {
     /** Constructor method. */
     public AddPointMouseCommand(InternalInterfacePrep parent) {
         this.intFrame = parent;
-        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = (this.intFrame.getModel()).getDataStructure();
     }

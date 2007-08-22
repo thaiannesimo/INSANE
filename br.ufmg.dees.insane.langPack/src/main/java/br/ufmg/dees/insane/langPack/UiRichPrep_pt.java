@@ -428,6 +428,15 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgRectangle_msg4", "   Altura"},
 		
 		
+		// Analisys Model Dialog
+		{"dlgAnalysis_msg1", "Modelo de An\u00e1lise Global"},
+		{"dlgAnalysis_Beam", "Viga"},
+		{"dlgAnalysis_PlaneFrame", "P\u00f3rtico Plano"},
+		{"dlgAnalysis_PlaneTruss", "Treli\u00e7a Plana"},
+		{"dlgAnalysis_Grid", "Grelha"},
+		{"dlgAnalysis_SpaceFrame", "P\u00f3rtico Espacial"},
+		{"dlgAnalysis_SpaceTruss", "Treli\u00e7a Espacial"},
+		
 		
 //------------------------------------------------------------------------------
 //                            Commands
@@ -650,6 +659,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdMove_msg5", "Mover V\u00e9rtices"},
 		{"cmdMove_msg6", "Mover Arestas"},
 		
+		
+		// Command TransformToFemModel
+		{"cmdTransfTo_msg1", "A malha foi transformada em um Modelo de Elementos Finitos."},
+		{"cmdTransfTo_msg2", "Agora defina atributos para os elementos."},
 		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

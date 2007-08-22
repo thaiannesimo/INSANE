@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -64,7 +64,7 @@ public class SelectCommand implements Command {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     
 //*****************************************************************************
 	

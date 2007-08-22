@@ -60,7 +60,7 @@ public class ListElementsCommand implements Command {
 	public void execute()
 	{
 		StatusBar statusBar = ((InsaneInterface)intFrame.getOwner()).getStatusBar();
-		String resumeDataStructure = this.intFrame.getController().getModel().getDataStructure().getResume();
+		String resumeDataStructure = this.intFrame.getController().getMeshModel().getDataStructure().getResume();
 		
 		statusBar.addText(resumeDataStructure);
 		JTextArea results = statusBar.getTextArea().getTextArea();

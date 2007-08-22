@@ -430,6 +430,15 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgRectangle_msg4", "   Height"},
 		
 		
+		// Analisys Model Dialog
+		{"dlgAnalysis_msg1", "Global Analysis Model"},
+		{"dlgAnalysis_Beam", "Beam"},
+		{"dlgAnalysis_PlaneFrame", "Plane Frame"},
+		{"dlgAnalysis_PlaneTruss", "Plane Truss"},
+		{"dlgAnalysis_Grid", "Grid"},
+		{"dlgAnalysis_SpaceFrame", "Space Frame"},
+		{"dlgAnalysis_SpaceTruss", "Space Truss"},
+		
 		
 //------------------------------------------------------------------------------
 //                          Commands
@@ -646,7 +655,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMove_msg4", "Displacements used >>"},
 		{"cmdMove_msg5", "Move Vertex"},
 		{"cmdMove_msg6", "Move Edges"},
-
+		
+		
+		// Command TransformToFemModel
+		{"cmdTransfTo_msg1", "The mesh has been trasformed into a Finite Elements Model."},
+		{"cmdTransfTo_msg2", "Now define attibutes to the elements."},
 		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

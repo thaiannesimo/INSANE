@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** Sets the mouse clicked to stretch an edge.
@@ -44,7 +44,7 @@ public class SetStretchCommand implements Command {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private ResourceBundle bundle;
 	
 //  ****************************************************************************
@@ -63,7 +63,7 @@ public class SetStretchCommand implements Command {
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.controller = (PrepGeoController)this.intFrame.getView().getController();
+    	this.controller = (GeoPrepController)this.intFrame.getView().getController();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
     	controller.unSelectAll();

@@ -66,7 +66,6 @@ import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveOnExitCommand;
 
@@ -280,12 +279,7 @@ public final class ModelListDialog extends JDialog implements ActionListener{
     			{ 
     				model = ((InternalInterfacePrep)view).getModel(); 
     				closeView(mdl_vn, model, view);
-    			}
-    			else 
-				{ 
-    				model = ((InternalInterfaceMesh)view).getController().getModel(); 
-    				closeView(mdl_vn, model, view);
-    			}    			
+    			}   			
     		}
     	}
     	else
@@ -473,14 +467,6 @@ public final class ModelListDialog extends JDialog implements ActionListener{
 					j++;
 				}
 			}
-			if (view instanceof InternalInterfaceMesh)
-			{
-				if ( ((InternalInterfaceMesh)view).getController().getModel().equals(current) == true)
-				{
-					modelViewsName[j] = view.getName();
-					j++;
-				}
-			}
         }  
     }
  
@@ -544,11 +530,6 @@ public final class ModelListDialog extends JDialog implements ActionListener{
     		if (view instanceof InternalInterfacePrep)
     		{
     			if ( ((InternalInterfacePrep)view).getModel().equals(model) == true)
-    				frame.getDesktop().remove(view);
-    		}
-    		if (view instanceof InternalInterfaceMesh)
-    		{
-    			if ( ((InternalInterfaceMesh)view).getController().getModel().equals(model) == true)
     				frame.getDesktop().remove(view);
     		}
     	}

@@ -47,8 +47,9 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakRelativeCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.CloseCommand;
@@ -73,6 +74,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetSelectCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowAllCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowOnlyCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.TransformToFemCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DecimalField;
 
 //  ****************************************************************************
@@ -154,6 +156,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		private Command cmdSettings = new SettingsCommand(this);
 		private Command cmdAxisSettings = new AxisSettingsCommand(this);
 		private Command cmdColorsSettings = new ColorsSettingsCommand(this);
+		
+		
+    // Mesh Commnads
+	private Command cmdTransformToFem = new TransformToFemCommand(this);
 	
 	
     private Command cmdListElements = new ListElementsCommand(this);
@@ -247,7 +253,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private static CmdMenu itemMkCurve = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
 	private static CmdMenu itemMkRegion2 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
 	private static CmdMenu itemMkRegion3 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
-	private static CmdMenu itemMkRegion4 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif")));    
+	private static CmdMenu itemMkRegion4 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif"))); 
+	//private static CmdMenu itemAnalysisModel = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel16.gif")));
 	
 	
 	// Menu N�
@@ -340,6 +347,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdButton btnMkRegion2 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
 	private static CmdButton btnMkRegion3 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
 	private static CmdButton btnMkRegion4 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif")));
+	//private static CmdButton btnAnalysisModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel16.gif")));
 	  
 // *****************************************************************************
     
@@ -396,7 +404,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		da.setSnap(false);
 		da.recompose();
 		da.repaint();
-				
+		
+		// Sets the state of any menus
+		this.getMenuMesh().setEnabled(true);
+		this.getMenuNode().setEnabled(false);
+		this.getMenuElement().setEnabled(false);
+		
 		this.repaint();	
 	}
 		
@@ -412,22 +425,44 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 //	****************************************************************************
 
-	/** Sets the Model.
-	*  @param mdl The Model to be set.
-	*/
-	public void setModel(PrepModel mdl)
+	/** Sets the Mesh Model to this Internal Interface. */
+	public void setMeshModel(PrepModel mdl)
 	{
-        ((PrepMeshController)this.view.getController()).setModel(mdl); 
+        ((MeshPrepController)this.view.getController()).setMeshModel(mdl); 
 	}
+	
+//	****************************************************************************
+
+	/** Gets the Mesh Model associated with this Internal Interface. */
+	public void getMeshModel()
+	{
+        ((MeshPrepController)this.view.getController()).getMeshModel(); 
+	}	
+	
+//	****************************************************************************
+
+	/** Sets the FEM Model to this Internal Interface. */
+	public void setFemModel(FemModel mdl)
+	{
+        ((MeshPrepController)this.view.getController()).setFemModel(mdl); 
+	}	
+	
+//	****************************************************************************
+
+	/** Gets the Fem Model associated with this Internal Interface. */
+	public void getFemModel()
+	{
+        ((MeshPrepController)this.view.getController()).getFemModel(); 
+	}		
 		
 //  ****************************************************************************
 	
 	/** Returns the current controller.
 	*@return The current controller.
 	*/
-    public PrepMeshController getController()
+    public MeshPrepController getController()
     {
-        return (PrepMeshController)view.getController();
+        return (MeshPrepController)view.getController();
     }
     
 //  ****************************************************************************  
@@ -437,8 +472,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		
 		this.getView().getDrawingArea().recompose();
 		this.getView().getDrawingArea().repaint();
-		this.getController().getModel().setIsModified(true);
-		this.setTitle("<+>  " + this.getController().getModel().getName() + " - " + this.getName());
+		this.getController().getMeshModel().setIsModified(true);
+		this.setTitle("<+>  " + this.getController().getMeshModel().getName() + " - " + this.getName());
 	}	
 	
 //  ****************************************************************************
@@ -1084,7 +1119,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   	     
   	    menuMesh.add(itemTransformToFEM);
 		   	itemTransformToFEM.removeListeners();
-		   	itemTransformToFEM.setCommand(cmdInformation);
+		   	itemTransformToFEM.setCommand(cmdTransformToFem);
 		   	itemTransformToFEM.addActionListener(this);  
 		   
 		menuMesh.addSeparator();		
@@ -1195,7 +1230,16 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		 		
    		return menuElement;
  	 }
-  	
+ 	 
+//   ****************************************************************************
+   	
+   	/** Updates the state of the menu bar. */
+   	public void updateMenuBar()
+   	{
+   		this.getMenuMesh().setEnabled(false);
+   		this.getMenuNode().setEnabled(true);
+   		this.getMenuElement().setEnabled(true);
+   	} 	 
   	
 //	****************************************************************************
 //	                             ToolBars   
@@ -1503,7 +1547,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
  	
   		return editToolBar;
   	}
-  	
+  	  	
 //  ****************************************************************************
   	
   	/** Return the angle increment to rotations. */

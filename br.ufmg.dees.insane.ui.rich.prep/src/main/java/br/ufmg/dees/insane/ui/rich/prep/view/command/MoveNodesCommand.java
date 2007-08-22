@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.CurveTools;
@@ -58,7 +58,7 @@ public class MoveNodesCommand implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
     ArrayList<Vertex> vertexMoved = new ArrayList<Vertex>();
     private double dx, dy, dz;
@@ -81,7 +81,7 @@ public class MoveNodesCommand implements Command, Cloneable {
     	String msg1 = "";
     	Object obj;
     	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.controller = (GeoPrepController)this.intFrame.getView().getController();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         this.vertexMoved.clear();

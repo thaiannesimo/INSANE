@@ -285,7 +285,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
 
     			if (view instanceof InternalInterfaceMesh)
     			{
-    				if (((InternalInterfaceMesh)view).getController().getModel().equals(current) == true)
+    				if (((InternalInterfaceMesh)view).getController().getMeshModel().equals(current) == true)
     				{
     					frame.getDesktop().remove(view);
     				}
@@ -330,7 +330,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
     				{
     					frame.getDesktop().remove(view);
     					frame.getDesktop().repaint();
-    					((InternalInterfaceMesh)view).getController().getModel().deleteObserver(view);
+    					((InternalInterfaceMesh)view).getController().getMeshModel().deleteObserver(view);
     					updateModelViewsNames();
     					panelViewList.setListData(modelViewsName);
     					panelViewList.repaint();
@@ -474,7 +474,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
 
 			// makes the Intenal Frame
 			InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
-			newIntFrame.setModel(mdl);
+			newIntFrame.setMeshModel(mdl);
 	    	newIntFrame.setTitle(dlg.getModelName() + " - v1");
 	    	newIntFrame.setName("v1");
 			
@@ -509,7 +509,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
     		{
 
     			InternalInterfaceMesh intFrame = new InternalInterfaceMesh();
-    			intFrame.setModel(current);
+    			intFrame.setMeshModel(current);
     			intFrame.setTitle(current.getName() + " - " + view_name);
     			intFrame.setName(view_name);
 
@@ -601,7 +601,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
         	
 			if (view instanceof InternalInterfaceMesh)
 			{
-				if ( ((InternalInterfaceMesh)view).getController().getModel().equals(current) == true)
+				if ( ((InternalInterfaceMesh)view).getController().getMeshModel().equals(current) == true)
 				{
 					modelViewsName[j] = view.getName();
 					j++;
@@ -650,7 +650,7 @@ public final class ModelsAndViewsDialog extends JDialog implements ActionListene
 
     		if (view instanceof InternalInterfaceMesh)
     		{
-    			if ( ((InternalInterfaceMesh)view).getController().getModel().equals(model) == true)
+    			if ( ((InternalInterfaceMesh)view).getController().getMeshModel().equals(model) == true)
     				frame.getDesktop().remove(view);
     		}
     	}

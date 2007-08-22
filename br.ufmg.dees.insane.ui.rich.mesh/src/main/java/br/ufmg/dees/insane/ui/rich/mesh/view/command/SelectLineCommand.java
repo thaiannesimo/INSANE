@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
@@ -57,7 +57,7 @@ public class SelectLineCommand implements Command {
     
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
-    private PrepMeshController controller;
+    private MeshPrepController controller;
     private DrawingArea da;
     private ArrayList<Draw> linesDrawList;
     private ArrayList<Object> selection;
@@ -74,7 +74,7 @@ public class SelectLineCommand implements Command {
         this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.da = this.intFrame.getView().getDrawingArea();
-    	this.controller = (PrepMeshController)this.intFrame.getView().getController();
+    	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
     	this.linesDrawList = this.controller.getLinesDrawList();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());

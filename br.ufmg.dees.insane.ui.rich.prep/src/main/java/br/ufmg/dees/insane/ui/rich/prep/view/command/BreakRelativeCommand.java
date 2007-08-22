@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMVFS;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.BreakAtDialog;
@@ -59,7 +59,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
     private HalfEdgePrepModel modelHE;
     private Edge oldEdge, newEdge1, newEdge2;
@@ -83,7 +83,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
     	IPoint3d p3d;
     	String msg = "";
     	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());

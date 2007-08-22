@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMVFS;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.BreakAtDialog;
@@ -59,7 +59,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 	
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
-    private PrepMeshController controller;
+    private MeshPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
     private HalfEdgePrepModel modelHE;
     private Edge oldEdge, newEdge1, newEdge2;
@@ -83,8 +83,8 @@ public class BreakRelativeCommand implements Command, Cloneable {
     	IPoint3d p3d;
     	String msg = "";
     	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.controller = (PrepMeshController)this.intFrame.getView().getController();
-        this.modelHE = (this.intFrame.getController().getModel()).getDataStructure();
+        this.controller = (MeshPrepController)this.intFrame.getView().getController();
+        this.modelHE = (this.intFrame.getController().getMeshModel()).getDataStructure();
         this.selected = controller.getSelection();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
@@ -172,7 +172,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
     				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
     	controller.renumElements();
-		controller.getModel().update();
+		controller.getMeshModel().update();
 		selected.clear();
     }
     
@@ -211,7 +211,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 		controller.remove(newVertex);
 		controller.renumElements();
 		controller.compose();
-		controller.getModel().update();
+		controller.getMeshModel().update();
     }
 	
 //  ****************************************************************************

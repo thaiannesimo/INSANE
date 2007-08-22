@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
@@ -52,7 +52,7 @@ public class ShowOnlyCommand implements Command {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private HalfEdgePrepModel modelHE;
     private ArrayList<Object> selected;
     private ArrayList<Vertex> vertexList;
@@ -82,7 +82,7 @@ public class ShowOnlyCommand implements Command {
         halfEdgesList = new LinkedList<HalfEdge>();
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.controller = (PrepGeoController)this.intFrame.getView().getController();
+    	this.controller = (GeoPrepController)this.intFrame.getView().getController();
     	this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.da = this.intFrame.getView().getDrawingArea();
         this.selected = controller.getSelection();

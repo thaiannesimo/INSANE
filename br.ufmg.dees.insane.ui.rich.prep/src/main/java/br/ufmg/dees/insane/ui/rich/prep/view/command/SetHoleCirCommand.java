@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -59,7 +59,7 @@ public class SetHoleCirCommand implements Command {
 	/** Execute method.*/
 	public void execute() 
 	{
-		((PrepGeoController)this.intFrame.getView().getController()).unSelectAll();
+		((GeoPrepController)this.intFrame.getView().getController()).unSelectAll();
 		this.intFrame.getView().getDrawingArea().repaint();
 		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());

@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
@@ -58,7 +58,7 @@ public class SelectWindowCommand implements Command {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private DrawingArea da;
     private ArrayList<Draw> pointsDrawList;
     private ArrayList<Draw> linesDrawList;
@@ -77,7 +77,7 @@ public class SelectWindowCommand implements Command {
         this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.da = this.intFrame.getView().getDrawingArea();
-    	this.controller = (PrepGeoController)this.intFrame.getView().getController();
+    	this.controller = (GeoPrepController)this.intFrame.getView().getController();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
 	

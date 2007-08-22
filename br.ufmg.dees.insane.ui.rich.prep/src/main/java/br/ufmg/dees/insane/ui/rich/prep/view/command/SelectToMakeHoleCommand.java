@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -64,7 +64,7 @@ public class SelectToMakeHoleCommand implements Command {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     
 //*****************************************************************************
 	
@@ -97,7 +97,7 @@ public class SelectToMakeHoleCommand implements Command {
             controller.select(p);
             
             //{"cmdSelect_msg15", "Selecione as arestas que definem o contorno do furo..."},
-    		//{"cmdSelect_msg16", "[ Botão Direito = cria furo ]."},
+    		//{"cmdSelect_msg16", "[ Botï¿½o Direito = cria furo ]."},
             frame.getStatusBar().addText(bundle.getString("cmdSelect_msg15") + "  " + bundle.getString("cmdSelect_msg16"));
             
             intFrame.getView().getDrawingArea().repaint();

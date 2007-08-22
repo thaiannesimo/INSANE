@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 public class StretchStage2Command implements Command {
 	
     private InternalInterfacePrep intFrame;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private DrawingArea da;
 	private IPoint3d pBase, pEnd;
 	private Object obj;
@@ -69,7 +69,7 @@ public class StretchStage2Command implements Command {
     {
         this.intFrame = parent;  
     	this.da = this.intFrame.getView().getDrawingArea();
-        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.obj = obj;
         this.edgeSel = edge;
         this.edgesList = new ArrayList<Edge>();

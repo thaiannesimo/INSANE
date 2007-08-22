@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
@@ -52,7 +52,7 @@ public class ShowOnlyCommand implements Command {
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
-    private PrepMeshController controller;
+    private MeshPrepController controller;
     private HalfEdgePrepModel modelHE;
     private ArrayList<Object> selected;
     private ArrayList<Vertex> vertexList;
@@ -82,8 +82,8 @@ public class ShowOnlyCommand implements Command {
         halfEdgesList = new LinkedList<HalfEdge>();
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.controller = (PrepMeshController)this.intFrame.getView().getController();
-    	this.modelHE = (this.intFrame.getController().getModel()).getDataStructure();
+    	this.controller = (MeshPrepController)this.intFrame.getView().getController();
+    	this.modelHE = (this.intFrame.getController().getMeshModel()).getDataStructure();
         this.da = this.intFrame.getView().getDrawingArea();
         this.selected = controller.getSelection();
         
@@ -142,7 +142,7 @@ public class ShowOnlyCommand implements Command {
         	
         	//------------------------------------------------------------------
     		controller.unSelectAll();
-    		controller.getModel().update();
+    		controller.getMeshModel().update();
     		da.repaint();
     		selected.clear();
     		frame.getStatusBar().addText("\nSome elements are invisible.");

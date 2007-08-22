@@ -277,7 +277,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
     			
     			if (view instanceof InternalInterfaceMesh) 
 				{ 
-    				model = ((InternalInterfaceMesh)view).getController().getModel(); 
+    				model = ((InternalInterfaceMesh)view).getController().getMeshModel(); 
     		    	if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
     		    	{
     		    		frame.getDesktop().remove(view);
@@ -348,7 +348,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
 			// makes the Intenal Frame
 			InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
-			newIntFrame.setModel(mdl);
+			newIntFrame.setMeshModel(mdl);
 	    	newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + dlg.getModelName() + " - v1");
 	    	newIntFrame.setName("v1");
 			
@@ -383,7 +383,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
     		{
 
     			InternalInterfaceMesh intFrame = new InternalInterfaceMesh();
-    			intFrame.setModel(current);
+    			intFrame.setMeshModel(current);
     			intFrame.setTitle(bundle.getString("gIntFrameMesh") + current.getName() + " - " + view_name);
     			intFrame.setName(view_name);
 
@@ -469,7 +469,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
         	
 			if (view instanceof InternalInterfaceMesh)
 			{
-				if ( ((InternalInterfaceMesh)view).getController().getModel().equals(current) == true)
+				if ( ((InternalInterfaceMesh)view).getController().getMeshModel().equals(current) == true)
 				{
 					modelViewsName[j] = view.getName();
 					j++;
@@ -518,7 +518,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
     		if (view instanceof InternalInterfaceMesh)
     		{
-    			if ( ((InternalInterfaceMesh)view).getController().getModel().equals(model) == true)
+    			if ( ((InternalInterfaceMesh)view).getController().getMeshModel().equals(model) == true)
     				frame.getDesktop().remove(view);
     		}
     	}

@@ -28,7 +28,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.AxisSettingsDialog;
 
 /**
@@ -39,12 +39,12 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.AxisSettingsDialog;
  */
 public class AxisSettingsCommand implements Command {
 	
-    private InternalInterfaceMesh intFrame;
+    private InternalInterface intFrame;
     
 //*****************************************************************************
 	
     /** Creates new LimitsSettingsCommand */
-    public AxisSettingsCommand(InternalInterfaceMesh parent) {
+    public AxisSettingsCommand(InternalInterface parent) {
     	this.intFrame = parent;
     }
     

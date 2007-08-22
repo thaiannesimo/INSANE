@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
@@ -48,7 +48,7 @@ public class ShowAllCommand implements Command {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
    
 // *****************************************************************************
     
@@ -65,7 +65,7 @@ public class ShowAllCommand implements Command {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.controller = (GeoPrepController)this.intFrame.getView().getController();
         
         ((PrepViewState)this.intFrame.getView().getViewState()).getVertexViewState().setInvisibleList(new ArrayList<Vertex>());
         ((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().setInvisibleList(new ArrayList<Edge>());

@@ -65,7 +65,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.SaveOnExitCommand;
 
@@ -475,14 +474,6 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
 					j++;
 				}
 			}
-			if (view instanceof InternalInterfaceMesh)
-			{
-				if ( ((InternalInterfaceMesh)view).getController().getModel().equals(current) == true)
-				{
-					modelViewsName[j] = view.getName();
-					j++;
-				}
-			}
         }  
     }
  
@@ -527,11 +518,6 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
     		if (view instanceof InternalInterfacePrep)
     		{
     			if ( ((InternalInterfacePrep)view).getModel().equals(model) == true)
-    				frame.getDesktop().remove(view);
-    		}
-    		if (view instanceof InternalInterfaceMesh)
-    		{
-    			if ( ((InternalInterfaceMesh)view).getController().getModel().equals(model) == true)
     				frame.getDesktop().remove(view);
     		}
     	}

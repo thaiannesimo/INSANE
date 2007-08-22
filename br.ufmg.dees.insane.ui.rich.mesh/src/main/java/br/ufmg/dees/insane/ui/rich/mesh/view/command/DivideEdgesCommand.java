@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMVFS;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DivideEdgesDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -59,7 +59,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
 	
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
-    private PrepMeshController controller;
+    private MeshPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
     private ArrayList<Vertex> vertexAdded;
     private ArrayList<Edge> edgesAdded;
@@ -85,8 +85,8 @@ public class DivideEdgesCommand implements Command, Cloneable {
     	String msg = "";
     	Object obj;
     	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.controller = (PrepMeshController)this.intFrame.getView().getController();
-        this.modelHE = (this.intFrame.getController().getModel()).getDataStructure();
+        this.controller = (MeshPrepController)this.intFrame.getView().getController();
+        this.modelHE = (this.intFrame.getController().getMeshModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         this.vertexAdded = new ArrayList<Vertex>();
@@ -113,7 +113,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
 					}
 				}
 				selected.clear();
-				controller.getModel().update();
+				controller.getMeshModel().update();
 				frame.addToUndo((Command)this.clone());
 			}// if 2
 			else
@@ -262,7 +262,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
 		// renumera os elementos
 		controller.compose();
 		controller.renumElements();
-		controller.getModel().update();
+		controller.getMeshModel().update();
     }
 	
 //  ****************************************************************************
@@ -302,7 +302,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
 		// renumera os elementos
 		controller.compose();
 		controller.renumElements();
-		controller.getModel().update();
+		controller.getMeshModel().update();
     }
     
 //  ****************************************************************************    

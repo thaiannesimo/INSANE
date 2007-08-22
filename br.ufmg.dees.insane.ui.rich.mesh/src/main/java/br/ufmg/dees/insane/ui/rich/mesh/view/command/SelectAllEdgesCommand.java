@@ -29,7 +29,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /** This command is used to select only all the edges of the model.
@@ -56,7 +56,7 @@ public class SelectAllEdgesCommand implements Command {
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg9"));
-    	((PrepMeshController)intFrame.getView().getController()).selectAllEdges();
+    	((MeshPrepController)intFrame.getView().getController()).selectAllEdges();
     	intFrame.getView().getDrawingArea().repaint();
     }
 	

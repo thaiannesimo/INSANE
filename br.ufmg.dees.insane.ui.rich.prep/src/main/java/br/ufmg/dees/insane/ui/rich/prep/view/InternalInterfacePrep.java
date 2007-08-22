@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.BreakAtCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.BreakAtLinesIntersectionCommand;
@@ -525,7 +525,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	*/
 	public void setModel(PrepModel mdl)
 	{
-        ((PrepGeoController)this.view.getController()).setModel(mdl); 
+        ((GeoPrepController)this.view.getController()).setModel(mdl); 
 	}
 	
 //	****************************************************************************
@@ -534,7 +534,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	public GeoPrepModel getModel()
 	{
 		GeoPrepModel mdl;
-        mdl = ((PrepGeoController)this.view.getController()).getModel();
+        mdl = ((GeoPrepController)this.view.getController()).getModel();
         return mdl;
 	}
 	
@@ -543,9 +543,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	/** Returns the current controller.
 	*@return The current controller.
 	*/
-    public PrepGeoController getController()
+    public GeoPrepController getController()
     {
-        return (PrepGeoController)view.getController();
+        return (GeoPrepController)view.getController();
     }
     
 //  ****************************************************************************  

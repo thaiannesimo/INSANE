@@ -76,7 +76,7 @@ public class NewModelCommand implements Command {
 
 				// makes the Intenal Frame
 				InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
-				newIntFrame.setModel(mdl);
+				newIntFrame.setMeshModel(mdl);
 				newIntFrame.setTitle(dlg.getModelName() + " - v1");
 				newIntFrame.setName("v1");
 

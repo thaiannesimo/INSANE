@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.PrepMeshController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
@@ -47,7 +47,7 @@ public class ShowAllCommand implements Command {
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
-    private PrepMeshController controller;
+    private MeshPrepController controller;
    
 // *****************************************************************************
     
@@ -64,13 +64,13 @@ public class ShowAllCommand implements Command {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.controller = (PrepMeshController)this.intFrame.getView().getController();
+        this.controller = (MeshPrepController)this.intFrame.getView().getController();
         
         ((MeshViewState)this.intFrame.getView().getViewState()).getVertexViewState().setInvisibleList(new ArrayList<Vertex>());
         ((MeshViewState)this.intFrame.getView().getViewState()).getEdgeViewState().setInvisibleList(new ArrayList<Edge>());
         ((MeshViewState)this.intFrame.getView().getViewState()).getFaceViewState().setInvisibleList(new ArrayList<Face>());
 		
-		controller.getModel().update();
+		controller.getMeshModel().update();
 		da.repaint();
 		frame.getStatusBar().addText("\nAll elements are visible.");   		
 	}

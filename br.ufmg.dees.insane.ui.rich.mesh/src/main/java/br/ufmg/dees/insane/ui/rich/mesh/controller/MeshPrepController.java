@@ -26,7 +26,7 @@
  > 1307, USA.
  *
  */
-package br.ufmg.dees.insane.ui.rich.prep.controller;
+package br.ufmg.dees.insane.ui.rich.mesh.controller;
 
 import java.awt.BasicStroke;
 import java.awt.Graphics2D;
@@ -58,21 +58,22 @@ import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.QuadCurveDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
+import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKEV;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKF;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKVFS;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
+import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshView;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -81,15 +82,16 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
- * The geometric controller for the  model.
+ * The mesh controller for the model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
  * @version 15/08/2007
  */
 
-public class PrepGeoController implements Controller {
+public class MeshPrepController implements Controller {
     private IView view;
-    private GeoPrepModel model;
+    private MeshPrepModel meshModel;
+    private FemModel femModel;
     private ArrayList<Draw> ctrlptDrawList;
     private ArrayList<Draw> pointsDrawList;
     private ArrayList<Draw> linesDrawList;
@@ -100,7 +102,7 @@ public class PrepGeoController implements Controller {
     private ArrayList<Draw> circleDrawList;
     private ArrayList<Draw> arcDrawList;
     private ArrayList<Object> selections;
-    private PrepViewState state;
+    private MeshViewState state;
     private GeometricTransformation geoTransform;
 	private Vertex barycenter; 
 
@@ -112,7 +114,7 @@ public class PrepGeoController implements Controller {
      * @param vs a IView
      * @see XYPlotInterface
      */
-    public PrepGeoController(IView vs) 
+    public MeshPrepController(IView vs) 
     {
         this.view = vs;
         this.ctrlptDrawList = new ArrayList<Draw>();
@@ -126,7 +128,7 @@ public class PrepGeoController implements Controller {
         this.arcDrawList = new ArrayList<Draw>();
         this.selections  = new ArrayList<Object>();
         this.barycenter = new Vertex("", new IPoint3d(0,0,0));
-        this.state = (PrepViewState)this.view.getViewState();
+        this.state = (MeshViewState)this.view.getViewState();
         this.geoTransform = this.state.getGeoTransform();
     }
     
@@ -154,7 +156,7 @@ public class PrepGeoController implements Controller {
    	 	((AxisDrawPerspective)drawObj).setLabel1("X");
    	 	((AxisDrawPerspective)drawObj).setLabel2("Y");
    	 	((AxisDrawPerspective)drawObj).setLabel3("Z");
-   	 	drawObj.setLocation(new Point(25,((PrepView)this.view).getDrawingArea().getHeight()-25));
+   	 	drawObj.setLocation(new Point(25,((MeshView)this.view).getDrawingArea().getHeight()-25));
 	 	drawObj.draw(g);
 	
 	 	
@@ -416,7 +418,7 @@ public class PrepGeoController implements Controller {
         
         
     	//----------------------------------------------------------------------
-    	// Draw the Axis3D at baricenter
+    	// Draw the Axis3D at barycenter
         if (state.getAxisVisible())
         {
     		double x, y, z;
@@ -440,7 +442,7 @@ public class PrepGeoController implements Controller {
         	p2  = new IPoint3d(x, y + inc, z);
         	p3  = new IPoint3d(x, y, z + inc);
 
-        	Point pc =  InquiryView.getPointTransformed(view, cen);
+        	Point pc =   InquiryView.getPointTransformed(view, cen);
         	Point pv1 = InquiryView.getPointTransformed(view, p1);
         	Point pv2 = InquiryView.getPointTransformed(view, p2);
         	Point pv3 = InquiryView.getPointTransformed(view, p3);
@@ -456,15 +458,14 @@ public class PrepGeoController implements Controller {
 //  ****************************************************************************
     
     /** Adds objects in the half-edge model and in a list of drawings */
-    public void add(Object obj) { }
-    
+    public void add(Object obj) {}
     
 //  ****************************************************************************
     
     /** Makes drawing objects from model. */
     public void compose()
     {
-      PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+      PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
       Vertex vert;
       
       //------------------------------------------------------------------------
@@ -493,6 +494,7 @@ public class PrepGeoController implements Controller {
       arcDrawList     = new ArrayList<Draw>();
       ctrlptDrawList  = new ArrayList<Draw>();
       Edge edge;
+	  
 	  ListIterator<Edge> itr_edge = plnSub.getEdgeList().listIterator();
 	  while (itr_edge.hasNext())
 	  {
@@ -509,11 +511,6 @@ public class PrepGeoController implements Controller {
 				  QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
 				  Point pCrtl1 = InquiryView.getPointTransformed(this.view,quadCurve.getControlPoint());
 				  quadsDrawList.add(new QuadCurveDraw(p1, pCrtl1, p2, edge));
-				  
-	              int size =  this.state.getVertexViewState().getMarkSize();
-	              byte type = this.state.getVertexViewState().getCtrlType();
-	   	          ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,quadCurve.getControlPoint()));
-				  
 			  }
 			  else if (shapeCurve instanceof CubicCurve)
 			  {
@@ -521,11 +518,6 @@ public class PrepGeoController implements Controller {
 				  Point pCrtl1 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint1());
 				  Point pCrtl2 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint2());
 				  cubicsDrawList.add(new CubicCurveDraw(p1, pCrtl1, pCrtl2, p2, edge));
-				  
-	              int size =  this.state.getVertexViewState().getMarkSize();
-	              byte type = this.state.getVertexViewState().getCtrlType();
-	   	          ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,cubicCurve.getControlPoint1()));
-	   	          ctrlptDrawList.add(new MarkDraw (pCrtl2,"",size,(byte)1,type,cubicCurve.getControlPoint2()));
 			  }
 			  else if (shapeCurve instanceof Circle)
 			  {
@@ -540,10 +532,6 @@ public class PrepGeoController implements Controller {
 				  }
 				  Point p0 = InquiryView.getPointTransformed(this.view, circleCurve.getCenter());
 				  circleDrawList.add(new CircleDraw(p0, p1, auxPoints, edge));
-				  
-	              int size =  this.state.getVertexViewState().getMarkSize();
-	              byte type = this.state.getVertexViewState().getCtrlType();
-	   	          ctrlptDrawList.add(new MarkDraw (p0,"",size,(byte)1,type,circleCurve.getCenter()));
 			  }
 			  else if (shapeCurve instanceof Arc)
 			  {
@@ -558,10 +546,7 @@ public class PrepGeoController implements Controller {
 				  }
 				  Point pc  = InquiryView.getPointTransformed(this.view, arcCurve.getCenter());
 				  arcDrawList.add(new ArcDraw(pc, p1, p2, auxPoints, edge));
-
-	              int size =  this.state.getVertexViewState().getMarkSize();
-	              byte type = this.state.getVertexViewState().getCtrlType();
-	   	          ctrlptDrawList.add(new MarkDraw (pc,"",size,(byte)1,type,arcCurve.getCenter()));			  }
+			  }
 			  else
 			  {
 				  linesDrawList.add(new LineDraw(p1, p2, edge));  
@@ -583,10 +568,10 @@ public class PrepGeoController implements Controller {
     	  if(!this.state.getFaceViewState().getInvisibleList().contains(face))
 		  {
 			  ArrayList<GeneralPath> facePaths = new ArrayList<GeneralPath>();
-			  facePaths = FaceTools.getFacePaths((PrepView)view, face);
+			  facePaths = FaceTools.getFacePaths((MeshView)view, face);
 
 			  ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
-			  facePolygons = FaceTools.getFacePolygons((PrepView)view, face);
+			  facePolygons = FaceTools.getFacePolygons((MeshView)view, face);
 
 			  facesDrawList.add(new AreaGPDraw(facePolygons, facePaths, face));
 
@@ -597,6 +582,7 @@ public class PrepGeoController implements Controller {
 			  }  
 		  }
       }
+      
       barycenter = new Vertex();
       barycenter = this.computeBarycenter();
       IPoint3d p3d = barycenter.getCoords();
@@ -604,25 +590,36 @@ public class PrepGeoController implements Controller {
       
     }// end Compose
     
-    
-    
-
 //  ****************************************************************************
     
-    /** Sets the model and calculates its baricenter. */
-    public void setModel(PrepModel mdl)
+    /** Sets the MeshModel and calculates its barycenter. */
+    public void setMeshModel(PrepModel mdl)
     {
-    	this.model = (GeoPrepModel)mdl;
+    	this.meshModel = (MeshPrepModel)mdl;
+		barycenter = new Vertex();
+    	barycenter = this.computeBarycenter();
+    }
+    
+    /** Sets the FemMoodel and calculates its barycenter. */
+    public void setFemModel(FemModel mdl)
+    {
+    	this.femModel = mdl;
 		barycenter = new Vertex();
     	barycenter = this.computeBarycenter();
     }
     
 //  ****************************************************************************
     
-    /** Return the model. */
-    public GeoPrepModel getModel()
+    /** Returns the MeshModel. */
+    public MeshPrepModel getMeshModel()
     {
-        return this.model;	
+        return this.meshModel;	
+    }
+    
+    /** Returns the FemModel. */
+    public FemModel getFemModel()
+    {
+        return this.femModel;	
     }
     
 //  ****************************************************************************
@@ -630,7 +627,7 @@ public class PrepGeoController implements Controller {
     /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
     public void renumElements()
     {
-    	HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
+    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)meshModel.getDataStructure();
     	int cont;
     	
     	
@@ -676,7 +673,7 @@ public class PrepGeoController implements Controller {
     /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
     public void renumerate(Object obj)
     {
-    	HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
+    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)meshModel.getDataStructure();
     	int cont;
     	
     	
@@ -732,13 +729,12 @@ public class PrepGeoController implements Controller {
     /** Remove an especified object. */
     public void remove(Object obj)
     {
-        HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
+        HalfEdgePrepModel mdlDataStructure = meshModel.getDataStructure();
 
     	if (obj instanceof Vertex)
     	{
     		OpEulerKVFS Op1 = new OpEulerKVFS(mdlDataStructure);
         	Op1.removeVertex((Vertex)obj);
-        	
     	}  
     	
     	if (obj instanceof Edge)
@@ -755,7 +751,6 @@ public class PrepGeoController implements Controller {
     	
     	this.renumerate(obj);
     	this.compose();
-
     }
     
 //  ****************************************************************************
@@ -776,154 +771,27 @@ public class PrepGeoController implements Controller {
 //  ****************************************************************************
     
     /** Remove the objects that was selected. */
-	@SuppressWarnings("unchecked")
-	public List removeSelection()
+    public List<ArrayList<Object>> removeSelection()
     {
-        ArrayList<Object> sel = new ArrayList<Object>();
-        
-        HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
-        OpEulerKVFS opKVFS = new OpEulerKVFS(mdlDataStructure);
-        OpEulerKEV  opKEV= new OpEulerKEV(mdlDataStructure);
-        OpEulerKF   opKF = new OpEulerKF(mdlDataStructure);
-        Object obj = null;
-        int index;
-        
-        
-        ListIterator<Draw> it_pt = pointsDrawList.listIterator();
-        while(it_pt.hasNext())
-        {
-        	MarkDraw pd = (MarkDraw)it_pt.next();
-            if (pd.isSelected())
-            {
-            	Vertex vert = (Vertex)pd.getRepresents();
-				index = selections.indexOf(pd.getRepresents());
-				selections.remove(index);
-				opKVFS.removeVertex(vert);
-				sel.add(opKVFS.getObjectsRemoved());
-				obj = vert;
-            }
-        } 
-        
-               
-		ListIterator<Draw> it_lns = linesDrawList.listIterator();
-		while(it_lns.hasNext())
-		{
-			LineDraw ld = (LineDraw)it_lns.next();
-			if (ld.isSelected())
-			{
-				Edge edge = (Edge)ld.getRepresents();
-				index = selections.indexOf(ld.getRepresents());
-				selections.remove(index);
-				opKEV.removeEdge(edge);
-				sel.add(opKEV.getObjectsRemoved());
-				obj = edge;
-			}
-		}
-		
-		
-		ListIterator<Draw> it_qds = quadsDrawList.listIterator();
-		while(it_qds.hasNext())
-		{
-			QuadCurveDraw qd = (QuadCurveDraw)it_qds.next();
-			if (qd.isSelected())
-			{
-				Edge edge = (Edge)qd.getRepresents();
-				index = selections.indexOf(qd.getRepresents());
-				selections.remove(index);
-				opKEV.removeEdge(edge);
-				sel.add(opKEV.getObjectsRemoved());
-				obj = edge;
-			}
-		}
-		
-		
-		ListIterator<Draw> it_cbs = cubicsDrawList.listIterator();
-		while(it_cbs.hasNext())
-		{
-			CubicCurveDraw cb = (CubicCurveDraw)it_cbs.next();
-			if (cb.isSelected())
-			{
-				Edge edge = (Edge)cb.getRepresents();
-				index = selections.indexOf(cb.getRepresents());
-				selections.remove(index);
-				opKEV.removeEdge(edge);
-				sel.add(opKEV.getObjectsRemoved());
-				obj = edge;
-			}
-		}
-		
-		
-		ListIterator<Draw> it_cir = circleDrawList.listIterator();
-		while(it_cir.hasNext())
-		{
-			CircleDraw cd = (CircleDraw)it_cir.next();
-			if (cd.isSelected())
-			{
-				Edge edge = (Edge)cd.getRepresents();
-				index = selections.indexOf(cd.getRepresents());
-				selections.remove(index);
-				opKEV.removeEdge(edge);
-				sel.add(opKEV.getObjectsRemoved());
-				obj = edge;
-			}
-		}	
-		
-		
-		ListIterator<Draw> it_arc = arcDrawList.listIterator();
-		while(it_arc.hasNext())
-		{
-			ArcDraw ard = (ArcDraw)it_arc.next();
-			if (ard.isSelected())
-			{
-				Edge edge = (Edge)ard.getRepresents();
-				index = selections.indexOf(ard.getRepresents());
-				selections.remove(index);
-				opKEV.removeEdge(edge);
-				sel.add(opKEV.getObjectsRemoved());
-				obj = edge;
-			}
-		}		
-		
-		
-		ListIterator<Draw> it_fcs = facesDrawList.listIterator();
-		while(it_fcs.hasNext())
-		{
-			AreaGPDraw fd = (AreaGPDraw)it_fcs.next();
-			if (fd.isSelected())
-			{
-				Face face = (Face)fd.getRepresents();
-				index = selections.indexOf(fd.getRepresents());
-				selections.remove(index);
-				opKF.removeFace(face);
-				ArrayList<Face> faceList = new ArrayList<Face>();
-				faceList.add(face);
-				sel.add(faceList);
-				obj = face;
-			}
-		} 		
-
-		this.renumerate(obj);
-		this.compose();
-		return sel;
+		return null;
     }
-    
-    
+        
+
 //  ****************************************************************************
     
     /** Verify if the model already contains one point 2d. */
     public boolean contains(Point2D p2d)
-    {
+    { 
 		return false;
     }
-    
-
+        
 //  ****************************************************************************
     
     /** Verify if the model already contains one point 3d. */
     public boolean contains(IPoint3d p3d)
     { 	
     	IPoint3d pt;
-        PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+        PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
         ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
         while(itr.hasNext())
         {
@@ -1057,7 +925,7 @@ public class PrepGeoController implements Controller {
         		}
         	}
         }// selection vertex 
-       
+        
         if (state.getEdgeViewState().isSelectable())
         {
         	ListIterator<Draw> lns = linesDrawList.listIterator();
@@ -1225,7 +1093,7 @@ public class PrepGeoController implements Controller {
     		}
     	}
     }
-    
+
 //  ****************************************************************************
        
     /** All objects are selected. */
@@ -1239,7 +1107,7 @@ public class PrepGeoController implements Controller {
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		} 
-	
+
 		ListIterator<Draw> it_lns = linesDrawList.listIterator();
 		while(it_lns.hasNext())
 		{
@@ -1369,8 +1237,8 @@ public class PrepGeoController implements Controller {
 			draw.setSelected(true);
 			selections.add(draw.getRepresents());
 		}  
-    }        
-
+    }                
+    
 //  ****************************************************************************
     
     /** Remove the selection marks */
@@ -1383,7 +1251,8 @@ public class PrepGeoController implements Controller {
 			draw = pts.next();
 			draw.setSelected(false);
 		} 
-	
+
+
 		ListIterator<Draw> lns = linesDrawList.listIterator();
 		while(lns.hasNext()) {
 			draw = lns.next();
@@ -1441,24 +1310,6 @@ public class PrepGeoController implements Controller {
     public ArrayList<Object> getSelection()
     {
     	return selections;
-    }
-    
-//  ****************************************************************************
-    
-    /** Return the areaDraw of a face. */
-    public AreaGPDraw getAreaDraw(Face face)
-    {
-    	AreaGPDraw drawObj;
-    	ListIterator<Draw> fcs = this.facesDrawList.listIterator();
-    	while(fcs.hasNext())
-    	{
-    		drawObj = (AreaGPDraw)fcs.next();
-    		if (drawObj.getRepresents().equals(face))
-    		{
-    			return drawObj;
-    		}
-    	}
-		return null;
     }
     
 //  ****************************************************************************
@@ -1641,8 +1492,8 @@ public class PrepGeoController implements Controller {
     }
     
 //	****************************************************************************	
-	
-	/** Return the baricenter variable . */
+		
+	/** Return the barycenter variable . */
 	public Vertex getBarycenter() 
 	{
 		return barycenter;
@@ -1651,7 +1502,7 @@ public class PrepGeoController implements Controller {
 	/** Compute the model barycenter from the vertex list. */
 	public Vertex computeBarycenter() 
 	{
-		PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
+		PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
 		this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
 		return this.barycenter;
 	}
@@ -1661,6 +1512,8 @@ public class PrepGeoController implements Controller {
 	{
 		this.barycenter = barycenter;
 	}
+
+
 
 //  ****************************************************************************
 }// end of this class

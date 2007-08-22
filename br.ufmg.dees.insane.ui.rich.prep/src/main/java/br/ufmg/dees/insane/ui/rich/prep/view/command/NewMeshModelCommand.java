@@ -86,7 +86,7 @@ public class NewMeshModelCommand implements Command {
 
 		// makes the Intenal Interface Mesh
 		InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
-		newIntFrame.setModel(meshModel);
+		newIntFrame.setMeshModel(meshModel);
 		newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
 		newIntFrame.setName("v1");
 

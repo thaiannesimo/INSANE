@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKFMRH;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMEV;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerMVFS;
-import br.ufmg.dees.insane.ui.rich.prep.controller.PrepGeoController;
+import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.OffsetDialog;
@@ -70,7 +70,7 @@ public class OffSetCommand implements Command, Cloneable {
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
-    private PrepGeoController controller;
+    private GeoPrepController controller;
     private HalfEdgePrepModel modelHE;
     private ArrayList<Object> selected = new ArrayList<Object>();
     private Vertex newV1, newV2;
@@ -100,7 +100,7 @@ public class OffSetCommand implements Command, Cloneable {
     	int totalCopies;
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        this.controller = (PrepGeoController)this.intFrame.getView().getController();
+        this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
