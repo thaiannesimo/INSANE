@@ -99,12 +99,11 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 		IMatrix cuu = assembler.getCuu();
 		Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
 		while (it.hasNext()){
-		    assembler.initLoading();
 		    LoadCombination lcomb = it.next();
 		    System.out.println("Solving for Load Combination "+lcomb.getLabel());
 		    sel.setAMatrix(cuu);
 		    sel.setBVector(new IVector(assembler.getSizeOfXu()));
-		    assembler.setLoading(lcomb);
+		    assembler.addLoading(lcomb);
 		    IVector v = assembler.getNp();
 		    sel.addToBVector(v);
 		    sel.addToBVector(assembler.getEp());

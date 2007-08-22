@@ -118,4 +118,14 @@ public interface Step{
      * @see java.util.Observable#addObserver(java.util.Observer)
      */
     public abstract void addObserver(Observer arg0);
+    
+	/**
+	 * @param proportionalLoad the proportionalLoad to set
+	 */
+	public void setProportionalLoad(IVector proportionalLoad);
+
+	/**
+	 * @param constantLoad the constantLoad to set
+	 */
+	public void setConstantLoad(IVector constantLoad);
 }

@@ -30,6 +30,7 @@ import java.util.Observable;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.util.LoadCombination;
 
 
 /** 
@@ -163,6 +164,10 @@ public class EquilibriumPath extends Observable implements Solution, Observer, S
         step.getAssembler().init();
         step.addObserver(this);
     	step.setIterativeStrategy(iteraStrategy[cont]);
+    	
+   	 	this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
+		this.step.setConstantLoad(this.getAssembler().setConstantLoad());
+		
     	do{
     	    iteraStrategy[cont].setStep(step);
     	    step.setLabel(this.currentStep);
@@ -177,6 +182,8 @@ public class EquilibriumPath extends Observable implements Solution, Observer, S
     			step.setTolerance(this.changeTolerance);
     		}
     		else{
+    			LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
+    			step.getAssembler().addLoading(lcomb);
      			step.getAssembler().update();
     			currentStep++;
     		}
@@ -206,6 +213,79 @@ public class EquilibriumPath extends Observable implements Solution, Observer, S
         this.setChanged();
         this.notifyObservers(this);
     }
+    
+//    /** Returns the Cup*Xp of this Assembler FemModel.<p>
+//     * The data is stored in the same order of equations.<br>
+//     *Ex.: CupXp[0] is related to equation -1.
+//     *@return The Cup*Xp of this Assembler FemModel.
+//     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+//     * by web Service - substitution of system.exit)
+//     */
+//     private IVector getCupXp() throws Exception
+//     {
+//     Assembler assembler = this.getAssembler();
+//	 IMatrix Cup = assembler.getCup();
+//	 IVector fed = new IVector(Cup.getNumRow());
+//	 fed.mul(Cup, assembler.getXp());
+//	 fed.negate();
+//	 return (fed);
+//     };
+
+//     /** Returns the PORPORTIONAL Cup*Xp of this Assembler FemModel.<p>
+//      * The data is stored in the same order of equations.<br>
+//      *Ex.: CupXp[0] is related to equation -1.
+//      *@return The Cup*Xp of this Assembler FemModel.
+//     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+//     * by web Service - substitution of system.exit)
+//     * @throws MismatchedSizeException 
+//      */
+//     public void setProportionalLoad() throws MismatchedSizeException, Exception
+//     {
+//     Assembler assembler = this.getAssembler();
+//     IVector efv = new IVector(assembler.getSizeOfXu());
+//     efv.zero();
+//	 LoadCombination lcomb = assembler.getModel().getLoadCombinationsList().get(0);
+//	 Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+//	 while (ite.hasNext()){
+//	     LoadCase lcase = ite.next();
+//	     if (lcase.isIncremental()) {
+//	     assembler.addLoading(lcase);
+//		 efv = assembler.getEp();
+//		 IVector aux = new IVector(assembler.getSizeOfXu());
+//		 aux.sub(assembler.getNp(),this.getCupXp());
+//		 efv.add(aux);
+//	     }
+//	 }
+//	 this.step.setProportionalLoad(efv);	
+//     }
+
+//     /** Returns the CONSTANT Cup*Xp of this Assembler FemModel.<p>
+//      * The data is stored in the same order of equations.<br>
+//      *Ex.: CupXp[0] is related to equation -1.
+//      *@return The Cup*Xp of this Assembler FemModel.
+//     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+//     * by web Service - substitution of system.exit)
+//     * @throws MismatchedSizeException 
+//      */
+//     public void setConstantLoad() throws MismatchedSizeException, Exception
+//     {
+//     Assembler assembler = this.getAssembler();
+//	 IVector efv = new IVector(assembler.getSizeOfXu());
+//	 efv.zero();
+//	 LoadCombination lcomb = assembler.getModel().getLoadCombinationsList().get(0);
+//	 Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+//	 while (ite.hasNext()){
+//	     LoadCase lcase = ite.next();
+//	     if (!lcase.isIncremental()) {
+//	     assembler.addLoading(lcase);
+//		 efv = assembler.getEp();
+//		 IVector aux = new IVector(assembler.getSizeOfXu());
+//		 aux.sub(assembler.getNp(),this.getCupXp());
+//		 efv.add(aux);
+//	     }
+//	 }
+//	 this.step.setConstantLoad(efv);  
+//     }
     
     /** Gets the Unknow Dual Variables for this Assembler FemModel.<p>
      *@return The Ru vector of this Assembler FemModel.

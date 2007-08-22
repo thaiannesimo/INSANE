@@ -790,6 +790,7 @@ public class FemAssembler implements Assembler, Serializable {
 	public void init(){
 		this.femModel.init();
 		this.numberEquations();
+		this.initLoading();
 	}
 	
 	
@@ -885,7 +886,7 @@ public class FemAssembler implements Assembler, Serializable {
 			return equations;
 		};
 		
-		public void setLoading(LoadCombination lc){
+		public void addLoading(LoadCombination lc){
 			Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
 			while (iterator.hasNext()) {
 				LoadCase lcase = iterator.next();
@@ -901,7 +902,7 @@ public class FemAssembler implements Assembler, Serializable {
 			}
 		}
 			 
-		public void addLoading(LoadCase lcase){
+		public void setLoading(LoadCase lcase){
 				HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
 				Set<Node> keys = lmap.keySet();
 				Iterator<Node> iter = keys.iterator();
@@ -924,5 +925,59 @@ public class FemAssembler implements Assembler, Serializable {
 				node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
 			}
 		}
+		
+	    /** Returns the Cup*Xp of this Assembler FemModel.<p>
+	     * The data is stored in the same order of equations.<br>
+	     *Ex.: CupXp[0] is related to equation -1.
+	     *@return The Cup*Xp of this Assembler FemModel.
+	     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	     * by web Service - substitution of system.exit)
+	     */
+	     private IVector getCupXp() throws Exception
+	     {
+		 IMatrix Cup = this.getCup();
+		 IVector fed = new IVector(Cup.getNumRow());
+		 fed.mul(Cup, this.getXp());
+		 fed.negate();
+		 return (fed);
+	     };
+
+	     public IVector setProportionalLoad() throws MismatchedSizeException, Exception
+	     {
+	     IVector efv = new IVector(this.getSizeOfXu());
+	     efv.zero();
+		 LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
+		 Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+		 while (ite.hasNext()){
+		     LoadCase lcase = ite.next();
+		     if (lcase.isIncremental()) {
+		    	 this.setLoading(lcase);
+			 efv = this.getEp();
+			 IVector aux = new IVector(this.getSizeOfXu());
+			 aux.sub(this.getNp(),this.getCupXp());
+			 efv.add(aux);
+		     }
+		 }
+		  return efv;	
+	     }
+
+	     public IVector setConstantLoad() throws MismatchedSizeException, Exception
+	     {
+		 IVector efv = new IVector(this.getSizeOfXu());
+		 efv.zero();
+		 LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
+		 Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+		 while (ite.hasNext()){
+		     LoadCase lcase = ite.next();
+		     if (!lcase.isIncremental()) {
+		    	 this.setLoading(lcase);
+			 efv = this.getEp();
+			 IVector aux = new IVector(this.getSizeOfXu());
+			 aux.sub(this.getNp(),this.getCupXp());
+			 efv.add(aux);
+		     }
+		 }
+		 return efv;  
+	     }
 		
 } // end of FemAssembler

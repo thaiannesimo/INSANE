@@ -181,22 +181,6 @@ public class Node extends IPoint3d implements java.io.Serializable {
       return (PointValues)nodeValues.get(key);
   }
   
-//  /** Returns the node dual variables values for the load case lc.
-//   * @param lc The load case.
-//   * @return The node dual variables point values.
-//   */
-//  public PointValues getNodeDualVariablesValues(String lc) {
-//      return ((PointValues)((HashMap)nodeValues.get(this.DUAL_VARIABLE)).get(lc));
-//  }
-  
-//  /** Returns true if the node has dual variables values for the load case lc.
-//   * @param lc The loadCase of the point values.
-//   * @return True if the node has dual variables values for the load case lc.
-//   */
-//  public boolean nodeDualVariablesValuesContainsLoadCase(String lc) {
-//      return ((HashMap)nodeValues.get(this.DUAL_VARIABLE)).containsKey(lc);
-//  }
-  
   /** Returns true if the node has the point values for the key.
    * @param key The key of the point values.
    * @return True if the node has the point values for the key.
@@ -241,13 +225,6 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	  pv.set(dpv);
       this.setNodeValues(key, pv);
   }
-  
-//  /** Sets a key to the loadsCaseMap of Node Values.
-//   * @param key The key to set the load case.
-//   */
-//  public void setNodeLoadCase(String key, DoublePointValues dpv) {
-//      ((HashMap)nodeValues.get(this.DUAL_VARIABLE)).put(key,dpv);
-//  }
   
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.util.IPoint3d#getCoords()

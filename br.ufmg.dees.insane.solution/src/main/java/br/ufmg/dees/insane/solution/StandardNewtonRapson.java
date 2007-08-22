@@ -26,15 +26,12 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
-import java.util.Iterator;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.LinearEquationSystems;
-import br.ufmg.dees.insane.util.LoadCase;
-import br.ufmg.dees.insane.util.LoadCombination;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
@@ -59,6 +56,8 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
     protected IVector dxq;
     protected IVector p;
     protected IVector r;
+    protected IVector proportionalLoad;
+    protected IVector constantLoad;
     private IMatrix cuu;
     protected IVector f;
     protected IVector unbalancedForce;
@@ -189,7 +188,6 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
 	this.x = this.assembler.getXu();
 	this.initialX=this.x;
 
-	this.assembler.initLoading();
 	this.p = this.getProportionalLoad();
 	this.r.scale(this.loadFactorTotal,p);
 	this.r.add(this.getConstantLoad());
@@ -233,75 +231,75 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
 	this.f=assembler.getFp();
     }
 
-    /** Returns the Cup*Xp of this Assembler FemModel.<p>
-     * The data is stored in the same order of equations.<br>
-     *Ex.: CupXp[0] is related to equation -1.
-     *@return The Cup*Xp of this Assembler FemModel.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-     private IVector getCupXp() throws Exception
-     {
-	 IMatrix Cup = assembler.getCup();
-	 IVector fed = new IVector(Cup.getNumRow());
-	 fed.mul(Cup, assembler.getXp());
-	 fed.negate();
-	 return (fed);
-     };
-
-     /** Returns the PORPORTIONAL Cup*Xp of this Assembler FemModel.<p>
-      * The data is stored in the same order of equations.<br>
-      *Ex.: CupXp[0] is related to equation -1.
-      *@return The Cup*Xp of this Assembler FemModel.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     * @throws MismatchedSizeException 
-      */
-     public IVector getProportionalLoad() throws MismatchedSizeException, Exception
-     {
-     IVector efv = new IVector(this.assembler.getSizeOfXu());
-     efv.zero();
-	 LoadCombination lcomb = this.assembler.getModel().getLoadCombinationsList().get(0);
-	 Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
-	 while (ite.hasNext()){
-	     LoadCase lcase = ite.next();
-	     if (lcase.isIncremental()) {
-	     assembler.addLoading(lcase);
-		 efv = this.assembler.getEp();
-		 IVector aux = new IVector(this.assembler.getSizeOfXu());
-		 aux.sub(this.assembler.getNp(),this.getCupXp());
-		 efv.add(aux);
-	     }
-	 }
-	 return (efv);		
-     }
-
-     /** Returns the CONSTANT Cup*Xp of this Assembler FemModel.<p>
-      * The data is stored in the same order of equations.<br>
-      *Ex.: CupXp[0] is related to equation -1.
-      *@return The Cup*Xp of this Assembler FemModel.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     * @throws MismatchedSizeException 
-      */
-     public IVector getConstantLoad() throws MismatchedSizeException, Exception
-     {
-	 IVector efv = new IVector(this.assembler.getSizeOfXu());
-	 efv.zero();
-	 LoadCombination lcomb = this.assembler.getModel().getLoadCombinationsList().get(0);
-	 Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
-	 while (ite.hasNext()){
-	     LoadCase lcase = ite.next();
-	     if (!lcase.isIncremental()) {
-	     assembler.addLoading(lcase);
-		 efv = this.assembler.getEp();
-		 IVector aux = new IVector(this.assembler.getSizeOfXu());
-		 aux.sub(this.assembler.getNp(),this.getCupXp());
-		 efv.add(aux);
-	     }
-	 }
-	 return (efv);   
-     }
+//    /** Returns the Cup*Xp of this Assembler FemModel.<p>
+//     * The data is stored in the same order of equations.<br>
+//     *Ex.: CupXp[0] is related to equation -1.
+//     *@return The Cup*Xp of this Assembler FemModel.
+//     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+//     * by web Service - substitution of system.exit)
+//     */
+//     private IVector getCupXp() throws Exception
+//     {
+//	 IMatrix Cup = assembler.getCup();
+//	 IVector fed = new IVector(Cup.getNumRow());
+//	 fed.mul(Cup, assembler.getXp());
+//	 fed.negate();
+//	 return (fed);
+//     };
+//
+//     /** Returns the PORPORTIONAL Cup*Xp of this Assembler FemModel.<p>
+//      * The data is stored in the same order of equations.<br>
+//      *Ex.: CupXp[0] is related to equation -1.
+//      *@return The Cup*Xp of this Assembler FemModel.
+//     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+//     * by web Service - substitution of system.exit)
+//     * @throws MismatchedSizeException 
+//      */
+//     public IVector getProportionalLoad() throws MismatchedSizeException, Exception
+//     {
+//     IVector efv = new IVector(this.assembler.getSizeOfXu());
+//     efv.zero();
+//	 LoadCombination lcomb = this.assembler.getModel().getLoadCombinationsList().get(0);
+//	 Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+//	 while (ite.hasNext()){
+//	     LoadCase lcase = ite.next();
+//	     if (lcase.isIncremental()) {
+//	     assembler.addLoading(lcase);
+//		 efv = this.assembler.getEp();
+//		 IVector aux = new IVector(this.assembler.getSizeOfXu());
+//		 aux.sub(this.assembler.getNp(),this.getCupXp());
+//		 efv.add(aux);
+//	     }
+//	 }
+//	 return (efv);		
+//     }
+//
+//     /** Returns the CONSTANT Cup*Xp of this Assembler FemModel.<p>
+//      * The data is stored in the same order of equations.<br>
+//      *Ex.: CupXp[0] is related to equation -1.
+//      *@return The Cup*Xp of this Assembler FemModel.
+//     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+//     * by web Service - substitution of system.exit)
+//     * @throws MismatchedSizeException 
+//      */
+//     public IVector getConstantLoad() throws MismatchedSizeException, Exception
+//     {
+//	 IVector efv = new IVector(this.assembler.getSizeOfXu());
+//	 efv.zero();
+//	 LoadCombination lcomb = this.assembler.getModel().getLoadCombinationsList().get(0);
+//	 Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+//	 while (ite.hasNext()){
+//	     LoadCase lcase = ite.next();
+//	     if (!lcase.isIncremental()) {
+//	     assembler.addLoading(lcase);
+//		 efv = this.assembler.getEp();
+//		 IVector aux = new IVector(this.assembler.getSizeOfXu());
+//		 aux.sub(this.assembler.getNp(),this.getCupXp());
+//		 efv.add(aux);
+//	     }
+//	 }
+//	 return (efv);   
+//     }
 
      /* (non-Javadoc)
       * @see br.ufmg.dees.insane.solution.Step#getLabel()
@@ -362,4 +360,32 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
      public void setLoadFactorTotal(double loadFactorTotal) {
 	 this.loadFactorTotal = loadFactorTotal;
      }
-}
+
+	/**
+	 * @return the proportionalLoad
+	 */
+	public IVector getProportionalLoad() {
+		return proportionalLoad;
+	}
+
+	/**
+	 * @param proportionalLoad the proportionalLoad to set
+	 */
+	public void setProportionalLoad(IVector proportionalLoad) {
+		this.proportionalLoad = proportionalLoad;
+	}
+
+	/**
+	 * @return the constantLoad
+	 */
+	public IVector getConstantLoad() {
+		return constantLoad;
+	}
+
+	/**
+	 * @param constantLoad the constantLoad to set
+	 */
+	public void setConstantLoad(IVector constantLoad) {
+		this.constantLoad = constantLoad;
+	}
+}     
