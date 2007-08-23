@@ -44,6 +44,7 @@ public class DMatrixCommand implements Command {
 
 	
 	private InternalInterfaceLearn parent;
+	
 //*****************************************************************************
 	
     /** Creates new ElmLiberationsCommand */

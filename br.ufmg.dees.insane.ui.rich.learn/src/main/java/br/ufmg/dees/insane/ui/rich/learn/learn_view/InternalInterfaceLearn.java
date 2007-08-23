@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetShowSel
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetBMatrixCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetStrainCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_command.SetDMatrixCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_command.SetStressCommand;
 
 // ****************************************************************************
 /**
@@ -76,7 +77,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setBMatrixCmd = new SetBMatrixCommand(this);
 	private Command setStrainCmd = new SetStrainCommand(this);
 	
-	private Command setDMatrixCmd = new SetDMatrixCommand(this) ;
+	private Command setDMatrixCmd = new SetDMatrixCommand(this);
+	private Command setStressCmd = new SetStressCommand(this);
 	
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
@@ -1390,6 +1392,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	  		btnCMatrix.addActionListener(this);
   
 	  	toolBarStressXStrain.add(btnGetStress);
+	  		btnGetStress.setCommand(setStressCmd);
 	  		btnGetStress.removeListeners();
 	  		btnGetStress.addActionListener(this);
   

@@ -78,7 +78,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		
 		// Menu Stress X Strain
 		{"uiMenuStressXStrain", "Tens\ufffdo X Deforma\ufffd\ufffdo"},
-		{"uiItemCMatrix", "Matriz C"},
+		{"uiItemCMatrix", "Matriz D"},
 		{"uiItemGetStress", "Ver Tens\ufffdo"},
 		{"uiItemStressXStrainHelp", "Atuda Tens\ufffdo X Deforma\ufffd\ufffdo"},
 		

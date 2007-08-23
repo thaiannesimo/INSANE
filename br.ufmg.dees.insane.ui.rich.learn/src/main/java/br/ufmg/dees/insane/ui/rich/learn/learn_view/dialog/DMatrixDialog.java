@@ -62,7 +62,6 @@ public class DMatrixDialog {
 	public DMatrixDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.dlg = new MatrixViewTableDialog("D Matrix",((LearnController)parent.getView().getController()).getElementsSelection().get(0).getAnalysisModel().getNumberOfDualInternalVariables());
-		System.out.println(parent.getAssembler().getModel().getGlobalAnalysisModel().getNumberOfDualInternalVariables());
 		execute();
 	}
 		
@@ -72,9 +71,6 @@ public class DMatrixDialog {
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 
 		IMatrix D = elm.getAnalysisModel().getDualInternalVariableOperator(elm.getDegenerations().get(0).getMaterial().getPs());
-		
-		System.out.println("D col = "+D.getNumCol());
-		System.out.println("D row = "+D.getNumRow());
 		
 		DecimalField[][] dMatrix = new DecimalField[D.getNumRow()][D.getNumCol()];
 		for(int i =0; i< D.getNumRow(); i++){

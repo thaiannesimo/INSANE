@@ -72,7 +72,7 @@ public class MatricialShapeDialog {
     }
 	
 	private void execute(){
-		IMatrix N;
+		
 		ArrayList<Element> sel = ((LearnController) parent.getView().getController()).getElementsSelection();
 		ListIterator<Element> selLI = sel.listIterator();
 		while(selLI.hasNext()){
@@ -93,7 +93,7 @@ public class MatricialShapeDialog {
 				Degeneration deg = ipLI.next();
 				double[] nc = deg.getRepresentation().getNaturalcoords().toDouble();
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-				N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
+				IMatrix N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
 			    
 				DecimalField[][] nMatrix = new DecimalField[N.getNumRow()][N.getNumCol()];
 				for(int i =0; i< N.getNumRow(); i++){

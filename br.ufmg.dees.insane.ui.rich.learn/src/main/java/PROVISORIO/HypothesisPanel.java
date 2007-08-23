@@ -42,7 +42,7 @@ ActionListener, DocumentListener,TableModelListener
   private int ordem;
      
   // paineis com matrizes
-  private  JPanel painel2, painelCentral1,painelCentral2,painelCentral3, painel1,painelI,painelX, painelD,paineltitulo;
+  private  JPanel painel3, painel2, painelCentral1,painelCentral2,painelCentral3, painel1,painelI,painelX,painelX1, painelD,paineltitulo;
        
   public HypothesisPanel(){}
   /** Construtor do painel principal do Frame
@@ -127,6 +127,136 @@ ActionListener, DocumentListener,TableModelListener
 	painelCentral2 = new JPanel();
 	painelCentral2.setLayout(new BorderLayout());
 	painelCentral2.add(painelD, "West"); 
+	
+	
+    //Painel que engloba todos os paineis
+	painelCentral3 =new JPanel();		
+	painelCentral3.setLayout(new BorderLayout());
+	painelCentral3.add(painelCentral1,"West"); // ocupa 2 colunas - 5 linhas	
+	painelCentral3.add(painelX,"Center"); // ocupa 2 colunas - 5 linhas	
+	painelCentral3.add(painelCentral2,"East"); // ocupa 2 colunas - 5 linhas
+	Dimension d = new Dimension();
+	d.width=600;
+	d.height=200;
+
+	
+	
+	JScrollPane pane =new JScrollPane(painelCentral3);
+	pane.setPreferredSize(new Dimension(900,350));
+	pane.setMaximumSize(new Dimension(900,350));
+ 	pane.createHorizontalScrollBar();
+ 	pane.createVerticalScrollBar();
+ 	pane.revalidate();
+ 	pane.repaint();
+	
+	
+	setLayout(new BorderLayout());
+	add(paineltitulo,"North");
+	add(pane,"Center");
+	setPreferredSize(new Dimension(900,350));
+	setMaximumSize(new Dimension(900,350));
+	
+  }// fim de menuPanel-construtor
+  
+  public HypothesisPanel(int w,int h, int o, NewMatrixViewTableDialog dlg2, String Kname, NewMatrixViewTableDialog dlgD ,
+		  String Dname, NewMatrixViewTableDialog dlg1 ,String Pname, NewMatrixViewTableDialog dlg3, String Kname3){
+	  
+  	ordem=o;
+    //K = dlg2;
+    
+        
+//	 Cria painel titulo
+	paineltitulo =new JPanel();	
+	Border titled = BorderFactory.createEtchedBorder();	
+	paineltitulo.setBorder(titled);
+	titulo=new JLabel("                      ELEMENT HYPOTHESIS                                             ");
+	titulo.setFont(new Font("SansSerif",Font.BOLD,14));
+	paineltitulo.add(titulo);
+	
+	// cria o painel do vetor P
+	painel1 = new JPanel();
+	Border etched = BorderFactory.createEtchedBorder();
+	titled = BorderFactory.createTitledBorder(etched, Pname);
+	painel1.setBorder(titled);
+	painel1.setLayout(new BorderLayout());	
+	JPanel spane = new JPanel();
+	spane.setLayout(new BorderLayout());	
+	spane.add(dlg1.getMatrixPanel(), "Center");
+ 	spane.revalidate();
+ 	spane.repaint();
+ 	painel1.add(spane, "Center");
+ 	
+ 	//cria painel igual
+ 	painelI = new JPanel();
+ 	painelI.setLayout(new BorderLayout());	
+ 	painelI.add(new JLabel ("=", SwingConstants.CENTER), "Center");
+ 	painelI.setPreferredSize(new Dimension(50, 250));
+ 	painelI.setMaximumSize(new Dimension(50, 250));
+ 	
+// 	cria painel VEZES
+ 	painelX = new JPanel();
+ 	painelX.setLayout(new BorderLayout());	
+ 	painelX.add(new JLabel ("*", SwingConstants.CENTER), "Center");
+ 	painelX.setPreferredSize(new Dimension(50, 250));
+ 	painelX.setMaximumSize(new Dimension(50, 250));
+ 	
+// 	cria painel VEZES
+ 	painelX1 = new JPanel();
+ 	painelX1.setLayout(new BorderLayout());	
+ 	painelX1.add(new JLabel ("*", SwingConstants.CENTER), "Center");
+ 	painelX1.setPreferredSize(new Dimension(50, 250));
+ 	painelX1.setMaximumSize(new Dimension(50, 250));
+
+//  cria o painel do vetor D
+	painelD = new JPanel();
+	titled = BorderFactory.createTitledBorder(etched, Dname);
+	painelD.setBorder(titled);
+	painelD.setLayout(new BorderLayout());	
+	JPanel spaneD = new JPanel();
+	spaneD.setLayout(new BorderLayout());	
+	spaneD.add(dlgD.getMatrixPanel(), "Center");
+	spaneD.revalidate();
+	spaneD.repaint();
+ 	painelD.add(spaneD, "Center");
+	
+	// Painel para a matriz K
+    painel2=new JPanel();
+ 	titled = BorderFactory.createTitledBorder(etched, Kname);
+ 	painel2.setBorder(titled);
+ 	painel2.setLayout(new BorderLayout());	
+ 	JPanel spaneK = new JPanel();
+ 	spaneK.setLayout(new BorderLayout());	
+ 	spaneK.add(dlg2.getMatrixPanel(), "Center");
+ 	spaneK.revalidate();
+ 	spaneK.repaint();
+ 	painel2.add(spaneK, "Center");
+ 	
+ // Painel para a matriz TERCEITRA
+    painel3=new JPanel();
+ 	titled = BorderFactory.createTitledBorder(etched, Kname3);
+ 	painel3.setBorder(titled);
+ 	painel3.setLayout(new BorderLayout());	
+ 	JPanel spane3 = new JPanel();
+ 	spane3.setLayout(new BorderLayout());	
+ 	spane3.add(dlg3.getMatrixPanel(), "Center");
+ 	spane3.revalidate();
+ 	spane3.repaint();
+ 	painel3.add(spane3, "Center");
+ 	
+// 	Painel que engloba os paineis P = K
+	painelCentral1 = new JPanel();
+	painelCentral1.setLayout(new BorderLayout());
+	painelCentral1.add(painel1, "West"); 
+	painelCentral1.add(painelI, "Center"); 
+	painelCentral1.add(painel2, "East"); 
+	
+ 	
+// 	Painel que engloba os paineis D - F
+	painelCentral2 = new JPanel();
+	painelCentral2.setLayout(new BorderLayout());
+	painelCentral2.add(painelD, "West");
+	painelCentral2.add(painelX1, "Center");
+	painelCentral2.add(painel3, "East");
 	
 	
     //Painel que engloba todos os paineis
