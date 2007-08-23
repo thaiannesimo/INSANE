@@ -27,8 +27,6 @@
 	<module>br.ufmg.dees.insane.model.xfemModel</module>
 	<module>br.ufmg.dees.insane.parser</module>
 	<module>br.ufmg.dees.insane.persistence</module>
-	<module>br.ufmg.dees.insane.prep</module>
-	<module>br.ufmg.dees.insane.reports</module>
 	<module>br.ufmg.dees.insane.shape</module>
 	<module>br.ufmg.dees.insane.solution</module>
 	<module>br.ufmg.dees.insane.ui.rich.full</module>
