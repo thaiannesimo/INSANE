@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.AxisSettingsCommand;
@@ -428,16 +429,13 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	/** Sets the Mesh Model to this Internal Interface. */
 	public void setMeshModel(PrepModel mdl)
 	{
-        ((MeshPrepController)this.view.getController()).setMeshModel(mdl); 
+		//VertexComposer vertexComposer = new VertexComposer(this.view, mdl);
+		
+		MeshPrepController controller = (MeshPrepController)this.view.getController();
+		controller.setMeshModel(mdl); 
+		//controller.clearComposers();
+		//controller.addComposer(vertexComposer);
 	}
-	
-//	****************************************************************************
-
-	/** Gets the Mesh Model associated with this Internal Interface. */
-	public void getMeshModel()
-	{
-        ((MeshPrepController)this.view.getController()).getMeshModel(); 
-	}	
 	
 //	****************************************************************************
 
@@ -445,16 +443,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	public void setFemModel(FemModel mdl)
 	{
         ((MeshPrepController)this.view.getController()).setFemModel(mdl); 
-	}	
+        // >> inserir aqui a inicialização do ArrayList<Composable>.
+	}
 	
-//	****************************************************************************
-
-	/** Gets the Fem Model associated with this Internal Interface. */
-	public void getFemModel()
-	{
-        ((MeshPrepController)this.view.getController()).getFemModel(); 
-	}		
-		
 //  ****************************************************************************
 	
 	/** Returns the current controller.
@@ -472,7 +463,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		
 		this.getView().getDrawingArea().recompose();
 		this.getView().getDrawingArea().repaint();
-		this.getController().getMeshModel().setIsModified(true);
+		
+		MeshPrepModel meshModel = this.getController().getMeshModel();
+		if (meshModel.hasChanged()) { meshModel.setIsModified(true); }
+
 		this.setTitle("<+>  " + this.getController().getMeshModel().getName() + " - " + this.getName());
 	}	
 	
@@ -1231,7 +1225,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
    		return menuElement;
  	 }
  	 
-//   ****************************************************************************
+//   ***************************************************************************
    	
    	/** Updates the state of the menu bar. */
    	public void updateMenuBar()
@@ -1239,7 +1233,14 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
    		this.getMenuMesh().setEnabled(false);
    		this.getMenuNode().setEnabled(true);
    		this.getMenuElement().setEnabled(true);
-   	} 	 
+   	}
+   	
+   	
+   	/** Sets new commands to the itens menus and buttons. */
+   	public void setNewCommands()
+   	{
+
+   	}
   	
 //	****************************************************************************
 //	                             ToolBars   

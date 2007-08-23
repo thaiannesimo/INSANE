@@ -1,11 +1,11 @@
-package br.ufmg.dees.insane.model.prep.eulerOperators;
+package br.ufmg.dees.insane.model.geo.eulerOperators;
 
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 
 /**
  * This class represents the Euler operator KFMRH (Kill Face Make Ring Hole).

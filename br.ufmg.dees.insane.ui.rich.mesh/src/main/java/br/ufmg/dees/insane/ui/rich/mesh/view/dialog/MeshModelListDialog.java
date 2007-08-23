@@ -72,7 +72,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveOnExitCommand;
  * A class representing creation dialog on screen.<br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 13/08/2007
+ * @version 22/08/2007
  */
 public final class MeshModelListDialog extends JDialog implements ActionListener{
 

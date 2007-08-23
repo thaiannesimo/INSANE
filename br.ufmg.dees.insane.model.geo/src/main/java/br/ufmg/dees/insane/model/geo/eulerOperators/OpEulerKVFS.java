@@ -1,21 +1,23 @@
-package br.ufmg.dees.insane.model.prep.eulerOperators;
+package br.ufmg.dees.insane.model.geo.eulerOperators;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 
 /**
- * This class represents the Euler operator KEV (Kill Edge, Vertex).
+ * This class represents the Euler operator KVFS (Kill Vertex, Face, SubdivPlanar).
  * @author Ferreira, Reginaldo
- * @since 19/02/2007
- * @version 16/05/2007
+ * @since 14/02/2007
+ * @version 13/08/2007
  */
-public class OpEulerKEV {
+public class OpEulerKVFS {
 	
 	private HalfEdgePrepModel modelHE;
 	private ArrayList<Object> objectsRemoved;
@@ -24,10 +26,10 @@ public class OpEulerKEV {
 //  Constructor(s)
 //  ****************************************************************************
 
-	/** This operator removes one edge of the model.
+	/** This operator remove one vertex of the model.
 	 * @param mdlHE: the half-edge data structure of the model.
 	 */
-	public OpEulerKEV(HalfEdgePrepModel mdlHE)
+	public OpEulerKVFS(HalfEdgePrepModel mdlHE)
 	{
 		this.modelHE = mdlHE;
 		this.objectsRemoved = new ArrayList<Object>();
@@ -36,32 +38,47 @@ public class OpEulerKEV {
 //  ****************************************************************************
 	
 	/** Removes the vertex from the Planar Subdivision. */
-	public void removeEdge(Edge edge)
+	public void removeVertex(Vertex v)
+	{
+		// verifica se alguma aresta cont�m esse v�rtice
+		Edge edge;
+		ListIterator<Edge> itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		while (itr.hasNext())
+		{
+			edge = itr.next();
+			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
+			{
+				objectsRemoved.add(edge);
+				itr.remove();
+				verifyFacesToRemove(edge);
+			}
+		}
+		objectsRemoved.add(v);
+		modelHE.removeVertexList(v);
+	}
+	
+//  ****************************************************************************
+	
+	/** Verify if some face contains the edge removed and remove it. */
+	private void verifyFacesToRemove(Edge edge)
 	{
 		HalfEdge heL = edge.getLeftHalfEdge();
 		HalfEdge heR = edge.getRightHalfEdge();
 		List<HalfEdge> halfEdgesFace;
 		Face face;
-		ArrayList<Face> facesToRemove = new ArrayList<Face>();
-		
+
 		List<Face> listFace = modelHE.getPlanarSubdivision().getFaceList();
 		for (int i=0; i<listFace.size(); i++)
 		{
 			face = listFace.get(i);
 			halfEdgesFace = new LinkedList<HalfEdge>();
-			halfEdgesFace = modelHE.getFaceHalfEdges(face);
-	        if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )
-	        {
-	        	facesToRemove.add(face);
-	        }
-		}
-		for (int j=0; j<facesToRemove.size(); j++)
-		{
-			objectsRemoved.add(facesToRemove.get(j));
-			modelHE.removeFaceList(facesToRemove.get(j));
-		}
-		objectsRemoved.add(edge);
-		modelHE.removeEdgeList(edge);
+			halfEdgesFace = face.getLoopList().get(0).getHalfEdgeList();
+			if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )
+			{
+				objectsRemoved.add(face);
+				modelHE.removeFaceList(face);
+			}
+		}	
 	}
 	
 //  ****************************************************************************

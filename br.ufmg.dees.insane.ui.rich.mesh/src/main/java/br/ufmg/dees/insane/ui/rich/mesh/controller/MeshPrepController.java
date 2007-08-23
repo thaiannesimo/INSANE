@@ -42,6 +42,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Locale;
 
+import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
@@ -60,16 +61,16 @@ import br.ufmg.dees.insane.draw.QuadCurveDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKEV;
+import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKF;
+import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKEV;
-import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKF;
-import br.ufmg.dees.insane.model.prep.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
@@ -92,6 +93,7 @@ public class MeshPrepController implements Controller {
     private IView view;
     private MeshPrepModel meshModel;
     private FemModel femModel;
+    private ArrayList<Composable> composers;
     private ArrayList<Draw> ctrlptDrawList;
     private ArrayList<Draw> pointsDrawList;
     private ArrayList<Draw> linesDrawList;
@@ -105,18 +107,16 @@ public class MeshPrepController implements Controller {
     private MeshViewState state;
     private GeometricTransformation geoTransform;
 	private Vertex barycenter; 
+	
 
    
 //  ****************************************************************************
     
-    /**
-     * The constructor method xyplot_controller, inicializes IView 
-     * @param vs a IView
-     * @see XYPlotInterface
-     */
+    /** The default constructor. */
     public MeshPrepController(IView vs) 
     {
         this.view = vs;
+        this.composers = new ArrayList<Composable>();
         this.ctrlptDrawList = new ArrayList<Draw>();
         this.pointsDrawList  = new ArrayList<Draw>();
         this.linesDrawList = new ArrayList<Draw>();
@@ -132,24 +132,14 @@ public class MeshPrepController implements Controller {
         this.geoTransform = this.state.getGeoTransform();
     }
     
-   
 //  ****************************************************************************
     
     /** Draw objects. */
-    public void draw(Graphics2D g) {
-
-    	Draw drawObj;
-    	Draw drawLbl;
-        StringDraw label;
-        Object obj;
-        IPoint3d p3d, p1, p2, p3, cen;
-        
-    	DrawingArea da = this.view.getDrawingArea();
-    	da.setBackground(this.view.getViewState().bgcolor);
-    	da.setGridColor(this.view.getViewState().gridColor);
-
+    public void draw(Graphics2D g) 
+    {
     	//----------------------------------------------------------------------
     	// Draw the Axis
+    	Draw drawObj;
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
    	 	drawObj = new AxisDrawPerspective();
    	 	drawObj.setAngle(0);
@@ -158,8 +148,66 @@ public class MeshPrepController implements Controller {
    	 	((AxisDrawPerspective)drawObj).setLabel3("Z");
    	 	drawObj.setLocation(new Point(25,((MeshView)this.view).getDrawingArea().getHeight()-25));
 	 	drawObj.draw(g);
-	
 	 	
+	 	//----------------------------------------------------------------------
+    	// Draw the model elements.
+	 	if (this.getMeshModel() != null)
+	 		{ drawMeshModel(g); }
+	 	else 
+	 		{ drawFemModel(g); }
+    	
+    	//----------------------------------------------------------------------
+    	// Draw the Axis3D at barycenter
+        if (state.getAxisVisible())
+        {
+    		double x, y, z;
+        	double inc = state.getAxisMarkSize();
+        	
+        	if (state.getAxisAtBaricenter())
+        	{
+        		x = this.barycenter.getCoords().x;
+        		y = this.barycenter.getCoords().y;
+        		z = this.barycenter.getCoords().z;
+        	}
+        	else
+        	{
+        		x = state.getAxisXPosition();
+        		y = state.getAxisYPosition();
+        		z = state.getAxisZPosition();
+        	}
+
+        	IPoint3d p1, p2, p3, cen;
+        	cen = new IPoint3d(x, y, z);
+        	p1  = new IPoint3d(x + inc, y, z);
+        	p2  = new IPoint3d(x, y + inc, z);
+        	p3  = new IPoint3d(x, y, z + inc);
+
+        	Point pc =   InquiryView.getPointTransformed(view, cen);
+        	Point pv1 = InquiryView.getPointTransformed(view, p1);
+        	Point pv2 = InquiryView.getPointTransformed(view, p2);
+        	Point pv3 = InquiryView.getPointTransformed(view, p3);
+
+        	AxisDraw3D drawAxis = new AxisDraw3D(pc, pv1, pv2, pv3);
+        	drawAxis.setPenWidth(2.0f);
+        	drawAxis.draw(g);
+        }
+    }
+
+//  ****************************************************************************
+    
+    /** Draw objects to MeshModel. */
+    private void drawMeshModel(Graphics2D g) 
+    {
+    	Draw drawLbl;
+        StringDraw label;
+        Object obj;
+        IPoint3d p3d;
+        
+    	DrawingArea da = this.view.getDrawingArea();
+    	da.setBackground(this.view.getViewState().bgcolor);
+    	da.setGridColor(this.view.getViewState().gridColor);
+
+
 	 	//----------------------------------------------------------------------
 		//Drawing the faces
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -415,55 +463,44 @@ public class MeshPrepController implements Controller {
         		markCtrl.draw(g);
         	}
         }
-        
-        
-    	//----------------------------------------------------------------------
-    	// Draw the Axis3D at barycenter
-        if (state.getAxisVisible())
-        {
-    		double x, y, z;
-        	double inc = state.getAxisMarkSize();
-        	
-        	if (state.getAxisAtBaricenter())
-        	{
-        		x = this.barycenter.getCoords().x;
-        		y = this.barycenter.getCoords().y;
-        		z = this.barycenter.getCoords().z;
-        	}
-        	else
-        	{
-        		x = state.getAxisXPosition();
-        		y = state.getAxisYPosition();
-        		z = state.getAxisZPosition();
-        	}
 
-        	cen = new IPoint3d(x, y, z);
-        	p1  = new IPoint3d(x + inc, y, z);
-        	p2  = new IPoint3d(x, y + inc, z);
-        	p3  = new IPoint3d(x, y, z + inc);
-
-        	Point pc =   InquiryView.getPointTransformed(view, cen);
-        	Point pv1 = InquiryView.getPointTransformed(view, p1);
-        	Point pv2 = InquiryView.getPointTransformed(view, p2);
-        	Point pv3 = InquiryView.getPointTransformed(view, p3);
-
-        	AxisDraw3D drawAxis = new AxisDraw3D(pc, pv1, pv2, pv3);
-        	drawAxis.setPenWidth(2.0f);
-        	drawAxis.draw(g);
-        }
-        
-       
     } // end Draw
+    
+//  ****************************************************************************
+    
+    /** Draw objects to FemModel. */
+    private void drawFemModel(Graphics2D g) 
+    {
+    	
+    }    
 
 //  ****************************************************************************
     
     /** Adds objects in the half-edge model and in a list of drawings */
     public void add(Object obj) {}
+ 
     
 //  ****************************************************************************
     
-    /** Makes drawing objects from model. */
+    /** Makes drawing objects to model. */
     public void compose()
+    {
+	 	if (this.getMeshModel() != null)
+ 			{ composeMeshModel(); }
+	 	else 
+ 			{ composeFemModel(); }
+
+        barycenter = new Vertex();
+        barycenter = this.computeBarycenter();
+        IPoint3d p3d = barycenter.getCoords();
+        this.barycenter.setCoords(InquiryView.getPoint3dTransformed(view, p3d));  
+    }
+    
+    
+//  ****************************************************************************
+    
+    /** Makes drawing objects to the MeshModel. */
+    private void composeMeshModel()
     {
       PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
       Vertex vert;
@@ -582,13 +619,16 @@ public class MeshPrepController implements Controller {
 			  }  
 		  }
       }
-      
-      barycenter = new Vertex();
-      barycenter = this.computeBarycenter();
-      IPoint3d p3d = barycenter.getCoords();
-      this.barycenter.setCoords(InquiryView.getPoint3dTransformed(view, p3d));  
-      
-    }// end Compose
+    }
+    
+    
+//  ****************************************************************************
+    
+    /** Makes drawing objects to the FemModel. */
+    private void composeFemModel()
+    { 
+    	
+    }
     
 //  ****************************************************************************
     
@@ -671,58 +711,57 @@ public class MeshPrepController implements Controller {
 //  ****************************************************************************
     
     /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
-    public void renumerate(Object obj)
-    {
-    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)meshModel.getDataStructure();
-    	int cont;
-    	
-    	
-    	// Renumerate Vertex
-    	if (obj instanceof Vertex)
-    	{
-    		Vertex v;
-    		cont = 1;
-    		ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
-    		while (itrV.hasNext())
-    		{
-    			v = itrV.next();
-    			v.setId("" + cont);
-    			cont++;
-    		}
-    	}
-    		
-    	
-    	// Renumerate Edges
-    	if (obj instanceof Edge)
-    	{
-    		Edge edge;
-    		cont = 1;
-    		ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
-    		while (itrE.hasNext())
-    		{
-    			edge = itrE.next();
-    			edge.setId("" + cont);
-    			edge.getLeftHalfEdge().setId("he" + cont + "L");
-    			edge.getRightHalfEdge().setId("he" + cont + "R");
-    			cont++;
-    		}
-    	}
-    	
-    	// Renumerate Face
-    	if (obj instanceof Face)
-    	{
-    		Face face;
-    		cont = 1;
-    		ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
-    		while (itrF.hasNext())
-    		{
-    			face = itrF.next();
-    			face.setIndex("F" + cont);
-    			cont++;
-    		}
-    	}    	
-
-    }
+//    public void renumerate(Object obj)
+//    {
+//    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)meshModel.getDataStructure();
+//    	int cont;
+//    	
+//    	
+//    	// Renumerate Vertex
+//    	if (obj instanceof Vertex)
+//    	{
+//    		Vertex v;
+//    		cont = 1;
+//    		ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+//    		while (itrV.hasNext())
+//    		{
+//    			v = itrV.next();
+//    			v.setId("" + cont);
+//    			cont++;
+//    		}
+//    	}
+//    		
+//    	
+//    	// Renumerate Edges
+//    	if (obj instanceof Edge)
+//    	{
+//    		Edge edge;
+//    		cont = 1;
+//    		ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+//    		while (itrE.hasNext())
+//    		{
+//    			edge = itrE.next();
+//    			edge.setId("" + cont);
+//    			edge.getLeftHalfEdge().setId("he" + cont + "L");
+//    			edge.getRightHalfEdge().setId("he" + cont + "R");
+//    			cont++;
+//    		}
+//    	}
+//    	
+//    	// Renumerate Face
+//    	if (obj instanceof Face)
+//    	{
+//    		Face face;
+//    		cont = 1;
+//    		ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+//    		while (itrF.hasNext())
+//    		{
+//    			face = itrF.next();
+//    			face.setIndex("F" + cont);
+//    			cont++;
+//    		}
+//    	}    	
+//    }
     
 //  ****************************************************************************  
     
@@ -749,7 +788,7 @@ public class MeshPrepController implements Controller {
         	Op3.removeFace((Face)obj);
     	}
     	
-    	this.renumerate(obj);
+    	//this.renumerate(obj);
     	this.compose();
     }
     
@@ -1490,6 +1529,42 @@ public class MeshPrepController implements Controller {
             da.setZoom(r);
         }
     }
+
+//	****************************************************************************
+    
+	/** Sets an ArrayList of Composable.
+	 * @param composers
+	 */
+	public void setComposers(ArrayList<Composable> composers) 
+	{
+		this.composers = composers;
+	}   
+	
+//	****************************************************************************
+	
+	/** Adds a composer to de composers list.
+	 * @param c
+	 */
+	public void addComposer(Composable c)
+	{
+		this.composers.add(c);
+	}
+		
+//	****************************************************************************
+	
+	/** Return the composers list. */
+	public ArrayList<Composable> getComposers() 
+	{
+		return composers;
+	}
+	
+//	****************************************************************************
+	
+	/** Clear the composer list. */
+	public void clearComposers() 
+	{
+		this.composers.clear();
+	}	
     
 //	****************************************************************************	
 		

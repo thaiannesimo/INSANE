@@ -21,7 +21,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 08/03/2007
- * @version 14/07/2007
+ * @version 22/08/2007
  */
 public class DivideEdgesDialog extends JDialog implements ActionListener {
 

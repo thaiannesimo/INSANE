@@ -1,7 +1,7 @@
-package br.ufmg.dees.insane.model.prep.eulerOperators;
+package br.ufmg.dees.insane.model.geo.eulerOperators;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
 
 /**
  * This class represents the Euler operator KF (KillFace).

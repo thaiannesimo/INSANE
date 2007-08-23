@@ -25,9 +25,9 @@ import javax.swing.SwingConstants;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
-/**
+/** A class representing a dialog to settings.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since 30/03/2007
+ * @since 22/08/2007
  */ 
 public class SettingsDialog extends JDialog implements ActionListener {
 

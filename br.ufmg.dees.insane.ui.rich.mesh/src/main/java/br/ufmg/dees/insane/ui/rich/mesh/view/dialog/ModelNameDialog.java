@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.model.prep.PrepModel;
 /** A dialog to read the model name <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since november 2006
- * @version 17/08/2007
+ * @version 22/08/2007
  */
 public class ModelNameDialog extends JDialog implements ActionListener{    
         

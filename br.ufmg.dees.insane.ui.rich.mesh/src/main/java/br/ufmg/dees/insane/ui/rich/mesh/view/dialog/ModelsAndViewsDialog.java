@@ -73,7 +73,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveOnExitCommand;
  * A class representing a dialog to show the models and views.<br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 03/08/2007
+ * @version 22/08/2007
  */
 public final class ModelsAndViewsDialog extends JDialog implements ActionListener{
 

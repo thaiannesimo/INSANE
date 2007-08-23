@@ -90,8 +90,7 @@ public class TransformToFemCommand implements Command {
         	FemModel femModel = new FemModel();
         	femModel.setGlobalAnalysisModel(dlg.getAnalysisModel());
         	femModel.add(dlg.getAnalysisModel());
-        	femModel.addObserver(intFrame);
-
+        	
         	// Transforming each Vertex in a Node.
         	for (int i=0; i<meshPlnSub.getVertexList().size(); i++)
         	{
@@ -115,8 +114,16 @@ public class TransformToFemCommand implements Command {
         		femModel.add(elem);
         	}
 
-        	// Adding the FemModel to view
+        	// Setting the FemModel to the view/controller.
         	intFrame.setFemModel(femModel);
+        	
+        	// Adding observer and updating the model
+        	femModel.addObserver(intFrame);
+        	try {
+				femModel.update();
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
 
         	// Finalizing this command.
         	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();

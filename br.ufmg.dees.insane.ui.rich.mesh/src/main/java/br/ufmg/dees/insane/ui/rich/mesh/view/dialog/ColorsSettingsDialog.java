@@ -1,9 +1,3 @@
-/**
- * Criado em 14/07/2005
- * Revisado em 20/04/2007
- * @author Reginaldo Lopes Ferreira
- */
-
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -26,14 +20,14 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
 /**
  * A dialog to set the colors.  <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 01/06/2007
- * @version 29/06/2007
+ * @version 22/08/2007
  */
 public class ColorsSettingsDialog extends JDialog implements ActionListener{    
         
@@ -45,7 +39,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
     private JButton btn_Close;
     private Container container;
     private InsaneInterface frame;
-    private InternalInterfaceMesh intFrame;
+    private InternalInterface intFrame;
     private ResourceBundle bundle;
     private MeshViewState state;
     private String dlgColorTitle;
@@ -59,7 +53,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
     /** The default Constructor. */
     public ColorsSettingsDialog(JInternalFrame parent)
     {
-    	this.intFrame = (InternalInterfaceMesh)parent;
+    	this.intFrame = (InternalInterface)parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.state = (MeshViewState)this.intFrame.getView().getViewState();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());

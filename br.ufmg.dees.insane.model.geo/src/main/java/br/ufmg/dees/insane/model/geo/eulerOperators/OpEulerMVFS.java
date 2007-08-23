@@ -1,11 +1,11 @@
-package br.ufmg.dees.insane.model.prep.eulerOperators;
+package br.ufmg.dees.insane.model.geo.eulerOperators;
 
 import java.awt.geom.Point2D;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.HalfEdgePrepModel;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**

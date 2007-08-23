@@ -148,7 +148,7 @@ public class SaveFileCommand implements Command {
     		// Informs the model that its file exists
     		model.setHasFile(true);
 
-    		// Informs the model that its file exists
+    		// Informs the model that its changes was saved.
     		model.setIsModified(false);
 
     		// Sets the model's path

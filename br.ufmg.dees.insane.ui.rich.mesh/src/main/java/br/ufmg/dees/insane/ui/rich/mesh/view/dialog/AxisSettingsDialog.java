@@ -1,9 +1,3 @@
-/**
- * Criado em 14/07/2005
- * Revisado em 20/04/2007
- * @author Reginaldo Lopes Ferreira
- */
-
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -29,15 +23,14 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
-/**
- * A dialog to Mirror Commnad  <br>
+/** A dialog to set the local axis.  <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 01/06/2007
- * @version 01/05/2007
+ * @version 22/08/2007
  */
 public class AxisSettingsDialog extends JDialog implements ActionListener{    
         
@@ -52,7 +45,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     private int option_Button = CANCEL_OPTION;
     private Container container;
     private InsaneInterface frame;
-    private InternalInterfaceMesh intFrame;
+    private InternalInterface intFrame;
     private ResourceBundle bundle;
     private MeshViewState state;
     private JCheckBox chk_Visible, chk_Baricenter;
@@ -68,7 +61,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     /** The default Constructor. */
     public AxisSettingsDialog(JInternalFrame parent)
     {
-    	this.intFrame = (InternalInterfaceMesh)parent;
+    	this.intFrame = (InternalInterface)parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.state = (MeshViewState)this.intFrame.getView().getViewState();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
@@ -280,7 +273,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     {
     	if (chk_Baricenter.isSelected())
     	{
-    		IPoint3d p3d = intFrame.getController().computeBarycenter().getCoords();
+    		IPoint3d p3d = intFrame.getView().getController().computeBarycenter().getCoords();
     		txtf_CoordX.setEnabled(false);
     		txtf_CoordY.setEnabled(false);
     		txtf_CoordZ.setEnabled(false);
