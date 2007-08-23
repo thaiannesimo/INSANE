@@ -50,7 +50,10 @@ public class LinearCubic1DCart extends Shape1DCart {
      */
 	public IVector getShapeFunction(double[] g, IMatrix cN) {
 		double l = this.getLenght(cN);
-		double a = g[0];
+		double a = 0;
+		if (g[0]== 1) {
+			a = l;
+		}
 		IVector n = new IVector(6);
 		double n0 = 1-(a/l);
 		double n1 = (2*a*a*a - 3*a*a*l + l*l*l) / (l*l*l);
@@ -72,7 +75,10 @@ public class LinearCubic1DCart extends Shape1DCart {
      */
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 		double l = this.getLenght(cN);
-		double a = g[0];
+		double a = 0;
+		if (g[0]== 1) {
+			a = l;
+		}
 		IMatrix n = new IMatrix(6, 1);
         double n0 = -1/l;
         double n1 = (6*a*a - 6*a*l) / (l*l*l);
@@ -95,7 +101,10 @@ public class LinearCubic1DCart extends Shape1DCart {
      */
     public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
     	double l = this.getLenght(cN);
-    	double a = g[0];
+    	double a = 0;
+		if (g[0]== 1) {
+			a = l;
+		}
     	IMatrix n = new IMatrix(6, 1);
 		double n0 = -1/l;
 		double n1 = (12*a - 6*l) / (l*l*l);

@@ -50,9 +50,13 @@ public class Linear1DCart extends Shape1DCart {
      */
 	public IVector getShapeFunction(double[] g, IMatrix cN) {
 		double length = this.getLenght(cN);
+		double a = 0;
+		if (g[0]== 1) {
+			a = length;
+		}
 		IVector n = new IVector(2);
-		n.setElement(0, 1-(g[0] / length));
-		n.setElement(1, g[0] / length);
+		n.setElement(0, 1-(a / length));
+		n.setElement(1, a / length);
 		return (n);
 	}
 	

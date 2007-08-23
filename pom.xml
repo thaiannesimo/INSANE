@@ -20,7 +20,6 @@
 	<module>br.ufmg.dees.insane.images</module>
 	<module>br.ufmg.dees.insane.langPack</module>
 	<module>br.ufmg.dees.insane.materialMedia</module>
-	<module>br.ufmg.dees.insane.model.disc</module>
 	<module>br.ufmg.dees.insane.model.femModel</module>
 	<module>br.ufmg.dees.insane.model.geo</module>
 	<module>br.ufmg.dees.insane.model.postp</module>

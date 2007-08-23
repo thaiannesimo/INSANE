@@ -188,7 +188,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		mat.setElement(1, 2, 6.0*ei/l2);
 		mat.setElement(1, 4, -12.0*ei/l3);
 		mat.setElement(1, 5, 6.0*ei/l2);
-		mat.setElement(2, 2, 4.0*ei/1);
+		mat.setElement(2, 2, 4.0*ei/l);
 		mat.setElement(2, 4, -6.0*ei/l2);
 		mat.setElement(2, 5, 2.0*ei/l);
 		mat.setElement(3, 3, ea/l);
