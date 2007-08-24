@@ -70,7 +70,7 @@ import br.ufmg.dees.insane.commons.command.UndoCommand;
 public class InsaneInterface extends Interface {
 
 	private static final long serialVersionUID = 1L;
-		
+
 	//Commands
 	private Command englishCmd = new SetToEnglishCommand(this);
 	private Command portugueseCmd = new SetToPortugueseCommand(this);
@@ -110,14 +110,14 @@ public class InsaneInterface extends Interface {
 
 	// ToolBars
 	//Add toolbars here
-	
+
 	// Componentes JavaHelp
 	private HelpSet helpset;
 	private HelpBroker helpBroker;
-	
+
 	//Status bar
 	private StatusBar status = new StatusBar(this);
-	
+
 	/**
 	 * The constructor method. <br>
 	 * Calls the init() method throwing an exception.
@@ -139,12 +139,10 @@ public class InsaneInterface extends Interface {
 	 *  Sets Panels, components and provides a window listener.
 	 */
 	private void init() throws Exception {
-
 		this.setFonts();
 		this.setTitle("INSANE " + this.getProperties().getVersion());
 		this.setResizable(true);
-		this.setSize(Toolkit.getDefaultToolkit().getScreenSize().width - 100, Toolkit.getDefaultToolkit().getScreenSize().height-100);
-		this.setSize(new Dimension(800, 640));
+		this.setSize(Toolkit.getDefaultToolkit().getScreenSize().width, Toolkit.getDefaultToolkit().getScreenSize().height);
 		this.setExtendedState(Frame.MAXIMIZED_BOTH);
 
 		this.getContentPane().setLayout(new BorderLayout());
@@ -172,11 +170,11 @@ public class InsaneInterface extends Interface {
 		this.getContentPane().add(toolPanelE, BorderLayout.EAST);
 		this.getContentPane().add(toolPanelW, BorderLayout.WEST);
 		this.getContentPane().add(status, BorderLayout.SOUTH);
-		
+
 		this.getContentPane().add(desktop, BorderLayout.CENTER);
-		
+
 		this.addInterfaceComponent(status);
-		
+
 		this.setAllLabels();
 	}
 
@@ -198,14 +196,14 @@ public class InsaneInterface extends Interface {
 		toolPanelN.removeAll();
 		toolPanelN.setLayout(new BoxLayout(toolPanelN, BoxLayout.LINE_AXIS));
 		toolPanelN.setPreferredSize(new Dimension(100,35));
-		
+
 		// Makes the East Toolbar
-        toolPanelE.removeAll();
+		toolPanelE.removeAll();
 		toolPanelE.setLayout(new BoxLayout(toolPanelE, BoxLayout.Y_AXIS));
 		toolPanelE.setPreferredSize(new Dimension(35,100));
-        
-        // Makes the West Toolbar
-        toolPanelW.removeAll();
+
+		// Makes the West Toolbar
+		toolPanelW.removeAll();
 		toolPanelW.setLayout(new BoxLayout(toolPanelW, BoxLayout.Y_AXIS));
 		toolPanelW.setPreferredSize(new Dimension(35,100));
 
@@ -216,22 +214,19 @@ public class InsaneInterface extends Interface {
 		desktop.updateUI();
 		this.repaint();
 	}
-	
+
 	/** Returns the cmdUndo. */
-	public UndoCommand getUndoCmd()
-	{
+	public UndoCommand getUndoCmd(){
 		return this.cmdUndo;
 	}
-	
+
 	/** Returns the cmdRedo. */
-	public RedoCommand getRedoCmd()
-	{
+	public RedoCommand getRedoCmd(){
 		return this.cmdRedo;
 	}
-	
+
 	/** Return the last command executed. */
-	public Command getLastCommand()
-	{
+	public Command getLastCommand(){
 		return this.cmdUndo.getLast();
 	}	
 
@@ -239,31 +234,27 @@ public class InsaneInterface extends Interface {
 	 * @param cmd a the desired command
 	 **/
 	@Override
-	public void addToUndo(Command cmd)
-	{
-        cmdUndo.add(cmd);
+	public void addToUndo(Command cmd){
+		cmdUndo.add(cmd);
 	}
 
 	/** Adds a Command to the redoList.
 	 * @param cmd a the desired command
 	 */
 	@Override
-	public void addToRedo(Command cmd)
-	{
+	public void addToRedo(Command cmd){
 		cmdRedo.add(cmd);
 	}
 
 	/** Disables the redo command.*/
 	@Override
-	public void nothingToRedo() 
-	{
+	public void nothingToRedo() {
 		cmdRedo.clear();
 	}
 
 	/** Disables the undo command.*/
 	@Override
-	public void nothingToUndo()
-	{
+	public void nothingToUndo(){
 		cmdUndo.clear();
 	}
 
@@ -285,7 +276,7 @@ public class InsaneInterface extends Interface {
 	public void addOutputText(String str) {
 		this.status.addText(str);
 	}
-	
+
 	/**
 	 * Returns the status bar.
 	 * @return The status bar
@@ -293,7 +284,7 @@ public class InsaneInterface extends Interface {
 	public StatusBar getStatusBar() {
 		return this.status;
 	}
-	
+
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addMenu(java.util.ArrayList)
@@ -312,7 +303,7 @@ public class InsaneInterface extends Interface {
 		menuBar.repaint();
 		this.repaint();
 	}
-	
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addMenu(javax.swing.JMenu)
 	 */
@@ -322,7 +313,7 @@ public class InsaneInterface extends Interface {
 		menuBar.repaint();
 		this.repaint();
 	}
-	
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(java.util.ArrayList)
 	 */
@@ -338,7 +329,7 @@ public class InsaneInterface extends Interface {
 		toolPanelN.repaint();
 		this.repaint();
 	}
-	
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(javax.swing.JToolBar)
 	 */
@@ -348,7 +339,7 @@ public class InsaneInterface extends Interface {
 		toolPanelN.add(tb);
 		this.repaint();
 	}
-	
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(java.util.ArrayList, int)
 	 */
@@ -361,26 +352,26 @@ public class InsaneInterface extends Interface {
 		else if (position == InsaneConstants.TOOLBAR_EAST) {
 			toolPanelE.removeAll();
 			toolPanelE.setLayout(new BoxLayout(toolPanelE, BoxLayout.Y_AXIS));
-	        for (JToolBar tb : tbs) {
-	        	tb.setOrientation(SwingConstants.VERTICAL);
+			for (JToolBar tb : tbs) {
+				tb.setOrientation(SwingConstants.VERTICAL);
 				toolPanelE.add(tb);
 			}
-	        toolPanelE.updateUI();
-	        toolPanelE.repaint();
+			toolPanelE.updateUI();
+			toolPanelE.repaint();
 		}
 		else if (position == InsaneConstants.TOOLBAR_WEST) {
 			toolPanelW.removeAll();
 			toolPanelW.setLayout(new BoxLayout(toolPanelW, BoxLayout.Y_AXIS));
-	        for (JToolBar tb : tbs) {
-	        	tb.setOrientation(SwingConstants.VERTICAL);
-	        	toolPanelW.add(tb);
+			for (JToolBar tb : tbs) {
+				tb.setOrientation(SwingConstants.VERTICAL);
+				toolPanelW.add(tb);
 			}
-	        toolPanelW.updateUI();
-	        toolPanelW.repaint();
+			toolPanelW.updateUI();
+			toolPanelW.repaint();
 		}
 		this.repaint();
 	}
-    
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#addToolbar(javax.swing.JToolBar, int)
 	 */
@@ -395,18 +386,18 @@ public class InsaneInterface extends Interface {
 		}
 		else if (position == InsaneConstants.TOOLBAR_WEST) {
 			tb.setOrientation(SwingConstants.VERTICAL);
-	        toolPanelW.add(tb);
+			toolPanelW.add(tb);
 		}
 		this.repaint();
 	}
-	
+
 	public void setHelp(String helpSetName) {
 		// Finds the HelpSet file
 		ClassLoader loader = InsaneInterface.class.getClassLoader();
 		try {
 			URL url = HelpSet.findHelpSet(loader, helpSetName, currentLocale);
 			helpset = new HelpSet(loader, url);
-			
+
 		} catch (Exception e) {
 			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", currentLocale);
 			this.addOutputText("HelpSet " + helpSetName + " " + bundle.getString("gNotFound"));
@@ -416,28 +407,28 @@ public class InsaneInterface extends Interface {
 		// Sets the font and size
 		helpBroker.setFont(UIManager.getFont("Courier"));
 	}
-	
+
 	/**
 	 * Shows its InsaneInterface's help
 	 */
 	public void showHelp(){
 		helpBroker.setDisplayed(true);
 	}
-	
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#setAllLabels()
 	 */
 	@Override
 	public void setAllLabels(){
-		
+
 		this.setHelp("br/ufmg/dees/insane/help/helpset.hs");
-		
+
 		for (InterfaceComponent ic : this.getInterfaceComponents()) {
 			ic.setAllLabels(this.currentLocale);
 		}
-		
+
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", currentLocale);
-		
+
 		// Menu itens
 		menuLanguages.setMnemonic(Integer.parseInt(bundle.getString("mneLanguageS")));
 		menuLanguages.setText(bundle.getString("mLanguageS"));
@@ -471,114 +462,114 @@ public class InsaneInterface extends Interface {
 
 		this.repaint();
 	}
-	
+
 	/** 
 	 * Makes the Help menu with its components.
 	 * @return The Help menu 
 	 */
 	private JMenu initMenuFile() {
-		
+
 		menuFile.removeAll();
-		
+
 		menuFile.add(itemNew);
 		menuFile.addActionListener(this);
 		menuFile.setMnemonic(KeyEvent.VK_F);
-		
+
 		itemNew.removeListeners();
 		itemNew.addActionListener(this);
 		itemNew.setMnemonic(KeyEvent.VK_N);
-		
+
 		//Setting menu Open
 		menuOpen.add(itemOpenGeometry);
 		itemOpenGeometry.removeListeners();
 		itemOpenGeometry.addActionListener(this);
 		itemOpenGeometry.setMnemonic(KeyEvent.VK_G);
-		
+
 		menuOpen.add(itemOpenMesh);
 		itemOpenMesh.removeListeners();
 		itemOpenMesh.addActionListener(this);
 		itemOpenMesh.setMnemonic(KeyEvent.VK_M);
-		
+
 		menuOpen.add(itemOpenSolution);
 		itemOpenSolution.removeListeners();
 		itemOpenSolution.addActionListener(this);
 		itemOpenSolution.setMnemonic(KeyEvent.VK_T);
-		
+
 		menuOpen.add(itemOpenResults);
 		itemOpenResults.removeListeners();
 		itemOpenResults.addActionListener(this);
 		itemOpenResults.setMnemonic(KeyEvent.VK_R);
-		
+
 		menuFile.add(menuOpen);
 		menuOpen.addActionListener(this);
 		menuOpen.setMnemonic(KeyEvent.VK_O);
-		
+
 		menuFile.add(itemSave);
 		itemSave.removeListeners();
 		itemSave.addActionListener(this);
 		itemSave.setMnemonic(KeyEvent.VK_S);
-		
+
 		menuFile.add(itemSaveAs);
 		itemSaveAs.removeListeners();
 		itemSaveAs.addActionListener(this);
 		itemSaveAs.setMnemonic(KeyEvent.VK_A);
-		
+
 		menuFile.addSeparator();
-		
+
 		menuImport.add(itemFemBinaryFiles);
 		itemFemBinaryFiles.addActionListener(this);
 		itemFemBinaryFiles.setMnemonic(KeyEvent.VK_F);
-		
+
 		menuImport.add(itemPostpXMLFiles);
 		itemPostpXMLFiles.addActionListener(this);
 		itemPostpXMLFiles.setMnemonic(KeyEvent.VK_P);
-		
+
 		menuLoad.add(itemLoadFemBinFiles);
 		itemLoadFemBinFiles.addActionListener(this);
 		itemLoadFemBinFiles.setMnemonic(KeyEvent.VK_T);
-		
+
 		menuLoad.add(itemLoadPostpXMLFile);
 		itemLoadPostpXMLFile.addActionListener(this);
 		itemLoadPostpXMLFile.setMnemonic(KeyEvent.VK_U);
-		
+
 		menuFile.add(menuImport);
 		menuFile.addActionListener(this);
 		menuFile.setMnemonic(KeyEvent.VK_I);
-		
+
 		menuFile.add(menuLoad);
 		menuFile.addActionListener(this);
 		menuFile.setMnemonic(KeyEvent.VK_L);
-		
+
 		menuFile.addSeparator();
-		
+
 		menuFile.add(itemPostpModelList);
 		itemPostpModelList.removeListeners();
 		itemPostpModelList.addActionListener(this);
 		itemPostpModelList.setMnemonic(KeyEvent.VK_M);
-		
+
 		menuFile.addSeparator();
-		
+
 		menuFile.add(itemClose);
 		itemClose.removeListeners();
 		itemClose.addActionListener(this);
 		itemClose.setMnemonic(KeyEvent.VK_W);
-		
+
 		menuFile.addSeparator();
-		
+
 		menuFile.add(itemExit);
 		itemExit.removeListeners();
 		itemExit.addActionListener(this);
 		itemExit.setMnemonic(KeyEvent.VK_X);
-		
+
 		return menuFile;
 	}
-	
+
 	/** 
 	 * Makes the Help menu with its components.
 	 * @return The Help menu 
 	 */
 	private JMenu initMenuHelp() {
-		
+
 		menuHelp.add(itemHelpTopics);
 		itemHelpTopics.setCommand(helpTopicsCmd);
 		itemHelpTopics.addActionListener(this);
@@ -597,9 +588,9 @@ public class InsaneInterface extends Interface {
 		menuLanguages.add(itemPortuguese);
 
 		menuHelp.add(menuLanguages);
-		
+
 		menuHelp.addSeparator();
-		
+
 		menuHelp.add(itemBugReport);
 		itemBugReport.setCommand(bugReportCmd);
 		itemBugReport.addActionListener(this);
@@ -610,7 +601,7 @@ public class InsaneInterface extends Interface {
 
 		return menuHelp;
 	}
-		
+
 	/**
 	 * Returns the Help menu
 	 * @return the Help menu
@@ -634,7 +625,7 @@ public class InsaneInterface extends Interface {
 	public JMenu getMenuOpen() {
 		return menuOpen;
 	}
-	
+
 	/**
 	 * Returns the itemClose CmdMenu
 	 * @return the itemClose CmdMenu
@@ -658,7 +649,7 @@ public class InsaneInterface extends Interface {
 	public CmdMenu getItemNew() {
 		return itemNew;
 	}
-		
+
 
 	/**
 	 * Returns the itemNew CmdMenu
@@ -747,6 +738,6 @@ public class InsaneInterface extends Interface {
 	public void setItemPostpModelList(CmdMenu itemPostpModelList) {
 		this.itemPostpModelList = itemPostpModelList;
 	}
-	
-//  ****************************************************************************	
+
+//	****************************************************************************	
 }// end class
