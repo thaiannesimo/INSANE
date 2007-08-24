@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.CrackGrowthDirectionLaw;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.NonLocalPrincipalStressDirection;

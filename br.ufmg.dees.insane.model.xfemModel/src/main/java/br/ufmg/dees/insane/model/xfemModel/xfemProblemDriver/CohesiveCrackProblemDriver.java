@@ -14,7 +14,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
-import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ParametricPhysicallyNonLinearSolidMech;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentFunction.EnrichmentFunction;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;

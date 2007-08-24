@@ -1,6 +1,5 @@
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 //*****************************************************************************

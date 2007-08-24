@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;

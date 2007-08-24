@@ -32,7 +32,6 @@ package br.ufmg.dees.insane.commons.command;
 import java.awt.geom.Rectangle2D;
 import java.util.ResourceBundle;
 
-import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 

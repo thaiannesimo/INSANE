@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.analysisModel.MZCKirchhoffPlate;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
-import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.shape.MZC;
 import br.ufmg.dees.insane.util.IMatrix;
