@@ -26,8 +26,10 @@
 package br.ufmg.dees.insane.model.femModel.loads;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
@@ -37,9 +39,11 @@ public class Loading implements Serializable{
     
     private String label;
     private HashMap<Node, PointValues> nodalValues;
+    private HashMap<Element, ArrayList<Object>> elmValues;
     
     public Loading() {
 		this.nodalValues = new HashMap<Node, PointValues>(2);
+		this.elmValues = new HashMap<Element, ArrayList<Object>>(2);
 	}
 
 	/**
@@ -82,7 +86,7 @@ public class Loading implements Serializable{
     
     /** Returns true if the nodalValues has the node as key.
      * @param key A node.
-     * @return True if the node has the node as key.
+     * @return True if the map has the node as key.
      */
     public boolean nodalValuesContainsKey(Node key) {
         return nodalValues.containsKey(key);
@@ -94,6 +98,38 @@ public class Loading implements Serializable{
      */
     public void setNodalValues(Node key, PointValues pv) {
         this.nodalValues.put(key, pv);
+    }
+    
+    /**
+	 * The method set the field elmValues from the parameter elmValues.
+	 * @param elmValues  The elmValues to set.
+	 */
+	public void setElmValues(HashMap<Element, ArrayList<Object>> elmValues) {
+		this.elmValues = elmValues;
+	}
+    
+    /** Returns the element value.
+     * @param key An element.
+     * @return The corresponding object.
+     */
+    public Object getElmValues(Element key) {
+        return elmValues.get(key);
+    }
+    
+    /** Returns true if the elmValues has the element as key.
+     * @param key An element.
+     * @return True if the map has the element as key.
+     */
+    public boolean elmValuesContainsKey(Element key) {
+        return elmValues.containsKey(key);
+    }
+    
+    /** Sets a point value at a key of elmValues.
+     * @param key An element.
+     * @param pv The element point values to set.
+     */
+    public void setElmValues(Element key, ArrayList<Object> obj) {
+        this.elmValues.put(key, obj);
     }
     
 }

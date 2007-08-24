@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
-import br.ufmg.dees.insane.model.femModel.loads.ElementForce;
-import br.ufmg.dees.insane.model.femModel.loads.PointForce;
+import br.ufmg.dees.insane.model.femModel.loads.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.loads.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.shape.Shape1DCart;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -254,15 +254,16 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		IMatrix n2;
 		
 		//Calculating equivalent forces for elmPointForces
-		PointForce elmPF;
-		ListIterator<PointForce> elmPFs = ((ArrayList<PointForce>)elm.getElementValues().get(FrameElement.ELM_POINT_FORCES)).listIterator();
+		PointLoad elmPF;
+		ListIterator<PointLoad> elmPFs = ((ArrayList<PointLoad>)elm.getElementValues().get(FrameElement.ELM_POINT_FORCES)).listIterator();
 		while (elmPFs.hasNext()) {
 			elmPF = elmPFs.next();
 			
 			//Setting the values for vector a: (fe = N * a)
 			for (int i=0; i<ndfByNode; i++) {
-				double scale = elmPF.getLoadCase().getFactor();
-				a.setElement(i, elmPF.getForce(i)*scale);
+				//double scale = elmPF.getLoadCase().getFactor();
+				//a.setElement(i, elmPF.getLoad(i)*scale);
+				a.setElement(i, elmPF.getLoad(i));
 			}
 			
 			v1 = shp.getShapeFunction(null, cn);
@@ -275,20 +276,22 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		
 		//Calculating equivalent forces for elementForces
 		a.zero();
-		ElementForce bf;
-		PointForce pf1;
-		PointForce pf2;
-		ListIterator<ElementForce> bfs = ((ArrayList)elm.getElementValues().get(FrameElement.ELM_LINE_FORCES)).listIterator();
+		ElementLoad bf;
+		PointLoad pf1;
+		PointLoad pf2;
+		ListIterator<ElementLoad> bfs = ((ArrayList)elm.getElementValues().get(FrameElement.ELM_LINE_FORCES)).listIterator();
 		while (bfs.hasNext()) {
 			bf = bfs.next();
-			pf1 = bf.getPointForcesList().get(0);
-			pf2 = bf.getPointForcesList().get(1);
+			pf1 = bf.getPointLoadsList().get(0);
+			pf2 = bf.getPointLoadsList().get(1);
 			
 			//Setting the values of the vectors a and b (lEFV = IntegratedShapeFunctionMultX * a + IntegratedShapeFunction * b)
 			for (int i=0; i<ndfByNode; i++) {
-				double scale = pf1.getLoadCase().getFactor();
-				a.setElement(i, (pf2.getForce(i) - pf1.getForce(i))*scale / (pf2.getCoord().x - pf1.getCoord().x));
-				b.setElement(i, -(a.getElement(i)) * pf2.getCoord().x + pf2.getForce(i));
+				//double scale = pf1.getLoadCase().getFactor();
+				//a.setElement(i, (pf2.getForce(i) - pf1.getForce(i))*scale / (pf2.getCoord().x - pf1.getCoord().x));
+				//b.setElement(i, -(a.getElement(i)) * pf2.getCoord().x + pf2.getForce(i));
+				a.setElement(i, (pf2.getLoad(i) - pf1.getLoad(i)) / (pf2.getCoord().x - pf1.getCoord().x));
+				b.setElement(i, -(a.getElement(i)) * pf2.getCoord().x + pf2.getLoad(i));
 			}
 			
 			//Setting the arrays which contain the coordinates of the integration limits
