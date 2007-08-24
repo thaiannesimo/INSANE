@@ -62,9 +62,9 @@ public class SetSelectCommand implements Command {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13") +
     			                    "   " + bundle.getString("cmdSelect_msg0"));
+    	intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new SelectObjsCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new SetSelectByWindowCommand(intFrame));
-		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
 		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
 		intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     	intFrame.getView().getDrawingArea().setShape(null);

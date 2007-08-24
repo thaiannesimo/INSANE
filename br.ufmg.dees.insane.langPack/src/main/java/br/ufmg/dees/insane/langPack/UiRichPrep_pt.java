@@ -663,6 +663,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Command TransformToFemModel
 		{"cmdTransfTo_msg1", "A malha foi transformada em um Modelo de Elementos Finitos."},
 		{"cmdTransfTo_msg2", "Agora defina atributos para os elementos."},
+		{"cmdTransfTo_msg3", "O Modelo de Elementos Finitos foi removido."},
+		{"cmdTransfTo_msg4", "Agora a malha pode ser editada novamente."},
+		{"cmdTransfTo_msg5", "Use o comando [ Malha >> Transformar para FEM... ]."},
 		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

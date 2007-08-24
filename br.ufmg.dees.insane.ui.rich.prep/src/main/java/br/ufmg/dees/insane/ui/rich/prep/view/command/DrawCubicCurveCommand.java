@@ -57,10 +57,9 @@ public class DrawCubicCurveCommand implements Command {
 	public void execute() 
 	{
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	intFrame.getView().getDrawingArea().removeAllCommands();
 		intFrame.getView().getDrawingArea().setClickedCommand(new AddCubicMouseCommand(intFrame));
-		intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
-		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());		
+		intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));		
 		intFrame.getView().getDrawingArea().setCursor();
 		intFrame.getView().getDrawingArea().setShape(null);
 		intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());

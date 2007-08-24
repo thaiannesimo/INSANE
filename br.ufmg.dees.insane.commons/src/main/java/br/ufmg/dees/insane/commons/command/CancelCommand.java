@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 /** The cancel command.
  *
  * @since March 2007
- * @version 23/05/2007
+ * @version 24/05/2007
  */
 public class CancelCommand implements Command {
 	
@@ -56,6 +56,7 @@ public class CancelCommand implements Command {
         intFrame.getView().getController().compose();
 		intFrame.getView().getDrawingArea().removeAllCommands();
 		intFrame.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(intFrame));
+		intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setCursor();
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel"));
 	}

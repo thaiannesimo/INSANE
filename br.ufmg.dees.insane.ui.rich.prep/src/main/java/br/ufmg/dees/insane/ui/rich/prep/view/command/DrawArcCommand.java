@@ -62,10 +62,9 @@ public class DrawArcCommand implements Command {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
     	frame.getStatusBar().addText(bundle.getString("cmdArc_msg1"));
+    	intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new AddArcMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
-		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
     	intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().repaint();
     	intFrame.getView().getDrawingArea().setShape(null);

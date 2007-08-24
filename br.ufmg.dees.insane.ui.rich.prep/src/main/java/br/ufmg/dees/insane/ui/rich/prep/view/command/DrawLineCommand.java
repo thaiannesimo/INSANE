@@ -63,10 +63,9 @@ public class DrawLineCommand implements Command {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
     	frame.getStatusBar().addText(bundle.getString("cmdLine_msg1"));
     	frame.getStatusBar().addText(bundle.getString("cmdLine_msg2"));
+    	intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new AddLineMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
-		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
 		intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
     	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());

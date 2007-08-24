@@ -60,8 +60,8 @@ public class DistanceCommand implements Command {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-
     	frame.getStatusBar().addText(bundle.getString("cmdDistance_msg1"));
+    	intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new DistanceMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectObjsCommand(intFrame));
     	intFrame.getView().getDrawingArea().setCursor();

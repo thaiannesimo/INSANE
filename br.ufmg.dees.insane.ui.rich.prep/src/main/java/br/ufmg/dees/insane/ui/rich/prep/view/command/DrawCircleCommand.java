@@ -62,10 +62,9 @@ public class DrawCircleCommand implements Command {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
     	frame.getStatusBar().addText(bundle.getString("cmdCircle_msg1"));
+    	intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new AddCircleMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
-		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
 		intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
     	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());

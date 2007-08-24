@@ -32,7 +32,6 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
@@ -62,10 +61,9 @@ public class SetSelectByLineCommand implements Command {
     {    	
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg2"));
+    	intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new SelectByLineCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new SetSelectCommand(intFrame));
-		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
-		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
 		intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
     }

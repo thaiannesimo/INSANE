@@ -64,6 +64,9 @@ public class DrawPointCommand implements Command {
     public void execute()
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	
+    	intFrame.getView().getDrawingArea().removeAllCommands();
+    	
     	if (!intFrame.getView().getViewState().isSnapOn())
     	{
         	intFrame.getView().getViewState().setSnap(true);
@@ -84,8 +87,6 @@ public class DrawPointCommand implements Command {
     	}
     	
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
-		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
 		intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
     	intFrame.getView().getDrawingArea().setMovedCommand(new DoesNothingCommand());

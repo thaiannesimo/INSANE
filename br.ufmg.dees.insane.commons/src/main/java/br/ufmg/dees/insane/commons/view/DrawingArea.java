@@ -52,7 +52,7 @@ public class DrawingArea extends PrintableGridCanvas {
      * Comment for <code>serialVersionUID</code>
      */
     private static final long serialVersionUID = 1L;
-
+    
     protected IView view;
     private Command mouseMovedCmd;
     private Command mouseDraggedCmd;
@@ -196,12 +196,18 @@ public class DrawingArea extends PrintableGridCanvas {
         mouseMovedCmd = null;
         mouseDraggedCmd = null;
         mouseRightDraggedCmd = null;
-        mouseClickedCmd = null;
+        mouseRightReleasedCmd = null;
+        rigthMousePressedCmd = null;
         rigthMouseClickedCmd = null;
+        mouseClickedCmd = null;
         mouseEnteredCmd = null;
         mouseExitedCmd = null;
         mousePressedCmd = null;
         mouseReleasedCmd = null;
+        //wheelMousePressedCmd = null;
+        //mouseWheelDraggedCmd = null;
+        //mouseWheelReleasedCmd = null;
+        //mouseWheelMovedCmd = null;
         setRepainting(false);
         setShape(null);
         this.repaint();

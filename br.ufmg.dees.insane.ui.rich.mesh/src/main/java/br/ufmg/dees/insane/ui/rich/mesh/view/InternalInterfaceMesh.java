@@ -236,7 +236,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdMenu itemAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
 	private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	private static CmdMenu itemRedraw = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
-	private static CmdMenu itemPan = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hand16.gif")));
+	private static CmdMenu itemPan = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
 	private static CmdMenu itemXYPlan = new CmdMenu();
 	private static CmdMenu itemXZPlan = new CmdMenu();
 	private static CmdMenu itemYZPlan = new CmdMenu();
@@ -292,7 +292,6 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdButton btnSaveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 	
 
-	
 	// ToolBar Zoom	
 	private static JToolBar zoomToolBar = new JToolBar("Zoom");
 	private static CmdButton btnZoomExtents = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
@@ -302,7 +301,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdButton btnZoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
 	private static CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
     private static CmdButton btnRedraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
-    private static CmdButton btnPan = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hand16.gif")));
+	
+    
+	// ToolBar Mouse Motion
+	private static JToolBar mouseToolBar = new JToolBar("MouseMotion");
+    private static CmdButton btnPan = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
 	private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
 	private static CmdButton btnSpin = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
 	private static CmdButton btnRotation = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));	
@@ -320,7 +323,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdButton btnRotationX = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
 	private static CmdButton btnRotationY = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
 	private static CmdButton btnRotationZ = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
-
+	
 	
 	// ToolBar Edit
     private static JToolBar editToolBar = new JToolBar("Modify");
@@ -396,6 +399,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		da.setBackground(Color.black);
         da.removeAllCommands();
         da.setWheelCommand(cmdZoomWheel);
+        //da.setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
         da.setMouseWheelDraggedCmd(new MoveMouseCommand(this));
         da.setCursor();
         da.setClickedCommand(null);
@@ -492,12 +496,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	{
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		menus.add(getMenuEdit());
-		menus.add(getMenuSelect());
 		menus.add(getMenuView());
+		menus.add(getMenuSelect());
+		menus.add(getMenuSettings());
 		menus.add(getMenuMesh());
 		menus.add(getMenuNode());
 		menus.add(getMenuElement());
-		menus.add(getMenuSettings());
 		menus.add(getMenuWindow());
 		this.setMenuFile();
 		this.stateButtons();
@@ -512,10 +516,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	{
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarFile());
-		tbs.add(getToolBarMesh());
 		tbs.add(getToolBarSettings());
-		tbs.add(getToolBarZoom());
-		
+		tbs.add(getToolBarMesh());
 		return tbs;
 	}
 	
@@ -525,7 +527,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	public ArrayList<JToolBar> getEastToolBarList()
 	{
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+		tbs.add(getToolBarZoom());
 		tbs.add(getToolBarView());
+		tbs.add(getToolBarMouse());
 		return tbs;
 	}
 	
@@ -1227,14 +1231,25 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
  	 
 //   ***************************************************************************
    	
-   	/** Updates the state of the menu bar. */
-   	public void updateMenuBar()
+   	/** Disable the menu Mesh. */
+   	public void disableMenuMesh()
    	{
    		this.getMenuMesh().setEnabled(false);
    		this.getMenuNode().setEnabled(true);
    		this.getMenuElement().setEnabled(true);
    	}
    	
+//   ***************************************************************************
+   	
+   	/** Enable the menu Mesh. */
+   	public void enableMenuMesh()
+   	{
+   		this.getMenuMesh().setEnabled(true);
+   		this.getMenuNode().setEnabled(false);
+   		this.getMenuElement().setEnabled(false);
+   	}   	
+   	
+//  ***************************************************************************
    	
    	/** Sets new commands to the itens menus and buttons. */
    	public void setNewCommands()
@@ -1253,16 +1268,19 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		fileToolBar.setFloatable(true);
 
   		fileToolBar.add(btnOpen);
+  			setDimensionButtons(btnOpen);
   			btnOpen.removeListeners();
 	  		btnOpen.setCommand(cmdOpenMesh);
 	  		btnOpen.addActionListener(this);
 
   		fileToolBar.add(btnSave);
+  			setDimensionButtons(btnSave);
   			btnSave.removeListeners();
 	  		btnSave.setCommand(cmdSaveFile);
 	  		btnSave.addActionListener(this);
 
   		fileToolBar.add(btnSaveAs);
+  			setDimensionButtons(btnSaveAs);
   			btnSaveAs.removeListeners();
 	  		btnSaveAs.setCommand(cmdSaveFileAs);
 	  		btnSaveAs.addActionListener(this);
@@ -1270,15 +1288,31 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	    fileToolBar.addSeparator();	  		
 	  		
 	  	fileToolBar.add(btnUndo);
+	  		setDimensionButtons(btnUndo);
 	  		btnUndo.removeListeners();
 	  		btnUndo.setCommand(((InsaneInterface)this.getOwner()).getUndoCmd());
 	  		btnUndo.addActionListener(this);
 	  	
 	  		
 		fileToolBar.add(btnRedo);
+			setDimensionButtons(btnRedo);
 			btnRedo.removeListeners();
 			btnRedo.setCommand(((InsaneInterface)this.getOwner()).getRedoCmd());
-			btnRedo.addActionListener(this);	  		
+			btnRedo.addActionListener(this);
+			
+		fileToolBar.addSeparator();		
+			
+		fileToolBar.add(btnMdlViews);
+  			setDimensionButtons(btnMdlViews);
+  			btnMdlViews.removeListeners();
+  			btnMdlViews.setCommand(cmdModelsAndViews);
+  			btnMdlViews.addActionListener(this);	
+
+  		fileToolBar.add(btnAddView);
+  			setDimensionButtons(btnAddView);
+  			btnAddView.removeListeners();
+  			btnAddView.setCommand(cmdAddView);
+  			btnAddView.addActionListener(this);				
 
   		return fileToolBar;
   	}
@@ -1292,21 +1326,25 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		meshToolBar.setFloatable(true);
 
   		meshToolBar.add(btnMkCurve);
+  			setDimensionButtons(btnMkCurve);
   			btnMkCurve.removeListeners();
   			btnMkCurve.setCommand(cmdInformation);
   			btnMkCurve.addActionListener(this);
 
   		meshToolBar.add(btnMkRegion2);
+  			setDimensionButtons(btnMkRegion2);
   			btnMkRegion2.removeListeners();
   			btnMkRegion2.setCommand(cmdInformation);
   			btnMkRegion2.addActionListener(this);
 
   		meshToolBar.add(btnMkRegion3);
+  			setDimensionButtons(btnMkRegion3);
   			btnMkRegion3.removeListeners();
   			btnMkRegion3.setCommand(cmdInformation);
   			btnMkRegion3.addActionListener(this);
 
   		meshToolBar.add(btnMkRegion4);
+  			setDimensionButtons(btnMkRegion4);
   			btnMkRegion4.removeListeners();
   			btnMkRegion4.setCommand(cmdInformation);
   			btnMkRegion4.addActionListener(this);
@@ -1323,16 +1361,19 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		settingsToolBar.setFloatable(true);
   		
   		settingsToolBar.add(btnAxis);
+  			setDimensionButtons(btnAxis);
   			btnAxis.removeListeners();
   			btnAxis.setCommand(cmdAxisSettings);
   			btnAxis.addActionListener(this);
   	
   		settingsToolBar.add(btnVEF);
+  			setDimensionButtons(btnVEF);
   			btnVEF.removeListeners();
   			btnVEF.setCommand(cmdSettings);
   			btnVEF.addActionListener(this); 
   			
   	  	settingsToolBar.add(btnColors);
+  	  		setDimensionButtons(btnColors);
   	  		btnColors.removeListeners();
   	  		btnColors.setCommand(cmdColorsSettings);
   	  		btnColors.addActionListener(this);   			
@@ -1349,66 +1390,84 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		zoomToolBar.setFloatable(true);
 
   		zoomToolBar.add(btnRedraw);
+  			setDimensionButtons(btnRedraw);
   			btnRedraw.removeListeners();
   			btnRedraw.setCommand(cmdRedraw);
   			btnRedraw.addActionListener(this);
   			
-  	  	zoomToolBar.add(btnPan);
-  	  		btnPan.removeListeners();
-  	  		btnPan.setCommand(cmdPan);
-  	  		btnPan.addActionListener(this);  			
-
   		zoomToolBar.add(btnZoom);
+  			setDimensionButtons(btnZoom);
   			btnZoom.removeListeners();
   			btnZoom.setCommand(cmdZoom);
   			btnZoom.addActionListener(this);
 
   		zoomToolBar.add(btnZoomIn);
+  			setDimensionButtons(btnZoomIn);
   			btnZoomIn.removeListeners();
   			btnZoomIn.setCommand(cmdZoomIn);
   			btnZoomIn.addActionListener(this);
 
   		zoomToolBar.add(btnZoomOut);
+  			setDimensionButtons(btnZoomOut);
   			btnZoomOut.removeListeners();
   			btnZoomOut.setCommand(cmdZoomOut);
   			btnZoomOut.addActionListener(this);
 
   		zoomToolBar.add(btnZoomAll);
+  			setDimensionButtons(btnZoomAll);
   			btnZoomAll.removeListeners();
   			btnZoomAll.setCommand(cmdZoomAll);
   			btnZoomAll.addActionListener(this);
 
   		zoomToolBar.add(btnZoomExtents);
+  			setDimensionButtons(btnZoomExtents);
   			btnZoomExtents.removeListeners();
   			btnZoomExtents.setCommand(cmdZoomFit);
   			btnZoomExtents.addActionListener(this);
 
   		zoomToolBar.add(btnZoomPrevious);
+  			setDimensionButtons(btnZoomPrevious);
   			btnZoomPrevious.removeListeners();
   			btnZoomPrevious.setCommand(cmdLastZoom);
   			btnZoomPrevious.addActionListener(this);
-  			
-  			
-  		zoomToolBar.add(btnScale);
-  			setDimensionButtons(btnScale);
-	   		btnScale.removeListeners();
-	   		btnScale.setCommand(setScaleMouseCmd);
-	   		btnScale.addActionListener(this);
-   		
-	   	zoomToolBar.add(btnSpin);
-	   		setDimensionButtons(btnSpin);
-	   		btnSpin.removeListeners();
-	   		btnSpin.setCommand(setSpinMouseCmd);
-	   		btnSpin.addActionListener(this);
-   		
-	   	zoomToolBar.add(btnRotation);
-	   		setDimensionButtons(btnRotation);
-	   		btnRotation.removeListeners();
-	   		btnRotation.setCommand(setRotationMouseCmd);
-	   		btnRotation.addActionListener(this);  			
 
   		return zoomToolBar;
-  	}  	
+  	} 
+  	
+//	****************************************************************************  	
+
+  	/** Makes the ToolBar MouseMotion with its components. */
+  	private JToolBar getToolBarMouse()
+  	{	  		
+  		mouseToolBar.removeAll();
+  		mouseToolBar.setFloatable(true);
+  		
+  		mouseToolBar.add(btnPan);
+  			setDimensionButtons(btnPan);
+	  		btnPan.removeListeners();
+	  		btnPan.setCommand(cmdPan);
+	  		btnPan.addActionListener(this); 
+	
+	  	mouseToolBar.add(btnScale);
+			setDimensionButtons(btnScale);
+			btnScale.removeListeners();
+			btnScale.setCommand(setScaleMouseCmd);
+   			btnScale.addActionListener(this);
+		
+   		mouseToolBar.add(btnSpin);
+   			setDimensionButtons(btnSpin);
+   			btnSpin.removeListeners();
+   			btnSpin.setCommand(setSpinMouseCmd);
+   			btnSpin.addActionListener(this);
+		
+   		mouseToolBar.add(btnRotation);
+   			setDimensionButtons(btnRotation);
+   			btnRotation.removeListeners();
+   			btnRotation.setCommand(setRotationMouseCmd);
+   			btnRotation.addActionListener(this);  
+   		
+  		return mouseToolBar;
+  	}
 
 //	****************************************************************************  	
 
@@ -1419,87 +1478,73 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		viewToolBar.setFloatable(true);
   		viewToolBar.setRollover(true);
 
-  		viewToolBar.add(btnMdlViews);
-  			btnMdlViews.removeListeners();
-  			setDimensionButtons(btnMdlViews);
-  			btnMdlViews.setCommand(cmdModelsAndViews);
-  			btnMdlViews.addActionListener(this);	
+  		viewToolBar.add(btnXY);
+	  		setDimensionButtons(btnXY);
+	  		btnXY.removeListeners();
+	  		btnXY.setCommand(cmdSetPlanXY);
+	  		btnXY.addActionListener(this);
 
-  		viewToolBar.add(btnAddView);
-  			setDimensionButtons(btnAddView);
-  			btnAddView.removeListeners();
-  			btnAddView.setCommand(cmdAddView);
-  			btnAddView.addActionListener(this);	
+  		viewToolBar.add(btnYZ);
+	  		setDimensionButtons(btnYZ);
+	  		btnYZ.removeListeners();
+	  		btnYZ.setCommand(cmdSetPlanYZ);
+	  		btnYZ.addActionListener(this);  
 
-  	  		viewToolBar.addSeparator();	
+  		viewToolBar.add(btnXZ);
+	  		setDimensionButtons(btnXZ);
+	  		btnXZ.removeListeners();
+	  		btnXZ.setCommand(cmdSetPlanXZ);
+	  		btnXZ.addActionListener(this);  			
 
-  	  	  	viewToolBar.add(btnXY);
-  	  			setDimensionButtons(btnXY);
-  	  			btnXY.removeListeners();
-  	  			btnXY.setCommand(cmdSetPlanXY);
-  	  			btnXY.addActionListener(this);
-  	  			
-  	  		viewToolBar.add(btnYZ);
-  				setDimensionButtons(btnYZ);
-  				btnYZ.removeListeners();
-  	  			btnYZ.setCommand(cmdSetPlanYZ);
-  	  			btnYZ.addActionListener(this);  
-  	  			
-  	  		viewToolBar.add(btnXZ);
-  	  			setDimensionButtons(btnXZ);
-  	  			btnXZ.removeListeners();
-  	  			btnXZ.setCommand(cmdSetPlanXZ);
-  	  			btnXZ.addActionListener(this);  			
+  		viewToolBar.add(btnIsoSE);
+	  		setDimensionButtons(btnIsoSE);
+	  		btnIsoSE.removeListeners();
+	  		btnIsoSE.setCommand(cmdPerspectiveSE);
+	  		btnIsoSE.addActionListener(this);
 
-  	  		viewToolBar.add(btnIsoSE);
-  	  			setDimensionButtons(btnIsoSE);
-  	  			btnIsoSE.removeListeners();
-  	  			btnIsoSE.setCommand(cmdPerspectiveSE);
-  	  			btnIsoSE.addActionListener(this);
-  	  			
-  	  	  	viewToolBar.add(btnIsoSW);
-  	  			setDimensionButtons(btnIsoSW);
-  	  			btnIsoSW.removeListeners();
-  	  			btnIsoSW.setCommand(cmdPerspectiveSW);
-  	  			btnIsoSW.addActionListener(this);   			
+  		viewToolBar.add(btnIsoSW);
+	  		setDimensionButtons(btnIsoSW);
+	  		btnIsoSW.removeListeners();
+	  		btnIsoSW.setCommand(cmdPerspectiveSW);
+	  		btnIsoSW.addActionListener(this);   			
   	  					
-  	  		NumberFormat numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
-  	  		numberFormat.setMaximumFractionDigits(0);
-  	  		Dimension dim = new Dimension(35,30);
-  	  		dcf_angIncr.setFormat(numberFormat);
-  	  		dcf_angIncr.setColumns(4);
-  	  		dcf_angIncr.setValue(10);
-  	  		dcf_angIncr.setSize(dim);
-  	  		dcf_angIncr.setPreferredSize(dim);
-  	  		dcf_angIncr.setMinimumSize(dim);
-  	  		dcf_angIncr.setMaximumSize(dim); 
-  	  		dcf_angIncr.setAlignmentX(0.0F);
-  	  		dcf_angIncr.setAlignmentY(0.0F);
-  	  		dcf_angIncr.setHorizontalAlignment(JTextField.CENTER);
-  	  		viewToolBar.add(dcf_angIncr);
-  			dcf_angIncr.removeListeners();
-  	  		dcf_angIncr.addActionListener(this); 
+	  		NumberFormat numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+	  		numberFormat.setMaximumFractionDigits(0);
+	  		Dimension dim = new Dimension(30,30);
+	  		dcf_angIncr.setFormat(numberFormat);
+	  		dcf_angIncr.setColumns(4);
+	  		dcf_angIncr.setValue(10);
+	  		dcf_angIncr.setSize(dim);
+	  		dcf_angIncr.setPreferredSize(dim);
+	  		dcf_angIncr.setMinimumSize(dim);
+	  		dcf_angIncr.setMaximumSize(dim); 
+	  		dcf_angIncr.setAlignmentX(0.0F);
+	  		dcf_angIncr.setAlignmentY(0.0F);
+	  		dcf_angIncr.setHorizontalAlignment(JTextField.CENTER);
+	  		viewToolBar.add(dcf_angIncr);
+	  		dcf_angIncr.removeListeners();
+	  		dcf_angIncr.addActionListener(this); 
 
-  			viewToolBar.add(btnRotationX);
-  				setDimensionButtons(btnRotationX);
-  				btnRotationX.removeListeners();
-  	  			btnRotationX.setCommand(cmdRotationX);
-  	  			btnRotationX.addActionListener(this);
+	  	viewToolBar.add(btnRotationX);
+	  		setDimensionButtons(btnRotationX);
+	  		btnRotationX.removeListeners();
+	  		btnRotationX.setCommand(cmdRotationX);
+	  		btnRotationX.addActionListener(this);
 
-  			viewToolBar.add(btnRotationY);
-  				setDimensionButtons(btnRotationY);
-  				btnRotationY.removeListeners();
-  	  			btnRotationY.setCommand(cmdRotationY);
-  	  			btnRotationY.addActionListener(this);
+	  	viewToolBar.add(btnRotationY);
+	  		setDimensionButtons(btnRotationY);
+	  		btnRotationY.removeListeners();
+	  		btnRotationY.setCommand(cmdRotationY);
+	  		btnRotationY.addActionListener(this);
 
-  			viewToolBar.add(btnRotationZ);
-  				setDimensionButtons(btnRotationZ);
-  				btnRotationZ.removeListeners();
-  	  			btnRotationZ.setCommand(cmdRotationZ);
-  	  			btnRotationZ.addActionListener(this);
+	  	viewToolBar.add(btnRotationZ);
+	  		setDimensionButtons(btnRotationZ);
+	  		btnRotationZ.removeListeners();
+	  		btnRotationZ.setCommand(cmdRotationZ);
+	  		btnRotationZ.addActionListener(this);
 
-  	  		return viewToolBar;
-  	  	} 
+	  	return viewToolBar;
+  	} 
 
 
 //	****************************************************************************	
@@ -1510,11 +1555,13 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		inquiryToolBar.removeAll();
   		
   		inquiryToolBar.add(btnDistance);
+  			setDimensionButtons(btnDistance);
   			btnDistance.removeListeners();
   			btnDistance.setCommand(cmdDistance);
   			btnDistance.addActionListener(this);
   			
   	  	inquiryToolBar.add(btnListObject);
+  	  		setDimensionButtons(btnListObject);
   	  		btnListObject.removeListeners();
   	  		btnListObject.setCommand(cmdInformation);//cmdList);
   	  		btnListObject.addActionListener(this);  			
@@ -1531,16 +1578,19 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		editToolBar.setFloatable(true);
 
   		editToolBar.add(btnSelect);
+  			setDimensionButtons(btnSelect);
   			btnSelect.removeListeners();
   			btnSelect.setCommand(cmdSelectObj);
   			btnSelect.addActionListener(this);
   			
   		editToolBar.add(btnBreak);
+  			setDimensionButtons(btnBreak);
   			btnBreak.removeListeners();
   			btnBreak.setCommand(cmdBreakRelative);
   			btnBreak.addActionListener(this);
   		
   		editToolBar.add(btnDivide);
+  			setDimensionButtons(btnDivide);
   			btnDivide.removeListeners();
   			btnDivide.setCommand(cmdDivideFrames);
   			btnDivide.addActionListener(this);  			
@@ -1562,7 +1612,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   	/** Sets the dimension for the buttons. */
   	private void setDimensionButtons(CmdButton btn)
   	{
-  		Dimension dim = new Dimension(35,30);
+  		Dimension dim = new Dimension(30,30);
   		btn.setSize(dim);
   		btn.setPreferredSize(dim);
   		btn.setMinimumSize(dim);

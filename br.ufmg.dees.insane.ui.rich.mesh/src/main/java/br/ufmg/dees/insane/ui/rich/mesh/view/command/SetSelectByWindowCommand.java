@@ -32,7 +32,6 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
@@ -64,11 +63,10 @@ public class SetSelectByWindowCommand implements Command {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg6"));
     	
+    	intFrame.getView().getDrawingArea().removeAllCommands();
     	ClickCmd = new SelectByWindowCommand(intFrame);
     	intFrame.getView().getDrawingArea().setClickedCommand(ClickCmd);
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new SetSelectCommand(intFrame));
-		intFrame.getView().getDrawingArea().setDraggedCommand(new DoesNothingCommand());
-		intFrame.getView().getDrawingArea().setReleasedCommand(new DoesNothingCommand());
 		intFrame.getView().getDrawingArea().setCursor();
     	intFrame.getView().getDrawingArea().setShape(null);
     }

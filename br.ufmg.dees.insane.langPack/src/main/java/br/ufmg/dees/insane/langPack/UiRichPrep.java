@@ -660,6 +660,9 @@ public class UiRichPrep extends ListResourceBundle {
 		// Command TransformToFemModel
 		{"cmdTransfTo_msg1", "The mesh has been trasformed into a Finite Elements Model."},
 		{"cmdTransfTo_msg2", "Now define attibutes to the elements."},
+		{"cmdTransfTo_msg3", "The Finite Elements Model has been removed."},
+		{"cmdTransfTo_msg4", "Now the mesh can be edited again."},
+		{"cmdTransfTo_msg5", "Use the command [ Mesh >> Transform to FEM... ]."},
 		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

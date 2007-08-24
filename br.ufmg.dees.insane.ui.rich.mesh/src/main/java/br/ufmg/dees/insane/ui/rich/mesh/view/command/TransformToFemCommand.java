@@ -51,11 +51,12 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @version 22/08/2007
  * 
  */
-public class TransformToFemCommand implements Command {
+public class TransformToFemCommand implements Command, Cloneable {
     
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
+    private FemModel femModel;
     private ResourceBundle bundle;
     
 //*****************************************************************************
@@ -87,7 +88,7 @@ public class TransformToFemCommand implements Command {
         	PlanarSubdivision meshPlnSub = meshModel.getDataStructure().getPlanarSubdivision();
 
         	// Making a FemModel
-        	FemModel femModel = new FemModel();
+        	femModel = new FemModel();
         	femModel.setGlobalAnalysisModel(dlg.getAnalysisModel());
         	femModel.add(dlg.getAnalysisModel());
         	
@@ -129,31 +130,71 @@ public class TransformToFemCommand implements Command {
         	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
         	state.getVertexViewState().setLabelOn(true);
         	da.repaint();
-        	intFrame.updateMenuBar();
+        	
+        	intFrame.disableMenuMesh();
+        	
+        	// >>>> Retirar depois <<<<
+        	System.out.println("FEM model= " + intFrame.getController().getFemModel());
+        	
         	String msg = bundle.getString("cmdTransfTo_msg1") + "\n" +
         	             bundle.getString("cmdTransfTo_msg2");
         	frame.getStatusBar().setText(msg);
         	JOptionPane.showMessageDialog(null, msg,
             		bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+        	
+        	frame.addToUndo((Command)this.clone());
         }
     }
 
    
 //  ****************************************************************************    
 	
-    /**
-     * Impossible to undo - Not implemented.
-     */
-    public void undo() {
+    /** The undo command. */
+    public void undo() 
+    {
+    	femModel.clearAll();
+    	femModel.deleteObservers();
+    	
+    	intFrame.setFemModel(null);
+    	intFrame.enableMenuMesh();
+    	
+    	// >>>> Retirar depois <<<<
+    	System.out.println("FEM model= " + intFrame.getController().getFemModel());
+    	
+    	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
+    	state.getVertexViewState().setLabelOn(false);
+    	da.repaint();
+    	
+    	String msg = bundle.getString("cmdTransfTo_msg3") + "\n" +
+        bundle.getString("cmdTransfTo_msg4");
+    	frame.getStatusBar().setText(msg);
+    	JOptionPane.showMessageDialog(null, msg,
+    			bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
     }
     
 //  ****************************************************************************
 	
-    /**
-     * Impossible to redo - Not implemented.
-     */
-    public void redo() {
+    /** The redo command. */
+    public void redo() 
+    {
+    	String msg = bundle.getString("cmdTransfTo_msg5");
+    	frame.getStatusBar().setText(msg);
+    	JOptionPane.showMessageDialog(null, msg,
+    			bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
     }
+    
+//  ****************************************************************************    
+    
+    /** Clone this command. */
+	@Override
+	public Object clone() {
+        try {
+        	TransformToFemCommand cmd = (TransformToFemCommand)super.clone();
+            return cmd;
+        } catch (CloneNotSupportedException e) {
+            throw new Error("Clonning ERROR - This should never happen!");
+        }
+    }     
     
 //  ****************************************************************************
 }
