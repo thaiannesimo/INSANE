@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_controller.NodesComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.RestraintsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetMatricialShapeCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetUCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementEquilibriumCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetNodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetShowSelectedEquationsCommand;
@@ -79,6 +80,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	
 	private Command setDMatrixCmd = new SetDMatrixCommand(this);
 	private Command setStressCmd = new SetStressCommand(this);
+	
+	private Command setElementEquilibriumCmd = new SetElementEquilibriumCommand(this);
 	
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
@@ -1416,6 +1419,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarElementEquilibrium.setFloatable(true);
   		
   		toolBarElementEquilibrium.add(btnElementEquilibrium);
+  			btnElementEquilibrium.setCommand(setElementEquilibriumCmd);
 	  		btnElementEquilibrium.removeListeners();
 	  		btnElementEquilibrium.addActionListener(this);
   

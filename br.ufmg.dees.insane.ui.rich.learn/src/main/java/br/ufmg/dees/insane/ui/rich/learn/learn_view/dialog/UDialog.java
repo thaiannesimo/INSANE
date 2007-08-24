@@ -119,16 +119,6 @@ public class UDialog{
 				});
 			}
 			
-			DecimalField[][] lixo = new DecimalField[N.getNumRow()][N.getNumCol()];
-			for(int i =0; i< N.getNumRow(); i++){
-				for(int j=0; j<N.getNumCol(); j++){
-					lixo[i][j] = new DecimalField(N.getElement(i,j), 7, formatNumber());
-					lixo[i][j].setBorder(BorderFactory.createEmptyBorder());
-					lixo[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-					lixo[i][j].setEditable(false);
-				}
-			}
-			
 			//U
 			N.mul(D);
 			

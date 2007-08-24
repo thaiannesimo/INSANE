@@ -144,10 +144,9 @@ public class StressDialog {
 			NewMatrixViewTableDialog displacementsDlg = new NewMatrixViewTableDialog("d", displacements.length,displacements[0].length, displacements);
 			NewMatrixViewTableDialog BMatrixDlg = new NewMatrixViewTableDialog("B", bMatrix.length, bMatrix[0].length, bMatrix);
 			
-			HypothesisPanel f = new HypothesisPanel(2,7,1,DMatrixDlg,"D * ",BMatrixDlg,"B  ",StressDlg,"T = ",displacementsDlg, "E ");
+			HypothesisPanel f = new HypothesisPanel(2,7,1,DMatrixDlg,"D * ",BMatrixDlg,"B  ",StressDlg,"\u03c3 = ",displacementsDlg, "E ");
 			dialog.addTab(elm.getLabel()+"->"+deg.getLabel(), f);
-			
-		}
+			}
     }
 	
 	public void setD(DecimalField[][] displacements){
