@@ -66,7 +66,7 @@ public class AxisViewState implements Serializable {
 	private double  titleXCenter 	= 2.0;
 	private double  titleYCenter 	= 2.0;
 	private double  titleTextAngle 	= Math.PI/4;
-	private int 	titleTextSize 	= 15;
+	private int 	titleTextSize 	= 12;
 	private String 	titleTextFont 	= "Arial";
 	private byte 	titleTextStyle 	= Font.HANGING_BASELINE;
 	

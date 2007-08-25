@@ -252,7 +252,7 @@ public class PostpController implements Controller{
 		double y = pt.getElement(0,1);
 		double z = pt.getElement(0,2);
 		this.barycenter.setCoords(new IPoint3d(x,y,z));
-		
+
 		if(((PostpViewState)this.view.getViewState()).isLocalAxisOn()){
 			PointDraw bar = new PointDraw(this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y))); 
 			bar.setSize(new Dimension(5,5));
@@ -336,7 +336,6 @@ public class PostpController implements Controller{
 		}
 
 		if(this.scaleColorsState.isScaleContoursOnOff()){
-
 			if(this.scaleColorsState.getScalePosition().equals("Left")){
 				drawScaleLeft(g);
 			}
@@ -349,7 +348,6 @@ public class PostpController implements Controller{
 			if(this.scaleColorsState.getScalePosition().equals("Top")){
 				drawScaleTop(g);
 			}
-
 		} 
 
 		if(((PostpViewState)this.view.getViewState()).isGlobalAxisOn()){
@@ -1170,7 +1168,7 @@ public class PostpController implements Controller{
 		}
 
 		if(vertexState.isLoadOnOff()){
-			//composeNodalLoadsDrawOnMeshState();
+			composeNodalLoadsDrawOnMeshState();
 		}
 		if(vertexState.isRestraintsOnOff()&&meshState.isMeshStateOnOff()){
 			composeRestraintsDrawOnMeshState();
@@ -1644,6 +1642,473 @@ public class PostpController implements Controller{
 
 		}//end loop of vertices
 
+	}
+
+	private synchronized void composeRestraintsDrawOnMeshState(){
+		restraintsOnMeshStateDraw = new ArrayList<Draw>();
+		IMatrix m = geoTransform.getMatrix();
+		Vertex vertex = this.vertices.get(0);
+
+		//compute the delta value
+		IPoint3d aux = new IPoint3d(0.0, 0.0,0.0);
+		Point auxView = view.getDrawingArea().getViewPoint(aux.x,aux.y);
+		Point auxView2 = new Point(auxView.x+10,auxView.y+10);
+		IPoint3d aux2 = new IPoint3d(view.getDrawingArea().getWorldPoint(auxView2));
+		double delta = aux2.distance(aux);
+
+		Iterator<Vertex> itr = this.vertices.iterator();
+		while ( itr.hasNext()){
+			vertex = itr.next();
+			boolean Rdx = false;
+			boolean Rdy = false;
+			boolean Rdz = false; 
+			boolean Rrx = false;
+			boolean Rry = false;
+			boolean Rrz = false;
+
+			//adding supports and springs
+			if(vertex.getValues().containsKey("RESTRAINTS-Dx")){
+				Rdx = (Boolean)vertex.getValue("RESTRAINTS-Dx");
+			}
+			if(vertex.getValues().containsKey("RESTRAINTS-Dy")){
+				Rdy = (Boolean)vertex.getValue("RESTRAINTS-Dy");
+			}
+			if(vertex.getValues().containsKey("RESTRAINTS-Dz")){
+				Rdz = (Boolean)vertex.getValue("RESTRAINTS-Dz");
+			}
+
+			if(vertex.getValues().containsKey("RESTRAINTS-Rx")){
+				Rrx = (Boolean)vertex.getValue("RESTRAINTS-Rx");
+			}
+
+			if(vertex.getValues().containsKey("RESTRAINTS-Ry")){
+				Rry = (Boolean)vertex.getValue("RESTRAINTS-Ry");
+			}
+			if(vertex.getValues().containsKey("RESTRAINTS-Rz")){
+				Rrz = (Boolean)vertex.getValue("RESTRAINTS-Rz");
+			}
+
+			double xv = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
+			double yv = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
+			double zv = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
+
+			//Restraints DX
+			if (Rdx) { 
+				IPoint3d p0 = new IPoint3d(xv, yv,vertex.getCoords().z);
+				IPoint3d p1 = new IPoint3d(xv-delta,yv-delta/2,zv+delta/2);
+				IPoint3d p2 = new IPoint3d(xv-delta, yv+delta/2,zv+delta/2);
+				IPoint3d p3 = new IPoint3d(xv-delta, yv+delta/2,zv-delta/2);
+				IPoint3d p4 = new IPoint3d(xv-delta,yv-delta/2,zv-delta/2);
+
+				IMatrix pt = new IMatrix(1,4);
+				pt.setElement(0,0,p0.x);
+				pt.setElement(0,1,p0.y);
+				pt.setElement(0,2,p0.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				double x = pt.getElement(0,0);
+				double y = pt.getElement(0,1);
+				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p1.x);
+				pt.setElement(0,1,p1.y);
+				pt.setElement(0,2,p1.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p2.x);
+				pt.setElement(0,1,p2.y);
+				pt.setElement(0,2,p2.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p3.x);
+				pt.setElement(0,1,p3.y);
+				pt.setElement(0,2,p3.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p4.x);
+				pt.setElement(0,1,p4.y);
+				pt.setElement(0,2,p4.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				Draw draw = new RestraintsDraw.X(pd0,pd1,pd2,pd3,pd4);
+				draw.setRepresents(vertex);
+				restraintsDraw.add(draw);
+			}
+
+			//Restraints DY
+			if (Rdy) { 
+				IPoint3d p0 = new IPoint3d(xv,yv,zv);
+				IPoint3d p1 = new IPoint3d(xv-delta/2,yv-delta,zv+delta/2);
+				IPoint3d p2 = new IPoint3d(xv+delta/2,yv-delta,zv+delta/2);
+				IPoint3d p3 = new IPoint3d(xv+delta/2,yv-delta,zv-delta/2);
+				IPoint3d p4 = new IPoint3d(xv-delta/2,yv-delta,zv-delta/2);
+
+				IMatrix pt = new IMatrix(1,4);
+				pt.setElement(0,0,p0.x);
+				pt.setElement(0,1,p0.y);
+				pt.setElement(0,2,p0.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				double x = pt.getElement(0,0);
+				double y = pt.getElement(0,1);
+				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p1.x);
+				pt.setElement(0,1,p1.y);
+				pt.setElement(0,2,p1.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p2.x);
+				pt.setElement(0,1,p2.y);
+				pt.setElement(0,2,p2.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p3.x);
+				pt.setElement(0,1,p3.y);
+				pt.setElement(0,2,p3.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p4.x);
+				pt.setElement(0,1,p4.y);
+				pt.setElement(0,2,p4.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				Draw draw = new RestraintsDraw.Y(pd0,pd1,pd2,pd3,pd4);
+				draw.setRepresents(vertex);
+				restraintsDraw.add(draw);
+			} 
+
+			//Restraints DZ
+			if (Rdz) { 
+				IPoint3d p0 = new IPoint3d(xv,yv,zv);
+				IPoint3d p1 = new IPoint3d(xv-delta/2,yv-delta/2,zv-delta);
+				IPoint3d p2 = new IPoint3d(xv+delta/2,yv-delta/2,zv-delta);
+				IPoint3d p3 = new IPoint3d(xv+delta/2,yv+delta/2,zv-delta);
+				IPoint3d p4 = new IPoint3d(xv-delta/2,yv+delta/2,zv-delta);
+
+				IMatrix pt = new IMatrix(1,4);
+				pt.setElement(0,0,p0.x);
+				pt.setElement(0,1,p0.y);
+				pt.setElement(0,2,p0.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				double x = pt.getElement(0,0);
+				double y = pt.getElement(0,1);
+				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p1.x);
+				pt.setElement(0,1,p1.y);
+				pt.setElement(0,2,p1.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p2.x);
+				pt.setElement(0,1,p2.y);
+				pt.setElement(0,2,p2.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p3.x);
+				pt.setElement(0,1,p3.y);
+				pt.setElement(0,2,p3.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p4.x);
+				pt.setElement(0,1,p4.y);
+				pt.setElement(0,2,p4.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				Draw draw = new RestraintsDraw.Z(pd0,pd1,pd2,pd3,pd4);
+				draw.setRepresents(vertex);
+				restraintsDraw.add(draw);
+			}
+
+			//Restraint RX
+			if (Rrx) { 
+				IPoint3d p0 = new IPoint3d(xv,yv,zv);
+				IPoint3d p1 = new IPoint3d(xv,yv-delta/2,zv+delta/2);
+				IPoint3d p2 = new IPoint3d(xv,yv+delta/2,zv+delta/2);
+				IPoint3d p3 = new IPoint3d(xv,yv+delta/2,zv-delta/2);
+				IPoint3d p4 = new IPoint3d(xv,yv-delta/2,zv-delta/2);
+				IPoint3d p5 = new IPoint3d(xv,yv,zv);
+
+				IMatrix pt = new IMatrix(1,4);
+				pt.setElement(0,0,p0.x);
+				pt.setElement(0,1,p0.y);
+				pt.setElement(0,2,p0.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				double x = pt.getElement(0,0);
+				double y = pt.getElement(0,1);
+				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p1.x);
+				pt.setElement(0,1,p1.y);
+				pt.setElement(0,2,p1.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p2.x);
+				pt.setElement(0,1,p2.y);
+				pt.setElement(0,2,p2.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p3.x);
+				pt.setElement(0,1,p3.y);
+				pt.setElement(0,2,p3.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p4.x);
+				pt.setElement(0,1,p4.y);
+				pt.setElement(0,2,p4.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p5.x);
+				pt.setElement(0,1,p5.y);
+				pt.setElement(0,2,p5.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd5 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				Draw draw = new RestraintsDraw.RX(pd0,pd1,pd2,pd3,pd4,pd5);
+				draw.setRepresents(vertex);
+				restraintsDraw.add(draw);
+			}
+
+			//Restraint RY
+			if (Rry) { 
+				IPoint3d p0 = new IPoint3d(xv,yv,zv);
+				IPoint3d p1 = new IPoint3d(xv+delta/2,yv,zv+delta/2);
+				IPoint3d p2 = new IPoint3d(xv-delta/2,yv,zv+delta/2);
+				IPoint3d p3 = new IPoint3d(xv-delta/2,yv,zv-delta/2);
+				IPoint3d p4 = new IPoint3d(xv+delta/2,yv,zv-delta/2);
+				IPoint3d p5 = new IPoint3d(xv,yv,zv);
+
+				IMatrix pt = new IMatrix(1,4);
+				pt.setElement(0,0,p0.x);
+				pt.setElement(0,1,p0.y);
+				pt.setElement(0,2,p0.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				double x = pt.getElement(0,0);
+				double y = pt.getElement(0,1);
+				//double z = pt.getElement(0,2);
+				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p1.x);
+				pt.setElement(0,1,p1.y);
+				pt.setElement(0,2,p1.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				//z = pt.getElement(0,2);
+				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p2.x);
+				pt.setElement(0,1,p2.y);
+				pt.setElement(0,2,p2.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				//z = pt.getElement(0,2);
+				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p3.x);
+				pt.setElement(0,1,p3.y);
+				pt.setElement(0,2,p3.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				//z = pt.getElement(0,2);
+				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p4.x);
+				pt.setElement(0,1,p4.y);
+				pt.setElement(0,2,p4.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				//z = pt.getElement(0,2);
+				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p5.x);
+				pt.setElement(0,1,p5.y);
+				pt.setElement(0,2,p5.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd5 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				Draw draw = new RestraintsDraw.RY(pd0,pd1,pd2,pd3,pd4,pd5);
+				draw.setRepresents(vertex);
+				restraintsDraw.add(draw);
+			}
+
+			//Restraint RZ
+			if (Rrz) { 
+				IPoint3d p0 = new IPoint3d(xv,yv,zv);
+				IPoint3d p1 = new IPoint3d(xv+delta/2,yv+delta/2,zv);
+				IPoint3d p2 = new IPoint3d(xv-delta/2,yv+delta/2,zv);
+				IPoint3d p3 = new IPoint3d(xv-delta/2,yv-delta/2,zv);
+				IPoint3d p4 = new IPoint3d(xv+delta/2,yv-delta/2,zv);
+				IPoint3d p5 = new IPoint3d(xv,yv,zv);
+
+				IMatrix pt = new IMatrix(1,4);
+				pt.setElement(0,0,p0.x);
+				pt.setElement(0,1,p0.y);
+				pt.setElement(0,2,p0.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				double x = pt.getElement(0,0);
+				double y = pt.getElement(0,1);
+				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p1.x);
+				pt.setElement(0,1,p1.y);
+				pt.setElement(0,2,p1.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p2.x);
+				pt.setElement(0,1,p2.y);
+				pt.setElement(0,2,p2.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p3.x);
+				pt.setElement(0,1,p3.y);
+				pt.setElement(0,2,p3.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p4.x);
+				pt.setElement(0,1,p4.y);
+				pt.setElement(0,2,p4.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				pt = new IMatrix(1,4);
+				pt.setElement(0,0,p5.x);
+				pt.setElement(0,1,p5.y);
+				pt.setElement(0,2,p5.z);
+				pt.setElement(0,3,1);
+				pt.mul(m);
+				x = pt.getElement(0,0);
+				y = pt.getElement(0,1);
+				Point pd5 = new Point(view.getDrawingArea().getViewPoint(x,y));
+
+				Draw draw = new RestraintsDraw.RZ(pd0,pd1,pd2,pd3,pd4,pd5);
+				draw.setRepresents(vertex);
+				restraintsDraw.add(draw);
+			}
+
+		}//end loop of vertices
 	}
 
 	private synchronized void composeNodalLoadsDraw(){
@@ -2197,485 +2662,17 @@ public class PostpController implements Controller{
 		}//end loop vertices
 	}
 
-	private synchronized void composeRestraintsDrawOnMeshState(){
-		restraintsOnMeshStateDraw = new ArrayList<Draw>();
-		IMatrix m = geoTransform.getMatrix();
-		Vertex vertex = this.vertices.get(0);
-
-		//compute the delta value
-		IPoint3d aux = new IPoint3d(0.0, 0.0,0.0);
-		Point auxView = view.getDrawingArea().getViewPoint(aux.x,aux.y);
-		Point auxView2 = new Point(auxView.x+10,auxView.y+10);
-		IPoint3d aux2 = new IPoint3d(view.getDrawingArea().getWorldPoint(auxView2));
-		double delta = aux2.distance(aux);
-
-		Iterator<Vertex> itr = this.vertices.iterator();
-		while ( itr.hasNext()){
-			vertex = itr.next();
-			boolean Rdx = false;
-			boolean Rdy = false;
-			boolean Rdz = false; 
-			boolean Rrx = false;
-			boolean Rry = false;
-			boolean Rrz = false;
-
-			//adding supports and springs
-			if(vertex.getValues().containsKey("RESTRAINTS-Dx")){
-				Rdx = (Boolean)vertex.getValue("RESTRAINTS-Dx");
-			}
-			if(vertex.getValues().containsKey("RESTRAINTS-Dy")){
-				Rdy = (Boolean)vertex.getValue("RESTRAINTS-Dy");
-			}
-			if(vertex.getValues().containsKey("RESTRAINTS-Dz")){
-				Rdz = (Boolean)vertex.getValue("RESTRAINTS-Dz");
-			}
-
-			if(vertex.getValues().containsKey("RESTRAINTS-Rx")){
-				Rrx = (Boolean)vertex.getValue("RESTRAINTS-Rx");
-			}
-
-			if(vertex.getValues().containsKey("RESTRAINTS-Ry")){
-				Rry = (Boolean)vertex.getValue("RESTRAINTS-Ry");
-			}
-			if(vertex.getValues().containsKey("RESTRAINTS-Rz")){
-				Rrz = (Boolean)vertex.getValue("RESTRAINTS-Rz");
-			}
-
-			double xv = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
-			double yv = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
-			double zv = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
-
-			//Restraints DX
-			if (Rdx) { 
-				IPoint3d p0 = new IPoint3d(xv, yv,vertex.getCoords().z);
-				IPoint3d p1 = new IPoint3d(xv-delta,yv-delta/2,zv+delta/2);
-				IPoint3d p2 = new IPoint3d(xv-delta, yv+delta/2,zv+delta/2);
-				IPoint3d p3 = new IPoint3d(xv-delta, yv+delta/2,zv-delta/2);
-				IPoint3d p4 = new IPoint3d(xv-delta,yv-delta/2,zv-delta/2);
-
-				IMatrix pt = new IMatrix(1,4);
-				pt.setElement(0,0,p0.x);
-				pt.setElement(0,1,p0.y);
-				pt.setElement(0,2,p0.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				double x = pt.getElement(0,0);
-				double y = pt.getElement(0,1);
-				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p1.x);
-				pt.setElement(0,1,p1.y);
-				pt.setElement(0,2,p1.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p2.x);
-				pt.setElement(0,1,p2.y);
-				pt.setElement(0,2,p2.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p3.x);
-				pt.setElement(0,1,p3.y);
-				pt.setElement(0,2,p3.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p4.x);
-				pt.setElement(0,1,p4.y);
-				pt.setElement(0,2,p4.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				Draw draw = new RestraintsDraw.X(pd0,pd1,pd2,pd3,pd4);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
-
-			//Restraints DY
-			if (Rdy) { 
-				IPoint3d p0 = new IPoint3d(xv,yv,zv);
-				IPoint3d p1 = new IPoint3d(xv-delta/2,yv-delta,zv+delta/2);
-				IPoint3d p2 = new IPoint3d(xv+delta/2,yv-delta,zv+delta/2);
-				IPoint3d p3 = new IPoint3d(xv+delta/2,yv-delta,zv-delta/2);
-				IPoint3d p4 = new IPoint3d(xv-delta/2,yv-delta,zv-delta/2);
-
-				IMatrix pt = new IMatrix(1,4);
-				pt.setElement(0,0,p0.x);
-				pt.setElement(0,1,p0.y);
-				pt.setElement(0,2,p0.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				double x = pt.getElement(0,0);
-				double y = pt.getElement(0,1);
-				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p1.x);
-				pt.setElement(0,1,p1.y);
-				pt.setElement(0,2,p1.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p2.x);
-				pt.setElement(0,1,p2.y);
-				pt.setElement(0,2,p2.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p3.x);
-				pt.setElement(0,1,p3.y);
-				pt.setElement(0,2,p3.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p4.x);
-				pt.setElement(0,1,p4.y);
-				pt.setElement(0,2,p4.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				Draw draw = new RestraintsDraw.Y(pd0,pd1,pd2,pd3,pd4);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			} 
-
-			//Restraints DZ
-			if (Rdz) { 
-				IPoint3d p0 = new IPoint3d(xv,yv,zv);
-				IPoint3d p1 = new IPoint3d(xv-delta/2,yv-delta/2,zv-delta);
-				IPoint3d p2 = new IPoint3d(xv+delta/2,yv-delta/2,zv-delta);
-				IPoint3d p3 = new IPoint3d(xv+delta/2,yv+delta/2,zv-delta);
-				IPoint3d p4 = new IPoint3d(xv-delta/2,yv+delta/2,zv-delta);
-
-				IMatrix pt = new IMatrix(1,4);
-				pt.setElement(0,0,p0.x);
-				pt.setElement(0,1,p0.y);
-				pt.setElement(0,2,p0.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				double x = pt.getElement(0,0);
-				double y = pt.getElement(0,1);
-				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p1.x);
-				pt.setElement(0,1,p1.y);
-				pt.setElement(0,2,p1.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p2.x);
-				pt.setElement(0,1,p2.y);
-				pt.setElement(0,2,p2.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p3.x);
-				pt.setElement(0,1,p3.y);
-				pt.setElement(0,2,p3.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p4.x);
-				pt.setElement(0,1,p4.y);
-				pt.setElement(0,2,p4.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				Draw draw = new RestraintsDraw.Z(pd0,pd1,pd2,pd3,pd4);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
-
-			//Restraint RX
-			if (Rrx) { 
-				IPoint3d p0 = new IPoint3d(xv,yv,zv);
-				IPoint3d p1 = new IPoint3d(xv,yv-delta/2,zv+delta/2);
-				IPoint3d p2 = new IPoint3d(xv,yv+delta/2,zv+delta/2);
-				IPoint3d p3 = new IPoint3d(xv,yv+delta/2,zv-delta/2);
-				IPoint3d p4 = new IPoint3d(xv,yv-delta/2,zv-delta/2);
-				IPoint3d p5 = new IPoint3d(xv,yv,zv);
-
-				IMatrix pt = new IMatrix(1,4);
-				pt.setElement(0,0,p0.x);
-				pt.setElement(0,1,p0.y);
-				pt.setElement(0,2,p0.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				double x = pt.getElement(0,0);
-				double y = pt.getElement(0,1);
-				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p1.x);
-				pt.setElement(0,1,p1.y);
-				pt.setElement(0,2,p1.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p2.x);
-				pt.setElement(0,1,p2.y);
-				pt.setElement(0,2,p2.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p3.x);
-				pt.setElement(0,1,p3.y);
-				pt.setElement(0,2,p3.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p4.x);
-				pt.setElement(0,1,p4.y);
-				pt.setElement(0,2,p4.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p5.x);
-				pt.setElement(0,1,p5.y);
-				pt.setElement(0,2,p5.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd5 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				Draw draw = new RestraintsDraw.RX(pd0,pd1,pd2,pd3,pd4,pd5);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
-
-			//Restraint RY
-			if (Rry) { 
-				IPoint3d p0 = new IPoint3d(xv,yv,zv);
-				IPoint3d p1 = new IPoint3d(xv+delta/2,yv,zv+delta/2);
-				IPoint3d p2 = new IPoint3d(xv-delta/2,yv,zv+delta/2);
-				IPoint3d p3 = new IPoint3d(xv-delta/2,yv,zv-delta/2);
-				IPoint3d p4 = new IPoint3d(xv+delta/2,yv,zv-delta/2);
-				IPoint3d p5 = new IPoint3d(xv,yv,zv);
-
-				IMatrix pt = new IMatrix(1,4);
-				pt.setElement(0,0,p0.x);
-				pt.setElement(0,1,p0.y);
-				pt.setElement(0,2,p0.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				double x = pt.getElement(0,0);
-				double y = pt.getElement(0,1);
-				//double z = pt.getElement(0,2);
-				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p1.x);
-				pt.setElement(0,1,p1.y);
-				pt.setElement(0,2,p1.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				//z = pt.getElement(0,2);
-				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p2.x);
-				pt.setElement(0,1,p2.y);
-				pt.setElement(0,2,p2.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				//z = pt.getElement(0,2);
-				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p3.x);
-				pt.setElement(0,1,p3.y);
-				pt.setElement(0,2,p3.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				//z = pt.getElement(0,2);
-				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p4.x);
-				pt.setElement(0,1,p4.y);
-				pt.setElement(0,2,p4.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				//z = pt.getElement(0,2);
-				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p5.x);
-				pt.setElement(0,1,p5.y);
-				pt.setElement(0,2,p5.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd5 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				Draw draw = new RestraintsDraw.RY(pd0,pd1,pd2,pd3,pd4,pd5);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
-
-			//Restraint RZ
-			if (Rrz) { 
-				IPoint3d p0 = new IPoint3d(xv,yv,zv);
-				IPoint3d p1 = new IPoint3d(xv+delta/2,yv+delta/2,zv);
-				IPoint3d p2 = new IPoint3d(xv-delta/2,yv+delta/2,zv);
-				IPoint3d p3 = new IPoint3d(xv-delta/2,yv-delta/2,zv);
-				IPoint3d p4 = new IPoint3d(xv+delta/2,yv-delta/2,zv);
-				IPoint3d p5 = new IPoint3d(xv,yv,zv);
-
-				IMatrix pt = new IMatrix(1,4);
-				pt.setElement(0,0,p0.x);
-				pt.setElement(0,1,p0.y);
-				pt.setElement(0,2,p0.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				double x = pt.getElement(0,0);
-				double y = pt.getElement(0,1);
-				Point pd0 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p1.x);
-				pt.setElement(0,1,p1.y);
-				pt.setElement(0,2,p1.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd1 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p2.x);
-				pt.setElement(0,1,p2.y);
-				pt.setElement(0,2,p2.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd2 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p3.x);
-				pt.setElement(0,1,p3.y);
-				pt.setElement(0,2,p3.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd3 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p4.x);
-				pt.setElement(0,1,p4.y);
-				pt.setElement(0,2,p4.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd4 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p5.x);
-				pt.setElement(0,1,p5.y);
-				pt.setElement(0,2,p5.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				x = pt.getElement(0,0);
-				y = pt.getElement(0,1);
-				Point pd5 = new Point(view.getDrawingArea().getViewPoint(x,y));
-
-				Draw draw = new RestraintsDraw.RZ(pd0,pd1,pd2,pd3,pd4,pd5);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
-
-		}//end loop of vertices
-	}
-
-	/*
 	private synchronized void composeNodalLoadsDrawOnMeshState(){
 		nodalLoadsOnMeshStateDraw = new ArrayList<Draw>();
 		IMatrix m = geoTransform.getMatrix();
 		Vertex vertex = this.vertices.get(0);
 
 		//compute the delta value
-		IPoint3d aux = new IPoint3d(vertex.getCoords().x, vertex.getCoords().y,vertex.getCoords().z);
+		IPoint3d aux = new IPoint3d(0.0,0.0,0.0);
 		Point auxView = view.getDrawingArea().getViewPoint(aux.x,aux.y);
 		Point auxView2 = new Point(auxView.x+10,auxView.y+10);
 		IPoint3d aux2 = new IPoint3d(view.getDrawingArea().getWorldPoint(auxView2));
-		double delta = aux2.distance(aux);
+		double delta = 3*aux2.distance(aux);
 
 		Iterator<Vertex> itr = this.vertices.iterator();
 		while ( itr.hasNext()){
@@ -2684,369 +2681,585 @@ public class PostpController implements Controller{
 			boolean nLFy = false;
 			boolean nLFz = false;
 			boolean nLMx = false;
-			//	boolean nLMy = false;
-			//	boolean nLMz = false;
+			boolean nLMy = false;
+			boolean nLMz = false;
 
-			if(vertex.getValues().containsKey("Force-Dx")){
-				if(((Double)vertex.getValue("Force-Dx"))!=0.0){
+			if(vertex.getValues().containsKey("Load-Dx")){
+				if(((Double)vertex.getValue("Load-Dx"))!=0.0){
 					nLFx = true;
 				}
 			}
-			if(vertex.getValues().containsKey("Force-Dy")){
-				if(((Double)vertex.getValue("Force-Dy"))!=0.0){
+			if(vertex.getValues().containsKey("Load-Dy")){
+				if(((Double)vertex.getValue("Load-Dy"))!=0.0){
 					nLFy = true;
 				}
 			}
-			if(vertex.getValues().containsKey("Force-Dz")){
-				if(((Double)vertex.getValue("Force-Dz"))!=0.0){
+			if(vertex.getValues().containsKey("Load-Dz")){
+				if(((Double)vertex.getValue("Load-Dz"))!=0.0){
 					nLFz = true;
 				}
 			}
+			if(vertex.getValues().containsKey("Load-Rx")){
+				if(((Double)vertex.getValue("Load-Rx"))!=0.0){
+					nLMx = true;
+				}
+			}
+			if(vertex.getValues().containsKey("Load-Ry")){
+				if(((Double)vertex.getValue("Load-Ry"))!=0.0){
+					nLMy = true;
+				}
+			}
+			if(vertex.getValues().containsKey("Load-Rz")){
+				if(((Double)vertex.getValue("Load-Rz"))!=0.0){
+					nLMz = true;
+				}
+			}
 
-			if (nLFx) { 
-				if(((Double)vertex.getValue("Force-Dx"))>0){
+			if (nLFx){ 
+				if(((Double)vertex.getValue("Load-Dx"))>0){
 					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
 					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
 					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
 
-					IPoint3d p0 = new IPoint3d(x,y,z);
-					IPoint3d p1 = new IPoint3d(x-delta/3,y-delta/10,z);
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x-delta,y,z);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,vertex.getCoords().z);
+					points.add(p1);
 					IPoint3d p2 = new IPoint3d(x-delta/3,y+delta/10,z);
-					IPoint3d p3 = new IPoint3d(x-2*delta,y,z);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x-delta/3,y-delta/10,z);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x-delta/3,y,z+delta/10);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x-delta/3,y,z-delta/10);
+					points.add(p5);
+					IPoint3d px = new IPoint3d(x-delta/3,y,z);
+					points.add(px);
 
-					IMatrix pt = new IMatrix(1,4);
-					pt.setElement(0,0,p0.x);
-					pt.setElement(0,1,p0.y);
-					pt.setElement(0,2,p0.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					double xd = pt.getElement(0,0);
-					double yd = pt.getElement(0,1);
-					//double z = pt.getElement(0,2);
-					Point pd0 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p1.x);
-					pt.setElement(0,1,p1.y);
-					pt.setElement(0,2,p1.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					//z = pt.getElement(0,2);
-					Point pd1 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p2.x);
-					pt.setElement(0,1,p2.y);
-					pt.setElement(0,2,p2.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					//z = pt.getElement(0,2);
-					Point pd2 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p3.x);
-					pt.setElement(0,1,p3.y);
-					pt.setElement(0,2,p3.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					//z = pt.getElement(0,2);
-					Point pd3 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					Draw draw = new NodalLoadDraw.X(pd0,pd1,pd2, pd3);
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++){
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.F(pd);
 					draw.setRepresents(vertex);
-					nodalLoadsOnMeshStateDraw.add(draw);
+					nodalLoadsDraw.add(draw);
 
-				}else if(((Double)vertex.getValue("Force-Dx"))<0){
+				}else if(((Double)vertex.getValue("Load-Dx"))<0){
 					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
 					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
 					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
 
-					IPoint3d p0 = new IPoint3d(x,y,z);
-					IPoint3d p1 = new IPoint3d(x+delta/3,y-delta/10,z);
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x+delta,y,z);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,z);
+					points.add(p1);
 					IPoint3d p2 = new IPoint3d(x+delta/3,y+delta/10,z);
-					IPoint3d p3 = new IPoint3d(x+2*delta,y,z);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x+delta/3,y-delta/10,z);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x+delta/3,y,z+delta/10);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x+delta/3,y,z-delta/10);
+					points.add(p5);
+					IPoint3d px = new IPoint3d(x+delta/3,y,z);
+					points.add(px);
 
-					IMatrix pt = new IMatrix(1,4);
-					pt.setElement(0,0,p0.x);
-					pt.setElement(0,1,p0.y);
-					pt.setElement(0,2,p0.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					double xd = pt.getElement(0,0);
-					double yd = pt.getElement(0,1);
-					//double z = pt.getElement(0,2);
-					Point pd0 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p1.x);
-					pt.setElement(0,1,p1.y);
-					pt.setElement(0,2,p1.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					//z = pt.getElement(0,2);
-					Point pd1 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p2.x);
-					pt.setElement(0,1,p2.y);
-					pt.setElement(0,2,p2.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					//z = pt.getElement(0,2);
-					Point pd2 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p3.x);
-					pt.setElement(0,1,p3.y);
-					pt.setElement(0,2,p3.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					//z = pt.getElement(0,2);
-					Point pd3 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					Draw draw = new NodalLoadDraw.X(pd0,pd1,pd2, pd3);
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++) {
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.F(pd);
 					draw.setRepresents(vertex);
-					nodalLoadsOnMeshStateDraw.add(draw);
-
+					nodalLoadsDraw.add(draw);
 				}
 			}
 
-			if (nLFy) { 
-				if(((Double)vertex.getValue("Force-Dy"))<0){
+			if (nLFy){ 
+				if(((Double)vertex.getValue("Load-Dy"))>0){
 					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
 					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
 					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
 
-					IPoint3d p0 = new IPoint3d(x,y,z);
-					IPoint3d p1 = new IPoint3d(x-delta/10,y+delta/3,z);
-					IPoint3d p2 = new IPoint3d(x+delta/10,y+delta/3,z);
-					IPoint3d p3 = new IPoint3d(x,y+2*delta,z);
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x,y-delta,z);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,z);
+					points.add(p1);
+					IPoint3d p2 = new IPoint3d(x+delta/10,y-delta/3,z);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x-delta/10,y-delta/3,z);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x,y-delta/3,z+delta/10);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x,y-delta/3,z-delta/10);
+					points.add(p5);
+					IPoint3d px = new IPoint3d(x,y-delta/3,z);
+					points.add(px);
 
-					IMatrix pt = new IMatrix(1,4);
-					pt.setElement(0,0,p0.x);
-					pt.setElement(0,1,p0.y);
-					pt.setElement(0,2,p0.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					double xd = pt.getElement(0,0);
-					double yd = pt.getElement(0,1);
-					Point pd0 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p1.x);
-					pt.setElement(0,1,p1.y);
-					pt.setElement(0,2,p1.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					Point pd1 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p2.x);
-					pt.setElement(0,1,p2.y);
-					pt.setElement(0,2,p2.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					Point pd2 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p3.x);
-					pt.setElement(0,1,p3.y);
-					pt.setElement(0,2,p3.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					Point pd3 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					Draw draw = new NodalLoadDraw.X(pd0,pd1,pd2, pd3);
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++) {
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.F(pd);
 					draw.setRepresents(vertex);
-					nodalLoadsOnMeshStateDraw.add(draw);
+					nodalLoadsDraw.add(draw);
 
-				}else if(((Double)vertex.getValue("Force-Dy"))>0){
+				}else if(((Double)vertex.getValue("Load-Dy"))<0){
 					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
 					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
 					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
 
-					IPoint3d p0 = new IPoint3d(x,y+2*delta,z);
-					IPoint3d p1 = new IPoint3d(x-delta/10,y+delta/3,z);
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x,y+delta,z);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,z);
+					points.add(p1);
 					IPoint3d p2 = new IPoint3d(x+delta/10,y+delta/3,z);
-					IPoint3d p3 = new IPoint3d(x,y,z);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x-delta/10,y+delta/3,z);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x,y+delta/3,z+delta/10);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x,y+delta/3,z-delta/10);
+					points.add(p5);
+					IPoint3d px = new IPoint3d(x,y+delta/3,z);
+					points.add(px);
 
-					IMatrix pt = new IMatrix(1,4);
-					pt.setElement(0,0,p0.x);
-					pt.setElement(0,1,p0.y);
-					pt.setElement(0,2,p0.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					double xd = pt.getElement(0,0);
-					double yd = pt.getElement(0,1);
-					Point pd0 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p1.x);
-					pt.setElement(0,1,p1.y);
-					pt.setElement(0,2,p1.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					Point pd1 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p2.x);
-					pt.setElement(0,1,p2.y);
-					pt.setElement(0,2,p2.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					Point pd2 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					pt = new IMatrix(1,4);
-					pt.setElement(0,0,p3.x);
-					pt.setElement(0,1,p3.y);
-					pt.setElement(0,2,p3.z);
-					pt.setElement(0,3,1);
-					pt.mul(m);
-					xd = pt.getElement(0,0);
-					yd = pt.getElement(0,1);
-					Point pd3 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-					Draw draw = new NodalLoadDraw.X(pd0,pd1,pd2, pd3);
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++) {
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.F(pd);
 					draw.setRepresents(vertex);
-					nodalLoadsOnMeshStateDraw.add(draw);
+					nodalLoadsDraw.add(draw);
 				}
 			}
+
 			if (nLFz) { 
-				double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
-				double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
-				double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
+				if(((Double)vertex.getValue("Load-Dz"))>0){
+					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
+					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
+					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
 
-				IPoint3d p0 = new IPoint3d(x,y,z);
-				IPoint3d p1 = new IPoint3d(x+delta/10,y+delta/10,z+delta/5);
-				IPoint3d p2 = new IPoint3d(x-delta/10,y-delta/10,z+delta/5);
-				IPoint3d p3 = new IPoint3d(x,y,vertex.getCoords().z+delta);
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x,y,z-delta);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,z);
+					points.add(p1);
+					IPoint3d p2 = new IPoint3d(x+delta/10,y,z-delta/3);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x-delta/10, y, z-delta/3);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x, y+delta/10, z-delta/3);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x, y-delta/10, z-delta/3);
+					points.add(p5);
+					IPoint3d px = new IPoint3d(x,y,z-delta/3);
+					points.add(px);
 
-				IMatrix pt = new IMatrix(1,4);
-				pt.setElement(0,0,p0.x);
-				pt.setElement(0,1,p0.y);
-				pt.setElement(0,2,p0.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				double xd = pt.getElement(0,0);
-				double yd = pt.getElement(0,1);
-				Point pd0 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++) {
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.F(pd);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
 
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p1.x);
-				pt.setElement(0,1,p1.y);
-				pt.setElement(0,2,p1.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				xd = pt.getElement(0,0);
-				yd = pt.getElement(0,1);
-				Point pd1 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
+				}else if(((Double)vertex.getValue("Load-Dz"))<0){
+					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
+					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
+					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
 
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p2.x);
-				pt.setElement(0,1,p2.y);
-				pt.setElement(0,2,p2.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				xd = pt.getElement(0,0);
-				yd = pt.getElement(0,1);
-				Point pd2 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x,y,z+delta);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,z);
+					points.add(p1);
+					IPoint3d p2 = new IPoint3d(x+delta/10,y,z+delta/3);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x-delta/10, y, z+delta/3);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x, y+delta/10, z+delta/3);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x, y-delta/10, z+delta/3);
+					points.add(p5);
+					IPoint3d px = new IPoint3d(x,y,z+delta/3);
+					points.add(px);
 
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p3.x);
-				pt.setElement(0,1,p3.y);
-				pt.setElement(0,2,p3.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				xd = pt.getElement(0,0);
-				yd = pt.getElement(0,1);
-				Point pd3 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-				Draw draw = new NodalLoadDraw.X(pd0,pd1,pd2, pd3);
-				draw.setRepresents(vertex);
-				nodalLoadsOnMeshStateDraw.add(draw);
-
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++) {
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.F(pd);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
 			}
+
 			if (nLMx) { 
-				double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
-				double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
-				double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
+				if(((Double)vertex.getValue("Load-Rx"))>0){
+					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
+					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
+					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
 
-				IPoint3d p0 = new IPoint3d(x,y,z);
-				IPoint3d p1 = new IPoint3d(x-delta/5,y-delta/10,z);
-				IPoint3d p2 = new IPoint3d(x-delta/5,y+delta/10,z);
-				IPoint3d p3 = new IPoint3d(x-2*delta,y,z);
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x-delta,y,z);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,z);
+					points.add(p1);
+					IPoint3d p2 = new IPoint3d(x-delta/3,y+delta/10,z);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x-delta/3, y-delta/10, z);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x-delta/3, y, z+delta/10);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x-delta/3, y, z-delta/10);
+					points.add(p5);
+					IPoint3d p6 = new IPoint3d(x-delta/3,y,z);
+					points.add(p6);
+					IPoint3d p7 = new IPoint3d(x-2*delta/3,y+delta/10,z);
+					points.add(p7);
+					IPoint3d p8 = new IPoint3d(x-2*delta/3, y-delta/10, z);
+					points.add(p8);
+					IPoint3d p9 = new IPoint3d(x-2*delta/3, y, z+delta/10);
+					points.add(p9);
+					IPoint3d p10 = new IPoint3d(x-2*delta/3, y, z-delta/10);
+					points.add(p10);
+					IPoint3d px = new IPoint3d(x-2*delta/3,y,z);
+					points.add(px);
 
-				IMatrix pt = new IMatrix(1,4);
-				pt.setElement(0,0,p0.x);
-				pt.setElement(0,1,p0.y);
-				pt.setElement(0,2,p0.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				double xd = pt.getElement(0,0);
-				double yd = pt.getElement(0,1);
-				//double z = pt.getElement(0,2);
-				Point pd0 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++){
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.M(pd);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
 
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p1.x);
-				pt.setElement(0,1,p1.y);
-				pt.setElement(0,2,p1.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				xd = pt.getElement(0,0);
-				yd = pt.getElement(0,1);
-				Point pd1 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
+				}else if(((Double)vertex.getValue("Load-Rx"))<0){
+					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
+					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
+					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
 
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p2.x);
-				pt.setElement(0,1,p2.y);
-				pt.setElement(0,2,p2.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				xd = pt.getElement(0,0);
-				yd = pt.getElement(0,1);
-				Point pd2 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x+delta,y,z);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,z);
+					points.add(p1);
+					IPoint3d p2 = new IPoint3d(x+delta/3,y+delta/10,z);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x+delta/3, y-delta/10, z);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x+delta/3, y, z+delta/10);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x+delta/3, y, z-delta/10);
+					points.add(p5);
+					IPoint3d p6 = new IPoint3d(x+delta/3,y,z);
+					points.add(p6);
+					IPoint3d p7 = new IPoint3d(x+2*delta/3,y+delta/10,z);
+					points.add(p7);
+					IPoint3d p8 = new IPoint3d(x+2*delta/3, y-delta/10, z);
+					points.add(p8);
+					IPoint3d p9 = new IPoint3d(x+2*delta/3, y, z+delta/10);
+					points.add(p9);
+					IPoint3d p10 = new IPoint3d(x+2*delta/3, y, z-delta/10);
+					points.add(p10);
+					IPoint3d px = new IPoint3d(x+2*delta/3,y,z);
+					points.add(px);
 
-				pt = new IMatrix(1,4);
-				pt.setElement(0,0,p3.x);
-				pt.setElement(0,1,p3.y);
-				pt.setElement(0,2,p3.z);
-				pt.setElement(0,3,1);
-				pt.mul(m);
-				xd = pt.getElement(0,0);
-				yd = pt.getElement(0,1);
-				Point pd3 = new Point(view.getDrawingArea().getViewPoint(xd,yd));
-
-				Draw draw = new NodalLoadDraw.X(pd0,pd1,pd2, pd3);
-				draw.setRepresents(vertex);
-				nodalLoadsOnMeshStateDraw.add(draw);
-
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++){
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.M(pd);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
 			}
-		}
+
+			if (nLMy) {
+				if(((Double)vertex.getValue("Load-Ry"))>0){
+					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
+					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
+					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
+
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x,y-delta,z);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,z);
+					points.add(p1);
+					IPoint3d p2 = new IPoint3d(x+delta/10,y-delta/3,z);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x-delta/10, y-delta/3, z);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x, y-delta/3, z+delta/10);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x, y-delta/3, z-delta/10);
+					points.add(p5);
+					IPoint3d p6 = new IPoint3d(x,y-delta/3,z);
+					points.add(p6);
+					IPoint3d p7 = new IPoint3d(x+delta/10,y-2*delta/3,z);
+					points.add(p7);
+					IPoint3d p8 = new IPoint3d(x-delta/10, y-2*delta/3, z);
+					points.add(p8);
+					IPoint3d p9 = new IPoint3d(x, y-2*delta/3, z+delta/10);
+					points.add(p9);
+					IPoint3d p10 = new IPoint3d(x, y-2*delta/3, z-delta/10);
+					points.add(p10);
+					IPoint3d px = new IPoint3d(x,y-2*delta/3,z);
+					points.add(px);
+
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++){
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.M(pd);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}else if(((Double)vertex.getValue("Load-Ry"))<0){
+					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
+					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
+					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
+
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x,y+delta,z);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,z);
+					points.add(p1);
+					IPoint3d p2 = new IPoint3d(x+delta/10,y+delta/3,z);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x-delta/10, y+delta/3, z);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x, y+delta/3, z+delta/10);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x, y+delta/3, z-delta/10);
+					points.add(p5);
+					IPoint3d p6 = new IPoint3d(x,y+delta/3,z);
+					points.add(p6);
+					IPoint3d p7 = new IPoint3d(x+delta/10,y+2*delta/3,z);
+					points.add(p7);
+					IPoint3d p8 = new IPoint3d(x-delta/10, y+2*delta/3, z);
+					points.add(p8);
+					IPoint3d p9 = new IPoint3d(x, y+2*delta/3, z+delta/10);
+					points.add(p9);
+					IPoint3d p10 = new IPoint3d(x, y+2*delta/3, z-delta/10);
+					points.add(p10);
+					IPoint3d px = new IPoint3d(x,y+2*delta/3,z);
+					points.add(px);
+
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++){
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.M(pd);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+			}
+
+			if (nLMz) {
+				if(((Double)vertex.getValue("Load-Rz"))>0){
+					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
+					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
+					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
+
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x,y,z-delta);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,z);
+					points.add(p1);
+					IPoint3d p2 = new IPoint3d(x+delta/10,y,z-delta/3);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x-delta/10, y, z-delta/3);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x, y+delta/10, z-delta/3);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x, y-delta/10, z-delta/3);
+					points.add(p5);
+					IPoint3d p6 = new IPoint3d(x,y,z-delta/3);
+					points.add(p6);
+					IPoint3d p7 = new IPoint3d(x+delta/10,y,z-2*delta/3);
+					points.add(p7);
+					IPoint3d p8 = new IPoint3d(x-delta/10, y, z-2*delta/3);
+					points.add(p8);
+					IPoint3d p9 = new IPoint3d(x, y+delta/10, z-2*delta/3);
+					points.add(p9);
+					IPoint3d p10 = new IPoint3d(x, y-delta/10, z-2*delta/3);
+					points.add(p10);
+					IPoint3d px = new IPoint3d(x,y,z-2*delta/3);
+					points.add(px);
+
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++){
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.M(pd);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}else 	if(((Double)vertex.getValue("Load-Rz"))<0){
+					double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue()*meshState.getXScale();
+					double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue()*meshState.getYScale();
+					double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue()*meshState.getZScale();
+
+					ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+					IPoint3d p0 = new IPoint3d(x,y,z+delta);
+					points.add(p0);
+					IPoint3d p1 = new IPoint3d(x,y,z);
+					points.add(p1);
+					IPoint3d p2 = new IPoint3d(x+delta/10,y,z+delta/3);
+					points.add(p2);
+					IPoint3d p3 = new IPoint3d(x-delta/10, y, z+delta/3);
+					points.add(p3);
+					IPoint3d p4 = new IPoint3d(x, y+delta/10, z+delta/3);
+					points.add(p4);
+					IPoint3d p5 = new IPoint3d(x, y-delta/10, z+delta/3);
+					points.add(p5);
+					IPoint3d p6 = new IPoint3d(x,y,z+delta/3);
+					points.add(p6);
+					IPoint3d p7 = new IPoint3d(x+delta/10,y,z+2*delta/3);
+					points.add(p7);
+					IPoint3d p8 = new IPoint3d(x-delta/10, y, z+2*delta/3);
+					points.add(p8);
+					IPoint3d p9 = new IPoint3d(x, y+delta/10, z+2*delta/3);
+					points.add(p9);
+					IPoint3d p10 = new IPoint3d(x, y-delta/10, z+2*delta/3);
+					points.add(p10);
+					IPoint3d px = new IPoint3d(x,y,z+2*delta/3);
+					points.add(px);
+
+					ArrayList<Point> pd = new ArrayList<Point>();
+					for (int i = 0; i < points.size(); i++){
+						IPoint3d paux = points.get(i);
+						IMatrix pt = new IMatrix(1,4);
+						pt.setElement(0,0,paux.x);
+						pt.setElement(0,1,paux.y);
+						pt.setElement(0,2,paux.z);
+						pt.setElement(0,3,1);
+						pt.mul(m);
+						double xt = pt.getElement(0,0);
+						double yt = pt.getElement(0,1);
+						Point pdaux = new Point(view.getDrawingArea().getViewPoint(xt,yt));
+						pd.add(pdaux);
+					}
+					Draw draw = new NodalLoadDraw.M(pd);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+			}
+		}//end loop vertices
 	}
-	 */
 
 	private synchronized void composeVerticesDraw(){
 		vertexDraw = new ArrayList<Draw>();

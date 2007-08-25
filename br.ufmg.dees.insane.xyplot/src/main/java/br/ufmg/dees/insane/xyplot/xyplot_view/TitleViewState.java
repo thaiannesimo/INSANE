@@ -48,7 +48,7 @@ public class TitleViewState implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private Color 	color = Color.RED;
 	private boolean isTitleOn = true;
-	private int 	titleSize = 20;
+	private int 	titleSize = 12;
 	private String 	titleFont = "Arial";
 	private byte 	titleStyle = Font.PLAIN;
 	private double  xCenterPosition = 0.0;

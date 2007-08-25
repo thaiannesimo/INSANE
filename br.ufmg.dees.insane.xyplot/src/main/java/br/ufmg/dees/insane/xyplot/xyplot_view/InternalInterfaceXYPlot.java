@@ -66,9 +66,9 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.command.GeneralSettingsCommand;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.GridSettingsCommand;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.LastZoomCommand;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.LimitsSettingsCommand;
+import br.ufmg.dees.insane.xyplot.xyplot_view.command.ListDataCommand;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.SelectCommand;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.SequenceSettingsCommand;
-import br.ufmg.dees.insane.xyplot.xyplot_view.command.TextBoxSettingsCommand;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.ZoomAllCommand;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.ZoomCommand;
 import br.ufmg.dees.insane.xyplot.xyplot_view.command.ZoomInCommand;
@@ -107,7 +107,8 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	private Command limSettingsCmd = new LimitsSettingsCommand(this);
 	private Command gridSettingsCmd = new GridSettingsCommand(this);
 	private Command axisSettingsCmd = new AxisSettingsCommand(this);	
-	private Command textBoxSettingsCmd = new TextBoxSettingsCommand(this);	
+	//private Command textBoxSettingsCmd = new TextBoxSettingsCommand(this);
+	private Command listDataCmd = new ListDataCommand(this);
 
 	//Menu
 	private static JMenu menuView = new JMenu("View");
@@ -127,7 +128,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	private static CmdMenu itemLimSettings = new CmdMenu("Limits Settings");
 	private static CmdMenu itemGridSettings = new CmdMenu("Grid Settings");
 	private static CmdMenu itemAxisSettings = new CmdMenu("Axis Settings");
-	private static CmdMenu itemTextBoxSettings = new CmdMenu("Text Box Settings");
+	private static CmdMenu itemListData = new CmdMenu("List Data");
 
 	//Tools
 	private static JToolBar zoomToolBar = new JToolBar();
@@ -157,7 +158,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	private static CmdButton limitsSettings = new CmdButton("Limits");
 	private static CmdButton gridSettings = new CmdButton("Grid");
 	private static CmdButton axisSettings = new CmdButton("Axis");
-	private static CmdButton textBoxSettings = new CmdButton("TextBox");
+	private static CmdButton listData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
 
 	/**
 	 * The constructor method. <br>
@@ -466,11 +467,11 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		itemAxisSettings.removeListeners();
 		itemAxisSettings.addActionListener(this);
 
-		menuSettings.add(itemTextBoxSettings);
-		itemTextBoxSettings.setCommand(textBoxSettingsCmd);
-		itemTextBoxSettings.setMnemonic(KeyEvent.VK_G);
-		itemTextBoxSettings.removeListeners();
-		itemTextBoxSettings.addActionListener(this);
+		menuSettings.add(itemListData);
+		itemListData.setCommand(listDataCmd);
+		itemListData.setMnemonic(KeyEvent.VK_G);
+		itemListData.removeListeners();
+		itemListData.addActionListener(this);
 
 		menus.add(menuView);
 		menus.add(menuSettings);
@@ -522,11 +523,11 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		axisSettings.removeListeners();
 		axisSettings.addActionListener(this);
 
-		settingsBar.add(textBoxSettings);
-		textBoxSettings.setToolTipText("Text Box Settings");
-		textBoxSettings.setCommand(textBoxSettingsCmd);
-		textBoxSettings.removeListeners();
-		textBoxSettings.addActionListener(this);
+		settingsBar.add(listData);
+		listData.setToolTipText("List Data");
+		listData.setCommand(listDataCmd);
+		listData.removeListeners();
+		listData.addActionListener(this);
 
 		tbs.add(settingsBar);
 
