@@ -70,12 +70,6 @@ public class ElementEquilibriumDialog {
 	/** Execute method. */
 	public void execute() {
 		
-		// dialogo da matriz K
-		NewMatrixViewTableDialog dlgK ;
-		NewMatrixViewTableDialog dlgF ;
-		NewMatrixViewTableDialog dlgD ;
-		NewMatrixViewTableDialog dlgP ;
-		
 		dialog.removeAllTabs();
 		
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
@@ -152,12 +146,12 @@ public class ElementEquilibriumDialog {
 			pVectorField[i][0].setEditable(false);
 		}
 		
-		dlgK = new NewMatrixViewTableDialog("Element Global Stiffness Matrix", kMatrixField.length, kMatrixField[0].length, kMatrixField);
-		dlgF = new NewMatrixViewTableDialog("Element Global Forces Vector", fVectorField.length, fVectorField[0].length, fVectorField);
-		dlgD = new NewMatrixViewTableDialog("Nodal Displacements", displacementField.length, displacementField[0].length, displacementField);
-		dlgP = new NewMatrixViewTableDialog("End Forces Vector", pVectorField.length, pVectorField[0].length, pVectorField);
+		NewMatrixViewTableDialog dlgK = new NewMatrixViewTableDialog("Element Global Stiffness Matrix", kMatrixField);
+		NewMatrixViewTableDialog dlgF = new NewMatrixViewTableDialog("Element Global Forces Vector", fVectorField);
+		NewMatrixViewTableDialog dlgD = new NewMatrixViewTableDialog("Nodal Displacements", displacementField);
+		NewMatrixViewTableDialog dlgP = new NewMatrixViewTableDialog("End Forces Vector", pVectorField);
 		
-		HypothesisPanel f = new HypothesisPanel(2,7,1,dlgK,"k * ",dlgD,"d - ",dlgF, "fe", dlgP,"p = ");
+		HypothesisPanel f = new HypothesisPanel(dlgP, "p", "=", dlgK, "k", "*", dlgD, "d", "-", dlgF, "fe");
 		dialog.addTab(elm.getLabel(), f);
 	}
 	

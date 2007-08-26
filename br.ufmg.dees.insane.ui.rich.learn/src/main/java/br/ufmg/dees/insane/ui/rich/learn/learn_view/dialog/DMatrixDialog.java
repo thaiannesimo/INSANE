@@ -34,8 +34,10 @@ import java.text.NumberFormat;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import PROVISORIO.MatrixViewTableDialog;
+import PROVISORIO.HypothesisPanel;
+import PROVISORIO.NewMatrixViewTableDialog;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -51,7 +53,7 @@ public class DMatrixDialog {
 	
 	private static final long serialVersionUID = 1L;
 	private InternalInterfaceLearn parent;
-	private MatrixViewTableDialog dlg;
+	TabbedDialog dlg = new TabbedDialog();
 	
 	/**
 	 * Constructor method, calling super with the especific title.
@@ -61,7 +63,6 @@ public class DMatrixDialog {
 	 */
 	public DMatrixDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
-		this.dlg = new MatrixViewTableDialog("D Matrix",((LearnController)parent.getView().getController()).getElementsSelection().get(0).getAnalysisModel().getNumberOfDualInternalVariables());
 		execute();
 	}
 		
@@ -85,15 +86,15 @@ public class DMatrixDialog {
 		String[] colNames = new String[D.getNumCol()];
 		for(int l=0; l<D.getNumCol(); l++){
 		    colNames[l] = " ";
-		    
 		}			
 		
-		dlg.addOutputTable(elm.getLabel(),colNames,dMatrix);
-			
+		NewMatrixViewTableDialog DMatrixDlg = new NewMatrixViewTableDialog("D", dMatrix);
+		HypothesisPanel f = new HypothesisPanel(DMatrixDlg, "D", "=");
+		dlg.addTab(elm.getLabel(), f);
 	}
 		
     public int showDialog(){
-    	return this.dlg.showDialog();
+    	return dlg.showDialog(parent, "D Matrix");
     }
     
 	//Number Format

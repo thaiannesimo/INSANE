@@ -32,20 +32,15 @@ import java.awt.GridLayout;
 
 import javax.swing.JPanel;
 
-
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz Henrique
+* @since August 2007
 */
 
 public final class NewMatrixViewTableDialog {
+	
 	private String title;
-	private int nLines;
-	private int nColumns;
 	private Component[][] cells;
-
-
 
 	/**
 	 * Constructor method.
@@ -53,42 +48,28 @@ public final class NewMatrixViewTableDialog {
 	 * @param title   a dialog title.
 	 * @see javax.swing
 	 */
-	public NewMatrixViewTableDialog(String title, int nLines, int nColumns, Component[][] cells) {
-		if(title == null || nLines <= 0 || nColumns <= 0){
-		System.out.println("Erron in InpOutTableDialog constructor"
-					+"\nTable Title = "+title
-					+"\nTable Numero de Linhas = "+nLines
-					+"\nTable Numero de Colunas = "+nColumns);
-		System.exit(0);
-		}
+	public NewMatrixViewTableDialog(String title, Component[][] cells) {
 		this.title = title;
-		this.nLines = nLines;
-		this.nColumns = nColumns;
 		this.cells = cells;
 		}//End of OutputTableDialog
 
 	
 	public JPanel getMatrixPanel( ) {
-		if(cells ==null){
-			System.out.println("Erron in addOutputTable method"
-						+"\nCells = "+cells);
-				System.exit(0);
-		}	
 		
 		JPanel tablePaneMae = new JPanel();
 		tablePaneMae.setLayout( new GridBagLayout());
 
 		JPanel tablePane = new JPanel();
-		tablePane.setLayout(new GridLayout(nLines,nColumns,0,0));
+		tablePane.setLayout(new GridLayout(cells.length, cells[0].length, 0, 0));
 		
-		for(int i=0; i < nLines; i++)
-		for(int j=0; j < nColumns; j++)
-		{
-			Dimension d = new Dimension();
-			d.width=110;
-			d.height=25;
-			cells[i][j].setPreferredSize(d);
-			tablePane.add(cells[i][j]);
+		for(int i=0; i < cells.length; i++){
+			for(int j=0; j < cells[0].length; j++){
+				Dimension d = new Dimension();
+				d.width=110;
+				d.height=25;
+				cells[i][j].setPreferredSize(d);
+				tablePane.add(cells[i][j]);
+			}
 		}
 		
 		tablePaneMae.add(tablePane);
@@ -96,23 +77,26 @@ public final class NewMatrixViewTableDialog {
 	} //End of addOutputTable
     
     /**
-     * @return Returns the nLines.
+     * @return Returns the cells.
      */
-    public int getNLines() {
-        return nLines;
+    public Component[][] getCells() {
+        return cells;
     }
+    
     /**
-     * @param lines The nLines to set.
+     * @param cells The cells to set.
      */
-    public void setNLines(int lines) {
-        nLines = lines;
+    public void setCells(Component[][] cells) {
+        this.cells = cells;
     }
+    
     /**
      * @return Returns the title.
      */
     public String getTitle() {
         return title;
     }
+    
     /**
      * @param title The title to set.
      */
@@ -120,5 +104,3 @@ public final class NewMatrixViewTableDialog {
         this.title = title;
     }
 }// End of class
-
-//==== End of File

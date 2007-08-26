@@ -43,7 +43,11 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_controller.NodesComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.RestraintsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetMatricialShapeCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetUCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementCompleteForcesCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementCompleteStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementEquilibriumCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementReducedForcesCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementReducedStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetNodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetShowSelectedEquationsCommand;
@@ -82,6 +86,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setStressCmd = new SetStressCommand(this);
 	
 	private Command setElementEquilibriumCmd = new SetElementEquilibriumCommand(this);
+	private Command setElementCompleteStiffnessCmd = new SetElementCompleteStiffnessCommand(this);
+	private Command setElementReducedStiffnessCmd = new SetElementReducedStiffnessCommand(this);
+	private Command setElementCompleteForcesCmd = new SetElementCompleteForcesCommand(this);
+	private Command setElementReducedForcesCmd = new SetElementReducedForcesCommand(this);
 	
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
@@ -1424,22 +1432,27 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	  		btnElementEquilibrium.addActionListener(this);
   
 	  	toolBarElementEquilibrium.add(btnCompleteStiffness);
+	  		btnCompleteStiffness.setCommand(setElementCompleteStiffnessCmd);
 	  		btnCompleteStiffness.removeListeners();
 	  		btnCompleteStiffness.addActionListener(this);
   
   		toolBarElementEquilibrium.add(btnReducedStiffness);
+  			btnReducedStiffness.setCommand(setElementReducedStiffnessCmd);
   			btnReducedStiffness.removeListeners();
   			btnReducedStiffness.addActionListener(this);
   
 	  	toolBarElementEquilibrium.add(btnCompleteForces);
+	  		btnCompleteForces.setCommand(setElementCompleteForcesCmd);
 	  		btnCompleteForces.removeListeners();
 	  		btnCompleteForces.addActionListener(this);
 	  	  
 	  	toolBarElementEquilibrium.add(btnReducedForces);
+	  		btnReducedForces.setCommand(setElementReducedForcesCmd);
 	  		btnReducedForces.removeListeners();
 	  		btnReducedForces.addActionListener(this);
 	  
 		toolBarElementEquilibrium.add(btnElementEquilibriumHelp);
+			btnElementEquilibriumHelp.setEnabled(false);
 	  		btnElementEquilibriumHelp.removeListeners();
 	  		btnElementEquilibriumHelp.addActionListener(this);
 		  		

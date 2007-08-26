@@ -36,8 +36,10 @@ import java.util.ListIterator;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import PROVISORIO.MatrixViewTableDialog;
+import PROVISORIO.HypothesisPanel;
+import PROVISORIO.NewMatrixViewTableDialog;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -56,7 +58,7 @@ public class BMatrixDialog {
 	
 	private static final long serialVersionUID = 1L;
 	private InternalInterfaceLearn parent;
-	private MatrixViewTableDialog dlg;
+	TabbedDialog dlg = new TabbedDialog();
 	
 	/**
 	 * Constructor method, calling super with the especific title.
@@ -66,7 +68,6 @@ public class BMatrixDialog {
 	 */
 	public BMatrixDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
-		this.dlg = new MatrixViewTableDialog("B Matrix", parent.getAssembler().getModel().getGlobalAnalysisModel().getNumberOfInternalVariables());
 		execute();
 	}
 		
@@ -105,7 +106,10 @@ public class BMatrixDialog {
 				}
 			}
 			
-			dlg.addOutputTable(elm.getLabel()+"->"+deg.getLabel(),colNames,bMatrix);
+			NewMatrixViewTableDialog BMatrixDlg = new NewMatrixViewTableDialog("B", bMatrix);
+			
+			HypothesisPanel f = new HypothesisPanel(BMatrixDlg, "B", "=");
+			dlg.addTab(elm.getLabel()+"->"+deg.getLabel(), f);
 		}
     }
 	
@@ -120,7 +124,7 @@ public class BMatrixDialog {
 	}
 	
     public int showDialog(){
-    	return this.dlg.showDialog();
+    	return dlg.showDialog(parent, "B Matrix");
     }
 
 }

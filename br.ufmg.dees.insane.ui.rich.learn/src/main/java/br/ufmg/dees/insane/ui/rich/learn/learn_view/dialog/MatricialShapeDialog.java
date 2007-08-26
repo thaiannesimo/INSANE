@@ -36,8 +36,10 @@ import java.util.ListIterator;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import PROVISORIO.MatrixViewTableDialog;
+import PROVISORIO.HypothesisPanel;
+import PROVISORIO.NewMatrixViewTableDialog;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -55,7 +57,7 @@ import br.ufmg.dees.insane.util.IVector;
 public class MatricialShapeDialog {
 	
 	private InternalInterfaceLearn parent;
-	private MatrixViewTableDialog dlg;
+	TabbedDialog dlg = new TabbedDialog();
 	private int ngdl;
 	
 	/**
@@ -67,7 +69,6 @@ public class MatricialShapeDialog {
 	public MatricialShapeDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.ngdl = (parent.getAssembler().getModel().getNodesList().get(0)).getNumberOfDegreesOfFreedom();
-		this.dlg = new MatrixViewTableDialog("Shape Matrix", ngdl);
 		execute();
     }
 	
@@ -105,7 +106,9 @@ public class MatricialShapeDialog {
 					}
 				}
 				
-				dlg.addOutputTable(elm.getLabel()+"->"+deg.getLabel(),colNames,nMatrix);
+				NewMatrixViewTableDialog NMatrixDlg = new NewMatrixViewTableDialog("N", nMatrix);
+				HypothesisPanel f = new HypothesisPanel(NMatrixDlg, "N", "=");
+				dlg.addTab(elm.getLabel()+"->IP"+deg.getLabel(), f);
 			}
 			
 		}
@@ -122,7 +125,7 @@ public class MatricialShapeDialog {
 	}
 	
     public int showDialog(){
-    	return this.dlg.showDialog();
+    	return dlg.showDialog(parent, "Matricial Shape");
     }
 
 }

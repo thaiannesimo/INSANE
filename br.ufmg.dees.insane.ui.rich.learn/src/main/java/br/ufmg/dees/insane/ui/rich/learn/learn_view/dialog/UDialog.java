@@ -73,14 +73,9 @@ public class UDialog{
 //*****************************************************************************
 	
 	/** Execute method. */
-	public void execute() {
+	private void execute() {
 		
 		dialog.removeAllTabs();
-		
-		NewMatrixViewTableDialog shapeMatrixDlg;
-		NewMatrixViewTableDialog displacementsDlg;
-		NewMatrixViewTableDialog UDlg;
-		
         
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		ArrayList<Degeneration> ip = elm.getDegenerations();
@@ -131,12 +126,13 @@ public class UDialog{
 					u[i][j].setEditable(false);
 				}
 			}
-				
-			shapeMatrixDlg = new NewMatrixViewTableDialog("Shape Matrix", parent.getAssembler().getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(), nMatrix[0].length, nMatrix );
-			displacementsDlg = new NewMatrixViewTableDialog("Displacements",displacements.length, 1,displacements);
-			UDlg = new NewMatrixViewTableDialog("U", parent.getAssembler().getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(), 1,u);
 			
-			HypothesisPanel f = new HypothesisPanel(2,7,1,shapeMatrixDlg,"N * ",displacementsDlg,"d  ",UDlg,"U = ");
+			NewMatrixViewTableDialog shapeMatrixDlg = new NewMatrixViewTableDialog("Shape Matrix", nMatrix );
+			NewMatrixViewTableDialog displacementsDlg = new NewMatrixViewTableDialog("Displacements", displacements);
+			NewMatrixViewTableDialog UDlg = new NewMatrixViewTableDialog("U", u);
+			
+			HypothesisPanel f = new HypothesisPanel(UDlg, "u", "=", shapeMatrixDlg, "N", "*", displacementsDlg, "d");
+			
 			dialog.addTab(elm.getLabel()+"->"+deg.getLabel(), f);
 		}
     }

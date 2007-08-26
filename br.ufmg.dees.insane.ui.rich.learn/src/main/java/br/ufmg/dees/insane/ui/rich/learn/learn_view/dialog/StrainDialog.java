@@ -138,11 +138,11 @@ public class StrainDialog{
 			}
 			
 			
-			BMatrixDlg = new NewMatrixViewTableDialog("B Matrix", parent.getAssembler().getModel().getGlobalAnalysisModel().getNumberOfInternalVariables(), bMatrix[0].length, bMatrix );
-			DisplacementsDlg = new NewMatrixViewTableDialog("Displacements", displacements.length, 1,displacements);
-			EDlg = new NewMatrixViewTableDialog("E", parent.getAssembler().getModel().getGlobalAnalysisModel().getNumberOfInternalVariables(), 1,e);
+			BMatrixDlg = new NewMatrixViewTableDialog("B Matrix", bMatrix );
+			DisplacementsDlg = new NewMatrixViewTableDialog("Displacements", displacements);
+			EDlg = new NewMatrixViewTableDialog("E", e);
 			
-			HypothesisPanel f = new HypothesisPanel(2,7,1,BMatrixDlg,"B * ",DisplacementsDlg,"d  ",EDlg,"E = ");
+			HypothesisPanel f = new HypothesisPanel(EDlg, "E", "=", BMatrixDlg, "B", "*", DisplacementsDlg, "d");
 			
 			dialog.addTab(elm.getLabel()+"->"+deg.getLabel(), f);
 		}

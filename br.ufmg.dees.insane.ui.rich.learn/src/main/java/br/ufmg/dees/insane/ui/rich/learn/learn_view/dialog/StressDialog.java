@@ -139,12 +139,12 @@ public class StressDialog {
 				}
 			}
 
-			NewMatrixViewTableDialog DMatrixDlg = new NewMatrixViewTableDialog("D Matrix", dMatrix.length,dMatrix[0].length, dMatrix );
-			NewMatrixViewTableDialog StressDlg = new NewMatrixViewTableDialog("Stress",stress.length, stress[0].length,stress);
-			NewMatrixViewTableDialog displacementsDlg = new NewMatrixViewTableDialog("d", displacements.length,displacements[0].length, displacements);
-			NewMatrixViewTableDialog BMatrixDlg = new NewMatrixViewTableDialog("B", bMatrix.length, bMatrix[0].length, bMatrix);
+			NewMatrixViewTableDialog DMatrixDlg = new NewMatrixViewTableDialog("D Matrix", dMatrix );
+			NewMatrixViewTableDialog StressDlg = new NewMatrixViewTableDialog("Stress", stress);
+			NewMatrixViewTableDialog displacementsDlg = new NewMatrixViewTableDialog("d", displacements);
+			NewMatrixViewTableDialog BMatrixDlg = new NewMatrixViewTableDialog("B", bMatrix);
 			
-			HypothesisPanel f = new HypothesisPanel(2,7,1,DMatrixDlg,"D * ",BMatrixDlg,"B  ",StressDlg,"\u03c3 = ",displacementsDlg, "E ");
+			HypothesisPanel f = new HypothesisPanel(StressDlg, "\u03c3", "=", DMatrixDlg, "D", "*", BMatrixDlg, "B", "*", displacementsDlg, "d");
 			dialog.addTab(elm.getLabel()+"->"+deg.getLabel(), f);
 			}
     }
@@ -156,7 +156,7 @@ public class StressDialog {
 	}
 	
 	public void showDialog(){
-    	dialog.showDialog(parent, " U = N * d  ");
+    	dialog.showDialog(parent, "\u03c3 = D * B * d  ");
     }	
 	
 	//Number Format
