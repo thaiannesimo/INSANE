@@ -65,6 +65,7 @@ public class ElementCompleteForcesDialog {
 	}
 	
 	private void execute(){
+		
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		
 		IVector fe = null;

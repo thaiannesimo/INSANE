@@ -117,14 +117,6 @@ public class StrainDialog{
 				});
 			}
 			
-//			String[] colNames = new String[B.getNumCol()];
-//			for(int l=0; l<B.getNumCol(); l++){
-//			    colNames[l] = " ";
-//			    
-//			}
-//			String[] colNames1 = new String[1];
-//			    colNames1[0] = " ";
-			
 			B.mul(D);
 			
 			DecimalField[][] e = new DecimalField[B.getNumRow()][B.getNumCol()];
@@ -136,7 +128,6 @@ public class StrainDialog{
 					e[i][j].setEditable(false);
 				}
 			}
-			
 			
 			BMatrixDlg = new NewMatrixViewTableDialog("B Matrix", bMatrix );
 			DisplacementsDlg = new NewMatrixViewTableDialog("Displacements", displacements);
@@ -159,7 +150,7 @@ public class StrainDialog{
 		}
 	}
 	
-//	Number Format
+	//Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();

@@ -103,10 +103,6 @@ public class ElementCompleteStiffnessDialog {
 			}
 		}
 		
-		String[] colNames = new String[kMatrix.getNumCol()];
-		for(int k=0; k<kMatrix.getNumCol(); k++)
-			colNames[k] = "";	
-			
 		NewMatrixViewTableDialog kMatrixDlg = new NewMatrixViewTableDialog("k", kMatrixField);
 		HypothesisPanel f = new HypothesisPanel(kMatrixDlg, "k", "=");
 		dlg.addTab(elm.getLabel(), f);

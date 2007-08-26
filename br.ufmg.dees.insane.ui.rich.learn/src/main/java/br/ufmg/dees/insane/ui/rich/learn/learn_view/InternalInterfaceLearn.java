@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementRe
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetNodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetShowSelectedEquationsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.model_command.SetModelReducedStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetBMatrixCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetStrainCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_command.SetDMatrixCommand;
@@ -74,7 +75,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	
 	private Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
 	private Command setShowSelectedEquationsCmd = new SetShowSelectedEquationsCommand(this);
-	private Command setNodeByNodeEquationsCommand = new SetNodeByNodeEquationsCommand(this);
+	private Command setNodeByNodeEquationsCmd = new SetNodeByNodeEquationsCommand(this);
 	
 	private Command setMatricialShapeCmd = new SetMatricialShapeCommand(this);
 	private Command setUCmd = new SetUCommand(this);
@@ -90,6 +91,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setElementReducedStiffnessCmd = new SetElementReducedStiffnessCommand(this);
 	private Command setElementCompleteForcesCmd = new SetElementCompleteForcesCommand(this);
 	private Command setElementReducedForcesCmd = new SetElementReducedForcesCommand(this);
+	
+	private Command setModelReducedStiffnessCmd = new SetModelReducedStiffnessCommand(this);
 	
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
@@ -1316,7 +1319,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   			btnShowSelEquations.addActionListener(this);
   
 	  	toolBarEquations.add(btnNBNEquations);
-	  		btnNBNEquations.setCommand(setNodeByNodeEquationsCommand);
+	  		btnNBNEquations.setCommand(setNodeByNodeEquationsCmd);
 	  		btnNBNEquations.removeListeners();
 	  		btnNBNEquations.addActionListener(this);
   
@@ -1472,34 +1475,42 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
    		toolBarModelEquilibrium.setFloatable(true);
    		
  	  	toolBarModelEquilibrium.add(btnModelEquilibrium);
+ 	  		btnModelEquilibrium.setEnabled(false);
  	  		btnModelEquilibrium.removeListeners();
  	  		btnModelEquilibrium.addActionListener(this);
    		
    		toolBarModelEquilibrium.add(btnModelStiffness);
+   		 	btnModelStiffness.setEnabled(false);
 	   		btnModelStiffness.removeListeners();
 	   		btnModelStiffness.addActionListener(this);
    
  	  	toolBarModelEquilibrium.add(btnModelReducedStiffness);
+ 	  		btnModelReducedStiffness.setCommand(setModelReducedStiffnessCmd);
  	  		btnModelReducedStiffness.removeListeners();
  	  		btnModelReducedStiffness.addActionListener(this);
    
  	  	toolBarModelEquilibrium.add(btnModelForces);
+ 	  		btnModelForces.setEnabled(false);
  	  		btnModelForces.removeListeners();
  	  		btnModelForces.addActionListener(this);
    
    		toolBarModelEquilibrium.add(btnModelReducedForces);
+   			btnModelReducedForces.setEnabled(false);
    			btnModelReducedForces.removeListeners();
    			btnModelReducedForces.addActionListener(this);
  	  	  
  	  	toolBarModelEquilibrium.add(btnModelNodalForces);
+ 	  		btnModelNodalForces.setEnabled(false);
  	  		btnModelNodalForces.removeListeners();
  	  		btnModelNodalForces.addActionListener(this);
  	  
  	  	toolBarModelEquilibrium.add(btnModelReducedNodalForces);
+ 	  		btnModelReducedNodalForces.setEnabled(false);
  	  		btnModelReducedNodalForces.removeListeners();
  	  		btnModelReducedNodalForces.addActionListener(this);
  	  
  	  	toolBarModelEquilibrium.add(btnModelEquilibriumHelp);
+ 	  		btnModelEquilibriumHelp.setEnabled(false);
  	  		btnModelEquilibriumHelp.removeListeners();
  	  		btnModelEquilibriumHelp.addActionListener(this);
  	  		
@@ -1518,10 +1529,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarModelSolution.setFloatable(true);
   		
   		toolBarModelSolution.add(btnGetSolution);
+  			btnGetSolution.setEnabled(false);
 	  		btnGetSolution.removeListeners();
 	  		btnGetSolution.addActionListener(this);
   
 	  	toolBarModelSolution.add(btnModelSolutionHelp);
+	  		btnModelSolutionHelp.setEnabled(false);
 	  		btnModelSolutionHelp.removeListeners();
 	  		btnModelSolutionHelp.addActionListener(this);
   
@@ -1540,18 +1553,22 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarElementSolution.setFloatable(true);
   		
   		toolBarElementSolution.add(btnElementStress);
+  			btnElementStress.setEnabled(false);
 	  		btnElementStress.removeListeners();
 	  		btnElementStress.addActionListener(this);
   
 	  	toolBarElementSolution.add(btnElementStrain);
+	  		btnElementStrain.setEnabled(false);
 	  		btnElementStrain.removeListeners();
 	  		btnElementStrain.addActionListener(this);
 	  		
 	  	toolBarElementSolution.add(btnElementDisplacements);
+	  		btnElementDisplacements.setEnabled(false);
 	  		btnElementDisplacements.removeListeners();
 	  		btnElementDisplacements.addActionListener(this);
   
 	  	toolBarElementSolution.add(btnElementSolutionHelp);
+	  		btnElementSolutionHelp.setEnabled(false);
 	  		btnElementSolutionHelp.removeListeners();
 	  		btnElementSolutionHelp.addActionListener(this);
   

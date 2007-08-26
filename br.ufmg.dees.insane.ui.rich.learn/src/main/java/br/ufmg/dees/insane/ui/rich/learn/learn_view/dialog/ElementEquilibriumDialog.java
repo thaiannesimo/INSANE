@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /**
@@ -106,7 +107,14 @@ public class ElementEquilibriumDialog {
 		}
 		
 		//Forces Vector
-		IMatrix fVector = elm.getE().toMatrix();
+		IMatrix fVector = null;
+		try {
+			fVector = elm.getF().toMatrix();
+		} catch (MismatchedSizeException e) {
+			e.printStackTrace();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 		
 		DecimalField[][] fVectorField = new DecimalField[fVector.getNumRow()][fVector.getNumCol()];
 		for(int i =0; i< fVector.getNumRow(); i++){
