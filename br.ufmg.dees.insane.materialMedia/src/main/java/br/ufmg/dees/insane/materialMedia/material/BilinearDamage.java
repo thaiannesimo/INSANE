@@ -6,7 +6,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /** A class representing material BilinearDamage
- * @author Alda Carolina L.S.Carvalho
+ * @author Carvalho,Alda Carolina
  * @since 01/05/2007
  */
 public class BilinearDamage implements Material, Serializable {
@@ -24,26 +24,32 @@ public class BilinearDamage implements Material, Serializable {
 
 	/** The keys for the Map. */
 
-	/** The modulus of elasticity 1 of this Material.*/
+	/** The modulus of elasticity initial of this Material.*/
 	public final String E0 = "E0";
 
-	/** The modulus of elasticity 1 of this Material.*/
+	/** The modulus of elasticity do ramo descentende a compressão of this Material.*/
 	public final String Es = "Es";
 
 	/** The modulus of Poisson of this Material.*/
 	public final String POISSON = "POISSON";
 
-	/** The isotropic hardening modulus of this Material.*/
+	/**The fator de Retenção of this Material .*/
 	public final String BETA = "BETA";
+	
+	/**The resistencia Limite a compressão of this Material .*/
 	public final String Fc = "Fc";
+	
+	/**The resistencia Limite a tração of this Material .*/
 	public final String Ft = "Ft";
+	
+	/**The Energia de fratura of this Material .*/
 	public final String gf = "gf";
 
 	/**Constructs a BilinearDamage Material .*/
 	public BilinearDamage()
 	{
 		label = "BilinearDamage";
-		this.materialValues = new HashMap<String, Double>(8);
+		this.materialValues = new HashMap<String, Double>(7);
 	}
 
 	/**Constructs a BilinearDamage Material and sets its type to "CarreiraIngraffea", its elasticity modulus to E, its poisson ratio to ni and its beta to beta.*/
