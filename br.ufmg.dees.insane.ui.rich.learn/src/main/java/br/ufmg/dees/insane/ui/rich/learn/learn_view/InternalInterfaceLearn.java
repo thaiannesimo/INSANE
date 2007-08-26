@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementRe
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetNodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetShowSelectedEquationsCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.model_command.SetModelReducedStiffnessCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.model_command.ModelReducedStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetBMatrixCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetStrainCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_command.SetDMatrixCommand;
@@ -92,7 +92,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setElementCompleteForcesCmd = new SetElementCompleteForcesCommand(this);
 	private Command setElementReducedForcesCmd = new SetElementReducedForcesCommand(this);
 	
-	private Command setModelReducedStiffnessCmd = new SetModelReducedStiffnessCommand(this);
+	private Command modelReducedStiffnessCmd = new ModelReducedStiffnessCommand(this);
 	
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
@@ -480,13 +480,13 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		    itemElementDisplacements.setText(bundle.getString("uiItemElementDisplacements"));
 		    itemElementSolutionHelp.setText(bundle.getString("uiItemElementSolutionHelp"));
 		    
-		    toolBarFile.setName(bundle.getString("uiToolBarFile"));
+		    toolBarFile.setName(bundle.getString("uiFileToolBar"));
 		    btnOpen.setToolTipText(bundle.getString("uiBtnOpen"));
 		    btnSave.setToolTipText(bundle.getString("uiBtnSave"));
 		    btnSaveAs.setToolTipText(bundle.getString("uiBtnSaveAs"));
 		    btnPrint.setToolTipText(bundle.getString("uiBtnPrint"));
 		    		    
-		    toolBarEdit.setName(bundle.getString("uiToolBarEdit"));
+		    toolBarEdit.setName(bundle.getString("uiEditToolBar"));
 		    btnUndo.setToolTipText(bundle.getString("uiBtnUndo"));
 		    btnRedo.setToolTipText(bundle.getString("uiBtnRedo"));
 		    btnCut.setToolTipText(bundle.getString("uiBtnCut"));
@@ -494,7 +494,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		    btnPaste.setToolTipText(bundle.getString("uiBtnPaste"));
 		    btnDelete.setToolTipText(bundle.getString("uiBtnDelete"));
 		    
-		    toolBarZoom.setName(bundle.getString("uiToolBarZoom"));
+		    toolBarZoom.setName(bundle.getString("uiZoomToolBar"));
 		    btnZoom.setToolTipText(bundle.getString("uiBtnZoom"));
 		    btnZoomIn.setToolTipText(bundle.getString("uiBtnZoomIn"));
 		    btnZoomOut.setToolTipText(bundle.getString("uiBtnZoomOut"));
@@ -1485,7 +1485,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	   		btnModelStiffness.addActionListener(this);
    
  	  	toolBarModelEquilibrium.add(btnModelReducedStiffness);
- 	  		btnModelReducedStiffness.setCommand(setModelReducedStiffnessCmd);
+ 	  		btnModelReducedStiffness.setCommand(modelReducedStiffnessCmd);
  	  		btnModelReducedStiffness.removeListeners();
  	  		btnModelReducedStiffness.addActionListener(this);
    

@@ -57,7 +57,6 @@ public class AutomaticEquationsCommand implements Command {
 		
 	/** Creates new AutomaticEquationsCommand */
 	public AutomaticEquationsCommand() {
-
 	}
 
 //********************************************************************************************************
@@ -75,7 +74,6 @@ public class AutomaticEquationsCommand implements Command {
 		parent.getView().getDrawingArea().repaint();
 		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiCmdAutomaticEquations"));
 		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
-
 	}
 
 //********************************************************************************************************

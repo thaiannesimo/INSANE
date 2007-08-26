@@ -59,7 +59,6 @@ public class ShowSelectedEquationsCommand implements Command {
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
     	
-    	((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiCmdShowSelectedEquations"));
     	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().setCursor();

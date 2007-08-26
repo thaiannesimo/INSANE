@@ -25,6 +25,7 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
@@ -57,7 +58,8 @@ public class MatricialShapeCommand implements Command {
   		
 	/** Execute method. */
     public void execute() {
-    	
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		
     	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
 		parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
 		parent.getView().getDrawingArea().setCursor();
@@ -69,11 +71,13 @@ public class MatricialShapeCommand implements Command {
 			parent.getView().getDrawingArea().repaint();
 			MatricialShapeDialog dlg = new MatricialShapeDialog(parent);
 	        dlg.showDialog();
+	        ((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 		}
 		else{
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
-			((InsaneInterface)parent.getOwner()).getStatusBar().addText("There are no elements selected.");
+			((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoSelectedElements"));
+			((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 			return;
 		}
 		

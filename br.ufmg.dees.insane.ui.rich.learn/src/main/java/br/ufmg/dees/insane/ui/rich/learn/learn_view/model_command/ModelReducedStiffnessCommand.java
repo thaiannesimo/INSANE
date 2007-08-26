@@ -40,11 +40,11 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ModelReducedStiffness
 * @author Moreira, Renata & Pitangueira, Roque
 * @since May 2005
 */
-public class SetModelReducedStiffnessCommand implements Command {
+public class ModelReducedStiffnessCommand implements Command {
 
 	private InternalInterfaceLearn parent;
 	
-	public SetModelReducedStiffnessCommand(InternalInterfaceLearn parent) {
+	public ModelReducedStiffnessCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
 	}
 	

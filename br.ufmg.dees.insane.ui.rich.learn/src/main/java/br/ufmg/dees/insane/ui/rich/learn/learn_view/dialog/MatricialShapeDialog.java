@@ -32,6 +32,7 @@ import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -59,6 +60,7 @@ public class MatricialShapeDialog {
 	private InternalInterfaceLearn parent;
 	TabbedDialog dlg = new TabbedDialog();
 	private int ngdl;
+	ResourceBundle bundle;
 	
 	/**
 	 * Constructor method, calling super with the especific title.
@@ -73,6 +75,7 @@ public class MatricialShapeDialog {
     }
 	
 	private void execute(){
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
 		ArrayList<Element> sel = ((LearnController) parent.getView().getController()).getElementsSelection();
 		ListIterator<Element> selLI = sel.listIterator();
@@ -108,9 +111,8 @@ public class MatricialShapeDialog {
 				
 				NewMatrixViewTableDialog NMatrixDlg = new NewMatrixViewTableDialog("N", nMatrix);
 				HypothesisPanel f = new HypothesisPanel(NMatrixDlg, "N", "=");
-				dlg.addTab(elm.getLabel()+"->IP"+deg.getLabel(), f);
+				dlg.addTab(bundle.getString("uiElement")+" "+elm.getLabel()+" -> "+deg.getLabel(), f);
 			}
-			
 		}
 	}
 	
@@ -125,7 +127,7 @@ public class MatricialShapeDialog {
 	}
 	
     public int showDialog(){
-    	return dlg.showDialog(parent, "Matricial Shape");
+    	return dlg.showDialog(parent, bundle.getString("uiMatricialShape"));
     }
 
 }

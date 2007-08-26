@@ -26,9 +26,11 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command;
 
 import java.awt.Cursor;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.GaussComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
@@ -57,7 +59,10 @@ public class SetMatricialShapeCommand implements Command, Cloneable{
 			
 	/** Execute method. */
 	public void execute() {
-				
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		
+		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiCmdMatricialShape"));
+		
 		((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
 		((LearnController)parent.getView().getController()).removeComposer(GaussComposer.GAUSS_COMPOSER);
 		GaussComposer gaussComposer = new GaussComposer(parent.getView(),parent.getAssembler());

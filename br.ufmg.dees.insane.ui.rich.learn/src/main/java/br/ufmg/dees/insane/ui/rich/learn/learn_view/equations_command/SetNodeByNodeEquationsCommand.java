@@ -29,9 +29,11 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command;
 
 import java.awt.Cursor;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -57,7 +59,10 @@ public class SetNodeByNodeEquationsCommand implements Command{
   	
 	/** Execute method. */
     public void execute() {
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
+    	((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiCmdNodeByNodeEquations"));
+    	
     	((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
 		EquationsComposer equationsComposer = new EquationsComposer(parent.getView(),parent.getAssembler());
 		((LearnController)parent.getView().getController()).addComposer(equationsComposer);
