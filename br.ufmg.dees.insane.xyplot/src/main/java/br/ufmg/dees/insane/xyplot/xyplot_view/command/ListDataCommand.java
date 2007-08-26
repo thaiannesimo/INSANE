@@ -6,8 +6,7 @@
  */
 package br.ufmg.dees.insane.xyplot.xyplot_view.command;
 
-import java.text.NumberFormat;
-import java.util.Locale;
+import java.text.DecimalFormat;
 
 import javax.swing.JInternalFrame;
 
@@ -24,70 +23,66 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
  */
 public class ListDataCommand implements Command{
 
-	private InternalInterfaceXYPlot parent;
-	private NumberFormat numberFormat;
+	private InternalInterfaceXYPlot intFrame;
 
 //	*****************************************************************************
 
 	/** Creates new BoundaryCommand */
 	public ListDataCommand(JInternalFrame parent) {
-		this.parent = (InternalInterfaceXYPlot)parent;
+		this.intFrame = (InternalInterfaceXYPlot)parent;
 	}
 
 //	*****************************************************************************
 
 	public void execute() {
 		Thread r = new Thread() {
-			public void run() {
+			public void run(){
+				intFrame = ((InternalInterfaceXYPlot)(intFrame.getOwner()).getDesktop().getSelectedFrame());
 				INotePad window = new INotePad();
 				window.setCurrentThread(this);
-				window.getTextArea().setText(getData(parent.getModel()));
+				window.getTextArea().setText(getData(intFrame.getModel()));
 				window.setVisible(true);
 				window.pos();
 			}
 		};
 		r.start();
-
 	}
 
-
 	private String getData(XYPlot xyPlot){
-		numberFormat = NumberFormat.getNumberInstance(Locale.US);
-		numberFormat.setMaximumFractionDigits(10);
-		numberFormat.setMinimumFractionDigits(10);
+		DecimalFormat numberFormat = new DecimalFormat();
+		numberFormat.setDecimalSeparatorAlwaysShown(false);
+		numberFormat.setGroupingUsed(true);
+		numberFormat.setMaximumFractionDigits(15);
+		numberFormat.setMinimumFractionDigits(15);
 		
 		String data = "";
-		data +="---------------------------------------------------------------------------------------------------------------\n";
+		data +="---------------------------------------------------------------------------------------------------------------------------\n";
 		data += "Graphic Data: "+xyPlot.getTitle()+"\n";
-		data += "No. Sequences: "+(xyPlot.getSequencesList()).size()+"\n\n";
+		data += "No. Sequences: "+(xyPlot.getSequencesList()).size()+"\n";
 		for(int i = 0;i<xyPlot.getSequencesList().size();i++){
-			data +="---------------------------------------------------------------------------------------------------------------\n";
+			data +="---------------------------------------------------------------------------------------------------------------------------\n";
 			ISequence seq = xyPlot.getSequencesList().get(i);
 			data += "Sequence: "+seq.getLabel()+"\n";
 
 			Axis axisX = xyPlot.getAxisList().get(0);
 			Axis axisY = xyPlot.getAxisList().get(1);
 
-			data +="---------------------------------------------------------------------------------------------------------------\n";
+			data +="---------------------------------------------------------------------------------------------------------------------------\n";
 			data += "Point"+"\t"+axisX.getLabel()+"\t\t"+axisY.getLabel()+"\n";
-			data +="---------------------------------------------------------------------------------------------------------------\n";
+			data +="---------------------------------------------------------------------------------------------------------------------------\n";
 			
 			for(int j = 0;j<seq.getPointsList().size();j++){
-				data += (j+1)+"\t"+numberFormat.format(seq.getPointsList().get(j).x).replace(".",",")
-						+"\t\t"+numberFormat.format(seq.getPointsList().get(j).y).replace(".",",")+"\n";
+				String x = numberFormat.format(seq.getPointsList().get(j).x);
+				String y = numberFormat.format(seq.getPointsList().get(j).y);
+				data += (j+1)+"\t"+x+"\t\t"+y+"\n";
 			}
 			data +="\n\n";
 		}
-
 		return data;
 	}
 
-//	*****************************************************************************
-
 	public void undo() {
 	}
-
-//	*****************************************************************************
 
 	public void redo() {
 	}

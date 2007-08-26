@@ -26,13 +26,20 @@
 
 package br.ufmg.dees.insane.model.geo.geometricTransformations.projections;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1
  */
-public abstract class Perspective extends Projection{
+public abstract class Perspective extends Projection implements Serializable{
+	
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	
     @Override
 	public abstract IMatrix getMatrix();

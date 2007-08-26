@@ -97,8 +97,11 @@ public class INotePad extends JFrame implements ActionListener{
 		super("New File - INotePad");
 		this.addWindowListener(
 				new WindowAdapter(){
+					@SuppressWarnings("deprecation")
 					public void windowClosing(WindowEvent e){
-						exit();
+						setVisible(false);
+						dispose();
+						currentThread.stop();
 					}
 				});
 		setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);

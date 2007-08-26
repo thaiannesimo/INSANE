@@ -57,10 +57,8 @@ public class ModelSelectionCommand implements Command {
 
 	public void execute() {
 		if(parent!=null){
-			if(parent.getDesktop().getSelectedFrame()!=null){
-				ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
-				dlg.showDialog();
-			}
+			ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
+			dlg.showDialog();
 		}
 		if(intFrame!=null){
 			ModelSelectionDialog dlg = new ModelSelectionDialog((InsaneInterface)intFrame.getOwner());

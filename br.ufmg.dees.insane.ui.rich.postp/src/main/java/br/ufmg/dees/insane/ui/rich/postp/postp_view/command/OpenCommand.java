@@ -39,7 +39,9 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.FileSave;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
 /**
  * This class is an implementation of the interface Command.
@@ -130,12 +132,13 @@ public class OpenCommand implements Command {
 			}
 
 		}
-		else if(objAux instanceof XYPlot){
-			XYPlot xyPlot = (XYPlot)objAux;
+		else if(objAux instanceof FileSave){
+			XYPlot xyPlot = ((FileSave)objAux).getModel();
+			XYPlotViewState state = ((FileSave)objAux).getState();
 			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
 			intFrame.validate();
 			intFrame.setModel(xyPlot);
-			intFrame.setTitle(xyPlot.getTitle());
+			intFrame.getView().setViewState(state);
 			parent.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
 		}

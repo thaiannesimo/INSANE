@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.geo.geometricTransformations.projections;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
@@ -35,10 +37,13 @@ import br.ufmg.dees.insane.util.IMatrix;
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
-public class Axonometric extends Ortographics{
-   
+public class Axonometric extends Ortographics implements Serializable{
 	
-    private double angle1;
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private double angle1;
     private double angle2;
 
     
