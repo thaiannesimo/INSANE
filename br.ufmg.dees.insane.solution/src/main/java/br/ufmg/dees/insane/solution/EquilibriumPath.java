@@ -30,7 +30,7 @@ import java.util.Observable;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.util.LoadCombination;
+import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
 
 
 /** 

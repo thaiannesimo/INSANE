@@ -48,9 +48,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing an element.
- * @author  Fonseca, Flavio & Pitangueira, Roque
- * @version  1.0
- * @since  September 2003
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since  September 2003, last modified August 2007
  */
 
 public abstract class Element implements java.io.Serializable {
@@ -77,8 +76,17 @@ public abstract class Element implements java.io.Serializable {
 	protected ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
 
 	/** The values of this Element. */
-	protected HashMap<String, Object> elementValues;
-
+	protected HashMap<String, Object> elementValues = new HashMap<String, Object>(10);
+	
+	/** The key for point dual variable (Ex.: Concentrated loads on structural analysis) of this Element.*/
+	public static String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";
+	
+	/** The key for line dual variable (Ex.: line loads on structural analysis) of this Element.*/
+	public static String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
+	
+	/** The key for temperature changes of this Element.*/
+	public static final String DELTA_TEMP = "DELTA_TEMP";
+	
 	/** 
 	 * Returns the label of this Element.
 	 * @return  The label of this Element.
@@ -86,7 +94,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public String getLabel(){
 		return (label);
-	};
+	}
 
 	/** 
 	 * Sets the label of this Element.
@@ -95,7 +103,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public void setLabel(String a){
 		label = a;
-	};
+	}
 
 	/** 
 	 * Returns the AnalysisModel of this Element.
@@ -104,7 +112,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public AnalysisModel getAnalysisModel() {
 		return (this.analysisModel);
-	};
+	}
 
 	/** 
 	 * Sets the AnalysisModel of this Element.
@@ -113,7 +121,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public void setAnalysisModel(AnalysisModel a) {
 		this.analysisModel = a;
-	};
+	}
 
 	/** 
 	 * Returns the constitutiveModel of this Element.
@@ -140,7 +148,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public Shape getShape() {
 		return shape;
-	};
+	}
 
 	/** 
 	 * Sets the Shape of this Element.
@@ -149,7 +157,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public void setShape(Shape a) {
 		shape = a;
-	};
+	}
 
 	/** 
 	 * Gets the problem driver of this element
@@ -174,7 +182,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public ArrayList<ElementNode> getIncidence() {
 		return (incidence);
-	};
+	}
 
 	/** 
 	 * Sets the incidence of this Element.
@@ -183,7 +191,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public void setIncidence(ArrayList<ElementNode> a) {
 		incidence = a;
-	};
+	}
 
 	/** 
 	 * Returns the Node in the specified position of the incidence of this Element.
@@ -192,7 +200,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public ElementNode getNode(int a) {
 		return (incidence.get(a));
-	};
+	}
 
 	/** 
 	 * Returns the Node with the specified label.
@@ -209,7 +217,7 @@ public abstract class Element implements java.io.Serializable {
 			};
 		};
 		return (null);
-	};
+	}
 
 	/** 
 	 * Sets the node to this Element.
@@ -232,12 +240,11 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public void addNode(Node a) {
 		incidence.add(new ElementNode(a));
-	};
+	}
 
 	/** 
 	 * Returns the degeneration list of this Element.
 	 * @return  The degeneration list of this Element.
-	 * @uml.property  name="degenerations"
 	 */
 	public ArrayList<Degeneration> getDegenerations() {
 		return (degenerations);
@@ -661,7 +668,6 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * The method returns the elementValues.
 	 * @return  Returns The elementValues.
-	 * @uml.property  name="elementValues"
 	 */
 	public HashMap<String, Object> getElementValues() {
 		return elementValues;
@@ -670,12 +676,27 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * The method set the field elementValues from the parameter elementValues.
 	 * @param elementValues  The elementValues to set.
-	 * @uml.property  name="elementValues"
 	 */
 	public void setElementValues(HashMap<String, Object> elementValues) {
 		this.elementValues = elementValues;
 	}
-
+	
+	/** Sets an object at a key of Element Values.
+	 * @param key The key to set the object.
+	 * @param obj The object to set.
+	 */
+	public void setElementValues(String key, Object obj) {
+		this.elementValues.put(key, obj);
+	}
+	
+	/** Returns true if the element has the values for the key.
+	 * @param key The key of the values.
+	 * @return True if the element has the values for the key.
+	 */
+	public boolean elementValuesContainsKey(String key) {
+		return elementValues.containsKey(key);
+	}
+	
 	/** Returns the element point values.
 	 * @param key The key of the point values.
 	 * @return The node point values.
@@ -683,6 +704,4 @@ public abstract class Element implements java.io.Serializable {
 	public PointValues getElementValues(String key) {
 		return (PointValues)elementValues.get(key);
 	}
-
-//	**************************************************************************************************	
-}//end of this class
+}

@@ -35,9 +35,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
 *A class representing an analysis model.
 *
-*@author Fonseca, Flavio & Lucas, Marcelo & Pitangueira, Roque, & Camara, Luciana & CENOURA & Fuina,Jamile!!!
-*@version 1.0
-*@since September 2003
+*@author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Luciana Camara, Marcos Fonseca, Jamile Fuina
+*@since September 2003, last modified August 2007
 */
 
 public interface AnalysisModel {

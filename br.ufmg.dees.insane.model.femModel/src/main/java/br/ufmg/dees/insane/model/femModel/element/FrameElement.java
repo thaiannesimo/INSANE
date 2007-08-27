@@ -42,19 +42,13 @@ import br.ufmg.dees.insane.util.IVector;
 
 /**
  * A class representing a frame element.<p>
- * @author  Flavio, Roque, Samir
- * @version  1.0
- * @since  20/09/2006
+ * @author  Flavio Fonseca, Roque Pitangueira, Samir Silva
+ * @since September 2003, last modified August 2007
  */
 
 public class FrameElement extends Element {
 
 	private static final long serialVersionUID = 1L;
-
-	/** The possible keys for the Map. */
-	public static final String DELTA_TEMP = "DELTA_TEMP";
-	public static final String ELM_POINT_FORCES = "ELM_POINT_FORCES";
-	public static final String ELM_LINE_FORCES = "ELM_LINE_FORCES";
 
 	/**Constructs a FrameElement.*/	
 	public FrameElement(){
@@ -67,17 +61,11 @@ public class FrameElement extends Element {
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.Element#getElmCoefficient()
-	 */
 	@Override
 	public double getElmCoefficient(){
 		return 1;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
-	 */
 	@Override
 	public void addDegeneration(Degeneration dg){
 		if (dg instanceof PrescribedDegeneration) {
@@ -105,9 +93,6 @@ public class FrameElement extends Element {
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.Element#initDegeneration()
-	 */
 	@Override
 	public void initDegenerations(){
 

@@ -35,8 +35,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * @since  September 2003, modified August 2007
  */
 
-public class PointLoad implements java.io.Serializable
-{
+public class PointLoad implements java.io.Serializable {
 	
 	private static final long serialVersionUID = 1L;
 
@@ -65,16 +64,14 @@ public class PointLoad implements java.io.Serializable
 	*@param a The position of the load.
 	*@return The force at the specified position.
 	*/
-	public double getLoad(int a)
-	{
+	public double getLoad(int a){
 		return (load.getDoublePointValue(a));
 	}
 	
 	/** Return the force of this PointLoad.
 	*@return The DoublePointValues with the all forces of this PointLoad.
 	*/
-	public DoublePointValues getLoads()
-	{
+	public DoublePointValues getLoads()	{
 		return load;
 	}
 	
@@ -82,8 +79,7 @@ public class PointLoad implements java.io.Serializable
 	*@param a The position of the force.
 	*@param b The force at the specified position.
 	*/
-	public void setLoad(int a, double b)
-	{
+	public void setLoad(int a, double b){
 		load.setPointValueAsDouble(a, b);
 	}
 	
@@ -91,16 +87,14 @@ public class PointLoad implements java.io.Serializable
 	 * Set the force of this PointLoad.
 	 * @param a  The DoublePointValues with all possible forces of this PointLoad.
 	 */
-	public void setLoad(DoublePointValues a)
-	{
+	public void setLoad(DoublePointValues a){
 		load = a;
 	}
 	
 	/** Set the value of force to the sum of itself and a.
 	*@param a The IVector that will be added.
 	*/
-	public void addLoad(DoublePointValues a)
-	{
+	public void addLoad(DoublePointValues a) {
 		load.add(a);
 	}
 	
@@ -108,8 +102,7 @@ public class PointLoad implements java.io.Serializable
 	 * Returns the application point of this PointLoad.
 	 * @return  The application point of this PointLoad.
 	 */
-	public IPoint3d getCoord()
-	{
+	public IPoint3d getCoord() {
 		return (coord);
 	}
 	
@@ -117,8 +110,7 @@ public class PointLoad implements java.io.Serializable
 	 * Sets the application point of this PointLoad.
 	 * @param a  The application point of this PointLoad.
 	 */
-	public void setCoord(IPoint3d a)
-	{
+	public void setCoord(IPoint3d a) {
 		coord = a;
 	}
 	
@@ -127,10 +119,15 @@ public class PointLoad implements java.io.Serializable
 	*@param y The coord Y of the application point of this PointLoad.
 	*@param z The coord Z of the application point of this PointLoad.
 	*/
-	public void setCoord(double x, double y, double z)
-	{
+	public void setCoord(double x, double y, double z) {
 		IPoint3d aux = new IPoint3d(x, y, z);
 		coord = aux;
 	}
-		
+	
+	/** Scales the load value of this PointLoad.
+	*@param factor The scaling factor.
+	*/
+	public void scale(double factor) {
+		load.scale(factor);
+	}
 }

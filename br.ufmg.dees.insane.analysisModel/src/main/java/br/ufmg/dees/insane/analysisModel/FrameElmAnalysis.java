@@ -34,9 +34,8 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 /**
 *A class representing an analysis model of a FrameElement.
 *
-*@author Fonseca, Flavio & Pitangueira, Roque
-*@version 1.1
-*@since September 2003, modified August 2007
+*@author Flavio Fonseca, Roque Pitangueira
+*@since September 2003, lasst modified August 2007
 */
 public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	

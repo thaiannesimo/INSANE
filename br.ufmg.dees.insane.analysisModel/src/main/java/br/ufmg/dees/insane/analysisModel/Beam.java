@@ -35,9 +35,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
 *A class representing a Beam analysis model of a FrameElement.
 *
-*@author Fonseca, Flavio & Pitangueira, Roque
-*@version 1.1
-*@since September 2003, modified August 2007
+*@author Flavio Fonseca, Roque Pitangueira
+*@since September 2003, lasst modified August 2007
 */
 public class Beam extends FrameElmAnalysis {
 

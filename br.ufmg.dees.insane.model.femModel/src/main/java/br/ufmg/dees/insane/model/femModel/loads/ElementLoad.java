@@ -26,11 +26,12 @@
 package br.ufmg.dees.insane.model.femModel.loads;
 
 import java.util.ArrayList;
-
+import java.util.ListIterator;
 
 /**
- * A class representing a distributed load.<br> It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
- * @author  Fonseca, Flavio & Pitangueira, Roque
+ * A class representing a distributed load.<br>
+ * It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
+ * @author  Flavio Fonseca, Roque Pitangueira
  * @since  September 2003, modified August 2007
  * @see PointLoad
  */
@@ -63,5 +64,16 @@ public class ElementLoad implements java.io.Serializable {
 	public void add(PointLoad a) {
 		pointLoads.add(a);
 	}
-
+	
+	/** Scales the load value of this PointLoad.
+	*@param factor The scaling factor.
+	*/
+	public void scale(double factor) {
+		ListIterator<PointLoad> pls = pointLoads.listIterator();
+		while (pls.hasNext()) {
+			PointLoad pl = pls.next();
+			pl.scale(factor);
+		}
+	}
+	
 }

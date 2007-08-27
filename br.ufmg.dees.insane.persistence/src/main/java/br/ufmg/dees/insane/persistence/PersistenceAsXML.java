@@ -120,7 +120,10 @@ import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
 import br.ufmg.dees.insane.model.femModel.element.TriangularThinPlate;
+import br.ufmg.dees.insane.model.femModel.loads.LoadCase;
+import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.loads.Loading;
+import br.ufmg.dees.insane.model.femModel.loads.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.BFSProblemDriver;
@@ -176,13 +179,10 @@ import br.ufmg.dees.insane.solution.WorkControl;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.IVolume;
-import br.ufmg.dees.insane.util.LoadCase;
-import br.ufmg.dees.insane.util.LoadCombination;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -191,9 +191,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  *  
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
- *@author     Luciana, Flavio, Roque, Samir, Marcos, Jamile, Samuel 
- *@created    May 17, 2007
- *@since      26/05/2007
+ *@author     Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara 
+ *@since      September 2003, last modified August 2007 
  */
 public class PersistenceAsXML implements Persistence, Observer {
 
@@ -298,11 +297,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 		ArrayList<IterativeStrategy> isList;
 
-		Loading loading;
+		Loading load;
 
 		LoadCombination loadComb;
 
 		LoadCase loadCas;
+		
+		PointLoad ptLoad;
 
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
@@ -1732,13 +1733,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement loadingNode = (OMElement) LoadingListIter.next();
 					//	read each Loading							
 					if (!(loadingNode==null)&&(loadingNode.getLocalName().trim().equals("Loading"))){
-						loading = new Loading();
-						loading.setLabel(loadingNode.getAttributeValue(new QName(null,"label")).trim());
-						//read all nodeLoads
-						Iterator NodeLoadIter = loadingNode.getChildElements();
-						while (NodeLoadIter.hasNext()) {
+						load = new Loading();
+						load.setLabel(loadingNode.getAttributeValue(new QName(null,"label")).trim());
+						//read all Loads
+						Iterator loadIter = loadingNode.getChildElements();
+						while (loadIter.hasNext()) {
 							// Read each "<NodeLoad ...>"
-							xmlElement = (OMElement) NodeLoadIter.next();
+							xmlElement = (OMElement) loadIter.next();
 							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("NodeLoad"))){
 								text = xmlElement.getText().trim();
 								node = model.getNode(xmlElement.getAttributeValue(new QName(null,"node")).trim());
@@ -1748,10 +1749,40 @@ public class PersistenceAsXML implements Persistence, Observer {
 								for (int i = 0; i < cont; i++) {
 									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 								}
-								loading.setNodalValues(node, dpv);
+								load.setNodalValues(node, dpv);
 							}// end of Read each "<NodeLoad ...>"
-						}// end of while (NodeLoadIter.hasNext())
-						model.add(loading);
+							
+							// Read each "<ElmPointLoad ...>"
+							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("ElmPointLoad"))){
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+								ptLoad = new PointLoad();
+								OMElement coords = xmlElement.getFirstChildWithName(new QName(ns,"LoadPoint"));
+								if (!(coords==null)){
+									text = coords.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									double x = Double.parseDouble(stk.nextToken());
+									double y = Double.parseDouble(stk.nextToken());
+									double z = Double.parseDouble(stk.nextToken());
+									ptLoad.setCoord(new IPoint3d(x, y, z));
+								}
+								OMElement loadValue = xmlElement.getFirstChildWithName(new QName(ns,"Load"));
+								if (!(loadValue==null)){
+									text = loadValue.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									DoublePointValues dpv = new DoublePointValues();
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									ptLoad.setLoad(dpv);
+								}
+								load.addPointLoad(elm, ptLoad);
+							}// end of Read each "<ElmPointLoad ...>"
+							
+							
+						}// end of while (loadIter.hasNext())
+						model.add(load);
 					}// end of each Loading
 				}// end of while (LoadingListIter.hasNext())
 			}// end of LoadingListElement	
@@ -1827,6 +1858,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			LoadCase loadcase;
 			LoadCombination lcomb;
 			Loading loading;
+			PointLoad ptLoad;
 
 			// creating the axiom factory
 			OMFactory fac = OMAbstractFactory.getOMFactory(); 
@@ -2714,7 +2746,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				//Creating DOM element "NodeLoad"
 				nodes = model.getNodesList().listIterator();
-				int ndf = ((PointValues) model.getGlobalAnalysisModel().getDOFLabels(1).get(0)).getSize();
+				int ndf = model.getGlobalAnalysisModel().getDOFLabels(1).get(0).getSize();
 				while (nodes.hasNext()) {
 
 					node = (Node) nodes.next();
@@ -2732,6 +2764,44 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmLoading.addChild(elmNodeLoad);
 					}
 				}
+
+				//Creating DOM element "elmPointLoad"
+				elms = model.getElementsList().listIterator();
+				//int ndf = ((PointValues) model.getGlobalAnalysisModel().getDOFLabels(1).get(0)).getSize();
+				while (elms.hasNext()) {
+					elm = (Element) elms.next();
+					if (loading.elmPointLoadContainsKey(elm)) {
+						ListIterator<PointLoad> ptLoads=  loading.getElmPointLoad(elm).listIterator();
+						while (ptLoads.hasNext()) {
+							OMElement elmElmPointLoad = fac.createOMElement("ElmPointLoad", null);
+							elmElmPointLoad.addAttribute("elm", "" + elm.getLabel(), null);
+							ptLoad = ptLoads.next();
+							
+							//Creating DOM element LoadPoint
+							OMElement elmLoadPoint = fac.createOMElement("LoadPoint", null);
+							fmt.applyPattern("0.000E00");
+							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().x))));
+							elmLoadPoint.addChild(fac.createOMText(" "));
+							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().y))));
+							elmLoadPoint.addChild(fac.createOMText(" "));
+							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().z))));
+							elmElmPointLoad.addChild(elmLoadPoint);			
+							
+							//Creating DOM element Load
+							OMElement elmLoad = fac.createOMElement("Load", null);
+							fmt.applyPattern("0.000E00");
+							int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
+							for (int i = 0; i < elmNdf; i++) {
+								elmLoad.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getLoad(i)))));
+								if (i != elmNdf - 1) {
+									elmLoad.addChild(fac.createOMText(" "));
+								}
+							}
+							elmElmPointLoad.addChild(elmLoad);
+							elmLoading.addChild(elmElmPointLoad);
+						}
+					}
+				}//End of <PointLoad>
 
 			}
 			// End of creating elements "LoadingList"

@@ -33,17 +33,24 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
+/**
+ * A class representing a set of loadings.
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since 2006, last modified August 2007
+ */
 public class Loading implements Serializable{
     
 	private static final long serialVersionUID = 1L;
     
     private String label;
-    private HashMap<Node, PointValues> nodalValues;
-    private HashMap<Element, ArrayList<Object>> elmValues;
+    private HashMap<Node, PointValues> nodalLoads;
+    private HashMap<Element, ArrayList<PointLoad>> elmPointLoads;
+    //private HashMap<Element, ArrayList<ElementLoad>> elmLineLoads;
     
     public Loading() {
-		this.nodalValues = new HashMap<Node, PointValues>(2);
-		this.elmValues = new HashMap<Element, ArrayList<Object>>(2);
+		this.nodalLoads = new HashMap<Node, PointValues>(2);
+		this.elmPointLoads = new HashMap<Element, ArrayList<PointLoad>>(2);
+		//this.elmLineLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
 	}
 
 	/**
@@ -61,11 +68,11 @@ public class Loading implements Serializable{
     }
     
     /**
-	 * The method return the nodalValues.
+	 * The method returns the nodalValues.
 	 * @return  Returns The nodalValues.
 	 */
 	public HashMap<Node, PointValues> getNodalValues() {
-		return this.nodalValues;
+		return this.nodalLoads;
 	}
 
 	/**
@@ -73,7 +80,7 @@ public class Loading implements Serializable{
 	 * @param nodalValues  The nodalValues to set.
 	 */
 	public void setNodalValues(HashMap<Node, PointValues> nodalValues) {
-		this.nodalValues = nodalValues;
+		this.nodalLoads = nodalValues;
 	}
     
     /** Returns the node point values.
@@ -81,7 +88,7 @@ public class Loading implements Serializable{
      * @return The node point values.
      */
     public PointValues getNodalValues(Node key) {
-        return nodalValues.get(key);
+        return nodalLoads.get(key);
     }
     
     /** Returns true if the nodalValues has the node as key.
@@ -89,7 +96,7 @@ public class Loading implements Serializable{
      * @return True if the map has the node as key.
      */
     public boolean nodalValuesContainsKey(Node key) {
-        return nodalValues.containsKey(key);
+        return nodalLoads.containsKey(key);
     }
     
     /** Sets a point value at a key of nodalValues.
@@ -97,39 +104,63 @@ public class Loading implements Serializable{
      * @param pv The node point values to set.
      */
     public void setNodalValues(Node key, PointValues pv) {
-        this.nodalValues.put(key, pv);
+        this.nodalLoads.put(key, pv);
     }
     
     /**
-	 * The method set the field elmValues from the parameter elmValues.
-	 * @param elmValues  The elmValues to set.
+	 * The method returns the nodalValues.
+	 * @return  Returns The nodalValues.
 	 */
-	public void setElmValues(HashMap<Element, ArrayList<Object>> elmValues) {
-		this.elmValues = elmValues;
+	public HashMap<Element, ArrayList<PointLoad>> getElmPointLoads() {
+		return this.elmPointLoads;
+	}
+	
+    /**
+	 * The method set the field elmPointLoads from the parameter elmPointLoads.
+	 * @param elmPointLoads  The elmPointLoads to set.
+	 */
+	public void setElmPointLoads(HashMap<Element, ArrayList<PointLoad>> elmPointLoads) {
+		this.elmPointLoads = elmPointLoads;
 	}
     
-    /** Returns the element value.
+    /** Returns the element point loads list.
      * @param key An element.
-     * @return The corresponding object.
+     * @return The corresponding point loads list.
      */
-    public Object getElmValues(Element key) {
-        return elmValues.get(key);
+    public ArrayList<PointLoad> getElmPointLoad(Element key) {
+        return elmPointLoads.get(key);
     }
     
-    /** Returns true if the elmValues has the element as key.
+    /** Returns true if the elmPointLoads has the element as key.
      * @param key An element.
      * @return True if the map has the element as key.
      */
-    public boolean elmValuesContainsKey(Element key) {
-        return elmValues.containsKey(key);
+    public boolean elmPointLoadContainsKey(Element key) {
+        return elmPointLoads.containsKey(key);
     }
     
-    /** Sets a point value at a key of elmValues.
+    /** Sets an ArrayList of PointLoad at a key of elmValues.
      * @param key An element.
-     * @param pv The element point values to set.
+     * @param pv The ArrayList of PointLoad to set.
      */
-    public void setElmValues(Element key, ArrayList<Object> obj) {
-        this.elmValues.put(key, obj);
+    public void setElmPointLoad(Element key, ArrayList<PointLoad> obj) {
+        this.elmPointLoads.put(key, obj);
     }
     
+    /**
+	 * This method adds an object to an ArrayList stored in the HashMap ElementValues.
+	 * @param key The key corresponding to the ArrayList in ElementValues.
+	 * @param value The object to be added to the ArrayList.
+	 */
+	public void addPointLoad(Element key, PointLoad value) {
+		ArrayList<PointLoad> list;
+		if (elmPointLoads.containsKey(key)) {
+			list = (ArrayList<PointLoad>)elmPointLoads.get(key);
+		} else {
+			list = new ArrayList<PointLoad>();
+		}
+		list.add(value);
+		elmPointLoads.put(key, list);
+	}
+	
 }
