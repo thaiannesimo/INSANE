@@ -27,19 +27,16 @@ public class CarreiraIngraffea implements Material, Serializable {
 	/** The modulus of elasticity initial of this Material.*/
 	public final String E0 = "E0";
 
-	/** The modulus of elasticity do ramo descentende a compressão of this Material.*/
-	public final String Es = "Es";
-
 	/** The modulus of Poisson of this Material.*/
 	public final String POISSON = "POISSON";
 
-	/**The fator de Retenção of this Material .*/
+	/**The fator de Retencao of this Material .*/
 	public final String BETA = "BETA";
 	
-	/**The resistencia Limite a compressão of this Material .*/
+	/**The resistencia Limite a compressao of this Material .*/
 	public final String Fc = "Fc";
 	
-	/**The resistencia Limite a tração of this Material .*/
+	/**The resistencia Limite a tracao of this Material .*/
 	public final String Ft = "Ft";
 	
 	/**The Energia de fratura of this Material .*/
@@ -48,7 +45,7 @@ public class CarreiraIngraffea implements Material, Serializable {
 	/**Constructs a CarreiraIngraffea Material .*/
 	public CarreiraIngraffea()
 	{
-		label = "BilinearDamage";
+		label = "CarreiraIngraffea";
 		this.materialValues = new HashMap<String, Double>(7);
 	}
 
@@ -59,7 +56,6 @@ public class CarreiraIngraffea implements Material, Serializable {
 		label = "CarreiraIngraffea";
 		this.materialValues = new HashMap<String, Double>(7);
 		this.setMaterialValues(this.E0, E0);
-		this.setMaterialValues(this.Es, Es);
 		this.setMaterialValues(this.POISSON, nu);
 		this.setMaterialValues(this.Fc,fc);
 		this.setMaterialValues(this.Ft,ft);
@@ -233,7 +229,7 @@ public class CarreiraIngraffea implements Material, Serializable {
 		double gf = this.getMaterialValues(this.gf);
 		
 		double Etan = this.zero;
-		//Tração
+		//Tracao
 		if(e > 0){
 			double epsilon = ft/E0;
 			if(e < epsilon){
@@ -243,7 +239,7 @@ public class CarreiraIngraffea implements Material, Serializable {
 				Etan = ft/gf;
 			}
 		}
-		//compressão
+		//compressao
 		else{
 			double epsilon = fc/E0;
 			if(Math.abs(e) < epsilon){

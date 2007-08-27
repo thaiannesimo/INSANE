@@ -27,19 +27,19 @@ public class BilinearDamage implements Material, Serializable {
 	/** The modulus of elasticity initial of this Material.*/
 	public final String E0 = "E0";
 
-	/** The modulus of elasticity do ramo descentende a compressão of this Material.*/
+	/** The modulus of elasticity do ramo descendente a compressao of this Material.*/
 	public final String Es = "Es";
 
 	/** The modulus of Poisson of this Material.*/
 	public final String POISSON = "POISSON";
 
-	/**The fator de Retenção of this Material .*/
+	/**The fator de Retencao of this Material .*/
 	public final String BETA = "BETA";
 	
-	/**The resistencia Limite a compressão of this Material .*/
+	/**The resistencia Limite a compressao of this Material .*/
 	public final String Fc = "Fc";
 	
-	/**The resistencia Limite a tração of this Material .*/
+	/**The resistencia Limite a tracao of this Material .*/
 	public final String Ft = "Ft";
 	
 	/**The Energia de fratura of this Material .*/
