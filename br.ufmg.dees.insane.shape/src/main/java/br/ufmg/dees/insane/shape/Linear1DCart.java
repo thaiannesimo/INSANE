@@ -26,14 +26,14 @@
 package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
 *A class representing a linear shape in one dimension and cartesian coordinates.
 *
-*@author Fonseca, Flavio & Pitangueira, Roque
-*@version 1.0
-*@since September 2003
+*@author Flavio Fonseca, Roque Pitangueira
+*@since September 2003, last modified August 2007
 *@see model.discrete.element.FrameElement
 */
 
@@ -48,12 +48,9 @@ public class Linear1DCart extends Shape1DCart {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.Shape.Shape#getShapeFunction
      */
-	public IVector getShapeFunction(double[] g, IMatrix cN) {
+	public IVector getShapeFunction(IPoint3d pt, IMatrix cN) {
 		double length = this.getLenght(cN);
-		double a = 0;
-		if (g[0]== 1) {
-			a = length;
-		}
+		double a = pt.getX();
 		IVector n = new IVector(2);
 		n.setElement(0, 1-(a / length));
 		n.setElement(1, a / length);
@@ -63,7 +60,7 @@ public class Linear1DCart extends Shape1DCart {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.Shape.Shape#getDerivedShapeFunction
      */
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+	public IMatrix getDerivedShapeFunction(IPoint3d pt, IMatrix cN) {
 		double length = this.getLenght(cN);
 		IMatrix n = new IMatrix(2, 1);
 		n.setElement(0, 0, -1/length);
@@ -75,7 +72,7 @@ public class Linear1DCart extends Shape1DCart {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.Shape.Shape#getSecondDerivedShapeFunction
      */
-    public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
+    public IMatrix getSecondDerivedShapeFunction(IPoint3d pt, IMatrix cN) {
     	IMatrix n = new IMatrix(2, 1);
         n.setElement(0, 0, 0);
         n.setElement(1, 0, 0);
@@ -85,7 +82,7 @@ public class Linear1DCart extends Shape1DCart {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.Shape.Shape#getThirdDerivedShapeFunction
      */
-    public IMatrix getThirdDerivedShapeFunction(double[] g, IMatrix cN) {
+    public IMatrix getThirdDerivedShapeFunction(IPoint3d pt, IMatrix cN) {
     	IMatrix n = new IMatrix(2, 1);
         n.setElement(0, 0, 0);
         n.setElement(1, 0, 0);
@@ -95,10 +92,10 @@ public class Linear1DCart extends Shape1DCart {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.Shape.ShapeCart#getIntegratedShapeFunction
      */
-	public IVector getIntegratedShapeFunction(double[] a, double[] b, IMatrix cN) {
+	public IVector getIntegratedShapeFunction(IPoint3d a, IPoint3d b, IMatrix cN) {
 		double l = this.getLenght(cN);
-		double x1 = a[0];
-		double x2 = b[0];
+		double x1 = a.getX();
+		double x2 = b.getX();
 		IVector n = new IVector(2);
 		double n0 = (x2 - x2*x2/(2*l)) - (x1 - x1*x1/(2*l));
 		double n1 = (x2*x2/(2*l)) - (x1*x1/(2*l));
@@ -110,10 +107,10 @@ public class Linear1DCart extends Shape1DCart {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.Shape.ShapeCart#getIntegratedShapeFunctionTimesX
      */
-	public IVector getIntegratedShapeFunctionTimesX(double[] a, double[] b, IMatrix cN) {
+	public IVector getIntegratedShapeFunctionTimesX(IPoint3d a, IPoint3d b, IMatrix cN) {
 		double l = this.getLenght(cN);
-		double x1 = a[0];
-		double x2 = b[0];
+		double x1 = a.getX();
+		double x2 = b.getX();
 		IVector n = new IVector(2);
 		double n0 = (x2*x2/2 - x2*x2*x2/(3*l)) - (x1*x1/2 - x1*x1*x1/(3*l));
 		double n1 = (x2*x2*x2/(3*l)) - (x1*x1*x1/(3*l));

@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.IVector;
 /** 
  * A class defining a fluid flow problem driver
  *
- * @author Camara, Luciana & Pitangueira, Roque
+ * @author Luciana Camara, Roque Pitangueira
  * @since May 2005
  */
 public class FluidFlow implements ProblemDriver {

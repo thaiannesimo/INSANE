@@ -50,7 +50,6 @@ public class XFemAssembler extends FemAssembler {
 	 */
 	public XFemAssembler() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 
 	/* (non-Javadoc)
@@ -58,7 +57,6 @@ public class XFemAssembler extends FemAssembler {
 	 */
 	@Override
 	public void update() throws Exception {
-		// TODO Auto-generated method stub
 		super.update();
 		this.setSizeOfXp(0);
 		this.numberEquations();
@@ -69,7 +67,6 @@ public class XFemAssembler extends FemAssembler {
 	 */
 	@Override
 	public void numberEquations() {
-		// TODO Auto-generated method stub
 		this.setSizeOfXu(0);
 		int nbOfStandardDOFs = 0;
 		int nbOfEnrichedDOFs = 0;

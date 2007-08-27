@@ -749,6 +749,8 @@ public class FemAssembler implements Assembler, Serializable {
 		Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
 		while (iterator.hasNext()) {
 			LoadCase lcase = iterator.next();
+
+			//Setting nodal loads
 			HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
 			Set<Node> keys = lmap.keySet();
 			Iterator<Node> iter = keys.iterator();
@@ -757,6 +759,21 @@ public class FemAssembler implements Assembler, Serializable {
 				DoublePointValues dpv = (DoublePointValues)lmap.get(node);
 				dpv.scale(lcase.getFactor());
 				node.addNodeValues(Node.DUAL_VARIABLE, dpv);
+			}
+
+			//Setting element point loads
+			HashMap<Element, ArrayList<PointLoad>> plmap = this.getModel().getLoading(lcase.getLabel()).getElmPointLoads();
+			Set<Element> elmKeys = plmap.keySet();
+			Iterator<Element> elmIter = elmKeys.iterator();
+			while (elmIter.hasNext()) {
+				Element elm = elmIter.next();
+				ArrayList<PointLoad> plList = plmap.get(elm);
+				ListIterator<PointLoad> plIter = plList.listIterator();
+				while (plIter.hasNext()) {
+					PointLoad pl = plIter.next();
+					pl.scale(lcase.getFactor());
+				}
+				elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
 			}
 		}
 	}

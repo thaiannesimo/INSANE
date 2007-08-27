@@ -443,8 +443,4 @@ public class CKZProblemDriver extends KirchhoffThinPlate implements Serializable
 		return k;
 	}
 
-	public String getUnknownDualVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 }

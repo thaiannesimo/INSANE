@@ -77,7 +77,7 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 	 * Mounts the stiffness matrix K.
 	 * @param a half of the length of the side of the element in direction x.
 	 * @param b half of the length of the side of the element in direction y.
-	 * @param v Poisson�s ratio.
+	 * @param v Poisson's ratio.
 	 * @return k1 matrix.
 	 */
 	private IMatrix getK(double a, double b, double v){
@@ -320,11 +320,6 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 		return K;
 	}
 
-	public String getUnknownDualVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
 	private double getCte(double x, double y){
 		if(x > y){
 			return x;

@@ -135,7 +135,8 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 	}
 
 	public String getInternalVariableLabel() {
-		return "Epsilon";
+		//epsilon
+		return "\u03b5";
 	}
 
 	public String getUnknownDualVariableLabel() {
@@ -143,7 +144,8 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 	}
 
 	public String getInternalDualVariableLabel() {
-		return "Sigma";
+		//sigma
+		return "\u03c3";
 	}
 
 	public String getMPInternalVariableLabel() {
@@ -212,7 +214,7 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		//Cartesian coordinates matrix
 		IPoint3d point1 = ((Node)elm.getIncidence().get(0)).getPoint();
 		IPoint3d point2 = ((Node)elm.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(3,3);
+		IMatrix cn = new IMatrix(2,3);
 		cn.setElement(0, 0, point1.getX());
 		cn.setElement(0, 1, point1.getY());
 		cn.setElement(0, 2, point1.getZ());
@@ -243,9 +245,12 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 				for (int i=0; i<ndfByNode; i++) {
 					a.setElement(i, elmPF.getLoad(i));
 				}
-
-				v1 = shp.getShapeFunction(null, cn);
-				v3 = shp.getDerivedShapeFunction(null, cn);
+				
+				IPoint3d pt = new IPoint3d();
+				pt.x = elmPF.getCoord().getX();
+				
+				v1 = shp.getShapeFunction(pt, cn);
+				v3 = shp.getDerivedShapeFunction(pt, cn);
 				n = anl.getStateVariableOperator(v3, v1, null);
 				n.transpose();
 				f1.mul(n, a);
@@ -272,14 +277,14 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 				}
 
 				//Setting the arrays which contain the coordinates of the integration limits
-				double[] a1 = new double[3];
-				a1[0] = pf1.getCoord().getX();
-				a1[1] = pf1.getCoord().getY();
-				a1[2] = pf1.getCoord().getZ();
-				double[] a2 = new double[3];
-				a2[0] = pf2.getCoord().getX();
-				a2[1] = pf2.getCoord().getY();
-				a2[2] = pf2.getCoord().getZ();
+				IPoint3d a1 = new IPoint3d();
+				a1.x = pf1.getCoord().getX();
+				a1.y = pf1.getCoord().getY();
+				a1.z = pf1.getCoord().getZ();
+				IPoint3d a2 = new IPoint3d();
+				a2.x = pf2.getCoord().getX();
+				a2.y = pf2.getCoord().getY();
+				a2.z = pf2.getCoord().getZ();
 
 				v1 = shp.getIntegratedShapeFunctionTimesX(a1, a2, cn);
 				v2 = shp.getIntegratedShapeFunction(a1, a2, cn);

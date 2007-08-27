@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**
- * Class representing FisicallyNonLinearSolidMech
- * @author roque
+ * Class representing PhysicallyNonLinearSolidMech
+ * @author Roque Pitangueira
  * @since Jul 25, 2005
  */
 public abstract class PhysicallyNonLinearSolidMech implements ProblemDriver, Serializable {

@@ -101,17 +101,6 @@ public class CowperProblemDriver extends KirchhoffThinPlate implements Serializa
 		
 		return m;
 	}
-
-//	private IVector m(){
-//		IVector m = new IVector(20);
-//		m.setElement(0,0);	m.setElement(1,1);	m.setElement(2,0);	m.setElement(3,2);
-//		m.setElement(4,1);	m.setElement(5,0);	m.setElement(6,3);	m.setElement(7,2);
-//		m.setElement(8,1);	m.setElement(9,3);	m.setElement(10,4);	m.setElement(11,3);
-//		m.setElement(12,2);	m.setElement(13,1);	m.setElement(14,0);	m.setElement(15,5);
-//		m.setElement(16,3);	m.setElement(17,2);	m.setElement(18,1);	m.setElement(19,0);
-//		
-//		return m;
-//	}
 	
 	private int[] n(){
 		int[] n = new int[20];
@@ -124,33 +113,9 @@ public class CowperProblemDriver extends KirchhoffThinPlate implements Serializa
 		return n;
 	}
 	
-//	private IVector n(){
-//		IVector n = new IVector(20);
-//		n.setElement(0,0);	n.setElement(1,0);	n.setElement(2,1);	n.setElement(3,0);
-//		n.setElement(4,1);	n.setElement(5,2);	n.setElement(6,0);	n.setElement(7,1);
-//		n.setElement(8,2);	n.setElement(9,0);	n.setElement(10,0);	n.setElement(11,1);
-//		n.setElement(12,2);	n.setElement(13,3);	n.setElement(14,4);	n.setElement(15,0);
-//		n.setElement(16,2);	n.setElement(17,3);	n.setElement(18,4);	n.setElement(19,5);
-//		
-//		return n;
-//	}
-	
 	private double F(int m, int n){
 		double F = 0.0;
-//		double f1 = 0.0;  double f21 = 0.0;  double f22 = 0.0;  double f3 = 0.0;  double f4 = 0.0;
-//		int n1 = n + 1;
-//		int m1 = m + 1;
-//		
-//		f1 = Math.pow(this.c, n1);
-//		f21 = Math.pow(this.a, m1);
-//		f22 = Math.pow(-this.b, m1);
-//		f3 = this.factorial(m)*this.factorial(n);
-//		f4 = this.factorial((m+n+2));
-//		
-//		F = f1*(f21-f22)*f3/f4;
-		
 		F = (Math.pow(this.c,(n+1))*(Math.pow(this.a,(m+1))-(Math.pow((-this.b),(m+1))))*this.factorial(m)*this.factorial(n))/this.factorial((m+n+2));
-				
 		return F;
 	}
 	
@@ -183,14 +148,6 @@ public class CowperProblemDriver extends KirchhoffThinPlate implements Serializa
 				}
 				kij = k1 + k2 + (k3*k4); 
 
-//				kij = m.getElement(i)*m.getElement(j)*(m.getElement(i)-1)*(m.getElement(j)-1)*
-//					  this.F((int)(m.getElement(i)+m.getElement(j)-4),(int)(n.getElement(i)+n.getElement(j)))+
-//					  n.getElement(i)*n.getElement(j)*(n.getElement(i)-1)*(n.getElement(j)-1)*
-//					  this.F((int)(m.getElement(i)+m.getElement(j)),(int)(n.getElement(i)+n.getElement(j)-4))+
-//					  (2*(1-v)*m.getElement(i)*m.getElement(j)*n.getElement(i)*n.getElement(j)+
-//					  v*m.getElement(i)*n.getElement(j)*(m.getElement(i)-1)*(n.getElement(j)-1)+
-//					  v*m.getElement(j)*n.getElement(i)*(m.getElement(j)-1)*(n.getElement(i)-1))*
-//					  this.F((int)(m.getElement(i)+m.getElement(j)-2),(int)(n.getElement(i)+n.getElement(j)-2));
 				k.setElement(i,j,kij);
 			}
 		}
@@ -331,26 +288,4 @@ public class CowperProblemDriver extends KirchhoffThinPlate implements Serializa
 		return f;
 	}
 
-	public String getUnknownDualVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-//	private double pow(double a, int b){
-//		double r = 0.0;
-//		r = a;
-//		if(b > 0){
-//			for (int i = 1; i < b; i++) {
-//				r = r*r;
-//			}
-//		} else if(b < 0){
-//			for (int i = 1; i < -b; i++) {
-//				r = r*r;
-//			}
-//			r = 1.0/r;
-//		} else if(b == 0){
-//			r = 1.0;
-//		}
-//		return r;
-//	}
 }
