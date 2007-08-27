@@ -6,6 +6,5 @@
 	<classpathentry path="M2_REPO/br/ufmg/dees/insane/util/1.0-SNAPSHOT/util-1.0-SNAPSHOT.jar" kind="var"/>
 	<classpathentry path="M2_REPO/br/ufmg/dees/insane/analysisModel/1.0-SNAPSHOT/analysisModel-1.0-SNAPSHOT.jar" kind="var"/>
 	<classpathentry path="M2_REPO/br/ufmg/dees/insane/continuousPointModel/1.0-SNAPSHOT/continuousPointModel-1.0-SNAPSHOT.jar" kind="var"/>
-	<classpathentry path="test" kind="src"/>
 	<classpathentry path="target/classes" kind="output"/>
 </classpath>

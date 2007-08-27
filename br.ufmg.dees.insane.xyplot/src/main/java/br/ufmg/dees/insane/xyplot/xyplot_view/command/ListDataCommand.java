@@ -42,7 +42,7 @@ public class ListDataCommand implements Command{
 				window.setCurrentThread(this);
 				window.getTextArea().setText(getData(intFrame.getModel()));
 				window.setVisible(true);
-				window.pos();
+				window.load();
 			}
 		};
 		r.start();

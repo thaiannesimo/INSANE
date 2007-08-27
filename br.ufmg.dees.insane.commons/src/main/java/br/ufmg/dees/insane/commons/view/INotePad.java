@@ -81,9 +81,12 @@ public class INotePad extends JFrame implements ActionListener{
 	private JMenuItem menuItemTimeDate;
 	private JMenuItem menuItemFind;
 	private JMenuItem menuItemFindNext;
-	private JPanel panelTextArea, panel, panelColLin;
+	private JPanel panelTextArea;
+	private JPanel panel;
+	private JPanel panelColLin;
 	private JTextArea textArea;
-	private JTextField lineTextFiled, columnTextField;
+	private JTextField lineTextFiled;
+	private JTextField columnTextField;
 	private JScrollPane scroll;
 	private static int lin = 1;
 	private static int col = 1;
@@ -97,11 +100,10 @@ public class INotePad extends JFrame implements ActionListener{
 		super("New File - INotePad");
 		this.addWindowListener(
 				new WindowAdapter(){
-					@SuppressWarnings("deprecation")
 					public void windowClosing(WindowEvent e){
 						setVisible(false);
 						dispose();
-						currentThread.stop();
+						currentThread.interrupt();
 					}
 				});
 		setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
@@ -117,47 +119,47 @@ public class INotePad extends JFrame implements ActionListener{
 	private void init(){
 		menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
-		
+
 		//menu File
 		menuFile = new JMenu("File");
 		menuFile.setMnemonic('F');
-		
+
 		menuItemNew = new JMenuItem("New");
 		menuItemNew.setMnemonic('N');
 		menuItemNew.addActionListener(this);
 		menuFile.add(menuItemNew);
-		
+
 		menuItemOpen = new JMenuItem("Abrir");
 		menuItemOpen.setMnemonic('A');
 		menuItemOpen.addActionListener(this);
 		menuFile.add(menuItemOpen);
-		
+
 		menuItemSave = new JMenuItem("Save");
 		menuItemSave.setMnemonic('S');
 		menuItemSave.addActionListener(this);
 		menuFile.add(menuItemSave);
-		
+
 		menuItemSavaAs = new JMenuItem("Save As");
 		menuItemSavaAs.setMnemonic('C');
 		menuItemSavaAs.addActionListener(this);
 		menuFile.add(menuItemSavaAs);
-		
+
 		menuFile.addSeparator();
-		
+
 		menuItemExit = new JMenuItem("Exit");
 		menuItemExit.setMnemonic('e');
 		menuItemExit.addActionListener(this);
 		menuFile.add(menuItemExit);
-		
+
 		//menu edit
 		menuEdit = new JMenu("Edit");
 		menuEdit.setMnemonic('E');
-		
+
 		menuItemSelectAll = new JMenuItem("Select All");
 		menuItemSelectAll.setMnemonic('t');
 		menuItemSelectAll.addActionListener(this);
 		menuEdit.add(menuItemSelectAll);
-		
+
 		menuItemTimeDate = new JMenuItem("Time/date");
 		menuItemTimeDate.setMnemonic('d');
 		menuItemTimeDate.addActionListener(this);
@@ -166,47 +168,47 @@ public class INotePad extends JFrame implements ActionListener{
 		//menu search
 		menuSearch = new JMenu("Search");
 		menuSearch.setMnemonic('S');
-		
+
 		menuItemFind = new JMenuItem("Find...");
 		menuItemFind.setMnemonic('L');
 		menuItemFind.addActionListener(this);
 		menuSearch.add(menuItemFind);
-		
+
 		menuItemFindNext = new JMenuItem("Find next");
 		menuItemFindNext.setMnemonic('p');
 		menuItemFindNext.addActionListener(this);
 		menuSearch.add(menuItemFindNext);
-	
+
 		menuBar.add(menuFile);
 		menuBar.add(menuEdit);
 		menuBar.add(menuSearch);
-		
+
 		panelTextArea = new JPanel(new BorderLayout());
 		textArea = new JTextArea();
 		scroll = new JScrollPane(textArea);
 		panelTextArea.add(scroll, "Center");
-		
+
 		panel = new JPanel(new BorderLayout());
 		panelColLin = new JPanel(new GridLayout());
-		
+
 		columnTextField = new JTextField("Column: " + col + "     ");
 		columnTextField.setSize(100, 20);
 		columnTextField.setEditable(false);
 		lineTextFiled = new JTextField("Line: " + lin + "     ");
 		lineTextFiled.setSize(100, 20);
 		lineTextFiled.setEditable(false);
-		
+
 		panelColLin.add(columnTextField);
 		panelColLin.add(lineTextFiled);
 		panel.add(panelColLin, "West");
 		panelTextArea.add(panel, "South");
 	}
 
-	public void pos(){
-		int pos = 0, lin = 0, col = 0, tempPos = 0;
+	public void load(){
+		int load = 0, lin = 0, col = 0, tempPos = 0;
 		String txt;
 		while (true){
-			if (pos != textArea.getSelectionEnd()){
+			if (load != textArea.getSelectionEnd()){
 				txt = textArea.getText().substring(0, textArea.getSelectionEnd());
 				while (tempPos != -1){
 					tempPos = txt.indexOf("\n", tempPos + 1);
@@ -220,7 +222,7 @@ public class INotePad extends JFrame implements ActionListener{
 				columnTextField.setText("Column: " + col);
 				lin = 0;
 				tempPos = 0;
-				pos = textArea.getSelectionEnd();
+				load = textArea.getSelectionEnd();
 			}
 			try{
 				Thread.sleep(100);
@@ -228,7 +230,7 @@ public class INotePad extends JFrame implements ActionListener{
 			catch(Exception erro){}
 		}
 	}
-	
+
 	private void newFile(){
 		this.textArea.setText("");
 		lin = 1;
@@ -238,7 +240,7 @@ public class INotePad extends JFrame implements ActionListener{
 		path="";
 		initial = "";
 	}
-	
+
 	private void openFile(){
 		File arquivo = getFile();
 		if (arquivo != null){
@@ -262,8 +264,8 @@ public class INotePad extends JFrame implements ActionListener{
 		}
 		initial = textArea.getText();
 	}
-	
-	
+
+
 	private void save(){
 		File file = setFile();
 		int x = -1;
@@ -280,7 +282,7 @@ public class INotePad extends JFrame implements ActionListener{
 			saveAs(folder + title+".txt");
 		}
 	}
-	
+
 	private void saveAs(String arquivo){
 		if (folder == null){
 			save();
@@ -297,8 +299,7 @@ public class INotePad extends JFrame implements ActionListener{
 			}
 		}
 	}
-	
-	@SuppressWarnings("deprecation")
+
 	private void exit(){
 		if (initial.equals(textArea.getText())){
 			this.setVisible(false);
@@ -315,17 +316,16 @@ public class INotePad extends JFrame implements ActionListener{
 				this.dispose();
 			}
 		}
-		this.currentThread.stop();
+		this.currentThread.interrupt();
 	}
-	
-	@SuppressWarnings("deprecation")
+
 	private void timeDate(){
 		Date data = new Date();
-		String txt = data.getHours() + ":" + data.getMinutes() + " " + data.getDate() + "/" + data.getMonth() + "/" + (data.getYear() + "").substring(1);
+		String txt = data.toString();
 		String txt2 = textArea.getText().substring(0, textArea.getSelectionStart()) + txt + textArea.getText().substring(textArea.getSelectionEnd());
 		textArea.setText(txt2);
 	}
-	
+
 	private void find(){
 		int pesquisa = 0, x = textArea.getSelectionEnd();
 		String txt = textArea.getText().toLowerCase().substring(x);
@@ -341,7 +341,7 @@ public class INotePad extends JFrame implements ActionListener{
 			}
 		}
 	}
-	
+
 	private void findNext(boolean inicio){
 		if (path == null){
 			find();
@@ -358,7 +358,7 @@ public class INotePad extends JFrame implements ActionListener{
 			}
 		}
 	}
-	
+
 	private File setFile(){
 		JFileChooser fileChooser = new JFileChooser();
 		fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
@@ -366,7 +366,7 @@ public class INotePad extends JFrame implements ActionListener{
 		if (result == JFileChooser.CANCEL_OPTION) return null;
 		else return fileChooser.getSelectedFile();
 	}
-	
+
 	private File getFile(){
 		JFileChooser fileChooser = new JFileChooser();
 		fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
@@ -374,7 +374,7 @@ public class INotePad extends JFrame implements ActionListener{
 		if (result == JFileChooser.CANCEL_OPTION) return null;
 		else return fileChooser.getSelectedFile();
 	}
-	
+
 	public void actionPerformed(ActionEvent e){
 		if (e.getSource() == menuItemNew) newFile();
 		else if (e.getSource() == menuItemOpen) openFile();
@@ -394,14 +394,13 @@ public class INotePad extends JFrame implements ActionListener{
 	public void setTextArea(JTextArea textArea) {
 		this.textArea = textArea;
 	}
-	
 
 	public static void main(String args[]){
-		Thread r = new Thread() {
-			public void run() {
+		Thread r = new Thread(){
+			public void run(){
 				window = new INotePad();
 				window.setVisible(true);
-				window.pos();
+				window.load();
 			}
 		};
 		r.start();
@@ -414,6 +413,6 @@ public class INotePad extends JFrame implements ActionListener{
 	public void setCurrentThread(Thread current) {
 		this.currentThread = current;
 	}
-//***************************************************************************************
+//	***************************************************************************************
 }//end of this class
 
