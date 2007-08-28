@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
  *A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F 
  *partitioned in the form<br>
  *|	Cuu  |	Cup	 ||Xu| |Rp| |Fp|<br>
- *|-------|-------||--|=|--|-|--|<br>
+ *|------|-------||--|=|--|-|--|<br>
  *|	Cpu	 |	Cpp	 ||Xp| |Ru| |Fu|<br>	
  *
  *@author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina
@@ -65,11 +65,18 @@ public class FemAssembler implements Assembler, Serializable {
 	private Model femModel;
 
 	/** The size of the vector Xu 
-	 *It is the same of the number of degrees of freedom of the FemModel.
+	 *It is the same of the number of unknown degrees of freedom of the FemModel.
 	 */
 	protected int sizeOfXu;
+	
+	/** The size of the vector X 
+	 *It is the same of the number of total degrees of freedom of the FemModel.
+	 */
+	protected int sizeOfX;
 
-	/** The size of the vector Xp.*/
+	/** The size of the vector Xp
+	 *It is the same of the number of prescribed degrees of freedom of the FemModel.
+	 */
 	protected int sizeOfXp;
 
 	/** Indicates if the equation system is singular or not.*/
@@ -83,10 +90,18 @@ public class FemAssembler implements Assembler, Serializable {
 		this.femModel = a;
 	}
 
+	public int getSizeOfX(){
+		return this.sizeOfX;
+	}
+	
+	public void setSizeOfX(int a){
+		this.sizeOfX = a;
+	}
+	
 	public int getSizeOfXu(){
 		return this.sizeOfXu;
 	}
-
+	
 	public void setSizeOfXu(int a){
 		this.sizeOfXu = a;
 	}
@@ -94,6 +109,7 @@ public class FemAssembler implements Assembler, Serializable {
 	public int getSizeOfXp(){
 		return this.sizeOfXp;
 	}
+	
 
 	public void setSizeOfXp(int a){
 		this.sizeOfXp = a;
@@ -106,7 +122,60 @@ public class FemAssembler implements Assembler, Serializable {
 	public boolean isSingular() {
 		return isSingular;
 	}
-
+	
+	public IMatrix getC() throws Exception{
+		IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
+		k.setZero();
+		
+		int row = 0;
+		int col = 0;
+		
+		IMatrix Cuu = this.getCuu();
+		for(int i = 0; i<Cuu.getNumRow(); i++){
+			col = 0;
+			for(int j = 0; j<Cuu.getNumCol(); j++){
+				k.setElement(row, col, Cuu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+		
+		IMatrix Cup = this.getCup();
+		row = 0;
+		for(int i = 0; i<Cup.getNumRow(); i++){
+			col = Cuu.getNumCol()-1;
+			for(int j = 0; j<Cup.getNumCol(); j++){
+				k.setElement(row, col, Cup.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+		
+		IMatrix Cpu = this.getCpu();
+		for(int i = 0; i<Cpu.getNumRow(); i++){
+			col = 0;
+			row = Cuu.getNumRow()-1;
+			for(int j = 0; j<Cpu.getNumCol(); j++){
+				k.setElement(row, col, Cpu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+		
+		IMatrix Cpp = this.getCpp();
+		for(int i = 0; i<Cpp.getNumRow(); i++){
+			row = Cuu.getNumRow()-1;
+			col = Cuu.getNumCol()-1;
+			for(int j = 0; j<Cpp.getNumCol(); j++){
+				k.setElement(row, col, Cpp.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+		
+		return(k);
+	}
+	
 	public IMatrix getCpu() throws Exception
 	{
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
@@ -203,6 +272,7 @@ public class FemAssembler implements Assembler, Serializable {
 				}
 			}
 		}
+		
 
 		//Adding nodal stiffness to model's stiffness matrix
 		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
@@ -642,6 +712,7 @@ public class FemAssembler implements Assembler, Serializable {
 					this.setSizeOfXp(this.getSizeOfXp()+1);
 					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i,-this.getSizeOfXp());
 				}
+				this.setSizeOfX(this.getSizeOfX()+1);
 			}
 		}
 	}

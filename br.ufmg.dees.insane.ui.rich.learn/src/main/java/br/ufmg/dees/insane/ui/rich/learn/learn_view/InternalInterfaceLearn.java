@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementRe
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetNodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetShowSelectedEquationsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.model_command.ModelCompleteStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.model_command.ModelReducedStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetBMatrixCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetStrainCommand;
@@ -92,6 +93,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setElementCompleteForcesCmd = new SetElementCompleteForcesCommand(this);
 	private Command setElementReducedForcesCmd = new SetElementReducedForcesCommand(this);
 	
+	private Command modelCompleteStiffnessCmd = new ModelCompleteStiffnessCommand(this);
 	private Command modelReducedStiffnessCmd = new ModelReducedStiffnessCommand(this);
 	
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
@@ -1480,7 +1482,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
  	  		btnModelEquilibrium.addActionListener(this);
    		
    		toolBarModelEquilibrium.add(btnModelStiffness);
-   		 	btnModelStiffness.setEnabled(false);
+   			btnModelStiffness.setCommand(modelCompleteStiffnessCmd);
 	   		btnModelStiffness.removeListeners();
 	   		btnModelStiffness.addActionListener(this);
    

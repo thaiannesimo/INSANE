@@ -25,10 +25,7 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.model_command;
 
-import java.awt.Cursor;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.GaussComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;

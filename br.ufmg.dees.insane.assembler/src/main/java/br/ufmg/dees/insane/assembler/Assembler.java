@@ -53,7 +53,19 @@ public interface Assembler {
      * @param a The Model of this Assembler.
      */
     public abstract void setModel(Model a);
+    
+    /** 
+     * Returns the size of the X vector.
+     * @return The the size of the X vector.
+     */
+    public abstract int getSizeOfX();
 
+    /** 
+     * Sets the size of the X vector.
+     * @param a The size of the X vector.
+     */
+    public abstract void setSizeOfX(int a);
+    
     /** 
      * Returns the size of the Xu vector.
      * @return The the size of the Xu vector.
@@ -90,6 +102,14 @@ public interface Assembler {
      */
     public abstract boolean isSingular();
 
+    /** 
+     * Returns the matrix C of this Assembler Model.
+     * @return The matrix C of this Assembler Model.
+     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
+     */
+    public abstract IMatrix getC() throws Exception;
+    
     /** 
      * Returns the submatrix Cpu of this Assembler Model.
      * @return The submatrix Cpu of this Assembler Model.

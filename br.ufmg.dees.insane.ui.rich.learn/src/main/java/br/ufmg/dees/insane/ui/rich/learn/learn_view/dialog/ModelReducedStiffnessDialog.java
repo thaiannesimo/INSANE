@@ -25,12 +25,9 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
-import java.awt.Color;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
-import java.util.ArrayList;
-import java.util.ListIterator;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -39,14 +36,8 @@ import PROVISORIO.HypothesisPanel;
 import PROVISORIO.NewMatrixViewTableDialog;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
-import br.ufmg.dees.insane.commons.view.CmdButton;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /**
 *
