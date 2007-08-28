@@ -31,8 +31,8 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 
@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 public class ExitCommand implements Command {
 	
     private InternalInterfaceMesh intFrame;
-    private InsaneInterface frame;
     
 //*****************************************************************************
 	
@@ -71,7 +70,6 @@ public class ExitCommand implements Command {
      */
     public void execute()
     {
-    	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.closeAllModels();
         System.exit(0);
      }
@@ -83,22 +81,22 @@ public class ExitCommand implements Command {
 	  */
 	public void closeAllModels()
 	{
-		PrepModel model;
+		MeshPrepModel model;
 		
-	    ListIterator<PrepModel> iterator = ModelList.modelList.listIterator();
+	    ListIterator<MeshPrepModel> iterator = ModelList.meshModelList.listIterator();
 	    while (iterator.hasNext())
 	    {
 	    	model = iterator.next();  
 	    	if (model.isModified() == true)
 	    	{
 	        	int value = 10;
-	            value = JOptionPane.showConfirmDialog(frame,
+	            value = JOptionPane.showConfirmDialog((InsaneInterface)intFrame.getOwner(),
 	                    "Save the changes in " + model.getName() + " ?", "Exit and Save",
 	                    JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
 	            
 	            if (value == JOptionPane.YES_OPTION)
 	            {
-	            	SaveOnExitCommand save = new SaveOnExitCommand(frame, model);
+	            	SaveOnExitCommand save = new SaveOnExitCommand(intFrame, model);
 	            	save.execute();
 	            }
 	    	}

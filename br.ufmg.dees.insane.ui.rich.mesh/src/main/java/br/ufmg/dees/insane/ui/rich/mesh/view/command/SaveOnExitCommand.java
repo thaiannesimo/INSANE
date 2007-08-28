@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.MeshPrepModel;
-import br.ufmg.dees.insane.model.prep.PrepModel;
+import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /**
  * This class is a implementation of the interface Command.
@@ -52,11 +52,12 @@ import br.ufmg.dees.insane.model.prep.PrepModel;
  */
 public class SaveOnExitCommand  implements Command {
     
-    private InsaneInterface frame;
+	private InternalInterfaceMesh intFrame;
     private JFileChooser fileChooser;
     private ExtensionFileFilter filter = new ExtensionFileFilter("msh", "INSANE-PREP Files");
 	private boolean validFile;
 	private MeshPrepModel model;
+	private int msgSave;
 	
 //*****************************************************************************
 	
@@ -66,9 +67,10 @@ public class SaveOnExitCommand  implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public SaveOnExitCommand(InsaneInterface parent, PrepModel mdl) {
-        this.frame = parent;
-        this.model = (MeshPrepModel)mdl;
+    public SaveOnExitCommand(InternalInterfaceMesh parent, MeshPrepModel mdl) 
+    {
+    	this.intFrame = parent;
+    	this.model = mdl;
         fileChooser = new JFileChooser();
         fileChooser.setFileFilter(filter);
     }
@@ -92,7 +94,7 @@ public class SaveOnExitCommand  implements Command {
     			File f =  new File(model.getName());
     			fileChooser.setSelectedFile(f);
     			
-    			int retVal = fileChooser.showSaveDialog(frame);
+    			int retVal = fileChooser.showSaveDialog(intFrame);
     					
     			if (retVal == JFileChooser.APPROVE_OPTION)
     			{		
@@ -125,7 +127,7 @@ public class SaveOnExitCommand  implements Command {
     				if (fileChooser.getSelectedFile().exists())
     				{
     					int value = 10;
-    					value = JOptionPane.showConfirmDialog(frame,
+    					value = JOptionPane.showConfirmDialog(intFrame,
     						"File \"" + fileChooser.getSelectedFile().getPath() + "\" already exists." +
     						"\nDo you want to replace it?",
     						"Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
@@ -144,18 +146,37 @@ public class SaveOnExitCommand  implements Command {
 			model.setIsModified(false);
 			// Sets the model's path
 			model.setPath(fileChooser.getSelectedFile().getPath());
+			
 			//Saves the file
+			this.msgSave = 1;
     		this.save();
     		
 		}// if has file
-    	
-
-    	if (model.isModified() == true) 
-		{
+    	// Save without a dialog
+    	else 
+    	{
     		model.setIsModified(false);
+    		this.msgSave = 2;
     		fileChooser.setSelectedFile(new File(model.getPath()));
     		this.save();
-		}
+    	}
+
+    	// Prompts a message.
+    	if (msgSave == 1)
+    	{
+    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("The model was saved at:  " + model.getPath());
+    	}
+    	else
+    	{
+    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("The model  [ " + model.getName() + " ]  was saved.");
+    	}   	
+
+//    	if (model.isModified() == true) 
+//		{
+//    		model.setIsModified(false);
+//    		fileChooser.setSelectedFile(new File(model.getPath()));
+//    		this.save();
+//		}
     	
 	}//end of method
     
@@ -171,17 +192,15 @@ public class SaveOnExitCommand  implements Command {
     	{
     		FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
             ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+    		stream.writeObject(intFrame.getController().getMeshModel());
             stream.writeObject(model);
             serialStream.flush();
-                
-        	String path = fileChooser.getSelectedFile().getPath();
-        	frame.getStatusBar().addText("The model was saved at:  " + path);
     	}
     	catch (Exception exc)
     	{
              Toolkit.getDefaultToolkit().beep();
-             JOptionPane.showMessageDialog(frame, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-             frame.getStatusBar().addText("Error: the model wasn't save!");
+             JOptionPane.showMessageDialog(intFrame, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+             ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Error: the model wasn't save!");
         }
     }
 

@@ -153,18 +153,18 @@ public class FrameController implements Controller {
             areaDraw.setFillColor(state.getFaceViewState().getFillColor());
             areaDraw.setLineWidth(0.0f);
 
-			if(state.getFaceViewState().getFillType().equals("None"))
+			if(state.getFaceViewState().getFillType() == 0)
 			{
 				areaDraw.setFillType((byte)1);
 				areaDraw.setLineWidth(state.getEdgeViewState().getLineWindth());
 				areaDraw.setFaceColor(state.getFaceViewState().getLabelColor());
 			}
-			if(state.getFaceViewState().getFillType().equals("Transparent"))
+			if(state.getFaceViewState().getFillType() == 1)
 			{
 				areaDraw.setFillType((byte)2);
 				areaDraw.setIntensity(state.getFaceViewState().getIntensity());
 			}
-			if(state.getFaceViewState().getFillType().equals("Opaque"))
+			if(state.getFaceViewState().getFillType() == 2)
 			{
 				areaDraw.setFillType((byte)3);
 			}

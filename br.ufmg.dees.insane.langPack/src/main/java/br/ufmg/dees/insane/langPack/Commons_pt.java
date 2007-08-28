@@ -79,7 +79,10 @@ public class Commons_pt extends ListResourceBundle {
 		{"month12", "Dezembro"},
 		
 		
-		// Commands
+//------------------------------------------------------------------------------
+//                        Commands
+//------------------------------------------------------------------------------
+
 		{"cmdZoomWindow_msg1", "Vista c/ janela: Indique um canto..."},
 		{"cmdZoomWindow_msg2", "Vista c/ janela: Indique o outro canto."},
 		{"cmdZoomIn",  "Ampliar vista."},
@@ -90,7 +93,14 @@ public class Commons_pt extends ListResourceBundle {
 		{"cmdPan", "Enquadrar: Clique e arraste..."},
 		{"cmdRedraw", "Redesenha. \nComando:"},
 		{"cmdCancel", "Comando:"},
-				
+			
+//------------------------------------------------------------------------------
+//                          Buttons
+//------------------------------------------------------------------------------					
+		
+		{"btnOk", "Aceitar"},
+		{"btnCancel", "Cancelar"},				
+			
 				
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

@@ -60,6 +60,8 @@ import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.QuadCurveDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKEV;
 import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKF;
@@ -92,7 +94,6 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 public class MeshPrepController implements Controller {
     private IView view;
     private MeshPrepModel meshModel;
-    private FemModel femModel;
     private ArrayList<Composable> composers;
     private ArrayList<Draw> ctrlptDrawList;
     private ArrayList<Draw> pointsDrawList;
@@ -103,6 +104,8 @@ public class MeshPrepController implements Controller {
     private ArrayList<Draw> cubicsDrawList;
     private ArrayList<Draw> circleDrawList;
     private ArrayList<Draw> arcDrawList;
+    private ArrayList<Draw> elemDrawList;
+    private ArrayList<Draw> nodeDrawList;
     private ArrayList<Object> selections;
     private MeshViewState state;
     private GeometricTransformation geoTransform;
@@ -126,6 +129,8 @@ public class MeshPrepController implements Controller {
         this.cubicsDrawList = new ArrayList<Draw>();
         this.circleDrawList = new ArrayList<Draw>();
         this.arcDrawList = new ArrayList<Draw>();
+        this.elemDrawList = new ArrayList<Draw>();
+        this.nodeDrawList = new ArrayList<Draw>();
         this.selections  = new ArrayList<Object>();
         this.barycenter = new Vertex("", new IPoint3d(0,0,0));
         this.state = (MeshViewState)this.view.getViewState();
@@ -151,10 +156,10 @@ public class MeshPrepController implements Controller {
 	 	
 	 	//----------------------------------------------------------------------
     	// Draw the model elements.
-	 	if (this.getMeshModel() != null)
-	 		{ drawMeshModel(g); }
-	 	else 
+	 	if (this.meshModel.getFemModel() != null)
 	 		{ drawFemModel(g); }
+	 	else 
+	 		{ drawMeshModel(g); }
     	
     	//----------------------------------------------------------------------
     	// Draw the Axis3D at barycenter
@@ -223,18 +228,18 @@ public class MeshPrepController implements Controller {
             areaDraw.setFillColor(state.getFaceViewState().getFillColor());
             areaDraw.setLineWidth(0.0f);
 
-			if(state.getFaceViewState().getFillType().equals("None"))
+			if(state.getFaceViewState().getFillType() == 0)
 			{
 				areaDraw.setFillType((byte)1);
 				areaDraw.setLineWidth(state.getEdgeViewState().getLineWindth());
 				areaDraw.setFaceColor(state.getFaceViewState().getLabelColor());
 			}
-			if(state.getFaceViewState().getFillType().equals("Transparent"))
+			if(state.getFaceViewState().getFillType() == 1)
 			{
 				areaDraw.setFillType((byte)2);
 				areaDraw.setIntensity(state.getFaceViewState().getIntensity());
 			}
-			if(state.getFaceViewState().getFillType().equals("Opaque"))
+			if(state.getFaceViewState().getFillType() == 2)
 			{
 				areaDraw.setFillType((byte)3);
 			}
@@ -383,7 +388,6 @@ public class MeshPrepController implements Controller {
             }
         }   
         
-        
 	 	//----------------------------------------------------------------------
 	 	//Draw the Arcs
     	g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -471,7 +475,79 @@ public class MeshPrepController implements Controller {
     /** Draw objects to FemModel. */
     private void drawFemModel(Graphics2D g) 
     {
-    	
+    	Draw drawLbl;
+        StringDraw label;
+        Object obj;
+        IPoint3d p3d;
+        
+	 	//----------------------------------------------------------------------
+	 	//Draw the Lines
+    	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+	 	Element elem;
+        LineDraw drawLine;
+        ListIterator<Draw> lns = linesDrawList.listIterator();
+        while(lns.hasNext())
+        {
+        	drawLine = (LineDraw)lns.next();
+            obj = drawLine.getRepresents();
+            elem = (Element)obj;
+            g.setColor(this.state.getEdgeViewState().getLineColor());
+            drawLine.draw(g);
+            if (this.state.getEdgeViewState().isLabelOn())
+            {
+            	g.setColor(this.state.getEdgeViewState().getLabelColor());
+            	label = new StringDraw();
+            	label.setString(elem.getLabel());
+            	label.setFontSize(state.getEdgeViewState().getTextSize());
+            	Point pv1 = InquiryView.getPointTransformed(this.view,elem.getNode(0).getPoint());
+            	Point pv2 = InquiryView.getPointTransformed(this.view,elem.getNode(1).getPoint());
+            	Point pc = new Point( ((pv2.x + pv1.x)/ 2), ((pv2.y + pv1.y)/ 2) );
+            	label.setCentre(pc);
+            	label.setLocation(new Point(pc.x+10, pc.y-5));
+            	drawLbl = label;
+            	drawLbl.draw(g);
+            }
+        }
+
+	 	//----------------------------------------------------------------------
+	 	// Draw the Points
+    	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		NumberFormat nf; 
+		nf = NumberFormat.getNumberInstance(Locale.UK);
+		nf.setMaximumFractionDigits(2);
+		nf.setMinimumFractionDigits(2);
+		
+        MarkDraw markVertex = null;
+        Node no; 
+        ListIterator<Draw> pts = pointsDrawList.listIterator();
+        while(pts.hasNext())
+        {
+        	markVertex = (MarkDraw)pts.next();
+            obj = markVertex.getRepresents();
+            no = (Node)obj;
+            g.setColor(this.state.getVertexViewState().getMarkColor());
+            markVertex.draw(g);
+            if (this.state.getVertexViewState().isLabelOn())
+            {
+            	g.setColor(this.state.getVertexViewState().getLabelColor());
+            	label = new StringDraw();
+            	if (this.state.getVertexViewState().isCoordsOn())
+            	{
+            		p3d = no.getPoint();
+            		label.setString(no.getLabel() + " (" + nf.format(p3d.x) 
+            				+ "," + nf.format(p3d.y)  + "," + nf.format(p3d.z) + ")");
+            	}
+            	else
+            	{
+            		label.setString(no.getLabel());
+            	}
+            	label.setFontSize(state.getVertexViewState().getTextSize());
+            	label.setCentre(markVertex.getLocation());
+            	label.setLocation(new Point(markVertex.getLocation().x+7, markVertex.getLocation().y-7));
+            	drawLbl = label;
+            	drawLbl.draw(g);
+            }
+        }    	
     }    
 
 //  ****************************************************************************
@@ -485,10 +561,12 @@ public class MeshPrepController implements Controller {
     /** Makes drawing objects to model. */
     public void compose()
     {
-	 	if (this.getMeshModel() != null)
- 			{ composeMeshModel(); }
-	 	else 
+    	this.removeAll();
+    	
+	 	if (this.meshModel.getFemModel() != null)
  			{ composeFemModel(); }
+	 	else 
+ 			{ composeMeshModel(); }
 
         barycenter = new Vertex();
         barycenter = this.computeBarycenter();
@@ -621,13 +699,45 @@ public class MeshPrepController implements Controller {
       }
     }
     
-    
 //  ****************************************************************************
     
     /** Makes drawing objects to the FemModel. */
     private void composeFemModel()
     { 
-    	
+    	FemModel femModel = this.meshModel.getFemModel();
+    	Node no;
+		//------------------------------------------------------------------------
+		// Vertices
+        pointsDrawList = new ArrayList<Draw>(); 
+        ListIterator<Node> itr_vert = femModel.getNodesList().listIterator();
+        while (itr_vert.hasNext())
+        {
+        	no = itr_vert.next();
+        	if(!this.state.getNodeViewState().getInvisibleList().contains(no))
+        	{
+        		Point p = InquiryView.getPointTransformed(this.view,no.getPoint());
+        		int size =  this.state.getNodeViewState().getMarkSize();
+        		byte type = this.state.getNodeViewState().getMarkType();
+        		pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,no));
+        	}
+        }
+        
+        //----------------------------------------------------------------------
+        // Edges
+        linesDrawList = new ArrayList<Draw>();
+        Element elem;
+
+        ListIterator<Element> itr_edge = femModel.getElementsList().listIterator();
+        while (itr_edge.hasNext())
+        {
+        	elem = itr_edge.next();
+        	if(!this.state.getElementViewState().getInvisibleList().contains(elem))
+        	{
+        		Point p1 = InquiryView.getPointTransformed(this.view,elem.getNode(0).getPoint());
+        		Point p2 = InquiryView.getPointTransformed(this.view,elem.getNode(1).getPoint());
+        		linesDrawList.add(new LineDraw(p1, p2, elem));  
+        	}
+        }        
     }
     
 //  ****************************************************************************
@@ -639,15 +749,7 @@ public class MeshPrepController implements Controller {
 		barycenter = new Vertex();
     	barycenter = this.computeBarycenter();
     }
-    
-    /** Sets the FemMoodel and calculates its barycenter. */
-    public void setFemModel(FemModel mdl)
-    {
-    	this.femModel = mdl;
-		barycenter = new Vertex();
-    	barycenter = this.computeBarycenter();
-    }
-    
+ 
 //  ****************************************************************************
     
     /** Returns the MeshModel. */
@@ -655,13 +757,7 @@ public class MeshPrepController implements Controller {
     {
         return this.meshModel;	
     }
-    
-    /** Returns the FemModel. */
-    public FemModel getFemModel()
-    {
-        return this.femModel;	
-    }
-    
+
 //  ****************************************************************************
     
     /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
@@ -805,6 +901,8 @@ public class MeshPrepController implements Controller {
     	circleDrawList.clear();
     	arcDrawList.clear();
     	facesDrawList.clear();
+    	nodeDrawList.clear();
+    	elemDrawList.clear();
     }    
 
 //  ****************************************************************************

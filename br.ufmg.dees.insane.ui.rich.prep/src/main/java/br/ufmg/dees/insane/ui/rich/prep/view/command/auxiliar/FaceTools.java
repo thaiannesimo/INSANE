@@ -48,8 +48,8 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoView;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -213,7 +213,7 @@ public class FaceTools {
 		loop = face.getLoopList().get(0);
 		DrawingArea da = view.getDrawingArea();
 		GeoPrepModel model = ((GeoPrepController)view.getController()).getModel();
-		GeometricTransformation transform = ((PrepViewState)view.getViewState()).getGeoTransform();
+		GeometricTransformation transform = ((GeoViewState)view.getViewState()).getGeoTransform();
 		
 		if (model.getDataStructure().getFaceHalfEdges(face).size() > 1)
 		{
@@ -252,7 +252,7 @@ public class FaceTools {
 //  ****************************************************************************    
 	
     /** Returns the list of polygons of a face. */
-    public static ArrayList<Polygon> getFacePolygons(PrepView view, Face face)
+    public static ArrayList<Polygon> getFacePolygons(GeoView view, Face face)
 	{
     	ArrayList<Polygon> polygonList = new ArrayList<Polygon>();
 		LinkedList<Vertex> verticesLoop;
@@ -306,7 +306,7 @@ public class FaceTools {
 //  ****************************************************************************    
 	
     /** Returns the list of paths that forms a face. */
-    public static ArrayList<GeneralPath> getFacePaths(PrepView view, Face face)
+    public static ArrayList<GeneralPath> getFacePaths(GeoView view, Face face)
 	{
     	ArrayList<GeneralPath> pathsList = new ArrayList<GeneralPath>();
 		LinkedList<HalfEdge> halfEdgesLoop = new LinkedList<HalfEdge>();

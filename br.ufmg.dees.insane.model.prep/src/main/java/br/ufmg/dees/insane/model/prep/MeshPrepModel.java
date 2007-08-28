@@ -29,6 +29,8 @@
 
 package br.ufmg.dees.insane.model.prep;
 
+import br.ufmg.dees.insane.model.femModel.FemModel;
+
 /** This class represents the mesh model for the pre-processor.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 18/08/2007
@@ -36,11 +38,32 @@ package br.ufmg.dees.insane.model.prep;
 public class MeshPrepModel extends PrepModel {
 
 	private static final long serialVersionUID = 1L;
+	private FemModel femModel;
 
 //  ****************************************************************************
 	
     /** The default constructor. */
-	public MeshPrepModel() {}
-    
+	public MeshPrepModel() {
+		
+	}
+
+//  ****************************************************************************
+	
+	/**
+	 * @return the femModel
+	 */
+	public FemModel getFemModel() {
+		return femModel;
+	}
+
+//  ****************************************************************************
+	
+	/**
+	 * @param femModel the femModel to set
+	 */
+	public void setFemModel(FemModel femModel) {
+		this.femModel = femModel;
+	}
+
 //  ****************************************************************************	
 }//end of this class

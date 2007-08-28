@@ -95,7 +95,7 @@ public class CloseCommand implements Command {
 
     		if (value == JOptionPane.YES_OPTION)
     		{
-    			SaveOnExitCommand save = new SaveOnExitCommand(frame, model);
+    			SaveOnExitCommand save = new SaveOnExitCommand(intFrame, model);
     			save.execute();
     		}
     	}

@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque & Ferreira, Reginaldo
@@ -60,15 +60,15 @@ public class SetPerspectiveCommand implements Command {
     public void execute()
     {        
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().clearTransformation();
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(projection);
+    	((GeoViewState)intFrame.getView().getViewState()).getGeoTransform().clearTransformation();
+    	((GeoViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(projection);
     	intFrame.getView().getController().compose();
     	intFrame.getView().getController().fit();
 		intFrame.getView().getViewState().setSnap(false);
 		intFrame.getView().getDrawingArea().setSnap(false);
     	intFrame.getView().getViewState().setGrid(false);
     	intFrame.getView().getDrawingArea().setGrid(false);
-    	((PrepViewState)intFrame.getView().getViewState()).setIdLastTransform(" Last transform: Projection [ SE ].");
+    	((GeoViewState)intFrame.getView().getViewState()).setIdLastTransform(" Last transform: Projection [ SE ].");
     	frame.getStatusBar().setStateButtons();
     	frame.getStatusBar().addText("Perspective defined.");
      }

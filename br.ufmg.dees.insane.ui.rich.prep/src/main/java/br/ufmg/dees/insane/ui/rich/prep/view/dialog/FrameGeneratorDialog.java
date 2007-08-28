@@ -178,12 +178,12 @@ public class FrameGeneratorDialog extends JDialog implements ActionListener {
         txtfZDeep.setHorizontalAlignment(SwingConstants.LEFT);
         txtfZDeep.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
-        txtfX = new JTextField("0.0");
+        txtfX = new JTextField("2.0");
 	    this.setDimensionComponent(txtfX, new Dimension(dimTxtf));
         txtfX.setHorizontalAlignment(SwingConstants.LEFT);
         txtfX.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
-        txtfY = new JTextField("0.0");
+        txtfY = new JTextField("2.0");
 	    this.setDimensionComponent(txtfY, new Dimension(dimTxtf));
         txtfY.setHorizontalAlignment(SwingConstants.LEFT);
         txtfY.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);

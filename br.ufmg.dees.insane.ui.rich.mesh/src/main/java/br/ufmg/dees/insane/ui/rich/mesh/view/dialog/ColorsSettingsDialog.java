@@ -15,12 +15,11 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JColorChooser;
 import javax.swing.JDialog;
-import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
 /**
@@ -39,7 +38,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
     private JButton btn_Close;
     private Container container;
     private InsaneInterface frame;
-    private InternalInterface intFrame;
+    private InternalInterfaceMesh intFrame;
     private ResourceBundle bundle;
     private MeshViewState state;
     private String dlgColorTitle;
@@ -51,9 +50,9 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
 //-----------------------------------------------------------------------------
     
     /** The default Constructor. */
-    public ColorsSettingsDialog(JInternalFrame parent)
+    public ColorsSettingsDialog(InternalInterfaceMesh parent)
     {
-    	this.intFrame = (InternalInterface)parent;
+    	this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.state = (MeshViewState)this.intFrame.getView().getViewState();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
@@ -112,8 +111,6 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
             	setVisible(true);
             }
         } ); 
-        
-        
         btn_ColorE = new JButton();
         btn_ColorE.setBackground(state.getEdgeViewState().getLineColor());
         this.setDimensionComponent(btn_ColorE, dimBtnColors);

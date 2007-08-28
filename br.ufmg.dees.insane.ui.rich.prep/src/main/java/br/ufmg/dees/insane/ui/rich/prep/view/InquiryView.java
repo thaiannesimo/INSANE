@@ -139,7 +139,7 @@ public class InquiryView {
 	public static Point getPointTransformed(IView vs, IPoint3d p3d)
 	{
     	double x, y;
-    	PrepView view = (PrepView)vs;
+    	GeoView view = (GeoView)vs;
 		GeoPrepController controller = (GeoPrepController)view.getController();
 		DrawingArea da = view.getDrawingArea();
 		IMatrix matPt = new IMatrix(1,4);
@@ -162,7 +162,7 @@ public class InquiryView {
 	public static IPoint3d getPoint3dTransformed(IView vs, IPoint3d p3d)
 	{
     	double x, y, z;
-    	PrepView view = (PrepView)vs;
+    	GeoView view = (GeoView)vs;
 		GeoPrepController controller = (GeoPrepController)view.getController();
 		IMatrix matPt = new IMatrix(1,4);
 		IMatrix matTransf = controller.getCurrentTransform().getMatrix();

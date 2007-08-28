@@ -51,6 +51,8 @@ public class MeshViewState extends ViewState implements Serializable {
     private VertexViewState vertexViewState = new VertexViewState(); 
     private EdgeViewState edgeViewState = new EdgeViewState();
     private FaceViewState faceViewState = new FaceViewState();
+    private NodeViewState nodeViewState = new NodeViewState();
+    private ElementViewState elemViewState = new ElementViewState();
     private String lastTransform = "";
     private double axisMarkSize;
     private Boolean axisVisible;
@@ -141,11 +143,43 @@ public class MeshViewState extends ViewState implements Serializable {
     
 //  ****************************************************************************   
     
+    /** Sets the Node View State. */
+    public void setNodeViewState(NodeViewState nodeViewState)
+    {
+        this.nodeViewState = nodeViewState;
+    }
+    
+//  ****************************************************************************
+	
+    /** Return the Node View State.  */
+    public NodeViewState getNodeViewState()
+    {
+        return this.nodeViewState;
+    } 
+    
+//  ****************************************************************************   
+    
+    /** Sets the Element View State. */
+    public void setElementViewState(ElementViewState elemViewState)
+    {
+        this.elemViewState = elemViewState;
+    }
+    
+//  ****************************************************************************
+	
+    /** Return the Element View State.  */
+    public ElementViewState getElementViewState()
+    {
+        return this.elemViewState;
+    }     
+    
+//  ****************************************************************************   
+    
     /** Sets the Face View State. */
     public void setFaceViewState(FaceViewState faceViewState)
     {
         this.faceViewState = faceViewState;
-    }     
+    }    
     
 //  ****************************************************************************
     

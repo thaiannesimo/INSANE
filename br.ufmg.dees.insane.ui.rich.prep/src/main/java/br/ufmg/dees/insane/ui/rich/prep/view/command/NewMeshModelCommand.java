@@ -92,7 +92,6 @@ public class NewMeshModelCommand implements Command {
 
 		meshModel.addObserver(newIntFrame);
 		frame.addInternalFrame(newIntFrame);
-		ModelList.modelList.add(meshModel);
 		ModelList.meshModelList.add(meshModel);
 		frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getName() + bundle.getString("cmdNew_msg2"));
 	}

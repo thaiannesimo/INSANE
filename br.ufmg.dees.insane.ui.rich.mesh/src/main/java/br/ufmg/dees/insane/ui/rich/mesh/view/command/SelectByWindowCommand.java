@@ -248,7 +248,6 @@ public class SelectByWindowCommand implements Command {
     				cont++;
     			}
     		}
-    		
     	}
     	
     	

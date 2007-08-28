@@ -484,17 +484,17 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	/** Sets the initial Interface. */
 	public void setInitialInterface()
 	{
-		this.view =  new PrepView(this);
+		this.view =  new GeoView(this);
 		
 		// Makes the panelDraw
         this.drawArea.setLayout(new BorderLayout());
         this.drawArea.removeAll();
-        this.drawArea.add(((PrepView)this.view).getDrawingArea(), BorderLayout.CENTER);
+        this.drawArea.add(((GeoView)this.view).getDrawingArea(), BorderLayout.CENTER);
         this.drawArea.repaint();
         this.drawArea.updateUI(); 
         	
 		// Updates the DrawingArea
-        DrawingArea da = ((PrepView)this.view).getDrawingArea();
+        DrawingArea da = ((GeoView)this.view).getDrawingArea();
 		da.setBackground(Color.black);
         da.removeAllCommands();
         da.setWheelCommand(cmdZoomWheel);
@@ -502,7 +502,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
         da.setMouseWheelDraggedCmd(new MoveMouseCommand(this));
         da.setCursor();
         da.setClickedCommand(null);
-        da.setZoom(((PrepViewState)this.view.getViewState()).getLimits());
+        da.setZoom(((GeoViewState)this.view.getViewState()).getLimits());
 		da.setRepainting(true);
 		da.setGrid(true);
 		da.setSnap(true);
@@ -1722,9 +1722,9 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	
 	  	mouseToolBar.add(btnScaleView);
 	  		setDimensionButtons(btnScaleView);
-			btnScale.removeListeners();
-			btnScale.setCommand(setScaleMouseCmd);
-   			btnScale.addActionListener(this);
+	  		btnScaleView.removeListeners();
+	  		btnScaleView.setCommand(setScaleMouseCmd);
+	  		btnScaleView.addActionListener(this);
 		
    		mouseToolBar.add(btnSpin);
    			setDimensionButtons(btnSpin);

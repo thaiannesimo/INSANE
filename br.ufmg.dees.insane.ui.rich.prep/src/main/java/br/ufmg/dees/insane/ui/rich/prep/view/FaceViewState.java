@@ -49,7 +49,7 @@ public class FaceViewState implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	private Color 	fillColor 	= new Color(153,255,153);
-	private String 	fillType 	= "Transparent";
+	private int 	fillType 	= 1; // { 0=None / 1=Transparent / 2= Opaque }
 	private float 	intensity 	= 0.5f;
 	private boolean isSelectable = true;
 	
@@ -244,7 +244,7 @@ public class FaceViewState implements Serializable {
 	 * The method return the fillType.
 	 * @return Returns The fillType.
 	 */
-	public String getFillType() {
+	public int getFillType() {
 		return fillType;
 	}
 
@@ -252,7 +252,7 @@ public class FaceViewState implements Serializable {
 	 * The method set the field fillType from the parameter fillType.
 	 * @param fillType The fillType to set.
 	 */
-	public void setFillType(String fillType) {
+	public void setFillType(int fillType) {
 		this.fillType = fillType;
 	}
 	

@@ -70,8 +70,8 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepView;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoView;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -100,7 +100,7 @@ public class GeoPrepController implements Controller {
     private ArrayList<Draw> circleDrawList;
     private ArrayList<Draw> arcDrawList;
     private ArrayList<Object> selections;
-    private PrepViewState state;
+    private GeoViewState state;
     private GeometricTransformation geoTransform;
 	private Vertex barycenter; 
 
@@ -126,7 +126,7 @@ public class GeoPrepController implements Controller {
         this.arcDrawList = new ArrayList<Draw>();
         this.selections  = new ArrayList<Object>();
         this.barycenter = new Vertex("", new IPoint3d(0,0,0));
-        this.state = (PrepViewState)this.view.getViewState();
+        this.state = (GeoViewState)this.view.getViewState();
         this.geoTransform = this.state.getGeoTransform();
     }
     
@@ -154,7 +154,7 @@ public class GeoPrepController implements Controller {
    	 	((AxisDrawPerspective)drawObj).setLabel1("X");
    	 	((AxisDrawPerspective)drawObj).setLabel2("Y");
    	 	((AxisDrawPerspective)drawObj).setLabel3("Z");
-   	 	drawObj.setLocation(new Point(25,((PrepView)this.view).getDrawingArea().getHeight()-25));
+   	 	drawObj.setLocation(new Point(25,((GeoView)this.view).getDrawingArea().getHeight()-25));
 	 	drawObj.draw(g);
 	
 	 	
@@ -173,18 +173,18 @@ public class GeoPrepController implements Controller {
             areaDraw.setFillColor(state.getFaceViewState().getFillColor());
             areaDraw.setLineWidth(0.0f);
 
-			if(state.getFaceViewState().getFillType().equals("None"))
+			if(state.getFaceViewState().getFillType() == 0)
 			{
 				areaDraw.setFillType((byte)1);
 				areaDraw.setLineWidth(state.getEdgeViewState().getLineWindth());
 				areaDraw.setFaceColor(state.getFaceViewState().getLabelColor());
 			}
-			if(state.getFaceViewState().getFillType().equals("Transparent"))
+			if(state.getFaceViewState().getFillType() == 1)
 			{
 				areaDraw.setFillType((byte)2);
 				areaDraw.setIntensity(state.getFaceViewState().getIntensity());
 			}
-			if(state.getFaceViewState().getFillType().equals("Opaque"))
+			if(state.getFaceViewState().getFillType() == 2)
 			{
 				areaDraw.setFillType((byte)3);
 			}
@@ -583,10 +583,10 @@ public class GeoPrepController implements Controller {
     	  if(!this.state.getFaceViewState().getInvisibleList().contains(face))
 		  {
 			  ArrayList<GeneralPath> facePaths = new ArrayList<GeneralPath>();
-			  facePaths = FaceTools.getFacePaths((PrepView)view, face);
+			  facePaths = FaceTools.getFacePaths((GeoView)view, face);
 
 			  ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
-			  facePolygons = FaceTools.getFacePolygons((PrepView)view, face);
+			  facePolygons = FaceTools.getFacePolygons((GeoView)view, face);
 
 			  facesDrawList.add(new AreaGPDraw(facePolygons, facePaths, face));
 

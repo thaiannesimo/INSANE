@@ -32,7 +32,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.dialog.SettingsDialog;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.GeoSettingsDialog;
 
 /**
  *
@@ -60,7 +60,7 @@ public class SettingsCommand implements Command {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	frame.getStatusBar().addText("Setting the elements..."); 
-    	new SettingsDialog(intFrame);
+    	new GeoSettingsDialog(intFrame);
     }
 
 //  ****************************************************************************

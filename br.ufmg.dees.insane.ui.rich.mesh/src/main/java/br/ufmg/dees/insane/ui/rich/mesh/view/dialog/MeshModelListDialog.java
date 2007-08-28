@@ -92,7 +92,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 	private JScrollPane panelScrollView, panelScrollModel;
 	private int nViewsDtk, nViewsMdl, nModels;
 	private String[] modelNames, modelViewsName;
-	private PrepModel current;
+	private MeshPrepModel current;
 	private JInternalFrame desktopViews[];
     private ResourceBundle bundle;
     private Container container;
@@ -492,7 +492,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 //  ****************************************************************************
     
     /** Closes the Model. */
-    private void closeModel(PrepModel model)
+    private void closeModel(MeshPrepModel model)
     {
     	if (model.isModified() == true)
     	{
@@ -503,7 +503,8 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
     		if (value == JOptionPane.YES_OPTION)
     		{
-    			SaveOnExitCommand save = new SaveOnExitCommand(frame, model);
+    			InternalInterfaceMesh intFrame = (InternalInterfaceMesh)frame.getActiveInternalFrame();
+    			SaveOnExitCommand save = new SaveOnExitCommand(intFrame, model);
     			save.execute();
     		}
     	}

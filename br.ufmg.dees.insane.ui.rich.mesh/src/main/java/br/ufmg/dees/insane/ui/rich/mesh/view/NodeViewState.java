@@ -27,50 +27,54 @@
  *
  */
 
-package br.ufmg.dees.insane.ui.rich.prep.view;
+package br.ufmg.dees.insane.ui.rich.mesh.view;
 
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.draw.MarkDraw;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 
 /**
- * A class representing the state of the model.
- * @author	Penna, Samuel & Pitangueira, Roque
- * @see     xyplot_view.DesktopPostp
- * @see     xyplot_view.DrawingArea
- * @since   april 2005
+ * A class representing the state of the node.
+ * @author	Ferreira, Reginaldo & Pitangueira, Roque
+ * @since   24/08/2007
  */
-public class PointsViewState implements Serializable {
+public class NodeViewState implements Serializable {
 
- 	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 	
-	private Color 	markColor 		= Color.BLACK;
-	private Color 	labelColor 		= Color.GREEN;
+	private Color 	markColor 		= Color.ORANGE;
+	private Color 	labelColor 		= Color.ORANGE;
+	
 	private boolean isLabelOn 		= false;
 	private boolean isCoordsOn 		= false;
+	private boolean isSelectable 	= true;
 	
 	private int 	textSize 	= 10;
 	private String 	textFont 	= "Arial";
 	private byte 	textStyle 	= Font.PLAIN;
 	
-	private int 	markSize 	= 10;
-	private byte 	markType 	= MarkDraw.CIRC;
+	private int 	markSize 	= 6;
+	private byte 	markType 	= MarkDraw.POINT;
 	
 	private double  labelXCenter 	= 2.0;
 	private double  labelYCenter 	= 2.0;
 	private double  labelTextAngle 	= Math.PI/4;
 	
+	private ArrayList<Node> invisibleList = new ArrayList<Node>();
+	
 	/**
      * The class constructor 
      */
-    public PointsViewState() {
+    public NodeViewState() {
     }
-
+    
+     
+//  ****************************************************************************
+    
 	/**
 	 * The method return the isCoordsOn.
 	 * @return Returns The isCoordsOn.
@@ -78,6 +82,7 @@ public class PointsViewState implements Serializable {
 	public boolean isCoordsOn() {
 		return isCoordsOn;
 	}
+	
 
 	/**
 	 * The method set the field isCoordsOn from the parameter isCoordsOn.
@@ -86,6 +91,8 @@ public class PointsViewState implements Serializable {
 	public void setCoordsOn(boolean isCoordsOn) {
 		this.isCoordsOn = isCoordsOn;
 	}
+	
+//  ****************************************************************************
 
 	/**
 	 * The method return the isLabelOn.
@@ -94,6 +101,7 @@ public class PointsViewState implements Serializable {
 	public boolean isLabelOn() {
 		return isLabelOn;
 	}
+	
 
 	/**
 	 * The method set the field isLabelOn from the parameter isLabelOn.
@@ -102,6 +110,8 @@ public class PointsViewState implements Serializable {
 	public void setLabelOn(boolean isLabelOn) {
 		this.isLabelOn = isLabelOn;
 	}
+	
+//  ****************************************************************************
 
 	/**
 	 * The method return the labelColor.
@@ -110,6 +120,7 @@ public class PointsViewState implements Serializable {
 	public Color getLabelColor() {
 		return labelColor;
 	}
+	
 
 	/**
 	 * The method set the field labelColor from the parameter labelColor.
@@ -118,6 +129,8 @@ public class PointsViewState implements Serializable {
 	public void setLabelColor(Color labelColor) {
 		this.labelColor = labelColor;
 	}
+	
+//  ****************************************************************************
 
 	/**
 	 * The method return the labelTextAngle.
@@ -126,6 +139,7 @@ public class PointsViewState implements Serializable {
 	public double getLabelTextAngle() {
 		return labelTextAngle;
 	}
+	
 
 	/**
 	 * The method set the field labelTextAngle from the parameter labelTextAngle.
@@ -134,6 +148,8 @@ public class PointsViewState implements Serializable {
 	public void setLabelTextAngle(double labelTextAngle) {
 		this.labelTextAngle = labelTextAngle;
 	}
+	
+//  ****************************************************************************
 
 	/**
 	 * The method return the labelXCenter.
@@ -142,6 +158,7 @@ public class PointsViewState implements Serializable {
 	public double getLabelXCenter() {
 		return labelXCenter;
 	}
+	
 
 	/**
 	 * The method set the field labelXCenter from the parameter labelXCenter.
@@ -150,6 +167,8 @@ public class PointsViewState implements Serializable {
 	public void setLabelXCenter(double labelXCenter) {
 		this.labelXCenter = labelXCenter;
 	}
+	
+//  ****************************************************************************
 
 	/**
 	 * The method return the labelYCenter.
@@ -158,6 +177,7 @@ public class PointsViewState implements Serializable {
 	public double getLabelYCenter() {
 		return labelYCenter;
 	}
+	
 
 	/**
 	 * The method set the field labelYCenter from the parameter labelYCenter.
@@ -166,6 +186,8 @@ public class PointsViewState implements Serializable {
 	public void setLabelYCenter(double labelYCenter) {
 		this.labelYCenter = labelYCenter;
 	}
+	
+//  ****************************************************************************
 
 	/**
 	 * The method return the markColor.
@@ -174,6 +196,7 @@ public class PointsViewState implements Serializable {
 	public Color getMarkColor() {
 		return markColor;
 	}
+	
 
 	/**
 	 * The method set the field markColor from the parameter markColor.
@@ -183,6 +206,8 @@ public class PointsViewState implements Serializable {
 		this.markColor = markColor;
 	}
 
+//  ****************************************************************************
+
 	/**
 	 * The method return the markSize.
 	 * @return Returns The markSize.
@@ -190,6 +215,7 @@ public class PointsViewState implements Serializable {
 	public int getMarkSize() {
 		return markSize;
 	}
+	
 
 	/**
 	 * The method set the field markSize from the parameter markSize.
@@ -198,6 +224,8 @@ public class PointsViewState implements Serializable {
 	public void setMarkSize(int markSize) {
 		this.markSize = markSize;
 	}
+	
+//  ****************************************************************************
 
 	/**
 	 * The method return the markType.
@@ -206,6 +234,7 @@ public class PointsViewState implements Serializable {
 	public byte getMarkType() {
 		return markType;
 	}
+	
 
 	/**
 	 * The method set the field markType from the parameter markType.
@@ -214,6 +243,8 @@ public class PointsViewState implements Serializable {
 	public void setMarkType(byte markType) {
 		this.markType = markType;
 	}
+	
+//  ****************************************************************************
 
 	/**
 	 * The method return the textFont.
@@ -222,6 +253,7 @@ public class PointsViewState implements Serializable {
 	public String getTextFont() {
 		return textFont;
 	}
+	
 
 	/**
 	 * The method set the field textFont from the parameter textFont.
@@ -230,6 +262,8 @@ public class PointsViewState implements Serializable {
 	public void setTextFont(String textFont) {
 		this.textFont = textFont;
 	}
+	
+//  ****************************************************************************
 
 	/**
 	 * The method return the textSize.
@@ -238,6 +272,7 @@ public class PointsViewState implements Serializable {
 	public int getTextSize() {
 		return textSize;
 	}
+	
 
 	/**
 	 * The method set the field textSize from the parameter textSize.
@@ -246,6 +281,8 @@ public class PointsViewState implements Serializable {
 	public void setTextSize(int textSize) {
 		this.textSize = textSize;
 	}
+	
+//  ****************************************************************************
 
 	/**
 	 * The method return the textStyle.
@@ -254,6 +291,7 @@ public class PointsViewState implements Serializable {
 	public byte getTextStyle() {
 		return textStyle;
 	}
+	
 
 	/**
 	 * The method set the field textStyle from the parameter textStyle.
@@ -263,5 +301,33 @@ public class PointsViewState implements Serializable {
 		this.textStyle = textStyle;
 	}
 
-//***********************************************************************    
+//  ****************************************************************************	
+	
+	public ArrayList<Node> getInvisibleList() {
+		return invisibleList;
+	}
+	
+	
+	public void setInvisibleList(ArrayList<Node> visibility) {
+		this.invisibleList = visibility;
+	}
+
+//  ****************************************************************************
+
+	/**
+	 * @return the isSelectable
+	 */
+	public boolean isSelectable() {
+		return isSelectable;
+	}
+
+
+	/**
+	 * @param isSelectable the isSelectable to set
+	 */
+	public void setSelectable(boolean isSelectable) {
+		this.isSelectable = isSelectable;
+	}
+
+//  ****************************************************************************  
 }

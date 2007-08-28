@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.RotateDialog;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -72,7 +72,7 @@ public class RotateCommand implements Command, Cloneable {
     private GeoPrepController controller;
     private DrawingArea da;
     private ArrayList<Object> selected;
-    private PrepViewState state;
+    private GeoViewState state;
     private RotateDialog dlg;
     private HalfEdgePrepModel modelHE;
     private IMatrix matrixTransform;
@@ -96,7 +96,7 @@ public class RotateCommand implements Command, Cloneable {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (GeoPrepController)this.intFrame.getView().getController();
-		this.state = (PrepViewState)this.intFrame.getView().getViewState();
+		this.state = (GeoViewState)this.intFrame.getView().getViewState();
 		this.modelHE = (this.intFrame.getModel()).getDataStructure();
 		this.vertexList = new ArrayList<Vertex>();
 		this.edgeList = new ArrayList<Edge>();

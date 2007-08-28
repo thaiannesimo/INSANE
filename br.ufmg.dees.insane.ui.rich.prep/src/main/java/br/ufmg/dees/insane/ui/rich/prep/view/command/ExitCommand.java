@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -85,10 +84,10 @@ public class ExitCommand implements Command {
 	{
 		GeoPrepModel model;
 		
-	    ListIterator<PrepModel> iterator = ModelList.modelList.listIterator();
+	    ListIterator<GeoPrepModel> iterator = ModelList.geoModelList.listIterator();
 	    while (iterator.hasNext())
 	    {
-	    	model = (GeoPrepModel)iterator.next();  
+	    	model = iterator.next();  
 	    	if (model.isModified() == true)
 	    	{
 	        	int value = 10;

@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 
 /** This command turns to true the state of visibility of all faces, edges and vertex.
  *
@@ -67,9 +67,9 @@ public class ShowAllCommand implements Command {
         this.da = this.intFrame.getView().getDrawingArea();
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         
-        ((PrepViewState)this.intFrame.getView().getViewState()).getVertexViewState().setInvisibleList(new ArrayList<Vertex>());
-        ((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().setInvisibleList(new ArrayList<Edge>());
-        ((PrepViewState)this.intFrame.getView().getViewState()).getFaceViewState().setInvisibleList(new ArrayList<Face>());
+        ((GeoViewState)this.intFrame.getView().getViewState()).getVertexViewState().setInvisibleList(new ArrayList<Vertex>());
+        ((GeoViewState)this.intFrame.getView().getViewState()).getEdgeViewState().setInvisibleList(new ArrayList<Edge>());
+        ((GeoViewState)this.intFrame.getView().getViewState()).getFaceViewState().setInvisibleList(new ArrayList<Face>());
 		
 		controller.getModel().update();
 		da.repaint();

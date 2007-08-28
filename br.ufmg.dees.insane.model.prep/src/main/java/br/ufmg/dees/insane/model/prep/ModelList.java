@@ -46,12 +46,10 @@ public class ModelList implements Serializable{
 	private static final long serialVersionUID = 1L;
  
 	/** The list of models */
-	public static ArrayList<PrepModel> modelList = new ArrayList<PrepModel>();
-	
+
 	public static ArrayList<GeoPrepModel> geoModelList = new ArrayList<GeoPrepModel>();
 	
 	public static ArrayList<MeshPrepModel> meshModelList = new ArrayList<MeshPrepModel>();
-	
 
 //******************************************************************************************
 }//end of this class

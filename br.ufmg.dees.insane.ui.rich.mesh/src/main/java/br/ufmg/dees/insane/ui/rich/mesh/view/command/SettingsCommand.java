@@ -32,7 +32,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SettingsDialog;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.MeshSettingsDialog;
 
 /**
  *
@@ -60,7 +60,7 @@ public class SettingsCommand implements Command {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	frame.getStatusBar().addText("Setting the elements..."); 
-    	new SettingsDialog(intFrame);
+    	new MeshSettingsDialog(intFrame);
     }
 
 //  ****************************************************************************

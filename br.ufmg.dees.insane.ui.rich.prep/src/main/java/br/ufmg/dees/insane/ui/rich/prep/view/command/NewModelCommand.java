@@ -64,7 +64,7 @@ public class NewModelCommand implements Command {
 	{		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		
-		if (ModelList.modelList.size() == 0)
+		if (ModelList.geoModelList.size() == 0)
 		{
 			// Input the model and view name;
 			ModelNameDialog dlg = new ModelNameDialog(frame);
@@ -82,7 +82,6 @@ public class NewModelCommand implements Command {
 
 				mdl.addObserver(newIntFrame);
 				frame.addInternalFrame(newIntFrame);
-				ModelList.modelList.add(mdl);
 				ModelList.geoModelList.add(mdl);
 				frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + dlg.getModelName() + bundle.getString("cmdNew_msg2"));
 			}

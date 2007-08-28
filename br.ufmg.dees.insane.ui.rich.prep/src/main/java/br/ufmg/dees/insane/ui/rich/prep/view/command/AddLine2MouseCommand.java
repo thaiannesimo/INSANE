@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.InsertNodeDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -68,7 +68,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
     private Edge newEdge;
     private Vertex v1, v2, vert;
 	private boolean validPoint;
-    private PrepViewState state;
+    private GeoViewState state;
     private ResourceBundle bundle;
     private ArrayList<Vertex> newVertex;
     private ArrayList<Vertex> removedVertex;
@@ -83,7 +83,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
     	this.intFrame = parent;
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
-        this.state = (PrepViewState)this.intFrame.getView().getViewState();
+        this.state = (GeoViewState)this.intFrame.getView().getViewState();
         this.da = this.intFrame.getView().getDrawingArea();
         this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.newVertex = new ArrayList<Vertex>();

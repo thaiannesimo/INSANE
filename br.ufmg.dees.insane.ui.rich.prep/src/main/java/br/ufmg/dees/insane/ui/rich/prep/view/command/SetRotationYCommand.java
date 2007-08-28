@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Tr
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque & Ferreira, Reginaldo
@@ -70,9 +70,9 @@ public class SetRotationYCommand implements Command {
     	Transformation	rotation = new RotationInY(intFrame.getAngIncr());
     	Translation	translation2 = new Translation(T1,T2,T3);
         
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation1);
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(rotation);
-    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation2);
+    	((GeoViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation1);
+    	((GeoViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(rotation);
+    	((GeoViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation2);
     	
     	intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().repaint();

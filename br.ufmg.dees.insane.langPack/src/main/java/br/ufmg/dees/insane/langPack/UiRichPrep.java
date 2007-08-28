@@ -104,12 +104,36 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiDivide", "Divide in N parts..."},
 		{"uiBreak", "Break at position..."},
 		
+		
 	    // Menu Mesh
+	    {"uiMesh", "Mesh"},
 		{"uiMesh_TransfToFEM", "Transform to FEM..."},
 		{"uiMesh_MkCurve", "Define curv"},
 		{"uiMesh_MkRegion2", "Region Lofting"},
 		{"uiMesh_MkRegion3", "Region Trilinear"},
 		{"uiMesh_MkRegion4", "Region Bilinear"},	
+		
+		
+		// Menu Node
+		{"uiFem_Node", "Node"},
+		{"uiFem_Restraints", "Restraints"},
+		{"uiFem_Forces", "Forces"},
+		{"uiFem_PreDisplac", "Pre-Displacements"},
+		{"uiFem_Spring", "Springs"},
+		
+		
+		// Menu Element
+		{"uiFem_Element", "Element"},
+		{"uiFem_Material", "Material..."},
+		{"uiFem_CrossSection", "Cross Section"},
+		{"uiFem_Liberations", "Liberations at Extremities"},
+		{"uiFem_ConcForces", "Concentrated Forces"},
+		{"uiFem_DistrForces", "Distributed Forces"},
+		{"uiFem_TempChanges", "Temperature Changes"},
+		{"uiFem_PreStrains",  "Pre-Strains"},
+		{"uiFem_IniEquiNodeForces", "Initial Equivalent Nodal Forces"},
+		{"uiFem_ElasticConnec", "Elastic Connections"},
+		
 		
 		// Menu Break
 		{"uiMnuBreak", "Break"},
@@ -170,6 +194,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiSelectAllFaces", "Select all faces"},
 		{"uiSelectAllEdges", "Select all Edges"},
 		{"uiSelectAllVertex", "Select all vertex"},
+		{"uiSelectAllNodes", "All nodes"},
+		{"uiSelectAllBarElem", "All frame elements"},
+		{"uiSelectAllParElem", "All parametric elements."},
 		{"uiSelectAll", "Select all"},
 		{"uiUnselectAll", "Unselect all"},
 		
@@ -216,6 +243,7 @@ public class UiRichPrep extends ListResourceBundle {
 		// Buttons Ok / Cancel
 		{"btnOk", "Ok"},
 		{"btnCancel", "Cancel"},
+		{"btnApply", "Aplly"},
 		{"btnClose", "Close"},
 		{"btnExample", "Example"},
 		{"btnChangeColor", "Change..."},
@@ -438,6 +466,27 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAnalysis_Grid", "Grid"},
 		{"dlgAnalysis_SpaceFrame", "Space Frame"},
 		{"dlgAnalysis_SpaceTruss", "Space Truss"},
+		
+		
+		// Vertex, Edge, Face Dialog
+		{"dlgVEF_msg0", "Element Settings"},
+		{"dlgVEF_msg1", "Vertex / Nodes"},
+		{"dlgVEF_msg2", "Edges / Frame"},
+		{"dlgVEF_msg3", "Faces / Elem."},
+		{"dlgVEF_msg4", "Id on"},
+		{"dlgVEF_msg5", "Show coords"},
+		{"dlgVEF_msg6", "Selectable"},
+		{"dlgVEF_msg7", "Show control points"},
+		{"dlgVEF_msg8", "None"},
+		{"dlgVEF_msg9", "Transparent"},
+		{"dlgVEF_msg10", "Opaque"},
+		{"dlgVEF_msg11", "Fonte size"},
+		{"dlgVEF_msg12", "Mark size"},
+		{"dlgVEF_msg13", "Fill Type"},
+		{"dlgVEF_msg14", "Color of the Vertex / Nodes"},
+		{"dlgVEF_msg15", "Color of the Edes / Frames"},
+		{"dlgVEF_msg16", "Color of the Faces / Elements"},
+		{"dlgVEF_msg17", "Any font size is not valid. Verify."},
 		
 		
 //------------------------------------------------------------------------------

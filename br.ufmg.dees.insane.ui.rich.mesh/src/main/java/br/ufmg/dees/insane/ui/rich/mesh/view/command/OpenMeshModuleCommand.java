@@ -112,55 +112,80 @@ public class OpenMeshModuleCommand implements Command {
     		Toolkit.getDefaultToolkit().beep();
     		JOptionPane.showMessageDialog(frame, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
     	}
-
+    	
     	if(objAux instanceof MeshPrepModel)
+    		{ this.openMeshModel((MeshPrepModel)objAux); }
+
+	}
+    
+//  ****************************************************************************
+    
+    private void openMeshModel(MeshPrepModel model_to_open)
+    {
+    	MeshPrepModel mdl_opened;
+    	Boolean modelIsOpen = false;
+
+    	ListIterator<MeshPrepModel> it = ModelList.meshModelList.listIterator();
+    	while (it.hasNext())
     	{
-    		MeshPrepModel mdl_opened;
-    		MeshPrepModel model_to_open = (MeshPrepModel)objAux;
-    		Boolean modelIsOpen = false;
-
-    		ListIterator<MeshPrepModel> it = ModelList.meshModelList.listIterator();
-    		while (it.hasNext())
+    		mdl_opened = it.next();
+    		if (model_to_open.getName().equals(mdl_opened.getName()) == true)
     		{
-    			mdl_opened = it.next();
-    			if (model_to_open.getName().equals(mdl_opened.getName()) == true)
-    			{
-    				modelIsOpen = true;
-    			}
-    		}
-    		if (modelIsOpen == false)
-    		{
-    			model_to_open.setName(fileChooser.getSelectedFile().getName().replaceAll(".msh",""));
-    			InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
-    			newIntFrame.validate();
-    			newIntFrame.setMeshModel(model_to_open);
-    			newIntFrame.setName("v1");
-    			newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + model_to_open.getName() + " - " + newIntFrame.getName());
-
-    			frame.addInternalFrame(newIntFrame);
-    			newIntFrame.toFront();
-
-    			model_to_open.addObserver(newIntFrame);
-    			model_to_open.setIsModified(false);
-    			model_to_open.setHasFile(true);
-    			model_to_open.setPath(fileChooser.getSelectedFile().getPath());
-
-    			ModelList.meshModelList.add(model_to_open);
-    			frame.nothingToUndo();
-    			frame.nothingToRedo();	
-    			newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getLimitsInitial());
-    			newIntFrame.getView().getDrawingArea().setZoom(newIntFrame.getView().getViewState().getLimitsInitial());
-    			frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());
-    			//frame.getStatusBar().addText("File open:  " + model_to_open.getPath());
-    		}
-    		else
-    		{
-    			String message = "The file  [  " + model_to_open.getName() + "  ]  already is open.";
-    			frame.getStatusBar().addText(message);
-    			JOptionPane.showMessageDialog(frame, message, "Information Message", JOptionPane.INFORMATION_MESSAGE);
+    			modelIsOpen = true;
     		}
     	}
-	}
+    	if (modelIsOpen == false)
+    	{
+    		model_to_open.setName(fileChooser.getSelectedFile().getName().replaceAll(".msh",""));
+    		InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
+    		newIntFrame.validate();
+    		newIntFrame.setMeshModel(model_to_open);
+    		newIntFrame.setName("v1");
+    		newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + model_to_open.getName() + " - " + newIntFrame.getName());
+
+    		frame.addInternalFrame(newIntFrame);
+    		newIntFrame.toFront();
+
+    		model_to_open.addObserver(newIntFrame);
+    		model_to_open.setIsModified(false);
+    		model_to_open.setHasFile(true);
+    		model_to_open.setPath(fileChooser.getSelectedFile().getPath());
+
+    		ModelList.meshModelList.add(model_to_open);
+    		frame.nothingToUndo();
+    		frame.nothingToRedo();	
+    		newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getLimitsInitial());
+    		newIntFrame.getView().getDrawingArea().setZoom(newIntFrame.getView().getViewState().getLimitsInitial());
+    		frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());
+    	}
+    	else
+    	{
+    		String message = "The file  [  " + model_to_open.getName() + "  ]  already is open.";
+    		frame.getStatusBar().addText(message);
+    		JOptionPane.showMessageDialog(frame, message, "Information Message", JOptionPane.INFORMATION_MESSAGE);
+    	}
+    }
+    
+//  ****************************************************************************
+    
+//    private void openFemModel(FemModel model_to_open)
+//    {
+//    	String name = fileChooser.getSelectedFile().getName().replaceAll(".msh","");
+//    	InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
+//    	newIntFrame.validate();
+//    	newIntFrame.setFemModel(model_to_open);
+//    	newIntFrame.setName("v1");
+//    	newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + name + " - " + newIntFrame.getName());
+//    	frame.addInternalFrame(newIntFrame);
+//    	newIntFrame.toFront();
+//    	model_to_open.addObserver(newIntFrame);
+//    	ModelList.femModelList.add(model_to_open);
+//    	frame.nothingToUndo();
+//    	frame.nothingToRedo();	
+//    	newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getLimitsInitial());
+//    	newIntFrame.getView().getDrawingArea().setZoom(newIntFrame.getView().getViewState().getLimitsInitial());
+//    	frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + name);
+//    }    
             
 //  ****************************************************************************
 	

@@ -27,7 +27,6 @@ import javax.swing.JTextField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.model.prep.PrepModel;
 
 /** A dialog to read the model name <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -78,7 +77,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         Dimension dimTxtFields 	= new Dimension(30,20);
         Dimension dimLabels 	= new Dimension(40,20);
         
-        int n_mdl = ModelList.modelList.size() + 1;
+        int n_mdl = ModelList.meshModelList.size() + 1;
         
         //----------------------------------------------------------------------
         // TextFields
@@ -179,13 +178,13 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     private boolean modelNameExist()
     {
     	this.existModel = false;
-    	ArrayList<PrepModel> lista = ModelList.modelList;
+    	ArrayList<MeshPrepModel> lista = ModelList.meshModelList;
     	
     	if (lista.size() != 0)
     	{
     		for (int i=0; i<lista.size(); i++)
     		{
-    			MeshPrepModel mdl = (MeshPrepModel)ModelList.modelList.get(i);
+    			MeshPrepModel mdl = (MeshPrepModel)ModelList.meshModelList.get(i);
     			
     			if ( mdl.getName().equalsIgnoreCase(txtf_Model.getText()) )
     			{

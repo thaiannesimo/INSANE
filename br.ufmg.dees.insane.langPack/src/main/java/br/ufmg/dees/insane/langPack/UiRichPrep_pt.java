@@ -105,12 +105,35 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiDivide", "Dividir em N partes..."},
 		{"uiBreak", "Quebrar na posi\u00e7\u00e3o..."},
 		
+		
 		// Menu Mesh
+	    {"uiMesh", "Malha"},
 		{"uiMesh_TransfToFEM", "Transformar para FEM..."},
 		{"uiMesh_MkCurve", "Definir curva"},
 		{"uiMesh_MkRegion2", "Regi\u00e3o Lofting"},
 		{"uiMesh_MkRegion3", "Regi\u00e3o Trilinear"},
 		{"uiMesh_MkRegion4", "Regi\u00e3o Bilinear"},	
+		
+		
+		// Menu Node
+		{"uiFem_Node", "N\u00f3"},
+		{"uiFem_Restraints", "Restri\u00e7\u00f5es..."},
+		{"uiFem_Forces", "For\u00e7as..."},
+		{"uiFem_PreDisplac", "Deslocamentos pr\u00e9-definidos..."},
+		{"uiFem_Spring", "Molas..."},
+		
+		
+		// Menu Element
+		{"uiFem_Element", "Elemento"},
+		{"uiFem_Material", "Material..."},
+		{"uiFem_CrossSection", "Se\u00e7\u00e3o transversal..."},
+		{"uiFem_Liberations", "Libera\u00e7\u00f5es nas extremidades..."},
+		{"uiFem_ConcForces", "Cargas concentradas..."},
+		{"uiFem_DistrForces", "Cargas distribuidas..."},
+		{"uiFem_TempChanges", "Varia\u00e7\u00e3o de temperatura..."},
+		{"uiFem_PreStrains",  "Deforma\u00e7\u00f5es pr\u00e9-definidas..."},
+		{"uiFem_IniEquiNodeForces", "For\u00e7a nodal equivalente inicial..."},
+		{"uiFem_ElasticConnec", "Conec\u00e7\u00f5es el\u00e1ticas..."},
 		
 		
 		// Menu Break
@@ -172,6 +195,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiSelectAllFaces", "Todas as faces"},
 		{"uiSelectAllEdges", "Todas as arestas"},
 		{"uiSelectAllVertex", "Todos os v\u00e9rtices"},
+		{"uiSelectAllNodes", "Todos os n\u00f3s"},
+		{"uiSelectAllBarElem", "Todos os elem. de barra"},
+		{"uiSelectAllParElem", "Todos os elem. param\u00e9tricos"},
 		{"uiSelectAll", "Todos os elementos"},
 		{"uiUnselectAll", "Desmarcar todos"},
 		
@@ -219,6 +245,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Buttons Ok / Cancel
 		{"btnOk", "Aceitar"},
 		{"btnCancel", "Cancelar"},
+		{"btnApply", "Aplicar"},
 		{"btnClose", "Fechar"},
 		{"btnExample", "Exemplo"},
 		{"btnChangeColor", "Alterar..."},
@@ -436,6 +463,27 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_Grid", "Grelha"},
 		{"dlgAnalysis_SpaceFrame", "P\u00f3rtico Espacial"},
 		{"dlgAnalysis_SpaceTruss", "Treli\u00e7a Espacial"},
+		
+		
+		// Vertex, Edge, Face Dialog
+		{"dlgVEF_msg0", "Configura\u00e7\u00e3o dos elementos"},
+		{"dlgVEF_msg1", "V\u00e9rtices / N\u00f3s"},
+		{"dlgVEF_msg2", "Arestas / Barras"},
+		{"dlgVEF_msg3", "Faces / Elem."},
+		{"dlgVEF_msg4", "Id ligado"},
+		{"dlgVEF_msg5", "Mostrar coordenadas"},
+		{"dlgVEF_msg6", "Selecion\u00e1vel"},
+		{"dlgVEF_msg7", "Mostrar pts de controle"},
+		{"dlgVEF_msg8", "Nenhum"},
+		{"dlgVEF_msg9", "Transparente"},
+		{"dlgVEF_msg10", "Opaco"},
+		{"dlgVEF_msg11", "Tam. Fonte"},
+		{"dlgVEF_msg12", "Tam. Marca"},
+		{"dlgVEF_msg13", "Preenchim."},
+		{"dlgVEF_msg14", "Cor dos V\u00e9rtices / N\u00f3s"},
+		{"dlgVEF_msg15", "Cor das Arestas / Barras"},
+		{"dlgVEF_msg16", "Cor das Faces / Elementos"},
+		{"dlgVEF_msg17", "Algum tamanho de fonte n\u00e3o \u00e9 v\u00e1lido. Verifique."},
 		
 		
 //------------------------------------------------------------------------------

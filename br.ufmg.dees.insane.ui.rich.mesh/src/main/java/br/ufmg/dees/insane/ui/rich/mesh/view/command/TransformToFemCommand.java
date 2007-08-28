@@ -116,7 +116,8 @@ public class TransformToFemCommand implements Command, Cloneable {
         	}
 
         	// Setting the FemModel to the view/controller.
-        	intFrame.setFemModel(femModel);
+        	//intFrame.setFemModel(femModel);
+        	intFrame.getController().getMeshModel().setFemModel(femModel);
         	
         	// Adding observer and updating the model
         	femModel.addObserver(intFrame);
@@ -131,11 +132,11 @@ public class TransformToFemCommand implements Command, Cloneable {
         	state.getVertexViewState().setLabelOn(true);
         	da.repaint();
         	
-        	intFrame.disableMenuMesh();
-        	
-        	// >>>> Retirar depois <<<<
-        	System.out.println("FEM model= " + intFrame.getController().getFemModel());
-        	
+        	InternalInterfaceMesh.itemSelAllVertex.setText(bundle.getString("uiSelectAllNodes"));
+        	InternalInterfaceMesh.itemSelAllEdges.setText(bundle.getString("uiSelectAllBarElem"));
+        	InternalInterfaceMesh.itemSelAllFaces.setText(bundle.getString("uiSelectAllParElem"));
+        	intFrame.updateOwner();
+
         	String msg = bundle.getString("cmdTransfTo_msg1") + "\n" +
         	             bundle.getString("cmdTransfTo_msg2");
         	frame.getStatusBar().setText(msg);
@@ -155,12 +156,13 @@ public class TransformToFemCommand implements Command, Cloneable {
     	femModel.clearAll();
     	femModel.deleteObservers();
     	
-    	intFrame.setFemModel(null);
-    	intFrame.enableMenuMesh();
-    	
-    	// >>>> Retirar depois <<<<
-    	System.out.println("FEM model= " + intFrame.getController().getFemModel());
-    	
+    	intFrame.getController().getMeshModel().setFemModel(null);
+    	intFrame.updateOwner();
+    	intFrame.getController().compose();
+    	InternalInterfaceMesh.itemSelAllVertex.setText(bundle.getString("uiSelectAllVertex"));
+    	InternalInterfaceMesh.itemSelAllEdges.setText(bundle.getString("uiSelectAllEdges"));
+    	InternalInterfaceMesh.itemSelAllFaces.setText(bundle.getString("uiSelectAllFaces"));
+
     	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
     	state.getVertexViewState().setLabelOn(false);
     	da.repaint();

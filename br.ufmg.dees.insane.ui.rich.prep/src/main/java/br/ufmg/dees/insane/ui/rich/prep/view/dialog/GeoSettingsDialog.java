@@ -7,6 +7,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -23,13 +24,13 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 
-/**
+/** A class representing a dialog to settings.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since 30/03/2007
+ * @since 22/08/2007
  */ 
-public class SettingsDialog extends JDialog implements ActionListener {
+public class GeoSettingsDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
     private JButton btnCancel, btnOk, btnApply;
@@ -53,21 +54,22 @@ public class SettingsDialog extends JDialog implements ActionListener {
     private JLabel lblFontF = null;
     private JLabel lblFillType = null;
     private JLabel lblSizeV = null;
-    private String fillType[] = {"Transparent", "Opaque", "None"};
     private JComboBox cmb_fillType;
     private Container container;
     private InternalInterface intFrame;
-    private PrepViewState state;
+    private GeoViewState state;
     private static final Dimension DimPanel = new Dimension(170, 70);
+    private ResourceBundle bundle;
 
 //	****************************************************************************  	
     
-    public SettingsDialog(JInternalFrame parent)
+    public GeoSettingsDialog(JInternalFrame parent)
 	{
     	this.intFrame = (InternalInterface)parent;
-    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
+    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	this.state = (GeoViewState)this.intFrame.getView().getViewState();
     	initialize();
-        this.setTitle("Element Settings");
+    	this.setTitle(bundle.getString("dlgVEF_msg0"));
         int w = 510;
         int h = 250;
         this.setSize(w, h);
@@ -87,86 +89,83 @@ public class SettingsDialog extends JDialog implements ActionListener {
     public void initialize()
     {
         // ComboBox
-    	cmb_fillType = new JComboBox(fillType);
+    	cmb_fillType = new JComboBox();
+    	cmb_fillType.addItem(bundle.getString("dlgVEF_msg8"));
+    	cmb_fillType.addItem(bundle.getString("dlgVEF_msg9"));
+    	cmb_fillType.addItem(bundle.getString("dlgVEF_msg10"));
+    	cmb_fillType.setSelectedIndex(state.getFaceViewState().getFillType());
     	cmb_fillType.setPreferredSize(new Dimension(75,20));
     	cmb_fillType.add(new Container());
-    	
-    	String fillType = state.getFaceViewState().getFillType();
-    	int sel = 0;
-    	if (fillType == "Transparent") { sel = 0;}
-    	else if (fillType == "Opaque") { sel = 1;}
-    	else { sel = 2;}
-    	cmb_fillType.setSelectedIndex(sel);
-    	
+
         //----------------------------------------------------------------------
     	// CheckBox
     	chkVertexId = new JCheckBox();
     	chkVertexId.setSelected(state.getVertexViewState().isLabelOn());
-    	chkVertexId.setPreferredSize(new Dimension(70, 20));
-    	chkVertexId.setText("Id on");
+    	chkVertexId.setPreferredSize(new Dimension(80, 20));
+    	chkVertexId.setText(bundle.getString("dlgVEF_msg4"));
     	
     	chkCoords = new JCheckBox();
     	chkCoords.setSelected(state.getVertexViewState().isCoordsOn());
-    	chkCoords.setPreferredSize(new Dimension(90, 20));
-    	chkCoords.setText("Coords on");
+    	chkCoords.setPreferredSize(new Dimension(150, 20));
+    	chkCoords.setText(bundle.getString("dlgVEF_msg5"));
     	
     	chkEdgeId = new JCheckBox();
     	chkEdgeId.setSelected(state.getEdgeViewState().isLabelOn());
-    	chkEdgeId.setPreferredSize(new Dimension(70, 20));
-    	chkEdgeId.setText("Id on");
+    	chkEdgeId.setPreferredSize(new Dimension(80, 20));
+    	chkEdgeId.setText(bundle.getString("dlgVEF_msg4"));
     	
     	chkFaceId = new JCheckBox();
     	chkFaceId.setSelected(state.getFaceViewState().isLabelOn());
-    	chkFaceId.setPreferredSize(new Dimension(70, 20));
-    	chkFaceId.setText("Id on");
+    	chkFaceId.setPreferredSize(new Dimension(80, 20));
+    	chkFaceId.setText(bundle.getString("dlgVEF_msg4"));
     	
     	chkVertexSel = new JCheckBox();
     	chkVertexSel.setSelected(state.getVertexViewState().isSelectable());
-    	chkVertexSel.setPreferredSize(new Dimension(90, 20));
-    	chkVertexSel.setText("Can select");
+    	chkVertexSel.setPreferredSize(new Dimension(100, 20));
+    	chkVertexSel.setText(bundle.getString("dlgVEF_msg6"));
     	
     	chkEdgeSel = new JCheckBox();
     	chkEdgeSel.setSelected(state.getEdgeViewState().isSelectable());
-    	chkEdgeSel.setPreferredSize(new Dimension(90, 20));
-    	chkEdgeSel.setText("Can select");
+    	chkEdgeSel.setPreferredSize(new Dimension(100, 20));
+    	chkEdgeSel.setText(bundle.getString("dlgVEF_msg6"));
     	
       	chkFaceSel = new JCheckBox();
     	chkFaceSel.setSelected(state.getFaceViewState().isSelectable());
-    	chkFaceSel.setPreferredSize(new Dimension(90, 20));
-    	chkFaceSel.setText("Can select");
+    	chkFaceSel.setPreferredSize(new Dimension(100, 20));
+    	chkFaceSel.setText(bundle.getString("dlgVEF_msg6"));
     	
     	chkCtrlPt = new JCheckBox();
     	chkCtrlPt.setSelected(state.getVertexViewState().isCtrlPttOn());
-    	chkCtrlPt.setPreferredSize(new Dimension(140, 20));
-    	chkCtrlPt.setText("Control Points on");
+    	chkCtrlPt.setPreferredSize(new Dimension(170, 20));
+    	chkCtrlPt.setText(bundle.getString("dlgVEF_msg7"));
 
         //----------------------------------------------------------------------
         // Buttons
-        btnOk = new JButton("Ok");
-        btnOk.setPreferredSize(new Dimension(75, 25));
+        btnOk = new JButton(bundle.getString("btnOk"));
+        btnOk.setPreferredSize(new Dimension(85, 25));
         btnOk.addActionListener(this);
         getRootPane().setDefaultButton(btnOk);
         
-        btnCancel = new JButton("Cancel");
-        btnCancel.setPreferredSize(new Dimension(75, 25));
+        btnCancel = new JButton(bundle.getString("btnCancel"));
+        btnCancel.setPreferredSize(new Dimension(85, 25));
         btnCancel.addActionListener(this);
         
-        btnApply = new JButton("Apply");
-        btnApply.setPreferredSize(new Dimension(75, 25));
+        btnApply = new JButton(bundle.getString("btnApply"));
+        btnApply.setPreferredSize(new Dimension(85, 25));
         btnApply.addActionListener(this);
         
         btnColorV = new JButton();
-        btnColorV.setPreferredSize(new Dimension(75, 20));
+        btnColorV.setPreferredSize(new Dimension(70, 20));
         btnColorV.setBackground(state.getVertexViewState().getLabelColor());
         btnColorV.addActionListener(this);
         
         btnColorE = new JButton();
-        btnColorE.setPreferredSize(new Dimension(75, 20));
+        btnColorE.setPreferredSize(new Dimension(70, 20));
         btnColorE.setBackground(state.getEdgeViewState().getLabelColor());
         btnColorE.addActionListener(this);
         
         btnColorF = new JButton();
-        btnColorF.setPreferredSize(new Dimension(75, 20));
+        btnColorF.setPreferredSize(new Dimension(70, 20));
         btnColorF.setBackground(state.getFaceViewState().getFillColor());
         btnColorF.addActionListener(this);
         
@@ -206,31 +205,31 @@ public class SettingsDialog extends JDialog implements ActionListener {
         int lblH = 20;
 
 		lblFontV = new JLabel();
-		lblFontV.setText("Font Size");
+		lblFontV.setText(bundle.getString("dlgVEF_msg11"));
 		lblFontV.setMinimumSize(new Dimension(lblW, lblH));
 		lblFontV.setPreferredSize(new Dimension(lblW, lblH));
 		lblFontV.setHorizontalAlignment(SwingConstants.LEFT);  
 		
 		lblSizeV = new JLabel();
-		lblSizeV.setText("Mark Size");
+		lblSizeV.setText(bundle.getString("dlgVEF_msg12"));
 		lblSizeV.setMinimumSize(new Dimension(lblW, lblH));
 		lblSizeV.setPreferredSize(new Dimension(lblW, lblH));
 		lblSizeV.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		lblFontE = new JLabel();
-		lblFontE.setText("Font Size");
+		lblFontE.setText(bundle.getString("dlgVEF_msg11"));
 		lblFontE.setMinimumSize(new Dimension(lblW, lblH));
 		lblFontE.setPreferredSize(new Dimension(lblW, lblH));
 		lblFontE.setHorizontalAlignment(SwingConstants.LEFT);    
 		
 		lblFontF = new JLabel();
-		lblFontF.setText("Font Size");
+		lblFontF.setText(bundle.getString("dlgVEF_msg11"));
 		lblFontF.setMinimumSize(new Dimension(lblW, lblH));
 		lblFontF.setPreferredSize(new Dimension(lblW, lblH));
 		lblFontF.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		lblFillType = new JLabel();
-		lblFillType.setText("Fill Type");
+		lblFillType.setText(bundle.getString("dlgVEF_msg13"));
 		lblFillType.setMinimumSize(new Dimension(lblW, lblH));
 		lblFillType.setPreferredSize(new Dimension(lblW, lblH));
 		lblFillType.setHorizontalAlignment(SwingConstants.LEFT);
@@ -264,7 +263,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     {
         JPanel panelVertex = new JPanel();
         panelVertex.setLayout(new BoxLayout(panelVertex, BoxLayout.Y_AXIS));
-		panelVertex.setBorder(BorderFactory.createTitledBorder("Vertex"));
+		panelVertex.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgVEF_msg1")));
 		panelVertex.setPreferredSize(DimPanel);
 		
     	FlowLayout flow1 = new FlowLayout();
@@ -310,7 +309,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     {
     	JPanel panelEdge = new JPanel();
     	panelEdge.setLayout(new BoxLayout(panelEdge, BoxLayout.Y_AXIS));
-    	panelEdge.setBorder(BorderFactory.createTitledBorder("Edge"));
+    	panelEdge.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgVEF_msg2")));
     	panelEdge.setPreferredSize(DimPanel);
     	
     	FlowLayout flow2 = new FlowLayout();
@@ -356,7 +355,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     {
     	JPanel panelFace = new JPanel();
     	panelFace.setLayout(new BoxLayout(panelFace, BoxLayout.Y_AXIS));
-    	panelFace.setBorder(BorderFactory.createTitledBorder("Face"));
+    	panelFace.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgVEF_msg3")));
     	panelFace.setPreferredSize(DimPanel);
     	
     	FlowLayout flow3 = new FlowLayout();
@@ -426,15 +425,15 @@ public class SettingsDialog extends JDialog implements ActionListener {
         }
         else if (e.getSource() == btnColorV)
         {
-        	btnColorV.setBackground(JColorChooser.showDialog(this, "Vertex Id Color", btnColorV.getBackground()));
+        	btnColorV.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgVEF_msg14"), btnColorV.getBackground()));
         }
         else if (e.getSource() == btnColorE)
         {
-        	btnColorE.setBackground(JColorChooser.showDialog(this, "Vertex Id Color", btnColorE.getBackground()));
+        	btnColorE.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgVEF_msg15"), btnColorE.getBackground()));
         }
         else if (e.getSource() == btnColorF)
         {
-        	btnColorF.setBackground(JColorChooser.showDialog(this, "Face Id Color", btnColorF.getBackground()));
+        	btnColorF.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgVEF_msg16"), btnColorF.getBackground()));
         }
         else
         {
@@ -466,16 +465,16 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			state.getFaceViewState().setSelectable(chkFaceSel.isSelected());
 			state.getFaceViewState().setFillColor(btnColorF.getBackground());
 			state.getFaceViewState().setTextSize(Integer.valueOf(txtfFontF.getText()));
-			state.getFaceViewState().setFillType((String)cmb_fillType.getSelectedItem());
+			state.getFaceViewState().setFillType(cmb_fillType.getSelectedIndex());
 
 			intFrame.getView().getController().compose();
 			intFrame.getView().getDrawingArea().repaint();
 		}
     	catch (Exception exc) 
     	{
-    			String msg = "Any font size is not valid. Verify !";
-    			JOptionPane.showMessageDialog(this, msg,
-    					"Alert Message", JOptionPane.INFORMATION_MESSAGE);
+    			String message = bundle.getString("dlgVEF_msg17");
+				JOptionPane.showMessageDialog(intFrame.getOwner(), message, 
+						bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
     	}
     }
     
@@ -484,7 +483,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     /** The main method to test this dialog. */
     public static void main(String[]args)
     {
-    	new SettingsDialog(null);
+    	new GeoSettingsDialog(null);
     }
     
 //	****************************************************************************   

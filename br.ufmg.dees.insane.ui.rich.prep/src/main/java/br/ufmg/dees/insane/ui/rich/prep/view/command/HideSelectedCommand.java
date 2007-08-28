@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 
 /** This command turns to true the state of visibility of the selected elements.
  *
@@ -96,7 +96,7 @@ public class HideSelectedCommand implements Command {
         		{
         			face = (Face)obj;
         			//face.getState().setVisibility(false);
-        			((PrepViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
+        			((GeoViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
         			
         		}
         		
@@ -104,7 +104,7 @@ public class HideSelectedCommand implements Command {
         		{
         			edge = (Edge)obj;
         			//edge.getState().setVisibility(false);
-        			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
+        			((GeoViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
         			this.facesToHidden(edge);
         		}
         		
@@ -112,7 +112,7 @@ public class HideSelectedCommand implements Command {
         		{
         			v = (Vertex)obj;
         			//v.getState().setVisibility(false);
-        			((PrepViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().add(v);
+        			((GeoViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().add(v);
         			this.edgesToHidden(v);
         		}
         	}// end for i
@@ -124,7 +124,7 @@ public class HideSelectedCommand implements Command {
         	{
         		face = faceList.get(k);
         		//face.getState().setVisibility(false);
-        		((PrepViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
+        		((GeoViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
         	}
         	
         	
@@ -134,7 +134,7 @@ public class HideSelectedCommand implements Command {
         	{
         		edge = edgeList.get(l);
         		//edge.getState().setVisibility(false);
-        		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
+        		((GeoViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
         	}
         	
         	//------------------------------------------------------------------

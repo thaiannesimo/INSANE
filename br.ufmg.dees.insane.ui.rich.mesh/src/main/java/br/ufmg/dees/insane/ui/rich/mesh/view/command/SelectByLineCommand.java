@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/05/2007
- * @version 26/07/2007
+ * @version 27/08/2007
  */
 public class SelectByLineCommand implements Command {
     
@@ -60,12 +60,13 @@ public class SelectByLineCommand implements Command {
     private MeshPrepController controller;
     private DrawingArea da;
     private ArrayList<Draw> linesDrawList;
-    private ArrayList<Draw> arcDrawList;
+    private ArrayList<Draw> arcDrawList, quadDrawList, cubicDrawList;
     private ArrayList<Object> selection;
 	private Line2D.Double ln2d, ln2d_temp;
     private int clicks = 0;
 	private Point2D lnP1, lnP2;
 	private ResourceBundle bundle;
+	private int cont;
     
 //  *****************************************************************************
     
@@ -78,7 +79,10 @@ public class SelectByLineCommand implements Command {
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
     	this.linesDrawList = this.controller.getLinesDrawList();
-    	this.arcDrawList     = this.controller.getArcDrawList();
+    	this.arcDrawList   = this.controller.getArcDrawList();
+    	this.quadDrawList  = this.controller.getQuadsDrawList();
+    	this.cubicDrawList = this.controller.getCubicsDrawList();
+    	this.cont = 0;
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
 	
@@ -120,10 +124,6 @@ public class SelectByLineCommand implements Command {
     
     private void selectObjects()
     {
-    	Point p1, p2;
-    	int cont = 0;
-    	Draw draw;
-    	Edge edge;
     	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
     	
     	if (state.getEdgeViewState().isSelectable())
@@ -131,73 +131,54 @@ public class SelectByLineCommand implements Command {
     		ListIterator<Draw> itr;
 
     		itr = linesDrawList.listIterator();
-    		while (itr.hasNext())
-    		{
-    			draw = itr.next();
-    			edge = (Edge)draw.getRepresents();
-    			p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
-    			p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
-    			ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
-    			
-    			if (ln2d_temp.intersectsLine(ln2d) == true)	
-    			{
-    				if (draw.isSelected())
-    				{ this.removeSelect(draw); }
-    				else
-    				{ this.addSelect(draw); }
-    				cont++;
-    			}
-    		}
+    		while (itr.hasNext()) { verifyDraw(itr.next()); } 
     		
     		itr = arcDrawList.listIterator();
-    		while (itr.hasNext())
-    		{
-    			draw = itr.next();
-    			edge = (Edge)draw.getRepresents();
-    			p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
-    			p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
-    			ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
-    			if (ln2d_temp.intersectsLine(ln2d) == true)	
-    			{
-    				if (draw.isSelected())
-    				{ this.removeSelect(draw); }
-    				else
-    				{ this.addSelect(draw); }
-    				cont++;
-    			}
-    		}  
+    		while (itr.hasNext()) { verifyDraw(itr.next()); } 
+    		
+    		itr = quadDrawList.listIterator();
+    		while (itr.hasNext()) { verifyDraw(itr.next()); }   
+    		
+    		itr = cubicDrawList.listIterator();
+    		while (itr.hasNext()) { verifyDraw(itr.next()); } 
     		
     	}
-    	if (cont > 0)
-    	{
-    		frame.getStatusBar().addText(cont + bundle.getString("cmdSelect_msg4"));
-    	}
+    	if (cont > 0) 
+    		{ frame.getStatusBar().addText(cont + bundle.getString("cmdSelect_msg4")); }
     	else
-    	{
-    		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg5"));
-    	}
+    		{ frame.getStatusBar().addText(bundle.getString("cmdSelect_msg5")); }
     }
     
 //  ****************************************************************************
     
-    /** Selected the draw. */
-    private void addSelect(Draw draw)
+    // Verify if the line intercepts the draw.
+    private void verifyDraw(Draw draw)
     {
-        draw.setSelected(true);
-        selection.add(draw.getRepresents());
-    }
-   
-//  **************************************************************************** 
-    
-    /** Unselected the draw. */
-    private void removeSelect(Draw draw)
-    {
+    	Point p1, p2;
+    	Edge edge;
     	int index;
-        draw.setSelected(false);
-        index = selection.indexOf(draw.getRepresents());
-        selection.remove(index);
-    }    
-    
+    	
+		edge = (Edge)draw.getRepresents();
+		p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
+		p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
+		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
+		if (ln2d_temp.intersectsLine(ln2d) == true)	
+		{
+			if (draw.isSelected())
+			{ 
+		        draw.setSelected(false);
+		        index = selection.indexOf(draw.getRepresents());
+		        selection.remove(index);
+			}
+			else
+			{ 
+		        draw.setSelected(true);
+		        selection.add(draw.getRepresents());
+			}
+			cont++;
+		}
+    }
+
 //  ****************************************************************************
 	
     /**

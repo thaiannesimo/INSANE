@@ -26,10 +26,11 @@
 package br.ufmg.dees.insane.commons.dialogs;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.KeyEvent;
+import java.util.ResourceBundle;
 
 import javax.swing.JButton;
 import javax.swing.JComponent;
@@ -42,25 +43,28 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 /**
  * An abstract class extending JDialog representing a dialog on screen.
  *
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
  * @see gui.InsaneInterface
  * @since April 2004
+ * @version 27/08/2007
  */
 public abstract class SimpleDialog extends JComponent implements ActionListener {
 	
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
-	
 	private int command;
 	private JPanel mainPane = new JPanel();
 	private JDialog dlg;
 	private JPanel confirmationPane = new JPanel();
-    private JButton ok = new JButton("OK");
-    private JButton cancel = new JButton("Cancel");
+    private JButton btn_Ok, btn_Cancel;
+    private ResourceBundle bundle;
 	
 //*****************************************************************************
 
-    public int showDialog(InternalInterface parent, String title) {
+    public int showDialog(InternalInterface parent, String title) 
+    {
+    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getLocale());
+    	
 		dlg = new JDialog(parent.getOwner(), title, true);
 		dlg.setModal(true);
 		dlg.setTitle(title);
@@ -72,16 +76,23 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
         dlg.getContentPane().setLayout(new BorderLayout());
         dlg.getContentPane().add(mainPane, BorderLayout.CENTER);
         dlg.getContentPane().add(confirmationPane, BorderLayout.SOUTH);
-        dlg.getRootPane().setDefaultButton(ok);
+        dlg.getRootPane().setDefaultButton(btn_Ok);
 		
-        //Sets up confirmation pane
-        confirmationPane.add(ok);
-        ok.addActionListener(this);
-		
-        cancel.setMnemonic(KeyEvent.VK_C);
-        confirmationPane.add(cancel);
-        cancel.addActionListener(this);
+        // Buttons
+        Dimension dimButtons = new Dimension(85,25);
         
+        btn_Ok = new JButton(bundle.getString("btnOk"));
+        this.setDimensionComponent(btn_Ok, dimButtons);
+        btn_Ok.addActionListener(this);
+
+        btn_Cancel = new JButton(bundle.getString("btnCancel"));
+        this.setDimensionComponent(btn_Cancel, dimButtons);
+        btn_Cancel.addActionListener(this);
+        
+        //Sets up confirmation pane
+        confirmationPane.add(btn_Ok);
+        confirmationPane.add(btn_Cancel);
+
 		dlg.pack();
         dlg.setVisible(true);
         
@@ -92,7 +103,10 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
 	* @param parent This dialog's parent
 	* @param title The title of this dialog
 	*/
-	public int showDialog(JFrame parent, String title) {
+	public int showDialog(JFrame parent, String title) 
+	{
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
+		
 		dlg = new JDialog(parent, title, true);
 		dlg.setSize(new Dimension(300, 200));
 		
@@ -102,16 +116,23 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
         dlg.getContentPane().setLayout(new BorderLayout());
         dlg.getContentPane().add(mainPane, BorderLayout.CENTER);
         dlg.getContentPane().add(confirmationPane, BorderLayout.SOUTH);
-        dlg.getRootPane().setDefaultButton(ok);
+        dlg.getRootPane().setDefaultButton(btn_Ok);
 		
-        //Sets up confirmation pane
-        confirmationPane.add(ok);
-        ok.addActionListener(this);
-		
-        cancel.setMnemonic(KeyEvent.VK_C);
-        confirmationPane.add(cancel);
-        cancel.addActionListener(this);
+        // Buttons
+        Dimension dimButtons = new Dimension(85,25);
         
+        btn_Ok = new JButton(bundle.getString("btnOk"));
+        this.setDimensionComponent(btn_Ok, dimButtons);
+        btn_Ok.addActionListener(this);
+
+        btn_Cancel = new JButton(bundle.getString("btnCancel"));
+        this.setDimensionComponent(btn_Cancel, dimButtons);
+        btn_Cancel.addActionListener(this);
+        
+        //Sets up confirmation pane
+        confirmationPane.add(btn_Ok);
+        confirmationPane.add(btn_Cancel);
+
 		dlg.pack();
         dlg.setVisible(true);
         return command;
@@ -123,8 +144,7 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
 	* @see ActionListener
 	*/
 	public void actionPerformed(ActionEvent e) {
-        JButton btn = (JButton)e.getSource();
-        if (btn.getActionCommand() == "OK"){
+        if (e.getSource() == btn_Ok) {
             command = OK_OPTION;
             approvedPerform();
         }else{
@@ -147,9 +167,20 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
 //*****************************************************************************
 	
 	public void setButtonsEnabled(boolean val) {
-		ok.setEnabled(val);
-		cancel.setEnabled(val);
+		btn_Cancel.setEnabled(val);
+		btn_Cancel.setEnabled(val);
 	}
+	
+//*****************************************************************************
+  	
+  	/** Sets the dimensions for the components. */
+  	private void setDimensionComponent(Component comp, Dimension dim)
+  	{
+  		comp.setSize(dim);
+  		comp.setPreferredSize(dim);
+  		comp.setMinimumSize(dim);
+  		comp.setMaximumSize(dim);
+  	}  	
 	
 //*****************************************************************************
 }
