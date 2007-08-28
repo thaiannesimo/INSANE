@@ -358,6 +358,7 @@
             <xs:sequence>
                 <xs:element maxOccurs="unbounded" minOccurs="0" ref="NodeLoad"/>
                 <xs:element maxOccurs="unbounded" minOccurs="0" ref="ElmPointLoad"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="ElmLineLoad"/>
             </xs:sequence>
             <xs:attribute name="label" type="xs:integer" use="required"/>
         </xs:complexType>
@@ -380,6 +381,25 @@
     <xs:element name="LoadPoint" type="xs:string"/>
     <xs:element name="Load" type="xs:string"/>
 	
+	<xs:element name="ElmLineLoad">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="LinePointLoad"/>
+            </xs:sequence>
+            <xs:attribute name="elm" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="LinePointLoad">
+        <xs:complexType>
+            <xs:all>
+                <xs:element ref="LineLoadPoint"/>
+                <xs:element ref="LineLoad"/>
+            </xs:all>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="LineLoadPoint" type="xs:string"/>
+    <xs:element name="LineLoad" type="xs:string"/>
+    
 <!-- XML Schema for LOAD_COMBINATION -->
 	
 	<xs:element name="LoadCombinations">

@@ -233,6 +233,7 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		IMatrix n;
 		IMatrix n1;
 		IMatrix n2;
+		IMatrix n0;
 
 		//Calculating equivalent forces for elmPointForces
 		if (elm.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
@@ -288,9 +289,11 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 
 				v1 = shp.getIntegratedShapeFunctionTimesX(a1, a2, cn);
 				v2 = shp.getIntegratedShapeFunction(a1, a2, cn);
+				n0 = new IMatrix(v1.getSize(), 1);
+				n0.setZero();
 
-				n1 = anl.getStateVariableOperator(null, v1, null);
-				n2 = anl.getStateVariableOperator(null, v2, null);
+				n1 = anl.getStateVariableOperator(n0, v1, null);
+				n2 = anl.getStateVariableOperator(n0, v2, null);
 				n1.transpose();
 				n2.transpose();
 				f1.mul(n1, a);

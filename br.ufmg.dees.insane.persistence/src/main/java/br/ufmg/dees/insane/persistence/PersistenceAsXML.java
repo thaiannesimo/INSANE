@@ -120,6 +120,7 @@ import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
 import br.ufmg.dees.insane.model.femModel.element.TriangularThinPlate;
+import br.ufmg.dees.insane.model.femModel.loads.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.loads.LoadCase;
 import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.loads.Loading;
@@ -212,7 +213,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	/**  The OMElement (root xml element=insane) which will be serialized.*/
 	protected static OMElement docOutput;	
-	//public static OMDocument docElement = null;
 
 	/**
 	 *  Returns the Model of this application.
@@ -302,8 +302,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 		LoadCombination loadComb;
 
 		LoadCase loadCas;
-		
+
 		PointLoad ptLoad;
+
+		ElementLoad elmLoad;
 
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
@@ -1751,7 +1753,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								}
 								load.setNodalValues(node, dpv);
 							}// end of Read each "<NodeLoad ...>"
-							
+
 							// Read each "<ElmPointLoad ...>"
 							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("ElmPointLoad"))){
 								text = xmlElement.getText().trim();
@@ -1779,8 +1781,44 @@ public class PersistenceAsXML implements Persistence, Observer {
 								}
 								load.addPointLoad(elm, ptLoad);
 							}// end of Read each "<ElmPointLoad ...>"
-							
-							
+
+							// Read each "<ElmLineLoad ...>"
+							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("ElmLineLoad"))){
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+								elmLoad = new ElementLoad();
+								Iterator elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
+									if (!(xmlElement2==null)&&(xmlElement2.getLocalName().trim().equals("LinePointLoad"))){
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns,"LineLoadPoint"));
+										if (!(coords==null)){
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns,"LineLoad"));
+										if (!(loadValue==null)){
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										elmLoad.add(ptLoad);
+									}
+								}
+								load.addLineLoad(elm, elmLoad);
+							}// end of Read each "<ElmLineLoad ...>"
+
 						}// end of while (loadIter.hasNext())
 						model.add(load);
 					}// end of each Loading
@@ -1830,7 +1868,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 //	END OF FILLMODELFROMFILE**********************************************************
 
 
-//***********************************************************************************************************
+//	***********************************************************************************************************
 
 	/**
 	 *  Generate a XML file from the Insane Model Object
@@ -1859,6 +1897,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			LoadCombination lcomb;
 			Loading loading;
 			PointLoad ptLoad;
+			ElementLoad elLoad;
 
 			// creating the axiom factory
 			OMFactory fac = OMAbstractFactory.getOMFactory(); 
@@ -2765,9 +2804,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 				}
 
-				//Creating DOM element "elmPointLoad"
+				//Creating DOM element "ElmPointLoad"
 				elms = model.getElementsList().listIterator();
-				//int ndf = ((PointValues) model.getGlobalAnalysisModel().getDOFLabels(1).get(0)).getSize();
 				while (elms.hasNext()) {
 					elm = (Element) elms.next();
 					if (loading.elmPointLoadContainsKey(elm)) {
@@ -2776,7 +2814,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							OMElement elmElmPointLoad = fac.createOMElement("ElmPointLoad", null);
 							elmElmPointLoad.addAttribute("elm", "" + elm.getLabel(), null);
 							ptLoad = ptLoads.next();
-							
+
 							//Creating DOM element LoadPoint
 							OMElement elmLoadPoint = fac.createOMElement("LoadPoint", null);
 							fmt.applyPattern("0.000E00");
@@ -2786,7 +2824,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elmLoadPoint.addChild(fac.createOMText(" "));
 							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().z))));
 							elmElmPointLoad.addChild(elmLoadPoint);			
-							
+
 							//Creating DOM element Load
 							OMElement elmLoad = fac.createOMElement("Load", null);
 							fmt.applyPattern("0.000E00");
@@ -2801,7 +2839,51 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elmLoading.addChild(elmElmPointLoad);
 						}
 					}
-				}//End of <PointLoad>
+				}//End of <ElmPointLoad>
+
+				//Creating DOM element "ElmLineLoad"
+				elms = model.getElementsList().listIterator();
+				while (elms.hasNext()) {
+					elm = (Element) elms.next();
+					if (loading.elmLineLoadContainsKey(elm)) {
+						ListIterator<ElementLoad> elmLoads=  loading.getElmLineLoad(elm).listIterator();
+						while (elmLoads.hasNext()) {
+							OMElement elmElmLineLoad = fac.createOMElement("ElmLineLoad", null);
+							elmElmLineLoad.addAttribute("elm", "" + elm.getLabel(), null);
+							elLoad = elmLoads.next();
+
+							ListIterator<PointLoad> linePtLoads = elLoad.getPointLoadsList().listIterator();
+							while (linePtLoads.hasNext()) {
+								OMElement elmLinePtLoad = fac.createOMElement("LinePointLoad", null);
+								ptLoad = linePtLoads.next();
+
+								//Creating DOM element LineLoadPoint
+								OMElement elmLoadPoint = fac.createOMElement("LineLoadPoint", null);
+								fmt.applyPattern("0.000E00");
+								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().x))));
+								elmLoadPoint.addChild(fac.createOMText(" "));
+								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().y))));
+								elmLoadPoint.addChild(fac.createOMText(" "));
+								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().z))));
+								elmLinePtLoad.addChild(elmLoadPoint);		
+
+								//Creating DOM element LineLoad
+								OMElement elmLoad = fac.createOMElement("LineLoad", null);
+								fmt.applyPattern("0.000E00");
+								int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
+								for (int i = 0; i < elmNdf; i++) {
+									elmLoad.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getLoad(i)))));
+									if (i != elmNdf - 1) {
+										elmLoad.addChild(fac.createOMText(" "));
+									}
+								}
+								elmLinePtLoad.addChild(elmLoad);
+								elmElmLineLoad.addChild(elmLinePtLoad);
+							}
+							elmLoading.addChild(elmElmLineLoad);
+						}
+					}
+				}//End of <ElmLineLoad>
 
 			}
 			// End of creating elements "LoadingList"

@@ -45,12 +45,12 @@ public class Loading implements Serializable{
     private String label;
     private HashMap<Node, PointValues> nodalLoads;
     private HashMap<Element, ArrayList<PointLoad>> elmPointLoads;
-    //private HashMap<Element, ArrayList<ElementLoad>> elmLineLoads;
+    private HashMap<Element, ArrayList<ElementLoad>> elmLineLoads;
     
     public Loading() {
 		this.nodalLoads = new HashMap<Node, PointValues>(2);
 		this.elmPointLoads = new HashMap<Element, ArrayList<PointLoad>>(2);
-		//this.elmLineLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
+		this.elmLineLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
 	}
 
 	/**
@@ -108,8 +108,8 @@ public class Loading implements Serializable{
     }
     
     /**
-	 * The method returns the nodalValues.
-	 * @return  Returns The nodalValues.
+	 * The method returns the elmPointLoads.
+	 * @return  Returns the elmPointLoads.
 	 */
 	public HashMap<Element, ArrayList<PointLoad>> getElmPointLoads() {
 		return this.elmPointLoads;
@@ -163,4 +163,60 @@ public class Loading implements Serializable{
 		elmPointLoads.put(key, list);
 	}
 	
+	/**
+	 * The method returns the nodalValues.
+	 * @return  Returns the nodalValues.
+	 */
+	public HashMap<Element, ArrayList<ElementLoad>> getElmLineLoads() {
+		return this.elmLineLoads;
+	}
+	
+    /**
+	 * The method set the field elmLineLoads from the parameter elmLineLoads.
+	 * @param elmPointLoads  The elmLineLoads to set.
+	 */
+	public void setElmLineLoads(HashMap<Element, ArrayList<ElementLoad>> elmLineLoads) {
+		this.elmLineLoads = elmLineLoads;
+	}
+    
+    /** Returns the element line loads list.
+     * @param key An element.
+     * @return The corresponding line loads list.
+     */
+    public ArrayList<ElementLoad> getElmLineLoad(Element key) {
+        return elmLineLoads.get(key);
+    }
+    
+    /** Returns true if the elmLineLoads has the element as key.
+     * @param key An element.
+     * @return True if the map has the element as key.
+     */
+    public boolean elmLineLoadContainsKey(Element key) {
+        return elmLineLoads.containsKey(key);
+    }
+    
+    /** Sets an ArrayList of ElementLoad at a key of elmValues.
+     * @param key An element.
+     * @param pv The ArrayList of ElementLoad to set.
+     */
+    public void setElmLineLoad(Element key, ArrayList<ElementLoad> obj) {
+        this.elmLineLoads.put(key, obj);
+    }
+    
+    /**
+	 * This method adds an object to an ArrayList stored in the HashMap ElementValues.
+	 * @param key The key corresponding to the ArrayList in ElementValues.
+	 * @param value The object to be added to the ArrayList.
+	 */
+	public void addLineLoad(Element key, ElementLoad value) {
+		ArrayList<ElementLoad> list;
+		if (elmLineLoads.containsKey(key)) {
+			list = (ArrayList<ElementLoad>)elmLineLoads.get(key);
+		} else {
+			list = new ArrayList<ElementLoad>();
+		}
+		list.add(value);
+		elmLineLoads.put(key, list);
+	}
+
 }

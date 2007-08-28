@@ -53,14 +53,6 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	*/
 	public abstract IMatrix nodalRotationMatrix(double angle1, double angle2);
 	
-	/** Mounts the State Variable operator matrix accordingly to the AnalysisModel.
-	*@param n2 The matrix containing second local derivates of shape functions.
-	*@param n1 The vector containing first local derivates of shape functions.
-	*@param c The matrix containing nodal coordinates in cartesian system.
-	*@return The State Variable operator matrix accordingly to the AnalysisModel type.
-	*/
-	public abstract IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c);
-	
 	public int getDominion() {
 		return 3;
 	}

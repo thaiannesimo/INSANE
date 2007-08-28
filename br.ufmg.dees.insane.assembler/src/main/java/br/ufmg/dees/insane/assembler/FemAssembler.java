@@ -34,6 +34,7 @@ import java.util.Set;
 
 import br.ufmg.dees.insane.model.femModel.Model;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.loads.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.loads.LoadCase;
 import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.loads.PointLoad;
@@ -775,7 +776,23 @@ public class FemAssembler implements Assembler, Serializable {
 				}
 				elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
 			}
-		}
+			
+			//Setting element line loads
+			HashMap<Element, ArrayList<ElementLoad>> elmap = this.getModel().getLoading(lcase.getLabel()).getElmLineLoads();
+			Set<Element> elmLineKeys = elmap.keySet();
+			Iterator<Element> elmLineIter = elmLineKeys.iterator();
+			while (elmLineIter.hasNext()) {
+				Element elm = elmLineIter.next();
+				ArrayList<ElementLoad> elList = elmap.get(elm);
+				ListIterator<ElementLoad> elIter = elList.listIterator();
+				while (elIter.hasNext()) {
+					ElementLoad el = elIter.next();
+					el.scale(lcase.getFactor());
+				}
+				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elList);
+			}
+			
+		}		
 	}
 
 	public void setLoading(LoadCase lcase){
@@ -803,6 +820,21 @@ public class FemAssembler implements Assembler, Serializable {
 				pl.scale(lcase.getFactor());
 			}
 			elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
+		}
+		
+		//Setting element line loads
+		HashMap<Element, ArrayList<ElementLoad>> elmap = this.getModel().getLoading(lcase.getLabel()).getElmLineLoads();
+		Set<Element> elmLineKeys = elmap.keySet();
+		Iterator<Element> elmLineIter = elmLineKeys.iterator();
+		while (elmLineIter.hasNext()) {
+			Element elm = elmLineIter.next();
+			ArrayList<ElementLoad> elList = elmap.get(elm);
+			ListIterator<ElementLoad> elIter = elList.listIterator();
+			while (elIter.hasNext()) {
+				ElementLoad el = elIter.next();
+				el.scale(lcase.getFactor());
+			}
+			elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elList);
 		}
 	}
 
