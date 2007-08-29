@@ -357,8 +357,8 @@
         <xs:complexType>
             <xs:sequence>
                 <xs:element maxOccurs="unbounded" minOccurs="0" ref="NodeLoad"/>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="ElmPointLoad"/>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="ElmLineLoad"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="PointLoad"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="LineLoad"/>
             </xs:sequence>
             <xs:attribute name="label" type="xs:integer" use="required"/>
         </xs:complexType>
@@ -369,36 +369,26 @@
         </xs:complexType>
     </xs:element>
     
-    <xs:element name="ElmPointLoad">
+    <xs:element name="PointLoad">
         <xs:complexType>
         	<xs:all>
-                <xs:element ref="LoadPoint"/>
+                <xs:element ref="Point"/>
                 <xs:element ref="Load"/>
             </xs:all>
-            <xs:attribute name="elm" type="xs:string" use="required"/>
+            <xs:attribute name="elm" type="xs:string" use="optional"/>
         </xs:complexType>
     </xs:element>
-    <xs:element name="LoadPoint" type="xs:string"/>
+    <xs:element name="Point" type="xs:string"/>
     <xs:element name="Load" type="xs:string"/>
 	
-	<xs:element name="ElmLineLoad">
+	<xs:element name="LineLoad">
         <xs:complexType>
             <xs:sequence>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="LinePointLoad"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="PointLoad"/>
             </xs:sequence>
             <xs:attribute name="elm" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
-    <xs:element name="LinePointLoad">
-        <xs:complexType>
-            <xs:all>
-                <xs:element ref="LineLoadPoint"/>
-                <xs:element ref="LineLoad"/>
-            </xs:all>
-        </xs:complexType>
-    </xs:element>
-    <xs:element name="LineLoadPoint" type="xs:string"/>
-    <xs:element name="LineLoad" type="xs:string"/>
     
 <!-- XML Schema for LOAD_COMBINATION -->
 	

@@ -471,7 +471,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				isVector = new IterativeStrategy[isList.size()];
 				for (int i = 0; i < isList.size(); i++) {
-					isVector[i] = (IterativeStrategy) isList.get(i);
+					isVector[i] = isList.get(i);
 				}
 				((EquilibriumPath) solution).setIterativeStrategy(isVector);
 			}// end of if (!(iterStragListElement==null)){
@@ -1106,7 +1106,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 										}
 									}
 									else throw new Exception("Invalid PointAnalysisModel");
-									degenerationPoint.setContinuousPointModel((ContinuousPointModel) model.getContinuousPointModel(text));											
+									degenerationPoint.setContinuousPointModel(model.getContinuousPointModel(text));											
 								} // end of Read "<PointAnalysisModel ...>"
 								// Read "<PointMaterial ...>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns,"PointMaterial"));
@@ -1754,12 +1754,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 								load.setNodalValues(node, dpv);
 							}// end of Read each "<NodeLoad ...>"
 
-							// Read each "<ElmPointLoad ...>"
-							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("ElmPointLoad"))){
+							// Read each "<PointLoad ...>"
+							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("PointLoad"))){
 								text = xmlElement.getText().trim();
 								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
 								ptLoad = new PointLoad();
-								OMElement coords = xmlElement.getFirstChildWithName(new QName(ns,"LoadPoint"));
+								OMElement coords = xmlElement.getFirstChildWithName(new QName(ns,"Point"));
 								if (!(coords==null)){
 									text = coords.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1780,20 +1780,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 									ptLoad.setLoad(dpv);
 								}
 								load.addPointLoad(elm, ptLoad);
-							}// end of Read each "<ElmPointLoad ...>"
+							}// end of Read each "<PointLoad ...>"
 
-							// Read each "<ElmLineLoad ...>"
-							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("ElmLineLoad"))){
+							// Read each "<LineLoad ...>"
+							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("LineLoad"))){
 								text = xmlElement.getText().trim();
 								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
 								elmLoad = new ElementLoad();
 								Iterator elmLoadIter = xmlElement.getChildElements();
 								while (elmLoadIter.hasNext()) {
 									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
-									if (!(xmlElement2==null)&&(xmlElement2.getLocalName().trim().equals("LinePointLoad"))){
+									if (!(xmlElement2==null)&&(xmlElement2.getLocalName().trim().equals("PointLoad"))){
 										text = xmlElement2.getText().trim();
 										ptLoad = new PointLoad();
-										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns,"LineLoadPoint"));
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns,"Point"));
 										if (!(coords==null)){
 											text = coords.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1802,7 +1802,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 											double z = Double.parseDouble(stk.nextToken());
 											ptLoad.setCoord(new IPoint3d(x, y, z));
 										}
-										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns,"LineLoad"));
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns,"Load"));
 										if (!(loadValue==null)){
 											text = loadValue.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1817,7 +1817,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 								}
 								load.addLineLoad(elm, elmLoad);
-							}// end of Read each "<ElmLineLoad ...>"
+							}// end of Read each "<LineLoad ...>"
 
 						}// end of while (loadIter.hasNext())
 						model.add(load);
@@ -2667,7 +2667,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							// Creating elements "GeneralizedStresses"
 							OMElement elmSectionStress = fac.createOMElement("GeneralizedStresses", null);
 							fmt.applyPattern("0.000E00");
-							IVector dualintvar = (IVector) dg.mountDualInternalVariableVector(intvar);
+							IVector dualintvar = dg.mountDualInternalVariableVector(intvar);
 							for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
 								elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualintvar.getElement(i)))));
 								if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
@@ -2748,7 +2748,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							// Creating elements "GeneralizedStresses"
 							OMElement elmSectionStress = fac.createOMElement("GeneralizedStresses", null);
 							fmt.applyPattern("0.000E00");
-							IVector dualintvar = (IVector) dg.mountDualInternalVariableVector(intvar);
+							IVector dualintvar = dg.mountDualInternalVariableVector(intvar);
 							for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
 								elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualintvar.getElement(i)))));
 								if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
@@ -2788,7 +2788,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				int ndf = model.getGlobalAnalysisModel().getDOFLabels(1).get(0).getSize();
 				while (nodes.hasNext()) {
 
-					node = (Node) nodes.next();
+					node = nodes.next();
 					fmt.applyPattern("###0.000");
 
 					if (loading.nodalValuesContainsKey(node)) {
@@ -2807,16 +2807,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 				//Creating DOM element "ElmPointLoad"
 				elms = model.getElementsList().listIterator();
 				while (elms.hasNext()) {
-					elm = (Element) elms.next();
+					elm = elms.next();
 					if (loading.elmPointLoadContainsKey(elm)) {
 						ListIterator<PointLoad> ptLoads=  loading.getElmPointLoad(elm).listIterator();
 						while (ptLoads.hasNext()) {
-							OMElement elmElmPointLoad = fac.createOMElement("ElmPointLoad", null);
+							OMElement elmElmPointLoad = fac.createOMElement("PointLoad", null);
 							elmElmPointLoad.addAttribute("elm", "" + elm.getLabel(), null);
 							ptLoad = ptLoads.next();
 
 							//Creating DOM element LoadPoint
-							OMElement elmLoadPoint = fac.createOMElement("LoadPoint", null);
+							OMElement elmLoadPoint = fac.createOMElement("Point", null);
 							fmt.applyPattern("0.000E00");
 							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().x))));
 							elmLoadPoint.addChild(fac.createOMText(" "));
@@ -2844,21 +2844,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 				//Creating DOM element "ElmLineLoad"
 				elms = model.getElementsList().listIterator();
 				while (elms.hasNext()) {
-					elm = (Element) elms.next();
+					elm = elms.next();
 					if (loading.elmLineLoadContainsKey(elm)) {
 						ListIterator<ElementLoad> elmLoads=  loading.getElmLineLoad(elm).listIterator();
 						while (elmLoads.hasNext()) {
-							OMElement elmElmLineLoad = fac.createOMElement("ElmLineLoad", null);
+							OMElement elmElmLineLoad = fac.createOMElement("LineLoad", null);
 							elmElmLineLoad.addAttribute("elm", "" + elm.getLabel(), null);
 							elLoad = elmLoads.next();
 
 							ListIterator<PointLoad> linePtLoads = elLoad.getPointLoadsList().listIterator();
 							while (linePtLoads.hasNext()) {
-								OMElement elmLinePtLoad = fac.createOMElement("LinePointLoad", null);
+								OMElement elmLinePtLoad = fac.createOMElement("PointLoad", null);
 								ptLoad = linePtLoads.next();
 
 								//Creating DOM element LineLoadPoint
-								OMElement elmLoadPoint = fac.createOMElement("LineLoadPoint", null);
+								OMElement elmLoadPoint = fac.createOMElement("Point", null);
 								fmt.applyPattern("0.000E00");
 								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().x))));
 								elmLoadPoint.addChild(fac.createOMText(" "));
@@ -2868,7 +2868,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								elmLinePtLoad.addChild(elmLoadPoint);		
 
 								//Creating DOM element LineLoad
-								OMElement elmLoad = fac.createOMElement("LineLoad", null);
+								OMElement elmLoad = fac.createOMElement("Load", null);
 								fmt.applyPattern("0.000E00");
 								int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
 								for (int i = 0; i < elmNdf; i++) {
@@ -2897,7 +2897,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			//ListIterator lcombs = model.getLoadCombinationsList().listIterator();
 			//while (lcombs.hasNext()) {
 
-			lcomb = (LoadCombination) model.getLoadCombinationsList().get(q);
+			lcomb = model.getLoadCombinationsList().get(q);
 
 			// Creating DOM element "LoadCombination"
 			OMElement elmLoadCombination = fac.createOMElement("LoadCombination", null);
@@ -3014,7 +3014,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					;
 				}
 				this.fillFileFromModel();
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + ((LoadCombination) model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			}
 		}else{
@@ -3047,7 +3047,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					;
 				}
 				this.fillFileFromModel();
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + ((LoadCombination) model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			}
 		} // end of else		
