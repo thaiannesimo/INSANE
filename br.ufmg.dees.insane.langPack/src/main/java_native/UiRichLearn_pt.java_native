@@ -7,7 +7,7 @@ import java.util.ListResourceBundle;
 * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.learn 
 * Default (english) version. 
 * 
-* @author Fernández, Luiz 
+* @author Fernandez, Luiz 
 * @since 06/03/2007 
 */ 
 public class UiRichLearn_pt extends ListResourceBundle { 
@@ -41,9 +41,9 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemWindow", "Janela"}, 
 		{"uiItemZoomIn", "Mais Zoom"}, 
 		{"uiItemZoomOut", "Menos Zoom"}, 
-		{"uiItemExtents", "Extensão"}, 
+		{"uiItemExtents", "ExtensÃ£o"}, 
 		{"uiItemAll", "Tudo"}, 
-		{"uiItemLastZoom", "Último Zoom"}, 
+		{"uiItemLastZoom", "Ãšltimo Zoom"}, 
 		{"uiItemRedraw", "Redesenhar"}, 
 		 
 		// Menu Settings 
@@ -58,61 +58,61 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiMenuInteractiveProc", "Interativo"}, 
 		 
 		// Menu Equations 
-		{"uiMenuEquations", "Equações"}, 
-		{"uiItemAutoEquations", "Equações Automáticas"}, 
-		{"uiItemShowSelEquations", "Mostrar Equações Selecionadas"}, 
-		{"uiItemNBNEquations", "Equações Nó Por Nó"}, 
-		{"uiItemEquationsHelp", "Ajuda Equações"}, 
+		{"uiMenuEquations", "EquaÃ§Ãµes"}, 
+		{"uiItemAutoEquations", "EquaÃ§Ãµes AutomÃ¡ticas"}, 
+		{"uiItemShowSelEquations", "Mostrar EquaÃ§Ãµes Selecionadas"}, 
+		{"uiItemNBNEquations", "EquaÃ§Ãµes NÃ³ a NÃ³"}, 
+		{"uiItemEquationsHelp", "Ajuda EquaÃ§Ãµes"}, 
 		 
 		// Menu Displacements 
 		{"uiMenuDisplacements", "Deslocamentos"}, 
-		{"uiItemMatricialShape", "Matriz Função de Forma"}, 
+		{"uiItemMatricialShape", "Matriz FunÃ§Ã£o de Forma"}, 
 		{"uiItemGetU", "Matriz U"}, 
 		{"uiItemDisplacementsHelp", "Ajuda Deslocamentos"}, 
 		 
 		// Menu Strain X Displacements 
-		{"uiMenuStrainXDisplacements", "Deformação X Deslocamentos"}, 
+		{"uiMenuStrainXDisplacements", "DeformaÃ§Ã£o X Deslocamentos"}, 
 		{"uiItemBMatrix", "Matriz B"}, 
-		{"uiItemGetStrain", "Ver Deformação"}, 
-		{"uiItemStrainXDisplacementsHelp", "Ajuda Deformação X Deslocamentos"}, 
+		{"uiItemGetStrain", "Ver DeformaÃ§Ã£o"}, 
+		{"uiItemStrainXDisplacementsHelp", "Ajuda DeformaÃ§Ã£o X Deslocamentos"}, 
 		 
 		// Menu Stress X Strain 
-		{"uiMenuStressXStrain", "Tensão X Deformação"}, 
+		{"uiMenuStressXStrain", "TensÃ£o X DeformaÃ§Ã£o"}, 
 		{"uiItemCMatrix", "Matriz C"}, 
-		{"uiItemGetStress", "Ver Tensão"}, 
-		{"uiItemStressXStrainHelp", "Atuda Tensão X Deformação"}, 
+		{"uiItemGetStress", "Ver TensÃ£o"}, 
+		{"uiItemStressXStrainHelp", "Atuda TensÃ£o X DeformaÃ§Ã£o"}, 
 		 
 		// Menu Element Equilibrium 
-		{"uiMenuElementEquilibrium", "Equilíbrio do Elemento"}, 
-		{"uiItemElementEquilibrium", "Equilíbrio do Elemento"}, 
+		{"uiMenuElementEquilibrium", "EquilÃ­brio do Elemento"}, 
+		{"uiItemElementEquilibrium", "EquilÃ­brio do Elemento"}, 
 		{"uiItemCompleteStiffness", "Matriz de Rididez"}, 
 		{"uiItemReducedStiffness", "Matriz de Rididez Reduzida"}, 
-		{"uiItemCompleteForces", "Vetor de Forças"}, 
-		{"uiItemReducedForces", "Vetor de Forças Reduzido"}, 
-		{"uiItemElementEquilibriumHelp", "Ajuda Equilíbrio do Elemento"}, 
+		{"uiItemCompleteForces", "Vetor de ForÃ§as"}, 
+		{"uiItemReducedForces", "Vetor de ForÃ§as Reduzido"}, 
+		{"uiItemElementEquilibriumHelp", "Ajuda EquilÃ­brio do Elemento"}, 
 		 
 		// Menu Model Equilibrium 
-		{"uiMenuModelEquilibrium", "Equilíbrio do Modelo"}, 
-		{"uiItemModelEquilibrium", "Equilíbrio do Modelo"}, 
+		{"uiMenuModelEquilibrium", "EquilÃ­brio do Modelo"}, 
+		{"uiItemModelEquilibrium", "EquilÃ­brio do Modelo"}, 
 		{"uiItemModelStiffness", "Matriz de Rigidez"}, 
 		{"uiItemModelReducedStiffness", "Matriz de Rigidez Reduzida"}, 
-		{"uiItemModelForces", "Vetor de Forças"}, 
-		{"uiItemModelReducedForces", "Vetor de Forças Reduzido"}, 
-		{"uiItemModelNodalForces", "Forças Nodais"}, 
-		{"uiItemModelReducedNodalForces", "Vetor de Forças Nodais Reduzido"}, 
+		{"uiItemModelForces", "Vetor de ForÃ§as"}, 
+		{"uiItemModelReducedForces", "Vetor de ForÃ§as Reduzido"}, 
+		{"uiItemModelNodalForces", "ForÃ§as Nodais"}, 
+		{"uiItemModelReducedNodalForces", "Vetor de ForÃ§as Nodais Reduzido"}, 
 		{"uiItemModelEquilibriumHelp", "Model Equilibrium Help"}, 
 		 
 		// Menu Model Solution 
-		{"uiMenuModelSolution", "Solução do Modelo"}, 
-		{"uiItemGetSolution", "Ver Solução"}, 
-		{"uiItemModelSolutionHelp", "Ajuda Solução do Modelo"}, 
+		{"uiMenuModelSolution", "SoluÃ§Ã£o do Modelo"}, 
+		{"uiItemGetSolution", "Ver SoluÃ§Ã£o"}, 
+		{"uiItemModelSolutionHelp", "Ajuda SoluÃ§Ã£o do Modelo"}, 
 		 
 		// Menu Element Solution 
-		{"uiMenuElementSolution", "Solução do Elemento"}, 
-		{"uiItemElementStress", "Tensão no Elemento"}, 
-		{"uiItemElementStrain", "Deformação no Elemento"}, 
+		{"uiMenuElementSolution", "SoluÃ§Ã£o do Elemento"}, 
+		{"uiItemElementStress", "TensÃ£o no Elemento"}, 
+		{"uiItemElementStrain", "DeformaÃ§Ã£o no Elemento"}, 
 		{"uiItemElementDisplacements", "Deslocamento no Elemento"}, 
-		{"uiItemElementSolutionHelp", "Ajuda Solução do Elemento"}, 
+		{"uiItemElementSolutionHelp", "Ajuda SoluÃ§Ã£o do Elemento"}, 
 		 
 		 
 // **************************************************************************** 
@@ -142,20 +142,20 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiBtnZoomIn", "Mais Zoom"}, 
 		{"uiBtnZoomOut", "Menos Zoom"}, 
 		{"uiBtnZoomAll", "Tudo"}, 
-		{"uiBtnFit", "Extensão"}, 
-		{"uiBtnZoomPrevious", "Último Zoom"}, 
+		{"uiBtnFit", "ExtensÃ£o"}, 
+		{"uiBtnZoomPrevious", "Ãšltimo Zoom"}, 
 		{"uiBtnRedraw", "Redesenhar"}, 
 		 
 		// Interactive Processor ToolBar 
 		{"uiInteractiveProcToolBar", "Processador Interativo"}, 
-		{"uiBtnEquations", "Equações"}, 
+		{"uiBtnEquations", "EquaÃ§Ãµes"}, 
 		{"uiBtnDisplacements", "Deslocamentos"}, 
-		{"uiBtnStrainXDisplacements", "Deformação X Deslocamentos"}, 
-		{"uiBtnStressXStrain", "Tensão X Deformação"}, 
-		{"uiBtnElementEquilibrium", "Equilíbrio do Elemento"}, 
-		{"uiBtnModelEquilibrium", "Equilíbrio do Modelo"}, 
-		{"uiBtnModelSolution", "Solução do Modelo"}, 
-		{"uiBtnElementSolution", "Solução do Elemento"}, 
+		{"uiBtnStrainXDisplacements", "DeformaÃ§Ã£o X Deslocamentos"}, 
+		{"uiBtnStressXStrain", "TensÃ£o X DeformaÃ§Ã£o"}, 
+		{"uiBtnElementEquilibrium", "EquilÃ­brio do Elemento"}, 
+		{"uiBtnModelEquilibrium", "EquilÃ­brio do Modelo"}, 
+		{"uiBtnModelSolution", "SoluÃ§Ã£o do Modelo"}, 
+		{"uiBtnElementSolution", "SoluÃ§Ã£o do Elemento"}, 
 
 		
 // ****************************************************************************
@@ -164,12 +164,12 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		
 		
 		// Equations Commands
-		{"uiCmdAutomaticEquations", "Equações automaticamente numeradas."},
-		{"uiCmdShowSelectedEquations", "Selecione as equações a serem mostradas e [ botão direito ] para executar."},
-		{"uiCmdNodeByNodeEquations", "Selecione as equações na ordem a serem numeradas e [ botão direito ] para executar."},
+		{"uiCmdAutomaticEquations", "EquaÃ§Ãµes automaticamente numeradas."},
+		{"uiCmdShowSelectedEquations", "Selecione as equaÃ§Ãµes a serem mostradas e [ botÃ£o direito ] para executar."},
+		{"uiCmdNodeByNodeEquations", "Selecione as equaÃ§Ãµes na ordem a serem numeradas e [ botÃ£o direito ] para executar."},
 		
 		// Displacements Commands
-		{"uiCmdMatricialShape", "Selecione o elemento para exibir sua matriz de função de forma e [ botão direito ] para executar."},
+		{"uiCmdMatricialShape", "Selecione o elemento para exibir sua matriz de funÃ§Ã£o de forma e [ botÃ£o direito ] para executar."},
 			
 			
 // ****************************************************************************
@@ -178,7 +178,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		
 		
 		{"uiMsgNoSelectedElements", "Nenhum elemento foi selecionado."},
-		{"uiMsgNoSelectedNodes", "Nenhum nó foi selecionado."},
+		{"uiMsgNoSelectedNodes", "Nenhum nÃ³ foi selecionado."},
 		{"uiMsgCommand", "Comando: "},
 		
 		
@@ -188,10 +188,10 @@ public class UiRichLearn_pt extends ListResourceBundle {
 
 		
 		{"uiElement", "Elemento"},
-		{"uiIntegrationPoint", "Ponto de Integração"},
+		{"uiIntegrationPoint", "Ponto de IntegraÃ§Ã£o"},
 		
 		// Matricial Shape Dialog
-		{"uiMatricialShape", "Matriz Função de Forma"},
+		{"uiMatricialShape", "Matriz FunÃ§Ã£o de Forma"},
 		
 		
 	};

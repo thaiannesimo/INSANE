@@ -70,7 +70,7 @@ public class ElementCompleteForcesDialog {
 		
 		IVector fe = null;
 		try {
-			fe = elm.getF();
+			fe = elm.getE();
 		} catch (MismatchedSizeException e) {
 			e.printStackTrace();
 		} catch (Exception e) {

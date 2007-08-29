@@ -109,7 +109,7 @@ public class ElementEquilibriumDialog {
 		//Forces Vector
 		IMatrix fVector = null;
 		try {
-			fVector = elm.getF().toMatrix();
+			fVector = elm.getE().toMatrix();
 		} catch (MismatchedSizeException e) {
 			e.printStackTrace();
 		} catch (Exception e) {

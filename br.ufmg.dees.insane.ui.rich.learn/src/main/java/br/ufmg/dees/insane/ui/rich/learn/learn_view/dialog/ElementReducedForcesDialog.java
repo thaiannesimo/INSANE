@@ -74,7 +74,7 @@ public class ElementReducedForcesDialog {
 		//Stiffness Matrix
 		IVector feReducedVector = null;
 		try {
-			feReducedVector = elm.getF(); 
+			feReducedVector = elm.getE(); 
 		} catch (Exception e) {
 			e.printStackTrace();
 		} 
