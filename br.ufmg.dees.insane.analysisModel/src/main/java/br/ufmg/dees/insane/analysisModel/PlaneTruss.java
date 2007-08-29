@@ -48,9 +48,11 @@ public class PlaneTruss extends FrameElmAnalysis {
 	
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		IMatrix b = new IMatrix(1,4);
+		IMatrix b = new IMatrix(2,4);
 		b.setElement(0,0, d.getElement(0,0));
+		b.setElement(1,1, d.getElement(0,0));
 		b.setElement(0,2, d.getElement(1,0));
+		b.setElement(1,3, d.getElement(1,0));
 		return b;
 	}
 		
@@ -60,18 +62,21 @@ public class PlaneTruss extends FrameElmAnalysis {
 	}
 
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix d = new IMatrix(1,1);
+		IMatrix d = new IMatrix(2,2);
 		d.setElement(0, 0, e.getElement(0, 0));
+		d.setElement(1, 1, e.getElement(0, 0));
 		return d;
 	}
 
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(0, 0, e.getElement(0, 0)*gps.getArea());
+		e.setElement(1, 1, e.getElement(1, 1)*gps.getArea());
 		return e;
 	}
 	
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
 		s.setElement(0,s.getElement(0)*gps.getArea());
+		s.setElement(1,s.getElement(1)*gps.getArea());
 		return s;
 	}
 	
@@ -90,21 +95,21 @@ public class PlaneTruss extends FrameElmAnalysis {
 	}
 
 	public int getNumberOfInternalVariables() {
-		return 1;
+		return 2;
 	}
 
 	public int getNumberOfDualInternalVariables() {
-		return 1;
+		return 2;
 	}
 
 	public String[] getInternalVariablesLabels() {
-		//EPSILONa
-		String[] Dlabels = {"\u03b5a"};
+		//EPSILONa, GAMAy
+		String[] Dlabels = {"\u03b5a", "\u03b3y"};
         return Dlabels;
 	}
 
 	public String[] getDualInternalVariablesLabels() {
-		String[] Dlabels = {"Nx"};
+		String[] Dlabels = {"Nx", "Vy"};
         return Dlabels;
 	}
 
