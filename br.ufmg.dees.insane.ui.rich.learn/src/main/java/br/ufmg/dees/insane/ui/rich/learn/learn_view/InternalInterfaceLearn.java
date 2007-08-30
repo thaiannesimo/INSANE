@@ -1488,7 +1488,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
    		
  	  	toolBarModelEquilibrium.add(btnModelEquilibrium);
  	  		btnModelEquilibrium.setCommand(modelEquilibriumCmd);
- 	  		btnModelEquilibrium.setEnabled(false);
  	  		btnModelEquilibrium.removeListeners();
  	  		btnModelEquilibrium.addActionListener(this);
    		
@@ -1504,25 +1503,21 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
    
  	  	toolBarModelEquilibrium.add(btnModelForces);
  	  		btnModelForces.setCommand(modelCompleteForcesCmd);
- 	  		btnModelForces.setEnabled(false);
  	  		btnModelForces.removeListeners();
  	  		btnModelForces.addActionListener(this);
    
    		toolBarModelEquilibrium.add(btnModelReducedForces);
    			btnModelReducedForces.setCommand(modelReducedForcesCmd);
-   			btnModelReducedForces.setEnabled(false);
    			btnModelReducedForces.removeListeners();
    			btnModelReducedForces.addActionListener(this);
  	  	  
  	  	toolBarModelEquilibrium.add(btnModelNodalForces);
  	  		btnModelNodalForces.setCommand(modelCompleteNodalForcesCmd);
- 	  		btnModelNodalForces.setEnabled(false);
  	  		btnModelNodalForces.removeListeners();
  	  		btnModelNodalForces.addActionListener(this);
  	  
  	  	toolBarModelEquilibrium.add(btnModelReducedNodalForces);
  	  		btnModelReducedNodalForces.setCommand(modelReducedNodalForcesCmd);
- 	  		btnModelReducedNodalForces.setEnabled(false);
  	  		btnModelReducedNodalForces.removeListeners();
  	  		btnModelReducedNodalForces.addActionListener(this);
  	  

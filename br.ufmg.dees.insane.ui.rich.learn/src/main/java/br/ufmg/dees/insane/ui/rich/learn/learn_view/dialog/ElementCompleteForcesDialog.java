@@ -89,9 +89,9 @@ public class ElementCompleteForcesDialog {
 		for(int k=0; k<1; k++)
 			colNames[k] = "Forces";
 		
-		NewMatrixViewTableDialog feVector = new NewMatrixViewTableDialog("fe", feField);
+		NewMatrixViewTableDialog feVector = new NewMatrixViewTableDialog("f", feField);
 		
-		HypothesisPanel f = new HypothesisPanel(feVector, "fe", "=");
+		HypothesisPanel f = new HypothesisPanel(feVector, "f", "=");
 		
 		dlg.addTab(elm.getLabel(), f);
     }

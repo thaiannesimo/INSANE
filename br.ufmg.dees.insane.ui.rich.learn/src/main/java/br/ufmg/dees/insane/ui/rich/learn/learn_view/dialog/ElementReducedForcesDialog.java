@@ -136,8 +136,8 @@ public class ElementReducedForcesDialog {
 		for(int k=0; k<1; k++)
 			colNames[k] = "Forces";
 		
-		NewMatrixViewTableDialog feRedVectorDlg = new NewMatrixViewTableDialog("fe red", feReducedVectorField);
-		HypothesisPanel f = new HypothesisPanel(feRedVectorDlg, "fe red", "=");
+		NewMatrixViewTableDialog feRedVectorDlg = new NewMatrixViewTableDialog("f red", feReducedVectorField);
+		HypothesisPanel f = new HypothesisPanel(feRedVectorDlg, "f red", "=");
 		dlg.addTab(elm.getLabel(), f);
     }
 		

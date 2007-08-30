@@ -172,6 +172,13 @@ public interface Assembler {
     public abstract IVector getXp();
 
     /** 
+     * Returns the N of this Assembler Model.<p>
+     * It's a vector that contains all dual variables of the model.<br>
+     * @return The N of this Assembler Model.
+     */
+    public abstract IVector getN();
+    
+    /** 
      * Returns the Np of this Assembler Model.<p>
      * The data is stored in the same order of equations.<br>
      * Ex.: Np[0] is related to equation 1.
@@ -195,6 +202,13 @@ public interface Assembler {
      */
     public abstract IVector getNu();
 
+    /** 
+     * Returns the N of this Assembler Model.<p>
+     * It's a vector that contains all nodal equivalent dual variables of the model.<br>
+     * @return The N of this Assembler Model.
+     */
+    public abstract IVector getE();
+    
     /**
      * Returns the Ep of this Assembler Model.<p>
      * The data is stored in the same order of equations.<br>

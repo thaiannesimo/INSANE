@@ -359,6 +359,25 @@ public class FemAssembler implements Assembler, Serializable {
 		}
 		return(pdv);
 	}
+	
+	public IVector getN(){
+		IVector n = new IVector(this.getSizeOfX());
+		n.zero();
+		
+		IVector np = this.getNp();
+		for (int i = 0; i < np.getSize(); i++){
+			n.setElement(i, np.getElement(i));
+		}
+		
+		IVector nu = this.getNu();
+		int cont = 0;
+		for (int i = np.getSize(); i < n.getSize(); i++){
+			n.setElement(i-1, nu.getElement(cont));
+			cont++;
+		}
+		
+		return (n);
+	}
 
 	public IVector getNp(){
 		IVector pr = new IVector(this.getSizeOfXu());
@@ -409,6 +428,25 @@ public class FemAssembler implements Assembler, Serializable {
 		return (pr);
 	}
 
+	public IVector getE(){
+		IVector e = new IVector(this.getSizeOfX());
+		e.zero();
+		
+		IVector ep = this.getEp();
+		for (int i = 0; i < ep.getSize(); i++){
+			e.setElement(i, ep.getElement(i));
+		}
+		
+		IVector eu = this.getEu();
+		int cont = 0;
+		for (int i = ep.getSize(); i < e.getSize(); i++){
+			e.setElement(i-1, eu.getElement(cont));
+			cont++;
+		}
+		
+		return (e);
+	}
+	
 	public IVector getEp(){
 		IVector efv = new IVector(this.getSizeOfXu());
 		efv.zero();

@@ -86,9 +86,9 @@ public class ModelReducedForcesDialog {
 		for(int k=0; k<1; k++)
 			colNames[k] = "Forces";
 		
-		NewMatrixViewTableDialog feVector = new NewMatrixViewTableDialog("fe", feField);
+		NewMatrixViewTableDialog feVector = new NewMatrixViewTableDialog("f red", feField);
 		
-		HypothesisPanel f = new HypothesisPanel(feVector, "fe", "=");
+		HypothesisPanel f = new HypothesisPanel(feVector, "f red", "=");
 		
 		dlg.addTab("Model", f);
     }

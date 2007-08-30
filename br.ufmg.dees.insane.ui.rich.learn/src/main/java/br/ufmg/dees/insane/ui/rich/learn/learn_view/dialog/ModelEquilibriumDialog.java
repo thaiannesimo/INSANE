@@ -56,11 +56,7 @@ public class ModelEquilibriumDialog {
 	
 	public ModelEquilibriumDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
-		try {
-			this.displacementMatrix = new IMatrix(parent.getAssembler().getC().getNumCol(), 1);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+		this.displacementMatrix = new IMatrix(parent.getAssembler().getSizeOfX(), 1);
 		displacementMatrix.setZero();
 		execute();
 	}
@@ -105,8 +101,8 @@ public class ModelEquilibriumDialog {
 		//Forces Vector
 		IMatrix fVector = null;
 		try {
-			fVector = parent.getAssembler().getEp().toMatrix();
-			fVector.add(parent.getAssembler().getNp().toMatrix());
+			fVector = parent.getAssembler().getE().toMatrix();
+			fVector.add(parent.getAssembler().getN().toMatrix());
 		} catch (MismatchedSizeException e) {
 			e.printStackTrace();
 		} catch (Exception e) {

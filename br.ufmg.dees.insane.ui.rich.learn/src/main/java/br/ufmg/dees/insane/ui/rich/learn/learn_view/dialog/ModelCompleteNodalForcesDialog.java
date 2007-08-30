@@ -66,7 +66,7 @@ public class ModelCompleteNodalForcesDialog {
 		
 		IVector p = null;
 		try {
-			p = parent.getAssembler().getEp();
+			p = parent.getAssembler().getN();
 		} catch (MismatchedSizeException e) {
 			e.printStackTrace();
 		} catch (Exception e) {
@@ -85,7 +85,7 @@ public class ModelCompleteNodalForcesDialog {
 		for(int k=0; k<1; k++)
 			colNames[k] = "Forces";
 		
-		NewMatrixViewTableDialog feVector = new NewMatrixViewTableDialog("fe", feField);
+		NewMatrixViewTableDialog feVector = new NewMatrixViewTableDialog("p", feField);
 		
 		HypothesisPanel f = new HypothesisPanel(feVector, "p", "=");
 		
