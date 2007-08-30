@@ -35,59 +35,59 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.EdgesSettingsDialog;
 
-public class EdgesSettingsCommand implements Command {
-
+public class EdgesSettingsCommand implements Command{
+	
 	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
-
+	
 	/** Creates new MeshStateListCommand */
-	public EdgesSettingsCommand(InternalInterfacePostp parent) {
+	public EdgesSettingsCommand(InternalInterfacePostp parent){
 		this.intFrame = parent;
 	}
-
-	public void execute() {
-		EdgesSettingsDialog dlg = new EdgesSettingsDialog(this.intFrame,true);
+	
+	public void execute(){
+		EdgesSettingsDialog dlg = new EdgesSettingsDialog(this.intFrame, true);
 		dlg.setVisible(true);
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
+	
 	/**
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public StepPostp getModel(){
 		return model;
 	}
-
+	
 	/**
 	 * The method set the field model from the parameter model.
 	 * @param model The model to set.
 	 */
-	public void setModel(StepPostp model) {
+	public void setModel(StepPostp model){
 		this.model = model;
 	}
-
+	
 	/**
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public PostpModel getPostpModel(){
 		return postpModel;
 	}
-
+	
 	/**
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(PostpModel postpModel){
 		this.postpModel = postpModel;
 	}
-
-//	*************************************************************************************************************************	
+	
+// *************************************************************************************************************************
 }

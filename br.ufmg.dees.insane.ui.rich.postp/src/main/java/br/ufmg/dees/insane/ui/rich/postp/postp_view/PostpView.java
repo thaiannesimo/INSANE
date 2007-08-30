@@ -32,6 +32,7 @@
  * TODO To change the template for this generated file go to
  * Window - Preferences - Java - Code Style - Code Templates
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.postp_view;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -41,13 +42,12 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalPostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 
 /**
- * @author roque
- * TODO To change the template for this generated type comment go to
- * Window - Preferences - Java - Code Style - Code Templates
+ * @author roque TODO To change the template for this generated type comment go
+ *         to Window - Preferences - Java - Code Style - Code Templates
  */
 public class PostpView extends IView{
 	
-	private InternalInterfacePostp parent; 
+	private InternalInterfacePostp parent;
 	
 	public PostpView(InternalInterfacePostp parent){
 		this.parent = parent;
@@ -61,18 +61,18 @@ public class PostpView extends IView{
 		super.setDrawingArea(new DrawingArea(this));
 		super.setController(new PostpController(this));
 	}
-
+	
 	@Override
 	public void setCoord(String x, String y){
-    	//this.parent.setCoord(x, y);
-    }
-
-	public InternalInterfacePostp getParent() {
+		// this.parent.setCoord(x, y);
+	}
+	
+	public InternalInterfacePostp getParent(){
 		return parent;
 	}
-
-	public void setParent(InternalInterfacePostp parent) {
+	
+	public void setParent(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
+	
 }

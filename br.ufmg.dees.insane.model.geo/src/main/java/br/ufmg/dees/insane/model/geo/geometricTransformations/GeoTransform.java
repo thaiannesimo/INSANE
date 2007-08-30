@@ -31,8 +31,9 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
- * @author Penna, Samuel
- * @version 1.0
+ * This class is used to apply a geometric transformation over the elements.
+ * @author Penna, Samuel & Pitangueira, Roque.
+ * @since august 2005
  */
 public abstract class GeoTransform implements Serializable{
 

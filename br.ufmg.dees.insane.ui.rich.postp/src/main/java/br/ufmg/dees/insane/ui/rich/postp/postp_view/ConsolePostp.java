@@ -42,62 +42,54 @@ import javax.swing.JTextArea;
 
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 
-
-public class ConsolePostp extends JInternalFrame implements Observer {
+public class ConsolePostp extends JInternalFrame implements Observer{
 	
- 
-
 	/**   */
 	private static final long serialVersionUID = 1L;
 	
 	private JTextArea textArea;
 	private JScrollPane scrollPane;
-
+	
 	/**
 	 * The constructor method. <br>
 	 * Calls the init() method throwing an exception.
 	 */
-	public ConsolePostp() {
-	    textArea = new JTextArea();
-	    textArea.setBackground(Color.BLACK);
-	    this.textArea.setForeground(Color.GREEN);
-	    this.textArea.setAutoscrolls(true); 
-        this.scrollPane = new JScrollPane(textArea);
-        scrollPane.setAutoscrolls(true);
-        this.add(scrollPane, BorderLayout.CENTER);
-        this.scrollPane.setViewportView(this.textArea); 
-   
-        this.setTitle("IConsoleNonLinearWriter");
+	public ConsolePostp(){
+		textArea = new JTextArea();
+		textArea.setBackground(Color.BLACK);
+		this.textArea.setForeground(Color.GREEN);
+		this.textArea.setAutoscrolls(true);
+		this.scrollPane = new JScrollPane(textArea);
+		scrollPane.setAutoscrolls(true);
+		this.add(scrollPane, BorderLayout.CENTER);
+		this.scrollPane.setViewportView(this.textArea);
+		
+		this.setTitle("IConsoleNonLinearWriter");
 		this.setClosable(true);
 		this.setResizable(true);
 		this.setAutoscrolls(true);
 	}
-int cont=0;
-
-public void update(Observable arg0, Object arg) {
-	cont++;
-	   DecimalFormat fmt = new DecimalFormat();
-       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-       fsym.setDecimalSeparator('.');
-       fmt.setDecimalFormatSymbols(fsym);
-       fmt.applyPattern("0.000E00");
-       DecimalFormat fmt2 = new DecimalFormat();
-       fmt2.applyPattern("000");
-       
-       String s = "\nSTEP-"+String.valueOf(fmt2.format(((EquilibriumPath)arg).getStep().getLabel()))+
-       "\tLOAD_FACTOR="+String.valueOf(fmt.format(((EquilibriumPath)arg).getStep().getLoadFactorTotal()))+
-       "\tINTERACTION-"+String.valueOf(fmt2.format(((EquilibriumPath)arg).getStep().getCurrentIteration()))+
-       "\tERROR="+String.valueOf(fmt.format(((EquilibriumPath)arg).getStep().getCurrentError()));
-       
-       if(((EquilibriumPath)arg).getStep().getConvergence()) {
-           s+="\t***CONVERGENCE***\n";
-       }
-       this.scrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
-       this.textArea.append(s);
-}
-
-
+	int cont = 0;
 	
-//*****************************************************************************
-
+	public void update(Observable arg0, Object arg){
+		cont++;
+		DecimalFormat fmt = new DecimalFormat();
+		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+		fsym.setDecimalSeparator('.');
+		fmt.setDecimalFormatSymbols(fsym);
+		fmt.applyPattern("0.000E00");
+		DecimalFormat fmt2 = new DecimalFormat();
+		fmt2.applyPattern("000");
+		
+		String s = "\nSTEP-" + String.valueOf(fmt2.format(((EquilibriumPath)arg).getStep().getLabel())) + "\tLOAD_FACTOR=" + String.valueOf(fmt.format(((EquilibriumPath)arg).getStep().getLoadFactorTotal())) + "\tINTERACTION-" + String.valueOf(fmt2.format(((EquilibriumPath)arg).getStep().getCurrentIteration())) + "\tERROR=" + String.valueOf(fmt.format(((EquilibriumPath)arg).getStep().getCurrentError()));
+		
+		if(((EquilibriumPath)arg).getStep().getConvergence()){
+			s += "\t***CONVERGENCE***\n";
+		}
+		this.scrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
+		this.textArea.append(s);
+	}
+	
+// *****************************************************************************
+	
 }

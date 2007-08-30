@@ -50,135 +50,135 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class PopUpCommand implements Command {
-
+public class PopUpCommand implements Command{
+	
 	private InternalInterfacePostp parent;
-
+	
 	/** Creates new MeshStateListCommand */
-	public PopUpCommand(InternalInterfacePostp parent) {
+	public PopUpCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 		PopupMenu demo = new PopupMenu();
 		demo.createPopupMenu();
-
+		
 	}
-
-	public void execute() {
-
+	
+	public void execute(){
+		
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-	public class PopupMenu {
+	
+	public class PopupMenu{
+		
 		JMenuItem menuItem1;
 		JMenuItem menuItem2;
 		JMenuItem menuItem3;
 		JMenuItem menuItem4;
 		JMenuItem menuItem5;
-
-		public void createPopupMenu() {
-			//Create the popup menu.
+		
+		public void createPopupMenu(){
+			// Create the popup menu.
 			JPopupMenu popup = new JPopupMenu();
 			
 			menuItem1 = new JMenuItem("Reset");
-			menuItem1.addActionListener(
-					new ActionListener(){
-						public void actionPerformed(ActionEvent event){
-							RedrawCommand cmd = new RedrawCommand((parent));
-							cmd.execute();
-						}
-					});
-
+			menuItem1.addActionListener(new ActionListener(){
+				
+				public void actionPerformed(ActionEvent event){
+					RedrawCommand cmd = new RedrawCommand((parent));
+					cmd.execute();
+				}
+			});
+			
 			popup.add(menuItem1);
 			
 			menuItem2 = new JMenuItem("Information");
-			menuItem2.addActionListener(
-					new ActionListener(){
-						public void actionPerformed(ActionEvent event){
-							InformationCommand cmd = new InformationCommand((parent));
-							cmd.execute();
-						}
-					});
+			menuItem2.addActionListener(new ActionListener(){
+				
+				public void actionPerformed(ActionEvent event){
+					InformationCommand cmd = new InformationCommand((parent));
+					cmd.execute();
+				}
+			});
 			
 			popup.add(menuItem2);
-
+			
 			popup.addSeparator();
 			
 			menuItem3 = new JMenuItem("Move");
-			menuItem3.addActionListener(
-					new ActionListener(){
-						public void actionPerformed(ActionEvent event){
-							SetMoveMouseCommand cmd = new SetMoveMouseCommand((parent));
-							cmd.execute();
-						}
-					});
+			menuItem3.addActionListener(new ActionListener(){
+				
+				public void actionPerformed(ActionEvent event){
+					SetMoveMouseCommand cmd = new SetMoveMouseCommand((parent));
+					cmd.execute();
+				}
+			});
 			
 			popup.add(menuItem3);
 			
 			menuItem4 = new JMenuItem("Spin");
-			menuItem4.addActionListener(
-					new ActionListener(){
-						public void actionPerformed(ActionEvent event){
-							SetSpinMouseCommand cmd = new SetSpinMouseCommand((parent));
-							cmd.execute();
-						}
-					});
+			menuItem4.addActionListener(new ActionListener(){
+				
+				public void actionPerformed(ActionEvent event){
+					SetSpinMouseCommand cmd = new SetSpinMouseCommand((parent));
+					cmd.execute();
+				}
+			});
 			
 			popup.add(menuItem4);
 			
 			menuItem5 = new JMenuItem("Rotate");
-			menuItem5.addActionListener(
-					new ActionListener(){
-						public void actionPerformed(ActionEvent event){
-							SetRotationMouseCommand cmd = new SetRotationMouseCommand((parent));
-							cmd.execute();
-						}
-					});
+			menuItem5.addActionListener(new ActionListener(){
+				
+				public void actionPerformed(ActionEvent event){
+					SetRotationMouseCommand cmd = new SetRotationMouseCommand((parent));
+					cmd.execute();
+				}
+			});
 			
 			popup.add(menuItem5);
 			
+// menuItem2 = new JMenuItem("Another popup menu item");
+// menuItem2.addActionListener(
+// new ActionListener(){
+// public void actionPerformed(ActionEvent event){
+// }
+// });
+// popup.add(menuItem2);
 			
-//			menuItem2 = new JMenuItem("Another popup menu item");
-//			menuItem2.addActionListener(
-//			new ActionListener(){
-//			public void actionPerformed(ActionEvent event){
-//			}
-//			});
-//			popup.add(menuItem2);
-
 			MouseListener popupListener = new PopupListener(popup);
 			parent.getView().getDrawingArea().addMouseListener(popupListener);
 		}
-
-		class PopupListener extends MouseAdapter {
+		
+		class PopupListener extends MouseAdapter{
+			
 			JPopupMenu popup;
-
-			PopupListener(JPopupMenu popupMenu) {
+			
+			PopupListener(JPopupMenu popupMenu){
 				popup = popupMenu;
 			}
-
+			
 			@Override
-			public void mousePressed(MouseEvent e) {
+			public void mousePressed(MouseEvent e){
 				maybeShowPopup(e);
 			}
-
+			
 			@Override
-			public void mouseReleased(MouseEvent e) {
+			public void mouseReleased(MouseEvent e){
 				maybeShowPopup(e);
 			}
-
-			private void maybeShowPopup(MouseEvent e) {
-				if (e.isPopupTrigger()) {
-					popup.show(e.getComponent(),
-							e.getX()+5, e.getY()-15);
+			
+			private void maybeShowPopup(MouseEvent e){
+				if(e.isPopupTrigger()){
+					popup.show(e.getComponent(), e.getX() + 5, e.getY() - 15);
 				}
 			}
 		}
-
-	}//end of this internal class
-
-//	*****************************************************************************
-}//end of this command
+		
+	}// end of this internal class
+	
+// *****************************************************************************
+}// end of this command

@@ -35,70 +35,68 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 
 /**
  * A class representing the state of the model.
- * @author	Penna, Samuel & Pitangueira, Roque
- * @since   april 2005
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since april 2005
  */
-public class NodalsPlotContoursViewState extends ViewState implements Serializable {
-
-    /**   */
+public class NodalsPlotContoursViewState extends ViewState implements Serializable{
+	
+	/**   */
 	private static final long serialVersionUID = 1L;
-
+	
 	private String keyValue = "";
 	
-    private boolean isContourOnOff = false;
-    
-    private boolean isContourMeshStateOnOff = false;
-    
-    private boolean isNodalsContoursComputed = false;
-    
-    /**
-     * The class constructor 
-     */
-    public NodalsPlotContoursViewState() {   
-    	
-    	
-    }
-
-	public boolean isContourOnOff() {
+	private boolean isContourOnOff = false;
+	
+	private boolean isContourMeshStateOnOff = false;
+	
+	private boolean isNodalsContoursComputed = false;
+	
+	/**
+	 * The class constructor
+	 */
+	public NodalsPlotContoursViewState(){
+		
+	}
+	
+	public boolean isContourOnOff(){
 		return isContourOnOff;
 	}
-
-	public void setContourOnOff(boolean isContourOnOff) {
+	
+	public void setContourOnOff(boolean isContourOnOff){
 		this.isContourOnOff = isContourOnOff;
 	}
-
-	public String getKeyValue() {
+	
+	public String getKeyValue(){
 		return keyValue;
 	}
-
-	public void setKeyValue(String keyValue) {
+	
+	public void setKeyValue(String keyValue){
 		this.keyValue = keyValue;
 	}
-
-	public boolean isContourMeshStateOnOff() {
+	
+	public boolean isContourMeshStateOnOff(){
 		return isContourMeshStateOnOff;
 	}
-
-	public void setContourMeshStateOnOff(boolean isContourMeshStateOnOff) {
+	
+	public void setContourMeshStateOnOff(boolean isContourMeshStateOnOff){
 		this.isContourMeshStateOnOff = isContourMeshStateOnOff;
 	}
-
-	public boolean isNodalsContoursComputed() {
+	
+	public boolean isNodalsContoursComputed(){
 		return isNodalsContoursComputed;
 	}
-
-	public void setNodalsContoursComputed(boolean isNodalsContoursComputed) {
+	
+	public void setNodalsContoursComputed(boolean isNodalsContoursComputed){
 		this.isNodalsContoursComputed = isNodalsContoursComputed;
 	}
-
-//	public int getFracDigits() {
-//		return fracDigits;
-//	}
+	
+// public int getFracDigits() {
+// return fracDigits;
+// }
 //
-//	public void setFracDigits(int fracDigits) {
-//		this.fracDigits = fracDigits;
-//	}
-    
-    
-//**********************************************************************************************
-}//end of this class
+// public void setFracDigits(int fracDigits) {
+// this.fracDigits = fracDigits;
+// }
+	
+// **********************************************************************************************
+}// end of this class

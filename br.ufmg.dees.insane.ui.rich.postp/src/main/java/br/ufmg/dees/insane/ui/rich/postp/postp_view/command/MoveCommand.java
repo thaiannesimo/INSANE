@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -30,51 +31,52 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.TranslationDialog;
 
 /**
- * This class is a implementation of the interface Command.
- * its unabled to undo or redo.
- * its "execute" method simple closes the current model and
- * exits the system by calling <pre>System.exit(0);</pre>
- *
+ * This class is a implementation of the interface Command. its unabled to undo
+ * or redo. its "execute" method simple closes the current model and exits the
+ * system by calling
+ * 
+ * <pre>
+ * System.exit(0);
+ * </pre>
+ * 
  * @author Penna, Samuel & Pitangueira, Roque
  * @see gui.command.Command
  */
 public class MoveCommand implements Command{
-
+	
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
 	private InternalInterfacePostp intFrame;
-
+	
 	/**
 	 * Creates new ExitCommand
-	 *
 	 * @see gui.command.Command#execute()
 	 * @param parent The JFrame parent.
 	 */
-	public MoveCommand(InternalInterfacePostp parent) {
+	public MoveCommand(InternalInterfacePostp parent){
 		this.intFrame = parent;
 	}
 	
-
 	/**
 	 * Closes the model and exits the system.
 	 */
-	public void execute() {
+	public void execute(){
 		TranslationDialog dlg = new TranslationDialog(intFrame);
 		dlg.setVisible(true);
 	}
-
+	
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
-	public void undo() {
+	public void undo(){
 	}
-
+	
 	/**
 	 * Impossible to redo - Not implemented.
 	 */
-	public void redo() {
+	public void redo(){
 	}
-//	*****************************************************************************
+// *****************************************************************************
 }

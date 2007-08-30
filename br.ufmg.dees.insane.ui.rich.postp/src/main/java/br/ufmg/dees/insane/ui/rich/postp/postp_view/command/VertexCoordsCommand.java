@@ -38,35 +38,35 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class VertexCoordsCommand implements Command {
-
+public class VertexCoordsCommand implements Command{
+	
 	private InternalInterfacePostp parent;
-
+	
 	/** Creates new GridCommand */
-	public VertexCoordsCommand(InternalInterfacePostp parent) {
+	public VertexCoordsCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-	public void execute() {
-		if (((PostpViewState)parent.getView().getViewState()).getVertexViewState().isCoordsOn()) {
+	
+	public void execute(){
+		if(((PostpViewState)parent.getView().getViewState()).getVertexViewState().isCoordsOn()){
 			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setCoordsOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
 			parent.getView().getController().compose();
-			parent.getView().getDrawingArea().repaint(); 
-		} else {
+			parent.getView().getDrawingArea().repaint();
+		}else{
 			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setCoordsOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
 		}
-		parent.getView().getDrawingArea().repaint();    
+		parent.getView().getDrawingArea().repaint();
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

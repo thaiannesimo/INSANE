@@ -60,8 +60,8 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
-public class DiscontinuosElementsContourDialog extends JFrame {
-		
+public class DiscontinuosElementsContourDialog extends JFrame{
+	
 	/**   */
 	private static final long serialVersionUID = 1L;
 	
@@ -70,10 +70,9 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
 	private JList panelList;
-	private JPanel contentPane; 
-    private String[] precisionStr = {"0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000"
-    								 ,"0.000000000","0.0000000000","0.00000000000","0.000000000000"};
-    private JComboBox precision = new JComboBox(precisionStr);
+	private JPanel contentPane;
+	private String[] precisionStr = {"0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000"};
+	private JComboBox precision = new JComboBox(precisionStr);
 	private JButton copyButton1;
 	private JButton setColorsButton;
 	private JButton viewButton;
@@ -87,15 +86,16 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 	private DiscontinuosElementsContourDialog thisDlg;
 	
 	public DiscontinuosElementsContourDialog(InternalInterfacePostp parent, String[] keys){
-		this.keysList = new String[keys.length+1];
-		for (int i = 0; i < this.keysList.length-1; i++) {
+		this.keysList = new String[keys.length + 1];
+		for(int i = 0;i < this.keysList.length - 1;i++){
 			this.keysList[i] = keys[i];
 		}
-		this.keysList[keysList.length-1] = ""; 
+		this.keysList[keysList.length - 1] = "";
 		this.intFrame = parent;
 		this.state = (PostpViewState)this.intFrame.getView().getViewState();
 		new Thread(new Runnable(){
-			public void run() {
+			
+			public void run(){
 				init();
 			}
 		}).start();
@@ -104,16 +104,14 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 	public void init(){
 		thisDlg = this;
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-		this.setTitle("Contours Range"+" - "+this.intFrame.getPostpModel().getLabel());
+		this.setTitle("Contours Range" + " - " + this.intFrame.getPostpModel().getLabel());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		//setting the createdSequencesPane
+		// setting the createdSequencesPane
 		JPanel listPane = new JPanel();
-		listPane.setSize(new Dimension(500,700));
-		listPane.setBorder(BorderFactory.createCompoundBorder(
-        		BorderFactory.createTitledBorder("Value Selection"),
-        		BorderFactory.createEmptyBorder(2,2,2,2)));
-		listPane.setLayout(new BoxLayout(listPane,BoxLayout.Y_AXIS)); 
+		listPane.setSize(new Dimension(500, 700));
+		listPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Value Selection"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		listPane.setLayout(new BoxLayout(listPane, BoxLayout.Y_AXIS));
 		panelList = new JList(keysList);
 		panelList.setBackground(Color.BLACK);
 		panelList.setForeground(Color.GREEN);
@@ -125,7 +123,7 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 		panelList.setFixedCellHeight(20);
 		scroll = new JScrollPane(panelList);
 		listPane.add(scroll);
-		scroll.setViewportView(panelList); 
+		scroll.setViewportView(panelList);
 		
 		copyButton1 = new JButton(">> Copy >>");
 		
@@ -135,148 +133,146 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 		cancelButton = new JButton("Cancel");
 		
 		textField1 = new JTextField();
-        textField1.setText("");
-		textField1.setBorder(BorderFactory.createCompoundBorder(
-        		BorderFactory.createTitledBorder(""),
-        		BorderFactory.createEmptyBorder(2,2,2,2)));
+		textField1.setText("");
+		textField1.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(""), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		textField1.setBackground(Color.BLACK);
 		textField1.setForeground(Color.GREEN);
 		textField1.setEditable(false);
-		textField1.setPreferredSize(new Dimension(150,20));
-	    
+		textField1.setPreferredSize(new Dimension(150, 20));
+		
 		precision.setSelectedIndex(state.getFracDigits());
 		
-		contentPane = (JPanel)this.getContentPane(); 
+		contentPane = (JPanel)this.getContentPane();
 		
-	    copyButton1.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						textField1.setText(addText(panelList));
-					}
-				});
-	    
-	    setColorsButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						//ColorsPaleteChoserDialog dlg = new ColorsPaleteChoserDialog((InternalInterfacePostp)intFrame,state);
-						new ColorsPalete32ChooserDialog(intFrame,state);
-					}
-				});
-	    
-	    viewButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-                        if(textField1.getText().equals("")){
-                            String message = "You must select a value!"; 
-                            JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-                        }else{
-                            view(event);
-                        }
-					}
-				});
-	    
-	    okButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-                        if(textField1.getText().equals("")){
-                            String message = "You must select a value!"; 
-                            JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-                        }else{
-                        	view(event);
-                            close(event);
-                        }
-                        
-					}
-				});
-	    
-	    cancelButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						close(event);
-					}
-				});
-	  
- 		// Adding components in the contentPane 
- 		contentPane.setLayout(null); 
- 		addComponent(contentPane, listPane, 5,5,240,240); 
- 		addComponent(contentPane, new JLabel("Value:"), 365,15,50,25);
- 		addComponent(contentPane, copyButton1, 255,45,100,25);
- 		addComponent(contentPane, textField1, 365,41,100,33);
- 		addComponent(contentPane, setColorsButton, 255,100,100,25);
- 		addComponent(contentPane, viewButton, 365,100,100,25);
- 		addComponent(contentPane, new JLabel("Precision:"), 255,140,75,25);
- 		addComponent(contentPane, precision, 350,140,120,25);
- 		addComponent(contentPane, openNewWindowCheckBox, 275,190,200,20);
- 		addComponent(contentPane,okButton, 255,220,100,25);
- 		addComponent(contentPane,cancelButton, 365,220,100,25);
-	    
-	    this.setSize(485,285);
-	    this.setLocation(200,200);
-	    this.setResizable(false);
-	    this.setAlwaysOnTop(true);
+		copyButton1.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				textField1.setText(addText(panelList));
+			}
+		});
+		
+		setColorsButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				// ColorsPaleteChoserDialog dlg = new
+				// ColorsPaleteChoserDialog((InternalInterfacePostp)intFrame,state);
+				new ColorsPalete32ChooserDialog(intFrame, state);
+			}
+		});
+		
+		viewButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				if(textField1.getText().equals("")){
+					String message = "You must select a value!";
+					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+				}else{
+					view(event);
+				}
+			}
+		});
+		
+		okButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				if(textField1.getText().equals("")){
+					String message = "You must select a value!";
+					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+				}else{
+					view(event);
+					close(event);
+				}
+				
+			}
+		});
+		
+		cancelButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				close(event);
+			}
+		});
+		
+		// Adding components in the contentPane
+		contentPane.setLayout(null);
+		addComponent(contentPane, listPane, 5, 5, 240, 240);
+		addComponent(contentPane, new JLabel("Value:"), 365, 15, 50, 25);
+		addComponent(contentPane, copyButton1, 255, 45, 100, 25);
+		addComponent(contentPane, textField1, 365, 41, 100, 33);
+		addComponent(contentPane, setColorsButton, 255, 100, 100, 25);
+		addComponent(contentPane, viewButton, 365, 100, 100, 25);
+		addComponent(contentPane, new JLabel("Precision:"), 255, 140, 75, 25);
+		addComponent(contentPane, precision, 350, 140, 120, 25);
+		addComponent(contentPane, openNewWindowCheckBox, 275, 190, 200, 20);
+		addComponent(contentPane, okButton, 255, 220, 100, 25);
+		addComponent(contentPane, cancelButton, 365, 220, 100, 25);
+		
+		this.setSize(485, 285);
+		this.setLocation(200, 200);
+		this.setResizable(false);
+		this.setAlwaysOnTop(true);
 		this.setVisible(true);
 		this.repaint();
 		
 	}
 	
 	public String addText(JList list){
-		String text="";
-		for(int i=0;i<list.getSelectedValues().length;i++){
-			text+=((String)list.getSelectedValues()[i]);
+		String text = "";
+		for(int i = 0;i < list.getSelectedValues().length;i++){
+			text += ((String)list.getSelectedValues()[i]);
 		}
 		return text;
 	}
 	
-	/** Add Component Without a Layout Manager (Absolute Positioning) */ 
- 	private void addComponent(Container container,Component c,int x,int y,int width,int height) 
- 	{ 
- 		c.setBounds(x,y,width,height); 
- 		container.add(c); 
- 	} 
-
+	/** Add Component Without a Layout Manager (Absolute Positioning) */
+	private void addComponent(Container container, Component c, int x, int y, int width, int height){
+		c.setBounds(x, y, width, height);
+		container.add(c);
+	}
+	
 	public void close(ActionEvent event){
 		this.dispose();
 	}
 	
 	public void view(ActionEvent event){
-        this.state.setDeformedOn(true);
-        if(this.openNewWindowCheckBox.isSelected()){
-            InternalInterfacePostp intFrame = new InternalInterfacePostp();
-            intFrame.validate();
-            intFrame.setPostpModel(this.postpModel);
-            intFrame.setModel(this.stepPostp);
-            intFrame.setTitle(postpModel.getLabel());
-            this.intFrame.getOwner().addInternalFrame(intFrame);
-            intFrame.toFront();
-            this.state = (PostpViewState)(intFrame).getView().getViewState();
-            this.state.getEdgeViewState().setLineColor(Color.WHITE);
-            this.state.getEdgeViewState().setLineWindth(0.5f);
-            this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
-            this.state.getElementsPlotContoursViewState().setContourOnOff(false);
-            this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
-            this.state.getElementsPlotContoursViewState().setElementsDiscontinuosContoursComputed(true);
-            this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
-            this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
-            this.state.setFracDigits(this.precision.getSelectedIndex());
-            this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-            ((PostpController)(this.intFrame).getView().getController()).width = 2; 
-            (intFrame).getView().getDrawingArea().repaint();    
-        }else{
-        	 this.state = (PostpViewState)(intFrame).getView().getViewState();
-             this.state.getEdgeViewState().setLineColor(Color.WHITE);
-             this.state.getEdgeViewState().setLineWindth(0.5f);
-             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
-             this.state.getElementsPlotContoursViewState().setContourOnOff(false);
-             this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
-             this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
-             this.state.getElementsPlotContoursViewState().setElementsDiscontinuosContoursComputed(true);
-             this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
-             this.state.setFracDigits(this.precision.getSelectedIndex());
-             this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-             ((PostpController)(this.intFrame).getView().getController()).width = 2; 
-             (intFrame).getView().getDrawingArea().repaint();    
-        }
-    }
+		this.state.setDeformedOn(true);
+		if(this.openNewWindowCheckBox.isSelected()){
+			InternalInterfacePostp intFrame = new InternalInterfacePostp();
+			intFrame.validate();
+			intFrame.setPostpModel(this.postpModel);
+			intFrame.setModel(this.stepPostp);
+			intFrame.setTitle(postpModel.getLabel());
+			this.intFrame.getOwner().addInternalFrame(intFrame);
+			intFrame.toFront();
+			this.state = (PostpViewState)(intFrame).getView().getViewState();
+			this.state.getEdgeViewState().setLineColor(Color.WHITE);
+			this.state.getEdgeViewState().setLineWindth(0.5f);
+			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
+			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
+			this.state.getElementsPlotContoursViewState().setElementsDiscontinuosContoursComputed(true);
+			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
+			this.state.setFracDigits(this.precision.getSelectedIndex());
+			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
+			((PostpController)(this.intFrame).getView().getController()).width = 2;
+			(intFrame).getView().getDrawingArea().repaint();
+		}else{
+			this.state = (PostpViewState)(intFrame).getView().getViewState();
+			this.state.getEdgeViewState().setLineColor(Color.WHITE);
+			this.state.getEdgeViewState().setLineWindth(0.5f);
+			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
+			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+			this.state.getElementsPlotContoursViewState().setElementsDiscontinuosContoursComputed(true);
+			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
+			this.state.setFracDigits(this.precision.getSelectedIndex());
+			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
+			((PostpController)(this.intFrame).getView().getController()).width = 2;
+			(intFrame).getView().getDrawingArea().repaint();
+		}
+	}
 	
 	public void showErrMessage(ActionEvent event){
 		JOptionPane.showMessageDialog(this, "Set the X and Y fields at least!", "Error Message", JOptionPane.ERROR_MESSAGE);
@@ -286,15 +282,15 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 	 * The method return the intFrame.
 	 * @return Returns The intFrame.
 	 */
-	public JInternalFrame getIntFrame() {
-	 return intFrame;
+	public JInternalFrame getIntFrame(){
+		return intFrame;
 	}
-
+	
 	/**
 	 * The method set the field intFrame from the parameter intFrame.
 	 * @param intFrame The intFrame to set.
 	 */
-	public void setIntFrame(InternalInterfacePostp intFrame) {
+	public void setIntFrame(InternalInterfacePostp intFrame){
 		this.intFrame = intFrame;
 	}
 	
@@ -302,37 +298,34 @@ public class DiscontinuosElementsContourDialog extends JFrame {
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public PostpModel getPostpModel(){
 		return postpModel;
 	}
-
+	
 	/**
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(PostpModel postpModel){
 		this.postpModel = postpModel;
 	}
-
+	
 	/**
 	 * The method return the stePostp.
 	 * @return Returns The stePostp.
 	 */
-	public StepPostp getStePostp() {
+	public StepPostp getStePostp(){
 		return stepPostp;
 	}
-
+	
 	/**
 	 * The method set the field stePostp from the parameter stePostp.
 	 * @param stePostp The stePostp to set.
 	 */
-	public void setStePostp(StepPostp stePostp) {
+	public void setStePostp(StepPostp stePostp){
 		this.stepPostp = stePostp;
 	}
 	
-//*********************************************************************************************	
-}//end of this class
-
-	
-
+// *********************************************************************************************
+}// end of this class
 

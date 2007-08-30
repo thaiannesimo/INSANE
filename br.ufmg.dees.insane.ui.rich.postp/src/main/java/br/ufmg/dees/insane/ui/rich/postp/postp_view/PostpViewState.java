@@ -43,13 +43,13 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projec
  * @see postp.DrawingArea
  * @since april 2005
  */
-public class PostpViewState extends ViewState implements Serializable {
-
+public class PostpViewState extends ViewState implements Serializable{
+	
 	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-
+	
 	private MeshStateViewState meshStateViewState = new MeshStateViewState();
 	private LoadViewState loadViewState = new LoadViewState();
 	private VertexViewState vertexViewState = new VertexViewState();
@@ -67,205 +67,205 @@ public class PostpViewState extends ViewState implements Serializable {
 	private boolean isGlobalAxisOn = true;
 	private boolean isLocalAxisOn = true;
 	private double rangeWidth = 2.0;
-
-	private Projection projection = new Axonometric(-30,30);
-
+	
+	private Projection projection = new Axonometric(-30, 30);
+	
 	/**
-	 * The class constructor 
+	 * The class constructor
 	 */
-	public PostpViewState() {   
+	public PostpViewState(){
 		super.bgcolor = Color.BLACK;
 		super.gridColor = Color.GRAY;
-		super.setGridIncrements(0.5,0.5);
+		super.setGridIncrements(0.5, 0.5);
 		super.setSnap(true);
 		super.setGrid(true);
 	}
-
+	
 	/**
 	 * The method return the edgeViewState.
 	 * @return Returns The edgeViewState.
 	 */
-	public EdgeViewState getEdgeViewState() {
+	public EdgeViewState getEdgeViewState(){
 		return edgeViewState;
 	}
-
+	
 	/**
 	 * The method set the field edgeViewState from the parameter edgeViewState.
 	 * @param edgeViewState The edgeViewState to set.
 	 */
-	public void setEdgeViewState(EdgeViewState edgeViewState) {
+	public void setEdgeViewState(EdgeViewState edgeViewState){
 		this.edgeViewState = edgeViewState;
 	}
-
+	
 	/**
 	 * The method return the faceViewState.
 	 * @return Returns The faceViewState.
 	 */
-	public FaceViewState getFaceViewState() {
+	public FaceViewState getFaceViewState(){
 		return FaceViewState;
 	}
-
+	
 	/**
 	 * The method set the field FaceViewState from the parameter faceViewState.
 	 * @param faceViewState The faceViewState to set.
 	 */
-	public void setFaceViewState(FaceViewState faceViewState) {
+	public void setFaceViewState(FaceViewState faceViewState){
 		FaceViewState = faceViewState;
 	}
-
+	
 	/**
 	 * The method return the meshStateViewState.
 	 * @return Returns The meshStateViewState.
 	 */
-	public MeshStateViewState getMeshStateViewState() {
+	public MeshStateViewState getMeshStateViewState(){
 		return meshStateViewState;
 	}
-
+	
 	/**
-	 * The method set the field meshStateViewState from the parameter meshStateViewState.
+	 * The method set the field meshStateViewState from the parameter
+	 * meshStateViewState.
 	 * @param meshStateViewState The meshStateViewState to set.
 	 */
-	public void setMeshStateViewState(MeshStateViewState meshStateViewState) {
+	public void setMeshStateViewState(MeshStateViewState meshStateViewState){
 		this.meshStateViewState = meshStateViewState;
 	}
-
+	
 	/**
 	 * The method return the vertexViewState.
 	 * @return Returns The vertexViewState.
 	 */
-	public VertexViewState getVertexViewState() {
+	public VertexViewState getVertexViewState(){
 		return vertexViewState;
 	}
-
+	
 	/**
-	 * The method set the field vertexViewState from the parameter vertexViewState.
+	 * The method set the field vertexViewState from the parameter
+	 * vertexViewState.
 	 * @param vertexViewState The vertexViewState to set.
 	 */
-	public void setVertexViewState(VertexViewState vertexViewState) {
+	public void setVertexViewState(VertexViewState vertexViewState){
 		this.vertexViewState = vertexViewState;
 	}
-
+	
 	/**
 	 * The method return the stepState.
 	 * @return Returns The stepState.
 	 */
-	public StepViewState getStepState() {
+	public StepViewState getStepState(){
 		return stepState;
 	}
-
+	
 	/**
 	 * The method set the field stepState from the parameter stepState.
 	 * @param stepState The stepState to set.
 	 */
-	public void setStepState(StepViewState stepState) {
+	public void setStepState(StepViewState stepState){
 		this.stepState = stepState;
 	}
-
-	public LoadViewState getLoadViewState() {
+	
+	public LoadViewState getLoadViewState(){
 		return loadViewState;
 	}
-
-	public void setLoadViewState(LoadViewState loadViewState) {
+	
+	public void setLoadViewState(LoadViewState loadViewState){
 		this.loadViewState = loadViewState;
 	}
-
-	public boolean isDeformedOn() {
+	
+	public boolean isDeformedOn(){
 		return isDeformedOn;
 	}
-
-	public void setDeformedOn(boolean isDeformedOn) {
+	
+	public void setDeformedOn(boolean isDeformedOn){
 		this.isDeformedOn = isDeformedOn;
 	}
-
-	public boolean isModelExist() {
+	
+	public boolean isModelExist(){
 		return isModelExist;
 	}
-
-	public void setModelExist(boolean isModelExist) {
+	
+	public void setModelExist(boolean isModelExist){
 		this.isModelExist = isModelExist;
 	}
-
-	public Projection getProjection() {
+	
+	public Projection getProjection(){
 		return projection;
 	}
-
-	public void setProjection(Projection projection) {
+	
+	public void setProjection(Projection projection){
 		this.projection = projection;
 	}
-
-	public GaussVertexViewState getGaussVertexViewState() {
+	
+	public GaussVertexViewState getGaussVertexViewState(){
 		return gaussVertexViewState;
 	}
-
-	public void setGaussVertexViewState(GaussVertexViewState gaussVertexViewState) {
+	
+	public void setGaussVertexViewState(GaussVertexViewState gaussVertexViewState){
 		this.gaussVertexViewState = gaussVertexViewState;
 	}
-
-	public SelectionViewState getSelectionViewState() {
+	
+	public SelectionViewState getSelectionViewState(){
 		return selectionViewState;
 	}
-
-	public void setSelectionViewState(SelectionViewState selectionViewState) {
+	
+	public void setSelectionViewState(SelectionViewState selectionViewState){
 		this.selectionViewState = selectionViewState;
 	}
-
-	public void setElementsPlotContoursViewState(ElementsPlotContoursViewState elementsPlotContoursViewState) {
+	
+	public void setElementsPlotContoursViewState(ElementsPlotContoursViewState elementsPlotContoursViewState){
 		this.elementsPlotContoursViewState = elementsPlotContoursViewState;
 	}
-
-	public NodalsPlotContoursViewState getNodalsPlotContoursViewState() {
+	
+	public NodalsPlotContoursViewState getNodalsPlotContoursViewState(){
 		return nodalsPlotContoursViewState;
 	}
-
-	public void setNodalsPlotContoursViewState(
-			NodalsPlotContoursViewState nodalsPlotContoursViewState) {
+	
+	public void setNodalsPlotContoursViewState(NodalsPlotContoursViewState nodalsPlotContoursViewState){
 		this.nodalsPlotContoursViewState = nodalsPlotContoursViewState;
 	}
-
-	public int getFracDigits() {
+	
+	public int getFracDigits(){
 		return fracDigits;
 	}
-
-	public void setFracDigits(int fracDigits) {
+	
+	public void setFracDigits(int fracDigits){
 		this.fracDigits = fracDigits;
 	}
-
-	public ScaleColorsViewState getScaleColorsViewState() {
+	
+	public ScaleColorsViewState getScaleColorsViewState(){
 		return scaleColorsViewState;
 	}
-
-	public void setScaleColorsViewState(ScaleColorsViewState scaleColorsViewState) {
+	
+	public void setScaleColorsViewState(ScaleColorsViewState scaleColorsViewState){
 		this.scaleColorsViewState = scaleColorsViewState;
 	}
-
-	public ElementsPlotContoursViewState getElementsPlotContoursViewState() {
+	
+	public ElementsPlotContoursViewState getElementsPlotContoursViewState(){
 		return elementsPlotContoursViewState;
 	}
-
-	public boolean isGlobalAxisOn() {
+	
+	public boolean isGlobalAxisOn(){
 		return isGlobalAxisOn;
 	}
-
-	public void setGlobalAxisOn(boolean isGlobalAxisOn) {
+	
+	public void setGlobalAxisOn(boolean isGlobalAxisOn){
 		this.isGlobalAxisOn = isGlobalAxisOn;
 	}
-
-	public boolean isLocalAxisOn() {
+	
+	public boolean isLocalAxisOn(){
 		return isLocalAxisOn;
 	}
-
-	public void setLocalAxisOn(boolean isLocalAxisOn) {
+	
+	public void setLocalAxisOn(boolean isLocalAxisOn){
 		this.isLocalAxisOn = isLocalAxisOn;
 	}
-
-	public double getRangeWidth() {
+	
+	public double getRangeWidth(){
 		return rangeWidth;
 	}
-
-	public void setRangeWidth(double rangeWidth) {
+	
+	public void setRangeWidth(double rangeWidth){
 		this.rangeWidth = rangeWidth;
 	}
-
-
-//	*****************************************************************************************  
+	
+// *****************************************************************************************
 }

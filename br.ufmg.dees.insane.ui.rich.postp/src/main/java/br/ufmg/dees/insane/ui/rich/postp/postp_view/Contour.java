@@ -1,4 +1,4 @@
-  /*
+/*
 >  * INSANE - Interactive Structural Analysis Environment
 >  *
 >  * Copyright (C) 2003-2004
@@ -25,44 +25,40 @@
 > 1307, USA.
  *
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.postp_view;
 
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.util.IPoint3d;
 
-public class Contour {
+public class Contour{
 	
-    /** List of IPoint3d of this contours */
+	/** List of IPoint3d of this contours */
 	private LinkedList<IPoint3d> contoursVertices;
-    /** Level of this contours */
-    private int level;
+	/** Level of this contours */
+	private int level;
 	
 	public Contour(int level){
-        this.level = level;
-        this.contoursVertices = new LinkedList<IPoint3d>();
+		this.level = level;
+		this.contoursVertices = new LinkedList<IPoint3d>();
 	}
-
-    public LinkedList<IPoint3d> getContoursVertices() {
-        return contoursVertices;
-    }
-
-    public void setContoursVertices(LinkedList<IPoint3d> contoursVertices) {
-        this.contoursVertices = contoursVertices;
-    }
-
-    public int getLevel() {
-        return level;
-    }
-
-    public void setLevel(int level) {
-        this.level = level;
-    }
-
 	
+	public LinkedList<IPoint3d> getContoursVertices(){
+		return contoursVertices;
+	}
 	
+	public void setContoursVertices(LinkedList<IPoint3d> contoursVertices){
+		this.contoursVertices = contoursVertices;
+	}
 	
+	public int getLevel(){
+		return level;
+	}
 	
+	public void setLevel(int level){
+		this.level = level;
+	}
 	
-//**************************************************************************************************************
-}//end of this class
+// **************************************************************************************************************
+}// end of this class

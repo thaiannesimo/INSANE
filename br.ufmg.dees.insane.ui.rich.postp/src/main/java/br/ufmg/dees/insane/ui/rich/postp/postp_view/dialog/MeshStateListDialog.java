@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
-public class MeshStateListDialog extends JFrame {
+public class MeshStateListDialog extends JFrame{
 	
 	/**   */
 	private static final long serialVersionUID = 1L;
@@ -98,12 +98,13 @@ public class MeshStateListDialog extends JFrame {
 	public MeshStateListDialog(InternalInterfacePostp parent, String[] keys){
 		super("Mesh State");
 		this.intFrame = parent;
-		this.keysList = new String[keys.length+1];
+		this.keysList = new String[keys.length + 1];
 		this.keysList = keys;
-		this.keysList[keysList.length-1] = "";
+		this.keysList[keysList.length - 1] = "";
 		this.state = (PostpViewState)this.intFrame.getView().getViewState();
 		new Thread(new Runnable(){
-			public void run() {
+			
+			public void run(){
 				init();
 			}
 		}).start();
@@ -124,7 +125,7 @@ public class MeshStateListDialog extends JFrame {
 		JPanel listPane = new JPanel();
 		
 		panelList = new JList(keysList);
-		panelList.setSize(100,100);
+		panelList.setSize(100, 100);
 		panelList.setBackground(Color.BLACK);
 		panelList.setForeground(Color.GREEN);
 		panelList.setVisibleRowCount(5);
@@ -147,161 +148,161 @@ public class MeshStateListDialog extends JFrame {
 		textField1.setBackground(Color.BLACK);
 		textField1.setForeground(Color.GREEN);
 		textField1.setEditable(false);
-		textField1.setPreferredSize(new Dimension(150,20));
+		textField1.setPreferredSize(new Dimension(150, 20));
 		textField2 = new JTextField();
 		textField2.setBackground(Color.BLACK);
 		textField2.setForeground(Color.GREEN);
 		textField2.setEditable(false);
-		textField2.setPreferredSize(new Dimension(150,20));
+		textField2.setPreferredSize(new Dimension(150, 20));
 		textField3 = new JTextField();
 		textField3.setBackground(Color.BLACK);
 		textField3.setForeground(Color.GREEN);
 		textField3.setEditable(false);
-		textField3.setPreferredSize(new Dimension(150,20));
+		textField3.setPreferredSize(new Dimension(150, 20));
 		label1 = new JLabel("      X:  ");
 		label2 = new JLabel("      Y:  ");
 		label3 = new JLabel("      Z:  ");
 		
-		//adicionando scroll 
+		// adicionando scroll
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(listPane,0,0,4,6);
-		//adicionando espaço vertical entre scroll e os buttons
+		addComponent(listPane, 0, 0, 4, 6);
+		// adicionando espaço vertical entre scroll e os buttons
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("   "),0,5,1,6);
-		//adicionando copyButton1 
+		addComponent(new JLabel("   "), 0, 5, 1, 6);
+		// adicionando copyButton1
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(copyButton1,0,6,1,1);
-		//adicionando espaços 
+		addComponent(copyButton1, 0, 6, 1, 1);
+		// adicionando espaços
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("   "),1,6,1,1);
-		//adicionando copyButton2 
+		addComponent(new JLabel("   "), 1, 6, 1, 1);
+		// adicionando copyButton2
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(copyButton2,2,6,1,1);
-		//adicionando espaços 
+		addComponent(copyButton2, 2, 6, 1, 1);
+		// adicionando espaços
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("   "),3,6,1,1);
-		//adicionando copyButton3
+		addComponent(new JLabel("   "), 3, 6, 1, 1);
+		// adicionando copyButton3
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(copyButton3,4,6,1,1);
-		//adicionando label1 
+		addComponent(copyButton3, 4, 6, 1, 1);
+		// adicionando label1
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(label1,0,7,1,1);
-		//adicionando label2 
+		addComponent(label1, 0, 7, 1, 1);
+		// adicionando label2
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(label2,2,7,1,1);
-		//adicionando label3 
+		addComponent(label2, 2, 7, 1, 1);
+		// adicionando label3
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(label3,4,7,1,1);
-		//adicionando textField1 
+		addComponent(label3, 4, 7, 1, 1);
+		// adicionando textField1
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(textField1,0,8,3,1);
-		//adicionando espaços 
+		addComponent(textField1, 0, 8, 3, 1);
+		// adicionando espaços
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("  "),1,8,1,1);
-		//adicionando textField2 
+		addComponent(new JLabel("  "), 1, 8, 1, 1);
+		// adicionando textField2
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(textField2,2,8,3,1);
-		//adicionando espaços 
+		addComponent(textField2, 2, 8, 3, 1);
+		// adicionando espaços
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("  "),3,8,1,1);
-		//adicionando textField3 
+		addComponent(new JLabel("  "), 3, 8, 1, 1);
+		// adicionando textField3
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(textField3,4,8,3,1);
-		//adicionando espaços 
+		addComponent(textField3, 4, 8, 3, 1);
+		// adicionando espaços
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("  "),7,0,1,2);
+		addComponent(new JLabel("  "), 7, 0, 1, 2);
 		
-		//adicionando checkBox 
+		// adicionando checkBox
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(openNewWindowCheckBox,8,0,2,1);
-		//adicionando espaços 
+		addComponent(openNewWindowCheckBox, 8, 0, 2, 1);
+		// adicionando espaços
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("  "),9,0,1,1);
-		//adicionando JLabel Scales Settings 
+		addComponent(new JLabel("  "), 9, 0, 1, 1);
+		// adicionando JLabel Scales Settings
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("  Scales Settings: "),10,0,1,1);
-		//adicionando setScalesButton 
+		addComponent(new JLabel("  Scales Settings: "), 10, 0, 1, 1);
+		// adicionando setScalesButton
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(setScalesButton,10,1,1,1);
-		//adicionando espaços 
+		addComponent(setScalesButton, 10, 1, 1, 1);
+		// adicionando espaços
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("  View Mesh State: "),10,2,1,1);
-		//adicionando viewButton 
+		addComponent(new JLabel("  View Mesh State: "), 10, 2, 1, 1);
+		// adicionando viewButton
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(viewButton,10,3,1,1);
-		//adicionando espaços 
+		addComponent(viewButton, 10, 3, 1, 1);
+		// adicionando espaços
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("  "),10,4,1,1);
+		addComponent(new JLabel("  "), 10, 4, 1, 1);
 		
-		//adicionando espaços 
+		// adicionando espaços
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("  "),10,5,1,1);
-		//adicionando okButton 
+		addComponent(new JLabel("  "), 10, 5, 1, 1);
+		// adicionando okButton
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(okButton,10,8,1,1);
-		//adicionando espaços 
+		addComponent(okButton, 10, 8, 1, 1);
+		// adicionando espaços
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("   "),10,8,1,1);
-		//adicionando cancelButton 
+		addComponent(new JLabel("   "), 10, 8, 1, 1);
+		// adicionando cancelButton
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(cancelButton,10,9,1,1);
+		addComponent(cancelButton, 10, 9, 1, 1);
 		
-		copyButton1.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						textField1.setText(addText(panelList));
-					}
-				});
+		copyButton1.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				textField1.setText(addText(panelList));
+			}
+		});
 		
-		copyButton2.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						textField2.setText(addText(panelList));
-					}
-				});
+		copyButton2.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				textField2.setText(addText(panelList));
+			}
+		});
 		
-		copyButton3.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						textField3.setText(addText(panelList));
-					}
-				});
+		copyButton3.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				textField3.setText(addText(panelList));
+			}
+		});
 		
-		setScalesButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						new MeshStateScalesDialog((InsaneInterface)intFrame.getOwner(),state);
-					}
-				});
+		setScalesButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				new MeshStateScalesDialog((InsaneInterface)intFrame.getOwner(), state);
+			}
+		});
 		
-		viewButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						View(event);
-					}
-				});
+		viewButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				View(event);
+			}
+		});
 		
-		okButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						//if(textField1.getText().equals("")||textField2.getText().equals("")){
-						//		showErrMessage(event);
-						//	}else{
-						approvedPerform();
-						Close(event);
-						//	}
-					}
-				});
+		okButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				// if(textField1.getText().equals("")||textField2.getText().equals("")){
+				// showErrMessage(event);
+				// }else{
+				approvedPerform();
+				Close(event);
+				// }
+			}
+		});
 		
-		cancelButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						Close(event);
-					}
-				});
+		cancelButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				Close(event);
+			}
+		});
 		
-		this.setSize(675,250);
-		this.setLocation(200,200);
+		this.setSize(675, 250);
+		this.setLocation(200, 200);
 		this.setAlwaysOnTop(true);
 		this.setVisible(true);
 		this.repaint();
@@ -309,15 +310,14 @@ public class MeshStateListDialog extends JFrame {
 	}
 	
 	public String addText(JList list){
-		String text="";
+		String text = "";
 		
-		for(int i=0;i<list.getSelectedValues().length;i++){
-			text+=((String)list.getSelectedValues()[i]);
+		for(int i = 0;i < list.getSelectedValues().length;i++){
+			text += ((String)list.getSelectedValues()[i]);
 		}
 		
 		return text;
 	}
-	
 	
 	private void addComponent(Component component, int row, int column, int width, int height){
 		constraints.gridx = column;
@@ -328,7 +328,6 @@ public class MeshStateListDialog extends JFrame {
 		
 		layout.setConstraints(component, constraints);
 		container.add(component);
-		
 		
 	}
 	
@@ -344,7 +343,7 @@ public class MeshStateListDialog extends JFrame {
 		this.state.getMeshStateViewState().setZKey(this.textField3.getText());
 		this.intFrame.getView().getController().compose();
 		this.intFrame.getView().getDrawingArea().repaint();
-		//	((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).setMeshStateCheckBoxes();
+		// ((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).setMeshStateCheckBoxes();
 	}
 	
 	public void showErrMessage(ActionEvent event){
@@ -376,14 +375,14 @@ public class MeshStateListDialog extends JFrame {
 			this.intFrame.getView().getController().compose();
 			this.intFrame.getView().getDrawingArea().repaint();
 		}
-		//((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).setMeshStateCheckBoxes();
+		// ((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).setMeshStateCheckBoxes();
 	}
 	
 	/**
 	 * The method return the intFrame.
 	 * @return Returns The intFrame.
 	 */
-	public JInternalFrame getIntFrame() {
+	public JInternalFrame getIntFrame(){
 		return intFrame;
 	}
 	
@@ -391,7 +390,7 @@ public class MeshStateListDialog extends JFrame {
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public PostpModel getPostpModel(){
 		return postpModel;
 	}
 	
@@ -399,7 +398,7 @@ public class MeshStateListDialog extends JFrame {
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(PostpModel postpModel){
 		this.postpModel = postpModel;
 	}
 	
@@ -407,7 +406,7 @@ public class MeshStateListDialog extends JFrame {
 	 * The method return the stePostp.
 	 * @return Returns The stePostp.
 	 */
-	public StepPostp getStePostp() {
+	public StepPostp getStePostp(){
 		return stepPostp;
 	}
 	
@@ -415,14 +414,8 @@ public class MeshStateListDialog extends JFrame {
 	 * The method set the field stePostp from the parameter stePostp.
 	 * @param stePostp The stePostp to set.
 	 */
-	public void setStePostp(StepPostp stePostp) {
+	public void setStePostp(StepPostp stePostp){
 		this.stepPostp = stePostp;
 	}
 	
-	
-	
 }
-
-
-
-

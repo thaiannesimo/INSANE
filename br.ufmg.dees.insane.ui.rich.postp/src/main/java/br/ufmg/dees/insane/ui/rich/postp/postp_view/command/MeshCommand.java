@@ -34,37 +34,36 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
  * @author Penna, Samuel & Pitangueira, Roque
  * @since January 2005
  */
-public class MeshCommand implements Command {
-
+public class MeshCommand implements Command{
+	
 	private InternalInterfacePostp parent;
-
+	
 	/** Creates new GridCommand */
-	public MeshCommand(InternalInterfacePostp parent) {
+	public MeshCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-	public synchronized void execute() {
-
-		if (((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().isMeshOnOff()) {
+	
+	public synchronized void execute(){
+		
+		if(((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().isMeshOnOff()){
 			((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().setMeshOnOff(false);
 			parent.getView().getDrawingArea().setRepainting(false);
-		} else {
+		}else{
 			((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().setMeshOnOff(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}
-		parent.getView().getDrawingArea().repaint();    
+		parent.getView().getDrawingArea().repaint();
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

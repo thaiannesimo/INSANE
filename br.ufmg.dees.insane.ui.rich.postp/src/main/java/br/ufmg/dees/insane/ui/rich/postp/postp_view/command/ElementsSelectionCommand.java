@@ -36,51 +36,50 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
  * @author Penna, Samuel & Pitangueira, Roque
  * @since January 2005
  */
-public class ElementsSelectionCommand implements Command {
+public class ElementsSelectionCommand implements Command{
 	
-    private InternalInterfacePostp parent;
-    private PostpViewState state;
-    
-    /** Creates new GridCommand */
-    public ElementsSelectionCommand(InternalInterfacePostp parent) {
-        this.parent = parent;
-    }
-    
-    public ElementsSelectionCommand() {
-       
-    }
-    
-    public void execute() {
-    	Color c = new Color(238,238,238);
-        this.state = (PostpViewState)(parent.getView().getViewState());
-       if(this.state.getSelectionViewState().isElementsSelected()){
-    	   this.state.getSelectionViewState().setElementsSelected(false);
-    	   InternalInterfacePostp.getElementSelectionButton().setBackground(c);
-       }else{
-    	   this.state.getSelectionViewState().setElementsSelected(true); 
-    	   InternalInterfacePostp.getElementSelectionButton().setBackground(Color.cyan);
-    	   
-       }
-       
-    }
-    
-    public void undo() {
-    }
+	private InternalInterfacePostp parent;
+	private PostpViewState state;
 	
-    public void redo() {
-    }
-
-	public InternalInterfacePostp getParent() {
-		return parent;
-	}
-
-	public void setParent(InternalInterfacePostp parent) {
+	/** Creates new GridCommand */
+	public ElementsSelectionCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-//*****************************************************************************
+	
+	public ElementsSelectionCommand(){
+		
+	}
+	
+	public void execute(){
+		Color c = new Color(238, 238, 238);
+		this.state = (PostpViewState)(parent.getView().getViewState());
+		if(this.state.getSelectionViewState().isElementsSelected()){
+			this.state.getSelectionViewState().setElementsSelected(false);
+			InternalInterfacePostp.getElementSelectionButton().setBackground(c);
+		}else{
+			this.state.getSelectionViewState().setElementsSelected(true);
+			InternalInterfacePostp.getElementSelectionButton().setBackground(Color.cyan);
+			
+		}
+		
+	}
+	
+	public void undo(){
+	}
+	
+	public void redo(){
+	}
+	
+	public InternalInterfacePostp getParent(){
+		return parent;
+	}
+	
+	public void setParent(InternalInterfacePostp parent){
+		this.parent = parent;
+	}
+	
+// *****************************************************************************
 }

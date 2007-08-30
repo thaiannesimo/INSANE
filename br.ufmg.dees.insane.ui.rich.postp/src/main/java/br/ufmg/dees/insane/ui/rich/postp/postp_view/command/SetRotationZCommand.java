@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import javax.swing.JInternalFrame;
@@ -39,61 +40,61 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class SetRotationZCommand implements Command {
-
+public class SetRotationZCommand implements Command{
+	
 	private InternalInterfacePostp parent;
 	private RotationInZ rotation;
-
+	
 	/**
 	 * @see gui.command.Command#execute()
 	 * @param parent The JFrame parent.
 	 */
-	public SetRotationZCommand(JInternalFrame parent) {
+	public SetRotationZCommand(JInternalFrame parent){
 		this.parent = (InternalInterfacePostp)parent;
 	}
-
-	public SetRotationZCommand() {
+	
+	public SetRotationZCommand(){
 	}
-
-	public void execute() {
+	
+	public void execute(){
 		PostpController controller = ((PostpController)parent.getView().getController());
-
+		
 		double t1 = controller.getBarycenter().getCoords().x;
 		double t2 = controller.getBarycenter().getCoords().y;
 		double t3 = controller.getBarycenter().getCoords().z;
-
-		Translation translation1 = new Translation(-t1,-t2,-t3);
+		
+		Translation translation1 = new Translation(-t1, -t2, -t3);
 		this.rotation = new RotationInZ(InternalInterfacePostp.getSetAngleStepField().getValue());
-		Translation	translation2 = new Translation(t1,t2,t3);
-
+		Translation translation2 = new Translation(t1, t2, t3);
+		
 		((PostpViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);
 		((PostpViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(rotation);
 		((PostpViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation2);
-
+		
 		parent.getView().getController().compose();
-		//parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());
+		// parent.getView().getDrawingArea().setZoom(((PostpViewState)parent.getView().getViewState()).getLimits());
 		parent.getView().getDrawingArea().repaint();
 	}
-
+	
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
-	public void undo() {
+	public void undo(){
 	}
-
+	
 	/**
 	 * Impossible to redo - Not implemented.
 	 */
-	public void redo() {
+	public void redo(){
 	}
-
-	public InternalInterfacePostp getParent() {
+	
+	public InternalInterfacePostp getParent(){
 		return parent;
 	}
-
-	public void setParent(InternalInterfacePostp parent) {
+	
+	public void setParent(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

@@ -42,111 +42,111 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.AddGraphicDialog;
 
-public class GraphicCommand implements Command {
-
+public class GraphicCommand implements Command{
+	
 	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
 	private ViewState vs;
-
+	
 	/** Creates new MeshStateListCommand */
-	public GraphicCommand(InternalInterfacePostp parent) {
+	public GraphicCommand(InternalInterfacePostp parent){
 		this.intFrame = parent;
 	}
-
-	public void execute() {
-		if(this.intFrame!=null){
+	
+	public void execute(){
+		if(this.intFrame != null){
 			ArrayList<String> keys = new ArrayList<String>();
 			this.vs = this.intFrame.getView().getViewState();
 			this.model = this.intFrame.getModel();
 			this.postpModel = this.intFrame.getPostpModel();
-			for(int i =0;i<(this.model.getGeoPostpModelList().get(0)).getPoints().size();i++){
+			for(int i = 0;i < (this.model.getGeoPostpModelList().get(0)).getPoints().size();i++){
 				PointModel p = (this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
-				for(int j=0;j<p.getKeys().size();j++){
+				for(int j = 0;j < p.getKeys().size();j++){
 					String key = (p).getKeys().get(j);
-					if(p.getValue(key)instanceof Double){
-						//add the keys if only the keys wasn't add yet.
-						if(!this.checkKey(keys,key)){
+					if(p.getValue(key) instanceof Double){
+						// add the keys if only the keys wasn't add yet.
+						if(!this.checkKey(keys, key)){
 							keys.add(key);
 						}
 					}
 				}
 			}
-			String[] keysString = new String[keys.size()+1];
-			for(int k=0;k<keys.size();k++){
-				keysString[k]=keys.get(k);
+			String[] keysString = new String[keys.size() + 1];
+			for(int k = 0;k < keys.size();k++){
+				keysString[k] = keys.get(k);
 			}
-			keysString[keys.size()]="FinalLoadFactor";
-
+			keysString[keys.size()] = "FinalLoadFactor";
+			
 			this.vs = this.intFrame.getView().getViewState();
-
+			
 			ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
-
+			
 			ArrayList<Vertex> selection = new ArrayList<Vertex>();
-			for(int i=0;i<aux.size();i++){
-				if(aux.get(i) instanceof Vertex) {
+			for(int i = 0;i < aux.size();i++){
+				if(aux.get(i) instanceof Vertex){
 					selection.add((Vertex)aux.get(i));
 				}
 			}
-			AddGraphicDialog dlg = new AddGraphicDialog(this.intFrame,this.vs);
+			AddGraphicDialog dlg = new AddGraphicDialog(this.intFrame, this.vs);
 			dlg.setPostpModel(this.postpModel);
 			dlg.setKeysValues(keysString);
 			dlg.setSelection(selection);
 			dlg.init();
-
+			
 		}else{
 			String message = "Select a Frame!";
 			JOptionPane.showMessageDialog(this.intFrame.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
-
+		
 	}
-
-	public boolean checkKey(ArrayList<String> list,String s){
-		for(int i=0;i<list.size();i++){
+	
+	public boolean checkKey(ArrayList<String> list, String s){
+		for(int i = 0;i < list.size();i++){
 			if((list.get(i)).equals(s)){
 				return true;
 			}
 		}
 		return false;
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
+	
 	/**
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public StepPostp getModel(){
 		return model;
 	}
-
+	
 	/**
 	 * The method set the field model from the parameter model.
 	 * @param model The model to set.
 	 */
-	public void setModel(StepPostp model) {
+	public void setModel(StepPostp model){
 		this.model = model;
 	}
-
+	
 	/**
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public PostpModel getPostpModel(){
 		return postpModel;
 	}
-
+	
 	/**
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(PostpModel postpModel){
 		this.postpModel = postpModel;
 	}
-
-//	*************************************************************************************************************
+	
+// *************************************************************************************************************
 }

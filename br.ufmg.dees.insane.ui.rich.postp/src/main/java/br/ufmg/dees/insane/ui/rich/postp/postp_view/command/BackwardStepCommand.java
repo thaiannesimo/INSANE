@@ -42,55 +42,54 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
  * @author Penna, Samuel & Pitangueira, Roque
  * @since January 2005
  */
-public class BackwardStepCommand implements Command {
-
+public class BackwardStepCommand implements Command{
+	
 	private InternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private ArrayList<String> steps;
-
+	
 	/** Creates new GridCommand */
-	public BackwardStepCommand(JInternalFrame parent) {
+	public BackwardStepCommand(JInternalFrame parent){
 		this.parent = (InternalInterfacePostp)parent;
 	}
-
+	
 	/** Creates new GridCommand */
-	public BackwardStepCommand() {
-
+	public BackwardStepCommand(){
+		
 	}
-
-	public void execute() {
-
+	
+	public void execute(){
+		
 		if(((PostpViewState)this.parent.getView().getViewState()).isDeformedOn()){
 			if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
-				StepPostp current = (this.parent.getModel()); 
+				StepPostp current = (this.parent.getModel());
 				int index = this.parent.getPostpModel().getStepList().indexOf(current);
 				int cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
-				if(cont==1){
-					index = this.parent.getPostpModel().getStepList().size()-1;
+				if(cont == 1){
+					index = this.parent.getPostpModel().getStepList().size() - 1;
 					cont = this.parent.getPostpModel().getStepList().size();
 					InternalInterfacePostp.getCurrentStepField().setValue(cont);
 					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
 				}else{
-					cont-=1;
+					cont -= 1;
 					InternalInterfacePostp.getCurrentStepField().setValue(cont);
-					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index-1)));
+					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index - 1)));
 				}
-
+				
 			}else if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
-				//Funcionando somente para postpXML
-
-				steps =((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
+				// Funcionando somente para postpXML
+				
+				steps = ((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
 				int currentStep = (int)InternalInterfacePostp.getCurrentStepField().getValue();
-				if(currentStep==1){
+				if(currentStep == 1){
 					currentStep = steps.size();
 					InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 					PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-					p.fillInsaneFromFile(steps.get(currentStep-1));
+					p.fillInsaneFromFile(steps.get(currentStep - 1));
 					stepPostp = new StepPostp();
 					stepPostp = p.getStep();
 					postpModel = new PostpModel();
@@ -102,7 +101,7 @@ public class BackwardStepCommand implements Command {
 					currentStep--;
 					InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 					PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-					p.fillInsaneFromFile(steps.get(currentStep-1));
+					p.fillInsaneFromFile(steps.get(currentStep - 1));
 					stepPostp = new StepPostp();
 					stepPostp = p.getStep();
 					postpModel = new PostpModel();
@@ -112,29 +111,28 @@ public class BackwardStepCommand implements Command {
 					parent.toFront();
 				}
 			}
-
+			
 			this.parent.getView().getDrawingArea().repaint();
 		}else{
 			String message = "You must set Deformed shape!";
 			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
-
+		
 	}
-
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-	public InternalInterfacePostp getParent() {
+	
+	public InternalInterfacePostp getParent(){
 		return parent;
 	}
-
-	public void setParent(InternalInterfacePostp parent) {
+	
+	public void setParent(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

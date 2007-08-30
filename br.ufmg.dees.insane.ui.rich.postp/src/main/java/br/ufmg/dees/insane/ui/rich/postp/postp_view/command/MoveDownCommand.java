@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import java.awt.geom.Rectangle2D;
@@ -31,61 +32,63 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
- * This class is a implementation of the interface Command.
- * its unabled to undo or redo.
- * its "execute" method simple closes the current model and
- * exits the system by calling <pre>System.exit(0);</pre>
- *
+ * This class is a implementation of the interface Command. its unabled to undo
+ * or redo. its "execute" method simple closes the current model and exits the
+ * system by calling
+ * 
+ * <pre>
+ * System.exit(0);
+ * </pre>
+ * 
  * @author Penna, Samuel & Pitangueira, Roque
  * @see gui.command.Command
  */
-public class MoveDownCommand implements Command {
-
+public class MoveDownCommand implements Command{
+	
 	private InternalInterfacePostp parent;
-
+	
 	/**
 	 * Creates new ExitCommand
-	 *
 	 * @see gui.command.Command#execute()
 	 * @param parent The JFrame parent.
 	 */
-	public MoveDownCommand(InternalInterfacePostp parent) {
+	public MoveDownCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-	public MoveDownCommand() {
+	
+	public MoveDownCommand(){
 	}
-
+	
 	/**
 	 * Closes the model and exits the system.
 	 */
-	public void execute() {
+	public void execute(){
 		double tv = -InternalInterfacePostp.getSetMoveStepField().getValue();
 		Rectangle2D.Double ret = parent.getView().getViewState().getLimits();
-		parent.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX(),ret.getY()-tv,ret.getWidth(),ret.getHeight()-tv));
-		parent.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX(),ret.getY()-tv,ret.getWidth(),ret.getHeight()-tv));
+		parent.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX(), ret.getY() - tv, ret.getWidth(), ret.getHeight() - tv));
+		parent.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX(), ret.getY() - tv, ret.getWidth(), ret.getHeight() - tv));
 		parent.getView().getDrawingArea().repaint();
 	}
-
+	
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
-	public void undo() {
+	public void undo(){
 	}
-
+	
 	/**
 	 * Impossible to redo - Not implemented.
 	 */
-	public void redo() {
+	public void redo(){
 	}
-
-	public InternalInterfacePostp getParent() {
+	
+	public InternalInterfacePostp getParent(){
 		return parent;
 	}
-
-	public void setParent(InternalInterfacePostp parent) {
+	
+	public void setParent(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

@@ -37,50 +37,49 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 
 /**
  * A class representing the state of the model.
- * @author	Penna, Samuel & Pitangueira, Roque
- * @since   april 2005
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since april 2005
  */
-public class ScaleColorsViewState extends ViewState implements Serializable {
-
-    /**   */
+public class ScaleColorsViewState extends ViewState implements Serializable{
+	
+	/**   */
 	private static final long serialVersionUID = 1L;
-
-    private boolean isScaleContoursOnOff = false;
-    
-    private boolean isBackgroundOnOff = true;
-    
-    private boolean isBoundaryOnOff = true;
-    
-    private boolean isScaleLocation = false;
-    
-    private boolean isInfoLocation = false;
-    
-    private boolean isTransparent = false;
-    
-    private String palette = "BWR32Colors";
-    
-    private String scalePosition = "Bottom";
-    
-    private String infoPosition = "BR4";
-    
-    private int scaleLocationX = 1;
-    
-    private int scaleLocationY = 1;
-    
-    private int infoLocationX = 1;
-    
-    private int infoLocationY = 1;
-    
-    /**
-     * The class constructor 
-     */
-    public ScaleColorsViewState() {   
-    	
-    	
-    }
-
-	public LinkedList<Color> getColorsPalette() {
-        LinkedList<Color> colorsPalette = new LinkedList<Color>();
+	
+	private boolean isScaleContoursOnOff = false;
+	
+	private boolean isBackgroundOnOff = true;
+	
+	private boolean isBoundaryOnOff = true;
+	
+	private boolean isScaleLocation = false;
+	
+	private boolean isInfoLocation = false;
+	
+	private boolean isTransparent = false;
+	
+	private String palette = "BWR32Colors";
+	
+	private String scalePosition = "Bottom";
+	
+	private String infoPosition = "BR4";
+	
+	private int scaleLocationX = 1;
+	
+	private int scaleLocationY = 1;
+	
+	private int infoLocationX = 1;
+	
+	private int infoLocationY = 1;
+	
+	/**
+	 * The class constructor
+	 */
+	public ScaleColorsViewState(){
+		
+	}
+	
+	public LinkedList<Color> getColorsPalette(){
+		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		if(palette.equals("BWR32Colors")){
 			if(isTransparent){
 				colorsPalette = ColorsPalette.colorsPaletteBWR32Trans();
@@ -125,114 +124,110 @@ public class ScaleColorsViewState extends ViewState implements Serializable {
 		}
 		return colorsPalette;
 	}
-
 	
-
-    public String getPalette() {
-        return palette;
-    }
-
-    public void setPalette(String palette) {
-        this.palette = palette;
-    }
-
-	public boolean isScaleContoursOnOff() {
+	public String getPalette(){
+		return palette;
+	}
+	
+	public void setPalette(String palette){
+		this.palette = palette;
+	}
+	
+	public boolean isScaleContoursOnOff(){
 		return isScaleContoursOnOff;
 	}
-
-	public void setScaleContoursOnOff(boolean isScaleContoursOnOff) {
+	
+	public void setScaleContoursOnOff(boolean isScaleContoursOnOff){
 		this.isScaleContoursOnOff = isScaleContoursOnOff;
 	}
-
-	public String getScalePosition() {
+	
+	public String getScalePosition(){
 		return scalePosition;
 	}
-
-	public void setScalePosition(String scalePosition) {
+	
+	public void setScalePosition(String scalePosition){
 		this.scalePosition = scalePosition;
 	}
-
-	public String getInfoPosition() {
+	
+	public String getInfoPosition(){
 		return infoPosition;
 	}
-
-	public void setInfoPosition(String infoPosition) {
+	
+	public void setInfoPosition(String infoPosition){
 		this.infoPosition = infoPosition;
 	}
-
-	public int getScaleLocationX() {
+	
+	public int getScaleLocationX(){
 		return scaleLocationX;
 	}
-
-	public void setScaleLocationX(int scaleLocationX) {
+	
+	public void setScaleLocationX(int scaleLocationX){
 		this.scaleLocationX = scaleLocationX;
 	}
-
-	public int getInfoLocationX() {
+	
+	public int getInfoLocationX(){
 		return infoLocationX;
 	}
-
-	public void setInfoLocationX(int infoLocationX) {
+	
+	public void setInfoLocationX(int infoLocationX){
 		this.infoLocationX = infoLocationX;
 	}
-
-	public int getInfoLocationY() {
+	
+	public int getInfoLocationY(){
 		return infoLocationY;
 	}
-
-	public void setInfoLocationY(int infoLocationY) {
+	
+	public void setInfoLocationY(int infoLocationY){
 		this.infoLocationY = infoLocationY;
 	}
-
-	public int getScaleLocationY() {
+	
+	public int getScaleLocationY(){
 		return scaleLocationY;
 	}
-
-	public void setScaleLocationY(int scaleLocationY) {
+	
+	public void setScaleLocationY(int scaleLocationY){
 		this.scaleLocationY = scaleLocationY;
 	}
-
-	public boolean isBackgroundOnOff() {
+	
+	public boolean isBackgroundOnOff(){
 		return isBackgroundOnOff;
 	}
-
-	public void setBackgroundOnOff(boolean isBackground) {
+	
+	public void setBackgroundOnOff(boolean isBackground){
 		this.isBackgroundOnOff = isBackground;
 	}
-
-	public boolean isBoundaryOnOff() {
+	
+	public boolean isBoundaryOnOff(){
 		return isBoundaryOnOff;
 	}
-
-	public void setBoundaryOnOff(boolean isBoundaryOnOff) {
+	
+	public void setBoundaryOnOff(boolean isBoundaryOnOff){
 		this.isBoundaryOnOff = isBoundaryOnOff;
 	}
-
-	public boolean isInfoLocation() {
+	
+	public boolean isInfoLocation(){
 		return isInfoLocation;
 	}
-
-	public void setInfoLocation(boolean isInfoLocation) {
+	
+	public void setInfoLocation(boolean isInfoLocation){
 		this.isInfoLocation = isInfoLocation;
 	}
-
-	public boolean isScaleLocation() {
+	
+	public boolean isScaleLocation(){
 		return isScaleLocation;
 	}
-
-	public void setScaleLocation(boolean isScaleLocation) {
+	
+	public void setScaleLocation(boolean isScaleLocation){
 		this.isScaleLocation = isScaleLocation;
 	}
-
-	public boolean isTransparent() {
+	
+	public boolean isTransparent(){
 		return isTransparent;
 	}
-
-	public void setTransparent(boolean isTransparent) {
+	
+	public void setTransparent(boolean isTransparent){
 		this.isTransparent = isTransparent;
 	}
-
 	
-    
-//**********************************************************************************************
-}//end of this class
+// **********************************************************************************************
+}// end of this class

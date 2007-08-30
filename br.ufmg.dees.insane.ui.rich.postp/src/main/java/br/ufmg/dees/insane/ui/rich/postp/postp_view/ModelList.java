@@ -32,20 +32,18 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view;
 import java.io.Serializable;
 import java.util.HashMap;
 
-
 /**
  * The class represents a StepList, that is composed of many steps
  * @author Samuel Silva Penna
  * @since 13/06/2006
  */
 public class ModelList implements Serializable{
-
+	
 	/**   */
 	private static final long serialVersionUID = 1L;
- 
-	/** The list of steps */
-	public static HashMap<String, Object> modelList = new HashMap<String, Object>();
 	
-
-//******************************************************************************************
-}//end of this class
+	/** The list of steps */
+	public static HashMap<String,Object> modelList = new HashMap<String,Object>();
+	
+// ******************************************************************************************
+}// end of this class

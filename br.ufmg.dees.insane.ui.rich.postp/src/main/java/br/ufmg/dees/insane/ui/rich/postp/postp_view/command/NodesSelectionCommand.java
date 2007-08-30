@@ -36,51 +36,50 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
  * @author Penna, Samuel & Pitangueira, Roque
  * @since January 2004
  */
-public class NodesSelectionCommand implements Command {
-
+public class NodesSelectionCommand implements Command{
+	
 	private InternalInterfacePostp parent;
 	private PostpViewState state;
-
+	
 	/** Creates new GridCommand */
-	public NodesSelectionCommand(InternalInterfacePostp parent) {
+	public NodesSelectionCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
+	
 	/** Creates new GridCommand */
-	public NodesSelectionCommand() {
-
+	public NodesSelectionCommand(){
+		
 	}
-
-	public void execute() {
-		Color c = new Color(238,238,238);
+	
+	public void execute(){
+		Color c = new Color(238, 238, 238);
 		this.state = (PostpViewState)(parent.getView().getViewState());
 		if(this.state.getSelectionViewState().isNodesSelected()){
-			this.state.getSelectionViewState().setNodesSelected(false); 
+			this.state.getSelectionViewState().setNodesSelected(false);
 			InternalInterfacePostp.getNodalSelectionButton().setBackground(c);
 		}else{
-			this.state.getSelectionViewState().setNodesSelected(true); 
+			this.state.getSelectionViewState().setNodesSelected(true);
 			InternalInterfacePostp.getNodalSelectionButton().setBackground(Color.cyan);
 		}
-
+		
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-	public InternalInterfacePostp getParent() {
+	
+	public InternalInterfacePostp getParent(){
 		return parent;
 	}
-
-	public void setParent(InternalInterfacePostp parent) {
+	
+	public void setParent(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

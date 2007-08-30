@@ -1,3 +1,4 @@
+
 package br.ufmg.dees.insane.ui.rich.postp;
 
 import java.awt.BorderLayout;
@@ -26,12 +27,12 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpView;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 public class InternalPostp extends InsaneInternalInterface{
-
+	
 	/**
 	 *
 	 */
 	private static final long serialVersionUID = 1L;
-
+	
 	private PostpView view = new PostpView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private ParserHalfEdge parser;
@@ -40,58 +41,59 @@ public class InternalPostp extends InsaneInternalInterface{
 	private StepPostp stepPostp;
 	private JPanel drawArea = new JPanel();
 	private NumberFormat numberFormat;
-
+	
 	/**
 	 * The Constructor: construct this internal inteface
 	 */
 	public InternalPostp(){
 		try{
 			init();
-		}catch(Exception e) {
+		}catch(Exception e){
 			e.printStackTrace();
 		}
 	}
-
+	
 	/**
-	 *  It's called by the constructor. <br>
-	 *  Sets Panels, components and provides a window listener.
+	 * It's called by the constructor. <br>
+	 * Sets Panels, components and provides a window listener.
 	 */
-	private void init() throws Exception {
+	private void init() throws Exception{
 		setUpFormat();
 		this.setTitle("INSANE POSTP " + this.getProperties().getVersion());
 		this.setFonts();
-		this.setSize(new Dimension(800,640));
+		this.setSize(new Dimension(800, 640));
 		this.setMaximizable(true);
 		this.setClosable(true);
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.getContentPane().setLayout(new BorderLayout());
-
+		
 		this.getView().getDrawingArea().setSize(this.getSize());
 		this.getView().getDrawingArea().setPreferredSize(this.getSize());
 		this.getView().getDrawingArea().setMaximumSize(this.getSize());
 		this.getView().getDrawingArea().setMinimumSize(this.getSize());
 		this.getView().getDrawingArea().setSize(this.getSize());
 		this.drawArea.setLayout(new BorderLayout());
-		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0,0,0,0));
+		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		this.drawArea.add(this.view.getDrawingArea(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.setInitialInterface();
 	}
-
+	
 	@Override
-	public int getModule() {
+	public int getModule(){
 		return InsaneConstants.MODULE_POSTPROCESSOR;
 	}
-
-	/** Sets the Model.
-	 *  @param mdl The Model to be set.
+	
+	/**
+	 * Sets the Model.
+	 * @param mdl The Model to be set.
 	 */
-	public void setModel(StepPostp stepPostp) {
+	public void setModel(StepPostp stepPostp){
 		this.stepPostp = stepPostp;
 		parser = new ParserHalfEdge(stepPostp);
 		this.halfEdgeModelList = parser.getHalfEdgeList();
-		if(this.halfEdgeModelList!=null){
-			((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);     
+		if(this.halfEdgeModelList != null){
+			((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);
 		}
 		((PostpController)this.view.getController()).setView(this.view);
 		(this.view).getDrawingArea().setZoom(((PostpViewState)this.view.getViewState()).getLimits());
@@ -100,61 +102,61 @@ public class InternalPostp extends InsaneInternalInterface{
 		(this.view).getDrawingArea().setGridColor(((PostpViewState)this.view.getViewState()).gridColor);
 		(this.view).getDrawingArea().setGrid((this.view.getViewState()).isGridOn());
 		(this.view).getDrawingArea().setGrid(false);
-		(this.view).getDrawingArea().setGridIncs(((PostpViewState)this.view.getViewState()).getGridXInc(),((PostpViewState)this.view.getViewState()).getGridYInc());
+		(this.view).getDrawingArea().setGridIncs(((PostpViewState)this.view.getViewState()).getGridXInc(), ((PostpViewState)this.view.getViewState()).getGridYInc());
 		(this.view).getDrawingArea().setBackground(((PostpViewState)this.view.getViewState()).bgcolor);
 		this.getView().getViewState().setDistort(false);
 		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		this.view.getController().fit();
 	}
-
+	
 	public synchronized void setStep(StepPostp stepPostp){
 		parser = new ParserHalfEdge(stepPostp);
 		this.stepPostp = stepPostp;
 		this.halfEdgeModelList = parser.getHalfEdgeList();
-		((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);     
+		((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);
 		this.getView().getViewState().setDistort(false);
 		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		this.view.getDrawingArea().repaint();
 	}
-
-	/** Returns the properties.
-	 *@return The properties.
+	
+	/**
+	 * Returns the properties.
+	 * @return The properties.
 	 */
-	public InsaneProperties getProperties() {
+	public InsaneProperties getProperties(){
 		return properties;
 	}
-
-
+	
 	@Override
-	public ArrayList<JMenu> getMenuList() {
-		//Setting Menus
+	public ArrayList<JMenu> getMenuList(){
+		// Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		return menus;
 	}
-
+	
 	@Override
-	public ArrayList<JToolBar> getNorthToolBarList() {
-		//Setting tools
+	public ArrayList<JToolBar> getNorthToolBarList(){
+		// Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		return tbs;
 	}
-
+	
 	@Override
-	public ArrayList<JToolBar> getEastToolBarList() {
+	public ArrayList<JToolBar> getEastToolBarList(){
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		return tbs;
 	}
-
+	
 	@Override
-	public ArrayList<JToolBar> getWestToolBarList() {
+	public ArrayList<JToolBar> getWestToolBarList(){
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		return tbs;
 	}
-
+	
 	@Override
-	public void setInitialInterface() {
+	public void setInitialInterface(){
 		((PostpViewState)this.view.getViewState()).setDistort(true);
 		(this.view).getDrawingArea().setDistort(true);
 		(this.view).getDrawingArea().setRepainting(true);
@@ -164,108 +166,108 @@ public class InternalPostp extends InsaneInternalInterface{
 		(this.view).getDrawingArea().removeAllCommands();
 		(this.view).getDrawingArea().setCursor();
 		drawArea.repaint();
-		drawArea.updateUI(); 
+		drawArea.updateUI();
 		this.repaint();
 	}
-
-
-
-	public void setAllLabels(Locale arg0) {
+	
+	public void setAllLabels(Locale arg0){
 		// TODO Auto-generated method stub
 	}
-
-	/** Adds a Command to the undoList.
-	 * @param cmd a the desired command
-	 **/
-	public void addToUndo(Command cmd) {
-
-	}
-
-	/** Adds a Command to the redoList.
+	
+	/**
+	 * Adds a Command to the undoList.
 	 * @param cmd a the desired command
 	 */
-	public void addToRedo(Command cmd) {
-
+	public void addToUndo(Command cmd){
+		
 	}
-
-	/** Disables the redo command.*/
-	public void nothingToRedo() {
-
+	
+	/**
+	 * Adds a Command to the redoList.
+	 * @param cmd a the desired command
+	 */
+	public void addToRedo(Command cmd){
+		
 	}
-
-	/** Disables the undo command.*/
-	public void nothingToUndo() {
-
+	
+	/** Disables the redo command. */
+	public void nothingToRedo(){
+		
 	}
-
+	
+	/** Disables the undo command. */
+	public void nothingToUndo(){
+		
+	}
+	
 	/**
 	 * Sets the Status Bar coord text.
 	 * @param x The first "X" coordinate.
 	 * @param y The second "Y" coordinate.
 	 */
-	public void setCoord(String x, String y) {
+	public void setCoord(String x, String y){
 		InsaneInterface owner = ((InsaneInterface)this.getOwner());
 		owner.setCoord("", "", "");
 	}
-
+	
 	/**
 	 * Sets the Status Bar message.
 	 * @param str The text to be shown
 	 */
-	public void setMessage(String str) {
-		//	this.messageField.setText(str);
+	public void setMessage(String str){
+		// this.messageField.setText(str);
 	}
-
+	
 	/**
 	 * Sets the number formater
 	 */
-	private void setUpFormat() {
+	private void setUpFormat(){
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(0);
 	}
-
+	
 	/** Sets the StateButtons of this Interface. */
-	public void setStateButtons() {
-
+	public void setStateButtons(){
+		
 	}
-
+	
 	/**
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public StepPostp getModel(){
 		return this.stepPostp;
 	}
-
+	
 	/**
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public PostpModel getPostpModel(){
 		return postpModel;
 	}
-
+	
 	/**
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(PostpModel postpModel){
 		this.postpModel = postpModel;
 	}
-
+	
 	@Override
-	public PostpView getView() {
+	public PostpView getView(){
 		return view;
 	}
-
-	public void setView(PostpView view) {
+	
+	public void setView(PostpView view){
 		this.view = view;
 	}
-
+	
 	@Override
-	public void setStateUndoRedo() {
+	public void setStateUndoRedo(){
 		// TODO Auto-generated method stub
-
+		
 	}
-//	*************************************************************************
-}//end of this class
+// *************************************************************************
+}// end of this class

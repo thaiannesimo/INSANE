@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
-public class ElementsContoursSelectionDialog extends JFrame {
+public class ElementsContoursSelectionDialog extends JFrame{
 	
 	/**   */
 	private static final long serialVersionUID = 1L;
@@ -71,10 +71,9 @@ public class ElementsContoursSelectionDialog extends JFrame {
 	
 	private JList panelList;
 	
-	private JPanel contentPane; 
+	private JPanel contentPane;
 	
-	private String[] precisionStr = {"0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000"
-			,"0.000000000","0.0000000000","0.00000000000","0.000000000000"};
+	private String[] precisionStr = {"0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000"};
 	private JComboBox precision = new JComboBox(precisionStr);
 	
 	private JButton copyButton1;
@@ -84,7 +83,7 @@ public class ElementsContoursSelectionDialog extends JFrame {
 	private JButton cancelButton;
 	private JTextField textField1;
 	private JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
-	private JCheckBox onGaussCheckBox ;
+	private JCheckBox onGaussCheckBox;
 	private JCheckBox onFullMeshCheckBox;
 	private JCheckBox onMeshCheckBox;
 	private String[] keysList;
@@ -94,15 +93,16 @@ public class ElementsContoursSelectionDialog extends JFrame {
 	
 	public ElementsContoursSelectionDialog(InternalInterfacePostp parent, String[] keys){
 		super("Contours Range");
-		this.keysList = new String[keys.length+1];
-		for (int i = 0; i < this.keysList.length-1; i++) {
+		this.keysList = new String[keys.length + 1];
+		for(int i = 0;i < this.keysList.length - 1;i++){
 			this.keysList[i] = keys[i];
 		}
-		this.keysList[keysList.length-1] = ""; 
+		this.keysList[keysList.length - 1] = "";
 		this.intFrame = parent;
 		this.state = (PostpViewState)parent.getView().getViewState();
 		new Thread(new Runnable(){
-			public void run() {
+			
+			public void run(){
 				init();
 			}
 		}).start();
@@ -111,17 +111,15 @@ public class ElementsContoursSelectionDialog extends JFrame {
 	public void init(){
 		thisDlg = this;
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-		this.setTitle("Contours Range"+" - "+this.intFrame.getPostpModel().getLabel());
+		this.setTitle("Contours Range" + " - " + this.intFrame.getPostpModel().getLabel());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		//setting the createdSequencesPane
+		// setting the createdSequencesPane
 		JPanel listPane = new JPanel();
-		listPane.setSize(new Dimension(500,750));
-		listPane.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createTitledBorder("Value Selection"),
-				BorderFactory.createEmptyBorder(2,2,2,2)));
-		listPane.setLayout(new BoxLayout(listPane,BoxLayout.Y_AXIS)); 
-		panelList = new JList(keysList); 
+		listPane.setSize(new Dimension(500, 750));
+		listPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Value Selection"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		listPane.setLayout(new BoxLayout(listPane, BoxLayout.Y_AXIS));
+		panelList = new JList(keysList);
 		panelList.setBackground(Color.BLACK);
 		panelList.setForeground(Color.GREEN);
 		panelList.setVisibleRowCount(5);
@@ -131,7 +129,7 @@ public class ElementsContoursSelectionDialog extends JFrame {
 		panelList.setAutoscrolls(true);
 		scroll = new JScrollPane(panelList);
 		listPane.add(scroll);
-		scroll.setViewportView(panelList); 
+		scroll.setViewportView(panelList);
 		
 		copyButton1 = new JButton(">> Copy >>");
 		
@@ -142,98 +140,96 @@ public class ElementsContoursSelectionDialog extends JFrame {
 		
 		textField1 = new JTextField();
 		textField1.setText("");
-		textField1.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createTitledBorder(""),
-				BorderFactory.createEmptyBorder(2,2,2,2)));
+		textField1.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(""), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		textField1.setBackground(Color.BLACK);
 		textField1.setForeground(Color.GREEN);
 		textField1.setEditable(false);
-		textField1.setPreferredSize(new Dimension(150,20));
+		textField1.setPreferredSize(new Dimension(150, 20));
 		
 		precision.setSelectedIndex(state.getFracDigits());
 		
 		onGaussCheckBox = new JCheckBox("From Gauss values");
 		onGaussCheckBox.setSelected(true);
-		ActionListener onGaussListener = new ChoiceListenerOnGaussMesh();       
+		ActionListener onGaussListener = new ChoiceListenerOnGaussMesh();
 		onGaussCheckBox.addActionListener(onGaussListener);
 		
 		onFullMeshCheckBox = new JCheckBox("From Gauss and nodal values");
 		onFullMeshCheckBox.setSelected(false);
-		ActionListener onFullMeshListener = new ChoiceListenerOnFullMesh();       
+		ActionListener onFullMeshListener = new ChoiceListenerOnFullMesh();
 		onFullMeshCheckBox.addActionListener(onFullMeshListener);
 		
 		onMeshCheckBox = new JCheckBox("From nodal values");
 		onMeshCheckBox.setSelected(false);
-		ActionListener onMeshListener = new ChoiceListenerOnMesh();       
+		ActionListener onMeshListener = new ChoiceListenerOnMesh();
 		onMeshCheckBox.addActionListener(onMeshListener);
 		
-		contentPane = (JPanel)this.getContentPane(); 
+		contentPane = (JPanel)this.getContentPane();
 		
-		copyButton1.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						textField1.setText(addText(panelList));
-					}
-				});
+		copyButton1.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				textField1.setText(addText(panelList));
+			}
+		});
 		
-		setColorsButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						new ColorsPalete32ChooserDialog(intFrame,state);
-					}
-				});
+		setColorsButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				new ColorsPalete32ChooserDialog(intFrame, state);
+			}
+		});
 		
-		viewButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						if(textField1.getText().equals("")){
-							String message = "You must select a value!"; 
-							JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-						}else{
-							View(event);
-						}
-					}
-				});
+		viewButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				if(textField1.getText().equals("")){
+					String message = "You must select a value!";
+					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+				}else{
+					View(event);
+				}
+			}
+		});
 		
-		okButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						if(textField1.getText().equals("")){
-							String message = "You must select a value!"; 
-							JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-						}else{
-							approvedPerform();
-							Close(event);
-						}
-						
-					}
-				});
+		okButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				if(textField1.getText().equals("")){
+					String message = "You must select a value!";
+					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+				}else{
+					approvedPerform();
+					Close(event);
+				}
+				
+			}
+		});
 		
-		cancelButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						Close(event);
-					}
-				});
+		cancelButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				Close(event);
+			}
+		});
 		
-		// Adding components in the contentPane 
-		contentPane.setLayout(null); 
-		addComponent(contentPane, listPane, 5,5,240,240); 
-		addComponent(contentPane, new JLabel("Value:"), 365,15,50,25);
-		addComponent(contentPane, copyButton1, 255,45,100,25);
-		addComponent(contentPane, textField1, 365,41,100,33);
-		addComponent(contentPane, setColorsButton, 255,100,100,25);
-		addComponent(contentPane, viewButton, 365,100,100,25);
-		addComponent(contentPane, new JLabel("Precision:"), 255,140,75,25);
-		addComponent(contentPane, precision, 350,140,120,25);
-		addComponent(contentPane, onGaussCheckBox, 275,175,200,20);
-		addComponent(contentPane, onFullMeshCheckBox, 275,200,200,20);
-		addComponent(contentPane, onMeshCheckBox, 275,225,200,20);
-		addComponent(contentPane, openNewWindowCheckBox, 10,260,200,20);
-		addComponent(contentPane,okButton, 255,260,100,25);
-		addComponent(contentPane,cancelButton, 365,260,100,25);
+		// Adding components in the contentPane
+		contentPane.setLayout(null);
+		addComponent(contentPane, listPane, 5, 5, 240, 240);
+		addComponent(contentPane, new JLabel("Value:"), 365, 15, 50, 25);
+		addComponent(contentPane, copyButton1, 255, 45, 100, 25);
+		addComponent(contentPane, textField1, 365, 41, 100, 33);
+		addComponent(contentPane, setColorsButton, 255, 100, 100, 25);
+		addComponent(contentPane, viewButton, 365, 100, 100, 25);
+		addComponent(contentPane, new JLabel("Precision:"), 255, 140, 75, 25);
+		addComponent(contentPane, precision, 350, 140, 120, 25);
+		addComponent(contentPane, onGaussCheckBox, 275, 175, 200, 20);
+		addComponent(contentPane, onFullMeshCheckBox, 275, 200, 200, 20);
+		addComponent(contentPane, onMeshCheckBox, 275, 225, 200, 20);
+		addComponent(contentPane, openNewWindowCheckBox, 10, 260, 200, 20);
+		addComponent(contentPane, okButton, 255, 260, 100, 25);
+		addComponent(contentPane, cancelButton, 365, 260, 100, 25);
 		
-		this.setSize(485,325);
+		this.setSize(485, 325);
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setResizable(false);
 		// this.setAlwaysOnTop(true);
@@ -243,19 +239,18 @@ public class ElementsContoursSelectionDialog extends JFrame {
 	}
 	
 	public String addText(JList list){
-		String text="";
-		for(int i=0;i<list.getSelectedValues().length;i++){
-			text+=((String)list.getSelectedValues()[i]);
+		String text = "";
+		for(int i = 0;i < list.getSelectedValues().length;i++){
+			text += ((String)list.getSelectedValues()[i]);
 		}
 		return text;
 	}
 	
-	/** Add Component Without a Layout Manager (Absolute Positioning) */ 
-	private void addComponent(Container container,Component c,int x,int y,int width,int height) 
-	{ 
-		c.setBounds(x,y,width,height); 
-		container.add(c); 
-	} 
+	/** Add Component Without a Layout Manager (Absolute Positioning) */
+	private void addComponent(Container container, Component c, int x, int y, int width, int height){
+		c.setBounds(x, y, width, height);
+		container.add(c);
+	}
 	
 	public void Close(ActionEvent event){
 		this.dispose();
@@ -266,7 +261,7 @@ public class ElementsContoursSelectionDialog extends JFrame {
 	}
 	
 	public void View(ActionEvent event){
-		//this.state.setDeformedOn(true);
+		// this.state.setDeformedOn(true);
 		if(this.openNewWindowCheckBox.isSelected()){
 			InternalInterfacePostp intFrame = new InternalInterfacePostp();
 			intFrame.validate();
@@ -296,8 +291,8 @@ public class ElementsContoursSelectionDialog extends JFrame {
 			}
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			((PostpController)(this.intFrame).getView().getController()).width = 2; 
-			(intFrame).getView().getDrawingArea().repaint();    
+			((PostpController)(this.intFrame).getView().getController()).width = 2;
+			(intFrame).getView().getDrawingArea().repaint();
 		}else{
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(true);
@@ -320,7 +315,7 @@ public class ElementsContoursSelectionDialog extends JFrame {
 				this.state.getElementsPlotContoursViewState().setOnMesh(true);
 			}
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			((PostpController)(this.intFrame).getView().getController()).width = 2; 
+			((PostpController)(this.intFrame).getView().getController()).width = 2;
 			this.intFrame.getView().getDrawingArea().repaint();
 		}
 	}
@@ -361,7 +356,7 @@ public class ElementsContoursSelectionDialog extends JFrame {
 			}
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			((PostpController)(this.intFrame).getView().getController()).width = 2; 
+			((PostpController)(this.intFrame).getView().getController()).width = 2;
 			(intFrame).getView().getDrawingArea().repaint();
 		}else{
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
@@ -386,41 +381,43 @@ public class ElementsContoursSelectionDialog extends JFrame {
 			}
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			((PostpController)(this.intFrame).getView().getController()).width = 2; 
+			((PostpController)(this.intFrame).getView().getController()).width = 2;
 			this.intFrame.getView().getDrawingArea().repaint();
 		}
 	}
 	
 	private class ChoiceListenerOnGaussMesh implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
-				onGaussCheckBox.setSelected(true);
-				onFullMeshCheckBox.setSelected(false);
-				onMeshCheckBox.setSelected(false);
-		}    
+			onGaussCheckBox.setSelected(true);
+			onFullMeshCheckBox.setSelected(false);
+			onMeshCheckBox.setSelected(false);
+		}
 	}
 	
 	private class ChoiceListenerOnFullMesh implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			onGaussCheckBox.setSelected(false);
 			onFullMeshCheckBox.setSelected(true);
 			onMeshCheckBox.setSelected(false);
-		}    
+		}
 	}
 	
 	private class ChoiceListenerOnMesh implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			onGaussCheckBox.setSelected(false);
 			onFullMeshCheckBox.setSelected(false);
 			onMeshCheckBox.setSelected(true);
-		}    
+		}
 	}
-	
 	
 	/**
 	 * The method return the intFrame.
 	 * @return Returns The intFrame.
 	 */
-	public JInternalFrame getIntFrame() {
+	public JInternalFrame getIntFrame(){
 		return intFrame;
 	}
 	
@@ -428,7 +425,7 @@ public class ElementsContoursSelectionDialog extends JFrame {
 	 * The method set the field intFrame from the parameter intFrame.
 	 * @param intFrame The intFrame to set.
 	 */
-	public void setIntFrame(InternalInterfacePostp intFrame) {
+	public void setIntFrame(InternalInterfacePostp intFrame){
 		this.intFrame = intFrame;
 	}
 	
@@ -436,7 +433,7 @@ public class ElementsContoursSelectionDialog extends JFrame {
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public PostpModel getPostpModel(){
 		return postpModel;
 	}
 	
@@ -444,7 +441,7 @@ public class ElementsContoursSelectionDialog extends JFrame {
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(PostpModel postpModel){
 		this.postpModel = postpModel;
 	}
 	
@@ -452,7 +449,7 @@ public class ElementsContoursSelectionDialog extends JFrame {
 	 * The method return the stePostp.
 	 * @return Returns The stePostp.
 	 */
-	public StepPostp getStePostp() {
+	public StepPostp getStePostp(){
 		return stepPostp;
 	}
 	
@@ -460,13 +457,10 @@ public class ElementsContoursSelectionDialog extends JFrame {
 	 * The method set the field stePostp from the parameter stePostp.
 	 * @param stePostp The stePostp to set.
 	 */
-	public void setStePostp(StepPostp stePostp) {
+	public void setStePostp(StepPostp stePostp){
 		this.stepPostp = stePostp;
 	}
 	
-//	*********************************************************************************************	
-}//end of this class
-
-
-
+// *********************************************************************************************
+}// end of this class
 

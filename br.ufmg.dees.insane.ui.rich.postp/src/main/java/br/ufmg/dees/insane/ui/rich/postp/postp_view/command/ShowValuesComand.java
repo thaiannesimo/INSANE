@@ -42,36 +42,37 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class ShowValuesComand implements Command {
-
+public class ShowValuesComand implements Command{
+	
 	private InternalInterfacePostp parent;
-
-	public ShowValuesComand(InternalInterfacePostp parent) {
+	
+	public ShowValuesComand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-
-	public void execute() {
+	
+	public void execute(){
 		try{
 			Point p = parent.getView().getDrawingArea().getViewPoint();
 			parent.getView().getController().select(p);
 			parent.repaint();
-		}catch (Exception e) {
+		}catch(Exception e){
 			Toolkit.getDefaultToolkit().beep();
 			System.out.print(e.toString());
 			JOptionPane.showMessageDialog(parent, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
 		}
 	}
-
+	
 	/**
 	 * Impossible to undo - not implemented.
 	 */
-	public void undo() {}
-
+	public void undo(){
+	}
+	
 	/**
 	 * Impossible to redo - not implemented.
 	 */
-	public void redo() {}
-
-//	*****************************************************************************
+	public void redo(){
+	}
+	
+// *****************************************************************************
 }

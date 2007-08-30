@@ -33,14 +33,14 @@ import java.io.Serializable;
 
 /**
  * A class representing the state of the model.
- * @author	Penna, Samuel & Pitangueira, Roque
- * @see     xyplot_view.DesktopPostp
- * @see     xyplot_view.DrawingArea
- * @since   april 2005
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see xyplot_view.DesktopPostp
+ * @see xyplot_view.DrawingArea
+ * @since april 2005
  */
-public class StepViewState implements Serializable {
-
- 	/**
+public class StepViewState implements Serializable{
+	
+	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
@@ -49,26 +49,27 @@ public class StepViewState implements Serializable {
 	private boolean isAnimationActiveted = false;
 	
 	/**
-     * The class constructor 
-     */
-    public StepViewState() {
-    }
-
+	 * The class constructor
+	 */
+	public StepViewState(){
+	}
+	
 	/**
 	 * The method return the isAnimationAticveted.
 	 * @return Returns The isAnimationAticveted.
 	 */
-	public boolean isAnimationActiveted() {
+	public boolean isAnimationActiveted(){
 		return isAnimationActiveted;
 	}
-
+	
 	/**
-	 * The method set the field isAnimationAticveted from the parameter isAnimationAticveted.
+	 * The method set the field isAnimationAticveted from the parameter
+	 * isAnimationAticveted.
 	 * @param isAnimationAticveted The isAnimationAticveted to set.
 	 */
-	public void setAnimationActiveted(boolean isAnimationAticveted) {
+	public void setAnimationActiveted(boolean isAnimationAticveted){
 		this.isAnimationActiveted = isAnimationAticveted;
 	}
-
-//***********************************************************************    
+	
+// ***********************************************************************
 }

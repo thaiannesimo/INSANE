@@ -33,12 +33,12 @@ import java.io.Serializable;
 
 /**
  * A class representing the state of the model.
- * @author	Penna, Samuel & Pitangueira, Roque
- * @since   october 2006
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since october 2006
  */
-public class SelectionViewState implements Serializable {
-
- 	/**
+public class SelectionViewState implements Serializable{
+	
+	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
@@ -46,39 +46,37 @@ public class SelectionViewState implements Serializable {
 	private boolean isElementsSelected = false;
 	private boolean isNodesSelected = true;
 	private boolean isGaussSelected = true;
-
+	
 	/**
-     * The class constructor 
-     */
-    public SelectionViewState() {
-    	
-    }
-
-	public boolean isElementsSelected() {
+	 * The class constructor
+	 */
+	public SelectionViewState(){
+		
+	}
+	
+	public boolean isElementsSelected(){
 		return isElementsSelected;
 	}
-
-	public void setElementsSelected(boolean isElementsSelected) {
+	
+	public void setElementsSelected(boolean isElementsSelected){
 		this.isElementsSelected = isElementsSelected;
 	}
-
-	public boolean isGaussSelected() {
+	
+	public boolean isGaussSelected(){
 		return isGaussSelected;
 	}
-
-	public void setGaussSelected(boolean isGaussSelected) {
+	
+	public void setGaussSelected(boolean isGaussSelected){
 		this.isGaussSelected = isGaussSelected;
 	}
-
-	public boolean isNodesSelected() {
+	
+	public boolean isNodesSelected(){
 		return isNodesSelected;
 	}
-
-	public void setNodesSelected(boolean isNodesSelected) {
+	
+	public void setNodesSelected(boolean isNodesSelected){
 		this.isNodesSelected = isNodesSelected;
 	}
-
 	
-
-//***********************************************************************    
+// ***********************************************************************
 }

@@ -23,89 +23,90 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.commons.command;
 
-import java.util.ArrayList;
+package br.ufmg.dees.insane.commons.command;
 
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 
 /**
- * This class is a implementation of the interface Command.
- * its unabled to undo or redo.
- * its "execute" method simple closes the current model and
- * exits the system by calling <pre>System.exit(0);</pre>
- *
+ * This class is a implementation of the interface Command. its unabled to undo
+ * or redo. its "execute" method simple closes the current model and exits the
+ * system by calling
+ * 
+ * <pre>
+ * System.exit(0);
+ * </pre>
+ * 
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class SetPlanYZCommand implements Command {
-
+public class SetPlanYZCommand implements Command{
+	
 	private InternalInterface parent;
-
+	
 	/**
 	 * @see gui.command.Command#execute()
 	 * @param parent The JFrame parent.
 	 */
-	public SetPlanYZCommand(JInternalFrame parent) {
+	public SetPlanYZCommand(JInternalFrame parent){
 		this.parent = (InternalInterface)parent;
 	}
-
-	public SetPlanYZCommand() {
+	
+	public SetPlanYZCommand(){
 	}
-
+	
 	/**
 	 * Closes the model and exits the system.
 	 */
-	public void execute() {
-		((ViewState)parent.getView().getViewState()).getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
-		((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(new Axonometric(0,0));
+	public void execute(){
+		((ViewState)parent.getView().getViewState()).getGeoTransform().clearTransformation();
+		((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(new Axonometric(0, 0));
 		
 		Controller controller = ((Controller)parent.getView().getController());
 		
 		double t1 = controller.getBarycenter().getCoords().x;
 		double t2 = controller.getBarycenter().getCoords().y;
 		double t3 = controller.getBarycenter().getCoords().z;
-
-    	Translation translation1 = new Translation(-t1,-t2,-t3);
-    	RotationInY rotation1 = new RotationInY(90);
-    	Translation	translation2 = new Translation(t1,t2,t3);
-    	
-    	((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);
-    	((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(rotation1);
-    	((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation2);
-    	
-    	parent.getView().getController().compose();
+		
+		Translation translation1 = new Translation(-t1, -t2, -t3);
+		RotationInY rotation1 = new RotationInY(90);
+		Translation translation2 = new Translation(t1, t2, t3);
+		
+		((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);
+		((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(rotation1);
+		((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation2);
+		
+		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();
 		
 	}
-
+	
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
-	public void undo() {
+	public void undo(){
 	}
-
+	
 	/**
 	 * Impossible to redo - Not implemented.
 	 */
-	public void redo() {
+	public void redo(){
 	}
-
-	public InternalInterface getParent() {
+	
+	public InternalInterface getParent(){
 		return parent;
 	}
-
-	public void setParent(InternalInterface parent) {
+	
+	public void setParent(InternalInterface parent){
 		this.parent = parent;
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

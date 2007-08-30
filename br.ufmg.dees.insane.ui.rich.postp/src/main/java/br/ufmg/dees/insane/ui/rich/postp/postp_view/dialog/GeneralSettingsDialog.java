@@ -64,10 +64,10 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.dialog.DecimalField;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author  Penna, Samuel & Pitangueira, Roque
- * @since  april 2005
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since april 2005
  */
-public final class GeneralSettingsDialog extends JFrame {
+public final class GeneralSettingsDialog extends JFrame{
 	
 	/**   */
 	private static final long serialVersionUID = 1L;
@@ -102,13 +102,13 @@ public final class GeneralSettingsDialog extends JFrame {
 	private DecimalField verticesLabelsFontSizeDecimalField;
 	private DecimalField verticesMarksSizeDecimalField;
 	private DecimalField facesLabelsFontSizeDecimalField;
-	//private DecimalField xField;
-	//private DecimalField yField;
-	//private DecimalField widthField;
-	//private DecimalField heightField;
+	// private DecimalField xField;
+	// private DecimalField yField;
+	// private DecimalField widthField;
+	// private DecimalField heightField;
 	private DecimalField gridwidthField;
-	private DecimalField gridheightField; 
-	//private DecimalField lineWidthDecimalField;
+	private DecimalField gridheightField;
+	// private DecimalField lineWidthDecimalField;
 	
 	private JCheckBox edgesLabelsOnCheckBox = new JCheckBox("");
 	private JCheckBox edgesLabelsOffCheckBox = new JCheckBox("");
@@ -142,7 +142,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	private Color gridColor;
 	private Color backgroundColor;
 	
-	//private int sizeFontEdgesLabels;
+	// private int sizeFontEdgesLabels;
 	
 	private String[] textFontStr;
 	private String[] fillTypeStr;
@@ -171,399 +171,391 @@ public final class GeneralSettingsDialog extends JFrame {
 		
 		constraints = new GridBagConstraints();
 		
-		//criando os componentes que ser�o adicionados no GridBagLayout
-//		******set the edges Pane********
+		// criando os componentes que ser�o adicionados no GridBagLayout
+// ******set the edges Pane********
 		JPanel edgesPane = new JPanel();
-		edgesPane.setLayout(new GridLayout(7,2,2,2));          
-		edgesPane.setMaximumSize(new Dimension(350,300));
-		edgesPane.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createTitledBorder("Edges"),
-				BorderFactory.createEmptyBorder(2,2,2,2)));
-		//set the title font
+		edgesPane.setLayout(new GridLayout(7, 2, 2, 2));
+		edgesPane.setMaximumSize(new Dimension(350, 300));
+		edgesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Edges"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		// set the title font
 		textFontStr = new String[5];
 		textFontStr[0] = "Arial";
 		textFontStr[1] = "Monospaced";
 		textFontStr[2] = "SansSerif";
-		textFontStr[3] = "Time"; 
-		textFontStr[4] = "NONE"; 
+		textFontStr[3] = "Time";
+		textFontStr[4] = "NONE";
 		edgesLabelsFontCombo = new JComboBox(textFontStr);
 		edgesPane.add(new JLabel("Labels font:"));
-		edgesLabelsFontCombo.setMaximumSize(new Dimension(75,25));
-		edgesLabelsFontCombo.setPreferredSize(new Dimension(75,25));
-		edgesLabelsFontCombo.setMinimumSize(new Dimension(75,25));
-		edgesLabelsFontCombo.setSize(new Dimension(75,25));  
-		edgesPane.add(edgesLabelsFontCombo); 
-		//title font size
+		edgesLabelsFontCombo.setMaximumSize(new Dimension(75, 25));
+		edgesLabelsFontCombo.setPreferredSize(new Dimension(75, 25));
+		edgesLabelsFontCombo.setMinimumSize(new Dimension(75, 25));
+		edgesLabelsFontCombo.setSize(new Dimension(75, 25));
+		edgesPane.add(edgesLabelsFontCombo);
+		// title font size
 		edgesPane.add(new JLabel("Font Size:"));
-		edgesLabelsFontSizeDecimalField = new DecimalField(10.0,10,numberFormat);
-		edgesLabelsFontSizeDecimalField.setMaximumSize(new Dimension(75,25));
-		edgesLabelsFontSizeDecimalField.setPreferredSize(new Dimension(75,25));
-		edgesLabelsFontSizeDecimalField.setMinimumSize(new Dimension(75,25));
-		edgesLabelsFontSizeDecimalField.setSize(new Dimension(75,25));  
+		edgesLabelsFontSizeDecimalField = new DecimalField(10.0, 10, numberFormat);
+		edgesLabelsFontSizeDecimalField.setMaximumSize(new Dimension(75, 25));
+		edgesLabelsFontSizeDecimalField.setPreferredSize(new Dimension(75, 25));
+		edgesLabelsFontSizeDecimalField.setMinimumSize(new Dimension(75, 25));
+		edgesLabelsFontSizeDecimalField.setSize(new Dimension(75, 25));
 		edgesLabelsFontSizeDecimalField.setEditable(true);
 		edgesPane.add(edgesLabelsFontSizeDecimalField);
-		//title font Style
+		// title font Style
 		String[] textStyle = new String[3];
 		textStyle[0] = "Plain";
 		textStyle[1] = "Bold";
 		textStyle[2] = "Italic";
 		edgesLabelsFontStyleCombo = new JComboBox(textStyle);
 		edgesPane.add(new JLabel("Font Style:"));
-		edgesLabelsFontStyleCombo.setMaximumSize(new Dimension(75,25));
-		edgesLabelsFontStyleCombo.setPreferredSize(new Dimension(75,25));
-		edgesLabelsFontStyleCombo.setMinimumSize(new Dimension(75,25));
-		edgesLabelsFontStyleCombo.setSize(new Dimension(75,25));  
+		edgesLabelsFontStyleCombo.setMaximumSize(new Dimension(75, 25));
+		edgesLabelsFontStyleCombo.setPreferredSize(new Dimension(75, 25));
+		edgesLabelsFontStyleCombo.setMinimumSize(new Dimension(75, 25));
+		edgesLabelsFontStyleCombo.setSize(new Dimension(75, 25));
 		edgesPane.add(edgesLabelsFontStyleCombo);
-		//Sets the colors edgesLabels panel
+		// Sets the colors edgesLabels panel
 		chooseEdgesLabelsColorButton = new JButton("Labels Color");
 		edgesPane.add(chooseEdgesLabelsColorButton);
-		chooseEdgesLabelsColorButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		chooseEdgesLabelsColorButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent e){
 				edgesLabelsColorActionPerformed(e);
 			}
-		} );
+		});
 		edgesLabelsColorField = new JTextField();
 		edgesLabelsColorField.setEditable(false);
 		edgesLabelsColorField.setBackground(edgesLabelsColor);
 		edgesPane.add(edgesLabelsColorField);
-		//Sets the checkBoxes labelOn
-		//Setting the checkBoxes
-		ActionListener edgesLabelsListenerOn = new ChoiceListenerEdgesLabelOn();         
+		// Sets the checkBoxes labelOn
+		// Setting the checkBoxes
+		ActionListener edgesLabelsListenerOn = new ChoiceListenerEdgesLabelOn();
 		edgesLabelsOnCheckBox.setText("Label On");
 		edgesLabelsOnCheckBox.addActionListener(edgesLabelsListenerOn);
-		edgesPane.add(edgesLabelsOnCheckBox); 
-		ActionListener edgesLabelsListenerOff = new ChoiceListenerEdgesLabelOff();  
+		edgesPane.add(edgesLabelsOnCheckBox);
+		ActionListener edgesLabelsListenerOff = new ChoiceListenerEdgesLabelOff();
 		edgesLabelsOffCheckBox.setText("Label Off");
 		edgesLabelsOffCheckBox.addActionListener(edgesLabelsListenerOff);
 		edgesPane.add(edgesLabelsOffCheckBox);
-		//Sets the edgesline width 
+		// Sets the edgesline width
 		edgesPane.add(new JLabel("Line Width:"));
-		edgesLinesWidthDecimalField = new DecimalField(1,10,numberFormat);
-		edgesLinesWidthDecimalField.setMaximumSize(new Dimension(75,25));
-		edgesLinesWidthDecimalField.setPreferredSize(new Dimension(75,25));
-		edgesLinesWidthDecimalField.setMinimumSize(new Dimension(75,25));
-		edgesLinesWidthDecimalField.setSize(new Dimension(75,25));  
+		edgesLinesWidthDecimalField = new DecimalField(1, 10, numberFormat);
+		edgesLinesWidthDecimalField.setMaximumSize(new Dimension(75, 25));
+		edgesLinesWidthDecimalField.setPreferredSize(new Dimension(75, 25));
+		edgesLinesWidthDecimalField.setMinimumSize(new Dimension(75, 25));
+		edgesLinesWidthDecimalField.setSize(new Dimension(75, 25));
 		edgesLinesWidthDecimalField.setEditable(true);
 		edgesPane.add(edgesLinesWidthDecimalField);
-		//Sets the colors edgesLabels panel
+		// Sets the colors edgesLabels panel
 		chooseEdgesLinesColorButton = new JButton("Line Color");
 		edgesPane.add(chooseEdgesLinesColorButton);
-		chooseEdgesLinesColorButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		chooseEdgesLinesColorButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent e){
 				edgesLinesColorActionPerformed(e);
 			}
-		} );
+		});
 		edgesLinesColorField = new JTextField();
 		edgesLinesColorField.setEditable(false);
 		edgesLinesColorField.setBackground(edgesLinesColor);
 		edgesPane.add(edgesLinesColorField);
 		
-//		*******set the Vertices Pane****************
+// *******set the Vertices Pane****************
 		JPanel verticesPane = new JPanel();
-		verticesPane.setLayout(new GridLayout(8,2,2,2));          
-		verticesPane.setMaximumSize(new Dimension(350,300));
-		verticesPane.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createTitledBorder("Vertices"),
-				BorderFactory.createEmptyBorder(2,2,2,2)));
-//		set the title font
+		verticesPane.setLayout(new GridLayout(8, 2, 2, 2));
+		verticesPane.setMaximumSize(new Dimension(350, 300));
+		verticesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Vertices"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+// set the title font
 		verticesLabelsFontCombo = new JComboBox(textFontStr);
 		verticesPane.add(new JLabel("Labels font:"));
-		verticesLabelsFontCombo.setMaximumSize(new Dimension(75,25));
-		verticesLabelsFontCombo.setPreferredSize(new Dimension(75,25));
-		verticesLabelsFontCombo.setMinimumSize(new Dimension(75,25));
-		verticesLabelsFontCombo.setSize(new Dimension(75,25));  
-		verticesPane.add(verticesLabelsFontCombo); 
+		verticesLabelsFontCombo.setMaximumSize(new Dimension(75, 25));
+		verticesLabelsFontCombo.setPreferredSize(new Dimension(75, 25));
+		verticesLabelsFontCombo.setMinimumSize(new Dimension(75, 25));
+		verticesLabelsFontCombo.setSize(new Dimension(75, 25));
+		verticesPane.add(verticesLabelsFontCombo);
 		// title font size
 		verticesPane.add(new JLabel("Font Size:"));
-		verticesLabelsFontSizeDecimalField = new DecimalField(10.0,10,numberFormat);
-		verticesLabelsFontSizeDecimalField.setMaximumSize(new Dimension(75,25));
-		verticesLabelsFontSizeDecimalField.setPreferredSize(new Dimension(75,25));
-		verticesLabelsFontSizeDecimalField.setMinimumSize(new Dimension(75,25));
-		verticesLabelsFontSizeDecimalField.setSize(new Dimension(75,25));  
+		verticesLabelsFontSizeDecimalField = new DecimalField(10.0, 10, numberFormat);
+		verticesLabelsFontSizeDecimalField.setMaximumSize(new Dimension(75, 25));
+		verticesLabelsFontSizeDecimalField.setPreferredSize(new Dimension(75, 25));
+		verticesLabelsFontSizeDecimalField.setMinimumSize(new Dimension(75, 25));
+		verticesLabelsFontSizeDecimalField.setSize(new Dimension(75, 25));
 		verticesLabelsFontSizeDecimalField.setEditable(true);
 		verticesPane.add(verticesLabelsFontSizeDecimalField);
-		//title font Style
+		// title font Style
 		verticesLabelsFontStyleCombo = new JComboBox(textStyle);
 		verticesPane.add(new JLabel("Font Style:"));
-		verticesLabelsFontStyleCombo.setMaximumSize(new Dimension(75,25));
-		verticesLabelsFontStyleCombo.setPreferredSize(new Dimension(75,25));
-		verticesLabelsFontStyleCombo.setMinimumSize(new Dimension(75,25));
-		verticesLabelsFontStyleCombo.setSize(new Dimension(75,25));  
+		verticesLabelsFontStyleCombo.setMaximumSize(new Dimension(75, 25));
+		verticesLabelsFontStyleCombo.setPreferredSize(new Dimension(75, 25));
+		verticesLabelsFontStyleCombo.setMinimumSize(new Dimension(75, 25));
+		verticesLabelsFontStyleCombo.setSize(new Dimension(75, 25));
 		verticesPane.add(verticesLabelsFontStyleCombo);
-		//Sets the colors edgesLabels panel
+		// Sets the colors edgesLabels panel
 		chooseVerticesLabelsColorButton = new JButton("Labels Color");
 		verticesPane.add(chooseVerticesLabelsColorButton);
-		chooseVerticesLabelsColorButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		chooseVerticesLabelsColorButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent e){
 				verticesLabelsColorActionPerformed(e);
 			}
-		} );
+		});
 		verticesLabelsColorField = new JTextField();
 		verticesLabelsColorField.setEditable(false);
 		verticesLabelsColorField.setBackground(verticesLabelsColor);
 		verticesPane.add(verticesLabelsColorField);
-		//Sets the checkBoxes labelOn
-		//Setting the checkBoxes
-		ActionListener verticesLabelsListenerOn = new ChoiceListenerVerticesLabelOn();         
+		// Sets the checkBoxes labelOn
+		// Setting the checkBoxes
+		ActionListener verticesLabelsListenerOn = new ChoiceListenerVerticesLabelOn();
 		verticesLabelsOnCheckBox.setText("Label On");
 		verticesLabelsOnCheckBox.addActionListener(verticesLabelsListenerOn);
-		verticesPane.add(verticesLabelsOnCheckBox); 
-		ActionListener verticesLabelsListenerOff = new ChoiceListenerVerticesLabelOff();  
+		verticesPane.add(verticesLabelsOnCheckBox);
+		ActionListener verticesLabelsListenerOff = new ChoiceListenerVerticesLabelOff();
 		verticesLabelsOffCheckBox.setText("Label Off");
 		verticesLabelsOffCheckBox.addActionListener(verticesLabelsListenerOff);
 		verticesPane.add(verticesLabelsOffCheckBox);
-		//Sets the checkBoxes coordsOn
-		//Setting the checkBoxes
-		ActionListener verticesCoordsListenerOn = new ChoiceListenerVerticesCoordsOn();         
+		// Sets the checkBoxes coordsOn
+		// Setting the checkBoxes
+		ActionListener verticesCoordsListenerOn = new ChoiceListenerVerticesCoordsOn();
 		verticesCoordsOnCheckBox.setText("Coords On");
 		verticesCoordsOnCheckBox.addActionListener(verticesCoordsListenerOn);
-		verticesPane.add(verticesCoordsOnCheckBox); 
-		ActionListener verticesCoordsListenerOff = new ChoiceListenerVerticesCoordsOff();  
+		verticesPane.add(verticesCoordsOnCheckBox);
+		ActionListener verticesCoordsListenerOff = new ChoiceListenerVerticesCoordsOff();
 		verticesCoordsOffCheckBox.setText("Coords Off");
 		verticesCoordsOffCheckBox.addActionListener(verticesCoordsListenerOff);
 		verticesPane.add(verticesCoordsOffCheckBox);
-		//set the sequences mark
-		/*      marksTypeChosen = new String[10];
-		 marksTypeChosen[0] = "VLINE";
-		 marksTypeChosen[1] = "HLINE";
-		 marksTypeChosen[2] = "PLUS";
-		 marksTypeChosen[3] = "TIMES";
-		 marksTypeChosen[4] = "STAR";
-		 marksTypeChosen[5] = "CIRC";
-		 marksTypeChosen[6] = "SQUARE";
-		 marksTypeChosen[7] = "TRIANGLE";
-		 marksTypeChosen[8] = "DIAMOND";
-		 marksTypeChosen[9] = "NONE";
-		 verticesMarksTypeCombo = new JComboBox(marksTypeChosen);
-		 verticesPane.add(new JLabel("Marks Type"));
-		 verticesMarksTypeCombo.setMaximumSize(new Dimension(75,25));
-		 verticesMarksTypeCombo.setPreferredSize(new Dimension(75,25));
-		 verticesMarksTypeCombo.setMinimumSize(new Dimension(75,25));
-		 verticesMarksTypeCombo.setSize(new Dimension(75,25));  
-		 verticesPane.add(verticesMarksTypeCombo); 
+		// set the sequences mark
+		/*
+		 * marksTypeChosen = new String[10]; marksTypeChosen[0] = "VLINE";
+		 * marksTypeChosen[1] = "HLINE"; marksTypeChosen[2] = "PLUS";
+		 * marksTypeChosen[3] = "TIMES"; marksTypeChosen[4] = "STAR";
+		 * marksTypeChosen[5] = "CIRC"; marksTypeChosen[6] = "SQUARE";
+		 * marksTypeChosen[7] = "TRIANGLE"; marksTypeChosen[8] = "DIAMOND";
+		 * marksTypeChosen[9] = "NONE"; verticesMarksTypeCombo = new
+		 * JComboBox(marksTypeChosen); verticesPane.add(new JLabel("Marks
+		 * Type")); verticesMarksTypeCombo.setMaximumSize(new Dimension(75,25));
+		 * verticesMarksTypeCombo.setPreferredSize(new Dimension(75,25));
+		 * verticesMarksTypeCombo.setMinimumSize(new Dimension(75,25));
+		 * verticesMarksTypeCombo.setSize(new Dimension(75,25));
+		 * verticesPane.add(verticesMarksTypeCombo);
 		 */
-		//Sets the vertices size 
+		// Sets the vertices size
 		verticesPane.add(new JLabel("Marks Size:"));
-		verticesMarksSizeDecimalField = new DecimalField(1,10,numberFormat);
-		verticesMarksSizeDecimalField.setMaximumSize(new Dimension(75,25));
-		verticesMarksSizeDecimalField.setPreferredSize(new Dimension(75,25));
-		verticesMarksSizeDecimalField.setMinimumSize(new Dimension(75,25));
-		verticesMarksSizeDecimalField.setSize(new Dimension(75,25));  
+		verticesMarksSizeDecimalField = new DecimalField(1, 10, numberFormat);
+		verticesMarksSizeDecimalField.setMaximumSize(new Dimension(75, 25));
+		verticesMarksSizeDecimalField.setPreferredSize(new Dimension(75, 25));
+		verticesMarksSizeDecimalField.setMinimumSize(new Dimension(75, 25));
+		verticesMarksSizeDecimalField.setSize(new Dimension(75, 25));
 		verticesMarksSizeDecimalField.setEditable(true);
 		verticesPane.add(verticesMarksSizeDecimalField);
-		//Sets the colors edgesLabels panel
+		// Sets the colors edgesLabels panel
 		chooseVerticesMarksColorButton = new JButton("Marks Color");
 		verticesPane.add(chooseVerticesMarksColorButton);
-		chooseVerticesMarksColorButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		chooseVerticesMarksColorButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent e){
 				verticesMarksColorActionPerformed(e);
 			}
-		} );
+		});
 		verticesMarksColorField = new JTextField();
 		verticesMarksColorField.setEditable(false);
 		verticesMarksColorField.setBackground(verticesMarksColor);
 		verticesPane.add(verticesMarksColorField);
 		
-//		******set the faces Pane*******
+// ******set the faces Pane*******
 		JPanel facesPane = new JPanel();
-		facesPane.setLayout(new GridLayout(7,2,2,2));          
-		facesPane.setMaximumSize(new Dimension(350,300));
-		facesPane.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createTitledBorder("Faces"),
-				BorderFactory.createEmptyBorder(2,2,2,2)));
-		//set the title font
+		facesPane.setLayout(new GridLayout(7, 2, 2, 2));
+		facesPane.setMaximumSize(new Dimension(350, 300));
+		facesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Faces"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		// set the title font
 		facesLabelsFontCombo = new JComboBox(textFontStr);
 		facesPane.add(new JLabel("Labels font:"));
-		facesLabelsFontCombo.setMaximumSize(new Dimension(75,25));
-		facesLabelsFontCombo.setPreferredSize(new Dimension(75,25));
-		facesLabelsFontCombo.setMinimumSize(new Dimension(75,25));
-		facesLabelsFontCombo.setSize(new Dimension(75,25));  
-		facesPane.add(facesLabelsFontCombo); 
-		//title font size
+		facesLabelsFontCombo.setMaximumSize(new Dimension(75, 25));
+		facesLabelsFontCombo.setPreferredSize(new Dimension(75, 25));
+		facesLabelsFontCombo.setMinimumSize(new Dimension(75, 25));
+		facesLabelsFontCombo.setSize(new Dimension(75, 25));
+		facesPane.add(facesLabelsFontCombo);
+		// title font size
 		facesPane.add(new JLabel("Font Size:"));
-		facesLabelsFontSizeDecimalField = new DecimalField(10.0,10,numberFormat);
-		facesLabelsFontSizeDecimalField.setMaximumSize(new Dimension(75,25));
-		facesLabelsFontSizeDecimalField.setPreferredSize(new Dimension(75,25));
-		facesLabelsFontSizeDecimalField.setMinimumSize(new Dimension(75,25));
-		facesLabelsFontSizeDecimalField.setSize(new Dimension(75,25));  
+		facesLabelsFontSizeDecimalField = new DecimalField(10.0, 10, numberFormat);
+		facesLabelsFontSizeDecimalField.setMaximumSize(new Dimension(75, 25));
+		facesLabelsFontSizeDecimalField.setPreferredSize(new Dimension(75, 25));
+		facesLabelsFontSizeDecimalField.setMinimumSize(new Dimension(75, 25));
+		facesLabelsFontSizeDecimalField.setSize(new Dimension(75, 25));
 		facesLabelsFontSizeDecimalField.setEditable(true);
 		facesPane.add(facesLabelsFontSizeDecimalField);
-		//title font Style
+		// title font Style
 		facesLabelsFontStyleCombo = new JComboBox(textStyle);
 		facesPane.add(new JLabel("Font Style:"));
-		facesLabelsFontStyleCombo.setMaximumSize(new Dimension(75,25));
-		facesLabelsFontStyleCombo.setPreferredSize(new Dimension(75,25));
-		facesLabelsFontStyleCombo.setMinimumSize(new Dimension(75,25));
-		facesLabelsFontStyleCombo.setSize(new Dimension(75,25));  
+		facesLabelsFontStyleCombo.setMaximumSize(new Dimension(75, 25));
+		facesLabelsFontStyleCombo.setPreferredSize(new Dimension(75, 25));
+		facesLabelsFontStyleCombo.setMinimumSize(new Dimension(75, 25));
+		facesLabelsFontStyleCombo.setSize(new Dimension(75, 25));
 		facesPane.add(facesLabelsFontStyleCombo);
-		//Sets the colors edgesLabels panel
+		// Sets the colors edgesLabels panel
 		chooseFacesLabelsColorButton = new JButton("Labels Color");
 		facesPane.add(chooseFacesLabelsColorButton);
-		chooseFacesLabelsColorButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		chooseFacesLabelsColorButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent e){
 				facesLabelsColorActionPerformed(e);
 			}
-		} );
+		});
 		facesLabelsColorField = new JTextField();
 		facesLabelsColorField.setEditable(false);
 		facesLabelsColorField.setBackground(facesLabelsColor);
 		facesPane.add(facesLabelsColorField);
-		//Sets the checkBoxes labelOn
-		//Setting the checkBoxes
-		ActionListener facesLabelsListenerOn = new ChoiceListenerFacesLabelOn();         
+		// Sets the checkBoxes labelOn
+		// Setting the checkBoxes
+		ActionListener facesLabelsListenerOn = new ChoiceListenerFacesLabelOn();
 		facesLabelsOnCheckBox.setText("Label On");
 		facesLabelsOnCheckBox.addActionListener(facesLabelsListenerOn);
-		facesPane.add(facesLabelsOnCheckBox); 
-		ActionListener facesLabelsListenerOff = new ChoiceListenerFacesLabelOff();  
+		facesPane.add(facesLabelsOnCheckBox);
+		ActionListener facesLabelsListenerOff = new ChoiceListenerFacesLabelOff();
 		facesLabelsOffCheckBox.setText("Label Off");
 		facesLabelsOffCheckBox.addActionListener(facesLabelsListenerOff);
 		facesPane.add(facesLabelsOffCheckBox);
-		//Sets the fill type ComboBox
+		// Sets the fill type ComboBox
 		fillTypeStr = new String[3];
 		fillTypeStr[0] = "Opaque";
 		fillTypeStr[1] = "Transparent";
 		fillTypeStr[2] = "NONE";
 		facesFillTypeCombo = new JComboBox(fillTypeStr);
 		facesPane.add(new JLabel("Fill Type:"));
-		facesFillTypeCombo.setMaximumSize(new Dimension(75,25));
-		facesFillTypeCombo.setPreferredSize(new Dimension(75,25));
-		facesFillTypeCombo.setMinimumSize(new Dimension(75,25));
-		facesFillTypeCombo.setSize(new Dimension(75,25));  
-		facesPane.add(facesFillTypeCombo); 
-		//Sets the colors edgesLabels panel
+		facesFillTypeCombo.setMaximumSize(new Dimension(75, 25));
+		facesFillTypeCombo.setPreferredSize(new Dimension(75, 25));
+		facesFillTypeCombo.setMinimumSize(new Dimension(75, 25));
+		facesFillTypeCombo.setSize(new Dimension(75, 25));
+		facesPane.add(facesFillTypeCombo);
+		// Sets the colors edgesLabels panel
 		chooseFacesColorButton = new JButton("Faces Color");
 		facesPane.add(chooseFacesColorButton);
-		chooseFacesColorButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		chooseFacesColorButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent e){
 				facesLinesColorActionPerformed(e);
 			}
-		} );
+		});
 		facesColorField = new JTextField();
 		facesColorField.setEditable(false);
 		facesColorField.setBackground(facesColor);
 		facesPane.add(facesColorField);
 		
-		
-//		******set the grid Pane*******      
+// ******set the grid Pane*******
 		// Sets up the grid panel
 		JPanel gridPane = new JPanel();
-		gridPane.setLayout(new GridLayout(3,2,2,2));          
-		gridPane.setMaximumSize(new Dimension(350,300));
-		gridPane.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createTitledBorder("Grid"),
-				BorderFactory.createEmptyBorder(2,2,2,2)));
+		gridPane.setLayout(new GridLayout(3, 2, 2, 2));
+		gridPane.setMaximumSize(new Dimension(350, 300));
+		gridPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Grid"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		
-		gridheightField  = new DecimalField(1, 10, numberFormat);
-		gridwidthField  = new DecimalField(1, 10, numberFormat);
+		gridheightField = new DecimalField(1, 10, numberFormat);
+		gridwidthField = new DecimalField(1, 10, numberFormat);
 		gridPane.add(new JLabel(" Width Space:"));
 		gridPane.add(new JLabel(" Heigt Space:"));
 		gridPane.add(gridwidthField);
 		gridPane.add(gridheightField);
-		/*  gridPane.add(new JLabel("Line Width:"));
-		 lineWidthDecimalField = new DecimalField(1,10,numberFormat);
-		 lineWidthDecimalField.setMaximumSize(new Dimension(75,25));
-		 lineWidthDecimalField.setPreferredSize(new Dimension(75,25));
-		 lineWidthDecimalField.setMinimumSize(new Dimension(75,25));
-		 lineWidthDecimalField.setSize(new Dimension(75,25));  
-		 lineWidthDecimalField.setEditable(true);
-		 gridPane.add(lineWidthDecimalField);*/
+		/*
+		 * gridPane.add(new JLabel("Line Width:")); lineWidthDecimalField = new
+		 * DecimalField(1,10,numberFormat);
+		 * lineWidthDecimalField.setMaximumSize(new Dimension(75,25));
+		 * lineWidthDecimalField.setPreferredSize(new Dimension(75,25));
+		 * lineWidthDecimalField.setMinimumSize(new Dimension(75,25));
+		 * lineWidthDecimalField.setSize(new Dimension(75,25));
+		 * lineWidthDecimalField.setEditable(true);
+		 * gridPane.add(lineWidthDecimalField);
+		 */
 		gridColorField.setEditable(false);
 		gridColorField.setBackground(gridColor);
 		gridPane.add(gridColorField);
 		chooseGridColor = new JButton("Grid Color");
 		gridPane.add(chooseGridColor);
-		chooseGridColor.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		chooseGridColor.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent e){
 				gridColorActionPerformed(e);
 			}
-		} );
+		});
 		
-//		******set the background Pane*******      
+// ******set the background Pane*******
 		// Sets up the background panel
 		JPanel backgroundPane = new JPanel();
-		backgroundPane.setLayout(new GridLayout(1,2,2,2));          
-		backgroundPane.setMaximumSize(new Dimension(350,300));
-		backgroundPane.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createTitledBorder("Background"),
-				BorderFactory.createEmptyBorder(2,2,2,2)));
+		backgroundPane.setLayout(new GridLayout(1, 2, 2, 2));
+		backgroundPane.setMaximumSize(new Dimension(350, 300));
+		backgroundPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Background"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		backgroundColorField.setEditable(false);
 		backgroundColorField.setBackground(backgroundColor);
 		backgroundPane.add(backgroundColorField);
 		chooseBackgroundColor = new JButton(" Color");
 		backgroundPane.add(chooseBackgroundColor);
-		chooseBackgroundColor.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		chooseBackgroundColor.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent e){
 				backgroundColorActionPerformed(e);
 			}
-		} );
-//		******set the buttonsPane*******      
-		// Sets up the button panel       
+		});
+// ******set the buttonsPane*******
+		// Sets up the button panel
 		JPanel buttonsPane = new JPanel();
-		buttonsPane.setLayout(new GridLayout(1,2,2,2));          
-		buttonsPane.setMaximumSize(new Dimension(200,300));
+		buttonsPane.setLayout(new GridLayout(1, 2, 2, 2));
+		buttonsPane.setMaximumSize(new Dimension(200, 300));
 		okButton = new JButton("    OK    ");
 		cancelButton = new JButton("Cancel");
 		buttonsPane.add(okButton);
 		buttonsPane.add(cancelButton);
 		
-//		Sets up the button panel       
+// Sets up the button panel
 		JPanel checBoxViewPane = new JPanel();
-		checBoxViewPane.setLayout(new GridLayout(2,1,2,2));          
-		checBoxViewPane.setMaximumSize(new Dimension(100,100));
+		checBoxViewPane.setLayout(new GridLayout(2, 1, 2, 2));
+		checBoxViewPane.setMaximumSize(new Dimension(100, 100));
 		allFrames = new JCheckBox("modify all views");
-		ActionListener allframesSelected = new ChoiceListenerAllFrames();  
+		ActionListener allframesSelected = new ChoiceListenerAllFrames();
 		allFrames.addActionListener(allframesSelected);
 		selectedFrame = new JCheckBox("modify selected view");
-		ActionListener selectedFrameSelected = new ChoiceListenerSelcetedFrames();  
+		ActionListener selectedFrameSelected = new ChoiceListenerSelcetedFrames();
 		selectedFrame.addActionListener(selectedFrameSelected);
 		checBoxViewPane.add(allFrames);
 		checBoxViewPane.add(selectedFrame);
 		
-//		*******Criando Grid BagLayout
+// *******Criando Grid BagLayout
 		
-		//adicionando edgesPane 
+		// adicionando edgesPane
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(edgesPane,0,0,3,7);
-		//adicionando verticesPane 
+		addComponent(edgesPane, 0, 0, 3, 7);
+		// adicionando verticesPane
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(verticesPane,9,0,3,7);
-		//adicionando verticesPane 
+		addComponent(verticesPane, 9, 0, 3, 7);
+		// adicionando verticesPane
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(facesPane,0,3,3,7);
-		//adicionando gridPane 
+		addComponent(facesPane, 0, 3, 3, 7);
+		// adicionando gridPane
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(gridPane,7,3,3,4);
-		//adicionando gridPane 
+		addComponent(gridPane, 7, 3, 3, 4);
+		// adicionando gridPane
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(backgroundPane,11,3,3,1);
-		//adicionando viewcheckboxes 
+		addComponent(backgroundPane, 11, 3, 3, 1);
+		// adicionando viewcheckboxes
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(checBoxViewPane,12,4,2,2);
-		//adicionando okButton 
+		addComponent(checBoxViewPane, 12, 4, 2, 2);
+		// adicionando okButton
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(buttonsPane,15,4,2,1);
+		addComponent(buttonsPane, 15, 4, 2, 1);
 		
+		okButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				approvedPerform();
+				Close(event);
+			}
+		});
 		
-		okButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						approvedPerform();
-						Close(event);
-					}
-				});
+		cancelButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				Close(event);
+			}
+		});
 		
-		cancelButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						Close(event);
-					}
-				});
-		
-		this.setSize(500,515);
-		this.setLocation(200,200);
+		this.setSize(500, 515);
+		this.setLocation(200, 200);
 		this.setUpDialogValues();
 		this.setVisible(true);
-		
 		
 	}
 	
@@ -595,8 +587,8 @@ public final class GeneralSettingsDialog extends JFrame {
 		this.facesLabelsOnCheckBox.setSelected(this.state.getFaceViewState().isLabelOn());
 		this.facesLabelsOffCheckBox.setSelected(!this.state.getFaceViewState().isLabelOn());
 		this.facesFillTypeCombo.setSelectedItem(this.state.getFaceViewState().getFillType());
-		//this.state.getFaceViewState().isFillOn();
-		//this.state.getFaceViewState().isFillOn();
+		// this.state.getFaceViewState().isFillOn();
+		// this.state.getFaceViewState().isFillOn();
 		this.facesColorField.setBackground(this.state.getFaceViewState().getFillColor());
 		
 		this.gridwidthField.setValue(this.state.getGridXInc());
@@ -617,7 +609,6 @@ public final class GeneralSettingsDialog extends JFrame {
 		layout.setConstraints(component, constraints);
 		container.add(component);
 		
-		
 	}
 	
 	public void Close(ActionEvent event){
@@ -626,7 +617,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	
 	public void approvedPerform(){
 		if(allFrames.isSelected()){
-			for(int i=0;i<this.desktop.getDesktop().getAllFrames().length;i++){
+			for(int i = 0;i < this.desktop.getDesktop().getAllFrames().length;i++){
 				if(this.desktop.getDesktop().getAllFrames()[i] instanceof InternalInterfacePostp){
 					EdgeViewState edgeState = ((PostpViewState)((InternalInterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getViewState()).getEdgeViewState();
 					edgeState.setTextFont((String)this.edgesLabelsFontCombo.getSelectedItem());
@@ -660,14 +651,14 @@ public final class GeneralSettingsDialog extends JFrame {
 					faceState.setFillType((String)this.facesFillTypeCombo.getSelectedItem());
 					faceState.setFillColor(this.facesColorField.getBackground());
 					
-					PostpViewState vs = ((PostpViewState)((InternalInterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getViewState());	
-					vs.setGridIncrements(this.gridwidthField.getValue(),this.gridheightField.getValue());
+					PostpViewState vs = ((PostpViewState)((InternalInterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getViewState());
+					vs.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue());
 					vs.gridColor = this.gridColorField.getBackground();
 					vs.bgcolor = this.backgroundColorField.getBackground();
 					((InternalInterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().setGridColor(this.gridColorField.getBackground());
-					((InternalInterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().setGridIncs(this.gridwidthField.getValue(),this.gridheightField.getValue());
+					((InternalInterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().setGridIncs(this.gridwidthField.getValue(), this.gridheightField.getValue());
 					
-					//((InterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).interfaceSettingsUpdate();
+					// ((InterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).interfaceSettingsUpdate();
 					
 					((InternalInterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().repaint();
 				}
@@ -702,12 +693,12 @@ public final class GeneralSettingsDialog extends JFrame {
 			this.state.getFaceViewState().setFillType((String)this.facesFillTypeCombo.getSelectedItem());
 			this.state.getFaceViewState().setFillColor(this.facesColorField.getBackground());
 			
-			this.state.setGridIncrements(this.gridwidthField.getValue(),this.gridheightField.getValue());
+			this.state.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue());
 			this.state.gridColor = this.gridColorField.getBackground();
 			this.state.bgcolor = this.backgroundColorField.getBackground();
 			
 			this.desktop.repaint();
-			for(int i=0;i<this.desktop.getDesktop().getAllFrames().length;i++){
+			for(int i = 0;i < this.desktop.getDesktop().getAllFrames().length;i++){
 				if(this.desktop.getDesktop().getAllFrames()[i] instanceof InternalInterfacePostp){
 					((InternalInterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().repaint();
 				}
@@ -745,16 +736,14 @@ public final class GeneralSettingsDialog extends JFrame {
 			faceState.setFillType((String)this.facesFillTypeCombo.getSelectedItem());
 			faceState.setFillColor(this.facesColorField.getBackground());
 			
-			PostpViewState vs = ((PostpViewState)((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getViewState());	
-			vs.setGridIncrements(this.gridwidthField.getValue(),this.gridheightField.getValue());
+			PostpViewState vs = ((PostpViewState)((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getViewState());
+			vs.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue());
 			vs.gridColor = this.gridColorField.getBackground();
 			vs.bgcolor = this.backgroundColorField.getBackground();
-			//((InterfacePostp)this.desktop.getDesktop().getSelectedFrame()).interfaceSettingsUpdate();
+			// ((InterfacePostp)this.desktop.getDesktop().getSelectedFrame()).interfaceSettingsUpdate();
 			((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().setGridColor(this.gridColorField.getBackground());
-			((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().setGridIncs(this.gridwidthField.getValue(),this.gridheightField.getValue());
+			((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().setGridIncs(this.gridwidthField.getValue(), this.gridheightField.getValue());
 			((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
-			
-			
 			
 			this.state.getEdgeViewState().setTextFont((String)this.edgesLabelsFontCombo.getSelectedItem());
 			this.state.getEdgeViewState().setTextSize((int)this.edgesLabelsFontSizeDecimalField.getValue());
@@ -785,7 +774,7 @@ public final class GeneralSettingsDialog extends JFrame {
 			this.state.getFaceViewState().setFillType((String)this.facesFillTypeCombo.getSelectedItem());
 			this.state.getFaceViewState().setFillColor(this.facesColorField.getBackground());
 			
-			this.state.setGridIncrements(this.gridwidthField.getValue(),this.gridheightField.getValue());
+			this.state.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue());
 			this.state.gridColor = this.gridColorField.getBackground();
 			this.state.bgcolor = this.backgroundColorField.getBackground();
 			
@@ -793,44 +782,42 @@ public final class GeneralSettingsDialog extends JFrame {
 			((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 		}
 		
-		
-		
 	}
 	
-	private void edgesLabelsColorActionPerformed(ActionEvent e) {
+	private void edgesLabelsColorActionPerformed(ActionEvent e){
 		edgesLabelsColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", edgesLabelsColorField.getBackground()));
 	}
 	
-	private void edgesLinesColorActionPerformed(ActionEvent e) {
+	private void edgesLinesColorActionPerformed(ActionEvent e){
 		edgesLinesColorField.setBackground(JColorChooser.showDialog(this, "Choose Line Color", edgesLinesColorField.getBackground()));
 	}
 	
-	private void verticesLabelsColorActionPerformed(ActionEvent e) {
+	private void verticesLabelsColorActionPerformed(ActionEvent e){
 		verticesLabelsColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", verticesLabelsColorField.getBackground()));
 	}
 	
-	private void verticesMarksColorActionPerformed(ActionEvent e) {
+	private void verticesMarksColorActionPerformed(ActionEvent e){
 		verticesMarksColorField.setBackground(JColorChooser.showDialog(this, "Choose Marks Color", verticesMarksColorField.getBackground()));
 	}
 	
-	private void facesLabelsColorActionPerformed(ActionEvent e) {
+	private void facesLabelsColorActionPerformed(ActionEvent e){
 		facesLabelsColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", facesLabelsColorField.getBackground()));
 	}
 	
-	private void facesLinesColorActionPerformed(ActionEvent e) {
+	private void facesLinesColorActionPerformed(ActionEvent e){
 		facesColorField.setBackground(JColorChooser.showDialog(this, "Choose Line Color", facesColorField.getBackground()));
 	}
 	
-	
-	private void gridColorActionPerformed(ActionEvent e) {
+	private void gridColorActionPerformed(ActionEvent e){
 		gridColorField.setBackground(JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
 	}
 	
-	private void backgroundColorActionPerformed(ActionEvent e) {
+	private void backgroundColorActionPerformed(ActionEvent e){
 		backgroundColorField.setBackground(JColorChooser.showDialog(this, "Choose Background Color", backgroundColorField.getBackground()));
 	}
 	
 	private class ChoiceListenerEdgesLabelOn implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			if(edgesLabelsOnCheckBox.isSelected()){
 				edgesLabelsOnCheckBox.setSelected(true);
@@ -839,10 +826,11 @@ public final class GeneralSettingsDialog extends JFrame {
 				edgesLabelsOnCheckBox.setSelected(false);
 				edgesLabelsOffCheckBox.setSelected(true);
 			}
-		}    
+		}
 	}
 	
 	private class ChoiceListenerEdgesLabelOff implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			if(edgesLabelsOffCheckBox.isSelected()){
 				edgesLabelsOnCheckBox.setSelected(false);
@@ -851,22 +839,24 @@ public final class GeneralSettingsDialog extends JFrame {
 				edgesLabelsOnCheckBox.setSelected(true);
 				edgesLabelsOffCheckBox.setSelected(false);
 			}
-		}    
+		}
 	}
 	
 	private class ChoiceListenerVerticesLabelOn implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			if(verticesLabelsOnCheckBox.isSelected()){
 				verticesLabelsOnCheckBox.setSelected(true);
 				verticesLabelsOffCheckBox.setSelected(false);
 			}else{
 				verticesLabelsOnCheckBox.setSelected(false);
-				verticesLabelsOffCheckBox.setSelected(true);	
+				verticesLabelsOffCheckBox.setSelected(true);
 			}
-		}    
+		}
 	}
 	
 	private class ChoiceListenerVerticesLabelOff implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			if(verticesLabelsOffCheckBox.isSelected()){
 				verticesLabelsOnCheckBox.setSelected(false);
@@ -875,46 +865,50 @@ public final class GeneralSettingsDialog extends JFrame {
 				verticesLabelsOnCheckBox.setSelected(true);
 				verticesLabelsOffCheckBox.setSelected(false);
 			}
-		}    
+		}
 	}
 	
 	private class ChoiceListenerVerticesCoordsOn implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			if(verticesCoordsOnCheckBox.isSelected()){
 				verticesCoordsOnCheckBox.setSelected(true);
 				verticesCoordsOffCheckBox.setSelected(false);
 			}else{
 				verticesCoordsOnCheckBox.setSelected(false);
-				verticesCoordsOffCheckBox.setSelected(true);	
+				verticesCoordsOffCheckBox.setSelected(true);
 			}
-		}    
+		}
 	}
 	
 	private class ChoiceListenerVerticesCoordsOff implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			if(verticesCoordsOffCheckBox.isSelected()){
 				verticesCoordsOnCheckBox.setSelected(false);
 				verticesCoordsOffCheckBox.setSelected(true);
 			}else{
 				verticesCoordsOnCheckBox.setSelected(true);
-				verticesCoordsOffCheckBox.setSelected(false);	
+				verticesCoordsOffCheckBox.setSelected(false);
 			}
-		}    
+		}
 	}
 	
 	private class ChoiceListenerFacesLabelOn implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			if(facesLabelsOnCheckBox.isSelected()){
 				facesLabelsOnCheckBox.setSelected(true);
 				facesLabelsOffCheckBox.setSelected(false);
 			}else{
 				facesLabelsOnCheckBox.setSelected(false);
-				facesLabelsOffCheckBox.setSelected(true);	
+				facesLabelsOffCheckBox.setSelected(true);
 			}
-		}    
+		}
 	}
 	
 	private class ChoiceListenerFacesLabelOff implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			if(facesLabelsOffCheckBox.isSelected()){
 				facesLabelsOnCheckBox.setSelected(false);
@@ -923,37 +917,39 @@ public final class GeneralSettingsDialog extends JFrame {
 				facesLabelsOnCheckBox.setSelected(true);
 				facesLabelsOffCheckBox.setSelected(false);
 			}
-		}    
+		}
 	}
 	
 	private class ChoiceListenerAllFrames implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			if(allFrames.isSelected()){
 				allFrames.setSelected(true);
 				selectedFrame.setSelected(false);
 			}else{
 				allFrames.setSelected(false);
-				selectedFrame.setSelected(true);	
+				selectedFrame.setSelected(true);
 			}
-		}    
+		}
 	}
 	
 	private class ChoiceListenerSelcetedFrames implements ActionListener{
+		
 		public void actionPerformed(ActionEvent event){
 			if(selectedFrame.isSelected()){
 				allFrames.setSelected(false);
-				selectedFrame.setSelected(true);	
+				selectedFrame.setSelected(true);
 			}else{
 				allFrames.setSelected(true);
 				selectedFrame.setSelected(false);
 			}
-		}    
+		}
 	}
 	
 	/**
 	 * Sets the number formater
 	 */
-	private void setUpFormat() {
+	private void setUpFormat(){
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
@@ -962,11 +958,11 @@ public final class GeneralSettingsDialog extends JFrame {
 	 * The method return the desktop.
 	 * @return Returns The desktop.
 	 */
-	public InsaneInterface getDesktop() {
+	public InsaneInterface getDesktop(){
 		return desktop;
 	}
 	
-	public void setDesktop(InsaneInterface desktop) {
+	public void setDesktop(InsaneInterface desktop){
 		this.desktop = desktop;
 	}
 	
@@ -974,19 +970,17 @@ public final class GeneralSettingsDialog extends JFrame {
 	 * The method return the intFrame.
 	 * @return Returns The intFrame.
 	 */
-	public JInternalFrame getIntFrame() {
+	public JInternalFrame getIntFrame(){
 		return intFrame;
 	}
 	
-//	/**
-//	 * The method set the field intFrame from the parameter intFrame.
-//	 * @param intFrame The intFrame to set.
-//	 */
-//	public void setIntFrame(JInternalFrame intFrame) {
-//		this.intFrame = intFrame;
-//	}
-
+// /**
+// * The method set the field intFrame from the parameter intFrame.
+// * @param intFrame The intFrame to set.
+// */
+// public void setIntFrame(JInternalFrame intFrame) {
+// this.intFrame = intFrame;
+// }
 	
-	
-//	*********************************************************************************
+// *********************************************************************************
 }

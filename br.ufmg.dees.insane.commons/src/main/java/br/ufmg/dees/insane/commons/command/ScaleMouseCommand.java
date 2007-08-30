@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import java.awt.Point;
@@ -34,110 +35,99 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Sc
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.util.IPoint3d;
 
-/** The redraw command.
- *
- * @since March 2007
- * @version 23/05/2007
+/**
+ * Command which prepares the Interface to receive data to add lines.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since november 2006
+ * @version 15/05/2007
  */
-public class ScaleMouseCommand implements Command {
-
+public class ScaleMouseCommand implements Command{
+	
 	private InternalInterface intFrame;
-	double iniX ;
+	double iniX;
 	double iniY;
-	double cX ;
+	double cX;
 	double cY;
 	double cZ;
 	boolean first = true;
-//	*****************************************************************************
-
+	
+// *****************************************************************************
+	
 	/** Cancel all commands and sets the cursor to the selection mode. */
-	public ScaleMouseCommand(InternalInterface parent)
-	{
+	public ScaleMouseCommand(InternalInterface parent){
 		this.intFrame = parent;
 		cX = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().x;
 		cY = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().y;
 		cZ = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().z;
 	}
-
-//	*****************************************************************************
-
+	
+// *****************************************************************************
+	
 	/** The execute method. */
-	public void execute()
-	{
+	public void execute(){
 		intFrame.getView().getDrawingArea().setRepainting(true);
 		
-		IPoint3d p = new IPoint3d(); 
+		IPoint3d p = new IPoint3d();
 		double th = p.x;
 		double tv = p.y;
-
+		
 		intFrame.getView().getViewState().setInAction(true);
 		
 		if(first){
-			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().getPCX(),
-							intFrame.getView().getDrawingArea().getPCY())));
-
+			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getPCX(), intFrame.getView().getDrawingArea().getPCY())));
+			
 			iniX = pIni.x;
-			iniY = pIni.y; 
-
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().getDCX(),
-							intFrame.getView().getDrawingArea().getDCY()))); 
-
+			iniY = pIni.y;
+			
+			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
+			
 			th = p.x;
 			tv = p.y;
-
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().getDCX(),
-							intFrame.getView().getDrawingArea().getDCY())));
-
-			iniX = p.x; 
+			
+			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
+			
+			iniX = p.x;
 			iniY = p.y;
-
+			
 			intFrame.getView().getController().compose();
 			intFrame.getView().getDrawingArea().repaint();
 			
 			first = false;
 		}else{
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().getDCX(),
-							intFrame.getView().getDrawingArea().getDCY()))); 
-
+			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
+			
 			th = p.x;
 			tv = p.y;
 			
-			IPoint3d b =  ((Controller)intFrame.getView().getController()).computeBarycenter().getCoords();
+			IPoint3d b = ((Controller)intFrame.getView().getController()).computeBarycenter().getCoords();
 			cX = b.x;
 			cY = b.y;
 			cZ = b.z;
 			
-			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation( new Translation(-cX,-cY,-cZ));
-			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation( new ScaleTransform(1+(th-iniX+tv-iniY)/5,1+(tv-iniY+th-iniX)/5,1+(tv-iniY+th-iniX)/5));
-			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation( new Translation(cX,cY,cZ));
+			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(-cX, -cY, -cZ));
+			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new ScaleTransform(1 + (th - iniX + tv - iniY) / 5, 1 + (tv - iniY + th - iniX) / 5, 1 + (tv - iniY + th - iniX) / 5));
+			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(cX, cY, cZ));
 			
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().getDCX(),
-							intFrame.getView().getDrawingArea().getDCY())));
-			iniX = p.x; 
+			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
+			iniX = p.x;
 			iniY = p.y;
 			
 			intFrame.getView().getController().compose();
 			intFrame.getView().getDrawingArea().repaint();
 		}
 	}
-
-//	*****************************************************************************
-
+	
+// *****************************************************************************
+	
 	/** Impossible to redo - Not implemented */
-	public void redo() {
+	public void redo(){
 	}
-
-//	*****************************************************************************
-
+	
+// *****************************************************************************
+	
 	/** Impossible to undo - Not implemented */
-	public void undo() {
+	public void undo(){
 	}
-
-//	****************************************************************************    
+	
+// ****************************************************************************
 }
-

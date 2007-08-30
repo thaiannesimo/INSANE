@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
  * 1307, USA.
- *
  */
 
 package br.ufmg.dees.insane.ui.rich.solution;
@@ -51,71 +50,69 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
  */
 public class LoadPostp implements Runnable{
 	
-    public String savePath;
-    public String saveName;
-    public String solutionType;
-    public boolean isPathSet;
-    
+	public String savePath;
+	public String saveName;
+	public String solutionType;
+	public boolean isPathSet;
+	
 	public LoadPostp(){
 	}
 	
-	public void run() {
-	    try{
-	    	InsaneInterface frame = new InsaneInterface(null);
-	        frame.validate();
-	        //Centers the window
-	        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-	        Dimension frameSize = frame.getSize();
-	        if (frameSize.height > screenSize.height)
-	            frameSize.height = screenSize.height;
-	        if (frameSize.width > screenSize.width)
-	            frameSize.width = screenSize.width;
-	        frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
-	        frame.setVisible(true);
-	        
-	        if(isPathSet){
-	            if(solutionType.equals("SteadyState")){
-	                String aux = saveName.replace(".isn","");
-	                Object objAux = new Object();
-	                try{
-	                    ObjectInputStream stream = new ObjectInputStream(new FileInputStream(PersistenceAsInsane.fileName));
-	                    objAux = stream.readObject();
-	                }catch (Exception exc) {
-	                    Toolkit.getDefaultToolkit().beep();
-	                    JOptionPane.showMessageDialog(frame, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-	                }
-	                if(objAux instanceof StepModel){
-	                    FemModel femModel = (FemModel)((StepModel)objAux).getModel();
-	                    FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
-	                    PostpModel postpModelMesh = new PostpModel();
-	                    postpModelMesh.addStep(parserPostpModel.getStepPostp());
-	                    postpModelMesh.setLabel(aux);
-	                    ModelList.modelList.remove(postpModelMesh.getLabel());
-	                    ModelList.modelList.put(postpModelMesh.getLabel(),postpModelMesh);
-	                    
-	                    InternalInterfacePostp intFrame = new InternalInterfacePostp();
-	                    intFrame.validate();
-	                    intFrame.setPostpModel(postpModelMesh);
-	                    intFrame.setModel(postpModelMesh.getStepList().get(0));
-	                    intFrame.setTitle(postpModelMesh.getLabel());
-	                    frame.addInternalFrame(intFrame);
-	                    intFrame.toFront();
-	                    intFrame.setInitialInterface();
-	                }else{
-	                    JOptionPane.showMessageDialog(frame, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-	                }
-	            }
-	            
-	            if(solutionType.equals("EquilibriumPath")){
-                   
-                    
-                    
-	            }
-	        }
-	        
-	    }catch (Exception e){
-	        System.out.println("Thread error Load Postp");
-	    }
-    }
-	    
-}//*************************** end class *************************
+	public void run(){
+		try{
+			InsaneInterface frame = new InsaneInterface(null);
+			frame.validate();
+			// Centers the window
+			Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+			Dimension frameSize = frame.getSize();
+			if(frameSize.height > screenSize.height)
+				frameSize.height = screenSize.height;
+			if(frameSize.width > screenSize.width)
+				frameSize.width = screenSize.width;
+			frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
+			frame.setVisible(true);
+			
+			if(isPathSet){
+				if(solutionType.equals("SteadyState")){
+					String aux = saveName.replace(".isn", "");
+					Object objAux = new Object();
+					try{
+						ObjectInputStream stream = new ObjectInputStream(new FileInputStream(PersistenceAsInsane.fileName));
+						objAux = stream.readObject();
+					}catch(Exception exc){
+						Toolkit.getDefaultToolkit().beep();
+						JOptionPane.showMessageDialog(frame, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+					}
+					if(objAux instanceof StepModel){
+						FemModel femModel = (FemModel)((StepModel)objAux).getModel();
+						FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
+						PostpModel postpModelMesh = new PostpModel();
+						postpModelMesh.addStep(parserPostpModel.getStepPostp());
+						postpModelMesh.setLabel(aux);
+						ModelList.modelList.remove(postpModelMesh.getLabel());
+						ModelList.modelList.put(postpModelMesh.getLabel(), postpModelMesh);
+						
+						InternalInterfacePostp intFrame = new InternalInterfacePostp();
+						intFrame.validate();
+						intFrame.setPostpModel(postpModelMesh);
+						intFrame.setModel(postpModelMesh.getStepList().get(0));
+						intFrame.setTitle(postpModelMesh.getLabel());
+						frame.addInternalFrame(intFrame);
+						intFrame.toFront();
+						intFrame.setInitialInterface();
+					}else{
+						JOptionPane.showMessageDialog(frame, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+					}
+				}
+				
+				if(solutionType.equals("EquilibriumPath")){
+					
+				}
+			}
+			
+		}catch(Exception e){
+			System.out.println("Thread error Load Postp");
+		}
+	}
+	
+}// *************************** end class *************************

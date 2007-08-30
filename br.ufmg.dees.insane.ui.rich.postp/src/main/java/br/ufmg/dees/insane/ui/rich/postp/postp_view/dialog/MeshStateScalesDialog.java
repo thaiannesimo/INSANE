@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.dialog.DecimalField;
  * @author Penna, Samuel & Pitangueira, Roque
  * @since september 2004
  */
-public final class MeshStateScalesDialog extends JFrame {
+public final class MeshStateScalesDialog extends JFrame{
 	
 	/**
 	 * Comment for <code>serialVersionUID</code>
@@ -70,7 +70,7 @@ public final class MeshStateScalesDialog extends JFrame {
 	private DecimalField yScaleField;
 	private DecimalField zScaleField;
 	
-	private JButton viewButton; 
+	private JButton viewButton;
 	private JButton resetButton;
 	private JButton okButton;
 	private JButton cancelButton;
@@ -78,22 +78,21 @@ public final class MeshStateScalesDialog extends JFrame {
 	private NumberFormat numberFormat;
 	private ViewState state;
 	
-//	*****************************************************************************
+// *****************************************************************************
 	
 	/**
 	 * Constructor method, calling super with the especific title.
-	 *
 	 * @param parent The parent of the class.
 	 * @see gui.Interface
 	 */
-	public MeshStateScalesDialog(InsaneInterface parent, ViewState vs) {
-    	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+	public MeshStateScalesDialog(InsaneInterface parent, ViewState vs){
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		
 		this.parent = parent;
 		this.state = (((PostpViewState)vs).getMeshStateViewState());
 		
-		this.setSize(new Dimension(175,225));
+		this.setSize(new Dimension(175, 225));
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
 		this.setLocationRelativeTo(this);
@@ -107,39 +106,37 @@ public final class MeshStateScalesDialog extends JFrame {
 		JPanel sPane = new JPanel();
 		sPane.setLayout(new BoxLayout(sPane, BoxLayout.Y_AXIS));
 		sPane.add(mainPane);
-		mainPane.setLayout(new GridLayout(4,2,2,2));
-		mainPane.setMaximumSize(new Dimension(175,150));
-		mainPane.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createTitledBorder("Scales"),
-				BorderFactory.createEmptyBorder(2,2,2,2)));
-		xScaleField = new DecimalField(((MeshStateViewState)this.state).getXScale(),10,numberFormat);
+		mainPane.setLayout(new GridLayout(4, 2, 2, 2));
+		mainPane.setMaximumSize(new Dimension(175, 150));
+		mainPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Scales"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		xScaleField = new DecimalField(((MeshStateViewState)this.state).getXScale(), 10, numberFormat);
 		xScaleField.setCaretColor(Color.GREEN);
-		xScaleField.setMaximumSize(new Dimension(75,25));
-		xScaleField.setPreferredSize(new Dimension(75,25));
-		xScaleField.setMinimumSize(new Dimension(75,25));
-		xScaleField.setSize(new Dimension(75,25));  
+		xScaleField.setMaximumSize(new Dimension(75, 25));
+		xScaleField.setPreferredSize(new Dimension(75, 25));
+		xScaleField.setMinimumSize(new Dimension(75, 25));
+		xScaleField.setSize(new Dimension(75, 25));
 		xScaleField.setBackground(Color.BLACK);
 		xScaleField.setForeground(Color.GREEN);
 		xScaleField.setEditable(true);
 		mainPane.add(new JLabel(" X scale:"));
 		mainPane.add(xScaleField);
-		yScaleField = new DecimalField(((MeshStateViewState)this.state).getYScale(),10,numberFormat);
+		yScaleField = new DecimalField(((MeshStateViewState)this.state).getYScale(), 10, numberFormat);
 		yScaleField.setCaretColor(Color.GREEN);
-		yScaleField.setMaximumSize(new Dimension(75,25));
-		yScaleField.setPreferredSize(new Dimension(75,25));
-		yScaleField.setMinimumSize(new Dimension(75,25));
-		yScaleField.setSize(new Dimension(75,25));  
+		yScaleField.setMaximumSize(new Dimension(75, 25));
+		yScaleField.setPreferredSize(new Dimension(75, 25));
+		yScaleField.setMinimumSize(new Dimension(75, 25));
+		yScaleField.setSize(new Dimension(75, 25));
 		yScaleField.setBackground(Color.BLACK);
 		yScaleField.setForeground(Color.GREEN);
 		yScaleField.setEditable(true);
 		mainPane.add(new JLabel(" Y scale:"));
 		mainPane.add(yScaleField);
-		zScaleField = new DecimalField(((MeshStateViewState)this.state).getZScale(),10,numberFormat);
+		zScaleField = new DecimalField(((MeshStateViewState)this.state).getZScale(), 10, numberFormat);
 		zScaleField.setCaretColor(Color.GREEN);
-		zScaleField.setMaximumSize(new Dimension(75,25));
-		zScaleField.setPreferredSize(new Dimension(75,25));
-		zScaleField.setMinimumSize(new Dimension(75,25));
-		zScaleField.setSize(new Dimension(75,25));  
+		zScaleField.setMaximumSize(new Dimension(75, 25));
+		zScaleField.setPreferredSize(new Dimension(75, 25));
+		zScaleField.setMinimumSize(new Dimension(75, 25));
+		zScaleField.setSize(new Dimension(75, 25));
 		zScaleField.setBackground(Color.BLACK);
 		zScaleField.setForeground(Color.GREEN);
 		zScaleField.setEditable(true);
@@ -153,35 +150,34 @@ public final class MeshStateScalesDialog extends JFrame {
 		JPanel buttonPane = new JPanel();
 		buttonPane.setLayout(new BoxLayout(buttonPane, BoxLayout.X_AXIS));
 		
+		viewButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				View(event);
+			}
+		});
 		
-		viewButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						View(event);
-					}
-				});
+		resetButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				Reset(event);
+			}
+		});
 		
-		resetButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						Reset(event);
-					}
-				});
+		okButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				approvedPerform();
+				Close(event);
+			}
+		});
 		
-		okButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						approvedPerform();
-						Close(event);
-					}
-				});
-		
-		cancelButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						Close(event);
-					}
-				});
+		cancelButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				Close(event);
+			}
+		});
 		
 		buttonPane.add(okButton);
 		buttonPane.add(cancelButton);
@@ -195,8 +191,7 @@ public final class MeshStateScalesDialog extends JFrame {
 		
 	}
 	
-	
-//	*****************************************************************************
+// *****************************************************************************
 	public void Close(ActionEvent event){
 		this.dispose();
 	}
@@ -222,15 +217,14 @@ public final class MeshStateScalesDialog extends JFrame {
 	
 	/**
 	 * This method is executed on OK button click.
-	 *
 	 */
-	public void approvedPerform() {
+	public void approvedPerform(){
 		try{
 			((MeshStateViewState)state).setXScale(this.xScaleField.getValue());
 			((MeshStateViewState)state).setYScale(this.yScaleField.getValue());
 			((MeshStateViewState)state).setZScale(this.zScaleField.getValue());
 			((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
-		} catch (Exception err) {
+		}catch(Exception err){
 			Toolkit.getDefaultToolkit().beep();
 			this.setVisible(false);
 		}
@@ -239,10 +233,10 @@ public final class MeshStateScalesDialog extends JFrame {
 	/**
 	 * Sets the number formater
 	 */
-	private void setUpFormat() {
+	private void setUpFormat(){
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
 	
-//	*****************************************************************************
+// *****************************************************************************
 }

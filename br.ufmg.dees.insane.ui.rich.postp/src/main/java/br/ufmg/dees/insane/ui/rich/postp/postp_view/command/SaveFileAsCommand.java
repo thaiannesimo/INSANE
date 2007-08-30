@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import java.awt.Toolkit;
@@ -43,155 +44,141 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
 /**
- * This class is a implementation of the interface Command.
- * its unabled to undo or redo.
- * its "execute" method verify the existence of a model, and
- * if that is one, it calls a file chooser to set the models name and
- * the save routine is called.
- *
+ * This class is a implementation of the interface Command. its unabled to undo
+ * or redo. its "execute" method verify the existence of a model, and if that is
+ * one, it calls a file chooser to set the models name and the save routine is
+ * called.
  * @author Penna, Samuel & Fonseca, Flavio & Pitangueira, Roque
  * @since 05/07/2006
  * @see postp_view.command.Command
  */
-public class SaveFileAsCommand implements Command {
-
+public class SaveFileAsCommand implements Command{
+	
 	private InternalInterface parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
 	private boolean validFile;
-
+	
 	/**
-	 * Creates new SaveAsFileCommand
-	 * and sets the FileFilter to FileChooser.
-	 *
+	 * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public SaveFileAsCommand(InternalInterface parent) {
+	public SaveFileAsCommand(InternalInterface parent){
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
-
+	
 	/**
-	 * Saves the current model accordding to ModelState name.
-	 * Prompts a dialog to choose another model name.
-	 *
+	 * Saves the current model accordding to ModelState name. Prompts a dialog
+	 * to choose another model name.
 	 * @see gui.command.Command#execute()
 	 */
-	public void execute() {
+	public void execute(){
 		this.parent = ((InternalInterface)(((InsaneInterface)parent.getOwner()).getDesktop()).getSelectedFrame());
 		if(this.parent instanceof InternalInterfacePostp){
-			if (((InternalInterfacePostp)this.parent).getPostpModel()!= null) {
+			if(((InternalInterfacePostp)this.parent).getPostpModel() != null){
 				validFile = false;
-				while (!validFile) {
+				while(!validFile){
 					fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)this.parent).getView().getViewState().getPath()));
 					fileChooser.setDialogTitle("Save as");
 					int retVal = fileChooser.showSaveDialog(parent);
-					if (retVal == JFileChooser.APPROVE_OPTION) {
-						//Getting the file name
+					if(retVal == JFileChooser.APPROVE_OPTION){
+						// Getting the file name
 						String s = fileChooser.getSelectedFile().getName();
-						//Getting the file extension
+						// Getting the file extension
 						String ext = new String();
 						int i = s.lastIndexOf('.');
-						if (i > 0 &&  i < s.length() - 1) {
-							ext = s.substring(i+1).toLowerCase();
+						if(i > 0 && i < s.length() - 1){
+							ext = s.substring(i + 1).toLowerCase();
 						}
-						//Comparing the extension
-						if (!ext.equals("ipp")) {
+						// Comparing the extension
+						if(!ext.equals("ipp")){
 							s = s + ".ipp";
 							File file = fileChooser.getSelectedFile();
-							//Changing the file in case of no good extensions
+							// Changing the file in case of no good extensions
 							fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
 						}
-						//Checks if the file exists
-						if (fileChooser.getSelectedFile().exists()){
-							if (((InternalInterfacePostp)this.parent).getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+						// Checks if the file exists
+						if(fileChooser.getSelectedFile().exists()){
+							if(((InternalInterfacePostp)this.parent).getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())){
 								validFile = true;
-							}
-							else {
+							}else{
 								int value = 10;
-								value = JOptionPane.showConfirmDialog(parent, 
-										"File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?",
-										"Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-								if (value == JOptionPane.YES_OPTION){
+								value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+								if(value == JOptionPane.YES_OPTION){
 									validFile = true;
 								}
 							}
-						}
-						else {
+						}else{
 							validFile = true;
 						}
-					}
-					else return;
+					}else
+						return;
 				}
-				if (((InternalInterfacePostp)this.parent).getView().getViewState().getName().equals("untitled.ipp")){
+				if(((InternalInterfacePostp)this.parent).getView().getViewState().getName().equals("untitled.ipp")){
 					((InternalInterfacePostp)this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 				}
 				save();
 			}
 		}else if(this.parent instanceof InternalInterfaceXYPlot){
-			if (((InternalInterfaceXYPlot)this.parent).getModel() != null) {
+			if(((InternalInterfaceXYPlot)this.parent).getModel() != null){
 				validFile = false;
-				while (!validFile) {
+				while(!validFile){
 					fileChooser.setCurrentDirectory(new File(((InternalInterfaceXYPlot)this.parent).getView().getViewState().getPath()));
 					fileChooser.setDialogTitle("Save as");
 					int retVal = fileChooser.showSaveDialog(parent);
-					if (retVal == JFileChooser.APPROVE_OPTION) {
-						//Getting the file name
+					if(retVal == JFileChooser.APPROVE_OPTION){
+						// Getting the file name
 						String s = fileChooser.getSelectedFile().getName();
-						//Getting the file extension
+						// Getting the file extension
 						String ext = new String();
 						int i = s.lastIndexOf('.');
-						if (i > 0 &&  i < s.length() - 1) {
-							ext = s.substring(i+1).toLowerCase();
+						if(i > 0 && i < s.length() - 1){
+							ext = s.substring(i + 1).toLowerCase();
 						}
-						//Comparing the extension
-						if (!ext.equals("ipp")) {
+						// Comparing the extension
+						if(!ext.equals("ipp")){
 							s = s + ".ipp";
 							File file = fileChooser.getSelectedFile();
-							//Changing the file in case of no good extensions
+							// Changing the file in case of no good extensions
 							fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
 						}
-						//Checks if the file exists
-						if (fileChooser.getSelectedFile().exists()){
-							if (((InternalInterfaceXYPlot)this.parent).getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+						// Checks if the file exists
+						if(fileChooser.getSelectedFile().exists()){
+							if(((InternalInterfaceXYPlot)this.parent).getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())){
 								validFile = true;
-							}
-							else {
+							}else{
 								int value = 10;
-								value = JOptionPane.showConfirmDialog(parent, 
-										"File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?",
-										"Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-								if (value == JOptionPane.YES_OPTION){
+								value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+								if(value == JOptionPane.YES_OPTION){
 									validFile = true;
 								}
 							}
-						}
-						else {
+						}else{
 							validFile = true;
 						}
-					}
-					else return;
+					}else
+						return;
 				}
-				if (((InternalInterfaceXYPlot)this.parent).getView().getViewState().getName().equals("untitled.ipp")){
+				if(((InternalInterfaceXYPlot)this.parent).getView().getViewState().getName().equals("untitled.ipp")){
 					((InternalInterfaceXYPlot)this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 				}
 				save();
 			}
 		}
 	}
-
+	
 	/**
-	 * Writes model on disc using a FileOutputStream and
-	 * an ObjectOutputStream.
+	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
-	private void save() {
+	private void save(){
 		if(this.parent instanceof InternalInterfacePostp){
 			try{
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 				stream.writeObject(((InternalInterfacePostp)this.parent).getPostpModel());
 				serialStream.flush();
-			}catch (Exception exc){
+			}catch(Exception exc){
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "ERROR Message", JOptionPane.ERROR_MESSAGE);
 			}
@@ -199,14 +186,14 @@ public class SaveFileAsCommand implements Command {
 			try{
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-
+				
 				FileSave file = new FileSave();
 				file.setModel(((InternalInterfaceXYPlot)this.parent).getModel());
 				file.setState(((XYPlotViewState)((InternalInterfaceXYPlot)this.parent).getView().getViewState()));
-
+				
 				stream.writeObject(file);
 				serialStream.flush();
-			}catch (Exception exc){
+			}catch(Exception exc){
 				
 				System.out.print(exc);
 				
@@ -215,16 +202,18 @@ public class SaveFileAsCommand implements Command {
 			}
 		}
 	}
-
+	
 	/**
 	 * Impossible to undo - not implemented.
 	 */
-	public void undo() {}
-
+	public void undo(){
+	}
+	
 	/**
 	 * Impossible to redo - not implemented.
 	 */
-	public void redo() {}
-
-//	*****************************************************************************
+	public void redo(){
+	}
+	
+// *****************************************************************************
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -34,35 +35,35 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class ViewLocalAxisCommand implements Command {
-
+public class ViewLocalAxisCommand implements Command{
+	
 	private InternalInterfacePostp intFrame;
-
+	
 	/**
 	 * @see gui.command.Command#execute()
 	 * @param parent The JFrame parent.
 	 */
-	public ViewLocalAxisCommand(InternalInterfacePostp parent) {
+	public ViewLocalAxisCommand(InternalInterfacePostp parent){
 		this.intFrame = parent;
 	}
-
-	public void execute() {
+	
+	public void execute(){
 		PostpViewState state = ((PostpViewState)this.intFrame.getView().getViewState());
-		if (state.isLocalAxisOn()) {
+		if(state.isLocalAxisOn()){
 			state.setLocalAxisOn(false);
-		} else {
+		}else{
 			state.setLocalAxisOn(true);
 		}
 		this.intFrame.getView().getDrawingArea().repaint();
 	}
-
-	public void undo() {
-
+	
+	public void undo(){
+		
 	}
-
-	public void redo() {
-
+	
+	public void redo(){
+		
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

@@ -38,32 +38,32 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class VertexCommand implements Command {
-
+public class VertexCommand implements Command{
+	
 	private InternalInterfacePostp parent;
-
+	
 	/** Creates new GridCommand */
-	public VertexCommand(InternalInterfacePostp parent) {
+	public VertexCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-	public void execute() {
-		if (((PostpViewState)parent.getView().getViewState()).getVertexViewState().isVertexOnOff()) {
+	
+	public void execute(){
+		if(((PostpViewState)parent.getView().getViewState()).getVertexViewState().isVertexOnOff()){
 			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setVertexOnOff(false);
 			parent.getView().getDrawingArea().setRepainting(false);
-		} else {
+		}else{
 			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setVertexOnOff(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}
-		parent.getView().getDrawingArea().repaint();    
+		parent.getView().getDrawingArea().repaint();
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

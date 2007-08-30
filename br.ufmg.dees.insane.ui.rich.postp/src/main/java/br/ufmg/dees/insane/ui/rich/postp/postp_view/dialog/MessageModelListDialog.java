@@ -32,6 +32,7 @@
  * TODO To change the template for this generated file go to
  * Window - Preferences - Java - Code Style - Code Templates
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog;
 
 import java.awt.Dimension;
@@ -54,9 +55,12 @@ import javax.swing.JTextArea;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
- * @author  Samuel Silva Penna  TODO To change the template for this generated type comment go to  Window - Preferences - Java - Code Style - Code Templates
+ * @author Samuel Silva Penna TODO To change the template for this generated
+ *         type comment go to Window - Preferences - Java - Code Style - Code
+ *         Templates
  */
-public class MessageModelListDialog extends JFrame {
+public class MessageModelListDialog extends JFrame{
+	
 	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
@@ -65,38 +69,36 @@ public class MessageModelListDialog extends JFrame {
 	
 	private JTextArea messageField = new JTextArea();
 	
-	private JButton yesButton ;
+	private JButton yesButton;
 	private JButton noButton;
 	
 	private JPanel messagePane;
 	private JPanel buttonsPane;
 	
-	private String message = "\n\nA model with a same name already exist!"+"\n"+" Would you like to override?"; 
-	
+	private String message = "\n\nA model with a same name already exist!" + "\n" + " Would you like to override?";
 	
 	/**
 	 * Constructor method, calling super with the especific title.
-	 *
 	 * @param parent The parent of the class.
 	 * @see gui.Interface
 	 */
-	public MessageModelListDialog(InternalInterfacePostp parent) {
-    	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+	public MessageModelListDialog(InternalInterfacePostp parent){
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.parent = parent;
 		
-		//Sets up the main panel
+		// Sets up the main panel
 		JPanel mainPane = new JPanel();
-		mainPane.setLayout(new GridLayout(2,2,2,2));          
-		mainPane.setPreferredSize(new Dimension(350,200));
-		mainPane.setMaximumSize(new Dimension(350,200));
-		mainPane.setLayout(new BoxLayout(mainPane,BoxLayout.Y_AXIS));      
+		mainPane.setLayout(new GridLayout(2, 2, 2, 2));
+		mainPane.setPreferredSize(new Dimension(350, 200));
+		mainPane.setMaximumSize(new Dimension(350, 200));
+		mainPane.setLayout(new BoxLayout(mainPane, BoxLayout.Y_AXIS));
 		// mainPane.setAlignmentX((float)SwingConstants.CENTER);
 		
 		messagePane = new JPanel();
-		messagePane.setLayout(new GridLayout(1,2,2,2));          
-		messagePane.setPreferredSize(new Dimension(350,150));
-		messagePane.setLayout(new BoxLayout(messagePane,BoxLayout.X_AXIS));
+		messagePane.setLayout(new GridLayout(1, 2, 2, 2));
+		messagePane.setPreferredSize(new Dimension(350, 150));
+		messagePane.setLayout(new BoxLayout(messagePane, BoxLayout.X_AXIS));
 		messagePane.add(new JLabel("         "));
 		Icon icon = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif"));
 		messagePane.add(new JLabel(icon));
@@ -105,49 +107,49 @@ public class MessageModelListDialog extends JFrame {
 		messageField = new JTextArea();
 		messageField.setEditable(false);
 		messageField.setBackground(mainPane.getBackground());
-		messageField.setFont(new Font("Arial",Font.BOLD,12));
+		messageField.setFont(new Font("Arial", Font.BOLD, 12));
 		
 		messageField.append(message);
 		
 		messagePane.add(messageField);
 		
 		buttonsPane = new JPanel();
-		buttonsPane.setLayout(new GridLayout(1,3,2,2));          
-		buttonsPane.setPreferredSize(new Dimension(125,100));
-		buttonsPane.setMaximumSize(new Dimension(125,100));
-		buttonsPane.setLayout(new BoxLayout(buttonsPane,BoxLayout.LINE_AXIS));
+		buttonsPane.setLayout(new GridLayout(1, 3, 2, 2));
+		buttonsPane.setPreferredSize(new Dimension(125, 100));
+		buttonsPane.setMaximumSize(new Dimension(125, 100));
+		buttonsPane.setLayout(new BoxLayout(buttonsPane, BoxLayout.LINE_AXIS));
 		
 		yesButton = new JButton("Yes");
 		noButton = new JButton("No");
 		
-		//	buttonsPane.add(new JLabel("          "));
+		// buttonsPane.add(new JLabel(" "));
 		buttonsPane.add(yesButton);
 		buttonsPane.add(new JLabel("      "));
 		buttonsPane.add(noButton);
-//		buttonsPane.add(new JLabel("          "));
+// buttonsPane.add(new JLabel(" "));
 		
-		yesButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						approvedPerform();
-						close(event);
-						
-					}
-				});
+		yesButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				approvedPerform();
+				close(event);
+				
+			}
+		});
 		
-		noButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						close(event);
-					}
-				});
+		noButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent event){
+				close(event);
+			}
+		});
 		
 		mainPane.add(messagePane);
 		mainPane.add(buttonsPane);
 		
 		this.add(mainPane);
 		
-		this.setSize(new Dimension(350,175));
+		this.setSize(new Dimension(350, 175));
 		this.setTitle("Warning!");
 		this.setAlwaysOnTop(true);
 		this.setResizable(false);
@@ -161,20 +163,18 @@ public class MessageModelListDialog extends JFrame {
 	
 	/**
 	 * This method is executed on OK button click.
-	 *
 	 */
-	public void approvedPerform() {
-		try {
+	public void approvedPerform(){
+		try{
 			
 			this.setVisible(false);
 			
-		} catch (Exception err) {
+		}catch(Exception err){
 			Toolkit.getDefaultToolkit().beep();
 			this.setVisible(false);
 		}
 	}
 	
-//	*****************************************************************************
-}//end of this class
-
+// *****************************************************************************
+}// end of this class
 

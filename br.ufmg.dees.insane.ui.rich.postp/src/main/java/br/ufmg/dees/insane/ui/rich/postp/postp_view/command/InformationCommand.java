@@ -37,74 +37,74 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.InformationDialog;
 
-public class InformationCommand implements Command {
-
+public class InformationCommand implements Command{
+	
 	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
-
+	
 	/** Creates new MeshStateListCommand */
-	public InformationCommand(InternalInterfacePostp parent) {
+	public InformationCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-	public void execute() {
-
+	
+	public void execute(){
+		
 		InternalInterfacePostp intFrame = parent;
-
+		
 		ArrayList<Object> selection = intFrame.getView().getController().getSelection();
-
-		InformationDialog dlg = new InformationDialog(intFrame,selection);
+		
+		InformationDialog dlg = new InformationDialog(intFrame, selection);
 		dlg.setVisible(true);
-
+		
 	}
-
-	public boolean checkKey(ArrayList<String> list,String s){
-		for(int i=0;i<list.size();i++){
+	
+	public boolean checkKey(ArrayList<String> list, String s){
+		for(int i = 0;i < list.size();i++){
 			if((list.get(i)).equals(s)){
 				return true;
 			}
 		}
 		return false;
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
+	
 	/**
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public StepPostp getModel(){
 		return model;
 	}
-
+	
 	/**
 	 * The method set the field model from the parameter model.
 	 * @param model The model to set.
 	 */
-	public void setModel(StepPostp model) {
+	public void setModel(StepPostp model){
 		this.model = model;
 	}
-
+	
 	/**
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public PostpModel getPostpModel(){
 		return postpModel;
 	}
-
+	
 	/**
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(PostpModel postpModel){
 		this.postpModel = postpModel;
 	}
-
-//	*************************************************************************************************************************	
+	
+// *************************************************************************************************************************
 }

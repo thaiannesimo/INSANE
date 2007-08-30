@@ -30,8 +30,8 @@
 package br.ufmg.dees.insane.commons.view;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.geo.geometricTransformations.GeneralTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.util.IMatrix;
 
@@ -45,29 +45,31 @@ public class GeometricTransformation implements Serializable {
     /**   */
 	private static final long serialVersionUID = 1L;
 
-	private ArrayList<GeoTransform> transformations;
+	private GeoTransform transformations;
 	private IMatrix matrix;
     
     /**
      * The class constructor 
      */
     public GeometricTransformation() {   
-    	transformations = new ArrayList<GeoTransform>();
+    	transformations = new GeneralTransform();
+    	this.matrix = new IMatrix(4,4);
+    	this.matrix.setIdentity();
     }
 
     public void addTransformation(GeoTransform transform){
-    	this.transformations.add(transform);
+    		matrix.mul(transform.getMatrix());
     }
     
     public void clearTransformation(){
-    	this.transformations.clear();
+    	this.matrix.setIdentity();
     }
     
     public IMatrix getMatrix(){
-    	matrix = (transformations.get(0)).getMatrix();
-    	for(int i=0;i<transformations.size();i++){
-    		matrix.mul((transformations.get(i)).getMatrix());
-    	}
+//    	matrix = (transformations.get(0)).getMatrix();
+//    	for(int i=0;i<transformations.size();i++){
+//    		matrix.mul((transformations.get(i)).getMatrix());
+//    	}
     	return matrix;
     }
     
@@ -75,11 +77,11 @@ public class GeometricTransformation implements Serializable {
     	return matrix.inverse();
     }
     
-	public ArrayList<GeoTransform> getTransformations() {
+	public GeoTransform getTransformations() {
 		return transformations;
 	}
 
-	public void setTransformations(ArrayList<GeoTransform> transformations) {
+	public void setTransformations(GeoTransform transformations) {
 		this.transformations = transformations;
 	}
     

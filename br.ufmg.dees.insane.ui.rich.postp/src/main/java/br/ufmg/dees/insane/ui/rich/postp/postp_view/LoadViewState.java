@@ -36,114 +36,111 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 
 /**
  * A class representing the state of the model.
- * @author	Penna, Samuel & Pitangueira, Roque
- * @since   april 2005
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since april 2005
  */
-public class LoadViewState extends ViewState implements Serializable {
-
+public class LoadViewState extends ViewState implements Serializable{
+	
 	/**   */
 	private static final long serialVersionUID = 1L;
 	
-	private boolean onDiskOpt = false;	
+	private boolean onDiskOpt = false;
 	private boolean onMemoryOpt = true;
 	private boolean allStepsOpt = true;
 	private String name;
 	private String path;
 	private int stepGap = 1;
-    private ArrayList<String> stepLoaded = new ArrayList<String>();
-    
-    /**
-     * The class constructor 
-     */
-    public LoadViewState() {   
-
-    }
-
+	private ArrayList<String> stepLoaded = new ArrayList<String>();
+	
+	/**
+	 * The class constructor
+	 */
+	public LoadViewState(){
+		
+	}
+	
 	/**
 	 * The method return the allStepsOpt.
 	 * @return Returns The allStepsOpt.
 	 */
-	public boolean isAllStepsOpt() {
+	public boolean isAllStepsOpt(){
 		return allStepsOpt;
 	}
-
+	
 	/**
 	 * The method set the field allStepsOpt from the parameter allStepsOpt.
 	 * @param allStepsOpt The allStepsOpt to set.
 	 */
-	public void setAllStepsOpt(boolean allStepsOpt) {
+	public void setAllStepsOpt(boolean allStepsOpt){
 		this.allStepsOpt = allStepsOpt;
 	}
-
+	
 	/**
 	 * The method return the onDiskOpt.
 	 * @return Returns The onDiskOpt.
 	 */
-	public boolean isOnDiskOpt() {
+	public boolean isOnDiskOpt(){
 		return onDiskOpt;
 	}
-
+	
 	/**
 	 * The method set the field onDiskOpt from the parameter onDiskOpt.
 	 * @param onDiskOpt The onDiskOpt to set.
 	 */
-	public void setOnDiskOpt(boolean onDiskOpt) {
+	public void setOnDiskOpt(boolean onDiskOpt){
 		this.onDiskOpt = onDiskOpt;
 	}
-
+	
 	/**
 	 * The method return the onMemoryOpt.
 	 * @return Returns The onMemoryOpt.
 	 */
-	public boolean isOnMemoryOpt() {
+	public boolean isOnMemoryOpt(){
 		return onMemoryOpt;
 	}
-
+	
 	/**
 	 * The method set the field onMemoryOpt from the parameter onMemoryOpt.
 	 * @param onMemoryOpt The onMemoryOpt to set.
 	 */
-	public void setOnMemoryOpt(boolean onMemoryOpt) {
+	public void setOnMemoryOpt(boolean onMemoryOpt){
 		this.onMemoryOpt = onMemoryOpt;
 	}
-
-	public int getStepGap() {
+	
+	public int getStepGap(){
 		return stepGap;
 	}
-
-	public void setStepGap(int stepGap) {
+	
+	public void setStepGap(int stepGap){
 		this.stepGap = stepGap;
 	}
-
-	public ArrayList<String> getStepLoaded() {
+	
+	public ArrayList<String> getStepLoaded(){
 		return stepLoaded;
 	}
-
-	public void setStepLoaded(ArrayList<String> stepLoaded) {
+	
+	public void setStepLoaded(ArrayList<String> stepLoaded){
 		this.stepLoaded = stepLoaded;
 	}
-
+	
 	@Override
-	public String getPath() {
+	public String getPath(){
 		return path;
 	}
-
+	
 	@Override
-	public void setPath(String path) {
+	public void setPath(String path){
 		this.path = path;
 	}
-
+	
 	@Override
-	public String getName() {
+	public String getName(){
 		return name;
 	}
-
+	
 	@Override
-	public void setName(String name) {
+	public void setName(String name){
 		this.name = name;
 	}
 	
-    
-    
-   
 }

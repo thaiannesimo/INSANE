@@ -34,37 +34,36 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
  * @author Penna, Samuel & Pitangueira, Roque
  * @since December 2006
  */
-public class GaussMarksCommand implements Command {
-
+public class GaussMarksCommand implements Command{
+	
 	private InternalInterfacePostp parent;
-
+	
 	/** Creates new GridCommand */
-	public GaussMarksCommand(InternalInterfacePostp parent) {
+	public GaussMarksCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-	public void execute() {
-
-		if (((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().isGaussPointsOn()) {
+	
+	public void execute(){
+		
+		if(((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().isGaussPointsOn()){
 			((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussPointsOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
-		} else {
+		}else{
 			((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussPointsOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}
-		parent.getView().getDrawingArea().repaint();    
+		parent.getView().getDrawingArea().repaint();
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

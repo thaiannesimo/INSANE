@@ -35,100 +35,99 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 
 /**
  * A class representing the state of the model.
- * @author	Penna, Samuel & Pitangueira, Roque
- * @since   april 2005
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since april 2005
  */
-public class ElementsPlotContoursViewState extends ViewState implements Serializable {
-
-    /**   */
+public class ElementsPlotContoursViewState extends ViewState implements Serializable{
+	
+	/**   */
 	private static final long serialVersionUID = 1L;
-
+	
 	private String keyValue = "";
 	
-    private boolean isContourOnOff = false;
-    
-    private boolean isDiscontinuosContourOnOff = false;
-    
-    private boolean isTriangulateWithNodesOnOff = false;
-    
-    private boolean onMesh = false;
-    
-    private boolean isContourMeshStateOnOff = false;
-    
-    private boolean isElementsContoursComputed = false;
-    
-    private boolean isElementsDiscontinuosContoursComputed = false;
-    
-    /**
-     * The class constructor 
-     */
-    public ElementsPlotContoursViewState() {   
-    }
-
-	public boolean isContourOnOff() {
+	private boolean isContourOnOff = false;
+	
+	private boolean isDiscontinuosContourOnOff = false;
+	
+	private boolean isTriangulateWithNodesOnOff = false;
+	
+	private boolean onMesh = false;
+	
+	private boolean isContourMeshStateOnOff = false;
+	
+	private boolean isElementsContoursComputed = false;
+	
+	private boolean isElementsDiscontinuosContoursComputed = false;
+	
+	/**
+	 * The class constructor
+	 */
+	public ElementsPlotContoursViewState(){
+	}
+	
+	public boolean isContourOnOff(){
 		return isContourOnOff;
 	}
-
-	public void setContourOnOff(boolean isContourOnOff) {
+	
+	public void setContourOnOff(boolean isContourOnOff){
 		this.isContourOnOff = isContourOnOff;
 	}
-
-	public String getKeyValue() {
+	
+	public String getKeyValue(){
 		return keyValue;
 	}
-
-	public void setKeyValue(String keyValue) {
+	
+	public void setKeyValue(String keyValue){
 		this.keyValue = keyValue;
 	}
-   
-	public boolean isContourMeshStateOnOff() {
+	
+	public boolean isContourMeshStateOnOff(){
 		return isContourMeshStateOnOff;
 	}
-
-	public void setContourMeshStateOnOff(boolean isContourMeshStateOnOff) {
+	
+	public void setContourMeshStateOnOff(boolean isContourMeshStateOnOff){
 		this.isContourMeshStateOnOff = isContourMeshStateOnOff;
 	}
-
-	public boolean isElementsContoursComputed() {
+	
+	public boolean isElementsContoursComputed(){
 		return isElementsContoursComputed;
 	}
-
-	public void setElementsContoursComputed(boolean isElementsContoursComputed) {
+	
+	public void setElementsContoursComputed(boolean isElementsContoursComputed){
 		this.isElementsContoursComputed = isElementsContoursComputed;
 	}
-
-	public boolean isTriangulateWithNodesOnOff() {
+	
+	public boolean isTriangulateWithNodesOnOff(){
 		return isTriangulateWithNodesOnOff;
 	}
-
-	public void setTriangulateWithNodesOnOff(boolean isTriangulateWithNodesOnOff) {
+	
+	public void setTriangulateWithNodesOnOff(boolean isTriangulateWithNodesOnOff){
 		this.isTriangulateWithNodesOnOff = isTriangulateWithNodesOnOff;
 	}
-
-	public boolean isOnMesh() {
+	
+	public boolean isOnMesh(){
 		return onMesh;
 	}
-
-	public void setOnMesh(boolean onMesh) {
+	
+	public void setOnMesh(boolean onMesh){
 		this.onMesh = onMesh;
 	}
-
-	public boolean isDiscontinuosContourOnOff() {
+	
+	public boolean isDiscontinuosContourOnOff(){
 		return isDiscontinuosContourOnOff;
 	}
-
-	public void setDiscontinuosContourOnOff(boolean isDiscontinuosContourOnOff) {
+	
+	public void setDiscontinuosContourOnOff(boolean isDiscontinuosContourOnOff){
 		this.isDiscontinuosContourOnOff = isDiscontinuosContourOnOff;
 	}
-
-	public boolean isElementsDiscontinuosContoursComputed() {
+	
+	public boolean isElementsDiscontinuosContoursComputed(){
 		return isElementsDiscontinuosContoursComputed;
 	}
-
-	public void setElementsDiscontinuosContoursComputed(
-			boolean isElementsDiscontinuosContoursComputed) {
+	
+	public void setElementsDiscontinuosContoursComputed(boolean isElementsDiscontinuosContoursComputed){
 		this.isElementsDiscontinuosContoursComputed = isElementsDiscontinuosContoursComputed;
 	}
-
-//**********************************************************************************************
-}//end of this class
+	
+// **********************************************************************************************
+}// end of this class

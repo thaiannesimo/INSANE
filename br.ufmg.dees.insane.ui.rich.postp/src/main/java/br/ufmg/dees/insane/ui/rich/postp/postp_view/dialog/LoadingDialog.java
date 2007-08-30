@@ -48,144 +48,136 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadingSplashScreen;
 
 /**
  * A class representing creation dialog on screen.<br>
- *
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @see gui.Interface
  * @since July 2004
  */
-public final class LoadingDialog extends JFrame {
-
-    /**
+public final class LoadingDialog extends JFrame{
+	
+	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-    private LoadingSplashScreen loadBar;
-    private JTextArea textArea;
+	private LoadingSplashScreen loadBar;
+	private JTextArea textArea;
 	private JScrollPane scrollPane;
 	
-//*****************************************************************************
+// *****************************************************************************
 	
-    public LoadingDialog(InsaneInterface owner) {
-    	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+	public LoadingDialog(InsaneInterface owner){
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-    	//this.parent = parent;
-    	this.setTitle("Loading...");
-    	this.setSize(new Dimension(300,300));
-    	this.setLocation(200,200);
-    	this.setResizable(false);
-    	this.setAlwaysOnTop(true);
-       // LoadingSplashScreen.setDesktop(parent.getOwner());
-        loadBar = LoadingSplashScreen.getInstance();
-        loadBar.openSplash();
-    	
-//    	Sets the colors panel
-        JPanel mainPane = new JPanel();
-        mainPane.setLayout(new GridLayout(1,3,2,2));
-        mainPane.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createTitledBorder(""),
-        BorderFactory.createEmptyBorder(2,2,2,2)));
-        mainPane.setMaximumSize(new Dimension(500,300));
-        
-        JPanel textPane = new JPanel();
-        textPane.setLayout(new GridLayout(1,1,1,1));          
-        textPane.setMaximumSize(new Dimension(500,245));
-        textPane.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createTitledBorder("Files Loaded"),
-        BorderFactory.createEmptyBorder(3,3,2,2)));
-        
-        this.textArea = new JTextArea();
-        this.textArea.setBackground(Color.BLACK);
-	    this.textArea.setForeground(Color.GREEN);
-	    this.textArea.setAutoscrolls(true); 
-        this.scrollPane = new JScrollPane(textArea);
-        scrollPane.setAutoscrolls(true);
-        this.scrollPane.setViewportView(this.textArea); 
-        textPane.add(scrollPane, BorderLayout.CENTER);
-        
-        JPanel barPane = new JPanel();
-        barPane.setLayout(new GridLayout(1,1,2,2));          
-        barPane.setSize(new Dimension(500,55));
-        barPane.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createTitledBorder("Bar Progress"),
-        BorderFactory.createEmptyBorder(2,2,2,2)));
-        
-        barPane.setMaximumSize(new Dimension(500,55));
-        barPane.add(loadBar);
-    	
-        //Sets general panel
-        JPanel generalPane = new JPanel();
-        generalPane.setLayout(new BoxLayout(generalPane, BoxLayout.Y_AXIS));
-        generalPane.add(barPane);
-        generalPane.add(textPane);
-    	
-    	this.add(generalPane);
-        
-    }
-//*****************************************************************************
+		// this.parent = parent;
+		this.setTitle("Loading...");
+		this.setSize(new Dimension(300, 300));
+		this.setLocation(200, 200);
+		this.setResizable(false);
+		this.setAlwaysOnTop(true);
+		// LoadingSplashScreen.setDesktop(parent.getOwner());
+		loadBar = LoadingSplashScreen.getInstance();
+		loadBar.openSplash();
+		
+// Sets the colors panel
+		JPanel mainPane = new JPanel();
+		mainPane.setLayout(new GridLayout(1, 3, 2, 2));
+		mainPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(""), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		mainPane.setMaximumSize(new Dimension(500, 300));
+		
+		JPanel textPane = new JPanel();
+		textPane.setLayout(new GridLayout(1, 1, 1, 1));
+		textPane.setMaximumSize(new Dimension(500, 245));
+		textPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Files Loaded"), BorderFactory.createEmptyBorder(3, 3, 2, 2)));
+		
+		this.textArea = new JTextArea();
+		this.textArea.setBackground(Color.BLACK);
+		this.textArea.setForeground(Color.GREEN);
+		this.textArea.setAutoscrolls(true);
+		this.scrollPane = new JScrollPane(textArea);
+		scrollPane.setAutoscrolls(true);
+		this.scrollPane.setViewportView(this.textArea);
+		textPane.add(scrollPane, BorderLayout.CENTER);
+		
+		JPanel barPane = new JPanel();
+		barPane.setLayout(new GridLayout(1, 1, 2, 2));
+		barPane.setSize(new Dimension(500, 55));
+		barPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Bar Progress"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		
+		barPane.setMaximumSize(new Dimension(500, 55));
+		barPane.add(loadBar);
+		
+		// Sets general panel
+		JPanel generalPane = new JPanel();
+		generalPane.setLayout(new BoxLayout(generalPane, BoxLayout.Y_AXIS));
+		generalPane.add(barPane);
+		generalPane.add(textPane);
+		
+		this.add(generalPane);
+		
+	}
 	
-    /**
-     * This method is executed on OK button click.
-     *
-     */
-    public void approvedPerform() {
-        try {
+// *****************************************************************************
+	
+	/**
+	 * This method is executed on OK button click.
+	 */
+	public void approvedPerform(){
+		try{
 			
-			
-        } catch (Exception err) {
-            Toolkit.getDefaultToolkit().beep();
-            this.setVisible(false);
-        }
-    }
-    
-//*****************************************************************************
+		}catch(Exception err){
+			Toolkit.getDefaultToolkit().beep();
+			this.setVisible(false);
+		}
+	}
+	
+// *****************************************************************************
 	
 	/**
 	 * The method return the scrollPane.
 	 * @return Returns The scrollPane.
 	 */
-	public JScrollPane getScrollPane() {
+	public JScrollPane getScrollPane(){
 		return scrollPane;
 	}
-
+	
 	/**
 	 * The method set the field scrollPane from the parameter scrollPane.
 	 * @param scrollPane The scrollPane to set.
 	 */
-	public void setScrollPane(JScrollPane scrollPane) {
+	public void setScrollPane(JScrollPane scrollPane){
 		this.scrollPane = scrollPane;
 	}
-
+	
 	/**
 	 * The method return the textArea.
 	 * @return Returns The textArea.
 	 */
-	public JTextArea getTextArea() {
+	public JTextArea getTextArea(){
 		return textArea;
 	}
-
+	
 	/**
 	 * The method set the field textArea from the parameter textArea.
 	 * @param textArea The textArea to set.
 	 */
-	public void setTextArea(JTextArea textArea) {
+	public void setTextArea(JTextArea textArea){
 		this.textArea = textArea;
 	}
-
+	
 	/**
 	 * The method return the loadBar.
 	 * @return Returns The loadBar.
 	 */
-	public LoadingSplashScreen getLoadBar() {
+	public LoadingSplashScreen getLoadBar(){
 		return loadBar;
 	}
-
+	
 	/**
 	 * The method set the field loadBar from the parameter loadBar.
 	 * @param loadBar The loadBar to set.
 	 */
-	public void setLoadBar(LoadingSplashScreen loadBar) {
+	public void setLoadBar(LoadingSplashScreen loadBar){
 		this.loadBar = loadBar;
 	}
 	
-//*****************************************************************************
+// *****************************************************************************
 }

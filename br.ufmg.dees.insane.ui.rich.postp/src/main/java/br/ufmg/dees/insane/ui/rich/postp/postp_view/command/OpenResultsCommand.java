@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import java.awt.Toolkit;
@@ -45,70 +46,64 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
 /**
- * This class is an implementation of the interface Command.
- * It's unabled to undo or redo.
- * Its "execute" opens a stored model calling
- * a file chooser to get the file.
- *
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" opens a stored model calling a file chooser to
+ * get the file.
  * @author Penna, Samuel & Fonseca, Flavio & Pitangueira, Roque
  * @since 07/04/2007
  * @see gui.command.Command
  */
-public class OpenResultsCommand implements Command {
-
+public class OpenResultsCommand implements Command{
+	
 	private InsaneInterface owner;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
 	private boolean validFile;
-
+	
 	/**
-	 * Creates new OpenCommand
-	 * and sets the FileFilter do FileChooser.
-	 *
+	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public OpenResultsCommand(InsaneInterface parent) {
+	public OpenResultsCommand(InsaneInterface parent){
 		this.owner = parent;
 		fileChooser.setFileFilter(filter);
 	}
-
+	
 	/**
 	 * Calls the file chooser and opens a stored model.
-	 *
 	 * @see gui.command.Command#execute()
 	 */
-	public void execute() {
+	public void execute(){
 		validFile = false;
-		while (!validFile) {
+		while(!validFile){
 			int retVal = fileChooser.showOpenDialog(owner);
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				//Checks if the file exists and is readable
+			if(retVal == JFileChooser.APPROVE_OPTION){
+				// Checks if the file exists and is readable
 				File file = fileChooser.getSelectedFile();
-				if (file.exists() && file.isFile() && file.canRead()){
+				if(file.exists() && file.isFile() && file.canRead()){
 					validFile = true;
-				}
-				else {
+				}else{
 					JOptionPane.showMessageDialog(owner, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
 				}
-			}
-			else return;
+			}else
+				return;
 		}
 		Object objAux = new Object();
 		try{
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
 			objAux = stream.readObject();
-		}catch (Exception exc) {
+		}catch(Exception exc){
 			Toolkit.getDefaultToolkit().beep();
 			JOptionPane.showMessageDialog(owner, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
-
+		
 		if(objAux instanceof PostpModel){
 			PostpModel postpModel = (PostpModel)objAux;
-			postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp",""));
-
+			postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp", ""));
+			
 			if(ModelList.modelList.containsKey(postpModel.getLabel())){
 				ModelList.modelList.remove(postpModel.getLabel());
-				ModelList.modelList.put(postpModel.getLabel(),postpModel);
+				ModelList.modelList.put(postpModel.getLabel(), postpModel);
 				InternalInterfacePostp intFrame = new InternalInterfacePostp();
 				intFrame.validate();
 				intFrame.setPostpModel(postpModel);
@@ -116,13 +111,13 @@ public class OpenResultsCommand implements Command {
 				intFrame.setTitle(postpModel.getLabel());
 				owner.addInternalFrame(intFrame);
 				intFrame.toFront();
-
-				String message = "A model with same name was found and overrided!"; 
+				
+				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-
+				
 			}else{
-				postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp",""));
-				ModelList.modelList.put(postpModel.getLabel(),postpModel);
+				postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp", ""));
+				ModelList.modelList.put(postpModel.getLabel(), postpModel);
 				InternalInterfacePostp intFrame = new InternalInterfacePostp();
 				intFrame.validate();
 				intFrame.setPostpModel(postpModel);
@@ -131,9 +126,8 @@ public class OpenResultsCommand implements Command {
 				owner.addInternalFrame(intFrame);
 				intFrame.toFront();
 			}
-
-		}
-		else if(objAux instanceof FileSave){
+			
+		}else if(objAux instanceof FileSave){
 			XYPlot xyPlot = ((FileSave)objAux).getModel();
 			XYPlotViewState state = ((FileSave)objAux).getState();
 			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
@@ -144,16 +138,18 @@ public class OpenResultsCommand implements Command {
 			intFrame.toFront();
 		}
 	}
-
+	
 	/**
 	 * Impossible to undo - not implemented.
 	 */
-	public void undo() {}
-
+	public void undo(){
+	}
+	
 	/**
 	 * Impossible to redo - not implemented.
 	 */
-	public void redo() {}
-
-//	*****************************************************************************
-}//end of this class
+	public void redo(){
+	}
+	
+// *****************************************************************************
+}// end of this class

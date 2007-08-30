@@ -36,35 +36,35 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class VertexLabelCommand implements Command {
-
+public class VertexLabelCommand implements Command{
+	
 	private InternalInterfacePostp parent;
-
+	
 	/** Creates new GridCommand */
-	public VertexLabelCommand(InternalInterfacePostp parent) {
+	public VertexLabelCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-	public void execute() {
-		if (((PostpViewState)parent.getView().getViewState()).getVertexViewState().isLabelOn()) {
+	
+	public void execute(){
+		if(((PostpViewState)parent.getView().getViewState()).getVertexViewState().isLabelOn()){
 			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setLabelOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
 			parent.getView().getController().compose();
-			parent.getView().getDrawingArea().repaint(); 
-		} else {
+			parent.getView().getDrawingArea().repaint();
+		}else{
 			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setLabelOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
 		}
-		parent.getView().getDrawingArea().repaint();    
+		parent.getView().getDrawingArea().repaint();
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

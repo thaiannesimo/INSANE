@@ -37,35 +37,35 @@ import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
 
 public class ModelKeys{
-
+	
 	private Object isnFile;
 	private ArrayList<String> keys;
-
+	
 	/** Creates new MeshStateListCommand */
-	public ModelKeys(Object isnFile) {
+	public ModelKeys(Object isnFile){
 		this.isnFile = isnFile;
 		keys = new ArrayList<String>();
 	}
-
-	public ArrayList<String> getKeys() {
+	
+	public ArrayList<String> getKeys(){
 		FemModel femModel = (FemModel)((StepModel)isnFile).getModel();
 		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
-
+		
 		PostpModel postpModel = new PostpModel();
-		try {
+		try{
 			postpModel.addStep(parserPostpModel.getStepPostp());
-		} catch (Exception e) {
+		}catch(Exception e){
 			// TODO Auto-generated catch block
 			// do nothing
 		}
 		
 		ArrayList<PointModel> points = postpModel.getStepList().get(0).getGeoPostpModelList().get(0).getPoints();
-		for(int i =0;i<points.size();i++){
+		for(int i = 0;i < points.size();i++){
 			PointModel p = points.get(i);
-			for(int j=0;j<p.getKeys().size();j++){
+			for(int j = 0;j < p.getKeys().size();j++){
 				String key = (p).getKeys().get(j);
-				if(p.getValue(key)instanceof Double){
-					if(!this.checkKey(keys,key)){
+				if(p.getValue(key) instanceof Double){
+					if(!this.checkKey(keys, key)){
 						keys.add(key);
 					}
 				}
@@ -73,21 +73,21 @@ public class ModelKeys{
 		}
 		return keys;
 	}
-
-	public boolean checkKey(ArrayList<String> list,String s){
-		for(int i=0;i<list.size();i++){
+	
+	public boolean checkKey(ArrayList<String> list, String s){
+		for(int i = 0;i < list.size();i++){
 			if((list.get(i)).equals(s)){
 				return true;
 			}
 		}
 		return false;
 	}
-
-	public void undo() {
-	}
-
-	public void redo() {
+	
+	public void undo(){
 	}
 	
-//	*************************************************************************************************************************	
+	public void redo(){
+	}
+	
+// *************************************************************************************************************************
 }

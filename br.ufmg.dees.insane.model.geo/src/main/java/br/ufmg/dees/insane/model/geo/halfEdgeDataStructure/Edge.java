@@ -4,7 +4,11 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.geometry.Curve;
 
-
+/**
+ * This class is used to aplly a geometric transformation over the elements.
+ * @author Penna, Samuel & Pitangueira, Roque.
+ * @since august 2005
+ */
 public class Edge implements Serializable, Cloneable{
 
 	private static final long serialVersionUID = 1L;

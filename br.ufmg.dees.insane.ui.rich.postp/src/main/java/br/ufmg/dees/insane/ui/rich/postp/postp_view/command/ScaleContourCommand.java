@@ -41,26 +41,25 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class ScaleContourCommand implements Command {
-
+public class ScaleContourCommand implements Command{
+	
 	private InternalInterfacePostp parent;
-
+	
 	/** Creates new GridCommand */
-	public ScaleContourCommand(InternalInterfacePostp parent) {
+	public ScaleContourCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-	public void execute() {
-
-		if (((PostpViewState)parent.getView().getViewState()).getElementsPlotContoursViewState().isContourOnOff()||
-				((PostpViewState)parent.getView().getViewState()).getNodalsPlotContoursViewState().isContourOnOff()){
+	
+	public void execute(){
+		
+		if(((PostpViewState)parent.getView().getViewState()).getElementsPlotContoursViewState().isContourOnOff() || ((PostpViewState)parent.getView().getViewState()).getNodalsPlotContoursViewState().isContourOnOff()){
 			if(((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().isScaleContoursOnOff()){
 				((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(false);
 				((PostpController)parent.getView().getController()).width = 0;
 				((PostpController)parent.getView().getController()).fit();
 				// parent.getView().getDrawingArea().setRepainting(false);
 				parent.getView().getDrawingArea().repaint();
-			} else {
+			}else{
 				((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(true);
 				((PostpController)parent.getView().getController()).width = 2;
 				((PostpController)parent.getView().getController()).fit();
@@ -68,21 +67,20 @@ public class ScaleContourCommand implements Command {
 				parent.getView().getDrawingArea().repaint();
 			}
 		}else{
-			String message = "You must show the contours results first!"; 
+			String message = "You must show the contours results first!";
 			JOptionPane.showMessageDialog(parent, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 			((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(false);
-			//	parent.setScaleContoursCheckBoxes();
+			// parent.setScaleContoursCheckBoxes();
 		}
-
-
-		parent.getView().getDrawingArea().repaint();    
+		
+		parent.getView().getDrawingArea().repaint();
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

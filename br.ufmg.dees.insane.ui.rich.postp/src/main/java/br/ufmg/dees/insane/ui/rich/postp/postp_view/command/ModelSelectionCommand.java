@@ -38,80 +38,80 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.ModelSelectionDialog;
 
-public class ModelSelectionCommand implements Command {
-
+public class ModelSelectionCommand implements Command{
+	
 	private InsaneInterface parent;
 	private InternalInterface intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
-
+	
 	/** Creates new MeshStateListCommand */
-	public ModelSelectionCommand(InternalInterface intFrame) {
+	public ModelSelectionCommand(InternalInterface intFrame){
 		this.intFrame = intFrame;
 	}
-
+	
 	/** Creates new MeshStateListCommand */
-	public ModelSelectionCommand(InsaneInterface parent) {
+	public ModelSelectionCommand(InsaneInterface parent){
 		this.parent = parent;
 	}
-
-	public void execute() {
-		if(parent!=null){
+	
+	public void execute(){
+		if(parent != null){
 			ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
 			dlg.showDialog();
 		}
-		if(intFrame!=null){
+		if(intFrame != null){
 			ModelSelectionDialog dlg = new ModelSelectionDialog((InsaneInterface)intFrame.getOwner());
 			dlg.showDialog();
 		}
 	}
-
-	public boolean checkKey(ArrayList<String> list,String s){
-		for(int i=0;i<list.size();i++){
+	
+	public boolean checkKey(ArrayList<String> list, String s){
+		for(int i = 0;i < list.size();i++){
 			if((list.get(i)).equals(s)){
 				return true;
 			}
 		}
 		return false;
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
+	
 	/**
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public StepPostp getModel(){
 		return model;
 	}
-
+	
 	/**
 	 * The method set the field model from the parameter model.
 	 * @param model The model to set.
 	 */
-	public void setModel(StepPostp model) {
+	public void setModel(StepPostp model){
 		this.model = model;
 	}
-
+	
 	/**
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public PostpModel getPostpModel(){
 		return postpModel;
 	}
-
+	
 	/**
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(PostpModel postpModel){
 		this.postpModel = postpModel;
 	}
-
-//	*************************************************************************************************************************	
+	
+// *************************************************************************************************************************
 }

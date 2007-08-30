@@ -1,3 +1,4 @@
+
 package br.ufmg.dees.insane.ui.rich.postp;
 
 import java.awt.BorderLayout;
@@ -109,14 +110,17 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VerticesSettingsComm
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ViewGlobalAxisCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ViewLocalAxisCommand;
 
-
+/**
+ * @author Penna, Samuel & Pitangueira, Roque.
+ * @since august 2005
+ */
 public class InternalInterfacePostp extends InsaneInternalInterface{
 	
 	/**
 	 *
 	 */
 	private static final long serialVersionUID = 1L;
-
+	
 	private PostpView view = new PostpView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private ParserHalfEdge parser;
@@ -127,7 +131,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private NumberFormat numberFormat;
 	private InternalInterfacePostp intFrame = this;
 	
-	//Commands
+	// Commands
 	private Command meshStateListCmd = new MeshStateListCommand(this);
 	private Command nodalPlotContoursCmd = new NodalContourSelectionCommand(this);
 	private Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
@@ -137,7 +141,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
 	private Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
 	private Command informationCmd = new InformationCommand(this);
-//	private Command graphicSettingsCmd = new GraphicSettingsCommand(this);
+// private Command graphicSettingsCmd = new GraphicSettingsCommand(this);
 	private Command graphicCmd = new GraphicCommand(this);
 	private Command openCmd = new OpenCommand(this);
 	private Command saveFileCmd = new SaveFileCommand(this);
@@ -190,37 +194,38 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private Command moveRightCmd = new MoveRightCommand();
 	private Command moveDownCmd = new MoveDownCommand();
 	
-	//Menu View
+	// Menu View
 	private static JMenu menuView = new JMenu("View");
 	private static CmdMenu itemModelsSelection = new CmdMenu("Model Selection");
 	private static CmdMenu itemDisplay = new CmdMenu("Display");
 	private static JMenu menuZoom = new JMenu("Zoom");
-    private static CmdMenu itemWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
-    private static CmdMenu itemZoomIn = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
-    private static CmdMenu itemZoomOut = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
-    private static CmdMenu itemExtents = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
-    private static CmdMenu itemAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-    private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+	private static CmdMenu itemWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
+	private static CmdMenu itemZoomIn = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
+	private static CmdMenu itemZoomOut = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
+	private static CmdMenu itemExtents = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
+	private static CmdMenu itemAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
+	private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	private static CmdMenu itemRedraw = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
-	//private static CmdMenu itemProjections = new CmdMenu("Projections");
-	//private static CmdMenu itemRotation = new CmdMenu("Rotation");
+	// private static CmdMenu itemProjections = new CmdMenu("Projections");
+	// private static CmdMenu itemRotation = new CmdMenu("Rotation");
 	private static CmdMenu itemMove = new CmdMenu("Move");
 	private static CmdCheckBoxMenu itemViewGlobalAxis = new CmdCheckBoxMenu("View Global Axis");
 	private CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu("View Local Axis");
 	
-	//Menu Settings
+	// Menu Settings
 	private static JMenu menuSettings = new JMenu("Settings");
 	private static CmdMenu itemGenSettings = new CmdMenu("General Settings");
 	private static CmdMenu itemFaceSettings = new CmdMenu("Face Settings");
 	private static CmdMenu itemEdgesSettings = new CmdMenu("Edge Settings");
 	private static CmdMenu itemVertexSettings = new CmdMenu("Vertex Settings");
-	//private CmdMenu itemViewAttributesSettings = new CmdMenu("View Settings");
-	//private CmdMenu itemRestraints = new CmdMenu("Restraints Settings");
-	//private CmdMenu itemLoads = new CmdMenu("Loads Settings");
+	// private CmdMenu itemViewAttributesSettings = new CmdMenu("View
+	// Settings");
+	// private CmdMenu itemRestraints = new CmdMenu("Restraints Settings");
+	// private CmdMenu itemLoads = new CmdMenu("Loads Settings");
 	private static CmdMenu itemScaleColorsSettings = new CmdMenu("Scale Colors Settings");
-	//private CmdMenu itemGraphicsSettings = new CmdMenu("Graphics Settings");
+	// private CmdMenu itemGraphicsSettings = new CmdMenu("Graphics Settings");
 	
-	//Menu View Results
+	// Menu View Results
 	private static JMenu menuResults = new JMenu("Results");
 	private static JMenu menuNodalResults = new JMenu("Nodals Results");
 	private static CmdMenu itemNodalPlotContours = new CmdMenu("Nodal Contours");
@@ -235,17 +240,17 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private static CmdMenu itemMeshState = new CmdMenu("Mesh State");
 	private static CmdMenu itemInformation = new CmdMenu("Information");
 	
-	//Menu Report
+	// Menu Report
 	private static JMenu menuReport = new JMenu("Report");
 	private static CmdMenu itemJPEG = new CmdMenu("JPEG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
 	private static CmdMenu itemPNG = new CmdMenu("PNG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
 	private static CmdMenu itemPS = new CmdMenu("PostScript", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
 	private static CmdMenu itemXML = new CmdMenu("XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
-	//private CmdMenu itemNodalReport = new CmdMenu("Nodal Report");
-	//private CmdMenu itemElementReport = new CmdMenu("Element Report");
-	//private CmdMenu itemModelReport = new CmdMenu("Model Report");
+	// private CmdMenu itemNodalReport = new CmdMenu("Nodal Report");
+	// private CmdMenu itemElementReport = new CmdMenu("Element Report");
+	// private CmdMenu itemModelReport = new CmdMenu("Model Report");
 	
-	//Tool bar components
+	// Tool bar components
 	private static JToolBar modifyToolBar = new JToolBar();
 	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static JToolBar zoomToolBar = new JToolBar();
@@ -302,21 +307,21 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	 */
 	public InternalInterfacePostp(){
 		try{
-	    	init();
-	    }catch(Exception e) {
-	        e.printStackTrace();
-	    }
+			init();
+		}catch(Exception e){
+			e.printStackTrace();
+		}
 	}
 	
 	/**
-	 *  It's called by the constructor. <br>
-	 *  Sets Panels, components and provides a window listener.
+	 * It's called by the constructor. <br>
+	 * Sets Panels, components and provides a window listener.
 	 */
-	private void init() throws Exception {
+	private void init() throws Exception{
 		setUpFormat();
 		this.setTitle("INSANE POSTP " + this.getProperties().getVersion());
 		this.setFonts();
-		this.setSize(new Dimension(800,640));
+		this.setSize(new Dimension(800, 640));
 		this.setMaximizable(true);
 		this.setClosable(true);
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -329,27 +334,28 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		this.getView().getDrawingArea().setSize(this.getSize());
 		
 		this.drawArea.setLayout(new BorderLayout());
-		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0,0,0,0));
+		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		this.drawArea.add(this.view.getDrawingArea(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
 	}
-
+	
 	@Override
-	public int getModule() {
+	public int getModule(){
 		return InsaneConstants.MODULE_POSTPROCESSOR;
 	}
 	
-	/** Sets the Model.
-	 *  @param mdl The Model to be set.
+	/**
+	 * Sets the Model.
+	 * @param mdl The Model to be set.
 	 */
-	public void setModel(StepPostp stepPostp) {
+	public void setModel(StepPostp stepPostp){
 		this.stepPostp = stepPostp;
 		parser = new ParserHalfEdge(stepPostp);
 		this.halfEdgeModelList = parser.getHalfEdgeList();
-		if(this.halfEdgeModelList!=null){
-			((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);     
+		if(this.halfEdgeModelList != null){
+			((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);
 		}
 		((PostpController)this.view.getController()).setIntFrame(this);
 		((PostpController)this.view.getController()).setView(this.view);
@@ -363,10 +369,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		((PostpView)this.view).getDrawingArea().setGridColor(((PostpViewState)this.view.getViewState()).gridColor);
 		((PostpView)this.view).getDrawingArea().setGrid(((ViewState)this.view.getViewState()).isGridOn());
 		((PostpView)this.view).getDrawingArea().setGrid(false);
-		((PostpView)this.view).getDrawingArea().setGridIncs(((PostpViewState)this.view.getViewState()).getGridXInc(),((PostpViewState)this.view.getViewState()).getGridYInc());
+		((PostpView)this.view).getDrawingArea().setGridIncs(((PostpViewState)this.view.getViewState()).getGridXInc(), ((PostpViewState)this.view.getViewState()).getGridYInc());
 		((PostpView)this.view).getDrawingArea().setBackground(((PostpViewState)this.view.getViewState()).bgcolor);
 		this.getView().getViewState().setDistort(false);
-    	this.getView().getDrawingArea().setDistort(false);
+		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		this.view.getController().fit();
 	}
@@ -375,40 +381,39 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		parser = new ParserHalfEdge((StepPostp)stepPostp);
 		this.stepPostp = (StepPostp)stepPostp;
 		this.halfEdgeModelList = parser.getHalfEdgeList();
-		((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);     
+		((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);
 		((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
 		((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
 		((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
 		((PostpView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
 		this.getView().getViewState().setDistort(false);
-    	this.getView().getDrawingArea().setDistort(false);
+		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		this.view.getDrawingArea().repaint();
 	}
 	
-	/** Returns the properties.
-	 *@return The properties.
+	/**
+	 * Returns the properties.
+	 * @return The properties.
 	 */
-	public InsaneProperties getProperties() {
+	public InsaneProperties getProperties(){
 		return properties;
 	}
 	
 	/** Makes the File menu with its components. */
-	private void setMenuFile()
-  	{
-  		InsaneInterface owner = (InsaneInterface)this.getOwner();
-  		owner.getItemSave().setCommand(saveFileCmd);
-  		owner.getItemSaveAs().setCommand(saveFileAsCmd);
-  		owner.getItemClose().setCommand(closeCmd);
-  	}
-	
+	private void setMenuFile(){
+		InsaneInterface owner = (InsaneInterface)this.getOwner();
+		owner.getItemSave().setCommand(saveFileCmd);
+		owner.getItemSaveAs().setCommand(saveFileAsCmd);
+		owner.getItemClose().setCommand(closeCmd);
+	}
 	
 	@Override
-	public ArrayList<JMenu> getMenuList() {
-		//Setting Menus
+	public ArrayList<JMenu> getMenuList(){
+		// Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-		 setMenuFile();
-		//Setting menu View
+		setMenuFile();
+		// Setting menu View
 		menuView.removeAll();
 		menuView.setMnemonic(KeyEvent.VK_M);
 		
@@ -431,70 +436,70 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		menuZoom.add(itemWindow);
 		itemWindow.setToolTipText("Window");
 		itemWindow.setText("Window");
-        itemWindow.setCommand(zoomCmd);
-        itemWindow.removeListeners();
-        itemWindow.addActionListener(this);
-        itemWindow.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Z, ActionEvent.SHIFT_MASK));
-        
-        menuZoom.add(itemZoomIn);
-        itemZoomIn.setToolTipText("In");
-        itemZoomIn.setText("In");
-        itemZoomIn.setCommand(zoomInCmd);
-        itemZoomIn.removeListeners();
-        itemZoomIn.addActionListener(this);
-        itemZoomIn.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_EQUALS, ActionEvent.SHIFT_MASK));
+		itemWindow.setCommand(zoomCmd);
+		itemWindow.removeListeners();
+		itemWindow.addActionListener(this);
+		itemWindow.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Z, ActionEvent.SHIFT_MASK));
 		
-        menuZoom.add(itemZoomOut);
-        itemZoomOut.setToolTipText("Out");
-        itemZoomOut.setText("Out");
-        itemZoomOut.setCommand(zoomOutCmd);
-        itemZoomOut.removeListeners();
-        itemZoomOut.addActionListener(this);
-        itemZoomOut.setAccelerator(KeyStroke.getKeyStroke("MINUS"));
-        
-        menuZoom.add(itemAll);
-        itemAll.setToolTipText("All");
-        itemAll.setText("All");
-        itemAll.setCommand(zoomAllCmd);
-        itemAll.removeListeners();
-        itemAll.addActionListener(this);
-        itemAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.SHIFT_MASK));
+		menuZoom.add(itemZoomIn);
+		itemZoomIn.setToolTipText("In");
+		itemZoomIn.setText("In");
+		itemZoomIn.setCommand(zoomInCmd);
+		itemZoomIn.removeListeners();
+		itemZoomIn.addActionListener(this);
+		itemZoomIn.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_EQUALS, ActionEvent.SHIFT_MASK));
+		
+		menuZoom.add(itemZoomOut);
+		itemZoomOut.setToolTipText("Out");
+		itemZoomOut.setText("Out");
+		itemZoomOut.setCommand(zoomOutCmd);
+		itemZoomOut.removeListeners();
+		itemZoomOut.addActionListener(this);
+		itemZoomOut.setAccelerator(KeyStroke.getKeyStroke("MINUS"));
+		
+		menuZoom.add(itemAll);
+		itemAll.setToolTipText("All");
+		itemAll.setText("All");
+		itemAll.setCommand(zoomAllCmd);
+		itemAll.removeListeners();
+		itemAll.addActionListener(this);
+		itemAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.SHIFT_MASK));
 		
 		menuZoom.add(itemExtents);
 		itemExtents.setToolTipText("Extends");
 		itemExtents.setText("Extends");
-        itemExtents.setCommand(fitCmd);
-        itemExtents.removeListeners();
-        itemExtents.addActionListener(this);
-        itemExtents.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, ActionEvent.SHIFT_MASK));
-        
-        menuZoom.add(itemLastZoom);
-        itemLastZoom.setToolTipText("Last");
-        itemLastZoom.setText("Last");
-        itemLastZoom.setCommand(lastZoomCmd);
-        itemLastZoom.removeListeners();
-        itemLastZoom.addActionListener(this);
-        itemLastZoom.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.SHIFT_MASK));
-        
-        menuZoom.add(itemRedraw);
-        itemRedraw.setToolTipText("Redraw");
-        itemRedraw.setText("Redraw");
-        itemRedraw.setCommand(redrawCmd);
-        itemRedraw.removeListeners();
-        itemRedraw.addActionListener(this);
-        itemRedraw.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.SHIFT_MASK));
+		itemExtents.setCommand(fitCmd);
+		itemExtents.removeListeners();
+		itemExtents.addActionListener(this);
+		itemExtents.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, ActionEvent.SHIFT_MASK));
+		
+		menuZoom.add(itemLastZoom);
+		itemLastZoom.setToolTipText("Last");
+		itemLastZoom.setText("Last");
+		itemLastZoom.setCommand(lastZoomCmd);
+		itemLastZoom.removeListeners();
+		itemLastZoom.addActionListener(this);
+		itemLastZoom.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.SHIFT_MASK));
+		
+		menuZoom.add(itemRedraw);
+		itemRedraw.setToolTipText("Redraw");
+		itemRedraw.setText("Redraw");
+		itemRedraw.setCommand(redrawCmd);
+		itemRedraw.removeListeners();
+		itemRedraw.addActionListener(this);
+		itemRedraw.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.SHIFT_MASK));
 		
 		menuView.add(menuZoom);
-			
-//		menuView.add(itemProjections);
-//		itemProjections.setCommand(projectionsCmd);
-//		itemProjections.setMnemonic(KeyEvent.VK_M);
-//		itemProjections.addActionListener(this);
 		
-//		menuView.add(itemRotation);
-//		itemRotation.setCommand(rotationCmd);
-//		itemRotation.setMnemonic(KeyEvent.VK_M);
-//		itemRotation.addActionListener(this);
+// menuView.add(itemProjections);
+// itemProjections.setCommand(projectionsCmd);
+// itemProjections.setMnemonic(KeyEvent.VK_M);
+// itemProjections.addActionListener(this);
+		
+// menuView.add(itemRotation);
+// itemRotation.setCommand(rotationCmd);
+// itemRotation.setMnemonic(KeyEvent.VK_M);
+// itemRotation.addActionListener(this);
 		
 		menuView.addSeparator();
 		
@@ -518,7 +523,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		itemViewGlobalAxis.removeListeners();
 		itemViewGlobalAxis.addActionListener(this);
 		
-		//Setting menu Settings
+		// Setting menu Settings
 		menuSettings.removeAll();
 		menuSettings.setMnemonic(KeyEvent.VK_S);
 		
@@ -550,20 +555,20 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		
 		menuSettings.addSeparator();
 		
-//		menuSettings.add(itemViewAttributesSettings);
-//		itemViewAttributesSettings.setCommand(viewSettingsCmd);
-//		itemViewAttributesSettings.setMnemonic(KeyEvent.VK_G);
-//		itemViewAttributesSettings.addActionListener(this);
+// menuSettings.add(itemViewAttributesSettings);
+// itemViewAttributesSettings.setCommand(viewSettingsCmd);
+// itemViewAttributesSettings.setMnemonic(KeyEvent.VK_G);
+// itemViewAttributesSettings.addActionListener(this);
 		
-//		menuSettings.add(itemRestraints);
-//		itemRestraints.setCommand(restraintsSettingsCmd);
-//		itemRestraints.setMnemonic(KeyEvent.VK_H);
-//		itemRestraints.addActionListener(this);
+// menuSettings.add(itemRestraints);
+// itemRestraints.setCommand(restraintsSettingsCmd);
+// itemRestraints.setMnemonic(KeyEvent.VK_H);
+// itemRestraints.addActionListener(this);
 		
-//		menuSettings.add(itemLoads);
-//		itemLoads.setCommand(loadsSettingsCmd);
-//		itemLoads.setMnemonic(KeyEvent.VK_H);
-//		itemLoads.addActionListener(this);
+// menuSettings.add(itemLoads);
+// itemLoads.setCommand(loadsSettingsCmd);
+// itemLoads.setMnemonic(KeyEvent.VK_H);
+// itemLoads.addActionListener(this);
 		
 		menuSettings.addSeparator();
 		
@@ -573,12 +578,12 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		itemScaleColorsSettings.removeListeners();
 		itemScaleColorsSettings.addActionListener(this);
 		
-//		menuSettings.add(itemGraphicsSettings);
-//		itemGraphicsSettings.setCommand(graphicSettingsCmd);
-//		itemGraphicsSettings.setMnemonic(KeyEvent.VK_H);
-//		itemGraphicsSettings.addActionListener(this);
+// menuSettings.add(itemGraphicsSettings);
+// itemGraphicsSettings.setCommand(graphicSettingsCmd);
+// itemGraphicsSettings.setMnemonic(KeyEvent.VK_H);
+// itemGraphicsSettings.addActionListener(this);
 		
-		//Setting menu ViewResults
+		// Setting menu ViewResults
 		menuResults.removeAll();
 		menuResults.setMnemonic(KeyEvent.VK_T);
 		
@@ -646,7 +651,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		itemInformation.removeListeners();
 		itemInformation.addActionListener(this);
 		
-		//Setting menu Report
+		// Setting menu Report
 		menuReport.removeAll();
 		menuReport.setMnemonic(KeyEvent.VK_R);
 		
@@ -662,11 +667,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		itemJPEG.removeListeners();
 		itemJPEG.addActionListener(this);
 		
-	/*  menuExport.add(itemPDF);
-		itemPDF.setCommand(exportPDFCmd);
-		itemPDF.setMnemonic(KeyEvent.VK_P);
-		itemPDF.addActionListener(this);
-	*/
+		/*
+		 * menuExport.add(itemPDF); itemPDF.setCommand(exportPDFCmd);
+		 * itemPDF.setMnemonic(KeyEvent.VK_P); itemPDF.addActionListener(this);
+		 */
 		menuReport.add(itemPS);
 		itemPS.setCommand(exportPSCmd);
 		itemPS.setMnemonic(KeyEvent.VK_P);
@@ -685,22 +689,22 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		menus.add(menuSettings);
 		menus.add(menuResults);
 		menus.add(menuReport);
-
+		
 		return menus;
 	}
-
-	public ArrayList<JToolBar> getNorthToolBarList() {
-		//Setting tools
+	
+	public ArrayList<JToolBar> getNorthToolBarList(){
+		// Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		
-		//Setting file tool bar
+		// Setting file tool bar
 		fileToolBar.removeAll();
 		fileToolBar.setFloatable(true);
 		fileToolBar.setRollover(true);
-		fileToolBar.setSize(100,30);
-		fileToolBar.setMinimumSize(new Dimension(100,30));
-		fileToolBar.setMaximumSize(new Dimension(100,30));
-		fileToolBar.setPreferredSize(new Dimension(100,30));
+		fileToolBar.setSize(100, 30);
+		fileToolBar.setMinimumSize(new Dimension(100, 30));
+		fileToolBar.setMaximumSize(new Dimension(100, 30));
+		fileToolBar.setPreferredSize(new Dimension(100, 30));
 		
 		fileToolBar.add(open);
 		setDimensionButtons(open);
@@ -723,14 +727,14 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		saveAs.removeListeners();
 		saveAs.addActionListener(this);
 		
-		//Setting the PlanBar
+		// Setting the PlanBar
 		planBar.removeAll();
 		planBar.setFloatable(true);
 		planBar.setRollover(true);
-		planBar.setSize(new Dimension(385,35));
-		planBar.setMaximumSize(new Dimension(385,35));
-		planBar.setMinimumSize(new Dimension(385,35));
-		planBar.setPreferredSize(new Dimension(385,35));
+		planBar.setSize(new Dimension(385, 35));
+		planBar.setMaximumSize(new Dimension(385, 35));
+		planBar.setMinimumSize(new Dimension(385, 35));
+		planBar.setPreferredSize(new Dimension(385, 35));
 		
 		planBar.add(xyPlanButton);
 		setDimensionButtons(xyPlanButton);
@@ -786,19 +790,19 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		planBar.add(new JLabel("  "));
 		
 		JLabel angle = new JLabel("Angle: ");
-		angle.setSize(40,30);
-		angle.setMinimumSize(new Dimension(40,30));
-		angle.setMaximumSize(new Dimension(40,30));
-		angle.setPreferredSize(new Dimension(40,30));
+		angle.setSize(40, 30);
+		angle.setMinimumSize(new Dimension(40, 30));
+		angle.setMaximumSize(new Dimension(40, 30));
+		angle.setPreferredSize(new Dimension(40, 30));
 		
 		planBar.add(angle);
 		setAngleStepField.setFormat(numberFormat);
 		setAngleStepField.setColumns(10);
 		setAngleStepField.setValue(((PostpViewState)this.view.getViewState()).getAngleStep());
-		setAngleStepField.setSize(35,27);
-		setAngleStepField.setMinimumSize(new Dimension(35,27));
-		setAngleStepField.setMaximumSize(new Dimension(35,27));
-		setAngleStepField.setPreferredSize(new Dimension(35,27));
+		setAngleStepField.setSize(35, 27);
+		setAngleStepField.setMinimumSize(new Dimension(35, 27));
+		setAngleStepField.setMaximumSize(new Dimension(35, 27));
+		setAngleStepField.setPreferredSize(new Dimension(35, 27));
 		setAngleStepField.setEditable(true);
 		setAngleStepField.setBackground(Color.WHITE);
 		setAngleStepField.setHorizontalAlignment(JTextField.CENTER);
@@ -807,13 +811,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		setAngleStepField.removeListeners();
 		setAngleStepField.addActionListener(this);
 		
-		//Setting stepModeBar tool bar
+		// Setting stepModeBar tool bar
 		stepModeBar.removeAll();
 		stepModeBar.setFloatable(true);
-		stepModeBar.setSize(new Dimension(525,35));
-		stepModeBar.setMaximumSize(new Dimension(525,35));
-		stepModeBar.setMinimumSize(new Dimension(525,35));
-		stepModeBar.setPreferredSize(new Dimension(525,35));
+		stepModeBar.setSize(new Dimension(525, 35));
+		stepModeBar.setMaximumSize(new Dimension(525, 35));
+		stepModeBar.setMinimumSize(new Dimension(525, 35));
+		stepModeBar.setPreferredSize(new Dimension(525, 35));
 		
 		stepModeBar.add(backwardButton);
 		setDimensionButtons(backwardButton);
@@ -823,13 +827,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		backwardButton.removeListeners();
 		backwardButton.addActionListener(this);
 		
-		//currentStepField.setColumns(10);
+		// currentStepField.setColumns(10);
 		currentStepField.setFormat(numberFormat);
 		currentStepField.setValue(((PostpViewState)this.view.getViewState()).getStepState().currentStep);
-		currentStepField.setSize(35,27);
-		currentStepField.setMinimumSize(new Dimension(35,27));
-		currentStepField.setMaximumSize(new Dimension(35,27));
-		currentStepField.setPreferredSize(new Dimension(35,27));
+		currentStepField.setSize(35, 27);
+		currentStepField.setMinimumSize(new Dimension(35, 27));
+		currentStepField.setMaximumSize(new Dimension(35, 27));
+		currentStepField.setPreferredSize(new Dimension(35, 27));
 		currentStepField.setEditable(false);
 		currentStepField.setBackground(Color.WHITE);
 		currentStepField.setHorizontalAlignment(JTextField.CENTER);
@@ -858,10 +862,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		setStepField.setFormat(numberFormat);
 		setStepField.setColumns(10);
 		setStepField.setValue(((PostpViewState)this.view.getViewState()).getStepState().currentStep);
-		setStepField.setSize(35,27);
-		setStepField.setMinimumSize(new Dimension(35,27));
-		setStepField.setMaximumSize(new Dimension(35,27));
-		setStepField.setPreferredSize(new Dimension(35,27));
+		setStepField.setSize(35, 27);
+		setStepField.setMinimumSize(new Dimension(35, 27));
+		setStepField.setMaximumSize(new Dimension(35, 27));
+		setStepField.setPreferredSize(new Dimension(35, 27));
 		setStepField.setEditable(true);
 		setStepField.setBackground(Color.WHITE);
 		setStepField.setHorizontalAlignment(JTextField.CENTER);
@@ -894,16 +898,16 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	}
 	
 	@Override
-	public ArrayList<JToolBar> getEastToolBarList() {
+	public ArrayList<JToolBar> getEastToolBarList(){
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		
-		//Setting tool bar
+		// Setting tool bar
 		vToolBar.removeAll();
 		vToolBar.setFloatable(false);
-		vToolBar.setSize(new Dimension(35,800));
-		vToolBar.setPreferredSize(new Dimension(35,800));
-		vToolBar.setMinimumSize(new Dimension(35,800));
-		vToolBar.setMaximumSize(new Dimension(35,800));
+		vToolBar.setSize(new Dimension(35, 800));
+		vToolBar.setPreferredSize(new Dimension(35, 800));
+		vToolBar.setMinimumSize(new Dimension(35, 800));
+		vToolBar.setMaximumSize(new Dimension(35, 800));
 		
 		vToolBar.addSeparator();
 		
@@ -936,16 +940,16 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		downButton.addActionListener(this);
 		
 		JLabel label = new JLabel("Factor");
-		label.setFont(new Font("Arial",Font.PLAIN,8));
+		label.setFont(new Font("Arial", Font.PLAIN, 8));
 		vToolBar.add(label);
-				
+		
 		setMoveStepField.setFormat(numberFormat);
 		setMoveStepField.setColumns(10);
 		setMoveStepField.setValue(1);
-		setMoveStepField.setSize(35,30);
-		setMoveStepField.setMinimumSize(new Dimension(35,30));
-		setMoveStepField.setMaximumSize(new Dimension(35,30));
-		setMoveStepField.setPreferredSize(new Dimension(35,30));
+		setMoveStepField.setSize(35, 30);
+		setMoveStepField.setMinimumSize(new Dimension(35, 30));
+		setMoveStepField.setMaximumSize(new Dimension(35, 30));
+		setMoveStepField.setPreferredSize(new Dimension(35, 30));
 		setMoveStepField.setAlignmentX(0.0F);
 		setMoveStepField.setAlignmentY(0.0F);
 		setMoveStepField.setEditable(true);
@@ -998,7 +1002,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		infoButton.addActionListener(this);
 		
 		vToolBar.addSeparator();
-		
 		
 		vToolBar.add(scaleButton);
 		setDimensionButtons(scaleButton);
@@ -1055,8 +1058,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		
 		return tbs;
 	}
-
-	public ArrayList<JToolBar> getWestToolBarList() {
+	
+	public ArrayList<JToolBar> getWestToolBarList(){
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		
 		modifyToolBar.removeAll();
@@ -1069,10 +1072,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		selectButton.removeListeners();
 		selectButton.addActionListener(this);
 		
-		
-		
-		
-		//Setting Zoom bar
+		// Setting Zoom bar
 		zoomToolBar.removeAll();
 		zoomToolBar.setFloatable(false);
 		
@@ -1130,9 +1130,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		
 		return tbs;
 	}
-
+	
 	@Override
-	public void setInitialInterface() {
+	public void setInitialInterface(){
 		((PostpViewState)this.view.getViewState()).setDistort(true);
 		(this.view).getDrawingArea().setDistort(true);
 		((PostpView)this.view).getDrawingArea().setRepainting(true);
@@ -1143,28 +1143,28 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		((PostpView)this.view).getDrawingArea().setCursor();
 		((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
 		drawArea.repaint();
-		drawArea.updateUI(); 
+		drawArea.updateUI();
 		this.repaint();
 	}
-
+	
 	/**
 	 * The method sets the Interface in use
 	 */
-	public void setInterfaceCommands() {
-		//((SetZoomAutoCommand)this.zoomAutoCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
-		((ZoomCommand)this.zoomCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
-		((ZoomInCommand)this.zoomInCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame()); 
-		((ZoomOutCommand)this.zoomOutCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame()); 
-		((FitCommand)this.fitCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
-		((ZoomAllCommand)this.zoomAllCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame()); 
-		((LastZoomCommand)this.lastZoomCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
-		((RedrawCommand)this.redrawCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame()); 
+	public void setInterfaceCommands(){
+		// ((SetZoomAutoCommand)this.zoomAutoCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+		((ZoomCommand)this.zoomCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+		((ZoomInCommand)this.zoomInCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame());
+		((ZoomOutCommand)this.zoomOutCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame());
+		((FitCommand)this.fitCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+		((ZoomAllCommand)this.zoomAllCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame());
+		((LastZoomCommand)this.lastZoomCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+		((RedrawCommand)this.redrawCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
 		
 		((SetPlanXYCommand)this.setPlanXYCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
 		((SetPlanXZCommand)this.setPlanXZCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
 		((SetPlanYZCommand)this.setPlanYZCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
 		((SetPerspectiveCommand)this.setPerspectiveCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-		//((SetRotationXCommand)this.setRotationXCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+		// ((SetRotationXCommand)this.setRotationXCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
 		((SetRotationYCommand)this.setRotationYCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
 		((SetRotationZCommand)this.setRotationZCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
 		
@@ -1186,31 +1186,33 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		
 	}
 	
-	public void setAllLabels(Locale arg0) {
+	public void setAllLabels(Locale arg0){
 		// TODO Auto-generated method stub
 	}
 	
-	/** Adds a Command to the undoList.
-	 * @param cmd a the desired command
-	 **/
-	public void addToUndo(Command cmd) {
-		
-	}
-	
-	/** Adds a Command to the redoList.
+	/**
+	 * Adds a Command to the undoList.
 	 * @param cmd a the desired command
 	 */
-	public void addToRedo(Command cmd) {
+	public void addToUndo(Command cmd){
 		
 	}
 	
-	/** Disables the redo command.*/
-	public void nothingToRedo() {
+	/**
+	 * Adds a Command to the redoList.
+	 * @param cmd a the desired command
+	 */
+	public void addToRedo(Command cmd){
 		
 	}
 	
-	/** Disables the undo command.*/
-	public void nothingToUndo() {
+	/** Disables the redo command. */
+	public void nothingToRedo(){
+		
+	}
+	
+	/** Disables the undo command. */
+	public void nothingToUndo(){
 		
 	}
 	
@@ -1219,7 +1221,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	 * @param x The first "X" coordinate.
 	 * @param y The second "Y" coordinate.
 	 */
-	public void setCoord(String x, String y) {
+	public void setCoord(String x, String y){
 		InsaneInterface owner = ((InsaneInterface)this.getOwner());
 		owner.setCoord("", "", "");
 	}
@@ -1228,35 +1230,35 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	 * Sets the Status Bar message.
 	 * @param str The text to be shown
 	 */
-	public void setMessage(String str) {
-		//	this.messageField.setText(str);
+	public void setMessage(String str){
+		// this.messageField.setText(str);
 	}
 	
 	/**
 	 * Sets the number formater
 	 */
-	private void setUpFormat() {
+	private void setUpFormat(){
 		numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(0);
 	}
 	
-	/** Method which executes the desired action to each command.*/
-	public void actionPerformed(ActionEvent evt) {
+	/** Method which executes the desired action to each command. */
+	public void actionPerformed(ActionEvent evt){
 		this.setInterfaceCommands();
 		CommandHolder obj = (CommandHolder)evt.getSource();
 		obj.getCommand().execute();
 	}
 	
 	/** Sets the StateButtons of this Interface. */
-	public void setStateButtons() {
-
+	public void setStateButtons(){
+		
 	}
 	
 	/**
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public StepPostp getModel(){
 		return this.stepPostp;
 	}
 	
@@ -1264,7 +1266,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public PostpModel getPostpModel(){
 		return postpModel;
 	}
 	
@@ -1272,7 +1274,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(PostpModel postpModel){
 		this.postpModel = postpModel;
 	}
 	
@@ -1283,49 +1285,49 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	}
 	
 	private void setDimensionButtons(CmdButton btn){
-  		Dimension dim = new Dimension(27,27);
-  		btn.setSize(dim);
-  		btn.setPreferredSize(dim);
-  		btn.setMinimumSize(dim);
-  		btn.setMaximumSize(dim);
-  	}
+		Dimension dim = new Dimension(27, 27);
+		btn.setSize(dim);
+		btn.setPreferredSize(dim);
+		btn.setMinimumSize(dim);
+		btn.setMaximumSize(dim);
+	}
 	
-	public void update(Observable arg0, Object arg1) {
+	public void update(Observable arg0, Object arg1){
 		try{
 			StepPostp step = (StepPostp)((FemModelToPostpModel)arg0).getStepPostp();
 			this.setStep(step);
 			this.postpModel.addStep(step);
 			Thread.sleep(100);
-		}catch (Exception e){
+		}catch(Exception e){
 			System.out.println("InterfacePostp update error thread");
 		}
 	}
 	
-class IntFrameListner implements InternalFrameListener {
+	class IntFrameListner implements InternalFrameListener{
 		
-		public void internalFrameOpened(InternalFrameEvent e) {
+		public void internalFrameOpened(InternalFrameEvent e){
 			
 		}
 		
-		public void internalFrameClosing(InternalFrameEvent e) {
+		public void internalFrameClosing(InternalFrameEvent e){
 			
 		}
 		
-		public void internalFrameClosed(InternalFrameEvent e) {
+		public void internalFrameClosed(InternalFrameEvent e){
 			
 		}
 		
-		public void internalFrameIconified(InternalFrameEvent e) {
+		public void internalFrameIconified(InternalFrameEvent e){
 			
 		}
 		
-		public void internalFrameDeiconified(InternalFrameEvent e) {
+		public void internalFrameDeiconified(InternalFrameEvent e){
 			
 		}
 		
-		public void internalFrameActivated(InternalFrameEvent e) {
+		public void internalFrameActivated(InternalFrameEvent e){
 			intFrame.setAxisCheckBoxes();
-			Color c = new Color(238,238,238);
+			Color c = new Color(238, 238, 238);
 			getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
 			if(((PostpViewState)view.getViewState()).getSelectionViewState().isElementsSelected()){
 				InternalInterfacePostp.getElementSelectionButton().setBackground(Color.cyan);
@@ -1353,124 +1355,89 @@ class IntFrameListner implements InternalFrameListener {
 			
 		}
 		
-		public void internalFrameDeactivated(InternalFrameEvent e) {
+		public void internalFrameDeactivated(InternalFrameEvent e){
 			
 		}
 		
 	}
-
-public PostpView getView() {
-	return view;
-}
-
-
-
-public void setView(PostpView view) {
-	this.view = view;
-}
-
-
-
-public static DecimalField getSetAngleStepField() {
-	return setAngleStepField;
-}
-
-
-
-public static void setSetAngleStepField(DecimalField setAngleStepField) {
-	InternalInterfacePostp.setAngleStepField = setAngleStepField;
-}
-
-
-
-public static DecimalField getSetMoveStepField() {
-	return setMoveStepField;
-}
-
-
-
-public static void setSetMoveStepField(DecimalField setMoveStepField) {
-	InternalInterfacePostp.setMoveStepField = setMoveStepField;
-}
-
-
-
-public static DecimalField getSetStepField() {
-	return setStepField;
-}
-
-
-
-public static void setSetStepField(DecimalField setStepField) {
-	InternalInterfacePostp.setStepField = setStepField;
-}
-
-
-
-public static DecimalField getCurrentStepField() {
-	return currentStepField;
-}
-
-
-
-public static void setCurrentStepField(DecimalField currentStepField) {
-	InternalInterfacePostp.currentStepField = currentStepField;
-}
-
-
-
-public static CmdButton getElementSelectionButton() {
-	return elementSelectionButton;
-}
-
-
-
-public static void setElementSelctionButton(CmdButton elementSelctionButton) {
-	InternalInterfacePostp.elementSelectionButton = elementSelctionButton;
-}
-
-
-
-public static CmdButton getGaussSelectionButton() {
-	return gaussSelectionButton;
-}
-
-
-
-public static void setGaussSelectionButton(CmdButton gaussSelectionButton) {
-	InternalInterfacePostp.gaussSelectionButton = gaussSelectionButton;
-}
-
-
-
-public static CmdButton getNodalSelectionButton() {
-	return nodalSelectionButton;
-}
-
-
-
-public static void setNodalSelectionButton(CmdButton nodalSelectionButton) {
-	InternalInterfacePostp.nodalSelectionButton = nodalSelectionButton;
-}
-
-
-
-public static CmdButton getDistortButton() {
-	return distortButton;
-}
-
-
-
-public static void setDistortButton(CmdButton distortButton) {
-	InternalInterfacePostp.distortButton = distortButton;
-}
-
-@Override
-public void setStateUndoRedo() {
-	// TODO Auto-generated method stub
 	
-}
+	public PostpView getView(){
+		return view;
+	}
 	
+	public void setView(PostpView view){
+		this.view = view;
+	}
 	
-//*************************************************************************
-}//end of this class
+	public static DecimalField getSetAngleStepField(){
+		return setAngleStepField;
+	}
+	
+	public static void setSetAngleStepField(DecimalField setAngleStepField){
+		InternalInterfacePostp.setAngleStepField = setAngleStepField;
+	}
+	
+	public static DecimalField getSetMoveStepField(){
+		return setMoveStepField;
+	}
+	
+	public static void setSetMoveStepField(DecimalField setMoveStepField){
+		InternalInterfacePostp.setMoveStepField = setMoveStepField;
+	}
+	
+	public static DecimalField getSetStepField(){
+		return setStepField;
+	}
+	
+	public static void setSetStepField(DecimalField setStepField){
+		InternalInterfacePostp.setStepField = setStepField;
+	}
+	
+	public static DecimalField getCurrentStepField(){
+		return currentStepField;
+	}
+	
+	public static void setCurrentStepField(DecimalField currentStepField){
+		InternalInterfacePostp.currentStepField = currentStepField;
+	}
+	
+	public static CmdButton getElementSelectionButton(){
+		return elementSelectionButton;
+	}
+	
+	public static void setElementSelctionButton(CmdButton elementSelctionButton){
+		InternalInterfacePostp.elementSelectionButton = elementSelctionButton;
+	}
+	
+	public static CmdButton getGaussSelectionButton(){
+		return gaussSelectionButton;
+	}
+	
+	public static void setGaussSelectionButton(CmdButton gaussSelectionButton){
+		InternalInterfacePostp.gaussSelectionButton = gaussSelectionButton;
+	}
+	
+	public static CmdButton getNodalSelectionButton(){
+		return nodalSelectionButton;
+	}
+	
+	public static void setNodalSelectionButton(CmdButton nodalSelectionButton){
+		InternalInterfacePostp.nodalSelectionButton = nodalSelectionButton;
+	}
+	
+	public static CmdButton getDistortButton(){
+		return distortButton;
+	}
+	
+	public static void setDistortButton(CmdButton distortButton){
+		InternalInterfacePostp.distortButton = distortButton;
+	}
+	
+	@Override
+	public void setStateUndoRedo(){
+		// TODO Auto-generated method stub
+		
+	}
+	
+// *************************************************************************
+}// end of this class

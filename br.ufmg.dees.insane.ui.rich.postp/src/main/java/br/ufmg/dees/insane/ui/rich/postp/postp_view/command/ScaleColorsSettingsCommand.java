@@ -33,25 +33,25 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.ScaleColorsSettingsDialog;
 
-public class ScaleColorsSettingsCommand implements Command {
-
+public class ScaleColorsSettingsCommand implements Command{
+	
 	private InternalInterfacePostp intFrame;
-
+	
 	/** Creates new MeshStateListCommand */
-	public ScaleColorsSettingsCommand(InternalInterfacePostp parent) {
+	public ScaleColorsSettingsCommand(InternalInterfacePostp parent){
 		this.intFrame = parent;
 	}
-
-	public void execute() {
+	
+	public void execute(){
 		ScaleColorsSettingsDialog dlg = new ScaleColorsSettingsDialog(this.intFrame);
 		dlg.setVisible(true);
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-//	*************************************************************************************************************************	
+	
+// *************************************************************************************************************************
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import java.awt.Toolkit;
@@ -46,83 +47,77 @@ import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
 import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
 
 /**
- * This class is an implementation of the interface Command.
- * It's unabled to undo or redo.
- * Its "execute" method fills the current fem model with
- * the data from a XML file in a given file.
- *
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" method fills the current fem model with the data
+ * from a XML file in a given file.
  * @author Penna, Samuel & Pitangueira, Roque
  * @since 05/07/2006 2004
  * @see gui.command.Command
  */
-public class ImportFemBinCommand implements Command {
-
+public class ImportFemBinCommand implements Command{
+	
 	private InsaneInterface owner;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"isn"}, "INSANE Files");
 	private PostpModel postpModelMesh;
 	private boolean validFile;
-
+	
 	/**
-	 * Creates new ImportXMLCommand
-	 * and sets the FileFilter of FileChooser.
-	 *
+	 * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public ImportFemBinCommand(InsaneInterface parent) {
+	public ImportFemBinCommand(InsaneInterface parent){
 		this.owner = parent;
 		fileChooser.setFileFilter(filter);
 	}
-
+	
 	/**
 	 * Calls the file chooser an encode the fem model as a XML file.
-	 * @throws Exception 
+	 * @throws Exception
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute(){
 		validFile = false;
-		while (!validFile) {
+		while(!validFile){
 			int retVal = fileChooser.showOpenDialog(owner);
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				//Checks if the file exists and is readable
+			if(retVal == JFileChooser.APPROVE_OPTION){
+				// Checks if the file exists and is readable
 				File file = fileChooser.getSelectedFile();
-				if (file.exists() && file.isFile() && file.canRead()){
+				if(file.exists() && file.isFile() && file.canRead()){
 					validFile = true;
-				}
-				else {
+				}else{
 					JOptionPane.showMessageDialog(owner, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
 				}
-			}
-			else{
+			}else{
 				return;
 			}
 		}
-
+		
 		Object objAux = new Object();
 		try{
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
 			objAux = stream.readObject();
-		}catch (Exception exc) {
+		}catch(Exception exc){
 			Toolkit.getDefaultToolkit().beep();
 			JOptionPane.showMessageDialog(owner, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
-
+		
 		if(objAux instanceof StepModel){
 			FemModel femModel = (FemModel)((StepModel)objAux).getModel();
 			FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
-
+			
 			postpModelMesh = new PostpModel();
-			try {
+			try{
 				postpModelMesh.addStep(parserPostpModel.getStepPostp());
-			} catch (Exception e) {
+			}catch(Exception e){
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-			postpModelMesh.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".isn",""));
+			postpModelMesh.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".isn", ""));
 			if(ModelList.modelList.containsKey(postpModelMesh.getLabel())){
 				ModelList.modelList.remove(postpModelMesh.getLabel());
-				ModelList.modelList.put(postpModelMesh.getLabel(),postpModelMesh);
-
+				ModelList.modelList.put(postpModelMesh.getLabel(), postpModelMesh);
+				
 				InternalInterfacePostp intFrame = new InternalInterfacePostp();
 				intFrame.validate();
 				intFrame.setPostpModel(postpModelMesh);
@@ -130,13 +125,13 @@ public class ImportFemBinCommand implements Command {
 				intFrame.setTitle(postpModelMesh.getLabel());
 				this.owner.addInternalFrame(intFrame);
 				intFrame.toFront();
-
-				String message = "A model with same name was found and overrided!"; 
+				
+				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-
+				
 			}else{
-				postpModelMesh.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp",""));
-				ModelList.modelList.put(postpModelMesh.getLabel(),postpModelMesh);
+				postpModelMesh.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp", ""));
+				ModelList.modelList.put(postpModelMesh.getLabel(), postpModelMesh);
 				InternalInterfacePostp intFrame = new InternalInterfacePostp();
 				intFrame.validate();
 				intFrame.setPostpModel(postpModelMesh);
@@ -145,7 +140,7 @@ public class ImportFemBinCommand implements Command {
 				this.owner.addInternalFrame(intFrame);
 				intFrame.toFront();
 			}
-
+			
 		}else if(objAux instanceof XYPlot){
 			XYPlot xyPlot = (XYPlot)objAux;
 			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
@@ -155,20 +150,22 @@ public class ImportFemBinCommand implements Command {
 			this.owner.addInternalFrame(intFrame);
 			intFrame.toFront();
 		}
-
+		
 		// this.owner.setInitialInterface();
-
+		
 	}
-
+	
 	/**
 	 * Impossible to undo - not implemented.
 	 */
-	public void undo() {}
-
+	public void undo(){
+	}
+	
 	/**
 	 * Impossible to redo - not implemented.
 	 */
-	public void redo() {}
-
-//	*****************************************************************************
+	public void redo(){
+	}
+	
+// *****************************************************************************
 }

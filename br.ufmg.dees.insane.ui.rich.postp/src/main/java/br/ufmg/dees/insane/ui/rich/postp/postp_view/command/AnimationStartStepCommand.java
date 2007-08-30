@@ -43,26 +43,25 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
  * @author Penna, Samuel & Pitangueira, Roque
  * @since January 2004
  */
-public class AnimationStartStepCommand implements Command {
-
+public class AnimationStartStepCommand implements Command{
+	
 	private InternalInterfacePostp parent;
 	private Thread thread;
-
+	
 	/** Creates new GridCommand */
-	public AnimationStartStepCommand(JInternalFrame parent) {
+	public AnimationStartStepCommand(JInternalFrame parent){
 		this.parent = (InternalInterfacePostp)parent;
 	}
-
+	
 	/** Creates new GridCommand */
-	public AnimationStartStepCommand() {
-
+	public AnimationStartStepCommand(){
+		
 	}
-
-	public synchronized void execute() {
+	
+	public synchronized void execute(){
 		if(((PostpViewState)this.parent.getView().getViewState()).isDeformedOn()){
 			Start start = new Start(this.parent);
 			thread = new Thread(start);
@@ -72,56 +71,57 @@ public class AnimationStartStepCommand implements Command {
 			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-	public InternalInterfacePostp getParent() {
+	
+	public InternalInterfacePostp getParent(){
 		return parent;
 	}
-
-	public void setParent(InternalInterfacePostp parent) {
+	
+	public void setParent(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }
 
-class Start implements Runnable{
 
+class Start implements Runnable{
+	
 	InternalInterfacePostp parent;
 	PostpModel postpModel = new PostpModel();
 	StepPostp stepPostp = new StepPostp();
 	DecimalFormat fmt = new DecimalFormat();
 	ArrayList<String> steps;
 	StepPostp current;
-
+	
 	public Start(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-	public synchronized void run() {
+	
+	public synchronized void run(){
 		int index = 0;
-		int cont =0;
-
+		int cont = 0;
+		
 		if(((PostpViewState)parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
 			((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(true);
 			while(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
-				current = (this.parent.getModel()); 
+				current = (this.parent.getModel());
 				index = this.parent.getPostpModel().getStepList().indexOf(current);
 				cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
-				while(index<this.parent.getPostpModel().getStepList().size()-1){
+				while(index < this.parent.getPostpModel().getStepList().size() - 1){
 					if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
-
+						
 						InternalInterfacePostp.getCurrentStepField().setValue(cont);
 						this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
 						try{
 							Thread.sleep(100);
-						}catch (Exception e){
-
+						}catch(Exception e){
+							
 						}
 						index++;
 						cont++;
@@ -132,18 +132,18 @@ class Start implements Runnable{
 					}
 				}
 				InternalInterfacePostp.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
-				this.parent.setStep((this.parent.getPostpModel().getStepList().get(this.parent.getPostpModel().getStepList().size()-1)));
-				current = (this.parent.getModel()); 
+				this.parent.setStep((this.parent.getPostpModel().getStepList().get(this.parent.getPostpModel().getStepList().size() - 1)));
+				current = (this.parent.getModel());
 				index = this.parent.getPostpModel().getStepList().indexOf(current);
 				cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
-				while(index!=0){
+				while(index != 0){
 					if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
 						InternalInterfacePostp.getCurrentStepField().setValue(cont);
 						this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
 						try{
 							Thread.sleep(100);
-						}catch (Exception e){
-
+						}catch(Exception e){
+							
 						}
 						index--;
 						cont--;
@@ -159,15 +159,15 @@ class Start implements Runnable{
 		}else if(((PostpViewState)parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
 			((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(true);
 			while(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
-
-				steps =((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
+				
+				steps = ((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
 				PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 				int currentStep = (int)InternalInterfacePostp.getCurrentStepField().getValue();
-
-				while(currentStep<steps.size()){
+				
+				while(currentStep < steps.size()){
 					if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
 						p = new PostpPersistenceAsXML();
-						p.fillInsaneFromFile(steps.get(currentStep-1));
+						p.fillInsaneFromFile(steps.get(currentStep - 1));
 						stepPostp = new StepPostp();
 						stepPostp = p.getStep();
 						postpModel = new PostpModel();
@@ -177,13 +177,13 @@ class Start implements Runnable{
 						currentStep++;
 						try{
 							Thread.sleep(100);
-						}catch (Exception e){
-
+						}catch(Exception e){
+							
 						}
 					}else{
-						currentStep=1;
+						currentStep = 1;
 						p = new PostpPersistenceAsXML();
-						p.fillInsaneFromFile(steps.get(currentStep-1));
+						p.fillInsaneFromFile(steps.get(currentStep - 1));
 						stepPostp = new StepPostp();
 						stepPostp = p.getStep();
 						postpModel = new PostpModel();
@@ -194,11 +194,11 @@ class Start implements Runnable{
 						break;
 					}
 				}
-
+				
 				currentStep = steps.size();
 				InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 				p = new PostpPersistenceAsXML();
-				p.fillInsaneFromFile(steps.get(currentStep-1));
+				p.fillInsaneFromFile(steps.get(currentStep - 1));
 				stepPostp = new StepPostp();
 				stepPostp = p.getStep();
 				postpModel = new PostpModel();
@@ -206,11 +206,11 @@ class Start implements Runnable{
 				parent.setStep(postpModel.getStepList().get(0));
 				parent.setPostpModel(postpModel);
 				currentStep--;
-
-				while(currentStep!=0){
+				
+				while(currentStep != 0){
 					if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
 						p = new PostpPersistenceAsXML();
-						p.fillInsaneFromFile(steps.get(currentStep-1));
+						p.fillInsaneFromFile(steps.get(currentStep - 1));
 						stepPostp = new StepPostp();
 						stepPostp = p.getStep();
 						postpModel = new PostpModel();
@@ -221,13 +221,13 @@ class Start implements Runnable{
 						currentStep--;
 						try{
 							Thread.sleep(100);
-						}catch (Exception e){
-
+						}catch(Exception e){
+							
 						}
 					}else{
-						currentStep=1;
+						currentStep = 1;
 						p = new PostpPersistenceAsXML();
-						p.fillInsaneFromFile(steps.get(currentStep-1));
+						p.fillInsaneFromFile(steps.get(currentStep - 1));
 						stepPostp = new StepPostp();
 						stepPostp = p.getStep();
 						postpModel = new PostpModel();
@@ -237,11 +237,11 @@ class Start implements Runnable{
 						InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 						break;
 					}
-
+					
 				}
-				currentStep=1;
+				currentStep = 1;
 				p = new PostpPersistenceAsXML();
-				p.fillInsaneFromFile(steps.get(currentStep-1));
+				p.fillInsaneFromFile(steps.get(currentStep - 1));
 				stepPostp = new StepPostp();
 				stepPostp = p.getStep();
 				postpModel = new PostpModel();
@@ -250,11 +250,10 @@ class Start implements Runnable{
 				parent.setPostpModel(postpModel);
 				InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
 			}
-
+			
 		}
-
+		
 	}
-
-//	**************************************************************************************************
+	
+// **************************************************************************************************
 }
-

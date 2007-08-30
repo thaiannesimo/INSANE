@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.postp_view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -30,66 +31,63 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.LoadPostpXMLFileDialog;
 
 /**
- * This class is an implementation of the interface Command.
- * It's unabled to undo or redo.
- * Its "execute" opens a stored model calling
- * a file chooser to get the file.
- *
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" opens a stored model calling a file chooser to
+ * get the file.
  * @author Penna, Samuel & Fonseca, Flavio & Pitangueira, Roque
  * @since 04/07/2006
  * @see gui.command.Command
  */
-public class LoadPostpXMLCommand implements Command {
-
+public class LoadPostpXMLCommand implements Command{
+	
 	private InsaneInterface parent;
-
+	
 	/**
-	 * Creates new OpenCommand
-	 * and sets the FileFilter do FileChooser.
-	 *
+	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public LoadPostpXMLCommand(InsaneInterface parent) {
+	public LoadPostpXMLCommand(InsaneInterface parent){
 		this.parent = parent;
 	}
-
+	
 	/**
 	 * Calls the file chooser and opens a stored model.
-	 *
 	 * @see gui.command.Command#execute()
 	 */
-	public void execute() {
+	public void execute(){
 		new Thread(new Action(this.parent)).start();
 	}
-
-	private class Action implements Runnable {
-
+	
+	private class Action implements Runnable{
+		
 		private InsaneInterface parent;
-
-		public Action(InsaneInterface parent) {
+		
+		public Action(InsaneInterface parent){
 			this.parent = parent;
 		}
-
-		public void run() {
+		
+		public void run(){
 			LoadPostpXMLFileDialog dlg = new LoadPostpXMLFileDialog(this.parent);
 			dlg.setVisible(true);
 		}
 	}
-
+	
 	/**
 	 * Impossible to undo - not implemented.
 	 */
-	public void undo() {}
-
+	public void undo(){
+	}
+	
 	/**
 	 * Impossible to redo - not implemented.
 	 */
-	public void redo() {}
-
+	public void redo(){
+	}
+	
 	/**
 	 * The method return the vs.
 	 * @return Returns The vs.
 	 */
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

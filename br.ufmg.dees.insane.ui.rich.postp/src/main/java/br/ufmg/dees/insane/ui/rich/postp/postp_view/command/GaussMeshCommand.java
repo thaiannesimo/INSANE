@@ -35,24 +35,23 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
- *
  * @author Penna, Samuel & Pitangueira, Roque
  * @since December 2006
  */
-public class GaussMeshCommand implements Command {
-
+public class GaussMeshCommand implements Command{
+	
 	private InternalInterfacePostp parent;
-
+	
 	/** Creates new GridCommand */
-	public GaussMeshCommand(InternalInterfacePostp parent) {
+	public GaussMeshCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-	public void execute() {
-		if (((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().isGaussMeshOn()) {
+	
+	public void execute(){
+		if(((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().isGaussMeshOn()){
 			((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussMeshOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
-		} else {
+		}else{
 			((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussMeshOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
@@ -60,12 +59,12 @@ public class GaussMeshCommand implements Command {
 		((PostpController)parent.getView().getController()).triangulate();
 		parent.getView().getDrawingArea().repaint();
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

@@ -23,74 +23,75 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.commons.command;
 
-import java.util.ArrayList;
+package br.ufmg.dees.insane.commons.command;
 
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
 
 /**
- * This class is a implementation of the interface Command.
- * its unabled to undo or redo.
- * its "execute" method simple closes the current model and
- * exits the system by calling <pre>System.exit(0);</pre>
- *
+ * This class is a implementation of the interface Command. its unabled to undo
+ * or redo. its "execute" method simple closes the current model and exits the
+ * system by calling
+ * 
+ * <pre>
+ * System.exit(0);
+ * </pre>
+ * 
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class SetPlanXYCommand implements Command {
-
+public class SetPlanXYCommand implements Command{
+	
 	private InternalInterface parent;
 	private Projection projection;
-
+	
 	/**
 	 * @see gui.command.Command#execute()
 	 * @param parent The JFrame parent.
 	 */
-	public SetPlanXYCommand(JInternalFrame parent) {
+	public SetPlanXYCommand(JInternalFrame parent){
 		this.parent = (InternalInterface)parent;
-		this.projection = new Axonometric(0,0);
+		this.projection = new Axonometric(0, 0);
 	}
-
-	public SetPlanXYCommand() {
-		this.projection = new Axonometric(0,0);
+	
+	public SetPlanXYCommand(){
+		this.projection = new Axonometric(0, 0);
 	}
-
+	
 	/**
 	 * Closes the model and exits the system.
 	 */
-	public void execute() {
-		((ViewState)parent.getView().getViewState()).getGeoTransform().setTransformations(new ArrayList<GeoTransform>());
+	public void execute(){
+		((ViewState)parent.getView().getViewState()).getGeoTransform().clearTransformation();
 		((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(projection);
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();
 	}
-
+	
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
-	public void undo() {
+	public void undo(){
 	}
-
+	
 	/**
 	 * Impossible to redo - Not implemented.
 	 */
-	public void redo() {
+	public void redo(){
 	}
-
-	public InternalInterface getParent() {
+	
+	public InternalInterface getParent(){
 		return parent;
 	}
-
-	public void setParent(InternalInterface parent) {
+	
+	public void setParent(InternalInterface parent){
 		this.parent = parent;
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }

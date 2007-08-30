@@ -38,25 +38,25 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.StateSettingsDialog;
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class SettingsCommand implements Command {
-
+public class SettingsCommand implements Command{
+	
 	private InternalInterfacePostp parent;
-
+	
 	/** Creates new settingCommand */
-	public SettingsCommand(InternalInterfacePostp parent) {
+	public SettingsCommand(InternalInterfacePostp parent){
 		this.parent = parent;
 	}
-
-	public void execute() {
+	
+	public void execute(){
 		StateSettingsDialog dlg = new StateSettingsDialog(parent);
 		dlg.showDialog();
 	}
-
-	public void undo() {
+	
+	public void undo(){
 	}
-
-	public void redo() {
+	
+	public void redo(){
 	}
-
-//	*****************************************************************************
+	
+// *****************************************************************************
 }
