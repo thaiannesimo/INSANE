@@ -901,6 +901,17 @@ public class FemAssembler implements Assembler, Serializable {
 				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elList);
 			}
 			
+			//Setting thermal loads
+			HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
+			Set<Element> tlKeys = tlmap.keySet();
+			Iterator<Element> tlIter = tlKeys.iterator();
+			while (tlIter.hasNext()) {
+				Element elm = tlIter.next();
+				DoublePointValues dpv = (DoublePointValues)tlmap.get(elm);
+				dpv.scale(lcase.getFactor());
+				elm.getElementValues().put(Element.TEMPERATURE_VARIATION, dpv);
+			}
+			
 		}		
 	}
 
@@ -945,6 +956,18 @@ public class FemAssembler implements Assembler, Serializable {
 			}
 			elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elList);
 		}
+		
+		//Setting thermal loads
+		HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
+		Set<Element> tlKeys = tlmap.keySet();
+		Iterator<Element> tlIter = tlKeys.iterator();
+		while (tlIter.hasNext()) {
+			Element elm = tlIter.next();
+			DoublePointValues dpv = (DoublePointValues)tlmap.get(elm);
+			dpv.scale(lcase.getFactor());
+			elm.getElementValues().put(Element.TEMPERATURE_VARIATION, dpv);
+		}
+		
 	}
 
 	public void initLoading(){

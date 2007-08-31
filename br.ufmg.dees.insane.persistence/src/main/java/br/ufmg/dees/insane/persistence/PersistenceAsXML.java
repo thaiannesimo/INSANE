@@ -184,6 +184,7 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -1721,6 +1722,28 @@ public class PersistenceAsXML implements Persistence, Observer {
 							else throw new Exception("Invalid AnalysisModel Element");
 							elm.setAnalysisModel(model.getAnalysisModel(text));
 						}// end of Read "<AnalysisModel>"
+
+						// Read <ElementNodeValues>
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns,"ElementNodeValues"));
+						if (!(xmlElement==null)){
+							Iterator elmNodeValIter = xmlElement.getChildElements();
+							while (elmNodeValIter.hasNext()) {
+								OMElement elmNodeVal = (OMElement) elmNodeValIter.next();
+
+								// Read <Liberations>
+								if (!(elmNodeVal==null)&&(elmNodeVal.getLocalName().trim().equals("Liberations"))){
+									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null,"node")).trim()); 
+									text = elmNodeVal.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									BooleanPointValues bpv = new BooleanPointValues();
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+									}
+									elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpv);
+								}//End of <Liberations>
+							}								
+						}// end of Read "<ElementNodeValues>"
 						model.add(elm);
 					}// end of each Element
 				}// end of while (ElementListIter.hasNext())
@@ -1819,6 +1842,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 								load.addLineLoad(elm, elmLoad);
 							}// end of Read each "<LineLoad ...>"
 
+							// Read each "<ThermalLoad ...>"
+							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("ThermalLoad"))){
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								DoublePointValues dpv = new DoublePointValues();
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+								}
+								load.setElmThermalLoad(elm, dpv);
+							}// end of Read each "<ThermalLoad ...>"
+
 						}// end of while (loadIter.hasNext())
 						model.add(load);
 					}// end of each Loading
@@ -1861,7 +1897,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 		} catch (Exception e) {
 			System.out.println("Error at the xml file.");
 			System.out.println(e.getLocalizedMessage());
-			//System.exit(1); 
 			throw new Exception("Error at the xml file.\n"+e.getLocalizedMessage());
 		}
 	}
@@ -2440,7 +2475,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				// Creating elements "Coord"
 				OMElement elmCoord = fac.createOMElement("Coord", null);
-				fmt.applyPattern("0.000E00");
+				fmt.applyPattern("###0.000");
 				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().x))));
 				elmCoord.addChild(fac.createOMText(" "));
 				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().y))));
@@ -2581,6 +2616,32 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement elmElementConstitutiveModel = fac.createOMElement("ConstitutiveModel", null);
 					elmElementConstitutiveModel.addChild(fac.createOMText(elm.getConstitutiveModel().getLabel()));
 					elmElement.addChild(elmElementConstitutiveModel);
+				}
+
+				// Creating element "ElementNodeValues"
+				OMElement elmNodeValues = fac.createOMElement("ElementNodeValues", null);
+				boolean existsElementNodeValues = false;
+				Iterator<ElementNode> enIter = elm.getIncidence().iterator();
+				while (enIter.hasNext()) {
+					ElementNode en = enIter.next();
+					
+					// Creating element "Liberations"
+					if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
+						existsElementNodeValues = true;
+						OMElement elmLiberations = fac.createOMElement("Liberations", null);
+						elmLiberations.addAttribute("node", "" + en.getLabel(), null);
+						PointValues pv = en.getElementNodeValues(ElementNode.LIBERATIONS);
+						for (int i = 0; i < pv.getSize(); i++) {
+							elmLiberations.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
+							if (i != pv.getSize() - 1) {
+								elmLiberations.addChild(fac.createOMText(" "));
+							}
+						}
+						elmNodeValues.addChild(elmLiberations);
+					}
+				}
+				if (existsElementNodeValues) {
+					elmElement.addChild(elmNodeValues);
 				}
 
 				// ***ELEMENTS' DEGENERATIONS TREE***
@@ -2817,7 +2878,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 							//Creating DOM element LoadPoint
 							OMElement elmLoadPoint = fac.createOMElement("Point", null);
-							fmt.applyPattern("0.000E00");
+							fmt.applyPattern("###0.000");
 							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().x))));
 							elmLoadPoint.addChild(fac.createOMText(" "));
 							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().y))));
@@ -2859,7 +2920,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 								//Creating DOM element LineLoadPoint
 								OMElement elmLoadPoint = fac.createOMElement("Point", null);
-								fmt.applyPattern("0.000E00");
+								fmt.applyPattern("###0.000");
 								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().x))));
 								elmLoadPoint.addChild(fac.createOMText(" "));
 								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().y))));
@@ -2884,6 +2945,27 @@ public class PersistenceAsXML implements Persistence, Observer {
 						}
 					}
 				}//End of <ElmLineLoad>
+
+				//Creating DOM element "ThermalLoad"
+				elms = model.getElementsList().listIterator();
+				while (elms.hasNext()) {
+
+					elm = elms.next();
+					fmt.applyPattern("###0.000");
+
+					if (loading.elmThermalLoadContainsKey(elm)) {
+						OMElement elmThermalLoad = fac.createOMElement("ThermalLoad", null);
+						elmThermalLoad.addAttribute("elm", "" + elm.getLabel(), null);
+						PointValues pv = loading.getElmThermalLoad(elm);
+						elmThermalLoad.addChild(fac.createOMText(String.valueOf(fmt.format(pv.getDoublePointValue(0)))));
+						elmThermalLoad.addChild(fac.createOMText(" "));
+						elmThermalLoad.addChild(fac.createOMText(String.valueOf(fmt.format(pv.getDoublePointValue(1)))));
+						elmThermalLoad.addChild(fac.createOMText(" "));
+						elmThermalLoad.addChild(fac.createOMText(String.valueOf(fmt.format(pv.getDoublePointValue(2)))));
+
+						elmLoading.addChild(elmThermalLoad);
+					}
+				}
 
 			}
 			// End of creating elements "LoadingList"

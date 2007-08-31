@@ -31,6 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
@@ -46,11 +47,13 @@ public class Loading implements Serializable{
     private HashMap<Node, PointValues> nodalLoads;
     private HashMap<Element, ArrayList<PointLoad>> elmPointLoads;
     private HashMap<Element, ArrayList<ElementLoad>> elmLineLoads;
+    private HashMap<Element, DoublePointValues> elmThermalLoad;
     
     public Loading() {
 		this.nodalLoads = new HashMap<Node, PointValues>(2);
 		this.elmPointLoads = new HashMap<Element, ArrayList<PointLoad>>(2);
 		this.elmLineLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
+		this.elmThermalLoad = new HashMap<Element, DoublePointValues>(2);
 	}
 
 	/**
@@ -218,5 +221,45 @@ public class Loading implements Serializable{
 		list.add(value);
 		elmLineLoads.put(key, list);
 	}
+	
+	/**
+	 * The method returns the elmThermalLoad.
+	 * @return  Returns the elmThermalLoad.
+	 */
+	public HashMap<Element, DoublePointValues> getThermalLoads() {
+		return this.elmThermalLoad;
+	}
+	
+    /**
+	 * The method set the field elmThermalLoad from the parameter elmThermalLoad.
+	 * @param elmThermalLoad  The elmThermalLoad to set.
+	 */
+	public void setElmThermalLoad(HashMap<Element, DoublePointValues> elmThermalLoad) {
+		this.elmThermalLoad = elmThermalLoad;
+	}
+    
+    /** Returns the element thermal load.
+     * @param key An element.
+     * @return The corresponding line loads list.
+     */
+    public DoublePointValues getElmThermalLoad(Element key) {
+        return elmThermalLoad.get(key);
+    }
+    
+    /** Returns true if the elmThermalLoad has the element as key.
+     * @param key An element.
+     * @return True if the map has the element as key.
+     */
+    public boolean elmThermalLoadContainsKey(Element key) {
+        return elmThermalLoad.containsKey(key);
+    }
+    
+    /** Sets an DoublePointValues at a key of elmThermalLoad.
+     * @param key An element.
+     * @param pv The DoublePointValues to set.
+     */
+    public void setElmThermalLoad(Element key, DoublePointValues obj) {
+        this.elmThermalLoad.put(key, obj);
+    }
 
 }

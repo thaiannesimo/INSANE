@@ -84,8 +84,8 @@ public abstract class Element implements java.io.Serializable {
 	/** The key for line dual variable (Ex.: line loads on structural analysis) of this Element.*/
 	public static String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
 	
-	/** The key for temperature changes of this Element.*/
-	public static final String DELTA_TEMP = "DELTA_TEMP";
+	/** The key for temperature variation of this Element.*/
+	public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";
 	
 	/** 
 	 * Returns the label of this Element.
@@ -212,10 +212,10 @@ public abstract class Element implements java.io.Serializable {
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		while (nodes.hasNext()) {
 			node = nodes.next();
-			if (node.getNode().getLabel() == a) {
+			if (node.getNode().getLabel().equals(a)) {
 				return (node);
-			};
-		};
+			}
+		}
 		return (null);
 	}
 

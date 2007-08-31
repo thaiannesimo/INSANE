@@ -304,13 +304,12 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		}
 
 		//Calculating equivalent forces for temperature changes
-		if (elm.elementValuesContainsKey(Element.DELTA_TEMP)) {
+		if (elm.elementValuesContainsKey(Element.TEMPERATURE_VARIATION)) {
 			if (elm.getHeight()!=0) {
 				f1.zero();
 				f1 = new IVector(ndf);
-				//double[] deltaTemp = elm.getElementValues(FrameElement.DELTA_TEMP).getDoublePointValue(0);
-				double factor1 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getArea() * elm.getElementValues(FrameElement.DELTA_TEMP).getDoublePointValue(1);
-				double factor2 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getIz() / elm.getHeight() * (elm.getElementValues(FrameElement.DELTA_TEMP).getDoublePointValue(2) - elm.getElementValues(FrameElement.DELTA_TEMP).getDoublePointValue(0));
+				double factor1 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getArea() * elm.getElementValues(Element.TEMPERATURE_VARIATION).getDoublePointValue(1);
+				double factor2 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getIz() / elm.getHeight() * (elm.getElementValues(Element.TEMPERATURE_VARIATION).getDoublePointValue(2) - elm.getElementValues(Element.TEMPERATURE_VARIATION).getDoublePointValue(0));
 				if (anl instanceof SpaceFrame) {
 					f1.setElement(0, -factor1);
 					f1.setElement(5, -factor2);
@@ -344,7 +343,7 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		}
 
 		//Calculating equivalent forces for prescribed displacements on elements
-		if (elm.elementValuesContainsKey("PRECRIBED_DISPLACEMENT")) {
+		if (elm.elementValuesContainsKey("PRESCRIBED_DISPLACEMENT")) {
 			f1.zero();
 			n1 = localCorrectedStiffnessMatrix(elm);
 			v1 = elm.getElmPreDisplacement();
