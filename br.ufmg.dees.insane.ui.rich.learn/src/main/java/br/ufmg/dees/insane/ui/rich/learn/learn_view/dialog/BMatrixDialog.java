@@ -72,7 +72,7 @@ public class BMatrixDialog {
 	}
 		
 	/** Execute method. */
-	public void execute() {
+	public void execute() throws DialogException {
 		
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		ArrayList<Degeneration> ip = elm.getDegenerations();

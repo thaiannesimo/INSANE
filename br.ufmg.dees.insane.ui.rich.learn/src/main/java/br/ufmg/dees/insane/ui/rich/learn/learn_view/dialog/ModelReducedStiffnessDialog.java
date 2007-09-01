@@ -55,7 +55,7 @@ public class ModelReducedStiffnessDialog {
 	}
 	
 	/** Execute method. */
-	public void execute() {
+	public void execute() throws DialogException {
 		
 		//Stiffness Matrix
 		IMatrix kredMatrix = null;

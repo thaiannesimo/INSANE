@@ -64,7 +64,7 @@ public class ElementCompleteForcesDialog {
 		execute();
 	}
 	
-	private void execute(){
+	private void execute() throws DialogException {
 		
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		

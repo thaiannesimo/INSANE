@@ -60,16 +60,18 @@ public class ElementEquilibriumDialog {
 	TabbedDialog dialog = new TabbedDialog();
 	private IMatrix displacementMatrix;
 	
+//*****************************************************************************
+	
 	public ElementEquilibriumDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
-		this.displacementMatrix = new IMatrix(parent.getAssembler().getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom()*parent.getAssembler().getModel().getElementsList().get(0).getIncidence().size(), 1);
-		displacementMatrix.setZero();
+		initDisplacementMatrix();
 		execute();
 	}
 	
+//*****************************************************************************
 	
 	/** Execute method. */
-	public void execute() {
+	public void execute() throws DialogException {
 		
 		dialog.removeAllTabs();
 		
@@ -95,14 +97,14 @@ public class ElementEquilibriumDialog {
 			}
 		}
 		
-		DecimalField[][] kMatrixField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
+		DecimalField[][] kField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 		for(int i =0; i< kMatrix.getNumRow(); i++){
 			for(int j=0; j< kMatrix.getNumCol(); j++){
-				kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i,j), 7, formatNumber());
-				kMatrixField[i][j].setToolTipText("Equation ["+label[i]+"]["+label[j]+"] of the element "+elm.getLabel()+"  Stiffness Matrix");
-				kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
-				kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-				kMatrixField[i][j].setEditable(false);
+				kField[i][j] = new DecimalField(kMatrix.getElement(i,j), 7, formatNumber());
+				kField[i][j].setToolTipText("Equation ["+label[i]+"]["+label[j]+"] of the element "+elm.getLabel()+"  Stiffness Matrix");
+				kField[i][j].setBorder(BorderFactory.createEmptyBorder());
+				kField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+				kField[i][j].setEditable(false);
 			}
 		}
 		
@@ -116,13 +118,13 @@ public class ElementEquilibriumDialog {
 			e.printStackTrace();
 		}
 		
-		DecimalField[][] fVectorField = new DecimalField[fVector.getNumRow()][fVector.getNumCol()];
+		DecimalField[][] feField = new DecimalField[fVector.getNumRow()][fVector.getNumCol()];
 		for(int i =0; i< fVector.getNumRow(); i++){
-			fVectorField[i][0] = new DecimalField(fVector.getElement(i,0), 7, formatNumber());
-			fVectorField[i][0].setToolTipText("Equation ["+label[i]+"][1] of the element "+elm.getLabel()+"  forces Vector");
-			fVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
-			fVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-			fVectorField[i][0].setEditable(false);
+			feField[i][0] = new DecimalField(fVector.getElement(i,0), 7, formatNumber());
+			feField[i][0].setToolTipText("Equation ["+label[i]+"][1] of the element "+elm.getLabel()+"  forces Vector");
+			feField[i][0].setBorder(BorderFactory.createEmptyBorder());
+			feField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+			feField[i][0].setEditable(false);
 		}
 		
 		//D
@@ -145,19 +147,19 @@ public class ElementEquilibriumDialog {
 		
 		kMatrix.sub(fVector);
 		
-		DecimalField[][] pVectorField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
+		DecimalField[][] pField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 		for(int i =0; i< kMatrix.getNumRow(); i++){
-			pVectorField[i][0] = new DecimalField(kMatrix.getElement(i,0), 7, formatNumber());
-			pVectorField[i][0].setToolTipText("Equation ["+label[i]+"][1] of the element "+elm.getLabel()+"  forces Vector");
-			pVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
-			pVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-			pVectorField[i][0].setEditable(false);
+			pField[i][0] = new DecimalField(kMatrix.getElement(i,0), 7, formatNumber());
+			pField[i][0].setToolTipText("Equation ["+label[i]+"][1] of the element "+elm.getLabel()+"  forces Vector");
+			pField[i][0].setBorder(BorderFactory.createEmptyBorder());
+			pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+			pField[i][0].setEditable(false);
 		}
 		
-		NewMatrixViewTableDialog dlgK = new NewMatrixViewTableDialog("Element Global Stiffness Matrix", kMatrixField);
-		NewMatrixViewTableDialog dlgF = new NewMatrixViewTableDialog("Element Global Forces Vector", fVectorField);
+		NewMatrixViewTableDialog dlgK = new NewMatrixViewTableDialog("Element Global Stiffness Matrix", kField);
+		NewMatrixViewTableDialog dlgF = new NewMatrixViewTableDialog("Element Global Forces Vector", feField);
 		NewMatrixViewTableDialog dlgD = new NewMatrixViewTableDialog("Nodal Displacements", displacementField);
-		NewMatrixViewTableDialog dlgP = new NewMatrixViewTableDialog("End Forces Vector", pVectorField);
+		NewMatrixViewTableDialog dlgP = new NewMatrixViewTableDialog("End Forces Vector", pField);
 		
 		HypothesisPanel f = new HypothesisPanel(dlgP, "p", "=", dlgK, "k", "*", dlgD, "d", "-", dlgF, "fe");
 		dialog.addTab(elm.getLabel(), f);
@@ -165,15 +167,32 @@ public class ElementEquilibriumDialog {
 	
 //*****************************************************************************
 	
-	public void showDialog(){
-    	dialog.showDialog(parent, " p = k * d - fe ");
-    }	
+	private void initDisplacementMatrix(){
+		this.displacementMatrix = new IMatrix(((LearnController)parent.getView().getController()).getElementsSelection().get(0).getNumberOfDegreesOfFreedom(), 1);
+		displacementMatrix.setZero();
+		if (parent.isSolved()){
+			Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
+			ListIterator<ElementNode> nodeList = elm.getIncidence().listIterator();
+			int cont = 0;
+			while(nodeList.hasNext()){
+				Node node = nodeList.next();
+				for(int i = 0; i<node.getNumberOfDegreesOfFreedom(); i++){
+					displacementMatrix.setElement(cont, 0, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+					cont++;
+				}
+			}
+		}
+	}
+	
+//*****************************************************************************
 	
 	public void setD(DecimalField[][] displacementField){
 		for(int i = 0; i < displacementField.length; i++){
 			displacementMatrix.setElement(i, 0, displacementField[i][0].getValue());
 		}
 	}
+	
+//*****************************************************************************
 	
 	//Number Format
 	private NumberFormat formatNumber(){
@@ -185,5 +204,11 @@ public class ElementEquilibriumDialog {
         return fmt;
 	}
 	
+//*****************************************************************************
 
+	public void showDialog(){
+    	dialog.showDialog(parent, " p = k * d - fe ");
+	}
+	
+//*****************************************************************************
 }

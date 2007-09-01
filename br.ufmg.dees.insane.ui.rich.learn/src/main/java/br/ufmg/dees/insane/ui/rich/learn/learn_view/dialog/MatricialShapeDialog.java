@@ -74,7 +74,7 @@ public class MatricialShapeDialog {
 		execute();
     }
 	
-	private void execute(){
+	private void execute() throws DialogException {
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
 		ArrayList<Element> sel = ((LearnController) parent.getView().getController()).getElementsSelection();

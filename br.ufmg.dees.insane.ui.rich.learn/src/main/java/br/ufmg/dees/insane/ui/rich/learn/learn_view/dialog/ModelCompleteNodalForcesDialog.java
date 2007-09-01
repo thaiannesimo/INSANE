@@ -62,7 +62,7 @@ public class ModelCompleteNodalForcesDialog {
 		execute();
 	}
 	
-	private void execute(){
+	private void execute() throws DialogException {
 		
 		IVector p = null;
 		try {

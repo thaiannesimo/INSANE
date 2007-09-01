@@ -1,5 +1,5 @@
 package br.ufmg.dees.insane.langPack; 
- 
+
  
 import java.util.ListResourceBundle; 
  
@@ -11,7 +11,7 @@ import java.util.ListResourceBundle;
 * @since 06/03/2007 
 */ 
 public class UiRichLearn extends ListResourceBundle { 
- 
+
 	/* (non-Javadoc) 
 	* @see java.util.ListResourceBundle#getContents() 
 	*/ 
@@ -62,25 +62,21 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiItemAutoEquations", "Automatic Equations"}, 
 		{"uiItemShowSelEquations", "Show Selected Equations"}, 
 		{"uiItemNBNEquations", "Node by Node Equations"}, 
-		{"uiItemEquationsHelp", "Equations Help"}, 
 		 
 		// Menu Displacements 
 		{"uiMenuDisplacements", "Displacements"}, 
 		{"uiItemMatricialShape", "Matricial Shape"}, 
 		{"uiItemGetU", "Matrix U"}, 
-		{"uiItemDisplacementsHelp", "Displacements Help"}, 
 		 
 		// Menu Strain X Displacements 
 		{"uiMenuStrainXDisplacements", "Strain X Displacements"}, 
 		{"uiItemBMatrix", "Matrix B"}, 
 		{"uiItemGetStrain", "Get Strain"}, 
-		{"uiItemStrainXDisplacementsHelp", "Strain X Displacements Help"}, 
 		 
 		// Menu Stress X Strain 
 		{"uiMenuStressXStrain", "Stress X Strain"}, 
 		{"uiItemCMatrix", "Matrix C"}, 
 		{"uiItemGetStress", "Get Stress"}, 
-		{"uiItemStressXStrainHelp", "Stress X Strain Help"}, 
 		 
 		// Menu Element Equilibrium 
 		{"uiMenuElementEquilibrium", "Element Equilibrium"}, 
@@ -89,7 +85,6 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiItemReducedStiffness", "Reduced Stiffness"}, 
 		{"uiItemCompleteForces", "Complete Forces"}, 
 		{"uiItemReducedForces", "Reduced Forces"}, 
-		{"uiItemElementEquilibriumHelp", "Element Equilibrium Help"}, 
 		 
 		// Menu Model Equilibrium 
 		{"uiMenuModelEquilibrium", "Model Equilibrium"}, 
@@ -100,21 +95,16 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiItemModelReducedForces", "Reduced Forces"}, 
 		{"uiItemModelNodalForces", "Nodal Forces"}, 
 		{"uiItemModelReducedNodalForces", "Reduced Nodal Forces"}, 
-		{"uiItemModelEquilibriumHelp", "Model Equilibrium Help"}, 
 		 
-		// Menu Model Solution 
-		{"uiMenuModelSolution", "Model Solution"}, 
-		{"uiItemGetSolution", "Get Solution"}, 
-		{"uiItemModelSolutionHelp", "Model Solution Help"}, 
-		 
-		// Menu Element Solution 
-		{"uiMenuElementSolution", "Element Solution"}, 
-		{"uiItemElementStress", "Element Stress"}, 
-		{"uiItemElementStrain", "Element Strain"}, 
-		{"uiItemElementDisplacements", "Element Displacements"}, 
-		{"uiItemElementSolutionHelp", "Element Solution Help"}, 
-			 
-			 
+		// Menu Learn 
+		{"uiLearnToolBar", "Learn"}, 
+		{"uiBtnEquations", "Equations"}, 
+		{"uiBtnElement", "Element"}, 
+		{"uiBtnModel", "Model"}, 
+		{"uiBtnSolution", "Solution"}, 
+		{"uiBtnHelp", "Help"}, 
+		
+		
 // **************************************************************************** 
 // 									ToolBars 
 // **************************************************************************** 
@@ -145,17 +135,6 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiBtnFit", "Zoom Extents"}, 
 		{"uiBtnZoomPrevious", "Zoom Last"}, 
 		{"uiBtnRedraw", "Redraw All"}, 
-		 
-		// Interactive Processor ToolBar 
-		{"uiInteractiveProcToolBar", "Interactive Processor"}, 
-		{"uiBtnEquations", "Equations"}, 
-		{"uiBtnDisplacements", "Displacements"}, 
-		{"uiBtnStrainXDisplacements", "Strain X Displacements"}, 
-		{"uiBtnStressXStrain", "Stress X Strain"}, 
-		{"uiBtnElementEquilibrium", "Element Equilibrium"}, 
-		{"uiBtnModelEquilibrium", "Model Equilibrium"}, 
-		{"uiBtnModelSolution", "Model Solution"}, 
-		{"uiBtnElementSolution", "Element Solution"}, 
 		 
 
 // ****************************************************************************

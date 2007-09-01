@@ -67,7 +67,7 @@ public class DMatrixDialog {
 	}
 		
 	/** Execute method. */
-	public void execute() {
+	public void execute() throws DialogException {
 		
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 

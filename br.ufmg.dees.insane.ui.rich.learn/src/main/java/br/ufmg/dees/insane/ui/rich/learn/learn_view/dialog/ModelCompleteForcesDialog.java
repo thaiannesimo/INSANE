@@ -62,7 +62,7 @@ public class ModelCompleteForcesDialog {
 		execute();
 	}
 	
-	private void execute(){
+	private void execute() throws DialogException {
 		
 		IVector fe = null;
 		try {

@@ -61,26 +61,22 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiMenuEquations", "Equa\ufffd\ufffdes"}, 
 		{"uiItemAutoEquations", "Equa\ufffd\ufffdes Autom\ufffdticas"}, 
 		{"uiItemShowSelEquations", "Mostrar Equa\ufffd\ufffdes Selecionadas"}, 
-		{"uiItemNBNEquations", "Equa\ufffd\ufffdes N\ufffd Por N\ufffd"}, 
-		{"uiItemEquationsHelp", "Ajuda Equa\ufffd\ufffdes"}, 
+		{"uiItemNBNEquations", "Equa\ufffd\ufffdes N\ufffd a N\ufffd"}, 
 		 
 		// Menu Displacements 
 		{"uiMenuDisplacements", "Deslocamentos"}, 
 		{"uiItemMatricialShape", "Matriz Fun\ufffd\ufffdo de Forma"}, 
 		{"uiItemGetU", "Matriz U"}, 
-		{"uiItemDisplacementsHelp", "Ajuda Deslocamentos"}, 
 		 
 		// Menu Strain X Displacements 
 		{"uiMenuStrainXDisplacements", "Deforma\ufffd\ufffdo X Deslocamentos"}, 
 		{"uiItemBMatrix", "Matriz B"}, 
 		{"uiItemGetStrain", "Ver Deforma\ufffd\ufffdo"}, 
-		{"uiItemStrainXDisplacementsHelp", "Ajuda Deforma\ufffd\ufffdo X Deslocamentos"}, 
 		 
 		// Menu Stress X Strain 
 		{"uiMenuStressXStrain", "Tens\ufffdo X Deforma\ufffd\ufffdo"}, 
 		{"uiItemCMatrix", "Matriz C"}, 
 		{"uiItemGetStress", "Ver Tens\ufffdo"}, 
-		{"uiItemStressXStrainHelp", "Atuda Tens\ufffdo X Deforma\ufffd\ufffdo"}, 
 		 
 		// Menu Element Equilibrium 
 		{"uiMenuElementEquilibrium", "Equil\ufffdbrio do Elemento"}, 
@@ -89,7 +85,6 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemReducedStiffness", "Matriz de Rididez Reduzida"}, 
 		{"uiItemCompleteForces", "Vetor de For\ufffdas"}, 
 		{"uiItemReducedForces", "Vetor de For\ufffdas Reduzido"}, 
-		{"uiItemElementEquilibriumHelp", "Ajuda Equil\ufffdbrio do Elemento"}, 
 		 
 		// Menu Model Equilibrium 
 		{"uiMenuModelEquilibrium", "Equil\ufffdbrio do Modelo"}, 
@@ -100,20 +95,14 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemModelReducedForces", "Vetor de For\ufffdas Reduzido"}, 
 		{"uiItemModelNodalForces", "For\ufffdas Nodais"}, 
 		{"uiItemModelReducedNodalForces", "Vetor de For\ufffdas Nodais Reduzido"}, 
-		{"uiItemModelEquilibriumHelp", "Model Equilibrium Help"}, 
 		 
-		// Menu Model Solution 
-		{"uiMenuModelSolution", "Solu\ufffd\ufffdo do Modelo"}, 
-		{"uiItemGetSolution", "Ver Solu\ufffd\ufffdo"}, 
-		{"uiItemModelSolutionHelp", "Ajuda Solu\ufffd\ufffdo do Modelo"}, 
-		 
-		// Menu Element Solution 
-		{"uiMenuElementSolution", "Solu\ufffd\ufffdo do Elemento"}, 
-		{"uiItemElementStress", "Tens\ufffdo no Elemento"}, 
-		{"uiItemElementStrain", "Deforma\ufffd\ufffdo no Elemento"}, 
-		{"uiItemElementDisplacements", "Deslocamento no Elemento"}, 
-		{"uiItemElementSolutionHelp", "Ajuda Solu\ufffd\ufffdo do Elemento"}, 
-		 
+		 // Menu Learn 
+		{"uiLearnToolBar", "Learn"}, 
+		{"uiBtnEquations", "Equa\ufffd\ufffdes"}, 
+		{"uiBtnElement", "Elemento"}, 
+		{"uiBtnModel", "Modelo"}, 
+		{"uiBtnSolution", "Solu\ufffd\ufffdo"}, 
+		{"uiBtnHelp", "Ajuda"}, 
 		 
 // **************************************************************************** 
 // 								ToolBars 
@@ -146,17 +135,6 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiBtnZoomPrevious", "\ufffdltimo Zoom"}, 
 		{"uiBtnRedraw", "Redesenhar"}, 
 		 
-		// Interactive Processor ToolBar 
-		{"uiInteractiveProcToolBar", "Processador Interativo"}, 
-		{"uiBtnEquations", "Equa\ufffd\ufffdes"}, 
-		{"uiBtnDisplacements", "Deslocamentos"}, 
-		{"uiBtnStrainXDisplacements", "Deforma\ufffd\ufffdo X Deslocamentos"}, 
-		{"uiBtnStressXStrain", "Tens\ufffdo X Deforma\ufffd\ufffdo"}, 
-		{"uiBtnElementEquilibrium", "Equil\ufffdbrio do Elemento"}, 
-		{"uiBtnModelEquilibrium", "Equil\ufffdbrio do Modelo"}, 
-		{"uiBtnModelSolution", "Solu\ufffd\ufffdo do Modelo"}, 
-		{"uiBtnElementSolution", "Solu\ufffd\ufffdo do Elemento"}, 
-
 		
 // ****************************************************************************
 //								Commands
