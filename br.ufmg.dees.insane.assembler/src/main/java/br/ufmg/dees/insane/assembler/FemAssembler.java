@@ -289,6 +289,27 @@ public class FemAssembler implements Assembler, Serializable {
 		}
 		return(kr);
 	}
+	
+	public IVector getX(){
+		IVector aux = new IVector (this.getSizeOfX());
+		aux.zero();
+		
+		int cont = 0;
+		
+		IVector xu = this.getXu();
+		for(int i=0; i<this.getSizeOfXu();i++){
+			aux.setElement(cont, xu.getElement(i));
+			cont++;
+		}
+		
+		IVector xp = this.getXp();
+		for(int i=0; i<this.getSizeOfXp();i++){
+			aux.setElement(cont, xp.getElement(i));
+			cont++;
+		}
+		
+		return (aux);
+	}
 
 	public void setXu(IVector Xu){
 		Node node;
@@ -431,8 +452,9 @@ public class FemAssembler implements Assembler, Serializable {
 	public IVector getE(){
 		IVector e = new IVector(this.getSizeOfX());
 		e.zero();
-		
+
 		IVector ep = this.getEp();
+
 		for (int i = 0; i < ep.getSize(); i++){
 			e.setElement(i, ep.getElement(i));
 		}
@@ -440,7 +462,7 @@ public class FemAssembler implements Assembler, Serializable {
 		IVector eu = this.getEu();
 		int cont = 0;
 		for (int i = ep.getSize(); i < e.getSize(); i++){
-			e.setElement(i-1, eu.getElement(cont));
+			e.setElement(i, eu.getElement(cont));
 			cont++;
 		}
 		
@@ -756,7 +778,9 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	public void initEquations(){
+		this.setSizeOfX(0);
 		this.setSizeOfXu(0);
+		this.setSizeOfXp(0);
 		Node node;
 		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {

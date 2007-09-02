@@ -181,15 +181,7 @@ public class ModelEquilibriumDialog {
 		this.displacementMatrix = new IMatrix(parent.getAssembler().getSizeOfX(), 1);
 		displacementMatrix.setZero();
 		if (parent.isSolved()){
-			ListIterator<Node> nodeList = parent.getAssembler().getModel().getNodesList().listIterator();
-			int cont = 0;
-			while(nodeList.hasNext()){
-				Node node = nodeList.next();
-				for(int i = 0; i<node.getNumberOfDegreesOfFreedom(); i++){
-					displacementMatrix.setElement(cont, 0, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
-					cont++;
-				}
-			}
+			displacementMatrix.set(parent.getAssembler().getX().toMatrix());
 		}
 	}
 	

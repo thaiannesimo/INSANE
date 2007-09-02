@@ -143,6 +143,14 @@ public interface Assembler {
     public abstract IMatrix getCuu() throws Exception;
     
     /** 
+     * Returns the X of this Assembler Model.<p>
+     * The data is stored in the same order of equations.<br>
+     * Ex.: X[0] is related to equation 1.
+     * @return The X of this Assembler Model.
+     */
+    public abstract IVector getX();
+    
+    /** 
      * Sets the specified State Variables to their Nodes.<p>
      * The data in input vector must be stored in the same order of equations.<br>
      * Ex.: Xu[0] is related to equation 1.
