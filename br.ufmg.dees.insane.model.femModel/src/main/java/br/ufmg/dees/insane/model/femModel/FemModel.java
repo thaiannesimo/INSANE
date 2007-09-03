@@ -883,7 +883,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	}
 
 	/**
-	 * Inits the static varibles of the node, acording the Model Problem Driver 
+	 * Inits the static varibles of the node, according the Model Problem Driver 
 	 */
 	public void initKeys(){
 		Node.STATE_VARIABLE = this.getProblemDriver().getStateVariableLabel();

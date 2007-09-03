@@ -43,18 +43,21 @@ import br.ufmg.dees.insane.util.IVector;
 /**
  * A class representing a frame element.<p>
  * @author  Flavio Fonseca, Roque Pitangueira, Samir Silva
- * @since September 2003, last modified August 2007
+ * @since September 2003, last modified September 2007
  */
 
 public class FrameElement extends Element {
 
 	private static final long serialVersionUID = 1L;
 
-	/**Constructs a FrameElement.*/	
+	/**
+	 * Constructs a FrameElement.
+	 */	
 	public FrameElement(){
 	}
 
-	/** Updates all variables of this element based on the nodal variables state.
+	/** 
+	 * Updates all variables of this element based on the nodal variables state.
 	 */
 	@Override
 	public void update(){
@@ -231,12 +234,31 @@ public class FrameElement extends Element {
 		}
 		return lib;
 	}
-
+	
 	/**
-	 * Returns this FrameElement's liberations
-	 * @return This FrameElement's liberations
+	 * Returns true if this FrameElement has liberations at its extremities<br>
+	 * or false if it doesn't have.
+	 * @return true if this FrameElement has liberations at its extremities or false if it doesn't have
 	 */
-	public double[] getInitialEquivalentNodalForce(){
+	public boolean hasLiberations(){
+		boolean answer = false;
+
+		ElementNode en = incidence.get(0);
+		if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
+			answer = true;
+		}
+		en = incidence.get(1);
+		if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
+			answer = true;
+		}
+		return answer;
+	}
+	
+	/**
+	 * Returns this FrameElement's initial equivalent nodal forces
+	 * @return This FrameElement's initial equivalent nodal forces
+	 */
+	public double[] getInitialEquivalentNodalForces(){
 		int ndf = this.getNumberOfDegreesOfFreedom();
 		double[] eqForce = new double[ndf];
 
@@ -254,30 +276,68 @@ public class FrameElement extends Element {
 		}
 		return eqForce;
 	}
-
+	
 	/**
-	 * Returns this FrameElement's liberations
-	 * @return This FrameElement's liberations
+	 * Returns true if this FrameElement has initial equivalent nodal forces at its extremities<br>
+	 * or false if it doesn't have.
+	 * @return true if this FrameElement has initial equivalent nodal forces  at its extremities or false if it doesn't have
 	 */
-	public IVector getElmPreDisplacement(){
+	public boolean hasInitialEquivalentNodalForces(){
+		boolean answer = false;
+
+		ElementNode en = incidence.get(0);
+		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
+			answer = true;
+		}
+		en = incidence.get(1);
+		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
+			answer = true;
+		}
+		return answer;
+	}
+	
+	/**
+	 * Returns this FrameElement's pre-displacements
+	 * @return This FrameElement's pre-displacements
+	 */
+	public IVector getElmPreDisplacements(){
 		int ndf = this.getNumberOfDegreesOfFreedom();
 		IVector preDisp = new IVector(ndf);
 
 		ElementNode en = incidence.get(0);
-		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
+		if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
 			for(int i=0; i<ndf/2; i++){
-				preDisp.setElement(i, en.getElementNodeValues(ElementNode.INITIAL_EQ_NODAL_FORCE).getDoublePointValue(i));
+				preDisp.setElement(i, en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE).getDoublePointValue(i));
 			}
 		}
 		en = incidence.get(1);
-		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
-			for(int i=ndf/2; i<ndf; i++){
-				preDisp.setElement(i, en.getElementNodeValues(ElementNode.INITIAL_EQ_NODAL_FORCE).getDoublePointValue(i));
+		if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+			for(int i=0; i<ndf/2; i++){
+				preDisp.setElement(i+ndf/2, en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE).getDoublePointValue(i));
 			}
 		}
 		return preDisp;
 	}
+	
+	/**
+	 * Returns true if this FrameElement has initial equivalent nodal forces at its extremities<br>
+	 * or false if it doesn't have.
+	 * @return true if this FrameElement has initial equivalent nodal forces  at its extremities or false if it doesn't have
+	 */
+	public boolean hasElmPreDisplacements(){
+		boolean answer = false;
 
+		ElementNode en = incidence.get(0);
+		if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+			answer = true;
+		}
+		en = incidence.get(1);
+		if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+			answer = true;
+		}
+		return answer;
+	}
+	
 	/**
 	 * Returns an array with this FrameElement's properties
 	 * @return An array with this FrameElement's properties

@@ -48,12 +48,8 @@ public class ElementNode extends Node implements java.io.Serializable {
 	protected HashMap<String, Object> elementNodeValues;
 	
 	/** The possible keys for the Map. */
-	public static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
-	public static final String SURFACE_DUAL_VARIABLE = "SURFACE_DUAL_VARIABLE";
-	public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
-
 	public static final String LIBERATIONS = "LIBERATIONS";
-	public static final String ELM_PRE_DISPLACEMENTS = "ELM_PRE_DISPLACEMENTS";
+	public static final String ELEMENT_PRE_STATE_VARIABLE = "ELEMENT_PRE_STATE_VARIABLE";
 	public static final String INITIAL_EQ_NODAL_FORCE = "INITIAL_EQ_NODAL_FORCE";
 	
 	/**Constructs a ElementNode and sets its Node and initalize the values map.

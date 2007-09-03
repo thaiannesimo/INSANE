@@ -769,7 +769,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										dpv.setPointValueAsDouble(i, Double.parseDouble(stk.nextToken()));
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 									}
 									node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
 								} // end of Read "<PreDisplacements ...>"
@@ -1746,6 +1746,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 									elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpv);
 								}//End of <Liberations>
+								
+								// Read <ElmPreDisplacements>
+								if (!(elmNodeVal==null)&&(elmNodeVal.getLocalName().trim().equals("ElmPreDisplacements"))){
+									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null,"node")).trim()); 
+									text = elmNodeVal.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									DoublePointValues dpv = new DoublePointValues();
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpv);
+								}//End of <ElmPreDisplacements>
+								
 							}								
 						}// end of Read "<ElementNodeValues>"
 						model.add(elm);
@@ -2645,6 +2659,22 @@ public class PersistenceAsXML implements Persistence, Observer {
 						}
 						elmNodeValues.addChild(elmLiberations);
 					}
+					
+					// Creating element "ElmPreDisplacements"
+					if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+						existsElementNodeValues = true;
+						OMElement elmElmPreDispl = fac.createOMElement("ElmPreDisplacements", null);
+						elmElmPreDispl.addAttribute("node", "" + en.getLabel(), null);
+						PointValues pv = en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE);
+						for (int i = 0; i < pv.getSize(); i++) {
+							elmElmPreDispl.addChild(fac.createOMText(String.valueOf(pv.getDoublePointValue(i))));
+							if (i != pv.getSize() - 1) {
+								elmElmPreDispl.addChild(fac.createOMText(" "));
+							}
+						}
+						elmNodeValues.addChild(elmElmPreDispl);
+					}
+					
 				}
 				if (existsElementNodeValues) {
 					elmElement.addChild(elmNodeValues);

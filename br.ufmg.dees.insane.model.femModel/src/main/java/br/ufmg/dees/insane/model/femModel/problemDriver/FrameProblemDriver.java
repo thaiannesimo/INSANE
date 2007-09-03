@@ -163,37 +163,37 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 	 * @return The corrected local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	 */
 	public IMatrix localCorrectedStiffnessMatrix(FrameElement elm) {
-		int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize()*2;
 		FrameElmAnalysis anl = (FrameElmAnalysis)elm.getAnalysisModel();
-
-		IMatrix mat = new IMatrix(ndf, ndf);
-		IMatrix mat2 = new IMatrix(ndf, ndf);
-		mat2.setZero();
-
 		double[] prop = elm.getPropertiesArray();
+		IMatrix mat = anl.getLocalStiffnessMatrix(prop);
 
-		mat = anl.getLocalStiffnessMatrix(prop);
+		if (elm.hasLiberations()) {
 
-		//Changing stiffness matrix because of liberations at extremity
-		int l=-1;
-		double kmj, klj, kll, kml;
-		boolean[] liberations = elm.getLiberations();
-		for (int i=0; i<ndf; i++) {
-			l++;
-			if (liberations[i]) {
-				kll = mat.getElement(l, l);
-				for (int j=0; j<ndf; j++) {
-					for (int m=0; m<ndf; m++) {
-						kmj = mat.getElement(m, j);
-						klj = mat.getElement(l ,j);
-						kml = mat.getElement(m, l);
-						mat2.setElement(m, j, kmj - (klj / kll) * kml);
+			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize()*2;
+
+			IMatrix mat2 = new IMatrix(ndf, ndf);
+			mat2.setZero();
+
+			//Changing stiffness matrix because of liberations at extremity
+			int l=-1;
+			double kmj, klj, kll, kml;
+			boolean[] liberations = elm.getLiberations();
+			for (int i=0; i<ndf; i++) {
+				l++;
+				if (liberations[i]) {
+					kll = mat.getElement(l, l);
+					for (int j=0; j<ndf; j++) {
+						for (int m=0; m<ndf; m++) {
+							kmj = mat.getElement(m, j);
+							klj = mat.getElement(l ,j);
+							kml = mat.getElement(m, l);
+							mat2.setElement(m, j, kmj - (klj / kll) * kml);
+						}
 					}
+					mat.set(mat2);
 				}
-				mat.set(mat2);
 			}
 		}
-
 		return (mat);
 
 	}
@@ -246,10 +246,10 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 				for (int i=0; i<ndfByNode; i++) {
 					a.setElement(i, elmPF.getLoad(i));
 				}
-				
+
 				IPoint3d pt = new IPoint3d();
 				pt.x = elmPF.getCoord().getX();
-				
+
 				v1 = shp.getShapeFunction(pt, cn);
 				v3 = shp.getDerivedShapeFunction(pt, cn);
 				n = anl.getStateVariableOperator(v3, v1, null);
@@ -343,26 +343,24 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		}
 
 		//Calculating equivalent forces for prescribed displacements on elements
-		if (elm.elementValuesContainsKey("PRESCRIBED_DISPLACEMENT")) {
+		if (elm.hasElmPreDisplacements()) {
 			f1.zero();
 			n1 = localCorrectedStiffnessMatrix(elm);
-			v1 = elm.getElmPreDisplacement();
+			v1 = elm.getElmPreDisplacements();
 			f2.zero();
-			for (int i=0; i<ndfByNode; i++) {
+			for (int i=0; i<ndf; i++) {
 				f2.setElement(i, v1.getElement(i));
-				f2.setElement(i+(ndfByNode/2), v1.getElement(i+ndfByNode));
 			}
 			f1.mul(n1, f2);
-			lEqForce.add(f1);
+			lEqForce.sub(f1);
 		}
 
 		//Adding initial nodal force
-		if (elm.elementValuesContainsKey("INITIAL_NODAL_FORCE")) {
+		if (elm.hasInitialEquivalentNodalForces()) {
 			f1 = new IVector(ndf);
-			double[] iniEqforces = elm.getInitialEquivalentNodalForce();
-			for (int i=0; i<ndfByNode; i++) {
+			double[] iniEqforces = elm.getInitialEquivalentNodalForces();
+			for (int i=0; i<ndf; i++) {
 				f1.setElement(i, iniEqforces[i]);
-				f1.setElement(i+ndfByNode, iniEqforces[i+ndfByNode]);
 			}
 
 			lEqForce.add(f1);
@@ -379,45 +377,46 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 	 * @return The corrected local equivalent nodal force vector of the specified FrameElement, accordingly to this AnalysisModel type.
 	 */
 	public IVector localCorrectedEquivalentForceVector(FrameElement elm) {
-		int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize()*2;
-		FrameElmAnalysis anl = (FrameElmAnalysis)elm.getAnalysisModel();
+		IVector vec = this.localEquivalentForceVector(elm);
 
-		IVector vec = new IVector(ndf);
-		vec = this.localEquivalentForceVector(elm);
+		if (elm.hasLiberations()) {
+			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize()*2;
+			FrameElmAnalysis anl = (FrameElmAnalysis)elm.getAnalysisModel();
 
-		IVector vec2 = new IVector(ndf);
+			IVector vec2 = new IVector(ndf);
 
-		//FrameElement properties
-		double[] prop = elm.getPropertiesArray();
+			//FrameElement properties
+			double[] prop = elm.getPropertiesArray();
 
-		IMatrix mat = new IMatrix (ndf, ndf);
-		mat = anl.getLocalStiffnessMatrix(prop);
+			IMatrix mat = new IMatrix (ndf, ndf);
+			mat = anl.getLocalStiffnessMatrix(prop);
 
-		IMatrix mat2 = new IMatrix(ndf, ndf);
-		mat2.setZero();
+			IMatrix mat2 = new IMatrix(ndf, ndf);
+			mat2.setZero();
 
-		int l=-1;
-		double kmj, klj, kll, kml, fl, fm;
-		boolean[] liberations = elm.getLiberations();
-		for (int i=0; i<ndf; i++) {
-			l++;
-			if (liberations[i]) {
-				kll = mat.getElement(l, l);
-				fl = vec.getElement(l);
+			int l=-1;
+			double kmj, klj, kll, kml, fl, fm;
+			boolean[] liberations = elm.getLiberations();
+			for (int i=0; i<ndf; i++) {
+				l++;
+				if (liberations[i]) {
+					kll = mat.getElement(l, l);
+					fl = vec.getElement(l);
 
-				for (int j=0; j<ndf; j++) {
-					for (int m=0; m<ndf; m++) {
-						kmj = mat.getElement(m, j);
-						klj = mat.getElement(l ,j);
-						kml = mat.getElement(m, l);
-						fm = vec.getElement(m);
-						vec2.setElement(m, kml / kll * fl - fm);
-						mat2.setElement(m, j, kmj - (klj / kll) * kml);
+					for (int j=0; j<ndf; j++) {
+						for (int m=0; m<ndf; m++) {
+							kmj = mat.getElement(m, j);
+							klj = mat.getElement(l ,j);
+							kml = mat.getElement(m, l);
+							fm = vec.getElement(m);
+							vec2.setElement(m, kml / kll * fl - fm);
+							mat2.setElement(m, j, kmj - (klj / kll) * kml);
+						}
 					}
+					vec2.negate();
+					vec.set(vec2);
+					mat.set(mat2);
 				}
-				vec2.negate();
-				vec.set(vec2);
-				mat.set(mat2);
 			}
 		}
 		return (vec);	
