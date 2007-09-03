@@ -142,7 +142,6 @@ public class BilinearDamage implements Material, Serializable {
 		Pt.setElement(2,1,this.getMaterialValues(this.POISSON));
 		double E3 = this.getPt(e.getElement(2,2));
 		Pt.setElement(2,2,E3);
-
 		Pt.setElement(3,3,getG(E1, E2));
 		Pt.setElement(4,4,getG(E1, E3));
 		Pt.setElement(5,5,getG(E2, E3));
@@ -173,7 +172,6 @@ public class BilinearDamage implements Material, Serializable {
 		Ps.setElement(2,1,this.getMaterialValues(this.POISSON));
 		double E3 = this.getPs(e.getElement(2,2));
 		Ps.setElement(2,2,E3);
-
 		Ps.setElement(3,3,getG(E1, E2));
 		Ps.setElement(4,4,getG(E1, E3));
 		Ps.setElement(5,5,getG(E2, E3));
@@ -204,7 +202,7 @@ public class BilinearDamage implements Material, Serializable {
 	
 	/**
 	 * @param Ei The longitudinal modulus in i direction
-	 * @param Ej The longitudinal modulus in i direction
+	 * @param Ej The longitudinal modulus in j direction
 	 * @return the Shear modulus in i-j plane
 	 */
 	private double getG(double Ei, double Ej){

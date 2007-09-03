@@ -26,6 +26,9 @@ public class CarreiraIngraffea implements Material, Serializable {
 
 	/** The modulus of elasticity initial of this Material.*/
 	public final String E0 = "E0";
+	
+	/** The deformacao relativa a tensão maxima de compressao of this Material.*/
+	public final String EpsilonC = "EpsilonC";
 
 	/** The modulus of Poisson of this Material.*/
 	public final String POISSON = "POISSON";
@@ -169,7 +172,6 @@ public class CarreiraIngraffea implements Material, Serializable {
 		Ps.setElement(2,1,this.getMaterialValues(this.POISSON));
 		double E3 = this.getPs(e.getElement(2,2));
 		Ps.setElement(2,2,E3);
-
 		Ps.setElement(3,3,getG(E1, E2));
 		Ps.setElement(4,4,getG(E1, E3));
 		Ps.setElement(5,5,getG(E2, E3));
@@ -226,7 +228,8 @@ public class CarreiraIngraffea implements Material, Serializable {
 		double fc = this.getMaterialValues(this.Fc).doubleValue();
 		double E0 = this.getMaterialValues(this.E0).doubleValue();
 		double ft = this.getMaterialValues(this.Ft).doubleValue();
-		double gf = this.getMaterialValues(this.gf);
+		double EpsilonC = this.getMaterialValues(this.EpsilonC).doubleValue();
+		double gf = this.getMaterialValues(this.gf).doubleValue();
 		
 		double Etan = this.zero;
 		//Tracao
@@ -240,13 +243,14 @@ public class CarreiraIngraffea implements Material, Serializable {
 			}
 		}
 		//compressao
+		
 		else{
-			double epsilon = fc/E0;
-			if(Math.abs(e) < epsilon){
+			
+			if(Math.abs(e) < EpsilonC){
 				Etan = E0;
 			}
 			else{
-				Etan = (1/(1-(fc/epsilon*E0))) ;
+				Etan = (1/(1-(fc/EpsilonC*E0))) ;
 			}
 		}
 		return Etan;
@@ -259,28 +263,31 @@ public class CarreiraIngraffea implements Material, Serializable {
 		double fc = this.getMaterialValues(this.Fc).doubleValue();
 		double E0 = this.getMaterialValues(this.E0).doubleValue();
 		double ft = this.getMaterialValues(this.Ft).doubleValue();
-		double gf = this.getMaterialValues(this.gf);
-
+		double EpsilonC = this.getMaterialValues(this.EpsilonC).doubleValue();
+		double gf = this.getMaterialValues(this.gf).doubleValue();
 		double Esec = this.zero;
+		
+		//Tração
 		if(e > 0){
 			double epsilon = ft/E0;
 			if(e < epsilon){
 				Esec = E0;
 			}
 			else{
-				double ecr = epsilon + (2*gf)/ft;
-				Esec = (ft/(E0*e))*((ecr-e)/e);
+				double k = ft/gf;
+				Esec = (ft/(E0*e))*Math.exp(k*(epsilon-e));
 			}
 		}
 		
+		//Compressao
 		else{
-			double epsilon = fc/E0;
-			if(Math.abs(e) < epsilon){
+			
+			if(Math.abs(e) < EpsilonC){
 				Esec = E0;
 			}
 			else{
-				double k= (1/(1-(fc/epsilon*E0)));
-				Esec = 1/(1+(Math.pow(Math.abs(e)/epsilon,k)*((E0*epsilon)/fc)-1));
+				double k= (1/(1-(fc/EpsilonC*E0)));
+				Esec = 1/(1+(Math.pow(Math.abs(e)/EpsilonC,k)*((E0*EpsilonC)/fc)-1));
 			}
 		}
 		return Esec;
