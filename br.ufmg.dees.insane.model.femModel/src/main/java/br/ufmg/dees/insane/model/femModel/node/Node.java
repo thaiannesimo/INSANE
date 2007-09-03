@@ -65,7 +65,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 *<i>false</i> = There is no restriction.<p>
 	 *The restrictions in each position are related to these stateVariables: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>*/
 	public static final String RESTRAINTS = "RESTRAINTS";
-
+	
 	/** The key for number of the equations of this Node.<br>
 	 * They are related to these stateVariables: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>*/
 	public static final String EQUATIONS = "EQUATIONS";
@@ -88,9 +88,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	public static final String DOF_LABELS = "DOF_LABELS";
 
 	/** The coeficients A,B,C */
-	public final String COEFICIENTS_A = "COEFICIENTS_A";
-	public final String COEFICIENTS_B = "COEFICIENTS_B";
-	public final String COEFICIENTS_C = "COEFICIENTS_C";
+	public static final String COEFFICIENTS_A = "COEFFICIENTS_A";
+	public static final String COEFFICIENTS_B = "COEFFICIENTS_B";
+	public static final String COEFFICIENTS_C = "COEFFICIENTS_C";
 
 
 	/** The angle between the local X axis and the global X axis.<p>

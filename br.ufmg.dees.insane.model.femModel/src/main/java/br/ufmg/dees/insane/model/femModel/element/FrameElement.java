@@ -225,8 +225,8 @@ public class FrameElement extends Element {
 		}
 		en = incidence.get(1);
 		if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
-			for(int i=ndf/2; i<ndf; i++){
-				lib[i]= en.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(i);
+			for(int i=0; i<ndf/2; i++){
+				lib[i+ndf/2]= en.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(i);
 			}
 		}
 		return lib;

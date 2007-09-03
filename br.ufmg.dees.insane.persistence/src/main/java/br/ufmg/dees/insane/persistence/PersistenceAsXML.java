@@ -715,7 +715,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							OMElement nodeValuesElement = (OMElement) nodeValuesIter.next();
 							//	read each NodeValues							
 							if (!(nodeValuesElement==null)&&(nodeValuesElement.getLocalName().trim().equals("NodeValues"))){
-								// read the nodevalues: DOFLabels Restraints PreDisplacements Coeficients 
+								// read the nodevalues: DOFLabels Restraints PreDisplacements Coefficients 
+
 								// Read "<DOFLabels ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"DOFLabels"));
 								if (!(xmlElement==null)){
@@ -729,6 +730,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 									node.setNodeValues(Node.DOF_LABELS, spv);
 								} // end of Read "<DOFLabels ...>"
+								
 								// Read "<Restraints ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Restraints"));
 								if (!(xmlElement==null)){
@@ -745,6 +747,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 									node.setNodeValues(Node.RESTRAINTS, bpv);
 								}// end of Read "<Restraints ...>"
+								
+								// Read "<Coefficients_C ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Coefficients_C"));
+								if (!(xmlElement==null)){
+									text = xmlElement.getText().trim();
+									DoublePointValues dpv = new DoublePointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									node.setNodeValues(Node.COEFFICIENTS_C, dpv);
+								} // end of Read "<Coefficients_C ...>"
+								
 								//	Read "<PreDisplacements ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"PreDisplacements"));
 								if (!(xmlElement==null)){
@@ -757,19 +773,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 									node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
 								} // end of Read "<PreDisplacements ...>"
-								//	Read "<Coeficients ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Coeficients"));
-								if (!(xmlElement==null)){
-									text = xmlElement.getText().trim();
-									DoublePointValues dpv = new DoublePointValues();
-									StringTokenizer stk = new StringTokenizer(text, " ");
-									int cont = stk.countTokens();
-									for (int i = 0; i < cont; i++) {
-										dpv.setPointValueAsDouble(i, Double.parseDouble(stk.nextToken()));
-									}
-									node.setNodeValues(node.COEFICIENTS_C, dpv);
-								} // end of Read "<Coeficients ...>"
-
+								
 							}// end of Read "<NodeValues ...>	
 						}// end of while (nodeValuesIter.hasNext())
 						model.add(node);
@@ -2510,6 +2514,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 					elmNodeValues.addChild(elmRestraints);
 				}
+				
+				// Creating element "Coefficients"
+				if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+					OMElement elmMySpring = fac.createOMElement("Coefficients_C", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						elmMySpring.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)))));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmMySpring.addChild(fac.createOMText(" "));
+						}
+					}
+					elmNodeValues.addChild(elmMySpring);
+				}
 
 				// Creating elements "PreDisplacement"
 				if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
@@ -2517,23 +2534,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 					fmt.applyPattern("0.000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmPreDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i)))));
-						elmPreDisplacements.addChild(fac.createOMText(" "));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmPreDisplacements.addChild(fac.createOMText(" "));
+						}
 					}
 					elmNodeValues.addChild(elmPreDisplacements);
 				}
-
-				// Creating element "Coeficients"
-				if (node.nodeValuesContainsKey(node.COEFICIENTS_C)) {
-					OMElement elmMySpring = fac.createOMElement("Coeficients", null);
-					fmt.applyPattern("0.000E00");
-					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-						elmMySpring.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(node.COEFICIENTS_C).getDoublePointValue(i)))));
-						elmMySpring.addChild(fac.createOMText(" "));
-
-					}
-					elmNodeValues.addChild(elmMySpring);
-				}
-
 
 				// Creating elements "Displacements"
 				if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {

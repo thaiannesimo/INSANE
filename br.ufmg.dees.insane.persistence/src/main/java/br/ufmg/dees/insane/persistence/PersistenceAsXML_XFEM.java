@@ -560,8 +560,8 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if ("PreDisplacements".equals(qName)) {
 						}
 						
-						// Read "<Coeficients ...>"
-						else if ("Coeficients".equals(qName)) {
+						// Read "<Coefficients ...>"
+						else if ("Coefficients".equals(qName)) {
 						}
 						
 						// ***TAGS FOR MATERIALS DATA INPUT***
@@ -1732,15 +1732,15 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
 						}
 						
-						// Read "</Coeficients>"
-						else if ("Coeficients".equals(qName)) {
+						// Read "</Coefficients>"
+						else if ("Coefficients".equals(qName)) {
 							DoublePointValues dpv = new DoublePointValues();
 							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 							int cont = stk.countTokens();
 							for (int i = 0; i < cont; i++) {
 								dpv.setPointValueAsDouble(i, Double.parseDouble(stk.nextToken()));
 							}
-							node.setNodeValues(node.COEFICIENTS_C, dpv);
+							node.setNodeValues(Node.COEFFICIENTS_C, dpv);
 						}
 						
 						// ***TAGS FOR MATERIALS DATA INPUT***
@@ -3182,12 +3182,12 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmNodeValues.appendChild(elmPreDisplacements);
 				}
 
-				// Creating DOM element "Coeficients"
-				if (node.nodeValuesContainsKey(node.COEFICIENTS_C)) {
-					org.w3c.dom.Element elmMySpring = doc.createElement("Coeficients");
+				// Creating DOM element "Coefficients"
+				if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+					org.w3c.dom.Element elmMySpring = doc.createElement("Coefficients");
 					fmt.applyPattern("0.000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-						elmMySpring.appendChild(doc.createTextNode(String.valueOf(fmt.format(node.getNodeValues(node.COEFICIENTS_C).getDoublePointValue(i)))));
+						elmMySpring.appendChild(doc.createTextNode(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)))));
 						elmMySpring.appendChild(doc.createTextNode(" "));
 					}
 					elmNodeValues.appendChild(elmMySpring);
