@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.util.xfem;
 
-import br.ufmg.dees.insane.util.IPoint3d;
 import junit.framework.TestCase;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 public class SegmentTest extends TestCase { 
 	

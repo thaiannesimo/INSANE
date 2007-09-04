@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.util.xfem;
 
 import junit.framework.TestCase;
 
+
 public class Partitioning2DTest extends TestCase { 
 	
 	protected Partitioning2D test;

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.util;
 
 import junit.framework.TestCase;
 
+
 /** A class representing IVolumeTest
  * @author CENOURA!!!
  * @since 24/06/2005

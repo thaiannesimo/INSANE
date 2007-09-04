@@ -1,8 +1,7 @@
 package br.ufmg.dees.insane.util.xfem;
 
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.xfem.IEigenvalueDecomposition;
 import junit.framework.TestCase;
+import br.ufmg.dees.insane.util.IMatrix;
 
 public class IEigenvalueDecompositionTest extends TestCase { 
 	

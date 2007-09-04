@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.util.numericalIntegration;
 
 import junit.framework.TestCase;
 
+
 /** A class representing a GaussPointTest
  * @author jamile
  * 29/08/2005

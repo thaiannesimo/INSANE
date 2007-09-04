@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.util;
 
 import junit.framework.TestCase;
 
+
 public class IVectorTest extends TestCase {
 
 	protected void setUp() throws Exception {

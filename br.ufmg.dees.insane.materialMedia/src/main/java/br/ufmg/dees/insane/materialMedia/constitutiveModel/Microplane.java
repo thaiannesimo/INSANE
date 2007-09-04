@@ -32,10 +32,10 @@ import br.ufmg.dees.insane.util.IVector;
 
 public class Microplane {
 	
-	/** The components of normal vector to microplane.*/
+	/** The components of normal vector to microplane and the weigth to numeric integration.*/
 	double n1,n2,n3, wgt;
 	
-	/** The number of this microplane.*/
+	/** The label of this microplane.*/
 	private int label;
 	
 	double[][] mtrx21 = new double[21][4];{
@@ -102,20 +102,42 @@ public class Microplane {
     	
     }
     
-    /** Returns the number of this microplane.
-	*@return a The number of this microplane.
+    /** Returns the label of this microplane.
+	*@return The label of this microplane.
 	*/
     public int getLabel() {
     	return this.label;
         }
 
     /** 
-	 * Sets the number of this microplane.
-	 * @param a  The number of this microplane.	 
+	 * Sets the label of this microplane.
+	 * @param lb  The label of this microplane.	 
 	 */  
      public void setLabel(int lb) {
     	 this.label = lb;
         }
+     
+     /** 
+ 	 * Sets the components of normal vector and the weigth to numeric integration of this microplane.
+ 	 * @param numMaxMicroplanes The maximum number of microplanes.
+ 	 * @param currentMicroplane The current microplane.
+ 	 */  
+      public void setProperties(int numMaxMicroplanes, int currentMicroplane) {
+    	  if ( numMaxMicroplanes == 21 )
+          {
+      		this.n1 = this.mtrx21[currentMicroplane][0];
+      		this.n2 = this.mtrx21[currentMicroplane][1];
+      		this.n3 = this.mtrx21[currentMicroplane][2];
+      		this.wgt =this.mtrx21[currentMicroplane][3];
+          }
+      	if ( numMaxMicroplanes == 33 )
+          {
+      		this.n1 = this.mtrx33[currentMicroplane][0];
+      		this.n2 = this.mtrx33[currentMicroplane][1];
+      		this.n3 = this.mtrx33[currentMicroplane][2];
+      		this.wgt =this.mtrx33[currentMicroplane][3];
+          } 
+         }
 	
 	/** Returns the volumetric strain this microplane.
 	 * @param e A vector representing the material point internal variable.
@@ -195,15 +217,15 @@ public class Microplane {
      */
     public IMatrix getTmulStress(IVector e, AnalysisModel am, Material mat){
     	IMatrix TmulStress = new IMatrix(3,3);         	
-    	TmulStress.setElement(0, 0, (this.n1 - this.n1 * this.n1 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (-this.n1 * this.n1 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (-this.n1 * this.n1 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
-    	TmulStress.setElement(0, 1, (0.5 * (this.n2 - 2.0*this.n1 * this.n2 * this.n1))*this.getTanDef(e, am, mat).getElement(0) + (0.5 * (this.n1 - 2.0*this.n1 * this.n2 * this.n2))*this.getTanDef(e, am, mat).getElement(1) + (-this.n1 * this.n2 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
-    	TmulStress.setElement(0, 2, (0.5 * (this.n3 - 2.0*this.n1 * this.n3 * this.n1))*this.getTanDef(e, am, mat).getElement(0) +  (-this.n1 * this.n3 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (0.5 * (this.n1 - 2.0*this.n1 * this.n3 * this.n3))*this.getTanDef(e, am, mat).getElement(2));    	
-    	TmulStress.setElement(1, 0, (0.5 * (this.n2 - 2.0*this.n2 * this.n1 * this.n1))*this.getTanDef(e, am, mat).getElement(0) + (0.5 * (this.n1 - 2.0*this.n2 * this.n1 * this.n2))*this.getTanDef(e, am, mat).getElement(1) + (-this.n2 * this.n1 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
-    	TmulStress.setElement(1, 1, (-this.n2 * this.n2 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (this.n2 - this.n2 * this.n2 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (-this.n2 * this.n2 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
-    	TmulStress.setElement(1, 2, (-this.n2 * this.n3 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (0.5 * (this.n3 - 2.0*this.n2 * this.n3 * this.n2))*this.getTanDef(e, am, mat).getElement(1) + (0.5 * (this.n2 - 2.0*this.n2 * this.n3 * this.n3))*this.getTanDef(e, am, mat).getElement(2));    	
-    	TmulStress.setElement(2, 0, (0.5 * (this.n3 - 2.0*this.n3 * this.n1 * this.n1))*this.getTanDef(e, am, mat).getElement(0) + (-this.n3 * this.n1 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (0.5 * (this.n1 - 2.0*this.n3 * this.n1 * this.n3))*this.getTanDef(e, am, mat).getElement(2));
-    	TmulStress.setElement(2, 1, (-this.n3 * this.n2 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (0.5 * (this.n3 - 2.0*this.n3 * this.n2 * this.n2))*this.getTanDef(e, am, mat).getElement(1) + (0.5 * (this.n2 - 2.0*this.n3 * this.n2 * this.n3))*this.getTanDef(e, am, mat).getElement(2));
-    	TmulStress.setElement(2, 2, (-this.n3 * this.n3 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (-this.n3 * this.n3 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (this.n3 - this.n3 * this.n3 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(0, 0, (this.n1 - this.n1 * this.n1 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (-this.n1 * this.n2 * this.n1)*this.getTanDef(e, am, mat).getElement(1) + (-this.n1 * this.n3 * this.n1)*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(1, 0, (-this.n2 * this.n1 * this.n1)*this.getTanDef(e, am, mat).getElement(0) + (this.n1 - this.n2 * this.n2 * this.n1)*this.getTanDef(e, am, mat).getElement(1) + (-this.n2 * this.n3 * this.n1)*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(2, 0, (-this.n3 * this.n1 * this.n1)*this.getTanDef(e, am, mat).getElement(0) +  (-this.n3 * this.n2 * this.n1)*this.getTanDef(e, am, mat).getElement(1) + (this.n1 - this.n3 * this.n3 * this.n1)*this.getTanDef(e, am, mat).getElement(2));    	
+    	TmulStress.setElement(0, 1, (this.n2 - this.n1 * this.n1 * this.n2)*this.getTanDef(e, am, mat).getElement(0) + (-this.n1 * this.n2 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (-this.n1 * this.n3 * this.n2)*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(1, 1, (-this.n2 * this.n1 * this.n2)*this.getTanDef(e, am, mat).getElement(0) + (this.n2 - this.n2 * this.n2 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (-this.n2 * this.n3 * this.n2)*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(2, 1, (-this.n3 * this.n1 * this.n2)*this.getTanDef(e, am, mat).getElement(0) + (-this.n3 * this.n2 * this.n2)*this.getTanDef(e, am, mat).getElement(1) + (this.n2 - this.n3 * this.n3 * this.n2)*this.getTanDef(e, am, mat).getElement(2));    	
+    	TmulStress.setElement(0, 2, (this.n3 - this.n1 * this.n1 * this.n3)*this.getTanDef(e, am, mat).getElement(0) + (-this.n1 * this.n2 * this.n3)*this.getTanDef(e, am, mat).getElement(1) + (- this.n1 * this.n3 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(1, 2, (-this.n2 * this.n1 * this.n3)*this.getTanDef(e, am, mat).getElement(0) + (this.n3 - this.n2 * this.n2 * this.n3)*this.getTanDef(e, am, mat).getElement(1) + (- this.n2 * this.n3 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
+    	TmulStress.setElement(2, 2, (-this.n3 * this.n1 * this.n3)*this.getTanDef(e, am, mat).getElement(0) + (-this.n3 * this.n2 * this.n3)*this.getTanDef(e, am, mat).getElement(1) + (this.n3 - this.n3 * this.n3 * this.n3)*this.getTanDef(e, am, mat).getElement(2));
     	return TmulStress;
     }
 
