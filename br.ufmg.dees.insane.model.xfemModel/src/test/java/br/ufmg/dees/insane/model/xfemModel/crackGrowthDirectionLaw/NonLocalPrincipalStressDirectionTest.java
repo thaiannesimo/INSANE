@@ -2,13 +2,14 @@ package br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw;
 
 import java.util.ArrayList;
 
+import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElementT6;
@@ -18,7 +19,6 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
-import junit.framework.TestCase;
 
 public class NonLocalPrincipalStressDirectionTest extends TestCase {
 	

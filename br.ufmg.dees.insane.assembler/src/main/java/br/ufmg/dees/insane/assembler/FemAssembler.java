@@ -338,7 +338,9 @@ public class FemAssembler implements Assembler, Serializable {
 			Node node = nodes.next();
 			if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)&& node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
 				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
-					((DoublePointValues)node.getNodeValues(Node.STATE_VARIABLE)).addDoublePointValue(i,node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
+					double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
+					((DoublePointValues)node.getNodeValues(Node.STATE_VARIABLE)).setPointValueAsDouble(i, value);
+					//((DoublePointValues)node.getNodeValues(Node.STATE_VARIABLE)).addDoublePointValue(i,node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
 				}
 			}
 		}
@@ -408,6 +410,9 @@ public class FemAssembler implements Assembler, Serializable {
 			for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
 				if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0){
 					node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(i,Ru.getElement((-node.getNodeValues(Node.EQUATIONS).getIntPointValue(i))-1));
+				}else if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C) && node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i) != 0) {
+					double force = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) * node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i);
+					node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(i, -force);
 				}else{
 					node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(i,0.0);			
 				}
@@ -724,8 +729,7 @@ public class FemAssembler implements Assembler, Serializable {
 		while (nodes.hasNext()) {
 			node = nodes.next();
 			for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
-				if ((!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i))
-						&& (!node.nodeValuesContainsKey(Node.COEFFICIENTS_C) || node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)!=0)){
+				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)){
 					this.setSizeOfXu(this.getSizeOfXu()+1);
 					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i,this.getSizeOfXu());
 				}
@@ -763,8 +767,7 @@ public class FemAssembler implements Assembler, Serializable {
 	public void numberEquations(Node node){
 		this.setSizeOfXu(0);
 		for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
-			if ((!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i))
-					&& (!node.nodeValuesContainsKey(Node.COEFFICIENTS_C) || node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)!=0)){
+			if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)){
 				this.setSizeOfXu(this.getSizeOfXu()+1);
 				node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
 			}
@@ -782,8 +785,7 @@ public class FemAssembler implements Assembler, Serializable {
 		while (nodes.hasNext()) {
 			node = nodes.next();
 			for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
-				if ((!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i))
-						&& (!node.nodeValuesContainsKey(Node.COEFFICIENTS_C) || node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)!=0)){
+				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)){
 					this.setSizeOfXu(this.getSizeOfXu()+1);
 					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i,this.getSizeOfXu());
 				}
@@ -799,8 +801,7 @@ public class FemAssembler implements Assembler, Serializable {
 			node = nodesModel.next();
 			if(node.getNodeValues(Node.EQUATIONS).getIntPointValue(0)==0){
 				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++){
-					if ((!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i))
-							&& (!node.nodeValuesContainsKey(Node.COEFFICIENTS_C) || node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)!=0)){
+					if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)){
 						this.setSizeOfXu(this.getSizeOfXu()+1);
 						node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i,this.getSizeOfXu());
 					}

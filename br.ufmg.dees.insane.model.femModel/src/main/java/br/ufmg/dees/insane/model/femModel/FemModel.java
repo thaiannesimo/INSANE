@@ -886,11 +886,11 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 * Inits the static varibles of the node, according the Model Problem Driver 
 	 */
 	public void initKeys(){
-		Node.STATE_VARIABLE = this.getProblemDriver().getStateVariableLabel();
-		Node.DUAL_VARIABLE = this.getProblemDriver().getDualVariableLabel();
-		Node.PRE_STATE_VARIABLE = "PRE-"+this.getProblemDriver().getStateVariableLabel();
-		Node.PRE_DUAL_VARIABLE = "PRE-"+this.getProblemDriver().getDualVariableLabel();
-		Node.UNKNOWN_DUAL_VARIABLE = "UNKNOWN-"+this.getProblemDriver().getDualVariableLabel();
+		Node.setNodeLabels(Node.STATE_VARIABLE, this.getProblemDriver().getStateVariableLabel());
+		Node.setNodeLabels(Node.DUAL_VARIABLE, this.getProblemDriver().getDualVariableLabel());
+		Node.setNodeLabels(Node.PRE_STATE_VARIABLE, "Pre-"+this.getProblemDriver().getStateVariableLabel());
+		Node.setNodeLabels(Node.PRE_DUAL_VARIABLE, "Pre-"+this.getProblemDriver().getDualVariableLabel());
+		Node.setNodeLabels(Node.UNKNOWN_DUAL_VARIABLE, "Unknown-"+this.getProblemDriver().getDualVariableLabel());
 	}
 
 	/* (non-Javadoc)

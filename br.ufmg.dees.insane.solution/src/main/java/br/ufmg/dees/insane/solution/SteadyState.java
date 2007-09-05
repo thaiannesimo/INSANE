@@ -91,7 +91,7 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 					IVector v = assembler.getNp();
 					sel.addToBVector(v);
 					sel.addToBVector(assembler.getEp());
-					sel.addToBVector(this.getCupXp());                   
+					sel.addToBVector(this.getCupXp());
 					sel.solverX();
 					assembler.setXu(sel.getXVector());
 

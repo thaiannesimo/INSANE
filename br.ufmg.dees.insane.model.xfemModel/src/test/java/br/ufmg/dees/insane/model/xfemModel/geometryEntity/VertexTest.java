@@ -1,8 +1,9 @@
 package br.ufmg.dees.insane.model.xfemModel.geometryEntity;
 
 import java.util.ArrayList;
+
 import junit.framework.TestCase;
-import br.ufmg.dees.insane.model.femModel.elementNode.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElementT6;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;

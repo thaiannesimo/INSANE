@@ -34,80 +34,120 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 /**
  * A class representing a node.
  * @author  Flavio Fonseca, Roque Pitangueira, Marcos Fonseca
- * @since  September 2003, last modified August 2007
+ * @since  September 2003, last modified September 2007
  */
 
 public class Node extends IPoint3d implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The label of this Node. */
+	/** 
+	 * The label of this Node. 
+	 */
 	protected String label;
 
-	/** The point of this Node. */
+	/** 
+	 * The point of this Node. 
+	 */
 	protected IPoint3d point;
 
-	/** The values of this Node. */
+	/** 
+	 * The values of this Node. 
+	 */
 	protected HashMap<String, Object> nodeValues;
 
-	/** The possible keys for the Map. */
-	/** The six possible stateVariables of this Node.<br>
-	 *They are stored in this order: <i>x, y, z, x, y, z</i>*/
-	public static String STATE_VARIABLE = "STATE_VARIABLE";
+	/**
+	 * The labels of this Node. 
+	 */
+	protected static HashMap<String, String> nodeLabels = new HashMap<String, String>(3);;
 
-	/** The key for six possible dualVariables on this Node.<br>
-	 *They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i><p>
-	 * <i><b>It must be informed in this node's local axis.</b></i>*/
-	public static String DUAL_VARIABLE = "DUAL_VARIABLE";
+	/* The possible keys for the Map. */
+	/** 
+	 * The six possible stateVariables of this Node.<br>
+	 * They are stored in this order: <i>x, y, z, x, y, z</i>
+	 */
+	public static final String STATE_VARIABLE = "STATE_VARIABLE";
 
-	/** The key for six possible restraints of this Node.<p>
-	 *<i>true</i> = There is a restriction.<br>
-	 *<i>false</i> = There is no restriction.<p>
-	 *The restrictions in each position are related to these stateVariables: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>*/
+	/** 
+	 * The key for six possible dualVariables on this Node.<br>
+	 * They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i><p>
+	 * <i><b>It must be informed in this node's local axis.</b></i>
+	 */
+	public static final String DUAL_VARIABLE = "DUAL_VARIABLE";
+
+	/** 
+	 * The key for six possible restraints of this Node.<p>
+	 * <i>true</i> = There is a restriction.<br>
+	 * <i>false</i> = There is no restriction.<p>
+	 * The restrictions in each position are related to these stateVariables: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>
+	 */
 	public static final String RESTRAINTS = "RESTRAINTS";
-	
-	/** The key for number of the equations of this Node.<br>
-	 * They are related to these stateVariables: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>*/
+
+	/** 
+	 * The key for number of the equations of this Node.<br>
+	 * They are related to these stateVariables: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>
+	 */
 	public static final String EQUATIONS = "EQUATIONS";
 
-	/** The prescribed stateVariables of this Node.
-	 * They are stored in this order: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>*/
-	public static String PRE_STATE_VARIABLE = "PRE_STATE_VARIABLE";
+	/** 
+	 * The prescribed stateVariables of this Node.
+	 * They are stored in this order: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>
+	 */
+	public static final String PRE_STATE_VARIABLE = "PRE_STATE_VARIABLE";
 
-	/** The key for prescribed dualVariables of this Node. */
-	public static String PRE_DUAL_VARIABLE = "PRE_DUAL_VARIABLE";
+	/** 
+	 * The key for prescribed dualVariables of this Node. 
+	 */
+	public static final String PRE_DUAL_VARIABLE = "PRE_DUAL_VARIABLE";
 
-	/** The key for six possible unknow dualVariables on this Node.<br>
-	 *They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i><p>
-	 * <i><b>It is informed in this node's local axis.</b></i>*/
-	public static String UNKNOWN_DUAL_VARIABLE = "UNKNOWN_DUAL_VARIABLE";
+	/** 
+	 * The key for six possible unknow dualVariables on this Node.<br>
+	 * They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i><p>
+	 * <i><b>It is informed in this node's local axis.</b></i>
+	 */
+	public static final String UNKNOWN_DUAL_VARIABLE = "UNKNOWN_DUAL_VARIABLE";
 
-	/** The possible keys for the Map. */
-	/** The possible dofLabels of this Node.<br>
+	/** 
+	 * The possible dofLabels of this Node.<br>
 	 */
 	public static final String DOF_LABELS = "DOF_LABELS";
 
-	/** The coeficients A,B,C */
+	/** 
+	 * The coefficient A 
+	 */
 	public static final String COEFFICIENTS_A = "COEFFICIENTS_A";
+	
+	/** 
+	 * The coefficient B 
+	 */
 	public static final String COEFFICIENTS_B = "COEFFICIENTS_B";
+	
+	/** 
+	 * The coefficient C 
+	 */
 	public static final String COEFFICIENTS_C = "COEFFICIENTS_C";
 
 
-	/** The angle between the local X axis and the global X axis.<p>
-	 * It is positive in the counter-clockwise way.*/
+	/** 
+	 * The angle between the local X axis and the global X axis.<p>
+	 * It is positive in the counter-clockwise way.
+	 */
 	protected double angle;
 
-	/**Constructs a Node and sets its Point and initalize the map.
+	/**
+	 * Constructs a Node and sets its Point and initalize the map.
 	 * @param p The point of this Node.
 	 */
 	public Node(IPoint3d p) {
 		this.point=p;
-		this.nodeValues = new HashMap<String, Object>(10);
+		this.nodeValues = new HashMap<String, Object>(3);
 	}
 
-	/**Constructs a Node and and initalize the map.*/
+	/**
+	 * Constructs a Node and and initalize the map.
+	 */
 	public Node() {
-		this.nodeValues = new HashMap<String, Object>(10);
+		this.nodeValues = new HashMap<String, Object>(3);
 	}
 
 	/**
@@ -158,11 +198,14 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		angle = a;
 	}
 
-	/** Sets to zero all the results calculated. */
+	/** 
+	 * Sets to zero all the results calculated. 
+	 */
 	public void cleanResults() {
 	}
 
-	/** Returns the node point values.
+	/** 
+	 * Returns the node point values.
 	 * @param key The key of the point values.
 	 * @return The node point values.
 	 */
@@ -170,7 +213,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		return (PointValues)nodeValues.get(key);
 	}
 
-	/** Returns true if the node has the point values for the key.
+	/** 
+	 * Returns true if the node has the point values for the key.
 	 * @param key The key of the point values.
 	 * @return True if the node has the point values for the key.
 	 */
@@ -178,7 +222,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		return nodeValues.containsKey(key);
 	}
 
-	/** Sets a point value at a key of Node Values.
+	/** 
+	 * Sets a point value at a key of Node Values.
 	 * @param key The key to set the point values.
 	 * @param pv The node point values to set.
 	 */
@@ -186,16 +231,17 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		this.nodeValues.put(key, pv);
 	}
 
-	/** Sets a hashMap at a key of Node Values.
+	/** 
+	 * Sets a hashMap at a key of Node Values.
 	 * @param key The key to set the point values.
 	 * @param hm The node hashMap to set.
 	 */
-
 	public void setNodeValues(String key, HashMap<?,?> hm) {
 		nodeValues.put(key, hm);
 	}
 
-	/** Adds a point value at a key of Node Values.
+	/** 
+	 * Adds a point value at a key of Node Values.
 	 * @param key The key to set the point values.
 	 * @param pv The node point values to set.
 	 */
@@ -205,7 +251,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		this.setNodeValues(key, pv);
 	}
 
-	/** Adds a point value at a key of Node Values.
+	/** 
+	 * Adds a point value at a key of Node Values.
 	 * @param key The key to set the point values.
 	 * @param pv The node point values to set.
 	 */
@@ -213,6 +260,33 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		DoublePointValues pv = (DoublePointValues)this.getNodeValues(key);
 		pv.set(dpv);
 		this.setNodeValues(key, pv);
+	}
+
+	/** 
+	 * Returns the node label.
+	 * @param key The key of the label.
+	 * @return The node label.
+	 */
+	public static String getNodeLabels(String key) {
+		return nodeLabels.get(key);
+	}
+
+	/** 
+	 * Returns true if the node has the label for the key.
+	 * @param key The key of the label.
+	 * @return True if the node has the label for the key.
+	 */
+	public static boolean nodeLabelsContainsKey(String key) {
+		return nodeLabels.containsKey(key);
+	}
+
+	/** 
+	 * Sets a label at a key of Node Labels.
+	 * @param key The key to set the label.
+	 * @param pv The node label to set.
+	 */
+	public static void setNodeLabels(String key, String label) {
+		nodeLabels.put(key, label);
 	}
 
 	@Override
@@ -251,16 +325,18 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		this.nodeValues = nodeValues;
 	}
 
-	/** Return the number of degress of freedom of this Node.
-	 *@return The number of degrees of freedom.
+	/** 
+	 * Return the number of degress of freedom of this Node.
+	 * @return The number of degrees of freedom.
 	 */
 	public int getNumberOfDegreesOfFreedom() {
 		PointValues pv = this.getNodeValues(DOF_LABELS);
 		return pv.getSize();
 	}
 
-	/** The method initilizes the unknown variables of the node.
-	 * 	@param dofLabels The labels of the degrees of freedom of this Node.
+	/** 
+	 * The method initilizes the unknown variables of the node.
+	 * @param dofLabels The labels of the degrees of freedom of this Node.
 	 */
 	public void init(PointValues dofLabels) {
 		this.setNodeValues(DOF_LABELS, dofLabels);
