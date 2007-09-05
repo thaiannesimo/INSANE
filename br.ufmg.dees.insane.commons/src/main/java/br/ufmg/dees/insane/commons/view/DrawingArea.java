@@ -337,12 +337,7 @@ public class DrawingArea extends PrintableGridCanvas{
 	    }
 	}
 	if(e.getButton()==MouseEvent.BUTTON2){
-	    System.out.println("passou");
-	    System.out.println(wheelMousePressedCmd);
 	    if(wheelMousePressedCmd != null){
-
-		System.out.println("passou");
-
 		wheelMousePressedCmd.execute();
 	    }
 	}
