@@ -94,6 +94,10 @@ public class HalfEdge implements Serializable, Cloneable{
 		try 
 		{
 			HalfEdge newHe = (HalfEdge)super.clone();
+			newHe.setId(this.getId());
+			newHe.setVertex((Vertex)this.getVertex().clone());
+			newHe.setEdge((Edge)this.getEdge().clone());
+			newHe.setLoop((Loop)this.getLoop().clone());
 			return newHe;
 		}
 		catch (CloneNotSupportedException e) 

@@ -194,6 +194,12 @@ public boolean compareEdges(Edge edge){
 		try 
 		{
 			Edge newEdge = (Edge)super.clone();
+			newEdge.setId(this.getId());
+			newEdge.setLeftHalfEdge((HalfEdge)this.getLeftHalfEdge().clone());
+			newEdge.setRightHalfEdge((HalfEdge)this.getRightHalfEdge().clone());
+			newEdge.setVStart((Vertex)this.getVStart().clone());
+			newEdge.setVEnd((Vertex)this.getVEnd().clone());
+			newEdge.setShapeCurve(this.getShapeCurve());
 			return newEdge;
 		}
 		catch (CloneNotSupportedException e) 
