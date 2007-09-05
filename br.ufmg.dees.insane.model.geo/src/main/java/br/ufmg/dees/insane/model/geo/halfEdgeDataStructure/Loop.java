@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
 
-public class Loop implements Serializable{
+public class Loop implements Serializable, Cloneable{
 
 	/**   */
 	private static final long serialVersionUID = 1L;
@@ -67,5 +67,22 @@ public class Loop implements Serializable{
 	public void setId(String id) {
 		this.id = id;
 	}
-
+	
+//  ****************************************************************************
+	
+	/** Clone method.*/
+	@Override
+	public Object clone() {
+		try 
+		{
+			Loop newLoop = (Loop)super.clone();
+			return newLoop;
+		}
+		catch (CloneNotSupportedException e) 
+		{
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}	
+	
+//  ****************************************************************************
 }

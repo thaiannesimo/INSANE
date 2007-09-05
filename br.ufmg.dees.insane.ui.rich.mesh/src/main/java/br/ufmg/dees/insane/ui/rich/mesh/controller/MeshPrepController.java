@@ -807,57 +807,57 @@ public class MeshPrepController implements Controller {
 //  ****************************************************************************
     
     /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
-//    public void renumerate(Object obj)
-//    {
-//    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)meshModel.getDataStructure();
-//    	int cont;
-//    	
-//    	
-//    	// Renumerate Vertex
-//    	if (obj instanceof Vertex)
-//    	{
-//    		Vertex v;
-//    		cont = 1;
-//    		ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
-//    		while (itrV.hasNext())
-//    		{
-//    			v = itrV.next();
-//    			v.setId("" + cont);
-//    			cont++;
-//    		}
-//    	}
-//    		
-//    	
-//    	// Renumerate Edges
-//    	if (obj instanceof Edge)
-//    	{
-//    		Edge edge;
-//    		cont = 1;
-//    		ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
-//    		while (itrE.hasNext())
-//    		{
-//    			edge = itrE.next();
-//    			edge.setId("" + cont);
-//    			edge.getLeftHalfEdge().setId("he" + cont + "L");
-//    			edge.getRightHalfEdge().setId("he" + cont + "R");
-//    			cont++;
-//    		}
-//    	}
-//    	
-//    	// Renumerate Face
-//    	if (obj instanceof Face)
-//    	{
-//    		Face face;
-//    		cont = 1;
-//    		ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
-//    		while (itrF.hasNext())
-//    		{
-//    			face = itrF.next();
-//    			face.setIndex("F" + cont);
-//    			cont++;
-//    		}
-//    	}    	
-//    }
+    public void renumerate(Object obj)
+    {
+    	HalfEdgePrepModel mdlDataStructure = meshModel.getDataStructure();
+    	int cont;
+    	
+    	
+    	// Renumerate Vertex
+    	if (obj instanceof Vertex)
+    	{
+    		Vertex v;
+    		cont = 1;
+    		ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+    		while (itrV.hasNext())
+    		{
+    			v = itrV.next();
+    			v.setId("" + cont);
+    			cont++;
+    		}
+    	}
+    		
+    	
+    	// Renumerate Edges
+    	if (obj instanceof Edge)
+    	{
+    		Edge edge;
+    		cont = 1;
+    		ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+    		while (itrE.hasNext())
+    		{
+    			edge = itrE.next();
+    			edge.setId("" + cont);
+    			edge.getLeftHalfEdge().setId("he" + cont + "L");
+    			edge.getRightHalfEdge().setId("he" + cont + "R");
+    			cont++;
+    		}
+    	}
+    	
+    	// Renumerate Face
+    	if (obj instanceof Face)
+    	{
+    		Face face;
+    		cont = 1;
+    		ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+    		while (itrF.hasNext())
+    		{
+    			face = itrF.next();
+    			face.setIndex("F" + cont);
+    			cont++;
+    		}
+    	}    	
+    }
     
 //  ****************************************************************************  
     
@@ -884,7 +884,7 @@ public class MeshPrepController implements Controller {
         	Op3.removeFace((Face)obj);
     	}
     	
-    	//this.renumerate(obj);
+    	this.renumerate(obj);
     	this.compose();
     }
     

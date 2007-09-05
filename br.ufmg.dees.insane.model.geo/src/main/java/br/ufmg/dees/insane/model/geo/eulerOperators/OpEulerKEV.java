@@ -13,7 +13,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
  * This class represents the Euler operator KEV (Kill Edge, Vertex).
  * @author Ferreira, Reginaldo
  * @since 19/02/2007
- * @version 16/05/2007
+ * @version 30/08/2007
  */
 public class OpEulerKEV {
 	
@@ -35,7 +35,7 @@ public class OpEulerKEV {
 
 //  ****************************************************************************
 	
-	/** Removes the vertex from the Planar Subdivision. */
+	/** Removes the edge from the Planar Subdivision. */
 	public void removeEdge(Edge edge)
 	{
 		HalfEdge heL = edge.getLeftHalfEdge();
@@ -44,6 +44,7 @@ public class OpEulerKEV {
 		Face face;
 		ArrayList<Face> facesToRemove = new ArrayList<Face>();
 		
+		// Make a list of the faces that have the same edge.
 		List<Face> listFace = modelHE.getPlanarSubdivision().getFaceList();
 		for (int i=0; i<listFace.size(); i++)
 		{
@@ -55,15 +56,19 @@ public class OpEulerKEV {
 	        	facesToRemove.add(face);
 	        }
 		}
+		
+		// Remove the faces from the planar subdivision.
 		for (int j=0; j<facesToRemove.size(); j++)
 		{
 			objectsRemoved.add(facesToRemove.get(j));
 			modelHE.removeFaceList(facesToRemove.get(j));
 		}
+		
+		// Remove the edge from  the planar subdivision.
 		objectsRemoved.add(edge);
 		modelHE.removeEdgeList(edge);
 	}
-	
+
 //  ****************************************************************************
 	
 	/** Returns a list with the objects that was removed. */

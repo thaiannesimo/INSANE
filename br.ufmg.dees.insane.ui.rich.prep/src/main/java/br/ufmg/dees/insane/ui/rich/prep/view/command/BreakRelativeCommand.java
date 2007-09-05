@@ -30,6 +30,8 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -38,22 +40,25 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.BreakAtDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
-/**
- * This command break a frame with a relative distance.
+/** This command breaks an edge with a relative distance.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 05/03/2007
- * @version 08/08/2007
+ * @version 30/08/2007
  */
 public class BreakRelativeCommand implements Command, Cloneable {
 	
@@ -61,6 +66,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
+    private ArrayList<Face> originalFaces;
     private HalfEdgePrepModel modelHE;
     private Edge oldEdge, newEdge1, newEdge2;
     private Vertex newVertex;
@@ -86,6 +92,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.modelHE = (this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
+        this.originalFaces = new ArrayList<Face>();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
     	if ((selected.size() == 1) && (selected.get(0) instanceof Edge))
@@ -191,10 +198,78 @@ public class BreakRelativeCommand implements Command, Cloneable {
 		newEdge2 = opMEV.makeEdge(vn, eV2);
 		
 		oldEdge = edge;
-		controller.remove(edge);
+		
+		// Verify if this edge is a boundary of some face.
+		ArrayList<ArrayList<Edge>> newEdgesSet = this.getEdgesToStore(edge);
+		if (!newEdgesSet.isEmpty())
+		{
+			ArrayList<Edge> newEdgesList;
+			LinkedList<HalfEdge> newHalfEdges;
+
+			controller.remove(edge);
+
+			OpEulerMF opMF = new OpEulerMF(modelHE);
+
+			for (int i=0; i<newEdgesSet.size(); i++)
+			{
+				newEdgesList = new ArrayList<Edge>();
+				newEdgesList = newEdgesSet.get(i);
+				newEdgesList.add(newEdge1);
+				newEdgesList.add(newEdge2);
+
+				newHalfEdges = new LinkedList<HalfEdge>();
+				newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
+				opMF.makeFace(newHalfEdges);
+			}
+		}
+		else
+		{
+			controller.remove(edge);
+		}
+
 		controller.compose();
 		frame.addToUndo((Command)this.clone());
-    }    
+    }   
+    
+//  ****************************************************************************
+    
+    /** It returns a list of the edges of each face that will be used
+     * to compose the new faces. */
+	private ArrayList<ArrayList<Edge>> getEdgesToStore(Edge edge)
+	{
+		Face face;
+		HalfEdge heL = edge.getLeftHalfEdge();
+		HalfEdge heR = edge.getRightHalfEdge();
+		List<HalfEdge> halfEdgesFace;
+		ArrayList<Edge> edgeToStore;
+		ArrayList<ArrayList<Edge>> newEdgesSet = new ArrayList<ArrayList<Edge>>();
+		
+		List<Face> listFace = modelHE.getPlanarSubdivision().getFaceList();
+		for (int i=0; i<listFace.size(); i++)
+		{
+			face = listFace.get(i);
+			halfEdgesFace = new LinkedList<HalfEdge>();
+			edgeToStore = new ArrayList<Edge>();
+			
+			halfEdgesFace = modelHE.getFaceHalfEdges(face);
+			
+			// verify the half-edges list of each face
+	        if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )
+	        {
+	        	if (halfEdgesFace.contains(heL)) { halfEdgesFace.remove(heL); }
+	        	if (halfEdgesFace.contains(heR)) { halfEdgesFace.remove(heR); }
+	        	
+	        	for (int j=0; j<halfEdgesFace.size(); j++)
+	        	{
+	        		edgeToStore.add(halfEdgesFace.get(j).getEdge());
+	        	}
+	 	       originalFaces.add(face);
+		       newEdgesSet.add(edgeToStore);
+	        }
+		}
+		
+		return newEdgesSet;
+	}    
   
 //  ****************************************************************************
 	
@@ -202,13 +277,23 @@ public class BreakRelativeCommand implements Command, Cloneable {
     public void undo()
     {
     	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-    	
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-		if (!plnSub.getEdgeList().contains(oldEdge)) { opMEV.addEdge(oldEdge); }
 
 		controller.remove(newEdge1);
 		controller.remove(newEdge2);
 		controller.remove(newVertex);
+		
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		if (!plnSub.getEdgeList().contains(oldEdge)) { opMEV.addEdge(oldEdge); }
+    	
+		if (!originalFaces.isEmpty())
+    	{
+    		OpEulerMF opMF = new OpEulerMF(modelHE);
+    		for (int i=0; i<originalFaces.size(); i++)
+    		{
+    			opMF.addFace(originalFaces.get(i));
+    		}
+    	}
+		
 		controller.renumElements();
 		controller.compose();
 		controller.getModel().update();

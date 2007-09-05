@@ -12,7 +12,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * This class represents the Euler operator MVFS (Make Vertex, Face, SubdivPlanar).
  * @author Ferreira, Reginaldo
  * @since 07/02/2007
- * @version 13/08/2007
+ * @version 04/09/2007
  */
 public class OpEulerMVFS {
 	
@@ -67,7 +67,8 @@ public class OpEulerMVFS {
 	/** Adds a vertex to the Planar Subdivision. */
 	public void addVertex(Vertex v)
 	{
-		modelHE.addVertexInPSList(v);
+		PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+		if (!plnSub.getVertexList().contains(v)) { modelHE.addVertexInPSList(v); }
 	}
 	
 //  ****************************************************************************

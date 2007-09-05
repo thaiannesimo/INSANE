@@ -40,8 +40,8 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
  * This commnad defines the main face and the hole bounds.

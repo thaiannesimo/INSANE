@@ -42,9 +42,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**

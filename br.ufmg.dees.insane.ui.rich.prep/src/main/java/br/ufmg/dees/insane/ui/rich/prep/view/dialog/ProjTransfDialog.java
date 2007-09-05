@@ -26,8 +26,8 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonom
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
-import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque

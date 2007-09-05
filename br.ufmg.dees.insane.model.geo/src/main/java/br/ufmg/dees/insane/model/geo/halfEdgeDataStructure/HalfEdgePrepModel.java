@@ -70,29 +70,16 @@ public class HalfEdgePrepModel implements Serializable {
 	{
 		this.planarSub.getFaceList().remove(f);
 	}	
-	
-//	****************************************************************************	
-	
-	/** Retorna uma face da subdivis�o planar atrav�s do id. */
-	public Object getFacePlanSub(String idF)
-	{
-		for(int i=0;i<this.planarSub.getFaceList().size();i++)
-		{
-			if(((Face)this.planarSub.getFaceList().get(i)).getId().equals(idF))
-			{
-				return (Face)this.planarSub.getFaceList().get(i);
-			}
-		}
-		String m = "The model don't contains this Face";
-		return m;
-	}	
-	
+
 //	****************************************************************************	
 
-	/** Returns one face by an ID. */
-	public Face getFace(String idf) {
+	/** Returns a face from a planar subdivision through a id.*/
+	public Face getFace(String idf) 
+	{
 		Face f = new Face();
-		for(int i =0;i<this.getNumberOfFaces();i++){
+		
+		for(int i =0;i<this.getNumberOfFaces();i++)
+		{
 			if(idf.equals(((Face)this.planarSub.getFaceList().get(i)).getId()))
 			{
 				f = ((Face)this.planarSub.getFaceList().get(i));
@@ -101,9 +88,35 @@ public class HalfEdgePrepModel implements Serializable {
 		return f;
 	}
 	
+//	****************************************************************************
+	
+	/** Returns a list of faces that have the same edge. */
+	public ArrayList<Face> getFacesWithTheEdge(Edge edge)
+	{
+		HalfEdge heL = edge.getLeftHalfEdge();
+		HalfEdge heR = edge.getRightHalfEdge();
+		
+		ArrayList<Face> faceList = new ArrayList<Face>();
+		LinkedList<HalfEdge> halfEdgesFace;
+		
+		for (int i=0; i<planarSub.getFaceList().size(); i++)
+		{
+			Face face = planarSub.getFaceList().get(i);
+			
+			halfEdgesFace = new LinkedList<HalfEdge>();
+			halfEdgesFace = this.getFaceHalfEdges(face);
+	        if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )
+	        {  
+	        	faceList.add(face);
+	        }
+		}
+		
+		return faceList;
+	}
+	
 //  ****************************************************************************
 	
-	/** Retorna a lista de HalfEdges de uma determinada face. */
+	/** Returns the list of HalfEdges (all loops) of the specific face. */
 	public LinkedList<HalfEdge> getFaceHalfEdges(Face f)
 	{
 		Loop loop = new Loop();
@@ -123,7 +136,7 @@ public class HalfEdgePrepModel implements Serializable {
 	
 //****************************************************************************
 
-	/** Retorna a lista de edges de uma determinada face. */
+	/** Returns the list of edges (all loops) of the specific face. */
 	public LinkedList<Edge> getFaceEdges(Face f)
 	{
 		Loop loop = new Loop();
@@ -143,7 +156,7 @@ public class HalfEdgePrepModel implements Serializable {
 
 //	****************************************************************************
 
-	/** Retorna a lista de vertices de uma determinada face. */
+	/** Returns the list of vertex (all loops) of the specific face. */
 	public LinkedList<Vertex> getFaceVertices(Face f)
 	{
 		Loop loop = new Loop();
@@ -234,7 +247,7 @@ public class HalfEdgePrepModel implements Serializable {
 	
 //	****************************************************************************
 
-	/** Retorna a lista de edges de um determinado loop. */
+	/** Return a list of edges from the specific loop. */
 	public LinkedList<Edge> getEdgesFromLoop(Loop loop)
 	{
 		LinkedList<Edge> edgesLoop = new LinkedList<Edge>();
@@ -284,7 +297,7 @@ public class HalfEdgePrepModel implements Serializable {
 	
 //	  ****************************************************************************
 	
-	/** Retorna a lista de v�rtices de um determinado loop. */
+	/** Return a list of vertex from the specific loop. */
 	public LinkedList<Vertex> getVertexFromLoop(Loop loop)
 	{
 		LinkedList<Vertex> verticesLoop = new LinkedList<Vertex>();
@@ -337,7 +350,7 @@ public class HalfEdgePrepModel implements Serializable {
 		}
 		
 		//----------------------------------------------------------------------
-		// Resuke Faces
+		// Resume Faces
 		resume += "\n";
 		resume += "\n The Faces: ";
 

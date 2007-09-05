@@ -14,12 +14,11 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
  * This class represents the Euler operator MF (Make Face).
  * @author Ferreira, Reginaldo & Pitangueira, Roque.
  * @since 11/04/2007
- * @version 13/08/2007
+ * @version 04/09/2007
  */
 public class OpEulerMF {
 	
 	private HalfEdgePrepModel modelHE;
-	private int numF;
 	private Face faceToReturn;
 	private Boolean isNewFace;
 
@@ -33,7 +32,6 @@ public class OpEulerMF {
 	public OpEulerMF(HalfEdgePrepModel mdlHE)
 	{
 		this.modelHE = mdlHE;
-		this.numF = modelHE.getNumberOfFaces();
 	}
 	
 //  ****************************************************************************
@@ -51,7 +49,7 @@ public class OpEulerMF {
 		loop.setHalfEdgeList(heList);
 		
 		// Set the id and the loop to the face.
-		newFace.setIndex("F" + (numF + 1));
+		newFace.setIndex("F" + (modelHE.getNumberOfFaces() + 1));
 		newFace.getLoopList().add(loop);
 		
     	if (this.contains(newFace))
@@ -74,7 +72,8 @@ public class OpEulerMF {
 	/** Adds a face to the Planar Subdivision. */
 	public void addFace(Face face)
 	{
-		modelHE.addFaceInPSList(face);
+		PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+		if (!plnSub.getFaceList().contains(face)) { modelHE.addFaceInPSList(face); }
 	}	
 	
 //  ****************************************************************************

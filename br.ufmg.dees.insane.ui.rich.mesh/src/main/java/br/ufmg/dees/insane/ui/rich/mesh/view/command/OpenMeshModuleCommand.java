@@ -156,6 +156,7 @@ public class OpenMeshModuleCommand implements Command {
     		frame.nothingToRedo();	
     		newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getLimitsInitial());
     		newIntFrame.getView().getDrawingArea().setZoom(newIntFrame.getView().getViewState().getLimitsInitial());
+    		newIntFrame.getView().getDrawingArea().repaint();
     		frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());
     	}
     	else

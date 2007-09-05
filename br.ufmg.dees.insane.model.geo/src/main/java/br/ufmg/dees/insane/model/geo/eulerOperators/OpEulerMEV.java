@@ -17,14 +17,13 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * This class represents the Euler operator MEV (Make Edge, Vertex).
  * @author Ferreira, Reginaldo
  * @since 14/02/2007
- * @version 13/08/2007
+ * @version 04/09/2007
  */
 public class OpEulerMEV {
 	
 	private HalfEdgePrepModel modelHE;
 	private Edge newEdge;
 	private HalfEdge leftHe, rightHe;
-	private int numE;
 	private Edge edgeToReturn;
 	private Boolean isNewEdge;
 
@@ -38,7 +37,6 @@ public class OpEulerMEV {
 	public OpEulerMEV(HalfEdgePrepModel mdlHE)
 	{
 		this.modelHE = mdlHE;
-		this.numE = mdlHE.getNumberOfEdge();
 	}
 	
 //  ****************************************************************************
@@ -48,7 +46,7 @@ public class OpEulerMEV {
 	{
 		// Make the edge
 		newEdge = new Edge();
-		newEdge.setId("" + (numE + 1));
+		newEdge.setId("" + (modelHE.getNumberOfEdge() + 1));
 		newEdge.setVStart(v1);
 		newEdge.setVEnd(v2);
 				
@@ -83,7 +81,7 @@ public class OpEulerMEV {
 	{
 		// Make the edge
 		newEdge = new Edge();
-		newEdge.setId("" + (numE + 1));
+		newEdge.setId("" + (modelHE.getNumberOfEdge() + 1));
 		newEdge.setVStart(v1);
 		newEdge.setVEnd(v2);
 		newEdge.setShapeCurve(c);
@@ -122,7 +120,7 @@ public class OpEulerMEV {
 		
 		// Make the edge
 		newEdge = new Edge();
-		newEdge.setId("" + (numE + 1));
+		newEdge.setId("" + (modelHE.getNumberOfEdge() + 1));
 		newEdge.setVStart(v1);
 		newEdge.setVEnd(v2);
 				
@@ -162,7 +160,7 @@ public class OpEulerMEV {
 		
 		// Make the edge
 		newEdge = new Edge();
-		newEdge.setId("" + (numE + 1));
+		newEdge.setId("" + (modelHE.getNumberOfEdge() + 1));
 		newEdge.setVStart(v1);
 		newEdge.setVEnd(v2);
 				
@@ -195,7 +193,8 @@ public class OpEulerMEV {
 	/** Adds a edge to the Planar Subdivision. */
 	public void addEdge(Edge edge)
 	{
-		modelHE.addEdgeInPSList(edge);
+		PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+		if (!plnSub.getEdgeList().contains(edge)) { modelHE.addEdgeInPSList(edge); }
 	}
 	
 //  ****************************************************************************

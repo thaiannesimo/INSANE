@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * This class contains static methods used to generate faces.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 25/05/2007
- * @version 31/07/2007
+ * @version 04/09/2007
  */
 public class FaceTools {
 	
@@ -72,77 +72,41 @@ public class FaceTools {
      */
 	public static LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList)
 	{
-		// ETAPA 1:
-		// Monta uma lista com os v�rtices, na sequ�ncia em que as arestas
-		// foram selecionadas. O primeiro vertice eh o vStart da primeira
-		// aresta.
-		Vertex vFirst = null;
-		Vertex vLast = null;
-		Vertex vi, vf;
+		//----------------------------------------------------------------------
+		// Step 1: put in order the edgeList.
+        ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
 		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+	
+        Vertex vLast = edgeList.get(0).getVStart();
+        vertexList.add(vLast);
 		
-		vFirst = edgeList.get(0).getVStart();
-		vLast  = edgeList.get(0).getVEnd();
-		
-		vertexList.add(vFirst);
+		int maxLoop = edgeList.size();
 
-		for (int i=1; i<edgeList.size(); i++)
-		{
-			vi = edgeList.get(i).getVStart();
-			vf = edgeList.get(i).getVEnd();
-			
-			if (vi.equals(vLast))
+		for (int i=0; i<maxLoop; i++)
+		{ 
+			for (int j=0; j<edgeList.size(); j++) 
 			{
-				if(!vertexList.contains(vLast))
+				Edge ed = edgeList.get(j);
+				
+				if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast)))
 				{
-					vertexList.add(vLast);
+					if (ed.getVStart().equals(vLast))
+					{ vLast = ed.getVEnd(); }
+					else  
+					{ vLast = ed.getVStart(); }
+					if (!edgeSortedList.contains(ed)) { edgeSortedList.add(ed); }
+					if (!vertexList.contains(vLast)) { vertexList.add(vLast); }
 				}
-				vertexList.add(vf);
-				vFirst = vi;
-				vLast = vf;
 			}
-			else if (vf.equals(vLast))
-			{
-				if(!vertexList.contains(vLast))
-				{					
-					vertexList.add(vLast);
-				}
-				vertexList.add(vi);
-				vFirst = vf;
-				vLast = vi;
-			}
-			else if (vi.equals(vFirst))
-			{
-				if(!vertexList.contains(vFirst))
-				{					
-					vertexList.add(vFirst);
-				}
-				vertexList.add(vf);
-				vFirst = vi;
-				vLast = vf;
-			}
-			else if (vf.equals(vFirst))
-			{
-				if(!vertexList.contains(vFirst))
-				{					
-					vertexList.add(vFirst);	
-				}
-				vertexList.add(vi);
-				vFirst = vf;
-				vLast = vi;
-			}
-		}// for
+			if (edgeSortedList.size() == edgeList.size()) { maxLoop = i+1; }
+		}
 		
 		if (vertexList.size() < edgeList.size()+1)
-		{
-			vertexList.add(vertexList.get(0));
-		}
+		   { vertexList.add(vertexList.get(0)); }
 
-		//......................................................................
-		// ETAPA 2:
-		// Monta a lista de half edges que ir�o compor o Loop da face.
-		// � calculado o produto vetorial para verificar o sentido
-		// que as arestas foram selecionadas (hor�rio ou anti-hor�rio).
+	
+		//----------------------------------------------------------------------
+		// Step 2: make the half-edge list.
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
@@ -162,11 +126,12 @@ public class FaceTools {
 		{
 			vI 	 = vertexList.get(i);
 			vF   = vertexList.get(i+1);
-			for (int j=0; j<edgeList.size(); j++)
+			for (int j=0; j<edgeSortedList.size(); j++)
 			{
-				edge = edgeList.get(j);
+				edge = edgeSortedList.get(j);
 				heL = edge.getLeftHalfEdge();
 				heR = edge.getRightHalfEdge();
+				
 				if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
 				{
 					if (deter >= 0)
@@ -187,18 +152,29 @@ public class FaceTools {
 			}// end for j
 		}// end for i
 		
+		System.out.println("--------------------------------------------------");
+		System.out.print("New face created.  ");
 		if (deter >= 0)
 		{
+			System.out.println("Deter >= 0 ");
 			heList = heListTemp;
 		}
 		else
 		{
+			System.out.println("Deter < 0 ");
 			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
 			while(itr.hasNext())
 			{
 				heList.add(itr.next());
 			}
 		}
+		
+		System.out.print("Half-Edges: ");
+		for (int i=0; i<heList.size(); i++)
+		{
+			System.out.print(" | " + heList.get(i).getId() + "(" + heList.get(i).getVertex().getId() + ")" );
+		}
+		System.out.println();
 	
 		return heList;
 	}
@@ -266,7 +242,7 @@ public class FaceTools {
 		while(itr1.hasNext())
 		{
 			loop = new Loop();
-			loop = itr1.next();
+			loop =itr1.next();
 
 			
 			if (loop.getHalfEdgeList().size() >= 3)
@@ -319,7 +295,7 @@ public class FaceTools {
 		Iterator<Loop> itr1 = face.getLoopList().iterator();
 		while(itr1.hasNext())
 		{
-			loop = itr1.next();
+			loop =itr1.next();
 			halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList();
 	
 			Point p0 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(0).getVertex().getCoords());

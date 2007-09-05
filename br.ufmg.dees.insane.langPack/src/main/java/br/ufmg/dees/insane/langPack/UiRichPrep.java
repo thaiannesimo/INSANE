@@ -713,6 +713,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdTransfTo_msg4", "Now the mesh can be edited again."},
 		{"cmdTransfTo_msg5", "Use the command [ Mesh >> Transform to FEM... ]."},
 		
+		
+		// Command Divide
+		{"cmdDivide_msg1", "The edge was divided into [ "},
+		{"cmdDivide_msg2", " ] parts."},
+		{"cmdDivide_msg3", " new vertex was inserted on the edge."},
+		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 	

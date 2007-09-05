@@ -171,7 +171,7 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 			lblDivide.setPreferredSize(new Dimension(65, 20));
 			panelFeatures = new JPanel();
 			panelFeatures.setPreferredSize(new Dimension(150, 170));
-			// {"dlgDivide_msg4", "Características"},
+			// {"dlgDivide_msg4", "Caracterï¿½sticas"},
 			panelFeatures.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgDivide_msg4")));
 			panelFeatures.setLayout(new BoxLayout(getPanelFeatures(), BoxLayout.Y_AXIS));
 			panelFeatures.add(getPanelDivide(), null);
@@ -188,7 +188,7 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	private JTextField getTxtfParts() {
 		if (txtfParts == null) {
 			txtfParts = new JTextField();
-			txtfParts.setText("2");
+			txtfParts.setText("4");
 			txtfParts.setPreferredSize(new Dimension(35, 20));
 		}
 		return txtfParts;
@@ -246,7 +246,7 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 		if (rbtnDivide == null) {
 			rbtnDivide = new JRadioButton();
 			rbtnDivide.setToolTipText("");
-			// {"dlgDivide_msg5", "Apenas inserir vértices"},
+			// {"dlgDivide_msg5", "Apenas inserir vï¿½rtices"},
 			rbtnDivide.setText(bundle.getString("dlgDivide_msg5"));
 			rbtnDivide.addActionListener(this);
 		}
@@ -262,7 +262,7 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 		if (rbtnBreak == null) {
 			rbtnBreak = new JRadioButton();
 			rbtnBreak.setSelected(true);
-			// {"dlgDivide_msg6", "Quebrar nas interseções"},
+			// {"dlgDivide_msg6", "Quebrar nas interseï¿½ï¿½es"},
 			rbtnBreak.setText(bundle.getString("dlgDivide_msg6"));
 			rbtnBreak.setToolTipText("");
 			rbtnBreak.addActionListener(this);
@@ -284,7 +284,7 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
     		}
     		catch (Exception exc) 
     		{
-    			// {"dlgDivide_msg7", "O valor não é um inteiro."},
+    			// {"dlgDivide_msg7", "O valor nï¿½o ï¿½ um inteiro."},
     			String msg = bundle.getString("dlgAlertMsg7");
     			JOptionPane.showMessageDialog(this, msg,
     					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);

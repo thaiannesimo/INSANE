@@ -51,10 +51,10 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
-/**
+/** This command makes a region (face) with the selected edges.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 11/04/2007
- * @version 11/08/2007
+ * @version 30/08/2007
  */
 
 public class DrawRegionCommand implements Command, Cloneable {
@@ -64,11 +64,10 @@ public class DrawRegionCommand implements Command, Cloneable {
     private GeoPrepController controller;
     private ArrayList<Object> selected;
     private LinkedList<Vertex> vertexList;
-    private ArrayList<Edge> edgeList;
+    private ArrayList<Edge> edgeSortedList;
     private LinkedList<HalfEdge> heList;
     private DrawingArea da;
 	private HalfEdgePrepModel modelHE;
-	private Boolean edgesConected;
 	private Boolean closedPolygon;
 	private Face face;
 	private ResourceBundle bundle;
@@ -97,21 +96,20 @@ public class DrawRegionCommand implements Command, Cloneable {
         this.modelHE = (this.intFrame.getModel()).getDataStructure();
         
         this.vertexList = new LinkedList<Vertex>();
-        this.edgeList = new ArrayList<Edge>();
+        this.edgeSortedList = new ArrayList<Edge>();
         this.heList = new LinkedList<HalfEdge>();
         
     	if (!selected.isEmpty() && (selected.size()>=3))
     	{	
-    		edgeList = this.makeListOfEdges();
+    		this.putEdgesInOrder();
 
-    		if ( (edgeList.size() >= 3) && (closedPolygon == true))
+    		if ( (edgeSortedList.size() >= 3) && (closedPolygon == true))
     		{
     			this.makeTheFace();
     		}
     		else
     		{
-            	String msg = bundle.getString("cmdFace_msg3") + "\n" + 
-            	             bundle.getString("cmdFace_msg4");
+            	String msg = bundle.getString("cmdFace_msg3");
             	this.printMessage(msg);
                 controller.unSelectAll();
                 da.repaint();
@@ -124,18 +122,18 @@ public class DrawRegionCommand implements Command, Cloneable {
         	controller.unSelectAll();
         	da.repaint();
     	}
-    }  
+    } 
     
 //  ****************************************************************************
     
-    /** Makes a list with the selected edges. */
-    private ArrayList<Edge> makeListOfEdges()
+    /** It puts in order the selected edges (clockwise or counter-clockwise).*/
+	private void putEdgesInOrder()
     {
-        this.closedPolygon = false;
-    	Object obj;
+		//----------------------------------------------------------------------
+    	// Makes a list of edges.
     	ArrayList<Edge> edgeList  = new ArrayList<Edge>();
-    	
-		for (int i=0; i<selected.size(); i++)
+    	Object obj;
+    	for (int i=0; i<selected.size(); i++)
 		{
 			obj = selected.get(i);
 			if (obj instanceof Edge)
@@ -143,151 +141,110 @@ public class DrawRegionCommand implements Command, Cloneable {
 				edgeList.add((Edge)obj);
 			}
 		}
+				
+		//----------------------------------------------------------------------
+		// Puts in order the edgeList.
+
+		Vertex vLast = edgeList.get(0).getVStart();
+		vertexList.add(vLast);
 		
-		// Verify if the forms a closed polygon.
-		Edge edFirst = edgeList.get(0);
-		Edge edLast  = edgeList.get(edgeList.size()-1);
-		Edge edLast2 = edgeList.get(edgeList.size()-2);
-		
-		Vertex edFirstVi = edFirst.getVStart();
-		Vertex edFirstVf = edFirst.getVEnd();
-		Vertex edLastVi = edLast.getVStart();
-		Vertex edLastVf = edLast.getVEnd();
-		Vertex edLast2Vi = edLast2.getVStart();
-		Vertex edLast2Vf = edLast2.getVEnd();
-		
-		if ( (edLastVi.equals(edFirstVi)) || (edLastVf.equals(edFirstVi)) ||
-			 (edLastVi.equals(edFirstVf)) || (edLastVf.equals(edFirstVf)))
-		{
-			if ((edLastVi.equals(edLast2Vi)) || (edLastVf.equals(edLast2Vi)) ||
-				(edLastVi.equals(edLast2Vf)) || (edLastVf.equals(edLast2Vf)))
-			{ closedPolygon = true; }
-			else
-			{ closedPolygon = false; }	
+		int cont = 0;
+		int maxLoop = edgeList.size();
+
+		for (int i=0; i<maxLoop; i++)
+		{ 
+			cont = i + 1;
+			for (int j=0; j<edgeList.size(); j++) 
+			{
+				Edge ed = edgeList.get(j);
+
+				if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast)))
+				{
+					if (ed.getVStart().equals(vLast))
+					{ vLast = ed.getVEnd(); }
+					else  
+					{ vLast = ed.getVStart(); }
+					if (!edgeSortedList.contains(ed)) { edgeSortedList.add(ed); }
+					if (!vertexList.contains(vLast)) { vertexList.add(vLast); }
+				}
+			}
+			if (edgeSortedList.size() == edgeList.size()) { maxLoop = i+1; }
 		}
-		else
-		{ closedPolygon = false; }
-		
-		return edgeList;
+
+		//----------------------------------------------------------------------
+    	this.closedPolygon = false;
+    	
+    	if (edgeSortedList.size() >= 3)
+    	{
+    		// Verify if the edges forms a closed polygon.
+    		Edge edFirst = edgeSortedList.get(0);
+    		Edge edLast  = edgeSortedList.get(edgeSortedList.size()-1);
+    		Edge edLast2 = edgeSortedList.get(edgeSortedList.size()-2);
+
+    		Vertex edFirstVi = edFirst.getVStart();
+    		Vertex edFirstVf = edFirst.getVEnd();
+    		Vertex edLastVi = edLast.getVStart();
+    		Vertex edLastVf = edLast.getVEnd();
+    		Vertex edLast2Vi = edLast2.getVStart();
+    		Vertex edLast2Vf = edLast2.getVEnd();
+
+    		if ( (edLastVi.equals(edFirstVi)) || (edLastVf.equals(edFirstVi)) ||
+    				(edLastVi.equals(edFirstVf)) || (edLastVf.equals(edFirstVf)))
+    		{
+    			if ((edLastVi.equals(edLast2Vi)) || (edLastVf.equals(edLast2Vi)) ||
+    					(edLastVi.equals(edLast2Vf)) || (edLastVf.equals(edLast2Vf)))
+    			{ closedPolygon = true; }
+    			else
+    			{ closedPolygon = false; }	
+    		}
+    		else
+    		{ closedPolygon = false; }	
+    		
+    		
+    		// make the list of vertex
+    		if (vertexList.size() < edgeList.size()+1)
+    		{ vertexList.add(vertexList.get(0)); }
+    	}
+    	
+		String msg = "";
+		System.out.println("--------------------------------------------------");
+		System.out.println("Number of searches = " + cont);
+		for (int i=0; i<edgeList.size(); i++) 
+		{
+			msg += "ed[" + i + "]= " + edgeList.get(i).getId() + "   ";
+		}
+		System.out.println(msg);
     }
-    
+
 //  ****************************************************************************
 	
 	/** Makes the face. */
 	private void makeTheFace()
 	{
-		this.vertexList = this.getVertexList(edgeList);
-		
-		if (edgesConected == true)
+		this.heList = this.getHalfEdgeList();
+		OpEulerMF opMF = new OpEulerMF(modelHE);
+		face = opMF.makeFace(heList);
+
+		if (opMF.isNewFace())
 		{
-			this.heList = this.getHalfEdgeList();
-			OpEulerMF opMF = new OpEulerMF(modelHE);
-			face = opMF.makeFace(heList);
-			
-			if (opMF.isNewFace())
-			{
-				this.printFaceHalfEdge(heList);
-				updateModel();
-				controller.unSelectAll();
-				selected.clear();
-				frame.addToUndo((Command)this.clone());
-				
-				CancelCommand cancel = new CancelCommand(intFrame);
-				cancel.execute();
-			}
-			else
-			{
-            	String msg = bundle.getString("dlgExistFace");
-				this.printMessage(msg);
-				controller.unSelectAll();
-				da.repaint();
-			}	
+			this.printFaceHalfEdge(heList);
+			updateModel();
+			controller.unSelectAll();
+			selected.clear();
+			frame.addToUndo((Command)this.clone());
+
+			CancelCommand cancel = new CancelCommand(intFrame);
+			cancel.execute();
 		}
 		else
 		{
-        	String msg = bundle.getString("cmdFace_msg3") + "\n" + 
-            bundle.getString("cmdFace_msg4");
-        	this.printMessage(msg);
-        	controller.unSelectAll();
-        	da.repaint();
-		}
+			String msg = bundle.getString("dlgExistFace");
+			this.printMessage(msg);
+			controller.unSelectAll();
+			da.repaint();
+		}	
 	}    
     
-//  ****************************************************************************
-	
-    /** Return the face's vertex by the selection sequence. */
-	private LinkedList<Vertex> getVertexList(ArrayList<Edge> edgeList)
-	{
-        this.edgesConected = true;
-		Vertex vFirst = null;
-		Vertex vLast = null;
-		Vertex vi, vf;
-		LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
-		
-		vFirst = edgeList.get(0).getVStart();
-		vLast  = edgeList.get(0).getVEnd();
-		
-		vertexList.add(vFirst);
-
-		for (int i=1; i<edgeList.size(); i++)
-		{
-			vi = edgeList.get(i).getVStart();
-			vf = edgeList.get(i).getVEnd();
-			
-			if (vi.equals(vLast))
-			{
-				if(!vertexList.contains(vLast))
-				{
-					vertexList.add(vLast);
-				}
-				vertexList.add(vf);
-				vFirst = vi;
-				vLast = vf;
-			}
-			else if (vf.equals(vLast))
-			{
-				if(!vertexList.contains(vLast))
-				{					
-					vertexList.add(vLast);
-				}
-				vertexList.add(vi);
-				vFirst = vf;
-				vLast = vi;
-			}
-			else if (vi.equals(vFirst))
-			{
-				if(!vertexList.contains(vFirst))
-				{					
-					vertexList.add(vFirst);
-				}
-				vertexList.add(vf);
-				vFirst = vi;
-				vLast = vf;
-			}
-			else if (vf.equals(vFirst))
-			{
-				if(!vertexList.contains(vFirst))
-				{					
-					vertexList.add(vFirst);	
-				}
-				vertexList.add(vi);
-				vFirst = vf;
-				vLast = vi;
-			}
-			else
-			{
-				edgesConected = false;
-			}
-		}// for
-		
-		if (vertexList.size() < edgeList.size()+1)
-		{
-			vertexList.add(vertexList.get(0));
-		}
-
-		return vertexList;
-	}
-		
 //  ****************************************************************************
 	
 	/** Gets the half-edges that form the face's loop. */
@@ -314,9 +271,9 @@ public class DrawRegionCommand implements Command, Cloneable {
 			vF   = vertexList.get(i+1);
 			
 			// Pesquisa qual aresta possui os v�rtices vI e VF
-			for (int j=0; j<edgeList.size(); j++)
+			for (int j=0; j<edgeSortedList.size(); j++)
 			{
-				edge = edgeList.get(j);
+				edge = edgeSortedList.get(j);
 				heL = edge.getLeftHalfEdge();
 				heR = edge.getRightHalfEdge();
 				if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || 

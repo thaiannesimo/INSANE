@@ -56,7 +56,7 @@ public class CancelCommand implements Command {
         intFrame.getView().getController().compose();
 		intFrame.getView().getDrawingArea().removeAllCommands();
 		intFrame.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(intFrame));
-		intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(intFrame));
+		intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(intFrame));
     	intFrame.getView().getDrawingArea().setCursor();
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel"));
 	}

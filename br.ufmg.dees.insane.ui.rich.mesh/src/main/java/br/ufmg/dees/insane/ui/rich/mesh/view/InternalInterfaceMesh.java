@@ -23,7 +23,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
-import br.ufmg.dees.insane.commons.command.MoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
@@ -35,6 +34,7 @@ import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetScaleMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetWheelMoveMouseB2Command;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.commons.command.UnSelectAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
@@ -434,8 +434,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		da.setBackground(Color.black);
         da.removeAllCommands();
         da.setWheelCommand(cmdZoomWheel);
-        //da.setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
-        da.setMouseWheelDraggedCmd(new MoveMouseCommand(this));
+        da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
         da.setCursor();
         da.setClickedCommand(null);
         da.setZoom(((MeshViewState)this.view.getViewState()).getLimits());
@@ -444,12 +443,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		da.setSnap(false);
 		da.recompose();
 		da.repaint();
-		
-		// Sets the state of any menus
-		//this.getMenuMesh().setEnabled(true);
-		//this.getMenuNode().setEnabled(false);
-		//this.getMenuElement().setEnabled(false);
-		
+
 		this.repaint();	
 	}
 		

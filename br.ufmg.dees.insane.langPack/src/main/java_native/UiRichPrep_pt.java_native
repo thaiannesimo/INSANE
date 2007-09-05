@@ -715,6 +715,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdTransfTo_msg4", "Agora a malha pode ser editada novamente."},
 		{"cmdTransfTo_msg5", "Use o comando [ Malha >> Transformar para FEM... ]."},
 		
+		
+		// Command Divide
+		{"cmdDivide_msg1", "A aresta foi dividida em [ "},
+		{"cmdDivide_msg2", " ] partes."},
+		{"cmdDivide_msg3", " novos vértices foram inseridos sobre a aresta."},
+		
+		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 	

@@ -2,7 +2,7 @@ package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 
 import java.io.Serializable;
 
-public class HalfEdge implements Serializable{
+public class HalfEdge implements Serializable, Cloneable{
 
 	/**   */
 	private static final long serialVersionUID = 1L;
@@ -85,5 +85,22 @@ public class HalfEdge implements Serializable{
 	public void setId(String id) {
 		this.id = id;
 	}
+
+//  ****************************************************************************
 	
+	/** Clone method.*/
+	@Override
+	public Object clone() {
+		try 
+		{
+			HalfEdge newHe = (HalfEdge)super.clone();
+			return newHe;
+		}
+		catch (CloneNotSupportedException e) 
+		{
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}	
+	
+//  ****************************************************************************
 }

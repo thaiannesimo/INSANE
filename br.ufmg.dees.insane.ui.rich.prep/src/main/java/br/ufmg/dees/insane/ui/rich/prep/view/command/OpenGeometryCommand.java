@@ -148,11 +148,12 @@ public class OpenGeometryCommand implements Command {
     			ModelList.geoModelList.add(model_to_open);
     			frame.nothingToUndo();
     			frame.nothingToRedo();	
-    			frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());
-    			//frame.getStatusBar().addText("File open:  " + model_to_open.getPath());
     			
     			newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getLimitsInitial());
     			newIntFrame.getView().getDrawingArea().setZoom(newIntFrame.getView().getViewState().getLimitsInitial());
+    			newIntFrame.getView().getDrawingArea().repaint();
+    		
+    			frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());
     		}
     		else
     		{

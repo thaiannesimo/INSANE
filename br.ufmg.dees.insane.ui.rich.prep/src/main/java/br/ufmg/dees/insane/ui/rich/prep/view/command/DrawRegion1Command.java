@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
@@ -39,7 +40,6 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.StatusBar;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
@@ -54,10 +54,10 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 11/04/2007
- * @version 14/05/2007
+ * @version 11/08/2007
  */
-@SuppressWarnings("unused")
-public class DrawRegionNewCommand implements Command, Cloneable {
+
+public class DrawRegion1Command implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
@@ -66,7 +66,6 @@ public class DrawRegionNewCommand implements Command, Cloneable {
     private LinkedList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     private LinkedList<HalfEdge> heList;
-    private StatusBar DesktopTextArea;
     private DrawingArea da;
 	private HalfEdgePrepModel modelHE;
 	private Boolean edgesConected;
@@ -77,7 +76,7 @@ public class DrawRegionNewCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** The defalut Constructor */
-    public DrawRegionNewCommand(InternalInterfacePrep parent)
+    public DrawRegion1Command(InternalInterfacePrep parent)
     {
         this.intFrame = parent;   
     } 
@@ -111,8 +110,8 @@ public class DrawRegionNewCommand implements Command, Cloneable {
     		}
     		else
     		{
-            	String msg = "The selection don't define a closed polygon. You must" +
-            	           "\nselect the edges in sequence (Clockwise or Counterclockwise).";
+            	String msg = bundle.getString("cmdFace_msg3") + "\n" + 
+            	             bundle.getString("cmdFace_msg4");
             	this.printMessage(msg);
                 controller.unSelectAll();
                 da.repaint();
@@ -120,12 +119,13 @@ public class DrawRegionNewCommand implements Command, Cloneable {
     	}
     	else
     	{
-        	String msg = "You must select at least 3 edges.";
+        	String msg = bundle.getString("cmdFace_msg5");
         	this.printMessage(msg);
         	controller.unSelectAll();
         	da.repaint();
     	}
-    }  
+    } 
+
     
 //  ****************************************************************************
     
@@ -162,18 +162,12 @@ public class DrawRegionNewCommand implements Command, Cloneable {
 		{
 			if ((edLastVi.equals(edLast2Vi)) || (edLastVf.equals(edLast2Vi)) ||
 				(edLastVi.equals(edLast2Vf)) || (edLastVf.equals(edLast2Vf)))
-			{
-				closedPolygon = true;
-			}
+			{ closedPolygon = true; }
 			else
-			{
-				closedPolygon = false;
-			}	
+			{ closedPolygon = false; }	
 		}
 		else
-		{
-			closedPolygon = false;
-		}
+		{ closedPolygon = false; }
 		
 		return edgeList;
     }
@@ -212,8 +206,8 @@ public class DrawRegionNewCommand implements Command, Cloneable {
 		}
 		else
 		{
-        	String msg = "The selection don't define a closed polygon. You must" +
-	           "\nselect the edges in sequence (Clockwise or Counterclockwise).";
+        	String msg = bundle.getString("cmdFace_msg3") + "\n" + 
+            bundle.getString("cmdFace_msg4");
         	this.printMessage(msg);
         	controller.unSelectAll();
         	da.repaint();
@@ -243,28 +237,40 @@ public class DrawRegionNewCommand implements Command, Cloneable {
 			
 			if (vi.equals(vLast))
 			{
-				if(!vertexList.contains(vLast)) { vertexList.add(vLast); }
+				if(!vertexList.contains(vLast))
+				{
+					vertexList.add(vLast);
+				}
 				vertexList.add(vf);
 				vFirst = vi;
 				vLast = vf;
 			}
 			else if (vf.equals(vLast))
 			{
-				if(!vertexList.contains(vLast)) { vertexList.add(vLast); }
+				if(!vertexList.contains(vLast))
+				{					
+					vertexList.add(vLast);
+				}
 				vertexList.add(vi);
 				vFirst = vf;
 				vLast = vi;
 			}
 			else if (vi.equals(vFirst))
 			{
-				if(!vertexList.contains(vFirst)) { vertexList.add(vFirst); }
+				if(!vertexList.contains(vFirst))
+				{					
+					vertexList.add(vFirst);
+				}
 				vertexList.add(vf);
 				vFirst = vi;
 				vLast = vf;
 			}
 			else if (vf.equals(vFirst))
 			{
-				if(!vertexList.contains(vFirst)) { vertexList.add(vFirst); }
+				if(!vertexList.contains(vFirst))
+				{					
+					vertexList.add(vFirst);	
+				}
 				vertexList.add(vi);
 				vFirst = vf;
 				vLast = vi;
@@ -279,9 +285,6 @@ public class DrawRegionNewCommand implements Command, Cloneable {
 		{
 			vertexList.add(vertexList.get(0));
 		}
-		
-        //for (int i=0; i<vertexList.size(); i++) 
-		//{ System.out.println("Vertex sequence: " + vertexList.get(i).getId()); }
 
 		return vertexList;
 	}
@@ -293,6 +296,7 @@ public class DrawRegionNewCommand implements Command, Cloneable {
 	{
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+		LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
 		Vertex vI, vF;
 		Edge edge;
 		Vertex v1, v2, v3;
@@ -304,92 +308,64 @@ public class DrawRegionNewCommand implements Command, Cloneable {
 		
 		deter = ComputationalGeometry.crossProduct(v1,v2,v3);
 		
-		for (int i=0; i<edgeList.size(); i++)
-		{
-			edge = edgeList.get(i);
-			heL = edge.getLeftHalfEdge();
-			heR = edge.getRightHalfEdge();
+		
+		for (int i=0; i<vertexList.size()-1; i++)
+		{	
+			vI 	 = vertexList.get(i);
+			vF   = vertexList.get(i+1);
 			
-			vI = vertexList.get(i);
-			if (i == edgeList.size()-1) { vF = vertexList.get(0); }
-			else { vF = vertexList.get(i+1); }
-				
-			if (deter > 0)
+			// Pesquisa qual aresta possui os v�rtices vI e VF
+			for (int j=0; j<edgeList.size(); j++)
 			{
-				//if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF))
-				//{ heList.add(heL); }
-
-				if ( edge.getVStart().equals(vI) )
-				{ heList.add(heR); }
-				
-				if ( edge.getVStart().equals(vF) )
-				{ heList.add(heL); }
-				
-				if ( edge.getVEnd().equals(vI) )
-				{ heList.add(heL); }
-				
-				if ( edge.getVEnd().equals(vF) )
-				{ heList.add(heR); }
+				edge = edgeList.get(j);
+				heL = edge.getLeftHalfEdge();
+				heR = edge.getRightHalfEdge();
+				if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || 
+					 edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
+				{
+					if (deter >= 0)
+					{
+						if (heL.getVertex().equals(vI))
+						{ heListTemp.add(heL); }
+						else
+						{ heListTemp.add(heR); }
+					}
+					else
+					{
+						if (heL.getVertex().equals(vI))
+							{ heListTemp.add(heR); }
+						else
+							{ heListTemp.add(heL); }	
+					}
+				}				
 			}
-			else
-			{
-				//if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF))
-				//{ heList.add(heR); }
-
-				if ( edge.getVStart().equals(vI) )
-				{ heList.add(heL); }
-				
-				if ( edge.getVStart().equals(vF) )
-				{ heList.add(heR); }
-				
-				if ( edge.getVEnd().equals(vI) )
-				{ heList.add(heR); }
-				
-				if ( edge.getVEnd().equals(vF) )
-				{ heList.add(heR); }
-			}
-
 		}
 		
-		System.out.println("----------");
-		System.out.print("HE sequence: " + heList.get(0).getId());
-        for (int i=0; i<edgeList.size(); i++) 
-		{ System.out.print("   | " + heList.get(i).getId()); }
-			
-		//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-			
-			
-//		for (int i=0; i<vertexList.size()-1; i++)
-//		{
-//			vI 	 = vertexList.get(i);
-//			vF   = vertexList.get(i+1);
-//			for (int j=0; j<edgeList.size(); j++)
-//			{
-//				edge = edgeList.get(j);
-//				heL = edge.getLeftHalfEdge();
-//				heR = edge.getRightHalfEdge();
-//				if ( edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI) )
-//				{
-//					if (deter > 0)
-//					{
-//						if (heL.getVertex().equals(vI))
-//						{ heList.add(heL); }
-//						else
-//						{ heList.add(heR); }
-//					}
-//					else
-//					{
-//						if (heL.getVertex().equals(vI))
-//							{ heList.add(heR); }
-//						else
-//							{ heList.add(heL); }	
-//					}
-//				}				
-//			}
-//		}
-	
+		if (deter >= 0)
+		{
+			System.out.print("Deter >= 0 ");
+			heList = heListTemp;
+		}
+		else
+		{
+			System.out.print("Deter < 0 ");
+			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
+			while(itr.hasNext())
+			{
+				heList.add(itr.next());
+			}
+		}
+		
+		System.out.println();
+		System.out.print("half-Edge list: ");
+		for (int i=0; i<heList.size(); i++)
+		{
+			System.out.print(" | " + heList.get(i).getId() + "(" + heList.get(i).getVertex().getId() + ")" );
+		}
+		System.out.println();
+		
 		return heList;
-	}	
+	}		
 	
 //  ****************************************************************************
 	
@@ -461,7 +437,7 @@ public class DrawRegionNewCommand implements Command, Cloneable {
 	@Override
 	public Object clone() {
         try {
-        	DrawRegionNewCommand cmd = (DrawRegionNewCommand)super.clone();
+        	DrawRegion1Command cmd = (DrawRegion1Command)super.clone();
             return cmd;
         } catch (CloneNotSupportedException e) {
             throw new Error("Clonning ERROR - This should never happen!");
