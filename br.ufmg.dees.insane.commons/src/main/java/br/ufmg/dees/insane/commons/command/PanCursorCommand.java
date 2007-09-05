@@ -38,42 +38,38 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * @version 15/05/2007
  */
 public class PanCursorCommand implements Command{
-	
-	private InternalInterface intFrame;
-	
-// ****************************************************************************
-	
-	/** This constructor receives a desktop */
-	public PanCursorCommand(InternalInterface parent){
-		this.intFrame = parent;
-	}
-	
-// ****************************************************************************
-	
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add lines.
-	 */
-	public void execute(){
-		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanCloseCursor.gif"));
-		try{
-			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, intFrame.getView().getDrawingArea().getLocation(), new String()));
-		}catch(IndexOutOfBoundsException obe){
-			System.out.println(obe.toString());
-		}
-	}
-	
-// ****************************************************************************
-	
-	/** Impossible to undo - not implemented. */
-	public void undo(){
-	}
-	
-// ****************************************************************************
-	
-	/** Impossible to redo - not implemented. */
-	public void redo(){
-	}
-	
-// ****************************************************************************
+
+    private InternalInterface intFrame;
+
+//  ****************************************************************************
+
+    /** This constructor receives a desktop */
+    public PanCursorCommand(InternalInterface parent){
+	this.intFrame = parent;
+    }
+
+//  ****************************************************************************
+
+    /**
+     * The execute method.<br>
+     * Prepares the Interface to receive data to add lines.
+     */
+    public void execute(){
+	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanCloseCursor.gif"));
+	intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img,intFrame.getView().getDrawingArea().getLocation(), new String()));
+    }
+
+//  ****************************************************************************
+
+    /** Impossible to undo - not implemented. */
+    public void undo(){
+    }
+
+//  ****************************************************************************
+
+    /** Impossible to redo - not implemented. */
+    public void redo(){
+    }
+
+//  ****************************************************************************
 }

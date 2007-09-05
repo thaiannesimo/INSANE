@@ -54,7 +54,9 @@ import javax.swing.JComponent;
  * @since January 2004
  */
 public abstract class PrintableGridCanvas extends JComponent implements
-        Printable, MouseListener, MouseMotionListener, MouseWheelListener {
+Printable, MouseListener, MouseMotionListener, MouseWheelListener {
+
+    protected IView view;
 
     private Transform transform = new Transform();
 
@@ -81,28 +83,28 @@ public abstract class PrintableGridCanvas extends JComponent implements
     private boolean firstZoom = true;
 
     protected boolean drawRect = false;
-    
+
     // *****************************************************************************
 
     /** The constructor method */
     public PrintableGridCanvas() {
-        this.addMouseListener(this);
-        this.addMouseWheelListener(this);
-        this.addMouseMotionListener(this);
-        this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
+	this.addMouseListener(this);
+	this.addMouseWheelListener(this);
+	this.addMouseMotionListener(this);
+	this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
     }
 
     // *****************************************************************************
 
     public void setPrecision(int precision) {
-        transform.setPrecision(precision);
-        this.recompose();
+	transform.setPrecision(precision);
+	this.recompose();
     }
 
     // *****************************************************************************
 
     public int getPrecision() {
-        return transform.getPrecision();
+	return transform.getPrecision();
     }
 
     // *****************************************************************************
@@ -118,202 +120,283 @@ public abstract class PrintableGridCanvas extends JComponent implements
 
     public void setZoom(Rectangle2D rec) {
 
-        if (firstZoom) {
-            zoom[0] = rec.getX();
-            zoom[1] = rec.getY();
-            zoom[2] = rec.getWidth();
-            zoom[3] = rec.getHeight();
-            for (int i = 1; i < 9; i++) {
-                for (int j = 31; j > 3; j--) {
-                    zoom[j] = zoom[j - 4];
-                }
-            }
-            firstZoom = false;
-        }
+	if (firstZoom) {
+	    zoom[0] = rec.getX();
+	    zoom[1] = rec.getY();
+	    zoom[2] = rec.getWidth();
+	    zoom[3] = rec.getHeight();
+	    for (int i = 1; i < 9; i++) {
+		for (int j = 31; j > 3; j--) {
+		    zoom[j] = zoom[j - 4];
+		}
+	    }
+	    firstZoom = false;
+	}
 
-        for (int i = 31; i > 3; i--) {
-            zoom[i] = zoom[i - 4];
-        }
-        zoom[0] = rec.getX();
-        zoom[1] = rec.getY();
-        zoom[2] = rec.getWidth();
-        zoom[3] = rec.getHeight();
+	for (int i = 31; i > 3; i--) {
+	    zoom[i] = zoom[i - 4];
+	}
+	zoom[0] = rec.getX();
+	zoom[1] = rec.getY();
+	zoom[2] = rec.getWidth();
+	zoom[3] = rec.getHeight();
 
-        transform.setLimits(rec);
+	transform.setLimits(rec);
 
-        this.recompose();
+	this.recompose();
 
     }
 
     // *****************************************************************************
 
     public Rectangle2D getCurrentZoom() {
-        return transform.getLimits();
+	return transform.getLimits();
     }
 
     // *****************************************************************************
 
     public void lastZoom() {
-        for (int i = 0; i < 28; i++) {
-            zoom[i] = zoom[i + 4];
-        }
-        Rectangle2D rec = new Rectangle2D.Double(zoom[0], zoom[1], zoom[2],
-                zoom[3]);
-        transform.setLimits(rec);
-        this.recompose();
+	for (int i = 0; i < 28; i++) {
+	    zoom[i] = zoom[i + 4];
+	}
+	Rectangle2D rec = new Rectangle2D.Double(zoom[0], zoom[1], zoom[2],
+		zoom[3]);
+	transform.setLimits(rec);
+	this.recompose();
     }
 
     // *****************************************************************************
 
     public void setGrid(boolean gd) {
-        grid = gd;
-        this.repaint();
+	grid = gd;
+	this.repaint();
     }
 
     // *****************************************************************************
 
     public boolean isGridOn() {
-        return grid;
+	return grid;
     }
 
     // *****************************************************************************
 
     public void setGridColor(Color c) {
-        gridColor = c;
+	gridColor = c;
     }
 
     // *****************************************************************************
 
     public Color getGridColor() {
-        return gridColor;
+	return gridColor;
     }
 
     // *****************************************************************************
 
     public void setGridIncs(double x, double y) {
-        gridIncX = x;
-        gridIncY = y;
+	gridIncX = x;
+	gridIncY = y;
     }
 
     // *****************************************************************************
 
     public void setSnap(boolean snap) {
-        this.snap = snap;
+	this.snap = snap;
     }
 
     // *****************************************************************************
 
     public boolean isSnapOn() {
-        return snap;
+	return snap;
     }
 
     // *****************************************************************************
 
     public BufferedImage getImage() {
-        BufferedImage image = new BufferedImage(getBounds().width,
-                getBounds().height, BufferedImage.TYPE_INT_RGB);
-        try {
-            Graphics g = image.getGraphics();
-            g.setClip(0, 0, image.getWidth(), image.getHeight());
-            set = false;
-            transform.setView(g.getClipBounds());
-            this.recompose();
-            this.paintComponent(g);
-            set = true;
-        }
-        catch (Exception exc) {
-            exc.printStackTrace();
-        }
-        return image;
+	BufferedImage image = new BufferedImage(getBounds().width,
+		getBounds().height, BufferedImage.TYPE_INT_RGB);
+	try {
+	    Graphics g = image.getGraphics();
+	    g.setClip(0, 0, image.getWidth(), image.getHeight());
+	    set = false;
+	    transform.setView(g.getClipBounds());
+	    this.recompose();
+	    this.paintComponent(g);
+	    set = true;
+	}
+	catch (Exception exc) {
+	    exc.printStackTrace();
+	}
+	return image;
     }
 
     // *****************************************************************************
 
     public int print(Graphics g, PageFormat pf, int pageIndex) {
 
-        if (pageIndex == 0) {
-            Graphics2D g2d = (Graphics2D) g;
-            g2d.translate(pf.getImageableX(), pf.getImageableY());
-            set = false;
-            transform.setView(g2d.getClipBounds());
-            this.recompose();
-            this.paintComponent(g2d);
-            set = true;
-            return Printable.PAGE_EXISTS;
-        }
-        else {
-            return Printable.NO_SUCH_PAGE;
-        }
+	if (pageIndex == 0) {
+	    Graphics2D g2d = (Graphics2D) g;
+	    g2d.translate(pf.getImageableX(), pf.getImageableY());
+	    set = false;
+	    transform.setView(g2d.getClipBounds());
+	    this.recompose();
+	    this.paintComponent(g2d);
+	    set = true;
+	    return Printable.PAGE_EXISTS;
+	}
+	else {
+	    return Printable.NO_SUCH_PAGE;
+	}
     }
 
     // *****************************************************************************
 
     @Override
-	public void paintComponent(Graphics g) {
+    public void paintComponent(Graphics g) {
 
-        Graphics2D g2 = (Graphics2D) g;
+	Graphics2D g2 = (Graphics2D) g;
 
-        if (set) {
-            if ((this.getBounds().width != transform.getView().width)
-                    || (this.getBounds().height != transform.getView().height)) {
+	if (set) {
+	    if ((this.getBounds().width != transform.getView().width)
+		    || (this.getBounds().height != transform.getView().height)) {
 
-                transform.setView(this.getBounds());
-                this.recompose();
-            }
-        }
+		transform.setView(this.getBounds());
+		this.recompose();
+	    }
+	}
 
-        g2.setColor(this.getBackground());
-        g2.fill(g2.getClipBounds());
+	g2.setColor(this.getBackground());
+	g2.fill(g2.getClipBounds());
 
-        RenderingHints qualityHints = new RenderingHints(
-                RenderingHints.KEY_ANTIALIASING,
-                RenderingHints.VALUE_ANTIALIAS_ON);
-        qualityHints.put(RenderingHints.KEY_RENDERING,
-                RenderingHints.VALUE_RENDER_QUALITY);
-        g2.setRenderingHints(qualityHints);
+	RenderingHints qualityHints = new RenderingHints(
+		RenderingHints.KEY_ANTIALIASING,
+		RenderingHints.VALUE_ANTIALIAS_ON);
+	qualityHints.put(RenderingHints.KEY_RENDERING,
+		RenderingHints.VALUE_RENDER_QUALITY);
+	g2.setRenderingHints(qualityHints);
 
-        g2.setColor(gridColor);
+	g2.setColor(gridColor);
 
-        g2.setStroke(new BasicStroke(0.0f, BasicStroke.CAP_ROUND,
-                BasicStroke.JOIN_ROUND));
+	g2.setStroke(new BasicStroke(0.0f, BasicStroke.CAP_ROUND,
+		BasicStroke.JOIN_ROUND));
 
-        if (grid) {
+	//GeometricTransformation geoTransform = ((ViewState)this.view.getViewState()).getGeoTransform();
 
-            Rectangle2D r = transform.getView();
+	if (grid) {
 
-            Point2D xy = getWorldPoint(new Point((int) r.getX(), (int) r.getY()));
-            Point2D wh = getWorldPoint(new Point((int) r.getWidth(), (int) r
-                    .getHeight()));
-            Rectangle2D.Double r2 = new Rectangle2D.Double(xy.getX(),
-                    xy.getY(), wh.getX(), wh.getY());
+	    Rectangle2D r = transform.getView();
 
-            for (int i = (int) (r2.getX() / gridIncX); i <= (int) (r2
-                    .getWidth() / gridIncX); i++) {
+	    Point2D xy = getWorldPoint(new Point((int) r.getX(), (int) r.getY()));
+	    Point2D wh = getWorldPoint(new Point((int) r.getWidth(), (int) r
+		    .getHeight()));
+	    Rectangle2D.Double r2 = new Rectangle2D.Double(xy.getX(),
+		    xy.getY(), wh.getX(), wh.getY());
 
-                Point p1 = getViewPoint(new Point2D.Double(gridIncX * i, r2
-                        .getY()));
-                Point p2 = getViewPoint(new Point2D.Double(gridIncX * i, r2
-                        .getHeight()));
-                g2.drawLine(p1.x, p1.y, p2.x, p2.y);
+	    for (int i = (int) (r2.getX() / gridIncX); i <= (int) (r2
+		    .getWidth() / gridIncX); i++) {
 
-            }
 
-            for (int i = (int) (r2.getHeight() / gridIncY); i <= (int) (r2
-                    .getY() / gridIncY); i++) {
 
-                Point p1 = getViewPoint(new Point2D.Double(r2.getX(), gridIncY
-                        * i));
-                Point p2 = getViewPoint(new Point2D.Double(r2.getWidth(),
-                        gridIncY * i));
-                g2.drawLine(p1.x, p1.y, p2.x, p2.y);
-            }
+//		IMatrix mg = geoTransform.getMatrix();
+//
+//
+//
+//		IMatrix gpt = new IMatrix(1, 4);
+//		gpt.setElement(0, 0, new Point2D.Double(gridIncX * i, r2
+//			.getY()).x);
+//		gpt.setElement(0, 1, new Point2D.Double(gridIncX * i, r2
+//			.getY()).y);
+//		gpt.setElement(0, 2, 0);
+//		gpt.setElement(0, 3, 1);
+//		gpt.mul(mg);
+//		double xgp = gpt.getElement(0, 0);
+//		double ygp = gpt.getElement(0, 1);
+//		double zgp = gpt.getElement(0, 2);
+//		IPoint3d aux1 = new IPoint3d(xgp,ygp,zgp);
+//
+//
+//		gpt = new IMatrix(1, 4);
+//		gpt.setElement(0, 0, new Point2D.Double(gridIncX * i, r2
+//			.getHeight()).x);
+//		gpt.setElement(0, 1, new Point2D.Double(gridIncX * i, r2
+//			.getHeight()).y);
+//		gpt.setElement(0, 2, 0);
+//		gpt.setElement(0, 3, 1);
+//		gpt.mul(mg);
+//		xgp = gpt.getElement(0, 0);
+//		ygp = gpt.getElement(0, 1);
+//		zgp = gpt.getElement(0, 2);
+//		IPoint3d aux2 = new IPoint3d(xgp,ygp,zgp);
+//
+//		Point p1 = getViewPoint(new Point2D.Double(aux1.x,aux1.y));
+//		Point p2 = getViewPoint(new Point2D.Double(aux2.x,aux2.y));
 
-        }
 
-        if (snap && drawRect) {
-            g2.setColor(Color.red);
-            g2.drawRect(viewPoint.x - 5, viewPoint.y - 5, 10, 10);
-        }
+		Point p1 = getViewPoint(new Point2D.Double(gridIncX * i, r2
+		.getY()));
+		Point p2 = getViewPoint(new Point2D.Double(gridIncX * i, r2
+		.getHeight()));
+		g2.drawLine(p1.x, p1.y, p2.x, p2.y);
+
+	    }
+
+	    for (int i = (int) (r2.getHeight() / gridIncY); i <= (int) (r2
+		    .getY() / gridIncY); i++) {
+
+		
+//		
+//		
+//		IMatrix mg = geoTransform.getMatrix();
+//
+//
+//
+//		IMatrix gpt = new IMatrix(1, 4);
+//		gpt.setElement(0, 0,new Point2D.Double(r2.getX(), gridIncY
+//			* i).x);
+//		gpt.setElement(0, 1,new Point2D.Double(r2.getX(), gridIncY
+//			* i).y);
+//		gpt.setElement(0, 2, 0);
+//		gpt.setElement(0, 3, 1);
+//		gpt.mul(mg);
+//		double xgp = gpt.getElement(0, 0);
+//		double ygp = gpt.getElement(0, 1);
+//		double zgp = gpt.getElement(0, 2);
+//		IPoint3d aux1 = new IPoint3d(xgp,ygp,zgp);
+//
+//
+//		gpt = new IMatrix(1, 4);
+//		gpt.setElement(0, 0, new Point2D.Double(r2.getWidth(),
+//			gridIncY * i).x);
+//		gpt.setElement(0, 1,new Point2D.Double(r2.getWidth(),
+//			gridIncY * i).y);
+//		gpt.setElement(0, 2, 0);
+//		gpt.setElement(0, 3, 1);
+//		gpt.mul(mg);
+//		xgp = gpt.getElement(0, 0);
+//		ygp = gpt.getElement(0, 1);
+//		zgp = gpt.getElement(0, 2);
+//		IPoint3d aux2 = new IPoint3d(xgp,ygp,zgp);
+//
+//		Point p1 = getViewPoint(new Point2D.Double(aux1.x,aux1.y));
+//		Point p2 = getViewPoint(new Point2D.Double(aux2.x,aux2.y));
+		
+		
+		
+		
+		
+		
+		Point p1 = getViewPoint(new Point2D.Double(r2.getX(), gridIncY
+			* i));
+		Point p2 = getViewPoint(new Point2D.Double(r2.getWidth(),
+			gridIncY * i));
+		g2.drawLine(p1.x, p1.y, p2.x, p2.y);
+	    }
+
+	}
+
+	if (snap && drawRect) {
+	    g2.setColor(Color.red);
+	    g2.drawRect(viewPoint.x - 5, viewPoint.y - 5, 10, 10);
+	}
     }
 
     // *****************************************************************************
@@ -322,7 +405,7 @@ public abstract class PrintableGridCanvas extends JComponent implements
      * Returns the current mouse position in device coordinates.
      */
     public Point getViewPoint() {
-        return viewPoint;
+	return viewPoint;
     }
 
     // *****************************************************************************
@@ -331,7 +414,7 @@ public abstract class PrintableGridCanvas extends JComponent implements
      * Returns the device coordinates of a given user point
      */
     public Point getViewPoint(Point2D p) {
-        return transform.toView(p);
+	return transform.toView(p);
     }
 
     // *****************************************************************************
@@ -340,8 +423,8 @@ public abstract class PrintableGridCanvas extends JComponent implements
      * Returns the device coordinates of a given user point
      */
     public Point getViewPoint(double x, double y) {
-        Point2D.Double p = new Point2D.Double(x, y);
-        return transform.toView(p);
+	Point2D.Double p = new Point2D.Double(x, y);
+	return transform.toView(p);
     }
 
     // *****************************************************************************
@@ -350,7 +433,7 @@ public abstract class PrintableGridCanvas extends JComponent implements
      * Returns the mouse current position in user coordinates.
      */
     public Point2D getWorldPoint() {
-        return worldPoint;
+	return worldPoint;
     }
 
     // *****************************************************************************
@@ -359,22 +442,22 @@ public abstract class PrintableGridCanvas extends JComponent implements
      * Returns the user coordinates of a given device point.
      */
     public Point2D getWorldPoint(Point p) {
-        return transform.toWorld(p);
+	return transform.toWorld(p);
     }
 
     // *****************************************************************************
 
     private void setPoints(Point p) {
-        viewPoint = p;
-        worldPoint = transform.toWorld(p);
-        if (snap) {
-            worldPoint = snap(worldPoint);
-            viewPoint = getViewPoint(worldPoint);
-            if (!worldPoint.equals(lastWorldPoint)) {
-                this.repaint();
-            }
-            lastWorldPoint = worldPoint;
-        }
+	viewPoint = p;
+	worldPoint = transform.toWorld(p);
+	if (snap) {
+	    worldPoint = snap(worldPoint);
+	    viewPoint = getViewPoint(worldPoint);
+	    if (!worldPoint.equals(lastWorldPoint)) {
+		this.repaint();
+	    }
+	    lastWorldPoint = worldPoint;
+	}
     }
 
     // *****************************************************************************
@@ -384,19 +467,19 @@ public abstract class PrintableGridCanvas extends JComponent implements
      */
     protected Point2D snap(Point2D po) {
 
-        Point2D.Double p = (Point2D.Double) po;
-        Point2D.Double inc = new Point2D.Double(gridIncX, gridIncY);
+	Point2D.Double p = (Point2D.Double) po;
+	Point2D.Double inc = new Point2D.Double(gridIncX, gridIncY);
 
-        double x = p.x / inc.x;
-        double y = p.y / inc.y;
+	double x = p.x / inc.x;
+	double y = p.y / inc.y;
 
-        x = Math.round(x);
-        y = Math.round(y);
+	x = Math.round(x);
+	y = Math.round(y);
 
-        p.x = x * inc.x;
-        p.y = y * inc.y;
+	p.x = x * inc.x;
+	p.y = y * inc.y;
 
-        return p;
+	return p;
     }
 
     // *****************************************************************************
@@ -409,29 +492,29 @@ public abstract class PrintableGridCanvas extends JComponent implements
      *            The mouse event.
      */
     public void mouseMoved(MouseEvent e) {
-        Point mouse = new Point(e.getX(), e.getY());
-        this.setPoints(mouse);
+	Point mouse = new Point(e.getX(), e.getY());
+	this.setPoints(mouse);
     }
-    
+
 //  *****************************************************************************
-    
+
     public void setDistort(boolean dist) {
-        transform.setDistort(dist);
-		this.recompose();
+	transform.setDistort(dist);
+	this.recompose();
     }
-    
-//*****************************************************************************
-	
+
+//  *****************************************************************************
+
     public boolean isDistortOn() {
-        return transform.isDistortOn();
+	return transform.isDistortOn();
     }
-    
-//*****************************************************************************
+
+//  *****************************************************************************
 
     public Rectangle getView(){
-    	return this.transform.getView();
+	return this.transform.getView();
     }
-    
-    
+
+
 //  *****************************************************************************
 }

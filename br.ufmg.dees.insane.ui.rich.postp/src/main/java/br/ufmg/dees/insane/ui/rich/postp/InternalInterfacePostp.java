@@ -376,7 +376,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 		this.view.getController().compose();
 		this.view.getController().fit();
 	}
-	
+	 
 	public synchronized void setStep(StepPostp stepPostp){
 		parser = new ParserHalfEdge((StepPostp)stepPostp);
 		this.stepPostp = (StepPostp)stepPostp;

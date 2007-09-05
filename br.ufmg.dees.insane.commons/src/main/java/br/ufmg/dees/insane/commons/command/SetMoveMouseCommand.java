@@ -39,46 +39,47 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * @version 15/05/2007
  */
 public class SetMoveMouseCommand implements Command{
-	
-	private InternalInterface intFrame;
-	
-// ****************************************************************************
-	
-	/** This constructor receives a desktop */
-	public SetMoveMouseCommand(InternalInterface parent){
-		this.intFrame = parent;
+
+    private InternalInterface intFrame;
+
+//  ****************************************************************************
+
+    /** This constructor receives a desktop */
+    public SetMoveMouseCommand(InternalInterface parent){
+	this.intFrame = parent;
+    }
+
+//  ****************************************************************************
+
+    /**
+     * The execute method.<br>
+     * Prepares the Interface to receive data to add lines.
+     */
+    public void execute(){
+	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
+	try{
+	    intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+	}catch(IndexOutOfBoundsException obe){
+	    System.out.println(obe.toString());
 	}
-	
-// ****************************************************************************
-	
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add lines.
-	 */
-	public void execute(){
-		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
-		try{
-			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-		}catch(IndexOutOfBoundsException obe){
-			System.out.println(obe.toString());
-		}
-		intFrame.getView().getDrawingArea().setPressedCommand(new PanCursorCommand(intFrame));
-		intFrame.getView().getDrawingArea().setDraggedCommand(new MoveMouseCommand(intFrame));
-		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommand(intFrame));
-		rlsCmd.execute();
-	}
-	
-// ****************************************************************************
-	
-	/** Impossible to undo - not implemented. */
-	public void undo(){
-	}
-	
-// ****************************************************************************
-	
-	/** Impossible to redo - not implemented. */
-	public void redo(){
-	}
-	
-// ****************************************************************************
+	intFrame.getView().getDrawingArea().setPressedCommand(new PanCursorCommand(intFrame));
+	intFrame.getView().getDrawingArea().setDraggedCommand(new MoveMouseCommand(intFrame));
+	intFrame.getView().getDrawingArea().setMouseReleasedCmd(new SetMoveMouseCommand(intFrame));
+	SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommand(intFrame));
+	rlsCmd.execute();
+    }
+
+//  ****************************************************************************
+
+    /** Impossible to undo - not implemented. */
+    public void undo(){
+    }
+
+//  ****************************************************************************
+
+    /** Impossible to redo - not implemented. */
+    public void redo(){
+    }
+
+//  ****************************************************************************
 }

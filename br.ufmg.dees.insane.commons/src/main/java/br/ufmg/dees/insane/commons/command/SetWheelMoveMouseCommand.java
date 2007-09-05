@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
-// ********************************************************************************************************
+//********************************************************************************************************
 
 /**
  * Command which prepares the Interface to receive data to add lines.
@@ -37,42 +37,43 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * @version 15/05/2007
  */
 public class SetWheelMoveMouseCommand implements Command{
-	
-	private InternalInterface intFrame;
-	
-// ********************************************************************************************************
-	
-	/** This constructor receives a desktop */
-	public SetWheelMoveMouseCommand(InternalInterface parent){
-		this.intFrame = parent;
-		parent.getView().getDrawingArea().setCursor();
-	}
-	
-// ********************************************************************************************************
-	
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add lines.
-	 */
-	public void execute(){
-		intFrame.getView().getDrawingArea().setWheelMousePressedCommand(new PanCursorCommand(intFrame));
-		intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame));
-		intFrame.getView().getDrawingArea().setMouseWheelReleasedCmd(new SetWheelMoveMouseCommand(intFrame));
-		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetWheelMoveMouseCommand(intFrame));
-		rlsCmd.execute();
-	}
-	
-// ********************************************************************************************************
-	
-	/** Impossible to undo - not implemented. */
-	public void undo(){
-	}
-	
-// ********************************************************************************************************
-	
-	/** Impossible to redo - not implemented. */
-	public void redo(){
-	}
-	
-// ********************************************************************************************************
+
+    private InternalInterface intFrame;
+
+//  ********************************************************************************************************
+
+    /** This constructor receives a desktop */
+    public SetWheelMoveMouseCommand(InternalInterface parent){
+	this.intFrame = parent;
+	parent.getView().getDrawingArea().setCursor();
+    }
+
+//  ********************************************************************************************************
+
+    /**
+     * The execute method.<br>
+     * Prepares the Interface to receive data to add lines.
+     */
+    public void execute(){
+	intFrame.getView().getDrawingArea().removeAllCommands();
+	//intFrame.getView().getDrawingArea().setWheelMousePressedCommand(new PanCursorCommand(intFrame));
+	intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame));
+	intFrame.getView().getDrawingArea().setMouseWheelReleasedCmd(new SetWheelMoveMouseCommand(intFrame));
+	SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetWheelMoveMouseCommand(intFrame));
+	rlsCmd.execute();
+    }
+
+//  ********************************************************************************************************
+
+    /** Impossible to undo - not implemented. */
+    public void undo(){
+    }
+
+//  ********************************************************************************************************
+
+    /** Impossible to redo - not implemented. */
+    public void redo(){
+    }
+
+//  ********************************************************************************************************
 }

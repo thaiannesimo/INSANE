@@ -35,41 +35,41 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * @version 15/05/2007
  */
 public class SetRelasedMouseCommand implements Command{
-	
-	private InternalInterface intFrame;
-	private Command cmd;
-	
-// ****************************************************************************
-	
-	/** This constructor receives a desktop */
-	public SetRelasedMouseCommand(InternalInterface parent, Command cmd){
-		this.intFrame = parent;
-		this.cmd = cmd;
-	}
-	
-// ****************************************************************************
-	
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add lines.
-	 */
-	public void execute(){
-		intFrame.getView().getDrawingArea().setReleasedCommand(cmd);
-		intFrame.getView().getViewState().setInAction(false);
-		intFrame.getView().getDrawingArea().repaint();
-	}
-	
-// ****************************************************************************
-	
-	/** Impossible to undo - not implemented. */
-	public void undo(){
-	}
-	
-// ****************************************************************************
-	
-	/** Impossible to redo - not implemented. */
-	public void redo(){
-	}
-	
-// ****************************************************************************
+
+    private InternalInterface intFrame;
+    private Command cmd;
+
+//  ****************************************************************************
+
+    /** This constructor receives a desktop */
+    public SetRelasedMouseCommand(InternalInterface parent, Command cmd){
+	this.intFrame = parent;
+	this.cmd = cmd;
+    }
+
+//  ****************************************************************************
+
+    /**
+     * The execute method.<br>
+     * Prepares the Interface to receive data to add lines.
+     */
+    public void execute(){
+	intFrame.getView().getDrawingArea().setReleasedCommand(cmd);
+	intFrame.getView().getViewState().setInAction(false);
+	intFrame.getView().getDrawingArea().repaint();
+    }
+
+//  ****************************************************************************
+
+    /** Impossible to undo - not implemented. */
+    public void undo(){
+    }
+
+//  ****************************************************************************
+
+    /** Impossible to redo - not implemented. */
+    public void redo(){
+    }
+
+//  ****************************************************************************
 }
