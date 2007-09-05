@@ -259,6 +259,7 @@
     <xs:element name="NodeValues">
         <xs:complexType>
             <xs:all>
+            	<xs:element minOccurs="0" ref="Angle"/>
                 <xs:element minOccurs="0" ref="DOFLabels"/>
                 <xs:element minOccurs="0" ref="Restraints"/>
                 <xs:element minOccurs="0" ref="PreDisplacements"/>
@@ -268,6 +269,7 @@
             </xs:all>
         </xs:complexType>
     </xs:element>
+    <xs:element name="Angle" type="xs:string"/>
     <xs:element name="DOFLabels" type="xs:string"/>
     <xs:element name="Restraints" type="xs:string"/>
     <xs:element name="PreDisplacements" type="xs:string"/>

@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 *A class representing a PlaneTruss analysis model of a FrameElement.
 *
 *@author Flavio Fonseca, Roque Pitangueira
-*@since September 2003, lasst modified August 2007
+*@since September 2003, last modified August 2007
 */
 public class SpaceTruss extends FrameElmAnalysis {
 

@@ -140,13 +140,11 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.ReissnerMindlinThinPlate
 import br.ufmg.dees.insane.shape.BFS;
 import br.ufmg.dees.insane.shape.CKZ;
 import br.ufmg.dees.insane.shape.Cowper;
-import br.ufmg.dees.insane.shape.Cubic1DCart;
 import br.ufmg.dees.insane.shape.H20;
 import br.ufmg.dees.insane.shape.H8;
 import br.ufmg.dees.insane.shape.HermiteL2;
 import br.ufmg.dees.insane.shape.L2;
 import br.ufmg.dees.insane.shape.L4;
-import br.ufmg.dees.insane.shape.Linear1DCart;
 import br.ufmg.dees.insane.shape.LinearCubic1DCart;
 import br.ufmg.dees.insane.shape.MZC;
 import br.ufmg.dees.insane.shape.Q4;
@@ -716,7 +714,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 							//	read each NodeValues							
 							if (!(nodeValuesElement==null)&&(nodeValuesElement.getLocalName().trim().equals("NodeValues"))){
 								// read the nodevalues: DOFLabels Restraints PreDisplacements Coefficients 
-
+								
+								// Read "<Angle ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Angle"));
+								if (!(xmlElement==null)){
+									text = xmlElement.getText().trim();
+									node.setAngle(Double.parseDouble(text));
+								} // end of Read "<Angle ...>"
+								
 								// Read "<DOFLabels ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"DOFLabels"));
 								if (!(xmlElement==null)){
@@ -1476,25 +1481,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm.setShape(model.getShape("Cowper"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("FrameElement.Linear1DCart")) {
-							if (model.getShape("Linear1DCart") == null) {
-								shp = new Linear1DCart();
-								model.add(shp);
-							}
-							elm = new FrameElement();
-							elm.setShape(model.getShape("Linear1DCart"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("FrameElement.Cubic1DCart")) {
-							if (model.getShape("Cubic1DCart") == null) {
-								shp = new Cubic1DCart();
-								model.add(shp);
-							}
-							elm = new FrameElement();
-							elm.setShape(model.getShape("Cubic1DCart"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("FrameElement.LinearCubic1DCart")) {
+						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("FrameElement")) {
 							if (model.getShape("LinearCubic1DCart") == null) {
 								shp = new LinearCubic1DCart();
 								model.add(shp);
@@ -2505,6 +2492,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 				OMElement elmNodeValues = fac.createOMElement("NodeValues", null);
 				elmNode.addChild(elmNodeValues);
 
+				// Creating elements "Angle"
+				if (node.getAngle()!=0) {
+					OMElement elmAngle = fac.createOMElement("Angle", null);
+					elmAngle.addChild(fac.createOMText(String.valueOf(node.getAngle())));
+					elmNodeValues.addChild(elmAngle);
+				}
+				
 				// Creating elements "Labels"
 				if (node.nodeValuesContainsKey(Node.DOF_LABELS)) {
 					OMElement elmLabels = fac.createOMElement("DOFLabels", null);
@@ -2595,7 +2589,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elm = elms.next();
 				OMElement elmElement = fac.createOMElement("Element", null);
 				if (elm instanceof FrameElement) {
-					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName() + "." + elm.getShape().getClass().getSimpleName(), null);
+					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName(), null);
 				} else {
 					elmElement.addAttribute("class", "" + elm.getClass().getSuperclass().getSimpleName() + "." + elm.getClass().getSimpleName() + "." + elm.getShape().getClass().getSimpleName(), null);
 				}

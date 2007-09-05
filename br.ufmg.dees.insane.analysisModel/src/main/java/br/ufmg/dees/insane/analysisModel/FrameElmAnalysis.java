@@ -66,6 +66,24 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		return this.getInternalVariableOperator(d, d2, n, c);
 	}
 	
+	/** 
+	 * Mounts the Geometric operator matrix accordingly to the AnalysisModel.
+	 * The geometric operator is a matrix that transforms the nodal coordinates into a given point coordinates
+	 * @param n1 A IVector containing the shape functions values.
+	 * @return The Geometric operator matrix accordingly to the AnalysisModel type.
+	 */
+	public IMatrix getGeometricOperator(IVector n1) {
+		IMatrix geoOp = new IMatrix(3,6);
+		geoOp.setZero();
+		geoOp.setElement(0, 0, n1.getElement(0));
+		geoOp.setElement(1, 1, n1.getElement(0));
+		geoOp.setElement(2, 2, n1.getElement(0));
+		geoOp.setElement(0, 3, n1.getElement(3));
+		geoOp.setElement(1, 4, n1.getElement(3));
+		geoOp.setElement(2, 5, n1.getElement(3));
+		return geoOp;
+	}
+	
 	public IMatrix expandTensor(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
@@ -77,11 +95,6 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	}
 
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public IMatrix getGeometricOperator(IVector n1) {
 		// TODO Auto-generated method stub
 		return null;
 	}

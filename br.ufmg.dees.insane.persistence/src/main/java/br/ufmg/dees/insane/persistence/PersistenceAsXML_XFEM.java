@@ -169,14 +169,12 @@ import br.ufmg.dees.insane.model.xfemModel.xfemProblemDriver.CohesiveCrackProble
 import br.ufmg.dees.insane.shape.BFS;
 import br.ufmg.dees.insane.shape.CKZ;
 import br.ufmg.dees.insane.shape.Cowper;
-import br.ufmg.dees.insane.shape.Cubic1DCart;
 import br.ufmg.dees.insane.shape.H20;
 import br.ufmg.dees.insane.shape.H8;
 import br.ufmg.dees.insane.shape.HermiteL2;
 import br.ufmg.dees.insane.shape.L2;
 import br.ufmg.dees.insane.shape.L3;
 import br.ufmg.dees.insane.shape.L4;
-import br.ufmg.dees.insane.shape.Linear1DCart;
 import br.ufmg.dees.insane.shape.LinearCubic1DCart;
 import br.ufmg.dees.insane.shape.MZC;
 import br.ufmg.dees.insane.shape.Q4;
@@ -372,9 +370,11 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					ConstitutiveModel nonLinearConstModel;
 //XFEM <--
 
+					@Override
 					public void setDocumentLocator(Locator locator) {
 					}
 
+					@Override
 					public void characters(char ch[], int start, int length) {
 						this.content.append(ch, start, length);
 					}
@@ -383,6 +383,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
 					// ALL IFs OF THIS METHOD ARE ACTIVATED WHEN THE PARSER FINDS THE SPECIFIC TAG <...qname...>
 
+					@Override
 					public void startElement(String uri, String localName,
 							String qName, Attributes attributes) {
 
@@ -1065,25 +1066,8 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 								elm.setShape(model.getShape("Cowper"));
 								elm.setMyProblemDriver(model.getProblemDriver());
 							}
-							else if (attributes.getValue("class").equals("FrameElement.Linear1DCart")) {
-								if (model.getShape("Linear1DCart") == null) {
-									shp = new Linear1DCart();
-									model.add(shp);
-								}
-								elm = new FrameElement();
-								elm.setShape(model.getShape("Linear1DCart"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("FrameElement.Cubic1DCart")) {
-								if (model.getShape("Cubic1DCart") == null) {
-									shp = new Cubic1DCart();
-									model.add(shp);
-								}
-								elm = new FrameElement();
-								elm.setShape(model.getShape("Cubic1DCart"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("FrameElement.LinearCubic1DCart")) {
+							
+							else if (attributes.getValue("class").equals("FrameElement")) {
 								if (model.getShape("LinearCubic1DCart") == null) {
 									shp = new LinearCubic1DCart();
 									model.add(shp);
@@ -1189,7 +1173,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							if (attributes.getValue("class").equals("EnrichmentFunction.DiscontinuousFunction")
 									|| attributes.getValue("class").equals("DiscontinuousFunction")){
 								enrFunction = new DiscontinuousFunction();
-								((EnrichmentFunction)enrFunction).setLabel(attributes.getValue("label"));
+								(enrFunction).setLabel(attributes.getValue("label"));
 							}
 						}
 						
@@ -1213,7 +1197,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							if (attributes.getValue("class").equals("EnrichmentItem.CrackTip")
 									|| attributes.getValue("class").equals("CrackTip")){
 								enrItem = new CrackTip();
-								((EnrichmentItem)enrItem).setLabel(attributes.getValue("label"));
+								(enrItem).setLabel(attributes.getValue("label"));
 							}
 						}
 						
@@ -1230,7 +1214,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							if (attributes.getValue("class").equals("EnrichmentItem.CrackInterior")
 									|| attributes.getValue("class").equals("CrackInterior")){
 								enrItem = new CrackInterior();
-								((EnrichmentItem)enrItem).setLabel(attributes.getValue("label"));
+								(enrItem).setLabel(attributes.getValue("label"));
 							}
 						}
 						
@@ -1358,6 +1342,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
 					// ALL IFs OF THIS METHOD ARE ACTIVATED WHEN THE PARSER FIND THE
 					// SPECIFIC END TAG </qname...>
+					@Override
 					public void endElement(String uri, String localName,
 							String qName) {
 					    	
@@ -1424,7 +1409,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if ("IterativeStrategyList".equals(qName)) {
 							isVector = new IterativeStrategy[isList.size()];
 							for (int i = 0; i < isList.size(); i++) {
-								isVector[i] = (IterativeStrategy) isList.get(i);
+								isVector[i] = isList.get(i);
 							}
 							((EquilibriumPath) solution).setIterativeStrategy(isVector);
 						}
@@ -1999,7 +1984,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 									model.add(cpm);
 								}
 							}
-							degenerationPoint.setContinuousPointModel((ContinuousPointModel) model.getContinuousPointModel(content.toString().trim()));
+							degenerationPoint.setContinuousPointModel(model.getContinuousPointModel(content.toString().trim()));
 						}
 						
 						// Read "</PointMaterial>"
@@ -2397,7 +2382,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						// Read "<GEVertex ...>"
 						else if("GEVertex".equals(qName)){
 							if(enrItem instanceof CrackTip){
-								((EnrichmentItem)enrItem).setMyGeometry(((XFemModel)model).getGeoEntity(content.toString()));
+								(enrItem).setMyGeometry(((XFemModel)model).getGeoEntity(content.toString()));
 							}
 						}
 						
@@ -2406,7 +2391,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							if(enrItem instanceof CrackTip){
 								StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 								while (stk.hasMoreTokens()){
-									((EnrichmentItem)enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
+									(enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
 								}
 							}
 						}
@@ -2419,7 +2404,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						// Read "<GELinear ...>"
 						else if("GELinear".equals(qName)){
 							if(enrItem instanceof CrackInterior){
-								((EnrichmentItem)enrItem).setMyGeometry(((XFemModel)model).getGeoEntity(content.toString()));
+								(enrItem).setMyGeometry(((XFemModel)model).getGeoEntity(content.toString()));
 							}
 						}
 						
@@ -2445,7 +2430,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							if(enrItem instanceof CrackInterior){
 								StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
 								while (stk.hasMoreTokens()){
-									((EnrichmentItem)enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
+									(enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
 								}
 							}
 						}
@@ -3268,7 +3253,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				elm = elms.next();
 				org.w3c.dom.Element elmElement = doc.createElement("Element");
 				if (elm instanceof FrameElement) {
-					elmElement.setAttribute("class", "" + elm.getClass().getSimpleName() + "." + elm.getShape().getClass().getSimpleName());
+					elmElement.setAttribute("class", "" + elm.getClass().getSimpleName());
 				} else {
 					elmElement.setAttribute("class", "" + elm.getClass().getSuperclass().getSimpleName() + "." + elm.getClass().getSimpleName() + "." + elm.getShape().getClass().getSimpleName());
 				}
@@ -3389,7 +3374,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							// Creating DOM elements "GeneralizedStresses"
 							org.w3c.dom.Element elmSectionStress = doc.createElement("GeneralizedStresses");
 							fmt.applyPattern("0.000E00");
-							IVector dualintvar = (IVector) dg.mountDualInternalVariableVector(intvar);
+							IVector dualintvar = dg.mountDualInternalVariableVector(intvar);
 							for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
 								elmSectionStress.appendChild(doc.createTextNode(String.valueOf(fmt.format(dualintvar.getElement(i)))));
 								elmSectionStress.appendChild(doc.createTextNode(" "));
@@ -3660,7 +3645,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				int ndf = ((PointValues) model.getGlobalAnalysisModel().getDOFLabels(1).get(0)).getSize();
 				while (nodes.hasNext()) {
 
-					node = (Node) nodes.next();
+					node = nodes.next();
 					fmt.applyPattern("###0.000");
 
 					if (loading.nodalValuesContainsKey(node)) {
@@ -3790,7 +3775,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + ((LoadCombination) model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
+				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			}
 		}else{
@@ -3833,7 +3818,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + ((LoadCombination) model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
+				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			}
 		}

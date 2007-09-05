@@ -48,15 +48,15 @@ public class Beam extends FrameElmAnalysis {
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(2,4);
-		b.setElement(0,0, d.getElement(0,0));
-		b.setElement(0,1, d.getElement(1,0));
-		b.setElement(0,2, d.getElement(2,0));
-		b.setElement(0,3, d.getElement(3,0));
+		b.setElement(0,0, d.getElement(1,0));
+		b.setElement(0,1, d.getElement(2,0));
+		b.setElement(0,2, d.getElement(4,0));
+		b.setElement(0,3, d.getElement(5,0));
 		
-		b.setElement(1,0, d2.getElement(0,0));
-		b.setElement(1,1, d2.getElement(1,0));
-		b.setElement(1,2, d2.getElement(2,0));
-		b.setElement(1,3, d2.getElement(3,0));
+		b.setElement(1,0, d2.getElement(1,0));
+		b.setElement(1,1, d2.getElement(2,0));
+		b.setElement(1,2, d2.getElement(4,0));
+		b.setElement(1,3, d2.getElement(5,0));
 		return b;
 	}
 	
@@ -81,14 +81,14 @@ public class Beam extends FrameElmAnalysis {
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
 		IMatrix n = new IMatrix(2, 4);
 		n.setZero();
-		n.setElement(0, 0, n1.getElement(0));
-		n.setElement(0, 1, n1.getElement(1));
-		n.setElement(0, 2, n1.getElement(2));
-		n.setElement(0, 3, n1.getElement(3));
-		n.setElement(1, 0, n2.getElement(0, 0));
-		n.setElement(1, 1, n2.getElement(1, 0));
-		n.setElement(1, 2, n2.getElement(2, 0));
-		n.setElement(1, 3, n2.getElement(3, 0));
+		n.setElement(0, 0, n1.getElement(1));
+		n.setElement(0, 1, n1.getElement(2));
+		n.setElement(0, 2, n1.getElement(4));
+		n.setElement(0, 3, n1.getElement(5));
+		n.setElement(1, 0, n2.getElement(1, 0));
+		n.setElement(1, 1, n2.getElement(2, 0));
+		n.setElement(1, 2, n2.getElement(4, 0));
+		n.setElement(1, 3, n2.getElement(5, 0));
 		return (n);
 	}
 
