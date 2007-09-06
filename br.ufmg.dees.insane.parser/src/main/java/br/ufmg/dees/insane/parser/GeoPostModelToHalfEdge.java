@@ -32,7 +32,7 @@ package br.ufmg.dees.insane.parser;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.Boundary;
 import br.ufmg.dees.insane.model.postp.GeoPostpModel;
@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 
 public class GeoPostModelToHalfEdge{
 	
-	private HalfEdgeModel hEModel;
+	private HalfEdgeDataStructure hEDataStructure;
 	private ArrayList<PointModel> points;
 	private ArrayList<Boundary> boundaries;
 	private ArrayList<Patch> patches;
@@ -56,7 +56,7 @@ public class GeoPostModelToHalfEdge{
 		this.points = geoPostpModel.getPoints();
 		this.patches = geoPostpModel.getPatches();
 		this.boundaries = geoPostpModel.getBoundaries();
-		this.hEModel = new HalfEdgeModel();
+		this.hEDataStructure = new HalfEdgeDataStructure();
         this.geoPostpModel = geoPostpModel;		
 		this.fillHalfEdge();
 	}
@@ -75,7 +75,7 @@ public class GeoPostModelToHalfEdge{
 	
 	public void fillHalfEdgeFromPatches(){
         LinkedList<Vertex> vertices;
-        this.hEModel.initModel(this.geoPostpModel.getLabel());
+        this.hEDataStructure.initModel(this.geoPostpModel.getLabel());
         //percorre todos os patches do modelo
         for(int i= 0; i<geoPostpModel.getPatches().size();i++){
         		vertices = new LinkedList<Vertex>();
@@ -92,8 +92,8 @@ public class GeoPostModelToHalfEdge{
         			v.setCoords(coords);
         			vertices.add(v);
         		}
-        		this.hEModel.fillModelFromAFace(vertices,(geoPostpModel.getPatches().get(i)).getLabel());
-        		this.hEModel.getFace((geoPostpModel.getPatches().get(i)).getLabel()).setValues((geoPostpModel.getPatches().get(i)).getValues());
+        		this.hEDataStructure.fillModelFromAFace(vertices,(geoPostpModel.getPatches().get(i)).getLabel());
+        		this.hEDataStructure.getFace((geoPostpModel.getPatches().get(i)).getLabel()).setValues((geoPostpModel.getPatches().get(i)).getValues());
         }
         
 	}
@@ -116,10 +116,10 @@ public class GeoPostModelToHalfEdge{
         			v.setCoords(coords);
         			vertices.add(v);
         		}
-        		this.hEModel.fillModelFromAFace(vertices,(this.geoPostpModel.getBoundaries().get(i)).getLabel());
-        		this.hEModel.getFace((geoPostpModel.getPatches().get(i)).getLabel()).setValues((geoPostpModel.getPatches().get(i)).getValues());
+        		this.hEDataStructure.fillModelFromAFace(vertices,(this.geoPostpModel.getBoundaries().get(i)).getLabel());
+        		this.hEDataStructure.getFace((geoPostpModel.getPatches().get(i)).getLabel()).setValues((geoPostpModel.getPatches().get(i)).getValues());
         }
-        this.hEModel.initModel(this.geoPostpModel.getLabel());
+        this.hEDataStructure.initModel(this.geoPostpModel.getLabel());
         
         for(int i=0;i<this.points.size();i++){
         	vertices = new LinkedList<Vertex>();
@@ -132,8 +132,8 @@ public class GeoPostModelToHalfEdge{
 			}	
 			v.setId(p.getLabel());
 			v.setCoords(coords);
-			if(!this.hEModel.checkVertex(v,this.hEModel.getVerticesList())){
-				this.hEModel.getVerticesList().add(v);
+			if(!this.hEDataStructure.checkVertex(v,this.hEDataStructure.getVerticesList())){
+				this.hEDataStructure.getVerticesList().add(v);
 			}
         }
 	}
@@ -146,16 +146,16 @@ public class GeoPostModelToHalfEdge{
 	 * The method return the hEModel.
 	 * @return Returns The hEModel.
 	 */
-	public HalfEdgeModel getHEModel() {
-		return hEModel;
+	public HalfEdgeDataStructure getHEModel() {
+		return hEDataStructure;
 	}
 
 	/**
 	 * The method set the field hEModel from the parameter model.
 	 * @param model The hEModel to set.
 	 */
-	public void setHEModel(HalfEdgeModel model) {
-		hEModel = model;
+	public void setHEModel(HalfEdgeDataStructure model) {
+		hEDataStructure = model;
 	}
 	
 }

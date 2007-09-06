@@ -40,117 +40,117 @@ import java.util.HashMap;
  */
 public class Patch implements Serializable{
 
-	/**   */
-	private static final long serialVersionUID = 1L;
-	/** The label of this PointModel */
-	private String label;
-	/** The points of the Patch  */
-	private String[] pointsLabels;
+    /**   */
+    private static final long serialVersionUID = 1L;
+    /** The label of this PointModel */
+    private String label;
+    /** The points of the Patch  */
+    private String[] pointsLabels;
     /** The internal points of the Patch  */
     private String[] internalPointsLabels;
-    
+
     private HashMap<String, Object> values;
-    
-	/** 
-	 * The Default constructor 
-	 */
-	public Patch(){
-		this.values = new HashMap<String, Object>();
-	}
-	
-	/** 
-	 * The constructor constructs the Patch and initialize
-	 * the pointsLabels from the parameter pointsLabels.
-	 * @param pointsLabels The points that compose the Patch
-	 */
-	public Patch(String[] pointsLabels){
-		this.pointsLabels = pointsLabels;
-		this.values = new HashMap<String, Object>();
-	}
-	
-	/**
-	 * The method return the label.
-	 * @return Returns The label.
-	 */
-	public String getLabel() {
-		return this.label;
-	}
 
-	/**
-	 * The method set the field Label from the parameter label.
-	 * @param label The label to set.
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+    /** 
+     * The Default constructor 
+     */
+    public Patch(){
+	this.values = new HashMap<String, Object>();
+    }
 
-	/**
-	 * The method return the pointsLabels.
-	 * @return Returns The pointsLabels.
-	 */
-	public String[] getPointsLabels() {
-		return pointsLabels;
-	}
+    /** 
+     * The constructor constructs the Patch and initialize
+     * the pointsLabels from the parameter pointsLabels.
+     * @param pointsLabels The points that compose the Patch
+     */
+    public Patch(String[] pointsLabels){
+	this.pointsLabels = pointsLabels;
+	this.values = new HashMap<String, Object>();
+    }
 
-	/**
-	 * The method set the field pointsLabels from the parameter pointsLabels.
-	 * @param pointsLabels The pointsLabels to set.
-	 */
-	public void setPointsLabels(String[] pointsLabels) {
-		this.pointsLabels = pointsLabels;
-	}
+    /**
+     * The method return the label.
+     * @return Returns The label.
+     */
+    public String getLabel() {
+	return this.label;
+    }
+
+    /**
+     * The method set the field Label from the parameter label.
+     * @param label The label to set.
+     */
+    public void setLabel(String label) {
+	this.label = label;
+    }
+
+    /**
+     * The method return the pointsLabels.
+     * @return Returns The pointsLabels.
+     */
+    public String[] getPointsLabels() {
+	return pointsLabels;
+    }
+
+    /**
+     * The method set the field pointsLabels from the parameter pointsLabels.
+     * @param pointsLabels The pointsLabels to set.
+     */
+    public void setPointsLabels(String[] pointsLabels) {
+	this.pointsLabels = pointsLabels;
+    }
 
     /**
      * @return
      */
     public String[] getInternalPointsLabels() {
-        return internalPointsLabels;
+	return internalPointsLabels;
     }
 
     /**
      * @param internalPointsLabels
      */
     public void setInternalPointsLabels(String[] internalPointsLabels) {
-        this.internalPointsLabels = internalPointsLabels;
+	this.internalPointsLabels = internalPointsLabels;
     }
 
     /**
-	 * @return Returns the coords.
-	 */
-	public Object getValue(String key) {
-		return this.values.get(key);
-	}
+     * @return Returns the coords.
+     */
+    public Object getValue(String key) {
+	return this.values.get(key);
+    }
 
-	/**
-	 * @param coords The coords to set.
-	 */
-	public void setValue(String key, Object value) {
-		this.values.put(key, value);
-	}
-    
-	  /** Returns true if the node has the point values for the key.
+    /**
+     * @param coords The coords to set.
+     */
+    public void setValue(String key, Object value) {
+	this.values.put(key, value);
+    }
+
+    /** Returns true if the node has the point values for the key.
      * @param key The key of the point values.
      * @return True if the node has the point values for the key.
      */
     public boolean valuesContainsKey(String key) {
-        return this.values.containsKey(key);
+	return this.values.containsKey(key);
     }
 
-	/**
-	 * The method return the values.
-	 * @return Returns The values.
-	 */
-	public HashMap<String, Object> getValues() {
-		return this.values;
-	}
+    /**
+     * The method return the values.
+     * @return Returns The values.
+     */
+    public HashMap<String, Object> getValues() {
+	return this.values;
+    }
 
-	/**
-	 * The method set the field values from the parameter values.
-	 * @param values The values to set.
-	 */
-	public void setValues(HashMap<String, Object> values) {
-		this.values = values;
-	}
-    
-//*******************************************************************************************
+    /**
+     * The method set the field values from the parameter values.
+     * @param values The values to set.
+     */
+    public void setValues(HashMap<String, Object> values) {
+	this.values = values;
+    }
+
+//  *******************************************************************************************
 }//end of this class

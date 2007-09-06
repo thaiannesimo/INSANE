@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.IPoint3d;
  
@@ -43,14 +43,14 @@ public class Triangulation {
 	public NodeD PointArray[];
 	public LinkedList<Edge> edgesList = new LinkedList<Edge>();
 	public Delaunay del;
-	public HalfEdgeModel halfEdge;
+	public HalfEdgeDataStructure halfEdge;
 	 
 	/** 
 	 * The constructor constructs a Delaunay triangulation from a vertices list
 	 * @param vertices The vertices list
 	 */
 	public Triangulation(LinkedList<Vertex> vertices){
-		this.halfEdge = new HalfEdgeModel();
+		this.halfEdge = new HalfEdgeDataStructure();
 		PointArray = new NodeD[vertices.size()];
 		for (int i = 0; i < vertices.size(); i++){
 			NodeD node = new NodeD(vertices.get(i).getCoords().x,(vertices.get(i)).getCoords().y,(vertices.get(i)).getId());
@@ -72,8 +72,8 @@ public class Triangulation {
         }
 	}
     
-	public HalfEdgeModel fillHalfEdge(){
-        HalfEdgeModel he = new HalfEdgeModel();
+	public HalfEdgeDataStructure fillHalfEdge(){
+        HalfEdgeDataStructure he = new HalfEdgeDataStructure();
         //int cont = 0;
         for (int i=0; i<this.del.getTris().size(); i++){ 
             TriangleD t=this.del.getTris().elementAt(i);

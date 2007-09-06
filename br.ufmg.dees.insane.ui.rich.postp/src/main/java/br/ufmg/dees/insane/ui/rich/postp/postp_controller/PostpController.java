@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.model.geo.computationalGeometry.triangulation.Delauna
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
@@ -87,9 +87,9 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class PostpController implements Controller{
 
-    private HalfEdgeModel modelFemMesh;
-    private HalfEdgeModel modelFemMeshState;
-    private HalfEdgeModel modelGaussMesh;
+    private HalfEdgeDataStructure modelFemMesh;
+    private HalfEdgeDataStructure modelFemMeshState;
+    private HalfEdgeDataStructure modelGaussMesh;
     private IView view;
 
     private LinkedList<Face> faces;
@@ -97,7 +97,7 @@ public class PostpController implements Controller{
     private LinkedList<Vertex> vertices;
     private LinkedList<Vertex> gaussVertex;
 
-    private LinkedList<HalfEdgeModel> trianglesHalfEdgesList = new LinkedList<HalfEdgeModel>();
+    private LinkedList<HalfEdgeDataStructure> trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
     private LinkedList<Face> tfaces;
 
     private ArrayList<Draw> facesDraw;
@@ -136,9 +136,9 @@ public class PostpController implements Controller{
      * @param model a model
      * @see XYPlotInterface
      */
-    public PostpController(ArrayList<HalfEdgeModel> heModelList){
-	this.modelFemMesh = (HalfEdgeModel)heModelList.get(0);
-	this.modelGaussMesh = (HalfEdgeModel)heModelList.get(1);
+    public PostpController(ArrayList<HalfEdgeDataStructure> heModelList){
+	this.modelFemMesh = (HalfEdgeDataStructure)heModelList.get(0);
+	this.modelGaussMesh = (HalfEdgeDataStructure)heModelList.get(1);
 	this.edges = modelFemMesh.getEdgesList();
 	this.vertices = modelFemMesh.getVerticesList();
 	this.gaussVertex = modelGaussMesh.getVerticesList();
@@ -153,9 +153,9 @@ public class PostpController implements Controller{
      * @param vs a IView
      * @see XYPlotInterface
      */
-    public PostpController(ArrayList<HalfEdgeModel> heModelList, IView vs){
-	this.modelFemMesh = (HalfEdgeModel)heModelList.get(0);
-	this.modelGaussMesh = (HalfEdgeModel)heModelList.get(1);
+    public PostpController(ArrayList<HalfEdgeDataStructure> heModelList, IView vs){
+	this.modelFemMesh = (HalfEdgeDataStructure)heModelList.get(0);
+	this.modelGaussMesh = (HalfEdgeDataStructure)heModelList.get(1);
 	// this.modelFemMeshState = ((HalfEdgeModel)heModelList.get(0));
 	this.edges = modelFemMesh.getEdgesList();
 	this.vertices = modelFemMesh.getVerticesList();
@@ -198,10 +198,10 @@ public class PostpController implements Controller{
      * The method set XYPlot model
      * @param newModel a new XYPlot model
      */
-    public synchronized void setModel(ArrayList<HalfEdgeModel> heModelList){
+    public synchronized void setModel(ArrayList<HalfEdgeDataStructure> heModelList){
 	if(heModelList.size() == 2){
-	    this.modelFemMesh = (HalfEdgeModel)heModelList.get(0);
-	    this.modelGaussMesh = (HalfEdgeModel)heModelList.get(1);
+	    this.modelFemMesh = (HalfEdgeDataStructure)heModelList.get(0);
+	    this.modelGaussMesh = (HalfEdgeDataStructure)heModelList.get(1);
 	    this.gaussVertex = modelGaussMesh.getVerticesList();
 	    this.edges = modelFemMesh.getEdgesList();
 	    this.vertices = modelFemMesh.getVerticesList();
@@ -209,8 +209,8 @@ public class PostpController implements Controller{
 	    this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
 	    this.computeDeformedHalfEdge();
 	}else{
-	    this.modelFemMesh = (HalfEdgeModel)heModelList.get(0);
-	    this.modelGaussMesh = (HalfEdgeModel)heModelList.get(0);
+	    this.modelFemMesh = (HalfEdgeDataStructure)heModelList.get(0);
+	    this.modelGaussMesh = (HalfEdgeDataStructure)heModelList.get(0);
 	    this.gaussVertex = modelGaussMesh.getVerticesList();
 	    this.edges = modelFemMesh.getEdgesList();
 	    this.vertices = modelFemMesh.getVerticesList();
@@ -965,12 +965,12 @@ public class PostpController implements Controller{
 //  **************************************************************************************
 
     public void triangulate(){
-	trianglesHalfEdgesList = new LinkedList<HalfEdgeModel>();
+	trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
 	NumberFormat f;
 	f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
 	f.setMaximumFractionDigits(5);
-	HalfEdgeModel fem = modelFemMesh;
-	HalfEdgeModel gauss = modelGaussMesh;
+	HalfEdgeDataStructure fem = modelFemMesh;
+	HalfEdgeDataStructure gauss = modelGaussMesh;
 	for(int i = 0;i < this.faces.size();i++){
 	    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 	    // adding the first vertex of fem mesh of this face i.
@@ -1017,11 +1017,11 @@ public class PostpController implements Controller{
     }
 
     public void triangulateNodalPoints(){
-	trianglesHalfEdgesList = new LinkedList<HalfEdgeModel>();
+	trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
 	NumberFormat f;
 	f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
 	f.setMaximumFractionDigits(5);
-	HalfEdgeModel fem = modelFemMesh;
+	HalfEdgeDataStructure fem = modelFemMesh;
 	for(int i = 0;i < this.faces.size();i++){
 	    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 	    // adding the first vertex of fem mesh of this face i.
@@ -1049,12 +1049,12 @@ public class PostpController implements Controller{
     }
 
     public void triangulateGaussPoints(){
-	trianglesHalfEdgesList = new LinkedList<HalfEdgeModel>();
+	trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
 	NumberFormat f;
 	f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
 	f.setMaximumFractionDigits(5);
-	HalfEdgeModel fem = modelFemMesh;
-	HalfEdgeModel gauss = modelGaussMesh;
+	HalfEdgeDataStructure fem = modelFemMesh;
+	HalfEdgeDataStructure gauss = modelGaussMesh;
 	for(int i = 0;i < this.faces.size();i++){
 	    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 	    // adding the first vertex of gauss mesh of this face i.
@@ -3596,19 +3596,19 @@ public class PostpController implements Controller{
 	return limits;
     }
 
-    public synchronized HalfEdgeModel getModelFemMesh(){
+    public synchronized HalfEdgeDataStructure getModelFemMesh(){
 	return modelFemMesh;
     }
 
-    public synchronized void setModelFemMesh(HalfEdgeModel modelFemMesh){
+    public synchronized void setModelFemMesh(HalfEdgeDataStructure modelFemMesh){
 	this.modelFemMesh = modelFemMesh;
     }
 
-    public synchronized HalfEdgeModel getModelGaussMesh(){
+    public synchronized HalfEdgeDataStructure getModelGaussMesh(){
 	return modelGaussMesh;
     }
 
-    public synchronized void setModelGaussMesh(HalfEdgeModel modelGaussMesh){
+    public synchronized void setModelGaussMesh(HalfEdgeDataStructure modelGaussMesh){
 	this.modelGaussMesh = modelGaussMesh;
     }
 
@@ -3743,7 +3743,7 @@ public class PostpController implements Controller{
 	double max = this.findMaxGaussValue();
 
 	for(int i = 0;i < this.trianglesHalfEdgesList.size();i++){
-	    HalfEdgeModel triangulation = (HalfEdgeModel)trianglesHalfEdgesList.get(i);
+	    HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)trianglesHalfEdgesList.get(i);
 	    facesTriangle = triangulation.getFacesList();
 	    for(int k = 0;k < facesTriangle.size();k++){
 		Face t = (Face)facesTriangle.get(k);
@@ -3773,7 +3773,7 @@ public class PostpController implements Controller{
 	double max = this.findMaxValue();
 
 	for(int i = 0;i < this.trianglesHalfEdgesList.size();i++){
-	    HalfEdgeModel triangulation = (HalfEdgeModel)trianglesHalfEdgesList.get(i);
+	    HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)trianglesHalfEdgesList.get(i);
 	    facesTriangle = triangulation.getFacesList();
 	    for(int k = 0;k < facesTriangle.size();k++){
 		Face t = (Face)facesTriangle.get(k);
@@ -3803,7 +3803,7 @@ public class PostpController implements Controller{
 	double max = this.findMaxDiscontinuosValue();
 
 	for(int i = 0;i < this.trianglesHalfEdgesList.size();i++){
-	    HalfEdgeModel triangulation = (HalfEdgeModel)trianglesHalfEdgesList.get(i);
+	    HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)trianglesHalfEdgesList.get(i);
 	    facesTriangle = triangulation.getFacesList();
 	    for(int k = 0;k < facesTriangle.size();k++){
 		Face t = (Face)facesTriangle.get(k);
@@ -3825,7 +3825,7 @@ public class PostpController implements Controller{
 
     public void contourNodalsDiscontinuosDraw(Graphics2D g){
 	LinkedList<Face> polygons = new LinkedList<Face>();
-	HalfEdgeModel triangulation = (HalfEdgeModel)modelFemMesh;
+	HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)modelFemMesh;
 	polygons = triangulation.getFacesList();
 
 	double min = this.findMinDiscontinuosValue();
@@ -3886,7 +3886,7 @@ public class PostpController implements Controller{
 
     public void contourNodeDraw(Graphics2D g){
 	LinkedList<Face> polygons = new LinkedList<Face>();
-	HalfEdgeModel triangulation = (HalfEdgeModel)modelFemMesh;
+	HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)modelFemMesh;
 	polygons = triangulation.getFacesList();
 
 	double min = this.findMinNodeValue();
@@ -3911,7 +3911,7 @@ public class PostpController implements Controller{
 
     public void contourNodeDrawOnMeshState(Graphics2D g){
 	LinkedList<Face> polygons = new LinkedList<Face>();
-	HalfEdgeModel triangulation = (HalfEdgeModel)modelFemMeshState;
+	HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)modelFemMeshState;
 	polygons = triangulation.getFacesList();
 
 	double min = this.findMinNodeValue();
@@ -4238,7 +4238,7 @@ public class PostpController implements Controller{
 	ArrayList<Point> facePoints = new ArrayList<Point>();
 	int cont = 0;
 	for(int i = 0;i < trianglesHalfEdgesList.size();i++){
-	    HalfEdgeModel triangulation = (HalfEdgeModel)trianglesHalfEdgesList.get(i);
+	    HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)trianglesHalfEdgesList.get(i);
 	    this.tfaces = triangulation.getFacesList();
 	    for(int k = 0;k < this.tfaces.size();k++){
 		verticesList = triangulation.getVerticesFace((Face)this.tfaces.get(k));

@@ -43,143 +43,143 @@ import java.util.ListIterator;
  */
 public class StepPostp implements Serializable{
 
-	/**   */
-	private static final long serialVersionUID = 1L;
-	/** The label of this PostpModel  */
-	private String label;
-	/** The patches list of this PostpModel */
-	private ArrayList<GeoPostpModel> geoPostpModelList;
-	/** The values of this Step  */
-	private HashMap<String, Double> stepValues ;
-	
-	private ArrayList<String> keys;
+    /**   */
+    private static final long serialVersionUID = 1L;
+    /** The label of this PostpModel  */
+    private String label;
+    /** The patches list of this PostpModel */
+    private ArrayList<GeoPostpModel> geoPostpModelList;
+    /** The values of this Step  */
+    private HashMap<String, Double> stepValues ;
 
-	/** 
-	 * The default constructor 
-	 */
-	public StepPostp() {
-		this.geoPostpModelList = new ArrayList<GeoPostpModel>();
-		this.stepValues = new HashMap<String, Double>();
-		this.keys = new ArrayList<String>();
-	}
-	
-	public void addGeoPostpModel(GeoPostpModel step){
-		this.geoPostpModelList.add(step);
-	}
-	
-	public void addGeoPostpModel(int index,GeoPostpModel step){
-		this.geoPostpModelList.add(index,step);
-	}
-	
-	/**
-	 * Remove a Step from the list
-	 * @param label The label of the step to be removed
-	 */
-	public void getGeoPostpModel(String label){
-		ListIterator<GeoPostpModel> i = this.geoPostpModelList.listIterator();
-		while(i.hasNext()){
-			GeoPostpModel s = i.next();
-			if(s.getLabel().equals(label)){
-				this.geoPostpModelList.remove(s);
-			}
-		}
-	}
-	
-	/**
-	 * Remove a Step from the list
-	 * @param label The label of the step to be removed
-	 */
-	public void removeGeoPostpModel(String label){
-		ListIterator<GeoPostpModel> i = this.geoPostpModelList.listIterator();
-		while(i.hasNext()){
-			GeoPostpModel s = i.next();
-			if(s.getLabel().equals(label)){
-				this.geoPostpModelList.remove(s);
-			}
-		}
-	}
-	
-	/**
-	 * The method return the label.
-	 * @return Returns The label.
-	 */
-	public String getLabel() {
-		return label;
-	}
+    private ArrayList<String> keys;
 
-	/**
-	 * The method set the field label from the parameter label.
-	 * @param label The label to set.
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+    /** 
+     * The default constructor 
+     */
+    public StepPostp() {
+	this.geoPostpModelList = new ArrayList<GeoPostpModel>();
+	this.stepValues = new HashMap<String, Double>();
+	this.keys = new ArrayList<String>();
+    }
 
-	/**
-	 * The method return the stepList.
-	 * @return Returns The stepList.
-	 */
-	public ArrayList<GeoPostpModel> getGeoPostpModelList() {
-		return geoPostpModelList;
-	}
+    public void addGeoPostpModel(GeoPostpModel step){
+	this.geoPostpModelList.add(step);
+    }
 
-	/**
-	 * The method set the field stepList from the parameter stepList.
-	 * @param stepList The stepList to set.
-	 */
-	public void setGeoPostpModelList(ArrayList<GeoPostpModel> stepList) {
-		this.geoPostpModelList = stepList;
-	}
-	
-	/** 
-	 * The method put a value with respective key, in values HashMap.
-	 * @param key The key of the value.
-	 * @param value The respective value.
-	 */
-	public void putStepValue(String key, Double value){
-		this.stepValues.put(key,value);
-		this.keys.add(key);
-	}
-	
-	/**
-	 * The method return a value relative to the passed key
-	 * @param key The key of the value that will be the return. 
-	 * @return The respective value of the Key.
-	 */
-	public Double getStepValue(String key){
-		return this.stepValues.get(key);
-	}
-	
-	/**
-	 * The method return the keys.
-	 * @return Returns The keys.
-	 */
-	public ArrayList<String> getKeys() {
-		return keys;
-	}
+    public void addGeoPostpModel(int index,GeoPostpModel step){
+	this.geoPostpModelList.add(index,step);
+    }
 
-	/**
-	 * The method set the field keys from the parameter keys.
-	 * @param keys The keys to set.
-	 */
-	public void setKeys(ArrayList<String> keys) {
-		this.keys = keys;
+    /**
+     * Remove a Step from the list
+     * @param label The label of the step to be removed
+     */
+    public void getGeoPostpModel(String label){
+	ListIterator<GeoPostpModel> i = this.geoPostpModelList.listIterator();
+	while(i.hasNext()){
+	    GeoPostpModel s = i.next();
+	    if(s.getLabel().equals(label)){
+		this.geoPostpModelList.remove(s);
+	    }
 	}
-	/**
-	 * The method return the values.
-	 * @return Returns The values.
-	 */
-	public HashMap<String, Double> getStepValues() {
-		return this.stepValues;
-	}
+    }
 
-	/**
-	 * The method set the field values from the parameter values.
-	 * @param values The values to set.
-	 */
-	public void setStepValues(HashMap<String, Double> values) {
-		this.stepValues = values;
+    /**
+     * Remove a Step from the list
+     * @param label The label of the step to be removed
+     */
+    public void removeGeoPostpModel(String label){
+	ListIterator<GeoPostpModel> i = this.geoPostpModelList.listIterator();
+	while(i.hasNext()){
+	    GeoPostpModel s = i.next();
+	    if(s.getLabel().equals(label)){
+		this.geoPostpModelList.remove(s);
+	    }
 	}
+    }
 
-//***********************************************************************************	
+    /**
+     * The method return the label.
+     * @return Returns The label.
+     */
+    public String getLabel() {
+	return label;
+    }
+
+    /**
+     * The method set the field label from the parameter label.
+     * @param label The label to set.
+     */
+    public void setLabel(String label) {
+	this.label = label;
+    }
+
+    /**
+     * The method return the stepList.
+     * @return Returns The stepList.
+     */
+    public ArrayList<GeoPostpModel> getGeoPostpModelList() {
+	return geoPostpModelList;
+    }
+
+    /**
+     * The method set the field stepList from the parameter stepList.
+     * @param stepList The stepList to set.
+     */
+    public void setGeoPostpModelList(ArrayList<GeoPostpModel> stepList) {
+	this.geoPostpModelList = stepList;
+    }
+
+    /** 
+     * The method put a value with respective key, in values HashMap.
+     * @param key The key of the value.
+     * @param value The respective value.
+     */
+    public void putStepValue(String key, Double value){
+	this.stepValues.put(key,value);
+	this.keys.add(key);
+    }
+
+    /**
+     * The method return a value relative to the passed key
+     * @param key The key of the value that will be the return. 
+     * @return The respective value of the Key.
+     */
+    public Double getStepValue(String key){
+	return this.stepValues.get(key);
+    }
+
+    /**
+     * The method return the keys.
+     * @return Returns The keys.
+     */
+    public ArrayList<String> getKeys() {
+	return keys;
+    }
+
+    /**
+     * The method set the field keys from the parameter keys.
+     * @param keys The keys to set.
+     */
+    public void setKeys(ArrayList<String> keys) {
+	this.keys = keys;
+    }
+    /**
+     * The method return the values.
+     * @return Returns The values.
+     */
+    public HashMap<String, Double> getStepValues() {
+	return this.stepValues;
+    }
+
+    /**
+     * The method set the field values from the parameter values.
+     * @param values The values to set.
+     */
+    public void setStepValues(HashMap<String, Double> values) {
+	this.stepValues = values;
+    }
+
+//  ***********************************************************************************	
 }//end of this class

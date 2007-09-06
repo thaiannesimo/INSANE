@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 
 import java.io.Serializable;
 import java.util.LinkedList;
-import java.util.List;
 
 public class PlanarSubdivision implements Serializable {
 	
@@ -14,7 +13,10 @@ public class PlanarSubdivision implements Serializable {
 	private LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
 	private String id;
 	
-	public PlanarSubdivision(){}
+	public PlanarSubdivision(){
+	    
+	}
+	
 	public PlanarSubdivision(String id){
 		this.id = id;
 	}
@@ -23,7 +25,7 @@ public class PlanarSubdivision implements Serializable {
 	/**
 	 * @return Returns the edgeList.
 	 */
-	public List<Edge> getEdgeList() {
+	public LinkedList<Edge> getEdgeList() {
 		return edgeList;
 	}
 	/**
@@ -47,7 +49,7 @@ public class PlanarSubdivision implements Serializable {
 	/**
 	 * @return Returns the vertexList.
 	 */
-	public List<Vertex> getVertexList() {
+	public LinkedList<Vertex> getVertexList() {
 		return vertexList;
 	}
 	/**
@@ -59,7 +61,7 @@ public class PlanarSubdivision implements Serializable {
 	/**
 	 * @return Returns the faceList.
 	 */
-	public List<Face> getFaceList() {
+	public LinkedList<Face> getFaceList() {
 		return faceList;
 	}
 	/**

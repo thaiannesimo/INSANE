@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
@@ -124,7 +124,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	private PostpView view = new PostpView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private ParserHalfEdge parser;
-	private ArrayList<HalfEdgeModel> halfEdgeModelList;
+	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
 	private JPanel drawArea = new JPanel();

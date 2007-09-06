@@ -42,83 +42,83 @@ import java.util.ListIterator;
  */
 public class PostpModel implements Serializable{
 
-	/**   */
-	private static final long serialVersionUID = 1L;
-	/** The label of this PostpModel  */
-	private String label;
-	/** The patches list of this PostpModel */
-	private ArrayList<StepPostp> stepList;
+    /**   */
+    private static final long serialVersionUID = 1L;
+    /** The label of this PostpModel  */
+    private String label;
+    /** The patches list of this PostpModel */
+    private ArrayList<StepPostp> stepList;
 
-	/** 
-	 * The default constructor 
-	 */
-	public PostpModel() {
-		this.stepList = new ArrayList<StepPostp>();
-	}
-	
-	public void addStep(StepPostp step){
-		this.stepList.add(step);
-	}
-	
-	/**
-	 * Remove a Step from the list
-	 * @param label The label of the step to be removed
-	 */
-	public void getStep(String label){
-		ListIterator<StepPostp> i = this.stepList.listIterator();
-		while(i.hasNext()){
-			StepPostp s = i.next();
-			if(s.getLabel().equals(label)){
-				this.stepList.remove(s);
-			}
-		}
-	}
-	
-	/**
-	 * Remove a Step from the list
-	 * @param label The label of the step to be removed
-	 */
-	public void removeStep(String label){
-		ListIterator<StepPostp> i = this.stepList.listIterator();
-		while(i.hasNext()){
-			StepPostp s = i.next();
-			if(s.getLabel().equals(label)){
-				this.stepList.remove(s);
-			}
-		}
-	}
-	
-	/**
-	 * The method return the label.
-	 * @return Returns The label.
-	 */
-	public String getLabel() {
-		return label;
-	}
+    /** 
+     * The default constructor 
+     */
+    public PostpModel() {
+	this.stepList = new ArrayList<StepPostp>();
+    }
 
-	/**
-	 * The method set the field label from the parameter label.
-	 * @param label The label to set.
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+    public void addStep(StepPostp step){
+	this.stepList.add(step);
+    }
 
-	/**
-	 * The method return the stepList.
-	 * @return Returns The stepList.
-	 */
-	public ArrayList<StepPostp> getStepList() {
-		return stepList;
+    /**
+     * Remove a Step from the list
+     * @param label The label of the step to be removed
+     */
+    public void getStep(String label){
+	ListIterator<StepPostp> i = this.stepList.listIterator();
+	while(i.hasNext()){
+	    StepPostp s = i.next();
+	    if(s.getLabel().equals(label)){
+		this.stepList.remove(s);
+	    }
 	}
+    }
 
-	/**
-	 * The method set the field stepList from the parameter stepList.
-	 * @param stepList The stepList to set.
-	 */
-	public void setStepList(ArrayList<StepPostp> stepList) {
-		this.stepList = stepList;
+    /**
+     * Remove a Step from the list
+     * @param label The label of the step to be removed
+     */
+    public void removeStep(String label){
+	ListIterator<StepPostp> i = this.stepList.listIterator();
+	while(i.hasNext()){
+	    StepPostp s = i.next();
+	    if(s.getLabel().equals(label)){
+		this.stepList.remove(s);
+	    }
 	}
-	
-//***********************************************************************************	
+    }
+
+    /**
+     * The method return the label.
+     * @return Returns The label.
+     */
+    public String getLabel() {
+	return label;
+    }
+
+    /**
+     * The method set the field label from the parameter label.
+     * @param label The label to set.
+     */
+    public void setLabel(String label) {
+	this.label = label;
+    }
+
+    /**
+     * The method return the stepList.
+     * @return Returns The stepList.
+     */
+    public ArrayList<StepPostp> getStepList() {
+	return stepList;
+    }
+
+    /**
+     * The method set the field stepList from the parameter stepList.
+     * @param stepList The stepList to set.
+     */
+    public void setStepList(ArrayList<StepPostp> stepList) {
+	this.stepList = stepList;
+    }
+
+//  ***********************************************************************************	
 }//end of this class

@@ -33,28 +33,28 @@ import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 
 public class ParserHalfEdge extends Observable implements Observer{
 	
-	private ArrayList<HalfEdgeModel> halfEdgeList;
+	private ArrayList<HalfEdgeDataStructure> dataStructureList;
 	private StepPostp stepPostp;
     
 	public ParserHalfEdge(StepPostp stepPostp){
-		halfEdgeList = new ArrayList<HalfEdgeModel>();
+		dataStructureList = new ArrayList<HalfEdgeDataStructure>();
 		this.stepPostp = stepPostp;
 	}
 
-	public synchronized ArrayList<HalfEdgeModel> getHalfEdgeList(){
+	public synchronized ArrayList<HalfEdgeDataStructure> getHalfEdgeList(){
 		GeoPostModelToHalfEdge parser = new GeoPostModelToHalfEdge();
 		for(int i=0;i<this.stepPostp.getGeoPostpModelList().size();i++){
 			if(this.stepPostp.getGeoPostpModelList().get(i)!=null){
 				parser  = new GeoPostModelToHalfEdge(this.stepPostp.getGeoPostpModelList().get(i));
-				this.halfEdgeList.add(parser.getHEModel());
+				this.dataStructureList.add(parser.getHEModel());
 			}
 		}
-		return this.halfEdgeList;
+		return this.dataStructureList;
 	}
 	
 
