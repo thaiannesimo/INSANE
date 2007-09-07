@@ -63,6 +63,7 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
+		assembler.init();
 	}
 
 	public void update(Observable o, Object arg) {
@@ -76,8 +77,6 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 
 		try 
 		{	
-			assembler.init();
-
 			if (assembler.getSizeOfXu()!=0) 
 			{
 				IMatrix cuu = assembler.getCuu();

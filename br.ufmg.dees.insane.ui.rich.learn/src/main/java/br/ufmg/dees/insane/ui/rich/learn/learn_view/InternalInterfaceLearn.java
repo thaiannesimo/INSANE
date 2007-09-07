@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.ElementsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.NodesComposer;
@@ -48,6 +49,8 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementCo
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementEquilibriumCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementReducedForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementReducedStiffnessCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetFrameElementLocalStiffnessCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetFrameElementTransformationMatrixCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetNodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetShowSelectedEquationsCommand;
@@ -95,6 +98,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
 	private Command setShowSelectedEquationsCmd = new SetShowSelectedEquationsCommand(this);
 	private Command setNodeByNodeEquationsCmd = new SetNodeByNodeEquationsCommand(this);
+	
+	private Command setFrameElementLocalStiffnessCmd = new SetFrameElementLocalStiffnessCommand(this);
+	private Command setFrameElementTransformationMatrixCmd = new SetFrameElementTransformationMatrixCommand(this);
 	
 	private Command setMatricialShapeCmd = new SetMatricialShapeCommand(this);
 	private Command setUCmd = new SetUCommand(this);
@@ -245,6 +251,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnShowSelEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqSel.gif")));
 		private static CmdButton btnNBNEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqNo.gif")));
 
+	private static JToolBar toolBarFrameElement = new JToolBar();
+		private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
+		private static CmdButton btnGetTransformationMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
+	
 	private static JToolBar toolBarDisplacements = new JToolBar();
 		private static CmdButton btnMatricialShape = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
 		private static CmdButton btnGetU = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
@@ -273,6 +283,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnModelNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalforcM1.gif")));
 		private static CmdButton btnModelReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalforcredM1.gif")));
 	
+	private static JToolBar toolBarElementSolution = new JToolBar();
+	
+	private static JToolBar toolBarModelSolution = new JToolBar();
 		
 // ****************************************************************************
 
@@ -367,6 +380,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		LearnController controller = (LearnController)this.view.getController();
 		controller.setAssembler(a);
 		controller.setView(this.view);
+		
+		SteadyState sol = new SteadyState();
+		sol.setAssembler(a);
+		((SolutionCommand) solutionCmd).setSolution(sol);	
 		
 		RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,this.assembler);
 		controller.addComposer(restraintsComposer);
@@ -1214,6 +1231,31 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		
   	}
   	
+ // ****************************************************************************		
+
+  	/** Makes the ToolBar Frame Element with its components. 
+  	 * @return toolBarFrameElement Frame Element ToolBar 
+  	 */
+  	public JToolBar getToolBarFrameElement() {   
+  		toolBarFrameElement.removeAll();
+  		toolBarFrameElement.setFloatable(true);
+  		
+	  	toolBarFrameElement.add(btnGetTransformationMatrix);
+		  	btnGetTransformationMatrix.setCommand(setFrameElementTransformationMatrixCmd);
+		  	btnGetTransformationMatrix.removeListeners();
+		  	btnGetTransformationMatrix.addActionListener(this);
+  		
+		toolBarFrameElement.add(btnLocalStiffness);
+			btnLocalStiffness.setCommand(setFrameElementLocalStiffnessCmd);
+			btnLocalStiffness.removeListeners();
+			btnLocalStiffness.addActionListener(this);
+	  		
+
+  
+  		return toolBarFrameElement;
+  		
+  	}
+  	
 // ****************************************************************************		
 	
   	/** Makes the ToolBar Displacements with its components. 
@@ -1326,7 +1368,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
    	/** Makes the ToolBar Model Equilibrium with its components. 
    	 * @return toolBarModelEquilibrium Model Equilibrium ToolBar 
    	 */
-  	public JToolBar getToolBarModelEquilibrium() {   
+  	public JToolBar getToolBarModelEquilibrium() { 
    		
    		toolBarModelEquilibrium.removeAll();
    		toolBarModelEquilibrium.setFloatable(true);
@@ -1369,6 +1411,37 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
    		return toolBarModelEquilibrium;
    		
    	} 	
+  	
+  	/** Makes the ToolBar Element Solution with its components. 
+   	 * @return toolBarElementSolution Element Solution ToolBar 
+   	 */
+  	public JToolBar getToolBarElementSolution() {   
+   		
+  		toolBarElementSolution.removeAll();
+   		toolBarModelEquilibrium.setFloatable(true);
+   		
+   		toolBarElementSolution.add(btnGetU);
+   		toolBarElementSolution.add(btnGetStrain);
+   		toolBarElementSolution.add(btnGetStress);
+   		toolBarElementSolution.add(btnElementEquilibrium);
+   		
+   		return toolBarElementSolution;
+   		
+   	} 	
+  	
+  	/** Makes the ToolBar Model Solution with its components. 
+   	 * @return toolBarModelSolution Model Solution ToolBar 
+   	 */
+  	public JToolBar getToolBarModelSolution() {   
+   		
+  		toolBarModelSolution.removeAll();
+  		toolBarModelSolution.setFloatable(true);
+   		
+  		toolBarModelSolution.add(btnModelEquilibrium);
+   		
+   		return toolBarModelSolution;
+   		
+   	}
    	
 // ****************************************************************************		
 

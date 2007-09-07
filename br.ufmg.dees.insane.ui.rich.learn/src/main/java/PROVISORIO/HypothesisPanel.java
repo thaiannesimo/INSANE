@@ -3,7 +3,6 @@ package PROVISORIO;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.Font;
 
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
@@ -21,7 +20,6 @@ public class HypothesisPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 	
-	private JPanel panelTitle;
 	private JPanel panel1;
 	private JPanel panel2;
 	private JPanel panel3;
@@ -37,9 +35,6 @@ public class HypothesisPanel extends JPanel {
 			   NewMatrixViewTableDialog dlg2, String dlgName2, String operator2,
 			   NewMatrixViewTableDialog dlg3, String dlgName3){
 
-		//Creates the title panel
-		panelTitle = mountPanelTitle("ELEMENT HYPOTHESIS");
-		
 		//Creates a panel1 with dlg1
 		panel1 = mountPanel(dlg1, dlgName1);
 		
@@ -62,14 +57,11 @@ public class HypothesisPanel extends JPanel {
 		panelCentral2 = mountPanelCentral(panelCentral1, panelOperator2, panel3);
 		
 		//Sets the final panel
-		setFinalPanel(panelCentral2, panelTitle);
+		setFinalPanel(panelCentral2);
 	}
 	
 	public HypothesisPanel(NewMatrixViewTableDialog dlg1, String dlgName1, String operator1){
 		
-		//Creates the title panel
-		panelTitle = mountPanelTitle("ELEMENT HYPOTHESIS");
-
 		//Creates a panel1 with dlg1
 		panel1 = mountPanel(dlg1, dlgName1);
 
@@ -83,7 +75,7 @@ public class HypothesisPanel extends JPanel {
 		panelCentral1 = mountPanelCentral(panelOperator1, panelOperator2, panel1);
 		
 		//Sets the final panel
-		setFinalPanel(panelCentral1, panelTitle);
+		setFinalPanel(panelCentral1);
 	}
 	
 	public HypothesisPanel(NewMatrixViewTableDialog dlg1, String dlgName1, String operator1,
@@ -91,9 +83,6 @@ public class HypothesisPanel extends JPanel {
 					       NewMatrixViewTableDialog dlg3, String dlgName3, String operator3,
 					       NewMatrixViewTableDialog dlg4, String dlgName4){
 
-		//Creates the title panel
-		panelTitle = mountPanelTitle("ELEMENT HYPOTHESIS");
-		
 		//Creates a panel1 with dlg1
 		panel1 = mountPanel(dlg1, dlgName1);
 		
@@ -125,19 +114,8 @@ public class HypothesisPanel extends JPanel {
 		panelCentral3 = mountPanelCentral(panelCentral2, panelOperator3, panel4);
 		
 		//Sets the final panel
-		setFinalPanel(panelCentral3, panelTitle);
+		setFinalPanel(panelCentral3);
 	}
-  
-	private JPanel mountPanelTitle(String name){
-		JPanel panel = new JPanel();	
-		Border titled = BorderFactory.createEtchedBorder();	
-		panel.setBorder(titled);
-		JLabel title = new JLabel(name);
-		title.setFont(new Font("SansSerif",Font.BOLD,14));
-		title.setAlignmentX(SwingConstants.CENTER);
-		panel.add(title);
-		return panel;
-  	}
   
   	private JPanel mountPanel(NewMatrixViewTableDialog dlg, String name){
   		JPanel panel = new JPanel();
@@ -159,8 +137,8 @@ public class HypothesisPanel extends JPanel {
   		JPanel panel = new JPanel();
   		panel.setLayout(new BorderLayout());	
   		panel.add(new JLabel (operator, SwingConstants.CENTER), BorderLayout.CENTER);
-  		panel.setPreferredSize(new Dimension(50, 250));
-  		panel.setMaximumSize(new Dimension(50, 250));
+  		panel.setPreferredSize(new Dimension(50, 50));
+  		panel.setMaximumSize(new Dimension(50, 50));
   		return panel;
   	}
   	
@@ -173,7 +151,7 @@ public class HypothesisPanel extends JPanel {
   		return panel;
   	}
   	
-  	private void setFinalPanel(JPanel panelCentral, JPanel panelTile){
+  	private void setFinalPanel(JPanel panelCentral){
   		JScrollPane pane = new JScrollPane(panelCentral);
   		//pane.setPreferredSize(new Dimension(900, 350));
   		//pane.setMaximumSize(new Dimension(900, 350));
@@ -183,7 +161,6 @@ public class HypothesisPanel extends JPanel {
   	 	pane.repaint();
   		
   		setLayout(new BorderLayout());
-  		add(panelTile, BorderLayout.NORTH);
   		add(pane, BorderLayout.CENTER);
   		//setPreferredSize(new Dimension(900, 350));
   		//setMaximumSize(new Dimension(900, 350));

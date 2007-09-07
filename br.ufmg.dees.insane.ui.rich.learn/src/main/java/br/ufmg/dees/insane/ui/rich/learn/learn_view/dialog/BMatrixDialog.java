@@ -123,8 +123,8 @@ public class BMatrixDialog {
         return fmt;
 	}
 	
-    public int showDialog(){
-    	return dlg.showDialog(parent, "B Matrix");
+    public void showDialog(){
+    	dlg.showDialog(parent, "B Matrix");
     }
 
 }

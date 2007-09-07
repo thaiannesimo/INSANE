@@ -46,6 +46,14 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	 */
 	public abstract IMatrix getLocalStiffnessMatrix(double[] properties);
 	
+	/**
+	 * Returns the transformation matrix for the type of FrameAnalysisModel.
+	 * @param dl The matrix containing the values of shape function derived and evalueted in provided points.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
+	 */
+	public abstract IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
+	
 	/** Returns the nodal rotation matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	*@param angle1 The angle of the initial node.
 	*@param angle2 The angle of the final node.

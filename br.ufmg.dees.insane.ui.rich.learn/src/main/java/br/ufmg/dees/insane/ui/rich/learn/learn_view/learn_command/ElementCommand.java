@@ -30,6 +30,7 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 //********************************************************************************************************
@@ -63,6 +64,9 @@ public class ElementCommand implements Command, Cloneable {
     	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
     	
     	parent.clearWestToolBarList();
+    	if (parent.getAssembler().getModel().getElementsList().get(0) instanceof FrameElement) {
+    		parent.setWestToolBarList(parent.getToolBarFrameElement());
+		}
     	parent.setWestToolBarList(parent.getToolBarDisplacements());
     	parent.setWestToolBarList(parent.getToolBarStrainXDisplacements());
     	parent.setWestToolBarList(parent.getToolBarStressXStrain());

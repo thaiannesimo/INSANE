@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.learn_command;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -40,6 +41,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
  */
 public class SolutionCommand implements Command {
 
+	private SteadyState sol;
 	private InternalInterfaceLearn parent;
 	
 //*****************************************************************************
@@ -53,30 +55,21 @@ public class SolutionCommand implements Command {
 	
 	/** Execute method. */
     public void execute() {
-    	System.out.println("ANTES");
-    	ListIterator<Node> nodesList = parent.getAssembler().getModel().getNodesList().listIterator();
-    	while(nodesList.hasNext()){
-    		Node node = nodesList.next();
-    		for(int i = 0; i<node.getNodeValues(Node.EQUATIONS).getSize(); i++){
-    			System.out.println(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i));
-    		}
-    	}
     	((InsaneInterface)parent.getOwner()).getStatusBar().addText("Processing... please wait.");
-    	SteadyState sol = new SteadyState();
-    	sol.setAssembler(parent.getAssembler());
     	long startTime = System.currentTimeMillis();
     	sol.execute();
     	long endTime = System.currentTimeMillis();
     	parent.setSolved(true);
-    	System.out.println("DEPOIS");
-    	nodesList = parent.getAssembler().getModel().getNodesList().listIterator();
-    	while(nodesList.hasNext()){
-    		Node node = nodesList.next();
-    		for(int i = 0; i<node.getNodeValues(Node.EQUATIONS).getSize(); i++){
-    			System.out.println(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i));
-    		}
-    	}
     	((InsaneInterface)parent.getOwner()).getStatusBar().addText("It took "+(endTime-startTime)+" milliseconds to process.");
+    	
+    	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
+    	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+    	
+    	parent.clearWestToolBarList();
+    	parent.setWestToolBarList(parent.getToolBarElementSolution());
+    	parent.setWestToolBarList(parent.getToolBarModelSolution());
+    	
+    	parent.updateOwner();
 	}
     
 //*****************************************************************************
@@ -92,6 +85,14 @@ public class SolutionCommand implements Command {
      * Impossible to redo - not implemented.
      */
     public void redo() {}
+
+	public SteadyState getSolution() {
+		return sol;
+	}
+
+	public void setSolution(SteadyState sol) {
+		this.sol = sol;
+	}
 	
 //*****************************************************************************
 

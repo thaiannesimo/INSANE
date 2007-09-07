@@ -70,9 +70,10 @@ public class TabbedDialog extends JComponent implements ActionListener {
     
     public int showDialog(JFrame parent, String title) {
 		dlg = new JDialog(parent, title, true);
-        dlg.setSize(new Dimension(300, 200));
+        //dlg.setSize(new Dimension(300, 200));
+		dlg.setMaximumSize(new Dimension(400,300));
         dlg.setLocationRelativeTo(parent);
-        dlg.setResizable(false);
+        //dlg.setResizable(false);
         dlg.getContentPane().setLayout(new BorderLayout());
         dlg.getContentPane().add(tabbedPane, BorderLayout.CENTER);
         dlg.getContentPane().add(confirmationPane, BorderLayout.SOUTH);
