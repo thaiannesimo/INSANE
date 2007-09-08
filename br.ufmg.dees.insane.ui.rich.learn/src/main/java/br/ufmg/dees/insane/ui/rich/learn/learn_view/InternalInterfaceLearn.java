@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.ElementsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
@@ -251,10 +252,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnShowSelEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqSel.gif")));
 		private static CmdButton btnNBNEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqNo.gif")));
 
-	private static JToolBar toolBarFrameElement = new JToolBar();
-		private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
-		private static CmdButton btnGetTransformationMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
-	
 	private static JToolBar toolBarDisplacements = new JToolBar();
 		private static CmdButton btnMatricialShape = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
 		private static CmdButton btnGetU = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
@@ -268,12 +265,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnGetStress = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stress2.gif")));
 	
 	private static JToolBar toolBarElementEquilibrium = new JToolBar();
-		private static CmdButton btnElementEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Equil.gif")));
 		private static CmdButton btnCompleteStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stifiness.gif")));
 		private static CmdButton btnReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessRed.gif")));
 		private static CmdButton btnCompleteForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Forc.gif")));
 		private static CmdButton btnReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRed.gif")));
-	
+		private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
+		private static CmdButton btnGetTransformationMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
+		private static CmdButton btnElementEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Equil.gif")));
+		
 	private static JToolBar toolBarModelEquilibrium = new JToolBar();
 		private static CmdButton btnModelEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EquilM1.gif")));
 		private static CmdButton btnModelStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessM1.gif")));
@@ -1231,31 +1230,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		
   	}
   	
- // ****************************************************************************		
-
-  	/** Makes the ToolBar Frame Element with its components. 
-  	 * @return toolBarFrameElement Frame Element ToolBar 
-  	 */
-  	public JToolBar getToolBarFrameElement() {   
-  		toolBarFrameElement.removeAll();
-  		toolBarFrameElement.setFloatable(true);
-  		
-	  	toolBarFrameElement.add(btnGetTransformationMatrix);
-		  	btnGetTransformationMatrix.setCommand(setFrameElementTransformationMatrixCmd);
-		  	btnGetTransformationMatrix.removeListeners();
-		  	btnGetTransformationMatrix.addActionListener(this);
-  		
-		toolBarFrameElement.add(btnLocalStiffness);
-			btnLocalStiffness.setCommand(setFrameElementLocalStiffnessCmd);
-			btnLocalStiffness.removeListeners();
-			btnLocalStiffness.addActionListener(this);
-	  		
-
-  
-  		return toolBarFrameElement;
-  		
-  	}
-  	
 // ****************************************************************************		
 	
   	/** Makes the ToolBar Displacements with its components. 
@@ -1334,11 +1308,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarElementEquilibrium.removeAll();
   		toolBarElementEquilibrium.setFloatable(true);
   		
-  		toolBarElementEquilibrium.add(btnElementEquilibrium);
-  			btnElementEquilibrium.setCommand(setElementEquilibriumCmd);
-	  		btnElementEquilibrium.removeListeners();
-	  		btnElementEquilibrium.addActionListener(this);
-  
 	  	toolBarElementEquilibrium.add(btnCompleteStiffness);
 	  		btnCompleteStiffness.setCommand(setElementCompleteStiffnessCmd);
 	  		btnCompleteStiffness.removeListeners();
@@ -1358,6 +1327,26 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	  		btnReducedForces.setCommand(setElementReducedForcesCmd);
 	  		btnReducedForces.removeListeners();
 	  		btnReducedForces.addActionListener(this);
+	  	
+  		toolBarElementEquilibrium.add(btnGetTransformationMatrix);
+		  	btnGetTransformationMatrix.setCommand(setFrameElementTransformationMatrixCmd);
+		  	btnGetTransformationMatrix.removeListeners();
+		  	btnGetTransformationMatrix.addActionListener(this);
+		
+		toolBarElementEquilibrium.add(btnLocalStiffness);
+			btnLocalStiffness.setCommand(setFrameElementLocalStiffnessCmd);
+			btnLocalStiffness.removeListeners();
+			btnLocalStiffness.addActionListener(this);
+			
+  		if (!(getAssembler().getModel().getElementsList().get(0) instanceof FrameElement)) {
+  			btnGetTransformationMatrix.setEnabled(false);
+  			btnLocalStiffness.setEnabled(false);
+		}
+	  		
+	  	toolBarElementEquilibrium.add(btnElementEquilibrium);
+  			btnElementEquilibrium.setCommand(setElementEquilibriumCmd);
+	  		btnElementEquilibrium.removeListeners();
+	  		btnElementEquilibrium.addActionListener(this);
 	  
   		return toolBarElementEquilibrium;
   		

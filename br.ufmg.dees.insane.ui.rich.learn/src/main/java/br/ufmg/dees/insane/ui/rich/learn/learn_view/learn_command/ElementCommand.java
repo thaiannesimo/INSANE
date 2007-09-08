@@ -64,9 +64,6 @@ public class ElementCommand implements Command, Cloneable {
     	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
     	
     	parent.clearWestToolBarList();
-    	if (parent.getAssembler().getModel().getElementsList().get(0) instanceof FrameElement) {
-    		parent.setWestToolBarList(parent.getToolBarFrameElement());
-		}
     	parent.setWestToolBarList(parent.getToolBarDisplacements());
     	parent.setWestToolBarList(parent.getToolBarStrainXDisplacements());
     	parent.setWestToolBarList(parent.getToolBarStressXStrain());
