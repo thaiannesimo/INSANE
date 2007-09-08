@@ -352,6 +352,7 @@
         	<xs:sequence>
                 <xs:element minOccurs="0" maxOccurs="unbounded" ref="Liberations"/>
                 <xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmPreDisplacements"/>
+                <xs:element minOccurs="0" maxOccurs="unbounded" ref="InitialEquivalentNodalLoad"/>
             </xs:sequence>
         </xs:complexType>
     </xs:element>
@@ -361,6 +362,11 @@
         </xs:complexType>
     </xs:element>
     <xs:element name="ElmPreDisplacements">
+        <xs:complexType mixed="true">
+            <xs:attribute name="node" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="InitialEquivalentNodalLoad">
         <xs:complexType mixed="true">
             <xs:attribute name="node" type="xs:string" use="required"/>
         </xs:complexType>

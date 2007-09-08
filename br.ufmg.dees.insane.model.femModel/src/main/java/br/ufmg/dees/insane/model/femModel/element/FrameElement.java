@@ -263,15 +263,15 @@ public class FrameElement extends Element {
 		double[] eqForce = new double[ndf];
 
 		ElementNode en = incidence.get(0);
-		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
+		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)) {
 			for(int i=0; i<ndf/2; i++){
-				eqForce[i]= en.getElementNodeValues(ElementNode.INITIAL_EQ_NODAL_FORCE).getDoublePointValue(i);
+				eqForce[i]= en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE).getDoublePointValue(i);
 			}
 		}
 		en = incidence.get(1);
-		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
-			for(int i=ndf/2; i<ndf; i++){
-				eqForce[i]= en.getElementNodeValues(ElementNode.INITIAL_EQ_NODAL_FORCE).getDoublePointValue(i);
+		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)) {
+			for(int i=0; i<ndf/2; i++){
+				eqForce[i+ndf/2]= en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE).getDoublePointValue(i);
 			}
 		}
 		return eqForce;
@@ -286,11 +286,11 @@ public class FrameElement extends Element {
 		boolean answer = false;
 
 		ElementNode en = incidence.get(0);
-		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
+		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)) {
 			answer = true;
 		}
 		en = incidence.get(1);
-		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQ_NODAL_FORCE)) {
+		if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)) {
 			answer = true;
 		}
 		return answer;

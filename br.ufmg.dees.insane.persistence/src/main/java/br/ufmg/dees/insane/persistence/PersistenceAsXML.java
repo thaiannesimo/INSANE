@@ -1747,6 +1747,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 									elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpv);
 								}//End of <ElmPreDisplacements>
 								
+								// Read <InitialEquivalentNodalLoad>
+								if (!(elmNodeVal==null)&&(elmNodeVal.getLocalName().trim().equals("InitialEquivalentNodalLoad"))){
+									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null,"node")).trim()); 
+									text = elmNodeVal.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									DoublePointValues dpv = new DoublePointValues();
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									elmNode.getElementNodeValues().put(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE, dpv);
+								}//End of <InitialEquivalentNodalLoad>
+								
 							}								
 						}// end of Read "<ElementNodeValues>"
 						model.add(elm);
@@ -2667,6 +2680,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 						}
 						elmNodeValues.addChild(elmElmPreDispl);
+					}
+					
+					// Creating element "ElmPreDisplacements"
+					if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)) {
+						existsElementNodeValues = true;
+						OMElement elmIniEqLoad = fac.createOMElement("InitialEquivalentNodalLoad", null);
+						elmIniEqLoad.addAttribute("node", "" + en.getLabel(), null);
+						PointValues pv = en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE);
+						for (int i = 0; i < pv.getSize(); i++) {
+							elmIniEqLoad.addChild(fac.createOMText(String.valueOf(pv.getDoublePointValue(i))));
+							if (i != pv.getSize() - 1) {
+								elmIniEqLoad.addChild(fac.createOMText(" "));
+							}
+						}
+						elmNodeValues.addChild(elmIniEqLoad);
 					}
 					
 				}

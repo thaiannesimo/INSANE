@@ -50,7 +50,7 @@ public class ElementNode extends Node implements java.io.Serializable {
 	/** The possible keys for the Map. */
 	public static final String LIBERATIONS = "LIBERATIONS";
 	public static final String ELEMENT_PRE_STATE_VARIABLE = "ELEMENT_PRE_STATE_VARIABLE";
-	public static final String INITIAL_EQ_NODAL_FORCE = "INITIAL_EQ_NODAL_FORCE";
+	public static final String INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE = "INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE";
 	
 	/**Constructs a ElementNode and sets its Node and initalize the values map.
      * @param n The node of this ElementNode.
