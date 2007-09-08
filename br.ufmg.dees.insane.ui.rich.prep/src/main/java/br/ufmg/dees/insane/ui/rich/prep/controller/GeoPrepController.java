@@ -65,6 +65,7 @@ import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -667,6 +668,11 @@ public class GeoPrepController implements Controller {
     	{
     		face = itrF.next();
     		face.setIndex("F" + cont);
+    		for (int i=0; i<face.getLoopList().size(); i++)
+    		{
+    			Loop loop = face.getLoopList().get(i);
+    			loop.setId("L" + i + "-F" + cont);
+    		}
     		cont++;
     	}    	
     }    
@@ -721,6 +727,11 @@ public class GeoPrepController implements Controller {
     		{
     			face = itrF.next();
     			face.setIndex("F" + cont);
+        		for (int i=0; i<face.getLoopList().size(); i++)
+        		{
+        			Loop loop = face.getLoopList().get(i);
+        			loop.setId("L" + i + "-F" + cont);
+        		}
     			cont++;
     		}
     	}    	

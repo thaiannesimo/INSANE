@@ -126,12 +126,12 @@ public class NewMeshModelCommand implements Command {
 		
 		
 		// Copy the face list.
-		for (int i=0; i<oldPlnSub.getFaceList().size(); i++)
-		{
-			Face oldFace = oldPlnSub.getFaceList().get(i);
-			Face newFace = (Face)oldFace.clone();
-			faceList.add(newFace);
-		}
+//		for (int i=0; i<oldPlnSub.getFaceList().size(); i++)
+//		{
+//			Face oldFace = oldPlnSub.getFaceList().get(i);
+//			Face newFace = (Face)oldFace.clone();
+//			faceList.add(newFace);
+//		}
 		newPlnSub.setFaceList(faceList);		
 		
 		return newPlnSub;

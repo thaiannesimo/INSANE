@@ -30,8 +30,8 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedList;
-import java.util.List;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -46,19 +46,22 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DivideFrameDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
-/** This command is used to divide a frame.
+/** This command is used to divide a edge.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/03/2007
- * @version 05/09/2007
+ * @version 08/09/2007
  */
 public class DivideEdgesCommand implements Command, Cloneable {
 	
@@ -67,10 +70,9 @@ public class DivideEdgesCommand implements Command, Cloneable {
     private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
     private ArrayList<Vertex> vertexAdded;
-    private ArrayList<Edge> allEdgesAdded, tempEdgesAdded;
+    private ArrayList<Edge> tempEdgesAdded;
     private ArrayList<Edge> edgesRemoved;
-    private ArrayList<ArrayList<Edge>> newEdgesSet;
-    private ArrayList<Face> originalFaces;
+    private ArrayList<Face> originalFaces, facesToUpdate;
     private HalfEdgePrepModel modelHE;
     private Edge newEdge;
     private int nParts;
@@ -97,10 +99,9 @@ public class DivideEdgesCommand implements Command, Cloneable {
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         this.vertexAdded = new ArrayList<Vertex>();
-        this.allEdgesAdded = new ArrayList<Edge>();
         this.edgesRemoved = new ArrayList<Edge>();
-        this.newEdgesSet = new ArrayList<ArrayList<Edge>>();
         this.originalFaces = new ArrayList<Face>();
+        this.facesToUpdate = new ArrayList<Face>();
      
 		if (!selected.isEmpty())
 		{    
@@ -108,25 +109,32 @@ public class DivideEdgesCommand implements Command, Cloneable {
 			if (dlg.getOptionButton() == 0 )
 			{		
 				this.nParts = dlg.getNumDivisions();
-    		
+				
+				ArrayList<Edge> edgesSelected = new ArrayList<Edge>();
 				for (int i=0; i<selected.size(); i++)
 				{
 					obj = selected.get(i);
-					
 					if (obj instanceof Edge) 
 					{
 						Edge edge = (Edge)obj;
-						Curve curve = edge.getShapeCurve();
-						if (curve == null)
-						{
-							if (dlg.getDivideType() == 1) { this.divideOnly(edge);}
-							if (dlg.getDivideType() == 2) { this.divideAndBreak(edge); }
-						}
-						else
-						{
-							if (dlg.getDivideType() == 1) { this.divideOnlyCurve(edge, curve);}
-							if (dlg.getDivideType() == 2) { this.divideAndBreakCurve(edge, curve); }
-						}
+						edgesSelected.add(edge);
+						this.storeFacesWithTheEdge(edge);
+					}
+				}
+    		
+				for (int i=0; i<edgesSelected.size(); i++)
+				{
+					Edge edge = edgesSelected.get(i);
+					Curve curve = edge.getShapeCurve();
+					if (curve == null)
+					{
+						if (dlg.getDivideType() == 1) { this.divideOnly(edge);}
+						if (dlg.getDivideType() == 2) { this.divideAndBreak(edge); }
+					}
+					else
+					{
+						if (dlg.getDivideType() == 1) { this.divideOnlyCurve(edge, curve);}
+						if (dlg.getDivideType() == 2) { this.divideAndBreakCurve(edge, curve); }
 					}
 				}// for
 				selected.clear();
@@ -147,6 +155,26 @@ public class DivideEdgesCommand implements Command, Cloneable {
 		}
 
     }   
+    
+//  ****************************************************************************
+    
+    /** Stores the original faces. */
+    private void storeFacesWithTheEdge(Edge edge)
+    {
+		ArrayList<Face> faceList = modelHE.getFacesWithTheEdge(edge);
+
+		for (int j=0; j<faceList.size(); j++)
+		{
+			Face face = faceList.get(j);
+			System.out.println(face.getId() + " = " + face);
+			if (!originalFaces.contains(face))
+			{
+				originalFaces.add(face);
+				facesToUpdate.add(face);
+				System.out.println("Face added to facesToUpdate.\n");
+			}
+		}
+    }    
     
 //  ****************************************************************************
     
@@ -201,19 +229,23 @@ public class DivideEdgesCommand implements Command, Cloneable {
     /** Divides a edge in nParts and creates new edges.*/
     private void divideAndBreak(Edge edge)
     {
-	    this.tempEdgesAdded = new ArrayList<Edge>();
-    	
-    	// Make the Euler operators to make new edges and vertex.
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
-    	
     	Vertex vi, vf, lastV, newV;
     	double deltaX, deltaY, deltaZ;
     	double incX, incY, incZ;
     	double xEnd, yEnd, zEnd;
     	IPoint3d p3d;
+	    this.tempEdgesAdded = new ArrayList<Edge>();
+	           	
+    	// Make the Euler operators to make new edges and vertex.
+    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
 
     	
+		// Remove the edge.
+	    edgesRemoved.add(edge);
+	    controller.remove(edge);
+
+	    
     	// Gets the edge's vertex
     	vi = edge.getVStart();
     	vf = edge.getVEnd();
@@ -243,26 +275,19 @@ public class DivideEdgesCommand implements Command, Cloneable {
 
 			// Adds the edge to the planar subdivision
 			newEdge = opMEV.makeEdge(lastV, newV);
-			allEdgesAdded.add(newEdge);
 			tempEdgesAdded.add(newEdge);
 			
 			lastV = newV;
 		}
 		newEdge = opMEV.makeEdge(lastV, vf);
-		allEdgesAdded.add(newEdge);
 		tempEdgesAdded.add(newEdge);
-		
-		
+				
 		// Verify if this edge is a boundary of some face.
-		newEdgesSet = this.getEdgesToStore(edge);
+		if (!originalFaces.isEmpty()) { this.updateFaces(edge); }
 		
-		// Remove the edge.
-	    edgesRemoved.add(edge);
-	    controller.remove(edge);
-
-		// If exist, recompose the faces.
-		if (!newEdgesSet.isEmpty()) {updateTheFaces(newEdgesSet); }
-
+		// Renumerate all elements of the Planar-Subdivision.
+		controller.renumElements();
+		
 	    // Finish the command.
 		controller.getModel().update();
 		
@@ -272,66 +297,109 @@ public class DivideEdgesCommand implements Command, Cloneable {
     
 //  ****************************************************************************
     
-    /** Updates the faces with the new edges. */
-    private void updateTheFaces(ArrayList<ArrayList<Edge>> newEdgesSet)
-    {
-		ArrayList<Edge> newEdgesList;
-		LinkedList<HalfEdge> newHalfEdges;
-
-		OpEulerMF opMF = new OpEulerMF(modelHE);
-
-		for (int i=0; i<newEdgesSet.size(); i++)
-		{
-			newEdgesList = new ArrayList<Edge>();
-			newEdgesList = newEdgesSet.get(i);
-			for (int j=0; j<tempEdgesAdded.size(); j++)
-			{
-				newEdgesList.add(tempEdgesAdded.get(j));
-			}
-			newHalfEdges = new LinkedList<HalfEdge>();
-			newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
-			opMF.makeFace(newHalfEdges);
-		}
-    }
-        
-//  ****************************************************************************
-    
-    /** It returns a list of the edges of each face that will be used
-     * to compose the new faces. */
-	private ArrayList<ArrayList<Edge>> getEdgesToStore(Edge edge)
+    /** Updates the faces using the new edges. */
+	private void updateFaces(Edge edge)
 	{
-		Face face;
+		OpEulerMF opMF = new OpEulerMF(modelHE);
 		HalfEdge heL = edge.getLeftHalfEdge();
 		HalfEdge heR = edge.getRightHalfEdge();
-		List<HalfEdge> halfEdgesFace;
-		ArrayList<Edge> edgeToStore;
-		ArrayList<ArrayList<Edge>> newEdgesSet = new ArrayList<ArrayList<Edge>>();
+		LinkedList<HalfEdge> newHalfEdges;
+		LinkedList<Loop> newLoopList;
+		Boolean faceChanged;
 		
-		List<Face> listFace = modelHE.getPlanarSubdivision().getFaceList();
-		for (int i=0; i<listFace.size(); i++)
+		System.out.println("\n--------------------------------------------------");
+		System.out.println("Verifing " + edge);
+		
+		for (int i=0; i<facesToUpdate.size(); i++)
 		{
-			face = listFace.get(i);
-			halfEdgesFace = new LinkedList<HalfEdge>();
-			edgeToStore = new ArrayList<Edge>();
+			Face face = facesToUpdate.get(i);
 			
-			halfEdgesFace = modelHE.getFaceHalfEdges(face);
+			faceChanged = false;
+			System.out.println("\nUpdating: " + face);
+
+			newLoopList = new LinkedList<Loop>();
+
+			int loop_counter = 0;
+			Iterator<Loop> itr_loop = face.getLoopList().iterator();
+			while(itr_loop.hasNext())
+			{
+				Loop loop = itr_loop.next();
+				System.out.println("Loop nº " + loop_counter);
+				LinkedList<HalfEdge> halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList(); 
+				
+				// Making a copy of each half-edge to a new list. 
+				newHalfEdges = new LinkedList<HalfEdge>();
+				for (int k=0; k<halfEdgesLoop.size(); k++)
+				{
+					newHalfEdges.add(halfEdgesLoop.get(k));
+				}
+
+				// Making a new loop.
+				Loop newLoop = new Loop();
 			
-			// verify the half-edges list of each face
-	        if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )
-	        {
-	        	if (halfEdgesFace.contains(heL)) { halfEdgesFace.remove(heL); }
-	        	if (halfEdgesFace.contains(heR)) { halfEdgesFace.remove(heR); }
-	        	
-	        	for (int j=0; j<halfEdgesFace.size(); j++)
-	        	{
-	        		edgeToStore.add(halfEdgesFace.get(j).getEdge());
-	        	}
-		        originalFaces.add(face);
-		        newEdgesSet.add(edgeToStore);
-	        }
-		}
-		
-		return newEdgesSet;
+				// Verify if the new loop will receive new half-edges.
+				if ( (newHalfEdges.contains(heL)) || (newHalfEdges.contains(heR)) )
+				{
+					if (newHalfEdges.contains(heL))
+					{ 
+						int index = newHalfEdges.indexOf(heL);
+						newHalfEdges.remove(index);
+						
+						for (int j=0; j<tempEdgesAdded.size(); j++)
+						{
+							Edge ed = tempEdgesAdded.get(j);
+							System.out.println("Adding " + ed.getLeftHalfEdge().getId());
+							newHalfEdges.add(index, ed.getLeftHalfEdge());
+							
+							newLoop.setHalfEdgeList((LinkedList<HalfEdge>)newHalfEdges);
+							index++;
+						}
+					}
+					else if (newHalfEdges.contains(heR))
+					{ 
+						int index = newHalfEdges.indexOf(heR);
+						newHalfEdges.remove(index);
+						
+						for (int j=tempEdgesAdded.size()-1; j>=0; j--)
+						{
+							Edge ed = tempEdgesAdded.get(j);
+							System.out.println("Adding " + ed.getRightHalfEdge().getId());
+							newHalfEdges.add(index, ed.getRightHalfEdge());
+							
+							newLoop.setHalfEdgeList((LinkedList<HalfEdge>)newHalfEdges);
+							index++;
+						}
+					}
+					
+					newLoop.setId(loop.getId());
+					newLoopList.add(newLoop);
+					faceChanged = true;
+					
+				}// if
+				else
+				{
+					newLoop.setHalfEdgeList(newHalfEdges);
+					newLoop.setId(loop.getId());
+					newLoopList.add(newLoop);
+				}
+				
+			    System.out.println();
+				loop_counter ++;
+			}// while
+			
+			// Makes a new face.
+			if (faceChanged)
+			{
+				Face newFace = new Face();
+				newFace.setIndex(face.getId());
+				newFace.setPlanarSubdivision(face.getPlanarSubdivision());
+				newFace.setLoopList(newLoopList);
+				opMF.addFace(newFace);
+				facesToUpdate.set(i, newFace);
+				System.out.println("Face added: " + newFace);
+			}
+			
+		}// for
 	}    
     
 //  ****************************************************************************     
@@ -341,55 +409,75 @@ public class DivideEdgesCommand implements Command, Cloneable {
     { 
 	    // Discretes the curve
     	cv.setNParts(this.nParts);
+    	
+		// Remove the edge.
+	    edgesRemoved.add(edge);
+	    controller.remove(edge);
 
     	// make the Euler Operators.
     	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
     	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
 
     	ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+		this.tempEdgesAdded = new ArrayList<Edge>();
 
-    	// Make new vertex list.
-    	vertexList.add(edge.getVStart());
-    	for (int i=1; i<cv.getDiscrete().length-1; i++)
-    	{ 
-    		Vertex newV = opMVFS.makeVertex(cv.getDiscrete()[i]);
-    		if (opMVFS.isNewVertex()) { vertexAdded.add(newV); } 
-    		vertexList.add(newV);	
-    	}
-    	vertexList.add(edge.getVEnd());
-    	
-	    this.tempEdgesAdded = new ArrayList<Edge>();
-
-	    // Use the vertex list to make new edges.
-    	for (int i=0; i<vertexList.size()-1; i++)
+    	if ((cv instanceof Arc) || (cv instanceof QuadraticCurve) || (cv instanceof CubicCurve))
     	{
-    		Vertex v1 = vertexList.get(i);
-    		Vertex v2 = vertexList.get(i+1);
-    		newEdge = opMEV.makeEdge(v1, v2);
-    		allEdgesAdded.add(newEdge);
-    		tempEdgesAdded.add(newEdge);
+    		// Make new vertex list.
+    		vertexList.add(edge.getVStart());
+    		for (int i=1; i<cv.getDiscrete().length-1; i++)
+    		{ 
+    			Vertex newV = opMVFS.makeVertex(cv.getDiscrete()[i]);
+    			if (opMVFS.isNewVertex()) { vertexAdded.add(newV); } 
+    			vertexList.add(newV);	
+    		}
+    		vertexList.add(edge.getVEnd());
+
+    		// Use the vertex list to make new edges.
+    		for (int i=0; i<vertexList.size()-1; i++)
+    		{
+    			Vertex v1 = vertexList.get(i);
+    			Vertex v2 = vertexList.get(i+1);
+    			newEdge = opMEV.makeEdge(v1, v2);
+    			tempEdgesAdded.add(newEdge);
+    		}
     	}
+    	
     	
     	// Verify if the curve is a circle.
     	if (cv instanceof Circle)
     	{
+    		// Make new vertex list.
+    		//vertexList.add(edge.getVStart());
+    		for (int i=0; i<cv.getDiscrete().length; i++)
+    		{ 
+    			Vertex newV = opMVFS.makeVertex(cv.getDiscrete()[i]);
+    			if (opMVFS.isNewVertex()) { vertexAdded.add(newV); } 
+    			vertexList.add(newV);	
+    		}
+    		
+       		// Use the vertex list to make new edges.
+    		for (int i=0; i<vertexList.size()-1; i++)
+    		{
+    			Vertex v1 = vertexList.get(i);
+    			Vertex v2 = vertexList.get(i+1);
+    			newEdge = opMEV.makeEdge(v1, v2);
+    			tempEdgesAdded.add(newEdge);
+    		}
+    		
 			Vertex v1 = vertexList.get(vertexList.size()-1);
 			Vertex v2 = vertexList.get(0);
 			newEdge = opMEV.makeEdge(v1, v2);
-			allEdgesAdded.add(newEdge);
 			tempEdgesAdded.add(newEdge);
     	}
     	
+		// Renumerate all elements of the Planar-Subdivision.
+		controller.renumElements();
+    	
 		// Verify if this edge is a boundary of some face.
-    	ArrayList<ArrayList<Edge>> newEdgesSet = this.getEdgesToStore(edge);
-    		
-        // remove a aresta selecionada;
-        edgesRemoved.add(edge);
-        controller.remove(edge);
-        
-		// If exist, recompose the faces.
-		if (!newEdgesSet.isEmpty()) {updateTheFaces(newEdgesSet); }
+		if (!originalFaces.isEmpty()) { this.updateFaces(edge); }
 
+	    // Finish the command.
 		controller.getModel().update();
 		
 		String msg = bundle.getString("cmdDivide_msg1") + this.nParts + bundle.getString("cmdDivide_msg2"); 

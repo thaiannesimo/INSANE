@@ -157,7 +157,7 @@ public class Vertex implements Serializable, Cloneable{
 		{
 			Vertex newVertex = (Vertex)super.clone();
 			newVertex.setId(this.getId());
-			newVertex.setCoords(this.getCoords());
+			newVertex.setCoords((IPoint3d)this.getCoords().clone());
 			return newVertex;
 		}
 		catch (CloneNotSupportedException e) 

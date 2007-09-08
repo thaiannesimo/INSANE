@@ -3,7 +3,7 @@ package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 import java.io.Serializable;
 import java.util.LinkedList;
 
-public class PlanarSubdivision implements Serializable {
+public class PlanarSubdivision implements Serializable, Cloneable{
 	
 	/**   */
 	private static final long serialVersionUID = 1L;
@@ -70,7 +70,25 @@ public class PlanarSubdivision implements Serializable {
 	public void setFaceList(LinkedList<Face> faceList) {
 		this.faceList = faceList;
 	}
-		
-//	***********************************************************************************************		
-
+	
+//  ****************************************************************************	
+	/** Clone method.*/
+	@Override
+	public Object clone() {
+		try 
+		{
+			PlanarSubdivision newPlnSub = (PlanarSubdivision)super.clone();
+//			newPlnSub.setId(this.getId());
+//			newPlnSub.setVertexList((LinkedList<Vertex>)this.getVertexList());
+//			newPlnSub.setEdgeList((LinkedList<Edge>)this.getEdgeList());
+//			newPlnSub.setFaceList((LinkedList<Face>)this.getFaceList());
+			return newPlnSub;
+		}
+		catch (CloneNotSupportedException e) 
+		{
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}		
+	
+//  ****************************************************************************	
 }

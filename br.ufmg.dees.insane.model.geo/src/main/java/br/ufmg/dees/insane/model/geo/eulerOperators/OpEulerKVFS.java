@@ -72,7 +72,7 @@ public class OpEulerKVFS {
 		{
 			face = listFace.get(i);
 			halfEdgesFace = new LinkedList<HalfEdge>();
-			halfEdgesFace = face.getLoopList().get(0).getHalfEdgeList();
+			halfEdgesFace = modelHE.getFaceHalfEdges(face);
 			if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )
 			{
 				objectsRemoved.add(face);

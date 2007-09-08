@@ -43,12 +43,11 @@ import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GlobalAnalysisModelDialog;
-import br.ufmg.dees.insane.util.IPoint3d;
 
 /** This command transform a Planar Subdivision from a Mesh Model to a FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 22/08/2007
- * @version 22/08/2007
+ * @version 05/09/2007
  * 
  */
 public class TransformToFemCommand implements Command, Cloneable {
@@ -107,10 +106,9 @@ public class TransformToFemCommand implements Command, Cloneable {
         	{
         		Edge edge = meshPlnSub.getEdgeList().get(i);
         		Element elem = new FrameElement();
-        		IPoint3d p1 = edge.getVStart().getCoords();
-        		IPoint3d p2 = edge.getVEnd().getCoords();
-        		elem.addNode(femModel.getNode(p1.x, p1.y, p1.z));
-        		elem.addNode(femModel.getNode(p2.x, p2.y, p2.z));
+        		elem.setLabel(edge.getId());
+        		elem.addNode(femModel.getNode(edge.getVStart().getId()));
+        		elem.addNode(femModel.getNode(edge.getVEnd().getId()));
         		elem.setAnalysisModel(femModel.getGlobalAnalysisModel());
         		femModel.add(elem);
         	}

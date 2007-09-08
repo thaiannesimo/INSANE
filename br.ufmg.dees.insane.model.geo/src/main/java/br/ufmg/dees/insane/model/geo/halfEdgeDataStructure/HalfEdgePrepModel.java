@@ -368,8 +368,9 @@ public class HalfEdgePrepModel implements Serializable {
 			
 	    	for (int i=0; i<loopList.size(); i++)
 	    	{
-	    		heList = (LinkedList<HalfEdge>)loopList.get(i).getHalfEdgeList();
-	    		resume += "\t[   ";
+	    		Loop loop = loopList.get(i);
+	    		heList = (LinkedList<HalfEdge>)loop.getHalfEdgeList();
+	    		resume += "\t" + loop.getId() + " [   ";
 	        	for (int j=0; j<heList.size(); j++)
 	        	{
 	        		he = heList.get(j);

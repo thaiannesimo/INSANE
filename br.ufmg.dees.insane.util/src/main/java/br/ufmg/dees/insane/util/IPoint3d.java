@@ -36,6 +36,7 @@ import java.io.Serializable;
 /**A 3 element point that is represented by double precision floating point x,y,z coordinates.
 * @author Fonseca, Flavio & Pitangueira, Roque
 * @since May 2004
+* @version 06/09/2007
 */
 public class IPoint3d implements Serializable, Cloneable {
 	
@@ -202,5 +203,19 @@ public class IPoint3d implements Serializable, Cloneable {
 		return sum;
 	}
 	
+//	*****************************************************************************	
+	/** Clone method.*/
+	@Override
+	public Object clone() {
+		try 
+		{
+			IPoint3d newP3d = (IPoint3d)super.clone();
+			return newP3d;
+		}
+		catch (CloneNotSupportedException e) 
+		{
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}	
 //*****************************************************************************
 }
