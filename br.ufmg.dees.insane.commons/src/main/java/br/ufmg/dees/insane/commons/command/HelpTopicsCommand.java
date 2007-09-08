@@ -25,40 +25,43 @@
 */
 package br.ufmg.dees.insane.commons.command;
 
+import java.awt.Desktop;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
 *
-* @author Fonseca, Flavio & Pitangueira, Roque
+* @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
 * @since April 2007
 */
 public class HelpTopicsCommand implements Command{
 
-	private InsaneInterface parent;
-
-//****************************************************************************
-
 	/** Creates new HelpTopicsCommand */
 	public HelpTopicsCommand(InsaneInterface parent) {
-		this.parent = parent;
+		
 	}  
 
-//****************************************************************************
-
 	public void execute() {
-		parent.showHelp();
+		try {
+			Desktop desktop = Desktop.getDesktop();
+			desktop.browse(new URI("http://www.insane.dees.ufmg.br/insane"));
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (URISyntaxException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
-
-//****************************************************************************
 
 	public void undo() {
 	}
-
-//****************************************************************************
 
 	public void redo() {
 	}
 
 //****************************************************************************  
-
 }

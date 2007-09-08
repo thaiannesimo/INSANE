@@ -34,13 +34,10 @@ import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
-import javax.help.HelpBroker;
-import javax.help.HelpSet;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
@@ -48,7 +45,6 @@ import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
-import javax.swing.UIManager;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -112,8 +108,8 @@ public class InsaneInterface extends Interface {
 	//Add toolbars here
 
 	// Componentes JavaHelp
-	private HelpSet helpset;
-	private HelpBroker helpBroker;
+	//private HelpSet helpset;
+	//private HelpBroker helpBroker;
 
 	//Status bar
 	private StatusBar status = new StatusBar(this);
@@ -391,29 +387,29 @@ public class InsaneInterface extends Interface {
 		this.repaint();
 	}
 
-	public void setHelp(String helpSetName) {
-		// Finds the HelpSet file
-		ClassLoader loader = InsaneInterface.class.getClassLoader();
-		try {
-			URL url = HelpSet.findHelpSet(loader, helpSetName, currentLocale);
-			helpset = new HelpSet(loader, url);
+//	public void setHelp(String helpSetName) {
+//		// Finds the HelpSet file
+//		ClassLoader loader = InsaneInterface.class.getClassLoader();
+//		try {
+//			URL url = HelpSet.findHelpSet(loader, helpSetName, currentLocale);
+//			helpset = new HelpSet(loader, url);
+//
+//		} catch (Exception e) {
+//			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", currentLocale);
+//			this.addOutputText("HelpSet " + helpSetName + " " + bundle.getString("gNotFound"));
+//		}
+//		// Creates HelpBroker
+//		helpBroker = helpset.createHelpBroker();
+//		// Sets the font and size
+//		helpBroker.setFont(UIManager.getFont("Courier"));
+//	}
 
-		} catch (Exception e) {
-			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", currentLocale);
-			this.addOutputText("HelpSet " + helpSetName + " " + bundle.getString("gNotFound"));
-		}
-		// Creates HelpBroker
-		helpBroker = helpset.createHelpBroker();
-		// Sets the font and size
-		helpBroker.setFont(UIManager.getFont("Courier"));
-	}
-
-	/**
-	 * Shows its InsaneInterface's help
-	 */
-	public void showHelp(){
-		helpBroker.setDisplayed(true);
-	}
+//	/**
+//	 * Shows its InsaneInterface's help
+//	 */
+//	public void showHelp(){
+//		helpBroker.setDisplayed(true);
+//	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.view.Interface#setAllLabels()
@@ -421,7 +417,7 @@ public class InsaneInterface extends Interface {
 	@Override
 	public void setAllLabels(){
 
-		this.setHelp("br/ufmg/dees/insane/help/helpset.hs");
+		//this.setHelp("br/ufmg/dees/insane/help/helpset.hs");
 
 		for (InterfaceComponent ic : this.getInterfaceComponents()) {
 			ic.setAllLabels(this.currentLocale);
