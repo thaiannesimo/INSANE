@@ -173,6 +173,11 @@
        <layout>default</layout>
        <url>http://www.insane.dees.ufmg.br/maven-repo</url>
     </repository>
+    <repository>
+    <id>agilejava</id>
+    <name>AgileJava</name>
+    <url>http://agilejava.com/maven/</url>
+  </repository>
   </repositories>
 
   <!-- Plugin repositories -->
@@ -189,6 +194,11 @@
         <updatePolicy>never</updatePolicy>
       </releases>
     </pluginRepository>
+    <pluginRepository>
+    <id>agilejava</id>
+    <name>AgileJava</name>
+    <url>http://agilejava.com/maven/</url>
+  </pluginRepository>
   </pluginRepositories>
   
   <!-- Other project properties-->
