@@ -19,24 +19,22 @@ import br.ufmg.dees.insane.util.IVector;
  * @since 16/06/2006
  */
 public class GaussFemlToGeoPostpModel implements ParserPostpModel {
-
 	//observer of the FemModel...
 	// is observed by parserHalfEdge...
-	
 	private FemModel fem;
 	private GeoPostpModel geoPostpModel;
-	
+
 	/** The constructor
 	 * Constructs a PostpModel from a FemModel.
 	 * @param fem The fem model to be passed as parameter
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
+	 * by web Service - substitution of system.exit)
 	 */
 	public GaussFemlToGeoPostpModel(FemModel fem) throws Exception{
 		this.fem = fem;
 		this.fillPostpModel();
 	}
-	
+
 	public void fillPostpModel() throws Exception{
 		ArrayList<Element> elements = new ArrayList<Element>();
 		ArrayList<PointModel> gaussPoints = new ArrayList<PointModel>();
@@ -45,58 +43,60 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 		Patch patch;
 		PointModel gaussPointModel;
 		String[] patchLabels;
-		
+
 		elements = this.fem.getElementsList();
-		
+
 		//Creating the gauss points Model
-        Element element;
-        Degeneration dg;
-        double[] ipCoords;
-         
-        
-        if((elements.get(0).getDegenerations().get(0)).getRepresentation()!=null){
-            for(int i=0;i<elements.size();i++){
-                element = elements.get(i);
-                patchLabels = new String[element.getDegenerations().size()];
-                for(int j=0;j<element.getDegenerations().size();j++){
-                    dg = element.getDegenerations().get(j);
-                     ipCoords = (element).getCartesianPointCoords(
-                                  dg.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray();
-                    
-                     if(ipCoords.length==2){
-                         gaussPointModel = new PointModel(new IPoint3d(ipCoords[0],ipCoords[1],0));
-                     }else {
-                         gaussPointModel = new PointModel(new IPoint3d(ipCoords[0],ipCoords[1],ipCoords[2]));
-                     }
-                     gaussPointModel.setLabel("E"+element.getLabel()+"-IP-"+(j+1));
-                     //Setting values of  GeneralizedStrains
-                     IVector intvarGS = (element).getPointInternalVariables(dg);
-                     IVector intvarGT = (element).getPointInternalVariables(dg);
-                     for (int k=0;k<element.getAnalysisModel().getNumberOfInternalVariables(); k++){
-                        gaussPointModel.putValue(element.getAnalysisModel().getInternalVariablesLabels()[k]
-                                                ,new Double(intvarGS.getElement(k)));
-                        
-                        gaussPointModel.putValue(element.getAnalysisModel().getDualInternalVariablesLabels()[k]
-                                                 ,new Double((dg.mountDualInternalVariableVector(intvarGT)).getElement(k)));
-                     }
-                     
-                     if(!this.checkPointModel(gaussPointModel,gaussPoints)){
-                         gaussPoints.add(gaussPointModel);
-                         patchLabels[j] = gaussPointModel.getLabel();
-                     }else{
-                         patchLabels[j] = gaussPointModel.getLabel();
-                     }
-                }
-                
-                 patch = new Patch(patchLabels);
-                 patch.setLabel((elements.get(i)).getLabel());
-                 patches.add(patch);
-                 this.geoPostpModel = new GeoPostpModel(gaussPoints,patches,boundaries);
-                 this.geoPostpModel.setLabel("IPGeoPostp");
-            }
-        }
- }//end of this method
-	
+		Element element;
+		Degeneration dg;
+		double[] ipCoords;
+
+
+		if((elements.get(0).getDegenerations().get(0)).getRepresentation()!=null){
+			for(int i=0;i<elements.size();i++){
+				element = elements.get(i);
+				patchLabels = new String[element.getDegenerations().size()];
+				for(int j=0;j<element.getDegenerations().size();j++){
+					dg = element.getDegenerations().get(j);
+					ipCoords = (element).getCartesianPointCoords(
+							dg.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray();
+
+					if(ipCoords.length==2){
+						gaussPointModel = new PointModel(new IPoint3d(ipCoords[0],ipCoords[1],0));
+					}else {
+						gaussPointModel = new PointModel(new IPoint3d(ipCoords[0],ipCoords[1],ipCoords[2]));
+					}
+					gaussPointModel.setLabel("E"+element.getLabel()+"-IP-"+(j+1));
+					//Setting values of  GeneralizedStrains
+					IVector intVarGS = (element).getPointInternalVariables(dg);
+					IVector dualIntvarGT = (element).getPointInternalVariables(dg);
+					IVector r = dg.mountDualInternalVariableVector(dualIntvarGT);
+					for (int k=0;k<element.getAnalysisModel().getNumberOfInternalVariables(); k++){
+						gaussPointModel.putValue(
+								element.getAnalysisModel().getInternalVariablesLabels()[k],
+								new Double(intVarGS.getElement(k)));
+						gaussPointModel.putValue(
+								element.getAnalysisModel().getDualInternalVariablesLabels()[k],
+								new Double(r.getElement(k)));
+					}
+
+					if(!this.checkPointModel(gaussPointModel,gaussPoints)){
+						gaussPoints.add(gaussPointModel);
+						patchLabels[j] = gaussPointModel.getLabel();
+					}else{
+						patchLabels[j] = gaussPointModel.getLabel();
+					}
+				}
+
+				patch = new Patch(patchLabels);
+				patch.setLabel((elements.get(i)).getLabel());
+				patches.add(patch);
+				this.geoPostpModel = new GeoPostpModel(gaussPoints,patches,boundaries);
+				this.geoPostpModel.setLabel("IPGeoPostp");
+			}
+		}
+	}//end of this method
+
 	/**The method check if a node exist in a list.
 	 * @param vertice 
 	 * @param verticesList
@@ -110,13 +110,13 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 			if(p.getLabel().equals(point.getLabel())){
 				return true;
 			}else{
-				 continue;
+				continue;
 			}
 		}
-	return compare;
+		return compare;
 	}
-	
-	/** O m�todo busca, na lista do modelo, um v�rtice igual ao vertice passado de parametro, e o retorna
+
+	/** The method search, in the model list, a vertex equals to the vertex passed as parameter and return it.
 	 * @param vertex
 	 * @param verticesList
 	 * @return
@@ -128,13 +128,13 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 			p = itr.next();
 			if(p.getLabel().equals(point.getLabel())){
 				return  p;
-			 }else{
-				 continue;
-			 }
+			}else{
+				continue;
+			}
 		}
-	return null;
+		return null;
 	}
-	
+
 	/**
 	 * The method return the femModel.
 	 * @return Returns The fem.
@@ -151,14 +151,14 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 		this.fem = fem;
 	}
 
-    public GeoPostpModel getGeoPostpModel() {
-        return this.geoPostpModel;
-    }
+	public GeoPostpModel getGeoPostpModel() {
+		return this.geoPostpModel;
+	}
 
 	public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
 		this.geoPostpModel = geoPostpModel;
 	}
-    
-//***************************************************************************
+
+//	***************************************************************************
 }//end of this class
 

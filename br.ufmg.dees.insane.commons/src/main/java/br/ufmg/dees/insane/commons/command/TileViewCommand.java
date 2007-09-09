@@ -62,59 +62,65 @@ public class TileViewCommand implements Command {
 	    
 	    public void execute() 
 	    {
-	    	Interface frame = ((InsaneInternalInterface)intFrame).getOwner();
-	    	JInternalFrame intFrames[] = frame.getDesktop().getAllFrames();
+	    	
+	    	if(intFrame!=null){
+	    	
+	    		Interface frame = ((InsaneInternalInterface)intFrame).getOwner();
+	    		JInternalFrame intFrames[] = frame.getDesktop().getAllFrames();
 
-	    	for (int i=0; i<intFrames.length; i++)
-	    	{
-	    		try {
-	    			intFrames[i].setIcon(false);
-	    		} catch (PropertyVetoException e) {
-	    			e.printStackTrace();
-	    		}
-	    	}
+		    	for (int i=0; i<intFrames.length; i++)
+		    	{
+		    		try {
+		    			intFrames[i].setIcon(false);
+		    		} catch (PropertyVetoException e) {
+		    			e.printStackTrace();
+		    		}
+		    	}
 
-	    	int w, h;
+		    	int w, h;
 
-	    	w = frame.getWidth()  - (frame.getToolPaneW().getWidth() + frame.getToolPaneE().getWidth() + 5); 
-	    	h = (frame.getHeight() - (frame.getJMenuBar().getHeight() + frame.getToolPaneN().getHeight() + 95)) / 2;
+		    	w = frame.getWidth()  - (frame.getToolPaneW().getWidth() + frame.getToolPaneE().getWidth() + 5); 
+		    	h = (frame.getHeight() - (frame.getJMenuBar().getHeight() + frame.getToolPaneN().getHeight() + 95)) / 2;
 
-	    	if (intFrames.length == 2)
-	    	{
-	    		intFrames[0].reshape(0,      0,  w/2, 2*h);
-	    		intFrames[1].reshape(0+w/2,  0,  w/2, 2*h);
+		    	if (intFrames.length == 2)
+		    	{
+		    		intFrames[0].reshape(0,      0,  w/2, 2*h);
+		    		intFrames[1].reshape(0+w/2,  0,  w/2, 2*h);
+		    	}
+		    	else if (intFrames.length == 3)
+		    	{
+		    		intFrames[0].reshape(0,       0,     w/2, h);
+		    		intFrames[1].reshape(0+w/2,   0,     w/2, 2*h);
+		    		intFrames[2].reshape(0,       0+h,   w/2, h);    		   
+		    	}
+		    	else if (intFrames.length == 4) // 4 views
+		    	{
+		    		intFrames[0].reshape(0,       0,     w/2, h);
+		    		intFrames[1].reshape(0+w/2,   0,     w/2, h);
+		    		intFrames[2].reshape(0,       0+h,   w/2, h);
+		    		intFrames[3].reshape(0+w/2,   0+h,   w/2, h);       		   
+		    	}
+		    	else if (intFrames.length == 5) // 5 views
+		    	{
+		    		intFrames[0].reshape(0,       0,        w/3, 2*h);
+		    		intFrames[1].reshape(0+w/3,     0,      w/3, h);
+		    		intFrames[2].reshape(0+2*w/3,   0,      w/3, h);
+		    		intFrames[3].reshape(0+w/3,     0+h,    w/3, h);
+		    		intFrames[4].reshape(0+2*w/3,   0+h,    w/3, h);       		   
+		    	}
+		    	else  if (intFrames.length == 6) // 6 views
+		    	{
+		    		intFrames[0].reshape(0,         0,      w/3, h);
+		    		intFrames[1].reshape(0+w/3,     0,      w/3, h);
+		    		intFrames[2].reshape(0+2*w/3,   0,      w/3, h);
+		    		intFrames[3].reshape(0,         0+h,    w/3, h);
+		    		intFrames[4].reshape(0+w/3,     0+h,    w/3, h);
+		    		intFrames[5].reshape(0+2*w/3,   0+h,    w/3, h);       		   
+		    	}   
+		    	((InsaneInterface)((InsaneInternalInterface)intFrame).getOwner()).repaint();
 	    	}
-	    	else if (intFrames.length == 3)
-	    	{
-	    		intFrames[0].reshape(0,       0,     w/2, h);
-	    		intFrames[1].reshape(0+w/2,   0,     w/2, 2*h);
-	    		intFrames[2].reshape(0,       0+h,   w/2, h);    		   
-	    	}
-	    	else if (intFrames.length == 4) // 4 views
-	    	{
-	    		intFrames[0].reshape(0,       0,     w/2, h);
-	    		intFrames[1].reshape(0+w/2,   0,     w/2, h);
-	    		intFrames[2].reshape(0,       0+h,   w/2, h);
-	    		intFrames[3].reshape(0+w/2,   0+h,   w/2, h);       		   
-	    	}
-	    	else if (intFrames.length == 5) // 5 views
-	    	{
-	    		intFrames[0].reshape(0,       0,        w/3, 2*h);
-	    		intFrames[1].reshape(0+w/3,     0,      w/3, h);
-	    		intFrames[2].reshape(0+2*w/3,   0,      w/3, h);
-	    		intFrames[3].reshape(0+w/3,     0+h,    w/3, h);
-	    		intFrames[4].reshape(0+2*w/3,   0+h,    w/3, h);       		   
-	    	}
-	    	else  if (intFrames.length == 6) // 6 views
-	    	{
-	    		intFrames[0].reshape(0,         0,      w/3, h);
-	    		intFrames[1].reshape(0+w/3,     0,      w/3, h);
-	    		intFrames[2].reshape(0+2*w/3,   0,      w/3, h);
-	    		intFrames[3].reshape(0,         0+h,    w/3, h);
-	    		intFrames[4].reshape(0+w/3,     0+h,    w/3, h);
-	    		intFrames[5].reshape(0+2*w/3,   0+h,    w/3, h);       		   
-	    	}   
-	    	((InsaneInterface)((InsaneInternalInterface)intFrame).getOwner()).repaint();
+	    	
+	    	
 	    }
 		
 //	*****************************************************************************
