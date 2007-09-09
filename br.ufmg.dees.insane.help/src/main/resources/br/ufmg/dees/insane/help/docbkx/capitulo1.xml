@@ -1,0 +1,27 @@
+<chapter id="ch1">
+	<title>Instalação</title>
+	<author>Luciana</author>
+
+	<para>Para instalar o Insane, execute o arquivo instalador.</para>
+
+	<section>
+		<title>Pré-requisitos:</title>
+
+		<para>Configuração mínima do computador é ....</para>
+		<section>
+			<title>Processador</title>
+			<para>Intel Pentium IV</para>
+		</section>
+		<section>
+			<title>Memória</title>
+			<para>500MB</para>
+		</section>
+	</section>
+
+	<section>
+		<title>Versão Java necessária:</title>
+
+		<para>A versão mínima do Java é....</para>
+
+	</section>
+</chapter>

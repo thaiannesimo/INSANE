@@ -1,0 +1,16 @@
+<chapter id="ch2">
+	<title>Pré-processador</title>
+		<section>
+		<title>1o. passo</title>
+
+		<para>1o. passo é criar um novo modelo</para>
+		<figure>
+			<title>The File|New dialog box</title>
+			<mediaobject>
+				<imageobject>
+					<imagedata fileref="images/new00.gif" format="GIF" />
+				</imageobject>
+			</mediaobject>
+		</figure>
+	</section>
+</chapter>
