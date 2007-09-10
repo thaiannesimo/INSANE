@@ -37,10 +37,10 @@ public class LinearPlasticIsotropicTest extends TestCase {
 	/**
      * @param testName
      */
-    public LinearPlasticIsotropicTest(String testName) {
-        super(testName);
-        // TODO Auto-generated constructor stub
-    }
+//    public LinearPlasticIsotropicTest(String testName) {
+//        super(testName);
+//        // TODO Auto-generated constructor stub
+//    }
     
     private Material mat; 
     private IMatrix ep; 
@@ -56,7 +56,8 @@ public class LinearPlasticIsotropicTest extends TestCase {
      * Class under test for IMatrix getPs()
      */
     public void testGetPs0() throws Exception{
-        IMatrix Ps = new IMatrix(6,6);
+    	IMatrix Ps = new IMatrix(6,6);
+        Ps.setZero();
         Ps.setElement(0,0,10);
         Ps.setElement(0,1,.2);
         Ps.setElement(0,2,.2);
@@ -67,16 +68,23 @@ public class LinearPlasticIsotropicTest extends TestCase {
         Ps.setElement(2,1,.2);
         Ps.setElement(2,2,10);
         Ps.setElement(3,3,5);
+        Ps.setElement(3,4,1);
+        Ps.setElement(3,5,1);
+        Ps.setElement(4,3,1);
         Ps.setElement(4,4,5);
+        Ps.setElement(4,5,1);
+        Ps.setElement(5,3,1);
+        Ps.setElement(5,4,1);
         Ps.setElement(5,5,5);
-        assertEquals(mat.getPs(),Ps);
+        assertEquals(Ps, mat.getPs());
     }
     
     /*
      * Class under test for IMatrix getPt()
      */
     public void testGetPt0() throws Exception{
-        IMatrix Ps = new IMatrix(6,6);
+    	IMatrix Ps = new IMatrix(6,6);
+        Ps.setZero();
         Ps.setElement(0,0,10);
         Ps.setElement(0,1,.2);
         Ps.setElement(0,2,.2);
@@ -87,9 +95,15 @@ public class LinearPlasticIsotropicTest extends TestCase {
         Ps.setElement(2,1,.2);
         Ps.setElement(2,2,10);
         Ps.setElement(3,3,5);
+        Ps.setElement(3,4,1);
+        Ps.setElement(3,5,1);
+        Ps.setElement(4,3,1);
         Ps.setElement(4,4,5);
+        Ps.setElement(4,5,1);
+        Ps.setElement(5,3,1);
+        Ps.setElement(5,4,1);
         Ps.setElement(5,5,5);
-        assertEquals(mat.getPt(),Ps);
+        assertEquals(Ps, mat.getPs());
     }
 	
 	/*
@@ -110,6 +124,7 @@ public class LinearPlasticIsotropicTest extends TestCase {
 	    ep.setElement(4,4,0.1);
 	    ep.setElement(5,5,0.1);
 	    IMatrix Ps = new IMatrix(6,6);
+	    Ps.setZero();
         Ps.setElement(0,0,10);
         Ps.setElement(0,1,.2);
         Ps.setElement(0,2,.2);
@@ -120,9 +135,15 @@ public class LinearPlasticIsotropicTest extends TestCase {
         Ps.setElement(2,1,.2);
         Ps.setElement(2,2,10);
         Ps.setElement(3,3,5);
+        Ps.setElement(3,4,1);
+        Ps.setElement(3,5,1);
+        Ps.setElement(4,3,1);
         Ps.setElement(4,4,5);
+        Ps.setElement(4,5,1);
+        Ps.setElement(5,3,1);
+        Ps.setElement(5,4,1);
         Ps.setElement(5,5,5);
-        assertEquals(mat.getPs(ep),Ps);
+        assertEquals(Ps,mat.getPs(ep));
 	}
 
 	/*
@@ -143,6 +164,7 @@ public class LinearPlasticIsotropicTest extends TestCase {
 	    ep.setElement(4,4,1);
 	    ep.setElement(5,5,1);
 	    IMatrix Ps = new IMatrix(6,6);
+	    Ps.setZero();
         Ps.setElement(0,0,5);
         Ps.setElement(0,1,.2);
         Ps.setElement(0,2,.2);
@@ -153,9 +175,15 @@ public class LinearPlasticIsotropicTest extends TestCase {
         Ps.setElement(2,1,.2);
         Ps.setElement(2,2,5);
         Ps.setElement(3,3,5);
+        Ps.setElement(3,4,1);
+        Ps.setElement(3,5,1);
+        Ps.setElement(4,3,1);
         Ps.setElement(4,4,5);
+        Ps.setElement(4,5,1);
+        Ps.setElement(5,3,1);
+        Ps.setElement(5,4,1);
         Ps.setElement(5,5,5);
-        assertEquals(mat.getPs(ep),Ps);
+        assertEquals(Ps, mat.getPs(ep));
 	}
 
 	/*
@@ -177,6 +205,7 @@ public class LinearPlasticIsotropicTest extends TestCase {
 	    ep.setElement(5,5,0.1);
 	    ep.negate();
 	    IMatrix Ps = new IMatrix(6,6);
+	    Ps.setZero();
         Ps.setElement(0,0,10);
         Ps.setElement(0,1,.2);
         Ps.setElement(0,2,.2);
@@ -187,9 +216,15 @@ public class LinearPlasticIsotropicTest extends TestCase {
         Ps.setElement(2,1,.2);
         Ps.setElement(2,2,10);
         Ps.setElement(3,3,5);
+        Ps.setElement(3,4,1);
+        Ps.setElement(3,5,1);
+        Ps.setElement(4,3,1);
         Ps.setElement(4,4,5);
+        Ps.setElement(4,5,1);
+        Ps.setElement(5,3,1);
+        Ps.setElement(5,4,1);
         Ps.setElement(5,5,5);
-        assertEquals(mat.getPs(ep),Ps);
+        assertEquals(Ps, mat.getPs(ep));
 	}
 
 	/*
@@ -211,6 +246,7 @@ public class LinearPlasticIsotropicTest extends TestCase {
 	    ep.setElement(5,5,1);
 	    ep.negate();
 	    IMatrix Ps = new IMatrix(6,6);
+	    Ps.setZero();
         Ps.setElement(0,0,5);
         Ps.setElement(0,1,.2);
         Ps.setElement(0,2,.2);
@@ -221,9 +257,15 @@ public class LinearPlasticIsotropicTest extends TestCase {
         Ps.setElement(2,1,.2);
         Ps.setElement(2,2,5);
         Ps.setElement(3,3,5);
+        Ps.setElement(3,4,1);
+        Ps.setElement(3,5,1);
+        Ps.setElement(4,3,1);
         Ps.setElement(4,4,5);
+        Ps.setElement(4,5,1);
+        Ps.setElement(5,3,1);
+        Ps.setElement(5,4,1);
         Ps.setElement(5,5,5);
-        assertEquals(mat.getPs(ep),Ps);
+        assertEquals(Ps, mat.getPs(ep));
 	}
 
 	/*
@@ -244,6 +286,7 @@ public class LinearPlasticIsotropicTest extends TestCase {
 	    ep.setElement(4,4,0.1);
 	    ep.setElement(5,5,0.1);
 	    IMatrix Ps = new IMatrix(6,6);
+	    Ps.setZero();
         Ps.setElement(0,0,10);
         Ps.setElement(0,1,.2);
         Ps.setElement(0,2,.2);
@@ -254,9 +297,15 @@ public class LinearPlasticIsotropicTest extends TestCase {
         Ps.setElement(2,1,.2);
         Ps.setElement(2,2,10);
         Ps.setElement(3,3,5);
+        Ps.setElement(3,4,1);
+        Ps.setElement(3,5,1);
+        Ps.setElement(4,3,1);
         Ps.setElement(4,4,5);
+        Ps.setElement(4,5,1);
+        Ps.setElement(5,3,1);
+        Ps.setElement(5,4,1);
         Ps.setElement(5,5,5);
-        assertEquals(mat.getPt(ep),Ps);
+        assertEquals(Ps, mat.getPt(ep));
 	}
 
 	/*
@@ -277,6 +326,7 @@ public class LinearPlasticIsotropicTest extends TestCase {
 	    ep.setElement(4,4,1);
 	    ep.setElement(5,5,1);
 	    IMatrix Ps = new IMatrix(6,6);
+	    Ps.setZero();
         Ps.setElement(0,0,0.0001);
         Ps.setElement(0,1,.2);
         Ps.setElement(0,2,.2);
@@ -287,9 +337,15 @@ public class LinearPlasticIsotropicTest extends TestCase {
         Ps.setElement(2,1,.2);
         Ps.setElement(2,2,0.0001);
         Ps.setElement(3,3,5);
+        Ps.setElement(3,4,1);
+        Ps.setElement(3,5,1);
+        Ps.setElement(4,3,1);
         Ps.setElement(4,4,5);
+        Ps.setElement(4,5,1);
+        Ps.setElement(5,3,1);
+        Ps.setElement(5,4,1);
         Ps.setElement(5,5,5);
-        assertEquals(mat.getPt(ep),Ps);
+        assertEquals(Ps, mat.getPt(ep));
 	}
 
 	/*
@@ -311,6 +367,7 @@ public class LinearPlasticIsotropicTest extends TestCase {
 	    ep.setElement(5,5,0.1);
 	    ep.negate();
 	    IMatrix Ps = new IMatrix(6,6);
+	    Ps.setZero();
         Ps.setElement(0,0,10);
         Ps.setElement(0,1,.2);
         Ps.setElement(0,2,.2);
@@ -321,9 +378,15 @@ public class LinearPlasticIsotropicTest extends TestCase {
         Ps.setElement(2,1,.2);
         Ps.setElement(2,2,10);
         Ps.setElement(3,3,5);
+        Ps.setElement(3,4,1);
+        Ps.setElement(3,5,1);
+        Ps.setElement(4,3,1);
         Ps.setElement(4,4,5);
+        Ps.setElement(4,5,1);
+        Ps.setElement(5,3,1);
+        Ps.setElement(5,4,1);
         Ps.setElement(5,5,5);
-        assertEquals(mat.getPt(ep),Ps);
+        assertEquals(Ps, mat.getPt(ep));
 	}
 
 	/*
@@ -345,6 +408,7 @@ public class LinearPlasticIsotropicTest extends TestCase {
 	    ep.setElement(5,5,1);
 	    ep.negate();
 	    IMatrix Ps = new IMatrix(6,6);
+	    Ps.setZero();
         Ps.setElement(0,0,0.0001);
         Ps.setElement(0,1,.2);
         Ps.setElement(0,2,.2);
@@ -355,22 +419,34 @@ public class LinearPlasticIsotropicTest extends TestCase {
         Ps.setElement(2,1,.2);
         Ps.setElement(2,2,0.0001);
         Ps.setElement(3,3,5);
+        Ps.setElement(3,4,1);
+        Ps.setElement(3,5,1);
+        Ps.setElement(4,3,1);
         Ps.setElement(4,4,5);
+        Ps.setElement(4,5,1);
+        Ps.setElement(5,3,1);
+        Ps.setElement(5,4,1);
         Ps.setElement(5,5,5);
-        assertEquals(mat.getPt(ep),Ps);
+        assertEquals(Ps, mat.getPt(ep));
 	}
 	
 	 /*
      * Class under test for IMatrix getUnload()
      */
     public void testGetUnload() throws Exception{
-        IMatrix Resp = new IMatrix(6,6);
-        Resp.setElement(0,0,10);
-        Resp.setElement(1,1,10);
-        Resp.setElement(2,2,10);
-        Resp.setElement(3,3,5);
-        Resp.setElement(4,4,5);
-        Resp.setElement(5,5,5);
-        assertEquals(Resp, mat.getUnload());
+        IMatrix Ps = new IMatrix(6,6);
+        Ps.setElement(0,0,10);
+        Ps.setElement(1,1,10);
+        Ps.setElement(2,2,10);
+        Ps.setElement(3,3,5);
+        Ps.setElement(3,4,1);
+        Ps.setElement(3,5,1);
+        Ps.setElement(4,3,1);
+        Ps.setElement(4,4,5);
+        Ps.setElement(4,5,1);
+        Ps.setElement(5,3,1);
+        Ps.setElement(5,4,1);
+        Ps.setElement(5,5,5);
+        assertEquals(Ps, mat.getUnload());
     }
 }

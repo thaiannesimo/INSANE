@@ -37,10 +37,10 @@ public class LinearElasticOrthotropicTest extends TestCase {
     /**
      * @param testName
      */
-    public LinearElasticOrthotropicTest(String testName) {
-        super(testName);
-        // TODO Auto-generated constructor stub
-    }
+//    public LinearElasticOrthotropicTest(String testName) {
+//        super(testName);
+//        // TODO Auto-generated constructor stub
+//    }
     
     private Material mat; 
     private IMatrix ep; 
