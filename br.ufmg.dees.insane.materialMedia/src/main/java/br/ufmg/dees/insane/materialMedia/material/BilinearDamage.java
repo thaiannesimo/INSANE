@@ -118,7 +118,7 @@ public class BilinearDamage implements Material, Serializable {
 		Pt.setElement(2,0,this.getMaterialValues(this.POISSON).doubleValue());
 		Pt.setElement(2,1,this.getMaterialValues(this.POISSON).doubleValue());
 		Pt.setElement(2,2,this.getMaterialValues(this.E0).doubleValue());
-		double go = this.getMaterialValues(this.E0).doubleValue()/2*(1+this.getMaterialValues(this.POISSON).doubleValue());
+		double go = this.getMaterialValues(this.E0).doubleValue()/(2*(1+this.getMaterialValues(this.POISSON).doubleValue()));
 		Pt.setElement(3,3,go);
 		Pt.setElement(4,4,go);
 		Pt.setElement(5,5,go);
@@ -209,7 +209,7 @@ public class BilinearDamage implements Material, Serializable {
 		double Eo = this.getMaterialValues(this.E0).doubleValue();
 		double nu = this.getMaterialValues(this.POISSON);
 		double Gij = Eo*Ei*Ej/(Eo*Ei+Eo*Ej+2*nu*Ei*Ej);
-		double Go = this.getG(Eo,Eo);
+		double Go = this.getMaterialValues(this.E0).doubleValue()/(2*(1+this.getMaterialValues(this.POISSON).doubleValue()));
 		double b = this.getMaterialValues(this.BETA);
 		if
 		(Gij>=b*Go){
@@ -229,16 +229,16 @@ public class BilinearDamage implements Material, Serializable {
 		double Es = this.getMaterialValues(this.Es).doubleValue();
 		double E0 = this.getMaterialValues(this.E0).doubleValue();
 		double ft = this.getMaterialValues(this.Ft).doubleValue();
-		double gf = this.getMaterialValues(this.gf);
+		double gf = this.getMaterialValues(this.gf).doubleValue();
 		
 		double Etan = this.zero;
-		if(e > 0){
+		if(e > 0.0){
 			double epsilon = ft/E0;
 			if(e < epsilon){
 				Etan = E0;
 			}
 			else{
-				Etan = Math.pow(ft,2)/2*gf;
+				Etan = -1.0*Math.pow(ft,2)/(2*gf);
 			}
 		}
 		else{
@@ -262,7 +262,7 @@ public class BilinearDamage implements Material, Serializable {
 		double E0 = this.getMaterialValues(this.E0).doubleValue();
 		double ft = this.getMaterialValues(this.Ft).doubleValue();
 		double gf = this.getMaterialValues(this.gf);
-		
+
 		double Esec = this.zero;
 		if(e > 0){
 			double epsilon = ft/E0;
@@ -271,7 +271,12 @@ public class BilinearDamage implements Material, Serializable {
 			}
 			else{
 				double ecr = epsilon + (2*gf)/ft;
-				Esec = (ft/(E0*(ecr - e)))*(ecr-e)/e;
+				if(e < ecr){
+					Esec = (ft/(E0*(ecr - e)))*(ecr-e)/e;
+				}
+				else{
+					Esec = this.zero;
+				}
 			}
 		}
 		else{
@@ -280,7 +285,7 @@ public class BilinearDamage implements Material, Serializable {
 				Esec = E0;
 			}
 			else{
-				Esec = Es*(Math.abs(e)-epsilon)*(1-E0/Es)/Math.abs(e);
+				Esec = (fc -Math.abs(Es)*(Math.abs(e)-epsilon))/Math.abs(e);
 			}
 		}
 		return Esec;
