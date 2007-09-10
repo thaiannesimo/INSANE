@@ -1,0 +1,103 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.util.scalarFunction;
+
+/**
+ * A class representing a scalar function for dynamic loads.
+ *
+ * @author Leibnitz Germanio, Roque Pitangueira
+ * @since April 2005
+ */
+
+public abstract class ScalarFunction implements java.io.Serializable {
+	/** The label of this function */
+	protected String label;
+
+	/** The phase angle of this function */
+	protected double phaseAngle;
+
+	/** The amplitude of this function */
+	protected double amplitude;
+
+	/** The period of this function */
+	protected double period = 0;
+
+	/** Gets the label of this function. */
+	public String getLabel() {
+		return label;
+	}
+
+	/**
+	 * Sets the label of this function.
+	 * @param aux the set label.
+	 */
+	public void setLabel(String aux) {
+		label = aux;
+	}
+
+	/** Gets the phaseAngle of this function. */
+	public double getPhaseAngle() {
+		return phaseAngle;
+	}
+
+	/**
+	 * Sets the phase Angle of this function.
+	 * @param the value to the phase angle
+	 */
+	public void setPhaseAngle(double aux) {
+		phaseAngle = aux;
+	}
+
+	/** Gets the Amplitude of this function. */
+	public double getAmplitude() {
+		return amplitude;
+	}
+
+	/**
+	 * Sets the amplitude of this function.
+	 * @param aux the value to the amplitude.
+	 */
+	public void setAmplitude(double aux) {
+		amplitude = aux;
+	}
+
+	/** Gets the period of this function. */
+	public double getPeriod() {
+		return period;
+	}
+
+	/**
+	 * Sets the end period of this function.
+	 * @param aux the value for period.
+	 */
+	public void setPeriod(double aux) {
+		period = aux;
+	}
+
+	/** Calculates the function at the given point. */
+	public abstract double getValue(double aux); 
+
+}
