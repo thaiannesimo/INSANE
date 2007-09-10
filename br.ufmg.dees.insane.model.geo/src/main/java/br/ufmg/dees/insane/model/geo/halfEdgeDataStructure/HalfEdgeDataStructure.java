@@ -22,9 +22,13 @@
 package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
+
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
 
 public class HalfEdgeDataStructure implements Serializable, Cloneable{
 
@@ -263,6 +267,12 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable{
         }
         return heList;
     }
+    
+	/** This method removes one face from the face's list*/
+	public void removeFaceList(Face f)
+	{
+		this.planarSubdivision.getFaceList().remove(f);
+	}    
 
     /**
      * Retorna a lista de edges de uma determinada face
@@ -343,7 +353,107 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable{
     public void setEdgesList(LinkedList<Edge> edgesList){
         this.planarSubdivision.setEdgeList(edgesList);
     }
+    
+//	****************************************************************************
 
+	/** This method removes one edge from the edge's list*/
+	public void removeEdgeList(Edge e)
+	{
+		this.planarSubdivision.getEdgeList().remove(e);
+	}	
+	
+
+	/** Returns one edge by an ID. */
+	public Edge getEdge(String ide) {
+		Edge e = new Edge();
+		for(int i =0;i<this.getNumberOfEdge();i++){
+			if(ide.equals(((Edge)this.planarSubdivision.getEdgeList().get(i)).getId()))
+			{
+				e = ((Edge)this.planarSubdivision.getEdgeList().get(i));
+			}
+		}
+		return e;
+	}
+	
+
+	/** Returns the size the edge's list*/
+	public int getNumberOfEdge()
+	{
+		return this.planarSubdivision.getEdgeList().size();
+	}	
+		
+	
+	/** Returns a list of curve edge that share the same vertex. */
+	public ArrayList<Edge> getCurveListAtVertex(Vertex v)
+	{
+		ArrayList<Edge> curveList = new ArrayList<Edge>();
+		ListIterator<Edge> itr = this.planarSubdivision.getEdgeList().listIterator();
+		while (itr.hasNext())
+		{
+			Edge edge = itr.next();
+			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
+			{
+				if ((edge.getShapeCurve() instanceof Arc) || 
+					(edge.getShapeCurve() instanceof Circle))
+				{
+				    if (!curveList.contains(edge)) { curveList.add(edge); }
+				}
+			}
+		}
+		return curveList;
+	}
+	
+
+	/** Return a list of edges from the specific loop. */
+	public LinkedList<Edge> getEdgesFromLoop(Loop loop)
+	{
+		LinkedList<Edge> edgesLoop = new LinkedList<Edge>();
+		
+		Iterator<HalfEdge> itr = loop.getHalfEdgeList().iterator(); 
+		while(itr.hasNext())
+		{
+			edgesLoop.add(itr.next().getEdge());
+		}
+
+		return	edgesLoop;
+	}	
+	    
+//	****************************************************************************
+	
+	/** Returns a list of faces that have the same edge. */
+	public ArrayList<Face> getFacesWithTheEdge(Edge edge)
+	{
+		HalfEdge heL = edge.getLeftHalfEdge();
+		HalfEdge heR = edge.getRightHalfEdge();
+		
+		ArrayList<Face> faceList = new ArrayList<Face>();
+		LinkedList<HalfEdge> halfEdgesFace;
+		
+		for (int i=0; i<planarSubdivision.getFaceList().size(); i++)
+		{
+			Face face = planarSubdivision.getFaceList().get(i);
+			
+			halfEdgesFace = new LinkedList<HalfEdge>();
+			halfEdgesFace = this.getHalfEdgesFace(face);
+	        if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )
+	        {  
+	        	faceList.add(face);
+	        }
+		}
+		
+		return faceList;
+	}
+	
+	
+	/** Returns the size the face's list*/
+	public int getNumberOfFaces()
+	{
+		return this.planarSubdivision.getFaceList().size();
+	}		
+	
+//	****************************************************************************	
+	
+	
     /**
      * @return Returns the face.
      */
@@ -393,7 +503,8 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable{
         }
         return v;
     }
-
+    
+	
     /**
      * sets vertex
      */
@@ -420,6 +531,36 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable{
     public void setVerticesList(LinkedList<Vertex> verticesList){
         this.planarSubdivision.setVertexList(verticesList);
     }
+    
+//	****************************************************************************
+	
+	/** Return a list of vertex from the specific loop. */
+	public LinkedList<Vertex> getVertexFromLoop(Loop loop)
+	{
+		LinkedList<Vertex> verticesLoop = new LinkedList<Vertex>();
+
+		Iterator<HalfEdge> itr = loop.getHalfEdgeList().iterator(); 
+		while(itr.hasNext())
+		{
+			verticesLoop.add(itr.next().getVertex());
+		}
+		return	verticesLoop;
+	}	
+	   
+	/** Returns the size the vertex's list*/
+	public int getNumberOfVertex()
+	{
+		return this.planarSubdivision.getVertexList().size();
+	}    
+    
+
+	/** This method removes one vertex from the edge's list*/
+	public void removeVertexList(Vertex v)
+	{
+		this.planarSubdivision.getVertexList().remove(v);
+	}	
+	
+//  ****************************************************************************    
 
     /**
      * @return Returns the planarSubdivision.
@@ -448,6 +589,79 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable{
     public void setId(String id){
         this.id = id;
     }
+    
+//  ****************************************************************************
+	
+	/** Returns a report about the planar subdivision. */
+	public String getResume() 
+	{
+		String resume = "\n Planar Subdivision:";
+		
+		resume += "\n Vertex: " + this.planarSubdivision.getVertexList().size();
+		resume += "\n Edges:  "  + this.planarSubdivision.getEdgeList().size();
+		resume += "\n Faces:  "  + this.planarSubdivision.getFaceList().size();
+		
+		resume += "\n";
+		resume += "\n The Vertex: ";
+		
+		Vertex v;
+		for(int i=0; i<this.getNumberOfVertex(); i++)
+		{
+			v = ((Vertex)this.planarSubdivision.getVertexList().get(i));
+			resume += "\n Vertex " + v.getId() + " ( " + v.getCoords().x + " , "
+     		                 + v.getCoords().y + " , " + v.getCoords().z + " )";
+		}
+		
+		//----------------------------------------------------------------------
+		// Resume Edges
+		resume += "\n";
+		resume += "\n The Edges: ";
+		
+		Edge ed;
+		Vertex vI, vF;
+		for(int j=0; j<this.getNumberOfEdge(); j++)
+		{
+			ed = ((Edge)this.planarSubdivision.getEdgeList().get(j));
+			vI = ed.getVStart();
+			vF = ed.getVEnd();
+			resume += "\n Edge " + ed.getId() + 
+	                  "  [ v" + vI.getId() + " ( " + vI.getCoords().x + " , " + vI.getCoords().y + " , " + vI.getCoords().z + " )" +
+	                    "  v" + vF.getId() + " ( " + vF.getCoords().x + " , " + vF.getCoords().y + " , " + vF.getCoords().z + " ) ] ";
+		}
+		
+		//----------------------------------------------------------------------
+		// Resume Faces
+		resume += "\n";
+		resume += "\n The Faces: ";
 
-    // *********************************************************************************************
+		Face fc;
+		HalfEdge he;
+		LinkedList<HalfEdge> heList;
+		LinkedList<Loop> loopList;
+		
+		for(int k=0; k<this.getNumberOfFaces(); k++)
+		{
+			fc = ((Face)this.planarSubdivision.getFaceList().get(k));
+			resume += "\n Face " + fc.getId(); 
+
+			loopList = fc.getLoopList();
+			
+	    	for (int i=0; i<loopList.size(); i++)
+	    	{
+	    		Loop loop = loopList.get(i);
+	    		heList = (LinkedList<HalfEdge>)loop.getHalfEdgeList();
+	    		resume += "\t" + loop.getId() + " [   ";
+	        	for (int j=0; j<heList.size(); j++)
+	        	{
+	        		he = heList.get(j);
+	        		resume += he.getId() + " (v" + he.getVertex().getId() + ")   ";
+	        	}
+	        	resume += "]\n";
+	    	}
+		}
+
+		return resume;
+	}	  
+	
+//  ****************************************************************************    
 }
