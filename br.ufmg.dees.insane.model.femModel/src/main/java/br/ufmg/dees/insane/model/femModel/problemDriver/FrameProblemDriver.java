@@ -423,8 +423,30 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 	}
 
 	public IMatrix getA(Element e) {
-		// TODO Auto-generated method stub
-		return null;
+
+		FrameElement e1 = (FrameElement)e;
+
+		//Cartesian coordinates matrix
+		IPoint3d point1 = ((Node)e1.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node)e1.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(3,3);
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
+		IMatrix m = ((FrameElmAnalysis)e1.getAnalysisModel()).getLocalStiffnessMatrix(e1.getPropertiesArray());
+
+		IMatrix aux1 = new IMatrix(t.getNumCol(), m.getNumRow());
+		IMatrix aux2 = new IMatrix(aux1.getNumCol(), t.getNumCol());
+		
+		aux1.mul(t, m);
+		aux2.mulTransposeRight(aux1, t);
+
+		return (aux2);
 	}
 
 	public IMatrix getB(Element e) {

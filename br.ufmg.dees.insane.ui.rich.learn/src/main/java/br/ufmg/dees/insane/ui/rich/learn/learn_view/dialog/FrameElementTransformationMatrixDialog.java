@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -54,7 +53,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class FrameElementTransformationMatrixDialog {
 	
 	private static final long serialVersionUID = 1L;
-	private InternalInterfaceLearn parent;
+	private final InternalInterfaceLearn parent;
 	TabbedDialog dlg = new TabbedDialog();
 	
 	/**

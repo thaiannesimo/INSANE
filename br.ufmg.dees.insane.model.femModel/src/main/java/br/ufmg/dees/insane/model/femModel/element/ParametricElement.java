@@ -173,17 +173,10 @@ public abstract class ParametricElement extends Element
 	    return pointCoords;
 	}
 	
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.model.femModel.element.Element#getElmCoefficient()
-     */
     @Override
 	public abstract double getElmCoefficient();
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
-     */
     @Override
 	public abstract void addDegeneration(Degeneration dg);
     
-}//end of ParametricElement
-
+}

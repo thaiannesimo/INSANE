@@ -37,13 +37,12 @@ import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since	April 2004
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since April 2004
  */
 public abstract class RestraintsDraw extends Draw{
 	

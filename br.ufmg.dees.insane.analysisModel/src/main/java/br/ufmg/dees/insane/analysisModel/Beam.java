@@ -33,10 +33,10 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
-*A class representing a Beam analysis model of a FrameElement.
+* A class representing a Beam analysis model of a FrameElement.
 *
-*@author Flavio Fonseca, Roque Pitangueira
-*@since September 2003, lasst modified August 2007
+* @author Flavio Fonseca, Roque Pitangueira
+* @since September 2003, last modified September 2007
 */
 public class Beam extends FrameElmAnalysis {
 
@@ -115,6 +115,7 @@ public class Beam extends FrameElmAnalysis {
 		return "Beam";
 	}
 
+	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		
 		//"Default" transformation matrix
@@ -175,6 +176,46 @@ public class Beam extends FrameElmAnalysis {
 		return (mat);
 	}
 
+	@Override
+	public IMatrix getLocalMassMatrix(double[] properties) {
+		IMatrix mat = new IMatrix(4,4);
+		mat.setZero();
+		
+		double l = properties [0];
+		double a = properties[7];
+		double rho = properties[11];
+				
+		//Setting the value of factor = (rho*A*L/420)
+		double factor = rho * a * l / 420;
+		
+		//Setting the initial value of the upper triangular matrix
+		mat.setElement(0, 0, 156);
+		
+		mat.setElement(1, 0, 22*l);
+		mat.setElement(1, 1, 4*l*l);
+		
+		mat.setElement(2, 0, 54);
+		mat.setElement(2, 1, 13*l);
+		mat.setElement(2, 2, 156);
+		
+		mat.setElement(3, 0, -13*l);
+		mat.setElement(3, 1, -3*l*l);
+		mat.setElement(3, 2, -22*l);
+		mat.setElement(3, 3, 4*l*l);
+		
+		//Multiplying the matrix by the factor
+		for (int i=0; i<4; i++)
+			for (int j=i; j<4; j++)
+				mat.setElement(i, j, factor*mat.getElement(i, j));
+		
+		//Setting the value of the lower triangular part of the matrix (symmetry)
+		for (int i=0; i<4; i++)
+			for (int j=0; j<i; j++)
+				mat.setElement(i, j, mat.getElement(j, i));
+		
+		return (mat);
+	}
+	
 	@Override
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		//A Beam element does not accept inclined supports

@@ -90,7 +90,6 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Returns the label of this Element.
 	 * @return  The label of this Element.
-	 * @uml.property  name="label"
 	 */
 	public String getLabel(){
 		return (label);
@@ -99,7 +98,6 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Sets the label of this Element.
 	 * @param a  The label of this Element.
-	 * @uml.property  name="label"
 	 */
 	public void setLabel(String a){
 		label = a;
@@ -108,7 +106,6 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Returns the AnalysisModel of this Element.
 	 * @return  The AnalysisModel of this Element.
-	 * @uml.property  name="analysisModel"
 	 */
 	public AnalysisModel getAnalysisModel() {
 		return (this.analysisModel);
@@ -117,7 +114,6 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Sets the AnalysisModel of this Element.
 	 * @param a  The AnalysisModel of this Element.
-	 * @uml.property  name="analysisModel"
 	 */
 	public void setAnalysisModel(AnalysisModel a) {
 		this.analysisModel = a;
@@ -126,7 +122,6 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Returns the constitutiveModel of this Element.
 	 * @return  Returns the constitutiveModel.
-	 * @uml.property  name="constitutiveModel"
 	 */
 	public ConstitutiveModel getConstitutiveModel() {
 		return constitutiveModel;
@@ -135,7 +130,6 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Sets the constitutiveModel of this Element.
 	 * @param constitutiveModel  The constitutiveModel to set.
-	 * @uml.property  name="constitutiveModel"
 	 */
 	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
 		this.constitutiveModel = constitutiveModel;
@@ -144,7 +138,6 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Returns the Shape of this Element.
 	 * @return  The Shape of this Element.
-	 * @uml.property  name="shape"
 	 */
 	public Shape getShape() {
 		return shape;
@@ -153,7 +146,6 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Sets the Shape of this Element.
 	 * @param a  The Shape of this Element.
-	 * @uml.property  name="shape"
 	 */
 	public void setShape(Shape a) {
 		shape = a;
@@ -178,7 +170,6 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Returns the incidence of this Element.
 	 * @return  The incidence of this Element.
-	 * @uml.property  name="incidence"
 	 */
 	public ArrayList<ElementNode> getIncidence() {
 		return (incidence);
@@ -187,7 +178,6 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Sets the incidence of this Element.
 	 * @param a  The incidence of this Element.
-	 * @uml.property  name="incidence"
 	 */
 	public void setIncidence(ArrayList<ElementNode> a) {
 		incidence = a;
@@ -274,8 +264,6 @@ public abstract class Element implements java.io.Serializable {
 
 	/** Init Degenerations of this Element.*/
 	public abstract void initDegenerations();
-
-
 
 	/** 
 	 * The method return a IVector with the extrapolated values.
@@ -452,8 +440,8 @@ public abstract class Element implements java.io.Serializable {
 
 	/**
 	 * Return the element integration coefficient
-	 * @return thickness * (1 or 1/2) for plane elements and (1 or 1/6) for solid elements. 
-	 * For bar elements returns the area of transversal section.
+	 * @return thickness * (1 or 1/2) for plane elements and (1 or 1/6) for solid elements.<br> 
+	 * For frame elements returns the area of transversal section.
 	 */
 	public abstract double getElmCoefficient();
 

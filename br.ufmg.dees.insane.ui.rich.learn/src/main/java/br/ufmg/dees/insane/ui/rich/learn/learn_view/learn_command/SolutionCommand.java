@@ -25,12 +25,9 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.learn_command;
 
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
@@ -42,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 public class SolutionCommand implements Command {
 
 	private SteadyState sol;
-	private InternalInterfaceLearn parent;
+	private final InternalInterfaceLearn parent;
 	
 //*****************************************************************************
 	

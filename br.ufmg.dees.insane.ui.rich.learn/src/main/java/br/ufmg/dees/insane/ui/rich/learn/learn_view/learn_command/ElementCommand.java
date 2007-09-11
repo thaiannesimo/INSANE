@@ -30,7 +30,6 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 //********************************************************************************************************
@@ -43,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
  */
 public class ElementCommand implements Command, Cloneable {
 	
-    private InternalInterfaceLearn parent;
+    private final InternalInterfaceLearn parent;
 
 // ********************************************************************************************************
   		

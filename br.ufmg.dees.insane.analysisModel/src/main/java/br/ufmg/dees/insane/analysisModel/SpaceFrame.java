@@ -34,10 +34,10 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
-*A class representing a SpaceFrame analysis model of a FrameElement.
+* A class representing a SpaceFrame analysis model of a FrameElement.
 *
-*@author Flavio Fonseca, Roque Pitangueira
-*@since September 2003, lasst modified August 2007
+* @author Flavio Fonseca, Roque Pitangueira
+* @since September 2003, last modified September 2007
 */
 public class SpaceFrame extends FrameElmAnalysis {
 	
@@ -182,7 +182,8 @@ public class SpaceFrame extends FrameElmAnalysis {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getTransformationMatrix(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+    @Override
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     	IMatrix mat = new IMatrix(12,12);
 		mat.setZero();
 		IMatrix aux = new IMatrix(3,3);
@@ -319,6 +320,71 @@ public class SpaceFrame extends FrameElmAnalysis {
 		return (mat);
 	}
 
+	@Override
+	public IMatrix getLocalMassMatrix(double[] properties) {
+		IMatrix mat = new IMatrix(12,12);
+		mat.setZero();
+		
+		double l = properties [0];
+		double ix = properties[4];
+		double a = properties[7];
+		double rho = properties[11];
+		
+		double rg = ix/a;
+		
+		//Setting the value of factor = (rho*A*L/420)
+		double factor = rho * a * l / 420;
+		
+		//Setting the initial value of the upper triangular matrix
+		mat.setElement(0, 0, 140);
+		
+		mat.setElement(1, 1, 156);
+		mat.setElement(2, 2, 156);
+		mat.setElement(3, 3, 140*rg);
+		
+		mat.setElement(4, 2, -22*l);
+		mat.setElement(4, 4, 4*l*l);
+		
+		mat.setElement(5, 1, 22*l);
+		mat.setElement(5, 5, 4*l*l);
+		
+		mat.setElement(6, 0, 70);
+		mat.setElement(6, 6, 140);
+		
+		mat.setElement(7, 1, 54);
+		mat.setElement(7, 5, 13*l);
+		mat.setElement(7, 7, 156);
+		
+		mat.setElement(8, 2, 54);
+		mat.setElement(8, 4, -13*l);
+		mat.setElement(8, 8, 156);
+		
+		mat.setElement(9, 3, 70*rg);
+		mat.setElement(9, 9, 140*rg);
+		
+		mat.setElement(10, 2, -13*l);
+		mat.setElement(10, 4, -3*l*l);
+		mat.setElement(10, 8, 22*l);
+		mat.setElement(10, 10, 4*l*l);
+		
+		mat.setElement(11, 1, -13*l);
+		mat.setElement(11, 5, -3*l*l);
+		mat.setElement(11, 7, 22*l);
+		mat.setElement(11, 11, 4*l*l);
+		
+		//Multiplying the matrix by the factor
+		for (int i=0; i<12; i++)
+			for (int j=i; j<12; j++)
+				mat.setElement(i, j, factor*mat.getElement(i, j));
+		
+		//Setting the value of the lower triangular part of the matrix (symmetry)
+		for (int i=0; i<12; i++)
+			for (int j=0; j<i; j++)
+				mat.setElement(i, j, mat.getElement(j, i));
+		
+		return (mat);
+	}
+	
 	@Override
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		//A SpaceFrame element do not accept inclined supports (in this program)

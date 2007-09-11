@@ -1,29 +1,28 @@
 package br.ufmg.dees.insane.model.xfemModel.xfemElementNode;
 
-import java.util.ListIterator;
-
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
-import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 
 public class XFEMElementNodeTest extends TestCase {
 	
 	private CrackTip cTip;
 	private CrackInterior cInt;
-	private XFEMElementNode node;
+//	private XFEMElementNode node;
 	private String result; 
 
+	@Override
 	protected void setUp() throws Exception {
 		super.setUp();
 		this.cTip = new CrackTip();
 		this.cTip.setLabel("cTip1");
 		this.cInt = new CrackInterior();
 		this.cInt.setLabel("cInt1");
-		this.node = new XFEMElementNode();
+//		this.node = new XFEMElementNode();
 		this.result = " ";
 	}
 
+	@Override
 	protected void tearDown() throws Exception {
 		super.tearDown();
 		System.out.println("XFEMELEMENTNODE TEST");

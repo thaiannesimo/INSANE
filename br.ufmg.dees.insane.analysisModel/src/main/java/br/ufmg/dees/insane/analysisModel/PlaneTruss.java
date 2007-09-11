@@ -34,10 +34,10 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
-*A class representing a PlaneTruss analysis model of a FrameElement.
+* A class representing a PlaneTruss analysis model of a FrameElement.
 *
-*@author Flavio Fonseca, Roque Pitangueira
-*@since September 2003, lasst modified August 2007
+* @author Flavio Fonseca, Roque Pitangueira
+* @since September 2003, last modified September 2007
 */
 public class PlaneTruss extends FrameElmAnalysis {
 
@@ -117,6 +117,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 		return "PlaneTruss";
 	}
 
+	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		
 		//Calculating element length, cos and sin
@@ -171,7 +172,33 @@ public class PlaneTruss extends FrameElmAnalysis {
 		
 		return (mat);
 	}
-
+	
+	@Override
+	public IMatrix getLocalMassMatrix(double[] properties) {
+		IMatrix mat = new IMatrix(4,4);
+		mat.setZero();
+		
+		double l = properties [0];
+		double a = properties[7];
+		double rho = properties[11];
+		
+		//Setting the value of factor = (rho*A*L/6)
+		double factor = rho * a * l / 6;
+		
+		//Setting the value of the matrix
+		mat.setElement(0, 0, 2*factor);
+		mat.setElement(1, 1, 2*factor);
+		mat.setElement(2, 2, 2*factor);
+		mat.setElement(3, 3, 2*factor);
+		
+		mat.setElement(0, 2, factor);
+		mat.setElement(1, 3, factor);
+		mat.setElement(2, 0, factor);
+		mat.setElement(3, 1, factor);
+		
+		return (mat);
+	}
+	
 	@Override
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		IMatrix mat = new IMatrix(4,4);

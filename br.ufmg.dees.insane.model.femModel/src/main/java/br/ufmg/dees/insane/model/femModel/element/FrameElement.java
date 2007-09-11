@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
@@ -211,7 +210,15 @@ public class FrameElement extends Element {
 	public double getThermalCoefficient(){
 		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues("THERMAL_COEFF"));
 	}
-
+	
+	/**
+	 * Returns this FrameElement's PrescribedDegeneration's Material's density
+	 * @return This FrameElement's PrescribedDegeneration's Material's density
+	 */
+	public double getDensity(){
+		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues("DENSITY"));
+	}
+	
 	/**
 	 * Returns this FrameElement's liberations
 	 * @return This FrameElement's liberations
@@ -355,28 +362,7 @@ public class FrameElement extends Element {
 		prop[8] = this.getHeight();
 		prop[9] = this.getFormFactorY();
 		prop[10] = this.getFormFactorZ();
-		return prop;
-	}
-
-	/**
-	 * Returns an IMatrix (column) with this FrameElement's properties
-	 * @return An IMatrix (column) with this FrameElement's properties
-	 */
-	public IMatrix getPropertiesMatrix(){
-		IMatrix prop = new IMatrix(11, 0);
-		prop.setElement(0, 0, this.getLength());
-		prop.setElement(1, 0, this.getElasticity());
-		prop.setElement(2, 0, this.getShearModulus());
-		prop.setElement(3, 0, this.getThermalCoefficient());
-		prop.setElement(4, 0, this.getIx());
-		prop.setElement(5, 0, this.getIy());
-		prop.setElement(6, 0, this.getIz());
-		prop.setElement(7, 0, this.getArea());
-		prop.setElement(8, 0, this.getHeight());
-		prop.setElement(9, 0, this.getLength());
-		prop.setElement(10, 0, this.getFormFactorY());
-		prop.setElement(11, 0, this.getFormFactorZ());
-
+		prop[11] = this.getDensity();
 		return prop;
 	}
 
