@@ -5,8 +5,9 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
 
-/** A class representing material BilinearDamage
- * @author Carvalho,Alda Carolina
+/** 
+ * A class representing material BilinearDamage
+ * @author Alda Carolina Carvalho
  * @since 01/05/2007
  */
 public class BilinearDamage implements Material, Serializable {
@@ -20,51 +21,53 @@ public class BilinearDamage implements Material, Serializable {
 	private final double zero = 0.0001; 
 
 	/** The values of this Material. */
-	private HashMap<String, Double> materialValues;
+	private final HashMap<String, Double> materialValues;
 
-	/** The keys for the Map. */
+	/* The keys for the Map. */
 
 	/** The modulus of elasticity initial of this Material.*/
-	public final String E0 = "E0";
+	public static final String E0 = "E0";
 
 	/** The modulus of elasticity do ramo descendente a compressao of this Material.*/
-	public final String Es = "Es";
+	public static final String Es = "Es";
 
 	/** The modulus of Poisson of this Material.*/
-	public final String POISSON = "POISSON";
+	public static final String POISSON = "POISSON";
 
 	/**The fator de Retencao of this Material .*/
-	public final String BETA = "BETA";
-	
-	/**The resistencia Limite a compressao of this Material .*/
-	public final String Fc = "Fc";
-	
-	/**The resistencia Limite a tracao of this Material .*/
-	public final String Ft = "Ft";
-	
-	/**The Energia de fratura of this Material .*/
-	public final String gf = "gf";
+	public static final String BETA = "BETA";
 
-	/**Constructs a BilinearDamage Material .*/
-	public BilinearDamage()
-	{
+	/**The resistencia Limite a compressao of this Material .*/
+	public static final String Fc = "Fc";
+
+	/**The resistencia Limite a tracao of this Material .*/
+	public static final String Ft = "Ft";
+
+	/**The Energia de fratura of this Material .*/
+	public static final String gf = "gf";
+
+	/**
+	 * Constructs a BilinearDamage Material.
+	 */
+	public BilinearDamage() {
 		label = "BilinearDamage";
 		this.materialValues = new HashMap<String, Double>(7);
 	}
 
-	/**Constructs a BilinearDamage Material and sets its type to "CarreiraIngraffea", its elasticity modulus to E, its poisson ratio to ni and its beta to beta.*/
-	public BilinearDamage(double E0,double Es, double nu, double fc,double ec,
-			double ft,double gf,double b)
-	{
+	/**
+	 * Constructs a BilinearDamage Material and sets its type to "CarreiraIngraffea",
+	 * its elasticity modulus to E, its poisson ratio to ni and its beta to beta.
+	 */
+	public BilinearDamage(double E0,double Es, double nu, double fc,double ec, double ft,double gf,double b) {
 		label = "BlinearDamage";
 		this.materialValues = new HashMap<String, Double>(7);
-		this.setMaterialValues(this.E0, E0);
-		this.setMaterialValues(this.Es, Es);
-		this.setMaterialValues(this.POISSON, nu);
-		this.setMaterialValues(this.Fc,fc);
-		this.setMaterialValues(this.Ft,ft);
-		this.setMaterialValues(this.gf,gf);
-		this.setMaterialValues(this.BETA,b);
+		this.setMaterialValues(BilinearDamage.E0, E0);
+		this.setMaterialValues(BilinearDamage.Es, Es);
+		this.setMaterialValues(BilinearDamage.POISSON, nu);
+		this.setMaterialValues(BilinearDamage.Fc,fc);
+		this.setMaterialValues(BilinearDamage.Ft,ft);
+		this.setMaterialValues(BilinearDamage.gf,gf);
+		this.setMaterialValues(BilinearDamage.BETA,b);
 	}
 
 	/* (non-Javadoc)
@@ -109,16 +112,16 @@ public class BilinearDamage implements Material, Serializable {
 	 */
 	public IMatrix getPt() {
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(this.E0).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(this.POISSON).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(this.POISSON).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(this.POISSON).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(this.E0).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(this.POISSON).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(this.POISSON).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(this.POISSON).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(this.E0).doubleValue());
-		double go = this.getMaterialValues(this.E0).doubleValue()/(2*(1+this.getMaterialValues(this.POISSON).doubleValue()));
+		Pt.setElement(0,0,this.getMaterialValues(BilinearDamage.E0).doubleValue());
+		Pt.setElement(0,1,this.getMaterialValues(BilinearDamage.POISSON).doubleValue());
+		Pt.setElement(0,2,this.getMaterialValues(BilinearDamage.POISSON).doubleValue());
+		Pt.setElement(1,0,this.getMaterialValues(BilinearDamage.POISSON).doubleValue());
+		Pt.setElement(1,1,this.getMaterialValues(BilinearDamage.E0).doubleValue());
+		Pt.setElement(1,2,this.getMaterialValues(BilinearDamage.POISSON).doubleValue());
+		Pt.setElement(2,0,this.getMaterialValues(BilinearDamage.POISSON).doubleValue());
+		Pt.setElement(2,1,this.getMaterialValues(BilinearDamage.POISSON).doubleValue());
+		Pt.setElement(2,2,this.getMaterialValues(BilinearDamage.E0).doubleValue());
+		double go = this.getMaterialValues(BilinearDamage.E0).doubleValue()/(2*(1+this.getMaterialValues(BilinearDamage.POISSON).doubleValue()));
 		Pt.setElement(3,3,go);
 		Pt.setElement(4,4,go);
 		Pt.setElement(5,5,go);
@@ -132,14 +135,14 @@ public class BilinearDamage implements Material, Serializable {
 		IMatrix Pt = new IMatrix(6,6);
 		double E1 = this.getPt(e.getElement(0,0));
 		Pt.setElement(0,0,E1);
-		Pt.setElement(0,1,this.getMaterialValues(this.POISSON));
-		Pt.setElement(0,2,this.getMaterialValues(this.POISSON));
-		Pt.setElement(1,0,this.getMaterialValues(this.POISSON));
+		Pt.setElement(0,1,this.getMaterialValues(BilinearDamage.POISSON));
+		Pt.setElement(0,2,this.getMaterialValues(BilinearDamage.POISSON));
+		Pt.setElement(1,0,this.getMaterialValues(BilinearDamage.POISSON));
 		double E2 = this.getPt(e.getElement(1,1));
 		Pt.setElement(1,1,E2);
-		Pt.setElement(1,2,this.getMaterialValues(this.POISSON));
-		Pt.setElement(2,0,this.getMaterialValues(this.POISSON));
-		Pt.setElement(2,1,this.getMaterialValues(this.POISSON));
+		Pt.setElement(1,2,this.getMaterialValues(BilinearDamage.POISSON));
+		Pt.setElement(2,0,this.getMaterialValues(BilinearDamage.POISSON));
+		Pt.setElement(2,1,this.getMaterialValues(BilinearDamage.POISSON));
 		double E3 = this.getPt(e.getElement(2,2));
 		Pt.setElement(2,2,E3);
 		Pt.setElement(3,3,getG(E1, E2));
@@ -162,14 +165,14 @@ public class BilinearDamage implements Material, Serializable {
 		IMatrix Ps = new IMatrix(6,6);
 		double E1 = this.getPs(e.getElement(0,0));
 		Ps.setElement(0,0,E1);
-		Ps.setElement(0,1,this.getMaterialValues(this.POISSON));
-		Ps.setElement(0,2,this.getMaterialValues(this.POISSON));
-		Ps.setElement(1,0,this.getMaterialValues(this.POISSON));
+		Ps.setElement(0,1,this.getMaterialValues(BilinearDamage.POISSON));
+		Ps.setElement(0,2,this.getMaterialValues(BilinearDamage.POISSON));
+		Ps.setElement(1,0,this.getMaterialValues(BilinearDamage.POISSON));
 		double E2 = this.getPs(e.getElement(1,1));
 		Ps.setElement(1,1,E2);
-		Ps.setElement(1,2,this.getMaterialValues(this.POISSON));
-		Ps.setElement(2,0,this.getMaterialValues(this.POISSON));
-		Ps.setElement(2,1,this.getMaterialValues(this.POISSON));
+		Ps.setElement(1,2,this.getMaterialValues(BilinearDamage.POISSON));
+		Ps.setElement(2,0,this.getMaterialValues(BilinearDamage.POISSON));
+		Ps.setElement(2,1,this.getMaterialValues(BilinearDamage.POISSON));
 		double E3 = this.getPs(e.getElement(2,2));
 		Ps.setElement(2,2,E3);
 		Ps.setElement(3,3,getG(E1, E2));
@@ -199,18 +202,18 @@ public class BilinearDamage implements Material, Serializable {
 		return this.materialValues;
 	}
 
-	
+
 	/**
 	 * @param Ei The longitudinal modulus in i direction
 	 * @param Ej The longitudinal modulus in j direction
 	 * @return the Shear modulus in i-j plane
 	 */
 	private double getG(double Ei, double Ej){
-		double Eo = this.getMaterialValues(this.E0).doubleValue();
-		double nu = this.getMaterialValues(this.POISSON);
+		double Eo = this.getMaterialValues(BilinearDamage.E0).doubleValue();
+		double nu = this.getMaterialValues(BilinearDamage.POISSON);
 		double Gij = Eo*Ei*Ej/(Eo*Ei+Eo*Ej+2*nu*Ei*Ej);
-		double Go = this.getMaterialValues(this.E0).doubleValue()/(2*(1+this.getMaterialValues(this.POISSON).doubleValue()));
-		double b = this.getMaterialValues(this.BETA);
+		double Go = this.getMaterialValues(BilinearDamage.E0).doubleValue()/(2*(1+this.getMaterialValues(BilinearDamage.POISSON).doubleValue()));
+		double b = this.getMaterialValues(BilinearDamage.BETA);
 		if
 		(Gij>=b*Go){
 			return Gij;
@@ -225,12 +228,12 @@ public class BilinearDamage implements Material, Serializable {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt11(double)
 	 */
 	private double getPt(double e) {
-		double fc = this.getMaterialValues(this.Fc).doubleValue();
-		double Es = this.getMaterialValues(this.Es).doubleValue();
-		double E0 = this.getMaterialValues(this.E0).doubleValue();
-		double ft = this.getMaterialValues(this.Ft).doubleValue();
-		double gf = this.getMaterialValues(this.gf).doubleValue();
-		
+		double fc = this.getMaterialValues(BilinearDamage.Fc).doubleValue();
+		double Es = this.getMaterialValues(BilinearDamage.Es).doubleValue();
+		double E0 = this.getMaterialValues(BilinearDamage.E0).doubleValue();
+		double ft = this.getMaterialValues(BilinearDamage.Ft).doubleValue();
+		double gf = this.getMaterialValues(BilinearDamage.gf).doubleValue();
+
 		double Etan = this.zero;
 		if(e > 0.0){
 			double epsilon = ft/E0;
@@ -257,11 +260,11 @@ public class BilinearDamage implements Material, Serializable {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs11(double)
 	 */
 	private double getPs(double e) {
-		double fc = this.getMaterialValues(this.Fc).doubleValue();
-		double Es = this.getMaterialValues(this.Es).doubleValue();
-		double E0 = this.getMaterialValues(this.E0).doubleValue();
-		double ft = this.getMaterialValues(this.Ft).doubleValue();
-		double gf = this.getMaterialValues(this.gf);
+		double fc = this.getMaterialValues(BilinearDamage.Fc).doubleValue();
+		double Es = this.getMaterialValues(BilinearDamage.Es).doubleValue();
+		double E0 = this.getMaterialValues(BilinearDamage.E0).doubleValue();
+		double ft = this.getMaterialValues(BilinearDamage.Ft).doubleValue();
+		double gf = this.getMaterialValues(BilinearDamage.gf);
 
 		double Esec = this.zero;
 		if(e > 0){

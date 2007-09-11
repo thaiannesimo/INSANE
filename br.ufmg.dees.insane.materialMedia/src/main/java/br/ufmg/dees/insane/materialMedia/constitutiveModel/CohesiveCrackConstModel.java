@@ -49,26 +49,25 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * The local displacements associated with cohesive crack surfaces separation
 	 * and used in fisically nonlinear analysis.
 	 */
-    public final String COHESIVE_CRACK_DISPLACEMENTS = "COHESIVE_CRACK_DISPLACEMENTS";
+    public static final String COHESIVE_CRACK_DISPLACEMENTS = "COHESIVE_CRACK_DISPLACEMENTS";
     
     /**
      * The maximum normal displacement associated with cohesive crack surfaces separation attained.
      */
-    public final String KAPA = "KAPA";
+    public static final String KAPA = "KAPA";
     
-    public final String ISLOADING = "ISLOADING";
+    public static final String ISLOADING = "ISLOADING";
     
     /**
      * The initial crack shear stifness used in this constitutive model.
      */
-    public final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
+    public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#getLabel()
 	 */
 	@Override
 	public String getLabel() {
-		// TODO Auto-generated method stub
 		return "CohesiveCrackConstModel";
 	}
 
@@ -77,25 +76,17 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 */
 	public CohesiveCrackConstModel() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
-	 */
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
 		//double loadFunction = this.getLoadFunction(cv);
-		if((Boolean)cv.get(this.ISLOADING))
+		if((Boolean)cv.get(CohesiveCrackConstModel.ISLOADING))
 			return this.mountCt(am, mat, cv);
 		else
 			return this.mountCs(am, mat, cv);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
-	 */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
@@ -112,9 +103,6 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 		return T;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
-	 */
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
@@ -158,18 +146,13 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IVector mountDualInternalVariableVector(IVector e,
-			ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
+	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) {
-		// TODO Auto-generated method stub
 		IVector t = new IVector(2);
 		t.zero();
 		double G_f = ((ConcreteCohesiveCrack)mat).getMaterialValues("FRACTURE_ENERGY");
@@ -182,21 +165,20 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 		t.setElement(1, t22);
 		double oldKapa = this.getKapa(cv);
 		if(updatedKapa >= oldKapa){
-			cv.put(this.ISLOADING, new Boolean(true));
+			cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(true));
 		}
 		else{
-			cv.put(this.ISLOADING, new Boolean(false));
+			cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(false));
 		}
-		cv.put(this.KAPA, updatedKapa);
-		cv.put(this.COHESIVE_CRACK_DISPLACEMENTS, e);
+		cv.put(CohesiveCrackConstModel.KAPA, updatedKapa);
+		cv.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, e);
 		return t;
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel)
 	 */
-	public void check(ContinuousPointModel am)
-			throws ContinuousPointModelNotValid {
+	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
 		// TODO Auto-generated method stub
 
 	}
@@ -204,8 +186,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel, br.ufmg.dees.insane.materialMedia.material.Material)
 	 */
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am,
-			Material mat) {
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
 		// TODO Auto-generated method stub
 	}
 	
@@ -233,7 +214,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @param cv The provided constitutive variables Map.
 	 */
 	public void setCohesiveCrackDisplacements(IVector cohesiveCrackDisplacements, HashMap<Object, Object> cv){
-		cv.put(this.COHESIVE_CRACK_DISPLACEMENTS, cohesiveCrackDisplacements);
+		cv.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, cohesiveCrackDisplacements);
 	}
 	
 	/**
@@ -244,7 +225,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * cohesive crack surfaces separation.
 	 */
 	public IVector getCohesiveCrackDisplacements(HashMap<Object, Object> cv){
-		return (IVector) cv.get(this.COHESIVE_CRACK_DISPLACEMENTS);
+		return (IVector) cv.get(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS);
 	}
 	
 	/**
@@ -256,7 +237,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 */
 	@SuppressWarnings("unchecked")
 	public void setKapa(double kapa, HashMap<Object, Object> cv){
-		cv.put(this.KAPA, kapa);
+		cv.put(CohesiveCrackConstModel.KAPA, kapa);
 	}
 	
 	/**
@@ -267,7 +248,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * cohesive crack surfaces separation.
 	 */
 	public double getKapa(HashMap<Object, Object> cv){
-		return (Double) cv.get(this.KAPA);
+		return (Double) cv.get(CohesiveCrackConstModel.KAPA);
 	}
 	
 	/**
@@ -276,7 +257,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @param cv The provided constitutive variables Map.
 	 */
 	public void setInitialCrackShearStiffness(double d_init, HashMap<Object, Object> cv){
-		cv.put(this.INITIAL_CRACK_SHEAR_STIFFNESS, d_init);
+		cv.put(CohesiveCrackConstModel.INITIAL_CRACK_SHEAR_STIFFNESS, d_init);
 	}
 	
 	/**
@@ -285,65 +266,42 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @return The initial crack shear stiffness. 
 	 */
 	public double getInitialCrackShearStiffness(HashMap<Object, Object> cv){
-		return (Double) cv.get(this.INITIAL_CRACK_SHEAR_STIFFNESS);
+		return (Double) cv.get(CohesiveCrackConstModel.INITIAL_CRACK_SHEAR_STIFFNESS);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#update(java.util.HashMap, java.util.HashMap)
-	 */
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
-		previous.put(this.COHESIVE_CRACK_DISPLACEMENTS, vm.get(this.COHESIVE_CRACK_DISPLACEMENTS));
-		previous.put(this.KAPA, vm.get(this.KAPA));
+		previous.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, vm.get(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS));
+		previous.put(CohesiveCrackConstModel.KAPA, vm.get(CohesiveCrackConstModel.KAPA));
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#getNumberOfPreviousVariables()
-	 */
 	@Override
 	public int getNumberOfPreviousVariables() {
-		// TODO Auto-generated method stub
 		return 2;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#getNumberOfVariables()
-	 */
 	@Override
 	public int getNumberOfVariables() {
-		// TODO Auto-generated method stub
 		return 3;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
-	 */
 	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		// TODO Auto-generated method stub
 		if (!(am instanceof PlaneStrain ||
 	        	am instanceof PlaneStress)	) {
 	            throw new AnalysisModelNotValid(this.getLabel()+" and "+am.getLabel());
 	        }
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#check(br.ufmg.dees.insane.materialMedia.material.Material)
-	 */
 	@Override
 	public void check(Material mat) throws MaterialNotValid {
-		// TODO Auto-generated method stub
 		if (!(mat instanceof ConcreteCohesiveCrack)) {
             throw new MaterialNotValid(this.getLabel()+" and "+mat.getClass());
         }
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
-	 */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		// TODO Auto-generated method stub
 		try {
 			this.check(am);
 			this.check(mat);
@@ -352,13 +310,13 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 		}catch (MaterialNotValid e) {
 			e.printStackTrace();
 		}
-		previous.put(this.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
-		previous.put(this.KAPA, new Double(0.0));
-		previous.put(this.ISLOADING, new Boolean(true));
-		cv.put(this.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
-		cv.put(this.KAPA, new Double(0.0));
-		cv.put(this.INITIAL_CRACK_SHEAR_STIFFNESS, ((ConcreteCohesiveCrack)mat).getMaterialValues(this.INITIAL_CRACK_SHEAR_STIFFNESS));
-		cv.put(this.ISLOADING, new Boolean(true));
+		previous.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
+		previous.put(CohesiveCrackConstModel.KAPA, new Double(0.0));
+		previous.put(CohesiveCrackConstModel.ISLOADING, new Boolean(true));
+		cv.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
+		cv.put(CohesiveCrackConstModel.KAPA, new Double(0.0));
+		cv.put(CohesiveCrackConstModel.INITIAL_CRACK_SHEAR_STIFFNESS, ((ConcreteCohesiveCrack)mat).getMaterialValues(CohesiveCrackConstModel.INITIAL_CRACK_SHEAR_STIFFNESS));
+		cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(true));
 	}
 
 }

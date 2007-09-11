@@ -49,34 +49,34 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
 	private static final long serialVersionUID = 1L;
 
     /** The tolerance used to verify plastification.*/ 
-    private double EP_TOL = 1.0e-8; 
+    private final double EP_TOL = 1.0e-8; 
     
     /** The number maximum of iteractions.*/ 
-    private int EP_MAX_ITE = 30;
+    private final int EP_MAX_ITE = 30;
     
     /** The plastic multiplier used in associative plasticity.*/
-    public final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
+    public static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
     
     /** The algorithmic moduli used in associative plasticity.*/
-    public final String ALGORIT_MOD = "ALGORIT_MOD";
+    public static final String ALGORIT_MOD = "ALGORIT_MOD";
     
     /** The derivative of yield surface w.r.t. stress used in associative plasticity.*/
-    public final String dFdSIG = "dFdSIG";
+    public static final String dFdSIG = "dFdSIG";
     
     /** The derivative of yield surface w.r.t. internal variables used in associative plasticity.*/
-    public final String dFdq = "dFdq";
+    public static final String dFdq = "dFdq";
     
     /** The number {dF/dSIG dF/dQ}*[A]*{dF/dSIG dF/dQ} used in associative plasticity.*/
-    public final String DENOM = "DENOM";
+    public static final String DENOM = "DENOM";
     
     /** The plastic deformation used in associative plasticity.*/
-    public final String PLASTIC_DEFORM = "PLASTIC_DEFORM";
+    public static final String PLASTIC_DEFORM = "PLASTIC_DEFORM";
     
     /** The iteractive plastic deformation used in associative plasticity.*/
-    public final String ITE_PLASTIC_DEFORM = "ITE_PLASTIC_DEFORM";
+    public static final String ITE_PLASTIC_DEFORM = "ITE_PLASTIC_DEFORM";
     
     /** The dimension of Hessian of Lagrangian function.*/
-    public final String DIMA = "DIMA";    
+    public static final String DIMA = "DIMA";    
 
     /**Constructs this Constitutive Model.*/
     public ElastoPlasticConstModel()
@@ -88,16 +88,16 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
      */
     public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     	this.check(am,mat);
-        if (Math.abs(((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()) <= EP_TOL){
+        if (Math.abs(((Double)hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue()) <= EP_TOL){
             return (am.getDualInternalVariableOperator(mat.getPt()));
         }
         IMatrix Ct = new IMatrix(am.getNumberOfDualInternalVariables(),am.getNumberOfDualInternalVariables());
         Ct.setZero();
         IVector aux = new IVector(am.getNumberOfDualInternalVariables());
-        aux.mul((IMatrix)hm.get(this.ALGORIT_MOD), (IVector)hm.get(this.dFdSIG));
+        aux.mul((IMatrix)hm.get(ElastoPlasticConstModel.ALGORIT_MOD), (IVector)hm.get(ElastoPlasticConstModel.dFdSIG));
         for(int i=0; i<am.getNumberOfDualInternalVariables(); i++){
             for(int j=0; j<am.getNumberOfDualInternalVariables(); j++){
-                Ct.setElement(i,j,((IMatrix)hm.get(this.ALGORIT_MOD)).getElement(i,j) - aux.getElement(i) * aux.getElement(j)/((Double)hm.get(this.DENOM)).doubleValue());
+                Ct.setElement(i,j,((IMatrix)hm.get(ElastoPlasticConstModel.ALGORIT_MOD)).getElement(i,j) - aux.getElement(i) * aux.getElement(j)/((Double)hm.get(ElastoPlasticConstModel.DENOM)).doubleValue());
             }
         }        
         return Ct;
@@ -202,18 +202,18 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
         double ddg, dep, dalpha;
         IVector ee = new IVector(am.getNumberOfDualInternalVariables());
         IVector ep = new IVector(am.getNumberOfDualInternalVariables());
-        IVector alpha = new IVector(((Integer)hm.get(this.DIMA)));
-        IVector r = new IVector(((Integer)hm.get(this.DIMA)));
-        IVector v = new IVector(((Integer)hm.get(this.DIMA))); 
-        IVector aux1 = new IVector(((Integer)hm.get(this.DIMA)));
-        IVector aux2 = new IVector(((Integer)hm.get(this.DIMA)));
-        IVector q = new IVector(((Integer)hm.get(this.DIMA)));
-        IMatrix D = new IMatrix(((Integer)hm.get(this.DIMA)), ((Integer)hm.get(this.DIMA)));
+        IVector alpha = new IVector(((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
+        IVector r = new IVector(((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
+        IVector v = new IVector(((Integer)hm.get(ElastoPlasticConstModel.DIMA))); 
+        IVector aux1 = new IVector(((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
+        IVector aux2 = new IVector(((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
+        IVector q = new IVector(((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
+        IMatrix D = new IMatrix(((Integer)hm.get(ElastoPlasticConstModel.DIMA)), ((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
         D.setZero();
-        IMatrix D1 = new IMatrix(((Integer)hm.get(this.DIMA)), ((Integer)hm.get(this.DIMA)));
+        IMatrix D1 = new IMatrix(((Integer)hm.get(ElastoPlasticConstModel.DIMA)), ((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
         D1.setZero();
-        IMatrix A = new IMatrix(((Integer)hm.get(this.DIMA)), ((Integer)hm.get(this.DIMA)));        
-        ep = ((IVector)((IVector)previous.get(this.PLASTIC_DEFORM)).clone());
+        IMatrix A = new IMatrix(((Integer)hm.get(ElastoPlasticConstModel.DIMA)), ((Integer)hm.get(ElastoPlasticConstModel.DIMA)));        
+        ep = ((IVector)((IVector)previous.get(ElastoPlasticConstModel.PLASTIC_DEFORM)).clone());
         alpha = ((IVector)this.getInternalVar(mat, previous, hm).clone());
         LinearEquationSystems sel = new LinearEquationSystems();
         int k = 0;
@@ -226,18 +226,18 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
           this.yieldGradStress(stress,q,am,hm);
           this.yieldGradIntVar(stress,q,mat,hm);
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++)               
-              r.setElement(i,-ep.getElement(i) + ((IVector)previous.get(this.PLASTIC_DEFORM)).getElement(i) + ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()*((IVector)hm.get(this.dFdSIG)).getElement(i));          
+              r.setElement(i,-ep.getElement(i) + ((IVector)previous.get(ElastoPlasticConstModel.PLASTIC_DEFORM)).getElement(i) + ((Double)hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue()*((IVector)hm.get(ElastoPlasticConstModel.dFdSIG)).getElement(i));          
           for(int i=0; i<this.getNumInternalVar(mat); i++)             
-              r.setElement(i + am.getNumberOfDualInternalVariables(),-alpha.getElement(i) + this.getInternalVar(mat, previous, hm).getElement(i) + ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()*((IVector)hm.get(this.dFdq)).getElement(i));          
+              r.setElement(i + am.getNumberOfDualInternalVariables(),-alpha.getElement(i) + this.getInternalVar(mat, previous, hm).getElement(i) + ((Double)hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue()*((IVector)hm.get(ElastoPlasticConstModel.dFdq)).getElement(i));          
           D = plasticModuli(alpha, mat, hm);
           D1 = D.inverse();
           A.setZero();
           A = yieldHessian(stress,q,am, hm); 
-          A.scale(((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue());      
+          A.scale(((Double)hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue());      
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++){
               for(int j=0; j<am.getNumberOfDualInternalVariables(); j++){
                  A.setElement(i,j, A.getElement(i,j) + c1.getElement(i,j));
-                ((IMatrix)hm.get(this.ALGORIT_MOD)).setElement(i, j, A.getElement(i,j));
+                ((IMatrix)hm.get(ElastoPlasticConstModel.ALGORIT_MOD)).setElement(i, j, A.getElement(i,j));
               }
           }
           for(int i=0; i<this.getNumInternalVar(mat); i++)
@@ -254,17 +254,17 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
             }
             
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++) 
-              v.setElement(i,((IVector)hm.get(this.dFdSIG)).getElement(i));
+              v.setElement(i,((IVector)hm.get(ElastoPlasticConstModel.dFdSIG)).getElement(i));
           for(int i=0; i<this.getNumInternalVar(mat); i++) 
-              v.setElement(i + am.getNumberOfDualInternalVariables(),((IVector)hm.get(this.dFdq)).getElement(i));
+              v.setElement(i + am.getNumberOfDualInternalVariables(),((IVector)hm.get(ElastoPlasticConstModel.dFdq)).getElement(i));
           aux1 = sel.solverX(A,v);
-          hm.put(this.DENOM,v.dot(aux1));
+          hm.put(ElastoPlasticConstModel.DENOM,v.dot(aux1));
           aux2 = sel.solverX(A,r);
-          ddg = (f - v.dot(aux2))/((Double)hm.get(this.DENOM)).doubleValue();
+          ddg = (f - v.dot(aux2))/((Double)hm.get(ElastoPlasticConstModel.DENOM)).doubleValue();
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++) 
-              v.setElement(i, r.getElement(i) + ddg * ((IVector)hm.get(this.dFdSIG)).getElement(i));
+              v.setElement(i, r.getElement(i) + ddg * ((IVector)hm.get(ElastoPlasticConstModel.dFdSIG)).getElement(i));
           for(int i=0; i<this.getNumInternalVar(mat); i++) 
-              v.setElement(i + am.getNumberOfDualInternalVariables(),r.getElement(i + am.getNumberOfDualInternalVariables()) + ddg * ((IVector)hm.get(this.dFdq)).getElement(i));
+              v.setElement(i + am.getNumberOfDualInternalVariables(),r.getElement(i + am.getNumberOfDualInternalVariables()) + ddg * ((IVector)hm.get(ElastoPlasticConstModel.dFdq)).getElement(i));
           v = sel.solverX(A,v); 
           for(int i=0; i<am.getNumberOfDualInternalVariables(); i++){
               dep = 0.0;
@@ -278,17 +278,17 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
                   dalpha += D1.getElement(i,j)* v.getElement(j + am.getNumberOfDualInternalVariables());
               alpha.setElement(i,alpha.getElement(i) + dalpha);
           }          
-          hm.put(this.PLASTIC_MULTIPLIER,((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()+ ddg);           
+          hm.put(ElastoPlasticConstModel.PLASTIC_MULTIPLIER,((Double)hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue()+ ddg);           
           k++;
         }
         while(true);
-        if(conv && ((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue() > 0.0){           
-            hm.put(this.ALGORIT_MOD, ((IMatrix)hm.get(this.ALGORIT_MOD)).inverse());             
+        if(conv && ((Double)hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue() > 0.0){           
+            hm.put(ElastoPlasticConstModel.ALGORIT_MOD, ((IMatrix)hm.get(ElastoPlasticConstModel.ALGORIT_MOD)).inverse());             
             this.setPlasticVar(ep, alpha, mat, hm);
         }
         else{
-        		hm.put(this.ALGORIT_MOD,c);
-                hm.put(this.PLASTIC_MULTIPLIER, 0.0);
+        		hm.put(ElastoPlasticConstModel.ALGORIT_MOD,c);
+                hm.put(ElastoPlasticConstModel.PLASTIC_MULTIPLIER, 0.0);
         }
         return conv;
     }
@@ -303,17 +303,17 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
     {
         boolean conv = true;
         double f, ddg;
-        IMatrix D = new IMatrix(((Integer)hm.get(this.DIMA)), ((Integer)hm.get(this.DIMA)));
+        IMatrix D = new IMatrix(((Integer)hm.get(ElastoPlasticConstModel.DIMA)), ((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
         D.setZero();
         IVector ee = new IVector(am.getNumberOfDualInternalVariables());
         IVector dep = new IVector(am.getNumberOfDualInternalVariables());
-        IVector dalpha = new IVector(((Integer)hm.get(this.DIMA)));
-        IVector q = new IVector(((Integer)hm.get(this.DIMA)));
+        IVector dalpha = new IVector(((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
+        IVector q = new IVector(((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
         IVector ep = new IVector(am.getNumberOfDualInternalVariables());
-        IVector alpha = new IVector(((Integer)hm.get(this.DIMA)));
-        IVector w = new IVector(((Integer)hm.get(this.DIMA)));
+        IVector alpha = new IVector(((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
+        IVector w = new IVector(((Integer)hm.get(ElastoPlasticConstModel.DIMA)));
         IVector v = new IVector(am.getNumberOfDualInternalVariables());
-        ep = ((IVector)((IVector)previous.get(this.PLASTIC_DEFORM)).clone());
+        ep = ((IVector)((IVector)previous.get(ElastoPlasticConstModel.PLASTIC_DEFORM)).clone());
         alpha = ((IVector)this.getInternalVar(mat, previous, hm).clone());
         int k = 0;
         do{
@@ -331,20 +331,20 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel ,Seri
           D = plasticModuli(alpha, mat, hm);
           this.yieldGradStress(stress,q,am,hm);
           this.yieldGradIntVar(stress,q,mat,hm);
-          v.mul(c,(IVector)hm.get(this.dFdSIG));          
-          w.mul(D,(IVector)hm.get(this.dFdq));
-          hm.put(this.DENOM,v.dot((IVector)hm.get(this.dFdSIG)) + w.dot((IVector)hm.get(this.dFdq)));
-          ddg = f /((Double)hm.get(this.DENOM)).doubleValue();          
-          dep.scale(ddg,(IVector)hm.get(this.dFdSIG));
+          v.mul(c,(IVector)hm.get(ElastoPlasticConstModel.dFdSIG));          
+          w.mul(D,(IVector)hm.get(ElastoPlasticConstModel.dFdq));
+          hm.put(ElastoPlasticConstModel.DENOM,v.dot((IVector)hm.get(ElastoPlasticConstModel.dFdSIG)) + w.dot((IVector)hm.get(ElastoPlasticConstModel.dFdq)));
+          ddg = f /((Double)hm.get(ElastoPlasticConstModel.DENOM)).doubleValue();          
+          dep.scale(ddg,(IVector)hm.get(ElastoPlasticConstModel.dFdSIG));
           ep.add(ep,dep);
-          dalpha.scale(ddg,(IVector)hm.get(this.dFdq));
+          dalpha.scale(ddg,(IVector)hm.get(ElastoPlasticConstModel.dFdq));
           alpha.add(alpha,dalpha);
-          hm.put(this.PLASTIC_MULTIPLIER,((Double)hm.get(this.PLASTIC_MULTIPLIER)).doubleValue()+ ddg);
+          hm.put(ElastoPlasticConstModel.PLASTIC_MULTIPLIER,((Double)hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue()+ ddg);
           k++;
         }
         while(true);
         if(conv){
-            hm.put(this.ALGORIT_MOD,c);
+            hm.put(ElastoPlasticConstModel.ALGORIT_MOD,c);
             this.setPlasticVar(ep, alpha, mat,hm);
         }
         return conv;
