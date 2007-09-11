@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /** A class representing PlaneStress
- * @author Jamile Fuina
+ * @author Jamile Fuina / Carvalho, Alda Carolina
  * @since 05/05/2005
  */
 public class PlaneStress extends Plane implements Serializable{
@@ -55,22 +55,26 @@ public class PlaneStress extends Plane implements Serializable{
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
      */
+    
     @Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e){
     	IMatrix d = new IMatrix(3,3);
 		d.setZero();
-		double elast = e.getElement(0,0);
+		double elast0 = e.getElement(0,0);
+		double elast1 = e.getElement(0,0);
+		double elast2 = e.getElement(1,1);
+		double G12 = e.getElement(4,4);
 		double ni = e.getElement(2,0);
-		double k = ((elast)/(1.0-(ni*ni)));
-		d.setElement(0,0,(k));
-		d.setElement(0,1,(ni*k));
+		double k = (1/(1-(elast1*elast2)/Math.pow(elast0,2)*(ni*ni)));
+		d.setElement(0,0,(k*elast1));
+		d.setElement(0,1,(k*(ni*elast1*elast2)/elast0));
 		d.setElement(0,2,0);
-		d.setElement(1,0,(ni*k));
-		d.setElement(1,1,(k));
+		d.setElement(1,0,(k*(ni*elast1*elast2)/elast0));
+		d.setElement(1,1,(k*elast2));
 		d.setElement(1,2,0);
 		d.setElement(2,0,0);
 		d.setElement(2,1,0);
-		d.setElement(2,2,(((1.0-ni)/2.0)*k));
+		d.setElement(2,2,(1-((elast1*elast2)/(elast0*elast0)*(ni*ni)*G12)));
 		return(d);
     }
 

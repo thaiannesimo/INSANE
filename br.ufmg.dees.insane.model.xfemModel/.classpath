@@ -10,6 +10,6 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.femModel/1.0-SNAPSHOT/model.femModel-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/shape/1.0-SNAPSHOT/shape-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/materialMedia/1.0-SNAPSHOT/materialMedia-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/analysisModel/1.0-SNAPSHOT/analysisModel-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/analysisModel/1.0-SNAPSHOT/analysisModel-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SOURCE"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

@@ -133,7 +133,7 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		IModal im = new IIIModal();
 		im.setModalProblem(def, new IMatrix(def.getNumRow(),def.getNumCol()));
 		im.setNumOfModes(3);
-		im.setPrecision(0.0);
+		im.setPrecision(0.00001);
 		im.modalSolver();
 		IVector eP = im.getEigenValues();
 		IMatrix Te = im.getEigenVectors();

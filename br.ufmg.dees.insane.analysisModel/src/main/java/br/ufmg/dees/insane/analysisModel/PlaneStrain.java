@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /** A class representing PlaneStress
- * @author Jamile Fuina
+ * @author Jamile Fuina / Carvalho, Alda Carolina
  * @since 06/05/2005
  */
 public class PlaneStrain extends Plane implements Serializable{
@@ -57,28 +57,35 @@ public class PlaneStrain extends Plane implements Serializable{
      */
     @Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e){
-    	IMatrix d = new IMatrix(4,4);
-		d.setZero();
-		double elast = e.getElement(0,0);
+    	IMatrix j = new IMatrix(4,4);
+		j.setZero();
+		double elast0 = e.getElement(0,0);
+		double elast1 = e.getElement(0,0);
+		double elast2 = e.getElement(1,1);
+		double elast3 = e.getElement(2,2);
 		double ni = e.getElement(2,0);
-		double k = ((elast)/((1.0 + ni)*(1.0 -2.0*ni)));
-		d.setElement(0,0,(1.0 - ni)*k);
-		d.setElement(0,1,(ni*k));
-		d.setElement(0,2,0);
-		d.setElement(0,3,(ni*k));
-		d.setElement(1,0,(ni*k));
-		d.setElement(1,1,(1.0 - ni)*k);
-		d.setElement(1,2,0);
-		d.setElement(1,3,(ni*k));
-		d.setElement(2,0,0);
-		d.setElement(2,1,0);
-		d.setElement(2,2,(((1.0 - 2.0*ni)/2.0)*k));
-		d.setElement(2,3,0);
-		d.setElement(3,0,(ni*k));
-		d.setElement(3,1,(ni*k));
-		d.setElement(3,2,0);
-		d.setElement(3,3,(1.0 - ni)*k);
-		return(d);
+		double a = (1-(elast2/elast0)*(ni*ni));
+		double b = (ni+(ni*ni));
+		double d = (1-(elast1/elast0)*(ni*ni));
+		double G12 = e.getElement(4,4);
+		double k = (1/(1-(elast1*elast2)/(elast0*elast0)*((b*b)/(a*d))));
+		j.setElement(0,0,(k*(elast1/d)));
+		j.setElement(0,1,(k*(b/(d*a))*(elast1*elast2)/elast0));
+		j.setElement(0,2,0);
+		j.setElement(0,3,(k*(ni*(elast3/elast1))));
+		j.setElement(1,0,(k*(b/(d*a)*(elast1*elast2)/elast0)));
+		j.setElement(1,1,(k*(elast2/a)));
+		j.setElement(1,2,0);
+		j.setElement(1,3,(k*(ni*(elast3*elast2))));
+		j.setElement(2,0,0);
+		j.setElement(2,1,0);
+		j.setElement(2,2,(k*(1-(elast1*elast2)/(elast0*elast0)*((b*b)/(a*d))))*G12);
+		j.setElement(2,3,0);
+		j.setElement(3,0,(k*(elast3*elast1)));
+		j.setElement(3,1,(k*(elast3*elast2)));
+		j.setElement(3,2,0);
+		j.setElement(3,3,((elast3/elast1)-ni)*k);
+		return(j);
     }
 
     /* (non-Javadoc)

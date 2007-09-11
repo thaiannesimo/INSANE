@@ -117,7 +117,7 @@ public class CarreiraIngraffea implements Material, Serializable {
 		Pt.setElement(2,0,this.getMaterialValues(this.POISSON).doubleValue());
 		Pt.setElement(2,1,this.getMaterialValues(this.POISSON).doubleValue());
 		Pt.setElement(2,2,this.getMaterialValues(this.E0).doubleValue());
-		double go = this.getMaterialValues(this.E0).doubleValue()/2*(1+this.getMaterialValues(this.POISSON).doubleValue());
+		double go = this.getMaterialValues(this.E0).doubleValue()/(2*(1+this.getMaterialValues(this.POISSON).doubleValue()));
 		Pt.setElement(3,3,go);
 		Pt.setElement(4,4,go);
 		Pt.setElement(5,5,go);
@@ -209,7 +209,7 @@ public class CarreiraIngraffea implements Material, Serializable {
 		double Eo = this.getMaterialValues(this.E0).doubleValue();
 		double nu = this.getMaterialValues(this.POISSON);
 		double Gij = Eo*Ei*Ej/(Eo*Ei+Eo*Ej+2*nu*Ei*Ej);
-		double Go = this.getG(Eo,Eo);
+		double Go = this.getMaterialValues(this.E0).doubleValue()/(2*(1+this.getMaterialValues(this.POISSON).doubleValue()));
 		double b = this.getMaterialValues(this.BETA);
 		if
 		(Gij>=b*Go){
@@ -246,7 +246,7 @@ public class CarreiraIngraffea implements Material, Serializable {
 		
 		else{
 			
-			if(Math.abs(e) < EpsilonC){
+			if(Math.abs(e) <= EpsilonC){
 				Etan = E0;
 			}
 			else{
@@ -282,7 +282,7 @@ public class CarreiraIngraffea implements Material, Serializable {
 		//Compressao
 		else{
 			
-			if(Math.abs(e) < EpsilonC){
+			if(Math.abs(e) <= EpsilonC){
 				Esec = E0;
 			}
 			else{
