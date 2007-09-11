@@ -35,19 +35,36 @@ import java.awt.Rectangle;
 import java.awt.Shape;
 import java.util.Vector;
 
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
+
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since	April 2004
  */
 public abstract class RestraintsDraw extends Draw{
 	
+    
 //	*******************************************************************************	
 	public static class X extends RestraintsDraw {
+	    IView view;
+	    GeometricTransformation geoTransform; 
+	    IPoint3d vo;
+	    
 		Point p0;
 		Point p1;
 		Point p2;
 		Point p3;
 		Point p4;
+		
+		public X(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+		    this.vo = vo;
+		    this.view = view;
+		    this.geoTransform = geoTransform;
+        }
 		
 		public X(Point p0,Point p1,Point p2,Point p3,Point p4) {
 			this(p0);
@@ -78,6 +95,73 @@ public abstract class RestraintsDraw extends Draw{
 		 */
 		@Override
 		public void draw(Graphics2D g2) {
+		    IMatrix m = geoTransform.getMatrix();
+
+		    //computing delta value;
+		    IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+		    Point auxView = view.getDrawingArea().getViewPoint(aux.x, aux.y);
+		    Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+		    IPoint3d aux2 = new IPoint3d(view.getDrawingArea().getWorldPoint(auxView2));
+		    double delta = aux2.distance(aux);
+		    
+		    //computing the points of this draw
+		    IPoint3d pw0 = new IPoint3d(vo.x, vo.y, vo.z);
+	        IPoint3d pw1 = new IPoint3d(vo.x - delta, vo.y - delta / 2, vo.z + delta / 2);
+	        IPoint3d pw2 = new IPoint3d(vo.x - delta, vo.y + delta / 2, vo.z + delta / 2);
+	        IPoint3d pw3 = new IPoint3d(vo.x - delta, vo.y + delta / 2, vo.z - delta / 2);
+	        IPoint3d pw4 = new IPoint3d(vo.x - delta, vo.y - delta / 2, vo.z - delta / 2);
+
+	        IMatrix pt = new IMatrix(1, 4);
+	        pt.setElement(0, 0, pw0.x);
+	        pt.setElement(0, 1, pw0.y);
+	        pt.setElement(0, 2, pw0.z);
+	        pt.setElement(0, 3, 1);
+	        pt.mul(m);
+	        double x = pt.getElement(0, 0);
+	        double y = pt.getElement(0, 1);
+	        Point p0 = new Point(view.getDrawingArea().getViewPoint(x, y));
+
+	        pt = new IMatrix(1, 4);
+	        pt.setElement(0, 0, pw1.x);
+	        pt.setElement(0, 1, pw1.y);
+	        pt.setElement(0, 2, pw1.z);
+	        pt.setElement(0, 3, 1);
+	        pt.mul(m);
+	        x = pt.getElement(0, 0);
+	        y = pt.getElement(0, 1);
+	        Point p1 = new Point(view.getDrawingArea().getViewPoint(x, y));
+
+	        pt = new IMatrix(1, 4);
+	        pt.setElement(0, 0, pw2.x);
+	        pt.setElement(0, 1, pw2.y);
+	        pt.setElement(0, 2, pw2.z);
+	        pt.setElement(0, 3, 1);
+	        pt.mul(m);
+	        x = pt.getElement(0, 0);
+	        y = pt.getElement(0, 1);
+	        Point p2 = new Point(view.getDrawingArea().getViewPoint(x, y));
+
+	        pt = new IMatrix(1, 4);
+	        pt.setElement(0, 0, pw3.x);
+	        pt.setElement(0, 1, pw3.y);
+	        pt.setElement(0, 2, pw3.z);
+	        pt.setElement(0, 3, 1);
+	        pt.mul(m);
+	        x = pt.getElement(0, 0);
+	        y = pt.getElement(0, 1);
+	        Point p3 = new Point(view.getDrawingArea().getViewPoint(x, y));
+
+	        pt = new IMatrix(1, 4);
+	        pt.setElement(0, 0, pw4.x);
+	        pt.setElement(0, 1, pw4.y);
+	        pt.setElement(0, 2, pw4.z);
+	        pt.setElement(0, 3, 1);
+	        pt.mul(m);
+	        x = pt.getElement(0, 0);
+	        y = pt.getElement(0, 1);
+	        Point p4 = new Point(view.getDrawingArea().getViewPoint(x, y));
+		    
+	        //starting to draw
 			int[] x1 = {p0.x,p1.x,p2.x};
 			int[] y1 = {p0.y,p1.y,p2.y};
 			int[] x2 = {p0.x,p2.x,p3.x};
