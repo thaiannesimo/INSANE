@@ -37,34 +37,34 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure
 import br.ufmg.dees.insane.model.postp.StepPostp;
 
 public class ParserHalfEdge extends Observable implements Observer{
-	
-	private ArrayList<HalfEdgeDataStructure> dataStructureList;
-	private StepPostp stepPostp;
-    
-	public ParserHalfEdge(StepPostp stepPostp){
-		dataStructureList = new ArrayList<HalfEdgeDataStructure>();
-		this.stepPostp = stepPostp;
-	}
 
-	public synchronized ArrayList<HalfEdgeDataStructure> getHalfEdgeList(){
-		GeoPostModelToHalfEdge parser = new GeoPostModelToHalfEdge();
-		for(int i=0;i<this.stepPostp.getGeoPostpModelList().size();i++){
-			if(this.stepPostp.getGeoPostpModelList().get(i)!=null){
-				parser  = new GeoPostModelToHalfEdge(this.stepPostp.getGeoPostpModelList().get(i));
-				this.dataStructureList.add(parser.getHEModel());
-			}
-		}
-		return this.dataStructureList;
-	}
-	
+    private ArrayList<HalfEdgeDataStructure> dataStructureList;
+    private StepPostp stepPostp;
 
-	//observa o ParserPostpModel
-	//observado pelas internalframes
-	public void update(Observable arg0, Object arg1) {
-		// TODO Auto-generated method stub
-		
+    public ParserHalfEdge(StepPostp stepPostp){
+	dataStructureList = new ArrayList<HalfEdgeDataStructure>();
+	this.stepPostp = stepPostp;
+    }
+
+    public synchronized ArrayList<HalfEdgeDataStructure> getHalfEdgeList(){
+	GeoPostModelToHalfEdge parser = new GeoPostModelToHalfEdge();
+	for(int i=0;i<this.stepPostp.getGeoPostpModelList().size();i++){
+	    if(this.stepPostp.getGeoPostpModelList().get(i)!=null){
+		parser  = new GeoPostModelToHalfEdge(this.stepPostp.getGeoPostpModelList().get(i));
+		this.dataStructureList.add(parser.getHEModel());
+	    }
 	}
-	
-	
-	
+	return this.dataStructureList;
+    }
+
+
+    //observa o ParserPostpModel
+    //observado pelas internalframes
+    public void update(Observable arg0, Object arg1) {
+	// TODO Auto-generated method stub
+
+    }
+
+
+
 }

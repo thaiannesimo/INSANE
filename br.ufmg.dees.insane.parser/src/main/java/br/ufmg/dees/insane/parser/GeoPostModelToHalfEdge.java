@@ -41,121 +41,121 @@ import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 public class GeoPostModelToHalfEdge{
-	
-	private HalfEdgeDataStructure hEDataStructure;
-	private ArrayList<PointModel> points;
-	private ArrayList<Boundary> boundaries;
-	private ArrayList<Patch> patches;
-	private GeoPostpModel geoPostpModel;
-    
-	public GeoPostModelToHalfEdge(){
 
+    private HalfEdgeDataStructure hEDataStructure;
+    private ArrayList<PointModel> points;
+    private ArrayList<Boundary> boundaries;
+    private ArrayList<Patch> patches;
+    private GeoPostpModel geoPostpModel;
+
+    public GeoPostModelToHalfEdge(){
+
+    }
+
+    public GeoPostModelToHalfEdge(GeoPostpModel geoPostpModel){
+	this.points = geoPostpModel.getPoints();
+	this.patches = geoPostpModel.getPatches();
+	this.boundaries = geoPostpModel.getBoundaries();
+	this.hEDataStructure = new HalfEdgeDataStructure();
+	this.geoPostpModel = geoPostpModel;		
+	this.fillHalfEdge();
+    }
+
+    public void fillHalfEdge(){
+	if(this.patches!=null){
+	    this.fillHalfEdgeFromPatches();
 	}
-	
-	public GeoPostModelToHalfEdge(GeoPostpModel geoPostpModel){
-		this.points = geoPostpModel.getPoints();
-		this.patches = geoPostpModel.getPatches();
-		this.boundaries = geoPostpModel.getBoundaries();
-		this.hEDataStructure = new HalfEdgeDataStructure();
-        this.geoPostpModel = geoPostpModel;		
-		this.fillHalfEdge();
+	if(this.boundaries!=null){
+	    this.fillHalfEdgeFromBoundaries();
 	}
-	
-	public void fillHalfEdge(){
-		if(this.patches!=null){
-			this.fillHalfEdgeFromPatches();
-		}
-		if(this.boundaries!=null){
-			this.fillHalfEdgeFromBoundaries();
-		}
-		if(this.points!=null){
-			this.fillHalfEdgeFromPoints();
-		}
+	if(this.points!=null){
+	    this.fillHalfEdgeFromPoints();
 	}
-	
-	public void fillHalfEdgeFromPatches(){
-        LinkedList<Vertex> vertices;
-        this.hEDataStructure.initModel(this.geoPostpModel.getLabel());
-        //percorre todos os patches do modelo
-        for(int i= 0; i<geoPostpModel.getPatches().size();i++){
-        		vertices = new LinkedList<Vertex>();
-        		//percorre todos os pontos do patch criando os vertices e adicionando � LinkedList 
-        		for(int j = 0; j<(geoPostpModel.getPatches().get(i)).getPointsLabels().length;j++){
-        			PointModel p = geoPostpModel.getPointModel((geoPostpModel.getPatches().get(i)).getPointsLabels()[j]);
-        			IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
-        			Vertex v = new Vertex();
-        			for(int k=0;k<p.getKeys().size();k++){
-        				String key = p.getKeys().get(k);
-        				v.setValue(key,p.getValue(key));
-        			}	
-        			v.setId(p.getLabel());
-        			v.setCoords(coords);
-        			vertices.add(v);
-        		}
-        		this.hEDataStructure.fillModelFromAFace(vertices,(geoPostpModel.getPatches().get(i)).getLabel());
-        		this.hEDataStructure.getFace((geoPostpModel.getPatches().get(i)).getLabel()).setValues((geoPostpModel.getPatches().get(i)).getValues());
-        }
-        
-	}
-	
-	public void fillHalfEdgeFromBoundaries(){
-		LinkedList<Vertex> vertices;
-        //percorre todos os patches do modelo
-        for(int i= 0; i<this.geoPostpModel.getBoundaries().size();i++){
-        		vertices = new LinkedList<Vertex>();
-        		//percorre todos os pontos do patch criando os vertices e adicionando � LinkedList 
-        		for(int j = 0; j<(this.geoPostpModel.getBoundaries().get(i)).getPointsLabels().length;j++){
-        			PointModel p = geoPostpModel.getPointModel((this.geoPostpModel.getBoundaries().get(i)).getPointsLabels()[j]);
-        			IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
-        			Vertex v = new Vertex();
-        			for(int k=0;k<p.getValues().size();k++){
-        				String key = p.getKeys().get(k);
-        				v.setValue(key,p.getValue(key));
-        			}	
-        			v.setId(p.getLabel());
-        			v.setCoords(coords);
-        			vertices.add(v);
-        		}
-        		this.hEDataStructure.fillModelFromAFace(vertices,(this.geoPostpModel.getBoundaries().get(i)).getLabel());
-        		this.hEDataStructure.getFace((geoPostpModel.getPatches().get(i)).getLabel()).setValues((geoPostpModel.getPatches().get(i)).getValues());
-        }
-        this.hEDataStructure.initModel(this.geoPostpModel.getLabel());
-        
-        for(int i=0;i<this.points.size();i++){
-        	vertices = new LinkedList<Vertex>();
-			PointModel p = this.points.get(i);
-			IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
-			Vertex v = new Vertex();
-			for(int k=0;k<p.getValues().size();k++){
-				String key = p.getKeys().get(k);
-				v.setValue(key,p.getValue(key));
-			}	
-			v.setId(p.getLabel());
-			v.setCoords(coords);
-			if(!this.hEDataStructure.checkVertex(v,this.hEDataStructure.getVerticesList())){
-				this.hEDataStructure.getVerticesList().add(v);
-			}
-        }
-	}
-	
-	public void fillHalfEdgeFromPoints(){
-		
+    }
+
+    public void fillHalfEdgeFromPatches(){
+	LinkedList<Vertex> vertices;
+	this.hEDataStructure.initModel(this.geoPostpModel.getLabel());
+	//percorre todos os patches do modelo
+	for(int i= 0; i<geoPostpModel.getPatches().size();i++){
+	    vertices = new LinkedList<Vertex>();
+	    //percorre todos os pontos do patch criando os vertices e adicionando � LinkedList 
+	    for(int j = 0; j<(geoPostpModel.getPatches().get(i)).getPointsLabels().length;j++){
+		PointModel p = geoPostpModel.getPointModel((geoPostpModel.getPatches().get(i)).getPointsLabels()[j]);
+		IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
+		Vertex v = new Vertex();
+		for(int k=0;k<p.getKeys().size();k++){
+		    String key = p.getKeys().get(k);
+		    v.setValue(key,p.getValue(key));
+		}	
+		v.setId(p.getLabel());
+		v.setCoords(coords);
+		vertices.add(v);
+	    }
+	    this.hEDataStructure.fillModelFromAFace(vertices,(geoPostpModel.getPatches().get(i)).getLabel());
+	    this.hEDataStructure.getFace((geoPostpModel.getPatches().get(i)).getLabel()).setValues((geoPostpModel.getPatches().get(i)).getValues());
 	}
 
-	/**
-	 * The method return the hEModel.
-	 * @return Returns The hEModel.
-	 */
-	public HalfEdgeDataStructure getHEModel() {
-		return hEDataStructure;
-	}
+    }
 
-	/**
-	 * The method set the field hEModel from the parameter model.
-	 * @param model The hEModel to set.
-	 */
-	public void setHEModel(HalfEdgeDataStructure model) {
-		hEDataStructure = model;
+    public void fillHalfEdgeFromBoundaries(){
+	LinkedList<Vertex> vertices;
+	//percorre todos os patches do modelo
+	for(int i= 0; i<this.geoPostpModel.getBoundaries().size();i++){
+	    vertices = new LinkedList<Vertex>();
+	    //percorre todos os pontos do patch criando os vertices e adicionando � LinkedList 
+	    for(int j = 0; j<(this.geoPostpModel.getBoundaries().get(i)).getPointsLabels().length;j++){
+		PointModel p = geoPostpModel.getPointModel((this.geoPostpModel.getBoundaries().get(i)).getPointsLabels()[j]);
+		IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
+		Vertex v = new Vertex();
+		for(int k=0;k<p.getValues().size();k++){
+		    String key = p.getKeys().get(k);
+		    v.setValue(key,p.getValue(key));
+		}	
+		v.setId(p.getLabel());
+		v.setCoords(coords);
+		vertices.add(v);
+	    }
+	    this.hEDataStructure.fillModelFromAFace(vertices,(this.geoPostpModel.getBoundaries().get(i)).getLabel());
+	    this.hEDataStructure.getFace((geoPostpModel.getPatches().get(i)).getLabel()).setValues((geoPostpModel.getPatches().get(i)).getValues());
 	}
-	
+	this.hEDataStructure.initModel(this.geoPostpModel.getLabel());
+
+	for(int i=0;i<this.points.size();i++){
+	    vertices = new LinkedList<Vertex>();
+	    PointModel p = this.points.get(i);
+	    IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
+	    Vertex v = new Vertex();
+	    for(int k=0;k<p.getValues().size();k++){
+		String key = p.getKeys().get(k);
+		v.setValue(key,p.getValue(key));
+	    }	
+	    v.setId(p.getLabel());
+	    v.setCoords(coords);
+	    if(!this.hEDataStructure.checkVertex(v,this.hEDataStructure.getVerticesList())){
+		this.hEDataStructure.getVerticesList().add(v);
+	    }
+	}
+    }
+
+    public void fillHalfEdgeFromPoints(){
+
+    }
+
+    /**
+     * The method return the hEModel.
+     * @return Returns The hEModel.
+     */
+    public HalfEdgeDataStructure getHEModel() {
+	return hEDataStructure;
+    }
+
+    /**
+     * The method set the field hEModel from the parameter model.
+     * @param model The hEModel to set.
+     */
+    public void setHEModel(HalfEdgeDataStructure model) {
+	hEDataStructure = model;
+    }
+
 }
