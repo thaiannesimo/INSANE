@@ -112,15 +112,17 @@ public class PreviewLineCommand implements Command {
     
 //  ****************************************************************************
 	
-    /**
-     * Sets the initial point to the preview line.
-     *
-     * @param po The desired point
-     * @see java.awt.Point
-     */
+    /** Sets the initial point to the preview line. */
     public void setInitialPoint(Point po)
     {
         ini = po;
+    }
+    
+    
+    /** Returns the initial point. */
+    public Point getInitialPoint()
+    {
+        return ini;
     }
     
 //  ****************************************************************************

@@ -37,10 +37,10 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * This command break a frame with a relative distance.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 05/03/2007
- * @version 16/08/2007
+ * @version 11/09/2007
  */
 public class BreakRelativeCommand implements Command, Cloneable {
 	
@@ -61,7 +61,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private MeshPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private Edge oldEdge, newEdge1, newEdge2;
     private Vertex newVertex;
     private ResourceBundle bundle;
@@ -84,7 +84,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
     	String msg = "";
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (MeshPrepController)this.intFrame.getView().getController();
-        this.modelHE = (this.intFrame.getController().getMeshModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
         this.selected = controller.getSelection();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
@@ -138,7 +138,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 								v2.getCoords().z + -c);
 					}
 
-					OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+					OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
 					newVertex = opMVFS.makeVertex(p3d);
 
 					this.breakAtIntersection(edge, newVertex);
@@ -186,7 +186,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
     	eV1 = edge.getVStart();
     	eV2 = edge.getVEnd();
     	
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
 		newEdge1 = opMEV.makeEdge(eV1, vn);
 		newEdge2 = opMEV.makeEdge(vn, eV2);
 		
@@ -201,9 +201,9 @@ public class BreakRelativeCommand implements Command, Cloneable {
     /** Remake the old edge. */
     public void undo()
     {
-    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+    	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
     	
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
 		if (!plnSub.getEdgeList().contains(oldEdge)) { opMEV.addEdge(oldEdge); }
 
 		controller.remove(newEdge1);

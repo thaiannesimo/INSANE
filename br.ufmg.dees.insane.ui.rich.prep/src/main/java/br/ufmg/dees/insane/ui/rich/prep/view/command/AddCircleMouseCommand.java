@@ -10,10 +10,10 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
@@ -26,7 +26,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 /** The Add Circle command.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 26/06/2007
- * @version 11/08/2007
+ * @version 11/09/2007
  */
 public class AddCircleMouseCommand implements Command, Cloneable {
 
@@ -38,7 +38,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 	private IPoint3d p3d1, p3d2;
 	private Vertex vIni, vFin, vTemp;
 	private Edge edgeCurve;
-	private HalfEdgePrepModel modelHE;
+	private HalfEdgeDataStructure dataStructure;
 	private Boolean removeVtemp;
 	private ResourceBundle bundle;
 	private Vertex newVertex;
@@ -53,7 +53,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 		this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.removeVtemp = true;
 	}
@@ -78,7 +78,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 	    	else
 	    	{
 				p3d1 = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
-	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
 	    		vTemp = opMVFS.makeVertex(p3d1); // ponto central
 	    	}
     		controller.getModel().update();
@@ -128,7 +128,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 	{
 		if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
 		{
-	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
 	    	vIni = opMVFS.makeVertex(p3d2);		        
 	    	if (opMVFS.isNewVertex()) { newVertex = vIni; } else {newVertex = null; }        
 	        vFin = vIni;
@@ -138,7 +138,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 			Curve circleCurve = new Circle(p3d1, p3d2, workPlane);
 			if (removeVtemp) { controller.remove(vTemp); }
 			
-			OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+			OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
 			edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
 			
 			if (opMEV.isNewEdge() == false)
@@ -179,12 +179,12 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 	/** Redo method.*/
 	public void redo() 
 	{
-		PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+		PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
 		
-		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
 		if (!plnSub.getVertexList().contains(vIni)) { opMVFS.addVertex(vIni); }
 		
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
 		opMEV.addEdge(edgeCurve);
 		
 		controller.compose();

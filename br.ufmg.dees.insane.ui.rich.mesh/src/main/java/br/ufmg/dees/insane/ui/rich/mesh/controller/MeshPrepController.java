@@ -63,12 +63,12 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKF;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKF;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.MeshPrepModel;
@@ -88,7 +88,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * The mesh controller for the model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
- * @version 15/08/2007
+ * @version 11/09/2007
  */
 
 public class MeshPrepController implements Controller {
@@ -763,7 +763,7 @@ public class MeshPrepController implements Controller {
     /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
     public void renumElements()
     {
-    	HalfEdgePrepModel mdlDataStructure = (HalfEdgePrepModel)meshModel.getDataStructure();
+    	HalfEdgeDataStructure mdlDataStructure = (HalfEdgeDataStructure)meshModel.getDataStructure();
     	int cont;
     	
     	
@@ -809,7 +809,7 @@ public class MeshPrepController implements Controller {
     /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
     public void renumerate(Object obj)
     {
-    	HalfEdgePrepModel mdlDataStructure = meshModel.getDataStructure();
+    	HalfEdgeDataStructure mdlDataStructure = meshModel.getDataStructure();
     	int cont;
     	
     	
@@ -864,7 +864,7 @@ public class MeshPrepController implements Controller {
     /** Remove an especified object. */
     public void remove(Object obj)
     {
-        HalfEdgePrepModel mdlDataStructure = meshModel.getDataStructure();
+        HalfEdgeDataStructure mdlDataStructure = meshModel.getDataStructure();
 
     	if (obj instanceof Vertex)
     	{

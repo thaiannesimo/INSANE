@@ -30,6 +30,12 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 
+/**
+ * This class represents the HalfEdgeDataStructure.
+ * @author Penna, Samuel & Ferreira, Reginaldo & Pitangueira, Roque.
+ * @since 2006
+ * @version 11/09/2007
+ */
 public class HalfEdgeDataStructure implements Serializable, Cloneable{
 
     /**   */
@@ -268,6 +274,13 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable{
         return heList;
     }
     
+    
+	/** This method adds one face to the face's list*/
+	public void addFaceInPSList(Face f)
+	{
+		this.planarSubdivision.getFaceList().add(f);
+	}	
+    
 	/** This method removes one face from the face's list*/
 	public void removeFaceList(Face f)
 	{
@@ -356,6 +369,12 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable{
     
 //	****************************************************************************
 
+	/** This method adds one edge to the edge's list*/
+	public void addEdgeInPSList(Edge e)
+	{
+		this.planarSubdivision.getEdgeList().add(e);
+	}
+    
 	/** This method removes one edge from the edge's list*/
 	public void removeEdgeList(Edge e)
 	{
@@ -553,6 +572,12 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable{
 		return this.planarSubdivision.getVertexList().size();
 	}    
     
+	
+	/** This method adds one vertex to the vertex's list. */
+	public void addVertexInPSList(Vertex v)
+	{
+		this.planarSubdivision.getVertexList().add(v);
+	}
 
 	/** This method removes one vertex from the edge's list*/
 	public void removeVertexList(Vertex v)

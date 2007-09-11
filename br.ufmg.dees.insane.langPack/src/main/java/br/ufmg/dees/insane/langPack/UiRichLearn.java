@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.langPack; 
 
  
-import java.util.ListResourceBundle; 
+import java.util.ListResourceBundle;
  
 /** 
 * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.learn 

@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Tr
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
@@ -62,14 +62,14 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * This command is used to scale the objects.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 07/07/2007
+ * @version 11/09/2007
  */
 public class ScaleCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private GeoViewState state;
     private DrawingArea da;
     private ArrayList<Object> selected;
@@ -94,7 +94,7 @@ public class ScaleCommand implements Command, Cloneable {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.modelHE = (this.intFrame.getModel()).getDataStructure();
+    	this.dataStructure = (this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (GeoPrepController)this.intFrame.getView().getController();
     	this.state = (GeoViewState)this.intFrame.getView().getViewState();
@@ -211,7 +211,7 @@ public class ScaleCommand implements Command, Cloneable {
 	private void scaleFace(Face face)
 	{	
 		LinkedList<Edge> edgefaceList = new LinkedList<Edge>();
-		edgefaceList = modelHE.getFaceEdges(face);
+		edgefaceList = dataStructure.getEdgesFace(face);
 		for (int i=0; i<edgefaceList.size(); i++)
 		{
 			this.scaleEdge(edgefaceList.get(i));

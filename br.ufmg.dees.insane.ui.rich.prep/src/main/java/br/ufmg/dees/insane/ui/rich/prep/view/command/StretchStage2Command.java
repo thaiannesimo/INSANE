@@ -37,7 +37,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 /** Gets the end point to stretch an object.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 26/07/2007
- * @version 09/08/2007
+ * @version 11/09/2007
  */
 
 public class StretchStage2Command implements Command {
@@ -174,9 +174,9 @@ public class StretchStage2Command implements Command {
 	{		
 		Edge edge;
 
-		HalfEdgePrepModel modelHE = (this.intFrame.getModel()).getDataStructure();
+		HalfEdgeDataStructure dataStructure = (this.intFrame.getModel()).getDataStructure();
 		
-		ListIterator<Edge> itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator<Edge> itr = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext())
 		{
 			edge = itr.next();

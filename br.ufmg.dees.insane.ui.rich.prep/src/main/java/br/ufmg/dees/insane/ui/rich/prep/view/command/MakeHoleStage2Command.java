@@ -38,13 +38,13 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKFMRH;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMFKRH;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMRH;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMFKRH;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
  * This command creates a hole in a face.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 04/07/2007
- * @version 09/07/2007
+ * @version 11/09/2007
  */
 public class MakeHoleStage2Command implements Command, Cloneable {
 	
@@ -64,7 +64,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     private GeoPrepController controller;
     private ArrayList<Object> selected;
     private ArrayList<Edge> edgeList;
-	private HalfEdgePrepModel modelHE;
+	private HalfEdgeDataStructure dataStructure;
 	private Boolean closedPolygon;
 	private ResourceBundle bundle;
 	private Face face1, face2;
@@ -86,9 +86,9 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.selected = controller.getSelection();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         
-        OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
+        OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.dataStructure);
         
     	if (!selected.isEmpty() && (selected.size()>=2))
     	{	
@@ -97,7 +97,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
 
     		if (closedPolygon == true)
     		{
-    			OpEulerMF opMF = new OpEulerMF(modelHE);
+    			OpEulerMF opMF = new OpEulerMF(dataStructure);
     			if ((edgeList.size() == 1) && (edgeList.get(0).getShapeCurve() instanceof Circle) )
     			{
     	        	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
@@ -221,7 +221,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
 	 /** The [redo] command - Not implemented yet. */
     public void undo()
     {
-		OpEulerMFKRH opMFKRH = new OpEulerMFKRH(this.modelHE);
+		OpEulerMFKRH opMFKRH = new OpEulerMFKRH(this.dataStructure);
 		opMFKRH.removeHole(face1, face2);
 		controller.compose();
 		controller.renumElements();

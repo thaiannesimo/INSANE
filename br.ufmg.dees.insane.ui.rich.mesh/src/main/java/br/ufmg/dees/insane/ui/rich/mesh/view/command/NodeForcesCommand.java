@@ -25,14 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodeForcesDialog;
 
@@ -44,7 +38,7 @@ public class NodeForcesCommand implements Command, Cloneable {
 	
 	private InternalInterfaceMesh intFrame;
 	//private InsaneInterface frame;
-	private MeshPrepController controller;
+	//private MeshPrepController controller;
 	//private DrawingArea da;
 	
 //*****************************************************************************
@@ -61,51 +55,19 @@ public class NodeForcesCommand implements Command, Cloneable {
 	public void execute() 
 	{
 		//this.frame = (InsaneInterface)intFrame.getOwner();
-		this.controller = (MeshPrepController)this.intFrame.getController();
+		//this.controller = (MeshPrepController)this.intFrame.getController();
 		//this.da = this.intFrame.getView().getDrawingArea();
 		//boolean changed = false;
-		FemModel femModel = controller.getMeshModel().getFemModel();
+		//FemModel femModel = controller.getMeshModel().getFemModel();
 		
 		
         NodeForcesDialog dlg = new NodeForcesDialog(intFrame);
         int retVal = dlg.showDialog();
         if (retVal == TabbedDialog.OK_OPTION)
         {
-    		ArrayList<Node> nds = femModel.getNodesList();
-			ListIterator nodes = nds.listIterator();
-//			while(nodes.hasNext()) 
-//			{
-//				Node node = (Node)nodes.next();
-//				
-//				if (node.getForce(0) != dlg.Fx)
-//					changed = true;
-//				if (node.getForce(1) != dlg.Fy)
-//					changed = true;
-//				if (node.getForce(2) != dlg.Fz)
-//					changed = true;
-//				if (node.getForce(3) != dlg.Mx)
-//					changed = true;
-//				if (node.getForce(4) != dlg.My)
-//					changed = true;
-//				if (node.getForce(5) != dlg.Mz)
-//					changed = true;
-//				
-//				node.setForce(0, dlg.Fx);
-//				node.setForce(1, dlg.Fy);
-//				node.setForce(2, dlg.Fz);
-//				node.setForce(3, dlg.Mx);
-//				node.setForce(4, dlg.My);
-//				node.setForce(5, dlg.Mz);
-//			}
-		}
-//		
-//		frame.addToUndo((Command)this.clone());
-//		controller.unSelectAll();
-//		controller.compose();
-//		da.repaint();
-//		
-//		if (changed)
-//			femModel.cleanResults();
+        	
+        }
+
 		
 	}
 	

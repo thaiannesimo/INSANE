@@ -37,13 +37,13 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.PreviewZoomCommand;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -55,14 +55,14 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * A command to add a retangular face using the mouse.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 10/08/2007
+ * @version 11/09/2007
  */
 public class AddFaceMouseCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private DrawingArea da;
     private Face face;
     private int clicks = 0;
@@ -83,7 +83,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
     }
     
 //*****************************************************************************
@@ -163,13 +163,13 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     	// cria os v�rtices
     	for (int i=0; i<points3d.size(); i++)
     	{
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
     		vert = opMVFS.makeVertex(points3d.get(i));
     		vertexList.add(vert);
     	}
     	
     	// cria arestas
-		OpEulerMEV opMEV= new OpEulerMEV(modelHE);
+		OpEulerMEV opMEV= new OpEulerMEV(dataStructure);
 		edgeList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
 		edgeList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
 		edgeList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
@@ -179,7 +179,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
     	heList = FaceTools.getHalfEdgesToFace(edgeList);
     	
-		OpEulerMF opMF = new OpEulerMF(modelHE);
+		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		face = opMF.makeFace(heList);
 
 		if (opMF.isNewFace() == true)
@@ -221,19 +221,19 @@ public class AddFaceMouseCommand implements Command, Cloneable {
 	/** The redo method - not implemented yet. */
     public void redo()
     {
-		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
     	for (int i=0; i<vertexList.size(); i++)
     	{
     		opMVFS.addVertex(vertexList.get(i));
     	}
     	
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
     	for (int i=0; i<edgeList.size(); i++)
     	{
     		opMEV.addEdge(edgeList.get(i));
     	}
     	
-		OpEulerMF opMF = new OpEulerMF(modelHE);
+		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		opMF.addFace(face);
 		
 		controller.renumElements();

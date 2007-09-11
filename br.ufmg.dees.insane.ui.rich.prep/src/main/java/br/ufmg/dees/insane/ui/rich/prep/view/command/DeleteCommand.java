@@ -31,22 +31,21 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
-/**
- *
+/** This command removes an element from the model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since October 2006
- * @version 26/06/2007
+ * @version 11/09/2007
  */
 public class DeleteCommand implements Command, Cloneable {
     
@@ -54,7 +53,7 @@ public class DeleteCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<ArrayList<Object>> objectsRemoved;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     
 //  ****************************************************************************
 	
@@ -70,12 +69,11 @@ public class DeleteCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Execute method. */
-	@SuppressWarnings("unchecked")
 	public void execute()
     {
     	frame = (InsaneInterface)intFrame.getOwner();
         controller = this.intFrame.getController();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         objectsRemoved = new ArrayList<ArrayList<Object>>();
         
         if (controller.isSelected()) 
@@ -95,10 +93,10 @@ public class DeleteCommand implements Command, Cloneable {
     {
     	ArrayList<Object> subListObj;
     	Object obj;
-    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-		OpEulerMF opMF = new OpEulerMF(modelHE);
+    	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
+		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerMF opMF = new OpEulerMF(dataStructure);
     	
         ListIterator<ArrayList<Object>> itr1 = objectsRemoved.listIterator();
         while (itr1.hasNext())

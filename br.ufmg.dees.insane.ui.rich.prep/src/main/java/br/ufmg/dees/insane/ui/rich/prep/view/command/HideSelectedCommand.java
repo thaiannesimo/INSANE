@@ -36,17 +36,16 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** This command turns to true the state of visibility of the selected elements.
- *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 16/03/2007
- * @version 15/05/2007
+ * @version 11/09/2007
  */
 public class HideSelectedCommand implements Command {
 	
@@ -54,7 +53,7 @@ public class HideSelectedCommand implements Command {
     private InsaneInterface frame;
     private DrawingArea da;
     private GeoPrepController controller;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private ArrayList<Object> selected;
     private ArrayList<Edge> edgeList;
     private ArrayList<Face> faceList;
@@ -82,7 +81,7 @@ public class HideSelectedCommand implements Command {
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.controller = (GeoPrepController)this.intFrame.getView().getController();
-    	this.modelHE = (this.intFrame.getModel()).getDataStructure();
+    	this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         this.da = this.intFrame.getView().getDrawingArea();
         this.selected = controller.getSelection();
         
@@ -158,11 +157,11 @@ public class HideSelectedCommand implements Command {
 		HalfEdge heR = edge.getRightHalfEdge();
 		Face face;
 		
-		List<Face> listFace = modelHE.getPlanarSubdivision().getFaceList();
+		List<Face> listFace = dataStructure.getPlanarSubdivision().getFaceList();
 		for (int i=0; i<listFace.size(); i++)
 		{
 			face = listFace.get(i);
-			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(modelHE.getFaceHalfEdges(face));
+			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(dataStructure.getHalfEdgesFace(face));
 	        if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )
 	        {
 	        	faceList.add(face);
@@ -176,7 +175,7 @@ public class HideSelectedCommand implements Command {
     private void edgesToHidden(Vertex v)
     {
 		Edge edge;
-		ListIterator<Edge> itr = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator<Edge> itr = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext())
 		{
 			edge = itr.next();

@@ -31,8 +31,8 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -41,14 +41,14 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  * A command to add points using the mouse to enter its coords.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since January 2004
- * @version 20/05/2007
+ * @version 11/09/2007
  */
 public class AddPointMouseCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
     private GeoPrepController controller;
     private DrawingArea da;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private Vertex newVertex;
 	
 //*****************************************************************************
@@ -58,7 +58,7 @@ public class AddPointMouseCommand implements Command, Cloneable {
         this.intFrame = parent;
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
     }
     
 //*****************************************************************************
@@ -74,7 +74,7 @@ public class AddPointMouseCommand implements Command, Cloneable {
     	
         if (!controller.contains(p2d))
         {
-            OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+            OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
             newVertex = opMVFS.makeVertex(p2d);
     		controller.compose();
     		controller.getModel().update();
@@ -100,7 +100,7 @@ public class AddPointMouseCommand implements Command, Cloneable {
 	/** The redo method. */
     public void redo()
     {
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
     	opMVFS.addVertex(newVertex);
 		controller.renumElements();
 		controller.compose();

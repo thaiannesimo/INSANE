@@ -9,7 +9,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
@@ -101,11 +101,11 @@ public class InquiryView {
 //  ****************************************************************************	
 	
 	/** Returns a string with the face information. */
-	public static String getFaceInfo(Face face, HalfEdgePrepModel modelHE, ResourceBundle bundle)
+	public static String getFaceInfo(Face face, HalfEdgeDataStructure dataStructure, ResourceBundle bundle)
 	{
 		String msg;
 		HalfEdge he;
-		LinkedList<HalfEdge> heList = modelHE.getFaceHalfEdges(face);
+		LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesFace(face);
 		LinkedList<Loop> loopList = face.getLoopList();
 		
 		msg = bundle.getString("cmdInquiry_msg3") + face.getId();

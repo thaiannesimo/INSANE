@@ -39,14 +39,14 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKFMRH;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMRH;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -59,11 +59,10 @@ import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
-/**
- *
+/** This command makes copies in 3D.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 23/02/2007
- * @version 12/07/2007
+ * @version 11/09/2007
  */
 public class OffSetCommand implements Command, Cloneable {
 	
@@ -71,7 +70,7 @@ public class OffSetCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private DrawingArea da;
     private GeoPrepController controller;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private ArrayList<Object> selected = new ArrayList<Object>();
     private Vertex newV1, newV2;
     private ArrayList<Vertex> vertexList;
@@ -102,7 +101,7 @@ public class OffSetCommand implements Command, Cloneable {
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
         this.contOverlap = 0;
         this.vertexList = new ArrayList<Vertex>();
@@ -185,12 +184,12 @@ public class OffSetCommand implements Command, Cloneable {
  
     	
     	// cria novos pontos com o afastamento indicado
-    	IPoint3d p1n = changePointCoords(p1e);
-    	IPoint3d p2n = changePointCoords(p2e);
+    	IPoint3d p1n = new IPoint3d(changePointCoords(p1e));
+    	IPoint3d p2n = new IPoint3d(changePointCoords(p2e));
     		
     	
 		// cria novos v�rtices com os pontos transladados.
-		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
     	
 		newV1 = opMVFS.makeVertex(p1n);
 		if (!vertexList.contains(newV1)) { vertexList.add(newV1); }
@@ -200,7 +199,7 @@ public class OffSetCommand implements Command, Cloneable {
 		
 		
 		// cria nova aresta
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
 		Edge newEdge = opMEV.makeEdge(newV1, newV2);
 		
 		
@@ -278,7 +277,7 @@ public class OffSetCommand implements Command, Cloneable {
     		
     		newHalfEdges = new LinkedList<HalfEdge>();
     		newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
-    		OpEulerMF opMF = new OpEulerMF(modelHE);
+    		OpEulerMF opMF = new OpEulerMF(dataStructure);
     		Face newFace = opMF.makeFace(newHalfEdges);
     		holeList.add(newFace);
     		
@@ -289,7 +288,7 @@ public class OffSetCommand implements Command, Cloneable {
 		{
 			for (int n=1; n<holeList.size(); n++)
 			{
-	    		OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
+	    		OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.dataStructure);
 	    		opKFMRH.makeHole(holeList.get(0), holeList.get(n));
 	    		controller.compose();
 	    		da.repaint();
@@ -308,7 +307,7 @@ public class OffSetCommand implements Command, Cloneable {
 //    	eV1 = edge.getVStart();
 //    	eV2 = edge.getVEnd();
 //    	
-//		OpEulerMEV op = new OpEulerMEV(modelHE);
+//		OpEulerMEV op = new OpEulerMEV(dataStructure);
 //		newEdge1 = op.makeEdge(eV1, vn);
 //		newEdge2 = op.makeEdge(vn, eV2);
 //				
@@ -351,13 +350,13 @@ public class OffSetCommand implements Command, Cloneable {
     /** Impossible to redo - not implemented. */
     public void redo() 
     {
-		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
     	for (int i=0; i<vertexList.size(); i++)
     	{
     		opMVFS.addVertex(vertexList.get(i));
     	}
     	
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
     	for (int i=0; i<edgesList.size(); i++)
     	{
     		opMEV.addEdge(edgesList.get(i));

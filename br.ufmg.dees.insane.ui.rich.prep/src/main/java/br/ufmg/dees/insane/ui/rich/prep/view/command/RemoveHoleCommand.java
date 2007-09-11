@@ -38,10 +38,10 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.HoleGPDraw;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMFKRH;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMFKRH;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 09/07/2007
+ * @version 11/09/2007
  */
 public class RemoveHoleCommand implements Command, Cloneable {
     
@@ -57,7 +57,7 @@ public class RemoveHoleCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private GeoPrepController controller;
     private DrawingArea da;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private GeoViewState state;
     private Face face1;
 
@@ -76,7 +76,7 @@ public class RemoveHoleCommand implements Command, Cloneable {
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
      	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-     	this.modelHE = (this.intFrame.getModel()).getDataStructure();
+     	this.dataStructure = (this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (GeoPrepController)this.intFrame.getView().getController();
     	this.state = (GeoViewState)this.intFrame.getView().getViewState();
@@ -97,7 +97,7 @@ public class RemoveHoleCommand implements Command, Cloneable {
 	    	Loop loop1 = face1.getLoopList().get(((HoleGPDraw)obj).getLoopNumber());
 	    		    	
 	    	// remove o furo
-	    	OpEulerMFKRH opMFKRH = new OpEulerMFKRH(modelHE);
+	    	OpEulerMFKRH opMFKRH = new OpEulerMFKRH(dataStructure);
 	    	opMFKRH.removeHole(face1, loop1);
 	    	
 	    	controller.compose();
@@ -127,15 +127,6 @@ public class RemoveHoleCommand implements Command, Cloneable {
     /** The undo method.*/
     public void undo()
     {
-//    	OpEulerMF opMF = new OpEulerMF(modelHE);
-//    	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-//    	heList = (LinkedList<HalfEdge>)tempLoop.getHalfEdgeList();
-//    	face2 = opMF.makeFace(heList);
-//    	
-//    	OpEulerKFMRH opKFMRH = new OpEulerKFMRH(modelHE);
-//    	opKFMRH.makeHole(face1, face2);
-//    	controller.compose();
-//    	da.repaint();
     }
     
 //*****************************************************************************
@@ -143,7 +134,6 @@ public class RemoveHoleCommand implements Command, Cloneable {
     /** The redo method. */
     public void redo()
     {
-
     }
 
 //  ****************************************************************************    

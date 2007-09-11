@@ -36,10 +36,10 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
@@ -55,13 +55,13 @@ import br.ufmg.dees.insane.util.IPoint3d;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 10/08/2007
+ * @version HalfEdgePrepModel
  */
 public class AddLineMouseCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
     private GeoPrepController controller;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private DrawingArea da;
     private int clicks = 0;
     private IPoint3d last, p3d;
@@ -86,7 +86,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.state = (GeoViewState)this.intFrame.getView().getViewState();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         this.newVertex = new ArrayList<Vertex>();
         this.removedVertex = new ArrayList<Vertex>();
     }
@@ -148,7 +148,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     		Point2D po = da.getWorldPoint();
     		p3d = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
     		msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " + mouseOptions;
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
     		vert = opMVFS.makeVertex(p3d);
     		controller.getModel().update();
     		if (!newVertex.contains(vert)) { newVertex.add(vert); }
@@ -214,7 +214,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     			}
     			else
     			{
-    				OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    				OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
     				vert = opMVFS.makeVertex(p3d);
     				controller.getModel().update();
     				if (!newVertex.contains(vert)) { newVertex.add(vert); }
@@ -261,7 +261,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
 				da.setRepainting(false);
 				da.setShape(null);
 				
-				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+				OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
 				newEdge = opMEV.makeEdge(v1, v2);
 				controller.getModel().update();
 				((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
@@ -295,7 +295,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
     	eV1 = edge.getVStart();
     	eV2 = edge.getVEnd();
     	
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
 		opMEV.makeEdge(eV1, vn);
 		opMEV.makeEdge(vn, eV2);
 		
@@ -329,9 +329,9 @@ public class AddLineMouseCommand implements Command, Cloneable {
 	/** The redo method */
     public void redo()
     {
-    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
     	
     	if (!removedVertex.isEmpty())
     	{	

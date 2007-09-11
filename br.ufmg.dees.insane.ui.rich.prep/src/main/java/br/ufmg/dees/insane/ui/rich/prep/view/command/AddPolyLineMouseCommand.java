@@ -36,10 +36,10 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
@@ -54,12 +54,13 @@ import br.ufmg.dees.insane.util.IPoint3d;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
+ * @version 11/09/2007
  */
 public class AddPolyLineMouseCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
     private GeoPrepController controller;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private DrawingArea da;
     private IPoint3d last, p3d;
     private Point pView;
@@ -81,7 +82,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.state = (GeoViewState)this.intFrame.getView().getViewState();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure(); 
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure(); 
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.newVertex = new ArrayList<Vertex>();
     }
@@ -140,7 +141,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     		Point2D po = da.getWorldPoint();
     		p3d = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
     		msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " + mouseOptions;
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
     		vert = opMVFS.makeVertex(p3d);
     		controller.getModel().update();
     		if (!newVertex.contains(vert)) { newVertex.add(vert); }
@@ -206,7 +207,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     			}
     			else
     			{
-    				OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+    				OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
     				vert = opMVFS.makeVertex(p3d);
     				controller.getModel().update();
     				if (!newVertex.contains(vert)) { newVertex.add(vert); }
@@ -257,7 +258,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
 	            da.repaint();
 				
 	            
-				OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+				OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
 				newEdge = opMEV.makeEdge(v1, v2);
 				((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
 					
@@ -294,7 +295,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     	eV1 = edge.getVStart();
     	eV2 = edge.getVEnd();
     	
-		OpEulerMEV op = new OpEulerMEV(modelHE);
+		OpEulerMEV op = new OpEulerMEV(dataStructure);
 		op.makeEdge(eV1, vn);
 		op.makeEdge(vn, eV2);
 	
@@ -317,7 +318,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
 	/** The redo method */
     public void redo()
     {
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
 		opMEV.addEdge(newEdge);
 		controller.renumElements();
 		controller.compose();

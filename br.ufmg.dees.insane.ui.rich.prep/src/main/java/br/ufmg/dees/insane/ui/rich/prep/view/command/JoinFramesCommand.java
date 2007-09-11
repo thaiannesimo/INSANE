@@ -36,20 +36,19 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
-/**
- *
+/** This command joins two edges at the commons vertex.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 05/03/2007
- * @version 23/06/2007
+ * @version 11/09/2007
  */
 public class JoinFramesCommand implements Command, Cloneable {
 	
@@ -57,7 +56,7 @@ public class JoinFramesCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private Edge edge1, edge2, newEdge;
     private Vertex vertexRemoved;
     
@@ -77,7 +76,7 @@ public class JoinFramesCommand implements Command, Cloneable {
     	String msg = "";
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         this.selected = controller.getSelection();
         
     	if ((!selected.isEmpty()) && (selected.size() == 2))
@@ -129,7 +128,7 @@ public class JoinFramesCommand implements Command, Cloneable {
       	e2Vi = edge2.getVStart();
     	e2Vf = edge2.getVEnd();
     	
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
     	
     	if ( e1Vi.equals(e2Vi) )
     	{
@@ -163,8 +162,8 @@ public class JoinFramesCommand implements Command, Cloneable {
 		controller.remove(edge2);
 		controller.remove(vertexRemoved);
 		
-    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-    	opMEV = new OpEulerMEV(modelHE);
+    	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
+    	opMEV = new OpEulerMEV(dataStructure);
     	if (!plnSub.getEdgeList().contains(newEdge)) { opMEV.addEdge(newEdge); }
     }
         
@@ -173,9 +172,9 @@ public class JoinFramesCommand implements Command, Cloneable {
     /** Remake the old edge. */
     public void undo()
     {
-    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
+    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
     	
 		controller.remove(newEdge);
 		
@@ -197,9 +196,9 @@ public class JoinFramesCommand implements Command, Cloneable {
 		controller.remove(edge2);
 		controller.remove(vertexRemoved);
 		
-    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-    	opMEV = new OpEulerMEV(modelHE);
+    	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
+    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	opMEV = new OpEulerMEV(dataStructure);
     	if (!plnSub.getEdgeList().contains(newEdge)) { opMEV.addEdge(newEdge); }
 
 		controller.renumElements();

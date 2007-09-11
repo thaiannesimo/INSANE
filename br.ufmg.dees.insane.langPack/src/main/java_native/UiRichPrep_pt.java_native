@@ -89,7 +89,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		//Menu Modify
 		{"uiMnuModify", "Modificar"},
-		{"uiParallel", "C\u00f3pias parallelas..."},
+		{"uiParallel", "Copiar em 3D..."},
+		{"uiCopyObj", "Copiar"},
 		{"uiMove", "Mover arestas..."},
 		{"uiMoveNodes", "Mover v\u00e9rtices..."},
 		{"uiJoin", "Juntar duas arestas"},
@@ -97,7 +98,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiRotation", "Rotacionar..."},
 		{"uiScale", "Escalar..."},
 		{"uiStretch", "Esticar / Mover"},
-		{"uiRegion", "Criar Regi\u00e3o"},
+		{"uiRegion", "Criar Face"},
 		{"uiMakeHole", "Inserir furo poligonal"},
 		{"uiMakeHoleCir", "Inserir furo circular"},
 		{"uiMakeHoleRet", "Inserir furo retangular"},
@@ -681,9 +682,14 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Command Stretch
-		{"cmdStretch_msg0", "Esticar / Mover:  Selecione uma aresta ou [ bot\u00e3o direito para cancelar ]."},
+		{"cmdStretch_msg0", "Esticar / Mover:  Selecione uma aresta [ bot\u00e3o direito para cancelar ]."},
 		{"cmdStretch_msg1", "Esticar / Mover:  Indique um ponto base (na aresta ou um v\u00e9rtice ou outro ponto)..."},
 		{"cmdStretch_msg2", "Esticar / Mover:  Mova e indique o ponto de destino."},
+		
+		
+		// Command CopyObj
+		{"cmdCopyObj_msg0", "Copiar:  Indique um ponto base [ bot\u00e3o direito para cancelar ]."},
+		{"cmdCopyObj_msg1", "Copiar:  Mova e indique o ponto de destino [ bot\u00e3o direito para cancelar ]."},
 		
 		
 		// Command SetWorkPlane

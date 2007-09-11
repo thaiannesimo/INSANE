@@ -37,7 +37,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /** This command is used to move the selected edges.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 02/03/2007
- * @version 09/08/2007
+ * @version 11/09/2007
  */
 
 public class MoveFramesCommand implements Command, Cloneable {
@@ -204,8 +204,8 @@ public class MoveFramesCommand implements Command, Cloneable {
 	/** Filters the edges that share a vertex and represents a curve. */
 	public void filterCurves(Vertex v)
 	{
-		HalfEdgePrepModel modelHE = (this.intFrame.getModel()).getDataStructure();
-		curveList = modelHE.getCurveListAtVertex(v);
+		HalfEdgeDataStructure dataStructure = (this.intFrame.getModel()).getDataStructure();
+		curveList = dataStructure.getCurveListAtVertex(v);
 	}      
 
 //  ****************************************************************************

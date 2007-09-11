@@ -88,7 +88,8 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		//Menu Modify
 		{"uiMnuModify", "Modify"},
-		{"uiParallel", "Parallel copies..."},
+		{"uiParallel", "Copy in 3D..."},
+		{"uiCopyObj", "Copy"},
 		{"uiMove", "Move edges..."},
 		{"uiMoveNodes", "Move vertex..."},
 		{"uiJoin", "Join two edges"},
@@ -96,7 +97,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiRotation", "Rotation..."},
 		{"uiScale", "Scale..."},
 		{"uiStretch", "Stretch / Move"},
-		{"uiRegion", "Make Region"},
+		{"uiRegion", "Make Face"},
 		{"uiMakeHole", "Insert poligonal hole"},
 		{"uiMakeHoleCir", "Insert circular hole"},
 		{"uiMakeHoleRet", "Inserir retangular hole"},
@@ -680,9 +681,13 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// Command Stretch
-		{"cmdStretch_msg0", "Stretch / Move:  Select one edge or [ right button to cancel ]."},
+		{"cmdStretch_msg0", "Stretch / Move:  Select one edge [ right button to cancel ]."},
 		{"cmdStretch_msg1", "Stretch / Move:  Specify a base point (at edge or a vertex or another point)..."},
 		{"cmdStretch_msg2", "Stretch / Move:  Move and specify the destination point."},
+		
+		// Command CopyObj
+		{"cmdCopyObj_msg0", "Copiar:  Specify a base point [ right button to cancel ]."},
+		{"cmdCopyObj_msg1", "Copiar:  Move and specify the destination point [ right button to cancel ]."},
 		
 		
 		// Command SetWorkPlane

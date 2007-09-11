@@ -41,11 +41,11 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 /** This command makes a region (face) with the selected edges.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 11/04/2007
- * @version 30/08/2007
+ * @version 11/09/2007
  */
 
 public class DrawRegionCommand implements Command, Cloneable {
@@ -67,7 +67,7 @@ public class DrawRegionCommand implements Command, Cloneable {
     private ArrayList<Edge> edgeSortedList;
     private LinkedList<HalfEdge> heList;
     private DrawingArea da;
-	private HalfEdgePrepModel modelHE;
+	private HalfEdgeDataStructure dataStructure;
 	private Boolean closedPolygon;
 	private Face face;
 	private ResourceBundle bundle;
@@ -93,7 +93,7 @@ public class DrawRegionCommand implements Command, Cloneable {
         this.selected = controller.getSelection();
         
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         
         this.vertexList = new LinkedList<Vertex>();
         this.edgeSortedList = new ArrayList<Edge>();
@@ -222,7 +222,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 	private void makeTheFace()
 	{
 		this.heList = this.getHalfEdgeList();
-		OpEulerMF opMF = new OpEulerMF(modelHE);
+		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		face = opMF.makeFace(heList);
 
 		if (opMF.isNewFace())
@@ -381,8 +381,8 @@ public class DrawRegionCommand implements Command, Cloneable {
     /** The [redo] command - Not implemented yet. */
     public void redo()
     {
-    	OpEulerMF opMF = new OpEulerMF(modelHE);
-    	PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+    	OpEulerMF opMF = new OpEulerMF(dataStructure);
+    	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
     	if (!plnSub.getFaceList().contains(face)) { opMF.addFace(face); }
     	this.updateModel();
     }

@@ -33,12 +33,13 @@ import java.io.Serializable;
 import java.util.Observable;
 import java.util.Observer;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 
 /**
  * This class represents the model for the pre-processor.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 17/08/2007
+ * @version 11/09/2007
  */
 public class PrepModel extends Observable implements Serializable{
 
@@ -47,7 +48,7 @@ public class PrepModel extends Observable implements Serializable{
     private String path = new String();
     private Boolean hasFile = false;
     private Boolean isModified = false; 
-    private HalfEdgePrepModel dataStructure = new HalfEdgePrepModel();
+    private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
  
 //  ****************************************************************************
 	
@@ -113,7 +114,7 @@ public class PrepModel extends Observable implements Serializable{
 //  ****************************************************************************
     
     /** Returns the data structure (HalfEdge) of the model. */
-    public HalfEdgePrepModel getDataStructure()
+    public HalfEdgeDataStructure getDataStructure()
     {
     	return this.dataStructure;
     }
@@ -121,7 +122,7 @@ public class PrepModel extends Observable implements Serializable{
 //  ****************************************************************************
     
     /** It sets the data structure (HalfEdge) to the model. */
-    public void setDataStructure(HalfEdgePrepModel heds)
+    public void setDataStructure(HalfEdgeDataStructure heds)
     {
     	this.dataStructure = heds;
     }     
@@ -132,7 +133,6 @@ public class PrepModel extends Observable implements Serializable{
 	/** Updates the model */
     public void update(){
         this.setChanged();
-        //this.hasChanged();
         this.notifyObservers();
     }
     

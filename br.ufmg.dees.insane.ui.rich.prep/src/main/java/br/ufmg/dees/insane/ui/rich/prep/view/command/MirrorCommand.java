@@ -40,14 +40,14 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKFMRH;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMRH;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /** This command is to mirror the selected objects.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 31/07/2007
+ * @version 11/09/2007
  */
 public class MirrorCommand implements Command, Cloneable {
     
@@ -74,7 +74,7 @@ public class MirrorCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private GeoPrepController controller;
     private DrawingArea da;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private ArrayList<Object> selected;
     private GeoViewState state;
     private ArrayList<Edge> newEdgesList, edgesList;
@@ -99,7 +99,7 @@ public class MirrorCommand implements Command, Cloneable {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (GeoPrepController)this.intFrame.getView().getController();
-		this.modelHE = (this.intFrame.getModel()).getDataStructure();
+		this.dataStructure = (this.intFrame.getModel()).getDataStructure();
 		this.state = (GeoViewState)this.intFrame.getView().getViewState();
 		this.selected = new ArrayList<Object>();
 		this.selected = controller.getSelection();
@@ -159,8 +159,8 @@ public class MirrorCommand implements Command, Cloneable {
 	private Edge getEdgeReflexion(Edge edge)
 	{
 		Edge newEdge = null;
-		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
 		
         // guarda a aresta e os v�rtices originais; 
 		Vertex vStart = edge.getVStart();
@@ -225,7 +225,7 @@ public class MirrorCommand implements Command, Cloneable {
     /** Make a parallel copy of a Face. */
     private void getFaceReflexion(Face face)
     {
-    	OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
+    	OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.dataStructure);
     	
     	if (!faceList.contains(face)) { faceList.add(face); }
     	
@@ -265,7 +265,7 @@ public class MirrorCommand implements Command, Cloneable {
     		{
     			newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
     		}
-    		OpEulerMF opMF = new OpEulerMF(modelHE);
+    		OpEulerMF opMF = new OpEulerMF(dataStructure);
     		Face tempFace = opMF.makeFace(newHalfEdges);
     		tempFaceList.add(tempFace);
     	}// end for
@@ -321,10 +321,10 @@ public class MirrorCommand implements Command, Cloneable {
     /** The undo method.*/
     public void undo()
     {
-		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
-		OpEulerMEV opMEV   = new OpEulerMEV(modelHE);
-		OpEulerMF opMF     = new OpEulerMF(modelHE);
-		PlanarSubdivision plnSub = modelHE.getPlanarSubdivision();
+		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+		OpEulerMEV opMEV   = new OpEulerMEV(dataStructure);
+		OpEulerMF opMF     = new OpEulerMF(dataStructure);
+		PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
     	
     	// Remove os v�rtices novos
 		for (int i=0; i<newVertexList.size(); i++)
@@ -361,9 +361,9 @@ public class MirrorCommand implements Command, Cloneable {
     /** The redo method. */
     public void redo()
     {
-		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-		OpEulerMF opMF = new OpEulerMF(modelHE);
+		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerMF opMF = new OpEulerMF(dataStructure);
     	
     	// Redesenha os v�rtices novos
 		for (int i=0; i<newVertexList.size(); i++)

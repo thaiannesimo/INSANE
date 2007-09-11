@@ -38,21 +38,20 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.FrameGeneratorDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
-/**
- *
+/** This command is used to draw a 3D Frame.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 02/04/2007
- * @version 30/07/2007
+ * @version 11/09/2007
  */
 public class DrawFrameCommand implements Command, Cloneable {
 	
@@ -60,7 +59,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private DrawingArea da;
     private GeoPrepController controller;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeBroken;
     private ArrayList<Edge> edgesList;
@@ -87,7 +86,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         this.vertexList = new ArrayList<Vertex>();
         this.edgeBroken = new ArrayList<Edge>();
         this.edgesList = new ArrayList<Edge>();
@@ -121,7 +120,7 @@ public class DrawFrameCommand implements Command, Cloneable {
         			for (int c=0; c<columns; c++)
         			{
         				p3d = new IPoint3d( (x0 + c*lx), (y0 + l*ly), z0 + zp*lz);
-                		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+                		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
                 		newV = opMVFS.makeVertex(p3d);
         				arrayVertex[l][c][zp] = newV;
         				vertexList.add(newV);
@@ -160,7 +159,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     private void drawEdges()
     {
     	Edge newEdge;
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
     	
 		// Make the horizontal edges
 		for (int zp=0; zp<zPlane; zp++)
@@ -234,7 +233,7 @@ public class DrawFrameCommand implements Command, Cloneable {
 //    	eV1 = edge.getVStart();
 //    	eV2 = edge.getVEnd();
 //    	
-//		OpEulerMEV op = new OpEulerMEV(modelHE);
+//		OpEulerMEV op = new OpEulerMEV(dataStructure);
 //		newEdge1 = op.makeEdge(eV1, vn);
 //		newEdge2 = op.makeEdge(vn, eV2);
 //				
@@ -272,13 +271,13 @@ public class DrawFrameCommand implements Command, Cloneable {
     /** Impossible to redo - not implemented yet */
     public void redo()
     {
-		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
     	for (int i=0; i<vertexList.size(); i++)
     	{
     		opMVFS.addVertex(vertexList.get(i));
     	}
     	
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
     	for (int i=0; i<edgesList.size(); i++)
     	{
     		opMEV.addEdge(edgesList.get(i));

@@ -59,13 +59,13 @@ import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.QuadCurveDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKF;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKF;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -85,7 +85,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * The geometric controller for the  model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
- * @version 15/08/2007
+ * @version 11/09/2007
  */
 
 public class GeoPrepController implements Controller {
@@ -631,7 +631,7 @@ public class GeoPrepController implements Controller {
     /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
     public void renumElements()
     {
-    	HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
+    	HalfEdgeDataStructure mdlDataStructure = model.getDataStructure();
     	int cont;
     	
     	
@@ -682,7 +682,7 @@ public class GeoPrepController implements Controller {
     /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
     public void renumerate(Object obj)
     {
-    	HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
+    	HalfEdgeDataStructure mdlDataStructure = model.getDataStructure();
     	int cont;
     	
     	
@@ -743,7 +743,7 @@ public class GeoPrepController implements Controller {
     /** Remove an especified object. */
     public void remove(Object obj)
     {
-        HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
+        HalfEdgeDataStructure mdlDataStructure = model.getDataStructure();
 
     	if (obj instanceof Vertex)
     	{
@@ -792,7 +792,7 @@ public class GeoPrepController implements Controller {
     {
         ArrayList<Object> sel = new ArrayList<Object>();
         
-        HalfEdgePrepModel mdlDataStructure = model.getDataStructure();
+        HalfEdgeDataStructure mdlDataStructure = model.getDataStructure();
         OpEulerKVFS opKVFS = new OpEulerKVFS(mdlDataStructure);
         OpEulerKEV  opKEV= new OpEulerKEV(mdlDataStructure);
         OpEulerKF   opKF = new OpEulerKF(mdlDataStructure);

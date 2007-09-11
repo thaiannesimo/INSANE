@@ -38,14 +38,13 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
-/**
- *
+/** This command is used to inquiry the selected elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february, 2007
  * @version 10/05/2007
@@ -54,7 +53,7 @@ public class InquiryCommand implements Command {
 	
     private InternalInterfacePrep intFrame;
     private GeoPrepController controller;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private ResourceBundle bundle;
     
 //  ****************************************************************************
@@ -73,7 +72,7 @@ public class InquiryCommand implements Command {
     	Vertex v;
     	Object obj;
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         ArrayList<Object> selections = new ArrayList<Object>();
         selections = controller.getSelection();
@@ -103,7 +102,7 @@ public class InquiryCommand implements Command {
     			if (obj instanceof Face)
     			{
     				Face face = (Face)obj;
-    				msg = InquiryView.getFaceInfo(face,modelHE,bundle);
+    				msg = InquiryView.getFaceInfo(face,dataStructure,bundle);
 
     			}
     			((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);

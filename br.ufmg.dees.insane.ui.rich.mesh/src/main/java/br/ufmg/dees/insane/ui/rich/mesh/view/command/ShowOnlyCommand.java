@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 16/03/2007
- * @version 16/08/2007
+ * @version 11/09/2007
  */
 public class ShowOnlyCommand implements Command {
 	
@@ -53,7 +53,7 @@ public class ShowOnlyCommand implements Command {
     private InsaneInterface frame;
     private DrawingArea da;
     private MeshPrepController controller;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private ArrayList<Object> selected;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
@@ -83,7 +83,7 @@ public class ShowOnlyCommand implements Command {
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
-    	this.modelHE = (this.intFrame.getController().getMeshModel()).getDataStructure();
+    	this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
         this.da = this.intFrame.getView().getDrawingArea();
         this.selected = controller.getSelection();
         
@@ -99,7 +99,7 @@ public class ShowOnlyCommand implements Command {
         		{
         			face = (Face)obj;
         			((MeshViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().remove(face);
-        			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(modelHE.getFaceHalfEdges(face));
+        			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(dataStructure.getHalfEdgesFace(face));
         			for (int j=0; j<halfEdgesFace.size(); j++)
         			{
         				halfEdgesList.add(halfEdgesFace.get(j));
@@ -190,7 +190,7 @@ public class ShowOnlyCommand implements Command {
     private void turnAllInvisible()
     {
     	Face face;
-		ListIterator<Face> itrf = modelHE.getPlanarSubdivision().getFaceList().listIterator();
+		ListIterator<Face> itrf = dataStructure.getPlanarSubdivision().getFaceList().listIterator();
 		while (itrf.hasNext())
 		{
 			face = itrf.next();
@@ -199,7 +199,7 @@ public class ShowOnlyCommand implements Command {
     	
     	
     	Edge edge;
-		ListIterator<Edge> itre = modelHE.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator<Edge> itre = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itre.hasNext())
 		{
 			edge = itre.next();
@@ -208,7 +208,7 @@ public class ShowOnlyCommand implements Command {
     	
 		
 		Vertex v;
-		ListIterator<Vertex> itrv = modelHE.getPlanarSubdivision().getVertexList().listIterator();
+		ListIterator<Vertex> itrv = dataStructure.getPlanarSubdivision().getVertexList().listIterator();
 		while (itrv.hasNext())
 		{
 			v = itrv.next();

@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * This class contains static methods used to generate faces.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 25/05/2007
- * @version 03/09/2007
+ * @version 11/09/2007
  */
 public class FaceTools {
 	
@@ -191,7 +191,7 @@ public class FaceTools {
 		GeoPrepModel model = ((GeoPrepController)view.getController()).getModel();
 		GeometricTransformation transform = ((GeoViewState)view.getViewState()).getGeoTransform();
 		
-		if (model.getDataStructure().getFaceHalfEdges(face).size() > 1)
+		if (model.getDataStructure().getHalfEdgesFace(face).size() > 1)
 		{
 			LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 			verticesList = model.getDataStructure().getVertexFromLoop(loop);
@@ -216,7 +216,7 @@ public class FaceTools {
 		}
 		else
 		{
-			Edge edge = model.getDataStructure().getFaceEdges(face).get(0);
+			Edge edge = model.getDataStructure().getEdgesFace(face).get(0);
 			Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
 			Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
 			centerFace = new Point( ((pc.x + ps.x)/ 2), ((pc.y + ps.y)/ 2) );

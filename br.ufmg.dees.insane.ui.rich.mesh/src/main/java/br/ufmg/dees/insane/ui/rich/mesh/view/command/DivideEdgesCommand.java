@@ -39,14 +39,14 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -73,7 +73,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
     private ArrayList<Edge> tempEdgesAdded;
     private ArrayList<Edge> edgesRemoved;
     private ArrayList<Face> originalFaces, facesToUpdate;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure dataStructure;
     private Edge newEdge;
     private int nParts;
     private ResourceBundle bundle;
@@ -95,7 +95,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
     	Object obj;
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (MeshPrepController)this.intFrame.getView().getController();
-        this.modelHE = (this.intFrame.getController().getMeshModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         this.vertexAdded = new ArrayList<Vertex>();
@@ -155,7 +155,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
     /** Stores the original faces. */
     private void storeFacesWithTheEdge(Edge edge)
     {
-		ArrayList<Face> faceList = modelHE.getFacesWithTheEdge(edge);
+		ArrayList<Face> faceList = dataStructure.getFacesWithTheEdge(edge);
 
 		for (int j=0; j<faceList.size(); j++)
 		{
@@ -181,8 +181,8 @@ public class DivideEdgesCommand implements Command, Cloneable {
 	    this.tempEdgesAdded = new ArrayList<Edge>();
        	
     	// Make the Euler operators to make new edges and vertex.
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
     	
     	
 		// Remove the edge.
@@ -243,7 +243,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
     /** Updates the faces using the new edges. */
 	private void updateFaces(Edge edge)
 	{
-		OpEulerMF opMF = new OpEulerMF(modelHE);
+		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		HalfEdge heL = edge.getLeftHalfEdge();
 		HalfEdge heR = edge.getRightHalfEdge();
 		LinkedList<HalfEdge> newHalfEdges;
@@ -345,8 +345,8 @@ public class DivideEdgesCommand implements Command, Cloneable {
 	    controller.remove(edge);
 
     	// make the Euler Operators.
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
 
     	ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
 		this.tempEdgesAdded = new ArrayList<Edge>();
@@ -420,8 +420,8 @@ public class DivideEdgesCommand implements Command, Cloneable {
     public void undo()
     {    	
     	Edge edge;
-    	OpEulerMEV opMEV = new OpEulerMEV(modelHE);
-		OpEulerMF opMF = new OpEulerMF(modelHE);
+    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		
     	// Remove the vertex that was created to the new edges.
     	for (int m=0; m<vertexAdded.size(); m++)

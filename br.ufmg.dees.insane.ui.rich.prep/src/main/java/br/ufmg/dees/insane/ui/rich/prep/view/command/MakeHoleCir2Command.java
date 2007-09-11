@@ -38,14 +38,14 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerKFMRH;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMRH;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  * This command creates a circular hole in a face.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 04/07/2007
- * @version 11/08/2007
+ * @version 11/09/2007
  */
 public class MakeHoleCir2Command implements Command, Cloneable {
 	
@@ -67,7 +67,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 	private DrawingArea da;
 	private int clicks = 0;
     private GeoPrepController controller;
-	private HalfEdgePrepModel modelHE;
+	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private Face face1, face2;
 	private IPoint3d p3d1, p3d2;
@@ -86,7 +86,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         this.removeVtemp = true;
     } 
     
@@ -110,7 +110,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 	    	else
 	    	{
 	    		p3d1 = new IPoint3d(po);
-	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
 	    		vTemp = opMVFS.makeVertex(p3d1); // ponto central
 	    	}
     		controller.getModel().update();
@@ -162,7 +162,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 	{
 		if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
 		{
-	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.modelHE);
+	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
 	    	vIni = opMVFS.makeVertex(p3d2);
 	        vFin = vIni;
 			da.setMovedCommand(null);
@@ -172,17 +172,17 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 			if (removeVtemp) { controller.remove(vTemp); }
 		
 			// cria��o da aresta circular
-			OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+			OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
 			edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
 			
 			// cria��o da face
         	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
         	heList.add(edgeCurve.getLeftHalfEdge());
-			OpEulerMF opMF = new OpEulerMF(modelHE);
+			OpEulerMF opMF = new OpEulerMF(dataStructure);
 			face2 = opMF.makeFace(heList);
 			
 			// cria��o do furo
-			OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.modelHE);
+			OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.dataStructure);
 			opKFMRH.makeHole(face1, face2);
 			
 			controller.compose();

@@ -34,28 +34,27 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.PreviewZoomCommand;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.eulerOperators.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgePrepModel;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.DrawRectangleDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
-/**
- * This command draw four lines making a rectangle.
+/** This command draw four lines making a rectangle.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 15/02/2007
- * @version 10/08/2007
+ * @version 11/09/2007
  */
 public class AddRectangleMouseCommand implements Command, Cloneable {
     
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
-    private HalfEdgePrepModel modelHE;
+    private HalfEdgeDataStructure HalfEdgeDataStructure;
     private DrawingArea da;
     private int clicks = 0;
     private IPoint3d pStart, pEnd;
@@ -83,7 +82,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();
-        this.modelHE = (this.intFrame.getModel()).getDataStructure();
+        this.HalfEdgeDataStructure = (this.intFrame.getModel()).getDataStructure();
         this.vertexList = new ArrayList<Vertex>();
         this.edgesList = new ArrayList<Edge>();
         
@@ -151,12 +150,12 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     	// cria os v�rtices
     	for (int i=0; i<points3d.size(); i++)
     	{
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+    		OpEulerMVFS opMVFS = new OpEulerMVFS(HalfEdgeDataStructure);
     		vert = opMVFS.makeVertex(points3d.get(i));
     		vertexList.add(vert);
     	}
     	
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(HalfEdgeDataStructure);
 		
 		edge = opMEV.makeEdge(vertexList.get(0), vertexList.get(1));
 		if (opMEV.isNewEdge()) {edgesList.add(edge); }
@@ -197,13 +196,13 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
 	/** The redo method - not implemented yet. */
     public void redo()
     {
-		OpEulerMVFS opMVFS = new OpEulerMVFS(modelHE);
+		OpEulerMVFS opMVFS = new OpEulerMVFS(HalfEdgeDataStructure);
     	for (int i=0; i<vertexList.size(); i++)
     	{
     		opMVFS.addVertex(vertexList.get(i));
     	}
     	
-		OpEulerMEV opMEV = new OpEulerMEV(modelHE);
+		OpEulerMEV opMEV = new OpEulerMEV(HalfEdgeDataStructure);
     	for (int i=0; i<edgesList.size(); i++)
     	{
     		opMEV.addEdge(edgesList.get(i));
