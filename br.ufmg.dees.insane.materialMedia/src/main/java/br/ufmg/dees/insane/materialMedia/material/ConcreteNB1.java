@@ -122,15 +122,15 @@ public class ConcreteNB1 implements Material, Serializable {
      */
     public IMatrix getPt(IMatrix e) {
         IMatrix Pt = new IMatrix(6,6);
-        Pt.setElement(0,0,getPt11(e.getElement(0,0)));
+        Pt.setElement(0,0,getPt(e.getElement(0,0)));
         Pt.setElement(0,1,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
         Pt.setElement(0,2,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
         Pt.setElement(1,0,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
-        Pt.setElement(1,1,getPt11(e.getElement(1,1)));
+        Pt.setElement(1,1,getPt(e.getElement(1,1)));
         Pt.setElement(1,2,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
         Pt.setElement(2,0,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
         Pt.setElement(2,1,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
-        Pt.setElement(2,2,getPt11(e.getElement(2,2)));
+        Pt.setElement(2,2,getPt(e.getElement(2,2)));
         Pt.setElement(3,3,0.4*0.85*5600.0*Math.sqrt(this.getMaterialValues(ConcreteNB1.Fck).doubleValue()));
         Pt.setElement(4,4,0.4*0.85*5600.0*Math.sqrt(this.getMaterialValues(ConcreteNB1.Fck).doubleValue()));
         Pt.setElement(5,5,0.4*0.85*5600.0*Math.sqrt(this.getMaterialValues(ConcreteNB1.Fck).doubleValue()));
@@ -143,9 +143,9 @@ public class ConcreteNB1 implements Material, Serializable {
         return Pt;
     }
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt11(double)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt(double)
      */
-    private double getPt11(double e11) {
+    private double getPt(double e11) {
         double x = 0;
         if(e11>0.0015){
             x=zero;
@@ -199,15 +199,15 @@ public class ConcreteNB1 implements Material, Serializable {
      */
     public IMatrix getPs(IMatrix e) {
         IMatrix Ps = new IMatrix(6,6);
-        Ps.setElement(0,0,getPs11(e.getElement(0,0)));
+        Ps.setElement(0,0,getPs(e.getElement(0,0)));
         Ps.setElement(0,1,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
         Ps.setElement(0,2,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
         Ps.setElement(1,0,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
-        Ps.setElement(1,1,getPs11(e.getElement(1,1)));
+        Ps.setElement(1,1,getPs(e.getElement(1,1)));
         Ps.setElement(1,2,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
         Ps.setElement(2,0,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
         Ps.setElement(2,1,this.getMaterialValues(ConcreteNB1.POISSON).doubleValue());
-        Ps.setElement(2,2,getPs11(e.getElement(2,2)));
+        Ps.setElement(2,2,getPs(e.getElement(2,2)));
         Ps.setElement(3,3,0.4*0.85*5600.0*Math.sqrt(this.getMaterialValues(ConcreteNB1.Fck).doubleValue()));
         Ps.setElement(4,4,0.4*0.85*5600.0*Math.sqrt(this.getMaterialValues(ConcreteNB1.Fck).doubleValue()));
         Ps.setElement(5,5,0.4*0.85*5600.0*Math.sqrt(this.getMaterialValues(ConcreteNB1.Fck).doubleValue()));
@@ -221,9 +221,9 @@ public class ConcreteNB1 implements Material, Serializable {
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs11(double)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs(double)
      */
-    private double getPs11(double e11) {
+    private double getPs(double e11) {
         double x = 0;
         if(e11>0.0015){
             x=zero;

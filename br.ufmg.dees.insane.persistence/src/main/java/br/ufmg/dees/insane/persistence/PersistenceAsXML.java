@@ -102,7 +102,6 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic2;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
@@ -806,14 +805,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("LinearElasticOrthotropic")) {
 							mat = new LinearElasticOrthotropic();
 						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("LinearPlasticIsotropic")) {
-							mat = new LinearPlasticIsotropic();
-						}
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("BiLinearPlasticIsotropic")) {
 							mat = new BiLinearPlasticIsotropic();
 						}
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("LinearPlasticIsotropic2")) {
-							mat = new LinearPlasticIsotropic2();
+							mat = new LinearPlasticIsotropic();
 						}
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("ConcreteNB1")) {
 							mat = new ConcreteNB1();

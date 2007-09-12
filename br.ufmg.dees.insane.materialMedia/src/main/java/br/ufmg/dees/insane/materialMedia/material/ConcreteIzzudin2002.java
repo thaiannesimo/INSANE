@@ -44,7 +44,7 @@ public class ConcreteIzzudin2002 implements Material{
     /** The values of this Material. */
     protected HashMap<String, Double> materialValues;
     
-    /** The keys for the Map. */
+    /* The keys for the Map. */
     /** The Concrete Fc. */
     public static final String Fc= "Fc";
     
@@ -119,15 +119,15 @@ public class ConcreteIzzudin2002 implements Material{
      */
     public IMatrix getPt(IMatrix e) {
         IMatrix Pt = new IMatrix(6,6);
-        Pt.setElement(0,0,getPt11(e.getElement(0,0)));
+        Pt.setElement(0,0,getPt(e.getElement(0,0)));
         Pt.setElement(0,1,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
         Pt.setElement(0,2,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
         Pt.setElement(1,0,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
-        Pt.setElement(1,1,getPt11(e.getElement(1,1)));
+        Pt.setElement(1,1,getPt(e.getElement(1,1)));
         Pt.setElement(1,2,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
         Pt.setElement(2,0,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
         Pt.setElement(2,1,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
-        Pt.setElement(2,2,getPt11(e.getElement(2,2)));
+        Pt.setElement(2,2,getPt(e.getElement(2,2)));
         Pt.setElement(3,3,(this.getMaterialValues(ConcreteIzzudin2002.Fc).doubleValue())/(this.getMaterialValues(ConcreteIzzudin2002.Ec0).doubleValue()*(1.0+this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue())));
         Pt.setElement(4,4,(this.getMaterialValues(ConcreteIzzudin2002.Fc).doubleValue())/(this.getMaterialValues(ConcreteIzzudin2002.Ec0).doubleValue()*(1.0+this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue())));
         Pt.setElement(5,5,(this.getMaterialValues(ConcreteIzzudin2002.Fc).doubleValue())/(this.getMaterialValues(ConcreteIzzudin2002.Ec0).doubleValue()*(1.0+this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue())));
@@ -140,9 +140,9 @@ public class ConcreteIzzudin2002 implements Material{
         return Pt;
     }
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt11(double)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt(double)
      */
-    private double getPt11(double e11) {
+    private double getPt(double e11) {
         double x = 0;
         if(e11>0){
             x=zero;
@@ -190,15 +190,15 @@ public class ConcreteIzzudin2002 implements Material{
      */
     public IMatrix getPs(IMatrix e) {
         IMatrix Ps = new IMatrix(6,6);
-        Ps.setElement(0,0,getPs11(e.getElement(0,0)));
+        Ps.setElement(0,0,getPs(e.getElement(0,0)));
         Ps.setElement(0,1,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
         Ps.setElement(0,2,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
         Ps.setElement(1,0,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
-        Ps.setElement(1,1,getPs11(e.getElement(1,1)));
+        Ps.setElement(1,1,getPs(e.getElement(1,1)));
         Ps.setElement(1,2,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
         Ps.setElement(2,0,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
         Ps.setElement(2,1,this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue());
-        Ps.setElement(2,2,getPs11(e.getElement(2,2)));
+        Ps.setElement(2,2,getPs(e.getElement(2,2)));
         Ps.setElement(3,3,(this.getMaterialValues(ConcreteIzzudin2002.Fc).doubleValue())/(this.getMaterialValues(ConcreteIzzudin2002.Ec0).doubleValue()*(1.0+this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue())));
         Ps.setElement(4,4,(this.getMaterialValues(ConcreteIzzudin2002.Fc).doubleValue())/(this.getMaterialValues(ConcreteIzzudin2002.Ec0).doubleValue()*(1.0+this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue())));
         Ps.setElement(5,5,(this.getMaterialValues(ConcreteIzzudin2002.Fc).doubleValue())/(this.getMaterialValues(ConcreteIzzudin2002.Ec0).doubleValue()*(1.0+this.getMaterialValues(ConcreteIzzudin2002.POISSON).doubleValue())));
@@ -212,9 +212,9 @@ public class ConcreteIzzudin2002 implements Material{
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs11(double)
+     * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs(double)
      */
-    private double getPs11(double e11) {
+    private double getPs(double e11) {
         double x = 0;
         if(e11>0){
             x=zero;

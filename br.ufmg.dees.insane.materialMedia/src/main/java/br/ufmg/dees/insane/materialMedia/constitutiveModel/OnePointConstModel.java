@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic2;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -141,9 +140,8 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 	public void check(Material mat)throws MaterialNotValid {
 		if (!(mat instanceof LinearElasticIsotropic || 
 				mat instanceof LinearElasticOrthotropic ||
-				mat instanceof LinearPlasticIsotropic ||
 				mat instanceof BiLinearPlasticIsotropic ||
-				mat instanceof LinearPlasticIsotropic2 ||
+				mat instanceof LinearPlasticIsotropic ||
 				mat instanceof VonMises ||
 				mat instanceof ConcreteIzzudin2002 ||
 				mat instanceof ConcreteSun1993 ||
