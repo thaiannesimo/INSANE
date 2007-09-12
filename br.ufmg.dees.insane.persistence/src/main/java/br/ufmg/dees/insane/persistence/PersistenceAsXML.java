@@ -805,11 +805,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("LinearElasticOrthotropic")) {
 							mat = new LinearElasticOrthotropic();
 						}
+						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("LinearPlasticIsotropic")) {
+							mat = new LinearPlasticIsotropic();
+						}
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("BiLinearPlasticIsotropic")) {
 							mat = new BiLinearPlasticIsotropic();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("LinearPlasticIsotropic2")) {
-							mat = new LinearPlasticIsotropic();
 						}
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("ConcreteNB1")) {
 							mat = new ConcreteNB1();

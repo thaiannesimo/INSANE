@@ -140,8 +140,8 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 	public void check(Material mat)throws MaterialNotValid {
 		if (!(mat instanceof LinearElasticIsotropic || 
 				mat instanceof LinearElasticOrthotropic ||
-				mat instanceof BiLinearPlasticIsotropic ||
 				mat instanceof LinearPlasticIsotropic ||
+				mat instanceof BiLinearPlasticIsotropic ||
 				mat instanceof VonMises ||
 				mat instanceof ConcreteIzzudin2002 ||
 				mat instanceof ConcreteSun1993 ||

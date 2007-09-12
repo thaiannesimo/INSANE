@@ -581,11 +581,11 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							else if (attributes.getValue("class").equals("LinearElasticOrthotropic")) {
 								mat = new LinearElasticOrthotropic();
 							}
+							else if (attributes.getValue("class").equals("LinearPlasticIsotropic")) {
+								mat = new LinearPlasticIsotropic();
+							}
 							else if (attributes.getValue("class").equals("BiLinearPlasticIsotropic")) {
 								mat = new BiLinearPlasticIsotropic();
-							}
-							else if (attributes.getValue("class").equals("LinearPlasticIsotropic2")) {
-								mat = new LinearPlasticIsotropic();
 							}
 							else if (attributes.getValue("class").equals("ConcreteNB1")) {
 								mat = new ConcreteNB1();
