@@ -25,8 +25,8 @@
 */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.IMatrix;
+import junit.framework.TestCase;
 
 /** A class representing ConcreteSun1993Test
  * @author CENOURA!!!
@@ -42,15 +42,14 @@ public class ConcreteSun1993Test extends TestCase {
     private IMatrix ep4;
     private IMatrix ep5;
     private IMatrix ep6;
-    private String error;
 
     /*
      * @see TestCase#setUp()
      */
     protected void setUp() throws Exception {
-        error="BURRO!!!";
         mat = new ConcreteSun1993();
         mat.setMaterialValues("Fc",20.0);
+        mat.setMaterialValues("SHEAR_FACTOR",6.0);
         ep2 = new IMatrix (6,6);
         ep2.setElement(0,0,-0.003);
         ep2.setElement(0,1,-0.003);
@@ -152,27 +151,22 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,16000);
         resp1.setElement(1,1,16000);
         resp1.setElement(2,2,16000);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPt().getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPt().getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPt().getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPt().getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPt().getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPt().getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPt().getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPt().getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPt().getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPt().getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPt().getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPt().getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPt());
     }
 
     /*
@@ -183,36 +177,23 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,9600.0);
         resp1.setElement(1,1,9600.0);
         resp1.setElement(2,2,9600.0);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPt(ep1).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPt(ep1).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPt(ep1).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPt(ep1).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPt(ep1).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPt(ep1).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPt(ep1).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPt(ep1).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPt(ep1).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPt(ep1).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPt(ep1).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep1).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPt(ep1));
     }
-    
-//    public void testGetPt111() {
-//        assertEquals(error,9600, mat.getPt11(ep1.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPt441() {
-//        assertEquals(error,6666.6667, mat.getPt44(ep1.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPt(IMatrix)(2)
@@ -222,36 +203,23 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,-3.0);
         resp1.setElement(1,1,-3.0);
         resp1.setElement(2,2,-3.0);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPt(ep2).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPt(ep2).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPt(ep2).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPt(ep2).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPt(ep2).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPt(ep2).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPt(ep2).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPt(ep2).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPt(ep2).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPt(ep2).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPt(ep2).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep2).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPt(ep2));
     }
-    
-//    public void testGetPt112() {
-//        assertEquals(error,-3.0, mat.getPt11(ep2.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPt442() {
-//        assertEquals(error,6666.6667, mat.getPt44(ep2.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPt(IMatrix)(3)
@@ -261,36 +229,23 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,0.0001);
         resp1.setElement(1,1,0.0001);
         resp1.setElement(2,2,0.0001);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPt(ep3).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPt(ep3).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPt(ep3).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPt(ep3).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPt(ep3).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPt(ep3).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPt(ep3).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPt(ep3).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPt(ep3).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPt(ep3).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPt(ep3).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep3).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPt(ep3));
     }
-    
-//    public void testGetPt113() {
-//        assertEquals(error,0.0001, mat.getPt11(ep3.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPt443() {
-//        assertEquals(error,6666.6667, mat.getPt44(ep3.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPt(IMatrix)(4)
@@ -300,75 +255,49 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,16000);
         resp1.setElement(1,1,16000);
         resp1.setElement(2,2,16000);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPt(ep4).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPt(ep4).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPt(ep4).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPt(ep4).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPt(ep4).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPt(ep4).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPt(ep4).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPt(ep4).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPt(ep4).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPt(ep4).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPt(ep4).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep4).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPt(ep4));
     }
-    
-//    public void testGetPt114() {
-//        assertEquals(error,16000, mat.getPt11(ep4.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPt444() {
-//        assertEquals(error,6666.6667, mat.getPt44(ep4.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPt(IMatrix)(5)
      */
     public void testGetPtIMatrix5() {
         IMatrix resp1= new IMatrix(6,6);
-        resp1.setElement(0,0,-4975.72528);
-        resp1.setElement(1,1,-4975.72528);
-        resp1.setElement(2,2,-4975.72528);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(0,0,-4975.725280899373);
+        resp1.setElement(1,1,-4975.725280899373);
+        resp1.setElement(2,2,-4975.725280899373);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPt(ep5).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPt(ep5).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPt(ep5).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPt(ep5).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPt(ep5).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPt(ep5).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPt(ep5).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPt(ep5).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPt(ep5).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPt(ep5).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPt(ep5).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep5).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPt(ep5));
     }
-    
-//    public void testGetPt115() {
-//        assertEquals(error,-4975.72528, mat.getPt11(ep5.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPt445() {
-//        assertEquals(error,6666.6667, mat.getPt44(ep5.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPt(IMatrix)(6)
@@ -378,36 +307,23 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,0.0001);
         resp1.setElement(1,1,0.0001);
         resp1.setElement(2,2,0.0001);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPt(ep6).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPt(ep6).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPt(ep6).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPt(ep6).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPt(ep6).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPt(ep6).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPt(ep6).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPt(ep6).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPt(ep6).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPt(ep6).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPt(ep6).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep6).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPt(ep6));
     }
-    
-//    public void testGetPt116() {
-//        assertEquals(error,0.0001, mat.getPt11(ep6.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPt446() {
-//        assertEquals(error,6666.6667, mat.getPt44(ep6.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPt()(0)
@@ -417,27 +333,22 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,16000);
         resp1.setElement(1,1,16000);
         resp1.setElement(2,2,16000);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPt(ep0).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPt(ep0).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPt(ep0).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPt(ep0).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPt(ep0).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPt(ep0).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPt(ep0).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPt(ep0).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPt(ep0).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPt(ep0).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPt(ep0).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPt(ep0).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPt(ep0));
     }
     
     /*
@@ -448,27 +359,22 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,16000);
         resp1.setElement(1,1,16000);
         resp1.setElement(2,2,16000);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPs().getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPs().getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPs().getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPs().getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPs().getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPs().getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPs().getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPs().getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPs().getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPs().getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPs().getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPs().getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPs());
     }
 
     /*
@@ -479,75 +385,49 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,12800.0);
         resp1.setElement(1,1,12800.0);
         resp1.setElement(2,2,12800.0);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPs(ep1).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPs(ep1).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPs(ep1).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPs(ep1).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPs(ep1).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPs(ep1).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPs(ep1).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPs(ep1).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPs(ep1).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPs(ep1).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPs(ep1).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPs(ep1).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPs(ep1));
     }
-    
-//    public void testGetPs111() {
-//        assertEquals(error,12800, mat.getPs11(ep1.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPs441() {
-//        assertEquals(error,6666.6667, mat.getPs44(ep1.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPs(IMatrix)(2)
      */
     public void testGetPsIMatrix2() {
         IMatrix resp1= new IMatrix(6,6);
-        resp1.setElement(0,0,6466.6666);
-        resp1.setElement(1,1,6466.6666);
-        resp1.setElement(2,2,6466.6666);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(0,0,6466.666666666666);
+        resp1.setElement(1,1,6466.666666666666);
+        resp1.setElement(2,2,6466.666666666666);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPs(ep2).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPs(ep2).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPs(ep2).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPs(ep2).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPs(ep2).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPs(ep2).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPs(ep2).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPs(ep2).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPs(ep2).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPs(ep2).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPs(ep2).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPs(ep2).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPs(ep2));
     }
-    
-//    public void testGetPs112() {
-//        assertEquals(error,6466.6666, mat.getPs11(ep2.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPs442() {
-//        assertEquals(error,6666.6667, mat.getPs44(ep2.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPs(IMatrix)(3)
@@ -557,36 +437,23 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,0.0001);
         resp1.setElement(1,1,0.0001);
         resp1.setElement(2,2,0.0001);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPs(ep3).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPs(ep3).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPs(ep3).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPs(ep3).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPs(ep3).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPs(ep3).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPs(ep3).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPs(ep3).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPs(ep3).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPs(ep3).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPs(ep3).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPs(ep3).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPs(ep3));
     }
-    
-//    public void testGetPs113() {
-//        assertEquals(error,0.0001, mat.getPs11(ep3.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPs443() {
-//        assertEquals(error,6666.6667, mat.getPs44(ep3.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPs(IMatrix)(4)
@@ -596,75 +463,49 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,16000);
         resp1.setElement(1,1,16000);
         resp1.setElement(2,2,16000);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPs(ep4).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPs(ep4).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPs(ep4).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPs(ep4).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPs(ep4).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPs(ep4).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPs(ep4).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPs(ep4).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPs(ep4).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPs(ep4).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPs(ep4).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPs(ep4).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPs(ep4));
     }
-    
-//    public void testGetPs114() {
-//        assertEquals(error,16000, mat.getPs11(ep4.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPs444() {
-//        assertEquals(error,6666.6667, mat.getPs44(ep4.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPs(IMatrix)(5)
      */
     public void testGetPsIMatrix5() {
         IMatrix resp1= new IMatrix(6,6);
-        resp1.setElement(0,0,7327.818156);
-        resp1.setElement(1,1,7327.818156);
-        resp1.setElement(2,2,7327.818156);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(0,0,7327.818156427637);
+        resp1.setElement(1,1,7327.818156427637);
+        resp1.setElement(2,2,7327.818156427637);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPs(ep5).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPs(ep5).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPs(ep5).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPs(ep5).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPs(ep5).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPs(ep5).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPs(ep5).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPs(ep5).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPs(ep5).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPs(ep5).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPs(ep5).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPs(ep5).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPs(ep5));
     }
-    
-//    public void testGetPs115() {
-//        assertEquals(error,7327.818156, mat.getPs11(ep5.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPs445() {
-//        assertEquals(error,6666.6667, mat.getPs44(ep5.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPs(IMatrix)(6)
@@ -674,36 +515,23 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,0.0001);
         resp1.setElement(1,1,0.0001);
         resp1.setElement(2,2,0.0001);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPs(ep6).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPs(ep6).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPs(ep6).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPs(ep6).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPs(ep6).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPs(ep6).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPs(ep6).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPs(ep6).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPs(ep6).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPs(ep6).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPs(ep6).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPs(ep6).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPs(ep6));
     }
-    
-//    public void testGetPs116() {
-//        assertEquals(error,0.0001, mat.getPs11(ep6.getElement(0,0)), 0.0001);
-//    }
-//
-//    public void testGetPs446() {
-//        assertEquals(error,6666.6667, mat.getPs44(ep6.getElement(3,3)), 0.0001);
-//    }
     
     /*
      * Class under test for IMatrix getPs()(0)
@@ -713,29 +541,41 @@ public class ConcreteSun1993Test extends TestCase {
         resp1.setElement(0,0,16000);
         resp1.setElement(1,1,16000);
         resp1.setElement(2,2,16000);
-        resp1.setElement(3,3,6666.6667);
-        resp1.setElement(4,4,6666.6667);
-        resp1.setElement(5,5,6666.6667);
+        resp1.setElement(3,3,6666.6666666666666);
+        resp1.setElement(4,4,6666.6666666666666);
+        resp1.setElement(5,5,6666.6666666666666);
         resp1.setElement(0,1,0.2);
         resp1.setElement(0,2,0.2);
         resp1.setElement(1,2,0.2);
         resp1.setElement(1,0,0.2);
         resp1.setElement(2,0,0.2);
         resp1.setElement(2,1,0.2);
-        assertEquals(error, resp1.getElement(0,0), mat.getPs(ep0).getElement(0,0),0.0001);
-        assertEquals(error, resp1.getElement(1,1), mat.getPs(ep0).getElement(1,1),0.0001);
-        assertEquals(error, resp1.getElement(2,2), mat.getPs(ep0).getElement(2,2),0.0001);
-        assertEquals(error, resp1.getElement(3,3), mat.getPs(ep0).getElement(3,3),0.0001);
-        assertEquals(error, resp1.getElement(4,4), mat.getPs(ep0).getElement(4,4),0.0001);
-        assertEquals(error, resp1.getElement(5,5), mat.getPs(ep0).getElement(5,5),0.0001);
-        assertEquals(error, resp1.getElement(0,1), mat.getPs(ep0).getElement(0,1),0.0001);
-        assertEquals(error, resp1.getElement(0,2), mat.getPs(ep0).getElement(0,2),0.0001);
-        assertEquals(error, resp1.getElement(1,2), mat.getPs(ep0).getElement(1,2),0.0001);
-        assertEquals(error, resp1.getElement(1,0), mat.getPs(ep0).getElement(1,0),0.0001);
-        assertEquals(error, resp1.getElement(2,0), mat.getPs(ep0).getElement(2,0),0.0001);
-        assertEquals(error, resp1.getElement(2,1), mat.getPs(ep0).getElement(2,1),0.0001);
+        resp1.setElement(3,4,6);
+        resp1.setElement(3,5,6);
+        resp1.setElement(4,3,6);
+        resp1.setElement(4,5,6);
+        resp1.setElement(5,3,6);
+        resp1.setElement(5,4,6);
+        assertEquals(resp1,mat.getPs(ep0));
     }
     
-    
-
+    /*
+     * Class under test for IMatrix getUnload()
+     */
+    public void testGetUnload() throws Exception{
+        IMatrix Resp = new IMatrix(6,6);
+        Resp.setElement(0,0,16000);
+        Resp.setElement(1,1,16000);
+        Resp.setElement(2,2,16000);
+        Resp.setElement(3,3,6666.6666666666666);
+        Resp.setElement(4,4,6666.6666666666666);
+        Resp.setElement(5,5,6666.6666666666666);
+        Resp.setElement(3,4,6);
+        Resp.setElement(3,5,6);
+        Resp.setElement(4,3,6);
+        Resp.setElement(4,5,6);
+        Resp.setElement(5,3,6);
+        Resp.setElement(5,4,6);
+        assertEquals(Resp,mat.getUnload());
+}
 }

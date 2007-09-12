@@ -34,21 +34,14 @@ import br.ufmg.dees.insane.util.IMatrix;
  */
 public class LinearElasticOrthotropicTest extends TestCase {
 
-    /**
-     * @param testName
-     */
-//    public LinearElasticOrthotropicTest(String testName) {
-//        super(testName);
-//        // TODO Auto-generated constructor stub
-//    }
-    
     private Material mat; 
     private IMatrix ep; 
+    
     /*
 	 * @see TestCase#setUp()
 	 */
     public void setUp(){
-    mat = new LinearElasticOrthotropic(2,8,6,.6,.5,.2);
+    mat = new LinearElasticOrthotropic(2,8,6,.6,.5,.2,6);
     ep = new IMatrix (6,6);
     ep.setElement(0,0,0.1);
     ep.setElement(0,1,0.1);
@@ -64,27 +57,6 @@ public class LinearElasticOrthotropicTest extends TestCase {
     ep.setElement(5,5,0.1);
     }
    
-//    /*
-//     * Class under test for IMatrix getPs44()
-//     */
-//    public void testGetPs44() throws Exception{
-//       assertEquals(error,1.0, mat.getPs44(ep.getElement(3,3)), 0);
-//    }
-//    
-//    /*
-//     * Class under test for IMatrix getPs55()
-//     */
-//    public void testGetPs55() throws Exception{
-//       assertEquals(error,1.0, mat.getPs55(ep.getElement(4,4)), 0);
-//    }
-//    
-//    /*
-//     * Class under test for IMatrix getPs66()
-//     */
-//    public void testGetPs66() throws Exception{
-//       assertEquals(error, 2.857142857142857, mat.getPs66(ep.getElement(5,5)), 0);
-//    }
-    
     /*
      * Class under test for IMatrix getPs()
      */
@@ -102,7 +74,13 @@ public class LinearElasticOrthotropicTest extends TestCase {
         Ps.setElement(3,3,1);
         Ps.setElement(4,4,1);
         Ps.setElement(5,5,2.857142857142857);
-        assertEquals(mat.getPs(),Ps);
+        Ps.setElement(3,4,6);
+        Ps.setElement(3,5,6);
+        Ps.setElement(4,3,6);
+        Ps.setElement(4,5,6);
+        Ps.setElement(5,3,6);
+        Ps.setElement(5,4,6);
+        assertEquals(Ps,mat.getPs());
     }
     
     /*
@@ -122,7 +100,13 @@ public class LinearElasticOrthotropicTest extends TestCase {
         Ps.setElement(3,3,1);
         Ps.setElement(4,4,1);
         Ps.setElement(5,5,2.857142857142857);
-        assertEquals(mat.getPt(),Ps);
+        Ps.setElement(3,4,6);
+        Ps.setElement(3,5,6);
+        Ps.setElement(4,3,6);
+        Ps.setElement(4,5,6);
+        Ps.setElement(5,3,6);
+        Ps.setElement(5,4,6);
+        assertEquals(Ps,mat.getPt());
     }
     
     /*
@@ -142,7 +126,13 @@ public class LinearElasticOrthotropicTest extends TestCase {
         Ps.setElement(3,3,1);
         Ps.setElement(4,4,1);
         Ps.setElement(5,5,2.857142857142857);
-        assertEquals(mat.getPs(ep),Ps);
+        Ps.setElement(3,4,6);
+        Ps.setElement(3,5,6);
+        Ps.setElement(4,3,6);
+        Ps.setElement(4,5,6);
+        Ps.setElement(5,3,6);
+        Ps.setElement(5,4,6);
+        assertEquals(Ps,mat.getPs(ep));
     }
  
 
@@ -163,8 +153,14 @@ public class LinearElasticOrthotropicTest extends TestCase {
         Ps.setElement(3,3,1);
         Ps.setElement(4,4,1);
         Ps.setElement(5,5,2.857142857142857);
+        Ps.setElement(3,4,6);
+        Ps.setElement(3,5,6);
+        Ps.setElement(4,3,6);
+        Ps.setElement(4,5,6);
+        Ps.setElement(5,3,6);
+        Ps.setElement(5,4,6);
         ep.negate();
-        assertEquals(mat.getPs(ep),Ps);
+        assertEquals(Ps,mat.getPs(ep));
     }
     
     /*
@@ -184,7 +180,13 @@ public class LinearElasticOrthotropicTest extends TestCase {
         Ps.setElement(3,3,1);
         Ps.setElement(4,4,1);
         Ps.setElement(5,5,2.857142857142857);
-        assertEquals(mat.getPs(ep),Ps);
+        Ps.setElement(3,4,6);
+        Ps.setElement(3,5,6);
+        Ps.setElement(4,3,6);
+        Ps.setElement(4,5,6);
+        Ps.setElement(5,3,6);
+        Ps.setElement(5,4,6);
+        assertEquals(Ps,mat.getPs(ep));
     }
     
     /*
@@ -204,8 +206,14 @@ public class LinearElasticOrthotropicTest extends TestCase {
         Ps.setElement(3,3,1);
         Ps.setElement(4,4,1);
         Ps.setElement(5,5,2.857142857142857);
+        Ps.setElement(3,4,6);
+        Ps.setElement(3,5,6);
+        Ps.setElement(4,3,6);
+        Ps.setElement(4,5,6);
+        Ps.setElement(5,3,6);
+        Ps.setElement(5,4,6);
         ep.negate();
-        assertEquals(mat.getPs(ep),Ps);
+        assertEquals(Ps,mat.getPs(ep));
     }
     
     /*
@@ -219,6 +227,12 @@ public class LinearElasticOrthotropicTest extends TestCase {
         Resp.setElement(3,3,1);
         Resp.setElement(4,4,1);
         Resp.setElement(5,5,2.857142857142857);
+        Resp.setElement(3,4,6);
+        Resp.setElement(3,5,6);
+        Resp.setElement(4,3,6);
+        Resp.setElement(4,5,6);
+        Resp.setElement(5,3,6);
+        Resp.setElement(5,4,6);
         assertEquals(Resp, mat.getUnload());
     }
 }
