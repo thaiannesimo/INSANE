@@ -55,8 +55,9 @@ public class SetWheelMoveMouseCommand implements Command{
      * Prepares the Interface to receive data to add lines.
      */
     public void execute(){
-	intFrame.getView().getDrawingArea().removeAllCommands();
+	//intFrame.getView().getDrawingArea().removeAllCommands();
 	//intFrame.getView().getDrawingArea().setWheelMousePressedCommand(new PanCursorCommand(intFrame));
+	//new PanCursorCommand(intFrame).execute();
 	intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame));
 	intFrame.getView().getDrawingArea().setMouseWheelReleasedCmd(new SetWheelMoveMouseCommand(intFrame));
 	SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetWheelMoveMouseCommand(intFrame));

@@ -17,7 +17,6 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.RestraintsDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
-import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
@@ -99,12 +98,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint DX
 	public void drawDX(Node node, double delta) {
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-		IPoint3d p1 = new IPoint3d(node.getPoint().x-delta,node.getPoint().y-delta/2,node.getPoint().z+delta/2);
-		IPoint3d p2 = new IPoint3d(node.getPoint().x-delta, node.getPoint().y+delta/2,node.getPoint().z+delta/2);
-		IPoint3d p3 = new IPoint3d(node.getPoint().x-delta, node.getPoint().y+delta/2,node.getPoint().z-delta/2);
-		IPoint3d p4 = new IPoint3d(node.getPoint().x-delta,node.getPoint().y-delta/2,node.getPoint().z-delta/2);
-		
-		Draw draw = new RestraintsDraw.X(transform(p0),transform(p1),transform(p2),transform(p3),transform(p4));
+		Draw draw = new RestraintsDraw.DX(p0,this.view,this.geoTransform);
 		draw.setRepresents(node);
 		restraintsDraw.add(draw);
 	}
@@ -113,95 +107,67 @@ public class RestraintsComposer implements Composable{
 		
 	//Restraint DY
 	public void drawDY(Node node, double delta) {
-		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-		IPoint3d p1 = new IPoint3d(node.getPoint().x-delta/2,node.getPoint().y-delta,node.getPoint().z+delta/2);
-		IPoint3d p2 = new IPoint3d(node.getPoint().x+delta/2, node.getPoint().y-delta,node.getPoint().z+delta/2);
-		IPoint3d p3 = new IPoint3d(node.getPoint().x+delta/2, node.getPoint().y-delta,node.getPoint().z-delta/2);
-		IPoint3d p4 = new IPoint3d(node.getPoint().x-delta/2,node.getPoint().y-delta,node.getPoint().z-delta/2);
-		
-		Draw draw = new RestraintsDraw.Y(transform(p0),transform(p1),transform(p2),transform(p3),transform(p4));
-		draw.setRepresents(node);
-		restraintsDraw.add(draw);
+	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
+        Draw draw = new RestraintsDraw.DY(p0,this.view,this.geoTransform);
+        draw.setRepresents(node);
+        restraintsDraw.add(draw);
 	}
 
 //********************************************************************************************************
 		
 	//Restraint DZ
 	public void drawDZ(Node node, double delta) {
-		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-		IPoint3d p1 = new IPoint3d(node.getPoint().x-delta/2,node.getPoint().y-delta/2,node.getPoint().z-delta);
-		IPoint3d p2 = new IPoint3d(node.getPoint().x+delta/2, node.getPoint().y-delta/2,node.getPoint().z-delta);
-		IPoint3d p3 = new IPoint3d(node.getPoint().x+delta/2, node.getPoint().y+delta/2,node.getPoint().z-delta);
-		IPoint3d p4 = new IPoint3d(node.getPoint().x-delta/2,node.getPoint().y+delta/2,node.getPoint().z-delta);
-
-		Draw draw = new RestraintsDraw.Z(transform(p0),transform(p1),transform(p2),transform(p3),transform(p4));
-		draw.setRepresents(node);
-		restraintsDraw.add(draw);
+	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
+        Draw draw = new RestraintsDraw.DZ(p0,this.view,this.geoTransform);
+        draw.setRepresents(node);
+        restraintsDraw.add(draw);
 	}
 
 //********************************************************************************************************
 		
 	//Restraint RX
 	public void drawRX(Node node, double delta) {
-		IPoint3d p0 = new IPoint3d(node.getPoint().x,node.getPoint().y,node.getPoint().z);
-		IPoint3d p1 = new IPoint3d(node.getPoint().x,node.getPoint().y-delta/2,node.getPoint().z+delta/2);
-		IPoint3d p2 = new IPoint3d(node.getPoint().x,node.getPoint().y+delta/2,node.getPoint().z+delta/2);
-		IPoint3d p3 = new IPoint3d(node.getPoint().x,node.getPoint().y+delta/2,node.getPoint().z-delta/2);
-		IPoint3d p4 = new IPoint3d(node.getPoint().x,node.getPoint().y-delta/2,node.getPoint().z-delta/2);
-		IPoint3d p5 = new IPoint3d(node.getPoint().x,node.getPoint().y,node.getPoint().z);
-
-		Draw draw = new RestraintsDraw.RX(transform(p0),transform(p1),transform(p2),transform(p3),transform(p4),transform(p5));
-		draw.setRepresents(node);
-		restraintsDraw.add(draw);
+	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
+        Draw draw = new RestraintsDraw.RX(p0,this.view,this.geoTransform);
+        draw.setRepresents(node);
+        restraintsDraw.add(draw);
 	}
 
 //********************************************************************************************************
 		
 	//Restraint RY
 	public void drawRY(Node node, double delta) {
-		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-		IPoint3d p1 = new IPoint3d(node.getPoint().x+delta/2,node.getPoint().y,node.getPoint().z+delta/2);
-		IPoint3d p2 = new IPoint3d(node.getPoint().x-delta/2, node.getPoint().y,node.getPoint().z+delta/2);
-		IPoint3d p3 = new IPoint3d(node.getPoint().x-delta/2, node.getPoint().y,node.getPoint().z-delta/2);
-		IPoint3d p4 = new IPoint3d(node.getPoint().x+delta/2,node.getPoint().y,node.getPoint().z-delta/2);
-		IPoint3d p5 = new IPoint3d(node.getPoint().x,node.getPoint().y,node.getPoint().z);
-
-		Draw draw = new RestraintsDraw.RY(transform(p0),transform(p1),transform(p2),transform(p3),transform(p4),transform(p5));
-		draw.setRepresents(node);
-		restraintsDraw.add(draw);
+	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
+        Draw draw = new RestraintsDraw.RY(p0,this.view,this.geoTransform);
+        draw.setRepresents(node);
+        restraintsDraw.add(draw);
 	}
 
 //********************************************************************************************************
 		
 	//Restraint RZ
 	public void drawRZ(Node node, double delta) {
-		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-		IPoint3d p1 = new IPoint3d(node.getPoint().x+delta/2,node.getPoint().y+delta/2,node.getPoint().z);
-		IPoint3d p2 = new IPoint3d(node.getPoint().x-delta/2, node.getPoint().y+delta/2,node.getPoint().z);
-		IPoint3d p3 = new IPoint3d(node.getPoint().x-delta/2, node.getPoint().y-delta/2,node.getPoint().z);
-		IPoint3d p4 = new IPoint3d(node.getPoint().x+delta/2,node.getPoint().y-delta/2,node.getPoint().z);
-		IPoint3d p5 = new IPoint3d(node.getPoint().x,node.getPoint().y,node.getPoint().z);
-
-		Draw draw = new RestraintsDraw.RZ(transform(p0),transform(p1),transform(p2),transform(p3),transform(p4),transform(p5));
-		draw.setRepresents(node);
-		restraintsDraw.add(draw);
+	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
+        Draw draw = new RestraintsDraw.RZ(p0,this.view,this.geoTransform);
+        draw.setRepresents(node);
+        restraintsDraw.add(draw);
 	}
 
 //********************************************************************************************************
 		
-	private Point transform(IPoint3d p3d){
-		IMatrix m = geoTransform.getMatrix();
-		IMatrix pt = new IMatrix(1,4);
-		pt.setElement(0,0,p3d.x);
-		pt.setElement(0,1,p3d.y);
-		pt.setElement(0,2,p3d.z);
-		pt.setElement(0,3,1);
-		pt.mul(m);
-		double x = pt.getElement(0,0);
-		double y = pt.getElement(0,1);
-		//double z = pt.getElement(0,2);
-		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
-	}
+//	private Point transform(IPoint3d p3d){
+//		IMatrix m = geoTransform.getMatrix();
+//		IMatrix pt = new IMatrix(1,4);
+//		pt.setElement(0,0,p3d.x);
+//		pt.setElement(0,1,p3d.y);
+//		pt.setElement(0,2,p3d.z);
+//		pt.setElement(0,3,1);
+//		pt.mul(m);
+//		double x = pt.getElement(0,0);
+//		double y = pt.getElement(0,1);
+//		//double z = pt.getElement(0,2);
+//		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
+//	}
 
 //********************************************************************************************************
 		
