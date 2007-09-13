@@ -118,7 +118,6 @@ public class UiRichPrep extends ListResourceBundle {
 		// Menu Node
 		{"uiFem_Node", "Node"},
 		{"uiFem_Restraints", "Restraints"},
-		{"uiFem_Forces", "Forces"},
 		{"uiFem_PreDisplac", "Pre-Displacements"},
 		{"uiFem_Spring", "Springs"},
 		
@@ -128,12 +127,18 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiFem_Material", "Material..."},
 		{"uiFem_CrossSection", "Cross Section"},
 		{"uiFem_Liberations", "Liberations at Extremities"},
-		{"uiFem_ConcForces", "Concentrated Forces"},
-		{"uiFem_DistrForces", "Distributed Forces"},
 		{"uiFem_TempChanges", "Temperature Changes"},
 		{"uiFem_PreStrains",  "Pre-Strains"},
 		{"uiFem_IniEquiNodeForces", "Initial Equivalent Nodal Forces"},
 		{"uiFem_ElasticConnec", "Elastic Connections"},
+		
+		
+		// Menu Load
+		{"uiFem_Load", "Loads"},
+		{"uiFem_Combin", "Case / Combination..."},
+		{"uiFem_NForces", "Concentrated at Node"},
+		{"uiFem_ECForces", "Concentrated at Element"},
+		{"uiFem_EDForces", "Distributed at Element"},
 		
 		
 		// Menu Break
@@ -264,7 +269,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAlertMsg2", "A value is not valid. Verify!"},
 		{"dlgErrorMsg", "Error Message."},
 		{"dlgInfoMsg", "Information"},
-		{"dlgSelectMsg", "Select any elements."},
+		{"dlgSelectMsg", "Select some elements."},
+		{"dlgSelectNode", "Select some nodes."},
 		{"dlgSelectFace", "Select two faces to make a hole."},
 		{"dlgSelectHole", "Select the hole that will be removed."},
 		{"dlgExistFace", "Already exist a face ot hole inside this bondary."},
@@ -590,6 +596,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg17", "Select objets before apply the command."},
 		{"cmdSelect_msg18", "Select some vertex..."},
 		{"cmdSelect_msg19", "Select some edges..."},
+		{"cmdSelect_msg20", "Select only Vertex / Node"},
+		{"cmdSelect_msg21", "Select only Edge / Frame Element"},
+		{"cmdSelect_msg22", "Select only Face / Element"},
 		
 		
 		// Command New
@@ -724,6 +733,20 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdDivide_msg2", " ] parts."},
 		{"cmdDivide_msg3", " new vertex was inserted on the edge."},
 		
+		
+//------------------------------------------------------------------------------
+//                  Commands to FEM Model
+//------------------------------------------------------------------------------
+		
+		// NodalAttributes
+		{"cmdNodalAttributes_msg1", "Setting attributes to nodes..."},
+		{"cmdNodalAttributes_msg2", "Some restraints has been apllied."},
+		{"cmdNodalAttributes_msg3", "Some springs has been defined."},
+		{"cmdNodalAttributes_msg4", "Load apllied."},
+		{"cmdNodalAttributes_msg5", "Some displacements has been defined."},
+		
+		
+//------------------------------------------------------------------------------		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 	

@@ -38,13 +38,15 @@ import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
- * An abstract class extending JDialog representing a dialog on screen.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @see gui.Interface
- * @since 27/08/2007
+ * This class represents a dialog to sets nodal attributes (Forces).
+ * @author Flávio, Roque, Reginaldo.
+ * @since April 2004
+ * @version 12/09/2007
  */
 public class NodeForcesDialog extends SimpleDialog {
 	
@@ -65,14 +67,16 @@ public class NodeForcesDialog extends SimpleDialog {
 	public double My;
 	public double Mz;
 	private FemModel femModel;
+	private Node firstNode;
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
-	public NodeForcesDialog(InternalInterfaceMesh parent) 
+	public NodeForcesDialog(InternalInterfaceMesh parent, Node no) 
 	{
-		this.intFrame = parent;
+		intFrame = parent;
 		femModel = intFrame.getController().getMeshModel().getFemModel();
 		gAnlType = femModel.getGlobalAnalysisModel().getLabel();
+		firstNode = no;
 		
 		setUpFormat();
 		setUpFields();
@@ -164,13 +168,13 @@ public class NodeForcesDialog extends SimpleDialog {
 		setPane(forcePane);
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
     public int showDialog() {
         return super.showDialog(this.intFrame, "Set Nodal Forces");
     }
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/**
 	 * This method is executed on OK button click.
@@ -189,7 +193,7 @@ public class NodeForcesDialog extends SimpleDialog {
 		}
 	}
 	
-//*****************************************************************************
+// *****************************************************************************
 	/**
 	 * Sets up the number formater
 	 */
@@ -199,33 +203,35 @@ public class NodeForcesDialog extends SimpleDialog {
 		numberFormat.setMaximumFractionDigits(8);
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/**
 	 * Sets up fields
 	 */
-	private void setUpFields() {
-		if (this.intFrame.getController().getSelection().size() == 1 ) {
-			//Node node = (Node)this.intFrame.getController().getSelection().get(0);
+	private void setUpFields()
+	{
+		if (this.intFrame.getController().getSelection().size() == 1 )
+		{
+			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(Node.DUAL_VARIABLE);
 			
+			FxField = new DecimalField(dpv.getDoublePointValue(0), 7, numberFormat);
+			FyField = new DecimalField(dpv.getDoublePointValue(1), 7, numberFormat);
+			FzField = new DecimalField(dpv.getDoublePointValue(2), 7, numberFormat);
+			MxField = new DecimalField(dpv.getDoublePointValue(3), 7, numberFormat);
+			MyField = new DecimalField(dpv.getDoublePointValue(4), 7, numberFormat);
+			MzField = new DecimalField(dpv.getDoublePointValue(5), 7, numberFormat);
+			
+		}
+		else 
+		{
 			FxField = new DecimalField(0, 7, numberFormat);
 			FyField = new DecimalField(0, 7, numberFormat);
 			FzField = new DecimalField(0, 7, numberFormat);
 			MxField = new DecimalField(0, 7, numberFormat);
 			MyField = new DecimalField(0, 7, numberFormat);
 			MzField = new DecimalField(0, 7, numberFormat);
-			
-		}else {
-			
-			FxField = new DecimalField(0, 7, numberFormat);
-			FyField = new DecimalField(0, 7, numberFormat);
-			FzField = new DecimalField(0, 7, numberFormat);
-			MxField = new DecimalField(0, 7, numberFormat);
-			MyField = new DecimalField(0, 7, numberFormat);
-			MzField = new DecimalField(0, 7, numberFormat);
-			
 		}
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 }

@@ -25,21 +25,33 @@
 */
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
+import java.util.ArrayList;
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
+import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
+import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodeForcesDialog;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /** This command sets forces to selected nodes.
  * @author Ferreira, Reginaldo, & Pitangueira, Roque
- * @since 27/08/2007
+ * @since 12/09/2007
  */
 public class NodeForcesCommand implements Command, Cloneable {
 	
 	private InternalInterfaceMesh intFrame;
-	//private InsaneInterface frame;
-	//private MeshPrepController controller;
-	//private DrawingArea da;
+	private InsaneInterface frame;
+	private MeshPrepController controller;
+	private DrawingArea da;
+	private ArrayList<Object> selected;
+	private ResourceBundle bundle;
 	
 //*****************************************************************************
 	
@@ -49,26 +61,68 @@ public class NodeForcesCommand implements Command, Cloneable {
 		this.intFrame = parent;
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/** Execute method. */
 	public void execute() 
 	{
-		//this.frame = (InsaneInterface)intFrame.getOwner();
-		//this.controller = (MeshPrepController)this.intFrame.getController();
-		//this.da = this.intFrame.getView().getDrawingArea();
-		//boolean changed = false;
-		//FemModel femModel = controller.getMeshModel().getFemModel();
+		this.frame = (InsaneInterface)intFrame.getOwner();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.da = this.intFrame.getView().getDrawingArea();
+		this.controller = (MeshPrepController)this.intFrame.getController();
+		this.selected = controller.getSelection();
 		
-		
-        NodeForcesDialog dlg = new NodeForcesDialog(intFrame);
-        int retVal = dlg.showDialog();
-        if (retVal == TabbedDialog.OK_OPTION)
-        {
-        	
-        }
+		ArrayList<Node> nodeList = new ArrayList<Node>();
+		if (!selected.isEmpty())
+		{
+			for (int i=0; i<selected.size(); i++)
+			{
+				Object obj = selected.get(i);
+				if (obj instanceof Node) { nodeList.add((Node)obj); }
+			}
+		}
 
-		
+		if (!nodeList.isEmpty())
+		{
+			frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg1"));
+			
+			NodeForcesDialog dlg = new NodeForcesDialog(intFrame, nodeList.get(0));
+			int retVal = dlg.showDialog();
+
+			if (retVal == SimpleDialog.OK_OPTION)
+			{
+				for (int i=0; i<nodeList.size(); i++)
+				{
+					Node node = nodeList.get(i);
+
+					DoublePointValues dpv = new DoublePointValues();
+					dpv.addPointValue(dlg.Fx);
+					dpv.addPointValue(dlg.Fy);
+					dpv.addPointValue(dlg.Fz);
+					dpv.addPointValue(dlg.Mx);
+					dpv.addPointValue(dlg.My);
+					dpv.addPointValue(dlg.Mz);
+					node.setNodeValues(Node.DUAL_VARIABLE, dpv);
+
+				}// for
+				controller.getMeshModel().update();
+				selected.clear();
+				frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg4"));	
+			}// if OK
+			else
+			{
+				controller.unSelectAll();
+				da.repaint();
+			}
+		}
+		else
+		{
+        	String msg = bundle.getString("dlgSelectNode");
+        	JOptionPane.showMessageDialog(null, msg,
+            	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			controller.unSelectAll();
+			da.repaint();
+		}
 	}
 	
 //*****************************************************************************

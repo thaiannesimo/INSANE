@@ -29,6 +29,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.controller;
 
 import java.awt.BasicStroke;
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Polygon;
@@ -57,7 +58,9 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.HoleGPDraw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.MarkDraw;
+import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.draw.QuadCurveDraw;
+import br.ufmg.dees.insane.draw.RestraintsDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -83,12 +86,14 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
  * The mesh controller for the model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
- * @version 11/09/2007
+ * @version 13/09/2007
  */
 
 public class MeshPrepController implements Controller {
@@ -106,6 +111,8 @@ public class MeshPrepController implements Controller {
     private ArrayList<Draw> arcDrawList;
     private ArrayList<Draw> elemDrawList;
     private ArrayList<Draw> nodeDrawList;
+    private ArrayList<Draw> restraintsDrawList;
+    private ArrayList<Draw> nodalLoadsDrawList;
     private ArrayList<Object> selections;
     private MeshViewState state;
     private GeometricTransformation geoTransform;
@@ -131,6 +138,7 @@ public class MeshPrepController implements Controller {
         this.arcDrawList = new ArrayList<Draw>();
         this.elemDrawList = new ArrayList<Draw>();
         this.nodeDrawList = new ArrayList<Draw>();
+        this.restraintsDrawList = new ArrayList<Draw>();
         this.selections  = new ArrayList<Object>();
         this.barycenter = new Vertex("", new IPoint3d(0,0,0));
         this.state = (MeshViewState)this.view.getViewState();
@@ -481,7 +489,7 @@ public class MeshPrepController implements Controller {
         IPoint3d p3d;
         
 	 	//----------------------------------------------------------------------
-	 	//Draw the Lines
+	 	//Draw the Frame Elements
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 	 	Element elem;
         LineDraw drawLine;
@@ -510,7 +518,7 @@ public class MeshPrepController implements Controller {
         }
 
 	 	//----------------------------------------------------------------------
-	 	// Draw the Points
+	 	// Draw the Nodes
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		NumberFormat nf; 
 		nf = NumberFormat.getNumberInstance(Locale.UK);
@@ -547,7 +555,32 @@ public class MeshPrepController implements Controller {
             	drawLbl = label;
             	drawLbl.draw(g);
             }
-        }    	
+        }
+        
+	 	//----------------------------------------------------------------------
+	 	// Draw the Restraints
+        Draw restraintsDraw;
+		g.setColor(Color.GREEN);
+		g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		ListIterator<Draw> rts = restraintsDrawList.listIterator();
+		while(rts.hasNext()) 
+		{
+			restraintsDraw = rts.next();
+			restraintsDraw.draw(g);
+		}
+		
+		
+	 	//----------------------------------------------------------------------
+	 	// Draw the Nodal Loads
+        Draw draw;
+        g.setColor(Color.BLUE);
+        g.setStroke(new BasicStroke(1.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        ListIterator<Draw> sts = nodalLoadsDrawList.listIterator();
+        while(sts.hasNext()){
+            draw = (Draw)sts.next();
+            draw.setScale(1);
+            draw.draw(g);
+        }
     }    
 
 //  ****************************************************************************
@@ -704,42 +737,19 @@ public class MeshPrepController implements Controller {
     /** Makes drawing objects to the FemModel. */
     private void composeFemModel()
     { 
-    	FemModel femModel = this.meshModel.getFemModel();
-    	Node no;
-		//------------------------------------------------------------------------
-		// Vertices
-        pointsDrawList = new ArrayList<Draw>(); 
-        ListIterator<Node> itr_vert = femModel.getNodesList().listIterator();
-        while (itr_vert.hasNext())
-        {
-        	no = itr_vert.next();
-        	if(!this.state.getNodeViewState().getInvisibleList().contains(no))
-        	{
-        		Point p = InquiryView.getPointTransformed(this.view,no.getPoint());
-        		int size =  this.state.getNodeViewState().getMarkSize();
-        		byte type = this.state.getNodeViewState().getMarkType();
-        		pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,no));
-        	}
-        }
-        
-        //----------------------------------------------------------------------
-        // Edges
-        linesDrawList = new ArrayList<Draw>();
-        Element elem;
+		// Nodes
+    	 this. composeFemNodes();
 
-        ListIterator<Element> itr_edge = femModel.getElementsList().listIterator();
-        while (itr_edge.hasNext())
-        {
-        	elem = itr_edge.next();
-        	if(!this.state.getElementViewState().getInvisibleList().contains(elem))
-        	{
-        		Point p1 = InquiryView.getPointTransformed(this.view,elem.getNode(0).getPoint());
-        		Point p2 = InquiryView.getPointTransformed(this.view,elem.getNode(1).getPoint());
-        		linesDrawList.add(new LineDraw(p1, p2, elem));  
-        	}
-        }        
+        // Frame elements
+        this.composeFemFrameElem();
+        
+        // Restraints
+        this.composeFemRestraints();
+        
+        // Nodal Loads
+        this.composeFemNodalLoads();
     }
-    
+
 //  ****************************************************************************
     
     /** Sets the MeshModel and calculates its barycenter. */
@@ -902,6 +912,7 @@ public class MeshPrepController implements Controller {
     	arcDrawList.clear();
     	facesDrawList.clear();
     	nodeDrawList.clear();
+    	restraintsDrawList.clear();
     	elemDrawList.clear();
     }    
 
@@ -1685,8 +1696,211 @@ public class MeshPrepController implements Controller {
 	{
 		this.barycenter = barycenter;
 	}
+	
+//  ****************************************************************************
+	
+	/** Composes the nodal Loads. */
+    private void composeFemNodalLoads()
+    {
+        nodalLoadsDrawList = new ArrayList<Draw>();
+       
+        FemModel femModel = this.meshModel.getFemModel();
+        
+        ListIterator<Node> itr_node = femModel.getNodesList().listIterator();
+		while(itr_node.hasNext())
+		{
+			Node node = itr_node.next();
+			DoublePointValues dpv = (DoublePointValues)node.getNodeValues(Node.DUAL_VARIABLE);
+			if( dpv != null)
+			{
+	            boolean nLFx = false;
+	            boolean nLFy = false;
+	            boolean nLFz = false;
+	            boolean nLMx = false;
+	            boolean nLMy = false;
+	            boolean nLMz = false;
 
+                if(dpv.getDoublePointValue(0) != 0.0) { nLFx = true; }
+                if(dpv.getDoublePointValue(1) != 0.0) { nLFy = true; }
+                if(dpv.getDoublePointValue(2) != 0.0) { nLFz = true; }
+                if(dpv.getDoublePointValue(3) != 0.0) { nLMx = true; }
+                if(dpv.getDoublePointValue(4) != 0.0) { nLMy = true; }
+                if(dpv.getDoublePointValue(5) != 0.0) { nLMz = true; }
+                
+                IPoint3d p3d = node.getPoint();
 
+                if(nLFx)
+                {
+                	Draw draw = new NodalLoadDraw.FX(p3d, this.view, this.geoTransform);
+                	draw.setRepresents(node);
+                	if(dpv.getDoublePointValue(0) > 0)
+                		{ draw.setAngle(0); }
+                	else
+                		{ draw.setAngle(Math.PI); }
+                	nodalLoadsDrawList.add(draw);
+                }
+                if(nLFy)
+                {
+                	Draw draw = new NodalLoadDraw.FY(p3d, this.view, this.geoTransform);
+                	draw.setRepresents(node);
+                	if(dpv.getDoublePointValue(1) > 0)
+                		{ draw.setAngle(0); }
+                	else
+                		{ draw.setAngle(Math.PI); }
+                	nodalLoadsDrawList.add(draw);
+                }
+                if(nLFz)
+                {
+                	Draw draw = new NodalLoadDraw.FZ(p3d, this.view, this.geoTransform);
+                	draw.setRepresents(node);
+                	if(dpv.getDoublePointValue(2) > 0)
+                		{ draw.setAngle(0); }
+                	else
+                		{ draw.setAngle(Math.PI); }
+                	nodalLoadsDrawList.add(draw);
+                }
+                if(nLMx)
+                {
+                	Draw draw = new NodalLoadDraw.MX(p3d, this.view, this.geoTransform);
+                	draw.setRepresents(node);
+                	if(dpv.getDoublePointValue(3) > 0)
+                		{ draw.setAngle(0); }
+                	else
+                		{ draw.setAngle(Math.PI); }
+                	nodalLoadsDrawList.add(draw);
+                }
+                if(nLMy)
+                {
+                	Draw draw = new NodalLoadDraw.MY(p3d, this.view, this.geoTransform);
+                	draw.setRepresents(node);
+                	if(dpv.getDoublePointValue(4) > 0)
+                		{ draw.setAngle(0); }
+                	else
+                		{ draw.setAngle(Math.PI); }
+                	nodalLoadsDrawList.add(draw);
+                }
+                if(nLMz)
+                {
+                	Draw draw = new NodalLoadDraw.MZ(p3d, this.view, this.geoTransform);
+                	draw.setRepresents(node);
+                	if(dpv.getDoublePointValue(5) > 0)
+                		{ draw.setAngle(0); }
+                	else
+                		{ draw.setAngle(Math.PI); }
+                	nodalLoadsDrawList.add(draw);
+                }
+			} // if
+        }// While
+    }
+        
+       
+//  ****************************************************************************    
+	
+    /** Composes the nodes. */
+    private void  composeFemNodes()
+    { 
+        pointsDrawList = new ArrayList<Draw>(); 
+        
+    	FemModel femModel = this.meshModel.getFemModel();
+        ListIterator<Node> itr_vert = femModel.getNodesList().listIterator();
+        while (itr_vert.hasNext())
+        {
+        	Node node = itr_vert.next();
+        	if(!this.state.getNodeViewState().getInvisibleList().contains(node))
+        	{
+        		Point p = InquiryView.getPointTransformed(this.view,node.getPoint());
+        		int size =  this.state.getNodeViewState().getMarkSize();
+        		byte type = this.state.getNodeViewState().getMarkType();
+        		pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,node));
+        	}
+        }
+    }
+    
+//  ****************************************************************************    
+	
+    /** Composes the Framed elements. */
+    private void composeFemFrameElem()
+    {        
+    	linesDrawList = new ArrayList<Draw>();
 
+    	FemModel femModel = this.meshModel.getFemModel();
+        ListIterator<Element> itr_edge = femModel.getElementsList().listIterator();
+        while (itr_edge.hasNext())
+        {
+        	Element elem = itr_edge.next();
+        	if(!this.state.getElementViewState().getInvisibleList().contains(elem))
+        	{
+        		Point p1 = InquiryView.getPointTransformed(this.view,elem.getNode(0).getPoint());
+        		Point p2 = InquiryView.getPointTransformed(this.view,elem.getNode(1).getPoint());
+        		linesDrawList.add(new LineDraw(p1, p2, elem));  
+        	}
+        }  
+    }
+    
+//  ****************************************************************************    
+	
+    /** Composes the nodal restraints. */
+    private void composeFemRestraints()
+    {
+        restraintsDrawList = new ArrayList<Draw>();
+        
+		Draw draw;
+        FemModel femModel = this.meshModel.getFemModel();
+        ListIterator<Node> itr_node = femModel.getNodesList().listIterator();
+		while(itr_node.hasNext())
+		{
+			Node node = itr_node.next();
+			PointValues pv = node.getNodeValues(Node.RESTRAINTS);
+			if(pv!=null)
+			{
+				PointValues labels = node.getNodeValues(Node.DOF_LABELS);
+				
+				for(int j=0;j<labels.getSize();j++)
+				{
+					IPoint3d p3d = node.getPoint();
+					
+					if(labels.getStringPointValue(j).equals("Dx") && pv.getBooleanPointValue(j))
+					{
+						draw = new RestraintsDraw.DX(p3d,this.view,this.geoTransform);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+					if(labels.getStringPointValue(j).equals("Dy") && pv.getBooleanPointValue(j))
+					{
+						draw = new RestraintsDraw.DY(p3d,this.view,this.geoTransform);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+					if(labels.getStringPointValue(j).equals("Dz") && pv.getBooleanPointValue(j))
+					{
+						draw = new RestraintsDraw.DZ(p3d,this.view,this.geoTransform);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+					if(labels.getStringPointValue(j).equals("Rx") && pv.getBooleanPointValue(j))
+					{
+						draw = new RestraintsDraw.RX(p3d,this.view,this.geoTransform);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+					if(labels.getStringPointValue(j).equals("Ry") && pv.getBooleanPointValue(j))
+					{
+						draw = new RestraintsDraw.RY(p3d,this.view,this.geoTransform);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+					if(labels.getStringPointValue(j).equals("Rz") && pv.getBooleanPointValue(j))
+					{
+						draw = new RestraintsDraw.RZ(p3d,this.view,this.geoTransform);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+				}
+			}// if
+		}// while
+    }  
+    
 //  ****************************************************************************
 }// end of this class
+
+

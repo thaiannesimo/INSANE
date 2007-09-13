@@ -119,7 +119,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Menu Node
 		{"uiFem_Node", "N\u00f3"},
 		{"uiFem_Restraints", "Restri\u00e7\u00f5es..."},
-		{"uiFem_Forces", "For\u00e7as..."},
 		{"uiFem_PreDisplac", "Deslocamentos pr\u00e9-definidos..."},
 		{"uiFem_Spring", "Molas..."},
 		
@@ -129,12 +128,18 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiFem_Material", "Material..."},
 		{"uiFem_CrossSection", "Se\u00e7\u00e3o transversal..."},
 		{"uiFem_Liberations", "Libera\u00e7\u00f5es nas extremidades..."},
-		{"uiFem_ConcForces", "Cargas concentradas..."},
-		{"uiFem_DistrForces", "Cargas distribuidas..."},
 		{"uiFem_TempChanges", "Varia\u00e7\u00e3o de temperatura..."},
 		{"uiFem_PreStrains",  "Deforma\u00e7\u00f5es pr\u00e9-definidas..."},
 		{"uiFem_IniEquiNodeForces", "For\u00e7a nodal equivalente inicial..."},
 		{"uiFem_ElasticConnec", "Conec\u00e7\u00f5es el\u00e1ticas..."},
+		
+		
+		// Menu Load
+		{"uiFem_Load", "Cargas"},
+		{"uiFem_Combin", "Casos / Combina\u00e7\u00f5es..."},
+		{"uiFem_NForces", "Concentradas no N\u00f3"},
+		{"uiFem_ECForces", "Concentradas no Elemento"},
+		{"uiFem_EDForces", "Distribu\u00eddas no Elemento"},
 		
 		
 		// Menu Break
@@ -267,6 +272,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgErrorMsg", "Mensagem de Erro."},
 		{"dlgInfoMsg", "Informa\u00e7\u00e3o"},
 		{"dlgSelectMsg", "Selecione alguns elementos."},
+		{"dlgSelectNode", "Selecione alguns n\u00f3s."},
 		{"dlgSelectFace", "Selecione duas faces para criar um furo."},
 		{"dlgSelectHole", "Selecione o furo a ser removido."},
 		{"dlgExistFace", "J\u00e1 existe uma face ou furo dentro desta regi\u00e3o."},
@@ -586,6 +592,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg17", "Selecione objetos antes de aplicar o comando."},
 		{"cmdSelect_msg18", "Selecione alguns v\u00e9rtices..."},
 		{"cmdSelect_msg19", "Selecione algumas arestas..."},
+		{"cmdSelect_msg20", "Selecionar apenas V\u00e9rtice / N\u00f3"},
+		{"cmdSelect_msg21", "Selecionar apenas Aresta / Elemento de Barra"},
+		{"cmdSelect_msg22", "Selecionar apenas Face / Elemento"},
 		
 		
 		// Command New
@@ -727,7 +736,19 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdDivide_msg2", " ] partes."},
 		{"cmdDivide_msg3", " novos v\u00e9rtices foram inseridos sobre a aresta."},
 		
+//------------------------------------------------------------------------------
+//                  Commands to FEM Model
+//------------------------------------------------------------------------------
 		
+		// NodalAttributes
+		{"cmdNodalAttributes_msg1", "Definindo atributos para os n\u00f3s..."},
+		{"cmdNodalAttributes_msg2", "Algumas restri\u00e7\u00f5es foram aplicadas."},
+		{"cmdNodalAttributes_msg3", "Algumas molas foram definidas."},
+		{"cmdNodalAttributes_msg4", "Carregamento aplicado."},
+		{"cmdNodalAttributes_msg5", "Alguns deslocamentos foram impostos."},
+
+	
+//------------------------------------------------------------------------------				
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 	

@@ -43,6 +43,10 @@ import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GlobalAnalysisModelDialog;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.IntPointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** This command transform a Planar Subdivision from a Mesh Model to a FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -68,8 +72,7 @@ public class TransformToFemCommand implements Command, Cloneable {
     
 //*****************************************************************************
     
-	/** Calc the distance between tuo points */
-    
+	/** The execute method */
     public void execute()
     {
     	this.frame = (InsaneInterface)intFrame.getOwner();
@@ -86,21 +89,65 @@ public class TransformToFemCommand implements Command, Cloneable {
         	MeshPrepModel meshModel = intFrame.getController().getMeshModel();
         	PlanarSubdivision meshPlnSub = meshModel.getDataStructure().getPlanarSubdivision();
 
+        	
+        	//..................................................................        	
         	// Making a FemModel
         	femModel = new FemModel();
         	femModel.setGlobalAnalysisModel(dlg.getAnalysisModel());
         	femModel.add(dlg.getAnalysisModel());
         	
-        	// Transforming each Vertex in a Node.
+        	
+        	//..................................................................
+        	// Transforming each Vertex in a Node and initializes each one.
+        	StringPointValues dofLabels = new StringPointValues();
+        	dofLabels.addPointValue("Dx");
+        	dofLabels.addPointValue("Dy");
+        	dofLabels.addPointValue("Dz");
+        	dofLabels.addPointValue("Rx");
+        	dofLabels.addPointValue("Ry");
+        	dofLabels.addPointValue("Rz");
+        	
+        	DoublePointValues stateVar = new DoublePointValues();
+        	DoublePointValues dualVar = new DoublePointValues();
+        	BooleanPointValues restrVar = new BooleanPointValues();
+        	IntPointValues equationsVar = new IntPointValues();
+        	DoublePointValues preStateVar = new DoublePointValues();
+        	DoublePointValues preDualVar = new DoublePointValues();
+        	DoublePointValues unknowDualVar = new DoublePointValues();
+        	DoublePointValues coefC = new DoublePointValues();
+    		
+        	for(int i=0; i<dofLabels.getSize(); i++)
+    		{
+    			stateVar.addPointValue(0.0);
+    			dualVar.addPointValue(0.0);
+    			restrVar.addPointValue(false);
+    			equationsVar.addPointValue(0);
+    			preStateVar.addPointValue(0.0);
+    			preDualVar.addPointValue(0.0);
+    			unknowDualVar.addPointValue(0.0);
+    			coefC.addPointValue(0.0);
+    		}
+        	
         	for (int i=0; i<meshPlnSub.getVertexList().size(); i++)
         	{
         		Vertex v = meshPlnSub.getVertexList().get(i);
         		Node no = new Node();
-        		no.setPoint(v.getCoords());
         		no.setLabel(v.getId());
+        		no.setPoint(v.getCoords());
+        		no.setNodeValues(Node.DOF_LABELS, dofLabels);
+        		no.setNodeValues(Node.STATE_VARIABLE, stateVar);
+        		no.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+        		no.setNodeValues(Node.RESTRAINTS, restrVar);
+        		no.setNodeValues(Node.EQUATIONS, equationsVar);
+        		no.setNodeValues(Node.PRE_STATE_VARIABLE, preStateVar);
+        		no.setNodeValues(Node.PRE_DUAL_VARIABLE, preDualVar);
+        		no.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
+        		no.setNodeValues(Node.COEFFICIENTS_C, coefC);
         		femModel.add(no);
         	}
 
+        	
+        	//..................................................................
         	// Transforming each Edge in an Element.
         	for (int i=0; i<meshPlnSub.getEdgeList().size(); i++)
         	{
@@ -112,11 +159,15 @@ public class TransformToFemCommand implements Command, Cloneable {
         		elem.setAnalysisModel(femModel.getGlobalAnalysisModel());
         		femModel.add(elem);
         	}
-
+        	
+        	
+        	//..................................................................
         	// Setting the FemModel to the view/controller.
         	//intFrame.setFemModel(femModel);
         	intFrame.getController().getMeshModel().setFemModel(femModel);
         	
+        	
+        	//..................................................................        	
         	// Adding observer and updating the model
         	femModel.addObserver(intFrame);
         	try {
@@ -125,6 +176,8 @@ public class TransformToFemCommand implements Command, Cloneable {
 				e.printStackTrace();
 			}
 
+			
+        	//..................................................................			
         	// Finalizing this command.
         	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
         	state.getVertexViewState().setLabelOn(true);
