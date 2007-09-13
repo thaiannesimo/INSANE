@@ -118,6 +118,33 @@ public class L4 extends ShapeC0
 	public String getType() {
         return "L4";
     }
+
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getIntegrationPointsWeights() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Shape getLineShape() {
+		return new L4();
+	}
+
+	@Override
+	public Shape getAreaShape() {
+		return new L4();
+	}
+	
+	@Override
+	public Shape getVolumeShape() {
+		return new L4();
+	}
 	
 }
 

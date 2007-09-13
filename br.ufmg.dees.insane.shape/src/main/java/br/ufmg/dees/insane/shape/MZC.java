@@ -255,5 +255,35 @@ public class MZC extends ShapeC1 {
 			return y;
 		}
 	}
+
+	@Override
+	public Shape getAreaShape() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getIntegrationPointsWeights() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Shape getLineShape() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Shape getVolumeShape() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
 

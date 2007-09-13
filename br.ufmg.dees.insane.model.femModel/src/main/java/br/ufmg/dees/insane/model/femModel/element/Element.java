@@ -84,6 +84,12 @@ public abstract class Element implements java.io.Serializable {
 	/** The key for line dual variable (Ex.: line loads on structural analysis) of this Element.*/
 	public static String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
 	
+	/** The key for area dual variable (Ex.: surface loads on structural analysis) of this Element.*/
+	public static String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
+	
+	/** The key for volume dual variable (Ex.: body loads on structural analysis) of this Element.*/
+	public static String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
+	
 	/** The key for temperature variation of this Element.*/
 	public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";
 	

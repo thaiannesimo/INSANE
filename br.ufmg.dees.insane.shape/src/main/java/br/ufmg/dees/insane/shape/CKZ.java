@@ -231,4 +231,34 @@ public class CKZ extends ShapeC1 {
         return "CKZ";
     }
 
+	@Override
+	public Shape getAreaShape() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getIntegrationPointsWeights() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Shape getLineShape() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Shape getVolumeShape() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

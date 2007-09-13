@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
+import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 
 /**
@@ -105,6 +107,41 @@ public class L2 extends ShapeC0
 	public String getType() {
         return "L2";
     }
+
+	
+
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords() {
+		IntegrationPoint ip = new GaussPoint();
+		IMatrix ipMatrix = new IMatrix(1,2);
+		ipMatrix.setElement(0, 0,ip.getCoord(1, 0));
+		ipMatrix.setElement(0, 1,ip.getCoord(1, 1));
+		return ipMatrix;
+	}
+
+	@Override
+	public IVector getIntegrationPointsWeights() {
+		IntegrationPoint ip = new GaussPoint();
+		IVector weight = new IVector(2);
+		weight.setElement(0,ip.getWeight(1, 0));
+		weight.setElement(1,ip.getWeight(1, 1));
+		return weight;
+	}
+
+	@Override
+	public Shape getLineShape() {
+		return new L2();
+	}
+	
+	@Override
+	public Shape getAreaShape() {
+		return new L2();
+	}
+
+	@Override
+	public Shape getVolumeShape() {
+		return new L2();
+	}
 	
 }
 

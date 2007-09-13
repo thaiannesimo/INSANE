@@ -138,4 +138,31 @@ public class HermiteL2 extends ShapeC1 {
         return "HermiteL2";
     }
 
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getIntegrationPointsWeights() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Shape getLineShape() {
+		return new L2();
+	}
+
+	@Override
+	public Shape getAreaShape() {
+		return new L2();
+	}
+	
+	@Override
+	public Shape getVolumeShape() {
+		return new L2();
+	}
+
 }

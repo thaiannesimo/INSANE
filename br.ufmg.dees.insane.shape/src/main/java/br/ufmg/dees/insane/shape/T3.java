@@ -124,5 +124,32 @@ public class T3 extends ShapeC0
         return "T3";
     }
 
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getIntegrationPointsWeights() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Shape getLineShape() {
+		return new L2();
+	}
+	
+	@Override
+	public Shape getAreaShape() {
+		return new L2();
+	}
+
+	@Override
+	public Shape getVolumeShape() {
+		return new T3();
+	}
+
 }
 

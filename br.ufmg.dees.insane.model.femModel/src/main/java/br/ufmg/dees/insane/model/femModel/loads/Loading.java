@@ -47,12 +47,16 @@ public class Loading implements Serializable{
     private HashMap<Node, PointValues> nodalLoads;
     private HashMap<Element, ArrayList<PointLoad>> elmPointLoads;
     private HashMap<Element, ArrayList<ElementLoad>> elmLineLoads;
+    private HashMap<Element, ArrayList<ElementLoad>> elmAreaLoads;
+    private HashMap<Element, ArrayList<ElementLoad>> elmVolumeLoads;
     private HashMap<Element, DoublePointValues> elmThermalLoad;
     
     public Loading() {
 		this.nodalLoads = new HashMap<Node, PointValues>(2);
 		this.elmPointLoads = new HashMap<Element, ArrayList<PointLoad>>(2);
 		this.elmLineLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
+		this.elmAreaLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
+		this.elmVolumeLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
 		this.elmThermalLoad = new HashMap<Element, DoublePointValues>(2);
 	}
 
@@ -220,6 +224,102 @@ public class Loading implements Serializable{
 		}
 		list.add(value);
 		elmLineLoads.put(key, list);
+	}
+	
+	 /**
+	 * The method set the field elmAreaLoads from the parameter elmLineLoads.
+	 * @param elmPointLoads  The elmAreaLoads to set.
+	 */
+	public void setElmAreaLoads(HashMap<Element, ArrayList<ElementLoad>> elmAreaLoads) {
+		this.elmAreaLoads = elmAreaLoads;
+	}
+    
+    /** Returns the element Area loads list.
+     * @param key An element.
+     * @return The corresponding Area loads list.
+     */
+    public ArrayList<ElementLoad> getElmAreaLoad(Element key) {
+        return elmAreaLoads.get(key);
+    }
+    
+    /** Returns true if the elmAreaLoads has the element as key.
+     * @param key An element.
+     * @return True if the map has the element as key.
+     */
+    public boolean elmAreaLoadContainsKey(Element key) {
+        return elmAreaLoads.containsKey(key);
+    }
+    
+    /** Sets an ArrayList of ElementLoad at a key of elmValues.
+     * @param key An element.
+     * @param pv The ArrayList of ElementLoad to set.
+     */
+    public void setElmAreaLoad(Element key, ArrayList<ElementLoad> obj) {
+        this.elmAreaLoads.put(key, obj);
+    }
+    
+    /**
+	 * This method adds an object to an ArrayList stored in the HashMap ElementValues.
+	 * @param key The key corresponding to the ArrayList in ElementValues.
+	 * @param value The object to be added to the ArrayList.
+	 */
+	public void addAreaLoad(Element key, ElementLoad value) {
+		ArrayList<ElementLoad> list;
+		if (elmAreaLoads.containsKey(key)) {
+			list = (ArrayList<ElementLoad>)elmAreaLoads.get(key);
+		} else {
+			list = new ArrayList<ElementLoad>();
+		}
+		list.add(value);
+		elmAreaLoads.put(key, list);
+	}
+	
+	 /**
+	 * The method set the field elmVolumeLoads from the parameter elmVolumeLoads.
+	 * @param elmPointLoads  The elmVolumeLoads to set.
+	 */
+	public void setElmVolumeLoads(HashMap<Element, ArrayList<ElementLoad>> elmVolumeLoads) {
+		this.elmVolumeLoads = elmVolumeLoads;
+	}
+    
+    /** Returns the element Volume loads list.
+     * @param key An element.
+     * @return The corresponding Volume loads list.
+     */
+    public ArrayList<ElementLoad> getElmVolumeLoad(Element key) {
+        return elmVolumeLoads.get(key);
+    }
+    
+    /** Returns true if the elmVolumeLoads has the element as key.
+     * @param key An element.
+     * @return True if the map has the element as key.
+     */
+    public boolean elmVolumeLoadContainsKey(Element key) {
+        return elmVolumeLoads.containsKey(key);
+    }
+    
+    /** Sets an ArrayList of ElementLoad at a key of elmValues.
+     * @param key An element.
+     * @param pv The ArrayList of ElementLoad to set.
+     */
+    public void setElmVolumeLoad(Element key, ArrayList<ElementLoad> obj) {
+        this.elmVolumeLoads.put(key, obj);
+    }
+    
+    /**
+	 * This method adds an object to an ArrayList stored in the HashMap ElementValues.
+	 * @param key The key corresponding to the ArrayList in ElementValues.
+	 * @param value The object to be added to the ArrayList.
+	 */
+	public void addVolumeLoad(Element key, ElementLoad value) {
+		ArrayList<ElementLoad> list;
+		if (elmVolumeLoads.containsKey(key)) {
+			list = (ArrayList<ElementLoad>)elmVolumeLoads.get(key);
+		} else {
+			list = new ArrayList<ElementLoad>();
+		}
+		list.add(value);
+		elmVolumeLoads.put(key, list);
 	}
 	
 	/**
