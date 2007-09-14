@@ -204,7 +204,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiSelectAllBarElem", "All frame elements"},
 		{"uiSelectAllParElem", "All parametric elements."},
 		{"uiSelectAll", "Select all"},
-		{"uiUnselectAll", "Unselect all"},
+		{"uiUnselectAll", "Remove Selection"},
 		
 		// Menu View
 		{"uiMnuView", "View"},
@@ -234,6 +234,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		// ToolBars
 		{"uiFileToolBar", "File"},
+		{"uiSelectToolBar", "Selection"},
 		{"uiZoomToolBar", "Zoom"},
 		{"uiViewToolBar", "View"},
 		{"uiDrawToolBar", "Draw"},

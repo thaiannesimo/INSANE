@@ -96,9 +96,6 @@ public class SelectObjsCommand implements Command {
             Point p = intFrame.getView().getDrawingArea().getViewPoint();
             controller.select(p);
             
-            // {"cmdSelect_msg0", "[ Botão Direito = seleção por janela ]"},
-    		// {"cmdSelect_msg13", "Selecione objetos:  "},
-    		// {"cmdSelect_msg14", " selecionado(s)"},
             String msg = controller.getSelection().size() + bundle.getString("cmdSelect_msg14");
             frame.getStatusBar().addText(bundle.getString("cmdSelect_msg13") + msg + "  " + bundle.getString("cmdSelect_msg0"));
             

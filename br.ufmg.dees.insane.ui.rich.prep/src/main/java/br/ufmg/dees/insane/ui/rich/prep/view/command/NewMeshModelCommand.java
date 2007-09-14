@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -103,7 +102,7 @@ public class NewMeshModelCommand implements Command {
 		PlanarSubdivision newPlnSub = new PlanarSubdivision();
 		LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
 		LinkedList<Edge> edgeList = new LinkedList<Edge>();
-		LinkedList<Face> faceList = new LinkedList<Face>();
+		//LinkedList<Face> faceList = new LinkedList<Face>();
 		
 		// Copy the vertex list.
 		for (int i=0; i<oldPlnSub.getVertexList().size(); i++)
@@ -132,7 +131,7 @@ public class NewMeshModelCommand implements Command {
 //			Face newFace = (Face)oldFace.clone();
 //			faceList.add(newFace);
 //		}
-		newPlnSub.setFaceList(faceList);		
+//		newPlnSub.setFaceList(faceList);		
 		
 		return newPlnSub;
 	}

@@ -297,6 +297,14 @@ public class MeshViewState extends ViewState implements Serializable {
 	public void setAxisAtBaricenter(Boolean axisAtBaricenter) {
 		this.axisAtBaricenter = axisAtBaricenter;
 	}
+	
+	/** Sets the variable isSelectable to Vertex, Edges and Faces. */
+	public void setElementsSelectable(boolean value)
+	{
+		this.getVertexViewState().setSelectable(value);
+		this.getEdgeViewState().setSelectable(value);
+		this.getFaceViewState().setSelectable(value);
+	}
 
 //  ****************************************************************************    
 }   // end of this class

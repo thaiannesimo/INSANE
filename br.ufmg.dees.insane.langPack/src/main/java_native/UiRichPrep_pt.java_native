@@ -205,7 +205,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiSelectAllBarElem", "Todos os elem. de barra"},
 		{"uiSelectAllParElem", "Todos os elem. paramétricos"},
 		{"uiSelectAll", "Todos os elementos"},
-		{"uiUnselectAll", "Desmarcar todos"},
+		{"uiUnselectAll", "Remove seleção"},
 		
 		
 		// Menu View
@@ -236,6 +236,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// ToolBars
 		{"uiFileToolBar", "Arquivo"},
+		{"uiSelectToolBar", "Seleção"},
 		{"uiZoomToolBar", "Ampliar"},
 		{"uiViewToolBar", "Vista"},
 		{"uiDrawToolBar", "Desenho"},
