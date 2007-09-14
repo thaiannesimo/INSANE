@@ -352,7 +352,7 @@ public class PlaneStrain extends Plane implements Serializable{
      */
     @Override
 	public String[] getInternalVariablesLabels(){
-    	 String[] Dlabels = {"EpsilonXX", "EpsilonYY", "GamaXY", "EpsilonZZ"};
+    	 String[] Dlabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz"};
          return Dlabels;
     }
 
@@ -361,7 +361,7 @@ public class PlaneStrain extends Plane implements Serializable{
      */
     @Override
 	public String[] getDualInternalVariablesLabels(){
-    	String[] Dlabels = {"SigmaXX", "SigmaYY", "TauXY", "SigmaZZ"};
+    	String[] Dlabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz"};
         return Dlabels;
     }
 	

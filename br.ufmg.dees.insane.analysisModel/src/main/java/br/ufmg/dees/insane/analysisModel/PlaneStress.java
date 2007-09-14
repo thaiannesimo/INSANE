@@ -333,7 +333,7 @@ public class PlaneStress extends Plane implements Serializable{
      */
     @Override
 	public String[] getInternalVariablesLabels(){
-    	 String[] Dlabels = {"EpsilonXX", "EpsilonYY", "GamaXY"};
+    	 String[] Dlabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy"};
          return Dlabels;
     }
 
@@ -342,7 +342,7 @@ public class PlaneStress extends Plane implements Serializable{
      */
     @Override
 	public String[] getDualInternalVariablesLabels(){
-    	String[] Dlabels = {"SigmaXX", "SigmaYY", "TauXY"};
+    	String[] Dlabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
         return Dlabels;
     }
 
