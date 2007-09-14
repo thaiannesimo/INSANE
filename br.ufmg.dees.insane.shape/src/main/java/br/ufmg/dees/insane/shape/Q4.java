@@ -27,6 +27,9 @@ package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.numericalIntegration.AreaGaussPoint;
+import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
+import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 
 /**
@@ -140,14 +143,30 @@ public class Q4 extends ShapeC0
 
 	@Override
 	public IMatrix getIntegrationPointsNaturalCoords() {
-		// TODO Auto-generated method stub
-		return null;
+		IntegrationPoint ip = new GaussPoint();
+		IMatrix ipMatrix = new IMatrix(2,4);
+		ipMatrix.setElement(0, 0,ip.getCoord(1, 0));
+		ipMatrix.setElement(0, 1,ip.getCoord(1, 1));
+		ipMatrix.setElement(0, 2,ip.getCoord(1, 0));
+		ipMatrix.setElement(0, 3,ip.getCoord(1, 1));
+		
+		ipMatrix.setElement(1, 0,ip.getCoord(1, 0));
+		ipMatrix.setElement(1, 1,ip.getCoord(1, 0));
+		ipMatrix.setElement(1, 2,ip.getCoord(1, 1));
+		ipMatrix.setElement(1, 3,ip.getCoord(1, 1));
+		
+		return ipMatrix;
 	}
 
 	@Override
 	public IVector getIntegrationPointsWeights() {
-		// TODO Auto-generated method stub
-		return null;
+		IntegrationPoint ip = new GaussPoint();
+		IVector weight = new IVector(4);
+		weight.setElement(0,ip.getWeight(1, 0)*ip.getWeight(1, 0));
+		weight.setElement(1,ip.getWeight(1, 1)*ip.getWeight(1, 0));
+		weight.setElement(2,ip.getWeight(1, 0)*ip.getWeight(1, 1));
+		weight.setElement(3,ip.getWeight(1, 1)*ip.getWeight(1, 1));
+		return weight;
 	}
 
 	@Override
@@ -157,7 +176,7 @@ public class Q4 extends ShapeC0
 	
 	@Override
 	public Shape getAreaShape() {
-		return new L2();
+		return new Q4();
 	}
 
 	@Override

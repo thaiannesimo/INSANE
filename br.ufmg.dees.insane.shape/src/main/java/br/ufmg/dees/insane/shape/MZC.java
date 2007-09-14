@@ -257,12 +257,6 @@ public class MZC extends ShapeC1 {
 	}
 
 	@Override
-	public Shape getAreaShape() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public IMatrix getIntegrationPointsNaturalCoords() {
 		// TODO Auto-generated method stub
 		return null;
@@ -276,14 +270,17 @@ public class MZC extends ShapeC1 {
 
 	@Override
 	public Shape getLineShape() {
-		// TODO Auto-generated method stub
-		return null;
+		return new L2();
+	}
+	
+	@Override
+	public Shape getAreaShape() {
+		return new Q4();
 	}
 
 	@Override
 	public Shape getVolumeShape() {
-		// TODO Auto-generated method stub
-		return null;
+		return new Q4();
 	}
 }
 

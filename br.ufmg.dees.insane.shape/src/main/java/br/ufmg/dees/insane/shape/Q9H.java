@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
+import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 
 /**
@@ -233,16 +235,48 @@ public class Q9H extends ShapeC0 {
         return "Q9H";
     }
 
-	@Override
+    @Override
 	public IMatrix getIntegrationPointsNaturalCoords() {
-		// TODO Auto-generated method stub
-		return null;
+		IntegrationPoint ip = new GaussPoint();
+		IMatrix ipMatrix = new IMatrix(2,9);
+		
+		ipMatrix.setElement(0, 0,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 1,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 2,ip.getCoord(2, 2));
+		ipMatrix.setElement(0, 3,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 4,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 5,ip.getCoord(2, 2));
+		ipMatrix.setElement(0, 6,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 7,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 8,ip.getCoord(2, 2));
+		
+		ipMatrix.setElement(1, 0,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 1,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 2,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 3,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 4,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 5,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 6,ip.getCoord(2, 2));
+		ipMatrix.setElement(1, 7,ip.getCoord(2, 2));
+		ipMatrix.setElement(1, 8,ip.getCoord(2, 2));
+		
+		return ipMatrix;
 	}
 
-	@Override
+    @Override
 	public IVector getIntegrationPointsWeights() {
-		// TODO Auto-generated method stub
-		return null;
+		IntegrationPoint ip = new GaussPoint();
+		IVector weight = new IVector(9);
+		weight.setElement(0,ip.getWeight(2, 0)*ip.getWeight(2, 0));
+		weight.setElement(1,ip.getWeight(2, 1)*ip.getWeight(2, 0));
+		weight.setElement(2,ip.getWeight(2, 2)*ip.getWeight(2, 0));
+		weight.setElement(3,ip.getWeight(2, 0)*ip.getWeight(2, 1));
+		weight.setElement(4,ip.getWeight(2, 1)*ip.getWeight(2, 1));
+		weight.setElement(5,ip.getWeight(2, 2)*ip.getWeight(2, 1));
+		weight.setElement(6,ip.getWeight(2, 0)*ip.getWeight(2, 2));
+		weight.setElement(7,ip.getWeight(2, 1)*ip.getWeight(2, 2));
+		weight.setElement(8,ip.getWeight(2, 2)*ip.getWeight(2, 2));
+		return weight;
 	}
 
 	@Override
@@ -252,7 +286,7 @@ public class Q9H extends ShapeC0 {
 	
 	@Override
 	public Shape getAreaShape() {
-		return new L3();
+		return new Q9();
 	}
 
 	@Override

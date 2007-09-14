@@ -171,7 +171,7 @@ public class T6 extends ShapeC0
 	
 	@Override
 	public Shape getAreaShape() {
-		return new L3();
+		return new T6();
 	}
 
 	@Override

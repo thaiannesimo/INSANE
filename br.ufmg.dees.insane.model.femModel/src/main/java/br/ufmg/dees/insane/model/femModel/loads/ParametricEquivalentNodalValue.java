@@ -33,7 +33,8 @@ import br.ufmg.dees.insane.util.IVector;
 
 public abstract class ParametricEquivalentNodalValue {
 
-	protected Shape shape;
+	protected Shape geometricShape;
+	protected Shape stateVariableShape;
 	protected ElementLoad elmLoad;
 
 	public IMatrix getEquivalentNodalValues() {
@@ -41,25 +42,27 @@ public abstract class ParametricEquivalentNodalValue {
 		PointLoad pf;
 		int nNos = this.elmLoad.getPointLoadsList().size();
 		double L;
-		IVector n;
+		IVector gs;
+		IVector svs;
 		int ngdl = this.elmLoad.getPointLoadsList().get(0).getSize();
 		IMatrix ftip = new IMatrix(nNos,ngdl);
 		ftip.setZero();
 		IMatrix ft = new IMatrix(nNos,ngdl);
 		ft.setZero();
 
-		IMatrix integrationPointsNaturalCoords = (IMatrix)this.shape.getIntegrationPointsNaturalCoords(); 
-		IVector integrationPointsWeights = (IVector)this.shape.getIntegrationPointsWeights(); 
+		IMatrix integrationPointsNaturalCoords = (IMatrix)this.geometricShape.getIntegrationPointsNaturalCoords(); 
+		IVector integrationPointsWeights = (IVector)this.geometricShape.getIntegrationPointsWeights(); 
 		
 		for(int c = 0; c <integrationPointsNaturalCoords.getNumCol();c++){
 			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(c).toDoubleArray();
 
 			L = this.getTransformationFactor(naturalCoords);
-			n = (this.getShape()).getShapeFunction(naturalCoords,null);
+			gs = (this.getGeometricShape()).getShapeFunction(naturalCoords,null);
+			svs = (this.getStateVariableShape()).getShapeFunction(naturalCoords,null);
 			for(int i = 0; i < ngdl; i++) // para todos os graus de liberdade
 			{
 				IVector tNi = new IVector(nNos);//para um grau de liberdade i, armazena os valores de todos os pointforces
-				IVector fti = new IVector(n);//instancia fti, fazendo fti = n
+				IVector fti = new IVector(svs);//instancia fti, fazendo fti = n
 
 				ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
 				int k = 0;
@@ -69,7 +72,7 @@ public abstract class ParametricEquivalentNodalValue {
 					tNi.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));// percorre a lista de pointforces e coloca na posicao k de tNi a forca correspondente ao grau de liberdade i
 					k++;
 				}
-				double nTNi = n.dot(tNi);//produto escalar n*tNi
+				double nTNi = gs.dot(tNi);//produto escalar n*tNi
 				fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)));// produto: (fti = n) * nTNi * peso do ponto de gauss * L
 				ftip.setColumn(i, fti);//cada coluna de ftip representa a contribuicao do grau de liberdade i de um ponto de gauss
 			}
@@ -92,15 +95,15 @@ public abstract class ParametricEquivalentNodalValue {
 	 * The method return the shape function of this parametric equivalent node value.
 	 * @return shape The shape function of this parametric equivalent node value.
 	 */
-	public Shape getShape() {
-		return shape;
+	public Shape getGeometricShape() {
+		return geometricShape;
 	}
 
 	/**
 	 * @param shape The shape to set.
 	 */
-	public void setShape(Shape shape) {
-		this.shape = shape;
+	public void setGeometricShape(Shape shape) {
+		this.geometricShape = shape;
 	}
 
 	/**
@@ -116,6 +119,14 @@ public abstract class ParametricEquivalentNodalValue {
 	 */
 	public void setElmLoads(ElementLoad elmLoad) {
 		this.elmLoad = elmLoad;
+	}
+
+	public Shape getStateVariableShape() {
+		return stateVariableShape;
+	}
+
+	public void setStateVariableShape(Shape stateVariableShape) {
+		this.stateVariableShape = stateVariableShape;
 	}
 
 }

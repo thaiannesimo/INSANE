@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
+import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 
 /**
@@ -334,16 +336,130 @@ public class H20 extends ShapeC0
         return "H20";
     }
 
-	@Override
+    @Override
 	public IMatrix getIntegrationPointsNaturalCoords() {
-		// TODO Auto-generated method stub
-		return null;
+		IntegrationPoint ip = new GaussPoint();
+		IMatrix ipMatrix = new IMatrix(3,27);
+
+		ipMatrix.setElement(0, 0,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 1,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 2,ip.getCoord(2, 2));
+		ipMatrix.setElement(0, 3,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 4,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 5,ip.getCoord(2, 2));
+		ipMatrix.setElement(0, 6,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 7,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 8,ip.getCoord(2, 2));
+		ipMatrix.setElement(0, 9,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 10,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 11,ip.getCoord(2, 2));
+		ipMatrix.setElement(0, 12,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 13,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 14,ip.getCoord(2, 2));
+		ipMatrix.setElement(0, 15,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 16,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 17,ip.getCoord(2, 2));
+		ipMatrix.setElement(0, 18,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 19,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 20,ip.getCoord(2, 2));
+		ipMatrix.setElement(0, 21,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 22,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 23,ip.getCoord(2, 2));
+		ipMatrix.setElement(0, 24,ip.getCoord(2, 0));
+		ipMatrix.setElement(0, 25,ip.getCoord(2, 1));
+		ipMatrix.setElement(0, 26,ip.getCoord(2, 2));
+		
+		ipMatrix.setElement(1, 0,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 1,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 2,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 3,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 4,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 5,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 6,ip.getCoord(2, 2));
+		ipMatrix.setElement(1, 7,ip.getCoord(2, 2));
+		ipMatrix.setElement(1, 8,ip.getCoord(2, 2));
+		ipMatrix.setElement(1, 9,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 10,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 11,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 12,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 13,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 14,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 15,ip.getCoord(2, 2));
+		ipMatrix.setElement(1, 16,ip.getCoord(2, 2));
+		ipMatrix.setElement(1, 17,ip.getCoord(2, 2));
+		ipMatrix.setElement(1, 18,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 19,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 20,ip.getCoord(2, 0));
+		ipMatrix.setElement(1, 21,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 22,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 23,ip.getCoord(2, 1));
+		ipMatrix.setElement(1, 24,ip.getCoord(2, 2));
+		ipMatrix.setElement(1, 25,ip.getCoord(2, 2));
+		ipMatrix.setElement(1, 26,ip.getCoord(2, 2));
+		
+		ipMatrix.setElement(2, 0,ip.getCoord(2, 0));
+		ipMatrix.setElement(2, 1,ip.getCoord(2, 0));
+		ipMatrix.setElement(2, 2,ip.getCoord(2, 0));
+		ipMatrix.setElement(2, 3,ip.getCoord(2, 0));
+		ipMatrix.setElement(2, 4,ip.getCoord(2, 0));
+		ipMatrix.setElement(2, 5,ip.getCoord(2, 0));
+		ipMatrix.setElement(2, 6,ip.getCoord(2, 0));
+		ipMatrix.setElement(2, 7,ip.getCoord(2, 0));
+		ipMatrix.setElement(2, 8,ip.getCoord(2, 0));
+		ipMatrix.setElement(2, 9,ip.getCoord(2, 1));
+		ipMatrix.setElement(2, 10,ip.getCoord(2, 1));
+		ipMatrix.setElement(2, 11,ip.getCoord(2, 1));
+		ipMatrix.setElement(2, 12,ip.getCoord(2, 1));
+		ipMatrix.setElement(2, 13,ip.getCoord(2, 1));
+		ipMatrix.setElement(2, 14,ip.getCoord(2, 1));
+		ipMatrix.setElement(2, 15,ip.getCoord(2, 1));
+		ipMatrix.setElement(2, 16,ip.getCoord(2, 1));
+		ipMatrix.setElement(2, 17,ip.getCoord(2, 1));
+		ipMatrix.setElement(2, 18,ip.getCoord(2, 2));
+		ipMatrix.setElement(2, 19,ip.getCoord(2, 2));
+		ipMatrix.setElement(2, 20,ip.getCoord(2, 2));
+		ipMatrix.setElement(2, 21,ip.getCoord(2, 2));
+		ipMatrix.setElement(2, 22,ip.getCoord(2, 2));
+		ipMatrix.setElement(2, 23,ip.getCoord(2, 2));
+		ipMatrix.setElement(2, 24,ip.getCoord(2, 2));
+		ipMatrix.setElement(2, 25,ip.getCoord(2, 2));
+		ipMatrix.setElement(2, 26,ip.getCoord(2, 2));
+
+		return ipMatrix;
 	}
 
 	@Override
 	public IVector getIntegrationPointsWeights() {
-		// TODO Auto-generated method stub
-		return null;
+		IntegrationPoint ip = new GaussPoint();
+		IVector weight = new IVector(27);
+		weight.setElement(0,ip.getWeight(2, 0)*ip.getWeight(2, 0)*ip.getWeight(2, 0));
+		weight.setElement(1,ip.getWeight(2, 1)*ip.getWeight(2, 0)*ip.getWeight(2, 0));
+		weight.setElement(2,ip.getWeight(2, 2)*ip.getWeight(2, 0)*ip.getWeight(2, 0));
+		weight.setElement(3,ip.getWeight(2, 0)*ip.getWeight(2, 1)*ip.getWeight(2, 0));
+		weight.setElement(4,ip.getWeight(2, 1)*ip.getWeight(2, 1)*ip.getWeight(2, 0));
+		weight.setElement(5,ip.getWeight(2, 2)*ip.getWeight(2, 1)*ip.getWeight(2, 0));
+		weight.setElement(6,ip.getWeight(2, 0)*ip.getWeight(2, 2)*ip.getWeight(2, 0));
+		weight.setElement(7,ip.getWeight(2, 1)*ip.getWeight(2, 2)*ip.getWeight(2, 0));
+		weight.setElement(8,ip.getWeight(2, 2)*ip.getWeight(2, 2)*ip.getWeight(2, 0));
+		weight.setElement(9,ip.getWeight(2, 0)*ip.getWeight(2, 0)*ip.getWeight(2, 1));
+		weight.setElement(10,ip.getWeight(2, 1)*ip.getWeight(2, 0)*ip.getWeight(2, 1));
+		weight.setElement(11,ip.getWeight(2, 2)*ip.getWeight(2, 0)*ip.getWeight(2, 1));
+		weight.setElement(12,ip.getWeight(2, 0)*ip.getWeight(2, 1)*ip.getWeight(2, 1));
+		weight.setElement(13,ip.getWeight(2, 1)*ip.getWeight(2, 1)*ip.getWeight(2, 1));
+		weight.setElement(14,ip.getWeight(2, 2)*ip.getWeight(2, 1)*ip.getWeight(2, 1));
+		weight.setElement(15,ip.getWeight(2, 0)*ip.getWeight(2, 2)*ip.getWeight(2, 1));
+		weight.setElement(16,ip.getWeight(2, 1)*ip.getWeight(2, 2)*ip.getWeight(2, 1));
+		weight.setElement(17,ip.getWeight(2, 2)*ip.getWeight(2, 2)*ip.getWeight(2, 1));
+		weight.setElement(18,ip.getWeight(2, 0)*ip.getWeight(2, 0)*ip.getWeight(2, 2));
+		weight.setElement(19,ip.getWeight(2, 1)*ip.getWeight(2, 0)*ip.getWeight(2, 2));
+		weight.setElement(20,ip.getWeight(2, 2)*ip.getWeight(2, 0)*ip.getWeight(2, 2));
+		weight.setElement(21,ip.getWeight(2, 0)*ip.getWeight(2, 1)*ip.getWeight(2, 2));
+		weight.setElement(22,ip.getWeight(2, 1)*ip.getWeight(2, 1)*ip.getWeight(2, 2));
+		weight.setElement(23,ip.getWeight(2, 2)*ip.getWeight(2, 1)*ip.getWeight(2, 2));
+		weight.setElement(24,ip.getWeight(2, 0)*ip.getWeight(2, 2)*ip.getWeight(2, 2));
+		weight.setElement(25,ip.getWeight(2, 1)*ip.getWeight(2, 2)*ip.getWeight(2, 2));
+		weight.setElement(26,ip.getWeight(2, 2)*ip.getWeight(2, 2)*ip.getWeight(2, 2));
+		return weight;
 	}
 
 	@Override

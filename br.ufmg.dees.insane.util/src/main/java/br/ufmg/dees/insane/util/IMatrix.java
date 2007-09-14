@@ -732,7 +732,7 @@ public class IMatrix implements Serializable, Cloneable {
 			this.matrix[i][col] = vector.getElement(i);
 		}
 	}
-
+	
 	/**
 	 * Modifies the value at the specified row and column of this matrix.
 	 * @param row the row number to be modified (zero indexed)

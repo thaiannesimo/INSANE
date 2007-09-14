@@ -232,12 +232,6 @@ public class CKZ extends ShapeC1 {
     }
 
 	@Override
-	public Shape getAreaShape() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public IMatrix getIntegrationPointsNaturalCoords() {
 		// TODO Auto-generated method stub
 		return null;
@@ -251,14 +245,17 @@ public class CKZ extends ShapeC1 {
 
 	@Override
 	public Shape getLineShape() {
-		// TODO Auto-generated method stub
-		return null;
+		return new L2();
 	}
 
 	@Override
+	public Shape getAreaShape() {
+		return new T3();
+	}
+	
+	@Override
 	public Shape getVolumeShape() {
-		// TODO Auto-generated method stub
-		return null;
+		return new T3();
 	}
 
 }

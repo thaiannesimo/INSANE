@@ -33,7 +33,8 @@ import br.ufmg.dees.insane.util.IMatrix;
 public class ParametricVolumeEquivalentNodalValue extends ParametricEquivalentNodalValue{
 
 	public ParametricVolumeEquivalentNodalValue(Shape shape) {
-		this.shape = shape.getVolumeShape();
+		this.geometricShape = shape.getVolumeShape();
+		this.stateVariableShape = shape;
 	}
 
 	/** Return the transformation factor to the natural system and cartesian system.
@@ -59,7 +60,7 @@ public class ParametricVolumeEquivalentNodalValue extends ParametricEquivalentNo
 			cN.setElement(i,2,((pf.getCoord()).z));
 			i++;
 		}
-		dL = (this.getShape()).getDerivedShapeFunction(naturalCoords,null);
+		dL = (this.getGeometricShape()).getDerivedShapeFunction(naturalCoords,null);
 		jacob.mul(dL,cN);
 		
 		return (jacob.determinantLU());

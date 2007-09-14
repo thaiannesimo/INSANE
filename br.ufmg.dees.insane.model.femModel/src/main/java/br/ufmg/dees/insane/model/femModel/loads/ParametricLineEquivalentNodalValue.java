@@ -34,7 +34,8 @@ import br.ufmg.dees.insane.util.IVector;
 public class ParametricLineEquivalentNodalValue extends ParametricEquivalentNodalValue{
 
 	public ParametricLineEquivalentNodalValue(Shape shape) {
-		this.shape = shape.getLineShape();
+		this.geometricShape = shape.getLineShape();
+		this.stateVariableShape = shape;
 	}
 
 	/** Return the transformation factor to the natural system and cartesian system.
@@ -52,7 +53,7 @@ public class ParametricLineEquivalentNodalValue extends ParametricEquivalentNoda
 		IVector z = new IVector(this.elmLoad.getPointLoadsList().size());
 
 		n.zero();
-		aux = (this.getShape()).getDerivedShapeFunction(naturalCoords, null);
+		aux = (this.getGeometricShape()).getDerivedShapeFunction(naturalCoords, null);
 		aux.getRow(0,n);
 		ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
 		int i = 0;

@@ -203,7 +203,7 @@ public class T10 extends ShapeC0
 	
 	@Override
 	public Shape getAreaShape() {
-		return new L4();
+		return new T10();
 	}
 
 	@Override

@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
+import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 
 /**
@@ -119,16 +121,26 @@ public class L4 extends ShapeC0
         return "L4";
     }
 
-	@Override
+    @Override
 	public IMatrix getIntegrationPointsNaturalCoords() {
-		// TODO Auto-generated method stub
-		return null;
+		IntegrationPoint ip = new GaussPoint();
+		IMatrix ipMatrix = new IMatrix(1,4);
+		ipMatrix.setElement(0, 0,ip.getCoord(3,0));
+		ipMatrix.setElement(0, 1,ip.getCoord(3,1));
+		ipMatrix.setElement(0, 2,ip.getCoord(3,2));
+		ipMatrix.setElement(0, 3,ip.getCoord(3,3));
+		return ipMatrix;
 	}
 
 	@Override
 	public IVector getIntegrationPointsWeights() {
-		// TODO Auto-generated method stub
-		return null;
+		IntegrationPoint ip = new GaussPoint();
+		IVector weight = new IVector(4);
+		weight.setElement(0,ip.getWeight(3,0));
+		weight.setElement(1,ip.getWeight(3,1));
+		weight.setElement(2,ip.getWeight(3,2));
+		weight.setElement(3,ip.getWeight(3,3));
+		return weight;
 	}
 
 	@Override

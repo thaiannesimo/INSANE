@@ -108,8 +108,6 @@ public class L2 extends ShapeC0
         return "L2";
     }
 
-	
-
 	@Override
 	public IMatrix getIntegrationPointsNaturalCoords() {
 		IntegrationPoint ip = new GaussPoint();
