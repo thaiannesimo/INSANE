@@ -30,13 +30,66 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
- * A class representing Material.<p>
+ * A class representing Material.
  *
- * @author Marcos Fonseca, Jamile Fuina
- * @since 04/05/2005
+ * @author Marcos Fonseca, Jamile Fuina, Flavio Fonseca
+ * @since 04/05/2005, last modified September 2007
  */
 public interface Material {
+	
+	/* The keys for the map */
+	
+	/** The modulus of elasticity11 of this Material.*/
+	public static final String ELASTICITY = "ELASTICITY";
+	
+	/** The modulus of elasticity2 of this Material.*/
+	public static final String ELASTICITY22 = "ELASTICITY22";
+	
+	/** The modulus of elasticity33 of this Material.*/
+	public static final String ELASTICITY33 = "ELASTICITY33";
+	
+	/** The modulus of Poisson of this Material.*/
+	public static final String POISSON = "POISSON";
+	
+	/** The modulus of Poisson12 of this Material.*/
+	public static final String POISSON12 = "POISSON12";
+	
+	/** The modulus of Poisson13 of this Material.*/
+	public static final String POISSON13 = "POISSON13";
+	
+	/** The modulus of Poisson21 of this Material.*/
+	public static final String POISSON21 = "POISSON21";
+	
+	/** The modulus of Poisson23 of this Material.*/
+	public static final String POISSON23 = "POISSON23";
+	
+	/** The modulus of Poisson31 of this Material.*/
+	public static final String POISSON31 = "POISSON31";
+	
+	/** The modulus of Poisson32 of this Material.*/
+	public static final String POISSON32 = "POISSON32";
+	
+	/** The coefficient of thermal expansion of this Material. */
+	public static final String THERMAL_COEFF = "THERMAL_COEFF";
+	
+	/** The shear correction coefficient of this Material. */
+    public static final String SHEAR_FACTOR = "SHEAR_FACTOR";
+    
+    /** The shear modulus of this Material.*/
+	public static final String SHEAR_MODULUS = "SHEAR_MODULUS";
 
+	/** The yielding stress of this Material.*/
+	public static final String YIELDING = "YIELDING";
+	
+	/** The density of this Material.*/
+	public static final String DENSITY = "DENSITY";
+	
+	/** The First Rayleigh Coefficient of this Material.*/
+	public static final String RAYLEIGH1 = "RAYLEIGH1";
+	
+	/** The Second Rayleigh Coefficient of this Material.*/
+	public static final String RAYLEIGH2 = "RAYLEIGH2";
+	
 	/** Returns the label of this Material.
 	 * @return a The label of this Material.
 	 */

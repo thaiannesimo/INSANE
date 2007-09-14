@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.material.BiLinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
@@ -141,7 +141,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 		if (!(mat instanceof LinearElasticIsotropic || 
 				mat instanceof LinearElasticOrthotropic ||
 				mat instanceof LinearPlasticIsotropic ||
-				mat instanceof BiLinearPlasticIsotropic ||
+				mat instanceof BilinearPlasticIsotropic ||
 				mat instanceof VonMises ||
 				mat instanceof ConcreteIzzudin2002 ||
 				mat instanceof ConcreteSun1993 ||

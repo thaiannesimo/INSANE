@@ -105,8 +105,6 @@
         <xs:complexType>
             <xs:all>
                 <xs:element minOccurs="0" ref="Elasticity"/>
-                <xs:element minOccurs="0" ref="Elasticity2"/>
-                <xs:element minOccurs="0" ref="Elasticity11"/>
 				<xs:element minOccurs="0" ref="Elasticity22"/>
 				<xs:element minOccurs="0" ref="Elasticity33"/>
                 <xs:element minOccurs="0" ref="Poisson"/>
@@ -139,8 +137,6 @@
         </xs:complexType>
     </xs:element>
     <xs:element name="Elasticity" type="xs:double"/>
-    <xs:element name="Elasticity2" type="xs:double"/>
-    <xs:element name="Elasticity11" type="xs:double"/>
     <xs:element name="Elasticity22" type="xs:double"/>
 	<xs:element name="Elasticity33" type="xs:double"/>
 	<xs:element name="Poisson" type="xs:double"/>

@@ -93,7 +93,8 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstMod
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.BiLinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
@@ -104,6 +105,7 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.PolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
@@ -191,7 +193,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
  *@author     Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara 
- *@since      September 2003, last modified August 2007 
+ *@since      September 2003, last modified September 2007 
  */
 public class PersistenceAsXML implements Persistence, Observer {
 
@@ -808,8 +810,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("LinearPlasticIsotropic")) {
 							mat = new LinearPlasticIsotropic();
 						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("BiLinearPlasticIsotropic")) {
-							mat = new BiLinearPlasticIsotropic();
+						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("BilinearPlasticIsotropic")) {
+							mat = new BilinearPlasticIsotropic();
 						}
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("ConcreteNB1")) {
 							mat = new ConcreteNB1();
@@ -839,175 +841,163 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Elasticity"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("ELASTICITY", Double.parseDouble(text));
+							mat.setMaterialValues(Material.ELASTICITY, Double.parseDouble(text));
 						}
-						// Read "<Elasticity2 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Elasticity2"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues("ELASTICITY2", Double.parseDouble(text));
-						}
-						//	Read "<Elasticity11 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Elasticity11"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues("ELASTICITY11", Double.parseDouble(text));
-						}		
 						// Read "<Elasticity22 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Elasticity22"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("ELASTICITY22", Double.parseDouble(text));
+							mat.setMaterialValues(Material.ELASTICITY22, Double.parseDouble(text));
 						}		
 						// Read "<Elasticity33 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Elasticity33"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("ELASTICITY33", Double.parseDouble(text));
+							mat.setMaterialValues(Material.ELASTICITY33, Double.parseDouble(text));
 						}		
 						// Read "<Poisson ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("POISSON", Double.parseDouble(text));
+							mat.setMaterialValues(Material.POISSON, Double.parseDouble(text));
 						}		
 						// Read "<Poisson12 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson12"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("POISSON12", Double.parseDouble(text));
+							mat.setMaterialValues(Material.POISSON12, Double.parseDouble(text));
 						}		
 						// Read "<Poisson13 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson13"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("POISSON13", Double.parseDouble(text));
+							mat.setMaterialValues(Material.POISSON13, Double.parseDouble(text));
 						}		
 						// Read "<Poisson23 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson23"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("POISSON23", Double.parseDouble(text));
+							mat.setMaterialValues(Material.POISSON23, Double.parseDouble(text));
 						}		
 						// Read "<ThermalCoeff ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ThermalCoeff"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("THERMAL_COEFF", Double.parseDouble(text));
+							mat.setMaterialValues(Material.THERMAL_COEFF, Double.parseDouble(text));
 						}		
 						// Read "<Ec0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Ec0"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("Ec0", Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.Ec0, Double.parseDouble(text));
 						}								
 						// Read "<Ecm ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Ecm"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("Ecm", Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.Ecm, Double.parseDouble(text)); 
 						}								
 						// Read "<Fcm ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Fcm"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("Fcm", Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.Fcm, Double.parseDouble(text)); 
 						}								
 						// Read "<Dc1 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Dc1"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("Dc1", Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.Dc1, Double.parseDouble(text)); 
 						}								
 						// Read "<Dcu ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Dcu"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("Dcu", Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.Dcu, Double.parseDouble(text)); 
 						}								
 						// Read "<ShearModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ShearModulus"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("SHEAR_MODULUS", Double.parseDouble(text)); 
+							mat.setMaterialValues(Material.SHEAR_MODULUS, Double.parseDouble(text)); 
 						}
 						// Read "<ShearFactor ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ShearFactor"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("SHEAR_FACTOR", Double.parseDouble(text)); 
+							mat.setMaterialValues(Material.SHEAR_FACTOR, Double.parseDouble(text)); 
 						}
 						// Read "<Yielding ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Yielding"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("YIELDING", Double.parseDouble(text)); 
+							mat.setMaterialValues(Material.YIELDING, Double.parseDouble(text)); 
 						}								
 						// Read "<HardeningModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"HardeningModulus"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("HARDENING_MODULUS", Double.parseDouble(text)); 
+							mat.setMaterialValues(VonMises.HARDENING_MODULUS, Double.parseDouble(text)); 
 						}								
 						// Read "<Fck ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Fck"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("Fck", Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.Fck, Double.parseDouble(text)); 
 						}								
 						// Read "<Fc ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Fc"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("Fc", Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.Fc, Double.parseDouble(text)); 
 						}
 						//	Read "<Ft ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Ft"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("Ft", Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.Ft, Double.parseDouble(text)); 
 						}
 						//	Read "<ec ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ec"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("ec", Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.ec, Double.parseDouble(text)); 
 						}
 						//	Read "<et ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"et"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("et", Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.et, Double.parseDouble(text)); 
 						}
 						//	Read "<E0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"E0"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("E0", Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.E0, Double.parseDouble(text)); 
 						}	
 						// Read "<Alpha ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Alpha"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("ALPHA", Double.parseDouble(text)); 
+							mat.setMaterialValues(PolarMaterial.ALPHA, Double.parseDouble(text)); 
 						}								
 						// Read "<Eta ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Eta"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("ETA", Double.parseDouble(text)); 
+							mat.setMaterialValues(PolarMaterial.ETA, Double.parseDouble(text)); 
 						}								
 						// Read "<LengthBending ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"LengthBending"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("LENGTH_BENDING", Double.parseDouble(text)); 
+							mat.setMaterialValues(PolarMaterial.LENGTH_BENDING, Double.parseDouble(text)); 
 						}								
 						// Read "<LengthTorsion ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"LengthTorsion"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues("LENGTH_TORSION", Double.parseDouble(text)); 
+							mat.setMaterialValues(PolarMaterial.LENGTH_TORSION, Double.parseDouble(text)); 
 						}
 
 						model.add(mat);
@@ -2074,216 +2064,198 @@ public class PersistenceAsXML implements Persistence, Observer {
 			ListIterator<Material> materials = model.getMaterialsList().listIterator();
 			while (materials.hasNext()) {
 				material = materials.next();
-				//				 Creating element "Material"
+				// Creating element "Material"
 				OMElement elmMaterial = fac.createOMElement("Material", null);
 				elmMaterial.addAttribute("class", "" + material.getClass().getSimpleName(), null);
 				elmMaterial.addAttribute("label", "" + material.getLabel(), null);
 				elmMaterialList.addChild(elmMaterial);
 
-				if (material.getClass().equals("LinearElasticIsotropic")
-						|| material.getClass().equals("PolarLinearElasticIsotropic")) {
-				}
-
-				if (material.getMaterialValues().containsKey("ELASTICITY")) {
+				if (material.getMaterialValues().containsKey(Material.ELASTICITY)) {
 					// Creating element "Elasticity"
 					OMElement elmElasticity = fac.createOMElement("Elasticity", null);
-					elmElasticity.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("ELASTICITY"))));
+					elmElasticity.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.ELASTICITY))));
 					elmMaterial.addChild(elmElasticity);										
 				}
 
-				if (material.getMaterialValues().containsKey("ELASTICITY2")) {
-					// Creating element "Elasticity2"
-					OMElement elmElasticity2 = fac.createOMElement("Elasticity2", null);
-					elmElasticity2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("ELASTICITY2"))));
-					elmMaterial.addChild(elmElasticity2);										
-				}
-
-				if (material.getMaterialValues().containsKey("ELASTICITY11")) {
-					// Creating element "Elasticity11"
-					OMElement elmElasticity11 = fac.createOMElement("Elasticity11", null);
-					elmElasticity11.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("ELASTICITY11"))));
-					elmMaterial.addChild(elmElasticity11);										
-				}
-
-				if (material.getMaterialValues().containsKey("ELASTICITY22")) {
+				if (material.getMaterialValues().containsKey(Material.ELASTICITY22)) {
 					// Creating element "Elasticity22"
 					OMElement elmElasticity22 = fac.createOMElement("Elasticity22", null);
-					elmElasticity22.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("ELASTICITY22"))));
+					elmElasticity22.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.ELASTICITY22))));
 					elmMaterial.addChild(elmElasticity22);										
 				}
 
-				if (material.getMaterialValues().containsKey("ELASTICITY33")) {
+				if (material.getMaterialValues().containsKey(Material.ELASTICITY33)) {
 					// Creating element "Elasticity33"
 					OMElement elmElasticity33 = fac.createOMElement("Elasticity33", null);
-					elmElasticity33.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("ELASTICITY33"))));
+					elmElasticity33.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.ELASTICITY33))));
 					elmMaterial.addChild(elmElasticity33);										
 				}
 
-				if (material.getMaterialValues().containsKey("POISSON")) {
+				if (material.getMaterialValues().containsKey(Material.POISSON)) {
 					// Creating element "Poisson"
 					OMElement elmPoisson = fac.createOMElement("Poisson", null);
-					elmPoisson.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("POISSON"))));
+					elmPoisson.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON))));
 					elmMaterial.addChild(elmPoisson);										
 				}
 
-				if (material.getMaterialValues().containsKey("POISSON12")) {
+				if (material.getMaterialValues().containsKey(Material.POISSON12)) {
 					// Creating element "Poisson12"
 					OMElement elmPoisson12 = fac.createOMElement("Poisson12", null);
-					elmPoisson12.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("POISSON12"))));
+					elmPoisson12.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON12))));
 					elmMaterial.addChild(elmPoisson12);										
 				}
 
-				if (material.getMaterialValues().containsKey("POISSON13")) {
+				if (material.getMaterialValues().containsKey(Material.POISSON13)) {
 					// Creating element "Poisson13"
 					OMElement elmPoisson13 = fac.createOMElement("Poisson13", null);
-					elmPoisson13.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("POISSON13"))));
+					elmPoisson13.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON13))));
 					elmMaterial.addChild(elmPoisson13);										
 				}
 
-				if (material.getMaterialValues().containsKey("POISSON23")) {
+				if (material.getMaterialValues().containsKey(Material.POISSON23)) {
 					// Creating element "Poisson23"
 					OMElement elmPoisson23 = fac.createOMElement("Poisson23", null);
-					elmPoisson23.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("POISSON23"))));
+					elmPoisson23.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON23))));
 					elmMaterial.addChild(elmPoisson23);										
 				}
 
-				if (material.getMaterialValues().containsKey("SHEAR_MODULUS")) {
+				if (material.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
 					// Creating element "ShearModulus"
 					OMElement elmShearModulus = fac.createOMElement("ShearModulus", null);
-					elmShearModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("SHEAR_MODULUS"))));
+					elmShearModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.SHEAR_MODULUS))));
 					elmMaterial.addChild(elmShearModulus);										
 				}
 
-				if (material.getMaterialValues().containsKey("SHEAR_FACTOR")) {
+				if (material.getMaterialValues().containsKey(Material.SHEAR_FACTOR)) {
 					// Creating element "ShearFactor"
 					OMElement elmShearFactor = fac.createOMElement("ShearFactor", null);
-					elmShearFactor.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("SHEAR_FACTOR"))));
+					elmShearFactor.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.SHEAR_FACTOR))));
 					elmMaterial.addChild(elmShearFactor);										
 				}
 
-				if (material.getMaterialValues().containsKey("THERMAL_COEFF")) {
+				if (material.getMaterialValues().containsKey(Material.THERMAL_COEFF)) {
 					// Creating element "ThermalCoeff"
 					OMElement elmThermalCoeff = fac.createOMElement("ThermalCoeff", null);
-					elmThermalCoeff.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("THERMAL_COEFF"))));
+					elmThermalCoeff.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.THERMAL_COEFF))));
 					elmMaterial.addChild(elmThermalCoeff);										
 				}
 
-				if (material.getMaterialValues().containsKey("YIELDING")) {
+				if (material.getMaterialValues().containsKey(Material.YIELDING)) {
 					// Creating element "Yielding"
 					OMElement elmYielding = fac.createOMElement("Yielding", null);
-					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("YIELDING"))));
+					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.YIELDING))));
 					elmMaterial.addChild(elmYielding);										
 				}
 
-				if (material.getMaterialValues().containsKey("HARDENING_MODULUS")) {
+				if (material.getMaterialValues().containsKey(VonMises.HARDENING_MODULUS)) {
 					// Creating element "HardeningModulus"
 					OMElement elmHardeningModulus = fac.createOMElement("HardeningModulus", null);
-					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("HARDENING_MODULUS"))));
+					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(VonMises.HARDENING_MODULUS))));
 					elmMaterial.addChild(elmHardeningModulus);										
 				}
 
-				if (material.getMaterialValues().containsKey("Fck")) {
+				if (material.getMaterialValues().containsKey(Concrete.Fck)) {
 					// Creating element "Fck"
 					OMElement elmFck = fac.createOMElement("Fck", null);
-					elmFck.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("Fck"))));
+					elmFck.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Fck))));
 					elmMaterial.addChild(elmFck);										
 				}
 
-				if (material.getMaterialValues().containsKey("Fc")) {
+				if (material.getMaterialValues().containsKey(Concrete.Fc)) {
 					// Creating element "Fc"
 					OMElement elmFc = fac.createOMElement("Fc", null);
-					elmFc.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("Fc"))));
+					elmFc.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Fc))));
 					elmMaterial.addChild(elmFc);										
 				}
 
-				if (material.getMaterialValues().containsKey("Ft")) {
+				if (material.getMaterialValues().containsKey(Concrete.Ft)) {
 					// Creating element "Ft"
 					OMElement elmFt = fac.createOMElement("Ft", null);
-					elmFt.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("Ft"))));
+					elmFt.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Ft))));
 					elmMaterial.addChild(elmFt);										
 				}
 
-				if (material.getMaterialValues().containsKey("ec")) {
+				if (material.getMaterialValues().containsKey(Concrete.ec)) {
 					// Creating element "ec"
 					OMElement elmec = fac.createOMElement("ec", null);
-					elmec.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("ec"))));
+					elmec.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.ec))));
 					elmMaterial.addChild(elmec);										
 				}
 
-				if (material.getMaterialValues().containsKey("et")) {
+				if (material.getMaterialValues().containsKey(Concrete.et)) {
 					// Creating element "et"
 					OMElement elmet = fac.createOMElement("et", null);
-					elmet.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("et"))));
+					elmet.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.et))));
 					elmMaterial.addChild(elmet);										
 				}
 
-				if (material.getMaterialValues().containsKey("E0")) {
+				if (material.getMaterialValues().containsKey(Concrete.E0)) {
 					// Creating element "E0"
 					OMElement elmE0 = fac.createOMElement("E0", null);
-					elmE0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("E0"))));
+					elmE0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E0))));
 					elmMaterial.addChild(elmE0);										
 				}
 
-				if (material.getMaterialValues().containsKey("Ec0")) {
+				if (material.getMaterialValues().containsKey(Concrete.Ec0)) {
 					// Creating element "Ec0"
 					OMElement elmEc0 = fac.createOMElement("Ec0", null);
-					elmEc0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("Ec0"))));
+					elmEc0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Ec0))));
 					elmMaterial.addChild(elmEc0);										
 				}
-				if (material.getMaterialValues().containsKey("Ecm")) {
+				if (material.getMaterialValues().containsKey(Concrete.Ecm)) {
 					// Creating element "Ecm"
 					OMElement elmEcm = fac.createOMElement("Ecm", null);
-					elmEcm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("Ecm"))));
+					elmEcm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Ecm))));
 					elmMaterial.addChild(elmEcm);										
 				}
 
-				if (material.getMaterialValues().containsKey("Fcm")) {
+				if (material.getMaterialValues().containsKey(Concrete.Fcm)) {
 					// Creating element "Fcm"
 					OMElement elmFcm = fac.createOMElement("Fcm", null);
-					elmFcm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("Fcm"))));
+					elmFcm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Fcm))));
 					elmMaterial.addChild(elmFcm);										
 				}
 
-				if (material.getMaterialValues().containsKey("Dc1")) {
+				if (material.getMaterialValues().containsKey(Concrete.Dc1)) {
 					// Creating element "Dc1"
 					OMElement elmDc1 = fac.createOMElement("Dc1", null);
-					elmDc1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("Dc1"))));
+					elmDc1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Dc1))));
 					elmMaterial.addChild(elmDc1);										
 				}
 
-				if (material.getMaterialValues().containsKey("Dcu")) {
+				if (material.getMaterialValues().containsKey(Concrete.Dcu)) {
 					// Creating element "Dcu"
 					OMElement elmDcu = fac.createOMElement("Dcu", null);
-					elmDcu.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("Dcu"))));
+					elmDcu.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Dcu))));
 					elmMaterial.addChild(elmDcu);										
 				}
 
-				if (material.getMaterialValues().containsKey("LENGTH_BENDING")) {
+				if (material.getMaterialValues().containsKey(PolarMaterial.LENGTH_BENDING)) {
 					// Creating element "LengthBending"
 					OMElement elmLengthBending = fac.createOMElement("LengthBending", null);
-					elmLengthBending.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("LENGTH_BENDING"))));
+					elmLengthBending.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMaterial.LENGTH_BENDING))));
 					elmMaterial.addChild(elmLengthBending);										
 				}
 
-				if (material.getMaterialValues().containsKey("LENGTH_TORSION")) {
+				if (material.getMaterialValues().containsKey(PolarMaterial.LENGTH_TORSION)) {
 					// Creating element "LengthTorsion"
 					OMElement elmLengthTorsion = fac.createOMElement("LengthTorsion", null);
-					elmLengthTorsion.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("LENGTH_TORSION"))));
+					elmLengthTorsion.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMaterial.LENGTH_TORSION))));
 					elmMaterial.addChild(elmLengthTorsion);										
 				}
 
-				if (material.getMaterialValues().containsKey("ALPHA")) {
+				if (material.getMaterialValues().containsKey(PolarMaterial.ALPHA)) {
 					// Creating element "Alpha"
 					OMElement elmAlpha = fac.createOMElement("Alpha", null);
-					elmAlpha.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("ALPHA"))));
+					elmAlpha.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMaterial.ALPHA))));
 					elmMaterial.addChild(elmAlpha);										
 
 				}
 
-				if (material.getMaterialValues().containsKey("ETA")) {
+				if (material.getMaterialValues().containsKey(PolarMaterial.ETA)) {
 					// Creating element "Eta"
 					OMElement elmEta = fac.createOMElement("Eta", null);
-					elmEta.addChild(fac.createOMText(String.valueOf(material.getMaterialValues("ETA"))));
+					elmEta.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMaterial.ETA))));
 					elmMaterial.addChild(elmEta);										
 				}
 

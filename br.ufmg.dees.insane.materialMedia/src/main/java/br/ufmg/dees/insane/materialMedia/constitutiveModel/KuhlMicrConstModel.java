@@ -29,8 +29,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.material.Kuhl;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -137,14 +137,14 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
     	// tension
     	if ( ev >= 0 )
     	{
-    		double A = Math.pow(var/mat.getMaterialValues(Kuhl.a1).doubleValue(),mat.getMaterialValues(Kuhl.p1).doubleValue());
+    		double A = Math.pow(var/mat.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p1).doubleValue());
     		dv = 1.0 -  Math.exp(-A); 
     	} 
     	// compression
     	if ( ev < 0 )
     	{
-    		double A1 = Math.pow(1-var/mat.getMaterialValues(Kuhl.a).doubleValue(),-mat.getMaterialValues(Kuhl.p).doubleValue());
-    		double B1 = Math.pow(-var/mat.getMaterialValues(Kuhl.b).doubleValue(),mat.getMaterialValues(Kuhl.q).doubleValue());
+    		double A1 = Math.pow(1-var/mat.getMaterialValues(MicroplaneMaterial.a).doubleValue(),-mat.getMaterialValues(MicroplaneMaterial.p).doubleValue());
+    		double B1 = Math.pow(-var/mat.getMaterialValues(MicroplaneMaterial.b).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.q).doubleValue());
     		dv = 1.0 - (A1 - B1); 
     	}
     	return dv;
@@ -157,13 +157,13 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
     	// tension
     	if ( ed >= 0 )
     	{
-    		double A = Math.pow(var/mat.getMaterialValues(Kuhl.a1).doubleValue(),mat.getMaterialValues(Kuhl.p1).doubleValue());
+    		double A = Math.pow(var/mat.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p1).doubleValue());
     		dd = 1.0 -  Math.exp(-A); 
     	} 
     	// compression
     	if ( ed < 0 )
     	{
-    		double A = Math.pow(var/mat.getMaterialValues(Kuhl.a2).doubleValue(),mat.getMaterialValues(Kuhl.p2).doubleValue());
+    		double A = Math.pow(var/mat.getMaterialValues(MicroplaneMaterial.a2).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p2).doubleValue());
     		dd = 1.0 -  Math.exp(-A); 
     	}
     	return dd;
@@ -173,7 +173,7 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
     @Override
 	public double tanDamage(double var, Material mat){
     	double dt = 0.0;
-    	double A = Math.pow(var/mat.getMaterialValues(Kuhl.a3).doubleValue(),mat.getMaterialValues(Kuhl.p3).doubleValue());
+    	double A = Math.pow(var/mat.getMaterialValues(MicroplaneMaterial.a3).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p3).doubleValue());
     	dt = 1.0 -  Math.exp(-A); 
     	return dt;
     }
@@ -205,15 +205,15 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
     	// tension
     	if ( ev >= 0 )
     	{
-    		double A = Math.pow(ev/mat.getMaterialValues(Kuhl.a1).doubleValue(),mat.getMaterialValues(Kuhl.p1).doubleValue());
-    		volGrad = Math.exp(-A)* Math.pow(1.0/mat.getMaterialValues(Kuhl.a1).doubleValue(),mat.getMaterialValues(Kuhl.p1).doubleValue()) * Math.pow(ev,mat.getMaterialValues(Kuhl.p1).doubleValue()-1.0) * mat.getMaterialValues(Kuhl.p1).doubleValue(); 
+    		double A = Math.pow(ev/mat.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p1).doubleValue());
+    		volGrad = Math.exp(-A)* Math.pow(1.0/mat.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p1).doubleValue()) * Math.pow(ev,mat.getMaterialValues(MicroplaneMaterial.p1).doubleValue()-1.0) * mat.getMaterialValues(MicroplaneMaterial.p1).doubleValue(); 
     	} 
     	// compression
     	if ( ev < 0 )
     	{
-    		double A2 = Math.pow(1-ev/mat.getMaterialValues(Kuhl.a).doubleValue(),-mat.getMaterialValues(Kuhl.p).doubleValue()-1.0);
-    		double B2 = Math.pow(-ev/mat.getMaterialValues(Kuhl.b).doubleValue(),mat.getMaterialValues(Kuhl.q).doubleValue()-1.0);
-    		volGrad = (A2 * mat.getMaterialValues(Kuhl.p).doubleValue()/mat.getMaterialValues(Kuhl.a).doubleValue()) - (B2 * mat.getMaterialValues(Kuhl.q).doubleValue()/mat.getMaterialValues(Kuhl.b).doubleValue());
+    		double A2 = Math.pow(1-ev/mat.getMaterialValues(MicroplaneMaterial.a).doubleValue(),-mat.getMaterialValues(MicroplaneMaterial.p).doubleValue()-1.0);
+    		double B2 = Math.pow(-ev/mat.getMaterialValues(MicroplaneMaterial.b).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.q).doubleValue()-1.0);
+    		volGrad = (A2 * mat.getMaterialValues(MicroplaneMaterial.p).doubleValue()/mat.getMaterialValues(MicroplaneMaterial.a).doubleValue()) - (B2 * mat.getMaterialValues(MicroplaneMaterial.q).doubleValue()/mat.getMaterialValues(MicroplaneMaterial.b).doubleValue());
     	} 
     return volGrad;
 }
@@ -226,14 +226,14 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
     	// tension
     	if ( ed >= 0 )
     	{
-    		double A = Math.pow(ed/mat.getMaterialValues(Kuhl.a1).doubleValue(),mat.getMaterialValues(Kuhl.p1).doubleValue());
-    		devGrad = Math.exp(-A)* Math.pow(1.0/mat.getMaterialValues(Kuhl.a1).doubleValue(),mat.getMaterialValues(Kuhl.p1).doubleValue()) * Math.pow(ed,mat.getMaterialValues(Kuhl.p1).doubleValue()-1.0) * mat.getMaterialValues(Kuhl.p1).doubleValue(); 
+    		double A = Math.pow(ed/mat.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p1).doubleValue());
+    		devGrad = Math.exp(-A)* Math.pow(1.0/mat.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p1).doubleValue()) * Math.pow(ed,mat.getMaterialValues(MicroplaneMaterial.p1).doubleValue()-1.0) * mat.getMaterialValues(MicroplaneMaterial.p1).doubleValue(); 
     	} 
     	// compression
     	if ( ed < 0 )
     	{
-    		double A = Math.pow(ed/mat.getMaterialValues(Kuhl.a2).doubleValue(),mat.getMaterialValues(Kuhl.p2).doubleValue());
-    		devGrad = Math.exp(-A)* Math.pow(1.0/mat.getMaterialValues(Kuhl.a2).doubleValue(),mat.getMaterialValues(Kuhl.p2).doubleValue()) * Math.pow(ed,mat.getMaterialValues(Kuhl.p2).doubleValue()-1.0) * mat.getMaterialValues(Kuhl.p2).doubleValue(); 
+    		double A = Math.pow(ed/mat.getMaterialValues(MicroplaneMaterial.a2).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p2).doubleValue());
+    		devGrad = Math.exp(-A)* Math.pow(1.0/mat.getMaterialValues(MicroplaneMaterial.a2).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p2).doubleValue()) * Math.pow(ed,mat.getMaterialValues(MicroplaneMaterial.p2).doubleValue()-1.0) * mat.getMaterialValues(MicroplaneMaterial.p2).doubleValue(); 
     	} 
     	return devGrad;
     }
@@ -243,8 +243,8 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
     @Override
 	public double shearDamageGrad(double es, Material mat) {
     	double shearGrad = 0.0;
-    	double A = Math.pow(es/mat.getMaterialValues(Kuhl.a3).doubleValue(),mat.getMaterialValues(Kuhl.p3).doubleValue());
-    	shearGrad = Math.exp(-A)* Math.pow(1.0/mat.getMaterialValues(Kuhl.a3).doubleValue(),mat.getMaterialValues(Kuhl.p3).doubleValue()) * Math.pow(es,mat.getMaterialValues(Kuhl.p3).doubleValue()-1.0) * mat.getMaterialValues(Kuhl.p3).doubleValue();
+    	double A = Math.pow(es/mat.getMaterialValues(MicroplaneMaterial.a3).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p3).doubleValue());
+    	shearGrad = Math.exp(-A)* Math.pow(1.0/mat.getMaterialValues(MicroplaneMaterial.a3).doubleValue(),mat.getMaterialValues(MicroplaneMaterial.p3).doubleValue()) * Math.pow(es,mat.getMaterialValues(MicroplaneMaterial.p3).doubleValue()-1.0) * mat.getMaterialValues(MicroplaneMaterial.p3).doubleValue();
 		return shearGrad;
     }
     /* (non-Javadoc)
@@ -252,14 +252,14 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
      */
     @Override
 	public double getEvo(Material mat){
-    	return (mat.getMaterialValues(Kuhl.ELASTICITY).doubleValue()/(1.0 - 2.0 * mat.getMaterialValues(Kuhl.POISSON).doubleValue()));
+    	return (mat.getMaterialValues(Material.ELASTICITY).doubleValue()/(1.0 - 2.0 * mat.getMaterialValues(Material.POISSON).doubleValue()));
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#getEdo(br.ufmg.dees.insane.materialMedia.material.Material)
      */
     @Override
 	public double getEdo(Material mat){
-    	return (mat.getMaterialValues(Kuhl.ELASTICITY).doubleValue()/(1.0 + mat.getMaterialValues(Kuhl.POISSON).doubleValue()));
+    	return (mat.getMaterialValues(Material.ELASTICITY).doubleValue()/(1.0 + mat.getMaterialValues(Material.POISSON).doubleValue()));
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#getEto(br.ufmg.dees.insane.materialMedia.material.Material)
@@ -268,8 +268,8 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
 	public IMatrix getEto(Material mat){
     	IMatrix Eto = new IMatrix(2,2);
     	Eto.setZero();
-    	Eto.setElement(0, 0, mat.getMaterialValues(Kuhl.ELASTICITY).doubleValue()/(1.0 + mat.getMaterialValues(Kuhl.POISSON).doubleValue()));
-    	Eto.setElement(1, 1, mat.getMaterialValues(Kuhl.ELASTICITY).doubleValue()/(1.0 + mat.getMaterialValues(Kuhl.POISSON).doubleValue()));
+    	Eto.setElement(0, 0, mat.getMaterialValues(Material.ELASTICITY).doubleValue()/(1.0 + mat.getMaterialValues(Material.POISSON).doubleValue()));
+    	Eto.setElement(1, 1, mat.getMaterialValues(Material.ELASTICITY).doubleValue()/(1.0 + mat.getMaterialValues(Material.POISSON).doubleValue()));
     	return Eto;
     }
 

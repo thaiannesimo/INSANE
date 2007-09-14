@@ -32,11 +32,11 @@ import br.ufmg.dees.insane.util.IVector;
 
 /** 
  * A class representing Material's Von Mises 
- * @author Jamile Fuina
- * @since 01/08/2007
+ * @author Jamile Fuina, Flavio Fonseca
+ * @since 01/08/2007, last modified September 2007
  */
 
-public class MicroplaneDamage implements Material, Serializable {
+public class MicroplaneDamage implements MicroplaneMaterial, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -45,46 +45,6 @@ public class MicroplaneDamage implements Material, Serializable {
 
 	/** The values of this Material. */
 	protected HashMap<String, Double> materialValues;
-
-	/* The keys for the Map. */
-	/** The modulus of elasticity of this Material.*/
-	public static final String ELASTICITY = "ELASTICITY";
-
-	/** The modulus of Poisson of this Material.*/
-	public static final String POISSON = "POISSON";
-
-	/** Parameter of the volumetric and deviatoric laws in tension, that depends of the used material.*/
-	public static final String a1 = "a1";
-
-	/** Parameter of the volumetric and deviatoric laws in tension, that depends of the used material.*/
-	public static final String p1 = "p1";
-
-	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String a = "a";
-
-	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String b = "b";
-
-	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String p = "p";
-
-	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String q = "q";
-
-	/** Parameter of the deviatoric law in compression, that depends of the used material.*/
-	public static final String a2 = "a2";
-
-	/** Parameter of the deviatoric law in compression, that depends of the used material.*/
-	public static final String p2 = "p2";
-
-	/** Parameter of the tangential law in tension and compression, that depends of the used material.*/
-	public static final String a3 = "a3";
-
-	/** Parameter of the tangential law in tension and compression, that depends of the used material.*/
-	public static final String p3 = "p3";
-
-	/** Material parameter that defines the deviatoric and tangential elasticity modules.*/
-	public static final String No = "No";
 
 	/**
 	 * Constructs a material used in the microplane constitutive model and sets its type
@@ -102,18 +62,18 @@ public class MicroplaneDamage implements Material, Serializable {
 	public MicroplaneDamage(double elast, double nu, double a1, double p1, double a, double b, double p, double q, double a2, double p2, double a3, double p3 ) {
 		label = "MicroplaneDamage";
 		this.materialValues = new HashMap<String, Double>(12);
-		this.setMaterialValues(MicroplaneDamage.ELASTICITY, elast);
-		this.setMaterialValues(MicroplaneDamage.POISSON, nu);
-		this.setMaterialValues(MicroplaneDamage.a1, a1);
-		this.setMaterialValues(MicroplaneDamage.p1, p1);
-		this.setMaterialValues(MicroplaneDamage.a, a);
-		this.setMaterialValues(MicroplaneDamage.b, b);
-		this.setMaterialValues(MicroplaneDamage.p, p);
-		this.setMaterialValues(MicroplaneDamage.q, q);
-		this.setMaterialValues(MicroplaneDamage.a2, a2);
-		this.setMaterialValues(MicroplaneDamage.p2, p2);
-		this.setMaterialValues(MicroplaneDamage.a3, a3);
-		this.setMaterialValues(MicroplaneDamage.p3, p3);
+		this.setMaterialValues(Material.ELASTICITY, elast);
+		this.setMaterialValues(Material.POISSON, nu);
+		this.setMaterialValues(MicroplaneMaterial.a1, a1);
+		this.setMaterialValues(MicroplaneMaterial.p1, p1);
+		this.setMaterialValues(MicroplaneMaterial.a, a);
+		this.setMaterialValues(MicroplaneMaterial.b, b);
+		this.setMaterialValues(MicroplaneMaterial.p, p);
+		this.setMaterialValues(MicroplaneMaterial.q, q);
+		this.setMaterialValues(MicroplaneMaterial.a2, a2);
+		this.setMaterialValues(MicroplaneMaterial.p2, p2);
+		this.setMaterialValues(MicroplaneMaterial.a3, a3);
+		this.setMaterialValues(MicroplaneMaterial.p3, p3);
 
 	}
 
@@ -152,40 +112,40 @@ public class MicroplaneDamage implements Material, Serializable {
 	 */
 	public IMatrix getPt() {
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue()));
-		Pt.setElement(0,1,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(0,2,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(0,3,(this.getMaterialValues(MicroplaneDamage.a1).doubleValue()));
-		Pt.setElement(0,4,(this.getMaterialValues(MicroplaneDamage.a2).doubleValue()));
-		Pt.setElement(0,5,(this.getMaterialValues(MicroplaneDamage.a3).doubleValue()));
-		Pt.setElement(1,0,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(1,1,(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue()));
-		Pt.setElement(1,2,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(1,3,(this.getMaterialValues(MicroplaneDamage.p1).doubleValue()));
-		Pt.setElement(1,4,(this.getMaterialValues(MicroplaneDamage.p2).doubleValue()));
-		Pt.setElement(1,5,(this.getMaterialValues(MicroplaneDamage.p3).doubleValue()));
-		Pt.setElement(2,0,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(2,1,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(2,2,(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue()));
-		Pt.setElement(2,3,(this.getMaterialValues(MicroplaneDamage.a).doubleValue()));
-		Pt.setElement(2,4,(this.getMaterialValues(MicroplaneDamage.b).doubleValue()));
-		Pt.setElement(2,5,(this.getMaterialValues(MicroplaneDamage.p).doubleValue()));
-		Pt.setElement(3,0,(this.getMaterialValues(MicroplaneDamage.a1).doubleValue()));
-		Pt.setElement(3,1,(this.getMaterialValues(MicroplaneDamage.p1).doubleValue()));
-		Pt.setElement(3,2,(this.getMaterialValues(MicroplaneDamage.a).doubleValue()));
-		Pt.setElement(3,3,this.getShearModulus(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue(),this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(3,4,this.getMaterialValues(MicroplaneDamage.q).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(MicroplaneDamage.No).doubleValue());
-		Pt.setElement(4,0,(this.getMaterialValues(MicroplaneDamage.a2).doubleValue()));
-		Pt.setElement(4,1,(this.getMaterialValues(MicroplaneDamage.p2).doubleValue()));
-		Pt.setElement(4,2,(this.getMaterialValues(MicroplaneDamage.b).doubleValue()));
-		Pt.setElement(4,3,this.getMaterialValues(MicroplaneDamage.q).doubleValue());
-		Pt.setElement(4,4,this.getShearModulus(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue(),this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(5,0,(this.getMaterialValues(MicroplaneDamage.a3).doubleValue()));
-		Pt.setElement(5,1,(this.getMaterialValues(MicroplaneDamage.p3).doubleValue()));
-		Pt.setElement(5,2,(this.getMaterialValues(MicroplaneDamage.p).doubleValue()));
-		Pt.setElement(5,3,this.getMaterialValues(MicroplaneDamage.No).doubleValue());
-		Pt.setElement(5,5,this.getShearModulus(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue(),this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
+		Pt.setElement(0,0,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(0,1,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(0,2,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(0,3,(this.getMaterialValues(MicroplaneMaterial.a1).doubleValue()));
+		Pt.setElement(0,4,(this.getMaterialValues(MicroplaneMaterial.a2).doubleValue()));
+		Pt.setElement(0,5,(this.getMaterialValues(MicroplaneMaterial.a3).doubleValue()));
+		Pt.setElement(1,0,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(1,1,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(1,2,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(1,3,(this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()));
+		Pt.setElement(1,4,(this.getMaterialValues(MicroplaneMaterial.p2).doubleValue()));
+		Pt.setElement(1,5,(this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()));
+		Pt.setElement(2,0,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(2,1,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(2,2,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(2,3,(this.getMaterialValues(MicroplaneMaterial.a).doubleValue()));
+		Pt.setElement(2,4,(this.getMaterialValues(MicroplaneMaterial.b).doubleValue()));
+		Pt.setElement(2,5,(this.getMaterialValues(MicroplaneMaterial.p).doubleValue()));
+		Pt.setElement(3,0,(this.getMaterialValues(MicroplaneMaterial.a1).doubleValue()));
+		Pt.setElement(3,1,(this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()));
+		Pt.setElement(3,2,(this.getMaterialValues(MicroplaneMaterial.a).doubleValue()));
+		Pt.setElement(3,3,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(3,4,this.getMaterialValues(MicroplaneMaterial.q).doubleValue());
+		Pt.setElement(3,5,this.getMaterialValues(MicroplaneMaterial.No).doubleValue());
+		Pt.setElement(4,0,(this.getMaterialValues(MicroplaneMaterial.a2).doubleValue()));
+		Pt.setElement(4,1,(this.getMaterialValues(MicroplaneMaterial.p2).doubleValue()));
+		Pt.setElement(4,2,(this.getMaterialValues(MicroplaneMaterial.b).doubleValue()));
+		Pt.setElement(4,3,this.getMaterialValues(MicroplaneMaterial.q).doubleValue());
+		Pt.setElement(4,4,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(5,0,(this.getMaterialValues(MicroplaneMaterial.a3).doubleValue()));
+		Pt.setElement(5,1,(this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()));
+		Pt.setElement(5,2,(this.getMaterialValues(MicroplaneMaterial.p).doubleValue()));
+		Pt.setElement(5,3,this.getMaterialValues(MicroplaneMaterial.No).doubleValue());
+		Pt.setElement(5,5,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
 		return Pt;
 	}
 
@@ -214,40 +174,40 @@ public class MicroplaneDamage implements Material, Serializable {
 	 */
 	public IMatrix getPs() {
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue()));
-		Pt.setElement(0,1,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(0,2,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(0,3,(this.getMaterialValues(MicroplaneDamage.a1).doubleValue()));
-		Pt.setElement(0,4,(this.getMaterialValues(MicroplaneDamage.a2).doubleValue()));
-		Pt.setElement(0,5,(this.getMaterialValues(MicroplaneDamage.a3).doubleValue()));
-		Pt.setElement(1,0,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(1,1,(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue()));
-		Pt.setElement(1,2,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(1,3,(this.getMaterialValues(MicroplaneDamage.p1).doubleValue()));
-		Pt.setElement(1,4,(this.getMaterialValues(MicroplaneDamage.p2).doubleValue()));
-		Pt.setElement(1,5,(this.getMaterialValues(MicroplaneDamage.p3).doubleValue()));
-		Pt.setElement(2,0,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(2,1,(this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(2,2,(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue()));
-		Pt.setElement(2,3,(this.getMaterialValues(MicroplaneDamage.a).doubleValue()));
-		Pt.setElement(2,4,(this.getMaterialValues(MicroplaneDamage.b).doubleValue()));
-		Pt.setElement(2,5,(this.getMaterialValues(MicroplaneDamage.p).doubleValue()));
-		Pt.setElement(3,0,(this.getMaterialValues(MicroplaneDamage.a1).doubleValue()));
-		Pt.setElement(3,1,(this.getMaterialValues(MicroplaneDamage.p1).doubleValue()));
-		Pt.setElement(3,2,(this.getMaterialValues(MicroplaneDamage.a).doubleValue()));
-		Pt.setElement(3,3,this.getShearModulus(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue(),this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(3,4,this.getMaterialValues(MicroplaneDamage.q).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(MicroplaneDamage.No).doubleValue());
-		Pt.setElement(4,0,(this.getMaterialValues(MicroplaneDamage.a2).doubleValue()));
-		Pt.setElement(4,1,(this.getMaterialValues(MicroplaneDamage.p2).doubleValue()));
-		Pt.setElement(4,2,(this.getMaterialValues(MicroplaneDamage.b).doubleValue()));
-		Pt.setElement(4,3,this.getMaterialValues(MicroplaneDamage.q).doubleValue());
-		Pt.setElement(4,4,this.getShearModulus(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue(),this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Pt.setElement(5,0,(this.getMaterialValues(MicroplaneDamage.a3).doubleValue()));
-		Pt.setElement(5,1,(this.getMaterialValues(MicroplaneDamage.p3).doubleValue()));
-		Pt.setElement(5,2,(this.getMaterialValues(MicroplaneDamage.p).doubleValue()));
-		Pt.setElement(5,3,this.getMaterialValues(MicroplaneDamage.No).doubleValue());
-		Pt.setElement(5,5,this.getShearModulus(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue(),this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
+		Pt.setElement(0,0,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(0,1,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(0,2,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(0,3,(this.getMaterialValues(MicroplaneMaterial.a1).doubleValue()));
+		Pt.setElement(0,4,(this.getMaterialValues(MicroplaneMaterial.a2).doubleValue()));
+		Pt.setElement(0,5,(this.getMaterialValues(MicroplaneMaterial.a3).doubleValue()));
+		Pt.setElement(1,0,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(1,1,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(1,2,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(1,3,(this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()));
+		Pt.setElement(1,4,(this.getMaterialValues(MicroplaneMaterial.p2).doubleValue()));
+		Pt.setElement(1,5,(this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()));
+		Pt.setElement(2,0,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(2,1,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(2,2,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(2,3,(this.getMaterialValues(MicroplaneMaterial.a).doubleValue()));
+		Pt.setElement(2,4,(this.getMaterialValues(MicroplaneMaterial.b).doubleValue()));
+		Pt.setElement(2,5,(this.getMaterialValues(MicroplaneMaterial.p).doubleValue()));
+		Pt.setElement(3,0,(this.getMaterialValues(MicroplaneMaterial.a1).doubleValue()));
+		Pt.setElement(3,1,(this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()));
+		Pt.setElement(3,2,(this.getMaterialValues(MicroplaneMaterial.a).doubleValue()));
+		Pt.setElement(3,3,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(3,4,this.getMaterialValues(MicroplaneMaterial.q).doubleValue());
+		Pt.setElement(3,5,this.getMaterialValues(MicroplaneMaterial.No).doubleValue());
+		Pt.setElement(4,0,(this.getMaterialValues(MicroplaneMaterial.a2).doubleValue()));
+		Pt.setElement(4,1,(this.getMaterialValues(MicroplaneMaterial.p2).doubleValue()));
+		Pt.setElement(4,2,(this.getMaterialValues(MicroplaneMaterial.b).doubleValue()));
+		Pt.setElement(4,3,this.getMaterialValues(MicroplaneMaterial.q).doubleValue());
+		Pt.setElement(4,4,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(5,0,(this.getMaterialValues(MicroplaneMaterial.a3).doubleValue()));
+		Pt.setElement(5,1,(this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()));
+		Pt.setElement(5,2,(this.getMaterialValues(MicroplaneMaterial.p).doubleValue()));
+		Pt.setElement(5,3,this.getMaterialValues(MicroplaneMaterial.No).doubleValue());
+		Pt.setElement(5,5,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
 		return Pt;
 	}
 
@@ -276,12 +236,12 @@ public class MicroplaneDamage implements Material, Serializable {
 	 */
 	public IMatrix getUnload() {
 		IMatrix Unload = new IMatrix(6,6);
-		Unload.setElement(0,0,this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue());
-		Unload.setElement(1,1,this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue());
-		Unload.setElement(2,2,this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue());
-		Unload.setElement(3,3,this.getShearModulus(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue(),this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Unload.setElement(4,4,this.getShearModulus(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue(),this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));
-		Unload.setElement(5,5,this.getShearModulus(this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue(),this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()));        
+		Unload.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
+		Unload.setElement(1,1,this.getMaterialValues(Material.ELASTICITY).doubleValue());
+		Unload.setElement(2,2,this.getMaterialValues(Material.ELASTICITY).doubleValue());
+		Unload.setElement(3,3,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Unload.setElement(4,4,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Unload.setElement(5,5,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));        
 		return Unload;
 	}
 
@@ -334,21 +294,21 @@ public class MicroplaneDamage implements Material, Serializable {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getEvo()
 	 */
 	public double getEvo() {        
-		return (this.getMaterialValues(MicroplaneDamage.ELASTICITY).doubleValue()/(1.0 - 2.0 * this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue())); 
+		return (this.getMaterialValues(Material.ELASTICITY).doubleValue()/(1.0 - 2.0 * this.getMaterialValues(Material.POISSON).doubleValue())); 
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getEdo()
 	 */
 	public double getEdo() {        
-		return (this.getMaterialValues(MicroplaneDamage.No).doubleValue() * this.getEvo()); 
+		return (this.getMaterialValues(MicroplaneMaterial.No).doubleValue() * this.getEvo()); 
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getEto()
 	 */
 	public double getEto() {        
-		return ((this.getEvo()/3.0) * (5.0 * (1.0 - 2.0 * this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue())/(1.0 + this.getMaterialValues(MicroplaneDamage.POISSON).doubleValue()) - 2.0 * this.getMaterialValues(MicroplaneDamage.No).doubleValue())); 
+		return ((this.getEvo()/3.0) * (5.0 * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON).doubleValue())/(1.0 + this.getMaterialValues(Material.POISSON).doubleValue()) - 2.0 * this.getMaterialValues(MicroplaneMaterial.No).doubleValue())); 
 	}
 
 	/** 
@@ -360,17 +320,17 @@ public class MicroplaneDamage implements Material, Serializable {
 		// tension
 		if ( ev >= 0 )
 		{
-			double A = Math.pow(ev/this.getMaterialValues(MicroplaneDamage.a1).doubleValue(),this.getMaterialValues(MicroplaneDamage.p1).doubleValue());
-			EvTan = this.getEvo() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(MicroplaneDamage.p1).doubleValue()); 
+			double A = Math.pow(ev/this.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p1).doubleValue());
+			EvTan = this.getEvo() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()); 
 		} 
 		// compression
 		if ( ev < 0 )
 		{
-			double A1 = Math.pow(1-ev/this.getMaterialValues(MicroplaneDamage.a).doubleValue(),-this.getMaterialValues(MicroplaneDamage.p).doubleValue());
-			double A2 = Math.pow(1-ev/this.getMaterialValues(MicroplaneDamage.a).doubleValue(),-this.getMaterialValues(MicroplaneDamage.p).doubleValue()-1.0);
-			double B1 = Math.pow(-ev/this.getMaterialValues(MicroplaneDamage.b).doubleValue(),this.getMaterialValues(MicroplaneDamage.q).doubleValue());
-			double B2 = Math.pow(-ev/this.getMaterialValues(MicroplaneDamage.b).doubleValue(),this.getMaterialValues(MicroplaneDamage.q).doubleValue()-1.0);
-			EvTan = this.getEvo() * (A1 - B1 +  this.getMaterialValues(MicroplaneDamage.p).doubleValue() * ev/this.getMaterialValues(MicroplaneDamage.a).doubleValue() * A2 + this.getMaterialValues(MicroplaneDamage.q).doubleValue() * ev/this.getMaterialValues(MicroplaneDamage.b).doubleValue() * B2); 
+			double A1 = Math.pow(1-ev/this.getMaterialValues(MicroplaneMaterial.a).doubleValue(),-this.getMaterialValues(MicroplaneMaterial.p).doubleValue());
+			double A2 = Math.pow(1-ev/this.getMaterialValues(MicroplaneMaterial.a).doubleValue(),-this.getMaterialValues(MicroplaneMaterial.p).doubleValue()-1.0);
+			double B1 = Math.pow(-ev/this.getMaterialValues(MicroplaneMaterial.b).doubleValue(),this.getMaterialValues(MicroplaneMaterial.q).doubleValue());
+			double B2 = Math.pow(-ev/this.getMaterialValues(MicroplaneMaterial.b).doubleValue(),this.getMaterialValues(MicroplaneMaterial.q).doubleValue()-1.0);
+			EvTan = this.getEvo() * (A1 - B1 +  this.getMaterialValues(MicroplaneMaterial.p).doubleValue() * ev/this.getMaterialValues(MicroplaneMaterial.a).doubleValue() * A2 + this.getMaterialValues(MicroplaneMaterial.q).doubleValue() * ev/this.getMaterialValues(MicroplaneMaterial.b).doubleValue() * B2); 
 		} 
 		return EvTan;
 	}
@@ -384,14 +344,14 @@ public class MicroplaneDamage implements Material, Serializable {
 		// tension
 		if ( ed >= 0 )
 		{
-			double A = Math.pow(ed/this.getMaterialValues(MicroplaneDamage.a1).doubleValue(),this.getMaterialValues(MicroplaneDamage.p1).doubleValue());
-			EdTan = this.getEdo() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(MicroplaneDamage.p1).doubleValue()); 
+			double A = Math.pow(ed/this.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p1).doubleValue());
+			EdTan = this.getEdo() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()); 
 		} 
 		// compression
 		if ( ed < 0 )
 		{
-			double A = Math.pow(ed/this.getMaterialValues(MicroplaneDamage.a2).doubleValue(),this.getMaterialValues(MicroplaneDamage.p2).doubleValue());
-			EdTan = this.getEdo() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(MicroplaneDamage.p2).doubleValue());  
+			double A = Math.pow(ed/this.getMaterialValues(MicroplaneMaterial.a2).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p2).doubleValue());
+			EdTan = this.getEdo() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(MicroplaneMaterial.p2).doubleValue());  
 		} 
 		return EdTan;
 	}
@@ -403,8 +363,8 @@ public class MicroplaneDamage implements Material, Serializable {
 	private double getEtTan(IVector es) {
 		double EtTan=0.0;
 		double  gama = Math.sqrt(es.getElement(0) * es.getElement(0) + es.getElement(1) * es.getElement(1) + es.getElement(2) * es.getElement(2));     
-		double A = Math.pow(gama/this.getMaterialValues(MicroplaneDamage.a3).doubleValue(),this.getMaterialValues(MicroplaneDamage.p3).doubleValue());
-		EtTan = this.getEto() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(MicroplaneDamage.p3).doubleValue()); 	
+		double A = Math.pow(gama/this.getMaterialValues(MicroplaneMaterial.a3).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p3).doubleValue());
+		EtTan = this.getEto() * (Math.exp(-A) - Math.exp(-A) * A * this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()); 	
 		return EtTan;
 	}
 
@@ -434,14 +394,14 @@ public class MicroplaneDamage implements Material, Serializable {
 		// tension
 		if ( ev >= 0 )
 		{
-			double A = Math.pow(ev/this.getMaterialValues(MicroplaneDamage.a1).doubleValue(),this.getMaterialValues(MicroplaneDamage.p1).doubleValue());
+			double A = Math.pow(ev/this.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p1).doubleValue());
 			EvSec = this.getEvo() * Math.exp(-A); 
 		} 
 		// compression
 		if ( ev < 0 )
 		{
-			double A1 = Math.pow(1-ev/this.getMaterialValues(MicroplaneDamage.a).doubleValue(),-this.getMaterialValues(MicroplaneDamage.p).doubleValue());
-			double B1 = Math.pow(-ev/this.getMaterialValues(MicroplaneDamage.b).doubleValue(),this.getMaterialValues(MicroplaneDamage.q).doubleValue());
+			double A1 = Math.pow(1-ev/this.getMaterialValues(MicroplaneMaterial.a).doubleValue(),-this.getMaterialValues(MicroplaneMaterial.p).doubleValue());
+			double B1 = Math.pow(-ev/this.getMaterialValues(MicroplaneMaterial.b).doubleValue(),this.getMaterialValues(MicroplaneMaterial.q).doubleValue());
 			EvSec = this.getEvo() * (A1 - B1); 
 		} 
 		return EvSec;
@@ -456,13 +416,13 @@ public class MicroplaneDamage implements Material, Serializable {
 		// tension
 		if ( ed >= 0 )
 		{
-			double A = Math.pow(ed/this.getMaterialValues(MicroplaneDamage.a1).doubleValue(),this.getMaterialValues(MicroplaneDamage.p1).doubleValue());
+			double A = Math.pow(ed/this.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p1).doubleValue());
 			EdSec = this.getEdo() * Math.exp(-A); 
 		} 
 		// compression
 		if ( ed < 0 )
 		{
-			double A = Math.pow(ed/this.getMaterialValues(MicroplaneDamage.a2).doubleValue(),this.getMaterialValues(MicroplaneDamage.p2).doubleValue());
+			double A = Math.pow(ed/this.getMaterialValues(MicroplaneMaterial.a2).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p2).doubleValue());
 			EdSec = this.getEdo() * Math.exp(-A);  
 		} 
 		return EdSec;
@@ -475,7 +435,7 @@ public class MicroplaneDamage implements Material, Serializable {
 	private double getEtSec(IVector es) {
 		double EtSec=0.0;
 		double  gama = Math.sqrt(es.getElement(0) * es.getElement(0) + es.getElement(1) * es.getElement(1) + es.getElement(2) * es.getElement(2));     
-		double A = Math.pow(gama/this.getMaterialValues(MicroplaneDamage.a3).doubleValue(),this.getMaterialValues(MicroplaneDamage.p3).doubleValue());
+		double A = Math.pow(gama/this.getMaterialValues(MicroplaneMaterial.a3).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p3).doubleValue());
 		EtSec = this.getEto() * Math.exp(-A); 	
 		return EtSec;
 	}
@@ -553,15 +513,15 @@ public class MicroplaneDamage implements Material, Serializable {
 		// tension
 		if ( ev >= 0 )
 		{
-			double A = Math.pow(ev/this.getMaterialValues(MicroplaneDamage.a1).doubleValue(),this.getMaterialValues(MicroplaneDamage.p1).doubleValue());
-			volGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneDamage.a1).doubleValue(),this.getMaterialValues(MicroplaneDamage.p1).doubleValue()) * Math.pow(ev,this.getMaterialValues(MicroplaneDamage.p1).doubleValue()-1.0) * this.getMaterialValues(MicroplaneDamage.p1).doubleValue(); 
+			double A = Math.pow(ev/this.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p1).doubleValue());
+			volGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()) * Math.pow(ev,this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()-1.0) * this.getMaterialValues(MicroplaneMaterial.p1).doubleValue(); 
 		} 
 		// compression
 		if ( ev < 0 )
 		{
-			double A2 = Math.pow(1-ev/this.getMaterialValues(MicroplaneDamage.a).doubleValue(),-this.getMaterialValues(MicroplaneDamage.p).doubleValue()-1.0);
-			double B2 = Math.pow(-ev/this.getMaterialValues(MicroplaneDamage.b).doubleValue(),this.getMaterialValues(MicroplaneDamage.q).doubleValue()-1.0);
-			volGrad = (A2 * this.getMaterialValues(MicroplaneDamage.p).doubleValue()/this.getMaterialValues(MicroplaneDamage.a).doubleValue()) - (B2 * this.getMaterialValues(MicroplaneDamage.q).doubleValue()/this.getMaterialValues(MicroplaneDamage.b).doubleValue());
+			double A2 = Math.pow(1-ev/this.getMaterialValues(MicroplaneMaterial.a).doubleValue(),-this.getMaterialValues(MicroplaneMaterial.p).doubleValue()-1.0);
+			double B2 = Math.pow(-ev/this.getMaterialValues(MicroplaneMaterial.b).doubleValue(),this.getMaterialValues(MicroplaneMaterial.q).doubleValue()-1.0);
+			volGrad = (A2 * this.getMaterialValues(MicroplaneMaterial.p).doubleValue()/this.getMaterialValues(MicroplaneMaterial.a).doubleValue()) - (B2 * this.getMaterialValues(MicroplaneMaterial.q).doubleValue()/this.getMaterialValues(MicroplaneMaterial.b).doubleValue());
 		} 
 		return volGrad;
 	}
@@ -574,14 +534,14 @@ public class MicroplaneDamage implements Material, Serializable {
 		// tension
 		if ( ed >= 0 )
 		{
-			double A = Math.pow(ed/this.getMaterialValues(MicroplaneDamage.a1).doubleValue(),this.getMaterialValues(MicroplaneDamage.p1).doubleValue());
-			devGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneDamage.a1).doubleValue(),this.getMaterialValues(MicroplaneDamage.p1).doubleValue()) * Math.pow(ed,this.getMaterialValues(MicroplaneDamage.p1).doubleValue()-1.0) * this.getMaterialValues(MicroplaneDamage.p1).doubleValue(); 
+			double A = Math.pow(ed/this.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p1).doubleValue());
+			devGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a1).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()) * Math.pow(ed,this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()-1.0) * this.getMaterialValues(MicroplaneMaterial.p1).doubleValue(); 
 		} 
 		// compression
 		if ( ed < 0 )
 		{
-			double A = Math.pow(ed/this.getMaterialValues(MicroplaneDamage.a2).doubleValue(),this.getMaterialValues(MicroplaneDamage.p2).doubleValue());
-			devGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneDamage.a2).doubleValue(),this.getMaterialValues(MicroplaneDamage.p2).doubleValue()) * Math.pow(ed,this.getMaterialValues(MicroplaneDamage.p2).doubleValue()-1.0) * this.getMaterialValues(MicroplaneDamage.p2).doubleValue(); 
+			double A = Math.pow(ed/this.getMaterialValues(MicroplaneMaterial.a2).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p2).doubleValue());
+			devGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a2).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p2).doubleValue()) * Math.pow(ed,this.getMaterialValues(MicroplaneMaterial.p2).doubleValue()-1.0) * this.getMaterialValues(MicroplaneMaterial.p2).doubleValue(); 
 		} 
 		return devGrad;
 	}
@@ -592,8 +552,8 @@ public class MicroplaneDamage implements Material, Serializable {
 	public double shearDamageGrad(IVector es) { 
 		double shearGrad = 0.0;
 		double  gama = Math.sqrt(es.getElement(0) * es.getElement(0) + es.getElement(1) * es.getElement(1) + es.getElement(2) * es.getElement(2));     
-		double A = Math.pow(gama/this.getMaterialValues(MicroplaneDamage.a3).doubleValue(),this.getMaterialValues(MicroplaneDamage.p3).doubleValue());
-		shearGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneDamage.a3).doubleValue(),this.getMaterialValues(MicroplaneDamage.p3).doubleValue()) * Math.pow(gama,this.getMaterialValues(MicroplaneDamage.p3).doubleValue()-1.0) * this.getMaterialValues(MicroplaneDamage.p3).doubleValue();
+		double A = Math.pow(gama/this.getMaterialValues(MicroplaneMaterial.a3).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p3).doubleValue());
+		shearGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a3).doubleValue(),this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()) * Math.pow(gama,this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()-1.0) * this.getMaterialValues(MicroplaneMaterial.p3).doubleValue();
 		return shearGrad;
 	}
 

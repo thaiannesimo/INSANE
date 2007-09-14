@@ -32,8 +32,8 @@ import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
  * A class representing Material's Von Mises 
- * @author Jamile Fuina
- * @since 04/10/2005
+ * @author Jamile Fuina, Flavio Fonseca
+ * @since 04/10/2005, last modified September 2007
  */
 public class VonMises implements Material, Serializable {
 
@@ -46,19 +46,12 @@ public class VonMises implements Material, Serializable {
 	protected HashMap<String, Double> materialValues;
 
 	/* The keys for the Map. */
-	/** The modulus of elasticity of this Material.*/
-	public static final String ELASTICITY = "ELASTICITY";
-
-	/** The modulus of Poisson of this Material.*/
-	public static final String POISSON = "POISSON";
-
 	/** The isotropic hardening modulus of this Material.*/
 	public static final String HARDENING_MODULUS = "HARDENING_MODULUS";
 
-	/** The yielding stress of this Material.*/
-	public static final String YIELDING = "YIELDING";
-
-	/**Constructs a Von Mises Material and sets its type to "VonMises".*/
+	/**
+	 * Constructs a Von Mises Material and sets its type to "VonMises".
+	 */
 	public VonMises() {
 		label = "VonMises";
 		this.materialValues = new HashMap<String, Double>(4);

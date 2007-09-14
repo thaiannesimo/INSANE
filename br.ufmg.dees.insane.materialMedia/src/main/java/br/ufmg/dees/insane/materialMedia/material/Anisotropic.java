@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
@@ -32,11 +33,13 @@ import br.ufmg.dees.insane.util.IMatrix;
 /**
  * A class representing an anisotropic material.
  *
- * @author Marcelo Lucas, Roque Pitangueira
- * @since June 2004
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since June 2004, last modified September 2007
  */
 
-public class Anisotropic implements Material {
+public class Anisotropic implements Material, Serializable {
+
+	private static final long serialVersionUID = 1L;
 
 	private String label = "Anisotropic";
 
@@ -58,7 +61,6 @@ public class Anisotropic implements Material {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()

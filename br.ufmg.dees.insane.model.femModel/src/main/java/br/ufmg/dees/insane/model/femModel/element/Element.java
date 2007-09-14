@@ -79,16 +79,16 @@ public abstract class Element implements java.io.Serializable {
 	protected HashMap<String, Object> elementValues = new HashMap<String, Object>(10);
 	
 	/** The key for point dual variable (Ex.: Concentrated loads on structural analysis) of this Element.*/
-	public static String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";
+	public static final String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";
 	
 	/** The key for line dual variable (Ex.: line loads on structural analysis) of this Element.*/
-	public static String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
+	public static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
 	
 	/** The key for area dual variable (Ex.: surface loads on structural analysis) of this Element.*/
-	public static String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
+	public static final String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
 	
 	/** The key for volume dual variable (Ex.: body loads on structural analysis) of this Element.*/
-	public static String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
+	public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
 	
 	/** The key for temperature variation of this Element.*/
 	public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";

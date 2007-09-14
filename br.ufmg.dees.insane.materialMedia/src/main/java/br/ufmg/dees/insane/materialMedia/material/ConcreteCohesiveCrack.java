@@ -7,31 +7,17 @@ import java.util.HashMap;
 
 
 /**
- * @author Kelson Wolff
- *
+ * Class representing ConcreteCohesiveCrack
+ * @author Kelson Wolff, Flavio Fonseca
+ * @since 2006, last modified September 2007
  */
-public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
+public class ConcreteCohesiveCrack extends LinearElasticIsotropic implements Concrete {
 
 	private static final long serialVersionUID = 1L;
 
-	/**
-	 * The fracture energy parameter for this material.
-	 */
-	public static final String FRACTURE_ENERGY = "FRACTURE_ENERGY";
-
-	/**
-	 * The tensile strength for this material.
-	 */
-	public static final String TENSILE_STRENGTH = "TENSILE_STRENGTH";
-
-	/**
-	 * The initial crack shear stiffness for this material.
-	 */
+	/** The initial crack shear stiffness for this material. */
 	public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
 
-	/**
-	 * 
-	 */
 	public ConcreteCohesiveCrack() {
 		this.label = "ConcreteCohesiveCrack";
 		this.materialValues = new HashMap<String, Double>(6);
@@ -46,8 +32,8 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 	 */
 	public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double G_f, double f_t) {
 		super(elast, shearmod, ni);
-		this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, G_f);
-		this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, f_t);
+		this.setMaterialValues(Concrete.gf, G_f);
+		this.setMaterialValues(Concrete.Ft, f_t);
 		this.label = "ConcreteCohesiveCrack";
 	}
 
@@ -61,8 +47,8 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 	 */
 	public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double thermalcoeff, double G_f, double f_t) {
 		super(elast, shearmod, ni, thermalcoeff);
-		this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, G_f);
-		this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, f_t);
+		this.setMaterialValues(Concrete.gf, G_f);
+		this.setMaterialValues(Concrete.Ft, f_t);
 		this.label = "ConcreteCohesiveCrack";
 	}
 

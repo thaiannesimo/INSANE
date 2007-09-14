@@ -25,16 +25,19 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
  * A class representing ConcreteEC2
- * @author Marcos Fonseca
- * @since 21/04/2006
+ * @author Marcos Fonseca, Flavio Fonseca
+ * @since 21/04/2006, last modified September 2007
  */
-public class ConcreteEC2 implements Material {
+public class ConcreteEC2 implements Concrete, Serializable {
+
+	private static final long serialVersionUID = 1L;
 
 	/** The label of this Material.*/
 	protected String label;
@@ -45,32 +48,13 @@ public class ConcreteEC2 implements Material {
 	/** The values of this Material. */
 	private final HashMap<String, Double> materialValues;
 
-	/* The keys for the Map. */
-	/** The Concrete Fcm. */
-	public static final String Fcm = "Fcm";
-
-	/** The Concrete Ecm. */
-	public static final String Ecm = "Ecm";
-
-	/** The Concrete Dc1. */
-	public static final String Dc1 = "Dc1";
-
-	/** The Concrete Dcu. */
-	public static final String Dcu = "Dcu";
-
-	/** The modulus of Poisson of this Material.*/
-	public static final String POISSON = "POISSON";
-
-	/** The coefficient of thermal expansion of this Material. */
-	public static final String THERMAL_COEFF = "THERMAL_COEFF";
-
 	/**
 	 * Constructs a Concrete NB1 Material and sets its poisson to 0.2.
 	 */
 	public ConcreteEC2() {
 		this.label="ConcreteEC2";
 		this.materialValues = new HashMap<String, Double>(6,1);
-		this.setMaterialValues(ConcreteEC2.POISSON, 0.2);
+		this.setMaterialValues(Material.POISSON, 0.2);
 	}
 
 	/* (non-Javadoc)
@@ -100,18 +84,18 @@ public class ConcreteEC2 implements Material {
 	 */
 	public IMatrix getPt() {
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue());
-		Pt.setElement(3,3,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue())));
-		Pt.setElement(4,4,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue())));
-		Pt.setElement(5,5,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue())));
+		Pt.setElement(0,0,this.getMaterialValues(Concrete.Ecm).doubleValue());
+		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(1,1,this.getMaterialValues(Concrete.Ecm).doubleValue());
+		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(2,2,this.getMaterialValues(Concrete.Ecm).doubleValue());
+		Pt.setElement(3,3,this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue())));
+		Pt.setElement(4,4,this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue())));
+		Pt.setElement(5,5,this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue())));
 		return Pt;
 	}
 
@@ -134,14 +118,15 @@ public class ConcreteEC2 implements Material {
 		Pt.setElement(5,5,getPt66(e.getElement(1,2)));
 		return Pt;
 	}
+	
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt11(double)
 	 */
 	private double getPt11(double e11) {
-		double fcm = this.getMaterialValues(ConcreteEC2.Fcm).doubleValue();
-		double ecm = this.getMaterialValues(ConcreteEC2.Ecm).doubleValue();
-		double dc1 = -this.getMaterialValues(ConcreteEC2.Dc1).doubleValue();
-		double dcu = -this.getMaterialValues(ConcreteEC2.Dcu).doubleValue();
+		double fcm = this.getMaterialValues(Concrete.Fcm).doubleValue();
+		double ecm = this.getMaterialValues(Concrete.Ecm).doubleValue();
+		double dc1 = -this.getMaterialValues(Concrete.Dc1).doubleValue();
+		double dcu = -this.getMaterialValues(Concrete.Dcu).doubleValue();
 		double n = e11/dc1;
 		double k = -1.1*ecm*(dc1/fcm);
 
@@ -166,31 +151,31 @@ public class ConcreteEC2 implements Material {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt12(double)
 	 */
 	private double getPt12(double e12) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();
+		return this.getMaterialValues(Material.POISSON).doubleValue();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt13(double)
 	 */
 	private double getPt13(double e13) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();
+		return this.getMaterialValues(Material.POISSON).doubleValue();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt21(double)
 	 */
 	private double getPt21(double e21) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();
+		return this.getMaterialValues(Material.POISSON).doubleValue();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt22(double)
 	 */
 	private double getPt22(double e22) {
-		double fcm = this.getMaterialValues(ConcreteEC2.Fcm).doubleValue();
-		double ecm = this.getMaterialValues(ConcreteEC2.Ecm).doubleValue();
-		double dc1 = -this.getMaterialValues(ConcreteEC2.Dc1).doubleValue();
-		double dcu = -this.getMaterialValues(ConcreteEC2.Dcu).doubleValue();
+		double fcm = this.getMaterialValues(Concrete.Fcm).doubleValue();
+		double ecm = this.getMaterialValues(Concrete.Ecm).doubleValue();
+		double dc1 = -this.getMaterialValues(Concrete.Dc1).doubleValue();
+		double dcu = -this.getMaterialValues(Concrete.Dcu).doubleValue();
 		double n = e22/dc1;
 		double k = -1.1*ecm*(dc1/fcm);
 
@@ -215,31 +200,31 @@ public class ConcreteEC2 implements Material {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt23(double)
 	 */
 	private double getPt23(double e23) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();
+		return this.getMaterialValues(Material.POISSON).doubleValue();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt31(double)
 	 */
 	private double getPt31(double e31) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();
+		return this.getMaterialValues(Material.POISSON).doubleValue();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt32(double)
 	 */
 	private double getPt32(double e32) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();
+		return this.getMaterialValues(Material.POISSON).doubleValue();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt33(double)
 	 */
 	private double getPt33(double e33) {
-		double fcm = this.getMaterialValues(ConcreteEC2.Fcm).doubleValue();
-		double ecm = this.getMaterialValues(ConcreteEC2.Ecm).doubleValue();
-		double dc1 = -this.getMaterialValues(ConcreteEC2.Dc1).doubleValue();
-		double dcu = -this.getMaterialValues(ConcreteEC2.Dcu).doubleValue();
+		double fcm = this.getMaterialValues(Concrete.Fcm).doubleValue();
+		double ecm = this.getMaterialValues(Concrete.Ecm).doubleValue();
+		double dc1 = -this.getMaterialValues(Concrete.Dc1).doubleValue();
+		double dcu = -this.getMaterialValues(Concrete.Dcu).doubleValue();
 		double n = e33/dc1;
 		double k = -1.1*ecm*(dc1/fcm);
 
@@ -264,21 +249,21 @@ public class ConcreteEC2 implements Material {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt44(double)
 	 */
 	private double getPt44(double e44) {
-		return this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue()));
+		return this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue()));
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt55(double)
 	 */
 	private double getPt55(double e55) {
-		return this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue()));
+		return this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue()));
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt66(double)
 	 */
 	private double getPt66(double e66) {
-		return this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue()));
+		return this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue()));
 	}
 
 	/* (non-Javadoc)
@@ -286,18 +271,18 @@ public class ConcreteEC2 implements Material {
 	 */
 	public IMatrix getPs() {
 		IMatrix Ps = new IMatrix(6,6);
-		Ps.setElement(0,0,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue());
-		Ps.setElement(0,1,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Ps.setElement(0,2,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Ps.setElement(1,0,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Ps.setElement(1,1,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue());
-		Ps.setElement(1,2,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Ps.setElement(2,0,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Ps.setElement(2,1,this.getMaterialValues(ConcreteEC2.POISSON).doubleValue());
-		Ps.setElement(2,2,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue());
-		Ps.setElement(3,3,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue())));
-		Ps.setElement(4,4,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue())));
-		Ps.setElement(5,5,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue())));
+		Ps.setElement(0,0,this.getMaterialValues(Concrete.Ecm).doubleValue());
+		Ps.setElement(0,1,this.getMaterialValues(Material.POISSON).doubleValue());
+		Ps.setElement(0,2,this.getMaterialValues(Material.POISSON).doubleValue());
+		Ps.setElement(1,0,this.getMaterialValues(Material.POISSON).doubleValue());
+		Ps.setElement(1,1,this.getMaterialValues(Concrete.Ecm).doubleValue());
+		Ps.setElement(1,2,this.getMaterialValues(Material.POISSON).doubleValue());
+		Ps.setElement(2,0,this.getMaterialValues(Material.POISSON).doubleValue());
+		Ps.setElement(2,1,this.getMaterialValues(Material.POISSON).doubleValue());
+		Ps.setElement(2,2,this.getMaterialValues(Concrete.Ecm).doubleValue());
+		Ps.setElement(3,3,this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue())));
+		Ps.setElement(4,4,this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue())));
+		Ps.setElement(5,5,this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue())));
 		return Ps;
 	}
 
@@ -325,10 +310,10 @@ public class ConcreteEC2 implements Material {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs11(double)
 	 */
 	private double getPs11(double e11) {
-		double fcm = this.getMaterialValues(ConcreteEC2.Fcm).doubleValue();
-		double ecm = this.getMaterialValues(ConcreteEC2.Ecm).doubleValue();
-		double dc1 = -this.getMaterialValues(ConcreteEC2.Dc1).doubleValue();
-		double dcu = -this.getMaterialValues(ConcreteEC2.Dcu).doubleValue();
+		double fcm = this.getMaterialValues(Concrete.Fcm).doubleValue();
+		double ecm = this.getMaterialValues(Concrete.Ecm).doubleValue();
+		double dc1 = -this.getMaterialValues(Concrete.Dc1).doubleValue();
+		double dcu = -this.getMaterialValues(Concrete.Dcu).doubleValue();
 		double n = e11/dc1;
 		double k = -1.1*ecm*(dc1/fcm);
 
@@ -353,31 +338,31 @@ public class ConcreteEC2 implements Material {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs12(double)
 	 */
 	private double getPs12(double e12) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();
+		return this.getMaterialValues(Material.POISSON).doubleValue();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs13(double)
 	 */
 	private double getPs13(double e13) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();
+		return this.getMaterialValues(Material.POISSON).doubleValue();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs21(double)
 	 */
 	private double getPs21(double e21) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();
+		return this.getMaterialValues(Material.POISSON).doubleValue();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs22(double)
 	 */
 	private double getPs22(double e22) {
-		double fcm = this.getMaterialValues(ConcreteEC2.Fcm).doubleValue();
-		double ecm = this.getMaterialValues(ConcreteEC2.Ecm).doubleValue();
-		double dc1 = -this.getMaterialValues(ConcreteEC2.Dc1).doubleValue();
-		double dcu = -this.getMaterialValues(ConcreteEC2.Dcu).doubleValue();
+		double fcm = this.getMaterialValues(Concrete.Fcm).doubleValue();
+		double ecm = this.getMaterialValues(Concrete.Ecm).doubleValue();
+		double dc1 = -this.getMaterialValues(Concrete.Dc1).doubleValue();
+		double dcu = -this.getMaterialValues(Concrete.Dcu).doubleValue();
 		double n = e22/dc1;
 		double k = -1.1*ecm*(dc1/fcm);
 
@@ -402,30 +387,30 @@ public class ConcreteEC2 implements Material {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs23(double)
 	 */
 	private double getPs23(double e23) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();
+		return this.getMaterialValues(Material.POISSON).doubleValue();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs31(double)
 	 */
 	private double getPs31(double e31) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();
+		return this.getMaterialValues(Material.POISSON).doubleValue();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs32(double)
 	 */
 	private double getPs32(double e32) {
-		return this.getMaterialValues(ConcreteEC2.POISSON).doubleValue();    }
+		return this.getMaterialValues(Material.POISSON).doubleValue();    }
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs33(double)
 	 */
 	private double getPs33(double e33) {
-		double fcm = this.getMaterialValues(ConcreteEC2.Fcm).doubleValue();
-		double ecm = this.getMaterialValues(ConcreteEC2.Ecm).doubleValue();
-		double dc1 = -this.getMaterialValues(ConcreteEC2.Dc1).doubleValue();
-		double dcu = -this.getMaterialValues(ConcreteEC2.Dcu).doubleValue();
+		double fcm = this.getMaterialValues(Concrete.Fcm).doubleValue();
+		double ecm = this.getMaterialValues(Concrete.Ecm).doubleValue();
+		double dc1 = -this.getMaterialValues(Concrete.Dc1).doubleValue();
+		double dcu = -this.getMaterialValues(Concrete.Dcu).doubleValue();
 		double n = e33/dc1;
 		double k = -1.1*ecm*(dc1/fcm);
 
@@ -450,7 +435,7 @@ public class ConcreteEC2 implements Material {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs44(double)
 	 */
 	private double getPs44(double e44) {
-		return this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue()));
+		return this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue()));
 	}
 
 	/* (non-Javadoc)
@@ -458,12 +443,12 @@ public class ConcreteEC2 implements Material {
 	 */
 	public IMatrix getUnload() {
 		IMatrix Unload = new IMatrix(6,6);
-		Unload.setElement(0,0,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue());
-		Unload.setElement(1,1,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue());
-		Unload.setElement(2,2,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue());
-		Unload.setElement(3,3,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue())));
-		Unload.setElement(4,4,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue())));
-		Unload.setElement(5,5,this.getMaterialValues(ConcreteEC2.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(ConcreteEC2.POISSON).doubleValue())));
+		Unload.setElement(0,0,this.getMaterialValues(Concrete.Ecm).doubleValue());
+		Unload.setElement(1,1,this.getMaterialValues(Concrete.Ecm).doubleValue());
+		Unload.setElement(2,2,this.getMaterialValues(Concrete.Ecm).doubleValue());
+		Unload.setElement(3,3,this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue())));
+		Unload.setElement(4,4,this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue())));
+		Unload.setElement(5,5,this.getMaterialValues(Concrete.Ecm).doubleValue()/(2.0*(1+this.getMaterialValues(Material.POISSON).doubleValue())));
 		return Unload;
 	}
 

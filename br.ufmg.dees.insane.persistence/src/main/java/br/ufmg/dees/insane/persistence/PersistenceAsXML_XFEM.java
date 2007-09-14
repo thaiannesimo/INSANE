@@ -98,7 +98,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstMod
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.BiLinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
@@ -584,8 +584,8 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							else if (attributes.getValue("class").equals("LinearPlasticIsotropic")) {
 								mat = new LinearPlasticIsotropic();
 							}
-							else if (attributes.getValue("class").equals("BiLinearPlasticIsotropic")) {
-								mat = new BiLinearPlasticIsotropic();
+							else if (attributes.getValue("class").equals("BilinearPlasticIsotropic")) {
+								mat = new BilinearPlasticIsotropic();
 							}
 							else if (attributes.getValue("class").equals("ConcreteNB1")) {
 								mat = new ConcreteNB1();

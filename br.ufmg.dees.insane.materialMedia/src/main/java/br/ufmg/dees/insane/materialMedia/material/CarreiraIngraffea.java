@@ -7,10 +7,10 @@ import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
  * A class representing material CarreiraIngraffea
- * @author Alda Carolina Carvalho
- * @since 01/05/2007
+ * @author Alda Carolina Carvalho, Flavio Fonseca
+ * @since 01/05/2007, last modified September 2007
  */
-public class CarreiraIngraffea implements Material, Serializable {
+public class CarreiraIngraffea implements Concrete, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -22,29 +22,6 @@ public class CarreiraIngraffea implements Material, Serializable {
 
 	/** The values of this Material. */
 	private final HashMap<String, Double> materialValues;
-
-	/* The keys for the Map. */
-
-	/** The modulus of elasticity initial of this Material.*/
-	public static final String E0 = "E0";
-	
-	/** The deformacao relativa a tensao maxima de compressao of this Material.*/
-	public static final String EpsilonC = "EpsilonC";
-
-	/** The modulus of Poisson of this Material.*/
-	public static final String POISSON = "POISSON";
-
-	/**The fator de Retencao of this Material .*/
-	public static final String BETA = "BETA";
-	
-	/**The resistencia Limite a compressao of this Material .*/
-	public static final String Fc = "Fc";
-	
-	/**The resistencia Limite a tracao of this Material .*/
-	public static final String Ft = "Ft";
-	
-	/**The Energia de fratura of this Material .*/
-	public static final String gf = "gf";
 
 	/**
 	 * Constructs a CarreiraIngraffea Material.
@@ -61,12 +38,12 @@ public class CarreiraIngraffea implements Material, Serializable {
 	public CarreiraIngraffea(double E0,double Es, double nu, double fc,double ec, double ft,double gf,double b) {
 		label = "CarreiraIngraffea";
 		this.materialValues = new HashMap<String, Double>(7);
-		this.setMaterialValues(CarreiraIngraffea.E0, E0);
-		this.setMaterialValues(CarreiraIngraffea.POISSON, nu);
-		this.setMaterialValues(CarreiraIngraffea.Fc,fc);
-		this.setMaterialValues(CarreiraIngraffea.Ft,ft);
-		this.setMaterialValues(CarreiraIngraffea.gf,gf);
-		this.setMaterialValues(CarreiraIngraffea.BETA,b);
+		this.setMaterialValues(Concrete.E0, E0);
+		this.setMaterialValues(Material.POISSON, nu);
+		this.setMaterialValues(Concrete.Fc,fc);
+		this.setMaterialValues(Concrete.Ft,ft);
+		this.setMaterialValues(Concrete.gf,gf);
+		this.setMaterialValues(Concrete.BETA,b);
 	}
 
 	/* (non-Javadoc)
@@ -110,16 +87,16 @@ public class CarreiraIngraffea implements Material, Serializable {
 	 */
 	public IMatrix getPt() {
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(CarreiraIngraffea.E0).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(CarreiraIngraffea.POISSON).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(CarreiraIngraffea.POISSON).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(CarreiraIngraffea.POISSON).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(CarreiraIngraffea.E0).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(CarreiraIngraffea.POISSON).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(CarreiraIngraffea.POISSON).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(CarreiraIngraffea.POISSON).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(CarreiraIngraffea.E0).doubleValue());
-		double go = this.getMaterialValues(CarreiraIngraffea.E0).doubleValue()/(2*(1+this.getMaterialValues(CarreiraIngraffea.POISSON).doubleValue()));
+		Pt.setElement(0,0,this.getMaterialValues(Concrete.E0).doubleValue());
+		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(1,1,this.getMaterialValues(Concrete.E0).doubleValue());
+		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON).doubleValue());
+		Pt.setElement(2,2,this.getMaterialValues(Concrete.E0).doubleValue());
+		double go = this.getMaterialValues(Concrete.E0).doubleValue()/(2*(1+this.getMaterialValues(Material.POISSON).doubleValue()));
 		Pt.setElement(3,3,go);
 		Pt.setElement(4,4,go);
 		Pt.setElement(5,5,go);
@@ -133,14 +110,14 @@ public class CarreiraIngraffea implements Material, Serializable {
 		IMatrix Pt = new IMatrix(6,6);
 		double E1 = this.getPt(e.getElement(0,0));
 		Pt.setElement(0,0,E1);
-		Pt.setElement(0,1,this.getMaterialValues(CarreiraIngraffea.POISSON));
-		Pt.setElement(0,2,this.getMaterialValues(CarreiraIngraffea.POISSON));
-		Pt.setElement(1,0,this.getMaterialValues(CarreiraIngraffea.POISSON));
+		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON));
+		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON));
+		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON));
 		double E2 = this.getPt(e.getElement(1,1));
 		Pt.setElement(1,1,E2);
-		Pt.setElement(1,2,this.getMaterialValues(CarreiraIngraffea.POISSON));
-		Pt.setElement(2,0,this.getMaterialValues(CarreiraIngraffea.POISSON));
-		Pt.setElement(2,1,this.getMaterialValues(CarreiraIngraffea.POISSON));
+		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON));
+		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON));
+		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON));
 		double E3 = this.getPt(e.getElement(2,2));
 		Pt.setElement(2,2,E3);
 
@@ -164,14 +141,14 @@ public class CarreiraIngraffea implements Material, Serializable {
 		IMatrix Ps = new IMatrix(6,6);
 		double E1 = this.getPs(e.getElement(0,0));
 		Ps.setElement(0,0,E1);
-		Ps.setElement(0,1,this.getMaterialValues(CarreiraIngraffea.POISSON));
-		Ps.setElement(0,2,this.getMaterialValues(CarreiraIngraffea.POISSON));
-		Ps.setElement(1,0,this.getMaterialValues(CarreiraIngraffea.POISSON));
+		Ps.setElement(0,1,this.getMaterialValues(Material.POISSON));
+		Ps.setElement(0,2,this.getMaterialValues(Material.POISSON));
+		Ps.setElement(1,0,this.getMaterialValues(Material.POISSON));
 		double E2 = this.getPs(e.getElement(1,1));
 		Ps.setElement(1,1,E2);
-		Ps.setElement(1,2,this.getMaterialValues(CarreiraIngraffea.POISSON));
-		Ps.setElement(2,0,this.getMaterialValues(CarreiraIngraffea.POISSON));
-		Ps.setElement(2,1,this.getMaterialValues(CarreiraIngraffea.POISSON));
+		Ps.setElement(1,2,this.getMaterialValues(Material.POISSON));
+		Ps.setElement(2,0,this.getMaterialValues(Material.POISSON));
+		Ps.setElement(2,1,this.getMaterialValues(Material.POISSON));
 		double E3 = this.getPs(e.getElement(2,2));
 		Ps.setElement(2,2,E3);
 		Ps.setElement(3,3,getG(E1, E2));
@@ -207,11 +184,11 @@ public class CarreiraIngraffea implements Material, Serializable {
 	 * @return the Shear modulus in i-j plane
 	 */
 	private double getG(double Ei, double Ej){
-		double Eo = this.getMaterialValues(CarreiraIngraffea.E0).doubleValue();
-		double nu = this.getMaterialValues(CarreiraIngraffea.POISSON);
+		double Eo = this.getMaterialValues(Concrete.E0).doubleValue();
+		double nu = this.getMaterialValues(Material.POISSON);
 		double Gij = Eo*Ei*Ej/(Eo*Ei+Eo*Ej+2*nu*Ei*Ej);
-		double Go = this.getMaterialValues(CarreiraIngraffea.E0).doubleValue()/(2*(1+this.getMaterialValues(CarreiraIngraffea.POISSON).doubleValue()));
-		double b = this.getMaterialValues(CarreiraIngraffea.BETA);
+		double Go = this.getMaterialValues(Concrete.E0).doubleValue()/(2*(1+this.getMaterialValues(Material.POISSON).doubleValue()));
+		double b = this.getMaterialValues(Concrete.BETA);
 		if
 		(Gij>=b*Go){
 			return Gij;
@@ -225,11 +202,11 @@ public class CarreiraIngraffea implements Material, Serializable {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt11(double)
 	 */
 	private double getPt(double e) {
-		double fc = this.getMaterialValues(CarreiraIngraffea.Fc).doubleValue();
-		double E0 = this.getMaterialValues(CarreiraIngraffea.E0).doubleValue();
-		double ft = this.getMaterialValues(CarreiraIngraffea.Ft).doubleValue();
-		double EpsilonC = this.getMaterialValues(CarreiraIngraffea.EpsilonC).doubleValue();
-		double gf = this.getMaterialValues(CarreiraIngraffea.gf).doubleValue();
+		double fc = this.getMaterialValues(Concrete.Fc).doubleValue();
+		double E0 = this.getMaterialValues(Concrete.E0).doubleValue();
+		double ft = this.getMaterialValues(Concrete.Ft).doubleValue();
+		double EpsilonC = this.getMaterialValues(Concrete.EpsilonC).doubleValue();
+		double gf = this.getMaterialValues(Concrete.gf).doubleValue();
 		
 		double Etan = this.zero;
 		//Tension
@@ -260,11 +237,11 @@ public class CarreiraIngraffea implements Material, Serializable {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs11(double)
 	 */
 	private double getPs(double e) {
-		double fc = this.getMaterialValues(CarreiraIngraffea.Fc).doubleValue();
-		double E0 = this.getMaterialValues(CarreiraIngraffea.E0).doubleValue();
-		double ft = this.getMaterialValues(CarreiraIngraffea.Ft).doubleValue();
-		double EpsilonC = this.getMaterialValues(CarreiraIngraffea.EpsilonC).doubleValue();
-		double gf = this.getMaterialValues(CarreiraIngraffea.gf).doubleValue();
+		double fc = this.getMaterialValues(Concrete.Fc).doubleValue();
+		double E0 = this.getMaterialValues(Concrete.E0).doubleValue();
+		double ft = this.getMaterialValues(Concrete.Ft).doubleValue();
+		double EpsilonC = this.getMaterialValues(Concrete.EpsilonC).doubleValue();
+		double gf = this.getMaterialValues(Concrete.gf).doubleValue();
 		double Esec = this.zero;
 		
 		//Tension

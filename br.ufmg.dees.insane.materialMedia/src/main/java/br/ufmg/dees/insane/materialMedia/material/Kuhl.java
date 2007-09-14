@@ -31,12 +31,11 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
- * A class representing Material's Kuhl 
- * @author Jamile Fuina
- * @since 01/08/2007
+ * A class representing Kuhl's material
+ * @author Jamile Fuina, Flavio Fonseca
+ * @since 01/08/2007, last modified September 2007
  */
-
-public class Kuhl implements Material, Serializable {
+public class Kuhl implements MicroplaneMaterial, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -45,46 +44,6 @@ public class Kuhl implements Material, Serializable {
 
 	/** The values of this Material. */
 	protected HashMap<String, Double> materialValues;
-
-	/* The keys for the Map. */
-	/** The modulus of elasticity of this Material.*/
-	public static final String ELASTICITY = "ELASTICITY";
-
-	/** The modulus of Poisson of this Material.*/
-	public static final String POISSON = "POISSON";
-
-	/** Parameter of the volumetric and deviatoric laws in tension, that depends of the used material.*/
-	public static final String a1 = "a1";
-
-	/** Parameter of the volumetric and deviatoric laws in tension, that depends of the used material.*/
-	public static final String p1 = "p1";
-
-	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String a = "a";
-
-	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String b = "b";
-
-	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String p = "p";
-
-	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String q = "q";
-
-	/** Parameter of the deviatoric law in compression, that depends of the used material.*/
-	public static final String a2 = "a2";
-
-	/** Parameter of the deviatoric law in compression, that depends of the used material.*/
-	public static final String p2 = "p2";
-
-	/** Parameter of the tangential law in tension and compression, that depends of the used material.*/
-	public static final String a3 = "a3";
-
-	/** Parameter of the tangential law in tension and compression, that depends of the used material.*/
-	public static final String p3 = "p3";
-
-	/** Material parameter that defines the deviatoric and tangential elasticity modules.*/
-	public static final String No = "No";
 
 	/**
 	 * Constructs a material used in the microplane constitutive model and sets its type to "MicroplaneDamage".
@@ -100,19 +59,19 @@ public class Kuhl implements Material, Serializable {
 	public Kuhl(double elast, double nu, double a1, double p1, double a, double b, double p, double q, double a2, double p2, double a3, double p3, double no ) {
 		label = "Kuhl";
 		this.materialValues = new HashMap<String, Double>(12);
-		this.setMaterialValues(Kuhl.ELASTICITY, elast);
-		this.setMaterialValues(Kuhl.POISSON, nu);
-		this.setMaterialValues(Kuhl.a1, a1);
-		this.setMaterialValues(Kuhl.p1, p1);
-		this.setMaterialValues(Kuhl.a, a);
-		this.setMaterialValues(Kuhl.b, b);
-		this.setMaterialValues(Kuhl.p, p);
-		this.setMaterialValues(Kuhl.q, q);
-		this.setMaterialValues(Kuhl.a2, a2);
-		this.setMaterialValues(Kuhl.p2, p2);
-		this.setMaterialValues(Kuhl.a3, a3);
-		this.setMaterialValues(Kuhl.p3, p3);
-		this.setMaterialValues(Kuhl.No, no);
+		this.setMaterialValues(Material.ELASTICITY, elast);
+		this.setMaterialValues(Material.POISSON, nu);
+		this.setMaterialValues(MicroplaneMaterial.a1, a1);
+		this.setMaterialValues(MicroplaneMaterial.p1, p1);
+		this.setMaterialValues(MicroplaneMaterial.a, a);
+		this.setMaterialValues(MicroplaneMaterial.b, b);
+		this.setMaterialValues(MicroplaneMaterial.p, p);
+		this.setMaterialValues(MicroplaneMaterial.q, q);
+		this.setMaterialValues(MicroplaneMaterial.a2, a2);
+		this.setMaterialValues(MicroplaneMaterial.p2, p2);
+		this.setMaterialValues(MicroplaneMaterial.a3, a3);
+		this.setMaterialValues(MicroplaneMaterial.p3, p3);
+		this.setMaterialValues(MicroplaneMaterial.No, no);
 
 	}
 
@@ -151,44 +110,43 @@ public class Kuhl implements Material, Serializable {
 	 */
 	public IMatrix getPt() {
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue()));
-		Pt.setElement(0,1,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(0,2,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(0,3,(this.getMaterialValues(Kuhl.a1).doubleValue()));
-		Pt.setElement(0,4,(this.getMaterialValues(Kuhl.a2).doubleValue()));
-		Pt.setElement(0,5,(this.getMaterialValues(Kuhl.a3).doubleValue()));
-		Pt.setElement(1,0,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(1,1,(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue()));
-		Pt.setElement(1,2,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(1,3,(this.getMaterialValues(Kuhl.p1).doubleValue()));
-		Pt.setElement(1,4,(this.getMaterialValues(Kuhl.p2).doubleValue()));
-		Pt.setElement(1,5,(this.getMaterialValues(Kuhl.p3).doubleValue()));
-		Pt.setElement(2,0,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(2,1,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(2,2,(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue()));
-		Pt.setElement(2,3,(this.getMaterialValues(Kuhl.a).doubleValue()));
-		Pt.setElement(2,4,(this.getMaterialValues(Kuhl.b).doubleValue()));
-		Pt.setElement(2,5,(this.getMaterialValues(Kuhl.p).doubleValue()));
-		Pt.setElement(3,0,(this.getMaterialValues(Kuhl.a1).doubleValue()));
-		Pt.setElement(3,1,(this.getMaterialValues(Kuhl.p1).doubleValue()));
-		Pt.setElement(3,2,(this.getMaterialValues(Kuhl.a).doubleValue()));
-		Pt.setElement(3,3,this.getShearModulus(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue(),this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(3,4,this.getMaterialValues(Kuhl.q).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(Kuhl.No).doubleValue());
-		Pt.setElement(4,0,(this.getMaterialValues(Kuhl.a2).doubleValue()));
-		Pt.setElement(4,1,(this.getMaterialValues(Kuhl.p2).doubleValue()));
-		Pt.setElement(4,2,(this.getMaterialValues(Kuhl.b).doubleValue()));
-		Pt.setElement(4,3,this.getMaterialValues(Kuhl.q).doubleValue());
-		Pt.setElement(4,4,this.getShearModulus(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue(),this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(5,0,(this.getMaterialValues(Kuhl.a3).doubleValue()));
-		Pt.setElement(5,1,(this.getMaterialValues(Kuhl.p3).doubleValue()));
-		Pt.setElement(5,2,(this.getMaterialValues(Kuhl.p).doubleValue()));
-		Pt.setElement(5,3,this.getMaterialValues(Kuhl.No).doubleValue());
-		Pt.setElement(5,5,this.getShearModulus(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue(),this.getMaterialValues(Kuhl.POISSON).doubleValue()));
+		Pt.setElement(0,0,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(0,1,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(0,2,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(0,3,(this.getMaterialValues(MicroplaneMaterial.a1).doubleValue()));
+		Pt.setElement(0,4,(this.getMaterialValues(MicroplaneMaterial.a2).doubleValue()));
+		Pt.setElement(0,5,(this.getMaterialValues(MicroplaneMaterial.a3).doubleValue()));
+		Pt.setElement(1,0,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(1,1,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(1,2,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(1,3,(this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()));
+		Pt.setElement(1,4,(this.getMaterialValues(MicroplaneMaterial.p2).doubleValue()));
+		Pt.setElement(1,5,(this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()));
+		Pt.setElement(2,0,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(2,1,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(2,2,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(2,3,(this.getMaterialValues(MicroplaneMaterial.a).doubleValue()));
+		Pt.setElement(2,4,(this.getMaterialValues(MicroplaneMaterial.b).doubleValue()));
+		Pt.setElement(2,5,(this.getMaterialValues(MicroplaneMaterial.p).doubleValue()));
+		Pt.setElement(3,0,(this.getMaterialValues(MicroplaneMaterial.a1).doubleValue()));
+		Pt.setElement(3,1,(this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()));
+		Pt.setElement(3,2,(this.getMaterialValues(MicroplaneMaterial.a).doubleValue()));
+		Pt.setElement(3,3,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(3,4,this.getMaterialValues(MicroplaneMaterial.q).doubleValue());
+		Pt.setElement(3,5,this.getMaterialValues(MicroplaneMaterial.No).doubleValue());
+		Pt.setElement(4,0,(this.getMaterialValues(MicroplaneMaterial.a2).doubleValue()));
+		Pt.setElement(4,1,(this.getMaterialValues(MicroplaneMaterial.p2).doubleValue()));
+		Pt.setElement(4,2,(this.getMaterialValues(MicroplaneMaterial.b).doubleValue()));
+		Pt.setElement(4,3,this.getMaterialValues(MicroplaneMaterial.q).doubleValue());
+		Pt.setElement(4,4,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(5,0,(this.getMaterialValues(MicroplaneMaterial.a3).doubleValue()));
+		Pt.setElement(5,1,(this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()));
+		Pt.setElement(5,2,(this.getMaterialValues(MicroplaneMaterial.p).doubleValue()));
+		Pt.setElement(5,3,this.getMaterialValues(MicroplaneMaterial.No).doubleValue());
+		Pt.setElement(5,5,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
 		return Pt;
 	}
 
-	//COCHAMBRO
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt(br.ufmg.dees.insane.util.IMatrix)
 	 */
@@ -196,46 +154,45 @@ public class Kuhl implements Material, Serializable {
 		return this.getPt();        
 	}
 
-
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
 	 */
 	public IMatrix getPs() {
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue()));
-		Pt.setElement(0,1,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(0,2,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(0,3,(this.getMaterialValues(Kuhl.a1).doubleValue()));
-		Pt.setElement(0,4,(this.getMaterialValues(Kuhl.a2).doubleValue()));
-		Pt.setElement(0,5,(this.getMaterialValues(Kuhl.a3).doubleValue()));
-		Pt.setElement(1,0,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(1,1,(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue()));
-		Pt.setElement(1,2,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(1,3,(this.getMaterialValues(Kuhl.p1).doubleValue()));
-		Pt.setElement(1,4,(this.getMaterialValues(Kuhl.p2).doubleValue()));
-		Pt.setElement(1,5,(this.getMaterialValues(Kuhl.p3).doubleValue()));
-		Pt.setElement(2,0,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(2,1,(this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(2,2,(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue()));
-		Pt.setElement(2,3,(this.getMaterialValues(Kuhl.a).doubleValue()));
-		Pt.setElement(2,4,(this.getMaterialValues(Kuhl.b).doubleValue()));
-		Pt.setElement(2,5,(this.getMaterialValues(Kuhl.p).doubleValue()));
-		Pt.setElement(3,0,(this.getMaterialValues(Kuhl.a1).doubleValue()));
-		Pt.setElement(3,1,(this.getMaterialValues(Kuhl.p1).doubleValue()));
-		Pt.setElement(3,2,(this.getMaterialValues(Kuhl.a).doubleValue()));
-		Pt.setElement(3,3,this.getShearModulus(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue(),this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(3,4,this.getMaterialValues(Kuhl.q).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(Kuhl.No).doubleValue());
-		Pt.setElement(4,0,(this.getMaterialValues(Kuhl.a2).doubleValue()));
-		Pt.setElement(4,1,(this.getMaterialValues(Kuhl.p2).doubleValue()));
-		Pt.setElement(4,2,(this.getMaterialValues(Kuhl.b).doubleValue()));
-		Pt.setElement(4,3,this.getMaterialValues(Kuhl.q).doubleValue());
-		Pt.setElement(4,4,this.getShearModulus(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue(),this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Pt.setElement(5,0,(this.getMaterialValues(Kuhl.a3).doubleValue()));
-		Pt.setElement(5,1,(this.getMaterialValues(Kuhl.p3).doubleValue()));
-		Pt.setElement(5,2,(this.getMaterialValues(Kuhl.p).doubleValue()));
-		Pt.setElement(5,3,this.getMaterialValues(Kuhl.No).doubleValue());
-		Pt.setElement(5,5,this.getShearModulus(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue(),this.getMaterialValues(Kuhl.POISSON).doubleValue()));
+		Pt.setElement(0,0,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(0,1,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(0,2,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(0,3,(this.getMaterialValues(MicroplaneMaterial.a1).doubleValue()));
+		Pt.setElement(0,4,(this.getMaterialValues(MicroplaneMaterial.a2).doubleValue()));
+		Pt.setElement(0,5,(this.getMaterialValues(MicroplaneMaterial.a3).doubleValue()));
+		Pt.setElement(1,0,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(1,1,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(1,2,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(1,3,(this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()));
+		Pt.setElement(1,4,(this.getMaterialValues(MicroplaneMaterial.p2).doubleValue()));
+		Pt.setElement(1,5,(this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()));
+		Pt.setElement(2,0,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(2,1,(this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(2,2,(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		Pt.setElement(2,3,(this.getMaterialValues(MicroplaneMaterial.a).doubleValue()));
+		Pt.setElement(2,4,(this.getMaterialValues(MicroplaneMaterial.b).doubleValue()));
+		Pt.setElement(2,5,(this.getMaterialValues(MicroplaneMaterial.p).doubleValue()));
+		Pt.setElement(3,0,(this.getMaterialValues(MicroplaneMaterial.a1).doubleValue()));
+		Pt.setElement(3,1,(this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()));
+		Pt.setElement(3,2,(this.getMaterialValues(MicroplaneMaterial.a).doubleValue()));
+		Pt.setElement(3,3,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(3,4,this.getMaterialValues(MicroplaneMaterial.q).doubleValue());
+		Pt.setElement(3,5,this.getMaterialValues(MicroplaneMaterial.No).doubleValue());
+		Pt.setElement(4,0,(this.getMaterialValues(MicroplaneMaterial.a2).doubleValue()));
+		Pt.setElement(4,1,(this.getMaterialValues(MicroplaneMaterial.p2).doubleValue()));
+		Pt.setElement(4,2,(this.getMaterialValues(MicroplaneMaterial.b).doubleValue()));
+		Pt.setElement(4,3,this.getMaterialValues(MicroplaneMaterial.q).doubleValue());
+		Pt.setElement(4,4,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Pt.setElement(5,0,(this.getMaterialValues(MicroplaneMaterial.a3).doubleValue()));
+		Pt.setElement(5,1,(this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()));
+		Pt.setElement(5,2,(this.getMaterialValues(MicroplaneMaterial.p).doubleValue()));
+		Pt.setElement(5,3,this.getMaterialValues(MicroplaneMaterial.No).doubleValue());
+		Pt.setElement(5,5,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
 		return Pt;
 	}
 
@@ -246,18 +203,17 @@ public class Kuhl implements Material, Serializable {
 		return this.getPs();
 	}
 
-
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload()
 	 */
 	public IMatrix getUnload() {
 		IMatrix Unload = new IMatrix(6,6);
-		Unload.setElement(0,0,this.getMaterialValues(Kuhl.ELASTICITY).doubleValue());
-		Unload.setElement(1,1,this.getMaterialValues(Kuhl.ELASTICITY).doubleValue());
-		Unload.setElement(2,2,this.getMaterialValues(Kuhl.ELASTICITY).doubleValue());
-		Unload.setElement(3,3,this.getShearModulus(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue(),this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Unload.setElement(4,4,this.getShearModulus(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue(),this.getMaterialValues(Kuhl.POISSON).doubleValue()));
-		Unload.setElement(5,5,this.getShearModulus(this.getMaterialValues(Kuhl.ELASTICITY).doubleValue(),this.getMaterialValues(Kuhl.POISSON).doubleValue()));        
+		Unload.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
+		Unload.setElement(1,1,this.getMaterialValues(Material.ELASTICITY).doubleValue());
+		Unload.setElement(2,2,this.getMaterialValues(Material.ELASTICITY).doubleValue());
+		Unload.setElement(3,3,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Unload.setElement(4,4,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
+		Unload.setElement(5,5,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));        
 		return Unload;
 	}
 
