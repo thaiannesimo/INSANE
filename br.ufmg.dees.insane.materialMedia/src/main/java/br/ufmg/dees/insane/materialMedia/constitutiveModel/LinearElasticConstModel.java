@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
@@ -144,6 +145,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
     public void check(AnalysisModel am) throws AnalysisModelNotValid {
         if (!(am instanceof PlaneStrain ||
             am instanceof PlaneStress ||
+            am instanceof Axisymmetric ||            
             am instanceof ReissnerMindlinPlate ||
          //   am instanceof Heterosis ||
             am instanceof KirchhoffPlate ||
