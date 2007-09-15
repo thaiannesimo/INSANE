@@ -27,9 +27,12 @@ package PROVISORIO;
 
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.GridLayout;
+import java.awt.Image;
 
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 /**
@@ -56,24 +59,39 @@ public final class NewMatrixViewTableDialog {
 	
 	public JPanel getMatrixPanel( ) {
 		
-		JPanel tablePaneMae = new JPanel();
-		tablePaneMae.setLayout( new GridBagLayout());
-
 		JPanel tablePane = new JPanel();
-		tablePane.setLayout(new GridLayout(cells.length, cells[0].length, 0, 0));
+		tablePane.setLayout(new GridBagLayout());
+		
+		GridBagConstraints cons = new GridBagConstraints();    
+		cons.fill = GridBagConstraints.NONE;
 		
 		for(int i=0; i < cells.length; i++){
 			for(int j=0; j < cells[0].length; j++){
-				Dimension d = new Dimension();
-				d.width=110;
-				d.height=25;
-				cells[i][j].setPreferredSize(d);
-				tablePane.add(cells[i][j]);
+				cons.gridy = i;   
+		        cons.gridx = j+1;  
+				cells[i][j].setPreferredSize(new Dimension(110,25));
+				tablePane.add(cells[i][j], cons);
 			}
 		}
 		
-		tablePaneMae.add(tablePane);
-		return tablePaneMae;
+		ImageIcon tmpImgEsquerdaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveEsquerda.gif"));
+		ImageIcon imgEsquerda = new ImageIcon(tmpImgEsquerdaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
+		
+		ImageIcon tmpImgDireitaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveDireita.gif"));
+		ImageIcon imgDireita = new ImageIcon(tmpImgDireitaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
+		
+		
+		cons.fill = GridBagConstraints.VERTICAL;
+		cons.gridheight = GridBagConstraints.REMAINDER;
+		cons.gridx = 0;
+		cons.gridy = 0;
+		tablePane.add(new JLabel(imgEsquerda), cons);
+	        
+		cons.gridx = cells[0].length+1;
+		cons.gridy = 0;
+		tablePane.add(new JLabel(imgDireita), cons);
+		
+		return tablePane;
 	} //End of addOutputTable
     
     /**

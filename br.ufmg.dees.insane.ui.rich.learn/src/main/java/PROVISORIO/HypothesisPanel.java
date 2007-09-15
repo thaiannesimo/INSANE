@@ -4,12 +4,10 @@ package PROVISORIO;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 
-import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
-import javax.swing.border.Border;
 
 /**
 * @author Fernández, Luiz Henrique
@@ -119,10 +117,10 @@ public class HypothesisPanel extends JPanel {
   
   	private JPanel mountPanel(NewMatrixViewTableDialog dlg, String name){
   		JPanel panel = new JPanel();
-  		Border titled = BorderFactory.createEtchedBorder();
-  		Border etched = BorderFactory.createEtchedBorder();
-		titled = BorderFactory.createTitledBorder(etched, name);
-		panel.setBorder(titled);
+  		//Border titled = BorderFactory.createEtchedBorder();
+  		//Border etched = BorderFactory.createEtchedBorder();
+		//titled = BorderFactory.createTitledBorder(etched, name);
+		//panel.setBorder(titled);
 		panel.setLayout(new BorderLayout());	
 		JPanel spane = new JPanel();
 		spane.setLayout(new BorderLayout());	
