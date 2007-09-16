@@ -97,33 +97,56 @@ public class Axisymmetric extends Plane implements Serializable
      */
 	@Override
     public IMatrix getDualInternalVariableOperator(IMatrix e) {
-    	IMatrix d = new IMatrix(4,4);
-    	
-		// TODO implement orthotropic material's constants
-		double elast = e.getElement(0,0);
-		double nu = e.getElement(2,0);
-		double f = elast/(1.0+nu);
-		double g = f*nu/(1.0-(2.0*nu));
-		double h = f+g;
+    	IMatrix D = new IMatrix(4,4);
 		
-		d.setElement(0,0, h);
-		d.setElement(0,1, g);
-		d.setElement(0,2, 0.0);
-		d.setElement(0,3, g);
-		d.setElement(1,0, g);
-		d.setElement(1,1, h);
-		d.setElement(1,2, 0.0);
-		d.setElement(1,3, g);
-		d.setElement(2,0, 0.0);
-		d.setElement(2,1, 0.0);
-		d.setElement(2,2, f/2.0);
-		d.setElement(2,3, 0.0);
-		d.setElement(3,0, g);
-		d.setElement(3,1, g);
-		d.setElement(3,2, 0.0);
-		d.setElement(3,3, h);
+    	double Ex  = e.getElement(0,0);
+		double vxy = e.getElement(0,1);
+		double vxz = e.getElement(0,2);
 		
-		return (d);
+		double vyx = e.getElement(1,0);
+		double Ey  = e.getElement(1,1);
+		double vyz = e.getElement(1,2);
+		
+		double vzx = e.getElement(2,0);
+		double vzy = e.getElement(2,1);
+		double Ez  = e.getElement(2,2);
+		
+		double Gxy = e.getElement(3,3);
+		
+		double ax = 1.0 - vyz*vzy;
+		double ay = vxy + vxz*vzy;
+		double az = vxz + vyz*vxy;
+		
+		double bx = vyx + vyz*vzx; 
+		double by = 1.0 - vxz*vzx;
+		double bz = vyz + vxz*vyx;
+		
+		double cx = vzx + vyx*vzy;
+		double cy = vzy + vxy*vzx;
+		double cz = 1.0 - vxy*vyx;
+		 
+		double k = 1.0 /(ax*by - ay*bx);
+				
+		D.setElement(0,0, ax*Ex);
+		D.setElement(0,1, ay*Ex);
+		D.setElement(0,2, 0.0);
+		D.setElement(0,3, az*Ex);
+		D.setElement(1,0, bx*Ey);
+		D.setElement(1,1, by*Ey);
+		D.setElement(1,2, 0.0);
+		D.setElement(1,3, bz*Ey);
+		D.setElement(2,0, 0.0);
+		D.setElement(2,1, 0.0);
+		D.setElement(2,2, Gxy/k);
+		D.setElement(2,3, 0.0);
+		D.setElement(3,0, cx*Ez);
+		D.setElement(3,1, cy*Ez);
+		D.setElement(3,2, 0.0);
+		D.setElement(3,3, cz*Ez);
+		
+		D.setScale(k);
+		
+		return (D);
     }
      
     /* (non-Javadoc)

@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
  * A class representing LinearElasticOrthotropic
- * @author Marcos Fonseca, Flavio Fonseca
+ * @author Marcos Fonseca, Flavio Fonseca, Ramon P Silva
  * @since 04/05/2005, last modified September 2007
  */
 public class LinearElasticOrthotropic implements Material, Serializable {
@@ -57,55 +57,65 @@ public class LinearElasticOrthotropic implements Material, Serializable {
 
 	/**
 	 * Constructs a Linear Elastic Orthotropic Material and sets its type to 
-	 * "Linear Elastic Orthotropic", its elasticity 11, 22 and 33 modulus to 
-	 * elast 11, 22 and 33 and its poisson ratio 12, 13 and 23 to ni 12, 13 
-	 * and 23 and its shear factor to 1.
+	 * "Linear Elastic Orthotropic", its elasticity {11, 22, 33} modulus to 
+	 * elast {11, 22, 33}, its poisson ratio {12, 13, 21, 23, 31, 32} to
+	 * ni {12, 13, 21, 23, 31, 32} and its SHEAR_FACTOR to 1.
 	 */
-	public LinearElasticOrthotropic(double elast11, double elast22, double elast33, double ni12, double ni13, double ni23) {
+	public LinearElasticOrthotropic(double elast11, double elast22, double elast33, double ni12, double ni13, double ni21, double ni23, double ni31, double ni32) {
 		this.label = "LinearElasticOrthotropic";
-		this.materialValues = new HashMap<String, Double>(6);
+		this.materialValues = new HashMap<String, Double>(9);
 		this.setMaterialValues(Material.ELASTICITY, elast11);
 		this.setMaterialValues(Material.ELASTICITY22, elast22);
 		this.setMaterialValues(Material.ELASTICITY33, elast33);
 		this.setMaterialValues(Material.POISSON12, ni12);
 		this.setMaterialValues(Material.POISSON13, ni13);
+		this.setMaterialValues(Material.POISSON21, ni21);
 		this.setMaterialValues(Material.POISSON23, ni23);
+		this.setMaterialValues(Material.POISSON31, ni31);
+		this.setMaterialValues(Material.POISSON32, ni32);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
 
 	/**
 	 * Constructs a Linear Elastic Orthotropic Material and sets its type to 
-	 * "Linear Elastic Orthotropic", its elasticity 11, 22 and 33 modulus to 
-	 * elast 11, 22 and 33, its poisson ratio 12, 13 and 23 to ni 12, 13 and 23, 
-	 * and its THERMAL_COEFF and its shear factor to 1.
+	 * "Linear Elastic Orthotropic", its elasticity {11, 22, 33} modulus to 
+	 * elast {11, 22, 33}, its poisson ratio {12, 13, 21, 23, 31, 32} to
+	 * ni {12, 13, 21, 23, 31, 32}, its THERMAL_COEFF and its SHEAR_FACTOR to 1.
 	 */
-	public LinearElasticOrthotropic(double elast11, double elast22, double elast33, double ni12, double ni13, double ni23, double shearfactor) {
+	public LinearElasticOrthotropic(double elast11, double elast22, double elast33, double ni12, double ni13, double ni21, double ni23, double ni31, double ni32, double thermalcoeff) {
 		this.label = "LinearElasticOrthotropic";
-		this.materialValues = new HashMap<String, Double>(7);
+		this.materialValues = new HashMap<String, Double>(10);
 		this.setMaterialValues(Material.ELASTICITY, elast11);
 		this.setMaterialValues(Material.ELASTICITY22, elast22);
 		this.setMaterialValues(Material.ELASTICITY33, elast33);
 		this.setMaterialValues(Material.POISSON12, ni12);
 		this.setMaterialValues(Material.POISSON13, ni13);
+		this.setMaterialValues(Material.POISSON21, ni21);
 		this.setMaterialValues(Material.POISSON23, ni23);
-		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
+		this.setMaterialValues(Material.POISSON31, ni31);
+		this.setMaterialValues(Material.POISSON32, ni32);
+		this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
+		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
 
 	/**
 	 * Constructs a Linear Elastic Orthotropic Material and sets its type to 
-	 * "Linear Elastic Orthotropic", its elasticity 11, 22 and 33 modulus to 
-	 * elast 11, 22 and 33, its poisson ratio 12, 13 and 23 to ni 12, 13 and 23, 
-	 * and its THERMAL_COEFF and SHEAR_FACTOR.
+	 * "Linear Elastic Orthotropic", its elasticity {11, 22, 33} modulus to 
+	 * elast {11, 22, 33}, its poisson ratio {12, 13, 21, 23, 31, 32} to
+	 * ni {12, 13, 21, 23, 31, 32}, its THERMAL_COEFF, and its SHEAR_FACTOR.
 	 */
-	public LinearElasticOrthotropic(double elast11, double elast22, double elast33, double ni12, double ni13, double ni23, double thermalcoeff, double shearfactor) {
+	public LinearElasticOrthotropic(double elast11, double elast22, double elast33, double ni12, double ni13, double ni21, double ni23, double ni31, double ni32, double thermalcoeff, double shearfactor) {
 		this.label = "LinearElasticOrthotropic";
-		this.materialValues = new HashMap<String, Double>(7);
+		this.materialValues = new HashMap<String, Double>(11);
 		this.setMaterialValues(Material.ELASTICITY, elast11);
 		this.setMaterialValues(Material.ELASTICITY22, elast22);
 		this.setMaterialValues(Material.ELASTICITY33, elast33);
 		this.setMaterialValues(Material.POISSON12, ni12);
 		this.setMaterialValues(Material.POISSON13, ni13);
+		this.setMaterialValues(Material.POISSON21, ni21);
 		this.setMaterialValues(Material.POISSON23, ni23);
+		this.setMaterialValues(Material.POISSON31, ni31);
+		this.setMaterialValues(Material.POISSON32, ni32);
 		this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
 		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
 	}
@@ -137,24 +147,39 @@ public class LinearElasticOrthotropic implements Material, Serializable {
 	 */
 	public IMatrix getPt() {
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON12).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON13).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON12).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(Material.ELASTICITY22).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON23).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON13).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON23).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(Material.ELASTICITY33).doubleValue());
-		Pt.setElement(3,3,(this.getMaterialValues(Material.ELASTICITY).doubleValue()*this.getMaterialValues(Material.ELASTICITY22).doubleValue())/((this.getMaterialValues(Material.ELASTICITY).doubleValue()+this.getMaterialValues(Material.ELASTICITY22).doubleValue())*(1+this.getMaterialValues(Material.POISSON12).doubleValue())));
-		Pt.setElement(4,4,(this.getMaterialValues(Material.ELASTICITY).doubleValue()*this.getMaterialValues(Material.ELASTICITY33).doubleValue())/((this.getMaterialValues(Material.ELASTICITY).doubleValue()+this.getMaterialValues(Material.ELASTICITY33).doubleValue())*(1+this.getMaterialValues(Material.POISSON13).doubleValue())));
-		Pt.setElement(5,5,(this.getMaterialValues(Material.ELASTICITY22).doubleValue()*this.getMaterialValues(Material.ELASTICITY33).doubleValue())/((this.getMaterialValues(Material.ELASTICITY22).doubleValue()+this.getMaterialValues(Material.ELASTICITY33).doubleValue())*(1+this.getMaterialValues(Material.POISSON23).doubleValue())));
-		Pt.setElement(3,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+		double Ex  = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double Ey  = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+		double Ez  = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
+		double vxy = this.getMaterialValues(Material.POISSON12).doubleValue();
+		double vxz = this.getMaterialValues(Material.POISSON13).doubleValue();
+		double vyx = this.getMaterialValues(Material.POISSON21).doubleValue();
+		double vyz = this.getMaterialValues(Material.POISSON23).doubleValue();
+		double vzx = this.getMaterialValues(Material.POISSON31).doubleValue();
+		double vzy = this.getMaterialValues(Material.POISSON32).doubleValue();
+		double sf  = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
+		
+		double Gxy = (Ex*Ey) / (Ex*(1.0 + vxy) + Ey*(1.0 + vyx));
+		double Gxz = (Ex*Ez) / (Ex*(1.0 + vxz) + Ez*(1.0 + vzx));
+		double Gyz = (Ey*Ez) / (Ey*(1.0 + vyz) + Ez*(1.0 + vzy));
+		
+		Pt.setElement(0,0, Ex);
+		Pt.setElement(0,1, vxy);
+		Pt.setElement(0,2, vxz);
+		Pt.setElement(1,0, vyx);
+		Pt.setElement(1,1, Ey);
+		Pt.setElement(1,2, vyz);
+		Pt.setElement(2,0, vzx);
+		Pt.setElement(2,1, vzy);
+		Pt.setElement(2,2, Ez);
+		Pt.setElement(3,3, Gxy);
+		Pt.setElement(4,4, Gxz);
+		Pt.setElement(5,5, Gyz);
+		Pt.setElement(3,4, sf);
+		Pt.setElement(3,5, sf);
+		Pt.setElement(4,3, sf);
+		Pt.setElement(4,5, sf);
+		Pt.setElement(5,3, sf);
+		Pt.setElement(5,4, sf);
 		return Pt;
 	}
 
@@ -163,24 +188,39 @@ public class LinearElasticOrthotropic implements Material, Serializable {
 	 */
 	public IMatrix getPt(IMatrix e) {
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON12).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON13).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON12).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(Material.ELASTICITY22).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON23).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON13).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON23).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(Material.ELASTICITY33).doubleValue());
-		Pt.setElement(3,3,(this.getMaterialValues(Material.ELASTICITY).doubleValue()*this.getMaterialValues(Material.ELASTICITY22).doubleValue())/((this.getMaterialValues(Material.ELASTICITY).doubleValue()+this.getMaterialValues(Material.ELASTICITY22).doubleValue())*(1+this.getMaterialValues(Material.POISSON12).doubleValue())));
-		Pt.setElement(4,4,(this.getMaterialValues(Material.ELASTICITY).doubleValue()*this.getMaterialValues(Material.ELASTICITY33).doubleValue())/((this.getMaterialValues(Material.ELASTICITY).doubleValue()+this.getMaterialValues(Material.ELASTICITY33).doubleValue())*(1+this.getMaterialValues(Material.POISSON13).doubleValue())));
-		Pt.setElement(5,5,(this.getMaterialValues(Material.ELASTICITY22).doubleValue()*this.getMaterialValues(Material.ELASTICITY33).doubleValue())/((this.getMaterialValues(Material.ELASTICITY22).doubleValue()+this.getMaterialValues(Material.ELASTICITY33).doubleValue())*(1+this.getMaterialValues(Material.POISSON23).doubleValue())));
-		Pt.setElement(3,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+		double Ex  = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double Ey  = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+		double Ez  = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
+		double vxy = this.getMaterialValues(Material.POISSON12).doubleValue();
+		double vxz = this.getMaterialValues(Material.POISSON13).doubleValue();
+		double vyx = this.getMaterialValues(Material.POISSON21).doubleValue();
+		double vyz = this.getMaterialValues(Material.POISSON23).doubleValue();
+		double vzx = this.getMaterialValues(Material.POISSON31).doubleValue();
+		double vzy = this.getMaterialValues(Material.POISSON32).doubleValue();
+		double sf  = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
+		
+		double Gxy = (Ex*Ey) / (Ex*(1.0 + vxy) + Ey*(1.0 + vyx));
+		double Gxz = (Ex*Ez) / (Ex*(1.0 + vxz) + Ez*(1.0 + vzx));
+		double Gyz = (Ey*Ez) / (Ey*(1.0 + vyz) + Ez*(1.0 + vzy));
+		
+		Pt.setElement(0,0, Ex);
+		Pt.setElement(0,1, vxy);
+		Pt.setElement(0,2, vxz);
+		Pt.setElement(1,0, vyx);
+		Pt.setElement(1,1, Ey);
+		Pt.setElement(1,2, vyz);
+		Pt.setElement(2,0, vzx);
+		Pt.setElement(2,1, vzy);
+		Pt.setElement(2,2, Ez);
+		Pt.setElement(3,3, Gxy);
+		Pt.setElement(4,4, Gxz);
+		Pt.setElement(5,5, Gyz);
+		Pt.setElement(3,4, sf);
+		Pt.setElement(3,5, sf);
+		Pt.setElement(4,3, sf);
+		Pt.setElement(4,5, sf);
+		Pt.setElement(5,3, sf);
+		Pt.setElement(5,4, sf);
 		return Pt;
 	}
 
@@ -189,24 +229,39 @@ public class LinearElasticOrthotropic implements Material, Serializable {
 	 */
 	public IMatrix getPs() {
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON12).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON13).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON12).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(Material.ELASTICITY22).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON23).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON13).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON23).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(Material.ELASTICITY33).doubleValue());
-		Pt.setElement(3,3,(this.getMaterialValues(Material.ELASTICITY).doubleValue()*this.getMaterialValues(Material.ELASTICITY22).doubleValue())/((this.getMaterialValues(Material.ELASTICITY).doubleValue()+this.getMaterialValues(Material.ELASTICITY22).doubleValue())*(1+this.getMaterialValues(Material.POISSON12).doubleValue())));
-		Pt.setElement(4,4,(this.getMaterialValues(Material.ELASTICITY).doubleValue()*this.getMaterialValues(Material.ELASTICITY33).doubleValue())/((this.getMaterialValues(Material.ELASTICITY).doubleValue()+this.getMaterialValues(Material.ELASTICITY33).doubleValue())*(1+this.getMaterialValues(Material.POISSON13).doubleValue())));
-		Pt.setElement(5,5,(this.getMaterialValues(Material.ELASTICITY22).doubleValue()*this.getMaterialValues(Material.ELASTICITY33).doubleValue())/((this.getMaterialValues(Material.ELASTICITY22).doubleValue()+this.getMaterialValues(Material.ELASTICITY33).doubleValue())*(1+this.getMaterialValues(Material.POISSON23).doubleValue())));
-		Pt.setElement(3,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+		double Ex  = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double Ey  = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+		double Ez  = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
+		double vxy = this.getMaterialValues(Material.POISSON12).doubleValue();
+		double vxz = this.getMaterialValues(Material.POISSON13).doubleValue();
+		double vyx = this.getMaterialValues(Material.POISSON21).doubleValue();
+		double vyz = this.getMaterialValues(Material.POISSON23).doubleValue();
+		double vzx = this.getMaterialValues(Material.POISSON31).doubleValue();
+		double vzy = this.getMaterialValues(Material.POISSON32).doubleValue();
+		double sf  = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
+		
+		double Gxy = (Ex*Ey) / (Ex*(1.0 + vxy) + Ey*(1.0 + vyx));
+		double Gxz = (Ex*Ez) / (Ex*(1.0 + vxz) + Ez*(1.0 + vzx));
+		double Gyz = (Ey*Ez) / (Ey*(1.0 + vyz) + Ez*(1.0 + vzy));
+		
+		Pt.setElement(0,0, Ex);
+		Pt.setElement(0,1, vxy);
+		Pt.setElement(0,2, vxz);
+		Pt.setElement(1,0, vyx);
+		Pt.setElement(1,1, Ey);
+		Pt.setElement(1,2, vyz);
+		Pt.setElement(2,0, vzx);
+		Pt.setElement(2,1, vzy);
+		Pt.setElement(2,2, Ez);
+		Pt.setElement(3,3, Gxy);
+		Pt.setElement(4,4, Gxz);
+		Pt.setElement(5,5, Gyz);
+		Pt.setElement(3,4, sf);
+		Pt.setElement(3,5, sf);
+		Pt.setElement(4,3, sf);
+		Pt.setElement(4,5, sf);
+		Pt.setElement(5,3, sf);
+		Pt.setElement(5,4, sf);
 		return Pt;
 	}
 
@@ -215,24 +270,39 @@ public class LinearElasticOrthotropic implements Material, Serializable {
 	 */
 	public IMatrix getPs(IMatrix e) {
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON12).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON13).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON12).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(Material.ELASTICITY22).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON23).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON13).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON23).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(Material.ELASTICITY33).doubleValue());
-		Pt.setElement(3,3,(this.getMaterialValues(Material.ELASTICITY).doubleValue()*this.getMaterialValues(Material.ELASTICITY22).doubleValue())/((this.getMaterialValues(Material.ELASTICITY).doubleValue()+this.getMaterialValues(Material.ELASTICITY22).doubleValue())*(1+this.getMaterialValues(Material.POISSON12).doubleValue())));
-		Pt.setElement(4,4,(this.getMaterialValues(Material.ELASTICITY).doubleValue()*this.getMaterialValues(Material.ELASTICITY33).doubleValue())/((this.getMaterialValues(Material.ELASTICITY).doubleValue()+this.getMaterialValues(Material.ELASTICITY33).doubleValue())*(1+this.getMaterialValues(Material.POISSON13).doubleValue())));
-		Pt.setElement(5,5,(this.getMaterialValues(Material.ELASTICITY22).doubleValue()*this.getMaterialValues(Material.ELASTICITY33).doubleValue())/((this.getMaterialValues(Material.ELASTICITY22).doubleValue()+this.getMaterialValues(Material.ELASTICITY33).doubleValue())*(1+this.getMaterialValues(Material.POISSON23).doubleValue())));
-		Pt.setElement(3,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+		double Ex  = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double Ey  = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+		double Ez  = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
+		double vxy = this.getMaterialValues(Material.POISSON12).doubleValue();
+		double vxz = this.getMaterialValues(Material.POISSON13).doubleValue();
+		double vyx = this.getMaterialValues(Material.POISSON21).doubleValue();
+		double vyz = this.getMaterialValues(Material.POISSON23).doubleValue();
+		double vzx = this.getMaterialValues(Material.POISSON31).doubleValue();
+		double vzy = this.getMaterialValues(Material.POISSON32).doubleValue();
+		double sf  = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
+		
+		double Gxy = (Ex*Ey) / (Ex*(1.0 + vxy) + Ey*(1.0 + vyx));
+		double Gxz = (Ex*Ez) / (Ex*(1.0 + vxz) + Ez*(1.0 + vzx));
+		double Gyz = (Ey*Ez) / (Ey*(1.0 + vyz) + Ez*(1.0 + vzy));
+		
+		Pt.setElement(0,0, Ex);
+		Pt.setElement(0,1, vxy);
+		Pt.setElement(0,2, vxz);
+		Pt.setElement(1,0, vyx);
+		Pt.setElement(1,1, Ey);
+		Pt.setElement(1,2, vyz);
+		Pt.setElement(2,0, vzx);
+		Pt.setElement(2,1, vzy);
+		Pt.setElement(2,2, Ez);
+		Pt.setElement(3,3, Gxy);
+		Pt.setElement(4,4, Gxz);
+		Pt.setElement(5,5, Gyz);
+		Pt.setElement(3,4, sf);
+		Pt.setElement(3,5, sf);
+		Pt.setElement(4,3, sf);
+		Pt.setElement(4,5, sf);
+		Pt.setElement(5,3, sf);
+		Pt.setElement(5,4, sf);
 		return Pt;
 	}
 
@@ -241,18 +311,34 @@ public class LinearElasticOrthotropic implements Material, Serializable {
 	 */
 	public IMatrix getUnload() {
 		IMatrix Unload = new IMatrix(6,6);
-		Unload.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Unload.setElement(1,1,this.getMaterialValues(Material.ELASTICITY22).doubleValue());
-		Unload.setElement(2,2,this.getMaterialValues(Material.ELASTICITY33).doubleValue());
-		Unload.setElement(3,3,(this.getMaterialValues(Material.ELASTICITY).doubleValue()*this.getMaterialValues(Material.ELASTICITY22).doubleValue())/((this.getMaterialValues(Material.ELASTICITY).doubleValue()+this.getMaterialValues(Material.ELASTICITY22).doubleValue())*(1+this.getMaterialValues(Material.POISSON12).doubleValue())));
-		Unload.setElement(4,4,(this.getMaterialValues(Material.ELASTICITY).doubleValue()*this.getMaterialValues(Material.ELASTICITY33).doubleValue())/((this.getMaterialValues(Material.ELASTICITY).doubleValue()+this.getMaterialValues(Material.ELASTICITY33).doubleValue())*(1+this.getMaterialValues(Material.POISSON13).doubleValue())));
-		Unload.setElement(5,5,(this.getMaterialValues(Material.ELASTICITY22).doubleValue()*this.getMaterialValues(Material.ELASTICITY33).doubleValue())/((this.getMaterialValues(Material.ELASTICITY22).doubleValue()+this.getMaterialValues(Material.ELASTICITY33).doubleValue())*(1+this.getMaterialValues(Material.POISSON23).doubleValue())));
-		Unload.setElement(3,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Unload.setElement(3,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Unload.setElement(4,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Unload.setElement(4,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Unload.setElement(5,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Unload.setElement(5,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+
+		double Ex  = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double Ey  = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+		double Ez  = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
+		double vxy = this.getMaterialValues(Material.POISSON12).doubleValue();
+		double vxz = this.getMaterialValues(Material.POISSON13).doubleValue();
+		double vyx = this.getMaterialValues(Material.POISSON21).doubleValue();
+		double vyz = this.getMaterialValues(Material.POISSON23).doubleValue();
+		double vzx = this.getMaterialValues(Material.POISSON31).doubleValue();
+		double vzy = this.getMaterialValues(Material.POISSON32).doubleValue();
+		double sf  = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
+		
+		double Gxy = (Ex*Ey) / (Ex*(1.0 + vxy) + Ey*(1.0 + vyx));
+		double Gxz = (Ex*Ez) / (Ex*(1.0 + vxz) + Ez*(1.0 + vzx));
+		double Gyz = (Ey*Ez) / (Ey*(1.0 + vyz) + Ez*(1.0 + vzy));
+		
+		Unload.setElement(0,0, Ex);
+		Unload.setElement(1,1, Ey);
+		Unload.setElement(2,2, Ez);
+		Unload.setElement(3,3, Gxy);
+		Unload.setElement(4,4, Gxz);
+		Unload.setElement(5,5, Gyz);
+		Unload.setElement(3,4, sf);
+		Unload.setElement(3,5, sf);
+		Unload.setElement(4,3, sf);
+		Unload.setElement(4,5, sf);
+		Unload.setElement(5,3, sf);
+		Unload.setElement(5,4, sf);
 		return Unload;
 	}
 

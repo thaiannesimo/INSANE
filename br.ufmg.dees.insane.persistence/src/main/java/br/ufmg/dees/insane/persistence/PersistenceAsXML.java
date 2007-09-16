@@ -872,13 +872,31 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.POISSON13, Double.parseDouble(text));
-						}		
+						}
+						// Read "<Poisson21 ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson21"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Material.POISSON21, Double.parseDouble(text));
+						}
 						// Read "<Poisson23 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson23"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.POISSON23, Double.parseDouble(text));
-						}		
+						}
+						// Read "<Poisson31 ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson31"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Material.POISSON31, Double.parseDouble(text));
+						}
+						// Read "<Poisson32 ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson32"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Material.POISSON32, Double.parseDouble(text));
+						}
 						// Read "<ThermalCoeff ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ThermalCoeff"));
 						if (!(xmlElement==null)){
@@ -2112,6 +2130,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmPoisson13);										
 				}
 
+				if (material.getMaterialValues().containsKey(Material.POISSON21)) {
+					// Creating element "Poisson21"
+					OMElement elmPoisson21 = fac.createOMElement("Poisson21", null);
+					elmPoisson21.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON21))));
+					elmMaterial.addChild(elmPoisson21);										
+				}
+
 				if (material.getMaterialValues().containsKey(Material.POISSON23)) {
 					// Creating element "Poisson23"
 					OMElement elmPoisson23 = fac.createOMElement("Poisson23", null);
@@ -2119,6 +2144,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmPoisson23);										
 				}
 
+				if (material.getMaterialValues().containsKey(Material.POISSON31)) {
+					// Creating element "Poisson31"
+					OMElement elmPoisson31 = fac.createOMElement("Poisson31", null);
+					elmPoisson31.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON31))));
+					elmMaterial.addChild(elmPoisson31);										
+				}
+
+				if (material.getMaterialValues().containsKey(Material.POISSON32)) {
+					// Creating element "Poisson32"
+					OMElement elmPoisson32 = fac.createOMElement("Poisson32", null);
+					elmPoisson32.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON32))));
+					elmMaterial.addChild(elmPoisson32);										
+				}
+				
 				if (material.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
 					// Creating element "ShearModulus"
 					OMElement elmShearModulus = fac.createOMElement("ShearModulus", null);
