@@ -187,13 +187,13 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
- *  A class representing PersistenceAsXML using XML Schema for validation
- *  and Axiom (Axis2) to handle xml files
+ * A class representing PersistenceAsXML using XML Schema for validation
+ * and Axiom (Axis2) to handle xml files
  *  
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
- *@author     Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara 
- *@since      September 2003, last modified September 2007 
+ * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara 
+ * @since September 2003, last modified September 2007 
  */
 public class PersistenceAsXML implements Persistence, Observer {
 
@@ -215,46 +215,42 @@ public class PersistenceAsXML implements Persistence, Observer {
 	protected static OMElement docOutput;	
 
 	/**
-	 *  Returns the Model of this application.
-	 *
-	 *@return    The Model of this application.
+	 * Returns the Model of this application.
+	 * @return The Model of this application.
 	 */
 	public Model getModel() {
 		return (model);
 	}
 
 	/**
-	 *  Sets the Model of this application.
-	 *
-	 *@param  m  The new model value
+	 * Sets the Model of this application.
+	 * @param m The new model value
 	 */
 	public void setModel(Model m) {
 		model = m;
 	}
 
 	/**
-	 *  Returns the Solution of this application.
-	 *
-	 *@return    The Solution of this application.
+	 * Returns the Solution of this application.
+	 * @return The Solution of this application.
 	 */
 	public Solution getSolution() {
 		return (solution);
 	}
 
 	/**
-	 *  Sets the Solution of this application.
-	 *
-	 *@param  s  The new solution value
+	 * Sets the Solution of this application.
+	 * @param s The new solution value
 	 */
 	public void setSolution(Solution s) {
 		solution = s;
 	}
 
 	/**
-	 *  Generates an Insane Model Object from  a XML file
-	 *  The AXIOM (Axis2 api) is used to handle the reading of the xml
+	 * Generates an Insane Model Object from  a XML file
+	 * The AXIOM (Axis2 api) is used to handle the reading of the xml
 	 *  
-	 *  Modified by Luciana at 22/05/07
+	 * Modified by Luciana at 22/05/07
 	 */	
 	@SuppressWarnings({"unchecked" })	 
 	public void fillInsaneFromFile(String fileName) throws Exception{	    	
@@ -754,8 +750,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 									node.setNodeValues(Node.RESTRAINTS, bpv);
 								}// end of Read "<Restraints ...>"
 								
-								// Read "<Coefficients_C ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Coefficients_C"));
+								// Read "<Stiffness ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Stiffness"));
 								if (!(xmlElement==null)){
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();
@@ -765,7 +761,33 @@ public class PersistenceAsXML implements Persistence, Observer {
 										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 									}
 									node.setNodeValues(Node.COEFFICIENTS_C, dpv);
-								} // end of Read "<Coefficients_C ...>"
+								} // end of Read "<Stiffness ...>"
+								
+								// Read "<Mass ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Mass"));
+								if (!(xmlElement==null)){
+									text = xmlElement.getText().trim();
+									DoublePointValues dpv = new DoublePointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									node.setNodeValues(Node.COEFFICIENTS_A, dpv);
+								} // end of Read "<Mass ...>"
+								
+								// Read "<Damping ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Damping"));
+								if (!(xmlElement==null)){
+									text = xmlElement.getText().trim();
+									DoublePointValues dpv = new DoublePointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									node.setNodeValues(Node.COEFFICIENTS_B, dpv);
+								} // end of Read "<Damping ...>"
 								
 								//	Read "<PreDisplacements ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"PreDisplacements"));
@@ -1144,7 +1166,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								dg.add(degenerationPoint);
 							} // end of Read each "<DegenerationPoint ...>"
 						} // end of while (DegenerationPointListIter.hasNext())
-//						Read "<Area ...>"
+						// Read "<Area ...>"
 						// ================================ doubt note: ====================================
 						// doubt: its referenced at degenerationPoint but has no definition after that.
 						// confirm the attributions at degeneration Point ADN degeneration!!! Both have Area element!
@@ -1928,10 +1950,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 //	***********************************************************************************************************
 
 	/**
-	 *  Generate a XML file from the Insane Model Object
-	 *  The AXIOM (Axis2 api) is used to handle the creation of the xml
+	 * Generates a XML file from the Insane Model Object
+	 * The AXIOM (Axis2 api) is used to handle the creation of the xml
 	 *  
-	 *  Modified by Luciana at 17/05/07
+	 * Modified by Luciana at 17/05/07
 	 */
 	public void fillFileFromModel() {
 
@@ -2543,9 +2565,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmNodeValues.addChild(elmRestraints);
 				}
 				
-				// Creating element "Coefficients"
+				// Creating element "Stiffness"
 				if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-					OMElement elmMySpring = fac.createOMElement("Coefficients_C", null);
+					OMElement elmMySpring = fac.createOMElement("Stiffness", null);
 					fmt.applyPattern("0.000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmMySpring.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)))));
@@ -2555,7 +2577,33 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 					elmNodeValues.addChild(elmMySpring);
 				}
-
+				
+				// Creating element "Mass"
+				if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+					OMElement elmMyMass = fac.createOMElement("Mass", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						elmMyMass.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i)))));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmMyMass.addChild(fac.createOMText(" "));
+						}
+					}
+					elmNodeValues.addChild(elmMyMass);
+				}
+				
+				// Creating element "Damping"
+				if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+					OMElement elmMyDamping = fac.createOMElement("Damping", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						elmMyDamping.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i)))));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmMyDamping.addChild(fac.createOMText(" "));
+						}
+					}
+					elmNodeValues.addChild(elmMyDamping);
+				}
+				
 				// Creating elements "PreDisplacement"
 				if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
 					OMElement elmPreDisplacements = fac.createOMElement("PreDisplacements", null);
@@ -3084,9 +3132,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 //	END OF FILLFILEFROMMODEL
 
 	/**
-	 *  Serializes the root OMElement into a XML file.
-	 *
-	 *@param  resultFile  The name of the output file.
+	 * Serializes the root OMElement into a XML file.
+	 * @param  resultFile  The name of the output file.
 	 */
 	public void serializeTreeIntoXMLDocument(String resultFile) {		
 		try {		
@@ -3130,8 +3177,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 
 	/**
-	 *  This method is actioned by Observable class when any insane parameters changes.
-	 *  The "newdir" indicates the full path to the result file.
+	 * This method is actioned by Observable class when any insane parameters changes.
+	 * The "newdir" indicates the full path to the result file.
 	 */
 	public void update(Observable o, Object arg) {
 		Solver_XSD_WS.endTime = System.currentTimeMillis();
@@ -3200,7 +3247,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 		} // end of else		
 	}// end of update	
 
-	/** Reads the root element from a xml file 
+	/** 
+	 * Reads the root element from a xml file 
 	 * @param filename The File Name that will be read
 	 * @return The xml file root element - an Axiom OMElement object
 	 */

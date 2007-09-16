@@ -200,6 +200,32 @@ public class PlaneTruss extends FrameElmAnalysis {
 	}
 	
 	@Override
+	public IMatrix getLocalDampingMatrix(double[] properties) {
+		IMatrix mat = new IMatrix(4,4);
+		mat.setZero();
+		
+		double l = properties [0];
+		double a = properties[7];
+		double damp = properties[14];
+		
+		//Setting the value of factor = (damp*A*L/6)
+		double factor = damp * a * l / 6;
+		
+		//Setting the value of the matrix
+		mat.setElement(0, 0, 2*factor);
+		mat.setElement(1, 1, 2*factor);
+		mat.setElement(2, 2, 2*factor);
+		mat.setElement(3, 3, 2*factor);
+		
+		mat.setElement(0, 2, factor);
+		mat.setElement(1, 3, factor);
+		mat.setElement(2, 0, factor);
+		mat.setElement(3, 1, factor);
+		
+		return (mat);
+	}
+	
+	@Override
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		IMatrix mat = new IMatrix(4,4);
 		double ia = angle1 * Math.PI / 180;

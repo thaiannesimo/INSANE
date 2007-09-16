@@ -47,8 +47,8 @@ public class XFEMElementNode extends ElementNode {
 	
 	private static final long serialVersionUID = 1L;
 	
-	public final String STANDARD_DOF_LABELS = "STANDARD_DOF_LABELS";
-	public final String ENRICHED_DOF_LABELS = "ENRICHED_DOF_LABELS";
+	public static final String STANDARD_DOF_LABELS = "STANDARD_DOF_LABELS";
+	public static final String ENRICHED_DOF_LABELS = "ENRICHED_DOF_LABELS";
 	
 //	public static final String XFEM_NODE_VALUES = "XFEM_NODE_VALUES";
 	
@@ -401,12 +401,12 @@ public class XFEMElementNode extends ElementNode {
 			newDofLabels.setPointValueAsString(newDofLbls);
 			
 			if(node.nodeValuesContainsKey(Node.DOF_LABELS)){
-				node.getNodeValues().put(this.STANDARD_DOF_LABELS, stdDofLabels);
-				node.getNodeValues().put(this.ENRICHED_DOF_LABELS, enrDofLabels);
+				node.getNodeValues().put(XFEMElementNode.STANDARD_DOF_LABELS, stdDofLabels);
+				node.getNodeValues().put(XFEMElementNode.ENRICHED_DOF_LABELS, enrDofLabels);
 				node.setNodeValues(Node.DOF_LABELS, newDofLabels);
 			}
-			this.nodeValues.put(this.STANDARD_DOF_LABELS, stdDofLabels);
-			this.nodeValues.put(this.ENRICHED_DOF_LABELS, enrDofLabels);
+			this.nodeValues.put(XFEMElementNode.STANDARD_DOF_LABELS, stdDofLabels);
+			this.nodeValues.put(XFEMElementNode.ENRICHED_DOF_LABELS, enrDofLabels);
 			this.nodeValues.put(Node.DOF_LABELS, newDofLabels);
 			
 			//Adds new State Variables, Dual Variables, Unknown Variables and new Equations to Node
@@ -436,7 +436,7 @@ public class XFEMElementNode extends ElementNode {
 	 */
 	public int getNumberOfStandardDOFs(){
 		if(this.getIsEnriched() == true){
-			PointValues pv = this.getNodeValues(this.STANDARD_DOF_LABELS);
+			PointValues pv = this.getNodeValues(XFEMElementNode.STANDARD_DOF_LABELS);
 			return pv.getSize();
 		}
 		else
@@ -451,7 +451,7 @@ public class XFEMElementNode extends ElementNode {
 	 */
 	public int getNumberOfEnrichedDOFs(){
 		if(this.getIsEnriched() == true){
-			PointValues pv = this.getNodeValues(this.ENRICHED_DOF_LABELS);
+			PointValues pv = this.getNodeValues(XFEMElementNode.ENRICHED_DOF_LABELS);
 			return pv.getSize();
 		}
 		else

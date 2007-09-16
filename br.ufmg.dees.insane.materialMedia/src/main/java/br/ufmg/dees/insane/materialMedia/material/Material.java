@@ -84,6 +84,9 @@ public interface Material {
 	/** The density of this Material.*/
 	public static final String DENSITY = "DENSITY";
 	
+	/** The damping factor of this Material.*/
+	public static final String DAMPING_FACTOR = "DAMPING_FACTOR";
+	
 	/** The First Rayleigh Coefficient of this Material.*/
 	public static final String RAYLEIGH1 = "RAYLEIGH1";
 	

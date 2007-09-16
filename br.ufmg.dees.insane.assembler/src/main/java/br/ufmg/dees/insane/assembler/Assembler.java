@@ -41,324 +41,468 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
  * @since July 2005, last modified August 2007
  */
 public interface Assembler {
-    
-    /** 
-     * Returns the Model of this Assembler.
-     * @return The Model of this Assembler.
-     */
-    public abstract Model getModel();
 
-    /** 
-     * Sets the Model of this Assembler.
-     * @param a The Model of this Assembler.
-     */
-    public abstract void setModel(Model a);
-    
-    /** 
-     * Returns the size of the X vector.
-     * @return The the size of the X vector.
-     */
-    public abstract int getSizeOfX();
+	/** 
+	 * Returns the Model of this Assembler.
+	 * @return The Model of this Assembler.
+	 */
+	public abstract Model getModel();
 
-    /** 
-     * Sets the size of the X vector.
-     * @param a The size of the X vector.
-     */
-    public abstract void setSizeOfX(int a);
-    
-    /** 
-     * Returns the size of the Xu vector.
-     * @return The the size of the Xu vector.
-     */
-    public abstract int getSizeOfXu();
+	/** 
+	 * Sets the Model of this Assembler.
+	 * @param a The Model of this Assembler.
+	 */
+	public abstract void setModel(Model a);
 
-    /** 
-     * Sets the size of the Xu vector.
-     * @param a The size of the Xu vector.
-     */
-    public abstract void setSizeOfXu(int a);
+	/** 
+	 * Returns the size of the X vector.
+	 * @return The the size of the X vector.
+	 */
+	public abstract int getSizeOfX();
 
-    /** 
-     * Returns the size of the Xu vector.
-     * @return The the size of the Xu vector.
-     */
-    public abstract int getSizeOfXp();
+	/** 
+	 * Sets the size of the X vector.
+	 * @param a The size of the X vector.
+	 */
+	public abstract void setSizeOfX(int a);
 
-    /** 
-     * Sets the size of the Xp vector.
-     * @param a The size of the Xp vector.
-     */
-    public abstract void setSizeOfXp(int a);
-    
-    /** 
-     * Sets the value of isSingular variable.
-     * @param a The value to be set.
-     */
-    public abstract void setSingular(boolean a);
+	/** 
+	 * Returns the size of the Xu vector.
+	 * @return The the size of the Xu vector.
+	 */
+	public abstract int getSizeOfXu();
 
-    /** 
-     * Returns the value of isSingular variable.
-     * @return The value isSingular variable.
-     */
-    public abstract boolean isSingular();
+	/** 
+	 * Sets the size of the Xu vector.
+	 * @param a The size of the Xu vector.
+	 */
+	public abstract void setSizeOfXu(int a);
 
-    /** 
-     * Returns the matrix C of this Assembler Model.
-     * @return The matrix C of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getC() throws Exception;
-    
-    /** 
-     * Returns the submatrix Cpu of this Assembler Model.
-     * @return The submatrix Cpu of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getCpu() throws Exception;
+	/** 
+	 * Returns the size of the Xu vector.
+	 * @return The the size of the Xu vector.
+	 */
+	public abstract int getSizeOfXp();
 
-    /** 
-     * Returns the submatrix Cup of this Assembler Model.
-     * @return The submatrix Cup of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getCup() throws Exception;
+	/** 
+	 * Sets the size of the Xp vector.
+	 * @param a The size of the Xp vector.
+	 */
+	public abstract void setSizeOfXp(int a);
 
-    /** 
-     * Returns the submatrix Cpp of this Assembler Model.
-     * @return The submatrix Cpp of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getCpp() throws Exception;
+	/** 
+	 * Sets the value of isSingular variable.
+	 * @param a The value to be set.
+	 */
+	public abstract void setSingular(boolean a);
 
-    /** 
-     * Returns the reduced matrix Cuu of this Assembler Model.
-     * @return The reduced matrix Cuu of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getCuu() throws Exception;
-    
-    /** 
-     * Returns the X of this Assembler Model.<p>
-     * The data is stored in the same order of equations.<br>
-     * Ex.: X[0] is related to equation 1.
-     * @return The X of this Assembler Model.
-     */
-    public abstract IVector getX();
-    
-    /** 
-     * Sets the specified State Variables to their Nodes.<p>
-     * The data in input vector must be stored in the same order of equations.<br>
-     * Ex.: Xu[0] is related to equation 1.
-     * @param Xu A IVector containing the state variables.
-     */
-    public abstract void setXu(IVector Xu);
+	/** 
+	 * Returns the value of isSingular variable.
+	 * @return The value isSingular variable.
+	 */
+	public abstract boolean isSingular();
 
-    /** 
-     * Returns the Xu of this Assembler Model.<p>
-     * The data is stored in the same order of equations.<br>
-     * Ex.: Xu[0] is related to equation 1.
-     * @return The Xu of this Assembler Model.
-     */
-    public abstract IVector getXu();
-    
-    /** 
-     * Adds the value os the prescribed X to the calculated ones.
-     */
-    public abstract void setXp();
+	/** 
+	 * Returns the matrix A of this Assembler Model.
+	 * @return The matrix A of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getA() throws Exception;
 
-    /** 
-     * Returns the Xp of this Assembler Model.<p>
-     * The data is stored in the same order of equations.<br>
-     * Ex.: Xp[0] is related to equation -1.
-     * @return the Xp of this Assembler Model.
-     */
-    public abstract IVector getXp();
+	/** 
+	 * Returns the submatrix Apu of this Assembler Model.
+	 * @return The submatrix Apu of this Assembler Model.
+	 * @throws Exception 
+	 */
+	public abstract IMatrix getApu() throws Exception;
 
-    /** 
-     * Returns the N of this Assembler Model.<p>
-     * It's a vector that contains all dual variables of the model.<br>
-     * @return The N of this Assembler Model.
-     */
-    public abstract IVector getN();
-    
-    /** 
-     * Returns the Np of this Assembler Model.<p>
-     * The data is stored in the same order of equations.<br>
-     * Ex.: Np[0] is related to equation 1.
-     * @return The Np of this Assembler Model.
-     */
-    public abstract IVector getNp();
-    
-    /** 
-     * Sets the specified Dual Variables to their Nodes.<p>
-     * The data in input vector must be stored in the same order of equations.<br>
-     * Ex.: Ru[0] is related to equation -1.
-     * @param Ru A IVector containing the Dual Variables.
-     */
-    public abstract void setNu(IVector Ru);
+	/** 
+	 * Returns the submatrix Aup of this Assembler Model.
+	 * @return The submatrix Aup of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getAup() throws Exception;
 
-    /** 
-     * Returns the Ru of this Assembler Model.<p>
-     * The data is stored in the same order of equations.<br>
-     * Ex.: Ru[0] is related to equation -1.
-     * @return The Ru of this Assembler Model.
-     */
-    public abstract IVector getNu();
+	/** 
+	 * Returns the submatrix App of this Assembler Model.
+	 * @return The submatrix App of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getApp() throws Exception;
 
-    /** 
-     * Returns the N of this Assembler Model.<p>
-     * It's a vector that contains all nodal equivalent dual variables of the model.<br>
-     * @return The N of this Assembler Model.
-     */
-    public abstract IVector getE();
-    
-    /**
-     * Returns the Ep of this Assembler Model.<p>
-     * The data is stored in the same order of equations.<br>
-     * Ex.: Ep[0] is related to equation 1.
-     * @return The Ep of this Assembler Model.
-     */
-    public abstract IVector getEp();
+	/** 
+	 * Returns the reduced matrix Auu of this Assembler Model.
+	 * @return The reduced matrix Auu of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getAuu() throws Exception;
 
-    /** 
-     * Returns the Eu vector necessary to calculate the Ru.
-     * @return The Eu vector necessary to calculate the Ru.
-     */
-    public abstract IVector getEu();
-    
-    /** 
-     * Returns the Fp of this Assembler Model.<p>
-     * The data is stored in the same order of equations.<br>
-     * Ex.: Fp[0] is related to equation 1.
-     * @return The Fp of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     * @throws MismatchedSizeException 
-     */
-    public abstract IVector getFp() throws MismatchedSizeException, Exception;
-    
-    /** 
-     * Returns the submatrix Cpu of this Assembler Model.
-     * @return The submatrix Cpu of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getIncrementalCpu() throws Exception;
+	/** 
+	 * Returns the matrix B of this Assembler Model.
+	 * @return The matrix B of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getB() throws Exception;
 
-    /** 
-     * Returns the submatrix Cup of this Assembler Model.
-     * @return The submatrix Cup of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getIncrementalCup() throws Exception;
+	/** 
+	 * Returns the submatrix Bpu of this Assembler Model.
+	 * @return The submatrix Bpu of this Assembler Model.
+	 * @throws Exception 
+	 */
+	public abstract IMatrix getBpu() throws Exception;
 
-    /** 
-     * Returns the submatrix Cpp of this Assembler Model.
-     * @return The submatrix Cpp of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getIncrementalCpp() throws Exception;
+	/** 
+	 * Returns the submatrix Bup of this Assembler Model.
+	 * @return The submatrix Bup of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getBup() throws Exception;
 
-    /** 
-     * Returns the reduced matrix Cuu of this Assembler Model.
-     * @return The reduced matrix Cuu of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getIncrementalCuu() throws Exception;
+	/** 
+	 * Returns the submatrix Bpp of this Assembler Model.
+	 * @return The submatrix Bpp of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getBpp() throws Exception;
 
-    /** 
-     * Returns the submatrix Cpu of this Assembler Model.
-     * @return The submatrix Cpu of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getTotalCpu() throws Exception;
+	/** 
+	 * Returns the reduced matrix Buu of this Assembler Model.
+	 * @return The reduced matrix Buu of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getBuu() throws Exception;
 
-    /** 
-     * Returns the submatrix Cup of this Assembler Model.
-     * @return The submatrix Cup of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getTotalCup() throws Exception;
+	/** 
+	 * Returns the matrix C of this Assembler Model.
+	 * @return The matrix C of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getC() throws Exception;
 
-    /** 
-     * Returns the submatrix Cpp of this Assembler Model.
-     * @return The submatrix Cpp of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getTotalCpp() throws Exception;
+	/** 
+	 * Returns the submatrix Cpu of this Assembler Model.
+	 * @return The submatrix Cpu of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getCpu() throws Exception;
 
-    /** 
-     * Returns the reduced matrix Cuu of this Assembler Model.
-     * @return The reduced matrix Cuu of this Assembler Model.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract IMatrix getTotalCuu() throws Exception;
-    
-    /** 
-     * Numbers the equations of the system.<p>
-     * Positive numbers are related to possible state variables.<br>
-     * Negative numbers are related to restraints to that state variables.<br>
-     * Zero is related to invalid state variable to that type of AnalysisModel.
-     */
-    public abstract void numberEquations();
+	/** 
+	 * Returns the submatrix Cup of this Assembler Model.
+	 * @return The submatrix Cup of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getCup() throws Exception;
 
-    /** 
-     * Init the equations of the Nodes as zero.<p>
-     */
-    public abstract void initEquations();
-    
-    /** 
-     * Init all variables of this Assembler.<p>
-	*/
+	/** 
+	 * Returns the submatrix Cpp of this Assembler Model.
+	 * @return The submatrix Cpp of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getCpp() throws Exception;
+
+	/** 
+	 * Returns the reduced matrix Cuu of this Assembler Model.
+	 * @return The reduced matrix Cuu of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getCuu() throws Exception;
+
+	/** 
+	 * Returns the X of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: X[0] is related to equation 1.
+	 * @return The X of this Assembler Model.
+	 */
+	public abstract IVector getX();
+
+	/** 
+	 * Sets the specified State Variables to their Nodes.<p>
+	 * The data in input vector must be stored in the same order of equations.<br>
+	 * Ex.: Xu[0] is related to equation 1.
+	 * @param Xu A IVector containing the state variables.
+	 */
+	public abstract void setXu(IVector Xu);
+
+	/** 
+	 * Returns the Xu of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: Xu[0] is related to equation 1.
+	 * @return The Xu of this Assembler Model.
+	 */
+	public abstract IVector getXu();
+
+	/** 
+	 * Adds the value of the prescribed X to the calculated ones.
+	 */
+	public abstract void setXp();
+
+	/** 
+	 * Returns the Xp of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: Xp[0] is related to equation -1.
+	 * @return the Xp of this Assembler Model.
+	 */
+	public abstract IVector getXp();
+
+	/** 
+	 * Returns the X' of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: X'[0] is related to equation 1.
+	 * @return The X' of this Assembler Model.
+	 */
+	public abstract IVector getDerivedX();
+
+	/** 
+	 * Sets the specified State Variables Derivatives to their Nodes.<p>
+	 * The data in input vector must be stored in the same order of equations.<br>
+	 * Ex.: X'u[0] is related to equation 1.
+	 * @param X'u A IVector containing the state variables derivatives.
+	 */
+	public abstract void setDerivedXu(IVector Xu);
+
+	/** 
+	 * Returns the X'u of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: X'u[0] is related to equation 1.
+	 * @return The X'u of this Assembler Model.
+	 */
+	public abstract IVector getDerivedXu();
+
+	/** 
+	 * Adds the value of the prescribed X' to the calculated ones.
+	 */
+	public abstract void setDerivedXp();
+
+	/** 
+	 * Returns the X'p of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: X'p[0] is related to equation -1.
+	 * @return the X'p of this Assembler Model.
+	 */
+	public abstract IVector getDerivedXp();
+
+	/** 
+	 * Returns the X" of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: X"[0] is related to equation 1.
+	 * @return The X" of this Assembler Model.
+	 */
+	public abstract IVector getSecondDerivedX();
+
+	/** 
+	 * Sets the specified State Variables Second Derivatives to their Nodes.<p>
+	 * The data in input vector must be stored in the same order of equations.<br>
+	 * Ex.: X"u[0] is related to equation 1.
+	 * @param X"u A IVector containing the state variables second derivatives.
+	 */
+	public abstract void setSecondDerivedXu(IVector Xu);
+
+	/** 
+	 * Returns the X"u of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: X"u[0] is related to equation 1.
+	 * @return The X"u of this Assembler Model.
+	 */
+	public abstract IVector getSecondDerivedXu();
+
+	/** 
+	 * Adds the value of the prescribed X" to the calculated ones.
+	 */
+	public abstract void setSecondDerivedXp();
+
+	/** 
+	 * Returns the X"p of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: X"p[0] is related to equation -1.
+	 * @return the X"p of this Assembler Model.
+	 */
+	public abstract IVector getSecondDerivedXp();
+
+	/** 
+	 * Returns the N of this Assembler Model.<p>
+	 * It's a vector that contains all dual variables of the model.<br>
+	 * @return The N of this Assembler Model.
+	 */
+	public abstract IVector getN();
+
+	/** 
+	 * Returns the Np of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: Np[0] is related to equation 1.
+	 * @return The Np of this Assembler Model.
+	 */
+	public abstract IVector getNp();
+
+	/** 
+	 * Sets the specified Dual Variables to their Nodes.<p>
+	 * The data in input vector must be stored in the same order of equations.<br>
+	 * Ex.: Ru[0] is related to equation -1.
+	 * @param Ru A IVector containing the Dual Variables.
+	 */
+	public abstract void setNu(IVector Ru);
+
+	/** 
+	 * Returns the Ru of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: Ru[0] is related to equation -1.
+	 * @return The Ru of this Assembler Model.
+	 */
+	public abstract IVector getNu();
+
+	/** 
+	 * Returns the N of this Assembler Model.<p>
+	 * It's a vector that contains all nodal equivalent dual variables of the model.<br>
+	 * @return The N of this Assembler Model.
+	 */
+	public abstract IVector getE();
+
+	/**
+	 * Returns the Ep of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: Ep[0] is related to equation 1.
+	 * @return The Ep of this Assembler Model.
+	 */
+	public abstract IVector getEp();
+
+	/** 
+	 * Returns the Eu vector necessary to calculate the Ru.
+	 * @return The Eu vector necessary to calculate the Ru.
+	 */
+	public abstract IVector getEu();
+
+	/** 
+	 * Returns the Fp of this Assembler Model.<p>
+	 * The data is stored in the same order of equations.<br>
+	 * Ex.: Fp[0] is related to equation 1.
+	 * @return The Fp of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 * @throws MismatchedSizeException 
+	 */
+	public abstract IVector getFp() throws MismatchedSizeException, Exception;
+
+	/** 
+	 * Returns the submatrix Cpu of this Assembler Model.
+	 * @return The submatrix Cpu of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getIncrementalCpu() throws Exception;
+
+	/** 
+	 * Returns the submatrix Cup of this Assembler Model.
+	 * @return The submatrix Cup of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getIncrementalCup() throws Exception;
+
+	/** 
+	 * Returns the submatrix Cpp of this Assembler Model.
+	 * @return The submatrix Cpp of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getIncrementalCpp() throws Exception;
+
+	/** 
+	 * Returns the reduced matrix Cuu of this Assembler Model.
+	 * @return The reduced matrix Cuu of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getIncrementalCuu() throws Exception;
+
+	/** 
+	 * Returns the submatrix Cpu of this Assembler Model.
+	 * @return The submatrix Cpu of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getTotalCpu() throws Exception;
+
+	/** 
+	 * Returns the submatrix Cup of this Assembler Model.
+	 * @return The submatrix Cup of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getTotalCup() throws Exception;
+
+	/** 
+	 * Returns the submatrix Cpp of this Assembler Model.
+	 * @return The submatrix Cpp of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getTotalCpp() throws Exception;
+
+	/** 
+	 * Returns the reduced matrix Cuu of this Assembler Model.
+	 * @return The reduced matrix Cuu of this Assembler Model.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract IMatrix getTotalCuu() throws Exception;
+
+	/** 
+	 * Numbers the equations of the system.<p>
+	 * Positive numbers are related to possible state variables.<br>
+	 * Negative numbers are related to restraints to that state variables.<br>
+	 * Zero is related to invalid state variable to that type of AnalysisModel.
+	 */
+	public abstract void numberEquations();
+
+	/** 
+	 * Init the equations of the Nodes as zero.<p>
+	 */
+	public abstract void initEquations();
+
+	/** 
+	 * Init all variables of this Assembler.<p>
+	 */
 	public abstract void init();
 
-    /** 
-     * Numbers the equations of one Nodes.<p>
-     * Positive numbers are related to possible state variables.<br>
-     * Negative numbers are related to restraints to that state variables.<br>
-     * Zero is related to invalid state variable to that type of AnalysisModel.
-     */
-    public abstract void numberEquations(Node node);
+	/** 
+	 * Numbers the equations of one Nodes.<p>
+	 * Positive numbers are related to possible state variables.<br>
+	 * Negative numbers are related to restraints to that state variables.<br>
+	 * Zero is related to invalid state variable to that type of AnalysisModel.
+	 */
+	public abstract void numberEquations(Node node);
 
-    /** 
-     * Numbers the equations of the new Nodes List.<p>
-     * Positive numbers are related to possible state variables.<br>
-     * Negative numbers are related to restraints to that state variables.<br>
-     * Zero is related to invalid state variable to that type of AnalysisModel.
-     */
-    public abstract void numberEquations(ArrayList<Node> nodesList);
+	/** 
+	 * Numbers the equations of the new Nodes List.<p>
+	 * Positive numbers are related to possible state variables.<br>
+	 * Negative numbers are related to restraints to that state variables.<br>
+	 * Zero is related to invalid state variable to that type of AnalysisModel.
+	 */
+	public abstract void numberEquations(ArrayList<Node> nodesList);
 
-    public abstract void addLoading(LoadCombination lc);
-    
-    public abstract void setLoading(LoadCase lcase);
-    
-    public abstract void initLoading();
-    
-    public abstract IVector setProportionalLoad() throws MismatchedSizeException, Exception;
-    
-    public abstract IVector setConstantLoad() throws MismatchedSizeException, Exception;
+	public abstract void addLoading(LoadCombination lc);
 
-    /** 
-     * Updates all variables of Model of this Assembler.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public abstract void update() throws Exception;
-    
-    /** 
-     * Cleans all variables of Model of this Assembler.
-     */
-    public abstract void clean();
+	public abstract void setLoading(LoadCase lcase);
+
+	public abstract void initLoading();
+
+	public abstract IVector setProportionalLoad() throws MismatchedSizeException, Exception;
+
+	public abstract IVector setConstantLoad() throws MismatchedSizeException, Exception;
+
+	/** 
+	 * Updates all variables of Model of this Assembler.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract void update() throws Exception;
+
+	/** 
+	 * Cleans all variables of Model of this Assembler.
+	 */
+	public abstract void clean();
 }

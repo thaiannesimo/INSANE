@@ -234,6 +234,36 @@ public class SpaceTruss extends FrameElmAnalysis {
 	}
 	
 	@Override
+	public IMatrix getLocalDampingMatrix(double[] properties) {
+		IMatrix mat = new IMatrix(6,6);
+		mat.setZero();
+		
+		double l = properties [0];
+		double a = properties[7];
+		double damp = properties[14];
+		
+		//Setting the value of factor = (damp*A*L/6)
+		double factor = damp * a * l / 6;
+		
+		//Setting the value of the matrix
+		mat.setElement(0, 0, 2*factor);
+		mat.setElement(1, 1, 2*factor);
+		mat.setElement(2, 2, 2*factor);
+		mat.setElement(3, 3, 2*factor);
+		mat.setElement(4, 4, 2*factor);
+		mat.setElement(5, 5, 2*factor);
+		
+		mat.setElement(0, 3, factor);
+		mat.setElement(1, 4, factor);
+		mat.setElement(2, 5, factor);
+		mat.setElement(3, 0, factor);
+		mat.setElement(4, 1, factor);
+		mat.setElement(5, 2, factor);
+		
+		return (mat);
+	}
+	
+	@Override
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		//A SpaceTruss element do not accept inclined supports (in this program)
 		IMatrix mat = new IMatrix(6, 6);

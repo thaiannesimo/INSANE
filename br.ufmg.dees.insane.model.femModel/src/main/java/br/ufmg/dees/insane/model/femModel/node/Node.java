@@ -33,41 +33,36 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
  * A class representing a node.
- * @author  Flavio Fonseca, Roque Pitangueira, Marcos Fonseca
+ * @author Flavio Fonseca, Roque Pitangueira, Marcos Fonseca
  * @since  September 2003, last modified September 2007
  */
-
 public class Node extends IPoint3d implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** 
-	 * The label of this Node. 
-	 */
+	/** The label of this Node. */
 	protected String label;
 
-	/** 
-	 * The point of this Node. 
-	 */
+	/** The point of this Node.*/
 	protected IPoint3d point;
 
-	/** 
-	 * The values of this Node. 
-	 */
+	/** The values of this Node.  */
 	protected HashMap<String, Object> nodeValues;
 
-	/**
-	 * The labels of this Node. 
-	 */
+	/** The labels of this Node. */
 	protected static HashMap<String, String> nodeLabels = new HashMap<String, String>(3);;
 
 	/* The possible keys for the Map. */
-	/** 
-	 * The six possible stateVariables of this Node.<br>
-	 * They are stored in this order: <i>x, y, z, x, y, z</i>
-	 */
+	
+	/** The stateVariables of this Node. */
 	public static final String STATE_VARIABLE = "STATE_VARIABLE";
-
+	
+	/** The stateVariables derivatives of this Node. */
+	public static final String DERIVED_STATE_VARIABLE = "DERIVED_STATE_VARIABLE";
+	
+	/** The stateVariables derivatives of this Node. */
+	public static final String SECOND_DERIVED_STATE_VARIABLE = "SECOND_DERIVED_STATE_VARIABLE";
+	
 	/** 
 	 * The key for six possible dualVariables on this Node.<br>
 	 * They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i><p>
@@ -107,24 +102,16 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 */
 	public static final String UNKNOWN_DUAL_VARIABLE = "UNKNOWN_DUAL_VARIABLE";
 
-	/** 
-	 * The possible dofLabels of this Node.<br>
-	 */
+	/** The possible DOF Labels of this Node.*/
 	public static final String DOF_LABELS = "DOF_LABELS";
 
-	/** 
-	 * The coefficient A 
-	 */
+	/** The coefficient A */
 	public static final String COEFFICIENTS_A = "COEFFICIENTS_A";
-	
-	/** 
-	 * The coefficient B 
-	 */
+
+	/** The coefficient B */
 	public static final String COEFFICIENTS_B = "COEFFICIENTS_B";
-	
-	/** 
-	 * The coefficient C 
-	 */
+
+	/** The coefficient C */
 	public static final String COEFFICIENTS_C = "COEFFICIENTS_C";
 
 
@@ -341,6 +328,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	public void init(PointValues dofLabels) {
 		this.setNodeValues(DOF_LABELS, dofLabels);
 		DoublePointValues stateVar = new DoublePointValues();
+		DoublePointValues derivedStateVar = new DoublePointValues();
+		DoublePointValues secondDerivedStateVar = new DoublePointValues();
 		DoublePointValues dualVar = new DoublePointValues();
 		DoublePointValues unknowDualVar = new DoublePointValues();
 		IntPointValues  equations = new IntPointValues();
@@ -351,6 +340,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
 			equations.addPointValue(0);
 		}
 		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
+		this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
+		this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
 		this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
 		this.setNodeValues(Node.EQUATIONS, equations);
 		this.setNodeValues(Node.DUAL_VARIABLE, dualVar);

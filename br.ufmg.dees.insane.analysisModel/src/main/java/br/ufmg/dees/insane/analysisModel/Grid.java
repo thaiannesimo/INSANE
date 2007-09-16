@@ -254,6 +254,54 @@ public class Grid extends FrameElmAnalysis {
 	}
 	
 	@Override
+	public IMatrix getLocalDampingMatrix(double[] properties) {
+		IMatrix mat = new IMatrix(6,6);
+		mat.setZero();
+		
+		double l = properties [0];
+		double ix = properties[4];
+		double a = properties[7];
+		double damp = properties[14];
+		
+		double rg = ix/a;
+		
+		//Setting the value of factor = (damp*A*L/420)
+		double factor = damp * a * l / 420;
+		
+		//Setting the initial value of the upper triangular matrix
+		mat.setElement(0, 0, 156);
+		
+		mat.setElement(1, 1, 140*rg);
+		
+		mat.setElement(2, 0, -22*l);
+		mat.setElement(2, 2, 4*l*l);
+		
+		mat.setElement(3, 0, 54);
+		mat.setElement(3, 2, -13*l);
+		mat.setElement(3, 3, 156);
+		
+		mat.setElement(4, 1, 70*rg);
+		mat.setElement(4, 4, 140*rg);
+		
+		mat.setElement(5, 0, 13*l);
+		mat.setElement(5, 2, -3*l);
+		mat.setElement(5, 3, 22*l);
+		mat.setElement(5, 5, 4*l*l);
+		
+		//Multiplying the matrix by the factor
+		for (int i=0; i<6; i++)
+			for (int j=i; j<6; j++)
+				mat.setElement(i, j, factor*mat.getElement(i, j));
+		
+		//Setting the value of the lower triangular part of the matrix (symmetry)
+		for (int i=0; i<6; i++)
+			for (int j=0; j<i; j++)
+				mat.setElement(i, j, mat.getElement(j, i));
+		
+		return (mat);
+	}
+	
+	@Override
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		IMatrix mat = new IMatrix(6, 6);
 		double ia = angle1 * Math.PI / 180;

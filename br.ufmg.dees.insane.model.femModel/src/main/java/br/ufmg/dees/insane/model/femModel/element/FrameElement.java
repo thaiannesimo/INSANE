@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -40,8 +41,8 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * A class representing a frame element.<p>
- * @author  Flavio Fonseca, Roque Pitangueira, Samir Silva
+ * A class representing a frame element.
+ * @author Flavio Fonseca, Roque Pitangueira, Samir Silva
  * @since September 2003, last modified September 2007
  */
 
@@ -55,9 +56,6 @@ public class FrameElement extends Element {
 	public FrameElement(){
 	}
 
-	/** 
-	 * Updates all variables of this element based on the nodal variables state.
-	 */
 	@Override
 	public void update(){
 
@@ -192,7 +190,11 @@ public class FrameElement extends Element {
 	 * @return This FrameElement's PrescribedDegeneration's Material's Elasticity
 	 */
 	public double getElasticity(){
-		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues("ELASTICITY"));
+		if (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.ELASTICITY) != null) {
+			return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.ELASTICITY));
+		}else {
+			return 0;
+		}
 	}
 
 	/**
@@ -200,7 +202,11 @@ public class FrameElement extends Element {
 	 * @return This FrameElement's PrescribedDegeneration's Material's Shear Modulus
 	 */
 	public double getShearModulus(){
-		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues("SHEAR_MODULUS"));
+		if (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.SHEAR_MODULUS) != null) {
+			return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.SHEAR_MODULUS));
+		}else {
+			return 0;
+		}
 	}
 
 	/**
@@ -208,7 +214,11 @@ public class FrameElement extends Element {
 	 * @return This FrameElement's PrescribedDegeneration's Material's Thermal Coefficient
 	 */
 	public double getThermalCoefficient(){
-		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues("THERMAL_COEFF"));
+		if (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.THERMAL_COEFF) != null) {
+			return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.THERMAL_COEFF));
+		}else {
+			return 0;
+		}
 	}
 	
 	/**
@@ -216,7 +226,47 @@ public class FrameElement extends Element {
 	 * @return This FrameElement's PrescribedDegeneration's Material's density
 	 */
 	public double getDensity(){
-		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues("DENSITY"));
+		if (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.DENSITY) != null) {
+			return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.DENSITY));
+		}else {
+			return 0;
+		}
+	}
+	
+	/**
+	 * Returns this FrameElement's PrescribedDegeneration's Material's first Rayleigh factor
+	 * @return This FrameElement's PrescribedDegeneration's Material's first Rayleigh factor
+	 */
+	public double getRayleigh1(){
+		if (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.RAYLEIGH1) != null) {
+			return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.RAYLEIGH1));
+		}else {
+			return 0;
+		}
+	}
+	
+	/**
+	 * Returns this FrameElement's PrescribedDegeneration's Material's second Rayleigh factor
+	 * @return This FrameElement's PrescribedDegeneration's Material's second Rayleigh factor
+	 */
+	public double getRayleigh2(){
+		if (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.RAYLEIGH2) != null) {
+			return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.RAYLEIGH2));
+		}else {
+			return 0;
+		}
+	}
+	
+	/**
+	 * Returns this FrameElement's PrescribedDegeneration's Material's damping factor
+	 * @return This FrameElement's PrescribedDegeneration's Material's damping factor
+	 */
+	public double getDampingFactor(){
+		if (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.DAMPING_FACTOR) != null) {
+			return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.DAMPING_FACTOR));
+		}else {
+			return 0;
+		}
 	}
 	
 	/**
@@ -350,7 +400,7 @@ public class FrameElement extends Element {
 	 * @return An array with this FrameElement's properties
 	 */
 	public double[] getPropertiesArray(){
-		double[] prop = new double[11];
+		double[] prop = new double[15];
 		prop[0] = this.getLength();
 		prop[1] = this.getElasticity();
 		prop[2] = this.getShearModulus();
@@ -363,11 +413,15 @@ public class FrameElement extends Element {
 		prop[9] = this.getFormFactorY();
 		prop[10] = this.getFormFactorZ();
 		prop[11] = this.getDensity();
+		prop[12] = this.getRayleigh1();
+		prop[13] = this.getRayleigh2();
+		prop[14] = this.getDampingFactor();
 		return prop;
 	}
 
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
+		// TODO
 		IVector values = new IVector(d.size());
 		int i = 0;
 		ListIterator<Double> val = d.listIterator();
