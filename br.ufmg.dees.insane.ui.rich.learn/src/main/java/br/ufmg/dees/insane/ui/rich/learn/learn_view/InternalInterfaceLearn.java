@@ -5,14 +5,18 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
@@ -24,14 +28,24 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.command.FitCommand;
+import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetScaleMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetWheelMoveMouseCommand;
+import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
+import br.ufmg.dees.insane.commons.command.ZoomCommand;
 import br.ufmg.dees.insane.commons.command.ZoomInCommand;
 import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
 import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -43,11 +57,16 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_controller.ElementsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.NodesComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.RestraintsComposer;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationXCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationYCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationZCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetMatricialShapeCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetUCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementCompleteForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementCompleteStiffnessCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementDampingCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementEquilibriumCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementMassCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementReducedForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementReducedStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetFrameElementLocalStiffnessCommand;
@@ -117,6 +136,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setElementReducedStiffnessCmd = new SetElementReducedStiffnessCommand(this);
 	private Command setElementCompleteForcesCmd = new SetElementCompleteForcesCommand(this);
 	private Command setElementReducedForcesCmd = new SetElementReducedForcesCommand(this);
+	private Command setElementMassCmd = new SetElementMassCommand(this);
+	private Command setElementDampingCmd = new SetElementDampingCommand(this);
 	
 	private Command modelEquilibriumCmd = new ModelEquilibriumCommand(this);
 	private Command modelCompleteStiffnessCmd = new ModelCompleteStiffnessCommand(this);
@@ -131,14 +152,27 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command modelCmd = new ModelCommand(this);
 	private Command solutionCmd = new SolutionCommand(this);
 	
+	private Command redrawCmd = new RedrawCommand(this);
+	private Command zoomCmd = new ZoomCommand(this);
+	private Command zoomInCmd = new ZoomInCommand(this);
+	private Command zoomOutCmd = new ZoomOutCommand(this);
+	private Command zoomAllCmd = new ZoomAllCommand(this);
+	private Command fitCmd = new FitCommand(this);
+	private Command lastZoomCmd = new LastZoomCommand(this);
+	
+	private Command cmdSetPlanXY = new SetPlanXYCommand(this);
+	private Command cmdSetPlanYZ = new SetPlanYZCommand(this);
+	private Command cmdSetPlanXZ = new SetPlanXZCommand(this);
+	private Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
+	private Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
+	private Command cmdRotationX = new SetRotationXCommand(this);
+	private Command cmdRotationY = new SetRotationYCommand(this);
+	private Command cmdRotationZ = new SetRotationZCommand(this);
+	
 	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
 	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
-	private Command fitCmd = new FitCommand(this);
-	private Command zoomInCmd = new ZoomInCommand(this);
-	private Command zoomOutCmd = new ZoomOutCommand(this);
-	
 	
 // ****************************************************************************
 //  								Menus
@@ -215,7 +249,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnOpen = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
 		private static CmdButton btnSave = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 		private static CmdButton btnSaveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
-		private static CmdButton btnPrint = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Print16.gif")));
+		private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
+		private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
 	
 	private static JToolBar toolBarZoom = new JToolBar();
 		private static CmdButton btnRedraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
@@ -226,16 +261,19 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnZoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
 		private static CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	
-	private static JToolBar toolBarEdit = new JToolBar();
-		private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
-		private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
-		private static CmdButton btnCut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
-		private static CmdButton btnCopy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
-		private static CmdButton btnPaste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
-		private static CmdButton btnDelete = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
-		
+	private static JToolBar toolBarView = new JToolBar();
+		private static CmdButton btnXY = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
+		private static CmdButton btnXZ = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
+		private static CmdButton btnYZ = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
+		private static CmdButton btnIsoSE = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
+		private static CmdButton btnIsoSW = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
+		private static DecimalField angIncrField = new DecimalField();
+		private static CmdButton btnRotationX = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
+		private static CmdButton btnRotationY = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
+		private static CmdButton btnRotationZ = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
+
 	private static JToolBar toolBar3DNavigation = new JToolBar();	
-		private static CmdButton btnMove = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveIco16.gif")));
+		private static CmdButton btnMove = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
 		private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
 		private static CmdButton btnSpin = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
 		private static CmdButton btnRotation = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));	
@@ -271,6 +309,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRed.gif")));
 		private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
 		private static CmdButton btnGetTransformationMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
+		private static CmdButton btnElementMassMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
+		private static CmdButton btnElementDampingMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
 		private static CmdButton btnElementEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Equil.gif")));
 		
 	private static JToolBar toolBarModelEquilibrium = new JToolBar();
@@ -351,7 +391,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	public void setInitialToolBars() {
 		//North ToolBars
 		setNorthToolBarList(getToolBarFile());
-		setNorthToolBarList(getToolBarEdit());
 		setNorthToolBarList(getToolBarLearn());
 		
 		//West ToolBars
@@ -359,6 +398,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		
 		//East ToolBars
 		setEastToolBarList(getToolBarZoom());
+		setEastToolBarList(getToolBarView());
 		setEastToolBarList(getToolBar3DNavigation());
 	}
 
@@ -480,15 +520,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	    btnOpen.setToolTipText(bundle.getString("uiBtnOpen"));
 	    btnSave.setToolTipText(bundle.getString("uiBtnSave"));
 	    btnSaveAs.setToolTipText(bundle.getString("uiBtnSaveAs"));
-	    btnPrint.setToolTipText(bundle.getString("uiBtnPrint"));
-	    		    
-	    toolBarEdit.setName(bundle.getString("uiEditToolBar"));
 	    btnUndo.setToolTipText(bundle.getString("uiBtnUndo"));
 	    btnRedo.setToolTipText(bundle.getString("uiBtnRedo"));
-	    btnCut.setToolTipText(bundle.getString("uiBtnCut"));
-	    btnCopy.setToolTipText(bundle.getString("uiBtnCopy"));
-	    btnPaste.setToolTipText(bundle.getString("uiBtnPaste"));
-	    btnDelete.setToolTipText(bundle.getString("uiBtnDelete"));
 	    
 	    toolBarZoom.setName(bundle.getString("uiZoomToolBar"));
 	    btnZoom.setToolTipText(bundle.getString("uiBtnZoom"));
@@ -983,7 +1016,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Sets the Button's Dimension. 
 	 * @param btn A Command Button 
 	 */
-	private void setDimensionButtons(CmdButton btn)	{
+	private void setDimensionButtons(JComponent btn)	{
 		Dimension dim = new Dimension(28,28);
 		btn.setSize(dim);
 		btn.setPreferredSize(dim);
@@ -1038,50 +1071,19 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   			btnSaveAs.removeListeners();
 	  		btnSaveAs.addActionListener(this);
 
-	  	toolBarFile.add(btnPrint);
-  			btnPrint.removeListeners();
-  			btnPrint.addActionListener(this); 
+	  	toolBarFile.addSeparator();
+	  		
+  		toolBarFile.add(btnUndo);
+	  		btnUndo.removeListeners();
+	  		btnUndo.addActionListener(this);
+  
+	  	toolBarFile.add(btnRedo);
+	  		btnRedo.removeListeners();
+	  		btnRedo.addActionListener(this);
   			
   		return toolBarFile;
   	}
 	
-// ****************************************************************************		
-	
-  	/** Makes the ToolBar Edit with its components. 
-  	 * @return toolBarEdit Edit ToolBar
-  	 */
-  	private JToolBar getToolBarEdit() {   
-  		toolBarEdit.removeAll();
-  		toolBarEdit.setFloatable(true);
-  		
-  		toolBarEdit.add(btnUndo);
-	  		btnUndo.removeListeners();
-	  		btnUndo.addActionListener(this);
-  
-	  	toolBarEdit.add(btnRedo);
-	  		btnRedo.removeListeners();
-	  		btnRedo.addActionListener(this);
-  
-	  	toolBarEdit.add(btnCut);
-		  	btnCut.removeListeners();
-		  	btnCut.addActionListener(this);
-  
-		toolBarEdit.add(btnCopy);
-		  	btnCopy.removeListeners();
-		  	btnCopy.addActionListener(this);
-  
-		toolBarEdit.add(btnPaste);
-			btnPaste.removeListeners();
-			btnPaste.addActionListener(this);
-  
-		toolBarEdit.add(btnDelete);
-			btnDelete.removeListeners();
-			btnDelete.addActionListener(this);
-	
-  		return toolBarEdit;
-  		
-  	} 	
-  	
 // ****************************************************************************		
 	
   	/** Makes the ToolBar Zoom with its components. 
@@ -1091,21 +1093,28 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarZoom.removeAll();
   		toolBarZoom.setFloatable(true);
   		
+  		toolBarZoom.add(btnRedraw);
+  			btnRedraw.setCommand(redrawCmd);
+			btnRedraw.removeListeners();
+			btnRedraw.addActionListener(this);
+  		
   		toolBarZoom.add(btnZoom);
+  			btnZoom.setCommand(zoomCmd);
   			btnZoom.removeListeners();
   			btnZoom.addActionListener(this);
   
   		toolBarZoom.add(btnZoomIn);
+  			btnZoomIn.setCommand(zoomInCmd);
 	  		btnZoomIn.removeListeners();
-	  		btnZoomIn.setCommand(zoomInCmd);
 	  		btnZoomIn.addActionListener(this);
   
 	  	toolBarZoom.add(btnZoomOut);
-	  		btnZoomOut.removeListeners();
 	  		btnZoomOut.setCommand(zoomOutCmd);
+	  		btnZoomOut.removeListeners();
 	  		btnZoomOut.addActionListener(this);
   
 	  	toolBarZoom.add(btnZoomAll);
+	  		btnZoomAll.setCommand(zoomAllCmd);
 			btnZoomAll.removeListeners();
 			btnZoomAll.addActionListener(this);
   
@@ -1115,15 +1124,77 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 			btnFit.addActionListener(this);
   
 		toolBarZoom.add(btnZoomPrevious);
+			btnZoomPrevious.setCommand(lastZoomCmd);
 			btnZoomPrevious.removeListeners();
 			btnZoomPrevious.addActionListener(this);
 	
-		toolBarZoom.add(btnRedraw);
-			btnRedraw.removeListeners();
-			btnRedraw.addActionListener(this);
-			
   		return toolBarZoom;
   		
+  	}
+  	
+// ****************************************************************************  	
+
+  	/** Makes the ToolBar View with its components. 
+  	 * @return toolBarView View ToolBar 
+  	 */
+  	private JToolBar getToolBarView() {	
+  		toolBarView.removeAll();
+  		toolBarView.setFloatable(true);
+
+  		toolBarView.add(btnXY);
+  			btnXY.setCommand(cmdSetPlanXY);
+  			btnXY.removeListeners();
+  			btnXY.addActionListener(this);
+  			
+  		toolBarView.add(btnYZ);
+  			btnYZ.setCommand(cmdSetPlanYZ);
+			btnYZ.removeListeners();
+  			btnYZ.addActionListener(this);  
+  			
+  		toolBarView.add(btnXZ);
+  			btnXZ.setCommand(cmdSetPlanXZ);
+  			btnXZ.removeListeners();
+  			btnXZ.addActionListener(this);  			
+
+  		toolBarView.add(btnIsoSE);
+  			btnIsoSE.setCommand(cmdPerspectiveSE);
+  			btnIsoSE.removeListeners();
+  			btnIsoSE.addActionListener(this);
+  			
+  		toolBarView.add(btnIsoSW);
+  			btnIsoSW.setCommand(cmdPerspectiveSW);
+  			btnIsoSW.removeListeners();
+  			btnIsoSW.addActionListener(this);   			
+  			
+  		toolBarView.add(angIncrField);		
+	  		NumberFormat numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+	  		numberFormat.setMaximumFractionDigits(0);
+	  		angIncrField.setFormat(numberFormat);
+	  		angIncrField.setColumns(4);
+	  		angIncrField.setValue(10);
+	  		setDimensionButtons(angIncrField);
+	  		angIncrField.setAlignmentX(0.0F);
+	  		angIncrField.setAlignmentY(0.0F);
+	  		angIncrField.setHorizontalAlignment(JTextField.CENTER);
+	  		angIncrField.removeListeners();
+	  		angIncrField.addActionListener(this); 
+
+  		toolBarView.add(btnRotationX);
+  			btnRotationX.setCommand(cmdRotationX);
+			btnRotationX.removeListeners();
+  			btnRotationX.addActionListener(this);
+
+  		toolBarView.add(btnRotationY);
+  			btnRotationY.setCommand(cmdRotationY);
+			btnRotationY.removeListeners();
+  			btnRotationY.addActionListener(this);
+
+  		toolBarView.add(btnRotationZ);
+  			btnRotationZ.setCommand(cmdRotationZ);
+			btnRotationZ.removeListeners();
+  			btnRotationZ.addActionListener(this);
+
+  		return toolBarView;
   	}
   	
 // ****************************************************************************		
@@ -1342,7 +1413,17 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   			btnGetTransformationMatrix.setEnabled(false);
   			btnLocalStiffness.setEnabled(false);
 		}
-	  		
+  		
+  		toolBarElementEquilibrium.add(btnElementMassMatrix);
+	  		btnElementMassMatrix.setCommand(setElementMassCmd);
+	  		btnElementMassMatrix.removeListeners();
+	  		btnElementMassMatrix.addActionListener(this);
+	  	
+	  	toolBarElementEquilibrium.add(btnElementDampingMatrix);
+		  	btnElementDampingMatrix.setCommand(setElementDampingCmd);
+		  	btnElementDampingMatrix.removeListeners();
+		  	btnElementDampingMatrix.addActionListener(this);
+		
 	  	toolBarElementEquilibrium.add(btnElementEquilibrium);
   			btnElementEquilibrium.setCommand(setElementEquilibriumCmd);
 	  		btnElementEquilibrium.removeListeners();
@@ -1431,6 +1512,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
    		return toolBarModelSolution;
    		
    	}
+  	
+//  ****************************************************************************
+  	
+  	/** Return the angle increment to rotations. */
+  	public double getAngIncr()
+  	{
+  		return Double.valueOf(angIncrField.getText());
+  	}
    	
 // ****************************************************************************		
 
