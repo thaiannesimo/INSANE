@@ -7,8 +7,13 @@ import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
  * A class representing material BilinearDamage
+<<<<<<< .mine
+ * @author Carvalho, Alda Carolina
+ * @since 01/05/2007
+=======
  * @author Alda Carolina Carvalho, Flavio Fonseca
  * @since 01/05/2007, September 2007
+>>>>>>> .r446
  */
 public class BilinearDamage implements Concrete, Serializable {
 

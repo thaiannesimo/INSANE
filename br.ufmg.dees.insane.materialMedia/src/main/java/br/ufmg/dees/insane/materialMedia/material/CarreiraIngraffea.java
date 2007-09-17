@@ -7,8 +7,13 @@ import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
  * A class representing material CarreiraIngraffea
+<<<<<<< .mine
+ * @author Carvalho,Alda Carolina 
+ * @since 01/05/2007
+=======
  * @author Alda Carolina Carvalho, Flavio Fonseca
  * @since 01/05/2007, last modified September 2007
+>>>>>>> .r446
  */
 public class CarreiraIngraffea implements Concrete, Serializable {
 
