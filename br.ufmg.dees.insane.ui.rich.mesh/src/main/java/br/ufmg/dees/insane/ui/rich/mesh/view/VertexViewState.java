@@ -53,12 +53,12 @@ public class VertexViewState implements Serializable {
 	
 	private Color 	markColor 		= Color.WHITE;
 	private Color 	labelColor 		= Color.WHITE;
-	private Color 	ctrlColor 		= Color.MAGENTA;
+	private Color 	ctrlColor 		= Color.LIGHT_GRAY;
 	
 	private boolean isLabelOn 		= true;
 	private boolean isCoordsOn 		= false;
 	private boolean isSelectable 	= true;
-	private boolean isCtrlPttOn 	= true;
+	private boolean isCtrlPttOn 	= false;
 	
 	private int 	textSize 	= 10;
 	private String 	textFont 	= "Arial";

@@ -109,6 +109,7 @@ public class MeshPrepController implements Controller {
     private ArrayList<Draw> cubicsDrawList;
     private ArrayList<Draw> circleDrawList;
     private ArrayList<Draw> arcDrawList;
+    private ArrayList<Draw> curveDrawList;
     private ArrayList<Draw> elemDrawList;
     private ArrayList<Draw> nodeDrawList;
     private ArrayList<Draw> restraintsDrawList;
@@ -136,6 +137,7 @@ public class MeshPrepController implements Controller {
         this.cubicsDrawList = new ArrayList<Draw>();
         this.circleDrawList = new ArrayList<Draw>();
         this.arcDrawList = new ArrayList<Draw>();
+        this.curveDrawList = new ArrayList<Draw>();
         this.elemDrawList = new ArrayList<Draw>();
         this.nodeDrawList = new ArrayList<Draw>();
         this.restraintsDrawList = new ArrayList<Draw>();
@@ -308,7 +310,7 @@ public class MeshPrepController implements Controller {
             	drawLbl.draw(g);
             }
         }
-        
+                
 	 	//----------------------------------------------------------------------
 	 	//Draw the QuadCurves
     	g.setStroke(new BasicStroke(0.90f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -350,7 +352,7 @@ public class MeshPrepController implements Controller {
         	drawCubic = (CubicCurveDraw)cbs.next();
             obj = drawCubic.getRepresents();
             edge = (Edge)obj;
-            g.setColor(this.state.getEdgeViewState().getLineColor());
+            g.setColor(this.state.getEdgeViewState().getLineColor());  
             drawCubic.draw(g);
             if (this.state.getEdgeViewState().isLabelOn())
             {
@@ -475,8 +477,36 @@ public class MeshPrepController implements Controller {
         		markCtrl.draw(g);
         	}
         }
+        
+  	  	if (!this.getMeshModel().getTempCurveList().isEmpty()); 
+        { this.drawOldCurves(g); }
 
     } // end Draw
+    
+//  ****************************************************************************
+    
+    /** Draw the olf curves. */
+    private void drawOldCurves(Graphics2D g) 
+    {
+        g.setColor(Color.LIGHT_GRAY);
+    	g.setStroke(new BasicStroke(0.60f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        
+	 	//Draw the QuadCurves
+        ListIterator<Draw> itr = curveDrawList.listIterator();
+        while(itr.hasNext())
+        {
+        	Draw curveDraw = itr.next();
+        	
+        	if (curveDraw instanceof QuadCurveDraw)
+        		{ ((QuadCurveDraw)curveDraw).draw(g); }
+        	else if (curveDraw instanceof CubicCurveDraw)
+        		{ ((CubicCurveDraw)curveDraw).draw(g); }
+        	else if (curveDraw instanceof CircleDraw)
+    			{ ((CircleDraw)curveDraw).draw(g); }
+        	else if (curveDraw instanceof ArcDraw)
+    			{ ((ArcDraw)curveDraw).draw(g); }
+        } 
+    }
     
 //  ****************************************************************************
     
@@ -659,6 +689,10 @@ public class MeshPrepController implements Controller {
 				  QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
 				  Point pCrtl1 = InquiryView.getPointTransformed(this.view,quadCurve.getControlPoint());
 				  quadsDrawList.add(new QuadCurveDraw(p1, pCrtl1, p2, edge));
+	              
+				  int size =  this.state.getVertexViewState().getMarkSize();
+	              byte type = this.state.getVertexViewState().getCtrlType();
+				  ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,quadCurve.getControlPoint()));
 			  }
 			  else if (shapeCurve instanceof CubicCurve)
 			  {
@@ -666,6 +700,11 @@ public class MeshPrepController implements Controller {
 				  Point pCrtl1 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint1());
 				  Point pCrtl2 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint2());
 				  cubicsDrawList.add(new CubicCurveDraw(p1, pCrtl1, pCrtl2, p2, edge));
+				  
+	              int size =  this.state.getVertexViewState().getMarkSize();
+	              byte type = this.state.getVertexViewState().getCtrlType();
+	   	          ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,cubicCurve.getControlPoint1()));
+	   	          ctrlptDrawList.add(new MarkDraw (pCrtl2,"",size,(byte)1,type,cubicCurve.getControlPoint2()));
 			  }
 			  else if (shapeCurve instanceof Circle)
 			  {
@@ -680,6 +719,10 @@ public class MeshPrepController implements Controller {
 				  }
 				  Point p0 = InquiryView.getPointTransformed(this.view, circleCurve.getCenter());
 				  circleDrawList.add(new CircleDraw(p0, p1, auxPoints, edge));
+				  
+	              int size =  this.state.getVertexViewState().getMarkSize();
+	              byte type = this.state.getVertexViewState().getCtrlType();
+	   	          ctrlptDrawList.add(new MarkDraw (p0,"",size,(byte)1,type,circleCurve.getCenter()));
 			  }
 			  else if (shapeCurve instanceof Arc)
 			  {
@@ -694,6 +737,10 @@ public class MeshPrepController implements Controller {
 				  }
 				  Point pc  = InquiryView.getPointTransformed(this.view, arcCurve.getCenter());
 				  arcDrawList.add(new ArcDraw(pc, p1, p2, auxPoints, edge));
+				  
+	              int size =  this.state.getVertexViewState().getMarkSize();
+	              byte type = this.state.getVertexViewState().getCtrlType();
+	   	          ctrlptDrawList.add(new MarkDraw (pc,"",size,(byte)1,type,arcCurve.getCenter()));	
 			  }
 			  else
 			  {
@@ -702,6 +749,11 @@ public class MeshPrepController implements Controller {
 		  }
 	  }
 	  
+	  //------------------------------------------------------------------------
+	  if (!this.getMeshModel().getTempCurveList().isEmpty()); 
+	  	{ this.composeOldCurves(); }
+	  
+	  	
       //------------------------------------------------------------------------
 	  // Faces 
       facesDrawList = new ArrayList<Draw>();
@@ -730,6 +782,75 @@ public class MeshPrepController implements Controller {
 			  }  
 		  }
       }
+    }
+    
+//  ****************************************************************************
+    
+    /** Composes only the original curves that were in the edges before
+     * the divided command. */
+    private void composeOldCurves()
+    {
+//        quadsDrawList   = new ArrayList<Draw>();
+//        cubicsDrawList  = new ArrayList<Draw>();
+//        circleDrawList  = new ArrayList<Draw>();
+//        arcDrawList     = new ArrayList<Draw>();
+        curveDrawList = new ArrayList<Draw>();
+        Curve shapeCurve;
+  	  
+  	  ListIterator<Curve> itr = this.getMeshModel().getTempCurveList().listIterator();
+  	  while (itr.hasNext())
+  	  {
+  		  shapeCurve = itr.next();
+
+  		  if (shapeCurve instanceof QuadraticCurve) 
+  		  { 
+  			  QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
+  			  Point p1 = InquiryView.getPointTransformed(this.view,quadCurve.getPIni());
+  			  Point pCrtl1 = InquiryView.getPointTransformed(this.view,quadCurve.getControlPoint());
+  			  Point p2 = InquiryView.getPointTransformed(this.view,quadCurve.getPEnd());
+  			  curveDrawList.add(new QuadCurveDraw(p1, pCrtl1, p2, shapeCurve));
+  		  }
+  		  else if (shapeCurve instanceof CubicCurve)
+  		  {
+  			  CubicCurve cubicCurve = (CubicCurve)shapeCurve;
+  			  Point p1 = InquiryView.getPointTransformed(this.view,cubicCurve.getPIni());
+  			  Point pCrtl1 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint1());
+  			  Point pCrtl2 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint2());
+  			  Point p2 = InquiryView.getPointTransformed(this.view,cubicCurve.getPEnd());
+  			  curveDrawList.add(new CubicCurveDraw(p1, pCrtl1, pCrtl2, p2, shapeCurve));
+  		  }
+  		  else if (shapeCurve instanceof Circle)
+  		  {
+  			  Circle circleCurve = (Circle)shapeCurve;
+  			  int np = circleCurve.getAuxiliarPoints().length;
+  			  Point[] auxPoints = new Point[np];
+  			  for (int i=0; i<np; i++)
+  			  {
+  				  IPoint3d pCir = circleCurve.getAuxiliarPoints()[i];
+  				  Point p = InquiryView.getPointTransformed(this.view,pCir);
+  				  auxPoints[i] = p;
+  			  }
+  			  Point p0 = InquiryView.getPointTransformed(this.view, circleCurve.getCenter());
+  			  Point p1 = InquiryView.getPointTransformed(this.view, circleCurve.getPStart());
+  			  curveDrawList.add(new CircleDraw(p0, p1, auxPoints, shapeCurve));
+  		  }
+  		  else if (shapeCurve instanceof Arc)
+  		  {
+  			  Arc arcCurve = (Arc)shapeCurve;
+  			  int np = arcCurve.getAuxiliarPoints().length;
+  			  Point[] auxPoints = new Point[np];
+  			  for (int i=0; i<np; i++)
+  			  {
+  				  IPoint3d pCir = arcCurve.getAuxiliarPoints()[i];
+  				  Point p = InquiryView.getPointTransformed(this.view,pCir);
+  				  auxPoints[i] = p;
+  			  }
+  			  Point pc  = InquiryView.getPointTransformed(this.view, arcCurve.getCenter());
+  			  Point p1  = InquiryView.getPointTransformed(this.view, arcCurve.getStart());
+  			  Point p2  = InquiryView.getPointTransformed(this.view, arcCurve.getEnd());
+  			  curveDrawList.add(new ArcDraw(pc, p1, p2, auxPoints, shapeCurve));
+  		  } 
+  	  }
     }
     
 //  ****************************************************************************

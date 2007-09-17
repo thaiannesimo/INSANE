@@ -202,7 +202,7 @@ public class Edge implements Serializable, Cloneable{
 
             HalfEdge heR = new HalfEdge();
             heR.setId("he" + newEdge.getId() + "R");
-//          heR.setEdge(newEdge);
+            heR.setEdge(newEdge);
             heR.setVertex(newEdge.getVEnd());
 
             newEdge.setLeftHalfEdge(heL);

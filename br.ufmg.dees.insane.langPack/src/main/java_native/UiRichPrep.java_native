@@ -696,8 +696,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdStretch_msg2", "Stretch / Move:  Move and specify the destination point."},
 		
 		// Command CopyObj
-		{"cmdCopyObj_msg0", "Copiar:  Specify a base point [ right button to cancel ]."},
-		{"cmdCopyObj_msg1", "Copiar:  Move and specify the destination point [ right button to cancel ]."},
+		{"cmdCopyObj_msg0", "Copy:  Specify a base point [ right button to cancel ]."},
+		{"cmdCopyObj_msg1", "Copy:  Move and specify the destination point [ right button to cancel ]."},
+		
+		
+		// Command MoveObj
+		{"cmdMoveObj_msg0", "Move:  Specify a base point [ right button to cancel ]."},
+		{"cmdMoveObj_msg0", "Move:  Move and specify the destination point [ right button to cancel ]."},
 		
 		
 		// Command SetWorkPlane

@@ -33,7 +33,9 @@ public class OpEulerMVFS {
 
 //  ****************************************************************************
 	
-	/** Makes a new vertex from the coords of a point. */
+	/** Makes a new vertex from the coords of a point. 
+	 * @return vertexToReturn: the new vertex or one that already exist.
+	 */
 	public Vertex makeVertex(Object pt)
 	{
 		if (pt instanceof IPoint3d) 

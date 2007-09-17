@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -300,16 +301,20 @@ public class AddLine2MouseCommand implements Command, Cloneable {
 	/** The undo method */
     public void undo()
     {
-    	if (!newVertex.isEmpty())
-    	{
-        	Vertex v = newVertex.get(newVertex.size()-1);
-        	removedVertex.add(v);
-        	newVertex.remove(v);
-        	controller.remove(v);
-    	}
-    	controller.remove(newEdge);
+//    	if (!newVertex.isEmpty())
+//    	{
+//        	Vertex v = newVertex.get(newVertex.size()-1);
+//        	removedVertex.add(v);
+//        	newVertex.remove(v);
+//        	controller.remove(v);
+//    	}
+		ListIterator<Vertex> itr = newVertex.listIterator();
+		while (itr.hasNext()) 
+		{
+			controller.remove(itr.next());
+		}
 		
-		controller.compose();
+    	controller.remove(newEdge);
 		controller.renumElements();
 		controller.getModel().update();
     }
@@ -347,6 +352,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
 	{
         try {
             AddLine2MouseCommand cmd = (AddLine2MouseCommand)super.clone();
+            cmd.newVertex  = (ArrayList<Vertex>)newVertex.clone();
 			return cmd;
         }
         catch (CloneNotSupportedException e) {

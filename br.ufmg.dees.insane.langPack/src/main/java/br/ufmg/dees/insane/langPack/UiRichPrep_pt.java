@@ -702,6 +702,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdCopyObj_msg1", "Copiar:  Mova e indique o ponto de destino [ bot\u00e3o direito para cancelar ]."},
 		
 		
+		// Command MoveObj
+		{"cmdMoveObj_msg0", "Mover:  Indique um ponto base [ bot\u00e3o direito para cancelar ]."},
+		{"cmdMoveObj_msg1", "Mover:  Mova e indique o ponto de destino [ bot\u00e3o direito para cancelar ]."},
+		
+		
 		// Command SetWorkPlane
 		{"cmdSetWorkPlane_msg1", "Plano"},
 		

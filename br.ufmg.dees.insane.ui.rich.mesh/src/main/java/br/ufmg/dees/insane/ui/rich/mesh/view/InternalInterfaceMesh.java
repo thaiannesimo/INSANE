@@ -557,6 +557,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 			menus.add(getMenuWindow());
 		}
 
+		this.view.getDrawingArea().removeAllCommands();
 		this.setMenuFile();
 		this.stateButtons();
 		

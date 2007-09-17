@@ -30,10 +30,12 @@
 package br.ufmg.dees.insane.model.prep;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.util.geometry.Curve;
 
 /**
  * This class represents the model for the pre-processor.
@@ -49,6 +51,7 @@ public class PrepModel extends Observable implements Serializable{
     private Boolean hasFile = false;
     private Boolean isModified = false; 
     private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+    private ArrayList<Curve> tempCurveList = new ArrayList<Curve>();
  
 //  ****************************************************************************
 	
@@ -137,6 +140,7 @@ public class PrepModel extends Observable implements Serializable{
     }
     
 //  ****************************************************************************     
+    
     public synchronized void addObserver(Observer arg0) {
         super.addObserver(arg0);
     }
@@ -151,7 +155,24 @@ public class PrepModel extends Observable implements Serializable{
     
     public synchronized void deleteObservers() {
         super.deleteObservers();
-    }    
-    
+    }
+
+//  ****************************************************************************     
+	
+    /**
+	 * @return the tempCurveList
+	 */
+	public ArrayList<Curve> getTempCurveList() {
+		return tempCurveList;
+	}
+
+//  **************************************************************************** 	
+	/**
+	 * @param tempCurveList the tempCurveList to set
+	 */
+	public void setTempCurveList(ArrayList<Curve> tempCurveList) {
+		this.tempCurveList = tempCurveList;
+	}
+
 //  ****************************************************************************	
 }

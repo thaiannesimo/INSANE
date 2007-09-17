@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view.command;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
+import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -87,8 +88,6 @@ public class AddLineMouseCommand implements Command, Cloneable {
         this.state = (GeoViewState)this.intFrame.getView().getViewState();
         this.da = this.intFrame.getView().getDrawingArea();
         this.dataStructure = (this.intFrame.getModel()).getDataStructure();
-        this.newVertex = new ArrayList<Vertex>();
-        this.removedVertex = new ArrayList<Vertex>();
     }
     
 //*****************************************************************************
@@ -101,6 +100,9 @@ public class AddLineMouseCommand implements Command, Cloneable {
     {
     	// contador de cliques do mouse
         clicks++;
+        
+        this.newVertex = new ArrayList<Vertex>();
+        this.removedVertex = new ArrayList<Vertex>();
        
         // captura um ponto da �rea de desenho
         controller.unSelectAll();
@@ -310,16 +312,15 @@ public class AddLineMouseCommand implements Command, Cloneable {
 	/** The undo method */
     public void undo()
     {
-    	if (!newVertex.isEmpty())
-    	{
-        	Vertex v = newVertex.get(newVertex.size()-1);
+		ListIterator<Vertex> itr = newVertex.listIterator();
+		while (itr.hasNext()) 
+		{
+			Vertex v = itr.next();
         	removedVertex.add(v);
-        	newVertex.remove(v);
-        	controller.remove(v);
-    	}
+			controller.remove(v);
+		}
+		newVertex.clear();
     	controller.remove(newEdge);
-		
-		controller.compose();
 		controller.renumElements();
 		controller.getModel().update();
     }
@@ -357,6 +358,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
 	{
         try {
             AddLineMouseCommand cmd = (AddLineMouseCommand)super.clone();
+            cmd.newVertex  = (ArrayList<Vertex>)newVertex.clone();
 			return cmd;
         }
         catch (CloneNotSupportedException e) {

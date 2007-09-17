@@ -71,7 +71,9 @@ public class OpEulerMEV {
 	
 //  ****************************************************************************
 	
-	/** Make an new edge using two vertex that already exist. */
+	/** Make an new edge using two vertex that already exist. 
+	 * @return edgeToReturn: the new edge or one that already exist.
+	 */
 	public Edge makeEdge(Vertex v1, Vertex v2, Curve c)
 	{
 		// Make the edge

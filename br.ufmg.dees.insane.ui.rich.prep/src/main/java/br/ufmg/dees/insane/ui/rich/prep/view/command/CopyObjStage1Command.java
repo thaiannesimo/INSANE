@@ -30,6 +30,8 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.CancelCommand;
@@ -37,12 +39,17 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMRH;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -53,7 +60,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /** This command is the first stage to the copy command.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 09/09/2007
- * @version 11/09/2007
+ * @version 17/09/2007
  */
 public class CopyObjStage1Command implements Command, Cloneable {
 	
@@ -100,8 +107,10 @@ public class CopyObjStage1Command implements Command, Cloneable {
     		for (int i=0; i<selected.size(); i++)
     		{
     			Object obj = selected.get(i);
+    			if (obj instanceof Face) { this.copyFace((Face)obj); }
     			if (obj instanceof Edge) { this.copyEdge((Edge)obj); }
     		}
+    		controller.getModel().update();
     		this.cmdCopy2 = new CopyObjStage2Command(intFrame);
     		cmdCopy2.setBasePoint(changePointCoords(p3di));
     		cmdCopy2.setVertexList(vertexList);
@@ -119,12 +128,11 @@ public class CopyObjStage1Command implements Command, Cloneable {
     		cmdCancel.execute();
     	}
     }
-    
+        
 //  ****************************************************************************
     
-    /** Makes a parallel copy of an edge.
-     *  Returns a new edge or a exist edge. */
-    private void copyEdge(Edge edge)
+    /** Makes a list of vertex from the edges that will be copied. */
+    private Edge copyEdge(Edge edge)
     {		
     	// Getting the coords and sets the new position.
     	IPoint3d p1e = edge.getVStart().getCoords();
@@ -183,10 +191,66 @@ public class CopyObjStage1Command implements Command, Cloneable {
 			newEdge.setShapeCurve(newCurve);
 		}		
 		
-		edgeList.add(newEdge);
+		if (!edgeList.contains(newEdge)) { edgeList.add(newEdge); }
+		
+		return newEdge;
     } 
     
+//  ****************************************************************************
+    
+    /** Makes a list of vertex and edges from the face that will be copied. */
+    private void copyFace(Face face)
+    {		
+    	LinkedList<HalfEdge> newHalfEdges;
+    	List<HalfEdge> heLoop;
+		ArrayList<Edge> edgesLoop;
+		ArrayList<Edge> newEdgesList;
+    	ArrayList<Face> tempFaceList = new ArrayList<Face>();
+    	int nLoop = face.getLoopList().size();
+    	
+    	for (int m=0; m<nLoop; m++)
+    	{
+    		heLoop = new LinkedList<HalfEdge>();
+    		heLoop = face.getLoopList().get(m).getHalfEdgeList();
+    		
+    		// make a list with the edges from the loop m.
+    		edgesLoop = new ArrayList<Edge>();
+    		for (int i=0; i<heLoop.size(); i++) { edgesLoop.add(heLoop.get(i).getEdge()); }
 
+    		// copy each edge and added it to the edgeList.
+    		newEdgesList = new ArrayList<Edge>();
+    		for (int j=0; j<edgesLoop.size(); j++)
+    		{
+    			Edge newEdge = this.copyEdge(edgesLoop.get(j));
+    			newEdgesList.add(newEdge);
+    		}
+    		
+    		// Filter the half-edges to make a new face.
+    		newHalfEdges = new LinkedList<HalfEdge>();
+    		if ( (newEdgesList.size() == 1) && (newEdgesList.get(0).getShapeCurve() instanceof Circle ))
+    		{
+    			newHalfEdges.add(newEdgesList.get(0).getLeftHalfEdge());
+    		}
+    		else
+    		{
+    			newHalfEdges = FaceTools.getHalfEdgesToFace(newEdgesList);
+    		}
+    		OpEulerMF opMF = new OpEulerMF(dataStructure);
+    		Face tempFace = opMF.makeFace(newHalfEdges);
+    		tempFaceList.add(tempFace);
+    	}// end for
+    	    	
+    	// cria os furos
+    	OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.dataStructure);
+    	if (nLoop > 1)
+		{
+			for (int n=1; n<tempFaceList.size(); n++)
+			{
+	    		opKFMRH.makeHole(tempFaceList.get(0), tempFaceList.get(n));
+			}
+		}
+    }      
+    
 //  ****************************************************************************
     
     /** Change the coords of the point by the increments dx, dy and dz. */

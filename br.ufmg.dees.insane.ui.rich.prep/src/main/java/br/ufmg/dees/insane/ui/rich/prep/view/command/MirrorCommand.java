@@ -131,8 +131,8 @@ public class MirrorCommand implements Command, Cloneable {
 				{ this.deleteSelection(); }
 				
 				selected.clear();
-				controller.compose();
 				controller.renumElements();
+				controller.getModel().update();
 				state.getVertexViewState().setCoordsOn(false);
 				da.removeAllCommands();
 				frame.addToUndo((Command)this.clone());	

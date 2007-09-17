@@ -318,6 +318,26 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable{
 	}
 	return edgesFace;
     }
+    
+    /**
+     * Retorna a lista de edges que compartilham o mesmo vertice
+     * 
+     * @param v
+     * @return
+     */
+    public LinkedList<Edge> getEdgesWithVertex(Vertex v) {
+	LinkedList<Edge> edgesWithVertex = new LinkedList<Edge>();
+	Iterator<Edge> it1 = this.planarSubdivision.getEdgeList().iterator();
+	while (it1.hasNext())
+	{
+		Edge edge = it1.next();
+		if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
+		{
+		    edgesWithVertex.add(edge);
+		}
+	}
+	return edgesWithVertex;
+    }    
 
     /**
      * Retorna a lista de vertices de uma determinada face

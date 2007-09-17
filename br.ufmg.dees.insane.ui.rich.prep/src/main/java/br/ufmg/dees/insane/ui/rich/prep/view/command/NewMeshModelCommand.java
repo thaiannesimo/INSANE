@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
@@ -32,6 +33,10 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
@@ -39,18 +44,26 @@ import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
- * The class with the main method.
+ * This command makes a new MeshModel using a copy of Planar Subdivision 
+ * from the Geometric Model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 22/05/2007
+ * @version 17/09/2007
  */
 
 public class NewMeshModelCommand implements Command {
 
 	private InternalInterfacePrep intFrame;
 	private InsaneInterface frame;
+	private MeshPrepModel meshModel;
 
 //	*****************************************************************************
 	/**
@@ -73,11 +86,10 @@ public class NewMeshModelCommand implements Command {
 		
 		frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 		GeoPrepModel geoModel = intFrame.getController().getModel();
-		PlanarSubdivision geoPlnSub = geoModel.getDataStructure().getPlanarSubdivision();
 		
 		// makes a new MeshPrepModel
-		MeshPrepModel meshModel = new MeshPrepModel();
-		meshModel.getDataStructure().setPlanarSubdivision(copyPlanarSubdivision(geoPlnSub));
+		meshModel = new MeshPrepModel();
+		this.copyDataStructure(geoModel.getDataStructure());
 		meshModel.setIsModified(false);
 		int n_mdl = ModelList.meshModelList.size() + 1;
 		meshModel.setName(geoModel.getName() + "@M" + n_mdl);
@@ -97,43 +109,150 @@ public class NewMeshModelCommand implements Command {
 	
 //	****************************************************************************
 	
-	private PlanarSubdivision copyPlanarSubdivision(PlanarSubdivision oldPlnSub)
+	/** Makes a copy of the Planar Subdivision from de Geometric Model to fill
+	 * the Mesh Planar Subdivision. */
+	private void copyDataStructure(HalfEdgeDataStructure geoDataStructure)
 	{
-		PlanarSubdivision newPlnSub = new PlanarSubdivision();
-		LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
-		LinkedList<Edge> edgeList = new LinkedList<Edge>();
-		//LinkedList<Face> faceList = new LinkedList<Face>();
-		
-		// Copy the vertex list.
-		for (int i=0; i<oldPlnSub.getVertexList().size(); i++)
+		// Getting the Planar Subdivision from de Geometric Model.
+		PlanarSubdivision geoPlnSub = geoDataStructure.getPlanarSubdivision();
+
+		// Initializing the Euler Operators
+		HalfEdgeDataStructure meshDataStructure = meshModel.getDataStructure();
+
+	
+		// Copy the vertex.
+		for (int i=0; i<geoPlnSub.getVertexList().size(); i++)
 		{
-			Vertex oldV = oldPlnSub.getVertexList().get(i);
-			Vertex newV = (Vertex)oldV.clone();
-			vertexList.add(newV);
+			Vertex vert = geoPlnSub.getVertexList().get(i);
+			Vertex newV = (Vertex)vert.clone();
+			meshDataStructure.addVertexInPSList(newV);
 		}
-		newPlnSub.setVertexList(vertexList);
 		
 		
-		// Copy the edge list.
-		for (int i=0; i<oldPlnSub.getEdgeList().size(); i++)
+		// Copy the edges.
+		for (int i=0; i<geoPlnSub.getEdgeList().size(); i++)
 		{
-			Edge oldEd = oldPlnSub.getEdgeList().get(i);
-			Edge newEd = (Edge)oldEd.clone();
-			edgeList.add(newEd);
+			Edge oldEd = geoPlnSub.getEdgeList().get(i);
+			
+			Edge newEdge = new Edge();
+			
+			newEdge.setId(oldEd.getId());
+            newEdge.setVStart(meshDataStructure.getVertex(oldEd.getVStart().getId()));
+            newEdge.setVEnd(meshDataStructure.getVertex(oldEd.getVEnd().getId()));
+            
+            if (oldEd.getShapeCurve() != null)
+        		{ newEdge.setShapeCurve(this.copyCurve(oldEd, newEdge)); }
+            else
+            	{ newEdge.setShapeCurve(null); }	
+
+            HalfEdge heL = new HalfEdge();
+            heL.setId("he" + newEdge.getId() + "L");
+            heL.setEdge(newEdge);
+            heL.setVertex(newEdge.getVStart());
+
+            HalfEdge heR = new HalfEdge();
+            heR.setId("he" + newEdge.getId() + "R");
+            heR.setEdge(newEdge);
+            heR.setVertex(newEdge.getVEnd());
+
+            newEdge.setLeftHalfEdge(heL);
+            newEdge.setRightHalfEdge(heR);
+            
+			meshDataStructure.addEdgeInPSList(newEdge);
 		}
-		newPlnSub.setEdgeList(edgeList);
 		
 		
-		// Copy the face list.
-//		for (int i=0; i<oldPlnSub.getFaceList().size(); i++)
-//		{
-//			Face oldFace = oldPlnSub.getFaceList().get(i);
-//			Face newFace = (Face)oldFace.clone();
-//			faceList.add(newFace);
-//		}
-//		newPlnSub.setFaceList(faceList);		
+		// Copy the faces.
+        LinkedList<HalfEdge> halfEdgesLoop;
+        LinkedList<HalfEdge> newHalfEdgesList;
+        LinkedList<Loop> newLoopList;
 		
-		return newPlnSub;
+		for (int i=0; i<geoPlnSub.getFaceList().size(); i++)
+		{
+			Face oldFace = geoPlnSub.getFaceList().get(i);
+			
+			Face newFace = new Face();
+
+            newLoopList = new LinkedList<Loop>();
+
+            Iterator<Loop> itr_loop = oldFace.getLoopList().iterator();
+            while(itr_loop.hasNext())
+            {
+                Loop loop = itr_loop.next();
+                halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList();
+
+                newHalfEdgesList = new LinkedList<HalfEdge>();
+
+                for(int j=0; j < halfEdgesLoop.size(); j++)
+                {
+                    HalfEdge he = halfEdgesLoop.get(j);
+                    Edge newEdge = meshDataStructure.getEdge(he.getEdge().getId());
+
+                    int pos = he.getId().length() - 1;
+                    if(he.getId().charAt(pos) == 'L')
+                    {
+                    	newHalfEdgesList.add(newEdge.getLeftHalfEdge());
+                    }
+                    else 
+                    {
+                        newHalfEdgesList.add(newEdge.getRightHalfEdge());
+                    }
+                }
+                Loop newLoop = new Loop();
+                newLoop.setHalfEdgeList(newHalfEdgesList);
+                newLoop.setFace(newFace);
+                newLoop.setId(loop.getId());
+
+                newLoopList.add(newLoop);
+            }
+            
+			newFace.setIndex(oldFace.getId());
+            newFace.setLoopList(newLoopList);
+            
+			meshDataStructure.addFaceInPSList(newFace);
+		}
+		
+	}
+	
+//	****************************************************************************
+	
+	/** Returns a copy of the curve. */
+	private Curve copyCurve(Edge oldEd, Edge newEdge)
+	{
+		Curve newCurve = null;
+        Curve shapeCurve = oldEd.getShapeCurve();
+    	
+        IPoint3d p1 = newEdge.getVStart().getCoords();
+    	IPoint3d p2 = newEdge.getVEnd().getCoords();
+        
+        if (shapeCurve instanceof QuadraticCurve)
+        {
+        	QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
+        	IPoint3d ctrl1 = (IPoint3d)quadCurve.getControlPoint().clone();
+        	newCurve = new QuadraticCurve(p1, ctrl1, p2);
+        }
+        else if (shapeCurve instanceof CubicCurve)
+        {
+        	CubicCurve cubicCurve = (CubicCurve)shapeCurve;
+        	IPoint3d ctrl1 = (IPoint3d)cubicCurve.getControlPoint1().clone();
+        	IPoint3d ctrl2 = (IPoint3d)cubicCurve.getControlPoint2().clone();
+        	newCurve = new CubicCurve(p1, ctrl1, ctrl2, p2);
+        }
+		else if (shapeCurve instanceof Arc)
+		{
+			Arc arcCurve = (Arc)shapeCurve;
+			IPoint3d pcn = (IPoint3d)arcCurve.getCenter().clone();
+			IPoint3d pax = (IPoint3d)arcCurve.getAuxiliarPoint().clone();
+			newCurve = new Arc(pcn, p1, p2, pax);
+		}
+		else if (shapeCurve instanceof Circle)
+		{
+			Circle circle = (Circle)shapeCurve;
+			IPoint3d pc = (IPoint3d)circle.getCenter().clone();
+			newCurve = new Circle(pc, p1);
+		}
+
+		return newCurve;
 	}
 
 //	****************************************************************************
@@ -163,3 +282,55 @@ public class NewMeshModelCommand implements Command {
 
 //	*****************************************************************************
 }
+
+
+// Copy the edge list.
+
+//OpEulerMVFS opMVFS = new OpEulerMVFS(meshDataStructure);
+//OpEulerMEV opMEV = new OpEulerMEV(meshDataStructure);
+//for (int i=0; i<geoPlnSub.getEdgeList().size(); i++)
+//{
+//	Edge edge = geoPlnSub.getEdgeList().get(i);
+//	IPoint3d p1 = edge.getVStart().getCoords();
+//	IPoint3d p2 = edge.getVEnd().getCoords();
+//	
+//	Vertex newV1 = opMVFS.makeVertex(p1);
+//	Vertex newV2 = opMVFS.makeVertex(p2);
+//	
+//	opMEV.makeEdge(newV1, newV2, edge.getShapeCurve());
+//}
+
+
+// Making lists.
+//LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
+//LinkedList<Edge> edgeList = new LinkedList<Edge>();
+//LinkedList<Face> faceList = new LinkedList<Face>();
+
+// Copy the vertex list.
+//for (int i=0; i<oldPlnSub.getVertexList().size(); i++)
+//{
+//	Vertex oldV = oldPlnSub.getVertexList().get(i);
+//	Vertex newV = (Vertex)oldV.clone();
+//	vertexList.add(newV);
+//}
+//newPlnSub.setVertexList(vertexList);
+//
+//
+//// Copy the edge list.
+//for (int i=0; i<oldPlnSub.getEdgeList().size(); i++)
+//{
+//	Edge oldEd = oldPlnSub.getEdgeList().get(i);
+//	Edge newEd = (Edge)oldEd.clone();
+//	edgeList.add(newEd);
+//}
+//newPlnSub.setEdgeList(edgeList);
+
+
+// Copy the face list.
+//for (int i=0; i<oldPlnSub.getFaceList().size(); i++)
+//{
+//	Face oldFace = oldPlnSub.getFaceList().get(i);
+//	Face newFace = (Face)oldFace.clone();
+//	faceList.add(newFace);
+//}
+//newPlnSub.setFaceList(faceList);
