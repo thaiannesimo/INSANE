@@ -34,14 +34,15 @@ import br.ufmg.dees.insane.util.IMatrix;
  */
 public class LinearElasticOrthotropicTest extends TestCase {
 
-    private Material mat; 
+    //private Material mat; 
     private IMatrix ep; 
     
     /*
 	 * @see TestCase#setUp()
 	 */
-    public void setUp(){
-    mat = new LinearElasticOrthotropic(2.0, 8.0, 6.0, 0.6, 0.5, 0.15, 0.2, 0.166667, 0.266667, 6.0);
+    @Override
+	public void setUp(){
+    //mat = new LinearElasticOrthotropic(2.0, 8.0, 6.0, 0.6, 0.5, 0.15, 0.2, 0.166667, 0.266667, 6.0);
     ep = new IMatrix (6,6);
     ep.setElement(0,0, 0.1);
     ep.setElement(0,1, 0.1);

@@ -189,21 +189,22 @@ import br.ufmg.dees.insane.shape.T10;
 import br.ufmg.dees.insane.shape.T3;
 import br.ufmg.dees.insane.shape.T6;
 import br.ufmg.dees.insane.shape.Tetra4;
-import br.ufmg.dees.insane.solution.CilindricalArcLengthControl;
-import br.ufmg.dees.insane.solution.DisplacementControl;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
-import br.ufmg.dees.insane.solution.GeneralizedDisplacementControl;
-import br.ufmg.dees.insane.solution.InitialOrthogonalArcLengthControl;
-import br.ufmg.dees.insane.solution.IterativeStrategy;
-import br.ufmg.dees.insane.solution.LoadControl;
-import br.ufmg.dees.insane.solution.OrthogonalResidueControl;
-import br.ufmg.dees.insane.solution.OrthogonalResidueStandardNewtonRapson;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.solution.StandardNewtonRapson;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.solution.Step;
-import br.ufmg.dees.insane.solution.UpdateOrthogonalArcLengthControl;
-import br.ufmg.dees.insane.solution.WorkControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.CilindricalArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.GeneralizedDisplacementControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.InitialOrthogonalArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.OrthogonalResidueControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.UpdateOrthogonalArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.WorkControl;
+import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRapson;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRapson;
+import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.IVolume;
@@ -396,8 +397,8 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 							if (attributes.getValue("class").equals("SteadyState")) {
 								solution = new SteadyState();
 							}
-							else if (attributes.getValue("class").equals("EquilibriumPath")) {
-								solution = new EquilibriumPath();
+							else if (attributes.getValue("class").equals("StaticEquilibriumPath")) {
+								solution = new StaticEquilibriumPath();
 							}
 						}
 						
@@ -1363,17 +1364,17 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						
 						// Read "</ChangeLoadFactor>"
 						else if ("ChangeLoadFactor".equals(qName)) {
-							((EquilibriumPath) solution).setchangeLoadFactor(Double.parseDouble(content.toString()));
+							((EquilibriumPath) solution).setChangeLoadFactor(Double.parseDouble(content.toString()));
 						}
 						
 						// Read "</ChangeTolerance>"
 						else if ("ChangeTolerance".equals(qName)) {
-							((EquilibriumPath) solution).setchangeTolerance(Double.parseDouble(content.toString()));
+							((EquilibriumPath) solution).setChangeTolerance(Double.parseDouble(content.toString()));
 						}
 						
 						// Read "</ChangeNumMaxIterations>"
 						else if ("ChangeNumMaxIterations".equals(qName)) {
-							((EquilibriumPath) solution).setchangeNumMaxIterations(Integer.parseInt(content.toString().trim()));
+							((EquilibriumPath) solution).setChangeNumMaxIterations(Integer.parseInt(content.toString().trim()));
 						}
 						
 						// Read "</Step>"
@@ -2638,22 +2639,22 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				elmSolution.appendChild(elmIterativeStrategyList);
 
 				// Creating DOM elements "IterativeStrategy"
-				for (int i = 0; i < ((EquilibriumPath) solution).getIteraStrategy().length; i++) {
+				for (int i = 0; i < ((EquilibriumPath) solution).getIterativeStrategy().length; i++) {
 					org.w3c.dom.Element elmIterativeStrategy = doc.createElement("IterativeStrategy");
-					elmIterativeStrategy.setAttribute("class", "" + ((EquilibriumPath) solution).getIteraStrategy()[i].getClass().getSimpleName());
-					elmIterativeStrategy.setAttribute("LoadFactor", "" + ((EquilibriumPath) solution).getIteraStrategy()[i].getLoadFactor());
+					elmIterativeStrategy.setAttribute("class", "" + ((EquilibriumPath) solution).getIterativeStrategy()[i].getClass().getSimpleName());
+					elmIterativeStrategy.setAttribute("LoadFactor", "" + ((EquilibriumPath) solution).getIterativeStrategy()[i].getLoadFactor());
 					elmIterativeStrategyList.appendChild(elmIterativeStrategy);
 
-					if (((EquilibriumPath) solution).getIteraStrategy()[i].getClass().getSimpleName().equals("DisplacementControl")) {
+					if (((EquilibriumPath) solution).getIterativeStrategy()[i].getClass().getSimpleName().equals("DisplacementControl")) {
 
 						// Creating DOM element "NodeControl"
 						org.w3c.dom.Element elmNodeControl = doc.createElement("NodeControl");
-						elmNodeControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((EquilibriumPath) solution).getIteraStrategy()[i]).getNodeControl())));
+						elmNodeControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((EquilibriumPath) solution).getIterativeStrategy()[i]).getNodeControl())));
 						elmIterativeStrategy.appendChild(elmNodeControl);
 
 						// Creating DOM element "DirectionControl"
 						org.w3c.dom.Element elmDirectionControl = doc.createElement("DirectionControl");
-						elmDirectionControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((EquilibriumPath) solution).getIteraStrategy()[i]).getDirectionControl())));
+						elmDirectionControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((EquilibriumPath) solution).getIterativeStrategy()[i]).getDirectionControl())));
 						elmIterativeStrategy.appendChild(elmDirectionControl);
 
 					}
@@ -2662,18 +2663,18 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				// Creating DOM element "ChangeLoadFactor"
 				org.w3c.dom.Element elmChangeLoadFactor = doc.createElement("ChangeLoadFactor");
 				fmt.applyPattern("0.000E00");
-				elmChangeLoadFactor.appendChild(doc.createTextNode(String.valueOf(fmt.format(((EquilibriumPath) solution).getchangeLoadFactor()))));
+				elmChangeLoadFactor.appendChild(doc.createTextNode(String.valueOf(fmt.format(((EquilibriumPath) solution).getChangeLoadFactor()))));
 				elmSolution.appendChild(elmChangeLoadFactor);
 
 				// Creating DOM element "ChangeTolerance"
 				org.w3c.dom.Element elmChangeTolerance = doc.createElement("ChangeTolerance");
 				fmt.applyPattern("0.000E00");
-				elmChangeTolerance.appendChild(doc.createTextNode(String.valueOf(fmt.format(((EquilibriumPath) solution).getchangeTolerance()))));
+				elmChangeTolerance.appendChild(doc.createTextNode(String.valueOf(fmt.format(((EquilibriumPath) solution).getChangeTolerance()))));
 				elmSolution.appendChild(elmChangeTolerance);
 
 				// Creating DOM element "ChangeNumMaxIterations"
 				org.w3c.dom.Element elmChangeNumMaxIterations = doc.createElement("ChangeNumMaxIterations");
-				elmChangeNumMaxIterations.appendChild(doc.createTextNode(String.valueOf(((EquilibriumPath) solution).getchangeNumMaxIterations())));
+				elmChangeNumMaxIterations.appendChild(doc.createTextNode(String.valueOf(((EquilibriumPath) solution).getChangeNumMaxIterations())));
 				elmSolution.appendChild(elmChangeNumMaxIterations);
 
 				// Creating DOM element "StepNumber"
