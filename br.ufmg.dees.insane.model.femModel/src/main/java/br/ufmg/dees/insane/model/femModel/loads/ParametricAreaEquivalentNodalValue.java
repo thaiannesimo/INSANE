@@ -60,7 +60,7 @@ public class ParametricAreaEquivalentNodalValue extends ParametricEquivalentNoda
 		IVector nXi = new IVector(this.elmLoad.getPointLoadsList().size());
 		IVector nEta = new IVector(this.elmLoad.getPointLoadsList().size());
 		
-		ListIterator pfs = this.elmLoad.getPointLoadsList().listIterator();
+		ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
 		int i = 0;
 		while(pfs.hasNext())
 		{

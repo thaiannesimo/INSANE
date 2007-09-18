@@ -38,26 +38,26 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.ConsolePostp;
  * @since 14/12/2006
  */
 class IConsoleWriter implements Runnable{
-	private InsaneInterface parent;
-	private PersistenceAsXML p;
-	
-	public IConsoleWriter(InsaneInterface parent, PersistenceAsXML p,PersistenceAsInsane o){
-		this.parent = parent;
-		this.p = p;
+    private InsaneInterface parent;
+    private PersistenceAsXML p;
+
+    public IConsoleWriter(InsaneInterface parent, PersistenceAsXML p,PersistenceAsInsane o){
+	this.parent = parent;
+	this.p = p;
+    }
+
+    public void run() {
+	try{
+	    Thread.sleep(50);
+	    ConsolePostp console = new ConsolePostp();
+	    console.validate();
+	    this.p.getSolution().addObserver(console);
+	    (this.parent).addInternalFrame(console);
+	    console.toFront();
+	}catch (Exception e){
+	    System.out.println("Thread error IConsoleWriter");
 	}
-	
-	public void run() {
-		try{
-			Thread.sleep(50);
-			ConsolePostp console = new ConsolePostp();
-			console.validate();
-			this.p.getSolution().addObserver(console);
-			(this.parent).addInternalFrame(console);
-			console.toFront();
-		}catch (Exception e){
-			System.out.println("Thread error IConsoleWriter");
-		}
-	}
-	
-//	*************************************************************************************
+    }
+
+//  *************************************************************************************
 }// end class

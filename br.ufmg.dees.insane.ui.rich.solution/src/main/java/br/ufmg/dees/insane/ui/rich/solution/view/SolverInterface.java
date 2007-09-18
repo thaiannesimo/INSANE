@@ -65,550 +65,535 @@ import br.ufmg.dees.insane.ui.rich.solution.view.dialogs.SynchronizedSolverSetti
 
 public class SolverInterface extends JFrame{
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private JButton loadFileButton;
-	private JButton saveToButton;
-	private JButton synhcButton;
-	private JButton solveButton;
-	private JButton closeButton;
-	private JCheckBox synchronizedCheckBox;
-	private JCheckBox binCheckBox;
-	private JCheckBox xmlCheckBox;
-	private JLabel synchronizedLabel;
-	private JPanel loadPanel;
-	private JPanel savePanel;
-	private JPanel synchSolverPanel;
-	private JPanel persistencePanel;
-	public static JTextArea consoleTextArea;
-	private JTextField loadPathTextField;
-	private JTextField saveToPathTextField;
-	private JFileChooser fileChooser = new JFileChooser();
-	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "XML Files");
-	private String path;
-	private String parentPath;
-	private String name;
-	private String savePath;
-	private String saveName;
-	private String solutionType;
-	private SynchronizedSettings synchSettings = new SynchronizedSettings();
-	private PersistenceAsXML persistence = new PersistenceAsXML();
-	private boolean isPathSet = false;
+    private JButton loadFileButton;
+    private JButton saveToButton;
+    private JButton synhcButton;
+    private JButton solveButton;
+    private JButton closeButton;
+    private JCheckBox synchronizedCheckBox;
+    private JCheckBox binCheckBox;
+    private JCheckBox xmlCheckBox;
+    private JLabel synchronizedLabel;
+    private JPanel loadPanel;
+    private JPanel savePanel;
+    private JPanel synchSolverPanel;
+    private JPanel persistencePanel;
+    public static JTextArea consoleTextArea;
+    private JTextField loadPathTextField;
+    private JTextField saveToPathTextField;
+    private JFileChooser fileChooser = new JFileChooser();
+    private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "XML Files");
+    private String path;
+    private String parentPath;
+    private String name;
+    private String savePath;
+    private String saveName;
+    private SynchronizedSettings synchSettings = new SynchronizedSettings();
+    private PersistenceAsXML persistence = new PersistenceAsXML();
+    private boolean isPathSet = false;
+    private Thread t2 = new Thread();
 
-	/** 
-	 * Creates new form InsaneInterface 
-	 */
-	public SolverInterface() {
-		initComponents();
-	}
+    /** 
+     * Creates new form InsaneInterface 
+     */
+    public SolverInterface() {
+	initComponents();
+    }
 
-	private void initComponents() {
-		this.setSize(new Dimension(755,250));
-		this.setMaximumSize(new Dimension(755,250));
-		this.setMinimumSize(new Dimension(755,250));
-		this.setPreferredSize(new Dimension(755,250));
-		this.setLocation(230,200);
-		this.setResizable(false);
-		this.setTitle("INSANE SOLVER");
-		this.toFront();
+    private void initComponents() {
+	this.setSize(new Dimension(755,250));
+	this.setMaximumSize(new Dimension(755,250));
+	this.setMinimumSize(new Dimension(755,250));
+	this.setPreferredSize(new Dimension(755,250));
+	this.setLocation(230,200);
+	this.setResizable(false);
+	this.setTitle("INSANE SOLVER");
+	this.toFront();
 
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+	this.setIconImage(ico);
 
-		loadPanel = new JPanel();
-		savePanel = new JPanel();
-		loadFileButton = new JButton();
-		saveToButton = new JButton();
-		loadPathTextField = new JTextField();
-		saveToPathTextField = new JTextField();
-		persistencePanel = new JPanel();
-		synchSolverPanel = new JPanel();
-		synchronizedCheckBox = new JCheckBox();
-		binCheckBox = new JCheckBox();
-		xmlCheckBox = new JCheckBox();
-		synhcButton = new JButton();
-		synchronizedLabel = new JLabel();
-		solveButton = new JButton();
-		consoleTextArea = new JTextArea();
-		closeButton = new JButton();
+	loadPanel = new JPanel();
+	savePanel = new JPanel();
+	loadFileButton = new JButton();
+	saveToButton = new JButton();
+	loadPathTextField = new JTextField();
+	saveToPathTextField = new JTextField();
+	persistencePanel = new JPanel();
+	synchSolverPanel = new JPanel();
+	synchronizedCheckBox = new JCheckBox();
+	binCheckBox = new JCheckBox();
+	xmlCheckBox = new JCheckBox();
+	synhcButton = new JButton();
+	synchronizedLabel = new JLabel();
+	solveButton = new JButton();
+	consoleTextArea = new JTextArea();
+	closeButton = new JButton();
 
-		getContentPane().setLayout(null);
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+	getContentPane().setLayout(null);
+	setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		//Load Panel
-		loadPanel.setLayout(null);
-		loadPanel.setBorder(BorderFactory.createTitledBorder(
-				BorderFactory.createLineBorder(new Color(150,150,150),1), "Load", TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0, 0, 0)));
+	//Load Panel
+	loadPanel.setLayout(null);
+	loadPanel.setBorder(BorderFactory.createTitledBorder(
+		BorderFactory.createLineBorder(new Color(150,150,150),1), "Load", TitledBorder.DEFAULT_JUSTIFICATION,
+		TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0, 0, 0)));
 
-		loadFileButton.setText("Load File");
-		loadFileButton.setFont(new Font("Arial", Font.PLAIN, 12));
-		loadPanel.add(loadFileButton);
-		loadFileButton.setBounds(10, 20, 90, 23);
+	loadFileButton.setText("Load File");
+	loadFileButton.setFont(new Font("Arial", Font.PLAIN, 12));
+	loadPanel.add(loadFileButton);
+	loadFileButton.setBounds(10, 20, 90, 23);
 
-		loadFileButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						persistence = new PersistenceAsXML();
-						fileChooser = new JFileChooser();
-						fileChooser.setFileFilter(filter);
-						fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
-						int retVal = fileChooser.showDialog(new JFrame(), "Load File");
-						if (retVal == JFileChooser.APPROVE_OPTION) {
-							//Getting the file name
-							String s = fileChooser.getSelectedFile().getName();
+	loadFileButton.addActionListener(
+		new ActionListener(){
+		    public void actionPerformed(ActionEvent event){
+			persistence = new PersistenceAsXML();
+			fileChooser = new JFileChooser();
+			fileChooser.setFileFilter(filter);
+			fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
+			int retVal = fileChooser.showDialog(new JFrame(), "Load File");
+			if (retVal == JFileChooser.APPROVE_OPTION) {
+			    //Getting the file name
+			    String s = fileChooser.getSelectedFile().getName();
 
-							//Getting the file extension
-							String ext = new String();
-							int i = s.lastIndexOf('.');
-							if (i > 0 &&  i < s.length() - 1) {
-								ext = s.substring(i+1).toLowerCase();
-							}
-							//Comparing the extension
-							if (!ext.equals("xml")) {
-								s = s + ".xml";
-								File file = fileChooser.getSelectedFile();
-								//Changing the file in case of no good extensions
-								fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-							}
-						}
-						if(fileChooser.getSelectedFile()!=null){
-							path = fileChooser.getSelectedFile().getAbsolutePath();
-							parentPath = fileChooser.getSelectedFile().getParent();
-							name = fileChooser.getSelectedFile().getName();
-							saveToPathTextField.setText(parentPath);
-							loadPathTextField.setText(path);
-							try {
-								persistence.fillInsaneFromFile(path);
-							} catch (Exception e) {
-								e.printStackTrace();
-							}
-						}
-
-					}
-				});
-
-		loadPathTextField.setText("");
-		loadPanel.add(loadPathTextField);
-		loadPathTextField.setBounds(110, 20, 615, 25);
-
-		getContentPane().add(loadPanel);
-		loadPanel.setBounds(5, 2, 735, 60);
-
-		//Save Panel
-		savePanel.setLayout(null);
-		savePanel.setBorder(BorderFactory.createTitledBorder(
-				BorderFactory.createLineBorder(new Color(150,150,150),1), "Save", TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0,0,0)));
-
-		saveToButton.setText("Save To");
-		saveToButton.setFont(new Font("Arial", Font.PLAIN,  12));
-		savePanel.add(saveToButton);
-		saveToButton.setBounds(10, 20, 90, 23);
-		saveToButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						fileChooser = new JFileChooser();
-						if(name!=null){
-							String aux = name.replace(".xml","");
-							fileChooser.setSelectedFile(new File(aux));
-						}
-						fileChooser.setFont(new Font("Arial", Font.PLAIN,  12));
-						int retVal = fileChooser.showDialog(new JFrame(), "Set File");
-						if (retVal == JFileChooser.APPROVE_OPTION) {
-							//Getting the file name
-							String s = fileChooser.getSelectedFile().getName();
-
-							//Getting the file extension
-							String ext = new String();
-							int i = s.lastIndexOf('.');
-							if (i > 0 &&  i < s.length() - 1) {
-								ext = s.substring(i+1).toLowerCase();
-							}
-							//Comparing the extension
-							if (!ext.equals("xml")) {
-								s = s + ".xml";
-								File file = fileChooser.getSelectedFile();
-								//Changing the file in case of no good extensions
-								fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-							}
-						}
-						if(fileChooser.getSelectedFile()!=null){
-							savePath = fileChooser.getSelectedFile().getParent();
-							saveName = fileChooser.getSelectedFile().getName();
-							saveToPathTextField.setText(savePath);
-							if(savePath!=""){
-								isPathSet = true;
-							}
-						}
-					}
-				});
-
-		saveToPathTextField.setText("");
-		savePanel.add(saveToPathTextField);
-		saveToPathTextField.setBounds(110, 20, 615, 25);
-
-		getContentPane().add(savePanel);
-		savePanel.setBounds(5, 60, 735, 60);
-
-		//Persistence panel
-		persistencePanel.setLayout(null);
-		persistencePanel.setBorder(BorderFactory.createTitledBorder(
-				BorderFactory.createLineBorder(new Color(150,150,150),1), "Set Persistence", TitledBorder.DEFAULT_JUSTIFICATION, 
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 12), new Color(0,0,0)));
-		persistencePanel.setSize(new Dimension(220, 60));
-		persistencePanel.setMaximumSize(new Dimension(220, 60));
-		persistencePanel.setMinimumSize(new Dimension(220, 60));
-		persistencePanel.setPreferredSize(new Dimension(220, 60));
-
-		binCheckBox.setText("as Binary Object");
-		binCheckBox.setFont(new Font("Arial", 0, 12));
-		binCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		binCheckBox.setMargin(new Insets(0, 0, 0, 0));
-		persistencePanel.add(binCheckBox);
-		binCheckBox.setSelected(true);
-		binCheckBox.setBounds(10, 25, 120, 20);
-
-		xmlCheckBox.setText("XML persistence");
-		xmlCheckBox.setFont(new Font("Arial", 0, 12));
-		xmlCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		xmlCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0)); 
-		persistencePanel.add(xmlCheckBox);
-		xmlCheckBox.setSelected(true);
-		xmlCheckBox.setBounds(135, 25, 115, 20);
-
-		getContentPane().add(persistencePanel);
-		persistencePanel.setBounds(5, 120, 255, 60);
-
-		//Synchronized Panel
-		synchSolverPanel.setLayout(null);
-		synchSolverPanel.setBorder(BorderFactory.createTitledBorder(
-				BorderFactory.createLineBorder(new Color(150,150,150),1), "Synchronized Settings", TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0,0,0)));
-
-		ActionListener synchronizedeList = new SynchronizedCheckBoxListener();         
-		synchronizedCheckBox.addActionListener(synchronizedeList);
-
-		synchronizedCheckBox.setText("Synchronized On/Off");
-		synchronizedCheckBox.setFont(new Font("Arial", Font.PLAIN,12));
-		synchronizedCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		synchronizedCheckBox.setMargin(new Insets(0, 0, 0, 0));
-		synchSolverPanel.add(synchronizedCheckBox);
-		synchronizedCheckBox.setBounds(10, 20, 150, 25);
-
-		synhcButton.setText("Settings");
-		synhcButton.setEnabled(false);
-		synhcButton.setFont(new Font("Arial", Font.PLAIN,12));
-		synchSolverPanel.add(synhcButton);
-		synhcButton.setBounds(375, 20, 90, 25);
-		synhcButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						synchronizedSettings();
-					}
-				});
-
-		synchronizedLabel.setText("Synchronized Settings:");
-		synchronizedLabel.setFont(new Font("Arial", Font.PLAIN,12));
-		synchSolverPanel.add(synchronizedLabel);
-		synchronizedLabel.setBounds(225, 20, 135, 25);
-
-		getContentPane().add(synchSolverPanel);
-		synchSolverPanel.setBounds(265, 120, 475, 60);
-
-		//Buttons Solve and Close
-		solveButton.setText("Solve");
-		solveButton.setFont(new Font("Arial", Font.PLAIN,12));
-		getContentPane().add(solveButton);
-		solveButton.setBounds(272, 190, 100 , 23);
-		solveButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						if(!isPathSet){
-							savePath = parentPath;
-							saveName = name;
-						}
-						if(!binCheckBox.isSelected()&&!xmlCheckBox.isSelected()){
-							binCheckBox.setSelected(true);
-						}else{
-							solve();
-						}
-					}
-				});
-
-		closeButton.setText("Close");
-		closeButton.setFont(new Font("Arial", Font.PLAIN,12));
-		getContentPane().add(closeButton);
-		closeButton.setBounds(373, 190, 73, 23);
-		closeButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						close(event);
-					}
-				});
-	}                     
-
-	@SuppressWarnings("deprecation")
-	public void close(ActionEvent event){
-		//t2.interrupt();
-		//t2.destroy();
-		t2.stop();
-		this.dispose();
-	}
-
-	public void approvedPerform(){
-	}
-
-	private void synchronizedSettings(){
-		new SynchronizedSolverSettingsDialog(this).setVisible(true);
-	}
-
-	Thread t2 = new Thread();
-
-	private void solve(){
-		if(!synchronizedCheckBox.isSelected()){
-			if(path!=null){
-				PersistenceAsInsane o = new PersistenceAsInsane();
-				String aux = saveName.replace(".xml","");
-				PersistenceAsXML.path = savePath;
-				PersistenceAsXML.fileName = aux;
-				PersistenceAsInsane.path = savePath;
-				PersistenceAsInsane.fileName = aux;
-				PersistenceAsInsane.simpleName = aux;
-				if(binCheckBox.isSelected() && xmlCheckBox.isSelected()){
-					final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
-					SolverClass solver = new SolverClass(persistence,o);
-					solver.setBinObj(true);
-					solver.setXML(true);
-					solutionType = persistence.getSolution().getClass().getSimpleName();
-					Thread t1 = new Thread(console);
-					t2 = new Thread(solver);
-					t1.start();
-					t2.start();
-					Thread n = new Thread() {
-
-						@Override
-						public void run() {
-							String str = "Start solve";
-							console.getConsole().getTextArea().append(str+"\n");
-							while(t2.isAlive()){
-								try {
-									sleep(100);
-								} catch (InterruptedException e) {
-									e.printStackTrace();
-								}
-							}
-							console.getConsole().getTextArea().append("End solve \n");
-							console.getConsole().getTextArea().append("\n");
-							console.getConsole().getTextArea().append("\n");
-							console.getConsole().getTextArea().append("\n");
-							console.getConsole().getTextArea().append("...");
-							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
-									console.getConsole().getTextArea().getHeight()+50);
-						}
-					};
-					n.start();
-
-				}else if(binCheckBox.isSelected() && !xmlCheckBox.isSelected()){
-					final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
-					SolverClass solver = new SolverClass(persistence,o);
-					solver.setBinObj(true);
-					solver.setXML(false);
-					solutionType = persistence.getSolution().getClass().getSimpleName();
-					Thread t1 = new Thread(console);
-					t2 = new Thread(solver);
-					t1.start();
-					t2.start();
-
-					Thread n = new Thread() {
-
-						@Override
-						public void run() {
-							String str = "Start solve";
-							console.getConsole().getTextArea().append(str+"\n");
-							while(t2.isAlive()){
-								try {
-									sleep(100);
-								} catch (InterruptedException e) {
-									e.printStackTrace();
-								}
-							}
-							console.getConsole().getTextArea().append("End solve \n");
-							console.getConsole().getTextArea().append("\n");
-							console.getConsole().getTextArea().append("\n");
-							console.getConsole().getTextArea().append("\n");
-							console.getConsole().getTextArea().append("...");
-							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
-									console.getConsole().getTextArea().getHeight()+50);
-						}
-					};
-					n.start();
-
-				}else if(!binCheckBox.isSelected()&& xmlCheckBox.isSelected()){
-					final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
-					SolverClass solver = new SolverClass(persistence,o);
-					solver.setBinObj(false);
-					solver.setXML(true);
-					solutionType = persistence.getSolution().getClass().getSimpleName();
-					Thread t1 = new Thread(console);
-					final Thread t2 = new Thread(solver);
-					t1.start();
-					t2.start();
-
-					Thread n = new Thread() {
-
-						@Override
-						public void run() {
-							String str = "Start solve";
-							console.getConsole().getTextArea().append(str+"\n");
-							while(t2.isAlive()){
-								try {
-									sleep(100);
-								} catch (InterruptedException e) {
-									e.printStackTrace();
-								}
-							}
-							console.getConsole().getTextArea().append("End solve \n");
-							console.getConsole().getTextArea().append("\n");
-							console.getConsole().getTextArea().append("\n");
-							console.getConsole().getTextArea().append("\n");
-							console.getConsole().getTextArea().append("...");
-							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
-									console.getConsole().getTextArea().getHeight()+50);
-						}
-					};
-					n.start();
-				}
-			}else{
-				JLabel message = new JLabel();
-				message.setFont(new Font("Arial", 0, 12));
-				message.setText("You must set a file!");
-				JOptionPane.showMessageDialog(this,message, "Error Message", JOptionPane.WARNING_MESSAGE);
+			    //Getting the file extension
+			    String ext = new String();
+			    int i = s.lastIndexOf('.');
+			    if (i > 0 &&  i < s.length() - 1) {
+				ext = s.substring(i+1).toLowerCase();
+			    }
+			    //Comparing the extension
+			    if (!ext.equals("xml")) {
+				s = s + ".xml";
+				File file = fileChooser.getSelectedFile();
+				//Changing the file in case of no good extensions
+				fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+			    }
 			}
-		}else if(synchronizedCheckBox.isSelected()){
-			executeSynchronized();
-		}
-	}
-
-	public void executeSynchronized() {
-		InsaneInterface frame = new InsaneInterface(null);
-		frame.validate();
-		//Centers the window
-		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-		Dimension frameSize = frame.getSize();
-		if (frameSize.height > screenSize.height)
-			frameSize.height = screenSize.height;
-		if (frameSize.width > screenSize.width)
-			frameSize.width = screenSize.width;
-		frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
-		frame.setVisible(true);
-
-		PersistenceAsXML p = new PersistenceAsXML();
-		PersistenceAsInsane o = new PersistenceAsInsane();
-		if(isPathSet){
-			String aux = saveName.replace(".xml","");
-			PersistenceAsXML.path = savePath;
-			PersistenceAsXML.fileName = aux;
-			PersistenceAsInsane.path = savePath;
-			PersistenceAsInsane.fileName = aux;
-			PersistenceAsInsane.simpleName = aux;
-		}
-		try {
-			p.fillInsaneFromFile(path);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-
-		if(p.getSolution() instanceof EquilibriumPath || p.getSolution() instanceof SteadyState){
-			solutionType = p.getSolution().getClass().getSimpleName();
-			new Thread(new IConsoleWriter(frame, p,o)).start();
-			if(this.synchSettings.isMeshStateOnOff()){
-				ShowMeshState meshState = new ShowMeshState(frame, p,o);
-				meshState.setSynchSettings(this.synchSettings);
-				new Thread(meshState).start();
+			if(fileChooser.getSelectedFile()!=null){
+			    path = fileChooser.getSelectedFile().getAbsolutePath();
+			    parentPath = fileChooser.getSelectedFile().getParent();
+			    name = fileChooser.getSelectedFile().getName();
+			    saveToPathTextField.setText(parentPath);
+			    loadPathTextField.setText(path);
+			    try {
+				persistence.fillInsaneFromFile(path);
+			    } catch (Exception e) {
+				e.printStackTrace();
+			    }
 			}
-			if(this.synchSettings.isValueOnOff()){
-				ShowMeshValue meshValue = new ShowMeshValue(frame, p,o);
-				meshValue.setSynchSettings(this.synchSettings);
-				new Thread(meshValue).start();
-			}
-			if(this.synchSettings.isGraphicOnOff()){
-				ShowGraphic graph = new ShowGraphic(frame, p);
-				graph.setSynchSettings(this.synchSettings);
-				new Thread(graph).start();
-			}
-			new Thread(new SolverClass(p,o)).start();
-		}
 
-	}
-
-	private class SynchronizedCheckBoxListener implements ActionListener{
-		public void actionPerformed(ActionEvent event){
-			if(synchronizedCheckBox.isSelected()){
-				synhcButton.setEnabled(true);
-			}else if(!synchronizedCheckBox.isSelected()){
-				synhcButton.setEnabled(false);
-			}
-		}    
-	}
-
-	/**
-	 * @param args the command line arguments
-	 */
-	public static void main(String args[]) {
-		java.awt.EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				new SolverInterface().setVisible(true);
-			}
+		    }
 		});
+
+	loadPathTextField.setText("");
+	loadPanel.add(loadPathTextField);
+	loadPathTextField.setBounds(110, 20, 615, 25);
+
+	getContentPane().add(loadPanel);
+	loadPanel.setBounds(5, 2, 735, 60);
+
+	//Save Panel
+	savePanel.setLayout(null);
+	savePanel.setBorder(BorderFactory.createTitledBorder(
+		BorderFactory.createLineBorder(new Color(150,150,150),1), "Save", TitledBorder.DEFAULT_JUSTIFICATION,
+		TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0,0,0)));
+
+	saveToButton.setText("Save To");
+	saveToButton.setFont(new Font("Arial", Font.PLAIN,  12));
+	savePanel.add(saveToButton);
+	saveToButton.setBounds(10, 20, 90, 23);
+	saveToButton.addActionListener(
+		new ActionListener(){
+		    public void actionPerformed(ActionEvent event){
+			fileChooser = new JFileChooser();
+			if(name!=null){
+			    String aux = name.replace(".xml","");
+			    fileChooser.setSelectedFile(new File(aux));
+			}
+			fileChooser.setFont(new Font("Arial", Font.PLAIN,  12));
+			int retVal = fileChooser.showDialog(new JFrame(), "Set File");
+			if (retVal == JFileChooser.APPROVE_OPTION) {
+			    //Getting the file name
+			    String s = fileChooser.getSelectedFile().getName();
+
+			    //Getting the file extension
+			    String ext = new String();
+			    int i = s.lastIndexOf('.');
+			    if (i > 0 &&  i < s.length() - 1) {
+				ext = s.substring(i+1).toLowerCase();
+			    }
+			    //Comparing the extension
+			    if (!ext.equals("xml")) {
+				s = s + ".xml";
+				File file = fileChooser.getSelectedFile();
+				//Changing the file in case of no good extensions
+				fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+			    }
+			}
+			if(fileChooser.getSelectedFile()!=null){
+			    savePath = fileChooser.getSelectedFile().getParent();
+			    saveName = fileChooser.getSelectedFile().getName();
+			    saveToPathTextField.setText(savePath);
+			    if(savePath!=""){
+				isPathSet = true;
+			    }
+			}
+		    }
+		});
+
+	saveToPathTextField.setText("");
+	savePanel.add(saveToPathTextField);
+	saveToPathTextField.setBounds(110, 20, 615, 25);
+
+	getContentPane().add(savePanel);
+	savePanel.setBounds(5, 60, 735, 60);
+
+	//Persistence panel
+	persistencePanel.setLayout(null);
+	persistencePanel.setBorder(BorderFactory.createTitledBorder(
+		BorderFactory.createLineBorder(new Color(150,150,150),1), "Set Persistence", TitledBorder.DEFAULT_JUSTIFICATION, 
+		TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 12), new Color(0,0,0)));
+	persistencePanel.setSize(new Dimension(220, 60));
+	persistencePanel.setMaximumSize(new Dimension(220, 60));
+	persistencePanel.setMinimumSize(new Dimension(220, 60));
+	persistencePanel.setPreferredSize(new Dimension(220, 60));
+
+	binCheckBox.setText("as Binary Object");
+	binCheckBox.setFont(new Font("Arial", 0, 12));
+	binCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+	binCheckBox.setMargin(new Insets(0, 0, 0, 0));
+	persistencePanel.add(binCheckBox);
+	binCheckBox.setSelected(true);
+	binCheckBox.setBounds(10, 25, 120, 20);
+
+	xmlCheckBox.setText("XML persistence");
+	xmlCheckBox.setFont(new Font("Arial", 0, 12));
+	xmlCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+	xmlCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0)); 
+	persistencePanel.add(xmlCheckBox);
+	xmlCheckBox.setSelected(true);
+	xmlCheckBox.setBounds(135, 25, 115, 20);
+
+	getContentPane().add(persistencePanel);
+	persistencePanel.setBounds(5, 120, 255, 60);
+
+	//Synchronized Panel
+	synchSolverPanel.setLayout(null);
+	synchSolverPanel.setBorder(BorderFactory.createTitledBorder(
+		BorderFactory.createLineBorder(new Color(150,150,150),1), "Synchronized Settings", TitledBorder.DEFAULT_JUSTIFICATION,
+		TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0,0,0)));
+
+	ActionListener synchronizedeList = new SynchronizedCheckBoxListener();         
+	synchronizedCheckBox.addActionListener(synchronizedeList);
+
+	synchronizedCheckBox.setText("Synchronized On/Off");
+	synchronizedCheckBox.setFont(new Font("Arial", Font.PLAIN,12));
+	synchronizedCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+	synchronizedCheckBox.setMargin(new Insets(0, 0, 0, 0));
+	synchSolverPanel.add(synchronizedCheckBox);
+	synchronizedCheckBox.setBounds(10, 20, 150, 25);
+
+	synhcButton.setText("Settings");
+	synhcButton.setEnabled(false);
+	synhcButton.setFont(new Font("Arial", Font.PLAIN,12));
+	synchSolverPanel.add(synhcButton);
+	synhcButton.setBounds(375, 20, 90, 25);
+	synhcButton.addActionListener(
+		new ActionListener(){
+		    public void actionPerformed(ActionEvent event){
+			synchronizedSettings();
+		    }
+		});
+
+	synchronizedLabel.setText("Synchronized Settings:");
+	synchronizedLabel.setFont(new Font("Arial", Font.PLAIN,12));
+	synchSolverPanel.add(synchronizedLabel);
+	synchronizedLabel.setBounds(225, 20, 135, 25);
+
+	getContentPane().add(synchSolverPanel);
+	synchSolverPanel.setBounds(265, 120, 475, 60);
+
+	//Buttons Solve and Close
+	solveButton.setText("Solve");
+	solveButton.setFont(new Font("Arial", Font.PLAIN,12));
+	getContentPane().add(solveButton);
+	solveButton.setBounds(272, 190, 100 , 23);
+	solveButton.addActionListener(
+		new ActionListener(){
+		    public void actionPerformed(ActionEvent event){
+			if(!isPathSet){
+			    savePath = parentPath;
+			    saveName = name;
+			}
+			if(!binCheckBox.isSelected()&&!xmlCheckBox.isSelected()){
+			    binCheckBox.setSelected(true);
+			}else{
+			    solve();
+			}
+		    }
+		});
+
+	closeButton.setText("Close");
+	closeButton.setFont(new Font("Arial", Font.PLAIN,12));
+	getContentPane().add(closeButton);
+	closeButton.setBounds(373, 190, 73, 23);
+	closeButton.addActionListener(
+		new ActionListener(){
+		    public void actionPerformed(ActionEvent event){
+			close(event);
+		    }
+		});
+    }                     
+
+    @SuppressWarnings("deprecation")
+    public void close(ActionEvent event){
+	t2.stop();
+	this.dispose();
+    }
+
+    public void approvedPerform(){
+    }
+
+    private void synchronizedSettings(){
+	new SynchronizedSolverSettingsDialog(this).setVisible(true);
+    }
+
+    private void solve(){
+	if(!synchronizedCheckBox.isSelected()){
+	    if(path!=null){
+		PersistenceAsInsane o = new PersistenceAsInsane();
+		String aux = saveName.replace(".xml","");
+		PersistenceAsXML.path = savePath;
+		PersistenceAsXML.fileName = aux;
+		PersistenceAsInsane.path = savePath;
+		PersistenceAsInsane.fileName = aux;
+		PersistenceAsInsane.simpleName = aux;
+		if(binCheckBox.isSelected() && xmlCheckBox.isSelected()){
+		    final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
+		    SolverClass solver = new SolverClass(persistence,o);
+		    solver.setBinObj(true);
+		    solver.setXML(true);
+		    Thread t1 = new Thread(console);
+		    t2 = new Thread(solver);
+		    t1.start();
+		    t2.start();
+		    Thread n = new Thread() {
+
+			@Override
+			public void run() {
+			    String str = "Start solve";
+			    console.getConsole().getTextArea().append(str+"\n");
+			    while(t2.isAlive()){
+				try {
+				    sleep(100);
+				} catch (InterruptedException e) {
+				    e.printStackTrace();
+				}
+			    }
+			    console.getConsole().getTextArea().append("End solve \n");
+			    console.getConsole().getTextArea().append("\n");
+			    console.getConsole().getTextArea().append("\n");
+			    console.getConsole().getTextArea().append("\n");
+			    console.getConsole().getTextArea().append("...");
+			    console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
+				    console.getConsole().getTextArea().getHeight()+50);
+			}
+		    };
+		    n.start();
+
+		}else if(binCheckBox.isSelected() && !xmlCheckBox.isSelected()){
+		    final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
+		    SolverClass solver = new SolverClass(persistence,o);
+		    solver.setBinObj(true);
+		    solver.setXML(false);
+		    Thread t1 = new Thread(console);
+		    t2 = new Thread(solver);
+		    t1.start();
+		    t2.start();
+
+		    Thread n = new Thread() {
+
+			@Override
+			public void run() {
+			    String str = "Start solve";
+			    console.getConsole().getTextArea().append(str+"\n");
+			    while(t2.isAlive()){
+				try {
+				    sleep(100);
+				} catch (InterruptedException e) {
+				    e.printStackTrace();
+				}
+			    }
+			    console.getConsole().getTextArea().append("End solve \n");
+			    console.getConsole().getTextArea().append("\n");
+			    console.getConsole().getTextArea().append("\n");
+			    console.getConsole().getTextArea().append("\n");
+			    console.getConsole().getTextArea().append("...");
+			    console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
+				    console.getConsole().getTextArea().getHeight()+50);
+			}
+		    };
+		    n.start();
+
+		}else if(!binCheckBox.isSelected()&& xmlCheckBox.isSelected()){
+		    final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
+		    SolverClass solver = new SolverClass(persistence,o);
+		    solver.setBinObj(false);
+		    solver.setXML(true);
+		    Thread t1 = new Thread(console);
+		    final Thread t2 = new Thread(solver);
+		    t1.start();
+		    t2.start();
+
+		    Thread n = new Thread() {
+
+			@Override
+			public void run() {
+			    String str = "Start solve";
+			    console.getConsole().getTextArea().append(str+"\n");
+			    while(t2.isAlive()){
+				try {
+				    sleep(100);
+				} catch (InterruptedException e) {
+				    e.printStackTrace();
+				}
+			    }
+			    console.getConsole().getTextArea().append("End solve \n");
+			    console.getConsole().getTextArea().append("\n");
+			    console.getConsole().getTextArea().append("\n");
+			    console.getConsole().getTextArea().append("\n");
+			    console.getConsole().getTextArea().append("...");
+			    console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
+				    console.getConsole().getTextArea().getHeight()+50);
+			}
+		    };
+		    n.start();
+		}
+	    }else{
+		JLabel message = new JLabel();
+		message.setFont(new Font("Arial", 0, 12));
+		message.setText("You must set a file!");
+		JOptionPane.showMessageDialog(this,message, "Error Message", JOptionPane.WARNING_MESSAGE);
+	    }
+	}else if(synchronizedCheckBox.isSelected()){
+	    executeSynchronized();
+	}
+    }
+
+    private void executeSynchronized() {
+	InsaneInterface frame = new InsaneInterface(null);
+	frame.validate();
+	//Centers the window
+	Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+	Dimension frameSize = frame.getSize();
+	if (frameSize.height > screenSize.height)
+	    frameSize.height = screenSize.height;
+	if (frameSize.width > screenSize.width)
+	    frameSize.width = screenSize.width;
+	frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
+	frame.setVisible(true);
+
+	PersistenceAsXML p = new PersistenceAsXML();
+	PersistenceAsInsane o = new PersistenceAsInsane();
+	if(isPathSet){
+	    String aux = saveName.replace(".xml","");
+	    PersistenceAsXML.path = savePath;
+	    PersistenceAsXML.fileName = aux;
+	    PersistenceAsInsane.path = savePath;
+	    PersistenceAsInsane.fileName = aux;
+	    PersistenceAsInsane.simpleName = aux;
+	}
+	try {
+	    p.fillInsaneFromFile(path);
+	} catch (Exception e) {
+	    e.printStackTrace();
 	}
 
-	/**
-	 * The method return the synchSettings.
-	 * @return Returns The synchSettings.
-	 */
-	public SynchronizedSettings getSynchSettings() {
-		return synchSettings;
+	if(p.getSolution() instanceof EquilibriumPath || p.getSolution() instanceof SteadyState){
+	    //solutionType = p.getSolution().getClass().getSimpleName();
+	    new Thread(new IConsoleWriter(frame, p,o)).start();
+	    if(this.synchSettings.isMeshStateOnOff()){
+		ShowMeshState meshState = new ShowMeshState(frame, p,o);
+		meshState.setSynchSettings(this.synchSettings);
+		new Thread(meshState).start();
+	    }
+	    if(this.synchSettings.isValueOnOff()){
+		ShowMeshValue meshValue = new ShowMeshValue(frame, p,o);
+		meshValue.setSynchSettings(this.synchSettings);
+		new Thread(meshValue).start();
+	    }
+	    if(this.synchSettings.isGraphicOnOff()){
+		ShowGraphic graph = new ShowGraphic(frame, p);
+		graph.setSynchSettings(this.synchSettings);
+		new Thread(graph).start();
+	    }
+	    new Thread(new SolverClass(p,o)).start();
 	}
 
-	/**
-	 * The method set the field synchSettings from the parameter synchSettings.
-	 * @param synchSettings The synchSettings to set.
-	 */
-	public void setSynchSettings(SynchronizedSettings synchSettings) {
-		this.synchSettings = synchSettings;
-	}
+    }
 
-	public PersistenceAsXML getPersistence() {
-		return persistence;
-	}
+    private class SynchronizedCheckBoxListener implements ActionListener{
+	public void actionPerformed(ActionEvent event){
+	    if(synchronizedCheckBox.isSelected()){
+		synhcButton.setEnabled(true);
+	    }else if(!synchronizedCheckBox.isSelected()){
+		synhcButton.setEnabled(false);
+	    }
+	}    
+    }
 
-	public void setPersistence(PersistenceAsXML persistence) {
-		this.persistence = persistence;
-	}
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+	java.awt.EventQueue.invokeLater(new Runnable() {
+	    public void run() {
+		new SolverInterface().setVisible(true);
+	    }
+	});
+    }
 
-	public String getSaveName() {
-		return saveName;
-	}
+    /**
+     * The method return the synchSettings.
+     * @return Returns The synchSettings.
+     */
+    public SynchronizedSettings getSynchSettings() {
+	return synchSettings;
+    }
 
-	public void setSaveName(String saveName) {
-		this.saveName = saveName;
-	}
+    /**
+     * The method set the field synchSettings from the parameter synchSettings.
+     * @param synchSettings The synchSettings to set.
+     */
+    public void setSynchSettings(SynchronizedSettings synchSettings) {
+	this.synchSettings = synchSettings;
+    }
 
-	public String getSavePath() {
-		return savePath;
-	}
+    public PersistenceAsXML getPersistence() {
+	return persistence;
+    }
 
-	public void setSavePath(String savePath) {
-		this.savePath = savePath;
-	}
+    public void setPersistence(PersistenceAsXML persistence) {
+	this.persistence = persistence;
+    }
 
-	public String getSolutionType() {
-		return solutionType;
-	}
+    public String getSaveName() {
+	return saveName;
+    }
 
-	public void setSolutionType(String solutionType) {
-		this.solutionType = solutionType;
-	}
+    public void setSaveName(String saveName) {
+	this.saveName = saveName;
+    }
+
+    public String getSavePath() {
+	return savePath;
+    }
+
+    public void setSavePath(String savePath) {
+	this.savePath = savePath;
+    }
 
 }
