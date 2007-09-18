@@ -38,24 +38,25 @@ import java.util.Observer;
 import br.ufmg.dees.insane.model.femModel.Model;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.SteadyState;
 
 /**
  * A class representing PersistenceAsObject
  * 
- * @author CENOURA!!!
- * @since 25/09/2006
+ * @author Marcos Fonseca, Samuel Penna, Roque Pitangueira, Flavio Fonseca
+ * @since 25/09/2006, last modified September 2007
  */
 public class PersistenceAsInsane implements Persistence, Observer {
-	
+
 	public static String path = "";
 	public static String fileName = "model";
 	public static String simpleName = "model";
-    private StepModel stepModel;
-    private int q = 0;
-	
+	private StepModel stepModel;
+	private int q = 0;
+
 	/** The Model of this persistence. */
 	protected Model model;
-	
+
 	/** The Solution of this persistence. */
 	protected Solution solution;
 
@@ -66,7 +67,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	public Model getModel() {
 		return (model);
 	}
-	
+
 	/**
 	 * Sets the Model of this application.
 	 * @param a The Model of this application.
@@ -90,7 +91,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	public void setSolution(Solution s) {
 		solution = s;
 	}
-	
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.persistence.Persistence#fillInsaneFromFile(java.lang.String)
 	 */
@@ -103,18 +104,18 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			fin.close();
 			this.setSolution(s);
 			this.setModel(this.getSolution().getAssembler().getModel());
-            double loadFactor=0;
-            int stepLabel = 0;
-            if(s instanceof EquilibriumPath){
-                loadFactor  = ((EquilibriumPath)s).getStep().getLoadFactorTotal();
-                stepLabel = ((EquilibriumPath)s).getStep().getLabel();
-            }else{
-                loadFactor =0;
-                stepLabel = 0;
-            }
-            stepModel = new StepModel(this.getModel(),loadFactor);
-            stepModel.setStepLabel(stepLabel);
-            
+			double loadFactor=0;
+			int stepLabel = 0;
+			if(s instanceof EquilibriumPath){
+				loadFactor  = ((EquilibriumPath)s).getStep().getLoadFactorTotal();
+				stepLabel = ((EquilibriumPath)s).getStep().getLabel();
+			}else{
+				loadFactor =0;
+				stepLabel = 0;
+			}
+			stepModel = new StepModel(this.getModel(),loadFactor);
+			stepModel.setStepLabel(stepLabel);
+
 		}
 		catch (IOException e) {
 			e.printStackTrace();
@@ -129,26 +130,26 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	 */
 	public void fillFileFromModel() {
 		try{
-            FileOutputStream serialStream = new FileOutputStream(fileName);
-            ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-            double loadFactor=0;
-            if(this.getSolution() instanceof EquilibriumPath){
-                loadFactor  = ((EquilibriumPath)this.getSolution()).getStep().getLoadFactorTotal();
-            }else{
-                loadFactor =0;
-            }
-            this.setStepModel(new StepModel(this.getModel(),loadFactor));
-            stream.writeObject(this.getStepModel());
-            serialStream.flush();
-            DecimalFormat fmt = new DecimalFormat();
+			FileOutputStream serialStream = new FileOutputStream(fileName);
+			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+			double loadFactor=0;
+			if(this.getSolution() instanceof EquilibriumPath){
+				loadFactor  = ((EquilibriumPath)this.getSolution()).getStep().getLoadFactorTotal();
+			}else{
+				loadFactor =0;
+			}
+			this.setStepModel(new StepModel(this.getModel(),loadFactor));
+			stream.writeObject(this.getStepModel());
+			serialStream.flush();
+			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
 			System.out.println("File \"" + fileName + "\" successfully saved.\n");
-        }catch (IOException e){
-        	e.printStackTrace();
-        }
+		}catch (IOException e){
+			e.printStackTrace();
+		}
 
 	}
-	
+
 	/*
 	 * (non-Javadoc)
 	 * 
@@ -162,9 +163,8 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			if (newdir1.mkdir());
 			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
 			if (newdir.mkdir());
-			
-			if (solution.getClass().getName().equals(
-			"br.ufmg.dees.insane.solution.EquilibriumPath")) {
+
+			if (solution instanceof EquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				fileName = newdir.getAbsolutePath()
@@ -173,25 +173,23 @@ public class PersistenceAsInsane implements Persistence, Observer {
 				+ fmt.format(((EquilibriumPath) solution).getStep()
 						.getLabel()) + ".isn";
 			}
-			
-			if (solution.getClass().getName().equals(
-					"br.ufmg.dees.insane.solution.SteadyState")) {
-				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator
-						+ "Insane");
+
+			if (solution instanceof SteadyState) {
+				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
 				if (newdir2.mkdir());
 				fileName = newdir.getAbsolutePath()
-								+ File.separator + solution.getLabel()
-								+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
+				+ File.separator + solution.getLabel()
+				+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
 				q++;
 			}
-			
+
 			this.fillFileFromModel();
 		}else{
 			File newdirPath = new File(path);
 			if (newdirPath.mkdir()) {
 				;
 			}
-			
+
 			File newdir0 = new File(newdirPath.getAbsolutePath()+ File.separator+"RESULTS");
 			if (newdir0.mkdir()) {
 				;
@@ -204,8 +202,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			if (newdir.mkdir()) {
 				;
 			}
-			if (solution.getClass().getName().equals(
-			"br.ufmg.dees.insane.solution.EquilibriumPath")) {
+			if (solution instanceof EquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				fileName = newdir.getAbsolutePath()
@@ -214,30 +211,26 @@ public class PersistenceAsInsane implements Persistence, Observer {
 				+ fmt.format(((EquilibriumPath) solution).getStep()
 						.getLabel()) + ".isn";
 			}
-			
-			if (solution.getClass().getName().equals(
-					"br.ufmg.dees.insane.solution.SteadyState")) {
-				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator
-						+ "Insane");
+
+			if (solution instanceof SteadyState) {
+				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
 				if (newdir2.mkdir());
 				fileName = newdir.getAbsolutePath()
-								+ File.separator + simpleName
-								+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
+				+ File.separator + simpleName
+				+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
 				q++;
 			}
-			
+
 			this.fillFileFromModel();
 		}
-		
-
 	}
 
-    public StepModel getStepModel() {
-        return stepModel;
-    }
+	public StepModel getStepModel() {
+		return stepModel;
+	}
 
-    public void setStepModel(StepModel stepModel) {
-        this.stepModel = stepModel;
-    }
+	public void setStepModel(StepModel stepModel) {
+		this.stepModel = stepModel;
+	}
 
 }

@@ -335,6 +335,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		IntPointValues  equations = new IntPointValues();
 		for(int i=0; i<dofLabels.getSize(); i++){
 			stateVar.addPointValue(0.0);
+			derivedStateVar.addPointValue(0.0);
+			secondDerivedStateVar.addPointValue(0.0);
 			dualVar.addPointValue(0.0);
 			unknowDualVar.addPointValue(0.0);
 			equations.addPointValue(0);

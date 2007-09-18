@@ -1,3 +1,28 @@
+/*
+ *  INSANE - Interactive Structural Analysis Environment
+ *
+ *  Copyright (C) 2003-2007
+ *  Universidade Federal de Minas Gerais
+ *  Escola de Engenharia
+ *  Departamento de Engenharia de Estruturas
+ *
+ *  Author's email :    insane@dees.ufmg.br
+ *  Author's website :  http://www.dees.ufmg.br/insane
+ *
+ *  This program is free software; you can redistribute it and/or
+ *  modify it under the terms of the GNU General Public License
+ *  as published by the Free Software Foundation; either version 2
+ *  of the License, or any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program; if not, write to the Free Software
+ *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.parser;
 
 import java.util.ArrayList;
@@ -29,306 +54,307 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * This class fill a PostpModel from a FemModel.
- * @author Samuel Silva Penna
- * @since 16/06/2006
+ * @author Samuel Silva Penna, Flavio Fonseca
+ * @since 16/06/2006, last modified September 2007
  */
 public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 
-    //observer of the FemModel...
-    // is observed by parserHalfEdge...
+	// observer of the FemModel...
+	// is observed by parserHalfEdge...
 
-    private FemModel fem;
-    private Solution solution;
-    private GeoPostpModel geoPostpModel;
-    private double loadFactor = 0.0;
+	private FemModel fem;
+	private Solution solution;
+	private GeoPostpModel geoPostpModel;
+	private double loadFactor = 0.0;
 
-    /** The constructor
-     * Constructs a PostpModel from a FemModel.
-     * @param fem The fem model to be passed as parameter
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public NodalFemToGeoPostpModel(FemModel fem) throws Exception{
-	this.fem = fem;
-	this.fem.initKeys();
-	this.fillPostpModel();
-    }
-
-    /** The constructor
-     * Constructs a PostpModel from a FemModel.
-     * @param fem The fem model to be passed as parameter
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public NodalFemToGeoPostpModel(FemModel fem, Solution solution) throws Exception{
-	this.fem = fem;
-	this.fem.initKeys();
-	this.solution = solution;
-	this.fillPostpModel();
-    }
-
-    public void fillPostpModel() throws Exception{
-	ArrayList<PointModel> points = fillPointsModel();
-	ArrayList<Patch> patches = new ArrayList<Patch>();
-	ArrayList<Boundary> boundaries  = new ArrayList<Boundary>();
-	ArrayList<Element> elements = this.fem.getElementsList();
-	Patch patch;
-	PointModel pointModel;
-	String[] patchLabels;
-	//Setting the nodal values into a PointModel
-	//covering the element list
-	for(int i=0;i<elements.size();i++){
-	    Shape shape = this.fem.getElementsList().get(i).getShape();
-	    HashMap<String,Object> patchValues = new HashMap<String,Object>();
-
-	    //This if test the shape of element. The shapes Q9, Q9h, T10 has diferent treat
-	    if(shape instanceof L3 || shape instanceof Q9 || shape instanceof Q9H ||shape instanceof RMCIQ9 || shape instanceof T10){
-		patchLabels = new String[(elements.get(i)).getIncidence().size()-1];
-		for(int m=0;m<(elements.get(i)).getIncidence().size()-1;m++){
-		    patchLabels[m] =  (elements.get(i)).getNode(m).getNode().getLabel();
-		}
-	    }else if(shape instanceof L4){
-		patchLabels = new String[2*(elements.get(i)).getIncidence().size()-1];
-		patchLabels[0] =  (elements.get(i)).getNode(0).getNode().getLabel();
-		patchLabels[1] =  (elements.get(i)).getNode(1).getNode().getLabel();
-		patchLabels[2] =  (elements.get(i)).getNode(2).getNode().getLabel();
-		patchLabels[3] =  (elements.get(i)).getNode(3).getNode().getLabel();
-		patchLabels[4] =  (elements.get(i)).getNode(2).getNode().getLabel();
-		patchLabels[5] =  (elements.get(i)).getNode(1).getNode().getLabel();
-		patchLabels[6] =  (elements.get(i)).getNode(0).getNode().getLabel();
-	    }else{
-		patchLabels = new String[(elements.get(i)).getIncidence().size()];
-		for(int m=0;m<(elements.get(i)).getIncidence().size();m++){
-		    patchLabels[m] =  (elements.get(i)).getNode(m).getNode().getLabel();
-		}
-	    }
-
-	    for(int j=0;j<(elements.get(i)).getIncidence().size();j++){
-		ElementNode node = (elements.get(i)).getNode(j);
-		Node n = node.getNode();
-		pointModel = returnPointModel(n.getLabel(),points);
-		StringPointValues doflabels = (StringPointValues)n.getNodeValues(Node.DOF_LABELS);
-		if(doflabels!=null){
-		    //values respective to internal variable and dual variable
-		    IVector intvar = new IVector((elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
-		    (elements.get(i)).getNodalPointInternalVariables().getColumn(j,intvar);
-		    IVector dualIntvar = new IVector((elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
-		    (elements.get(i)).getNodalPointDualInternalVariables().getColumn(j,dualIntvar);
-
-		    //IVector intvarExtra = new IVector((elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
-		    //(elements.get(i)).getExtrapolatedNodalPointInternalVariables().getColumn(j,intvarExtra);
-		    //IVector dualIntvarExtra = new IVector((elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
-		    //(elements.get(i)).getExtrapolatedNodalPointDualInternalVariables().getColumn(j,dualIntvarExtra);
-
-		    for(int m=0;m<(elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length;m++){
-			String keyS = (elements.get(i)).getAnalysisModel().getInternalVariablesLabels()[m];
-			if(pointModel.getValues().containsKey(keyS)){
-			    Integer cont = ((Integer)pointModel.getCont(keyS)+1);
-			    pointModel.putCont(keyS,cont);
-			    double value = ((Double)pointModel.getValue(keyS)+intvar.getElement(m));
-			    pointModel.putValue(keyS,value);
-			}else{
-			    Integer cont = 1;
-			    pointModel.putCont(keyS,cont);
-			    double value = intvar.getElement(m);
-			    pointModel.putValue(keyS,value);
-			}
-			String keyT = (elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels()[m];
-			if(pointModel.getValues().containsKey(keyT)){
-			    Integer cont = ((Integer)pointModel.getCont(keyT)+1);
-			    pointModel.putCont(keyT,cont);
-			    double value = ((Double)pointModel.getValue(keyT)+dualIntvar.getElement(m));
-			    pointModel.putValue(keyT,value);
-			}else{
-			    Integer cont = 1;
-			    pointModel.putCont(keyT,cont);
-
-			    double value = dualIntvar.getElement(m);
-			    pointModel.putValue(keyT,value);
-			}
-
-//			String keySE = ((Element)elements.get(i)).getAnalysisModel().getInternalVariablesLabels()[m]+"-Extra";
-//			if(pointModel.getValues().containsKey(keySE)){
-//			Integer cont = ((Integer)pointModel.getCont(keySE)+1);
-//			pointModel.putCont(keySE,cont);
-//			double value = ((Double)pointModel.getValue(keySE)+intvarExtra.getElement(m));
-//			pointModel.putValue(keySE,value);
-//			}else{
-//			Integer cont = 1;
-//			pointModel.putCont(keySE,cont);
-//			double value = intvarExtra.getElement(m);
-//			pointModel.putValue(keySE,value);
-//			}
-//			String keyTE = ((Element)elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels()[m]+"-Extra";
-//			if(pointModel.getValues().containsKey(keyTE)){
-//			Integer cont = ((Integer)pointModel.getCont(keyTE)+1);
-//			pointModel.putCont(keyTE,cont);
-//			double value = ((Double)pointModel.getValue(keyTE)+dualIntvarExtra.getElement(m));
-//			pointModel.putValue(keyTE,value);
-//			}else{
-//			Integer cont = 1;
-//			pointModel.putCont(keyTE,cont);
-//			double value = dualIntvarExtra.getElement(m);
-//			pointModel.putValue(keyTE,value);
-//			}
-
-			patchValues.put(keyS,(elements.get(i)).getNodalPointInternalVariables().getRow(m));
-			patchValues.put(keyT,(elements.get(i)).getNodalPointDualInternalVariables().getRow(m));
-			//patchValues.put(keySE,((Element)elements.get(i)).getExtrapolatedNodalPointInternalVariables().getRow(m));
-			//patchValues.put(keyTE,((Element)elements.get(i)).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
-		    }//end of internal variables values
-		}
-	    }
-	    patch = new Patch(patchLabels);
-	    patch.setLabel((elements.get(i)).getLabel());
-	    ArrayList<String> incidence = new ArrayList<String>();
-	    for(int j=0;j<(elements.get(i)).getIncidence().size();j++){
-		incidence.add((elements.get(i)).getNode(j).getLabel());
-	    }
-	    patchValues.put("Incidence",incidence);
-	    patch.setValues(patchValues);
-	    patches.add(patch);
-	}//end of filling patches elements
-	ArrayList<PointModel> newPoints = setPointModel(points);
-	this.geoPostpModel = new GeoPostpModel(newPoints,patches,boundaries);
-	this.geoPostpModel.setLabel("NodalGeoPostp");
-    }//end of this method
-
-    private ArrayList<PointModel> fillPointsModel(){
-	ArrayList<PointModel> points = new ArrayList<PointModel>();
-	ArrayList<Node> nodesList = this.fem.getNodesList();
-	Iterator<Node> itr = nodesList.iterator();
-	while (itr.hasNext()){
-	    Node n = itr.next();
-	    PointModel pointModel = new PointModel(new IPoint3d(n.getPoint().getCoords()));
-	    pointModel.setLabel(n.getLabel());
-	    Set<String> keys = n.getNodeValues().keySet();
-	    Iterator<String> kItr = keys.iterator();
-	    StringPointValues doflabels = (StringPointValues)n.getNodeValues(Node.DOF_LABELS);
-	    if(doflabels!=null){
-		while (kItr.hasNext()) {
-		    String key = kItr.next();
-		    PointValues pv = n.getNodeValues(key);
-		    //fill the degrees of freedom of this model
-		    for (int k = 0; k < doflabels.getSize(); k++) {
-			if(!key.equals("DOF_LABELS")){
-			    if(Node.getNodeLabels(key)!=null){
-				pointModel.putValue(Node.getNodeLabels(key)+"-"+doflabels.getStringPointValue(k),pv.getPointValue(k));
-			    }else{
-				pointModel.putValue(key+"-"+doflabels.getStringPointValue(k),pv.getPointValue(k));
-			    }
-			}
-		    } 
-		}
-	    }
-	    points.add(pointModel);
-	}	
-	return points;
-    }
-
-    /**The method check if a node exist in a list.
-     * @param vertice 
-     * @param verticesList
-     * @return compare
-     */
-    private PointModel returnPointModel(String label,ArrayList<PointModel> pointsList){
-	ListIterator<PointModel> itr = pointsList.listIterator();    
-	while(itr.hasNext()){
-	    PointModel p = itr.next();
-	    if(p.getLabel().equals(label)){
-		return p;
-	    }else{
-		continue;
-	    }
+	/** The constructor
+	 * Constructs a PostpModel from a FemModel.
+	 * @param fem The fem model to be passed as parameter
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public NodalFemToGeoPostpModel(FemModel fem) throws Exception{
+		this.fem = fem;
+		this.fem.initKeys();
+		this.fillPostpModel();
 	}
-	return null;
-    }
 
-    private ArrayList<PointModel> setPointModel(ArrayList<PointModel> pointsList){
-	ArrayList<PointModel> points = new ArrayList<PointModel>();
-	for (int i = 0; i < pointsList.size(); i++){
-	    PointModel temp = pointsList.get(i);
-	    Iterator<String> itr = (temp.getContMap().keySet()).iterator();
-	    while (itr.hasNext()) {
-		String key = itr.next();
-		double value = (Double)temp.getValue(key);
-		Integer aux = (Integer)temp.getCont(key);
-		double auxValue = value/aux;
-		temp.putValue(key,new Double(auxValue));
-	    }
-	    points.add(temp);
-	}            
-	return points;
-    }
-
-    /** O metodo busca, na lista do modelo, um vertice igual ao vertice passado de parametro, e o retorna
-     * @param vertex
-     * @param verticesList
-     * @return
-     */
-    public PointModel searchPointModel(PointModel point, ArrayList<PointModel> pointList){
-	PointModel p = new PointModel();
-	ListIterator<PointModel> itr = pointList.listIterator();	
-	while(itr.hasNext()){
-	    p = itr.next();
-	    if(p.getLabel().equals(point.getLabel())){
-		return  p;
-	    }else{
-		continue;
-	    }
+	/** 
+	 * The constructor
+	 * Constructs a PostpModel from a FemModel.
+	 * @param fem The fem model to be passed as parameter
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public NodalFemToGeoPostpModel(FemModel fem, Solution solution) throws Exception{
+		this.fem = fem;
+		this.fem.initKeys();
+		this.solution = solution;
+		this.fillPostpModel();
 	}
-	return null;
-    }
 
-    /**
-     * The method return the femModel.
-     * @return Returns The fem.
-     */
-    public FemModel getFem() {
-	return fem;
-    }
+	public void fillPostpModel() throws Exception{
+		ArrayList<PointModel> points = fillPointsModel();
+		ArrayList<Patch> patches = new ArrayList<Patch>();
+		ArrayList<Boundary> boundaries  = new ArrayList<Boundary>();
+		ArrayList<Element> elements = this.fem.getElementsList();
+		Patch patch;
+		PointModel pointModel;
+		String[] patchLabels;
+		//Setting the nodal values into a PointModel
+		//covering the element list
+		for(int i=0;i<elements.size();i++){
+			Shape shape = this.fem.getElementsList().get(i).getShape();
+			HashMap<String,Object> patchValues = new HashMap<String,Object>();
 
-    /**
-     * The method set the field fem from the parameter fem.
-     * @param fem The fem to set.
-     */
-    public void setFem(FemModel fem) {
-	this.fem = fem;
-    }
+			//This if test the shape of element. The shapes Q9, Q9h, T10 has diferent treat
+			if(shape instanceof L3 || shape instanceof Q9 || shape instanceof Q9H ||shape instanceof RMCIQ9 || shape instanceof T10){
+				patchLabels = new String[(elements.get(i)).getIncidence().size()-1];
+				for(int m=0;m<(elements.get(i)).getIncidence().size()-1;m++){
+					patchLabels[m] =  (elements.get(i)).getNode(m).getNode().getLabel();
+				}
+			}else if(shape instanceof L4){
+				patchLabels = new String[2*(elements.get(i)).getIncidence().size()-1];
+				patchLabels[0] =  (elements.get(i)).getNode(0).getNode().getLabel();
+				patchLabels[1] =  (elements.get(i)).getNode(1).getNode().getLabel();
+				patchLabels[2] =  (elements.get(i)).getNode(2).getNode().getLabel();
+				patchLabels[3] =  (elements.get(i)).getNode(3).getNode().getLabel();
+				patchLabels[4] =  (elements.get(i)).getNode(2).getNode().getLabel();
+				patchLabels[5] =  (elements.get(i)).getNode(1).getNode().getLabel();
+				patchLabels[6] =  (elements.get(i)).getNode(0).getNode().getLabel();
+			}else{
+				patchLabels = new String[(elements.get(i)).getIncidence().size()];
+				for(int m=0;m<(elements.get(i)).getIncidence().size();m++){
+					patchLabels[m] =  (elements.get(i)).getNode(m).getNode().getLabel();
+				}
+			}
 
-    /**
-     * The method return the solution.
-     * @return Returns The solution.
-     */
-    public Solution getSolution() {
-	return solution;
-    }
+			for(int j=0;j<(elements.get(i)).getIncidence().size();j++){
+				ElementNode node = (elements.get(i)).getNode(j);
+				Node n = node.getNode();
+				pointModel = returnPointModel(n.getLabel(),points);
+				StringPointValues doflabels = (StringPointValues)n.getNodeValues(Node.DOF_LABELS);
+				if(doflabels!=null){
+					//values respective to internal variable and dual variable
+					IVector intvar = new IVector((elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
+					(elements.get(i)).getNodalPointInternalVariables().getColumn(j,intvar);
+					IVector dualIntvar = new IVector((elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
+					(elements.get(i)).getNodalPointDualInternalVariables().getColumn(j,dualIntvar);
 
-    /**
-     * The method set the field solution from the parameter solution.
-     * @param solution The solution to set.
-     */
-    public void setSolution(Solution solution) {
-	this.solution = solution;
-    }
+					//IVector intvarExtra = new IVector((elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length);
+					//(elements.get(i)).getExtrapolatedNodalPointInternalVariables().getColumn(j,intvarExtra);
+					//IVector dualIntvarExtra = new IVector((elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels().length);
+					//(elements.get(i)).getExtrapolatedNodalPointDualInternalVariables().getColumn(j,dualIntvarExtra);
 
-    public double getLoadFactor() {
-	return loadFactor;
-    }
+					for(int m=0;m<(elements.get(i)).getAnalysisModel().getInternalVariablesLabels().length;m++){
+						String keyS = (elements.get(i)).getAnalysisModel().getInternalVariablesLabels()[m];
+						if(pointModel.getValues().containsKey(keyS)){
+							Integer cont = ((Integer)pointModel.getCont(keyS)+1);
+							pointModel.putCont(keyS,cont);
+							double value = ((Double)pointModel.getValue(keyS)+intvar.getElement(m));
+							pointModel.putValue(keyS,value);
+						}else{
+							Integer cont = 1;
+							pointModel.putCont(keyS,cont);
+							double value = intvar.getElement(m);
+							pointModel.putValue(keyS,value);
+						}
+						String keyT = (elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels()[m];
+						if(pointModel.getValues().containsKey(keyT)){
+							Integer cont = ((Integer)pointModel.getCont(keyT)+1);
+							pointModel.putCont(keyT,cont);
+							double value = ((Double)pointModel.getValue(keyT)+dualIntvar.getElement(m));
+							pointModel.putValue(keyT,value);
+						}else{
+							Integer cont = 1;
+							pointModel.putCont(keyT,cont);
 
-    public void setLoadFactor(double loadFactor) {
-	this.loadFactor = loadFactor;
-    }
+							double value = dualIntvar.getElement(m);
+							pointModel.putValue(keyT,value);
+						}
 
-    public GeoPostpModel getGeoPostpModel() {
-	return this.geoPostpModel;
-    }
+//						String keySE = ((Element)elements.get(i)).getAnalysisModel().getInternalVariablesLabels()[m]+"-Extra";
+//						if(pointModel.getValues().containsKey(keySE)){
+//						Integer cont = ((Integer)pointModel.getCont(keySE)+1);
+//						pointModel.putCont(keySE,cont);
+//						double value = ((Double)pointModel.getValue(keySE)+intvarExtra.getElement(m));
+//						pointModel.putValue(keySE,value);
+//						}else{
+//						Integer cont = 1;
+//						pointModel.putCont(keySE,cont);
+//						double value = intvarExtra.getElement(m);
+//						pointModel.putValue(keySE,value);
+//						}
+//						String keyTE = ((Element)elements.get(i)).getAnalysisModel().getDualInternalVariablesLabels()[m]+"-Extra";
+//						if(pointModel.getValues().containsKey(keyTE)){
+//						Integer cont = ((Integer)pointModel.getCont(keyTE)+1);
+//						pointModel.putCont(keyTE,cont);
+//						double value = ((Double)pointModel.getValue(keyTE)+dualIntvarExtra.getElement(m));
+//						pointModel.putValue(keyTE,value);
+//						}else{
+//						Integer cont = 1;
+//						pointModel.putCont(keyTE,cont);
+//						double value = dualIntvarExtra.getElement(m);
+//						pointModel.putValue(keyTE,value);
+//						}
 
-    public void setGeoPostpModel(GeoPostpModel model) {
-	// TODO Auto-generated method stub
+						patchValues.put(keyS,(elements.get(i)).getNodalPointInternalVariables().getRow(m));
+						patchValues.put(keyT,(elements.get(i)).getNodalPointDualInternalVariables().getRow(m));
+						//patchValues.put(keySE,((Element)elements.get(i)).getExtrapolatedNodalPointInternalVariables().getRow(m));
+						//patchValues.put(keyTE,((Element)elements.get(i)).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
+					}//end of internal variables values
+				}
+			}
+			patch = new Patch(patchLabels);
+			patch.setLabel((elements.get(i)).getLabel());
+			ArrayList<String> incidence = new ArrayList<String>();
+			for(int j=0;j<(elements.get(i)).getIncidence().size();j++){
+				incidence.add((elements.get(i)).getNode(j).getLabel());
+			}
+			patchValues.put("Incidence",incidence);
+			patch.setValues(patchValues);
+			patches.add(patch);
+		}//end of filling patches elements
+		ArrayList<PointModel> newPoints = setPointModel(points);
+		this.geoPostpModel = new GeoPostpModel(newPoints,patches,boundaries);
+		this.geoPostpModel.setLabel("NodalGeoPostp");
+	}//end of this method
 
-    }
+	private ArrayList<PointModel> fillPointsModel(){
+		ArrayList<PointModel> points = new ArrayList<PointModel>();
+		ArrayList<Node> nodesList = this.fem.getNodesList();
+		Iterator<Node> itr = nodesList.iterator();
+		while (itr.hasNext()){
+			Node n = itr.next();
+			PointModel pointModel = new PointModel(new IPoint3d(n.getPoint().getCoords()));
+			pointModel.setLabel(n.getLabel());
+			Set<String> keys = n.getNodeValues().keySet();
+			Iterator<String> kItr = keys.iterator();
+			StringPointValues doflabels = (StringPointValues)n.getNodeValues(Node.DOF_LABELS);
+			if(doflabels!=null){
+				while (kItr.hasNext()) {
+					String key = kItr.next();
+					PointValues pv = n.getNodeValues(key);
+					//fill the degrees of freedom of this model
+					for (int k = 0; k < doflabels.getSize(); k++) {
+						if(!key.equals(Node.DOF_LABELS)){
+							if(Node.getNodeLabels(key)!= null){
+								pointModel.putValue(Node.getNodeLabels(key)+"-"+doflabels.getStringPointValue(k),pv.getPointValue(k));
+							}else{
+								pointModel.putValue(key+"-"+doflabels.getStringPointValue(k),pv.getPointValue(k));
+							}
+						}
+					} 
+				}
+			}
+			points.add(pointModel);
+		}	
+		return points;
+	}
 
-//  ***************************************************************************
-}//end of this class
+	/**
+	 * The method checks if a node exists in a list.
+	 * @param vertice 
+	 * @param verticesList
+	 * @return compare
+	 */
+	private PointModel returnPointModel(String label,ArrayList<PointModel> pointsList){
+		ListIterator<PointModel> itr = pointsList.listIterator();    
+		while(itr.hasNext()){
+			PointModel p = itr.next();
+			if(p.getLabel().equals(label)){
+				return p;
+			}else{
+				continue;
+			}
+		}
+		return null;
+	}
 
+	private ArrayList<PointModel> setPointModel(ArrayList<PointModel> pointsList){
+		ArrayList<PointModel> points = new ArrayList<PointModel>();
+		for (int i = 0; i < pointsList.size(); i++){
+			PointModel temp = pointsList.get(i);
+			Iterator<String> itr = (temp.getContMap().keySet()).iterator();
+			while (itr.hasNext()) {
+				String key = itr.next();
+				double value = (Double)temp.getValue(key);
+				Integer aux = (Integer)temp.getCont(key);
+				double auxValue = value/aux;
+				temp.putValue(key,new Double(auxValue));
+			}
+			points.add(temp);
+		}            
+		return points;
+	}
+
+	/** 
+	 * The method searchs in model list a vertix identic to the given vertex,
+	 * and returns it
+	 * @param vertex
+	 * @param verticesList
+	 * @return
+	 */
+	public PointModel searchPointModel(PointModel point, ArrayList<PointModel> pointList){
+		PointModel p = new PointModel();
+		ListIterator<PointModel> itr = pointList.listIterator();	
+		while(itr.hasNext()){
+			p = itr.next();
+			if(p.getLabel().equals(point.getLabel())){
+				return  p;
+			}else{
+				continue;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * The method returns the femModel.
+	 * @return The fem.
+	 */
+	public FemModel getFem() {
+		return fem;
+	}
+
+	/**
+	 * The method sets the field fem from the parameter fem.
+	 * @param fem The fem to set.
+	 */
+	public void setFem(FemModel fem) {
+		this.fem = fem;
+	}
+
+	/**
+	 * The method returns the solution.
+	 * @return Returns The solution.
+	 */
+	public Solution getSolution() {
+		return solution;
+	}
+
+	/**
+	 * The method sets the field solution from the parameter solution.
+	 * @param solution The solution to set.
+	 */
+	public void setSolution(Solution solution) {
+		this.solution = solution;
+	}
+
+	public double getLoadFactor() {
+		return loadFactor;
+	}
+
+	public void setLoadFactor(double loadFactor) {
+		this.loadFactor = loadFactor;
+	}
+
+	public GeoPostpModel getGeoPostpModel() {
+		return this.geoPostpModel;
+	}
+
+	public void setGeoPostpModel(GeoPostpModel model) {
+		// TODO Auto-generated method stub
+	}
+	
+}

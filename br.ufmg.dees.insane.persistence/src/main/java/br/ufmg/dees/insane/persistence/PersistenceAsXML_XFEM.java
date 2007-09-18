@@ -216,11 +216,11 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
- *  A class representing PersistenceAsXML using XML Schema for validation
+ * A class representing PersistenceAsXML using XML Schema for validation
  *
- *@author     Flavio, Marcos, Roque
- *@created    December 4, 2006
- *@since      21/07/2006
+ * @author Flavio Fonseca, Marcos Fonseca, Roque Pitangueira, Kelson Wolff
+ * @created December 4, 2006
+ * @since 21/07/2006, last modified September 2007
  */
 public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
@@ -241,7 +241,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 	public static String path = "";
 
 	public static String fileName = "model";
-	
+
 	/**
 	 *  The Object which will be serialized.
 	 */
@@ -288,2248 +288,2248 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 	 *  @see br.ufmg.dees.insane.persistence.Persistence#fillModelfromFile(java.lang.String)
 	 */
 	public void fillInsaneFromFile(String File) {
-	    	
-	    	//Creating and configuring the SAXParser
-	    	SAXParserFactory parserFac = SAXParserFactory.newInstance();
-	    	SchemaFactory schemaFac = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI); 
-	    	parserFac.setValidating(true);
-	    	parserFac.setNamespaceAware(true);
-	    	
+
+		//Creating and configuring the SAXParser
+		SAXParserFactory parserFac = SAXParserFactory.newInstance();
+		SchemaFactory schemaFac = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI); 
+		parserFac.setValidating(true);
+		parserFac.setNamespaceAware(true);
+
 		try {
-//XFEM
-		    	parserFac.setSchema(schemaFac.newSchema(new File("insaneXFEM.xsd")));
-//XFEM
-		    	SAXParser parser = parserFac.newSAXParser();
-		    	
+			//XFEM
+			parserFac.setSchema(schemaFac.newSchema(new File("insaneXFEM.xsd")));
+			//XFEM
+			SAXParser parser = parserFac.newSAXParser();
+
 			// implementing DefaultHandler
-		    	parser.parse(File,
-				new DefaultHandler() {
-					StringBuffer content = new StringBuffer();
+			parser.parse(File,
+					new DefaultHandler() {
+				StringBuffer content = new StringBuffer();
 
-					// All the classes which will be instantiated are declared here
+				// All the classes which will be instantiated are declared here
 
-					Node node;
+				Node node;
 
-					Element elm;
+				Element elm;
 
-					Shape shp;
+				Shape shp;
 
-					IPoint3d coord;
+				IPoint3d coord;
 
-					IntegrationOrder intOr;
+				IntegrationOrder intOr;
 
-					AnalysisModel anl;
+				AnalysisModel anl;
 
-					AnalysisModel globAnl;
+				AnalysisModel globAnl;
 
-					ContinuousPointModel cpm;
+				ContinuousPointModel cpm;
 
-					ProblemDriver probDriver;
+				ProblemDriver probDriver;
 
-					Material mat;
+				Material mat;
 
-					MaterialPoint degenerationPoint;
+				MaterialPoint degenerationPoint;
 
-					Degeneration dg;
+				Degeneration dg;
 
-					ConstitutiveModel cm;
+				ConstitutiveModel cm;
 
-					IVolume area;
+				IVolume area;
 
-					Step step;
+				Step step;
 
-					IterativeStrategy is;
+				IterativeStrategy is;
 
-					IterativeStrategy[] isVector;
+				IterativeStrategy[] isVector;
 
-					ArrayList<IterativeStrategy> isList;
+				ArrayList<IterativeStrategy> isList;
 
-					Loading loading;
+				Loading loading;
 
-					LoadCombination loadComb;
+				LoadCombination loadComb;
 
-					LoadCase loadCas;
-					
-//XFEM -->			
-					GeometryDescription geoDescription;
-					
-					PiecewiseLinear geoEntityLinear;
-					
-					Vertex geoEntityVertex;
-					
-					EnrichmentFunction enrFunction;
-					
-					EnrichmentItem enrItem;
-					
-					CrackGrowthDirectionLaw dirLaw;
-					
-					CrackGrowthIncrementLaw incLaw;
-					
-					PhenomenaDetector crackPropagation;
-					
-					ConstitutiveModel nonLinearConstModel;
-//XFEM <--
+				LoadCase loadCas;
 
-					@Override
-					public void setDocumentLocator(Locator locator) {
+//				XFEM -->			
+				GeometryDescription geoDescription;
+
+				PiecewiseLinear geoEntityLinear;
+
+				Vertex geoEntityVertex;
+
+				EnrichmentFunction enrFunction;
+
+				EnrichmentItem enrItem;
+
+				CrackGrowthDirectionLaw dirLaw;
+
+				CrackGrowthIncrementLaw incLaw;
+
+				PhenomenaDetector crackPropagation;
+
+				ConstitutiveModel nonLinearConstModel;
+				//				XFEM <--
+
+				@Override
+				public void setDocumentLocator(Locator locator) {
+				}
+
+				@Override
+				public void characters(char ch[], int start, int length) {
+					this.content.append(ch, start, length);
+				}
+
+//	***********************************************************************************************************
+
+				// ALL IFs OF THIS METHOD ARE ACTIVATED WHEN THE PARSER FINDS THE SPECIFIC TAG <...qname...>
+
+				@Override
+				public void startElement(String uri, String localName,
+						String qName, Attributes attributes) {
+
+					if ("Insane".equals(qName)) {
 					}
 
-					@Override
-					public void characters(char ch[], int start, int length) {
-						this.content.append(ch, start, length);
+					// ***TAGS FOR SOLUTION DATA INPUT***
+
+					// Read "<Solution ...>"
+					else if ("Solution".equals(qName)) {
+						if (attributes.getValue("class").equals("SteadyState")) {
+							solution = new SteadyState();
+						}
+						else if (attributes.getValue("class").equals("StaticEquilibriumPath")) {
+							solution = new StaticEquilibriumPath();
+						}
 					}
 
-					// ***********************************************************************************************************
+					// Read "<NumMaxSteps ...>"
+					else if ("NumMaxSteps".equals(qName)) {
+					}
 
-					// ALL IFs OF THIS METHOD ARE ACTIVATED WHEN THE PARSER FINDS THE SPECIFIC TAG <...qname...>
+					// Read "<ChangeLoadFactor ...>"
+					else if ("ChangeLoadFactor".equals(qName)) {
+					}
 
-					@Override
-					public void startElement(String uri, String localName,
-							String qName, Attributes attributes) {
+					// Read "<ChangeTolerance ...>"
+					else if ("ChangeTolerance".equals(qName)) {
+					}
 
-						if ("Insane".equals(qName)) {
-						}
-						
-						// ***TAGS FOR SOLUTION DATA INPUT***
-						
-						// Read "<Solution ...>"
-						else if ("Solution".equals(qName)) {
-							if (attributes.getValue("class").equals("SteadyState")) {
-								solution = new SteadyState();
-							}
-							else if (attributes.getValue("class").equals("StaticEquilibriumPath")) {
-								solution = new StaticEquilibriumPath();
-							}
-						}
-						
-						// Read "<NumMaxSteps ...>"
-						else if ("NumMaxSteps".equals(qName)) {
-						}
-						
-						// Read "<ChangeLoadFactor ...>"
-						else if ("ChangeLoadFactor".equals(qName)) {
-						}
-						
-						// Read "<ChangeTolerance ...>"
-						else if ("ChangeTolerance".equals(qName)) {
-						}
-						
-						// Read "<ChangeNumMaxIterations ...>"
-						else if ("ChangeNumMaxIterations".equals(qName)) {
-						}
-						
-						// Read "<Step ...>"
-						else if ("Step".equals(qName)) {
-							if (attributes.getValue("class").equals("StandardNewtonRapson")) {
-								step = new StandardNewtonRapson();
-							}
-							else if (attributes.getValue("class").equals("OrthogonalResidueStandardNewtonRapson")) {
-								step = new OrthogonalResidueStandardNewtonRapson();
-							}
-						}
-						
-						// Read "<NumMaxIterations ...>"
-						else if ("NumMaxIterations".equals(qName)) {
-						}
-						
-						// Read "<Tolerance ...>"
-						else if ("Tolerance".equals(qName)) {
-						}
-						
-						// Read "<ConvergenceType ...>"
-						else if ("ConvergenceType".equals(qName)) {
-						}
-						
-						// Read "<DisplacementMax ...>"
-						else if ("DisplacementMax".equals(qName)) {
-						}
-						
-						// Read "<IterativeStrategyList ...>"
-						else if ("IterativeStrategyList".equals(qName)) {
-							isList = new ArrayList<IterativeStrategy>();
-						}
-						
-						// Read "<IterativeStrategy ...>"
-						else if ("IterativeStrategy".equals(qName)) {
+					// Read "<ChangeNumMaxIterations ...>"
+					else if ("ChangeNumMaxIterations".equals(qName)) {
+					}
 
-							if (attributes.getValue("class").equals("CilindricalArcLengthControl")) {
-								is = new CilindricalArcLengthControl();
-								is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
-								isList.add(is);
+					// Read "<Step ...>"
+					else if ("Step".equals(qName)) {
+						if (attributes.getValue("class").equals("StandardNewtonRapson")) {
+							step = new StandardNewtonRapson();
+						}
+						else if (attributes.getValue("class").equals("OrthogonalResidueStandardNewtonRapson")) {
+							step = new OrthogonalResidueStandardNewtonRapson();
+						}
+					}
+
+					// Read "<NumMaxIterations ...>"
+					else if ("NumMaxIterations".equals(qName)) {
+					}
+
+					// Read "<Tolerance ...>"
+					else if ("Tolerance".equals(qName)) {
+					}
+
+					// Read "<ConvergenceType ...>"
+					else if ("ConvergenceType".equals(qName)) {
+					}
+
+					// Read "<DisplacementMax ...>"
+					else if ("DisplacementMax".equals(qName)) {
+					}
+
+					// Read "<IterativeStrategyList ...>"
+					else if ("IterativeStrategyList".equals(qName)) {
+						isList = new ArrayList<IterativeStrategy>();
+					}
+
+					// Read "<IterativeStrategy ...>"
+					else if ("IterativeStrategy".equals(qName)) {
+
+						if (attributes.getValue("class").equals("CilindricalArcLengthControl")) {
+							is = new CilindricalArcLengthControl();
+							is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
+							isList.add(is);
+						}
+						else if (attributes.getValue("class").equals("InitialOrthogonalArcLengthControl")) {
+							is = new InitialOrthogonalArcLengthControl();
+							is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
+							isList.add(is);
+						}
+						else if (attributes.getValue("class").equals("UpdateOrthogonalArcLengthControl")) {
+							is = new UpdateOrthogonalArcLengthControl();
+							is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
+							isList.add(is);
+						}
+						else if (attributes.getValue("class").equals("DisplacementControl")) {
+							is = new DisplacementControl();
+							is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
+							isList.add(is);
+						}
+						else if (attributes.getValue("class").equals("GeneralizedDisplacementControl")) {
+							is = new GeneralizedDisplacementControl();
+							is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
+							isList.add(is);
+						}
+						else if (attributes.getValue("class").equals("LoadControl")) {
+							is = new LoadControl();
+							is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
+							isList.add(is);
+						}
+						else if (attributes.getValue("class").equals("OrthogonalResidueControl")) {
+							is = new OrthogonalResidueControl();
+							is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
+							isList.add(is);
+						}
+						else if (attributes.getValue("class").equals("WorkControl")) {
+							is = new WorkControl();
+							is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
+							isList.add(is);
+						}
+					}
+
+					// Read "<LoadFactor ...>"
+					else if ("LoadFactor".equals(qName)) {
+					}
+
+					// Read "<NodeControl ...>"
+					else if ("NodeControl".equals(qName)) {
+					}
+
+					// Read "<DirectionControl ...>"
+					else if ("DirectionControl".equals(qName)) {
+					}
+
+					// ***TAGS FOR MODEL DATA INPUT***
+
+					// Read "<Model ...>"
+					else if ("Model".equals(qName)) {
+						if (attributes.getValue("class").equals("FemModel")) {
+							model = new FemModel();
+						}
+//						XFEM -->
+						else if (attributes.getValue("class").equals("XFemModel")) {
+							model = new XFemModel();
+						}
+//						XFEM <--
+					}
+
+					// Read "<ProblemDriver ...>"
+					else if ("ProblemDriver".equals(qName)) {
+					}
+
+					// Read "<GlobalAnalysisModel>"
+					else if ("GlobalAnalysisModel".equals(qName)) {
+					}
+
+					// ***TAGS FOR NODES DATA INPUT***
+
+					// Read "<NodeList ...>"
+					else if ("NodeList".equals(qName)) {
+					}
+
+					// Read "<Node ...>"
+					else if ("Node".equals(qName)) {
+						node = new Node();
+						node.setLabel(attributes.getValue("label"));
+					}
+
+					// Read "<Coord ...>"
+					else if ("Coord".equals(qName)) {
+						coord = new IPoint3d();
+					}
+
+					// Read "<DOFLabels ...>"
+					else if ("DOFLabels".equals(qName)) {
+					}
+
+					// Read "<NodeValues ...>"
+					else if ("NodeValues".equals(qName)) {
+					}
+
+					// Read "<Restraints ...>"
+					else if ("Restraints".equals(qName)) {
+					}
+
+					// Read "<PreDisplacements ...>"
+					else if ("PreDisplacements".equals(qName)) {
+					}
+
+					// Read "<Coefficients ...>"
+					else if ("Coefficients".equals(qName)) {
+					}
+
+					// ***TAGS FOR MATERIALS DATA INPUT***
+
+					// Read "<MaterialList ...>"
+					else if ("MaterialList".equals(qName)) {
+					}
+
+					// Read "<Material ...>"
+					else if ("Material".equals(qName)) {
+						if (attributes.getValue("class").equals("LinearElasticIsotropic")) {
+							mat = new LinearElasticIsotropic();
+						}
+						else if (attributes.getValue("class").equals("PolarLinearElasticIsotropic")) {
+							mat = new PolarLinearElasticIsotropic();
+						}
+						else if (attributes.getValue("class").equals("LinearElasticOrthotropic")) {
+							mat = new LinearElasticOrthotropic();
+						}
+						else if (attributes.getValue("class").equals("LinearPlasticIsotropic")) {
+							mat = new LinearPlasticIsotropic();
+						}
+						else if (attributes.getValue("class").equals("BilinearPlasticIsotropic")) {
+							mat = new BilinearPlasticIsotropic();
+						}
+						else if (attributes.getValue("class").equals("ConcreteNB1")) {
+							mat = new ConcreteNB1();
+						}
+						else if (attributes.getValue("class").equals("ConcreteEC2")) {
+							mat = new ConcreteEC2();
+						}
+						else if (attributes.getValue("class").equals("ConcreteCarreira")) {
+							mat = new ConcreteCarreira();
+						}
+						else if (attributes.getValue("class").equals("ConcreteIzzudin2002")) {
+							mat = new ConcreteIzzudin2002();
+						}
+						else if (attributes.getValue("class").equals("ConcreteSun1993")) {
+							mat = new ConcreteSun1993();
+						}
+						else if (attributes.getValue("class").equals("VonMises")) {
+							mat = new VonMises();
+						}
+						else if (attributes.getValue("class").equals("PolarVonMises")) {
+							mat = new PolarVonMises();
+						}
+
+//						XFEM -->
+						else if (attributes.getValue("class").equals("ConcreteCohesiveCrack")){
+							mat = new ConcreteCohesiveCrack();
+						}
+//						XFEM <--
+						mat.setLabel(attributes.getValue("label"));
+					}
+
+					// Read "<Elasticity ...>"
+					else if ("Elasticity".equals(qName)) {
+					}
+
+					// Read "<Elasticity2 ...>"
+					else if ("Elasticity2".equals(qName)) {
+					}
+
+					// Read "<Elasticity11 ...>"
+					else if ("Elasticity11".equals(qName)) {
+					}
+
+					// Read "<Elasticity22 ...>"
+					else if ("Elasticity22".equals(qName)) {
+					}
+
+					// Read "<Elasticity33 ...>"
+					else if ("Elasticity33".equals(qName)) {
+					}
+
+					// Read "<Poisson ...>"
+					else if ("Poisson".equals(qName)) {
+					}
+
+					// Read "<Poisson12 ...>"
+					else if ("Poisson12".equals(qName)) {
+					}
+
+					// Read "<Poisson13 ...>"
+					else if ("Poisson13".equals(qName)) {
+					}
+
+					// Read "<Poisson23 ...>"
+					else if ("Poisson23".equals(qName)) {
+					}
+
+					// Read "<ThermalCoeff ...>"
+					else if ("ThermalCoeff".equals(qName)) {
+					}
+
+					// Read "<Ec0>"
+					else if ("Ec0".equals(qName)) {
+					}
+
+					// Read "<Ecm>"
+					else if ("Ecm".equals(qName)) {
+					}
+
+					// Read "<Fcm>"
+					else if ("Fcm".equals(qName)) {
+					}
+
+					// Read "<Dc1>"
+					else if ("Dc1".equals(qName)) {
+					}
+
+					// Read "<Dcu>"
+					else if ("Dcu".equals(qName)) {
+					}
+
+					// Read "<ShearModulus ...>"
+					else if ("ShearModulus".equals(qName)) {
+					}
+
+					// Read "<Yielding ...>"
+					else if ("Yielding".equals(qName)) {
+					}
+
+					// Read "<HardeningModulus ...>"
+					else if ("HardeningModulus".equals(qName)) {
+					}
+
+					// Read "<Fck ...>"
+					else if ("Fck".equals(qName)) {
+					}
+
+					// Read "<Fc ...>"
+					else if ("Fc".equals(qName)) {
+					}
+
+					// Read "<Alpha ...>"
+					else if ("Alpha".equals(qName)) {
+					}
+
+					// Read "<Eta ...>"
+					else if ("Eta".equals(qName)) {
+					}
+
+					// Read "<LengthBending ...>"
+					else if ("LengthBending".equals(qName)) {
+					}
+
+					// Read "<LengthTorsion ...>"
+					else if ("LengthTorsion".equals(qName)) {
+					}
+
+//					XFEM -->
+					// Read "<FractureEnergy ...>"
+					else if ("FractureEnergy".equals(qName)) {
+					}
+
+					// Read "<TensileStrength ...>"
+					else if ("TensileStrength".equals(qName)) {
+					}
+
+					// Read "<InitialCrackShearStiffness ...>"
+					else if ("InitialCrackShearStiffness".equals(qName)) {
+					}
+//					XFEM <--
+
+					// ***TAGS FOR CROSSSECTIONS DATA INPUT***
+
+					// Read "<DegenerationList ...>"
+					else if ("DegenerationList".equals(qName)) {
+					}
+
+					// Read "<Degeneration ...>"
+					else if ("Degeneration".equals(qName)) {
+						if (attributes.getValue("class").equals("PrescribedDegeneration")) {
+							PrescribedDegeneration pdg = new PrescribedDegeneration();
+							dg = pdg;
+						} else {
+							dg = new Degeneration();
+						}
+						dg.setOriginalLabel(attributes.getValue("label"));
+						dg.setLabel(attributes.getValue("label"));
+					}
+
+					// Read "<DegenerationPoint ...>"
+					else if ("DegenerationPoint".equals(qName)) {
+						degenerationPoint = new MaterialPoint();
+						degenerationPoint.setLabel("MP-" + attributes.getValue("label"));
+						StringTokenizer stk = new StringTokenizer(attributes.getValue("SectionCoord"), " ");
+						degenerationPoint.setPoint(Double.parseDouble(stk.nextToken()), Double.parseDouble(stk.nextToken()));
+					}
+
+					// Read "<PointConstitutiveModel ...>"
+					else if ("PointConstitutiveModel".equals(qName)) {
+					}
+
+					// Read "<PointAnalysisModel ...>"
+					else if ("PointAnalysisModel".equals(qName)) {
+					}
+
+					// Read "<PointMaterial ...>"
+					else if ("PointMaterial".equals(qName)) {
+					}
+
+					// Read "<Area ...>"
+					else if ("Area".equals(qName)) {
+					}
+
+					// Read "<Ix ...>"
+					else if ("Ix".equals(qName)) {
+					}
+
+					// Read "<Iy ...>"
+					else if ("Iy".equals(qName)) {
+					}
+
+					// Read "<Iz ...>"
+					else if ("Iz".equals(qName)) {
+					}
+
+					// Read "<Height ...>"
+					else if ("Height".equals(qName)) {
+					}
+
+					//Read "<Thickness ...>"
+					else if ("Thickness".equals(qName)) {
+					}
+
+					//Read "<CSMaterial ...>"
+					else if ("CSMaterial".equals(qName)) {
+					}
+
+					// Read "<FormFactorY ...>"
+					else if ("FormFactorY".equals(qName)) {
+					}
+
+					// Read "<FormFactorZ ...>"
+					else if ("FormFactorZ".equals(qName)) {
+					}
+
+					// ***TAGS FOR ELEMENTS DATA INPUT***
+
+					// Read "<ElementList ...>"
+					else if ("ElementList".equals(qName)) {
+					}
+
+					// Read "<Element ...>"
+					else if ("Element".equals(qName)) {
+						if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.Q4")
+								|| attributes.getValue("class").equals("ParametricElement.Quadrilateral.AxiQ4")
+								|| attributes.getValue("class").equals("Q4")) {
+							if (model.getShape("Q4") == null) {
+								shp = new Q4();
+								model.add(shp);
 							}
-							else if (attributes.getValue("class").equals("InitialOrthogonalArcLengthControl")) {
-								is = new InitialOrthogonalArcLengthControl();
-								is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
-								isList.add(is);
+							elm = new Quadrilateral();
+							elm.setShape(model.getShape("Q4"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.RMCIQ4")
+								|| attributes.getValue("class").equals("RMCIQ4")) {
+							if (model.getShape("RMCIQ4") == null) {
+								shp = new RMCIQ4();
+								model.add(shp);
 							}
-							else if (attributes.getValue("class").equals("UpdateOrthogonalArcLengthControl")) {
-								is = new UpdateOrthogonalArcLengthControl();
-								is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
-								isList.add(is);
+							elm = new Quadrilateral();
+							elm.setShape(model.getShape("RMCIQ4"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.Q8")
+								|| attributes.getValue("class").equals("ParametricElement.Quadrilateral.AxiQ8")
+								|| attributes.getValue("class").equals("Q8")) {
+							if (model.getShape("Q8") == null) {
+								shp = new Q8();
+								model.add(shp);
 							}
-							else if (attributes.getValue("class").equals("DisplacementControl")) {
-								is = new DisplacementControl();
-								is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
-								isList.add(is);
+							elm = new Quadrilateral();
+							elm.setShape(model.getShape("Q8"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.RMCIQ8")
+								|| attributes.getValue("class").equals("RMCIQ8")) {
+							if (model.getShape("RMCIQ8") == null) {
+								shp = new RMCIQ8();
+								model.add(shp);
 							}
-							else if (attributes.getValue("class").equals("GeneralizedDisplacementControl")) {
-								is = new GeneralizedDisplacementControl();
-								is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
-								isList.add(is);
+							elm = new Quadrilateral();
+							elm.setShape(model.getShape("RMCIQ8"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.Q9")
+								|| attributes.getValue("class").equals("ParametricElement.Quadrilateral.AxiQ9")
+								|| attributes.getValue("class").equals("Q9")) {
+							if (model.getShape("Q9") == null) {
+								shp = new Q9();
+								model.add(shp);
 							}
-							else if (attributes.getValue("class").equals("LoadControl")) {
-								is = new LoadControl();
-								is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
-								isList.add(is);
+							elm = new Quadrilateral();
+							elm.setShape(model.getShape("Q9"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.RMCIQ9")
+								|| attributes.getValue("class").equals("RMCIQ9")) {
+							if (model.getShape("RMCIQ9") == null) {
+								shp = new RMCIQ9();
+								model.add(shp);
 							}
-							else if (attributes.getValue("class").equals("OrthogonalResidueControl")) {
-								is = new OrthogonalResidueControl();
-								is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
-								isList.add(is);
+							elm = new Quadrilateral();
+							elm.setShape(model.getShape("RMCIQ9"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.Q9H")
+								|| attributes.getValue("class").equals("Q9H")) {
+							if (model.getShape("Q9H") == null) {
+								shp = new Q9H();
+								model.add(shp);
 							}
-							else if (attributes.getValue("class").equals("WorkControl")) {
-								is = new WorkControl();
-								is.setLoadFactor(Double.parseDouble(attributes.getValue("LoadFactor")));
-								isList.add(is);
+							elm = new Quadrilateral();
+							elm.setShape(model.getShape("Q9H"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.MZC")
+								|| attributes.getValue("class").equals("MZC")) {
+							if (model.getShape("MZC") == null) {
+								shp = new MZC();
+								model.add(shp);
+							}
+							elm = new Quadrilateral();
+							elm.setShape(model.getShape("MZC"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.BFS")
+								|| attributes.getValue("class").equals("BFS")) {
+							if (model.getShape("BFS") == null) {
+								shp = new BFS();
+								model.add(shp);
+							}
+							elm = new Quadrilateral();
+							elm.setShape(model.getShape("BFS"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Triangular.T3")
+								|| attributes.getValue("class").equals("T3")) {
+							if (model.getShape("T3") == null) {
+								shp = new T3();
+								model.add(shp);
+							}
+							elm = new Triangular();
+							elm.setShape(model.getShape("T3"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Triangular.T6")
+								|| attributes.getValue("class").equals("T6")) {
+							if (model.getShape("T6") == null) {
+								shp = new T6();
+								model.add(shp);
+							}
+							elm = new Triangular();
+							elm.setShape(model.getShape("T6"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Triangular.RMCIT6")
+								|| attributes.getValue("class").equals("RMCIT6")) {
+							if (model.getShape("RMCIT6") == null) {
+								shp = new RMCIT6();
+								model.add(shp);
+							}
+							elm = new Triangular();
+							elm.setShape(model.getShape("RMCIT6"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Triangular.T10")
+								|| attributes.getValue("class").equals("T10")) {
+							if (model.getShape("T10") == null) {
+								shp = new T10();
+								model.add(shp);
+							}
+							elm = new Triangular();
+							elm.setShape(model.getShape("T10"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Triangular.CKZ")
+								|| attributes.getValue("class").equals("CKZ")) {
+							if (model.getShape("CKZ") == null) {
+								shp = new CKZ();
+								model.add(shp);
+							}
+							elm = new Triangular();
+							elm.setShape(model.getShape("CKZ"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Hexahedral.H8")
+								|| attributes.getValue("class").equals("H8")) {
+							if (model.getShape("H8") == null) {
+								shp = new H8();
+								model.add(shp);
+							}
+							elm = new Hexahedral();
+							elm.setShape(model.getShape("H8"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Hexahedral.H20")
+								|| attributes.getValue("class").equals("H20")) {
+							if (model.getShape("H20") == null) {
+								shp = new H20();
+								model.add(shp);
+							}
+							elm = new Hexahedral();
+							elm.setShape(model.getShape("H20"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Tetrahedral.Tetra4")
+								|| attributes.getValue("class").equals("Tetra4")) {
+							if (model.getShape("Tetra4") == null) {
+								shp = new Tetra4();
+								model.add(shp);
+							}
+							elm = new Tetrahedral();
+							elm.setShape(model.getShape("Tetra4"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Bar.L2")
+								|| attributes.getValue("class").equals("L2")) {
+							if (model.getShape("L2") == null) {
+								shp = new L2();
+								model.add(shp);
+							}
+							elm = new Bar();
+							elm.setShape(model.getShape("L2"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Bar.HermiteL2")
+								|| attributes.getValue("class").equals("HermiteL2")) {
+							if (model.getShape("HermiteL2") == null) {
+								shp = new HermiteL2();
+								model.add(shp);
+							}
+							elm = new Bar();
+							elm.setShape(model.getShape("HermiteL2"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Bar.L3")
+								|| attributes.getValue("class").equals("L3")) {
+							if (model.getShape("L3") == null) {
+								shp = new L3();
+								model.add(shp);
+							}
+							elm = new Bar();
+							elm.setShape(model.getShape("L3"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ParametricElement.Bar.L4")
+								|| attributes.getValue("class").equals("L4")) {
+							if (model.getShape("L4") == null) {
+								shp = new L4();
+								model.add(shp);
+							}
+							elm = new Bar();
+							elm.setShape(model.getShape("L4"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ThinPlateElement.MZC")
+								|| attributes.getValue("class").equals("MZC")) {
+							if (model.getShape("MZC") == null) {
+								shp = new MZC();
+								model.add(shp);
+							}
+							elm = new ThinPlateElement();
+							elm.setShape(model.getShape("MZC"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ThinPlateElement.BFS")
+								|| attributes.getValue("class").equals("BFS")) {
+							if (model.getShape("BFS") == null) {
+								shp = new BFS();
+								model.add(shp);
+							}
+							elm = new ThinPlateElement();
+							elm.setShape(model.getShape("BFS"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ThinPlateElement.CKZ")
+								|| attributes.getValue("class").equals("CKZ")) {
+							if (model.getShape("CKZ") == null) {
+								shp = new CKZ();
+								model.add(shp);
+							}
+							elm = new TriangularThinPlate();
+							elm.setShape(model.getShape("CKZ"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (attributes.getValue("class").equals("ThinPlateElement.Cowper")
+								|| attributes.getValue("class").equals("Cowper")) {
+							if (model.getShape("Cowper") == null) {
+								shp = new Cowper();
+								model.add(shp);
+							}
+							elm = new TriangularThinPlate();
+							elm.setShape(model.getShape("Cowper"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+
+						else if (attributes.getValue("class").equals("FrameElement")) {
+							if (model.getShape("LinearCubic1DCart") == null) {
+								shp = new LinearCubic1DCart();
+								model.add(shp);
+							}
+							elm = new FrameElement();
+							elm.setShape(model.getShape("LinearCubic1DCart"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}					
+//						XFEM -->
+						else if (attributes.getValue("class").equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6")
+								|| attributes.getValue("class").equals("XFEMElementT6")) {
+							if (model.getShape("T6") == null) {
+								shp = new T6();
+								model.add(shp);
+							}
+							elm = new XFEMElementT6();
+							elm.setShape(model.getShape("T6"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+//						XFEM <--
+						elm.setLabel(attributes.getValue("label"));
+					}
+
+					// Read "<Incidence ...>"
+					else if ("Incidence".equals(qName)) {
+					}
+
+					// Read "<IntegrationOrder>"
+					else if ("IntegrationOrder".equals(qName)) {
+					}
+
+					// Read "<ConstitutiveModel>"
+					else if ("ConstitutiveModel".equals(qName)) {
+					}
+
+					// Read "<ElmDegenerations>"
+					else if ("ElmDegenerations".equals(qName)) {
+					}
+
+					// Read "<AnalysisModel ...>"
+					else if ("AnalysisModel".equals(qName)) {
+					}
+
+//					XFEM -->				
+
+					//***TAGS FOR GEOMETRY_DESCRIPTION DATA INPUT***
+
+					// Read "<GeometryDescription ...>"
+					else if ("GeometryDescription".equals(qName)) {
+					}
+
+					//***TAGS FOR GEOMETRY_ENTITY_LIST DATA INPUT***
+
+					// Read "<GeometryEntityList ...>"
+					else if("GeometryEntityList".equals(qName)){
+					}
+
+					// Read "<GeometryEntity ...>"
+					else if("GeometryEntity".equals(qName)){
+					}
+
+					// Read "<Vertex ...>"
+					else if("Vertex".equals(qName)){
+						if (attributes.getValue("class").equals("GeometryEntity.Vertex")
+								|| attributes.getValue("class").equals("Vertex")){
+							geoEntityVertex = new Vertex();
+							geoEntityVertex.setLabel(attributes.getValue("label"));
+						}
+					}
+
+					// Read "<Coords ...>"
+					else if("Coords".equals(qName)){
+						String x = attributes.getValue("X");
+						String y = attributes.getValue("Y");
+						geoEntityVertex.setCoordinates(Double.parseDouble(x),Double.parseDouble(y));
+					}
+
+					// Read "<PiecewiseLinear ...>"
+					else if("PiecewiseLinear".equals(qName)){
+						if (attributes.getValue("class").equals("GeometryEntity.PiecewiseLinear")
+								|| attributes.getValue("class").equals("PiecewiseLinear")){
+							geoEntityLinear = new PiecewiseLinear();
+							geoEntityLinear.setLabel(attributes.getValue("label"));
+						}
+					}
+
+					// Read "<Vertices ...>"
+					else if("Vertices".equals(qName)){
+					}
+
+					// Read "<GeoDescription ...>"
+					else if("GeoDescription".equals(qName)){
+					}
+
+					//***TAGS FOR ENRICHMENT_FUNCTION_LIST DATA INPUT***
+
+					// Read "<EnrichmentFunctionList ...>"
+					else if("EnrichmentFunctionList".equals(qName)){
+					}
+
+					// Read "<EnrichmentFunction ...>"
+					else if("EnrichmentFunction".equals(qName)){
+						if (attributes.getValue("class").equals("EnrichmentFunction.DiscontinuousFunction")
+								|| attributes.getValue("class").equals("DiscontinuousFunction")){
+							enrFunction = new DiscontinuousFunction();
+							(enrFunction).setLabel(attributes.getValue("label"));
+						}
+					}
+
+					// Read "<EnrichedDofLabels ...>"
+					else if("EnrichedDofLabels".equals(qName)){
+
+					}
+
+					//***TAGS FOR ENRICHMENT_ITEM_LIST DATA INPUT***
+
+					// Read "<EnrichmentItemList ...>"
+					else if("EnrichmentItemList".equals(qName)){
+					}
+
+					// Read "<EnrichmentItem ...>"
+					else if("EnrichmentItem".equals(qName)){
+					}
+
+					// Read "<CrackTip ...>"
+					else if("CrackTip".equals(qName)){
+						if (attributes.getValue("class").equals("EnrichmentItem.CrackTip")
+								|| attributes.getValue("class").equals("CrackTip")){
+							enrItem = new CrackTip();
+							(enrItem).setLabel(attributes.getValue("label"));
+						}
+					}
+
+					// Read "<GEVertex ...>"
+					else if("GEVertex".equals(qName)){
+					}
+
+					// Read "<CTEnrichFns ...>"
+					else if("CTEnrichFns".equals(qName)){
+					}
+
+					// Read "<CrackInterior ...>"
+					else if("CrackInterior".equals(qName)){
+						if (attributes.getValue("class").equals("EnrichmentItem.CrackInterior")
+								|| attributes.getValue("class").equals("CrackInterior")){
+							enrItem = new CrackInterior();
+							(enrItem).setLabel(attributes.getValue("label"));
+						}
+					}
+
+					// Read "<GELinear ...>"
+					else if("GELinear".equals(qName)){
+					}
+
+					// Read "<Tips ...>"
+					else if("Tips".equals(qName)){
+					}
+
+					// Read "<InteractedElm ...>"
+					else if("InteractedElm".equals(qName)){
+					}
+
+					// Read "<CIEnrichFns ...>"
+					else if("CIEnrichFns".equals(qName)){
+					}
+
+					// Read "<ConstModel ...>"
+					else if("ConstModel".equals(qName)){
+						if(attributes.getValue("class").equals("CrackingConstModel.CohesiveCrackConstModel")
+								|| attributes.getValue("class").equals("CohesiveCrackConstModel")){
+							nonLinearConstModel = new CohesiveCrackConstModel();
+						}
+					}
+
+					//***TAGS FOR CRACK_GROWTH_DIRECTION_LAW DATA INPUT***
+
+					// Read "<CrackGrowthDirectionLaw ...>"
+					else if("CrackGrowthDirectionLaw".equals(qName)){
+						if(attributes.getValue("class").equals("CrackGrowthDirectionLaw.NonLocalPrincipalStressDirection.GaussFunctionDirection")
+								|| attributes.getValue("class").equals("GaussFunctionDirection")){
+							dirLaw = new GaussFunctionDirection();
+						}
+						else if(attributes.getValue("class").equals("CrackGrowthDirectionLaw.NonLocalPrincipalStressDirection.BellShapedFunctionDirection")
+								|| attributes.getValue("class").equals("BellShapedFunctionDirection")){
+							dirLaw = new BellShapedFunctionDirection();
+						}
+					}
+
+					// Read "<DeclineWeightedFunc ...>"
+					else if("DeclineWeightedFunc".equals(qName)){
+					}
+
+					//***TAGS FOR CRACK_GROWTH_INCREMENT_LAW DATA INPUT***
+
+					// Read "<CrackGrowthIncrementLaw ...>"
+					else if("CrackGrowthIncrementLaw".equals(qName)){
+						if(attributes.getValue("class").equals("CrackGrowthIncrementLaw.BoundaryElementIncrement")
+								|| attributes.getValue("class").equals("BoundaryElementIncrement")){
+							incLaw = new BoundaryElementIncrement();
+						}
+						else if(attributes.getValue("class").equals("CrackGrowthIncrementLaw.FixedIncrement")
+								|| attributes.getValue("class").equals("FixedIncrement")){
+							incLaw = new FixedIncrement();
+						}
+					}
+
+					// Read "<Delta ...>"
+					else if("Delta".equals(qName)){
+					}
+
+					//***TAGS FOR CRACK_PROPAGATION DATA INPUT***
+
+					// Read "<CrackPropagation ...>"
+					else if("CrackPropagation".equals(qName)){
+						if(attributes.getValue("class").equals("PhenomenaDetector.CohesiveCrackPropagation")
+								|| attributes.getValue("class").equals("CohesiveCrackPropagation")){
+							crackPropagation = new CohesiveCrackPropagation();
+
+						}
+					}
+
+					//***TAGS FOR NON_LINEAR_CONSTITUTIVE_MODEL DATA INPUT***
+
+					// Read "<NonLinearConstitutiveModel ...>"
+					else if("NonLinearConstitutiveModel".equals(qName)){
+						if(attributes.getValue("class").equals("CrackingConstModel.CohesiveCrackConstModel")
+								|| attributes.getValue("class").equals("CohesiveCrackConstModel")){
+							nonLinearConstModel = new CohesiveCrackConstModel();
+						}
+					}
+
+//					XFEM <--
+
+					//***TAGS FOR LOADING DATA INPUT***
+
+					// Read "<LoadingList>"
+					else if ("LoadingList".equals(qName)) {
+					}
+
+					// Read "<Loading>"
+					else if ("Loading".equals(qName)) {
+						loading = new Loading();
+						loading.setLabel(attributes.getValue("label"));
+					}
+
+					// Read "<NodeLoad>"
+					else if ("NodeLoad".equals(qName)) {
+						node = model.getNode(attributes.getValue("node"));
+					}
+
+					// ***TAGS FOR LOADCOMBINATIONS DATA INPUT***
+
+					// Read "<LoadCombinations ...>"
+					else if ("LoadCombinations".equals(qName)) {
+					}
+
+					// Read "<LoadCombination ...>"
+					else if ("LoadCombination".equals(qName)) {
+						loadComb = new LoadCombination();
+						loadComb.setLabel(attributes.getValue("label"));
+					}
+
+					// Read "<LoadCase ...>"
+					else if ("LoadCase".equals(qName)) {
+						loadCas = new LoadCase();
+						loadCas.setLabel(attributes.getValue("loading"));
+						loadCas.setIsIncremental(Boolean.parseBoolean(attributes.getValue("inc")));
+						loadCas.setFactor(Double.parseDouble(attributes.getValue("factor")));
+					}
+				}
+//				END OF START ELEMENT*********************************************
+
+//				ALL IFs OF THIS METHOD ARE ACTIVATED WHEN THE PARSER FIND THE
+//				SPECIFIC END TAG </qname...>
+				@Override
+				public void endElement(String uri, String localName,
+						String qName) {
+
+					if ("Insane".equals(qName)) {
+					}
+
+					// ***TAGS FOR SOLUTION DATA INPUT***
+
+					// Read "</Solution>"
+					else if ("Solution".equals(qName)) {
+					}
+
+					// Read "</NumMaxSteps>"
+					else if ("NumMaxSteps".equals(qName)) {
+						((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(content.toString().trim()));
+					}
+
+					// Read "</FinalLoadFactor>"
+					else if ("FinalLoadFactor".equals(qName)) {
+						((EquilibriumPath) solution).getStep().setLoadFactorTotal(Double.parseDouble(content.toString()));
+					}
+
+					// Read "</ChangeLoadFactor>"
+					else if ("ChangeLoadFactor".equals(qName)) {
+						((EquilibriumPath) solution).setChangeLoadFactor(Double.parseDouble(content.toString()));
+					}
+
+					// Read "</ChangeTolerance>"
+					else if ("ChangeTolerance".equals(qName)) {
+						((EquilibriumPath) solution).setChangeTolerance(Double.parseDouble(content.toString()));
+					}
+
+					// Read "</ChangeNumMaxIterations>"
+					else if ("ChangeNumMaxIterations".equals(qName)) {
+						((EquilibriumPath) solution).setChangeNumMaxIterations(Integer.parseInt(content.toString().trim()));
+					}
+
+					// Read "</Step>"
+					else if ("Step".equals(qName)) {
+						((EquilibriumPath) solution).setStep(step);
+					}
+
+					// Read "</NumMaxIterations>"
+					else if ("NumMaxIterations".equals(qName)) {
+						step.setNumMaxIterations(Integer.parseInt(content.toString().trim()));
+					}
+
+					// Read "</Tolerance>"
+					else if ("Tolerance".equals(qName)) {
+						step.setTolerance(Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</ConvergenceType>"
+					else if ("ConvergenceType".equals(qName)) {
+						step.setConvType(Byte.parseByte(content.toString().trim()));
+					}
+
+					// Read "</DisplacementMax>"
+					else if ("DisplacementMax".equals(qName)) {
+						((OrthogonalResidueStandardNewtonRapson) step).setDXmax(Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</IterativeStrategyList>"
+					else if ("IterativeStrategyList".equals(qName)) {
+						isVector = new IterativeStrategy[isList.size()];
+						for (int i = 0; i < isList.size(); i++) {
+							isVector[i] = isList.get(i);
+						}
+						((EquilibriumPath) solution).setIterativeStrategy(isVector);
+					}
+
+					// Read "</IterativeStrategy>"
+					else if ("IterativeStrategy".equals(qName)) {
+					}
+
+					// Read "</NodeControl>"
+					else if ("NodeControl".equals(qName)) {
+						((DisplacementControl) is).setNodeControl(content.toString().trim());
+					}
+
+					// Read "</DirectionControl>"
+					else if ("DirectionControl".equals(qName)) {
+						((DisplacementControl) is).setDirectionControl(Integer.parseInt(content.toString().trim()));
+					}
+
+					// ***TAGS FOR MODEL DATA INPUT***
+
+					// Read "</Model>"
+					else if ("Model".equals(qName)) {
+					}
+
+					// Read "</ProblemDriver>"
+					else if ("ProblemDriver".equals(qName)) {
+						if (content.toString().trim().equals("ParametricPhysicallyNonLinearSolidMech")) {
+							probDriver = new ParametricPhysicallyNonLinearSolidMech();
+						}
+						else if (content.toString().trim().equals("ReissnerMindlinThinPlate")) {
+							probDriver = new ReissnerMindlinThinPlate();
+						}
+						else if (content.toString().trim().equals("RMThinPlateSubstituteShearStrain")) {
+							probDriver = new RMThinPlateSubstituteShearStrain();
+						}
+						else if (content.toString().trim().equals("MZCProblemDriver")) {
+							probDriver = new MZCProblemDriver();
+						}
+						else if (content.toString().trim().equals("BFSProblemDriver")) {
+							probDriver = new BFSProblemDriver();
+						}
+						else if (content.toString().trim().equals("CKZProblemDriver")) {
+							probDriver = new CKZProblemDriver();
+						}
+						else if (content.toString().trim().equals("CowperProblemDriver")) {
+							probDriver = new CowperProblemDriver();
+						}
+						else if (content.toString().trim().equals("FrameProblemDriver")) {
+							probDriver = new FrameProblemDriver();
+						}
+						else if (content.toString().trim().equals("GeometricallyNonLinearSolidMech")) {
+							probDriver = new GeometricallyNonLinearSolidMech();
+						}
+
+//						XFEM -->
+						else if (content.toString().trim().equals("CohesiveCrackProblemDriver")) {
+							probDriver = new CohesiveCrackProblemDriver();
+						}
+//						XFEM <--
+
+						model.setProblemDriver(probDriver);
+					}
+
+					// Read "</GlobalAnalysisModel>"
+					else if ("GlobalAnalysisModel".equals(qName)) {
+						if (content.toString().trim().equals("ReissnerMindlinPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new ReissnerMindlinPlate();
+								model.add(globAnl);
 							}
 						}
-						
-						// Read "<LoadFactor ...>"
-						else if ("LoadFactor".equals(qName)) {
-						}
-						
-						// Read "<NodeControl ...>"
-						else if ("NodeControl".equals(qName)) {
-						}
-						
-						// Read "<DirectionControl ...>"
-						else if ("DirectionControl".equals(qName)) {
-						}
-						
-						// ***TAGS FOR MODEL DATA INPUT***
-						
-						// Read "<Model ...>"
-						else if ("Model".equals(qName)) {
-							if (attributes.getValue("class").equals("FemModel")) {
-								model = new FemModel();
+						else if (content.toString().trim().equals("Axisymmetric")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new Axisymmetric();
+								model.add(globAnl);
 							}
-//XFEM -->
-							else if (attributes.getValue("class").equals("XFemModel")) {
-								model = new XFemModel();
+						}
+						else if (content.toString().trim().equals("Line_1D")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new Line_1D();
+								model.add(globAnl);
 							}
-//XFEM <--
 						}
-						
-						// Read "<ProblemDriver ...>"
-						else if ("ProblemDriver".equals(qName)) {
-						}
-						
-						// Read "<GlobalAnalysisModel>"
-						else if ("GlobalAnalysisModel".equals(qName)) {
-						}
-						
-						// ***TAGS FOR NODES DATA INPUT***
-						
-						// Read "<NodeList ...>"
-						else if ("NodeList".equals(qName)) {
-						}
-						
-						// Read "<Node ...>"
-						else if ("Node".equals(qName)) {
-							node = new Node();
-							node.setLabel(attributes.getValue("label"));
-						}
-						
-						// Read "<Coord ...>"
-						else if ("Coord".equals(qName)) {
-							coord = new IPoint3d();
-						}
-						
-						// Read "<DOFLabels ...>"
-						else if ("DOFLabels".equals(qName)) {
-						}
-						
-						// Read "<NodeValues ...>"
-						else if ("NodeValues".equals(qName)) {
-						}
-						
-						// Read "<Restraints ...>"
-						else if ("Restraints".equals(qName)) {
-						}
-						
-						// Read "<PreDisplacements ...>"
-						else if ("PreDisplacements".equals(qName)) {
-						}
-						
-						// Read "<Coefficients ...>"
-						else if ("Coefficients".equals(qName)) {
-						}
-						
-						// ***TAGS FOR MATERIALS DATA INPUT***
-						
-						// Read "<MaterialList ...>"
-						else if ("MaterialList".equals(qName)) {
-						}
-						
-						// Read "<Material ...>"
-						else if ("Material".equals(qName)) {
-							if (attributes.getValue("class").equals("LinearElasticIsotropic")) {
-								mat = new LinearElasticIsotropic();
+						else if (content.toString().trim().equals("Line_2D")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new Line_2D();
+								model.add(globAnl);
 							}
-							else if (attributes.getValue("class").equals("PolarLinearElasticIsotropic")) {
-								mat = new PolarLinearElasticIsotropic();
+						}
+						else if (content.toString().trim().equals("Line_3D")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new Line_3D();
+								model.add(globAnl);
 							}
-							else if (attributes.getValue("class").equals("LinearElasticOrthotropic")) {
-								mat = new LinearElasticOrthotropic();
+						}
+						else if (content.toString().trim().equals("Heterosis")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new Heterosis();
+								model.add(globAnl);
 							}
-							else if (attributes.getValue("class").equals("LinearPlasticIsotropic")) {
-								mat = new LinearPlasticIsotropic();
+						}
+						else if (content.toString().trim().equals("MZCKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new MZCKirchhoffPlate();
+								model.add(globAnl);
 							}
-							else if (attributes.getValue("class").equals("BilinearPlasticIsotropic")) {
-								mat = new BilinearPlasticIsotropic();
+						}
+						else if (content.toString().trim().equals("BFSKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new BFSKirchhoffPlate();
+								model.add(globAnl);
 							}
-							else if (attributes.getValue("class").equals("ConcreteNB1")) {
-								mat = new ConcreteNB1();
+						}
+						else if (content.toString().trim().equals("CKZKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new CKZKirchhoffPlate();
+								model.add(globAnl);
 							}
-							else if (attributes.getValue("class").equals("ConcreteEC2")) {
-								mat = new ConcreteEC2();
+						}
+						else if (content.toString().trim().equals("CowperKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new CowperKirchhoffPlate();
+								model.add(globAnl);
 							}
-							else if (attributes.getValue("class").equals("ConcreteCarreira")) {
-								mat = new ConcreteCarreira();
+						}
+						else if (content.toString().trim().equals("HCTKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new HCTKirchhoffPlate();
+								model.add(globAnl);
 							}
-							else if (attributes.getValue("class").equals("ConcreteIzzudin2002")) {
-								mat = new ConcreteIzzudin2002();
+						}
+						else if (content.toString().trim().equals("VeubekeKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new VeubekeKirchhoffPlate();
+								model.add(globAnl);
 							}
-							else if (attributes.getValue("class").equals("ConcreteSun1993")) {
-								mat = new ConcreteSun1993();
+						}
+						else if (content.toString().trim().equals("TimoshenkoSpaceFrame")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new TimoSpaceFrame();
+								model.add(globAnl);
 							}
-							else if (attributes.getValue("class").equals("VonMises")) {
-								mat = new VonMises();
+						}
+						else if (content.toString().trim().equals("EulerSpaceFrame")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new EulerSpaceFrame();
+								model.add(globAnl);
 							}
-							else if (attributes.getValue("class").equals("PolarVonMises")) {
-								mat = new PolarVonMises();
+						}
+						else if (content.toString().trim().equals("PolarPlaneStrain")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new PolarPlaneStrain();
+								model.add(globAnl);
 							}
-							
-//XFEM -->
-							else if (attributes.getValue("class").equals("ConcreteCohesiveCrack")){
-								mat = new ConcreteCohesiveCrack();
+						}
+						else if (content.toString().trim().equals("PolarPlaneStress")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new PolarPlaneStress();
+								model.add(globAnl);
 							}
-//XFEM <--
-							mat.setLabel(attributes.getValue("label"));
 						}
-						
-						// Read "<Elasticity ...>"
-						else if ("Elasticity".equals(qName)) {
+						else if (content.toString().trim().equals("PlaneStrain")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new PlaneStrain();
+								model.add(globAnl);
+							}
 						}
-						
-						// Read "<Elasticity2 ...>"
-						else if ("Elasticity2".equals(qName)) {
+						else if (content.toString().trim().equals("PlaneStress")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new PlaneStress();
+								model.add(globAnl);
+							}
 						}
-						
-						// Read "<Elasticity11 ...>"
-						else if ("Elasticity11".equals(qName)) {
+						else if (content.toString().trim().equals("PlaneTruss")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new PlaneTruss();
+								model.add(globAnl);
+							}
 						}
-						
-						// Read "<Elasticity22 ...>"
-						else if ("Elasticity22".equals(qName)) {
+						else if (content.toString().trim().equals("Beam")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new Beam();
+								model.add(globAnl);
+							}
 						}
-						
-						// Read "<Elasticity33 ...>"
-						else if ("Elasticity33".equals(qName)) {
+						else if (content.toString().trim().equals("Grid")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new Grid();
+								model.add(globAnl);
+							}
 						}
-						
-						// Read "<Poisson ...>"
-						else if ("Poisson".equals(qName)) {
+						else if (content.toString().trim().equals("PlaneFrame")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new PlaneFrame();
+								model.add(globAnl);
+							}
 						}
-						
-						// Read "<Poisson12 ...>"
-						else if ("Poisson12".equals(qName)) {
+						else if (content.toString().trim().equals("SpaceTruss")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new SpaceTruss();
+								model.add(globAnl);
+							}
 						}
-						
-						// Read "<Poisson13 ...>"
-						else if ("Poisson13".equals(qName)) {
+						else if (content.toString().trim().equals("SpaceFrame")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new SpaceFrame();
+								model.add(globAnl);
+							}
 						}
-						
-						// Read "<Poisson23 ...>"
-						else if ("Poisson23".equals(qName)) {
+						else if (content.toString().trim().equals("Solid")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								globAnl = new Solid();
+								model.add(globAnl);
+							}
 						}
-						
-						// Read "<ThermalCoeff ...>"
-						else if ("ThermalCoeff".equals(qName)) {
+						globAnl = model.getAnalysisModel(content.toString().trim());
+						model.setGlobalAnalysisModel(globAnl);
+					}
+
+					// ***TAGS FOR NODES DATA INPUT***
+
+					// Read "</NodeList>"
+					else if ("NodeList".equals(qName)) {
+					}
+
+					// Read "</Node>"
+					else if ("Node".equals(qName)) {
+						model.add(node);						
+//						XFEM -->							
+						if(model instanceof XFemModel){
+							HashMap<String,Object> xfemNodeValues = new HashMap<String,Object>();
+							xfemNodeValues.put("ELEMENTS_THAT_I_BELONG_TO", new ArrayList<XFEMElement>());
+							xfemNodeValues.put("ENRICHMENT_ITEM_LIST_OF_NODE", new ArrayList<EnrichmentItem>());
+							xfemNodeValues.put("IS_ENRICHED", false);
+							xfemNodeValues.put("IS_UPDATED", false);
+							node.setNodeValues("XFEM_NODE_VALUES", xfemNodeValues);
 						}
-						
-						// Read "<Ec0>"
-						else if ("Ec0".equals(qName)) {
+//						XFEM <--
+					}
+
+					// Read "</Coord>"
+					else if ("Coord".equals(qName)) {
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						coord.x = Double.parseDouble(stk.nextToken());
+						coord.y = Double.parseDouble(stk.nextToken());
+						if (stk.hasMoreTokens()) {
+							coord.z = Double.parseDouble(stk.nextToken());
 						}
-						
-						// Read "<Ecm>"
-						else if ("Ecm".equals(qName)) {
+						node.setPoint(coord);
+					}
+
+					// Read "</DOFLabels>"
+					else if ("DOFLabels".equals(qName)) {
+
+						StringPointValues spv = new StringPointValues();
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						int cont = stk.countTokens();
+						for (int i = 0; i < cont; i++) {
+							String s = stk.nextToken();
+							spv.addPointValue(s);
 						}
-						
-						// Read "<Fcm>"
-						else if ("Fcm".equals(qName)) {
+						node.setNodeValues(Node.DOF_LABELS, spv);
+
+					}
+
+					// Read "</Displacements>"
+					else if ("Displacements".equals(qName)) {
+						DoublePointValues dpv = new DoublePointValues();
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						int cont = stk.countTokens();
+						for (int i = 0; i < cont; i++) {
+							String s = stk.nextToken();
+							dpv.addPointValue(s);
 						}
-						
-						// Read "<Dc1>"
-						else if ("Dc1".equals(qName)) {
-						}
-						
-						// Read "<Dcu>"
-						else if ("Dcu".equals(qName)) {
-						}
-						
-						// Read "<ShearModulus ...>"
-						else if ("ShearModulus".equals(qName)) {
-						}
-						
-						// Read "<Yielding ...>"
-						else if ("Yielding".equals(qName)) {
-						}
-						
-						// Read "<HardeningModulus ...>"
-						else if ("HardeningModulus".equals(qName)) {
-						}
-						
-						// Read "<Fck ...>"
-						else if ("Fck".equals(qName)) {
-						}
-						
-						// Read "<Fc ...>"
-						else if ("Fc".equals(qName)) {
-						}
-						
-						// Read "<Alpha ...>"
-						else if ("Alpha".equals(qName)) {
-						}
-						
-						// Read "<Eta ...>"
-						else if ("Eta".equals(qName)) {
-						}
-						
-						// Read "<LengthBending ...>"
-						else if ("LengthBending".equals(qName)) {
-						}
-						
-						// Read "<LengthTorsion ...>"
-						else if ("LengthTorsion".equals(qName)) {
-						}
-						
-//XFEM -->
-						// Read "<FractureEnergy ...>"
-						else if ("FractureEnergy".equals(qName)) {
-						}
-						
-						// Read "<TensileStrength ...>"
-						else if ("TensileStrength".equals(qName)) {
-						}
-						
-						// Read "<InitialCrackShearStiffness ...>"
-						else if ("InitialCrackShearStiffness".equals(qName)) {
-						}
-//XFEM <--
-						
-						// ***TAGS FOR CROSSSECTIONS DATA INPUT***
-						
-						// Read "<DegenerationList ...>"
-						else if ("DegenerationList".equals(qName)) {
-						}
-						
-						// Read "<Degeneration ...>"
-						else if ("Degeneration".equals(qName)) {
-							if (attributes.getValue("class").equals("PrescribedDegeneration")) {
-								PrescribedDegeneration pdg = new PrescribedDegeneration();
-								dg = pdg;
+						node.setNodeValues(Node.STATE_VARIABLE, dpv);
+					}
+
+					// Read "</NodeValues>"
+					else if ("NodeValues".equals(qName)) {
+					}
+
+					// Read "</Restraints>"
+					else if ("Restraints".equals(qName)) {
+						BooleanPointValues bpv = new BooleanPointValues();
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						int cont = stk.countTokens();
+						for (int i = 0; i < cont; i++) {
+							if (stk.nextToken().toLowerCase().equals("true")) {
+								bpv.addPointValue(true);
 							} else {
-								dg = new Degeneration();
-							}
-							dg.setOriginalLabel(attributes.getValue("label"));
-							dg.setLabel(attributes.getValue("label"));
-						}
-						
-						// Read "<DegenerationPoint ...>"
-						else if ("DegenerationPoint".equals(qName)) {
-							degenerationPoint = new MaterialPoint();
-							degenerationPoint.setLabel("MP-" + attributes.getValue("label"));
-							StringTokenizer stk = new StringTokenizer(attributes.getValue("SectionCoord"), " ");
-							degenerationPoint.setPoint(Double.parseDouble(stk.nextToken()), Double.parseDouble(stk.nextToken()));
-						}
-						
-						// Read "<PointConstitutiveModel ...>"
-						else if ("PointConstitutiveModel".equals(qName)) {
-						}
-						
-						// Read "<PointAnalysisModel ...>"
-						else if ("PointAnalysisModel".equals(qName)) {
-						}
-						
-						// Read "<PointMaterial ...>"
-						else if ("PointMaterial".equals(qName)) {
-						}
-						
-						// Read "<Area ...>"
-						else if ("Area".equals(qName)) {
-						}
-						
-						// Read "<Ix ...>"
-						else if ("Ix".equals(qName)) {
-						}
-						
-						// Read "<Iy ...>"
-						else if ("Iy".equals(qName)) {
-						}
-						
-						// Read "<Iz ...>"
-						else if ("Iz".equals(qName)) {
-						}
-						
-						// Read "<Height ...>"
-						else if ("Height".equals(qName)) {
-						}
-
-						//Read "<Thickness ...>"
-						else if ("Thickness".equals(qName)) {
-						}
-						
-						//Read "<CSMaterial ...>"
-						else if ("CSMaterial".equals(qName)) {
-						}
-						
-						// Read "<FormFactorY ...>"
-						else if ("FormFactorY".equals(qName)) {
-						}
-						
-						// Read "<FormFactorZ ...>"
-						else if ("FormFactorZ".equals(qName)) {
-						}
-						
-						// ***TAGS FOR ELEMENTS DATA INPUT***
-						
-						// Read "<ElementList ...>"
-						else if ("ElementList".equals(qName)) {
-						}
-						
-						// Read "<Element ...>"
-						else if ("Element".equals(qName)) {
-							if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.Q4")
-									 || attributes.getValue("class").equals("ParametricElement.Quadrilateral.AxiQ4")
-									 || attributes.getValue("class").equals("Q4")) {
-								if (model.getShape("Q4") == null) {
-									shp = new Q4();
-									model.add(shp);
-								}
-								elm = new Quadrilateral();
-								elm.setShape(model.getShape("Q4"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.RMCIQ4")
-									 || attributes.getValue("class").equals("RMCIQ4")) {
-								if (model.getShape("RMCIQ4") == null) {
-									shp = new RMCIQ4();
-									model.add(shp);
-								}
-								elm = new Quadrilateral();
-								elm.setShape(model.getShape("RMCIQ4"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.Q8")
-									 || attributes.getValue("class").equals("ParametricElement.Quadrilateral.AxiQ8")
-									 || attributes.getValue("class").equals("Q8")) {
-								if (model.getShape("Q8") == null) {
-									shp = new Q8();
-									model.add(shp);
-								}
-								elm = new Quadrilateral();
-								elm.setShape(model.getShape("Q8"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.RMCIQ8")
-									 || attributes.getValue("class").equals("RMCIQ8")) {
-								if (model.getShape("RMCIQ8") == null) {
-									shp = new RMCIQ8();
-									model.add(shp);
-								}
-								elm = new Quadrilateral();
-								elm.setShape(model.getShape("RMCIQ8"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.Q9")
-									 || attributes.getValue("class").equals("ParametricElement.Quadrilateral.AxiQ9")
-									 || attributes.getValue("class").equals("Q9")) {
-								if (model.getShape("Q9") == null) {
-									shp = new Q9();
-									model.add(shp);
-								}
-								elm = new Quadrilateral();
-								elm.setShape(model.getShape("Q9"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.RMCIQ9")
-									 || attributes.getValue("class").equals("RMCIQ9")) {
-								if (model.getShape("RMCIQ9") == null) {
-									shp = new RMCIQ9();
-									model.add(shp);
-								}
-								elm = new Quadrilateral();
-								elm.setShape(model.getShape("RMCIQ9"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.Q9H")
-									 || attributes.getValue("class").equals("Q9H")) {
-								if (model.getShape("Q9H") == null) {
-									shp = new Q9H();
-									model.add(shp);
-								}
-								elm = new Quadrilateral();
-								elm.setShape(model.getShape("Q9H"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.MZC")
-									 || attributes.getValue("class").equals("MZC")) {
-								if (model.getShape("MZC") == null) {
-									shp = new MZC();
-									model.add(shp);
-								}
-								elm = new Quadrilateral();
-								elm.setShape(model.getShape("MZC"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Quadrilateral.BFS")
-									 || attributes.getValue("class").equals("BFS")) {
-								if (model.getShape("BFS") == null) {
-									shp = new BFS();
-									model.add(shp);
-								}
-								elm = new Quadrilateral();
-								elm.setShape(model.getShape("BFS"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Triangular.T3")
-									 || attributes.getValue("class").equals("T3")) {
-								if (model.getShape("T3") == null) {
-									shp = new T3();
-									model.add(shp);
-								}
-								elm = new Triangular();
-								elm.setShape(model.getShape("T3"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Triangular.T6")
-									 || attributes.getValue("class").equals("T6")) {
-								if (model.getShape("T6") == null) {
-									shp = new T6();
-									model.add(shp);
-								}
-								elm = new Triangular();
-								elm.setShape(model.getShape("T6"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Triangular.RMCIT6")
-									 || attributes.getValue("class").equals("RMCIT6")) {
-								if (model.getShape("RMCIT6") == null) {
-									shp = new RMCIT6();
-									model.add(shp);
-								}
-								elm = new Triangular();
-								elm.setShape(model.getShape("RMCIT6"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Triangular.T10")
-									 || attributes.getValue("class").equals("T10")) {
-								if (model.getShape("T10") == null) {
-									shp = new T10();
-									model.add(shp);
-								}
-								elm = new Triangular();
-								elm.setShape(model.getShape("T10"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Triangular.CKZ")
-									 || attributes.getValue("class").equals("CKZ")) {
-								if (model.getShape("CKZ") == null) {
-									shp = new CKZ();
-									model.add(shp);
-								}
-								elm = new Triangular();
-								elm.setShape(model.getShape("CKZ"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Hexahedral.H8")
-									 || attributes.getValue("class").equals("H8")) {
-								if (model.getShape("H8") == null) {
-									shp = new H8();
-									model.add(shp);
-								}
-								elm = new Hexahedral();
-								elm.setShape(model.getShape("H8"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Hexahedral.H20")
-									 || attributes.getValue("class").equals("H20")) {
-								if (model.getShape("H20") == null) {
-									shp = new H20();
-									model.add(shp);
-								}
-								elm = new Hexahedral();
-								elm.setShape(model.getShape("H20"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Tetrahedral.Tetra4")
-									 || attributes.getValue("class").equals("Tetra4")) {
-								if (model.getShape("Tetra4") == null) {
-									shp = new Tetra4();
-									model.add(shp);
-								}
-								elm = new Tetrahedral();
-								elm.setShape(model.getShape("Tetra4"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Bar.L2")
-									 || attributes.getValue("class").equals("L2")) {
-								if (model.getShape("L2") == null) {
-									shp = new L2();
-									model.add(shp);
-								}
-								elm = new Bar();
-								elm.setShape(model.getShape("L2"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Bar.HermiteL2")
-									 || attributes.getValue("class").equals("HermiteL2")) {
-								if (model.getShape("HermiteL2") == null) {
-									shp = new HermiteL2();
-									model.add(shp);
-								}
-								elm = new Bar();
-								elm.setShape(model.getShape("HermiteL2"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Bar.L3")
-									 || attributes.getValue("class").equals("L3")) {
-								if (model.getShape("L3") == null) {
-									shp = new L3();
-									model.add(shp);
-								}
-								elm = new Bar();
-								elm.setShape(model.getShape("L3"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ParametricElement.Bar.L4")
-									 || attributes.getValue("class").equals("L4")) {
-								if (model.getShape("L4") == null) {
-									shp = new L4();
-									model.add(shp);
-								}
-								elm = new Bar();
-								elm.setShape(model.getShape("L4"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ThinPlateElement.MZC")
-									 || attributes.getValue("class").equals("MZC")) {
-								if (model.getShape("MZC") == null) {
-									shp = new MZC();
-									model.add(shp);
-								}
-								elm = new ThinPlateElement();
-								elm.setShape(model.getShape("MZC"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ThinPlateElement.BFS")
-									 || attributes.getValue("class").equals("BFS")) {
-								if (model.getShape("BFS") == null) {
-									shp = new BFS();
-									model.add(shp);
-								}
-								elm = new ThinPlateElement();
-								elm.setShape(model.getShape("BFS"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ThinPlateElement.CKZ")
-									 || attributes.getValue("class").equals("CKZ")) {
-								if (model.getShape("CKZ") == null) {
-									shp = new CKZ();
-									model.add(shp);
-								}
-								elm = new TriangularThinPlate();
-								elm.setShape(model.getShape("CKZ"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							else if (attributes.getValue("class").equals("ThinPlateElement.Cowper")
-									 || attributes.getValue("class").equals("Cowper")) {
-								if (model.getShape("Cowper") == null) {
-									shp = new Cowper();
-									model.add(shp);
-								}
-								elm = new TriangularThinPlate();
-								elm.setShape(model.getShape("Cowper"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-							
-							else if (attributes.getValue("class").equals("FrameElement")) {
-								if (model.getShape("LinearCubic1DCart") == null) {
-									shp = new LinearCubic1DCart();
-									model.add(shp);
-								}
-								elm = new FrameElement();
-								elm.setShape(model.getShape("LinearCubic1DCart"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}					
-//XFEM -->
-							else if (attributes.getValue("class").equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6")
-									 || attributes.getValue("class").equals("XFEMElementT6")) {
-								if (model.getShape("T6") == null) {
-									shp = new T6();
-									model.add(shp);
-								}
-								elm = new XFEMElementT6();
-								elm.setShape(model.getShape("T6"));
-								elm.setMyProblemDriver(model.getProblemDriver());
-							}
-//XFEM <--
-							elm.setLabel(attributes.getValue("label"));
-						}
-						
-						// Read "<Incidence ...>"
-						else if ("Incidence".equals(qName)) {
-						}
-						
-						// Read "<IntegrationOrder>"
-						else if ("IntegrationOrder".equals(qName)) {
-						}
-						
-						// Read "<ConstitutiveModel>"
-						else if ("ConstitutiveModel".equals(qName)) {
-						}
-						
-						// Read "<ElmDegenerations>"
-						else if ("ElmDegenerations".equals(qName)) {
-						}
-						
-						// Read "<AnalysisModel ...>"
-						else if ("AnalysisModel".equals(qName)) {
-						}
-						
-//XFEM -->				
-
-						//***TAGS FOR GEOMETRY_DESCRIPTION DATA INPUT***
-						
-						// Read "<GeometryDescription ...>"
-						else if ("GeometryDescription".equals(qName)) {
-						}
-						
-						//***TAGS FOR GEOMETRY_ENTITY_LIST DATA INPUT***
-						
-						// Read "<GeometryEntityList ...>"
-						else if("GeometryEntityList".equals(qName)){
-						}
-						
-						// Read "<GeometryEntity ...>"
-						else if("GeometryEntity".equals(qName)){
-						}
-						
-						// Read "<Vertex ...>"
-						else if("Vertex".equals(qName)){
-							if (attributes.getValue("class").equals("GeometryEntity.Vertex")
-									|| attributes.getValue("class").equals("Vertex")){
-								geoEntityVertex = new Vertex();
-								geoEntityVertex.setLabel(attributes.getValue("label"));
+								bpv.addPointValue(false);
 							}
 						}
-						
-						// Read "<Coords ...>"
-						else if("Coords".equals(qName)){
-							String x = attributes.getValue("X");
-							String y = attributes.getValue("Y");
-							geoEntityVertex.setCoordinates(Double.parseDouble(x),Double.parseDouble(y));
-						}
-						
-						// Read "<PiecewiseLinear ...>"
-						else if("PiecewiseLinear".equals(qName)){
-							if (attributes.getValue("class").equals("GeometryEntity.PiecewiseLinear")
-									|| attributes.getValue("class").equals("PiecewiseLinear")){
-								geoEntityLinear = new PiecewiseLinear();
-								geoEntityLinear.setLabel(attributes.getValue("label"));
-							}
-						}
-						
-						// Read "<Vertices ...>"
-						else if("Vertices".equals(qName)){
-						}
-						
-						// Read "<GeoDescription ...>"
-						else if("GeoDescription".equals(qName)){
-						}
-						
-						//***TAGS FOR ENRICHMENT_FUNCTION_LIST DATA INPUT***
-						
-						// Read "<EnrichmentFunctionList ...>"
-						else if("EnrichmentFunctionList".equals(qName)){
-						}
-						
-						// Read "<EnrichmentFunction ...>"
-						else if("EnrichmentFunction".equals(qName)){
-							if (attributes.getValue("class").equals("EnrichmentFunction.DiscontinuousFunction")
-									|| attributes.getValue("class").equals("DiscontinuousFunction")){
-								enrFunction = new DiscontinuousFunction();
-								(enrFunction).setLabel(attributes.getValue("label"));
-							}
-						}
-						
-						// Read "<EnrichedDofLabels ...>"
-						else if("EnrichedDofLabels".equals(qName)){
-							
-						}
-						
-						//***TAGS FOR ENRICHMENT_ITEM_LIST DATA INPUT***
-						
-						// Read "<EnrichmentItemList ...>"
-						else if("EnrichmentItemList".equals(qName)){
-						}
-						
-						// Read "<EnrichmentItem ...>"
-						else if("EnrichmentItem".equals(qName)){
-						}
-						
-						// Read "<CrackTip ...>"
-						else if("CrackTip".equals(qName)){
-							if (attributes.getValue("class").equals("EnrichmentItem.CrackTip")
-									|| attributes.getValue("class").equals("CrackTip")){
-								enrItem = new CrackTip();
-								(enrItem).setLabel(attributes.getValue("label"));
-							}
-						}
-						
-						// Read "<GEVertex ...>"
-						else if("GEVertex".equals(qName)){
-						}
-						
-						// Read "<CTEnrichFns ...>"
-						else if("CTEnrichFns".equals(qName)){
-						}
-						
-						// Read "<CrackInterior ...>"
-						else if("CrackInterior".equals(qName)){
-							if (attributes.getValue("class").equals("EnrichmentItem.CrackInterior")
-									|| attributes.getValue("class").equals("CrackInterior")){
-								enrItem = new CrackInterior();
-								(enrItem).setLabel(attributes.getValue("label"));
-							}
-						}
-						
-						// Read "<GELinear ...>"
-						else if("GELinear".equals(qName)){
-						}
-						
-						// Read "<Tips ...>"
-						else if("Tips".equals(qName)){
-						}
-						
-						// Read "<InteractedElm ...>"
-						else if("InteractedElm".equals(qName)){
-						}
-						
-						// Read "<CIEnrichFns ...>"
-						else if("CIEnrichFns".equals(qName)){
-						}
-						
-						// Read "<ConstModel ...>"
-						else if("ConstModel".equals(qName)){
-							if(attributes.getValue("class").equals("CrackingConstModel.CohesiveCrackConstModel")
-									|| attributes.getValue("class").equals("CohesiveCrackConstModel")){
-								nonLinearConstModel = new CohesiveCrackConstModel();
-							}
-						}
-						
-						//***TAGS FOR CRACK_GROWTH_DIRECTION_LAW DATA INPUT***
-						
-						// Read "<CrackGrowthDirectionLaw ...>"
-						else if("CrackGrowthDirectionLaw".equals(qName)){
-							if(attributes.getValue("class").equals("CrackGrowthDirectionLaw.NonLocalPrincipalStressDirection.GaussFunctionDirection")
-									|| attributes.getValue("class").equals("GaussFunctionDirection")){
-								dirLaw = new GaussFunctionDirection();
-							}
-							else if(attributes.getValue("class").equals("CrackGrowthDirectionLaw.NonLocalPrincipalStressDirection.BellShapedFunctionDirection")
-									|| attributes.getValue("class").equals("BellShapedFunctionDirection")){
-								dirLaw = new BellShapedFunctionDirection();
-							}
-						}
-						
-						// Read "<DeclineWeightedFunc ...>"
-						else if("DeclineWeightedFunc".equals(qName)){
-						}
-						
-						//***TAGS FOR CRACK_GROWTH_INCREMENT_LAW DATA INPUT***
-						
-						// Read "<CrackGrowthIncrementLaw ...>"
-						else if("CrackGrowthIncrementLaw".equals(qName)){
-							if(attributes.getValue("class").equals("CrackGrowthIncrementLaw.BoundaryElementIncrement")
-									|| attributes.getValue("class").equals("BoundaryElementIncrement")){
-								incLaw = new BoundaryElementIncrement();
-							}
-							else if(attributes.getValue("class").equals("CrackGrowthIncrementLaw.FixedIncrement")
-									|| attributes.getValue("class").equals("FixedIncrement")){
-								incLaw = new FixedIncrement();
-							}
-						}
-						
-						// Read "<Delta ...>"
-						else if("Delta".equals(qName)){
-						}
-						
-						//***TAGS FOR CRACK_PROPAGATION DATA INPUT***
-						
-						// Read "<CrackPropagation ...>"
-						else if("CrackPropagation".equals(qName)){
-							if(attributes.getValue("class").equals("PhenomenaDetector.CohesiveCrackPropagation")
-									|| attributes.getValue("class").equals("CohesiveCrackPropagation")){
-								crackPropagation = new CohesiveCrackPropagation();
-								
-							}
-						}
-						
-						//***TAGS FOR NON_LINEAR_CONSTITUTIVE_MODEL DATA INPUT***
-						
-						// Read "<NonLinearConstitutiveModel ...>"
-						else if("NonLinearConstitutiveModel".equals(qName)){
-							if(attributes.getValue("class").equals("CrackingConstModel.CohesiveCrackConstModel")
-									|| attributes.getValue("class").equals("CohesiveCrackConstModel")){
-								nonLinearConstModel = new CohesiveCrackConstModel();
-							}
-						}
-											
-//XFEM <--
-						
-						//***TAGS FOR LOADING DATA INPUT***
-						
-						// Read "<LoadingList>"
-						else if ("LoadingList".equals(qName)) {
-						}
-						
-						// Read "<Loading>"
-						else if ("Loading".equals(qName)) {
-							loading = new Loading();
-							loading.setLabel(attributes.getValue("label"));
-						}
-						
-						// Read "<NodeLoad>"
-						else if ("NodeLoad".equals(qName)) {
-							node = model.getNode(attributes.getValue("node"));
-						}
-						
-						// ***TAGS FOR LOADCOMBINATIONS DATA INPUT***
-						
-						// Read "<LoadCombinations ...>"
-						else if ("LoadCombinations".equals(qName)) {
-						}
-						
-						// Read "<LoadCombination ...>"
-						else if ("LoadCombination".equals(qName)) {
-							loadComb = new LoadCombination();
-							loadComb.setLabel(attributes.getValue("label"));
-						}
-						
-						// Read "<LoadCase ...>"
-						else if ("LoadCase".equals(qName)) {
-							loadCas = new LoadCase();
-							loadCas.setLabel(attributes.getValue("loading"));
-							loadCas.setIsIncremental(Boolean.parseBoolean(attributes.getValue("inc")));
-							loadCas.setFactor(Double.parseDouble(attributes.getValue("factor")));
-						}
+						node.setNodeValues(Node.RESTRAINTS, bpv);
 					}
-					// END OF START ELEMENT*********************************************
 
-					// ALL IFs OF THIS METHOD ARE ACTIVATED WHEN THE PARSER FIND THE
-					// SPECIFIC END TAG </qname...>
-					@Override
-					public void endElement(String uri, String localName,
-							String qName) {
-					    	
-						if ("Insane".equals(qName)) {
+					// Read "</PreDisplacements>"
+					else if ("PreDisplacements".equals(qName)) {
+						DoublePointValues dpv = new DoublePointValues();
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						int cont = stk.countTokens();
+						for (int i = 0; i < cont; i++) {
+							dpv.setPointValueAsDouble(i, Double.parseDouble(stk.nextToken()));
 						}
-						
-						// ***TAGS FOR SOLUTION DATA INPUT***
-						
-						// Read "</Solution>"
-						else if ("Solution".equals(qName)) {
-						}
-						
-						// Read "</NumMaxSteps>"
-						else if ("NumMaxSteps".equals(qName)) {
-							((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(content.toString().trim()));
-						}
-						
-						// Read "</FinalLoadFactor>"
-						else if ("FinalLoadFactor".equals(qName)) {
-							((EquilibriumPath) solution).getStep().setLoadFactorTotal(Double.parseDouble(content.toString()));
-						}
-						
-						// Read "</ChangeLoadFactor>"
-						else if ("ChangeLoadFactor".equals(qName)) {
-							((EquilibriumPath) solution).setChangeLoadFactor(Double.parseDouble(content.toString()));
-						}
-						
-						// Read "</ChangeTolerance>"
-						else if ("ChangeTolerance".equals(qName)) {
-							((EquilibriumPath) solution).setChangeTolerance(Double.parseDouble(content.toString()));
-						}
-						
-						// Read "</ChangeNumMaxIterations>"
-						else if ("ChangeNumMaxIterations".equals(qName)) {
-							((EquilibriumPath) solution).setChangeNumMaxIterations(Integer.parseInt(content.toString().trim()));
-						}
-						
-						// Read "</Step>"
-						else if ("Step".equals(qName)) {
-							((EquilibriumPath) solution).setStep(step);
-						}
-						
-						// Read "</NumMaxIterations>"
-						else if ("NumMaxIterations".equals(qName)) {
-							step.setNumMaxIterations(Integer.parseInt(content.toString().trim()));
-						}
-						
-						// Read "</Tolerance>"
-						else if ("Tolerance".equals(qName)) {
-							step.setTolerance(Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</ConvergenceType>"
-						else if ("ConvergenceType".equals(qName)) {
-							step.setConvType(Byte.parseByte(content.toString().trim()));
-						}
-						
-						// Read "</DisplacementMax>"
-						else if ("DisplacementMax".equals(qName)) {
-							((OrthogonalResidueStandardNewtonRapson) step).setDXmax(Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</IterativeStrategyList>"
-						else if ("IterativeStrategyList".equals(qName)) {
-							isVector = new IterativeStrategy[isList.size()];
-							for (int i = 0; i < isList.size(); i++) {
-								isVector[i] = isList.get(i);
-							}
-							((EquilibriumPath) solution).setIterativeStrategy(isVector);
-						}
-						
-						// Read "</IterativeStrategy>"
-						else if ("IterativeStrategy".equals(qName)) {
-						}
-						
-						// Read "</NodeControl>"
-						else if ("NodeControl".equals(qName)) {
-							((DisplacementControl) is).setNodeControl(content.toString().trim());
-						}
-						
-						// Read "</DirectionControl>"
-						else if ("DirectionControl".equals(qName)) {
-							((DisplacementControl) is).setDirectionControl(Integer.parseInt(content.toString().trim()));
-						}
-						
-						// ***TAGS FOR MODEL DATA INPUT***
-						
-						// Read "</Model>"
-						else if ("Model".equals(qName)) {
-						}
-						
-						// Read "</ProblemDriver>"
-						else if ("ProblemDriver".equals(qName)) {
-							if (content.toString().trim().equals("ParametricPhysicallyNonLinearSolidMech")) {
-								probDriver = new ParametricPhysicallyNonLinearSolidMech();
-							}
-							else if (content.toString().trim().equals("ReissnerMindlinThinPlate")) {
-								probDriver = new ReissnerMindlinThinPlate();
-							}
-							else if (content.toString().trim().equals("RMThinPlateSubstituteShearStrain")) {
-								probDriver = new RMThinPlateSubstituteShearStrain();
-							}
-							else if (content.toString().trim().equals("MZCProblemDriver")) {
-								probDriver = new MZCProblemDriver();
-							}
-							else if (content.toString().trim().equals("BFSProblemDriver")) {
-								probDriver = new BFSProblemDriver();
-							}
-							else if (content.toString().trim().equals("CKZProblemDriver")) {
-								probDriver = new CKZProblemDriver();
-							}
-							else if (content.toString().trim().equals("CowperProblemDriver")) {
-								probDriver = new CowperProblemDriver();
-							}
-							else if (content.toString().trim().equals("FrameProblemDriver")) {
-								probDriver = new FrameProblemDriver();
-							}
-							else if (content.toString().trim().equals("GeometricallyNonLinearSolidMech")) {
-								probDriver = new GeometricallyNonLinearSolidMech();
-							}
-							
-//XFEM -->
-							else if (content.toString().trim().equals("CohesiveCrackProblemDriver")) {
-								probDriver = new CohesiveCrackProblemDriver();
-							}
-//XFEM <--
-							
-							model.setProblemDriver(probDriver);
-						}
-						
-						// Read "</GlobalAnalysisModel>"
-						else if ("GlobalAnalysisModel".equals(qName)) {
-							if (content.toString().trim().equals("ReissnerMindlinPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new ReissnerMindlinPlate();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("Axisymmetric")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new Axisymmetric();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("Line_1D")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new Line_1D();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("Line_2D")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new Line_2D();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("Line_3D")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new Line_3D();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("Heterosis")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new Heterosis();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("MZCKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new MZCKirchhoffPlate();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("BFSKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new BFSKirchhoffPlate();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("CKZKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new CKZKirchhoffPlate();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("CowperKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new CowperKirchhoffPlate();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("HCTKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new HCTKirchhoffPlate();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("VeubekeKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new VeubekeKirchhoffPlate();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("TimoshenkoSpaceFrame")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new TimoSpaceFrame();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("EulerSpaceFrame")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new EulerSpaceFrame();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("PolarPlaneStrain")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new PolarPlaneStrain();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("PolarPlaneStress")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new PolarPlaneStress();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("PlaneStrain")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new PlaneStrain();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("PlaneStress")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new PlaneStress();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("PlaneTruss")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new PlaneTruss();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("Beam")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new Beam();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("Grid")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new Grid();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("PlaneFrame")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new PlaneFrame();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("SpaceTruss")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new SpaceTruss();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("SpaceFrame")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new SpaceFrame();
-									model.add(globAnl);
-								}
-							}
-							else if (content.toString().trim().equals("Solid")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									globAnl = new Solid();
-									model.add(globAnl);
-								}
-							}
-							globAnl = model.getAnalysisModel(content.toString().trim());
-							model.setGlobalAnalysisModel(globAnl);
-						}
-						
-						// ***TAGS FOR NODES DATA INPUT***
-												
-						// Read "</NodeList>"
-						else if ("NodeList".equals(qName)) {
-						}
-						
-						// Read "</Node>"
-						else if ("Node".equals(qName)) {
-							model.add(node);						
-//XFEM -->							
-							if(model instanceof XFemModel){
-								HashMap<String,Object> xfemNodeValues = new HashMap<String,Object>();
-								xfemNodeValues.put("ELEMENTS_THAT_I_BELONG_TO", new ArrayList<XFEMElement>());
-								xfemNodeValues.put("ENRICHMENT_ITEM_LIST_OF_NODE", new ArrayList<EnrichmentItem>());
-								xfemNodeValues.put("IS_ENRICHED", false);
-								xfemNodeValues.put("IS_UPDATED", false);
-								node.setNodeValues("XFEM_NODE_VALUES", xfemNodeValues);
-							}
-//XFEM <--
-						}
-						
-						// Read "</Coord>"
-						else if ("Coord".equals(qName)) {
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							coord.x = Double.parseDouble(stk.nextToken());
-							coord.y = Double.parseDouble(stk.nextToken());
-							if (stk.hasMoreTokens()) {
-								coord.z = Double.parseDouble(stk.nextToken());
-							}
-							node.setPoint(coord);
-						}
-						
-						// Read "</DOFLabels>"
-						else if ("DOFLabels".equals(qName)) {
+						node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+					}
 
-							StringPointValues spv = new StringPointValues();
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							int cont = stk.countTokens();
-							for (int i = 0; i < cont; i++) {
-								String s = stk.nextToken();
-								spv.addPointValue(s);
-							}
-							node.setNodeValues(Node.DOF_LABELS, spv);
+					// Read "</Coefficients>"
+					else if ("Coefficients".equals(qName)) {
+						DoublePointValues dpv = new DoublePointValues();
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						int cont = stk.countTokens();
+						for (int i = 0; i < cont; i++) {
+							dpv.setPointValueAsDouble(i, Double.parseDouble(stk.nextToken()));
+						}
+						node.setNodeValues(Node.COEFFICIENTS_C, dpv);
+					}
 
-						}
-						
-						// Read "</Displacements>"
-						else if ("Displacements".equals(qName)) {
-							DoublePointValues dpv = new DoublePointValues();
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							int cont = stk.countTokens();
-							for (int i = 0; i < cont; i++) {
-								String s = stk.nextToken();
-								dpv.addPointValue(s);
+					// ***TAGS FOR MATERIALS DATA INPUT***
+
+					// Read "</MaterialList>"
+					else if ("MaterialList".equals(qName)) {
+					}
+
+					// Read "</Material>"
+					else if ("Material".equals(qName)) {
+						model.add(mat);
+					}
+
+					// Read "</Elasticity>"
+					else if ("Elasticity".equals(qName)) {
+						mat.setMaterialValues("ELASTICITY", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Elasticity2>"
+					else if ("Elasticity2".equals(qName)) {
+						mat.setMaterialValues("ELASTICITY2", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Elasticity11>"
+					else if ("Elasticity11".equals(qName)) {
+						mat.setMaterialValues("ELASTICITY11", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Elasticity22>"
+					else if ("Elasticity22".equals(qName)) {
+						mat.setMaterialValues("ELASTICITY22", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Elasticity33>"
+					else if ("Elasticity33".equals(qName)) {
+						mat.setMaterialValues("ELASTICITY33", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Poisson>"
+					else if ("Poisson".equals(qName)) {
+						mat.setMaterialValues("POISSON", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Poisson12>"
+					else if ("Poisson12".equals(qName)) {
+						mat.setMaterialValues("POISSON12", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Poisson13>"
+					else if ("Poisson13".equals(qName)) {
+						mat.setMaterialValues("POISSON13", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Poisson23>"
+					else if ("Poisson23".equals(qName)) {
+						mat.setMaterialValues("POISSON23", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</ThermalCoeff>"
+					else if ("ThermalCoeff".equals(qName)) {
+						mat.setMaterialValues("THERMAL_COEFF", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Ec0>"
+					else if ("Ec0".equals(qName)) {
+						mat.setMaterialValues("Ec0", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Ecm>"
+					else if ("Ecm".equals(qName)) {
+						mat.setMaterialValues("Ecm", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Fcm>"
+					else if ("Fcm".equals(qName)) {
+						mat.setMaterialValues("Fcm", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Dc1>"
+					else if ("Dc1".equals(qName)) {
+						mat.setMaterialValues("Dc1", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Dcu>"
+					else if ("Dcu".equals(qName)) {
+						mat.setMaterialValues("Dcu", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</ShearModulus>"
+					else if ("ShearModulus".equals(qName)) {
+						mat.setMaterialValues("SHEAR_MODULUS", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</ShearFactor>"
+					else if ("ShearFactor".equals(qName)) {
+						mat.setMaterialValues("SHEAR_FACTOR", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Yielding>"
+					else if ("Yielding".equals(qName)) {
+						mat.setMaterialValues("YIELDING", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</HardeningModulus>"
+					else if ("HardeningModulus".equals(qName)) {
+						mat.setMaterialValues("HARDENING_MODULUS", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Fck>"
+					else if ("Fck".equals(qName)) {
+						mat.setMaterialValues("Fck", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Fc>"
+					else if ("Fc".equals(qName)) {
+						mat.setMaterialValues("Fc", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Ft>"
+					else if ("Ft".equals(qName)) {
+						mat.setMaterialValues("Ft", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</ec>"
+					else if ("ec".equals(qName)) {
+						mat.setMaterialValues("ec", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</et>"
+					else if ("et".equals(qName)) {
+						mat.setMaterialValues("et", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</E0>"
+					else if ("E0".equals(qName)) {
+						mat.setMaterialValues("E0", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Alpha>"
+					else if ("Alpha".equals(qName)) {
+						mat.setMaterialValues("ALPHA", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</Eta>"
+					else if ("Eta".equals(qName)) {
+						mat.setMaterialValues("ETA", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</LengthBending>"
+					else if ("LengthBending".equals(qName)) {
+						mat.setMaterialValues("LENGTH_BENDING", Double.parseDouble(content.toString().trim()));
+					}
+
+					// Read "</LengthTorsion>"
+					else if ("LengthTorsion".equals(qName)) {
+						mat.setMaterialValues("LENGTH_TORSION", Double.parseDouble(content.toString().trim()));
+					}
+
+//					XFEM -->
+					// Read "</FractureEnergy>"
+					else if ("FractureEnergy".equals(qName)) {
+						mat.setMaterialValues("FRACTURE_ENERGY", Double.parseDouble(content.toString()));
+					}
+
+					// Read "</TensileStrength>"
+					else if ("TensileStrength".equals(qName)) {
+						mat.setMaterialValues("TENSILE_STRENGTH", Double.parseDouble(content.toString()));
+					}
+
+					// Read "</InitialCrackShearStiffness>"
+					else if ("InitialCrackShearStiffness".equals(qName)) {
+						mat.setMaterialValues("INITIAL_CRACK_SHEAR_STIFFNESS", Double.parseDouble(content.toString()));
+					}
+//					XFEM <--
+
+					// ***TAGS FOR DEGENERATIONS DATA INPUT***
+
+					// Read "</DegenerationList>"
+					else if ("DegenerationList".equals(qName)) {
+					}
+
+					// Read "</Degeneration>"
+					else if ("Degeneration".equals(qName)) {
+						model.add(dg);
+					}
+
+					// Read "</DegenerationPoint>"
+					else if ("DegenerationPoint".equals(qName)) {
+						dg.add(degenerationPoint);
+					}
+
+					// Read "</PointConstitutiveModel>"
+					else if ("PointConstitutiveModel".equals(qName)) {
+						if (content.toString().trim().equals("LinearElasticConstModel")) {
+							if (model.getConstitutiveModel(content.toString().trim()) == null) {
+								cm = new LinearElasticConstModel();
+								model.add(cm);
 							}
-							node.setNodeValues(Node.STATE_VARIABLE, dpv);
 						}
-						
-						// Read "</NodeValues>"
-						else if ("NodeValues".equals(qName)) {
-						}
-						
-						// Read "</Restraints>"
-						else if ("Restraints".equals(qName)) {
-							BooleanPointValues bpv = new BooleanPointValues();
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							int cont = stk.countTokens();
-							for (int i = 0; i < cont; i++) {
-								if (stk.nextToken().toLowerCase().equals("true")) {
-									bpv.addPointValue(true);
-								} else {
-									bpv.addPointValue(false);
-								}
+						else if (content.toString().trim().equals("OnePointConstModel")) {
+							if (model.getConstitutiveModel(content.toString().trim()) == null) {
+								cm = new OnePointConstModel();
+								model.add(cm);
 							}
-							node.setNodeValues(Node.RESTRAINTS, bpv);
 						}
-						
-						// Read "</PreDisplacements>"
-						else if ("PreDisplacements".equals(qName)) {
-							DoublePointValues dpv = new DoublePointValues();
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							int cont = stk.countTokens();
-							for (int i = 0; i < cont; i++) {
-								dpv.setPointValueAsDouble(i, Double.parseDouble(stk.nextToken()));
+						else if (content.toString().trim().equals("VonMisesConstModel")) {
+							if (model.getConstitutiveModel(content.toString().trim()) == null) {
+								cm = new VonMisesConstModel();
+								model.add(cm);
 							}
-							node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
 						}
-						
-						// Read "</Coefficients>"
-						else if ("Coefficients".equals(qName)) {
-							DoublePointValues dpv = new DoublePointValues();
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							int cont = stk.countTokens();
-							for (int i = 0; i < cont; i++) {
-								dpv.setPointValueAsDouble(i, Double.parseDouble(stk.nextToken()));
+						degenerationPoint.setCm(model.getConstitutiveModel(content.toString().trim()));
+					}
+
+					// Read "</PointAnalysisModel>"
+					else if ("PointAnalysisModel".equals(qName)) {
+						if (content.toString().trim().equals("TimoshenkoPoint")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								cpm = new TimoPoint();
+								model.add(cpm);
 							}
-							node.setNodeValues(Node.COEFFICIENTS_C, dpv);
 						}
-						
-						// ***TAGS FOR MATERIALS DATA INPUT***
-						
-						// Read "</MaterialList>"
-						else if ("MaterialList".equals(qName)) {
-						}
-						
-						// Read "</Material>"
-						else if ("Material".equals(qName)) {
-							model.add(mat);
-						}
-						
-						// Read "</Elasticity>"
-						else if ("Elasticity".equals(qName)) {
-							mat.setMaterialValues("ELASTICITY", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Elasticity2>"
-						else if ("Elasticity2".equals(qName)) {
-							mat.setMaterialValues("ELASTICITY2", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Elasticity11>"
-						else if ("Elasticity11".equals(qName)) {
-							mat.setMaterialValues("ELASTICITY11", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Elasticity22>"
-						else if ("Elasticity22".equals(qName)) {
-							mat.setMaterialValues("ELASTICITY22", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Elasticity33>"
-						else if ("Elasticity33".equals(qName)) {
-							mat.setMaterialValues("ELASTICITY33", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Poisson>"
-						else if ("Poisson".equals(qName)) {
-							mat.setMaterialValues("POISSON", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Poisson12>"
-						else if ("Poisson12".equals(qName)) {
-							mat.setMaterialValues("POISSON12", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Poisson13>"
-						else if ("Poisson13".equals(qName)) {
-							mat.setMaterialValues("POISSON13", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Poisson23>"
-						else if ("Poisson23".equals(qName)) {
-							mat.setMaterialValues("POISSON23", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</ThermalCoeff>"
-						else if ("ThermalCoeff".equals(qName)) {
-							mat.setMaterialValues("THERMAL_COEFF", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Ec0>"
-						else if ("Ec0".equals(qName)) {
-							mat.setMaterialValues("Ec0", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Ecm>"
-						else if ("Ecm".equals(qName)) {
-							mat.setMaterialValues("Ecm", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Fcm>"
-						else if ("Fcm".equals(qName)) {
-							mat.setMaterialValues("Fcm", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Dc1>"
-						else if ("Dc1".equals(qName)) {
-							mat.setMaterialValues("Dc1", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Dcu>"
-						else if ("Dcu".equals(qName)) {
-							mat.setMaterialValues("Dcu", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</ShearModulus>"
-						else if ("ShearModulus".equals(qName)) {
-							mat.setMaterialValues("SHEAR_MODULUS", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</ShearFactor>"
-						else if ("ShearFactor".equals(qName)) {
-							mat.setMaterialValues("SHEAR_FACTOR", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Yielding>"
-						else if ("Yielding".equals(qName)) {
-							mat.setMaterialValues("YIELDING", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</HardeningModulus>"
-						else if ("HardeningModulus".equals(qName)) {
-							mat.setMaterialValues("HARDENING_MODULUS", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Fck>"
-						else if ("Fck".equals(qName)) {
-							mat.setMaterialValues("Fck", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Fc>"
-						else if ("Fc".equals(qName)) {
-							mat.setMaterialValues("Fc", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Ft>"
-						else if ("Ft".equals(qName)) {
-							mat.setMaterialValues("Ft", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</ec>"
-						else if ("ec".equals(qName)) {
-							mat.setMaterialValues("ec", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</et>"
-						else if ("et".equals(qName)) {
-							mat.setMaterialValues("et", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</E0>"
-						else if ("E0".equals(qName)) {
-							mat.setMaterialValues("E0", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Alpha>"
-						else if ("Alpha".equals(qName)) {
-							mat.setMaterialValues("ALPHA", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</Eta>"
-						else if ("Eta".equals(qName)) {
-							mat.setMaterialValues("ETA", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</LengthBending>"
-						else if ("LengthBending".equals(qName)) {
-							mat.setMaterialValues("LENGTH_BENDING", Double.parseDouble(content.toString().trim()));
-						}
-						
-						// Read "</LengthTorsion>"
-						else if ("LengthTorsion".equals(qName)) {
-							mat.setMaterialValues("LENGTH_TORSION", Double.parseDouble(content.toString().trim()));
-						}
-						
-//XFEM -->
-						// Read "</FractureEnergy>"
-						else if ("FractureEnergy".equals(qName)) {
-							mat.setMaterialValues("FRACTURE_ENERGY", Double.parseDouble(content.toString()));
-						}
-						
-						// Read "</TensileStrength>"
-						else if ("TensileStrength".equals(qName)) {
-							mat.setMaterialValues("TENSILE_STRENGTH", Double.parseDouble(content.toString()));
-						}
-						
-						// Read "</InitialCrackShearStiffness>"
-						else if ("InitialCrackShearStiffness".equals(qName)) {
-							mat.setMaterialValues("INITIAL_CRACK_SHEAR_STIFFNESS", Double.parseDouble(content.toString()));
-						}
-//XFEM <--
-						
-						// ***TAGS FOR DEGENERATIONS DATA INPUT***
-						
-						// Read "</DegenerationList>"
-						else if ("DegenerationList".equals(qName)) {
-						}
-						
-						// Read "</Degeneration>"
-						else if ("Degeneration".equals(qName)) {
-							model.add(dg);
-						}
-												
-						// Read "</DegenerationPoint>"
-						else if ("DegenerationPoint".equals(qName)) {
-							dg.add(degenerationPoint);
-						}
-						
-						// Read "</PointConstitutiveModel>"
-						else if ("PointConstitutiveModel".equals(qName)) {
-							if (content.toString().trim().equals("LinearElasticConstModel")) {
-								if (model.getConstitutiveModel(content.toString().trim()) == null) {
-									cm = new LinearElasticConstModel();
-									model.add(cm);
-								}
+						else if (content.toString().trim().equals("EulerPoint")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								cpm = new EulerPoint();
+								model.add(cpm);
 							}
-							else if (content.toString().trim().equals("OnePointConstModel")) {
-								if (model.getConstitutiveModel(content.toString().trim()) == null) {
-									cm = new OnePointConstModel();
-									model.add(cm);
-								}
-							}
-							else if (content.toString().trim().equals("VonMisesConstModel")) {
-								if (model.getConstitutiveModel(content.toString().trim()) == null) {
-									cm = new VonMisesConstModel();
-									model.add(cm);
-								}
-							}
-							degenerationPoint.setCm(model.getConstitutiveModel(content.toString().trim()));
 						}
-						
-						// Read "</PointAnalysisModel>"
-						else if ("PointAnalysisModel".equals(qName)) {
-							if (content.toString().trim().equals("TimoshenkoPoint")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									cpm = new TimoPoint();
-									model.add(cpm);
-								}
+						else if (content.toString().trim().equals("PlaneStressPoint")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								cpm = new PlaneStressPoint();
+								model.add(cpm);
 							}
-							else if (content.toString().trim().equals("EulerPoint")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									cpm = new EulerPoint();
-									model.add(cpm);
-								}
-							}
-							else if (content.toString().trim().equals("PlaneStressPoint")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									cpm = new PlaneStressPoint();
-									model.add(cpm);
-								}
-							}
+						}
 //						else if (content.toString().trim().equals("PlaneStrainPoint")) {
-//							if (model.getAnalysisModel(content.toString().trim()) == null) {
-//								cpm = new PlaneStrainPoint();
-//								model.add(cpm);
-//							}
+//						if (model.getAnalysisModel(content.toString().trim()) == null) {
+//						cpm = new PlaneStrainPoint();
+//						model.add(cpm);
 //						}
-							else if (content.toString().trim().equals("PolarPlaneStressPoint")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									cpm = new PolarPlaneStressPoint();
-									model.add(cpm);
-								}
-							}
-							else if (content.toString().trim().equals("ReissnerMindlinPlatePoint")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									cpm = new ReissnerMindlinPlatePoint();
-									model.add(cpm);
-								}
-							}
-							else if (content.toString().trim().equals("KirchhoffPlatePoint")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									cpm = new KirchhoffPlatePoint();
-									model.add(cpm);
-								}
-							}
-							degenerationPoint.setContinuousPointModel(model.getContinuousPointModel(content.toString().trim()));
-						}
-						
-						// Read "</PointMaterial>"
-						else if ("PointMaterial".equals(qName)) {
-						    	degenerationPoint.setMaterial(model.getMaterial(content.toString().trim()));
-						}
-						
-						// Read "</Area>"
-						else if ("Area".equals(qName)) {
-							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setArea(Double.parseDouble(content.toString().trim()));
-							} else {
-								StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-								double dy = Double.parseDouble(stk.nextToken());
-								double dz = Double.parseDouble(stk.nextToken());
-								area = new IVolume(dy, dz);
-								degenerationPoint.setVolume(area);
+//						}
+						else if (content.toString().trim().equals("PolarPlaneStressPoint")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								cpm = new PolarPlaneStressPoint();
+								model.add(cpm);
 							}
 						}
-						
-						// Read "</Ix ...>"
-						else if ("Ix".equals(qName)) {
-							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setIx(Double.parseDouble(content.toString().trim()));
+						else if (content.toString().trim().equals("ReissnerMindlinPlatePoint")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								cpm = new ReissnerMindlinPlatePoint();
+								model.add(cpm);
 							}
 						}
-						
-						// Read "</Iy ...>"
-						else if ("Iy".equals(qName)) {
-							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setIy(Double.parseDouble(content.toString().trim()));
+						else if (content.toString().trim().equals("KirchhoffPlatePoint")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								cpm = new KirchhoffPlatePoint();
+								model.add(cpm);
 							}
 						}
-						
-						// Read "</Iz ...>"
-						else if ("Iz".equals(qName)) {
-							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setIz(Double.parseDouble(content.toString().trim()));
-							}
-						}
-						
-						// Read "</Height ...>"
-						else if ("Height".equals(qName)) {
-							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setHeight(Double.parseDouble(content.toString().trim()));
-							}
-						}
-						
-						// Read "</FormFactorY ...>"
-						else if ("FormFactorY".equals(qName)) {
-							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(content.toString().trim()));
-							}
-						}
-						
-						//Read "</FormFactorZ ...>"
-						else if ("FormFactorZ".equals(qName)) {
-							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(content.toString().trim()));
-							}
-						}
-						
-						// Read "</Thickness ...>"
-						else if ("Thickness".equals(qName)) {
-							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setThickness(Double.parseDouble(content.toString().trim()));
-							}
-						}
-						
-						// Read "</CSMaterial ...>"
-						else if ("CSMaterial".equals(qName)) {
-							if (dg instanceof PrescribedDegeneration) {
-								((PrescribedDegeneration) dg).setMaterial(model.getMaterial(content.toString().trim()));
-							}
-						}
-						
-						// ***TAGS FOR ELEMENTS DATA INPUT***
-												
-						// Read "</ElementList>"
-						else if ("ElementList".equals(qName)) {
-						}
-						
-						// Read "</Element>"
-						else if ("Element".equals(qName)) {
-							model.add(elm);
-						}
-						
-						// Read "</Incidence>"
-						else if ("Incidence".equals(qName)) {
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							while (stk.hasMoreTokens()) {
-								elm.addNode(model.getNode(stk.nextToken()));
-							}
-						}
-						
-						// Read "</IntegrationOrder>"
-						else if ("IntegrationOrder".equals(qName)) {
-							if (model.getIntegrationOrder(content.toString().trim()) == null) {
-								StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-								intOr = new IntegrationOrder((int) (Double.parseDouble(stk.nextToken())), (int) (Double.parseDouble(stk.nextToken())), (int) (Double.parseDouble(stk.nextToken())));
-								model.add(intOr);
-
-							}
-							((ParametricElement) elm).setIntegrationOrder(model.getIntegrationOrder(content.toString().trim()));
-						}
-						
-						// Read "<ConstitutiveModel>"
-						else if ("ConstitutiveModel".equals(qName)) {
-							if (content.toString().trim().equals("LinearElasticConstModel")) {
-								if (model.getConstitutiveModel(content.toString().trim()) == null) {
-									cm = new LinearElasticConstModel();
-									model.add(cm);
-								}
-							}
-							else if (content.toString().trim().equals("VonMisesConstModel")) {
-								if (model.getConstitutiveModel(content.toString().trim()) == null) {
-									cm = new VonMisesConstModel();
-									model.add(cm);
-								}
-							}
-							else if (content.toString().trim().equals("PolarVonMisesConstModel")) {
-								if (model.getConstitutiveModel(content.toString().trim()) == null) {
-									cm = new PolarVonMisesConstModel();
-									model.add(cm);
-								}
-							}
-							cm = model.getConstitutiveModel(content.toString().trim());
-							elm.setConstitutiveModel(cm);
-						}
-						
-						// Read "</ElmDegenerations>"
-						else if ("ElmDegenerations".equals(qName)) {
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							while (stk.hasMoreTokens()) {
-								elm.addDegeneration(model.getDegeneration(stk.nextToken()));
-							}
-						}
-						
-						// Read "</AnalysisModel>"
-						else if ("AnalysisModel".equals(qName)) {
-							if (content.toString().trim().equals("TimoshenkoSpaceFrame")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new TimoSpaceFrame();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("EulerSpaceFrame")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new EulerSpaceFrame();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("Axisymmetric")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new Axisymmetric();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("PlaneStress")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new PlaneStress();
-									model.add(anl);
-								}
-							}
-
-							else if (content.toString().trim().equals("PlaneStrain")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new PlaneStrain();
-									model.add(anl);
-								}
-							}
-
-							else if (content.toString().trim().equals("ReissnerMindlinPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new ReissnerMindlinPlate();
-									model.add(anl);
-								}
-							}
-
-							else if (content.toString().trim().equals("Heterosis")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new Heterosis();
-									model.add(anl);
-								}
-							}
-
-							else if (content.toString().trim().equals("MZCKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new MZCKirchhoffPlate();
-									model.add(anl);
-								}
-							}
-
-							else if (content.toString().trim().equals("BFSKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new BFSKirchhoffPlate();
-									model.add(anl);
-								}
-							}
-
-							else if (content.toString().trim().equals("CKZKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new CKZKirchhoffPlate();
-									model.add(anl);
-								}
-							}
-
-							else if (content.toString().trim().equals("CowperKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new CowperKirchhoffPlate();
-									model.add(anl);
-								}
-							}
-
-							else if (content.toString().trim().equals("HCTKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new HCTKirchhoffPlate();
-									model.add(anl);
-								}
-							}
-
-							else if (content.toString().trim().equals("VeubekeKirchhoffPlate")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new VeubekeKirchhoffPlate();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("PolarPlaneStrain")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new PolarPlaneStrain();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("PolarPlaneStress")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new PolarPlaneStress();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("PlaneTruss")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new PlaneTruss();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("Beam")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new Beam();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("Grid")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new Grid();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("PlaneFrame")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new PlaneFrame();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("SpaceTruss")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new SpaceTruss();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("SpaceFrame")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new SpaceFrame();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("Solid")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new Solid();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("Line_1D")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new Line_1D();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("Line_2D")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new Line_2D();
-									model.add(anl);
-								}
-							}
-							else if (content.toString().trim().equals("Line_3D")) {
-								if (model.getAnalysisModel(content.toString().trim()) == null) {
-									anl = new Line_3D();
-									model.add(anl);
-								}
-							}
-							elm.setAnalysisModel(model.getAnalysisModel(content.toString().trim()));
-						}
-						
-//XFEM -->			
-						
-						//***TAGS FOR GEOMETRY_DESCRIPTION DATA INPUT***
-						
-						// Read "<GeometryDescription ...>"
-						else if ("GeometryDescription".equals(qName)) {
-							if(content.toString().equals("StandardDescription")){
-								geoDescription = new StandardDescription();
-							}
-							else if(content.toString().equals("LevelSetDescription")){
-								geoDescription = new LevelSetDescription();
-							}
-							((XFemModel)model).setGeoDescription(geoDescription);
-						}
-						
-						//***TAGS FOR GEOMETRY_ENTITY_LIST DATA INPUT***
-						
-						// Read "<GeometryEntityList ...>"
-						else if("GeometryEntityList".equals(qName)){
-						}
-						
-						// Read "<GeometryEntity ...>"
-						else if("GeometryEntity".equals(qName)){
-						}
-						
-						// Read "<Vertex ...>"
-						else if("Vertex".equals(qName)){
-							((XFemModel)model).setGeoEntity(geoEntityVertex);
-						}
-						
-						// Read "<Coords ...>"
-						else if("Coords".equals(qName)){
-						}
-						
-						// Read "<PiecewiseLinear ...>"
-						else if("PiecewiseLinear".equals(qName)){
-							((XFemModel)model).setGeoEntity(geoEntityLinear);
-						}
-						
-						// Read "<Vertices ...>"
-						else if("Vertices".equals(qName)){
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							while (stk.hasMoreTokens()) {
-								geoEntityLinear.setVertex((Vertex)((XFemModel)model).getGeoEntity(stk.nextToken()));	
-							}
-						}
-						
-						// Read "<GeoDescription ...>"
-						else if("GeoDescription".equals(qName)){
-							if(content.toString().equals(((XFemModel)model).getGeoDescriptionName())){
-								geoEntityLinear.setMyGeoDescription(((XFemModel)model).getGeoDescription());
-							}
-						}
-						
-						//***TAGS FOR ENRICHMENT_FUNCTION_LIST DATA INPUT***
-						
-						// Read "<EnrichmentFunctionList ...>"
-						else if("EnrichmentFunctionList".equals(qName)){
-						}
-						
-						// Read "<EnrichmentFunction ...>"
-						else if("EnrichmentFunction".equals(qName)){
-							((XFemModel)model).setEnrichmentFunction(enrFunction);
-						}
-						
-						// Read "<EnrichedDofLabels ...>"
-						else if("EnrichedDofLabels".equals(qName)){
-							PointValues spv = new StringPointValues();
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							int cont = stk.countTokens();
-							for (int i = 0; i < cont; i++) {
-								String s = stk.nextToken();
-								spv.addPointValue(s);
-							}
-							enrFunction.setEnrichedDofLabels(spv);
-						}
-						
-						//***TAGS FOR ENRICHMENT_ITEM_LIST DATA INPUT***
-						
-						// Read "<EnrichmentItemList ...>"
-						else if("EnrichmentItemList".equals(qName)){
-						}
-						
-						// Read "<EnrichmentItem ...>"
-						else if("EnrichmentItem".equals(qName)){
-						}
-						
-						// Read "<CrackTip ...>"
-						else if("CrackTip".equals(qName)){
-							((XFemModel)model).setEnrichmentItem(enrItem);
-						}
-						
-						// Read "<GEVertex ...>"
-						else if("GEVertex".equals(qName)){
-							if(enrItem instanceof CrackTip){
-								(enrItem).setMyGeometry(((XFemModel)model).getGeoEntity(content.toString()));
-							}
-						}
-						
-						// Read "<CTEnrichFns ...>"
-						else if("CTEnrichFns".equals(qName)){
-							if(enrItem instanceof CrackTip){
-								StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-								while (stk.hasMoreTokens()){
-									(enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
-								}
-							}
-						}
-						
-						// Read "<CrackInterior ...>"
-						else if("CrackInterior".equals(qName)){
-							((XFemModel)model).setEnrichmentItem(enrItem);
-						}
-						
-						// Read "<GELinear ...>"
-						else if("GELinear".equals(qName)){
-							if(enrItem instanceof CrackInterior){
-								(enrItem).setMyGeometry(((XFemModel)model).getGeoEntity(content.toString()));
-							}
-						}
-						
-						// Read "<Tips ...>"
-						else if("Tips".equals(qName)){
-							if(enrItem instanceof CrackInterior){
-								StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-								while (stk.hasMoreTokens()) {
-									((CrackInterior)enrItem).setMyTips((CrackTip)((XFemModel)model).getEnrichmentItem(stk.nextToken()));
-								}
-							}
-						}
-						
-						// Read "<InteractedElm ...>"
-						else if("InteractedElm".equals(qName)){
-							if(enrItem instanceof CrackInterior){
-								((CrackInterior)enrItem).setInteractedElements((XFEMElement)((XFemModel)model).getElement(content.toString()));
-							}
-						}
-						
-						// Read "<CIEnrichFns ...>"
-						else if("CIEnrichFns".equals(qName)){
-							if(enrItem instanceof CrackInterior){
-								StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-								while (stk.hasMoreTokens()){
-									(enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
-								}
-							}
-						}
-						
-						// Read "<ConstModel ...>"
-						else if("ConstModel".equals(qName)){
-							if(enrItem instanceof CrackInterior){
-								((CrackInterior)enrItem).setMyConstitutiveModel(nonLinearConstModel);
-							}
-						}
-						
-						//***TAGS FOR CRACK_GROWTH_DIRECTION_LAW DATA INPUT***
-						
-						// Read "<CrackGrowthDirectionLaw ...>"
-						else if("CrackGrowthDirectionLaw".equals(qName)){
-							((XFemModel)model).setDirectionLaw(dirLaw);
-						}
-						
-						// Read "<DeclineWeightedFunc ...>"
-						else if("DeclineWeightedFunc".equals(qName)){
-							if((dirLaw instanceof GaussFunctionDirection) || (dirLaw instanceof BellShapedFunctionDirection)){
-								((NonLocalPrincipalStressDirection)dirLaw).setDeclineL(Double.parseDouble(content.toString()));
-							}
-						}
-						
-						//***TAGS FOR CRACK_GROWTH_INCREMENT_LAW DATA INPUT***
-						
-						// Read "<CrackGrowthIncrementLaw ...>"
-						else if("CrackGrowthIncrementLaw".equals(qName)){
-							((XFemModel)model).setIncrementLaw(incLaw);
-						}
-						
-						// Read "<Delta ...>"
-						else if("Delta".equals(qName)){
-							if(incLaw instanceof FixedIncrement){
-								((FixedIncrement)incLaw).setDelta(Double.parseDouble(content.toString()));
-							}
-						}
-						
-						//***TAGS FOR CRACK_PROPAGATION DATA INPUT***
-						
-						// Read "<CrackPropagation ...>"
-						else if("CrackPropagation".equals(qName)){
-							if(crackPropagation instanceof CohesiveCrackPropagation)
-								((CohesiveCrackPropagation)crackPropagation).setTensileStrength(mat.getMaterialValues("TENSILE_STRENGTH"));
-							((XFemModel)model).setCrackPropagation(crackPropagation);
-						}
-						
-						//***TAGS FOR NON_LINEAR_CONSTITUTIVE_MODEL DATA INPUT***
-						
-						// Read "<NonLinearConstitutiveModel ...>"
-						else if("NonLinearConstitutiveModel".equals(qName)){
-							((XFemModel)model).setNonLinearConstitutiveModel(nonLinearConstModel);
-						}
-
-//XFEM <--
-						
-						//***TAGS FOR LOADING DATA INPUT***
-						
-						// Read "</LoadingList>"
-						else if ("LoadingList".equals(qName)) {
-						}
-						
-						// Read "</Loading>"
-						else if ("Loading".equals(qName)) {
-							model.add(loading);
-						}
-						
-						// Read "</NodeLoad>"
-						else if ("NodeLoad".equals(qName)) {
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							DoublePointValues dpv = new DoublePointValues();
-							int cont = stk.countTokens();
-							for (int i = 0; i < cont; i++) {
-								dpv.addPointValue(Double.parseDouble(stk.nextToken()));
-							}
-							loading.setNodalValues(node, dpv);
-						}
-						
-						// ***TAGS FOR LOADSCOMBINATIONS DATA INPUT***
-						
-						// Read "</LoadCombinations ...>"
-						else if ("LoadCombinations".equals(qName)) {
-						}
-						
-						// Read "</LoadCombination ...>"
-						else if ("LoadCombination".equals(qName)) {
-							model.add(loadComb);
-						}
-						
-						// Read "</LoadCase ...>"
-						else if ("LoadCase".equals(qName)) {
-							loadComb.add(loadCas);
-						}
-
-						// RE-INITIALIZING THE STRINGBUFFER CONTENT
-						content = new StringBuffer();
-
+						degenerationPoint.setContinuousPointModel(model.getContinuousPointModel(content.toString().trim()));
 					}
-					// END OF ENDELEMENT*********************************************
 
-				});
+					// Read "</PointMaterial>"
+					else if ("PointMaterial".equals(qName)) {
+						degenerationPoint.setMaterial(model.getMaterial(content.toString().trim()));
+					}
+
+					// Read "</Area>"
+					else if ("Area".equals(qName)) {
+						if (dg instanceof PrescribedDegeneration) {
+							((PrescribedDegeneration) dg).setArea(Double.parseDouble(content.toString().trim()));
+						} else {
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+							double dy = Double.parseDouble(stk.nextToken());
+							double dz = Double.parseDouble(stk.nextToken());
+							area = new IVolume(dy, dz);
+							degenerationPoint.setVolume(area);
+						}
+					}
+
+					// Read "</Ix ...>"
+					else if ("Ix".equals(qName)) {
+						if (dg instanceof PrescribedDegeneration) {
+							((PrescribedDegeneration) dg).setIx(Double.parseDouble(content.toString().trim()));
+						}
+					}
+
+					// Read "</Iy ...>"
+					else if ("Iy".equals(qName)) {
+						if (dg instanceof PrescribedDegeneration) {
+							((PrescribedDegeneration) dg).setIy(Double.parseDouble(content.toString().trim()));
+						}
+					}
+
+					// Read "</Iz ...>"
+					else if ("Iz".equals(qName)) {
+						if (dg instanceof PrescribedDegeneration) {
+							((PrescribedDegeneration) dg).setIz(Double.parseDouble(content.toString().trim()));
+						}
+					}
+
+					// Read "</Height ...>"
+					else if ("Height".equals(qName)) {
+						if (dg instanceof PrescribedDegeneration) {
+							((PrescribedDegeneration) dg).setHeight(Double.parseDouble(content.toString().trim()));
+						}
+					}
+
+					// Read "</FormFactorY ...>"
+					else if ("FormFactorY".equals(qName)) {
+						if (dg instanceof PrescribedDegeneration) {
+							((PrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(content.toString().trim()));
+						}
+					}
+
+					//Read "</FormFactorZ ...>"
+					else if ("FormFactorZ".equals(qName)) {
+						if (dg instanceof PrescribedDegeneration) {
+							((PrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(content.toString().trim()));
+						}
+					}
+
+					// Read "</Thickness ...>"
+					else if ("Thickness".equals(qName)) {
+						if (dg instanceof PrescribedDegeneration) {
+							((PrescribedDegeneration) dg).setThickness(Double.parseDouble(content.toString().trim()));
+						}
+					}
+
+					// Read "</CSMaterial ...>"
+					else if ("CSMaterial".equals(qName)) {
+						if (dg instanceof PrescribedDegeneration) {
+							((PrescribedDegeneration) dg).setMaterial(model.getMaterial(content.toString().trim()));
+						}
+					}
+
+					// ***TAGS FOR ELEMENTS DATA INPUT***
+
+					// Read "</ElementList>"
+					else if ("ElementList".equals(qName)) {
+					}
+
+					// Read "</Element>"
+					else if ("Element".equals(qName)) {
+						model.add(elm);
+					}
+
+					// Read "</Incidence>"
+					else if ("Incidence".equals(qName)) {
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						while (stk.hasMoreTokens()) {
+							elm.addNode(model.getNode(stk.nextToken()));
+						}
+					}
+
+					// Read "</IntegrationOrder>"
+					else if ("IntegrationOrder".equals(qName)) {
+						if (model.getIntegrationOrder(content.toString().trim()) == null) {
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+							intOr = new IntegrationOrder((int) (Double.parseDouble(stk.nextToken())), (int) (Double.parseDouble(stk.nextToken())), (int) (Double.parseDouble(stk.nextToken())));
+							model.add(intOr);
+
+						}
+						((ParametricElement) elm).setIntegrationOrder(model.getIntegrationOrder(content.toString().trim()));
+					}
+
+					// Read "<ConstitutiveModel>"
+					else if ("ConstitutiveModel".equals(qName)) {
+						if (content.toString().trim().equals("LinearElasticConstModel")) {
+							if (model.getConstitutiveModel(content.toString().trim()) == null) {
+								cm = new LinearElasticConstModel();
+								model.add(cm);
+							}
+						}
+						else if (content.toString().trim().equals("VonMisesConstModel")) {
+							if (model.getConstitutiveModel(content.toString().trim()) == null) {
+								cm = new VonMisesConstModel();
+								model.add(cm);
+							}
+						}
+						else if (content.toString().trim().equals("PolarVonMisesConstModel")) {
+							if (model.getConstitutiveModel(content.toString().trim()) == null) {
+								cm = new PolarVonMisesConstModel();
+								model.add(cm);
+							}
+						}
+						cm = model.getConstitutiveModel(content.toString().trim());
+						elm.setConstitutiveModel(cm);
+					}
+
+					// Read "</ElmDegenerations>"
+					else if ("ElmDegenerations".equals(qName)) {
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						while (stk.hasMoreTokens()) {
+							elm.addDegeneration(model.getDegeneration(stk.nextToken()));
+						}
+					}
+
+					// Read "</AnalysisModel>"
+					else if ("AnalysisModel".equals(qName)) {
+						if (content.toString().trim().equals("TimoshenkoSpaceFrame")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new TimoSpaceFrame();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("EulerSpaceFrame")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new EulerSpaceFrame();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("Axisymmetric")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new Axisymmetric();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("PlaneStress")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new PlaneStress();
+								model.add(anl);
+							}
+						}
+
+						else if (content.toString().trim().equals("PlaneStrain")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new PlaneStrain();
+								model.add(anl);
+							}
+						}
+
+						else if (content.toString().trim().equals("ReissnerMindlinPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new ReissnerMindlinPlate();
+								model.add(anl);
+							}
+						}
+
+						else if (content.toString().trim().equals("Heterosis")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new Heterosis();
+								model.add(anl);
+							}
+						}
+
+						else if (content.toString().trim().equals("MZCKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new MZCKirchhoffPlate();
+								model.add(anl);
+							}
+						}
+
+						else if (content.toString().trim().equals("BFSKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new BFSKirchhoffPlate();
+								model.add(anl);
+							}
+						}
+
+						else if (content.toString().trim().equals("CKZKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new CKZKirchhoffPlate();
+								model.add(anl);
+							}
+						}
+
+						else if (content.toString().trim().equals("CowperKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new CowperKirchhoffPlate();
+								model.add(anl);
+							}
+						}
+
+						else if (content.toString().trim().equals("HCTKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new HCTKirchhoffPlate();
+								model.add(anl);
+							}
+						}
+
+						else if (content.toString().trim().equals("VeubekeKirchhoffPlate")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new VeubekeKirchhoffPlate();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("PolarPlaneStrain")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new PolarPlaneStrain();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("PolarPlaneStress")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new PolarPlaneStress();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("PlaneTruss")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new PlaneTruss();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("Beam")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new Beam();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("Grid")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new Grid();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("PlaneFrame")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new PlaneFrame();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("SpaceTruss")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new SpaceTruss();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("SpaceFrame")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new SpaceFrame();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("Solid")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new Solid();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("Line_1D")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new Line_1D();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("Line_2D")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new Line_2D();
+								model.add(anl);
+							}
+						}
+						else if (content.toString().trim().equals("Line_3D")) {
+							if (model.getAnalysisModel(content.toString().trim()) == null) {
+								anl = new Line_3D();
+								model.add(anl);
+							}
+						}
+						elm.setAnalysisModel(model.getAnalysisModel(content.toString().trim()));
+					}
+
+//					XFEM -->			
+
+					//***TAGS FOR GEOMETRY_DESCRIPTION DATA INPUT***
+
+					// Read "<GeometryDescription ...>"
+					else if ("GeometryDescription".equals(qName)) {
+						if(content.toString().equals("StandardDescription")){
+							geoDescription = new StandardDescription();
+						}
+						else if(content.toString().equals("LevelSetDescription")){
+							geoDescription = new LevelSetDescription();
+						}
+						((XFemModel)model).setGeoDescription(geoDescription);
+					}
+
+					//***TAGS FOR GEOMETRY_ENTITY_LIST DATA INPUT***
+
+					// Read "<GeometryEntityList ...>"
+					else if("GeometryEntityList".equals(qName)){
+					}
+
+					// Read "<GeometryEntity ...>"
+					else if("GeometryEntity".equals(qName)){
+					}
+
+					// Read "<Vertex ...>"
+					else if("Vertex".equals(qName)){
+						((XFemModel)model).setGeoEntity(geoEntityVertex);
+					}
+
+					// Read "<Coords ...>"
+					else if("Coords".equals(qName)){
+					}
+
+					// Read "<PiecewiseLinear ...>"
+					else if("PiecewiseLinear".equals(qName)){
+						((XFemModel)model).setGeoEntity(geoEntityLinear);
+					}
+
+					// Read "<Vertices ...>"
+					else if("Vertices".equals(qName)){
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						while (stk.hasMoreTokens()) {
+							geoEntityLinear.setVertex((Vertex)((XFemModel)model).getGeoEntity(stk.nextToken()));	
+						}
+					}
+
+					// Read "<GeoDescription ...>"
+					else if("GeoDescription".equals(qName)){
+						if(content.toString().equals(((XFemModel)model).getGeoDescriptionName())){
+							geoEntityLinear.setMyGeoDescription(((XFemModel)model).getGeoDescription());
+						}
+					}
+
+					//***TAGS FOR ENRICHMENT_FUNCTION_LIST DATA INPUT***
+
+					// Read "<EnrichmentFunctionList ...>"
+					else if("EnrichmentFunctionList".equals(qName)){
+					}
+
+					// Read "<EnrichmentFunction ...>"
+					else if("EnrichmentFunction".equals(qName)){
+						((XFemModel)model).setEnrichmentFunction(enrFunction);
+					}
+
+					// Read "<EnrichedDofLabels ...>"
+					else if("EnrichedDofLabels".equals(qName)){
+						PointValues spv = new StringPointValues();
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						int cont = stk.countTokens();
+						for (int i = 0; i < cont; i++) {
+							String s = stk.nextToken();
+							spv.addPointValue(s);
+						}
+						enrFunction.setEnrichedDofLabels(spv);
+					}
+
+					//***TAGS FOR ENRICHMENT_ITEM_LIST DATA INPUT***
+
+					// Read "<EnrichmentItemList ...>"
+					else if("EnrichmentItemList".equals(qName)){
+					}
+
+					// Read "<EnrichmentItem ...>"
+					else if("EnrichmentItem".equals(qName)){
+					}
+
+					// Read "<CrackTip ...>"
+					else if("CrackTip".equals(qName)){
+						((XFemModel)model).setEnrichmentItem(enrItem);
+					}
+
+					// Read "<GEVertex ...>"
+					else if("GEVertex".equals(qName)){
+						if(enrItem instanceof CrackTip){
+							(enrItem).setMyGeometry(((XFemModel)model).getGeoEntity(content.toString()));
+						}
+					}
+
+					// Read "<CTEnrichFns ...>"
+					else if("CTEnrichFns".equals(qName)){
+						if(enrItem instanceof CrackTip){
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+							while (stk.hasMoreTokens()){
+								(enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
+							}
+						}
+					}
+
+					// Read "<CrackInterior ...>"
+					else if("CrackInterior".equals(qName)){
+						((XFemModel)model).setEnrichmentItem(enrItem);
+					}
+
+					// Read "<GELinear ...>"
+					else if("GELinear".equals(qName)){
+						if(enrItem instanceof CrackInterior){
+							(enrItem).setMyGeometry(((XFemModel)model).getGeoEntity(content.toString()));
+						}
+					}
+
+					// Read "<Tips ...>"
+					else if("Tips".equals(qName)){
+						if(enrItem instanceof CrackInterior){
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+							while (stk.hasMoreTokens()) {
+								((CrackInterior)enrItem).setMyTips((CrackTip)((XFemModel)model).getEnrichmentItem(stk.nextToken()));
+							}
+						}
+					}
+
+					// Read "<InteractedElm ...>"
+					else if("InteractedElm".equals(qName)){
+						if(enrItem instanceof CrackInterior){
+							((CrackInterior)enrItem).setInteractedElements((XFEMElement)((XFemModel)model).getElement(content.toString()));
+						}
+					}
+
+					// Read "<CIEnrichFns ...>"
+					else if("CIEnrichFns".equals(qName)){
+						if(enrItem instanceof CrackInterior){
+							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+							while (stk.hasMoreTokens()){
+								(enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
+							}
+						}
+					}
+
+					// Read "<ConstModel ...>"
+					else if("ConstModel".equals(qName)){
+						if(enrItem instanceof CrackInterior){
+							((CrackInterior)enrItem).setMyConstitutiveModel(nonLinearConstModel);
+						}
+					}
+
+					//***TAGS FOR CRACK_GROWTH_DIRECTION_LAW DATA INPUT***
+
+					// Read "<CrackGrowthDirectionLaw ...>"
+					else if("CrackGrowthDirectionLaw".equals(qName)){
+						((XFemModel)model).setDirectionLaw(dirLaw);
+					}
+
+					// Read "<DeclineWeightedFunc ...>"
+					else if("DeclineWeightedFunc".equals(qName)){
+						if((dirLaw instanceof GaussFunctionDirection) || (dirLaw instanceof BellShapedFunctionDirection)){
+							((NonLocalPrincipalStressDirection)dirLaw).setDeclineL(Double.parseDouble(content.toString()));
+						}
+					}
+
+					//***TAGS FOR CRACK_GROWTH_INCREMENT_LAW DATA INPUT***
+
+					// Read "<CrackGrowthIncrementLaw ...>"
+					else if("CrackGrowthIncrementLaw".equals(qName)){
+						((XFemModel)model).setIncrementLaw(incLaw);
+					}
+
+					// Read "<Delta ...>"
+					else if("Delta".equals(qName)){
+						if(incLaw instanceof FixedIncrement){
+							((FixedIncrement)incLaw).setDelta(Double.parseDouble(content.toString()));
+						}
+					}
+
+					//***TAGS FOR CRACK_PROPAGATION DATA INPUT***
+
+					// Read "<CrackPropagation ...>"
+					else if("CrackPropagation".equals(qName)){
+						if(crackPropagation instanceof CohesiveCrackPropagation)
+							((CohesiveCrackPropagation)crackPropagation).setTensileStrength(mat.getMaterialValues("TENSILE_STRENGTH"));
+						((XFemModel)model).setCrackPropagation(crackPropagation);
+					}
+
+					//***TAGS FOR NON_LINEAR_CONSTITUTIVE_MODEL DATA INPUT***
+
+					// Read "<NonLinearConstitutiveModel ...>"
+					else if("NonLinearConstitutiveModel".equals(qName)){
+						((XFemModel)model).setNonLinearConstitutiveModel(nonLinearConstModel);
+					}
+
+//					XFEM <--
+
+					//***TAGS FOR LOADING DATA INPUT***
+
+					// Read "</LoadingList>"
+					else if ("LoadingList".equals(qName)) {
+					}
+
+					// Read "</Loading>"
+					else if ("Loading".equals(qName)) {
+						model.add(loading);
+					}
+
+					// Read "</NodeLoad>"
+					else if ("NodeLoad".equals(qName)) {
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						DoublePointValues dpv = new DoublePointValues();
+						int cont = stk.countTokens();
+						for (int i = 0; i < cont; i++) {
+							dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+						}
+						loading.setNodalValues(node, dpv);
+					}
+
+					// ***TAGS FOR LOADSCOMBINATIONS DATA INPUT***
+
+					// Read "</LoadCombinations ...>"
+					else if ("LoadCombinations".equals(qName)) {
+					}
+
+					// Read "</LoadCombination ...>"
+					else if ("LoadCombination".equals(qName)) {
+						model.add(loadComb);
+					}
+
+					// Read "</LoadCase ...>"
+					else if ("LoadCase".equals(qName)) {
+						loadComb.add(loadCas);
+					}
+
+					// RE-INITIALIZING THE STRINGBUFFER CONTENT
+					content = new StringBuffer();
+
+				}
+//				END OF ENDELEMENT*********************************************
+
+			});
 			// END OF PARSE*******************************************************
 
 		}
@@ -2582,22 +2582,22 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			LoadCase loadcase;
 			LoadCombination lcomb;
 			Loading loading;			
-//XFEM -->			
+//			XFEM -->			
 			Vertex geoEntityVertex;
 //			EnrichmentFunction enrFunction;
 			EnrichmentItem enrItem;
 			CrackGrowthDirectionLaw dirLaw;
 			CrackGrowthIncrementLaw incLaw;
 			PhenomenaDetector crackPropag;
-//XFEM <--
+//			XFEM <--
 
 			// Creating root DOM element "Insane"
 			org.w3c.dom.Element root = doc.createElement("Insane");
 			root.setAttribute("xmlns", "http://www.dees.ufmg.br");
 			root.setAttribute("xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance");
-//XFEM			
+//			XFEM			
 			root.setAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insaneXFEM.xsd");
-//XFEM
+//			XFEM
 			doc.appendChild(root);
 
 			// ***SOLUTION TREE***
@@ -2722,7 +2722,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				elmMaterialList.appendChild(elmMaterial);
 
 				if (material.getClass().equals("LinearElasticIsotropic")
-						 || material.getClass().equals("PolarLinearElasticIsotropic")) {
+						|| material.getClass().equals("PolarLinearElasticIsotropic")) {
 				}
 
 				if (material.getMaterialValues().containsKey("ELASTICITY")) {
@@ -2794,21 +2794,21 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmShearModulus.appendChild(doc.createTextNode(String.valueOf(material.getMaterialValues("SHEAR_MODULUS"))));
 					elmMaterial.appendChild(elmShearModulus);
 				}
-				
+
 				if (material.getMaterialValues().containsKey("SHEAR_FACTOR")) {
 					// Creating DOM element "ShearFactor"
 					org.w3c.dom.Element elmShearFactor = doc.createElement("ShearFactor");
 					elmShearFactor.appendChild(doc.createTextNode(String.valueOf(material.getMaterialValues("SHEAR_FACTOR"))));
 					elmMaterial.appendChild(elmShearFactor);
 				}
-				
+
 				if (material.getMaterialValues().containsKey("THERMAL_COEFF")) {
 					// Creating DOM element "ThermalCoeff"
 					org.w3c.dom.Element elmThermalCoeff = doc.createElement("ThermalCoeff");
 					elmThermalCoeff.appendChild(doc.createTextNode(String.valueOf(material.getMaterialValues("THERMAL_COEFF"))));
 					elmMaterial.appendChild(elmThermalCoeff);
 				}
-				
+
 				if (material.getMaterialValues().containsKey("YIELDING")) {
 					// Creating DOM element "Yielding"
 					org.w3c.dom.Element elmYielding = doc.createElement("Yielding");
@@ -2822,7 +2822,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmHardeningModulus.appendChild(doc.createTextNode(String.valueOf(material.getMaterialValues("HARDENING_MODULUS"))));
 					elmMaterial.appendChild(elmHardeningModulus);
 				}
-				
+
 				if (material.getMaterialValues().containsKey("Fck")) {
 					// Creating DOM element "Fck"
 					org.w3c.dom.Element elmFck = doc.createElement("Fck");
@@ -2843,7 +2843,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmFt.appendChild(doc.createTextNode(String.valueOf(material.getMaterialValues("Ft"))));
 					elmMaterial.appendChild(elmFt);
 				}
-				
+
 				if (material.getMaterialValues().containsKey("ec")) {
 					// Creating DOM element "ec"
 					org.w3c.dom.Element elmec = doc.createElement("ec");
@@ -2864,7 +2864,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmE0.appendChild(doc.createTextNode(String.valueOf(material.getMaterialValues("E0"))));
 					elmMaterial.appendChild(elmE0);
 				}
-				
+
 				if (material.getMaterialValues().containsKey("Ec0")) {
 					// Creating DOM element "Ec0"
 					org.w3c.dom.Element elmEc0 = doc.createElement("Ec0");
@@ -2912,7 +2912,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmLengthTorsion.appendChild(doc.createTextNode(String.valueOf(material.getMaterialValues("LENGTH_TORSION"))));
 					elmMaterial.appendChild(elmLengthTorsion);
 				}
-				
+
 				if (material.getMaterialValues().containsKey("ALPHA")) {
 					// Creating DOM element "Alpha"
 					org.w3c.dom.Element elmAlpha = doc.createElement("Alpha");
@@ -2926,7 +2926,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmEta.appendChild(doc.createTextNode(String.valueOf(material.getMaterialValues("ETA"))));
 					elmMaterial.appendChild(elmEta);
 				}
-				
+
 			}
 
 			// ***DEGENERATIONS TREE***
@@ -2934,11 +2934,11 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			// Creating DOM element "DegenerationList"
 			org.w3c.dom.Element elmDegenerationList = doc.createElement("DegenerationList");
 			elmModel.appendChild(elmDegenerationList);
-			
+
 			// Creating DOM elements "Degeneration"
 			ListIterator<Degeneration> dgns = model.getDegenerationsList().listIterator();
 			while (dgns.hasNext()) {
-			    	
+
 				dg = dgns.next();
 				org.w3c.dom.Element elmDegeneration = doc.createElement("Degeneration");
 				elmDegeneration.setAttribute("class", "" + dg.getClass().getSimpleName());
@@ -2965,76 +2965,76 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					org.w3c.dom.Element elmPointAnalysisModel = doc.createElement("PointAnalysisModel");
 					elmPointAnalysisModel.appendChild(doc.createTextNode(degenerationPoint.getContinuousPointModel().getLabel()));
 					elmDegenerationPoint.appendChild(elmPointAnalysisModel);
-					
+
 					// Creating DOM element "PointConstitutiveModel"
 					org.w3c.dom.Element elmPointConstitutiveModel = doc.createElement("PointConstitutiveModel");
 					elmPointConstitutiveModel.appendChild(doc.createTextNode(degenerationPoint.getCm().getLabel()));
 					elmDegenerationPoint.appendChild(elmPointConstitutiveModel);
-					
+
 					// Creating DOM elements "Area"
 					org.w3c.dom.Element elmPointArea = doc.createElement("Area");
 					fmt.applyPattern("0.000E00");
 					elmPointArea.appendChild(doc.createTextNode(String.valueOf(fmt.format(degenerationPoint.getVolume().dy)) + " " + String.valueOf(fmt.format(degenerationPoint.getVolume().dz))));
 					elmDegenerationPoint.appendChild(elmPointArea);
-					
+
 					k++;
 				}
-				
+
 				if (dg instanceof PrescribedDegeneration) {
 
 					// Creating DOM elements "Area"
-				    	if (((PrescribedDegeneration) dg).getArea() != 0 ) {
-				    	    org.w3c.dom.Element elmArea = doc.createElement("Area");
-				    	    fmt.applyPattern("##0.000");
-				    	    elmArea.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getArea()))));
-				    	    elmDegeneration.appendChild(elmArea);   
-				    	}
+					if (((PrescribedDegeneration) dg).getArea() != 0 ) {
+						org.w3c.dom.Element elmArea = doc.createElement("Area");
+						fmt.applyPattern("##0.000");
+						elmArea.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getArea()))));
+						elmDegeneration.appendChild(elmArea);   
+					}
 
 					// Creating DOM elements "Ix"
-				    	if (((PrescribedDegeneration) dg).getIx() != 0 ) {
-				    	    org.w3c.dom.Element elmIx = doc.createElement("Ix");
-				    	    fmt.applyPattern("0.000E00");
-				    	    elmIx.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIx()))));
-				    	    elmDegeneration.appendChild(elmIx);
-				    	}
+					if (((PrescribedDegeneration) dg).getIx() != 0 ) {
+						org.w3c.dom.Element elmIx = doc.createElement("Ix");
+						fmt.applyPattern("0.000E00");
+						elmIx.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIx()))));
+						elmDegeneration.appendChild(elmIx);
+					}
 
 					// Creating DOM elements "Iy"
-				    	if (((PrescribedDegeneration) dg).getIy() != 0 ) {
-				    	    org.w3c.dom.Element elmIy = doc.createElement("Iy");
-				    	    fmt.applyPattern("0.000E00");
-        				    elmIy.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIy()))));
-        				    elmDegeneration.appendChild(elmIy);
-				    	}
+					if (((PrescribedDegeneration) dg).getIy() != 0 ) {
+						org.w3c.dom.Element elmIy = doc.createElement("Iy");
+						fmt.applyPattern("0.000E00");
+						elmIy.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIy()))));
+						elmDegeneration.appendChild(elmIy);
+					}
 
 					// Creating DOM elements "Iz"
 					if (((PrescribedDegeneration) dg).getIz() != 0 ) {
-					    org.w3c.dom.Element elmIz = doc.createElement("Iz");
-					    fmt.applyPattern("0.000E00");
-					    elmIz.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIz()))));
-					    elmDegeneration.appendChild(elmIz);
+						org.w3c.dom.Element elmIz = doc.createElement("Iz");
+						fmt.applyPattern("0.000E00");
+						elmIz.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIz()))));
+						elmDegeneration.appendChild(elmIz);
 					}
 
 					// Creating DOM elements "Height"
 					if (((PrescribedDegeneration) dg).getHeight() != 0 ) {
-    					    org.w3c.dom.Element elmHeight = doc.createElement("Height");
-    					    fmt.applyPattern("##0.000");
-    					    elmHeight.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getHeight()))));
-    					    elmDegeneration.appendChild(elmHeight);
+						org.w3c.dom.Element elmHeight = doc.createElement("Height");
+						fmt.applyPattern("##0.000");
+						elmHeight.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getHeight()))));
+						elmDegeneration.appendChild(elmHeight);
 					}
-					
+
 					// Creating DOM elements "CSMaterial"
 					org.w3c.dom.Element elmCSMaterial = doc.createElement("CSMaterial");
 					elmCSMaterial.appendChild(doc.createTextNode(((PrescribedDegeneration) dg).getMaterial().getLabel()));
 					elmDegeneration.appendChild(elmCSMaterial);
-					
+
 					// Creating DOM elements "Height"
 					if (((PrescribedDegeneration) dg).getHeight() != 0 ) {
-					    org.w3c.dom.Element elmThickness = doc.createElement("Thickness");
-					    fmt.applyPattern("##0.000");
-					    elmThickness.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getThickness()))));
-					    elmDegeneration.appendChild(elmThickness);
+						org.w3c.dom.Element elmThickness = doc.createElement("Thickness");
+						fmt.applyPattern("##0.000");
+						elmThickness.appendChild(doc.createTextNode(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getThickness()))));
+						elmDegeneration.appendChild(elmThickness);
 					}
-					
+
 					// Creating DOM elements "FormFactorY"
 					org.w3c.dom.Element elmFy = doc.createElement("FormFactorY");
 					fmt.applyPattern("##0.000");
@@ -3052,50 +3052,50 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					// Creating DOM elements "GeometricProperties"
 					org.w3c.dom.Element elmSectionProps = doc.createElement("GeometricProperties");
 					elmDegeneration.appendChild(elmSectionProps);
-					
+
 					GeometricProperties props = dg.getGeometricProperties();
 
 					// Creating DOM elements "SectionArea"
 					if (props.getArea() != 0) {
-        					org.w3c.dom.Element elmSectionArea = doc.createElement("SectionArea");
-        					fmt.applyPattern("0.000E00");
-        					elmSectionArea.appendChild(doc.createTextNode(String.valueOf(fmt.format(props.getArea()))));
-        					elmSectionProps.appendChild(elmSectionArea);
+						org.w3c.dom.Element elmSectionArea = doc.createElement("SectionArea");
+						fmt.applyPattern("0.000E00");
+						elmSectionArea.appendChild(doc.createTextNode(String.valueOf(fmt.format(props.getArea()))));
+						elmSectionProps.appendChild(elmSectionArea);
 					}
 
 					// Creating DOM elements "InertiaX"
 					if (props.getInertiaX() != 0) {
-					    org.w3c.dom.Element elmSectionInertiaX = doc.createElement("InertiaX");
-					    fmt.applyPattern("0.000E00");
-					    elmSectionInertiaX.appendChild(doc.createTextNode(String.valueOf(fmt.format(props.getInertiaX()))));
-					    elmSectionProps.appendChild(elmSectionInertiaX);
+						org.w3c.dom.Element elmSectionInertiaX = doc.createElement("InertiaX");
+						fmt.applyPattern("0.000E00");
+						elmSectionInertiaX.appendChild(doc.createTextNode(String.valueOf(fmt.format(props.getInertiaX()))));
+						elmSectionProps.appendChild(elmSectionInertiaX);
 					}
-					
+
 					// Creating DOM elements "InertiaY"
 					if (props.getInertiaY() != 0) {
-					    org.w3c.dom.Element elmSectionInertiaY = doc.createElement("InertiaY");
-					    fmt.applyPattern("0.000E00");
-					    elmSectionInertiaY.appendChild(doc.createTextNode(String.valueOf(fmt.format(props.getInertiaY()))));
-					    elmSectionProps.appendChild(elmSectionInertiaY);
+						org.w3c.dom.Element elmSectionInertiaY = doc.createElement("InertiaY");
+						fmt.applyPattern("0.000E00");
+						elmSectionInertiaY.appendChild(doc.createTextNode(String.valueOf(fmt.format(props.getInertiaY()))));
+						elmSectionProps.appendChild(elmSectionInertiaY);
 					}
 
 					// Creating DOM elements "InertiaZ"
 					if (props.getInertiaZ() != 0) {
-					    org.w3c.dom.Element elmSectionInertiaZ = doc.createElement("InertiaZ");
-					    fmt.applyPattern("0.000E00");
-					    elmSectionInertiaZ.appendChild(doc.createTextNode(String.valueOf(fmt.format(props.getInertiaZ()))));
-					    elmSectionProps.appendChild(elmSectionInertiaZ);
+						org.w3c.dom.Element elmSectionInertiaZ = doc.createElement("InertiaZ");
+						fmt.applyPattern("0.000E00");
+						elmSectionInertiaZ.appendChild(doc.createTextNode(String.valueOf(fmt.format(props.getInertiaZ()))));
+						elmSectionProps.appendChild(elmSectionInertiaZ);
 					}
-					
+
 
 					// Creating DOM elements "SectionThickness"
 					if (props.getThickness() != 0) {
-					    org.w3c.dom.Element elmThickness = doc.createElement("SectionThickness");
-					    fmt.applyPattern("0.000E00");
-					    elmThickness.appendChild(doc.createTextNode(String.valueOf(fmt.format(props.getThickness()))));
-					    elmSectionProps.appendChild(elmThickness);
+						org.w3c.dom.Element elmThickness = doc.createElement("SectionThickness");
+						fmt.applyPattern("0.000E00");
+						elmThickness.appendChild(doc.createTextNode(String.valueOf(fmt.format(props.getThickness()))));
+						elmSectionProps.appendChild(elmThickness);
 					}
-					
+
 				}
 
 			}
@@ -3128,7 +3128,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				// Creating DOM element "NodeValues"
 				org.w3c.dom.Element elmNodeValues = doc.createElement("NodeValues");
 				elmNode.appendChild(elmNodeValues);
-				
+
 				// Creating DOM elements "Labels"
 				if (node.nodeValuesContainsKey(Node.DOF_LABELS)) {
 					org.w3c.dom.Element elmLabels = doc.createElement("DOFLabels");
@@ -3140,7 +3140,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					}
 					elmNodeValues.appendChild(elmLabels);
 				}
-				
+
 				// Creating DOM elements "Restraints"
 				if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
 					org.w3c.dom.Element elmRestraints = doc.createElement("Restraints");
@@ -3188,7 +3188,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					}
 					elmNodeValues.appendChild(elmDisplacements);
 				}
-				
+
 				// Creating DOM elements "Reactions"
 				if (node.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
 					org.w3c.dom.Element elmReactions = doc.createElement("Reactions");
@@ -3201,22 +3201,22 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					}
 					elmNodeValues.appendChild(elmReactions);
 				}
-				
-//XFEM
+
+//				XFEM
 				if(model instanceof XFemModel){
-					
+
 					//XFEMElementNode xfemElmNode = ((XFemModel)model).getXFEMElmNodeLabel(node.getLabel());
 					HashMap<String, Object> hm1 = node.getNodeValues();
 					HashMap<Object, Object> hm2 = (HashMap<Object, Object>) hm1.get("XFEM_NODE_VALUES");
 					Boolean value1 = (Boolean) hm2.get("IS_ENRICHED");
-					
+
 					// Creating DOM elements "IsEnriched"
 					org.w3c.dom.Element elmIsEnriched = doc.createElement("IsEnriched");
 					elmIsEnriched.appendChild(doc.createTextNode(String.valueOf(value1)));
 					elmNode.appendChild(elmIsEnriched);
-					
+
 					if(value1 == true){
-						
+
 						// Creating DOM elements "IsEnrichedWith"
 						org.w3c.dom.Element elmIsEnrichedWith = doc.createElement("IsEnrichedWith");
 						elmIsEnrichedWith.appendChild(doc.createTextNode(" "));
@@ -3231,10 +3231,10 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						}
 						elmNode.appendChild(elmIsEnrichedWith);
 					}
-					
+
 				}
-				
-//XFEM
+
+//				XFEM
 			}
 			// End of creating DOM element "Node"
 
@@ -3331,23 +3331,23 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				elmElement.appendChild(DualIntVarLabels);
 
 				if(elm.getDegenerations().size() != 0 ) {
-				
+
 					// Creating DOM element "ElmDegenerationList"
 					org.w3c.dom.Element elmElmDegenerationList = doc.createElement("ElmDegenerationList");
 					elmElement.appendChild(elmElmDegenerationList);
-					
+
 					// Creating DOM elements "ElmDegeneration"
 					ListIterator<Degeneration> elemDgns2 = elm.getDegenerations().listIterator();
 					while (elemDgns2.hasNext()) {
-	
+
 						dg = elemDgns2.next();
-	
+
 						if (!(dg instanceof PrescribedDegeneration)) {
-	
+
 							org.w3c.dom.Element elmElmDegeneration = doc.createElement("ElmDegeneration");
 							elmElmDegeneration.setAttribute("label", "" + dg.getLabel());
 							elmElmDegenerationList.appendChild(elmElmDegeneration);
-	
+
 							// Creating DOM elements "IPCoord"
 							org.w3c.dom.Element elmIPCoord = doc.createElement("IPCoord");
 							fmt.applyPattern("0.000E00");
@@ -3357,7 +3357,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 								elmIPCoord.appendChild(doc.createTextNode(" "));
 							}
 							elmElmDegeneration.appendChild(elmIPCoord);
-	
+
 							// Creating DOM elements "GeneralizedStrains"
 							org.w3c.dom.Element elmSectionStrain = doc.createElement("GeneralizedStrains");
 							fmt.applyPattern("0.000E00");
@@ -3367,7 +3367,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 								elmSectionStrain.appendChild(doc.createTextNode(" "));
 							}
 							elmElmDegeneration.appendChild(elmSectionStrain);
-	
+
 							// Creating DOM elements "GeneralizedStresses"
 							org.w3c.dom.Element elmSectionStress = doc.createElement("GeneralizedStresses");
 							fmt.applyPattern("0.000E00");
@@ -3377,7 +3377,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 								elmSectionStress.appendChild(doc.createTextNode(" "));
 							}
 							elmElmDegeneration.appendChild(elmSectionStress);
-	
+
 							//Creating DOM elements "MPIntVarLabels"
 							org.w3c.dom.Element elmMPIntVarLabels = doc.createElement("MPIntVarLabels");
 							String[] labels3 = dg.getMaterialPoint(0).getContinuousPointModel().getInternalVariablesLabels();
@@ -3386,7 +3386,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 								elmMPIntVarLabels.appendChild(doc.createTextNode(" "));
 							}
 							elmElmDegeneration.appendChild(elmMPIntVarLabels);
-	
+
 							//Creating DOM elements "MPDualIntVarLabels"
 							org.w3c.dom.Element MPDualIntVarLabels = doc.createElement("MPDualIntVarLabels");
 							String[] labels4 = dg.getMaterialPoint(0).getContinuousPointModel().getDualInternalVariablesLabels();
@@ -3394,7 +3394,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 								MPDualIntVarLabels.appendChild(doc.createTextNode((labels4[i] + " ")));
 							}
 							elmElmDegeneration.appendChild(MPDualIntVarLabels);
-	
+
 							// Creating DOM elements "SectionPoint"
 							ListIterator<MaterialPoint> pnts = dg.getMaterialPoints().listIterator();
 							while (pnts.hasNext()) {
@@ -3402,7 +3402,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 								org.w3c.dom.Element elmSectionPoint = doc.createElement("SectionPoint");
 								elmSectionPoint.setAttribute("label", "" + elemDegenerationPoint.getLabel());
 								elmElmDegeneration.appendChild(elmSectionPoint);
-	
+
 								// Creating DOM elements "Strains"
 								org.w3c.dom.Element elmPointStrain = doc.createElement("Strains");
 								fmt.applyPattern("0.000E00");
@@ -3412,7 +3412,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 									elmPointStrain.appendChild(doc.createTextNode(" "));
 								}
 								elmSectionPoint.appendChild(elmPointStrain);
-	
+
 								// Creating DOM elements "Stresses"
 								org.w3c.dom.Element elmPointStress = doc.createElement("Stresses");
 								fmt.applyPattern("0.000E00");
@@ -3423,31 +3423,31 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 								}
 								elmSectionPoint.appendChild(elmPointStress);
 							}
-	
+
 						} else {
-	
+
 						}
-	
+
 					}//End of creating DOM elements "Degeneration"
 				}
 				// End of creating DOM elements "DegenerationList"
 
 			}
 			// End of creating DOM elements "Element"
-			
-//XFEM -->
+
+//			XFEM -->
 			// ***XFEMMODEL TREE***
 			if(model.getClass().getName().equals("br.ufmg.dees.insane.model.xfemModel.XFemModel")){
-				
+
 				//Creating DOM element "GeometryDescription"
 				org.w3c.dom.Element elmGeometryDescription = doc.createElement("GeometryDescription");
 				elmGeometryDescription.appendChild(doc.createTextNode(String.valueOf(((XFemModel)model).getGeoDescription().getClass().getSimpleName())));
 				elmModel.appendChild(elmGeometryDescription);
-				
+
 				//Creating DOM element "GeometryEntityList"
 				org.w3c.dom.Element elmGeometryEntityList = doc.createElement("GeometryEntityList");
 				elmModel.appendChild(elmGeometryEntityList);
-				
+
 				//Creating DOM elements "GeometryEntity"
 				ListIterator<GeometryEntity> geoEntities = ((XFemModel)model).getGeoEntityList().listIterator();
 				while (geoEntities.hasNext()) {
@@ -3461,9 +3461,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					}
 					elmGeometryEntity.setAttribute("label", "" + geoEntity.getLabel());
 					elmGeometryEntityList.appendChild(elmGeometryEntity);
-					
+
 					if(geoEntity instanceof PiecewiseLinear){
-						
+
 						//Creating DOM elements "Vertices"
 						org.w3c.dom.Element elmVertices = doc.createElement("Vertices");
 						elmVertices.appendChild(doc.createTextNode(" "));
@@ -3476,7 +3476,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						elmGeometryEntity.appendChild(elmVertices);
 					}
 					else if(geoEntity instanceof Vertex){
-						
+
 						//Creating DOM elements "Coords"
 						org.w3c.dom.Element elmCoords = doc.createElement("Coords");
 						fmt.applyPattern("0.000E00");
@@ -3486,11 +3486,11 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						elmGeometryEntity.appendChild(elmCoords);
 					}
 				}
-				
+
 				//Creating DOM element "EnrichmentItemList"
 				org.w3c.dom.Element elmEnrichmentItemList = doc.createElement("EnrichmentItemList");
 				elmModel.appendChild(elmEnrichmentItemList);
-				
+
 				//Creating DOM elements "EnrichmentItem"
 				ListIterator<EnrichmentItem> enrItems = ((XFemModel)model).getEnrichmentItemList().listIterator();
 				while (enrItems.hasNext()) {
@@ -3504,13 +3504,13 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					}
 					elmEnrichmentItem.setAttribute("label", "" + enrItem.getLabel());
 					elmEnrichmentItemList.appendChild(elmEnrichmentItem);
-					
+
 					//Creating DOM element "MyGeometry"
 					org.w3c.dom.Element elmMyGeometry = doc.createElement("MyGeometry");
 					elmMyGeometry.setAttribute("class", "" + enrItem.getMyGeometry().getClass().getSimpleName());
 					elmMyGeometry.setAttribute("label", "" + enrItem.getMyGeometry().getLabel());
 					elmEnrichmentItem.appendChild(elmMyGeometry);
-					
+
 					//Creating DOM element "InteractedElements"
 					org.w3c.dom.Element elmInteractedElements = doc.createElement("InteractedElements");
 					elmInteractedElements.appendChild(doc.createTextNode(" "));
@@ -3521,13 +3521,13 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						elmInteractedElements.appendChild(doc.createTextNode(" "));
 					}
 					elmEnrichmentItem.appendChild(elmInteractedElements);
-					
+
 					if(enrItem instanceof CrackInterior){
-						
+
 						//Creating DOM elements "MyTips"
 						org.w3c.dom.Element elmMyTips = doc.createElement("MyTips");
 						elmEnrichmentItem.appendChild(elmMyTips);
-						
+
 						//Creating DOM elements "Tip"
 						org.w3c.dom.Element elmTip = doc.createElement("Tip");
 						elmMyTips.appendChild(elmTip);
@@ -3541,12 +3541,12 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						}
 					}
 					else if(enrItem instanceof CrackTip){
-						
+
 						//Creating DOM elements "MyCrackInterior"
 						org.w3c.dom.Element elmMyCrackInterior = doc.createElement("MyCrackInterior");
 						elmMyCrackInterior.appendChild(doc.createTextNode(String.valueOf(((CrackTip)enrItem).getMyCrackInterior().getLabel())));
 						elmEnrichmentItem.appendChild(elmMyCrackInterior);
-						
+
 						//Creating DOM elements "TipSegment"
 						org.w3c.dom.Element elmTipSegment = doc.createElement("TipSegment");
 						fmt.applyPattern("0.000E00");
@@ -3560,25 +3560,25 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						elmTipSegment.appendChild(doc.createTextNode(" "));
 						elmTipSegment.appendChild(doc.createTextNode(String.valueOf(fmt.format(((CrackTip)enrItem).getTipSegment().getSecondPoint().getY()))));
 						elmEnrichmentItem.appendChild(elmTipSegment);
-						
+
 						//Creating DOM elements "IsOnElementEdge"
 						org.w3c.dom.Element elmIsOnElementEdge = doc.createElement("IsOnElementEdge");
 						elmIsOnElementEdge.appendChild(doc.createTextNode(String.valueOf(((CrackTip)enrItem).isOnElementEdge())));
 						elmEnrichmentItem.appendChild(elmIsOnElementEdge);
-						
+
 						//Creating DOM elements "IsOnNode"
 						org.w3c.dom.Element elmIsOnNode = doc.createElement("IsOnNode");
 						elmIsOnNode.appendChild(doc.createTextNode(String.valueOf(((CrackTip)enrItem).isOnNode())));
 						elmEnrichmentItem.appendChild(elmIsOnNode);
 					}
 				}
-				
+
 				// Creating DOM element "CrackGrowthDirectionLaw"
 				dirLaw = ((XFemModel)model).getDirectionLaw();
 				org.w3c.dom.Element elmCrackGrowthDirectionLaw = doc.createElement("CrackGrowthDirectionLaw");
 				elmCrackGrowthDirectionLaw.setAttribute("class", "" + dirLaw.getClass().getSimpleName());
 				elmModel.appendChild(elmCrackGrowthDirectionLaw);
-				
+
 				// Creating DOM element "DeclineWeightedFunc"
 				if(dirLaw instanceof NonLocalPrincipalStressDirection){
 					org.w3c.dom.Element elmDeclineWeightedFunc = doc.createElement("DeclineWeightedFunc");
@@ -3586,13 +3586,13 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmDeclineWeightedFunc.appendChild(doc.createTextNode(String.valueOf(fmt.format(((NonLocalPrincipalStressDirection)dirLaw).getDeclineL()))));
 					elmCrackGrowthDirectionLaw.appendChild(elmDeclineWeightedFunc);
 				}
-				
+
 				// Creating DOM element "CrackGrowthIncrementLaw"
 				incLaw = ((XFemModel)model).getIncrementLaw();
 				org.w3c.dom.Element elmCrackGrowthIncrementLaw = doc.createElement("CrackGrowthIncrementLaw");
 				elmCrackGrowthIncrementLaw.setAttribute("class", "" + incLaw.getClass().getSimpleName());
 				elmModel.appendChild(elmCrackGrowthIncrementLaw);
-				
+
 				// Creating DOM element "Delta"
 				if(incLaw instanceof FixedIncrement){
 					org.w3c.dom.Element elmDelta = doc.createElement("Delta");
@@ -3600,13 +3600,13 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmDelta.appendChild(doc.createTextNode(String.valueOf(fmt.format(((FixedIncrement)incLaw).getDelta()))));
 					elmCrackGrowthIncrementLaw.appendChild(elmDelta);
 				}
-				
+
 				// Creating DOM element "CrackPropagation"
 				crackPropag = ((XFemModel)model).getCrackPropagation();
 				org.w3c.dom.Element elmCrackPropagation = doc.createElement("CrackPropagation");
 				elmCrackPropagation.setAttribute("class", "" + crackPropag.getClass().getSimpleName());
 				elmModel.appendChild(elmCrackPropagation);
-				
+
 				// Creating DOM element "EnrichedNodesList"
 				org.w3c.dom.Element elmEnrichedNodesList = doc.createElement("EnrichedNodesList");
 				elmEnrichedNodesList.appendChild(doc.createTextNode(" "));
@@ -3617,9 +3617,9 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					elmEnrichedNodesList.appendChild(doc.createTextNode(" "));
 				}
 				elmModel.appendChild(elmEnrichedNodesList);
-				
+
 			}
-//XFEM <--
+//			XFEM <--
 
 			// ***LOADINGLIST TREE***
 
@@ -3636,7 +3636,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				org.w3c.dom.Element elmLoading = doc.createElement("Loading");
 				elmLoading.setAttribute("label", "" + loading.getLabel());
 				elmLoadingList.appendChild(elmLoading);
-								
+
 				//Creating DOM element "NodeLoad"
 				nodes = model.getNodesList().listIterator();
 				int ndf = ((PointValues) model.getGlobalAnalysisModel().getDOFLabels(1).get(0)).getSize();
@@ -3753,15 +3753,14 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			try {
 				this.fillFileFromModel();
 			} catch (Exception e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-			if (solution.getClass().getName().equals("br.ufmg.dees.insane.solution.EquilibriumPath")) {
+			if (solution instanceof EquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((EquilibriumPath) solution).getStep().getLabel()) + ".xml");
 			}
-			if (solution.getClass().getName().equals("br.ufmg.dees.insane.solution.SteadyState")) {
+			if (solution instanceof SteadyState) {
 				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
 				if (newdir2.mkdir()) {
 					;
@@ -3769,7 +3768,6 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				try {
 					this.fillFileFromModel();
 				} catch (Exception e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
 				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
@@ -3780,7 +3778,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			if (newdirPath.mkdir()) {
 				;
 			}
-			
+
 			File newdir0 = new File(newdirPath.getAbsolutePath()+ File.separator+"RESULTS");
 			if (newdir0.mkdir()) {
 				;
@@ -3796,15 +3794,14 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			try {
 				this.fillFileFromModel();
 			} catch (Exception e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-			if (solution.getClass().getName().equals("br.ufmg.dees.insane.solution.EquilibriumPath")) {
+			if (solution instanceof EquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((EquilibriumPath) solution).getStep().getLabel()) + ".xml");
 			}
-			if (solution.getClass().getName().equals("br.ufmg.dees.insane.solution.SteadyState")) {
+			if (solution instanceof SteadyState) {
 				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
 				if (newdir2.mkdir()) {
 					;
@@ -3812,13 +3809,12 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				try {
 					this.fillFileFromModel();
 				} catch (Exception e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
 				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			}
 		}
-		
+
 	}	
 }
