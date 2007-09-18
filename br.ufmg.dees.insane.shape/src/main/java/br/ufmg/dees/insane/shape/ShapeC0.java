@@ -30,9 +30,9 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-/** A class representing ShapeC0
- * @author CENOURA!!!
- * @since 15/12/2005
+/** A class representing Shape functions of C0 continuity
+ * @author Marcos Fonseca & Roque Pitanguiera
+ * @since December 2005, last modified September 2007
  */
 public abstract class ShapeC0 implements Shape, Colocation, Serializable {
 
@@ -63,6 +63,11 @@ public abstract class ShapeC0 implements Shape, Colocation, Serializable {
      */
     public abstract String getType();
 
+    /**
+	 * Returns the number of points in one direction to exact integration of this shape function times itself.
+	 * @return n The number of points to exact integration
+	 */
+	public abstract int getIntegrationOrder();
 	
 	public IMatrix getAPT(double[] g, IMatrix cN){
 

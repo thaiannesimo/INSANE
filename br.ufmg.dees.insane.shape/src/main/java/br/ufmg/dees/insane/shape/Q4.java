@@ -27,19 +27,17 @@ package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
-import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 
 /**
 *A class representing a shape function for the Q4 element.
 *
-*@author Lucas, Marcelo & Pitangueira, Roque
+*@author Lucas, Marcelo & Penna, Samuel & Pitangueira, Roque
 *@version 1.0
-*@since June 2004
+*@since June 2004,  last modified September 2007
 */
 
-public class Q4 extends ShapeC0 
+public class Q4 extends QuadrilateralC0 
 {
 	private static final long serialVersionUID = 1L;
 
@@ -140,47 +138,36 @@ public class Q4 extends ShapeC0
         return "Q4";
     }
 
-	@Override
-	public IMatrix getIntegrationPointsNaturalCoords() {
-		IntegrationPoint ip = new GaussPoint();
-		IMatrix ipMatrix = new IMatrix(2,4);
-		ipMatrix.setElement(0, 0,ip.getCoord(1, 0));
-		ipMatrix.setElement(0, 1,ip.getCoord(1, 1));
-		ipMatrix.setElement(0, 2,ip.getCoord(1, 0));
-		ipMatrix.setElement(0, 3,ip.getCoord(1, 1));
-		
-		ipMatrix.setElement(1, 0,ip.getCoord(1, 0));
-		ipMatrix.setElement(1, 1,ip.getCoord(1, 0));
-		ipMatrix.setElement(1, 2,ip.getCoord(1, 1));
-		ipMatrix.setElement(1, 3,ip.getCoord(1, 1));
-		
-		return ipMatrix;
-	}
-
-	@Override
-	public IVector getIntegrationPointsWeights() {
-		IntegrationPoint ip = new GaussPoint();
-		IVector weight = new IVector(4);
-		weight.setElement(0,ip.getWeight(1, 0)*ip.getWeight(1, 0));
-		weight.setElement(1,ip.getWeight(1, 1)*ip.getWeight(1, 0));
-		weight.setElement(2,ip.getWeight(1, 0)*ip.getWeight(1, 1));
-		weight.setElement(3,ip.getWeight(1, 1)*ip.getWeight(1, 1));
-		return weight;
-	}
-
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.Shape#getLineShape()
+	 */
 	@Override
 	public Shape getLineShape() {
 		return new L2();
 	}
 	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.Shape#getAreaShape()
+	 */
 	@Override
 	public Shape getAreaShape() {
 		return new Q4();
 	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.Shape#getVolumeShape()
+	 */
 	@Override
 	public Shape getVolumeShape() {
 		return new Q4();
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.ShapeC0#getIntegrationOrder()
+	 */
+	@Override
+	public int getIntegrationOrder() {
+		return 2;
 	}
 
 }

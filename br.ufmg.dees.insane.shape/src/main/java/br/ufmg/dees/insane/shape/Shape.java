@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-
 /**
  * A class representing a shape function in natural coords.
  *

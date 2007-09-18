@@ -29,7 +29,13 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.IVector;
 
+/**
+ * @author Luiza
+ *
+ */
 public class ParametricAreaEquivalentNodalValue extends ParametricEquivalentNodalValue{
 
 	public ParametricAreaEquivalentNodalValue(Shape shape) {
@@ -42,27 +48,43 @@ public class ParametricAreaEquivalentNodalValue extends ParametricEquivalentNoda
 	 *  @return double The transformation factor to the natural system and cartesian system.
 	 */
 	protected double getTransformationFactor(double[] naturalCoords){
-		PointLoad pf;
-		IMatrix dL;
-		IMatrix cN = new IMatrix(this.elmLoad.getPointLoadsList().size(),2);
-		IMatrix jacob = new IMatrix(2,2);
-		cN.setZero();
-		jacob.setZero();
 		
-		ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
+		PointLoad pf;
+		IMatrix n;
+		IPoint3d a = new IPoint3d();
+		IPoint3d b = new IPoint3d();
+		IPoint3d aVecB = new IPoint3d();
+		IVector vectorX = new IVector(this.elmLoad.getPointLoadsList().size());
+		IVector vectorY = new IVector(this.elmLoad.getPointLoadsList().size());
+		IVector vectorZ = new IVector(this.elmLoad.getPointLoadsList().size());
+		IVector nXi = new IVector(this.elmLoad.getPointLoadsList().size());
+		IVector nEta = new IVector(this.elmLoad.getPointLoadsList().size());
+		
+		ListIterator pfs = this.elmLoad.getPointLoadsList().listIterator();
 		int i = 0;
 		while(pfs.hasNext())
 		{
 			pf = (PointLoad) pfs.next();
-			cN.setElement(i,0,((pf.getCoord()).x));
-			cN.setElement(i,1,((pf.getCoord()).y));
-			//cN.setElement(i,2,((pf.getCoord()).z));
+			vectorX.setElement(i,((pf.getCoord()).x));
+			vectorY.setElement(i,((pf.getCoord()).y));
+			vectorZ.setElement(i,((pf.getCoord()).z));
 			i++;
 		}
-		dL = (this.getGeometricShape()).getDerivedShapeFunction(naturalCoords,null);
-		jacob.mul(dL,cN);
+		n = (this.getGeometricShape()).getDerivedShapeFunction(naturalCoords, null);
+		n.getRow(0,nXi);
+		n.getRow(1,nEta);
+		a.x = nXi.dot(vectorX);
+		a.y = nXi.dot(vectorY);
+		a.z = nXi.dot(vectorZ);
+		b.x = nEta.dot(vectorX);
+		b.y = nEta.dot(vectorY);
+		b.z = nEta.dot(vectorZ);
 		
-		return (jacob.determinantLU());
+		aVecB.x = (a.y*b.z)-(a.z*b.y);
+		aVecB.y = (a.z*b.x)-(a.x*b.z);
+		aVecB.z = (a.x*b.y)-(a.y*b.x);
+		
+		return (Math.sqrt((aVecB.x*aVecB.x)+(aVecB.y*aVecB.y)+(aVecB.z*aVecB.z)));
 	}
 	
 }

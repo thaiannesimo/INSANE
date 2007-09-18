@@ -27,19 +27,17 @@ package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
-import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 
 /**
 *A class representing a shape function for the L4 element.
 *
-*@author Lucas, Marcelo & Pitangueira, Roque
+*@author Lucas, Marcelo & Penna, Samule, Pitangueira, Roque
 *@version 1.0
-*@since Jully 2004
+*@since Jully 2004, last modified September 2007
 */
 
-public class L4 extends ShapeC0 
+public class L4 extends LineC0 
 {
 	private static final long serialVersionUID = 1L;
 
@@ -121,41 +119,36 @@ public class L4 extends ShapeC0
         return "L4";
     }
 
-    @Override
-	public IMatrix getIntegrationPointsNaturalCoords() {
-		IntegrationPoint ip = new GaussPoint();
-		IMatrix ipMatrix = new IMatrix(1,4);
-		ipMatrix.setElement(0, 0,ip.getCoord(3,0));
-		ipMatrix.setElement(0, 1,ip.getCoord(3,1));
-		ipMatrix.setElement(0, 2,ip.getCoord(3,2));
-		ipMatrix.setElement(0, 3,ip.getCoord(3,3));
-		return ipMatrix;
-	}
-
-	@Override
-	public IVector getIntegrationPointsWeights() {
-		IntegrationPoint ip = new GaussPoint();
-		IVector weight = new IVector(4);
-		weight.setElement(0,ip.getWeight(3,0));
-		weight.setElement(1,ip.getWeight(3,1));
-		weight.setElement(2,ip.getWeight(3,2));
-		weight.setElement(3,ip.getWeight(3,3));
-		return weight;
-	}
-
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.Shape#getLineShape()
+	 */
 	@Override
 	public Shape getLineShape() {
 		return new L4();
 	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.Shape#getAreaShape()
+	 */
 	@Override
 	public Shape getAreaShape() {
 		return new L4();
 	}
 	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.Shape#getVolumeShape()
+	 */
 	@Override
 	public Shape getVolumeShape() {
 		return new L4();
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.ShapeC0#getIntegrationOrder()
+	 */
+	@Override
+	public int getIntegrationOrder() {
+		return 3;
 	}
 	
 }

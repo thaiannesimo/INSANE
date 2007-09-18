@@ -32,12 +32,12 @@ import br.ufmg.dees.insane.util.IVector;
 /**
 *A class representing a shape function for the triangular element T3.
 *
-*@author Lucas, Marcelo & Pitangueira, Roque
+*@author Lucas, Marcelo & Penna, Samuel & Pitangueira, Roque
 *@version 1.0
-*@since June 2004
+*@since June 2004, last modified September 2007
 */
 
-public class T3 extends ShapeC0
+public class T3 extends TriangularC0
 {
 	private static final long serialVersionUID = 1L;
 
@@ -124,31 +124,36 @@ public class T3 extends ShapeC0
         return "T3";
     }
 
-	@Override
-	public IMatrix getIntegrationPointsNaturalCoords() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IVector getIntegrationPointsWeights() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.Shape#getLineShape()
+	 */
 	@Override
 	public Shape getLineShape() {
 		return new L2();
 	}
 	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.Shape#getAreaShape()
+	 */
 	@Override
 	public Shape getAreaShape() {
 		return new T3();
 	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.Shape#getVolumeShape()
+	 */
 	@Override
 	public Shape getVolumeShape() {
 		return new T3();
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.shape.ShapeC0#getIntegrationOrder()
+	 */
+	@Override
+	public int getIntegrationOrder() {
+		return 1;
 	}
 
 }
