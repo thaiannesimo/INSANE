@@ -27,9 +27,7 @@ package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.ListIterator;
-import java.util.Set;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
@@ -648,15 +646,7 @@ public abstract class Element implements java.io.Serializable {
 	 * @throws Exception 
 	 */
 	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
-		Set<String> keys = ((Node)this.incidence.get(0)).getNodeValues().keySet();
-		Iterator<String> iter = keys.iterator();
-		while (iter.hasNext()) {
-			//String key = iter.next();
-			iter.next();
-		}
-
 		return dg.getMPDualInternalVariables(mplabel,this.getMPInternalVariables(dg,mplabel));
-
 	}
 
 	/**

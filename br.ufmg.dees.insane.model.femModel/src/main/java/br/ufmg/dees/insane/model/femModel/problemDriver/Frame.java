@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -51,10 +50,11 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Flavio Fonseca, Roque Pitangueira, Samir Silva
  * @since September 2006, last modified August 2007
  */
-public class FrameProblemDriver implements ProblemDriver, Serializable {
+public class Frame extends SolidMech {
 
 	private static final long serialVersionUID = 1L;
 
+	@Override
 	public IMatrix getC(Element e) {
 
 		FrameElement e1 = (FrameElement)e;
@@ -87,13 +87,14 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		return (aux2);
 
 	}
-
+	
+	@Override
 	public IVector getF(Element e) {
 		IVector E = new IVector(((FrameElement)e).getNumberOfDegreesOfFreedom());
 		return E;
-
 	}
 
+	@Override
 	public IVector getE(Element e){
 
 		FrameElement e1 = (FrameElement)e;
@@ -124,36 +125,6 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		aux1.mul(r, aux);
 		return(aux1);
 
-	}
-
-	public String getStateVariableLabel() {
-		return "Displacement";
-	}
-
-	public String getDualVariableLabel() {
-		return "Load";
-	}
-
-	public String getInternalVariableLabel() {
-		//epsilon
-		return "\u03b5";
-	}
-
-	public String getUnknownDualVariableLabel() {
-		return "Reaction";
-	}
-
-	public String getInternalDualVariableLabel() {
-		//sigma
-		return "\u03c3";
-	}
-
-	public String getMPInternalVariableLabel() {
-		return "Strain";
-	}
-
-	public String getMPInternalDualVariableLabel() {
-		return "Stress";
 	}
 
 	/** 
@@ -421,7 +392,8 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		}
 		return (vec);	
 	}
-
+	
+	@Override
 	public IMatrix getA(Element e) {
 
 		FrameElement e1 = (FrameElement)e;
@@ -449,6 +421,7 @@ public class FrameProblemDriver implements ProblemDriver, Serializable {
 		return (aux2);
 	}
 
+	@Override
 	public IMatrix getB(Element e) {
 
 		FrameElement e1 = (FrameElement)e;

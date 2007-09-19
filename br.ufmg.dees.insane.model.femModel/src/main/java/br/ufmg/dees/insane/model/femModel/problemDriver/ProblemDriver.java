@@ -1,7 +1,7 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
@@ -34,34 +34,39 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
  * A class defining a problem driver
  * AX" + BX' + CX = R - F
  *
- * @author Luciana Camara, Roque Pitangueira
+ * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
  * @since May 2005
  */
 public interface ProblemDriver {
 
-	/** Mount the problem equation's matrix A
+	/** 
+	 * Mount the problem equation's matrix A
 	 * @return a matrix with the A values
 	 */
 	public IMatrix getA(Element e);
 
-	/** Mount the problem equation's matrix B
+	/** 
+	 * Mount the problem equation's matrix B
 	 * @return a matrix with the B values
 	 */
 	public IMatrix getB(Element e);
 
-	/** Mount the problem equation's matrix C
+	/** 
+	 * Mount the problem equation's matrix C
 	 * @return a matrix with the C values
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
 	public IMatrix getC(Element e) throws Exception;
 
-	/** Mount the problem equation's matrix R
+	/** 
+	 * Mount the problem equation's matrix R
 	 * @return a matrix with the R values
 	 */
 	public IVector getE(Element e);
 
-	/** Mount the problem equation's matrix F
+	/** 
+	 * Mount the problem equation's matrix F
 	 * @return a matrix with the F values
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
@@ -69,71 +74,96 @@ public interface ProblemDriver {
 	 */
 	public IVector getF(Element e) throws MismatchedSizeException, Exception;
 
-	/** Mount the problem equation's incremental matrix A
+	/** 
+	 * Mount the problem equation's incremental matrix A
 	 * @return a matrix with the A values
 	 */
 	public IMatrix getIncrementalA(Element e);
 
-	/** Mount the problem equation's incremental matrix B
+	/** 
+	 * Mount the problem equation's incremental matrix B
 	 * @return a matrix with the B values
 	 */
 	public IMatrix getIncrementalB(Element e);
 
-	/** Mount the problem equation's incremental matrix C
+	/** 
+	 * Mount the problem equation's incremental matrix C
 	 * @return a matrix with the C values
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */  
 	public IMatrix getIncrementalC(Element e) throws Exception;
 
-	/** Mount the problem equation's total matrix A
+	/** 
+	 * Mount the problem equation's total matrix A
 	 * @return a matrix with the A values
 	 */  
 	public IMatrix getTotalA(Element e);
 
-	/** Mount the problem equation's total matrix B
+	/** 
+	 * Mount the problem equation's total matrix B
 	 * @return a matrix with the B values
 	 */
 	public IMatrix getTotalB(Element e);
 
-	/** Mount the problem equation's total matrix C
+	/** 
+	 * Mount the problem equation's total matrix C
 	 * @return a matrix with the C values
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
 	public IMatrix getTotalC(Element e) throws Exception;
 
-	/** A method to obtain a descritive text for the state variable
+	/** 
+	 * A method to obtain a descritive text for the state variable
 	 * @return a String with the State Variable
 	 */
 	public String getStateVariableLabel();
 
-	/** A method to obtain a descritive text for the dual variable
+	/** 
+	 * A method to obtain a descritive text for the derived state variable
+	 * @return a String with the Derived State Variable
+	 */
+	public String getDerivedStateVariableLabel();
+
+	/** 
+	 * A method to obtain a descritive text for the second derived state variable
+	 * @return a String with the Second Derived State Variable
+	 */
+	public String getSecondDerivedStateVariableLabel();
+
+	/** 
+	 * A method to obtain a descritive text for the dual variable
 	 * @return a String with the Dual Variable
 	 */
 	public String getDualVariableLabel();
 
-	/** A method to obtain a descritive text for the internal variable
+	/** 
+	 * A method to obtain a descritive text for the internal variable
 	 * @return a String with the internal Variable
 	 */
 	public String getInternalVariableLabel();
 
-	/** A method to obtain a descritive text for the internal dual variable
+	/** 
+	 * A method to obtain a descritive text for the internal dual variable
 	 * @return a String with the internal dual Variable
 	 */
 	public String getInternalDualVariableLabel();
 
-	/** A method to obtain a descritive text for the material point internal variable
+	/** 
+	 * A method to obtain a descritive text for the material point internal variable
 	 * @return a String with the material point internal Variable
 	 */
 	public String getMPInternalVariableLabel();
 
-	/** A method to obtain a descritive text for the material point internal dual variable
+	/** 
+	 * A method to obtain a descritive text for the material point internal dual variable
 	 * @return a String with the material point internal dual Variable
 	 */
 	public String getMPInternalDualVariableLabel();
 
-	/** A method to obtain a descritive text for the unknown dual variable
+	/** 
+	 * A method to obtain a descritive text for the unknown dual variable
 	 * @return a String with the State Variable
 	 */
 	public String getUnknownDualVariableLabel();

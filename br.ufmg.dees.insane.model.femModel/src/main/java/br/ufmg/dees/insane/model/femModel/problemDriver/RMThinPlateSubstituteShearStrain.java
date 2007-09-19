@@ -44,13 +44,10 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Samir
  * @since 20/07/2006
  */
-public class RMThinPlateSubstituteShearStrain extends ParametricPhysicallyNonLinearSolidMech {
+public class RMThinPlateSubstituteShearStrain extends Parametric {
 
 	private static final long serialVersionUID = 1L;
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
 	@Override
 	public IMatrix getC(Element e) throws Exception {
 	    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();

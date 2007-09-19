@@ -15,7 +15,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.problemDriver.ParametricPhysicallyNonLinearSolidMech;
+import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentFunction.EnrichmentFunction;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
@@ -32,30 +32,21 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
  *
  */
 public class CohesiveCrackProblemDriver extends
-		ParametricPhysicallyNonLinearSolidMech {
+		PhysicallyNonLinear {
 	private static final long serialVersionUID = 1L;
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ParametricPhysicallyNonLinearSolidMech#getC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
 	@Override
 	public IMatrix getC(Element e) throws Exception {
 		// TODO Auto-generated method stub
 		return this.getIncrementalC(e);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ParametricPhysicallyNonLinearSolidMech#getE(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
 	@Override
 	public IVector getE(Element e) {
 		// TODO Auto-generated method stub
 		return super.getE(e);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ParametricPhysicallyNonLinearSolidMech#getF(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
 	@Override
 	public IVector getF(Element e) throws Exception {
 		// TODO Auto-generated method stub
@@ -68,9 +59,6 @@ public class CohesiveCrackProblemDriver extends
 			return super.getF(e);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ParametricPhysicallyNonLinearSolidMech#getIncrementalC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
 	@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {
 		// TODO Auto-generated method stub
@@ -82,9 +70,6 @@ public class CohesiveCrackProblemDriver extends
 			return this.getStandardIncrementalC((XFEMElement)e);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ParametricPhysicallyNonLinearSolidMech#getTotalC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
 	@Override
 	public IMatrix getTotalC(Element e) throws Exception {
 		// TODO Auto-generated method stub
@@ -445,65 +430,5 @@ public class CohesiveCrackProblemDriver extends
 		}
 		return N;
 	}
-	
-//	public IVector getCohesiveCrackTractions(Degeneration gaussPoint, XFEMElement e){
-//		IMatrix T = gaussPoint.mountC();
-//		
-//		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();   
-//	    double[] naturalCoords = gaussPoint.getRepresentation().getNaturalcoords().toDouble();
-//	    IVector shapeFunctions = e.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-//	    int j = 0;
-//		
-//		double enrichedDx = 0.0;
-//		double enrichedDy = 0.0;
-//		ListIterator nodes = e.getIncidence().listIterator();
-//		while(nodes.hasNext()){
-//			XFEMElementNode node = (XFEMElementNode) nodes.next();
-//			if(node.getIsEnriched() == true){
-//				DoublePointValues displacements = (DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE);
-//				ArrayList<Double> displacems = displacements.getDoublePointValue();
-//				int initCount = node.getNumberOfStandardDOFs();
-//				enrichedDx += shapeFunctions.getElement(j) * displacems.get(initCount);
-//				enrichedDy += shapeFunctions.getElement(j) * displacems.get(initCount+1);
-//			}
-//			j++;
-//		}
-//		IVector Nb = new IVector(2);
-//		Nb.setElement(0, enrichedDx);
-//		Nb.setElement(1, enrichedDy);
-//		
-//		CrackInterior crackInt = null;
-//		ListIterator enrItems = e.getEnrichmentItemList().listIterator();
-//		while(enrItems.hasNext()){
-//			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
-//			if(enrItem instanceof CrackInterior)
-//				crackInt = (CrackInterior) enrItem;
-//		}
-//		int lastIndex = crackInt.getMyTips().size() - 1;
-//		CrackTip cTip = crackInt.getMyTips().get(lastIndex);
-//		Segment crackSegment = cTip.getTipSegment();
-//		IPoint3d vectorCrack = new IPoint3d(crackSegment.getSecondPoint().getX()-crackSegment.getFirstPoint().getX(),crackSegment.getSecondPoint().getY()-crackSegment.getFirstPoint().getY());
-//		double normVectorCrack = Math.sqrt(Math.pow(vectorCrack.getX(), 2.0) + Math.pow(vectorCrack.getY(), 2.0));
-//		double c = vectorCrack.getX()/normVectorCrack;
-//		double s = vectorCrack.getY()/normVectorCrack;
-//		IMatrix Transf = new IMatrix(2,2);
-//		Transf.setElement(0, 0, c);		Transf.setElement(0, 1, s);
-//		Transf.setElement(1, 0, -s);		Transf.setElement(1, 1, c);
-//		
-//		IMatrix TransfT = new IMatrix(2,2);
-//		TransfT.setZero();
-//		TransfT.transpose(Transf);
-//		
-//		TransfT.mul(T);
-//		IMatrix aux = new IMatrix(2,2);
-//		aux.setZero();
-//		aux.mul(TransfT, Transf);
-//		
-//		IVector t = new IVector(2);
-//		t.zero();
-//		t.mul(aux, Nb);
-//		
-//		return t;
-//	}
 
 }

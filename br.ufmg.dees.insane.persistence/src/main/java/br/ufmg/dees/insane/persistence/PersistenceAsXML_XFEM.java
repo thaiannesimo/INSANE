@@ -130,13 +130,13 @@ import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.loads.Loading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.problemDriver.BFSProblemDriver;
-import br.ufmg.dees.insane.model.femModel.problemDriver.CKZProblemDriver;
-import br.ufmg.dees.insane.model.femModel.problemDriver.CowperProblemDriver;
-import br.ufmg.dees.insane.model.femModel.problemDriver.FrameProblemDriver;
-import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearSolidMech;
-import br.ufmg.dees.insane.model.femModel.problemDriver.MZCProblemDriver;
-import br.ufmg.dees.insane.model.femModel.problemDriver.ParametricPhysicallyNonLinearSolidMech;
+import br.ufmg.dees.insane.model.femModel.problemDriver.BFSThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.CKZThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.CowperThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
+import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinear;
+import br.ufmg.dees.insane.model.femModel.problemDriver.MZCThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.problemDriver.RMThinPlateSubstituteShearStrain;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ReissnerMindlinThinPlate;
@@ -1433,8 +1433,8 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
 					// Read "</ProblemDriver>"
 					else if ("ProblemDriver".equals(qName)) {
-						if (content.toString().trim().equals("ParametricPhysicallyNonLinearSolidMech")) {
-							probDriver = new ParametricPhysicallyNonLinearSolidMech();
+						if (content.toString().trim().equals("PhysicallyNonLinear")) {
+							probDriver = new PhysicallyNonLinear();
 						}
 						else if (content.toString().trim().equals("ReissnerMindlinThinPlate")) {
 							probDriver = new ReissnerMindlinThinPlate();
@@ -1442,23 +1442,23 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						else if (content.toString().trim().equals("RMThinPlateSubstituteShearStrain")) {
 							probDriver = new RMThinPlateSubstituteShearStrain();
 						}
-						else if (content.toString().trim().equals("MZCProblemDriver")) {
-							probDriver = new MZCProblemDriver();
+						else if (content.toString().trim().equals("MZCThinPlate")) {
+							probDriver = new MZCThinPlate();
 						}
-						else if (content.toString().trim().equals("BFSProblemDriver")) {
-							probDriver = new BFSProblemDriver();
+						else if (content.toString().trim().equals("BFSThinPlate")) {
+							probDriver = new BFSThinPlate();
 						}
-						else if (content.toString().trim().equals("CKZProblemDriver")) {
-							probDriver = new CKZProblemDriver();
+						else if (content.toString().trim().equals("CKZThinPlate")) {
+							probDriver = new CKZThinPlate();
 						}
-						else if (content.toString().trim().equals("CowperProblemDriver")) {
-							probDriver = new CowperProblemDriver();
+						else if (content.toString().trim().equals("CowperThinPlate")) {
+							probDriver = new CowperThinPlate();
 						}
-						else if (content.toString().trim().equals("FrameProblemDriver")) {
-							probDriver = new FrameProblemDriver();
+						else if (content.toString().trim().equals("Frame")) {
+							probDriver = new Frame();
 						}
-						else if (content.toString().trim().equals("GeometricallyNonLinearSolidMech")) {
-							probDriver = new GeometricallyNonLinearSolidMech();
+						else if (content.toString().trim().equals("GeometricallyNonLinear")) {
+							probDriver = new GeometricallyNonLinear();
 						}
 
 //						XFEM -->

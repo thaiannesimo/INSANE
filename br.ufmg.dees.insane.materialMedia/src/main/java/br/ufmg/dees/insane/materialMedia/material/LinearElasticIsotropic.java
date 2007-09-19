@@ -124,25 +124,45 @@ public class LinearElasticIsotropic implements Material, Serializable {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt()
 	 */
 	public IMatrix getPt() {
+		// Checking if the values are set
+		// Some problems do not require all material attributes to be set
+		// Ex.: A PlaneTruss needs only the elasticity
+		double elasticity = 0;
+		double poisson = 0;
+		double shear_modulus = 0;
+		double shear_factor = 0;
+		if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
+			elasticity = this.getMaterialValues(Material.ELASTICITY);
+		}
+		if (this.getMaterialValues().containsKey(Material.POISSON)) {
+			poisson = this.getMaterialValues(Material.POISSON);
+		}
+		if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
+			shear_modulus = this.getMaterialValues(Material.SHEAR_MODULUS);
+		}
+		if (this.getMaterialValues().containsKey(Material.SHEAR_FACTOR)) {
+			shear_factor = this.getMaterialValues(Material.SHEAR_FACTOR);
+		}
+		
 		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(3,3,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(4,4,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(5,5,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(3,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+		Pt.setElement(0,0,elasticity);
+		Pt.setElement(0,1,poisson);
+		Pt.setElement(0,2,poisson);
+		Pt.setElement(1,0,poisson);
+		Pt.setElement(1,1,elasticity);
+		Pt.setElement(1,2,poisson);
+		Pt.setElement(2,0,poisson);
+		Pt.setElement(2,1,poisson);
+		Pt.setElement(2,2,elasticity);
+		Pt.setElement(3,3,shear_modulus);
+		Pt.setElement(4,4,shear_modulus);
+		Pt.setElement(5,5,shear_modulus);
+		Pt.setElement(3,4,shear_factor);
+		Pt.setElement(3,5,shear_factor);
+		Pt.setElement(4,3,shear_factor);
+		Pt.setElement(4,5,shear_factor);
+		Pt.setElement(5,3,shear_factor);
+		Pt.setElement(5,4,shear_factor);
 		return Pt;
 	}
 
@@ -150,97 +170,56 @@ public class LinearElasticIsotropic implements Material, Serializable {
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt(br.ufmg.dees.insane.util.IMatrix)
 	 */
 	public IMatrix getPt(IMatrix e) {
-		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(3,3,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(4,4,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(5,5,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(3,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		return Pt;
+		return this.getPt();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
 	 */
 	public IMatrix getPs() {
-		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(3,3,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(4,4,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(5,5,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(3,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		return Pt;
+		return this.getPt();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs(br.ufmg.dees.insane.util.IMatrix)
 	 */
 	public IMatrix getPs(IMatrix e) {
-		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Pt.setElement(3,3,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(4,4,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(5,5,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Pt.setElement(3,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(3,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(4,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Pt.setElement(5,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		return Pt;
+		return this.getPt();
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload()
 	 */
 	public IMatrix getUnload() {
+		// Checking if the values are set
+		// Some problems do not require all material attributes to be set
+		// Ex.: A PlaneTruss needs only the elasticity
+		double elasticity = 0;
+		double shear_modulus = 0;
+		double shear_factor = 0;
+		if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
+			elasticity = this.getMaterialValues(Material.ELASTICITY);
+		}
+		if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
+			shear_modulus = this.getMaterialValues(Material.SHEAR_MODULUS);
+		}
+		if (this.getMaterialValues().containsKey(Material.SHEAR_FACTOR)) {
+			shear_factor = this.getMaterialValues(Material.SHEAR_FACTOR);
+		}
+		
 		IMatrix Unload = new IMatrix(6,6);
-		Unload.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Unload.setElement(1,1,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Unload.setElement(2,2,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Unload.setElement(3,3,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Unload.setElement(4,4,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Unload.setElement(5,5,this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		Unload.setElement(3,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Unload.setElement(3,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Unload.setElement(4,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Unload.setElement(4,5,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Unload.setElement(5,3,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		Unload.setElement(5,4,this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+		Unload.setElement(0,0,elasticity);
+		Unload.setElement(1,1,elasticity);
+		Unload.setElement(2,2,elasticity);
+		Unload.setElement(3,3,shear_modulus);
+		Unload.setElement(4,4,shear_modulus);
+		Unload.setElement(5,5,shear_modulus);
+		Unload.setElement(3,4,shear_factor);
+		Unload.setElement(3,5,shear_factor);
+		Unload.setElement(4,3,shear_factor);
+		Unload.setElement(4,5,shear_factor);
+		Unload.setElement(5,3,shear_factor);
+		Unload.setElement(5,4,shear_factor);
 		return Unload;
 	}
 

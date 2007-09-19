@@ -1,8 +1,7 @@
-
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
@@ -31,111 +30,20 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
- * A class defining a fisically non-linear solid mech problem driver
+ * A class defining a parametric physically non-linear solid mech problem driver
  *
- * @author Luciana Camara, Roque Pitangueira, Marcos Fonseca
- * @since May 2005
+ * @author Luciana Camara, Roque Pitangueira, Marcos Fonseca, Flavio Fonseca
+ * @since May 2005, last modified September 2007
  */
-public class ParametricPhysicallyNonLinearSolidMech extends PhysicallyNonLinearSolidMech {
+public class PhysicallyNonLinear extends Parametric {
 
 	private static final long serialVersionUID = 1L;
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
-	@Override
-	public IMatrix getC(Element e) throws Exception {
-		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
-		stiffnessMatrix.setZero();
-		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
-		ListIterator<Degeneration> gns = ((ParametricElement)e).getDegenerations().listIterator();
-		AnalysisModel analysisModel = e.getAnalysisModel();
-		Shape shape = e.getShape();    
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-		while(gns.hasNext()) {
-			Degeneration degeneration = gns.next();
-			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-			IMatrix matrixC = degeneration.mountC();
-			IMatrix k1= new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
-			k1.mulTransposeLeft(matrixB, matrixC);
-			stiffnessMatrix.mul(k1,matrixB);
-			double weight = degeneration.getRepresentation().getWeight();
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,cartesianNodalCoordsMatrix);
-			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties()); 
-			double coeff = e.getElmCoefficient()*integrationFactor;
-			stiffnessMatrix.setScale(weight*jac*coeff);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,cartesianNodalCoordsMatrix);
-			stiffnessMatrix.mul(matrixT);
-			matrixT.transpose();
-			matrixT.mul(stiffnessMatrix);
-			finalStiffnessMatrix.add(matrixT);
-		}
-		return(finalStiffnessMatrix);
-	}
-
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getR(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
-	@Override
-	public IVector getE(Element e) {
-		IVector E = new IVector(e.getNumberOfDegreesOfFreedom());
-		return E;
-
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getF(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
-	@Override
-	public IVector getF(Element e) throws MismatchedSizeException, Exception {
-		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-		IVector internalForce = new IVector(numberOfDegreesOfFreedom);
-		internalForce.zero();
-		ListIterator<Degeneration> gns = ((ParametricElement)e).getDegenerations().listIterator();
-		AnalysisModel analysisModel = e.getAnalysisModel();
-		Shape shape = e.getShape();
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-		while(gns.hasNext()) {
-			Degeneration degeneration = gns.next();
-			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IVector f = new IVector(numberOfDegreesOfFreedom);
-			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,degeneration.getGeometricProperties());
-			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction,shapeFunction, cartesianNodalCoordsMatrix);
-			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-			matrixB.transpose();
-			f.mul(matrixB,((ParametricElement)e).getDegenerationDualInternalVariables(degeneration));
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,cartesianNodalCoordsMatrix);
-			double weight = degeneration.getRepresentation().getWeight();
-			double integrationCoef = (weight*jac*intFactor*(e.getElmCoefficient()));
-			f.scale(integrationCoef);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,cartesianNodalCoordsMatrix);
-			matrixT.transpose();
-			internalForce.add(matrixT.mul(f));
-		}
-		return internalForce;	
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getIncrementalC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
+	
 	@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -143,7 +51,7 @@ public class ParametricPhysicallyNonLinearSolidMech extends PhysicallyNonLinearS
 		stiffnessMatrix.setZero();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
 		finalStiffnessMatrix.setZero();
-		ListIterator<Degeneration> gns = ((ParametricElement)e).getDegenerations().listIterator();
+		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
@@ -173,9 +81,6 @@ public class ParametricPhysicallyNonLinearSolidMech extends PhysicallyNonLinearS
 		return(finalStiffnessMatrix);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getTotalC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
 	@Override
 	public IMatrix getTotalC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -183,7 +88,7 @@ public class ParametricPhysicallyNonLinearSolidMech extends PhysicallyNonLinearS
 		stiffnessMatrix.setZero();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
 		finalStiffnessMatrix.setZero();
-		ListIterator<Degeneration> gns = ((ParametricElement)e).getDegenerations().listIterator();
+		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();

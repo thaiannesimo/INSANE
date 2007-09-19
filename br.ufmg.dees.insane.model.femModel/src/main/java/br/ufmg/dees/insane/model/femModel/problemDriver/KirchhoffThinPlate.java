@@ -1,7 +1,7 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
@@ -26,145 +26,81 @@
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**
- * Class representing ClassicLinearProblemDriver
- * @author Samir Silva
- * @since 12/09/2006
+ * Class representing KirchhoffThinPlate
+ * @author Samir Silva, Flavio Fonseca
+ * @since 12/09/2006, last modified September 2007
  */
-public abstract class KirchhoffThinPlate implements ProblemDriver {
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getA(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
+public abstract class KirchhoffThinPlate extends SolidMech {
+	
+	@Override
 	public IMatrix getA(Element e) {
+		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getB(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
+	@Override
 	public IMatrix getB(Element e) {
+		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
-	public abstract IMatrix getC(Element e);       
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getR(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
+	@Override
 	public IVector getE(Element e) {
-		IVector E = new IVector(((ThinPlateElement)e).getNumberOfDegreesOfFreedom());
-		return E;
-
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getF(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
-	public IVector getF(Element e){
+		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getIncrementalA(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
+	@Override
+	public IVector getF(Element e) throws MismatchedSizeException, Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
 	public IMatrix getIncrementalA(Element e) {
+		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getIncrementalB(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
+	@Override
 	public IMatrix getIncrementalB(Element e) {
+		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getIncrementalC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
-	public IMatrix getIncrementalC(Element e){
-		return getC(e);
+	@Override
+	public IMatrix getIncrementalC(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getTotalA(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
+	@Override
 	public IMatrix getTotalA(Element e) {
+		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getTotalB(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
+	@Override
 	public IMatrix getTotalB(Element e) {
+		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getTotalC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
-	public IMatrix getTotalC(Element e){
-		return getC(e);
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getStateVariable()
-	 */
-	public String getStateVariableLabel() {
-		return "Displacement";
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getDualVariable()
-	 */
-	public String getDualVariableLabel() {
-		return "Load";
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getInternalVariable()
-	 */
-	public String getInternalVariableLabel() {
-		//epsilon
-		return "\u03b5";
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getInternalDualVariable()
-	 */
-	public String getInternalDualVariableLabel() {
-		//sigma
-		return "\u03c3";
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getMPInternalVariableLabel()
-	 */
-	public String getMPInternalVariableLabel() {
-		return "Strain";
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getMPInternalDualVariableLabel()
-	 */
-	public String getMPInternalDualVariableLabel() {
-		return "Stress";
-	}
-
-	public String getUnknownDualVariableLabel() {
-		return "Reaction";
+	@Override
+	public IMatrix getTotalC(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
 	}
 	
-	/** Returns the centroid of the element.
-	 *  @param cN The matrix containing nodal coordinates in cartesian system.
-	 *  @return the centroid of the element.
+	/** 
+	 * Returns the centroid of the element.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return the centroid of the element.
 	 */
 	public IVector getCentroid(IMatrix cN){
 		IVector C = new IVector(2);

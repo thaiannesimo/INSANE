@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
 import java.io.Serializable;
@@ -39,50 +39,46 @@ import br.ufmg.dees.insane.util.IMatrix;
  * de Elementos Finitos, CIMNE, 1995.
  * K = D * ( K1 + K2 + K3 + K4 )
  *
- * @author Samir
+ * @author Samir Silva
  * @since 12/09/2006
  */
-
-public class MZCProblemDriver extends KirchhoffThinPlate implements Serializable {
+public class MZCThinPlate extends KirchhoffThinPlate implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
 	@Override
 	public IMatrix getC(Element e) {
-	    int numberOfDegreesOfFreedom = ((ThinPlateElement)e).getNumberOfDegreesOfFreedom();
+		int numberOfDegreesOfFreedom = ((ThinPlateElement)e).getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
-	    finalStiffnessMatrix.setZero();
-	    IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement)e).getCartesianNodalCoordsMatrix();
-	    double a1 = (Math.abs(cartesianNodalCoordsMatrix.getElement(1,0)-cartesianNodalCoordsMatrix.getElement(0,0))+Math.abs(cartesianNodalCoordsMatrix.getElement(3,0)-cartesianNodalCoordsMatrix.getElement(2,0)))/4;
+		finalStiffnessMatrix.setZero();
+		IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement)e).getCartesianNodalCoordsMatrix();
+		double a1 = (Math.abs(cartesianNodalCoordsMatrix.getElement(1,0)-cartesianNodalCoordsMatrix.getElement(0,0))+Math.abs(cartesianNodalCoordsMatrix.getElement(3,0)-cartesianNodalCoordsMatrix.getElement(2,0)))/4;
 		double a2 = (Math.abs(cartesianNodalCoordsMatrix.getElement(1,1)-cartesianNodalCoordsMatrix.getElement(0,1))+Math.abs(cartesianNodalCoordsMatrix.getElement(3,1)-cartesianNodalCoordsMatrix.getElement(2,1)))/4;
-	    double b1 = (Math.abs(cartesianNodalCoordsMatrix.getElement(3,1)-cartesianNodalCoordsMatrix.getElement(0,1))+Math.abs(cartesianNodalCoordsMatrix.getElement(2,1)-cartesianNodalCoordsMatrix.getElement(1,1)))/4;
+		double b1 = (Math.abs(cartesianNodalCoordsMatrix.getElement(3,1)-cartesianNodalCoordsMatrix.getElement(0,1))+Math.abs(cartesianNodalCoordsMatrix.getElement(2,1)-cartesianNodalCoordsMatrix.getElement(1,1)))/4;
 		double b2 = (Math.abs(cartesianNodalCoordsMatrix.getElement(3,0)-cartesianNodalCoordsMatrix.getElement(0,0))+Math.abs(cartesianNodalCoordsMatrix.getElement(2,0)-cartesianNodalCoordsMatrix.getElement(1,0)))/4;
-		
+
 		double a = this.getCte(a1,a2);
 		double b = this.getCte(b1,b2);
-		
-	    double t = ((ThinPlateElement)e).getThickness();
-	    double E = ((ThinPlateElement)e).getYoungsModulus();
-	    double v = ((ThinPlateElement)e).getPoissonsRatio();
 
-	    double D = E*t*t*t/(12*(1-(v*v)));
-	    
-	    IMatrix K1 = this.getK1(a,b);
-	    IMatrix K2 = this.getK2(a,b);
-	    IMatrix K3 = this.getK3(a,b,v);
-	    IMatrix K4 = this.getK4(a,b,v);
-	    
-	    for(int i = 0; i < numberOfDegreesOfFreedom; i++){
-	    	for(int j = 0; j < numberOfDegreesOfFreedom; j++){
-	    		finalStiffnessMatrix.setElement(i,j,(K1.getElement(i,j)+K2.getElement(i,j)+K3.getElement(i,j)+K4.getElement(i,j)));
-	    	}
-	    }
-	    
-	    finalStiffnessMatrix.setScale(D);
-	    return(finalStiffnessMatrix);
+		double t = ((ThinPlateElement)e).getThickness();
+		double E = ((ThinPlateElement)e).getYoungsModulus();
+		double v = ((ThinPlateElement)e).getPoissonsRatio();
+
+		double D = E*t*t*t/(12*(1-(v*v)));
+
+		IMatrix K1 = this.getK1(a,b);
+		IMatrix K2 = this.getK2(a,b);
+		IMatrix K3 = this.getK3(a,b,v);
+		IMatrix K4 = this.getK4(a,b,v);
+
+		for(int i = 0; i < numberOfDegreesOfFreedom; i++){
+			for(int j = 0; j < numberOfDegreesOfFreedom; j++){
+				finalStiffnessMatrix.setElement(i,j,(K1.getElement(i,j)+K2.getElement(i,j)+K3.getElement(i,j)+K4.getElement(i,j)));
+			}
+		}
+
+		finalStiffnessMatrix.setScale(D);
+		return(finalStiffnessMatrix);
 	}
 
 	/**
@@ -95,7 +91,7 @@ public class MZCProblemDriver extends KirchhoffThinPlate implements Serializable
 		IMatrix k1 = new IMatrix(12,12);
 		k1.setZero();
 		double cte = b/(6*a*a*a);
-		
+
 		k1.setElement(0,0,6);    k1.setElement(0,1,6*a);   k1.setElement(0,3,-6);    k1.setElement(0,4,6*a);    k1.setElement(0,6,-3);    k1.setElement(0,7,3*a);    k1.setElement(0,9,3);    k1.setElement(0,10,3*a);
 		k1.setElement(1,0,6*a);  k1.setElement(1,1,8*a*a); k1.setElement(1,3,-6*a);  k1.setElement(1,4,4*a*a);  k1.setElement(1,6,-3*a);  k1.setElement(1,7,2*a*a);  k1.setElement(1,9,3*a);  k1.setElement(1,10,0);
 		k1.setElement(3,0,-6);   k1.setElement(3,1,-6*a);  k1.setElement(3,3,6);     k1.setElement(3,4,-6*a);   k1.setElement(3,6,3);     k1.setElement(3,7,-3*a);   k1.setElement(3,9,-3);   k1.setElement(3,10,-3*a);
@@ -105,12 +101,12 @@ public class MZCProblemDriver extends KirchhoffThinPlate implements Serializable
 		k1.setElement(9,0,3);    k1.setElement(9,1,3*a);   k1.setElement(9,3,-3);    k1.setElement(9,4,3*a);    k1.setElement(9,6,-6);    k1.setElement(9,7,6*a);    k1.setElement(9,9,6);    k1.setElement(9,10,6*a);
 		k1.setElement(10,0,3*a); k1.setElement(10,1,0);    k1.setElement(10,3,-3*a); k1.setElement(10,4,2*a*a); k1.setElement(10,6,-6*a); k1.setElement(10,7,4*a*a); k1.setElement(10,9,6*a); k1.setElement(10,10,8*a*a);
 		k1.setElement(11,2,4*a*a);   k1.setElement(2,11,4*a*a);
-		
+
 		k1.setScale(cte);
-		
+
 		return k1;
 	}
-	
+
 	/**
 	 * Mounts the K2 matrix of the final stiffness matrix.
 	 * @param a half of the length of the side of the element in direction x.
@@ -131,12 +127,12 @@ public class MZCProblemDriver extends KirchhoffThinPlate implements Serializable
 		k2.setElement(9,0,-6);   k2.setElement(9,2,-6*b);  k2.setElement(9,3,-3);    k2.setElement(9,5,-3*b);   k2.setElement(9,6,3);     k2.setElement(9,8,-3*b);   k2.setElement(9,9,6);     k2.setElement(9,11,-6*b);
 		k2.setElement(10,1,4*b*b);   k2.setElement(1,10,4*b*b);
 		k2.setElement(11,0,6*b); k2.setElement(11,2,0);    k2.setElement(11,3,3*b);  k2.setElement(11,5,2*b*b); k2.setElement(11,6,-3*b); k2.setElement(11,8,4*b*b); k2.setElement(11,9,-6*b); k2.setElement(11,11,8*b*b);
-		
+
 		k2.setScale(cte);
-		
+
 		return k2;
 	}
-	
+
 	/**
 	 * Mounts the K3 matrix of the final stiffness matrix.
 	 * @param a half of the length of the side of the element in direction x.
@@ -152,20 +148,20 @@ public class MZCProblemDriver extends KirchhoffThinPlate implements Serializable
 		k3.setElement(1,0,a);                              k3.setElement(1,2,2*a*b);                                                                                                                                                             k3.setElement(1,9,-a);   
 		k3.setElement(2,0,b);    k3.setElement(2,1,2*a*b);                           k3.setElement(2,3,-b);                                                                                                                                                                                            
 		k3.setElement(3,0,-1);                             k3.setElement(3,2,-b);    k3.setElement(3,3,1);    k3.setElement(3,4,-a);     k3.setElement(3,5,b);      k3.setElement(3,6,-1);  k3.setElement(3,7,a);                                k3.setElement(3,9,1);    
-		                                                                             k3.setElement(4,3,-a);                              k3.setElement(4,5,-2*a*b); k3.setElement(4,6,a);
+		k3.setElement(4,3,-a);                              k3.setElement(4,5,-2*a*b); k3.setElement(4,6,a);
 		k3.setElement(5,0,-b);                                                       k3.setElement(5,3,b);    k3.setElement(5,4,-2*a*b);
 		k3.setElement(6,0,1);                                                        k3.setElement(6,3,-1);   k3.setElement(6,4,a);                                 k3.setElement(6,6,1);   k3.setElement(6,7,-a);    k3.setElement(6,8,-b);     k3.setElement(6,9,-1);                                k3.setElement(6,11,b);
-		                                                                             k3.setElement(7,3,a);                                                          k3.setElement(7,6,-a);                            k3.setElement(7,8,2*a*b);                           
-		                                                                                                                                                            k3.setElement(8,6,-b);  k3.setElement(8,7,2*a*b);                            k3.setElement(8,9,b);    
+		k3.setElement(7,3,a);                                                          k3.setElement(7,6,-a);                            k3.setElement(7,8,2*a*b);                           
+		k3.setElement(8,6,-b);  k3.setElement(8,7,2*a*b);                            k3.setElement(8,9,b);    
 		k3.setElement(9,0,-1);   k3.setElement(9,1,-a);                              k3.setElement(9,3,1);                                                          k3.setElement(9,6,-1);                            k3.setElement(9,8,b);      k3.setElement(9,9,1);    k3.setElement(9,10,a);       k3.setElement(9,11,-b);
 		k3.setElement(10,0,-a);                                                                                                                                                                                                                  k3.setElement(10,9,a);                                k3.setElement(10,11,-2*a*b);
-		                                                                                                                                                            k3.setElement(11,6,b);                                                       k3.setElement(11,9,-b);  k3.setElement(11,10,-2*a*b);  
-		
-        k3.setScale(cte);
-		
+		k3.setElement(11,6,b);                                                       k3.setElement(11,9,-b);  k3.setElement(11,10,-2*a*b);  
+
+		k3.setScale(cte);
+
 		return k3;
 	}
-	
+
 	/**
 	 * Mounts the K4 matrix of the final stiffness matrix.
 	 * @param a half of the length of the side of the element in direction x.
@@ -176,7 +172,7 @@ public class MZCProblemDriver extends KirchhoffThinPlate implements Serializable
 		IMatrix k4 = new IMatrix(12,12);
 		k4.setZero();
 		double cte = (1-v)/(30*a*b);
-		
+
 		k4.setElement(0,0,21);    k4.setElement(0,1,3*a);     k4.setElement(0,2,3*b);     k4.setElement(0,3,-21);   k4.setElement(0,4,3*a);     k4.setElement(0,5,-3*b);    k4.setElement(0,6,21);    k4.setElement(0,7,-3*a);    k4.setElement(0,8,-3*b);    k4.setElement(0,9,-21);    k4.setElement(0,10,-3*a);      k4.setElement(0,11,3*b);
 		k4.setElement(1,0,3*a);   k4.setElement(1,1,8*a*a);                               k4.setElement(1,3,-3*a);  k4.setElement(1,4,-2*a*a);                              k4.setElement(1,6,3*a);   k4.setElement(1,7,2*a*a);                               k4.setElement(1,9,-3*a);   k4.setElement(1,10,-8*b*b);    
 		k4.setElement(2,0,3*b);                               k4.setElement(2,2,8*b*b);   k4.setElement(2,3,-3*b);                              k4.setElement(2,5,-8*b*b);  k4.setElement(2,6,3*b);                               k4.setElement(2,8,2*b*b);   k4.setElement(2,9,-3*b);                                  k4.setElement(2,11,-2*a*a);
@@ -189,12 +185,12 @@ public class MZCProblemDriver extends KirchhoffThinPlate implements Serializable
 		k4.setElement(9,0,-21);   k4.setElement(9,1,-3*a);    k4.setElement(9,2,-3*b);    k4.setElement(9,3,21);    k4.setElement(9,4,-3*a);    k4.setElement(9,5,3*b);     k4.setElement(9,6,-21);   k4.setElement(9,7,3*a);     k4.setElement(9,8,3*b);     k4.setElement(9,9,21);     k4.setElement(9,10,3*a);       k4.setElement(9,11,-3*b);
 		k4.setElement(10,0,-3*a); k4.setElement(10,1,-8*b*b);                             k4.setElement(10,3,3*a);  k4.setElement(10,4,2*a*a);                              k4.setElement(10,6,-3*a); k4.setElement(10,7,-2*a*a);                             k4.setElement(10,9,3*a);   k4.setElement(10,10,8*a*a);
 		k4.setElement(11,0,3*b);                              k4.setElement(11,2,-2*a*a); k4.setElement(11,3,-3*b);                             k4.setElement(11,5,2*b*b);  k4.setElement(11,6,3*b);                              k4.setElement(11,8,-8*b*b); k4.setElement(11,9,-3*b);                                 k4.setElement(11,11,8*b*b);
-		
+
 		k4.setScale(cte);
-		
+
 		return k4;
 	}
-	
+
 	private double getCte(double x, double y){
 		if(x > y){
 			return x;

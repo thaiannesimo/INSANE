@@ -235,8 +235,8 @@ public class FemAssembler implements Assembler, Serializable {
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i=0; i<element.getC().getNumRow(); i++){
-				for (int j=0; j<element.getC().getNumCol(); j++){
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
 					int a = redEquations[i];
 					int b = redEquations[j];
 					if (a<0 && b<0){
@@ -572,8 +572,8 @@ public class FemAssembler implements Assembler, Serializable {
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getIncrementalC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i=0; i<element.getC().getNumRow(); i++){
-				for (int j=0; j<element.getC().getNumCol(); j++){
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
 					int a = redEquations[i];
 					int b = redEquations[j];
 					if (a<0 && b<0){
@@ -676,8 +676,8 @@ public class FemAssembler implements Assembler, Serializable {
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getTotalC();
 			//Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i=0; i<element.getC().getNumRow(); i++){
-				for (int j=0; j<element.getC().getNumCol(); j++){
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
 					int a = redEquations[i];
 					int b = redEquations[j];
 					if (a<0 && b<0){
@@ -1090,8 +1090,8 @@ public class FemAssembler implements Assembler, Serializable {
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix elmA = element.getA();
 			//Adding elements' mass matrix to model's mass matrix
-			for (int i=0; i<element.getC().getNumRow(); i++){
-				for (int j=0; j<element.getC().getNumCol(); j++){
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
 					int a = redEquations[i];
 					int b = redEquations[j];
 					if (a<0 && b<0){
@@ -1268,8 +1268,8 @@ public class FemAssembler implements Assembler, Serializable {
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix elmB = element.getB();
 			//Adding elements' damping matrix to model's damping matrix
-			for (int i=0; i<element.getC().getNumRow(); i++){
-				for (int j=0; j<element.getC().getNumCol(); j++){
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
 					int a = redEquations[i];
 					int b = redEquations[j];
 					if (a<0 && b<0){
@@ -1513,6 +1513,835 @@ public class FemAssembler implements Assembler, Serializable {
 					node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,Xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)-1));
 			}
 		}
+	}
+
+	@Override
+	public IMatrix getIncrementalApp() throws Exception {
+		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
+		mat.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix elmA = element.getIncrementalA();
+			//Adding elements' mass matrix to model's mass matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a<0 && b<0){
+						mat.setElement((-a)-1, (-b)-1, mat.getElement((-a)-1, (-b)-1) + elmA.getElement(i, j));
+					}
+				}
+			}
+		}
+		
+		//Adding nodal mass to model's damping matrix
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+		int pos = 0;
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
+					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
+						mat.setElement(pos, pos, mat.getElement(pos, pos) + node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i));
+						pos++;
+					}
+				}
+			}
+		}
+		
+		return(mat);
+	}
+
+	@Override
+	public IMatrix getIncrementalApu() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
+		k.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext())
+		{
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getIncrementalA();
+			//Adding elements' mass matrix to model's mass matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++)	{
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++)	{
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a<0 && b>0)	{
+						k.setElement((-a)-1, b-1, k.getElement((-a)-1, b-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+		return (k);
+	}
+
+	@Override
+	public IMatrix getIncrementalAup() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfXu(),this.getSizeOfXp());
+		k.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext())
+		{
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getIncrementalA();
+			//Adding elements' mass matrix to model's mass matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++) {
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++)	{
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a>0 && b<0)	{
+						k.setElement(a-1, (-b)-1, k.getElement(a-1, (-b)-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+		return(k);
+	}
+
+	@Override
+	public IMatrix getIncrementalAuu() throws Exception {
+		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+		kr.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getIncrementalA();
+			//Adding elements' mass matrix to model's mass matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a>0 && b>0){
+						kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+
+		//Adding nodal mass to model's mass matrix
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
+					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+					if (pos > 0) {
+						kr.setElement(pos-1, pos-1, kr.getElement(pos-1, pos-1) + node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i));
+					}
+				}
+			}
+		}
+		return(kr);
+	}
+
+	@Override
+	public IMatrix getIncrementalBpp() throws Exception {
+		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
+		mat.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix elmB = element.getIncrementalB();
+			//Adding elements' damping matrix to model's damping matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a<0 && b<0){
+						mat.setElement((-a)-1, (-b)-1, mat.getElement((-a)-1, (-b)-1) + elmB.getElement(i, j));
+					}
+				}
+			}
+		}
+		
+		//Adding nodal damping to model's damping matrix
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+		int pos = 0;
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
+					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
+						mat.setElement(pos, pos, mat.getElement(pos, pos) + node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i));
+						pos++;
+					}
+				}
+			}
+		}
+		
+		return(mat);
+
+	}
+
+	@Override
+	public IMatrix getIncrementalBpu() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
+		k.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext())
+		{
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getIncrementalB();
+			//Adding elements' damping matrix to model's damping matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++)	{
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++)	{
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a<0 && b>0)	{
+						k.setElement((-a)-1, b-1, k.getElement((-a)-1, b-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+		return (k);
+	}
+
+	@Override
+	public IMatrix getIncrementalBup() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfXu(),this.getSizeOfXp());
+		k.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext())
+		{
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getIncrementalB();
+			//Adding elements' damping matrix to model's damping matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++) {
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++)	{
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a>0 && b<0)	{
+						k.setElement(a-1, (-b)-1, k.getElement(a-1, (-b)-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+		return(k);
+	}
+
+	@Override
+	public IMatrix getIncrementalBuu() throws Exception {
+		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+		kr.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getIncrementalB();
+			//Adding elements' damping matrix to model's damping matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a>0 && b>0){
+						kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+
+		//Adding nodal damping to model's damping matrix
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
+					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+					if (pos > 0) {
+						kr.setElement(pos-1, pos-1, kr.getElement(pos-1, pos-1) + node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i));
+					}
+				}
+			}
+		}
+		return(kr);
+
+	}
+
+	@Override
+	public IMatrix getTotalApp() throws Exception {
+		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
+		mat.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix elmA = element.getTotalA();
+			//Adding elements' mass matrix to model's mass matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a<0 && b<0){
+						mat.setElement((-a)-1, (-b)-1, mat.getElement((-a)-1, (-b)-1) + elmA.getElement(i, j));
+					}
+				}
+			}
+		}
+		
+		//Adding nodal mass to model's damping matrix
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+		int pos = 0;
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
+					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
+						mat.setElement(pos, pos, mat.getElement(pos, pos) + node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i));
+						pos++;
+					}
+				}
+			}
+		}
+		
+		return(mat);
+	}
+
+	@Override
+	public IMatrix getTotalApu() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
+		k.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext())
+		{
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getTotalA();
+			//Adding elements' mass matrix to model's mass matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++)	{
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++)	{
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a<0 && b>0)	{
+						k.setElement((-a)-1, b-1, k.getElement((-a)-1, b-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+		return (k);
+	}
+
+	@Override
+	public IMatrix getTotalAup() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfXu(),this.getSizeOfXp());
+		k.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext())
+		{
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getTotalA();
+			//Adding elements' mass matrix to model's mass matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++) {
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++)	{
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a>0 && b<0)	{
+						k.setElement(a-1, (-b)-1, k.getElement(a-1, (-b)-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+		return(k);
+	}
+
+	@Override
+	public IMatrix getTotalAuu() throws Exception {
+		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+		kr.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getTotalA();
+			//Adding elements' mass matrix to model's mass matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a>0 && b>0){
+						kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+
+		//Adding nodal mass to model's mass matrix
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
+					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+					if (pos > 0) {
+						kr.setElement(pos-1, pos-1, kr.getElement(pos-1, pos-1) + node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i));
+					}
+				}
+			}
+		}
+		return(kr);
+	}
+
+	@Override
+	public IMatrix getTotalBpp() throws Exception {
+		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
+		mat.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix elmB = element.getTotalB();
+			//Adding elements' damping matrix to model's damping matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a<0 && b<0){
+						mat.setElement((-a)-1, (-b)-1, mat.getElement((-a)-1, (-b)-1) + elmB.getElement(i, j));
+					}
+				}
+			}
+		}
+		
+		//Adding nodal damping to model's damping matrix
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+		int pos = 0;
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
+					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
+						mat.setElement(pos, pos, mat.getElement(pos, pos) + node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i));
+						pos++;
+					}
+				}
+			}
+		}
+		
+		return(mat);
+
+	}
+
+	@Override
+	public IMatrix getTotalBpu() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
+		k.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext())
+		{
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getTotalB();
+			//Adding elements' damping matrix to model's damping matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++)	{
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++)	{
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a<0 && b>0)	{
+						k.setElement((-a)-1, b-1, k.getElement((-a)-1, b-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+		return (k);
+	}
+
+	@Override
+	public IMatrix getTotalBup() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfXu(),this.getSizeOfXp());
+		k.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext())
+		{
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getTotalB();
+			//Adding elements' damping matrix to model's damping matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++) {
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++)	{
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a>0 && b<0)	{
+						k.setElement(a-1, (-b)-1, k.getElement(a-1, (-b)-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+		return(k);
+	}
+
+	@Override
+	public IMatrix getTotalBuu() throws Exception {
+		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+		kr.setZero();
+		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix c = element.getTotalB();
+			//Adding elements' damping matrix to model's damping matrix
+			for (int i=0; i<element.getNumberOfDegreesOfFreedom(); i++){
+				for (int j=0; j<element.getNumberOfDegreesOfFreedom(); j++){
+					int a = redEquations[i];
+					int b = redEquations[j];
+					if (a>0 && b>0){
+						kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) + c.getElement(i, j));
+					}
+				}
+			}
+		}
+
+		//Adding nodal damping to model's damping matrix
+		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+				for (int i=0; i<node.getNumberOfDegreesOfFreedom(); i++) {
+					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+					if (pos > 0) {
+						kr.setElement(pos-1, pos-1, kr.getElement(pos-1, pos-1) + node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i));
+					}
+				}
+			}
+		}
+		return(kr);
+	}
+
+	@Override
+	public IMatrix getIncrementalA() throws Exception {
+		IMatrix a = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
+		a.setZero();
+
+		int row = 0;
+		int col = 0;
+
+		IMatrix auu = this.getIncrementalAuu();
+		for(int i = 0; i<auu.getNumRow(); i++){
+			col = 0;
+			for(int j = 0; j<auu.getNumCol(); j++){
+				a.setElement(row, col, auu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix aup = this.getIncrementalAup();
+		row = 0;
+		for(int i = 0; i<aup.getNumRow(); i++){
+			col = auu.getNumCol()-1;
+			for(int j = 0; j<aup.getNumCol(); j++){
+				a.setElement(row, col, aup.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix apu = this.getIncrementalApu();
+		for(int i = 0; i<apu.getNumRow(); i++){
+			col = 0;
+			row = auu.getNumRow()-1;
+			for(int j = 0; j<apu.getNumCol(); j++){
+				a.setElement(row, col, apu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix app = this.getIncrementalApp();
+		for(int i = 0; i<app.getNumRow(); i++){
+			row = auu.getNumRow()-1;
+			col = auu.getNumCol()-1;
+			for(int j = 0; j<app.getNumCol(); j++){
+				a.setElement(row, col, app.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+		
+		return(a);
+
+	}
+
+	@Override
+	public IMatrix getIncrementalB() throws Exception {
+		IMatrix b = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
+		b.setZero();
+
+		int row = 0;
+		int col = 0;
+
+		IMatrix buu = this.getIncrementalBuu();
+		for(int i = 0; i<buu.getNumRow(); i++){
+			col = 0;
+			for(int j = 0; j<buu.getNumCol(); j++){
+				b.setElement(row, col, buu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix bup = this.getIncrementalBup();
+		row = 0;
+		for(int i = 0; i<bup.getNumRow(); i++){
+			col = buu.getNumCol()-1;
+			for(int j = 0; j<bup.getNumCol(); j++){
+				b.setElement(row, col, bup.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix bpu = this.getIncrementalBpu();
+		for(int i = 0; i<bpu.getNumRow(); i++){
+			col = 0;
+			row = buu.getNumRow()-1;
+			for(int j = 0; j<bpu.getNumCol(); j++){
+				b.setElement(row, col, bpu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix bpp = this.getIncrementalBpp();
+		for(int i = 0; i<bpp.getNumRow(); i++){
+			row = buu.getNumRow()-1;
+			col = buu.getNumCol()-1;
+			for(int j = 0; j<bpp.getNumCol(); j++){
+				b.setElement(row, col, bpp.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+		
+		return(b);
+
+	}
+
+	@Override
+	public IMatrix getIncrementalC() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
+		k.setZero();
+
+		int row = 0;
+		int col = 0;
+
+		IMatrix Cuu = this.getIncrementalCuu();
+		for(int i = 0; i<Cuu.getNumRow(); i++){
+			col = 0;
+			for(int j = 0; j<Cuu.getNumCol(); j++){
+				k.setElement(row, col, Cuu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix Cup = this.getIncrementalCup();
+		row = 0;
+		for(int i = 0; i<Cup.getNumRow(); i++){
+			col = Cuu.getNumCol()-1;
+			for(int j = 0; j<Cup.getNumCol(); j++){
+				k.setElement(row, col, Cup.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix Cpu = this.getIncrementalCpu();
+		for(int i = 0; i<Cpu.getNumRow(); i++){
+			col = 0;
+			row = Cuu.getNumRow()-1;
+			for(int j = 0; j<Cpu.getNumCol(); j++){
+				k.setElement(row, col, Cpu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix Cpp = this.getIncrementalCpp();
+		for(int i = 0; i<Cpp.getNumRow(); i++){
+			row = Cuu.getNumRow()-1;
+			col = Cuu.getNumCol()-1;
+			for(int j = 0; j<Cpp.getNumCol(); j++){
+				k.setElement(row, col, Cpp.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+		
+		return(k);
+
+	}
+
+	@Override
+	public IMatrix getTotalA() throws Exception {
+		IMatrix a = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
+		a.setZero();
+
+		int row = 0;
+		int col = 0;
+
+		IMatrix auu = this.getTotalAuu();
+		for(int i = 0; i<auu.getNumRow(); i++){
+			col = 0;
+			for(int j = 0; j<auu.getNumCol(); j++){
+				a.setElement(row, col, auu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix aup = this.getTotalAup();
+		row = 0;
+		for(int i = 0; i<aup.getNumRow(); i++){
+			col = auu.getNumCol()-1;
+			for(int j = 0; j<aup.getNumCol(); j++){
+				a.setElement(row, col, aup.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix apu = this.getTotalApu();
+		for(int i = 0; i<apu.getNumRow(); i++){
+			col = 0;
+			row = auu.getNumRow()-1;
+			for(int j = 0; j<apu.getNumCol(); j++){
+				a.setElement(row, col, apu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix app = this.getTotalApp();
+		for(int i = 0; i<app.getNumRow(); i++){
+			row = auu.getNumRow()-1;
+			col = auu.getNumCol()-1;
+			for(int j = 0; j<app.getNumCol(); j++){
+				a.setElement(row, col, app.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+		
+		return(a);
+
+	}
+
+	@Override
+	public IMatrix getTotalB() throws Exception {
+		IMatrix b = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
+		b.setZero();
+
+		int row = 0;
+		int col = 0;
+
+		IMatrix buu = this.getTotalBuu();
+		for(int i = 0; i<buu.getNumRow(); i++){
+			col = 0;
+			for(int j = 0; j<buu.getNumCol(); j++){
+				b.setElement(row, col, buu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix bup = this.getTotalBup();
+		row = 0;
+		for(int i = 0; i<bup.getNumRow(); i++){
+			col = buu.getNumCol()-1;
+			for(int j = 0; j<bup.getNumCol(); j++){
+				b.setElement(row, col, bup.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix bpu = this.getTotalBpu();
+		for(int i = 0; i<bpu.getNumRow(); i++){
+			col = 0;
+			row = buu.getNumRow()-1;
+			for(int j = 0; j<bpu.getNumCol(); j++){
+				b.setElement(row, col, bpu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix bpp = this.getTotalBpp();
+		for(int i = 0; i<bpp.getNumRow(); i++){
+			row = buu.getNumRow()-1;
+			col = buu.getNumCol()-1;
+			for(int j = 0; j<bpp.getNumCol(); j++){
+				b.setElement(row, col, bpp.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+		
+		return(b);
+
+	}
+
+	@Override
+	public IMatrix getTotalC() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
+		k.setZero();
+
+		int row = 0;
+		int col = 0;
+
+		IMatrix Cuu = this.getTotalCuu();
+		for(int i = 0; i<Cuu.getNumRow(); i++){
+			col = 0;
+			for(int j = 0; j<Cuu.getNumCol(); j++){
+				k.setElement(row, col, Cuu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix Cup = this.getTotalCup();
+		row = 0;
+		for(int i = 0; i<Cup.getNumRow(); i++){
+			col = Cuu.getNumCol()-1;
+			for(int j = 0; j<Cup.getNumCol(); j++){
+				k.setElement(row, col, Cup.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix Cpu = this.getTotalCpu();
+		for(int i = 0; i<Cpu.getNumRow(); i++){
+			col = 0;
+			row = Cuu.getNumRow()-1;
+			for(int j = 0; j<Cpu.getNumCol(); j++){
+				k.setElement(row, col, Cpu.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+
+		IMatrix Cpp = this.getTotalCpp();
+		for(int i = 0; i<Cpp.getNumRow(); i++){
+			row = Cuu.getNumRow()-1;
+			col = Cuu.getNumCol()-1;
+			for(int j = 0; j<Cpp.getNumCol(); j++){
+				k.setElement(row, col, Cpp.getElement(i, j));
+				col++;
+			}
+			row++;
+		}
+		
+		return(k);
+
 	}
 
 }

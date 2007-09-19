@@ -41,13 +41,14 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-/** A test of class BFSProblemDriver.
+/** 
+ * A test of class BFSProblemDriver.
  * @author Samir
  * @since 16/10/2006
  */
-public class BFSProblemDriverTest extends TestCase {
+public class BFSTest extends TestCase {
 	
-	private BFSProblemDriver pd; 
+	private BFSThinPlate pd; 
 	private ThinPlateElement tpe;
 	private LinearElasticIsotropic mat;
 	private PrescribedDegeneration pcs;
@@ -74,7 +75,7 @@ public class BFSProblemDriverTest extends TestCase {
 	
     @Override
 	protected void setUp() throws Exception {
-        pd = new BFSProblemDriver();
+        pd = new BFSThinPlate();
         tpe = new ThinPlateElement();
         mat = new LinearElasticIsotropic(1092000, 420000, 0.3);
         

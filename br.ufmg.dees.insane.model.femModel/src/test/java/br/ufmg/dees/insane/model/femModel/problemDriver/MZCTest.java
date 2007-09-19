@@ -42,12 +42,12 @@ import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A test of class MZCProblemDriver.
- * @author Samir
+ * @author Samir Silva
  * @since 16/10/2006
  */
-public class MZCProblemDriverTest extends TestCase {
+public class MZCTest extends TestCase {
 	
-	private MZCProblemDriver pd; 
+	private MZCThinPlate pd; 
 	private ThinPlateElement tpe;
 	private LinearElasticIsotropic mat;
 	private PrescribedDegeneration pcs;
@@ -74,7 +74,7 @@ public class MZCProblemDriverTest extends TestCase {
 	
     @Override
 	protected void setUp() throws Exception {
-        pd = new MZCProblemDriver();
+        pd = new MZCThinPlate();
         tpe = new ThinPlateElement();
         mat = new LinearElasticIsotropic(1092000, 420000, 0.3);
         

@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
 import java.io.Serializable;
@@ -38,41 +38,38 @@ import br.ufmg.dees.insane.util.IMatrix;
  * according to Weaver, W. and Johnston, P. R. - Finite Elements
  * for structural analysis, Prentice-Hall, 1984.
  *
- * @author Samir
+ * @author Samir Silva
  * @since 15/09/2006
  */
-public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable{
+public class BFSThinPlate extends KirchhoffThinPlate implements Serializable{
 
 	private static final long serialVersionUID = 1L;
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
 	@Override
 	public IMatrix getC(Element e) {
-	    int numberOfDegreesOfFreedom = ((ThinPlateElement)e).getNumberOfDegreesOfFreedom();
+		int numberOfDegreesOfFreedom = ((ThinPlateElement)e).getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
-	    finalStiffnessMatrix.setZero();
-	    IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement)e).getCartesianNodalCoordsMatrix();
-	    double a1 = (Math.abs(cartesianNodalCoordsMatrix.getElement(1,0)-cartesianNodalCoordsMatrix.getElement(0,0))+Math.abs(cartesianNodalCoordsMatrix.getElement(3,0)-cartesianNodalCoordsMatrix.getElement(2,0)))/2;
-	    double a2 = (Math.abs(cartesianNodalCoordsMatrix.getElement(1,1)-cartesianNodalCoordsMatrix.getElement(0,1))+Math.abs(cartesianNodalCoordsMatrix.getElement(3,1)-cartesianNodalCoordsMatrix.getElement(2,1)))/2;
-	    double b1 = (Math.abs(cartesianNodalCoordsMatrix.getElement(3,1)-cartesianNodalCoordsMatrix.getElement(0,1))+Math.abs(cartesianNodalCoordsMatrix.getElement(2,1)-cartesianNodalCoordsMatrix.getElement(1,1)))/2;
+		finalStiffnessMatrix.setZero();
+		IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement)e).getCartesianNodalCoordsMatrix();
+		double a1 = (Math.abs(cartesianNodalCoordsMatrix.getElement(1,0)-cartesianNodalCoordsMatrix.getElement(0,0))+Math.abs(cartesianNodalCoordsMatrix.getElement(3,0)-cartesianNodalCoordsMatrix.getElement(2,0)))/2;
+		double a2 = (Math.abs(cartesianNodalCoordsMatrix.getElement(1,1)-cartesianNodalCoordsMatrix.getElement(0,1))+Math.abs(cartesianNodalCoordsMatrix.getElement(3,1)-cartesianNodalCoordsMatrix.getElement(2,1)))/2;
+		double b1 = (Math.abs(cartesianNodalCoordsMatrix.getElement(3,1)-cartesianNodalCoordsMatrix.getElement(0,1))+Math.abs(cartesianNodalCoordsMatrix.getElement(2,1)-cartesianNodalCoordsMatrix.getElement(1,1)))/2;
 		double b2 = (Math.abs(cartesianNodalCoordsMatrix.getElement(3,0)-cartesianNodalCoordsMatrix.getElement(0,0))+Math.abs(cartesianNodalCoordsMatrix.getElement(2,0)-cartesianNodalCoordsMatrix.getElement(1,0)))/2;
-	    
+
 		double a = this.getCte(a1,a2);
 		double b = this.getCte(b1,b2);
-	    
-	    double t = ((ThinPlateElement)e).getThickness();
-	    double E = ((ThinPlateElement)e).getYoungsModulus();
-	    double v = ((ThinPlateElement)e).getPoissonsRatio();
-	    
-	    double D = E*t*t*t/(12*(1-(v*v)));
-	    
-	    finalStiffnessMatrix.add(this.getK(a,b,v));
-	    finalStiffnessMatrix.setScale(D);
-	    return(finalStiffnessMatrix);
+
+		double t = ((ThinPlateElement)e).getThickness();
+		double E = ((ThinPlateElement)e).getYoungsModulus();
+		double v = ((ThinPlateElement)e).getPoissonsRatio();
+
+		double D = E*t*t*t/(12*(1-(v*v)));
+
+		finalStiffnessMatrix.add(this.getK(a,b,v));
+		finalStiffnessMatrix.setScale(D);
+		return(finalStiffnessMatrix);
 	}
-	
+
 	/**
 	 * Mounts the stiffness matrix K.
 	 * @param a half of the length of the side of the element in direction x.
@@ -82,7 +79,7 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 	 */
 	private IMatrix getK(double a, double b, double v){
 		double k = (1-v)/2;
-		
+
 		double k11 = (12.0/(175*b*b*b*a*a*a))*(42*b*b*v*a*a + 65*b*b*b*b + 65*a*a*a*a + 84*k*a*a*b*b);
 		double k12 = (2.0/(175*b*b*b*a*a))*(126*b*b*v*a*a + 195*b*b*b*b + 55*a*a*a*a + 42*k*a*a*b*b);
 		double k13 = (2.0/(175*b*b*a*a*a))*(126*b*b*v*a*a + 55*b*b*b*b + 195*a*a*a*a + 42*k*a*a*b*b);
@@ -115,7 +112,7 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 		double k214 = (-2.0/(175*b*b*b*a))*(28*b*b*v*a*a - 45*b*b*b*b + 10*a*a*a*a + 56*k*a*a*b*b);
 		double k215 = (1.0/(350*b*b*a*a))*(42*b*b*v*a*a - 65*b*b*b*b + 110*a*a*a*a + 14*k*a*a*b*b);
 		double k216 = (1.0/(525*b*b*a))*(14*b*b*v*a*a - 65*b*b*b*b + 30*a*a*a*a + 28*k*a*a*b*b);
-		
+
 		double k33 = (4.0/(175*b*a*a*a))*(14*b*b*v*a*a + 5*b*b*b*b + 65*a*a*a*a + 28*k*a*a*b*b);
 		double k34 = (2.0/(525*b*a*a))*(42*b*b*v*a*a + 15*b*b*b*b + 55*a*a*a*a + 14*k*a*a*b*b);
 		double k35 = (1.0/(175*b*b*a*a*a))*(-252*b*b*v*a*a - 110*b*b*b*b + 135*a*a*a*a - 84*k*a*a*b*b);
@@ -130,7 +127,7 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 		double k314 = (-1.0/(350*b*b*a*a))*(42*b*b*v*a*a - 65*b*b*b*b + 110*a*a*a*a + 14*k*a*a*b*b);
 		double k315 = (1.0/(175*b*a*a*a))*(-14*b*b*v*a*a - 15*b*b*b*b + 130*a*a*a*a - 28*k*a*a*b*b);
 		double k316 = (1.0/(1050*b*a*a))*(-42*b*b*v*a*a - 45*b*b*b*b + 110*a*a*a*a - 14*k*a*a*b*b);
-		
+
 		double k44 = (4.0/(1575*b*a))*(14*b*b*v*a*a + 15*b*b*b*b + 15*a*a*a*a + 28*k*a*a*b*b);
 		double k45 = (1.0/(350*b*b*a*a))*(-42*b*b*v*a*a - 110*b*b*b*b + 65*a*a*a*a - 14*k*a*a*b*b);
 		double k46 = (-1.0/(1050*b*b*a))*(42*b*b*v*a*a - 110*b*b*b*b + 45*a*a*a*a + 14*k*a*a*b*b);
@@ -157,7 +154,7 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 		double k514 = (-1.0/(175*b*b*b*a*a))*(-42*b*b*v*a*a + 135*b*b*b*b + 65*a*a*a*a - 84*k*a*a*b*b);
 		double k515 = (1.0/(175*b*b*a*a*a))*(-42*b*b*v*a*a + 65*b*b*b*b + 135*a*a*a*a - 84*k*a*a*b*b);
 		double k516 = (1.0/(350*b*b*a*a))*(-7*b*b*v*a*a + 65*b*b*b*b + 65*a*a*a*a - 14*k*a*a*b*b);
-		
+
 		double k66 = (4.0/(175*b*b*b*a))*(14*b*b*v*a*a + 65*b*b*b*b + 5*a*a*a*a + 28*k*a*a*b*b);
 		double k67 = (-1.0/(350*b*b*a*a))*(427*b*b*v*a*a + 110*b*b*b*b + 110*a*a*a*a + 14*k*a*a*b*b);
 		double k68 = (2.0/(525*b*b*a))*(42*b*b*v*a*a + 55*b*b*b*b + 15*a*a*a*a + 14*k*a*a*b*b);
@@ -169,7 +166,7 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 		double k614 = (1.0/(175*b*b*b*a))*(14*b*b*v*a*a + 45*b*b*b*b + 15*a*a*a*a + 28*k*a*a*b*b);
 		double k615 = (-1.0/(350*b*b*a*a))*(-7*b*b*v*a*a + 65*b*b*b*b + 65*a*a*a*a - 14*k*a*a*b*b);
 		double k616 = (-1.0/(1050*b*b*a))*(7*b*b*v*a*a + 65*b*b*b*b + 45*a*a*a*a + 14*k*a*a*b*b);
-		
+
 		double k77 = (4.0/(175*b*a*a*a))*(14*b*b*v*a*a + 5*b*b*b*b + 65*a*a*a*a + 28*k*a*a*b*b);
 		double k78 = (-2.0/(525*b*a*a))*(42*b*b*v*a*a + 15*b*b*b*b + 55*a*a*a*a + 14*k*a*a*b*b);
 		double k79 = (-1.0/(175*b*b*a*a*a))*(42*b*b*v*a*a - 65*b*b*b*b + 390*a*a*a*a + 84*k*a*a*b*b);
@@ -190,7 +187,7 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 		double k814 = (1.0/(1050*b*b*a))*(7*b*b*v*a*a + 65*b*b*b*b + 45*a*a*a*a + 14*k*a*a*b*b);
 		double k815 = (-1.0/(1050*b*a*a))*(7*b*b*v*a*a + 45*b*b*b*b + 65*a*a*a*a + 14*k*a*a*b*b);
 		double k816 = (-1.0/(3150*b*a))*(-7*b*b*v*a*a + 45*b*b*b*b + 45*a*a*a*a - 14*k*a*a*b*b);
-		
+
 		double k99 = (12.0/(175*b*b*b*a*a*a))*(42*b*b*v*a*a + 65*b*b*b*b + 65*a*a*a*a + 84*k*a*a*b*b);
 		double k910 = (-2.0/(175*b*b*b*a*a))*(126*b*b*v*a*a + 195*b*b*b*b + 55*a*a*a*a + 42*k*a*a*b*b);
 		double k911 = (-2.0/(175*b*b*a*a*a))*(126*b*b*v*a*a + 55*b*b*b*b + 195*a*a*a*a + 42*k*a*a*b*b);
@@ -199,7 +196,7 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 		double k914 = (1.0/(175*b*b*b*a*a))*(-42*b*b*v*a*a - 390*b*b*b*b + 65*a*a*a*a - 84*k*a*a*b*b);
 		double k915 = (-1.0/(175*b*b*a*a*a))*(-252*b*b*v*a*a - 110*b*b*b*b + 135*a*a*a*a - 84*k*a*a*b*b);
 		double k916 = (-1.0/(350*b*b*a*a))*(-42*b*b*v*a*a - 110*b*b*b*b + 65*a*a*a*a - 14*k*a*a*b*b);
-		
+
 		double k1010 = (4.0/(175*b*b*b*a))*(14*b*b*v*a*a + 65*b*b*b*b + 5*a*a*a*a + 28*k*a*a*b*b);
 		double k1011 = (1.0/(350*b*b*a*a))*(427*b*b*v*a*a + 110*b*b*b*b + 110*a*a*a*a + 14*k*a*a*b*b);
 		double k1012 = (-2.0/(525*b*b*a))*(42*b*b*v*a*a + 55*b*b*b*b + 15*a*a*a*a + 14*k*a*a*b*b);
@@ -236,12 +233,12 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 		double k1616 = (4.0/(1575*b*a))*(14*b*b*v*a*a + 15*b*b*b*b + 15*a*a*a*a + 28*k*a*a*b*b);
 
 		IMatrix K = new IMatrix(16,16);
-		
+
 		K.setElement(0,0,k11);   K.setElement(0,1,k12);   K.setElement(0,2,k13);   K.setElement(0,3,k14);
 		K.setElement(0,4,k15);   K.setElement(0,5,k16);   K.setElement(0,6,k17);   K.setElement(0,7,k18);
 		K.setElement(0,8,k19);   K.setElement(0,9,k110);  K.setElement(0,10,k111); K.setElement(0,11,k112);
 		K.setElement(0,12,k113); K.setElement(0,13,k114); K.setElement(0,14,k115); K.setElement(0,15,k116);
-		
+
 		K.setElement(1,0,k12);   K.setElement(1,1,k22);   K.setElement(1,2,k23);   K.setElement(1,3,k24);
 		K.setElement(1,4,k25);   K.setElement(1,5,k26);   K.setElement(1,6,k27);   K.setElement(1,7,k28);
 		K.setElement(1,8,k29);   K.setElement(1,9,k210);  K.setElement(1,10,k211); K.setElement(1,11,k212);
@@ -327,5 +324,4 @@ public class BFSProblemDriver extends KirchhoffThinPlate implements Serializable
 			return y;
 		}
 	}
-
 }

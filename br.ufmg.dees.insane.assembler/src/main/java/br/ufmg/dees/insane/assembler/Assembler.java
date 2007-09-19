@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
 /**
  * Assembler is the class responsible for assembling the matrix.
  * @author Roque Pitangueira, Flavio Fonseca, Luciana Camara
- * @since July 2005, last modified August 2007
+ * @since July 2005, last modified September 2007
  */
 public interface Assembler {
 
@@ -387,6 +387,13 @@ public interface Assembler {
 	public abstract IVector getFp() throws MismatchedSizeException, Exception;
 
 	/** 
+	 * Returns the matrix C of this Assembler Model.
+	 * @return The matrix C of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getIncrementalC() throws Exception;
+	
+	/** 
 	 * Returns the submatrix Cpu of this Assembler Model.
 	 * @return The submatrix Cpu of this Assembler Model.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
@@ -419,6 +426,13 @@ public interface Assembler {
 	public abstract IMatrix getIncrementalCuu() throws Exception;
 
 	/** 
+	 * Returns the submatrix C of this Assembler Model.
+	 * @return The submatrix C of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getTotalC() throws Exception;
+	
+	/** 
 	 * Returns the submatrix Cpu of this Assembler Model.
 	 * @return The submatrix Cpu of this Assembler Model.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
@@ -449,7 +463,147 @@ public interface Assembler {
 	 * by web Service - substitution of system.exit)
 	 */
 	public abstract IMatrix getTotalCuu() throws Exception;
+	
+	/** 
+	 * Returns the matrix A of this Assembler Model.
+	 * @return The matrix A of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getIncrementalA() throws Exception;
+	
+	/** 
+	 * Returns the submatrix Apu of this Assembler Model.
+	 * @return The submatrix Apu of this Assembler Model.
+	 * @throws Exception 
+	 */
+	public abstract IMatrix getIncrementalApu() throws Exception;
 
+	/** 
+	 * Returns the submatrix Aup of this Assembler Model.
+	 * @return The submatrix Aup of this Assembler Model.
+	 * @throws Exception 
+	 */
+	public abstract IMatrix getIncrementalAup() throws Exception;
+
+	/** 
+	 * Returns the submatrix App of this Assembler Model.
+	 * @return The submatrix App of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getIncrementalApp() throws Exception;
+
+	/** 
+	 * Returns the reduced matrix Auu of this Assembler Model.
+	 * @return The reduced matrix Auu of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getIncrementalAuu() throws Exception;
+
+	/** 
+	 * Returns the submatrix A of this Assembler Model.
+	 * @return The submatrix A of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getTotalA() throws Exception;
+	
+	/** 
+	 * Returns the submatrix Apu of this Assembler Model.
+	 * @return The submatrix Apu of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getTotalApu() throws Exception;
+
+	/** 
+	 * Returns the submatrix Aup of this Assembler Model.
+	 * @return The submatrix Aup of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getTotalAup() throws Exception;
+
+	/** 
+	 * Returns the submatrix App of this Assembler Model.
+	 * @return The submatrix App of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getTotalApp() throws Exception;
+
+	/** 
+	 * Returns the reduced matrix Auu of this Assembler Model.
+	 * @return The reduced matrix Auu of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getTotalAuu() throws Exception;
+	
+	/** 
+	 * Returns the matrix B of this Assembler Model.
+	 * @return The matrix B of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getIncrementalB() throws Exception;
+	
+	/** 
+	 * Returns the submatrix Bpu of this Assembler Model.
+	 * @return The submatrix Bpu of this Assembler Model.
+	 * @throws Exception 
+	 */
+	public abstract IMatrix getIncrementalBpu() throws Exception;
+
+	/** 
+	 * Returns the submatrix Bup of this Assembler Model.
+	 * @return The submatrix Bup of this Assembler Model.
+	 * @throws Exception 
+	 */
+	public abstract IMatrix getIncrementalBup() throws Exception;
+
+	/** 
+	 * Returns the submatrix Bpp of this Assembler Model.
+	 * @return The submatrix Bpp of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getIncrementalBpp() throws Exception;
+
+	/** 
+	 * Returns the reduced matrix Buu of this Assembler Model.
+	 * @return The reduced matrix Buu of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getIncrementalBuu() throws Exception;
+
+	/** 
+	 * Returns the submatrix B of this Assembler Model.
+	 * @return The submatrix B of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getTotalB() throws Exception;
+	
+	/** 
+	 * Returns the submatrix Bpu of this Assembler Model.
+	 * @return The submatrix Bpu of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getTotalBpu() throws Exception;
+
+	/** 
+	 * Returns the submatrix Bup of this Assembler Model.
+	 * @return The submatrix Bup of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getTotalBup() throws Exception;
+
+	/** 
+	 * Returns the submatrix Bpp of this Assembler Model.
+	 * @return The submatrix Bpp of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getTotalBpp() throws Exception;
+
+	/** 
+	 * Returns the reduced matrix Buu of this Assembler Model.
+	 * @return The reduced matrix Buu of this Assembler Model.
+	 * @throws Exception
+	 */
+	public abstract IMatrix getTotalBuu() throws Exception;
+	
 	/** 
 	 * Numbers the equations of the system.<p>
 	 * Positive numbers are related to possible state variables.<br>

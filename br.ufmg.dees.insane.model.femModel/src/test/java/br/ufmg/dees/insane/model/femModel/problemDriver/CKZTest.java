@@ -40,13 +40,14 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-/** A test of class CKZProblemDriver.
- * @author Samir
+/** 
+ * A test of class CKZProblemDriver.
+ * @author Samir Silva
  * @since 16/10/2006
  */
-public class CKZProblemDriverTest extends TestCase {
+public class CKZTest extends TestCase {
 	
-	private CKZProblemDriver pd; 
+	private CKZThinPlate pd; 
 	private ThinPlateElement tpe;
 	private LinearElasticIsotropic mat;
 	private PrescribedDegeneration pcs;
@@ -67,7 +68,7 @@ public class CKZProblemDriverTest extends TestCase {
 	
     @Override
 	protected void setUp() throws Exception {
-        pd = new CKZProblemDriver();
+        pd = new CKZThinPlate();
         tpe = new ThinPlateElement();
         mat = new LinearElasticIsotropic(1092000, 420000, 0.3);
         
