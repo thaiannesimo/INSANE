@@ -20,7 +20,7 @@ public class XFEMPlane extends Plane implements Serializable{
 	 * @see br.ufmg.dees.insane.analysisModel.Plane#expandTensor(br.ufmg.dees.insane.util.IVector)
 	 */
 	@Override
-	public IMatrix expandTensor(IVector a) {
+	public IMatrix toTensor(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -228,7 +228,7 @@ public class XFEMPlane extends Plane implements Serializable{
 	 * @see br.ufmg.dees.insane.analysisModel.Plane#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
 	 */
 	@Override
-	public IVector reduceTensor(IMatrix a) {
+	public IVector toVector(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -237,7 +237,7 @@ public class XFEMPlane extends Plane implements Serializable{
 	 * @see br.ufmg.dees.insane.analysisModel.Plane#reduceVector(br.ufmg.dees.insane.util.IVector)
 	 */
 	@Override
-	public IVector reduceVector(IVector a) {
+	public IVector reducedVector(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -254,6 +254,18 @@ public class XFEMPlane extends Plane implements Serializable{
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
 	 */
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix expandTensor(IMatrix a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix reducedTensor(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}

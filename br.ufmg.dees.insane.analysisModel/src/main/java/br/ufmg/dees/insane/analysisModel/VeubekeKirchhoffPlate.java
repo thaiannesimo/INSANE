@@ -129,4 +129,16 @@ public class VeubekeKirchhoffPlate extends KirchhoffPlate implements Serializabl
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	@Override
+	public IMatrix expandTensor(IMatrix a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix reducedTensor(IMatrix a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

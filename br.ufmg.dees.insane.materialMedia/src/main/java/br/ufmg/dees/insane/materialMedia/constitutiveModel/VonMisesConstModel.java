@@ -110,7 +110,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 			IMatrix rowt = new IMatrix(3,3);
 			rowt.setZero();
 			rowt = rowt.vecTensor3D(ai);
-			IVector rowv = am.reduceTensor(rowt);
+			IVector rowv = am.toVector(rowt);
 			for(int j=0; j<am.getNumberOfDualInternalVariables(); j++)
 				B.setElement(i,j,rowv.getElement(j));
 		}
@@ -121,7 +121,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 			IMatrix rowt = new IMatrix(3,3);
 			rowt.setZero();
 			rowt = rowt.vecTensor3D(ai);
-			IVector rowv = am.reduceTensor(rowt);
+			IVector rowv = am.toVector(rowt);
 			for(int j=0; j<am.getNumberOfDualInternalVariables(); j++)
 				B.setElement(i,j,rowv.getElement(j));
 		}

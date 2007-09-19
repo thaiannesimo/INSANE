@@ -88,7 +88,7 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
 			    ConstitutiveModel cm = dg.getRepresentation().getCm();
 			    if(cm instanceof LinearElasticConstModel){
 			    	IVector stresses = elm.getDegenerationDualInternalVariables(dg);
-				    IMatrix stressTensor = elm.getAnalysisModel().expandTensor(stresses);
+				    IMatrix stressTensor = elm.getAnalysisModel().toTensor(stresses);
 				    IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor);
 				    IMatrix principalStresses = eigenValues.getD();
 				    for(int i = 0; i<principalStresses.getNumRow(); i++)

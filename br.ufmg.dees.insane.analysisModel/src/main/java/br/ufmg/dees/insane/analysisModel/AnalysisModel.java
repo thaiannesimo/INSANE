@@ -154,27 +154,41 @@ public interface AnalysisModel {
 	 * @return Vector The IVector(6) according this Analysis Model.
 	 */
 	public abstract IVector expandVector(IVector a);
+	
+	/** 
+	 * Expand the tensor containing internal variables to a tensor(6x6). 
+	 * @param a The tensor containing internal variables of the point.
+	 * @return Tensor The tensor(6x6) according this Analysis Model.
+	 */
+	public abstract IMatrix expandTensor(IMatrix a);
 
 	/** 
-	 * Expand the vector containing internal variables to a tensor(3x3). 
-	 * @param a The IVector containing internal variables of the point.
-	 * @return Tensor The IMatrix(3x3) according this Analysis Model.
+	 * Reduce the tensor(6x6) to the tensor containing internal variables. 
+	 * @param a The tensor(6x6) containing internal variables of the point.
+	 * @return Tensor The tensor according this Analysis Model.
 	 */
-	public abstract IMatrix expandTensor(IVector a);
-
+	public abstract IMatrix reducedTensor(IMatrix a);
+	
 	/** 
 	 * Reduce the vector(6) to the vector containing internal variables. 
 	 * @param a The IVector(6) containing internal variables of the point.
 	 * @return Vector The IVector according this Analysis Model.
 	 */
-	public abstract IVector reduceVector(IVector a);
+	public abstract IVector reducedVector(IVector a);
+	
+	/** 
+	 * Expand the vector containing internal variables to a tensor(3x3). 
+	 * @param a The IVector containing internal variables of the point.
+	 * @return Tensor The IMatrix(3x3) according this Analysis Model.
+	 */
+	public abstract IMatrix toTensor(IVector a);
 
 	/**
 	 * Reduce the Tensor(3x3) to the vector containing internal variables. 
 	 * @param a The IMatrix(3x3) containing internal variables of the point.
 	 * @return Vector The IVector according this Analysis Model.
 	 */
-	public abstract IVector reduceTensor(IMatrix a);
+	public abstract IVector toVector(IMatrix a);
 
 	/** 
 	 * Returns the type of this Analysis Model.

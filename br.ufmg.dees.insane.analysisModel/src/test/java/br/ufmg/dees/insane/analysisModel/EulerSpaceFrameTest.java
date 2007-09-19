@@ -288,11 +288,11 @@ public class EulerSpaceFrameTest extends TestCase {
     }
 
     public void testReduceVector() {
-        assertEquals(v4, euler.reduceVector(v6));
+        assertEquals(v4, euler.reducedVector(v6));
     }
 
     public void testReduceTensor() {
-        assertEquals(v4, euler.reduceTensor(tensor));
+        assertEquals(v4, euler.toVector(tensor));
     }
 
     public void testGetJacobianTransformation() {

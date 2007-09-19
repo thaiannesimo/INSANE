@@ -249,7 +249,7 @@ public class TimoSpaceFrameTest extends TestCase {
      * Class under test for IVector ReduceTensor(IMatrix)
      */
     public void testReduceTensor() {
-    	assertEquals(v6, timo.reduceTensor(tensor));
+    	assertEquals(v6, timo.toVector(tensor));
     }
     
     /*

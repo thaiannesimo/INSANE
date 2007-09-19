@@ -69,7 +69,7 @@ public class XFEMPlaneStress extends XFEMPlane {
      */
     @Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b){
-    	return expandTensor(a); 
+    	return toTensor(a); 
     }
 
     /* (non-Javadoc)
@@ -88,7 +88,7 @@ public class XFEMPlaneStress extends XFEMPlane {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
      */
     @Override
-	public IMatrix expandTensor(IVector a){
+	public IMatrix toTensor(IVector a){
     	IMatrix Tensor = new IMatrix(3,3);
         Tensor.setElement(0,0,a.getElement(0));
         Tensor.setElement(0,1,a.getElement(2));
@@ -101,7 +101,7 @@ public class XFEMPlaneStress extends XFEMPlane {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
      */
     @Override
-	public IVector reduceVector(IVector a){
+	public IVector reducedVector(IVector a){
     	IVector Vector = new IVector(3);
         Vector.setElement(0,a.getElement(0));
         Vector.setElement(1,a.getElement(1));
@@ -113,7 +113,7 @@ public class XFEMPlaneStress extends XFEMPlane {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
      */
     @Override
-	public IVector reduceTensor(IMatrix a){
+	public IVector toVector(IMatrix a){
     	IVector Vector = new IVector(3);
         Vector.setElement(0,a.getElement(0,0));
         Vector.setElement(1,a.getElement(1,1));

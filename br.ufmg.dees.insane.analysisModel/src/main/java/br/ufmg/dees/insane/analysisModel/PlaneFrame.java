@@ -307,5 +307,17 @@ public class PlaneFrame extends FrameElmAnalysis {
 		mat.setElement(4, 4, Math.cos(fa));
 		return (mat);
 	}
+
+	@Override
+	public IMatrix expandTensor(IMatrix a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix reducedTensor(IMatrix a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 }

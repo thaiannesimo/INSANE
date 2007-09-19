@@ -166,17 +166,17 @@ public abstract class Plane implements AnalysisModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
      */
-    public abstract IMatrix expandTensor(IVector a);
+    public abstract IMatrix toTensor(IVector a);
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
      */
-    public abstract IVector reduceVector(IVector a);
+    public abstract IVector reducedVector(IVector a);
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
      */
-    public abstract IVector reduceTensor(IMatrix a);
+    public abstract IVector toVector(IMatrix a);
         
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDeviatoricDualInternalVariable(br.ufmg.dees.insane.util.IMatrix)

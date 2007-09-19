@@ -128,7 +128,7 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 	
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		//Transforms the deformation vector e into a tensor
-		IMatrix def = am.expandTensor(e);
+		IMatrix def = am.toTensor(e);
 				
 		//Calculates the eigen values and eigen vector associated to def
 		IModal im = new IIIModal();

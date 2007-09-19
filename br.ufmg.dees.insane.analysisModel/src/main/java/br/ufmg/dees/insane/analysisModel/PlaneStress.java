@@ -97,7 +97,7 @@ public class PlaneStress extends Plane implements Serializable{
      */
     @Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b){
-    	return expandTensor(a); 
+    	return toTensor(a); 
     }
 
     /* (non-Javadoc)
@@ -113,10 +113,10 @@ public class PlaneStress extends Plane implements Serializable{
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#toTensor(br.ufmg.dees.insane.util.IVector)
      */
     @Override
-	public IMatrix expandTensor(IVector a){
+	public IMatrix toTensor(IVector a){
     	IMatrix Tensor = new IMatrix(3,3);
         Tensor.setElement(0,0,a.getElement(0));
         Tensor.setElement(0,1,a.getElement(2));
@@ -129,7 +129,7 @@ public class PlaneStress extends Plane implements Serializable{
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
      */
     @Override
-	public IVector reduceVector(IVector a){
+	public IVector reducedVector(IVector a){
     	IVector Vector = new IVector(3);
         Vector.setElement(0,a.getElement(0));
         Vector.setElement(1,a.getElement(1));
@@ -138,16 +138,44 @@ public class PlaneStress extends Plane implements Serializable{
     }
     
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#toVector(br.ufmg.dees.insane.util.IMatrix)
      */
     @Override
-	public IVector reduceTensor(IMatrix a){
+	public IVector toVector(IMatrix a){
     	IVector Vector = new IVector(3);
         Vector.setElement(0,a.getElement(0,0));
         Vector.setElement(1,a.getElement(1,1));
         Vector.setElement(2,a.getElement(0,1));
         return Vector;
     }
+    
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IMatrix)
+     */
+    @Override
+	public IMatrix expandTensor(IMatrix a) {
+    	IMatrix Tensor = new IMatrix(6,6);
+    	Tensor.setZero();
+    	Tensor.setElement(0,0,a.getElement(0,0));
+    	Tensor.setElement(0,1,a.getElement(0,1));
+    	Tensor.setElement(1,0,a.getElement(1,0));
+    	Tensor.setElement(1,1,a.getElement(1,1));
+		return Tensor;
+	}
+
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
+     */
+	@Override
+	public IMatrix reducedTensor(IMatrix a) {
+		IMatrix Tensor = new IMatrix(3,3);
+		Tensor.setZero();
+		Tensor.setElement(0,0,a.getElement(0,0));
+    	Tensor.setElement(0,1,a.getElement(0,1));
+    	Tensor.setElement(1,0,a.getElement(1,0));
+    	Tensor.setElement(1,1,a.getElement(1,1));
+		return Tensor;
+	}
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDeviatoricDualInternalVariable(br.ufmg.dees.insane.util.IMatrix)
@@ -345,6 +373,5 @@ public class PlaneStress extends Plane implements Serializable{
     	String[] Dlabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
         return Dlabels;
     }
-
     
 }

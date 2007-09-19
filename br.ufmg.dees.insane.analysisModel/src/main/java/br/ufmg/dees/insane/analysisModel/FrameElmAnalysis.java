@@ -106,7 +106,7 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		return geoOp;
 	}
 	
-	public IMatrix expandTensor(IVector a) {
+	public IMatrix toTensor(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -191,12 +191,12 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		return null;
 	}
 
-	public IVector reduceTensor(IMatrix a) {
+	public IVector toVector(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public IVector reduceVector(IVector a) {
+	public IVector reducedVector(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}

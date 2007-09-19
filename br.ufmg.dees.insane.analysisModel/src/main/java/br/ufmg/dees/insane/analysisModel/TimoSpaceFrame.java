@@ -195,7 +195,7 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalDualVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
     public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-   	 	return expandTensor(a); 
+   	 	return toTensor(a); 
     }
 
     /* (non-Javadoc)
@@ -224,7 +224,7 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
      */
-    public IMatrix expandTensor(IVector a) {
+    public IMatrix toTensor(IVector a) {
         IMatrix Tensor = new IMatrix(3,3);
         Tensor.setZero();
     	Tensor.setElement(0,0,a.getElement(3));
@@ -242,14 +242,14 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector reduceVector(IVector a) {
+    public IVector reducedVector(IVector a) {
         return a;
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
      */
-    public IVector reduceTensor(IMatrix a) {
+    public IVector toVector(IMatrix a) {
         IVector Vector = new IVector(6);
         Vector.zero();
         Vector.setElement(0,a.getElement(0,1));
@@ -454,6 +454,18 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
 	}
 
 	public IMatrix getPMatrix() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix expandTensor(IMatrix a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix reducedTensor(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}

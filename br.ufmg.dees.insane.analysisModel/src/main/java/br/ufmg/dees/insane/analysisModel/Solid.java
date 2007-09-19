@@ -274,17 +274,17 @@ IMatrix d = new IMatrix(6,6);
 		return null;
 	}
 
-	public IMatrix expandTensor(IVector a) {
+	public IMatrix toTensor(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public IVector reduceVector(IVector a) {
+	public IVector reducedVector(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public IVector reduceTensor(IMatrix a) {
+	public IVector toVector(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -362,6 +362,16 @@ IMatrix d = new IMatrix(6,6);
 	public IMatrix getPMatrix() {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	@Override
+	public IMatrix expandTensor(IMatrix a) {
+		return a;
+	}
+
+	@Override
+	public IMatrix reducedTensor(IMatrix a) {
+		return a;
 	}
 
 }

@@ -157,7 +157,7 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
      */
     @Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-        return expandTensor(a);
+        return toTensor(a);
     }
 
     /* (non-Javadoc)
@@ -165,7 +165,7 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
      */
     @Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-        return expandTensor(a);
+        return toTensor(a);
     }
 
     /* (non-Javadoc)
@@ -173,7 +173,7 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
      */
     @Override
 	public String[] getInternalVariablesLabels() {
-    	String[] Dlabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03baxzLf", "\u03bayzLf"};
+    	String[] Dlabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03b3zz", "\u03baxzLf", "\u03bayzLf"};
         return Dlabels;
     }
 
@@ -182,7 +182,7 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
      */
     @Override
 	public String[] getDualInternalVariablesLabels() {
-    	String[] Dlabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03bcxz/Lf", "\u03bcyz/Lf"};
+    	String[] Dlabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy","\u03c3zz", "\u03bcxz/Lf", "\u03bcyz/Lf"};
         return Dlabels;
     }
 
@@ -195,10 +195,10 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#toTensor(br.ufmg.dees.insane.util.IVector)
      */
     @Override
-	public IMatrix expandTensor(IVector a) {
+	public IMatrix toTensor(IVector a) {
         IMatrix Tensor = new IMatrix(7,7);
         Tensor.setElement(0,0,a.getElement(0));
         Tensor.setElement(0,1,a.getElement(1));
@@ -220,15 +220,15 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
      */
     @Override
-	public IVector reduceVector(IVector a) {
+	public IVector reducedVector(IVector a) {
         return a;
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#toVector(br.ufmg.dees.insane.util.IMatrix)
      */
     @Override
-	public IVector reduceTensor(IMatrix a) {
+	public IVector toVector(IMatrix a) {
         IVector Vector = new IVector(7);
         Vector.setElement(0,a.getElement(0,0));
         Vector.setElement(1,a.getElement(0,1));
@@ -239,6 +239,46 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
         Vector.setElement(6,a.getElement(0,6));
         return Vector;
     }
+    
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IMatrix)
+     */
+    @Override
+	public IMatrix expandTensor(IMatrix a) {
+    	IMatrix Tensor = new IMatrix(12,12);
+    	Tensor.setZero();
+    	Tensor.setElement(0,0,a.getElement(0,0));
+    	Tensor.setElement(0,1,a.getElement(0,1));
+    	Tensor.setElement(1,0,a.getElement(0,2));
+    	Tensor.setElement(1,1,a.getElement(0,3));
+    	Tensor.setElement(2,2,a.getElement(0,4));
+    	Tensor.setElement(6,8,a.getElement(0,5));
+    	Tensor.setElement(7,8,a.getElement(0,6));
+		return Tensor;
+	}
+
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
+     */
+	@Override
+	public IMatrix reducedTensor(IMatrix a) {
+		IMatrix Tensor = new IMatrix(7,7);
+    	Tensor.setZero();
+    	Tensor.setElement(0,0,a.getElement(0,0));
+    	Tensor.setElement(0,1,a.getElement(0,1));
+    	Tensor.setElement(0,2,a.getElement(1,0));
+    	Tensor.setElement(0,3,a.getElement(1,1));
+    	Tensor.setElement(0,4,a.getElement(2,2));
+    	Tensor.setElement(0,5,a.getElement(6,8));
+    	Tensor.setElement(0,6,a.getElement(7,8));
+    	Tensor.setElement(1,0,a.getElement(0,1));
+    	Tensor.setElement(2,0,a.getElement(1,0));
+    	Tensor.setElement(3,0,a.getElement(1,1));
+    	Tensor.setElement(4,0,a.getElement(2,2));
+    	Tensor.setElement(5,0,a.getElement(6,8));
+    	Tensor.setElement(6,0,a.getElement(7,8));
+		return Tensor;
+	}
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getLabel()

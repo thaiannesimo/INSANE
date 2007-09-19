@@ -57,4 +57,16 @@ public class Line_3D extends Line {
 		return null;
 	}
 
+	@Override
+	public IMatrix expandTensor(IMatrix a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix reducedTensor(IMatrix a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

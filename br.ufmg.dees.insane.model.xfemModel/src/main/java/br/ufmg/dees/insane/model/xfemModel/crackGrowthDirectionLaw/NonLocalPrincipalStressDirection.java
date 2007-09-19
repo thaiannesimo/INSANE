@@ -157,7 +157,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 						double w = this.getWeightedFunction(p,cTP);
 						w = w / sumW;
 						IVector stress = el.getDegenerationDualInternalVariables(dg);
-						IMatrix sigma = el.getAnalysisModel().expandTensor(stress);
+						IMatrix sigma = el.getAnalysisModel().toTensor(stress);
 						sigma.scale(w * A);
 						sumSigma.add(sigma);
 				    }
