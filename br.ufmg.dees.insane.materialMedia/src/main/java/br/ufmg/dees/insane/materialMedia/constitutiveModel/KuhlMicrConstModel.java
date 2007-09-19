@@ -25,6 +25,7 @@
 */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -48,7 +49,8 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
      */
-    public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    @SuppressWarnings("unchecked")
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     	try {
 			this.check(am);
 			this.check(mat);
@@ -75,7 +77,11 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
         cv.put(MicroplaneConstModel.VOL_ENERGY, new Double(0.0)); 
         cv.put(MicroplaneConstModel.DEV_ENERGY, new Double(0.0));
         cv.put(MicroplaneConstModel.SHEAR_ENERGY, new Double(0.0));
-        cv.put(MicroplaneConstModel.MICROPLANE, new Microplane());
+        cv.put(MicroplaneConstModel.MICROPLANES, new ArrayList<Microplane>(this.numMaxMicroplanes));
+        for (int i = 0; i < this.numMaxMicroplanes; i++) {
+			Microplane mp = new Microplane(this.numMaxMicroplanes,i);
+			((ArrayList<Microplane>)cv.get(MicroplaneConstModel.MICROPLANES)).add(mp);
+		}
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
@@ -190,9 +196,10 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
     }
     @Override
 	public void tanEnergy(IVector es, Material mat, HashMap<Object, Object> mp){
-    	IVector aux = new IVector(2);
-    	aux.setElement(0,es.getElement(0) * this.getEto(mat).getElement(0, 0) + es.getElement(1) * this.getEto(mat).getElement(1, 0));
-    	aux.setElement(1,es.getElement(0) * this.getEto(mat).getElement(0, 1) + es.getElement(1) * this.getEto(mat).getElement(1, 1));
+    	IVector aux = new IVector(3);
+    	aux.setElement(0,es.getElement(0) * this.getEto(mat).getElement(0, 0) + es.getElement(1) * this.getEto(mat).getElement(0, 1) + es.getElement(2) * this.getEto(mat).getElement(0, 2));
+    	aux.setElement(1,es.getElement(0) * this.getEto(mat).getElement(1, 0) + es.getElement(1) * this.getEto(mat).getElement(1, 1) + es.getElement(2) * this.getEto(mat).getElement(1, 2));
+    	aux.setElement(2,es.getElement(0) * this.getEto(mat).getElement(2, 0) + es.getElement(1) * this.getEto(mat).getElement(2, 1) + es.getElement(2) * this.getEto(mat).getElement(2, 2));
     	double Yt = 0.5 * aux.dot(es);
     	mp.put(MicroplaneConstModel.SHEAR_ENERGY, Yt);
     }
@@ -266,10 +273,11 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
      */
     @Override
 	public IMatrix getEto(Material mat){
-    	IMatrix Eto = new IMatrix(2,2);
+    	IMatrix Eto = new IMatrix(3,3);
     	Eto.setZero();
     	Eto.setElement(0, 0, mat.getMaterialValues(Material.ELASTICITY).doubleValue()/(1.0 + mat.getMaterialValues(Material.POISSON).doubleValue()));
     	Eto.setElement(1, 1, mat.getMaterialValues(Material.ELASTICITY).doubleValue()/(1.0 + mat.getMaterialValues(Material.POISSON).doubleValue()));
+    	Eto.setElement(2, 2, mat.getMaterialValues(Material.ELASTICITY).doubleValue()/(1.0 + mat.getMaterialValues(Material.POISSON).doubleValue()));
     	return Eto;
     }
 

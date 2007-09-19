@@ -49,11 +49,16 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	private final double MD_TOL = 1.0e-6; 
 
 	/** The maximum number of microplanes.*/
-	private int numMaxMicroplanes; 
+	protected int numMaxMicroplanes; 
+	
+	/** The radius of the sphere.*/
+	double radius;
+	
+	/** The microplanes of this constitutive model .*/
+	public static final String MICROPLANES = "MICROPLANES";
 
-	/** The current microplane.*/
-	private int currentMicroplane;
-
+	// RETIRAR AS VARIÁVEIS ABAIXO E COLOCAR NA CLASSE MICROPLANE
+	
 	/** The volumetric damage this microplane constitutive model.*/
 	public static final String VOLUMETRIC_DAMAGE = "VOLUMETRIC_DAMAGE";
 
@@ -72,6 +77,8 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	/** The shear damage multiplier that represents the history parameter of the damage loading function.*/
 	public static final String SHEAR_DAMAGE_MULTIPLIER = "SHEAR_DAMAGE_MULTIPLIER"; 
 
+	// VER SE AS VARIÁVEIS ABAIXO PRECISAM ESTAR NO MAPA OU SE PODEM SER VARIÁVEIS LOCAIS DO MÉTODO
+	
 	/** The partial derivative of the volumetric damage loading function w.r.t. their history parameters.*/
 	public static final String dFdkv = "dFdkv";
 
@@ -90,12 +97,7 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	/** The shear strain energy .*/
 	public static final String SHEAR_ENERGY = "SHEAR_ENERGY";
 
-	/** The microplanes of this constitutive model .*/
-	public static final String MICROPLANE = "MICROPLANE";
-
-	/** The radius of the sphere.*/
-	double radius;
-
+	
 	/**Constructs this Constitutive Model.*/    
 	public MicroplaneConstModel()
 	{	
@@ -106,13 +108,18 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	 */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
 		this.check(am,mat);
-
 		IMatrix Ct = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
-
 		Ct.setZero();
-
-		//this.damageGrad(am, hm);
-
+		int currentMicroplane = 1;
+		IMatrix aux = new IMatrix(6,6);
+		do{
+			IMatrix aux2 = ((Microplane)(hm.get(MicroplaneConstModel.MICROPLANES))).getV().toMatrix().kroneckerProduct(((Microplane)(hm.get(MicroplaneConstModel.MICROPLANES))).getV().toMatrix());
+			IMatrix aux3 = ((Microplane)(hm.get(MicroplaneConstModel.MICROPLANES))).getD().toMatrix().kroneckerProduct(((Microplane)(hm.get(MicroplaneConstModel.MICROPLANES))).getD().toMatrix());
+			aux2.scale((1.0 - (Double)hm.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE) * this.getEvo(mat)));
+			aux3.scale((1.0 - (Double)hm.get(MicroplaneConstModel.DEVIATORIC_DAMAGE) * this.getEdo(mat)));
+			aux.add(aux2,aux3);
+		}
+		while(currentMicroplane <= numMaxMicroplanes);
 		return Ct;
 	}
 
@@ -136,64 +143,59 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	public IVector mountDualInternalVariableVector(IVector et, AnalysisModel am, Material mat, HashMap<Object, Object> mp, HashMap<Object, Object> previous) throws Exception {
 		this.check(am,mat);
 		IVector stress = new IVector(am.getNumberOfDualInternalVariables());
-		currentMicroplane = 1;
-		IMatrix aux = new IMatrix(am.getNumberOfDualInternalVariables(),am.getNumberOfDualInternalVariables());
-		aux.setZero();
-		IMatrix stressTensor = new IMatrix(am.getNumberOfDualInternalVariables(),am.getNumberOfDualInternalVariables());
-		stressTensor.setZero();
+		int currentMicroplane = 1;
+		IVector aux = new IVector(6);
 		do{
-			((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).setLabel(this.currentMicroplane);
-			((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).setProperties(numMaxMicroplanes,currentMicroplane);
 			double volStress = 0.0;
 			double devStress = 0.0;
 			IVector shearStress = new IVector(3);
 			double dv = ((Double)previous.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE));	// verificar no debug se o valor está correto
 			double dd = ((Double)previous.get(MicroplaneConstModel.DEVIATORIC_DAMAGE));	// estou em duvidas se utilizo o mapa do previous ou o do cv
-			double dt = ((Double)previous.get(MicroplaneConstModel.SHEAR_DAMAGE));
+			double dt = ((Double)previous.get(MicroplaneConstModel.SHEAR_DAMAGE));	// do jeito que está estou atualizando d e k de passo em passo
 			double kv = ((Double)previous.get(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER));
 			double kd = ((Double)previous.get(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER));	
 			double kt = ((Double)previous.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER));	
-			this.volEnergy(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getVolDef(et, am, mat), mat, mp);
-			this.devEnergy(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getDevDef(et, am, mat), mat, mp);
-			this.tanEnergy(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getTanDef(et, am, mat), mat, mp);
-			double fv = this.volLoadFunction(((Double)mp.get(MicroplaneConstModel.VOL_ENERGY)).doubleValue(),((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getVolDef(et, am, mat), mat, dv);
-			double fd = this.devLoadFunction(((Double)mp.get(MicroplaneConstModel.DEV_ENERGY)).doubleValue(), ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getDevDef(et, am, mat), mat, dd);
-			double fs = this.shearLoadFunction(((Double)mp.get(MicroplaneConstModel.SHEAR_ENERGY)).doubleValue(), mat, dt);
+			this.volEnergy(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getVolDef(et, am, mat), mat, mp);
+			this.devEnergy(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getDevDef(et, am, mat), mat, mp);
+			this.tanEnergy(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getTanDef(et, am, mat), mat, mp);
+			double fv = this.volLoadFunction(((Double)mp.get(MicroplaneConstModel.VOL_ENERGY)),((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getVolDef(et, am, mat), mat, dv);
+			double fd = this.devLoadFunction(((Double)mp.get(MicroplaneConstModel.DEV_ENERGY)), ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getDevDef(et, am, mat), mat, dd);
+			double fs = this.shearLoadFunction(((Double)mp.get(MicroplaneConstModel.SHEAR_ENERGY)), mat, dt);
 			if(fv > this.MD_TOL){
-				if (((Double)mp.get(MicroplaneConstModel.VOL_ENERGY)).doubleValue() > kv) 
-					mp.put(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER, ((Double)mp.get(MicroplaneConstModel.VOL_ENERGY)).doubleValue());
+				if (((Double)mp.get(MicroplaneConstModel.VOL_ENERGY)) > kv) 
+					mp.put(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER, ((Double)mp.get(MicroplaneConstModel.VOL_ENERGY)));
 				else mp.put(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER,kv);
-				dv = this.volDamage(((Double)mp.get(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER)).doubleValue(), ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getVolDef(et, am, mat), mat);        		
+				dv = this.volDamage(((Double)mp.get(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER)), ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getVolDef(et, am, mat), mat);        		
 			}
-			volStress = (1.0 - dv) * this.getEvo(mat) * ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getVolDef(et, am, mat);
+			volStress = (1.0 - dv) * this.getEvo(mat) * ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getVolDef(et, am, mat);
 			mp.put(MicroplaneConstModel.VOLUMETRIC_DAMAGE, dv);
 			if(fd > this.MD_TOL){ 
-				if (((Double)mp.get(MicroplaneConstModel.DEV_ENERGY)).doubleValue() > kd) 
-					mp.put(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER, ((Double)mp.get(MicroplaneConstModel.DEV_ENERGY)).doubleValue());
+				if (((Double)mp.get(MicroplaneConstModel.DEV_ENERGY)) > kd) 
+					mp.put(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER, ((Double)mp.get(MicroplaneConstModel.DEV_ENERGY)));
 				else mp.put(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER,kd);
-				dd = this.devDamage(((Double)mp.get(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER)).doubleValue(), ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getDevDef(et, am, mat), mat);        		
+				dd = this.devDamage(((Double)mp.get(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER)), ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getDevDef(et, am, mat), mat);        		
 			}
-			devStress = (1.0 - dd) * this.getEdo(mat) * ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getDevDef(et, am, mat);
+			devStress = (1.0 - dd) * this.getEdo(mat) * ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getDevDef(et, am, mat);
 			mp.put(MicroplaneConstModel.DEVIATORIC_DAMAGE, dd);
 			if(fs > this.MD_TOL){
-				if (((Double)mp.get(MicroplaneConstModel.SHEAR_ENERGY)).doubleValue() > kt) 
-					mp.put(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER, ((Double)mp.get(MicroplaneConstModel.SHEAR_ENERGY)).doubleValue());
+				if (((Double)mp.get(MicroplaneConstModel.SHEAR_ENERGY)) > kt) 
+					mp.put(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER, ((Double)mp.get(MicroplaneConstModel.SHEAR_ENERGY)));
 				else mp.put(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER,kt);
-				dt = this.tanDamage(((Double)mp.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER)).doubleValue(), mat);
+				dt = this.tanDamage(((Double)mp.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER)), mat);
 			}	
-			shearStress = this.getEto(mat).mul(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getTanDef(et, am, mat));
+			shearStress = this.getEto(mat).mul(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getTanDef(et, am, mat));
 			shearStress.scale(1.0 - dt);        	
 			mp.put(MicroplaneConstModel.SHEAR_DAMAGE, dt);
-			((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getV().scale(volStress); 
-			((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getD().scale(devStress);
-			aux.add(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getV(), ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getD());
-			aux.add(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).getTmulStress(et, am, mat));
-			aux.scale((6.0/this.radius)*((Microplane)(mp.get(MicroplaneConstModel.MICROPLANE))).wgt);
-			stressTensor.add(aux);
+			((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getV().scale(volStress); 
+			((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getD().scale(devStress);
+			aux.add(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getV(), ((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getD());
+			aux.add(((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).getTSimMulStress(shearStress));
+			aux.scale((3.0/this.radius)*((Microplane)(mp.get(MicroplaneConstModel.MICROPLANES))).wgt); //duvida
+			IVector aux2 = am.reducedVector(aux);
+			stress.add(aux2);
 			currentMicroplane++;
 		}
-		while(currentMicroplane <= numMaxMicroplanes);	
-		stress = am.reduceTensor(stressTensor);
+		while(currentMicroplane <= numMaxMicroplanes);
 		return stress;
 	}
 
