@@ -62,7 +62,8 @@ public class SpaceTruss extends FrameElmAnalysis {
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		return getInternalVariableOperator(d, d2, n, c);
 	}
-
+	
+	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3,3);
 		d.setElement(0, 0, e.getElement(0, 0));
@@ -71,6 +72,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return d;
 	}
 
+	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(0, 0, e.getElement(0, 0)*gps.getArea());
 		e.setElement(1, 1, e.getElement(1, 1)*gps.getArea());
@@ -78,6 +80,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return e;
 	}
 	
+	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
 		s.setElement(0,s.getElement(0)*gps.getArea());
 		s.setElement(1,s.getElement(1)*gps.getArea());
@@ -85,6 +88,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return s;
 	}
 	
+	@Override
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
 		if (n2 == null) {
 			n2 = new IMatrix(2,1);
@@ -100,25 +104,30 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return (n);
 	}
 
+	@Override
 	public int getNumberOfInternalVariables() {
 		return 3;
 	}
 
+	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 3;
 	}
 
+	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONa, GAMAy, GAMAz
 		String[] Dlabels = {"\u03b5a", "\u03b3y", "\u03b3z"};
         return Dlabels;
 	}
 
+	@Override
 	public String[] getDualInternalVariablesLabels() {
 		String[] Dlabels = {"Nx", "Vy", "Vz"};
         return Dlabels;
 	}
 
+	@Override
 	public String getLabel() {
 		return "SpaceTruss";
 	}
@@ -170,6 +179,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return t;
 	}
 
+	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
@@ -270,16 +280,4 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return (mat);
 	}
 
-	@Override
-	public IMatrix expandTensor(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IMatrix reducedTensor(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
 }

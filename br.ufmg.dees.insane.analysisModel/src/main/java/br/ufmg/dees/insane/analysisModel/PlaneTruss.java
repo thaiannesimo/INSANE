@@ -61,6 +61,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 		return this.getInternalVariableOperator(d, d2, n, c);
 	}
 
+	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(2,2);
 		d.setElement(0, 0, e.getElement(0, 0));
@@ -68,18 +69,21 @@ public class PlaneTruss extends FrameElmAnalysis {
 		return d;
 	}
 
+	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(0, 0, e.getElement(0, 0)*gps.getArea());
 		e.setElement(1, 1, e.getElement(1, 1)*gps.getArea());
 		return e;
 	}
 	
+	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
 		s.setElement(0,s.getElement(0)*gps.getArea());
 		s.setElement(1,s.getElement(1)*gps.getArea());
 		return s;
 	}
 	
+	@Override
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
 		if (n2 == null) {
 			n2 = new IMatrix(2,1);
@@ -94,25 +98,30 @@ public class PlaneTruss extends FrameElmAnalysis {
 		return (n);
 	}
 
+	@Override
 	public int getNumberOfInternalVariables() {
 		return 2;
 	}
 
+	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 2;
 	}
 
+	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONa, GAMAy
 		String[] Dlabels = {"\u03b5a", "\u03b3y"};
         return Dlabels;
 	}
 
+	@Override
 	public String[] getDualInternalVariablesLabels() {
 		String[] Dlabels = {"Nx", "Vy"};
         return Dlabels;
 	}
 
+	@Override
 	public String getLabel() {
 		return "PlaneTruss";
 	}
@@ -141,6 +150,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 		return t;
 	}
 
+	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
@@ -239,18 +249,6 @@ public class PlaneTruss extends FrameElmAnalysis {
 		mat.setElement(3, 2, -Math.sin(fa));
 		mat.setElement(3, 3, Math.cos(fa));
 		return (mat);
-	}
-
-	@Override
-	public IMatrix expandTensor(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IMatrix reducedTensor(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 }

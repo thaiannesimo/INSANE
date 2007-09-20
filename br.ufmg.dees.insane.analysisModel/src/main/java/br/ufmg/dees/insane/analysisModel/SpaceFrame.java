@@ -46,29 +46,35 @@ public class SpaceFrame extends FrameElmAnalysis {
 	public SpaceFrame() {
 	}
 	
+	@Override
     public String getLabel() {
         return "SpaceFrame";
     }
 
+	@Override
     public String[] getInternalVariablesLabels() {
     	//EPSILONa, GAMAy, GAMAz, PSIx, KAPAy, KAPAz
         String[] Dlabels = {"\u03b5a", "\u03b3y", "\u03b3z", "\u03c8x", "\u03bay", "\u03baz"};
         return Dlabels;
     }
 
+	@Override
     public String[] getDualInternalVariablesLabels() {
         String[] Dlabels = {"Nx", "Vy", "Vz", "Tx", "My", "Mz"};
         return Dlabels;
     }
 
+	@Override
     public int getNumberOfInternalVariables() {
         return 6;
     }
 
+	@Override
     public int getNumberOfDualInternalVariables() {
         return 6;
     }
     
+	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
@@ -117,6 +123,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 		return b;
 	}
 	
+	@Override
     public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(6,6);
 		d.setElement(0, 0, e.getElement(0, 0));
@@ -126,6 +133,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 		return d;
     }
     
+	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(0,0, e.getElement(0,0) * gps.getArea());
 		e.setElement(3,3, e.getElement(3,3) * gps.getInertiaX());
@@ -134,6 +142,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 		return e;
 	}
 	
+	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
 		s.setElement(0,s.getElement(0)*gps.getArea());
 		s.setElement(1,0);
@@ -179,9 +188,6 @@ public class SpaceFrame extends FrameElmAnalysis {
         return 3;
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getTransformationMatrix(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
-     */
     @Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     	IMatrix mat = new IMatrix(12,12);
@@ -455,18 +461,6 @@ public class SpaceFrame extends FrameElmAnalysis {
 		//A SpaceFrame element do not accept inclined supports (in this program)
 		IMatrix mat = new IMatrix(12, 12);
 		return (mat);
-	}
-
-	@Override
-	public IMatrix expandTensor(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IMatrix reducedTensor(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
 	}
 		
 }

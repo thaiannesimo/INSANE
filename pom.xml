@@ -14,7 +14,6 @@
     <module>br.ufmg.dees.insane.assembler</module>
 	<module>br.ufmg.dees.insane.commons</module>
 	<module>br.ufmg.dees.insane.continuousPointModel</module>
-	<module>br.ufmg.dees.insane.crossSection</module>
 	<module>br.ufmg.dees.insane.draw</module>
 	<!--<module>br.ufmg.dees.insane.help</module>-->
 	<module>br.ufmg.dees.insane.images</module>

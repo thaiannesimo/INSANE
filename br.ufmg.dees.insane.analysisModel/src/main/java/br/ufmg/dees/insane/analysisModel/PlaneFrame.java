@@ -65,6 +65,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		return b;
 	}
 	
+	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3,3);
 		d.setElement(0, 0, e.getElement(0,0));
@@ -72,12 +73,14 @@ public class PlaneFrame extends FrameElmAnalysis {
 		return d;
 	}
 	
+	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(0,0,e.getElement(0,0)*gps.getArea());
 		e.setElement(2,2,e.getElement(2,2)*gps.getInertiaZ());
 		return e;
 	}
 
+	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
 		s.setElement(0,s.getElement(0)*gps.getArea());
 		s.setElement(1,s.getElement(1)*0);
@@ -102,25 +105,30 @@ public class PlaneFrame extends FrameElmAnalysis {
 		return (n);
 	}
 
+	@Override
 	public int getNumberOfInternalVariables() {
 		return 3;
 	}
 
+	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 3;
 	}
 
+	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONa, GAMAy, GAMAz
 		String[] Dlabels = {"\u03b5a", "\u03b3y", "\u03baz"};
         return Dlabels;
 	}
 
+	@Override
 	public String[] getDualInternalVariablesLabels() {
 		String[] Dlabels = {"Nx", "Vy", "Mz"};
         return Dlabels;
 	}
 
+	@Override
 	public String getLabel() {
 		return "PlaneFrame";
 	}
@@ -151,6 +159,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		return t;
 	}
 
+	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
@@ -308,16 +317,4 @@ public class PlaneFrame extends FrameElmAnalysis {
 		return (mat);
 	}
 
-	@Override
-	public IMatrix expandTensor(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IMatrix reducedTensor(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
 }
