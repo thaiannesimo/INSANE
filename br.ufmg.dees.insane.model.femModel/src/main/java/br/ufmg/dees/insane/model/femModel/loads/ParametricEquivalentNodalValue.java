@@ -31,12 +31,23 @@ import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
+/**
+ * A classe to obtain Equivalent Nodal Values based on the integration of the state variable Shape function Matrix times the geometry shape function matrix
+ * @author Marcelo Lucas & Samuel Penna & Roque Pitangueira
+ * @version 1.0
+ * @since September 2007, las modifies September 2007
+ * @see Shape, ElementLoad
+ */
 public abstract class ParametricEquivalentNodalValue {
 
 	protected Shape geometricShape;
 	protected Shape stateVariableShape;
 	protected ElementLoad elmLoad;
 
+	/**
+	 * Obtain the equivalente nodal values based on the integration of the state variable Shape function Matrix times the geometry shape function matrix
+	 * @return A matrix with the Equivalente Nodal value per row.
+	 */
 	public IMatrix getEquivalentNodalValues() {
 
 		PointLoad pf;
@@ -59,26 +70,26 @@ public abstract class ParametricEquivalentNodalValue {
 			L = this.getTransformationFactor(naturalCoords);
 			gs = (this.getGeometricShape()).getShapeFunction(naturalCoords,null);
 			svs = (this.getStateVariableShape()).getShapeFunction(naturalCoords,null);
-			for(int i = 0; i < ngdl; i++) // para todos os graus de liberdade
+			for(int i = 0; i < ngdl; i++) // for all degrees of freedom (DOF)
 			{
-				IVector tNi = new IVector(nNos);//para um grau de liberdade i, armazena os valores de todos os pointforces
-				IVector fti = new IVector(svs);//instancia fti, fazendo fti = n
+				IVector tNi = new IVector(nNos);//for each DOF, storages the values of  all point loads
+				IVector fti = new IVector(svs);//storage N into fti
 
 				ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
 				int k = 0;
 				while(pfs.hasNext())
 				{
 					pf = (PointLoad) pfs.next();
-					tNi.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));// percorre a lista de pointforces e coloca na posicao k de tNi a forca correspondente ao grau de liberdade i
+					tNi.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));// for all point loads, put in k position of tNi the values associated with DOF i
 					k++;
 				}
-				double nTNi = gs.dot(tNi);//produto escalar n*tNi
-				fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)));// produto: (fti = n) * nTNi * peso do ponto de gauss * L
-				ftip.setColumn(i, fti);//cada coluna de ftip representa a contribuicao do grau de liberdade i de um ponto de gauss
+				double nTNi = gs.dot(tNi);//dot product n*tNi
+				fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)));// (fti = n) * nTNi * Gauss point weight * L
+				ftip.setColumn(i, fti);//each column of ftip represents the contribution of DOF i of one  Gauss point
 			}
-			//cada linha de ft representa um vetor com os seis graus de liberdade possiveis
-			ft.add(ftip);//adiciona a contribuicao de cada ponto de gauss
-		}
+			//each line of ft represents a pointLoad
+			ft.add(ftip);//add the contribution of each Gauss point
+			}
 
 		return ft;
 	}
@@ -100,7 +111,7 @@ public abstract class ParametricEquivalentNodalValue {
 	}
 
 	/**
-	 * @param shape The shape to set.
+	 * @param shape The Geometry shape to set.
 	 */
 	public void setGeometricShape(Shape shape) {
 		this.geometricShape = shape;
@@ -115,16 +126,22 @@ public abstract class ParametricEquivalentNodalValue {
 	}
 
 	/**
-	 * @param elmLoads The shape to set.
+	 * @param elmLoads The array of nodal points values to set.
 	 */
 	public void setElmLoads(ElementLoad elmLoad) {
 		this.elmLoad = elmLoad;
 	}
 
+	/**
+	 * @return The State variable shape function.
+	 */
 	public Shape getStateVariableShape() {
 		return stateVariableShape;
 	}
 
+	/**
+	 * @param stateVariableShape The State variable shape function to set.
+	 */
 	public void setStateVariableShape(Shape stateVariableShape) {
 		this.stateVariableShape = stateVariableShape;
 	}

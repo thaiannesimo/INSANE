@@ -933,7 +933,39 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 		return v;
 	}
+	
+	/**
+	 * Places the matrix values into a vector row by row.
+	 * @return The vector containing the matrix values row by row (but not modified)
+	 */
+	public final IVector toVectorByRow() {
+		IVector v = new IVector(this.getNumRow()*this.getNumCol());
+		int cont =0;
+		for (int i=0; i<this.getNumRow(); i++) {
+			for (int j = 0; j < this.getNumCol(); j++) {
+				v.setElement(cont,this.getElement(i,j));
+			}
+			cont++;
+		}
+		return v;
+	}
 
+	/**
+	 * Places the matrix values into a vector column by column.
+	 * @return The vector containing the matrix values column by column (but not modified)
+	 */
+	public final IVector toVectorByColumn() {
+		IVector v = new IVector(this.getNumRow()*this.getNumCol());
+		int cont =0;
+		for (int i=0; i<this.getNumCol(); i++) {
+			for (int j = 0; j < this.getNumRow(); j++) {
+				v.setElement(cont,this.getElement(j,i));
+			}
+			cont++;
+		}
+		return v;
+	}
+	
 	/**
 	 * Places the matrix values into a array of doubles.
 	 * @return The array of doubles containing the matrix values (but not modified)

@@ -31,7 +31,13 @@ import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-public class ParametricLineEquivalentNodalValue extends ParametricEquivalentNodalValue{
+/**
+ * A classe to obtain Equivalent Nodal Values associated with the line distributed values
+ * @author Marcelo Lucas & Samuel Penna & Roque Pitangueira
+ * @version 1.0
+ * @since September 2007, las modifies September 2007
+ *
+ */public class ParametricLineEquivalentNodalValue extends ParametricEquivalentNodalValue{
 
 	public ParametricLineEquivalentNodalValue(Shape shape) {
 		this.geometricShape = shape.getLineShape();

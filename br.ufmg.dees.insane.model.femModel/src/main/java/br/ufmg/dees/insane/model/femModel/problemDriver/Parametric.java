@@ -25,12 +25,19 @@
  */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femModel.loads.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.loads.ParametricAreaEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.loads.ParametricEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.loads.ParametricLineEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.loads.ParametricVolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
@@ -83,9 +90,42 @@ public class Parametric extends SolidMech {
 		return(finalStiffnessMatrix);
 	}
 
+	@SuppressWarnings("unchecked")
 	@Override
 	public IVector getE(Element e) {
 		IVector E = new IVector(e.getNumberOfDegreesOfFreedom());
+		//add Line Equivalent Node Values
+		if(e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)){
+			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+			Iterator<ElementLoad> it = dualVariables.iterator();
+			while (it.hasNext()){
+				ParametricEquivalentNodalValue equivalenteNodalValues = new ParametricLineEquivalentNodalValue(e.getShape());
+				equivalenteNodalValues.setElmLoads(it.next());
+				E.add(equivalenteNodalValues.getEquivalentNodalValues().toVectorByRow());
+			}
+		}
+		
+		//add Area Equivalent Node Values
+		if(e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)){
+			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
+			Iterator<ElementLoad> it = dualVariables.iterator();
+			while (it.hasNext()){
+				ParametricEquivalentNodalValue equivalenteNodalValues = new ParametricAreaEquivalentNodalValue(e.getShape());
+				equivalenteNodalValues.setElmLoads(it.next());
+				E.add(equivalenteNodalValues.getEquivalentNodalValues().toVectorByRow());
+			}
+		}
+		
+		//add Volume Equivalent Node Values
+		if(e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)){
+			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
+			Iterator<ElementLoad> it = dualVariables.iterator();
+			while (it.hasNext()){
+				ParametricEquivalentNodalValue equivalenteNodalValues = new ParametricVolumeEquivalentNodalValue(e.getShape());
+				equivalenteNodalValues.setElmLoads(it.next());
+				E.add(equivalenteNodalValues.getEquivalentNodalValues().toVectorByRow());
+			}
+		}
 		return E;
 	}
 

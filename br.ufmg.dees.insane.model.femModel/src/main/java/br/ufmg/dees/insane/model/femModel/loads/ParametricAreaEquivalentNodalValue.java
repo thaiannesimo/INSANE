@@ -33,11 +33,18 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * @author Luiza
+ * A classe to obtain Equivalent Nodal Values associated with the area distributed values
+ * @author Marcelo Lucas & Samuel Penna & Roque Pitangueira
+ * @version 1.0
+ * @since September 2007, las modifies September 2007
  *
  */
 public class ParametricAreaEquivalentNodalValue extends ParametricEquivalentNodalValue{
 
+	/**
+	 * The constructor
+	 * @param shape The shape function associated with the State Variable
+	 */
 	public ParametricAreaEquivalentNodalValue(Shape shape) {
 		this.geometricShape = shape.getAreaShape();
 		this.stateVariableShape = shape;

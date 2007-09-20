@@ -30,7 +30,13 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 
-public class ParametricVolumeEquivalentNodalValue extends ParametricEquivalentNodalValue{
+/**
+ * A classe to obtain Equivalent Nodal Values associated with the volume distributed values
+ * @author Marcelo Lucas & Samuel Penna & Roque Pitangueira
+ * @version 1.0
+ * @since September 2007, las modifies September 2007
+ *
+ */public class ParametricVolumeEquivalentNodalValue extends ParametricEquivalentNodalValue{
 
 	public ParametricVolumeEquivalentNodalValue(Shape shape) {
 		this.geometricShape = shape.getVolumeShape();
