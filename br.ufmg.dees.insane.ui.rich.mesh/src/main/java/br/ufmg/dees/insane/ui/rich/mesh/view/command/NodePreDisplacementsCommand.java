@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 /** This command sets pre displacements to selected nodes.
  * @author Ferreira, Reginaldo, & Pitangueira, Roque
  * @since 12/09/2007
+ * @version 19/09/2007
  */
 public class NodePreDisplacementsCommand implements Command, Cloneable {
 	
@@ -78,7 +79,13 @@ public class NodePreDisplacementsCommand implements Command, Cloneable {
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof Node) { nodeList.add((Node)obj); }
+				if (obj instanceof Node)
+				{ 
+					Node node = (Node)obj;
+					if (node.getNodeValues(Node.PRE_STATE_VARIABLE) == null)
+						{ this.initNodeValues(node); }
+					nodeList.add(node); 
+				}
 			}
 		}
 
@@ -125,6 +132,18 @@ public class NodePreDisplacementsCommand implements Command, Cloneable {
 			da.repaint();
 		}
 	}
+	
+//  ****************************************************************************
+	
+	/** Initializing the NodeValues at the Key "PRE_STATE_VARIABLE" */
+	private void initNodeValues(Node node)
+	{
+		DoublePointValues preStateVar = new DoublePointValues();
+		
+		for(int i=0; i<6; i++) { preStateVar.addPointValue(0.0); }
+		
+		node.setNodeValues(Node.PRE_STATE_VARIABLE, preStateVar);
+	}		
 	
 //*****************************************************************************
 	

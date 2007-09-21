@@ -25,11 +25,13 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.awt.Color;
 import java.awt.Cursor;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** Command which prepares the Interface to select objects.
@@ -61,6 +63,12 @@ public class SetSelectCommand implements Command {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13") +
     			                    "   " + bundle.getString("cmdSelect_msg0"));
+    	
+        ((GeoViewState)intFrame.getView().getViewState()).setElementsSelectable(true);
+	   	InternalInterfacePrep.getBtnSelectVertex().setBackground(new Color(238,238,238));
+		InternalInterfacePrep.getBtnSelectEdge().setBackground(new Color(238,238,238));
+		InternalInterfacePrep.getBtnSelectFace().setBackground(new Color(238,238,238));
+		
     	intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new SelectObjsCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new SetSelectByWindowCommand(intFrame));

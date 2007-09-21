@@ -101,6 +101,7 @@ public class NewMeshModelCommand implements Command {
 		newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
 		newIntFrame.setName("v1");
 
+
 		meshModel.addObserver(newIntFrame);
 		frame.addInternalFrame(newIntFrame);
 		ModelList.meshModelList.add(meshModel);
@@ -282,55 +283,3 @@ public class NewMeshModelCommand implements Command {
 
 //	*****************************************************************************
 }
-
-
-// Copy the edge list.
-
-//OpEulerMVFS opMVFS = new OpEulerMVFS(meshDataStructure);
-//OpEulerMEV opMEV = new OpEulerMEV(meshDataStructure);
-//for (int i=0; i<geoPlnSub.getEdgeList().size(); i++)
-//{
-//	Edge edge = geoPlnSub.getEdgeList().get(i);
-//	IPoint3d p1 = edge.getVStart().getCoords();
-//	IPoint3d p2 = edge.getVEnd().getCoords();
-//	
-//	Vertex newV1 = opMVFS.makeVertex(p1);
-//	Vertex newV2 = opMVFS.makeVertex(p2);
-//	
-//	opMEV.makeEdge(newV1, newV2, edge.getShapeCurve());
-//}
-
-
-// Making lists.
-//LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
-//LinkedList<Edge> edgeList = new LinkedList<Edge>();
-//LinkedList<Face> faceList = new LinkedList<Face>();
-
-// Copy the vertex list.
-//for (int i=0; i<oldPlnSub.getVertexList().size(); i++)
-//{
-//	Vertex oldV = oldPlnSub.getVertexList().get(i);
-//	Vertex newV = (Vertex)oldV.clone();
-//	vertexList.add(newV);
-//}
-//newPlnSub.setVertexList(vertexList);
-//
-//
-//// Copy the edge list.
-//for (int i=0; i<oldPlnSub.getEdgeList().size(); i++)
-//{
-//	Edge oldEd = oldPlnSub.getEdgeList().get(i);
-//	Edge newEd = (Edge)oldEd.clone();
-//	edgeList.add(newEd);
-//}
-//newPlnSub.setEdgeList(edgeList);
-
-
-// Copy the face list.
-//for (int i=0; i<oldPlnSub.getFaceList().size(); i++)
-//{
-//	Face oldFace = oldPlnSub.getFaceList().get(i);
-//	Face newFace = (Face)oldFace.clone();
-//	faceList.add(newFace);
-//}
-//newPlnSub.setFaceList(faceList);

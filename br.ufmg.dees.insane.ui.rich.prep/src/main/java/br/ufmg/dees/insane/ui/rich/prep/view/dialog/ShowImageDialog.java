@@ -21,7 +21,7 @@ public class ShowImageDialog extends JDialog {
 
 //  ****************************************************************************
 	
-    public ShowImageDialog(FrameGeneratorDialog owner, String titulo, String txt_fig)
+    public ShowImageDialog(JDialog owner, String titulo, String txt_fig)
 	{
 		super(owner, titulo, true);
 		this.txt_img = txt_fig;

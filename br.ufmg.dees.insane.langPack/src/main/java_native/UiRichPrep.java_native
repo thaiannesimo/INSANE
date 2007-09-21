@@ -90,6 +90,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMnuModify", "Modify"},
 		{"uiParallel", "Copy in 3D..."},
 		{"uiCopyObj", "Copy"},
+		{"uiMoveObj", "Move"},
 		{"uiMove", "Move edges..."},
 		{"uiMoveNodes", "Move vertex..."},
 		{"uiJoin", "Join two edges"},
@@ -125,7 +126,9 @@ public class UiRichPrep extends ListResourceBundle {
 		// Menu Element
 		{"uiFem_Element", "Element"},
 		{"uiFem_Material", "Material..."},
+		{"uiFem_MaterialList", "Material list..."},
 		{"uiFem_CrossSection", "Cross Section"},
+		{"uiFem_SectionList", "Cross section list..."},
 		{"uiFem_Liberations", "Liberations at Extremities"},
 		{"uiFem_TempChanges", "Temperature Changes"},
 		{"uiFem_PreStrains",  "Pre-Strains"},
@@ -179,7 +182,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiCubicCurve", "Cubic Curve"},
 		{"uiCircle", "Circle"},
 		{"uiArc", "Arc (Center, Start, End"},
-		{"uiFrame", "2d / 3d Frame..."},
+		{"uiFrame", "Frame..."},
+		{"uiGrid", "Grid..."},
 		{"uiZPlane", "Lock Z= "},
 				
 		// Menu Edit
@@ -224,7 +228,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiProjectionXY", "Projection in XY plane"},
 		{"uiProjectionXZ", "Projection in XZ plane"},
 		{"uiProjectionYZ", "Projection in YZ plane"},
-		{"uiIsometricView", "Perspective"},
+		{"uiIsometricSWView", "SW Perspective"},
+		{"uiIsometricSEView", "SE Perspective"},
 		{"uiRotateinXaxis", "Rotate in X axis"},
 		{"uiRotateinYaxis", "Rotate in Y axis"},
 		{"uiRotateinZaxis", "Rotate in Z axis"},
@@ -242,6 +247,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiInquiryToolBar", "Inquiry"},
 		{"uiSettingsToolBar", "Settings"},
 		{"uiWorkPlaneToolBar", "Work Plane"},
+		{"uiSecMatToolBar", "Sections/Materials"},
 		
 //------------------------------------------------------------------------------
 //                          Buttons
@@ -364,8 +370,18 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgFrameGen_msg7", "Deep"},
 		{"dlgFrameGen_msg8", "Features"},
 		{"dlgFrameGen_msg9", "Start At"},
-		{"dlgFrameGen_msg10", ""},
-		{"dlgFrameGen_msg11", ""},
+		
+		
+		// GridGenerator Dialog
+		{"dlgGridGen_msg1", "Draw a Grid"},
+		{"dlgGridGen_msg2", "divide at"},
+		{"dlgGridGen_msg3", "divide at"},
+		{"dlgGridGen_msg4", "Lx"},
+		{"dlgGridGen_msg5", "Lz"},
+		{"dlgGridGen_msg6", "Features"},
+		{"dlgGridGen_msg7", "Start At"},
+		{"dlgGridGen_msg8", "parts.  Esp X ="},
+		{"dlgGridGen_msg9", "parts.  Esp Z ="},
 		
 		
 		// LimitsSetting Dialog
@@ -674,6 +690,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdDrawFrame_msg6", "  Deep= "},
 		{"cmdDrawFrame_msg7", "Edges are overlaping (at all: "},
 		{"cmdDrawFrame_msg8", " ) and won't be generated."},
+		
+		
+	    // Command Draw Grid
+		{"cmdDrawGrid_msg1", "Grid drawed: Lx = " },
+		{"cmdDrawGrid_msg2", "  Lz = " },
+		{"cmdDrawGrid_msg3", "  eX = " },
+		{"cmdDrawGrid_msg4", "  eZ = " },
 		
 		
 		// Command Open

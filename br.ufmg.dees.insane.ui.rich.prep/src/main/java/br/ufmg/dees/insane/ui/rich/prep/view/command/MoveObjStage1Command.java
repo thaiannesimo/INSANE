@@ -93,11 +93,10 @@ public class MoveObjStage1Command implements Command, Cloneable {
     {
     	clicks++;
 
-    	this.vertexList = new ArrayList<Vertex>();
-    	this.edgeList = new ArrayList<Edge>();
-
     	if (clicks == 1)
     	{
+        	this.vertexList = new ArrayList<Vertex>();
+        	this.edgeList = new ArrayList<Edge>();
     		p3di = new IPoint3d(da.getWorldPoint());
     		for (int i=0; i<selected.size(); i++)
     		{
@@ -116,7 +115,6 @@ public class MoveObjStage1Command implements Command, Cloneable {
     	}
     	else
     	{
-    		frame.addToUndo((Command)this.clone());
     		selected.clear();
     		frame.addToUndo((Command)this.clone());
     		CancelCommand cmdCancel = new CancelCommand(intFrame);

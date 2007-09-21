@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.commons.command.PreviewLineCommand;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
@@ -154,14 +155,24 @@ public class SelectByLineCommand implements Command {
     // Verify if the line intercepts the draw.
     private void verifyDraw(Draw draw)
     {
-    	Point p1, p2;
-    	Edge edge;
     	int index;
     	
-		edge = (Edge)draw.getRepresents();
-		p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
-		p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
-		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
+    	if (controller.getMeshModel().getFemModel() == null)
+    	{
+    		Edge edge = (Edge)draw.getRepresents();
+    		Point p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
+    		Point p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
+    		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
+    	}
+    	else
+    	{
+    		Element elem = (Element)draw.getRepresents();
+    		Point p1 = InquiryView.getPointTransformed(intFrame.getView(), elem.getNode(0).getPoint());
+    		Point p2 = InquiryView.getPointTransformed(intFrame.getView(), elem.getNode(1).getPoint());
+    		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
+    	}
+
+
 		if (ln2d_temp.intersectsLine(ln2d) == true)	
 		{
 			if (draw.isSelected())

@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 /** This command sets forces to selected nodes.
  * @author Ferreira, Reginaldo, & Pitangueira, Roque
  * @since 12/09/2007
+ * @version 19/09/2009
  */
 public class NodeForcesCommand implements Command, Cloneable {
 	
@@ -78,7 +79,13 @@ public class NodeForcesCommand implements Command, Cloneable {
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof Node) { nodeList.add((Node)obj); }
+				if (obj instanceof Node)
+				{ 
+					Node node = (Node)obj;
+					if (node.getNodeValues(Node.DUAL_VARIABLE) == null)
+						{ this.initNodeValues(node); }
+					nodeList.add(node); 
+				}
 			}
 		}
 
@@ -124,6 +131,18 @@ public class NodeForcesCommand implements Command, Cloneable {
 			da.repaint();
 		}
 	}
+	
+//  ****************************************************************************
+	
+	/** Initializing the NodeValues at the Key "DUAL_VARIABLE" */
+	private void initNodeValues(Node node)
+	{
+		DoublePointValues dualVar = new DoublePointValues();
+		
+		for(int i=0; i<6; i++) { dualVar.addPointValue(0.0); }
+		
+		node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+	}	
 	
 //*****************************************************************************
 	

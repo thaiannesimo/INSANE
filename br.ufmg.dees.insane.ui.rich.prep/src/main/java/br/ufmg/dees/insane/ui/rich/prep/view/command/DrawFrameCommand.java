@@ -36,7 +36,6 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
-import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -51,13 +50,12 @@ import br.ufmg.dees.insane.util.IPoint3d;
 /** This command is used to draw a 3D Frame.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 02/04/2007
- * @version 11/09/2007
+ * @version 19/09/2007
  */
 public class DrawFrameCommand implements Command, Cloneable {
 	
     private InternalInterfacePrep intFrame;
     private InsaneInterface frame;
-    private DrawingArea da;
     private GeoPrepController controller;
     private HalfEdgeDataStructure dataStructure;
     private ArrayList<Vertex> vertexList;
@@ -85,7 +83,6 @@ public class DrawFrameCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
-        this.da = this.intFrame.getView().getDrawingArea();
         this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         this.vertexList = new ArrayList<Vertex>();
         this.edgeBroken = new ArrayList<Edge>();
@@ -131,8 +128,6 @@ public class DrawFrameCommand implements Command, Cloneable {
     		this.drawEdges();
     		
     		controller.renumElements();
-    		controller.compose();
-    		da.repaint();
     		controller.getModel().update(); 
     		
     		frame.addToUndo((Command)this.clone());
@@ -220,32 +215,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
     }
-    
 
-//  ****************************************************************************
-    
-//    /** Break de edge at vertex intersection. */
-//    private void breakAtIntersection(Edge edge, Vertex vn)
-//    {
-//    	Vertex eV1, eV2;
-//    	Edge newEdge1, newEdge2;
-//    	
-//    	eV1 = edge.getVStart();
-//    	eV2 = edge.getVEnd();
-//    	
-//		OpEulerMEV op = new OpEulerMEV(dataStructure);
-//		newEdge1 = op.makeEdge(eV1, vn);
-//		newEdge2 = op.makeEdge(vn, eV2);
-//				
-//		controller.add(newEdge1);
-//		controller.add(newEdge2);
-//		
-//		edgeBroken.add(edge);
-//		controller.remove(edge);
-//		
-//		controller.compose();
-//    } 
-    
 //  ****************************************************************************
 	
     /** The undo removes the vertex stored in a list and all edges. */
@@ -261,8 +231,6 @@ public class DrawFrameCommand implements Command, Cloneable {
     		controller.add(edgeBroken.get(j));
     	}
 		controller.renumElements();	
-		controller.compose();
-		da.repaint();
 		controller.getModel().update();
     }
 	
@@ -284,8 +252,6 @@ public class DrawFrameCommand implements Command, Cloneable {
     	}
     	
 		controller.renumElements();	
-		controller.compose();
-		da.repaint();
 		controller.getModel().update();
     }
     

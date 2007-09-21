@@ -166,28 +166,7 @@ public class OpenMeshModuleCommand implements Command {
     		JOptionPane.showMessageDialog(frame, message, "Information Message", JOptionPane.INFORMATION_MESSAGE);
     	}
     }
-    
-//  ****************************************************************************
-    
-//    private void openFemModel(FemModel model_to_open)
-//    {
-//    	String name = fileChooser.getSelectedFile().getName().replaceAll(".msh","");
-//    	InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
-//    	newIntFrame.validate();
-//    	newIntFrame.setFemModel(model_to_open);
-//    	newIntFrame.setName("v1");
-//    	newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + name + " - " + newIntFrame.getName());
-//    	frame.addInternalFrame(newIntFrame);
-//    	newIntFrame.toFront();
-//    	model_to_open.addObserver(newIntFrame);
-//    	ModelList.femModelList.add(model_to_open);
-//    	frame.nothingToUndo();
-//    	frame.nothingToRedo();	
-//    	newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getLimitsInitial());
-//    	newIntFrame.getView().getDrawingArea().setZoom(newIntFrame.getView().getViewState().getLimitsInitial());
-//    	frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + name);
-//    }    
-            
+     
 //  ****************************************************************************
 	
     /**

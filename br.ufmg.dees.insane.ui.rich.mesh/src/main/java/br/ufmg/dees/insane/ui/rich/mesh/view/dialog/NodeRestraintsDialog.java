@@ -252,16 +252,14 @@ public class NodeRestraintsDialog extends SimpleDialog {
 	{
 		if (this.intFrame.getController().getSelection().size() == 1 )
 		{
-			BooleanPointValues bpv = (BooleanPointValues)firstNode.getNodeValues(Node.RESTRAINTS);
-			
+			BooleanPointValues bpv = (BooleanPointValues)firstNode.getNodeValues(Node.RESTRAINTS);			
 			restraintRdx.setSelected(bpv.getBooleanPointValue(0));
 			restraintRdy.setSelected(bpv.getBooleanPointValue(1));
 			restraintRdz.setSelected(bpv.getBooleanPointValue(2));
 			restraintRrx.setSelected(bpv.getBooleanPointValue(3));
 			restraintRry.setSelected(bpv.getBooleanPointValue(4));
-			restraintRrz.setSelected(bpv.getBooleanPointValue(5));
+			restraintRrz.setSelected(bpv.getBooleanPointValue(5));	
 		}
-		
 	}
 	
 //*****************************************************************************

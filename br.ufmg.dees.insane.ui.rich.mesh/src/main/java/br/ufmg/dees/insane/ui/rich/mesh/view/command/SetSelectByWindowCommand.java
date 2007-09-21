@@ -68,7 +68,7 @@ public class SetSelectByWindowCommand implements Command {
     	intFrame.getView().getDrawingArea().setClickedCommand(ClickCmd);
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new SetSelectCommand(intFrame));
 		intFrame.getView().getDrawingArea().setCursor();
-    	intFrame.getView().getDrawingArea().setShape(null);
+    	//intFrame.getView().getDrawingArea().setShape(null);
     }
     
 // ***************************************************************************** 

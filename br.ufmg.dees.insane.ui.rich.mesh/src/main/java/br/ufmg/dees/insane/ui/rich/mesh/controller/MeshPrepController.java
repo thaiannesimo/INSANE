@@ -790,10 +790,6 @@ public class MeshPrepController implements Controller {
      * the divided command. */
     private void composeOldCurves()
     {
-//        quadsDrawList   = new ArrayList<Draw>();
-//        cubicsDrawList  = new ArrayList<Draw>();
-//        circleDrawList  = new ArrayList<Draw>();
-//        arcDrawList     = new ArrayList<Draw>();
         curveDrawList = new ArrayList<Draw>();
         Curve shapeCurve;
   	  
@@ -1971,53 +1967,48 @@ public class MeshPrepController implements Controller {
 		while(itr_node.hasNext())
 		{
 			Node node = itr_node.next();
-			PointValues pv = node.getNodeValues(Node.RESTRAINTS);
-			if(pv!=null)
+			PointValues restraints = node.getNodeValues(Node.RESTRAINTS);
+			if(restraints!=null)
 			{
-				PointValues labels = node.getNodeValues(Node.DOF_LABELS);
-				
-				for(int j=0;j<labels.getSize();j++)
-				{
 					IPoint3d p3d = node.getPoint();
 					
-					if(labels.getStringPointValue(j).equals("Dx") && pv.getBooleanPointValue(j))
+					if(restraints.getBooleanPointValue(0))
 					{
 						draw = new RestraintsDraw.DX(p3d,this.view,this.geoTransform);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
-					if(labels.getStringPointValue(j).equals("Dy") && pv.getBooleanPointValue(j))
+					if(restraints.getBooleanPointValue(1))
 					{
 						draw = new RestraintsDraw.DY(p3d,this.view,this.geoTransform);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
-					if(labels.getStringPointValue(j).equals("Dz") && pv.getBooleanPointValue(j))
+					if(restraints.getBooleanPointValue(2))
 					{
 						draw = new RestraintsDraw.DZ(p3d,this.view,this.geoTransform);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
-					if(labels.getStringPointValue(j).equals("Rx") && pv.getBooleanPointValue(j))
+					if(restraints.getBooleanPointValue(3))
 					{
 						draw = new RestraintsDraw.RX(p3d,this.view,this.geoTransform);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
-					if(labels.getStringPointValue(j).equals("Ry") && pv.getBooleanPointValue(j))
+					if(restraints.getBooleanPointValue(4))
 					{
 						draw = new RestraintsDraw.RY(p3d,this.view,this.geoTransform);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
-					if(labels.getStringPointValue(j).equals("Rz") && pv.getBooleanPointValue(j))
+					if(restraints.getBooleanPointValue(5))
 					{
 						draw = new RestraintsDraw.RZ(p3d,this.view,this.geoTransform);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
 				}
-			}// if
 		}// while
     }  
     

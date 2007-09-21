@@ -25,11 +25,13 @@
 */
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
+import java.awt.Color;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** This command calls the controller to unselect all elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -37,12 +39,12 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class SelectClearCommand implements Command {
 	
-    private InternalInterface intFrame;
+    private InternalInterfacePrep intFrame;
     
 //*****************************************************************************
 	
     /** This constructor receives an internal frame. */
-    public SelectClearCommand(InternalInterface parent) {
+    public SelectClearCommand(InternalInterfacePrep parent) {
         this.intFrame = parent;
     }
     
@@ -58,6 +60,11 @@ public class SelectClearCommand implements Command {
     	
     	intFrame.getView().getController().unSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
+    	
+        ((GeoViewState)intFrame.getView().getViewState()).setElementsSelectable(true);
+	   	InternalInterfacePrep.getBtnSelectVertex().setBackground(new Color(238,238,238));
+		InternalInterfacePrep.getBtnSelectEdge().setBackground(new Color(238,238,238));
+		InternalInterfacePrep.getBtnSelectFace().setBackground(new Color(238,238,238));
     }
 	
 //*****************************************************************************

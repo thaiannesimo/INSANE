@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 /** This command sets springs to selected nodes.
  * @author Ferreira, Reginaldo, & Pitangueira, Roque
  * @since 12/09/2007
+ * @version 19/09/2007
  */
 public class NodeSpringCommand implements Command, Cloneable {
 	
@@ -78,7 +79,13 @@ public class NodeSpringCommand implements Command, Cloneable {
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof Node) { nodeList.add((Node)obj); }
+				if (obj instanceof Node)
+				{ 
+					Node node = (Node)obj;
+					if (node.getNodeValues(Node.COEFFICIENTS_C) == null)
+						{ this.initNodeValues(node); }
+					nodeList.add(node); 
+				}
 			}
 		}
 
@@ -124,6 +131,18 @@ public class NodeSpringCommand implements Command, Cloneable {
 			da.repaint();
 		}
 	}
+	
+//  ****************************************************************************
+	
+	/** Initializing the NodeValues at the Key "COEFFICIENTS_C" */
+	private void initNodeValues(Node node)
+	{
+		DoublePointValues coefC = new DoublePointValues();
+		
+		for(int i=0; i<6; i++) { coefC.addPointValue(0.0); }
+
+		node.setNodeValues(Node.COEFFICIENTS_C, coefC);
+	}	
 	
 //*****************************************************************************
 	

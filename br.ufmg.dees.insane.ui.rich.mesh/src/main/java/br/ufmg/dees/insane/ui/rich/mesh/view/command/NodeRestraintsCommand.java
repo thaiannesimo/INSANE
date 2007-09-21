@@ -78,14 +78,20 @@ public class NodeRestraintsCommand implements Command, Cloneable {
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof Node) { nodeList.add((Node)obj); }
+				if (obj instanceof Node)
+				{ 
+					Node node = (Node)obj;
+					if (node.getNodeValues(Node.RESTRAINTS) == null)
+						{ this.initNodeValues(node); }
+					nodeList.add(node); 
+				}
 			}
 		}
 
 		if (!nodeList.isEmpty())
 		{
 			frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg1"));
-			
+
 			NodeRestraintsDialog dlg = new NodeRestraintsDialog(intFrame, nodeList.get(0));
 			int retVal = dlg.showDialog();
 
@@ -123,6 +129,18 @@ public class NodeRestraintsCommand implements Command, Cloneable {
 			controller.unSelectAll();
 			da.repaint();
 		}
+	}
+	
+//  ****************************************************************************
+	
+	/** Initializing the NodeValues at the Key "RESTRAINTS" */
+	private void initNodeValues(Node node)
+	{
+		BooleanPointValues restrVar = new BooleanPointValues();
+		
+		for(int i=0; i<6; i++) { restrVar.addPointValue(false); }
+		
+		node.setNodeValues(Node.RESTRAINTS, restrVar);
 	}
 	
 //  ****************************************************************************

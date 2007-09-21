@@ -91,6 +91,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMnuModify", "Modificar"},
 		{"uiParallel", "Copiar em 3D..."},
 		{"uiCopyObj", "Copiar"},
+		{"uiMoveObj", "Mover"},
 		{"uiMove", "Mover arestas..."},
 		{"uiMoveNodes", "Mover v\u00e9rtices..."},
 		{"uiJoin", "Juntar duas arestas"},
@@ -126,7 +127,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Menu Element
 		{"uiFem_Element", "Elemento"},
 		{"uiFem_Material", "Material..."},
+		{"uiFem_MaterialList", "Lista de materiais..."},
 		{"uiFem_CrossSection", "Seção transversal..."},
+		{"uiFem_SectionList", "Lista de seções..."},
 		{"uiFem_Liberations", "Liberações nas extremidades..."},
 		{"uiFem_TempChanges", "Variação de temperatura..."},
 		{"uiFem_PreStrains",  "Deformações pré-definidas..."},
@@ -180,7 +183,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiCubicCurve", "Curva C\u00fabica"},
 		{"uiCircle", "C\u00edrculo"},
 		{"uiArc", "Arco (Centro, In\u00edcio, Fim)"},
-		{"uiFrame", "Quadro 2d / 3d..."},
+		{"uiFrame", "Pórtico..."},
+		{"uiGrid", "Grelha..."},
 		{"uiZPlane", "Fixar Z= "},
 		
 		// Menu Edit
@@ -226,7 +230,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiProjectionXY", "Proje\u00e7\u00e3o no plano XY"},
 		{"uiProjectionXZ", "Proje\u00e7\u00e3o no plano XZ"},
 		{"uiProjectionYZ", "Proje\u00e7\u00e3o no plano YZ"},
-		{"uiIsometricView", "Perspectiva"},
+		{"uiIsometricSWView", "Perspectiva SW"},
+		{"uiIsometricSEView", "Perspectiva SE"},
 		{"uiRotateinXaxis", "Rota\u00e7\u00e3o no eixo X"},
 		{"uiRotateinYaxis", "Rota\u00e7\u00e3o no eixo Y"},
 		{"uiRotateinZaxis", "Rota\u00e7\u00e3o no eixo Z"},
@@ -244,6 +249,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiInquiryToolBar", "Investigar"},
 		{"uiSettingsToolBar", "Atribuir"},
 		{"uiWorkPlaneToolBar", "Plano de Trabalho"},
+		{"uiSecMatToolBar", "Seções/Materiais"},
+		
 		
 //------------------------------------------------------------------------------
 //                          Buttons
@@ -354,7 +361,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// FrameGenerator Dialog
-		{"dlgFrameGen_msg1", "Desenha um quadro 2D / 3D"},
+		{"dlgFrameGen_msg1", "Desenha um pórtico 2D / 3D"},
 		{"dlgFrameGen_msg2", "N\u00famero de Colunas"},
 		{"dlgFrameGen_msg3", "N\u00famero de N\u00edveis"},
 		{"dlgFrameGen_msg4", "N\u00famero de planos Z"},
@@ -363,8 +370,19 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgFrameGen_msg7", "Profundidade"},
 		{"dlgFrameGen_msg8", "Caracter\u00edsticas"},
 		{"dlgFrameGen_msg9", "Posicionar em"},
-		{"dlgFrameGen_msg10", ""},
-		{"dlgFrameGen_msg11", ""},
+		
+		
+		// GridGenerator Dialog
+		{"dlgGridGen_msg1", "Desenha uma grelha"},
+		{"dlgGridGen_msg2", "dividir em"},
+		{"dlgGridGen_msg3", "dividir em"},
+		{"dlgGridGen_msg4", "Lx"},
+		{"dlgGridGen_msg5", "Lz"},
+		{"dlgGridGen_msg6", "Caracter\u00edsticas"},
+		{"dlgGridGen_msg7", "Posicionar em"},
+		{"dlgGridGen_msg8", "partes.  Esp X ="},
+		{"dlgGridGen_msg9", "partes.  Esp Z ="},
+		
 		
 		
 		// LimitsSetting Dialog
@@ -674,6 +692,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdDrawFrame_msg6", "  Profundidade= "},
 		{"cmdDrawFrame_msg7", "Arestas est\u00e3o se sobrepondo (ao todo: "},
 		{"cmdDrawFrame_msg8", " ) e n\u00e3o ser\u00e3o geradas."},
+		
+		
+	    // Command Draw Grid
+		{"cmdDrawGrid_msg1", "Grelha desenhada: Lx = " },
+		{"cmdDrawGrid_msg2", "  Lz = " },
+		{"cmdDrawGrid_msg3", "  eX = " },
+		{"cmdDrawGrid_msg4", "  eZ = " },
 		
 
 		// Command Open

@@ -30,7 +30,6 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
@@ -40,12 +39,12 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
  */
 public class SelectClearCommand implements Command {
 	
-    private InternalInterface intFrame;
+    private InternalInterfaceMesh intFrame;
     
 //*****************************************************************************
 	
     /** This constructor receives an internal frame. */
-    public SelectClearCommand(InternalInterface parent) {
+    public SelectClearCommand(InternalInterfaceMesh parent) {
         this.intFrame = parent;
     }
     
