@@ -17,10 +17,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  */
 public abstract class LineC0 extends ShapeC0 {
 
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getIntegrationPointsNaturalCoords()
-	 */
+	@Override
 	public IMatrix getIntegrationPointsNaturalCoords(){
 
 		IntegrationPoint ip = new GaussPoint();
@@ -33,10 +30,7 @@ public abstract class LineC0 extends ShapeC0 {
 		return ipMatrix;
 	}	
 
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getIntegrationPointsWeights()
-	 */
+	@Override
 	public IVector getIntegrationPointsWeights(){
 		IntegrationPoint ip = new GaussPoint();
 		IVector weight = new IVector(this.getIntegrationOrder());
@@ -46,6 +40,5 @@ public abstract class LineC0 extends ShapeC0 {
 		}
 		return weight;
 	}
-
 
 }

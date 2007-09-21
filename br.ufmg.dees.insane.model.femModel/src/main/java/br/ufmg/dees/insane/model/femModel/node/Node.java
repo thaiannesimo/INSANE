@@ -90,11 +90,15 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 */
 	public static final String PRE_STATE_VARIABLE = "PRE_STATE_VARIABLE";
 
-	/** 
-	 * The key for prescribed dualVariables of this Node. 
-	 */
+	/** The prescribed stateVariables of this Node. */
+	public static final String PRE_DERIVED_STATE_VARIABLE = "PRE_DERIVED_STATE_VARIABLE";
+	
+	/** The prescribed stateVariables of this Node. */
+	public static final String PRE_SECOND_DERIVED_STATE_VARIABLE = "PRE_SECOND_DERIVED_STATE_VARIABLE";
+	
+	/** The key for prescribed dualVariables of this Node.*/
 	public static final String PRE_DUAL_VARIABLE = "PRE_DUAL_VARIABLE";
-
+	
 	/** 
 	 * The key for six possible unknow dualVariables on this Node.<br>
 	 * They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i><p>

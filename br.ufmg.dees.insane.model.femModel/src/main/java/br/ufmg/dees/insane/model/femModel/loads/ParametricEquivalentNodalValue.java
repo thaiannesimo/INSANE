@@ -27,25 +27,23 @@ package br.ufmg.dees.insane.model.femModel.loads;
 
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.shape.Shape;
+import br.ufmg.dees.insane.shape.ShapeC0;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * A classe to obtain Equivalent Nodal Values based on the integration of the state variable Shape function Matrix times the geometry shape function matrix
- * @author Marcelo Lucas & Samuel Penna & Roque Pitangueira
- * @version 1.0
- * @since September 2007, las modifies September 2007
+ * A class to obtain Equivalent Nodal Values based on the integration of the state variable Shape function Matrix times the geometry shape function matrix
+ * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
+ * @since September 2007, last modified September 2007
  * @see Shape, ElementLoad
  */
 public abstract class ParametricEquivalentNodalValue {
 
-	protected Shape geometricShape;
-	//protected Shape stateVariableShape;
+	protected ShapeC0 geometricShape;
 	protected ElementLoad elmLoad;
 
 	/**
-	 * Obtain the equivalente nodal values based on the integration of the state variable Shape function Matrix times the geometry shape function matrix
+	 * Obtains the equivalente nodal values based on the integration of the state variable Shape function Matrix times the geometry shape function matrix
 	 * @return A matrix with the Equivalente Nodal value per row.
 	 */
 	public IMatrix getEquivalentNodalValues() {
@@ -60,9 +58,9 @@ public abstract class ParametricEquivalentNodalValue {
 		IMatrix ft = new IMatrix(nNos,ngdl);
 		ft.setZero();
 
-		IMatrix integrationPointsNaturalCoords = (IMatrix)this.geometricShape.getIntegrationPointsNaturalCoords(); 
-		IVector integrationPointsWeights = (IVector)this.geometricShape.getIntegrationPointsWeights(); 
-		
+		IMatrix integrationPointsNaturalCoords = this.geometricShape.getIntegrationPointsNaturalCoords(); 
+		IVector integrationPointsWeights = this.geometricShape.getIntegrationPointsWeights(); 
+
 		for(int c = 0; c <integrationPointsNaturalCoords.getNumCol();c++){
 			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(c).toDoubleArray();
 
@@ -70,15 +68,15 @@ public abstract class ParametricEquivalentNodalValue {
 			gs = (this.getGeometricShape()).getShapeFunction(naturalCoords,null);
 			for(int i = 0; i < ngdl; i++) // for all degrees of freedom (DOF)
 			{
-				IVector tNi = new IVector(nNos);//for each DOF, storages the values of  all point loads
-				IVector fti = new IVector(gs);//storage N into fti
+				IVector tNi = new IVector(nNos);//for each DOF, stores the values of  all point loads
+				IVector fti = new IVector(gs);//stores N into fti
 
 				ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
 				int k = 0;
 				while(pfs.hasNext())
 				{
-					pf = (PointLoad) pfs.next();
-					tNi.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));// for all point loads, put in k position of tNi the values associated with DOF i
+					pf = pfs.next();
+					tNi.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));// for all point loads, puts in k position of tNi the values associated with DOF i
 					k++;
 				}
 				double nTNi = gs.dot(tNi);//dot product n*tNi
@@ -86,38 +84,39 @@ public abstract class ParametricEquivalentNodalValue {
 				ftip.setColumn(i, fti);//each column of ftip represents the contribution of DOF i of one  Gauss point
 			}
 			//each line of ft represents a pointLoad
-			ft.add(ftip);//add the contribution of each Gauss point
-			}
+			ft.add(ftip);//adds the contribution of each Gauss point
+		}
 
 		return ft;
 	}
 
-	/** Return the transformation factor to the natural system and cartesian system.
-	 *  @param ip The IntegrationPoint that will be used for the calculation of transformation factor.
-	 *  @return double The transformation factor to the natural system and cartesian system.
+	/** 
+	 * Returns the transformation factor to the natural system and cartesian system.
+	 * @param ip The IntegrationPoint that will be used for the calculation of transformation factor.
+	 * @return The transformation factor to the natural system and cartesian system.
 	 */
 	protected double getTransformationFactor(double[] naturalCoords){
 		return 0.0;
 	}
 
 	/**
-	 * The method return the shape function of this parametric equivalent node value.
-	 * @return shape The shape function of this parametric equivalent node value.
+	 * The method returns the shape function of this parametric equivalent node value.
+	 * @return The shape function of this parametric equivalent node value.
 	 */
-	public Shape getGeometricShape() {
+	public ShapeC0 getGeometricShape() {
 		return geometricShape;
 	}
 
 	/**
 	 * @param shape The Geometry shape to set.
 	 */
-	public void setGeometricShape(Shape shape) {
+	public void setGeometricShape(ShapeC0 shape) {
 		this.geometricShape = shape;
 	}
 
 	/**
-	 * The method return the element loads of this parametric equivalent node value.
-	 * @return shape The list of element loads of this parametric equivalent node value.
+	 * The method returns the element loads of this parametric equivalent node value.
+	 * @return The list of element loads of this parametric equivalent node value.
 	 */
 	public ElementLoad getElmLoads() {
 		return elmLoad;
@@ -129,6 +128,5 @@ public abstract class ParametricEquivalentNodalValue {
 	public void setElmLoads(ElementLoad elmLoad) {
 		this.elmLoad = elmLoad;
 	}
-
 
 }

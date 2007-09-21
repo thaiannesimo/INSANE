@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
@@ -30,24 +30,24 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
-*A class representing a linear-cubic shape in one dimension and cartesian coordinates.
-*
-*@author Flavio Fonseca, Roque Pitangueira
-*@since September 2003, last modified August 2007
-*@see model.discrete.element.FrameElement
-*/
+ * A class representing a linear-cubic shape in one dimension and cartesian coordinates.
+ *
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since September 2003, last modified August 2007
+ * @see model.discrete.element.FrameElement
+ */
 
 public class LinearCubic1DCart extends Shape1DCart {
-	
+
 	private static final long serialVersionUID = 1L;
 
-	/** Constructs a LinearCubic1DCart shape.*/
+	/** 
+	 * Constructs a LinearCubic1DCart shape.
+	 */
 	public LinearCubic1DCart() {
 	}
-	
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.Shape.Shape#getShapeFunction
-     */
+
+	@Override
 	public IVector getShapeFunction(IPoint3d pt, IMatrix cN) {
 		double l = this.getLenght(cN);
 		double a = pt.getX();
@@ -66,44 +66,39 @@ public class LinearCubic1DCart extends Shape1DCart {
 		n.setElement(5, n5);
 		return (n);
 	}
-	
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.Shape.Shape#getDerivedShapeFunction
-     */
+
+	@Override
 	public IMatrix getDerivedShapeFunction(IPoint3d pt, IMatrix cN) {
 		double l = this.getLenght(cN);
 		double a = pt.getX();
 		IMatrix n = new IMatrix(6, 1);
-        double n0 = -1/l;
-        double n1 = (6*a*a - 6*a*l) / (l*l*l);
-        double n2 = (3*a*a*l - 4*a*l*l + l*l*l) / (l*l*l);
-        double n3 = 1/l;
-        double n4 = (-6*a*a + 6*a*l) / (l*l*l);
-        double n5 = (3*a*a*l - 2*a*l*l) / (l*l*l);
-        n.setElement(0, 0, n0);
-        n.setElement(1, 0, n1);
-        n.setElement(2, 0, n2);
-        n.setElement(3, 0, n3);
-        n.setElement(4, 0, n4);
-        n.setElement(5, 0, n5);
-        return (n);
+		double n0 = -1/l;
+		double n1 = (6*a*a - 6*a*l) / (l*l*l);
+		double n2 = (3*a*a*l - 4*a*l*l + l*l*l) / (l*l*l);
+		double n3 = 1/l;
+		double n4 = (-6*a*a + 6*a*l) / (l*l*l);
+		double n5 = (3*a*a*l - 2*a*l*l) / (l*l*l);
+		n.setElement(0, 0, n0);
+		n.setElement(1, 0, n1);
+		n.setElement(2, 0, n2);
+		n.setElement(3, 0, n3);
+		n.setElement(4, 0, n4);
+		n.setElement(5, 0, n5);
+		return (n);
 	}
-	
 
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.Shape.Shape#getSecondDerivedShapeFunction
-     */
-    public IMatrix getSecondDerivedShapeFunction(IPoint3d pt, IMatrix cN) {
-    	double l = this.getLenght(cN);
-    	double a = pt.getX();
-    	IMatrix n = new IMatrix(6, 1);
+	@Override
+	public IMatrix getSecondDerivedShapeFunction(IPoint3d pt, IMatrix cN) {
+		double l = this.getLenght(cN);
+		double a = pt.getX();
+		IMatrix n = new IMatrix(6, 1);
 		double n0 = -1/l;
 		double n1 = (12*a - 6*l) / (l*l*l);
-        double n2 = (6*a*l - 4*l*l ) / (l*l*l);
-        double n3 = 1/l;
-        double n4 = (-12*a + 6*l) / (l*l*l);
-        double n5 = (6*a*l - 2*l*l) / (l*l*l);
-            
+		double n2 = (6*a*l - 4*l*l ) / (l*l*l);
+		double n3 = 1/l;
+		double n4 = (-12*a + 6*l) / (l*l*l);
+		double n5 = (6*a*l - 2*l*l) / (l*l*l);
+
 		n.setElement(0, 0, n0);
 		n.setElement(1, 0, n1);
 		n.setElement(2, 0, n2);
@@ -111,21 +106,19 @@ public class LinearCubic1DCart extends Shape1DCart {
 		n.setElement(4, 0, n4);
 		n.setElement(5, 0, n5);
 		return (n);
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.Shape.Shape#getThirdDerivedShapeFunction
-     */
-    public IMatrix getThirdDerivedShapeFunction(IPoint3d pt, IMatrix cN) {
-    	double l = this.getLenght(cN);
-    	IMatrix n = new IMatrix(6, 1);
+	}
+
+	@Override
+	public IMatrix getThirdDerivedShapeFunction(IPoint3d pt, IMatrix cN) {
+		double l = this.getLenght(cN);
+		IMatrix n = new IMatrix(6, 1);
 		double n0 = -1/l;
 		double n1 = 12 / (l*l*l);
-        double n2 = 6 / (l*l);
-        double n3 = 1/l;
-        double n4 = -12 / (l*l*l);
-        double n5 = 6 / (l*l);
-            
+		double n2 = 6 / (l*l);
+		double n3 = 1/l;
+		double n4 = -12 / (l*l*l);
+		double n5 = 6 / (l*l);
+
 		n.setElement(0, 0, n0);
 		n.setElement(1, 0, n1);
 		n.setElement(2, 0, n2);
@@ -133,11 +126,9 @@ public class LinearCubic1DCart extends Shape1DCart {
 		n.setElement(4, 0, n4);
 		n.setElement(5, 0, n5);
 		return (n);
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.Shape.ShapeCart#getIntegratedShapeFunction
-     */
+	}
+
+	@Override
 	public IVector getIntegratedShapeFunction(IPoint3d a, IPoint3d b, IMatrix cN) {
 		double l = this.getLenght(cN);
 		double x1 = a.getX();
@@ -157,10 +148,8 @@ public class LinearCubic1DCart extends Shape1DCart {
 		n.setElement(5, n5);
 		return (n);
 	}
-	
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.Shape.ShapeCart#getIntegratedShapeFunctionTimesX
-     */
+
+	@Override
 	public IVector getIntegratedShapeFunctionTimesX(IPoint3d a, IPoint3d b, IMatrix cN) {
 		double l = this.getLenght(cN);
 		double x1 = a.getX();
@@ -180,31 +169,17 @@ public class LinearCubic1DCart extends Shape1DCart {
 		n.setElement(5, n5);
 		return (n);
 	}
-	
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.Shape.Shape#getType
-     */
+
+	@Override
 	public String getType() {
 		return "LinearCubic1DCart";
 	}
 
 	@Override
-	public IMatrix getIntegrationPointsNaturalCoords() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IVector getIntegrationPointsWeights() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	@Override
 	public Shape getLineShape() {
 		return new L2();
 	}
-	
+
 	@Override
 	public Shape getAreaShape() {
 		return new L2();
@@ -214,5 +189,5 @@ public class LinearCubic1DCart extends Shape1DCart {
 	public Shape getVolumeShape() {
 		return new L2();
 	}
-	
+
 }

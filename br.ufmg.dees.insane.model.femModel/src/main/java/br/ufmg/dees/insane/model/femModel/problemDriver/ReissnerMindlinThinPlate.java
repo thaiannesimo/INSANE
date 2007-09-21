@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
-import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /** 
@@ -47,7 +46,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * used to prevent the "locking" in the analysis of thin plates
  * of Reissner-Mindlin.
  *
- * @author Samir
+ * @author Samir Silva, Roque Pitangueira
  * @since 20/07/2006
  */
 public class ReissnerMindlinThinPlate extends Parametric {
@@ -72,8 +71,7 @@ public class ReissnerMindlinThinPlate extends Parametric {
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-		IntegrationOrder iO = ((ParametricElement)e).getIntegrationOrder();
-		//String element = ((ParametricElement)e).getClass().getName(); 
+		int[] iO = ((ParametricElement)e).getIntegrationOrder(); 
 		Representation representation = new Representation();
 		while(gns.hasNext()) {
 			stiffnessMatrix.setZero();
@@ -99,11 +97,11 @@ public class ReissnerMindlinThinPlate extends Parametric {
 					for(int i = 0; i < kCsi; i++){
 						for(int j = 0; j < kEta; j++){
 							INaturalCoords nc = new INaturalCoords();
-							nc.setCsi1(ip.getCoord((iO.getXiIntegOrder()-2),i));
-							nc.setCsi2(ip.getCoord((iO.getXiIntegOrder()-2),j));
+							nc.setCsi1(ip.getCoord((iO[0]-2),i));
+							nc.setCsi2(ip.getCoord((iO[0]-2),j));
 							representation.setNaturalcoords(nc);
-							representation.setWeight(ip.getWeight((iO.getXiIntegOrder()-2),i)*
-									ip.getWeight((iO.getXiIntegOrder()-2),j));
+							representation.setWeight(ip.getWeight((iO[0]-2),i)*
+									ip.getWeight((iO[0]-2),j));
 						}
 					}
 					kEta++;
@@ -111,10 +109,10 @@ public class ReissnerMindlinThinPlate extends Parametric {
 					IntegrationPoint ip = new GaussPoint();
 					for(int i = 0; i < kCsi; i++){
 						INaturalCoords nc = new INaturalCoords();
-						nc.setCsi1(ip.getCoord(iO.getXiIntegOrder()-1,(3*i)));
-						nc.setCsi2(ip.getCoord(iO.getXiIntegOrder()-1,(3*i+1)));
+						nc.setCsi1(ip.getCoord(iO[0]-1,(3*i)));
+						nc.setCsi2(ip.getCoord(iO[0]-1,(3*i+1)));
 						representation.setNaturalcoords(nc);
-						representation.setWeight(ip.getWeight(iO.getXiIntegOrder()-1,i));
+						representation.setWeight(ip.getWeight(iO[0]-1,i));
 					}
 				}
 				if(kEta > Math.sqrt(e.getDegenerations().size())-1){

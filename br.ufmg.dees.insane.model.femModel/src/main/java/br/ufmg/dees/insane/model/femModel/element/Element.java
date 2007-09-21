@@ -293,7 +293,6 @@ public abstract class Element implements java.io.Serializable {
 			dgn.init();
 		}
 		this.setDOFLabels();
-
 	}
 
 	/** 

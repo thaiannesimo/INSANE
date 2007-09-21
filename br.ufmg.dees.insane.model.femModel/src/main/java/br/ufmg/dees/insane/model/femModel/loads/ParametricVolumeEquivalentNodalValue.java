@@ -28,49 +28,45 @@ package br.ufmg.dees.insane.model.femModel.loads;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.shape.Shape;
+import br.ufmg.dees.insane.shape.ShapeC0;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
- * A classe to obtain Equivalent Nodal Values associated with the volume distributed values
- * @author Marcelo Lucas & Samuel Penna & Roque Pitangueira
- * @version 1.0
- * @since September 2007, las modifies September 2007
+ * A class to obtain Equivalent Nodal Values associated with the volume distributed values
+ * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
+ * @since September 2007, last modified September 2007
  *
- */public class ParametricVolumeEquivalentNodalValue extends ParametricEquivalentNodalValue{
+ */
+public class ParametricVolumeEquivalentNodalValue extends ParametricEquivalentNodalValue{
 
-     public ParametricVolumeEquivalentNodalValue(Shape shape) {
-	 this.geometricShape = shape.getVolumeShape();
-     }
-
-     /** Return the transformation factor to the natural system and cartesian system.
-      *  @param ip The IntegrationPoint that will be used for the calculation of transformation factor.
-      *  @return double The transformation factor to the natural system and cartesian system.
-      */
-     protected double getTransformationFactor(double[] naturalCoords){
-
-	 PointLoad pf;
-	 IMatrix dL;
-	 IMatrix cN = new IMatrix(this.elmLoad.getPointLoadsList().size(),3);
-	 IMatrix jacob = new IMatrix(3,3);
-	 cN.setZero();
-	 jacob.setZero();
-
-	 ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
-	 int i = 0;
-	 while(pfs.hasNext())
-	 {
-	     pf = (PointLoad) pfs.next();
-	     cN.setElement(i,0,((pf.getCoord()).x));
-	     cN.setElement(i,1,((pf.getCoord()).y));
-	     cN.setElement(i,2,((pf.getCoord()).z));
-	     i++;
+	 public ParametricVolumeEquivalentNodalValue(Shape shape) {
+		 this.geometricShape = (ShapeC0)shape.getVolumeShape();
 	 }
-	 dL = (this.getGeometricShape()).getDerivedShapeFunction(naturalCoords,null);
-	 jacob.mul(dL,cN);
 
-	 return (jacob.determinantLU());
-     }
+	 @Override
+	 protected double getTransformationFactor(double[] naturalCoords){
 
+		 PointLoad pf;
+		 IMatrix dL;
+		 IMatrix cN = new IMatrix(this.elmLoad.getPointLoadsList().size(),3);
+		 IMatrix jacob = new IMatrix(3,3);
+		 cN.setZero();
+		 jacob.setZero();
 
+		 ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
+		 int i = 0;
+		 while(pfs.hasNext())
+		 {
+			 pf = pfs.next();
+			 cN.setElement(i,0,((pf.getCoord()).x));
+			 cN.setElement(i,1,((pf.getCoord()).y));
+			 cN.setElement(i,2,((pf.getCoord()).z));
+			 i++;
+		 }
+		 dL = (this.getGeometricShape()).getDerivedShapeFunction(naturalCoords,null);
+		 jacob.mul(dL,cN);
+
+		 return (jacob.determinantLU());
+	 }
 
  }

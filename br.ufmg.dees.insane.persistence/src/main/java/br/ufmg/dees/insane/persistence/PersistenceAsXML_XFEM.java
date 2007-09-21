@@ -209,7 +209,6 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.IVolume;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -315,8 +314,6 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				Shape shp;
 
 				IPoint3d coord;
-
-				IntegrationOrder intOr;
 
 				AnalysisModel anl;
 
@@ -2079,13 +2076,14 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
 					// Read "</IntegrationOrder>"
 					else if ("IntegrationOrder".equals(qName)) {
-						if (model.getIntegrationOrder(content.toString().trim()) == null) {
-							StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
-							intOr = new IntegrationOrder((int) (Double.parseDouble(stk.nextToken())), (int) (Double.parseDouble(stk.nextToken())), (int) (Double.parseDouble(stk.nextToken())));
-							model.add(intOr);
-
+						StringTokenizer stk = new StringTokenizer(content.toString().trim(), " ");
+						int[] io = new int[stk.countTokens()];
+						int i = 0;
+						while (stk.hasMoreTokens()) {
+							io[i] = Integer.parseInt(stk.nextToken());
+							i++;
 						}
-						((ParametricElement) elm).setIntegrationOrder(model.getIntegrationOrder(content.toString().trim()));
+						((ParametricElement) elm).setIntegrationOrder(io);
 					}
 
 					// Read "<ConstitutiveModel>"
@@ -3277,11 +3275,15 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				// Creating DOM element "IntegrationOrder"
 				if (elm instanceof ParametricElement) {
 					org.w3c.dom.Element elmIntegOrder = doc.createElement("IntegrationOrder");
-					elmIntegOrder.appendChild(doc.createTextNode(String.valueOf(((ParametricElement) elm).getIntegrationOrder().getXiIntegOrder())));
-					elmIntegOrder.appendChild(doc.createTextNode(" "));
-					elmIntegOrder.appendChild(doc.createTextNode(String.valueOf(((ParametricElement) elm).getIntegrationOrder().getEtaIntegOrder())));
-					elmIntegOrder.appendChild(doc.createTextNode(" "));
-					elmIntegOrder.appendChild(doc.createTextNode(String.valueOf(((ParametricElement) elm).getIntegrationOrder().getZetaIntegOrder())));
+					int[] io = ((ParametricElement) elm).getIntegrationOrder();
+					if (io[0]!=0) {
+						for (int i=0; i<io.length; i++) {
+							elmIntegOrder.appendChild(doc.createTextNode(String.valueOf(io[i])));
+							if (i != io.length-1) {
+								elmIntegOrder.appendChild(doc.createTextNode(" "));
+							}
+						}
+					}
 					elmElement.appendChild(elmIntegOrder);
 				}
 

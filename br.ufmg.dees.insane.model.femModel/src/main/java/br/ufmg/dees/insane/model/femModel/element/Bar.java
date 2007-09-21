@@ -39,24 +39,16 @@ import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /**
-*A class representing a bar parametric element.<p>
-*
-*@author Lucas, Marcelo & Pitangueira, Roque
-*@version 1.0
-*@since September 2004
+* A class representing a bar parametric element.
+* @author Marcelo Lucas, Roque Pitangueira
+* @since September 2004
 */
 
-public class Bar extends ParametricElement
-{
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
+public class Bar extends ParametricElement {
+	
 	private static final long serialVersionUID = 1L;
 
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(java.util.ArrayList)
-     */
-    @Override
+	@Override
 	public void addDegeneration(Degeneration dg) {
 		if (dg instanceof PrescribedDegeneration) {
 			try {
@@ -82,21 +74,17 @@ public class Bar extends ParametricElement
 		}
     }
     
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.Element#createDegenerations()
-	 */
 	@Override
-	public void initDegenerations()
-	{
+	public void initDegenerations()	{
 		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
-		for(int i = 0; i < (this.integrationOrder.getXiIntegOrder()); i++) 
+		for(int i = 0; i < (this.integrationOrder[0]); i++) 
 		{
 			Representation representation = new Representation();
 			INaturalCoords nc = new INaturalCoords();
-			nc.setCsi1(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,i));
+			nc.setCsi1(ip.getCoord(this.integrationOrder[0]-1,i));
 			representation.setNaturalcoords(nc);
-			representation.setWeight(ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,i));
+			representation.setWeight(ip.getWeight(this.integrationOrder[0]-1,i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
 			(this.getDegenerations().get(k-1)).setRepresentation(representation);
@@ -104,10 +92,7 @@ public class Bar extends ParametricElement
 			k++;
 		}
 	}
-	
-	/** Return the element integration coefficient.
-	*@return The transversal section area of this bar parametric element.
-	*/
+
 	@Override
 	public double getElmCoefficient() {
 	    return 1.0;
@@ -115,14 +100,9 @@ public class Bar extends ParametricElement
 
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
-		//LagrangeanExtrapolation1D extra = new LagrangeanExtrapolation1D(natCoords,value);
 		IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
-//		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
-//			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0,i));
-//			values.setElement(i,extra.extrapolateTo(p));
-//		}
 		return values;
 	}
 	
-}//End of Bar
+}

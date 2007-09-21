@@ -30,25 +30,16 @@ import br.ufmg.dees.insane.util.IVector;
 
 
 /**
- *A class representing a shape function for the H8 hexahedral element.
- *
- *@author Lucas, Marcelo & Penna, Samuel & Pitangueira, Roque
- *@version 1.0
- *@since August 2004, last modified September 2007
+ * A class representing a shape function for the H8 hexahedral element.
+ * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
+ * @since August 2004, last modified September 2007
  */
-
-public class H8 extends HexahedralC0
-{
+public class H8 extends HexahedralC0 {
+	
 	private static final long serialVersionUID = 1L;
 
-	/** Returns the IVector containing the values of shape function evalueted in provided points.
-	 *@param g The vector containing the coordinates which the shape function will be evalueted.
-	 *@param cN The matrix containing nodal coordinates in cartesian system.
-	 *@return The IVector containing the values of shape function evalueted in provided points.
-	 */
 	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN) 
-	{
+	public IVector getShapeFunction(double[] g, IMatrix cN) {
 		double a = g[0];
 		double b = g[1];
 		double c = g[2];
@@ -76,14 +67,8 @@ public class H8 extends HexahedralC0
 		return (n);
 	}
 
-	/** Returns the IMatrix containing the values of shape function derived in xi and eta evalueted in provided points.
-	 *@param g The vector containing the coordinates which the shape function will be evalueted.
-	 *@param cN The matrix containing nodal coordinates in cartesian system.
-	 *@return The IMatrix containing the values of shape function derived in xi and eta evalueted in provided points.
-	 */
 	@Override
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) 
-	{
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 		double a = g[0];
 		double b = g[1];
 		double c = g[2];
@@ -149,12 +134,8 @@ public class H8 extends HexahedralC0
 		return (dl);
 	}
 
-	/** Return the IMatrix containing nodal coordinates of this shape in natural system.
-	 *@return natCoords The IMatrix with nodal coordinates of this shape in natural system.
-	 */
 	@Override
-	public IMatrix getNaturalNodalCoords()
-	{
+	public IMatrix getNaturalNodalCoords() {
 		IMatrix natCoords = new IMatrix(3,8);
 
 		//coordenadas naturais de xi
@@ -190,45 +171,35 @@ public class H8 extends HexahedralC0
 		return (natCoords);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape3D#getType()
-	 */
 	@Override
 	public String getType() {
 		return "H8";
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getLineShape()
-	 */
 	@Override
 	public Shape getLineShape() {
 		return new L2();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getAreaShape()
-	 */
 	@Override
 	public Shape getAreaShape() {
 		return new Q4();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getVolumeShape()
-	 */
 	@Override
 	public Shape getVolumeShape() {
 		return new H8();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.ShapeC0#getIntegrationOrder()
-	 */
 	@Override
 	public int getIntegrationOrder() {
 		return 2;
 	}
 
-}
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		int[] a = {2, 2, 2};
+		return a;
+	}
 
+}

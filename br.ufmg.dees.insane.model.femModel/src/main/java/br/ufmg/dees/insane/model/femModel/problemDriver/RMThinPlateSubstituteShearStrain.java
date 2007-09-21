@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
+import br.ufmg.dees.insane.shape.Colocation;
 import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.shape.ShapeC0;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -41,7 +42,7 @@ import br.ufmg.dees.insane.util.IVector;
  * used to prevent the "locking" in the analysis of thin plates
  * of Reissner-Mindlin.
  *
- * @author Samir
+ * @author Samir Silva
  * @since 20/07/2006
  */
 public class RMThinPlateSubstituteShearStrain extends Parametric {
@@ -59,7 +60,7 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 	    AnalysisModel analysisModel = e.getAnalysisModel();
 	    ShapeC0 shape = (ShapeC0)e.getShape();    
 	    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-	    IMatrix samplingPoints = shape.samplingPoints();
+	    IMatrix samplingPoints = ((Colocation)shape).samplingPoints();
 		IMatrix C = this.C(shape,samplingPoints,cartesianNodalCoordsMatrix);
 		IMatrix Bc = this.Bc(analysisModel,shape,samplingPoints,cartesianNodalCoordsMatrix);
 		while(gns.hasNext()) {
@@ -70,7 +71,7 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 	        IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			IMatrix J = new IMatrix(2,2);			J.mul(derivedShapeFunction,cartesianNodalCoordsMatrix);
-			IMatrix APT = shape.getAPT(naturalCoords,cartesianNodalCoordsMatrix);
+			IMatrix APT = ((Colocation)shape).getAPT(naturalCoords,cartesianNodalCoordsMatrix);
 			matrixB = this.modifyInternalVariableOperator(matrixB,this.getSubstituteMatrix(J,APT,C,Bc));
 			IMatrix matrixC = degeneration.mountC();
 			IMatrix k1= new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());

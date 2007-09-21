@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
@@ -30,32 +30,22 @@ import br.ufmg.dees.insane.util.IVector;
 
 
 /**
-*A class representing a shape function for the T10 tetrahedral element.
-*
-*@author Lucas, Marcelo & Penna, Samuel & Pitangueira, Roque
-*@version 1.0
-*@since November 2004, last modified September 2007
-*@modified 
-*/
-
-public class Tetra10 extends TetrahedralC0
-{
+ * A class representing a shape function for the T10 tetrahedral element.
+ * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
+ * @since November 2004, last modified September 2007
+ */
+public class Tetra10 extends TetrahedralC0 {
+	
 	private static final long serialVersionUID = 1L;
 
-	/** Returns the IVector containing the values of shape function evalueted in provided points.
-	*@param g The vector containing the coordinates which the shape function will be evalueted.
-	*@param cN The matrix containing nodal coordinates in cartesian system.
-	*@return The IVector containing the values of shape function evalueted in provided points.
-	*/
 	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN) 
-	{
+	public IVector getShapeFunction(double[] g, IMatrix cN) {
 		double a = g[0];
 		double b = g[1];
 		double c = g[2];
 		
 		IVector n = new IVector(10);
-		
+
 		double n0 = (((-1)*(1-a-b-c))*(1-2*(1-a-b-c)));
 		double n1 = ((4*a)*(1-a-b-c));
 		double n2 = ((-a)*(1-2*a));
@@ -77,25 +67,19 @@ public class Tetra10 extends TetrahedralC0
 		n.setElement(7,n7);
 		n.setElement(8,n8);
 		n.setElement(9,n9);
-		
+
 		return (n);
 	}
-	
-	/** Returns the IMatrix containing the values of shape function derived in xi and eta evalueted in provided points.
-	*@param g The vector containing the coordinates which the shape function will be evalueted.
-	*@param cN The matrix containing nodal coordinates in cartesian system.
-	*@return The IMatrix containing the values of shape function derived in xi and eta evalueted in provided points.
-	*/
+
 	@Override
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) 
-	{
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 		double a = g[0];
 		double b = g[1];
 		double c = g[2];
-		
+
 		IMatrix dl = new IMatrix(3,10);
-		
-	//derivadas em relacao a xi (a = xi e b = eta e c = zeta)
+
+		//derivadas em relacao a xi (a = xi e b = eta e c = zeta)
 		double dxi0 = (1-4*(1-a-b-c));
 		double dxi1 = (4*((1-a-b-c)-a));
 		double dxi2 = (-1+4*a);
@@ -106,7 +90,7 @@ public class Tetra10 extends TetrahedralC0
 		double dxi7 = (4*c);
 		double dxi8 = (0);
 		double dxi9 = (0);
-	//derivadas em relacao a eta (a = xi e b = eta e c = zeta)
+		//derivadas em relacao a eta (a = xi e b = eta e c = zeta)
 		double deta0 = (1-4*(1-a-b-c));
 		double deta1 = (-4*a);
 		double deta2 = (0);
@@ -117,7 +101,7 @@ public class Tetra10 extends TetrahedralC0
 		double deta7 = (0);
 		double deta8 = (4*c);
 		double deta9 = (0);
-	//derivadas em relacao a zeta (a = xi e b = eta e c = zeta)
+		//derivadas em relacao a zeta (a = xi e b = eta e c = zeta)
 		double dzeta0 = (1-4*(1-a-b-c));
 		double dzeta1 = (-4*a);
 		double dzeta2 = (0);
@@ -128,8 +112,8 @@ public class Tetra10 extends TetrahedralC0
 		double dzeta7 = (4*a);
 		double dzeta8 = (4*b);
 		double dzeta9 = (-1+4*c);
-		
-	//derivadas em relacao a xi na linha 0 da IMatrix
+
+		//derivadas em relacao a xi na linha 0 da IMatrix
 		dl.setElement(0,0,dxi0);
 		dl.setElement(0,1,dxi1);
 		dl.setElement(0,2,dxi2);
@@ -140,7 +124,7 @@ public class Tetra10 extends TetrahedralC0
 		dl.setElement(0,7,dxi7);
 		dl.setElement(0,8,dxi8);
 		dl.setElement(0,9,dxi9);
-	//derivadas em relacao a eta na linha 1 da IMatrix
+		//derivadas em relacao a eta na linha 1 da IMatrix
 		dl.setElement(1,0,deta0);
 		dl.setElement(1,1,deta1);
 		dl.setElement(1,2,deta2);
@@ -151,7 +135,7 @@ public class Tetra10 extends TetrahedralC0
 		dl.setElement(1,7,deta7);
 		dl.setElement(1,8,deta8);
 		dl.setElement(1,9,deta9);
-	//derivadas em relacao a zeta na linha 2 da IMatrix
+		//derivadas em relacao a zeta na linha 2 da IMatrix
 		dl.setElement(2,0,dzeta0);
 		dl.setElement(2,1,dzeta1);
 		dl.setElement(2,2,dzeta2);
@@ -162,19 +146,15 @@ public class Tetra10 extends TetrahedralC0
 		dl.setElement(2,7,dzeta7);
 		dl.setElement(2,8,dzeta8);
 		dl.setElement(2,9,dzeta9);
-		
+
 		return (dl);
 	}
-	
-	/** Return the IMatrix containing nodal coordinates of this shape in natural system.
-	*@return natCoords The IMatrix with nodal coordinates of this shape in natural system.
-	*/
+
 	@Override
-	public IMatrix getNaturalNodalCoords()
-	{
+	public IMatrix getNaturalNodalCoords() {
 		IMatrix natCoords = new IMatrix(3,10);
-		
-	//coordenadas naturais de xi
+
+		//coordenadas naturais de xi
 		natCoords.setElement(0,0,1);
 		natCoords.setElement(0,1,0.5);
 		natCoords.setElement(0,2,0);
@@ -185,7 +165,7 @@ public class Tetra10 extends TetrahedralC0
 		natCoords.setElement(0,7,0);
 		natCoords.setElement(0,8,0);
 		natCoords.setElement(0,9,0);
-	//coordenadas naturais de eta
+		//coordenadas naturais de eta
 		natCoords.setElement(1,0,0);
 		natCoords.setElement(1,1,0.5);
 		natCoords.setElement(1,2,1);
@@ -196,7 +176,7 @@ public class Tetra10 extends TetrahedralC0
 		natCoords.setElement(1,7,0.5);
 		natCoords.setElement(1,8,0);
 		natCoords.setElement(1,9,0);
-	//coordenadas naturais de zeta
+		//coordenadas naturais de zeta
 		natCoords.setElement(2,0,0);
 		natCoords.setElement(2,1,0);
 		natCoords.setElement(2,2,0);
@@ -207,49 +187,39 @@ public class Tetra10 extends TetrahedralC0
 		natCoords.setElement(2,7,0);
 		natCoords.setElement(2,8,0.5);
 		natCoords.setElement(2,9,0);
-		
+
 		return natCoords;
 	}
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.shape.Shape3D#getType()
-     */
-    @Override
+	@Override
 	public String getType() {
-        return "Tetra10";
-    }
+		return "Tetra10";
+	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getLineShape()
-	 */
 	@Override
 	public Shape getLineShape() {
 		return new L3();
 	}
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getAreaShape()
-	 */
+
 	@Override
 	public Shape getAreaShape() {
 		return new T6();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getVolumeShape()
-	 */
 	@Override
 	public Shape getVolumeShape() {
 		return new Tetra10();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.ShapeC0#getIntegrationOrder()
-	 */
 	@Override
 	public int getIntegrationOrder() {
 		return 3;
 	}
 
-}
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		int[] a = {5};
+		return a;
+	}
 
+}

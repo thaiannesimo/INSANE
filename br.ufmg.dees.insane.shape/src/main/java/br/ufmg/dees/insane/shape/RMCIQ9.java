@@ -29,19 +29,15 @@ import br.ufmg.dees.insane.util.IMatrix;
 
 
 /**
-*A class representing a shape function for the RMCIQ4 element.
-*
-*@author Samir
-*@version 1.0
-*@since 06/11/06
+* A class representing a shape function for the RMCIQ4 element.
+* @author Samir Silva
+* @since 06/11/06
 */
 
-public class RMCIQ9 extends Q9 {
+public class RMCIQ9 extends Q9 implements Colocation {
+	
 	private static final long serialVersionUID = 1L;
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.shape.Shape2D#getType()
-     */
     @Override
 	public String getType() {
         return "RMCIQ9";
@@ -54,34 +50,6 @@ public class RMCIQ9 extends Q9 {
 		
     	double e = g[0];
 		double n = g[1];
-		
-//		double n00 = 0.5*e*(1+e)*0.5*n*(1+n);
-//		double n10 = 0.5*e*(e-1)*0.5*n*(1+n);
-//		double n20 = 0.5*e*(1+e)*(1-n*n);
-//		double n30 = 0.5*e*(e-1)*(1-n*n);
-//		double n40 = 0.5*e*(1+e)*0.5*n*(n-1);
-//		double n50 = 0.5*e*(e-1)*0.5*n*(n-1);
-//		
-//		double n01 = 0.5*e*(1+e)*0.5*n*(1+n);
-//		double n11 = 0.5*e*(1+e)*0.5*n*(n-1);
-//		double n21 = (1-e*e)*0.5*n*(1+n);
-//		double n31 = (1-e*e)*0.5*n*(n-1);
-//		double n41 = 0.5*e*(e-1)*0.5*n*(1+n);
-//		double n51 = 0.5*e*(e-1)*0.5*n*(n-1);
-//		
-//		APT.setElement(0,0,n00);
-//		APT.setElement(0,2,n10);
-//		APT.setElement(0,4,n20);
-//		APT.setElement(0,6,n30);
-//		APT.setElement(0,8,n40);
-//		APT.setElement(0,10,n50);
-//		
-//		APT.setElement(1,13,n01);
-//		APT.setElement(1,15,n11);
-//		APT.setElement(1,17,n21);  
-//		APT.setElement(1,19,n31);
-//		APT.setElement(1,21,n41);
-//		APT.setElement(1,23,n51);
 
 		double a = Math.sqrt(3);
 		
@@ -93,12 +61,10 @@ public class RMCIQ9 extends Q9 {
 		double e1 = e*(1 + e);		
 		double e2 = 1 - (e*e);
 		double e3 = e*(e - 1);
-//		double e3 = e*(1 - e);
 		
 		double n1 = n*(1 + n);		
 		double n2 = 1 - (n*n);
 		double n3 = n*(n - 1);
-//		double n3 = n*(1 - n);
 		
 		double n00 = 0.25*A1*n1;
 		double n10 = 0.25*B1*n1;

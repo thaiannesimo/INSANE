@@ -1,62 +1,53 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-
 /**
- *  A class representing shape referring to the
- *  quadrilateral plate-bending element of nine node 
- *  developed by Hughes and Cohen, called Heterosis.
-*
-*@author Samir Saliba, Roque Pitangueira
-*@version 1.0
-*@since July 2006, last modified Septemver 2007
-*/
-
+ * A class representing shape referring to the
+ * quadrilateral plate-bending element of nine node 
+ * developed by Hughes and Cohen, called Heterosis.
+ * 
+ * @author Samir Saliba, Roque Pitangueira
+ * @since July 2006, last modified September 2007
+ */
 public class Q9H extends QuadrilateralC0 {
-	
+
 	private static final long serialVersionUID = 1L;
 
-	/** Returns the IVector containing the values of shape function evalueted in provided points.
-	*@param g The vector containing the coordinates which the shape function will be evalueted.
-	*@param cN The matrix containing nodal coordinates in cartesian system.
-	*@return The IVector containing the values of shape function evalueted in provided points.
-	*/
 	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN) 
-	{
+	public IVector getShapeFunction(double[] g, IMatrix cN) {
 		double a = g[0];
 		double b = g[1];
-		
+
 		IVector n = new IVector(17);
 
-	// shape function Q9
+		// shape function Q9
 		double nL0 = ((0.25)*(1-a)*(1-b)*(a*b));
 		double nL1 = ((-0.5)*(1-(a*a))*(1-b)*(b));
 		double nL2 = ((-0.25)*(1+a)*(1-b)*(a*b));
@@ -67,7 +58,7 @@ public class Q9H extends QuadrilateralC0 {
 		double nL7 = ((-0.5)*(1-a)*(1-(b*b))*(a));
 		double nL8 = ((1-(a*a))*(1-(b*b)));
 
-	// shape function Q8
+		// shape function Q8
 		double nS0 = ((-0.25)*(1-a)*(1-b)*(1+a+b));
 		double nS1 = ((0.5)*(1-(a*a))*(1-b)); 
 		double nS2 = ((0.25)*(1+a)*(1-b)*(a-b-1));
@@ -86,7 +77,7 @@ public class Q9H extends QuadrilateralC0 {
 		n.setElement(6,nL6);
 		n.setElement(7,nL7);
 		n.setElement(8,nL8);
-		
+
 		n.setElement(9,nS0);
 		n.setElement(10,nS1);
 		n.setElement(11,nS2);
@@ -98,21 +89,15 @@ public class Q9H extends QuadrilateralC0 {
 
 		return (n);
 	}
-	
-	/** Returns the IMatrix containing the values of shape function derived in xi and eta evalueted in provided points.
-	*@param g The vector containing the coordinates which the shape function will be evalueted.
-	*@param cN The matrix containing nodal coordinates in cartesian system.
-	*@return The IMatrix containing the values of shape function derived in xi and eta evalueted in provided points.
-	*/
+
 	@Override
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) 
-	{
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 		double a = g[0]; //g[0] refere-se a coordenada xi
 		double b = g[1]; //g[1] refere-se a coordenada eta
-		
+
 		IMatrix dl = new IMatrix(2,17);
-		
-	//derivadas em relacao a xi (a = xi e b = eta)
+
+		//derivadas em relacao a xi (a = xi e b = eta)
 		double dlL0 = (0.25)*(1-2*a)*(1-b)*b;
 		double dlL1 = (1-b)*a*b;
 		double dlL2 = (-1)*(0.25)*(1+2*a)*(1-b)*b;
@@ -151,7 +136,7 @@ public class Q9H extends QuadrilateralC0 {
 		double dlS13 = (0.5)*(1-(a*a));
 		double dlS14 = (-0.25)*(1-a)*(a-(2*b));
 		double dlS15 = (-1)*(1-a)*(b);
-	//derivadas em relacao a xi na linha 0 da IMatrix
+		//derivadas em relacao a xi na linha 0 da IMatrix
 		dl.setElement(0,0,dlL0);
 		dl.setElement(0,1,dlL1);
 		dl.setElement(0,2,dlL2);
@@ -180,7 +165,7 @@ public class Q9H extends QuadrilateralC0 {
 		dl.setElement(1,6,dlL15);
 		dl.setElement(1,7,dlL16);
 		dl.setElement(1,8,dlL17);
-		
+
 		dl.setElement(1,9,dlS8);
 		dl.setElement(1,10,dlS9);
 		dl.setElement(1,11,dlS10);
@@ -192,15 +177,12 @@ public class Q9H extends QuadrilateralC0 {
 
 		return (dl);
 	}
-	
-	/** Return the IMatrix containing nodal coordinates of this shape in natural system.
-	*@return natCoords The IMatrix with nodal coordinates of this shape in natural system.
-	*/
+
 	@Override
 	public IMatrix getNaturalNodalCoords(){
 		IMatrix natCoords = new IMatrix(2,9);
-		
-	//coordenadas naturais de xi
+
+		//coordenadas naturais de xi
 		natCoords.setElement(0,0,-1);
 		natCoords.setElement(0,1,0);
 		natCoords.setElement(0,2,1);
@@ -210,8 +192,8 @@ public class Q9H extends QuadrilateralC0 {
 		natCoords.setElement(0,6,-1);
 		natCoords.setElement(0,7,-1);
 		natCoords.setElement(0,8,0);
-		
-	//coodenadas naturais de eta
+
+		//coodenadas naturais de eta
 		natCoords.setElement(1,0,-1);
 		natCoords.setElement(1,1,-1);
 		natCoords.setElement(1,2,-1);
@@ -221,48 +203,39 @@ public class Q9H extends QuadrilateralC0 {
 		natCoords.setElement(1,6,1);
 		natCoords.setElement(1,7,0);
 		natCoords.setElement(1,8,0);
-		
-			return natCoords;
+
+		return natCoords;
 	}
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.shape.Shape2D#getType()
-     */
-    @Override
+	@Override
 	public String getType() {
-        return "Q9H";
-    }
+		return "Q9H";
+	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getLineShape()
-	 */
 	@Override
 	public Shape getLineShape() {
 		return new L3();
 	}
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getAreaShape()
-	 */
+
 	@Override
 	public Shape getAreaShape() {
 		return new Q9();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getVolumeShape()
-	 */
 	@Override
 	public Shape getVolumeShape() {
 		return new Q9();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.ShapeC0#getIntegrationOrder()
-	 */
 	@Override
 	public int getIntegrationOrder() {
 		return 3;
 	}
-	
+
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		int[] a = {3, 3};
+		return a;
+	}
+
 }

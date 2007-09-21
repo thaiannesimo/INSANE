@@ -27,37 +27,11 @@ package br.ufmg.dees.insane.shape;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
-
-/** A class representing ShapeC1
- * @author CENOURA!!!
+/** 
+ * A class representing ShapeC1
+ * @author Marcos Fonseca, Roque Pitangueira
  * @since 15/12/2005
  */
 public abstract class ShapeC1 implements Shape, Serializable {
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.shape.Shape#getShapeFunction(double[])
-     */
-    public abstract IVector getShapeFunction(double[] g, IMatrix c);
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.shape.Shape#getDerivedShapeFunction(double[])
-     */
-    public abstract IMatrix getDerivedShapeFunction(double[] g, IMatrix c);
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.shape.Shape#getSecondDerivedShapeFunction(double[])
-     */
-    public abstract IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix c);
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.shape.Shape#getNaturalNodalCoords()
-     */
-    public abstract IMatrix getNaturalNodalCoords();
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.shape.Shape#getType()
-     */
-    public abstract String getType();
 }

@@ -672,7 +672,7 @@ public abstract class XFEMElement extends ParametricElement {
 			this.degenerations.clear();
 			
 			IntegrationRule integrationRule = new SplitGaussLegendreQuadrature();
-			integrationRule.setUpIntegrationPoints(this, this.getIntegrationOrder().getXiIntegOrder());
+			integrationRule.setUpIntegrationPoints(this, this.integrationOrder[0]);
 			
 			// Computes new integration points for subtriangles on 2D domain
 			List<IPoint3d> integrationPointsListOn2dDomain = ((SplitGaussLegendreQuadrature)integrationRule).getIntegrationPointsListOn2dDomain();

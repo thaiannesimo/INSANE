@@ -40,230 +40,247 @@ import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 
 /**
  * Class representing Degeneration
- * @author roque, CENOURA!!!
+ * @author Roque Pitangueira, Marcos Fonseca
  * @since Aug 2, 2005
  */
 public class Degeneration implements Serializable{
 
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    /** The label of this Degeneration. */
-    protected String label;
+	/** The label of this Degeneration. */
+	protected String label;
 
-    /** The original label of this Degeneration. */
-    protected String originalLabel;
+	/** The original label of this Degeneration. */
+	protected String originalLabel;
 
-    /** The point which represents this Degeneration. */
-    protected Representation representation;
+	/** The point which represents this Degeneration. */
+	protected Representation representation;
 
-    /** The list of material points of this Degeneration.*/
-    protected ArrayList<MaterialPoint> materialPoints = new ArrayList<MaterialPoint>();
+	/** The list of material points of this Degeneration.*/
+	protected ArrayList<MaterialPoint> materialPoints = new ArrayList<MaterialPoint>();
 
-    /** Returns the label of this Degeneration.
-     *@return The label of this Degeneration.
-     */
-    public String getLabel()
-    {
-	return this.label;
-    }
-
-    /** Sets the label of this Degeneration.
-     *@param a The label of this Degeneration.
-     */
-    public void setLabel(String a)
-    {
-	this.label=a;
-    }
-
-    /** Returns the OriginalLabel of this Degeneration.
-     *@return The OriginalLabel of this Degeneration.
-     */
-    public String getOriginalLabel()
-    {
-	return this.originalLabel;
-    }
-
-    /** Sets the OriginalLabel of this Degeneration.
-     *@param a The OriginalLabel of this Degeneration.
-     */
-    public void setOriginalLabel(String a)
-    {
-	this.originalLabel=a;
-    }
-
-    /** Returns the representation of this Degeneration.
-     * @return Returns the representation of this Degeneration.
-     */
-    public Representation getRepresentation() {
-	return representation;
-    }
-
-    /** Sets the representation of this Degeneration.
-     * @param representation The representation to set.
-     */
-    public void setRepresentation(Representation representation) {
-	this.representation = representation;
-    }
-
-    /** Add a material point to the list of this Degeneration.
-     *@param mp The material point to be added to the list of this Degeneration.
-     */
-    public void add(MaterialPoint mp){
-	this.materialPoints.add(mp);
-    }
-
-    /** Remove a material point from the list of this Degeneration.
-     *@param i The index of the material point to be removed from the list of this Degeneration.
-     */
-    public void remove(int i){
-	this.materialPoints.remove(i);
-    }
-
-    /** Returns the number of materialpoints of this Degeneration.
-     *@return The number of materialpoints of this Degeneration.
-     */
-    public int getNumberOfPoints(){
-	return this.materialPoints.size();
-    }
-
-    /** Returns the materialPoints list
-     * @return Returns the materialPoints list.
-     */
-    public ArrayList<MaterialPoint> getMaterialPoints() {
-	return materialPoints;
-    }
-
-    /** Returns the material point with the specified label.
-     *@param label The specified label.
-     *@return The material point with the specified label.
-     */
-    public MaterialPoint getMaterialPoint(String label) {
-	ListIterator<MaterialPoint> materialPoints = this.getMaterialPoints().listIterator();
-	while (materialPoints.hasNext()) {
-	    MaterialPoint mp = materialPoints.next();
-	    if (mp.getLabel().equals(label)) {
-		return mp;
-	    }
+	/** 
+	 * Returns the label of this Degeneration.
+	 * @return The label of this Degeneration.
+	 */
+	public String getLabel() {
+		return this.label;
 	}
-	return null;
-    }
 
-    /** Returns a materialpoint of this Degeneration.
-     *@param i The index of the material point.
-     *@return A materialpoint of this Degeneration.
-     */
-    public MaterialPoint getMaterialPoint(int i){
-	return this.materialPoints.get(i);
-    }
-
-    public Material getMaterial(){
-	return this.getMaterialPoint(0).getMaterial();
-    }
-
-    /** Returns the GeometricPoint of all materialPoints.
-     * @return Returns the GeometricPoint of all materialPoints.
-     */
-    public ArrayList<IGeometricPoint> getGeometricPoints() {
-	ArrayList<IGeometricPoint> aux = new ArrayList<IGeometricPoint>();
-	ListIterator<MaterialPoint> materialPoints = this.getMaterialPoints().listIterator();
-	while (materialPoints.hasNext()) {
-	    MaterialPoint mp = materialPoints.next();
-	    aux.add(mp.getGeometricPoint());
+	/** 
+	 * Sets the label of this Degeneration.
+	 * @param a The label of this Degeneration.
+	 */
+	public void setLabel(String a) {
+		this.label=a;
 	}
-	return aux;
-    }
 
-    /** Mounts the constitutive matrix.
-     * @return The constitutive matrix.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public IMatrix mountC() throws Exception {
-	return null;
-    }
-    ;
-    /** Mounts the tangent constitutive matrix.
-     * @return The tangent constitutive matrix.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public IMatrix mountCt() throws Exception {
-	return null;
-    }
-    ;
-    /** Mounts the secant constitutive matrix.
-     * @return The secant constitutive matrix.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public IMatrix mountCs () throws Exception {
-	return null;
-    }
-    ;
+	/** 
+	 * Returns the OriginalLabel of this Degeneration.
+	 * @return The OriginalLabel of this Degeneration.
+	 */
+	public String getOriginalLabel() {
+		return this.originalLabel;
+	}
 
-    /** Mounts the DualInternalVariable Vector.
-     * @param v the InternalVariable of this Degeneration.
-     * @return The DualInternalVariable Vector of this Degeneration.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-	return null;
-    }
-    ;
+	/** 
+	 * Sets the OriginalLabel of this Degeneration.
+	 * @param a The OriginalLabel of this Degeneration.
+	 */
+	public void setOriginalLabel(String a) {
+		this.originalLabel=a;
+	}
 
-    /** Modify matrix of the Internal Variable Operator according to the material properties.
-     *@param B The matrix representing the transformation between internal variable and state variable (B).
-     *@return The matrix B modified.
-     */
-    public IMatrix internalVariableOperatorModifier(IMatrix B){
-	return B;
-    }
+	/** 
+	 * Returns the representation of this Degeneration.
+	 * @return Returns the representation of this Degeneration.
+	 */
+	public Representation getRepresentation() {
+		return representation;
+	}
 
-    /** Return the Internal Variables in a provided material point.
-     *@param mp The material point.
-     *@param dgintvar The degeneration internal variables vector.
-     *@return sigma The IVector containing the InternalVariables in a provided material point.
-     */
-    public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
-	MaterialPoint mp=this.getMaterialPoint(mplabel);
-	IMatrix pointCoords = new IMatrix(3,1);
-	pointCoords.setElement(0,0,mp.getPoint().x);
-	pointCoords.setElement(1,0,mp.getPoint().y);
-	pointCoords.setElement(2,0,mp.getPoint().z);
-	IMatrix aux2=mp.getContinuousPointModel().getInternalVariableOperator(null,null,null,pointCoords);
-	return aux2.mul(dgintvar);
-    }
+	/** 
+	 * Sets the representation of this Degeneration.
+	 * @param representation The representation to set.
+	 */
+	public void setRepresentation(Representation representation) {
+		this.representation = representation;
+	}
 
-    /** Return the Dual Internal Variables in a provided material point.
-     *@param mp The material point.
-     *@param mpintvar The material point internal variables vector.
-     *@return sigma The IVector containing the DualInternalVariables in a provided material point.
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public IVector getMPDualInternalVariables(String mplabel, IVector mpintvar) throws Exception {
-	return this.getMaterialPoint(mplabel).getDualInternalVariables(mpintvar);
-    }
+	/** 
+	 * Adds a material point to the list of this Degeneration.
+	 * @param mp The material point to be added to the list of this Degeneration.
+	 */
+	public void add(MaterialPoint mp){
+		this.materialPoints.add(mp);
+	}
 
-    /** Updates this degeneration.
-     */
-    public void update(){
-    }
+	/** 
+	 * Removes a material point from the list of this Degeneration.
+	 * @param i The index of the material point to be removed from the list of this Degeneration.
+	 */
+	public void remove(int i){
+		this.materialPoints.remove(i);
+	}
 
-    /**Inits this degeneration.
-     */
-    public void init() {
-    	Representation repr = this.getRepresentation();
-    	repr.init();
-    	repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), this.getMaterial());
-    }
+	/** 
+	 * Returns the number of materialpoints of this Degeneration.
+	 * @return The number of materialpoints of this Degeneration.
+	 */
+	public int getNumberOfPoints(){
+		return this.materialPoints.size();
+	}
 
-    /** Returns the GeometricProperties of this Degeneration.
-     * @return Returns the GeometricProperties of this Degeneration.
-     */
-    public GeometricProperties getGeometricProperties () {
-	GeometricProperties gp = new DomainDiscretizedGeometricProperties(this.getGeometricPoints());
-	return gp;
-    }
+	/** 
+	 * Returns the materialPoints list
+	 * @return Returns the materialPoints list.
+	 */
+	public ArrayList<MaterialPoint> getMaterialPoints() {
+		return materialPoints;
+	}
+
+	/** 
+	 * Returns the material point with the specified label.
+	 * @param label The specified label.
+	 * @return The material point with the specified label.
+	 */
+	public MaterialPoint getMaterialPoint(String label) {
+		ListIterator<MaterialPoint> materialPoints = this.getMaterialPoints().listIterator();
+		while (materialPoints.hasNext()) {
+			MaterialPoint mp = materialPoints.next();
+			if (mp.getLabel().equals(label)) {
+				return mp;
+			}
+		}
+		return null;
+	}
+
+	/** 
+	 * Returns a materialpoint of this Degeneration.
+	 * @param i The index of the material point.
+	 * @return A materialpoint of this Degeneration.
+	 */
+	public MaterialPoint getMaterialPoint(int i){
+		return this.materialPoints.get(i);
+	}
+
+	public Material getMaterial(){
+		return this.getMaterialPoint(0).getMaterial();
+	}
+
+	/** 
+	 * Returns the GeometricPoint of all materialPoints.
+	 * @return Returns the GeometricPoint of all materialPoints.
+	 */
+	public ArrayList<IGeometricPoint> getGeometricPoints() {
+		ArrayList<IGeometricPoint> aux = new ArrayList<IGeometricPoint>();
+		ListIterator<MaterialPoint> materialPoints = this.getMaterialPoints().listIterator();
+		while (materialPoints.hasNext()) {
+			MaterialPoint mp = materialPoints.next();
+			aux.add(mp.getGeometricPoint());
+		}
+		return aux;
+	}
+
+	/** 
+	 * Mounts the constitutive matrix.
+	 * @return The constitutive matrix.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public IMatrix mountC() throws Exception {
+		return null;
+	}
+
+	/** 
+	 * Mounts the tangent constitutive matrix.
+	 * @return The tangent constitutive matrix.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public IMatrix mountCt() throws Exception {
+		return null;
+	}
+
+	/** 
+	 * Mounts the secant constitutive matrix.
+	 * @return The secant constitutive matrix.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public IMatrix mountCs () throws Exception {
+		return null;
+	}
+
+	/** 
+	 * Mounts the DualInternalVariable Vector.
+	 * @param v the InternalVariable of this Degeneration.
+	 * @return The DualInternalVariable Vector of this Degeneration.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+		return null;
+	}
+
+	/** 
+	 * Modifies matrix of the Internal Variable Operator according to the material properties.
+	 * @param B The matrix representing the transformation between internal variable and state variable (B).
+	 * @return The matrix B modified.
+	 */
+	public IMatrix internalVariableOperatorModifier(IMatrix B){
+		return B;
+	}
+
+	/** 
+	 * Returns the Internal Variables in a provided material point.
+	 * @param mp The material point.
+	 * @param dgintvar The degeneration internal variables vector.
+	 * @return sigma The IVector containing the InternalVariables in a provided material point.
+	 */
+	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
+		MaterialPoint mp=this.getMaterialPoint(mplabel);
+		IMatrix pointCoords = new IMatrix(3,1);
+		pointCoords.setElement(0,0,mp.getPoint().x);
+		pointCoords.setElement(1,0,mp.getPoint().y);
+		pointCoords.setElement(2,0,mp.getPoint().z);
+		IMatrix aux2=mp.getContinuousPointModel().getInternalVariableOperator(null,null,null,pointCoords);
+		return aux2.mul(dgintvar);
+	}
+
+	/** 
+	 * Returns the Dual Internal Variables in a provided material point.
+	 * @param mp The material point.
+	 * @param mpintvar The material point internal variables vector.
+	 * @return sigma The IVector containing the DualInternalVariables in a provided material point.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public IVector getMPDualInternalVariables(String mplabel, IVector mpintvar) throws Exception {
+		return this.getMaterialPoint(mplabel).getDualInternalVariables(mpintvar);
+	}
+
+	/** 
+	 * Updates this degeneration.
+	 */
+	public void update(){
+	}
+
+	/**
+	 * Inits this degeneration.
+	 */
+	public void init() {
+		Representation repr = this.getRepresentation();
+		repr.init();
+		repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), this.getMaterial());
+	}
+
+	/** 
+	 * Returns the GeometricProperties of this Degeneration.
+	 * @return Returns the GeometricProperties of this Degeneration.
+	 */
+	public GeometricProperties getGeometricProperties () {
+		GeometricProperties gp = new DomainDiscretizedGeometricProperties(this.getGeometricPoints());
+		return gp;
+	}
 }

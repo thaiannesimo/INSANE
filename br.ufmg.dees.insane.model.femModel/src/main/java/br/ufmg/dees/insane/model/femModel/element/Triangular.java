@@ -41,23 +41,14 @@ import br.ufmg.dees.insane.util.numericalIntegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /**
- *A class representing a triangular parametric element.<p>
- *
- *@author Lucas, Marcelo & Pitangueira, Roque
- *@version 1.0
- *@since June 2004
+ * A class representing a triangular parametric element.
+ * @author Marcelo Lucas, Roque Pitangueira
+ * @since June 2004
  */
+public class Triangular extends ParametricElement {
 
-public class Triangular extends ParametricElement
-{
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(java.util.ArrayList)
-	 */
 	@Override
 	public void addDegeneration(Degeneration dg){
 		if (dg instanceof PrescribedDegeneration) {
@@ -84,22 +75,18 @@ public class Triangular extends ParametricElement
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.Element#createDegenerations()
-	 */
 	@Override
-	public void initDegenerations()
-	{
+	public void initDegenerations()	{
 		int k = 1;
 		IntegrationPoint ip = new AreaGaussPoint();
-		for(int i = 0; i < (this.integrationOrder.getXiIntegOrder()); i++)
+		for(int i = 0; i < (this.integrationOrder[0]); i++)
 		{
 			Representation representation = new Representation();
 			INaturalCoords nc = new INaturalCoords();
-			nc.setCsi1(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,(3*i)));
-			nc.setCsi2(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,(3*i+1)));
+			nc.setCsi1(ip.getCoord(this.integrationOrder[0]-1,(3*i)));
+			nc.setCsi2(ip.getCoord(this.integrationOrder[0]-1,(3*i+1)));
 			representation.setNaturalcoords(nc);
-			representation.setWeight(ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,i));
+			representation.setWeight(ip.getWeight(this.integrationOrder[0]-1,i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
 			(this.getDegenerations().get(k-1)).setRepresentation(representation);
@@ -108,12 +95,8 @@ public class Triangular extends ParametricElement
 		}
 	}
 
-	/** Return the element integrationCoefficient
-	 *@return The thickness * 1/2 of this triangular parametric element.
-	 */
 	@Override
-	public double getElmCoefficient()
-	{
+	public double getElmCoefficient() {
 		return 0.5;
 	}
 

@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
@@ -44,7 +43,7 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 public abstract class ParametricElement extends Element {
 
 	/** The Integration Order of this Element. */
-	protected IntegrationOrder integrationOrder;
+	protected int[] integrationOrder;
 
 	/**
 	 * Constructs a Parametric Element.
@@ -56,7 +55,7 @@ public abstract class ParametricElement extends Element {
 	 * Gets the integration order of this element
 	 * @return Returns the integration order of this element.
 	 */
-	public IntegrationOrder getIntegrationOrder() {
+	public int[] getIntegrationOrder() {
 		return this.integrationOrder;
 	}
 
@@ -64,7 +63,7 @@ public abstract class ParametricElement extends Element {
 	 * Sets the integration order of this element
 	 * @param myIntegrationOrder  The IntegrationOrder to set.
 	 */
-	public void setIntegrationOrder(IntegrationOrder io) {
+	public void setIntegrationOrder(int[] io) {
 		this.integrationOrder = io;
 	}
 

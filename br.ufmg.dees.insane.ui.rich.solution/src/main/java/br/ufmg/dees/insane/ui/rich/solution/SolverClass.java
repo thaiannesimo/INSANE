@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXML;
  * @since 14/12/2006
  */
 public class SolverClass implements Runnable{
-	private PersistenceAsXML p;
-	private PersistenceAsInsane o;
+	private final PersistenceAsXML p;
+	private final PersistenceAsInsane o;
 	private boolean isXML = true;
 	private boolean isBinObj = true;
 

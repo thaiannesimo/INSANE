@@ -18,7 +18,6 @@ import br.ufmg.dees.insane.shape.T6;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
 
 public class NonLocalPrincipalStressDirectionTest extends TestCase {
 	
@@ -29,6 +28,7 @@ public class NonLocalPrincipalStressDirectionTest extends TestCase {
 	IVector normalDirection;
 	double declineL;
 
+	@Override
 	protected void setUp() throws Exception { 
 		super.setUp();
 		
@@ -137,7 +137,7 @@ public class NonLocalPrincipalStressDirectionTest extends TestCase {
 		
 		ConstitutiveModel cstMod = new CohesiveCrackConstModel();
 		
-		IntegrationOrder iOrder = new IntegrationOrder(3,0,0);
+		int[] iOrder = {3,0,0};
 		
 		Degeneration dg1 = new PrescribedDegeneration();
 		Degeneration dg2 = new PrescribedDegeneration();
@@ -318,6 +318,7 @@ public class NonLocalPrincipalStressDirectionTest extends TestCase {
 
 	}
 
+	@Override
 	protected void tearDown() throws Exception {
 		System.out.println("WEIGHTED AVERAGE OF STRESS");
 		System.out.println(weightedStress);

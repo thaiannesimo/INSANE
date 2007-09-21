@@ -29,19 +29,15 @@ import br.ufmg.dees.insane.util.IMatrix;
 
 
 /**
-*A class representing a shape function for the RMCIQ4 element.
-*
-*@author Samir
-*@version 1.0
-*@since 06/11/06
+* A class representing a shape function for the RMCIQ4 element.
+* @author Samir Silva
+* @since 06/11/06
 */
 
-public class RMCIQ8 extends Q8 {
+public class RMCIQ8 extends Q8 implements Colocation {
+	
 	private static final long serialVersionUID = 1L;
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.shape.Shape2D#getType()
-     */
     @Override
 	public String getType() {
         return "RMCIQ8";
@@ -78,7 +74,6 @@ public class RMCIQ8 extends Q8 {
     	APT.setElement(1,15,n21);
     	APT.setElement(1,17,n31);
     	APT.setElement(1,19,n41);
-
 		
 		return APT;
     }
@@ -110,4 +105,5 @@ public class RMCIQ8 extends Q8 {
     	
     	return sp;
     }
+    
 }

@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
@@ -30,31 +30,22 @@ import br.ufmg.dees.insane.util.IVector;
 
 
 /**
-*A class representing a shape function for the H20 hexahedral element.
-*
-*@author Lucas, Marcelo & Penna, Samuel & Pitangueira, Roque
-*@version 1.0
-*@since September 2004, last modified September 2007
-*/
-
-public class H20 extends HexahedralC0
-{
+ * A class representing a shape function for the H20 hexahedral element.
+ * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
+ * @since September 2004, last modified September 2007
+ */
+public class H20 extends HexahedralC0 {
+	
 	private static final long serialVersionUID = 1L;
 
-	/** Returns the IVector containing the values of shape function evalueted in provided points.
-	*@param g The vector containing the coordinates which the shape function will be evalueted.
-	*@param cN The matrix containing nodal coordinates in cartesian system.
-	*@return The IVector containing the values of shape function evalueted in provided points.
-	*/
 	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN) 
-	{
+	public IVector getShapeFunction(double[] g, IMatrix cN) {
 		double a = g[0]; //xi
 		double b = g[1]; //eta
 		double c = g[2]; //zeta
-		
+
 		IVector n = new IVector(20);
-		
+
 		double n0 = ((0.125)*(1-a)*(1-b)*(1-c)*(-2-a-b-c));
 		double n1 = ((0.25)*(1-(a*a))*(1-b)*(1-c));
 		double n2 = ((0.125)*(1+a)*(1-b)*(1-c)*(-2+a-b-c));
@@ -75,7 +66,7 @@ public class H20 extends HexahedralC0
 		double n17 = ((0.25)*(1-a*a)*(1+b)*(1+c));
 		double n18 = ((0.125)*(1-a)*(1+b)*(1+c)*(-2-a+b+c));
 		double n19 = ((0.25)*(1-a)*(1-b*b)*(1+c));
-		
+
 		n.setElement(0,n0);
 		n.setElement(1,n1);
 		n.setElement(2,n2);
@@ -96,26 +87,20 @@ public class H20 extends HexahedralC0
 		n.setElement(17,n17);
 		n.setElement(18,n18);
 		n.setElement(19,n19);
-		
+
 		return (n);
 	}
-	
-	/** Returns the IMatrix containing the values of shape function derived in xi and eta evalueted in provided points.
-	*@param g The vector containing the coordinates which the shape function will be evalueted.
-	*@param cN The matrix containing nodal coordinates in cartesian system.
-	*@return The IMatrix containing the values of shape function derived in xi and eta evalueted in provided points.
-	*/
+
 	@Override
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) 
-	{
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 		double a = g[0];
 		double b = g[1];
 		double c = g[2];
-		
+
 		IMatrix dl = new IMatrix(3,20);
-		
-	//derivadas em relacao a xi (a = xi e b = eta e c = zeta)
-		
+
+		//derivadas em relacao a xi (a = xi e b = eta e c = zeta)
+
 		double dxi0 = ((-0.125)*(1-b)*(1-c)*(-1-2*a-b-c));
 		double dxi1 = ((-0.5)*(a)*(1-b)*(1-c));
 		double dxi2 = ((0.125)*(1-b)*(1-c)*(-1+2*a-b-c));
@@ -136,9 +121,9 @@ public class H20 extends HexahedralC0
 		double dxi17 = ((-0.5)*(a)*(1+b)*(1+c));
 		double dxi18 = ((-0.125)*(1+b)*(1+c)*(-1-2*a+b+c));
 		double dxi19 = ((-0.25)*(1-b*b)*(1+c));
-		
-	//derivadas em relacao a eta (a = xi e b = eta e c = zeta)	
-		
+
+		//derivadas em relacao a eta (a = xi e b = eta e c = zeta)	
+
 		double deta0 = ((-0.125)*(1-a)*(1-c)*(-1-a-2*b-c));
 		double deta1 = ((-0.25)*(1-(a*a))*(1-c));
 		double deta2 = ((-0.125)*(1+a)*(1-c)*(-1+a-2*b-c));
@@ -159,9 +144,9 @@ public class H20 extends HexahedralC0
 		double deta17 = ((0.25)*(1-(a*a))*(1+c));
 		double deta18 = ((0.125)*(1-a)*(1+c)*(-1-a+2*b+c));
 		double deta19 = ((-0.5)*(b)*(1-a)*(1+c));
-		
-	//derivadas em relacao a zeta (a = xi e b = eta e c = zeta)		
-		
+
+		//derivadas em relacao a zeta (a = xi e b = eta e c = zeta)		
+
 		double dzeta0 = ((-0.125)*(1-a)*(1-b)*(-1-a-b-2*c));
 		double dzeta1 = ((-0.25)*(1-(a*a))*(1-b));
 		double dzeta2 = ((-0.125)*(1+a)*(1-b)*(-1+a-b-2*c));
@@ -182,9 +167,9 @@ public class H20 extends HexahedralC0
 		double dzeta17 = ((0.25)*(1-(a*a))*(1+b));
 		double dzeta18 = ((0.125)*(1-a)*(1+b)*(-1-a+b+2*c));
 		double dzeta19 = ((0.25)*(1-a)*(1-(b*b)));
-		
-		
-	//derivadas em relacao a xi na linha 0 da IMatrix
+
+
+		//derivadas em relacao a xi na linha 0 da IMatrix
 		dl.setElement(0,0,dxi0 );
 		dl.setElement(0,1,dxi1 );
 		dl.setElement(0,2,dxi2 );
@@ -205,7 +190,7 @@ public class H20 extends HexahedralC0
 		dl.setElement(0,17,dxi17 );
 		dl.setElement(0,18,dxi18 );
 		dl.setElement(0,19,dxi19 );
-	//derivadas em relacao a eta na linha 1 da IMatrix		
+		//derivadas em relacao a eta na linha 1 da IMatrix		
 		dl.setElement(1,0, deta0);
 		dl.setElement(1,1, deta1);
 		dl.setElement(1,2, deta2);
@@ -226,7 +211,7 @@ public class H20 extends HexahedralC0
 		dl.setElement(1,17, deta17);
 		dl.setElement(1,18, deta18);
 		dl.setElement(1,19, deta19);
-	//derivadas em relacao a zeta na linha 2 da IMatrix		
+		//derivadas em relacao a zeta na linha 2 da IMatrix		
 		dl.setElement(2,0, dzeta0);
 		dl.setElement(2,1, dzeta1);
 		dl.setElement(2,2, dzeta2);
@@ -247,19 +232,15 @@ public class H20 extends HexahedralC0
 		dl.setElement(2,17, dzeta17);
 		dl.setElement(2,18, dzeta18);
 		dl.setElement(2,19, dzeta19);
-		
+
 		return (dl);
 	}
-	
-	/** Return the IMatrix containing nodal coordinates of this shape in natural system.
-	*@return natCoords The IMatrix with nodal coordinates of this shape in natural system.
-	*/
+
 	@Override
-	public IMatrix getNaturalNodalCoords()
-	{
+	public IMatrix getNaturalNodalCoords() {
 		IMatrix natCoords = new IMatrix(3,20);
-		
-	//coordenadas naturais de xi
+
+		//coordenadas naturais de xi
 		natCoords.setElement(0,0,-1);
 		natCoords.setElement(0,1,0);
 		natCoords.setElement(0,2,1);
@@ -280,7 +261,7 @@ public class H20 extends HexahedralC0
 		natCoords.setElement(0,17,0);
 		natCoords.setElement(0,18,-1);
 		natCoords.setElement(0,19,-1);
-	//coordenadas naturais de eta
+		//coordenadas naturais de eta
 		natCoords.setElement(1,0,-1);
 		natCoords.setElement(1,1,-1);
 		natCoords.setElement(1,2,-1);
@@ -301,7 +282,7 @@ public class H20 extends HexahedralC0
 		natCoords.setElement(1,17,1);
 		natCoords.setElement(1,18,1);
 		natCoords.setElement(1,19,0);
-	//coordenadas naturais de zeta
+		//coordenadas naturais de zeta
 		natCoords.setElement(2,0,-1);
 		natCoords.setElement(2,1,-1);
 		natCoords.setElement(2,2,-1);
@@ -322,49 +303,39 @@ public class H20 extends HexahedralC0
 		natCoords.setElement(2,17,1);
 		natCoords.setElement(2,18,1);
 		natCoords.setElement(2,19,1);
-		
-			return (natCoords);
+
+		return (natCoords);
 	}
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.shape.Shape3D#getType()
-     */
-    @Override
+	@Override
 	public String getType() {
-        return "H20";
-    }
+		return "H20";
+	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getLineShape()
-	 */
 	@Override
 	public Shape getLineShape() {
 		return new L3();
 	}
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getAreaShape()
-	 */
+
 	@Override
 	public Shape getAreaShape() {
 		return new Q8();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getVolumeShape()
-	 */
 	@Override
 	public Shape getVolumeShape() {
 		return new H20();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.ShapeC0#getIntegrationOrder()
-	 */
 	@Override
 	public int getIntegrationOrder() {
 		return 3;
 	}
-	
-}
 
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		int[] a = {3, 3, 3};
+		return a;
+	}
+
+}

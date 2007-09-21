@@ -41,24 +41,21 @@ import br.ufmg.dees.insane.model.femModel.loads.Loading;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.shape.Shape;
-import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-
 /**
- *A class representing a FEM model.
+ * A class representing a FEM model.
  *
- *@author Flavio Fonseca, Roque Pitangueira, Luciana Camara
- *@since September 2003, last modified September 2007
- *@see Node
- *@see Element
- *@see IntegrationOrder
- *@see AnalysisModel
- *@see ContinuousPointModel
- *@see Shape
- *@see Degeneration
- *@see ProblemDriver 
- *@see MaterialMedia
+ * @author Flavio Fonseca, Roque Pitangueira, Luciana Camara
+ * @since September 2003, last modified September 2007
+ * @see Node
+ * @see Element
+ * @see AnalysisModel
+ * @see ContinuousPointModel
+ * @see Shape
+ * @see Degeneration
+ * @see ProblemDriver 
+ * @see MaterialMedia
  **/
 
 public class FemModel extends Observable implements java.io.Serializable, Model {
@@ -79,9 +76,6 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 
 	/** This FemModel's Shapes list. */
 	protected ArrayList<Shape> shapes = new ArrayList<Shape>();
-
-	/** This FemModel's IntegrationOrder list. */
-	protected ArrayList<IntegrationOrder> integrationOrders = new ArrayList<IntegrationOrder>();
 
 	/** This FemModel's loadCombination list. */
 	protected ArrayList<LoadCombination> loadCombinations = new ArrayList<LoadCombination>();
@@ -105,23 +99,17 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	protected ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
 
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNumberOfLoadCombinations()
-	 */
+	@Override
 	public int getNumberOfLoadCombinations(){
 		return (loadCombinations.size());
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getLoadCombinationsList()
-	 */
+	@Override
 	public ArrayList<LoadCombination> getLoadCombinationsList(){
 		return (loadCombinations);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getLoadCombination(java.lang.String)
-	 */
+	@Override
 	public LoadCombination getLoadCombination(String a) {
 		LoadCombination lc;
 		ListIterator<LoadCombination> lcs = loadCombinations.listIterator();
@@ -134,17 +122,12 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#add(br.ufmg.dees.insane.util.LoadCombination)
-	 */
+	@Override
 	public void add(LoadCombination a) {
 		loadCombinations.add(a);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#remove(br.ufmg.dees.insane.util.LoadCombination)
-	 */
+	@Override
 	public void remove(LoadCombination a) {
 		LoadCombination lc;
 		ListIterator<LoadCombination> lcs = loadCombinations.listIterator();
@@ -156,23 +139,17 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNumberOfLoading()
-	 */
+	@Override
 	public int getNumberOfLoading(){
 		return (loadings.size());
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getLoadingList()
-	 */
+	@Override
 	public ArrayList<Loading> getLoadingList(){
 		return (loadings);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getLoading(java.lang.String)
-	 */
+	@Override
 	public Loading getLoading(String a) {
 		Loading loading;
 		ListIterator<Loading> lcs = loadings.listIterator();
@@ -185,9 +162,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#add(br.ufmg.dees.insane.model.femModel.loads.Loading)
-	 */
+	@Override
 	public void add(Loading a) {
 		if (loadings.isEmpty()) {
 			loadings.add(a);
@@ -206,9 +181,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#remove(br.ufmg.dees.insane.model.femModel.loads.Loading)
-	 */
+	@Override
 	public void remove(Loading a) {
 		Loading lc;
 		ListIterator<Loading> lcs = loadings.listIterator();
@@ -220,23 +193,17 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNumberOfElements()
-	 */
+	@Override
 	public int getNumberOfElements(){
 		return (elements.size());
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getElementsList()
-	 */
+	@Override
 	public ArrayList<Element> getElementsList(){
 		return (elements);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getElement(java.lang.String)
-	 */
+	@Override
 	public Element getElement(String a) {
 		Element elm;
 		ListIterator<Element> elms = elements.listIterator();
@@ -249,16 +216,12 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#add(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
+	@Override
 	public void add(Element a) {
 		elements.add(a);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#remove(br.ufmg.dees.insane.model.femModel.element.Element)
-	 */
+	@Override
 	public void remove(Element a) {
 		Element elm;
 		ListIterator<Element> elms = elements.listIterator();
@@ -270,23 +233,17 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNumberOfNodes()
-	 */
+	@Override
 	public int getNumberOfNodes(){
 		return (nodes.size());
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNodesList()
-	 */
+	@Override
 	public ArrayList<Node> getNodesList(){
 		return (nodes);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNode(java.lang.String)
-	 */
+	@Override
 	public Node getNode(String a) {
 		Node node;
 		ListIterator<Node> nds = nodes.listIterator();
@@ -299,9 +256,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNode(double, double)
-	 */
+	@Override
 	public Node getNode(double x, double y) {
 		Node node;
 		ListIterator<Node> nds = nodes.listIterator();
@@ -314,9 +269,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNode(double, double, double)
-	 */
+	@Override
 	public Node getNode(double x, double y, double z) {
 		Node node;
 		ListIterator<Node> nds = nodes.listIterator();
@@ -329,13 +282,12 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#add(br.ufmg.dees.insane.model.femModel.node.Node)
-	 */
+	@Override
 	public void add(Node a) {
 		nodes.add(a);
 	}
 
+	@Override
 	public void remove(Node a) {
 		Node node;
 		ListIterator<Node> nds = nodes.listIterator();
@@ -347,37 +299,27 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNumberOfAnalysisModels()
-	 */
+	@Override
 	public int getNumberOfAnalysisModels(){
 		return (analysisModels.size());
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNumberOfContinuousPointModels()
-	 */
+	@Override
 	public int getNumberOfContinuousPointModels(){
 		return (continuousPointModels.size());
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getAnalysisModelsList()
-	 */
+	@Override
 	public ArrayList<AnalysisModel> getAnalysisModelsList(){
 		return (analysisModels);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getContinuousPointModelsList()
-	 */
+	@Override
 	public ArrayList<ContinuousPointModel> getContinuousPointModelsList(){
 		return (continuousPointModels);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getAnalysisModel(java.lang.String)
-	 */
+	@Override
 	public AnalysisModel getAnalysisModel(String a) {
 		AnalysisModel am;
 		ListIterator<AnalysisModel> ams = analysisModels.listIterator();
@@ -390,9 +332,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getContinuousPointModel(java.lang.String)
-	 */
+	@Override
 	public ContinuousPointModel getContinuousPointModel(String a) {
 		ContinuousPointModel am;
 		ListIterator<ContinuousPointModel> ams = continuousPointModels.listIterator();
@@ -405,9 +345,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#add(br.ufmg.dees.insane.analysisModel.AnalysisModel)
-	 */
+	@Override
 	public void add(AnalysisModel a) {
 		AnalysisModel anl;
 		ListIterator<AnalysisModel> anls = analysisModels.listIterator();
@@ -426,9 +364,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#add(br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel)
-	 */
+	@Override
 	public void add(ContinuousPointModel a)	{
 		ContinuousPointModel anl;
 		ListIterator<ContinuousPointModel> anls = continuousPointModels.listIterator();
@@ -445,9 +381,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#remove(br.ufmg.dees.insane.analysisModel.AnalysisModel)
-	 */
+	@Override
 	public void remove(AnalysisModel a) {
 		AnalysisModel anl;
 		ListIterator<AnalysisModel> anls = analysisModels.listIterator();
@@ -459,9 +393,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#remove(br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel)
-	 */
+	@Override
 	public void remove(ContinuousPointModel a) {
 		ContinuousPointModel anl;
 		ListIterator<ContinuousPointModel> anls = continuousPointModels.listIterator();
@@ -473,16 +405,12 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNumberOfShapes()
-	 */
+	@Override
 	public int getNumberOfShapes(){
 		return (shapes.size());
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getShape(java.lang.String)
-	 */
+	@Override
 	public Shape getShape(String a)	{
 		Shape shape;
 		ListIterator<Shape> shps = shapes.listIterator();
@@ -495,16 +423,12 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getShapesList()
-	 */
+	@Override
 	public ArrayList<Shape> getShapesList(){
 		return (shapes);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#add(br.ufmg.dees.insane.shape.Shape)
-	 */
+	@Override
 	public void add(Shape a) {
 		Shape shp;
 		ListIterator<Shape> shps = shapes.listIterator();
@@ -521,101 +445,37 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getNumberOfIntegrationOrders()
-	 */
-	public int getNumberOfIntegrationOrders(){
-		return (integrationOrders.size());
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getIntegrationOrdersList()
-	 */
-	public ArrayList<IntegrationOrder> getIntegrationOrdersList() {
-		return (integrationOrders);
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#add(br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder)
-	 */
-	public void add(IntegrationOrder a)	{
-		IntegrationOrder integrationOrder;
-		ListIterator<IntegrationOrder> intOrds = integrationOrders.listIterator();
-
-		if(!intOrds.hasNext())
-			integrationOrders.add(a);
-		else {
-			while (intOrds.hasNext()) {
-				integrationOrder = intOrds.next();
-
-				if (integrationOrder.getLabel().equals(a.getLabel()))return;
-			}
-			integrationOrders.add(a);
-		}
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getIntegrationOrder(java.lang.String)
-	 */
-	public IntegrationOrder getIntegrationOrder(String a) {
-		IntegrationOrder integrationOrder;
-		ListIterator<IntegrationOrder> intOrds = integrationOrders.listIterator();
-
-		while (intOrds.hasNext()) {
-			integrationOrder = intOrds.next();
-			if (integrationOrder.getLabel().equals(a)) {
-				return (integrationOrder);
-			}
-		}
-		return (null);
-	}
-
-	/**
-	 * @return  Returns the globalAnalysisModel.
-	 * @uml.property  name="globalAnalysisModel"
-	 */
+	@Override
 	public AnalysisModel getGlobalAnalysisModel(){
 		return (globalAnalysisModel);
 	}
 
-	/**
-	 * @param globalAnalysisModel  The globalAnalysisModel to set.
-	 */
+	@Override
 	public void setGlobalAnalysisModel(AnalysisModel a){
 		globalAnalysisModel = a;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getProblemDriver()
-	 */
+	@Override
 	public ProblemDriver getProblemDriver(){
 		return (probDriver);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#setProblemDriver(br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver)
-	 */
+	@Override
 	public void setProblemDriver(ProblemDriver a){
 		probDriver = a;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getDegenerationsList()
-	 */
+	@Override
 	public ArrayList<Degeneration> getDegenerationsList() {
 		return (degenerations);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#add(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
-	 */
+	@Override
 	public void add(Degeneration dg) {
 		this.degenerations.add(dg);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getDegeneration(java.lang.String)
-	 */
+	@Override
 	public Degeneration getDegeneration(String label) {
 		ListIterator<Degeneration> degenerations = this.getDegenerationsList().listIterator();
 		while (degenerations.hasNext()) {
@@ -627,23 +487,17 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#add(br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel)
-	 */
+	@Override
 	public void add(ConstitutiveModel cm) {
 		this.constitutiveModels.add(cm);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#add(br.ufmg.dees.insane.materialMedia.material.Material)
-	 */
+	@Override
 	public void add(Material mat) {
 		this.materials.add(mat);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getConstitutiveModel(java.lang.String)
-	 */
+	@Override
 	public ConstitutiveModel getConstitutiveModel(String label) {
 		ListIterator<ConstitutiveModel> cms = this.getConstitutiveModelsList().listIterator();
 		while (cms.hasNext()) {
@@ -655,16 +509,12 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getConstitutiveModelsList()
-	 */
+	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModelsList() {
 		return this.constitutiveModels;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getMaterial(java.lang.String)
-	 */
+	@Override
 	public Material getMaterial(String label) {
 		ListIterator<Material> mats = this.getMaterialsList().listIterator();
 		while (mats.hasNext()) {
@@ -676,27 +526,20 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#getMaterialsList()
-	 */
+	@Override
 	public ArrayList<Material> getMaterialsList() {
 		return this.materials;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#clearAll()
-	 */
+	@Override
 	public void clearAll() {
 		nodes.clear();
 		elements.clear();
 		analysisModels.clear();
 		shapes.clear();
-		integrationOrders.clear();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#cleanResults()
-	 */
+	@Override
 	public void cleanResults() {
 		ListIterator<Node> i = nodes.listIterator();
 		while (i.hasNext()) {
@@ -705,9 +548,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#update()
-	 */
+	@Override
 	public void update() throws Exception{
 		this.setChanged();
 		this.hasChanged();
@@ -779,14 +620,14 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		Node.setNodeLabels(Node.DERIVED_STATE_VARIABLE, this.getProblemDriver().getDerivedStateVariableLabel());
 		Node.setNodeLabels(Node.SECOND_DERIVED_STATE_VARIABLE, this.getProblemDriver().getSecondDerivedStateVariableLabel());
 		Node.setNodeLabels(Node.DUAL_VARIABLE, this.getProblemDriver().getDualVariableLabel());
-		Node.setNodeLabels(Node.PRE_STATE_VARIABLE, "Pre-"+this.getProblemDriver().getStateVariableLabel());
-		Node.setNodeLabels(Node.PRE_DUAL_VARIABLE, "Pre-"+this.getProblemDriver().getDualVariableLabel());
-		Node.setNodeLabels(Node.UNKNOWN_DUAL_VARIABLE, "Unknown-"+this.getProblemDriver().getDualVariableLabel());
+		Node.setNodeLabels(Node.PRE_STATE_VARIABLE, "Prescribed "+this.getProblemDriver().getStateVariableLabel());
+		Node.setNodeLabels(Node.PRE_DERIVED_STATE_VARIABLE, "Prescribed "+this.getProblemDriver().getDerivedStateVariableLabel());
+		Node.setNodeLabels(Node.PRE_SECOND_DERIVED_STATE_VARIABLE, "Prescribed "+this.getProblemDriver().getSecondDerivedStateVariableLabel());
+		Node.setNodeLabels(Node.PRE_DUAL_VARIABLE, "Prescribed "+this.getProblemDriver().getDualVariableLabel());
+		Node.setNodeLabels(Node.UNKNOWN_DUAL_VARIABLE, "Unknown "+this.getProblemDriver().getDualVariableLabel());
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#init()
-	 */
+	@Override
 	public void init() {
 		this.initKeys();
 		ListIterator<Element> i = elements.listIterator();
@@ -796,9 +637,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.Model#clean()
-	 */
+	@Override
 	public void clean() {
 	}
 

@@ -37,20 +37,14 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.VolumeGaussPoint;
 
 /**
-*A class representing a tetrahedral parametric element.<p>
-*
-*@author Lucas, Marcelo & Pitangueira, Roque
-*@version 1.0
-*@since June 2004
+* A class representing a tetrahedral parametric element.
+* @author Marcelo Lucas, Roque Pitangueira
+* @since June 2004
 */
-
-public class Tetrahedral extends ParametricElement
-{
+public class Tetrahedral extends ParametricElement {
+	
 	private final static long serialVersionUID = 1L;
 	
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(java.util.ArrayList)
-     */
     @Override
 	public void addDegeneration(Degeneration dg){
         Degeneration dgn = new Solid();
@@ -68,23 +62,19 @@ public class Tetrahedral extends ParametricElement
         this.degenerations.add(dgn);
     }
     
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.Element#createDegenerations()
-	 */
 	@Override
-	public void initDegenerations()
-	{
+	public void initDegenerations() {
 		int k = 1;
 		IntegrationPoint ip = new VolumeGaussPoint();
-		for(int i = 0; i < (this.integrationOrder.getXiIntegOrder()); i++)
+		for(int i = 0; i < (this.integrationOrder[0]); i++)
 		{
 		    Representation representation = new Representation();
 			INaturalCoords nc = new INaturalCoords();
-			nc.setCsi1(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,(4*i)));
-			nc.setCsi2(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,(4*i+1)));
-			nc.setCsi3(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,(4*i+2)));
+			nc.setCsi1(ip.getCoord(this.integrationOrder[0]-1,(4*i)));
+			nc.setCsi2(ip.getCoord(this.integrationOrder[0]-1,(4*i+1)));
+			nc.setCsi3(ip.getCoord(this.integrationOrder[0]-1,(4*i+2)));
 			representation.setNaturalcoords(nc);
-			representation.setWeight(ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,i));
+			representation.setWeight(ip.getWeight(this.integrationOrder[0]-1,i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
 			(this.getDegenerations().get(k-1)).setRepresentation(representation);
@@ -93,12 +83,8 @@ public class Tetrahedral extends ParametricElement
 		}		
 	}
 	
-	/** Return the element integration coefficient.
-	*@return 1/6.
-	*/
 	@Override
-	public double getElmCoefficient() 
-	{
+	public double getElmCoefficient() {
 		return (0.16666666666666667);
 	}
 

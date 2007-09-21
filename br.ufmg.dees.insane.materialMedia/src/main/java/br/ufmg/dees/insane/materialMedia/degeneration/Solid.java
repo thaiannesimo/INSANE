@@ -28,61 +28,48 @@ package br.ufmg.dees.insane.materialMedia.degeneration;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-/** A class representing Solid Degeneration
- * @author CENOURA!!!
+/** 
+ * A class representing Solid Degeneration
+ * @author Marcos Fonseca
  * @since 02/12/2005
  */
 public class Solid extends Degeneration {
 
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#init()
-     */
-    @Override
+	@Override
 	public void init() {
-	// TODO Auto-generated method stub
-	super.init();
-    }
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountC()
-     */
-    @Override
-	public IMatrix mountC() throws Exception {
-	// TODO Auto-generated method stub
-	return super.mountC();
-    }
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCs()
-     */
-    @Override
-	public IMatrix mountCs() throws Exception {
-	// TODO Auto-generated method stub
-	return super.mountCs();
-    }
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountCt()
-     */
-    @Override
-	public IMatrix mountCt() throws Exception {
-	// TODO Auto-generated method stub
-	return super.mountCt();
-    }
+		// TODO
+		super.init();
+	}
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector)
-     */
-    @Override
+	@Override
+	public IMatrix mountC() throws Exception {
+		// TODO
+		return super.mountC();
+	}
+
+	@Override
+	public IMatrix mountCs() throws Exception {
+		// TODO
+		return super.mountCs();
+	}
+
+	@Override
+	public IMatrix mountCt() throws Exception {
+		// TODO
+		return super.mountCt();
+	}
+
+	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-	// TODO Auto-generated method stub
-	return super.mountDualInternalVariableVector(v);
-    }
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#update()
-     */
-    @Override
+		return super.mountDualInternalVariableVector(v);
+	}
+
+	@Override
 	public void update() {
-	// TODO Auto-generated method stub
-	super.update();
-    }
+		// TODO
+		super.update();
+	}
+	
 }

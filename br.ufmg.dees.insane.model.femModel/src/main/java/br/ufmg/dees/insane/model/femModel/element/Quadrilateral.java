@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
@@ -41,80 +41,66 @@ import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /**
-*A class representing a quadrilateral parametric element.<p>
-*
-*@author Lucas, Marcelo & Pitangueira, Roque
-*@version 1.0
-*@since June 2004
-*/
+ * A class representing a quadrilateral parametric element.
+ * @author Marcelo Lucas, Roque Pitangueira
+ * @since June 2004
+ */
 
-public class Quadrilateral extends ParametricElement
-{
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
+public class Quadrilateral extends ParametricElement {
+
 	private static final long serialVersionUID = 1L;
-	
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.model.femModel.element.Element#addDegeneration(java.util.ArrayList)
-     */
-    @Override
+
+	@Override
 	public void addDegeneration(Degeneration dg){
-    	if (dg instanceof PrescribedDegeneration) {
+		if (dg instanceof PrescribedDegeneration) {
 			try {
 				this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
 			}
 			catch (CloneNotSupportedException e) {
-                e.printStackTrace();
-            }
+				e.printStackTrace();
+			}
 		}
 		else {
-	        Degeneration dgn = new Thickness();
-	        dgn.setOriginalLabel(dg.getOriginalLabel());
-	        
-	        for(int i = 0; i<dg.getMaterialPoints().size(); i++){
-	            try {
-	                (dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
-	            }
-	            catch (CloneNotSupportedException e) {
-	                e.printStackTrace();
-	            }
-	        }
-	        this.degenerations.add(dgn);
+			Degeneration dgn = new Thickness();
+			dgn.setOriginalLabel(dg.getOriginalLabel());
+
+			for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+				try {
+					(dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+				}
+				catch (CloneNotSupportedException e) {
+					e.printStackTrace();
+				}
+			}
+			this.degenerations.add(dgn);
 		}
-    }
-    
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.Element#createDegenerations()
-	 */
+	}
+
 	@Override
 	public void initDegenerations()
 	{
 		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
-		for(int i = 0; i < (this.integrationOrder.getXiIntegOrder()); i++) 
+		for(int i = 0; i < (this.integrationOrder[0]); i++) 
 		{
-			for(int j = 0; j < (this.integrationOrder.getEtaIntegOrder()); j++)
+			for(int j = 0; j < (this.integrationOrder[1]); j++)
 			{
-			    Representation representation = new Representation();
+				Representation representation = new Representation();
 				INaturalCoords nc = new INaturalCoords();
-				nc.setCsi1(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,i));
-				nc.setCsi2(ip.getCoord(this.integrationOrder.getXiIntegOrder()-1,j));
+				nc.setCsi1(ip.getCoord(this.integrationOrder[0]-1,i));
+				nc.setCsi2(ip.getCoord(this.integrationOrder[0]-1,j));
 				representation.setNaturalcoords(nc);
-				representation.setWeight(ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,i)*
-				        	 ip.getWeight(this.integrationOrder.getXiIntegOrder()-1,j));
+				representation.setWeight(ip.getWeight(this.integrationOrder[0]-1,i)*
+						ip.getWeight(this.integrationOrder[0]-1,j));
 				representation.setAnalysisModel(this.getAnalysisModel());
 				representation.setCm(this.getConstitutiveModel());
-                (this.getDegenerations().get(k-1)).setRepresentation(representation);
-                (this.getDegenerations().get(k-1)).setLabel("IP-"+k);
-                k++;
+				(this.getDegenerations().get(k-1)).setRepresentation(representation);
+				(this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+				k++;
 			}
 		}
 	}
 
-	/** Return the element integration coefficient.
-	*@return The thickness of this quadrilateral parametric element 
-	*/
 	@Override
 	public double getElmCoefficient()
 	{
@@ -132,5 +118,5 @@ public class Quadrilateral extends ParametricElement
 		}
 		return values;
 	}
-	
+
 }

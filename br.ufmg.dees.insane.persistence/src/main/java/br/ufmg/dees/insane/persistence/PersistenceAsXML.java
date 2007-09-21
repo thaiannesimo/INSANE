@@ -182,7 +182,6 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.IVolume;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -266,9 +265,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		Shape shp;
 
 		IPoint3d coord;
-
-		IntegrationOrder intOr;
-
+		
 		AnalysisModel anl;
 
 		AnalysisModel globAnl;
@@ -490,7 +487,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 			if (!(xmlElement==null)){
 				probDriver=null;
 				text = xmlElement.getText().trim();
-				if (text.equals("PhysicallyNonLinear")) {
+				if (text.equals("Parametric")) {
+					probDriver = new Parametric();
+				}
+				else if (text.equals("PhysicallyNonLinear")) {
 					probDriver = new PhysicallyNonLinear();
 				}
 				else if (text.equals("ReissnerMindlinThinPlate")) {
@@ -516,9 +516,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 				else if (text.equals("GeometricallyNonLinear")) {
 					probDriver = new GeometricallyNonLinear();
-				}
-				else if (text.equals("Parametric")) {
-					probDriver = new Parametric();
 				}
 				else throw new Exception("Invalid ProblemDriver");
 				model.setProblemDriver(probDriver);
@@ -1548,12 +1545,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns,"IntegrationOrder"));
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim(); 
-							if (model.getIntegrationOrder(text) == null) {
-								StringTokenizer stk = new StringTokenizer(text, " ");
-								intOr = new IntegrationOrder((int) (Double.parseDouble(stk.nextToken())), (int) (Double.parseDouble(stk.nextToken())), (int) (Double.parseDouble(stk.nextToken())));
-								model.add(intOr);
+							StringTokenizer stk = new StringTokenizer(text, " ");
+							int[] io = new int[stk.countTokens()];
+							int i = 0;
+							while (stk.hasMoreTokens()) {
+								io[i] = Integer.parseInt(stk.nextToken());
+								i++;
 							}
-							((ParametricElement) elm).setIntegrationOrder(model.getIntegrationOrder(text.trim()));								
+							((ParametricElement) elm).setIntegrationOrder(io);								
 						}// end of Read "<IntegrationOrder>"
 						// Read "<ConstitutiveModel>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns,"ConstitutiveModel"));
@@ -2707,18 +2706,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elmElementAnalysisModel.addChild(fac.createOMText(elm.getAnalysisModel().getLabel()));
 				elmElement.addChild(elmElementAnalysisModel);
 
-				// Creating element "IntegrationOrder"
+				// Creating DOM element "IntegrationOrder"
 				if (elm instanceof ParametricElement) {
 					OMElement elmIntegOrder = fac.createOMElement("IntegrationOrder", null);
-					elmIntegOrder.addChild(fac.createOMText(String.valueOf(((ParametricElement) elm).getIntegrationOrder().getXiIntegOrder())));
-					elmIntegOrder.addChild(fac.createOMText(" "));
-					elmIntegOrder.addChild(fac.createOMText(String.valueOf(((ParametricElement) elm).getIntegrationOrder().getEtaIntegOrder())));
-					elmIntegOrder.addChild(fac.createOMText(" "));
-					elmIntegOrder.addChild(fac.createOMText(String.valueOf(((ParametricElement) elm).getIntegrationOrder().getZetaIntegOrder())));
+					int[] io = ((ParametricElement) elm).getIntegrationOrder();
+					if (io[0]!=0) {
+						for (int i=0; i<io.length; i++) {
+							elmIntegOrder.addChild(fac.createOMText(String.valueOf(io[i])));
+							if (i != io.length-1) {
+								elmIntegOrder.addChild(fac.createOMText(" "));
+							}
+						}
+					}
 					elmElement.addChild(elmIntegOrder);
-
 				}
-
+				
 				if (!(elm.getConstitutiveModel() == null)) {
 					// Creating element "ConstitutiveModel"
 					OMElement elmElementConstitutiveModel = fac.createOMElement("ConstitutiveModel", null);

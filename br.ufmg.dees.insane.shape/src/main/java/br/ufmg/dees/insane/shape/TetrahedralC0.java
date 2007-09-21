@@ -11,15 +11,11 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 /**
  * A class representing the shape functions of tetrahedral C0 elements
  * @author Samuel Penna & Roque Pitangueira
- * @version 1.0
  * @since September 2007
  */
 public abstract class TetrahedralC0 extends ShapeC0 {
 
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getIntegrationPointsNaturalCoords()
-	 */
+	@Override
 	public IMatrix getIntegrationPointsNaturalCoords(){
 
 		IntegrationPoint ip = new GaussPoint();
@@ -33,10 +29,7 @@ public abstract class TetrahedralC0 extends ShapeC0 {
 		return ipMatrix;
 	}	
 
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getIntegrationPointsWeights()
-	 */
+	@Override
 	public IVector getIntegrationPointsWeights(){
 		IntegrationPoint ip = new GaussPoint();
 		IVector weight = new IVector(this.getIntegrationOrder());

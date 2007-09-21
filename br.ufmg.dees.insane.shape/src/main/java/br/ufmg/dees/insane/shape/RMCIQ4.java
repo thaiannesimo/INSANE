@@ -27,21 +27,16 @@ package br.ufmg.dees.insane.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
 
-
 /**
-*A class representing a shape function for the RMCIQ4 element.
-*
-*@author Samir
-*@version 1.0
-*@since 06/11/06
+* A class representing a shape function for the RMCIQ4 element.
+* @author Samir Silva
+* @since 06/11/06
 */
 
-public class RMCIQ4 extends Q4 {
+public class RMCIQ4 extends Q4 implements Colocation {
+	
 	private static final long serialVersionUID = 1L;
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.shape.Shape2D#getType()
-     */
     @Override
 	public String getType() {
         return "RMCIQ4";
@@ -79,4 +74,3 @@ public class RMCIQ4 extends Q4 {
     }
 
 }
-

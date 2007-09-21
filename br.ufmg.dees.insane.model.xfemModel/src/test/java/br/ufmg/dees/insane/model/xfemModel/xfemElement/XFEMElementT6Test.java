@@ -15,7 +15,6 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.shape.T6;
 import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.numericalIntegration.IntegrationOrder;
 
 public class XFEMElementT6Test extends TestCase { 
 
@@ -27,6 +26,7 @@ public class XFEMElementT6Test extends TestCase {
 	protected String InitialIncidence;
 	protected double myArea;
 
+	@Override
 	protected void setUp() throws Exception {
 		
 		IPoint3d n1 = new IPoint3d(0.0, 0.0, 0.0);
@@ -78,7 +78,7 @@ public class XFEMElementT6Test extends TestCase {
 		
 		ConstitutiveModel cstMod = new CohesiveCrackConstModel();
 		
-		IntegrationOrder iOrder = new IntegrationOrder(3,0,0);
+		int[] iOrder = {3,0,0};
 		
 		Degeneration dg1 = new PrescribedDegeneration();
 		Degeneration dg2 = new PrescribedDegeneration();
@@ -193,6 +193,7 @@ public class XFEMElementT6Test extends TestCase {
 		//assertEquals("TEST MY AREA FAILED",myArea,myAreaTested);
 	}
 	
+	@Override
 	protected void tearDown() throws Exception {
 		
 		System.out.println("\n========= TEST GET CCW INCIDENCE ============");

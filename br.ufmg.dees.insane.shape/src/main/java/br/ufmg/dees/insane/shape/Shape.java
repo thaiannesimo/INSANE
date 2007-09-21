@@ -63,43 +63,31 @@ public interface Shape {
 
 	/** 
 	 * Return the IMatrix containing nodal coordinates of this shape in natural system.
-	 * @return natCoords The IMatrix with nodal coordinates of this shape in natural system.
+	 * @return The IMatrix with nodal coordinates of this shape in natural system.
 	 */
 	public abstract IMatrix getNaturalNodalCoords();
 
 	/** 
 	 * Returns the type of this Shape function.
-	 * @return a The type of this shape function.
+	 * @return The type of this shape function.
 	 */
 	public abstract String getType();
 	
 	/** 
-	 * Returns the natural coordinates of the points to exact integration of this shape function times itself.
-	 * @return naturalCoords The matrix with the natural coordinates per column.
-	 */
-	public abstract IMatrix getIntegrationPointsNaturalCoords();
-	
-	/** 
-	 * Returns the weights of the points to exact integration of this shape function times itself.
-	 * @return weights The vector with the weights per column.
-	 */
-	public abstract IVector getIntegrationPointsWeights();
-	
-	/** 
 	 * Returns the shape that describes the volume geometry of this shape.
-	 * @return shape The volume shape of this shape.
+	 * @return The volume shape of this shape.
 	 */
 	public abstract Shape getVolumeShape();
 	
 	/** 
 	 * Returns the shape that describes the area geometry of this shape.
-	 * @return shape The area shape of this shape.
+	 * @return The area shape of this shape.
 	 */
 	public abstract Shape getAreaShape();
 	
 	/** 
 	 * Returns the shape that describes the line geometry of this shape.
-	 * @return shape The line shape of this shape.
+	 * @return The line shape of this shape.
 	 */
 	public abstract Shape getLineShape();
 	
