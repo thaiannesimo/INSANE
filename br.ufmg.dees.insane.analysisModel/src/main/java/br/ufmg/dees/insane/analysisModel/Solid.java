@@ -35,9 +35,9 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
 *A class representing a solid analysis model of a ParametricElement.
-*@author Lucas, Marcelo & Pitangueira, Roque & Fonseca, Flavio
+*@author Lucas, Marcelo & Pitangueira, Roque & Fonseca, Flavio & Silva, Ramon
 *@version 1.0
-*@since September 2004, modified October 2006
+*@since September 2004, modified October 2006, September 2007
 */
 public class Solid implements AnalysisModel, Serializable {
 
@@ -46,11 +46,13 @@ public class Solid implements AnalysisModel, Serializable {
 	/** Constructs a Solid analysis model*/
 	public Solid()
 	{
+		super();
 	}
 	
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getLabel()
      */
+	@Override
 	public String getLabel() {
 		return "Solid";
 	}
@@ -58,6 +60,7 @@ public class Solid implements AnalysisModel, Serializable {
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
+	@Override
     public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     	int nNos = d.getNumCol();
 		IMatrix invertJacobian;
@@ -71,72 +74,88 @@ public class Solid implements AnalysisModel, Serializable {
 		
 		for(int i = 0; i < nNos; i++) 
 		{
-			b.setElement(0,(3*i),dG.getElement(0,i));
-			b.setElement(1,((3*i)+1),dG.getElement(1,i));
-			b.setElement(2,((3*i)+2),dG.getElement(2,i));
-			b.setElement(3,(3*i),dG.getElement(1,i));
-			b.setElement(3,((3*i)+1),dG.getElement(0,i));
-			b.setElement(4,((3*i)+1),dG.getElement(2,i));
-			b.setElement(4,((3*i)+2),dG.getElement(1,i));
-			b.setElement(5,(3*i),dG.getElement(2,i));
-			b.setElement(5,((3*i)+2),dG.getElement(0,i));
+			b.setElement(0,(3*i),     dG.getElement(0,i));  // du/dx
+			b.setElement(1,((3*i)+1), dG.getElement(1,i));  // dv/dy
+			b.setElement(2,((3*i)+2), dG.getElement(2,i));  // dw/dz
+			b.setElement(3,(3*i),     dG.getElement(1,i));  // du/dy
+			b.setElement(3,((3*i)+1), dG.getElement(0,i));  // dv/dx
+			b.setElement(4,((3*i)+1), dG.getElement(2,i));  // dv/dz
+			b.setElement(4,((3*i)+2), dG.getElement(1,i));  // dw/dy
+			b.setElement(5,(3*i),     dG.getElement(2,i));  // du/dz
+			b.setElement(5,((3*i)+2), dG.getElement(0,i));  // dw/dx
 		}
-			return(b);
+		return(b);
     }
-    
+
+	@Override
+    public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+    	return getInternalVariableOperator(d, d2, n, c);
+    }
+	
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
      */
+	@Override
     public IMatrix getDualInternalVariableOperator(IMatrix e) {
-IMatrix d = new IMatrix(6,6);
-		
-		double elast = e.getElement(0,0);
-		double ni = e.getElement(2,0);
-		double k = ((elast)/((1+ni)*(1-(2*ni))));
-		
-		d.setElement(0,0, ((1*k)*(1-ni)));
-		d.setElement(0,1, (ni*k));
-		d.setElement(0,2, (ni*k));
-		d.setElement(0,3, 0);
-		d.setElement(0,4, 0);
-		d.setElement(0,5, 0);
-		d.setElement(1,0, (ni*k));
-		d.setElement(1,1, ((1*k)*(1-ni)));
-		d.setElement(1,2, (ni*k));
-		d.setElement(1,3, 0);
-		d.setElement(1,4, 0);
-		d.setElement(1,5, 0);
-		d.setElement(2,0, (ni*k));
-		d.setElement(2,1, (ni*k));
-		d.setElement(2,2, ((1*k)*(1-ni)));
-		d.setElement(2,3, 0);
-		d.setElement(2,4, 0);
-		d.setElement(2,5, 0);
-		d.setElement(3,0, 0);
-		d.setElement(3,1, 0);
-		d.setElement(3,2, 0);
-		d.setElement(3,3, (0.5*(1-(2*ni))));
-		d.setElement(3,4, 0);
-		d.setElement(3,5, 0);
-		d.setElement(4,0, 0);
-		d.setElement(4,1, 0);
-		d.setElement(4,2, 0);
-		d.setElement(4,3, 0);
-		d.setElement(4,4, (0.5*(1-(2*ni))));
-		d.setElement(4,5, 0);
-		d.setElement(5,0, 0);
-		d.setElement(5,1, 0);
-		d.setElement(5,2, 0);
-		d.setElement(5,3, 0);
-		d.setElement(5,4, 0);
-		d.setElement(5,5, (0.5*(1-(2*ni))));
-		
-		return(d);
+       	IMatrix D = new IMatrix(6,6);
+   		D.setZero();
+    		
+       	double Ex  = e.getElement(0,0);
+   		double vxy = e.getElement(0,1);
+   		double vxz = e.getElement(0,2);
+    		
+   		double vyx = e.getElement(1,0);
+   		double Ey  = e.getElement(1,1);
+   		double vyz = e.getElement(1,2);
+    		
+   		double vzx = e.getElement(2,0);
+   		double vzy = e.getElement(2,1);
+   		double Ez  = e.getElement(2,2);
+    		
+   		double Gxy = e.getElement(3,3);
+   		double Gxz = e.getElement(4,4);
+   		double Gyz = e.getElement(5,5);
+    		
+   		double ax = 1.0 - vyz*vzy;
+   		double ay = vxy + vxz*vzy;
+   		double az = vxz + vyz*vxy;
+    		
+   		double bx = vyx + vyz*vzx; 
+   		double by = 1.0 - vxz*vzx;
+   		double bz = vyz + vxz*vyx;
+    		
+   		double cx = vzx + vyx*vzy;
+   		double cy = vzy + vxy*vzx;
+   		double cz = 1.0 - vxy*vyx;
+    		 
+   		double k = 1.0 /(ax*by - ay*bx);
+    		
+   		// all non-zero elastic constants are set
+   		D.setElement(0,0, ax*Ex);
+   		D.setElement(0,1, ay*Ex);
+   		D.setElement(0,2, az*Ex);
+   		
+   		D.setElement(1,0, bx*Ey);
+   		D.setElement(1,1, by*Ey);
+   		D.setElement(1,2, bz*Ey);
+    		
+   		D.setElement(2,0, cx*Ez);
+   		D.setElement(2,1, cy*Ez);
+   		D.setElement(2,2, cz*Ez);
+    		
+   		D.setElement(3,3, Gxy/k);
+   		D.setElement(4,4, Gyz/k);
+   		D.setElement(5,5, Gxz/k);
+    		
+   		D.setScale(k);
+   		
+   		return (D);
     }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getStateVariableOperator(br.ufmg.dees.insane.util.IVector)
      */
+	@Override
     public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
     	IMatrix matrixN = new IMatrix(3,(3*(n.getSize())));
 		matrixN.setZero();
@@ -154,6 +173,7 @@ IMatrix d = new IMatrix(6,6);
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfDualInternalVariables()
      */
+	@Override
     public int getNumberOfDualInternalVariables()
 	{
 		return 6;
@@ -162,6 +182,7 @@ IMatrix d = new IMatrix(6,6);
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfInternalVariables()
      */
+	@Override
     public int getNumberOfInternalVariables()
 	{
 		return 6;
@@ -170,22 +191,27 @@ IMatrix d = new IMatrix(6,6);
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesDirLabels()
      */
+	@Override
     public String[] getDualInternalVariablesLabels() {
-        String[] Dlabels = {"sigmaXX", "sigmaYY", "sigmaZZ", "tauXY", "tauYZ", "tauZX"};
+    	// "sigmaXX", "sigmaYY", "sigmaZZ", "tauXY", "tauYZ", "tauZX"
+    	String[] Dlabels = {"\u03c3xx", "\u03c3yy", "\u03c3zz", "\u03c3xy", "\u03c3yz", "\u03c3zx"};
         return Dlabels;
     }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
      */
+	@Override
     public String[] getInternalVariablesLabels() {
-        String[] Dlabels = {"epsilonXX", "epsilonYY", "epsilonZZ", "gammaXY", "gammaYZ", "gammaZX"};
+    	// "epsilonXX", "epsilonYY", "epsilonZZ", "gammaXY", "gammaYZ", "gammaZX"
+        String[] Dlabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy", "2\u03b5yz", "2\u03b5zx"};
         return Dlabels;
     }
     
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJacobianTransformation(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
      */
+	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN)
 	{
 		IMatrix jacobian = new IMatrix(this.getDominion(),this.getDominion());
@@ -200,6 +226,7 @@ IMatrix d = new IMatrix(6,6);
 	*@param cN The matrix of nodal coordinates.
 	*@return dl * cN The jacobian matrix.
 	*/
+	
 	public IMatrix getJacobian(IMatrix dl, IMatrix cN)
 	{
 		IMatrix jacobian = new IMatrix(this.getDominion(),this.getDominion());
@@ -234,130 +261,183 @@ IMatrix d = new IMatrix(6,6);
 		return b;
 	}
 	
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
 		// TODO Auto-generated method stub
-		return null;
+		return e;
 	}
 
+	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
 		// TODO Auto-generated method stub
-		return null;
+		return e;
 	}
 	
+	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
 		// TODO Auto-generated method stub
-		return null;
+		return s;
 	}
 
-	public IMatrix getGeometricOperator(IVector n1) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	@Override
+    public IMatrix getGeometricOperator(IVector n) { 
+   	  IMatrix matrixN = new IMatrix(3,(3*(n.getSize())));
+         matrixN.setZero();
+	          for(int i = 0; i < (n.getSize()); i++)
+	          {
+	              for(int j = 0; j < 3; j++)
+	              {
+	                  matrixN.setElement( j, ((3*i)+j), (n.getElement(i)));
+	              }
+	          }
+	          return matrixN;
+	    }
 
+	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
+    	return toTensor(a);
 	}
 
+	@Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
+		return toTensor(a);
 	}
 
-	public IVector expandVector(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    @Override
+	public IVector expandVector(IVector a){
+    	//IVector Vector = new IVector(6);
+    	//for (int i = 0; i < 6; i++) {
+        //  Vector.setElement(i, a.getElement(i));
+    	//}
+        //return Vector;
+    	return a;
+    }
 
-	public IMatrix toTensor(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    @Override
+	public IMatrix toTensor(IVector a){
+    	IMatrix Tensor = new IMatrix(3,3);
+        Tensor.setElement(0,0, a.getElement(0));
+        Tensor.setElement(0,1, a.getElement(3));
+        Tensor.setElement(0,2, a.getElement(5));
+        
+        Tensor.setElement(1,0, a.getElement(3));
+        Tensor.setElement(1,1, a.getElement(1));
+        Tensor.setElement(1,2, a.getElement(4));
+        
+        Tensor.setElement(2,0, a.getElement(5));
+        Tensor.setElement(2,1, a.getElement(4));
+        Tensor.setElement(2,2, a.getElement(2));
+        
+        return Tensor;
+    }
 
+    @Override
 	public IVector reducedVector(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
+		return a;
 	}
 
-	public IVector toVector(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    @Override
+	public IVector toVector(IMatrix a){
+    	IVector Vector = new IVector(6);
+        Vector.setElement(0, a.getElement(0,0));
+        Vector.setElement(1, a.getElement(1,1));
+        Vector.setElement(2, a.getElement(2,2));
+        Vector.setElement(3, a.getElement(2,1));
+        Vector.setElement(4, a.getElement(2,3));
+        Vector.setElement(5, a.getElement(3,1));
+        return Vector;
+    }
 
+    @Override
 	public int getDominion() {
-		// TODO Auto-generated method stub
-		return 0;
+		return 3;
 	}
 
+    @Override
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
 		// TODO Auto-generated method stub
 		return 1.0;
 	}
 
-	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    @Override
+    public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+    	IMatrix transf = new IMatrix(dl.getNumCol()*3,dl.getNumCol()*3);
+    	transf.setIdentity();
+        return transf;
+    }
 
+    @Override
 	public double getJ2(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
-	public IVector getdJ2dSIG(IVector s) {
+    @Override
+    public IVector getdJ2dSIG(IVector s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+    @Override
 	public double getJ3(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+    @Override
 	public IVector getdJ3dSIG(IVector s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+    @Override
 	public double getI1(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+    @Override
 	public IVector getdI1dSIG(IVector s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+    @Override
 	public double getI2(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+    @Override
 	public IVector getdI2dSIG(IVector s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+    @Override
 	public double getI3(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+    @Override
 	public IVector getdI3dSIG(IVector s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	@Override
+    public ArrayList<StringPointValues> getDOFLabels(int n){
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = new StringPointValues();
+		spv.addPointValue("Dx");
+		spv.addPointValue("Dy");
+		spv.addPointValue("Dz");
+		for(int i=0; i<n; i++) {
+			al.add(i,spv);
+		}
+		return al;
+    }
 
 	public IMatrix getPMatrix() {
 		// TODO Auto-generated method stub
@@ -366,12 +446,14 @@ IMatrix d = new IMatrix(6,6);
 
 	@Override
 	public IMatrix expandTensor(IMatrix a) {
-		return a;
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 	@Override
 	public IMatrix reducedTensor(IMatrix a) {
-		return a;
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

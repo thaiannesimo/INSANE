@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
+import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
@@ -146,6 +147,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
         if (!(am instanceof PlaneStrain ||
             am instanceof PlaneStress ||
             am instanceof Axisymmetric ||            
+            am instanceof Solid ||
             am instanceof ReissnerMindlinPlate ||
          //   am instanceof Heterosis ||
             am instanceof KirchhoffPlate ||

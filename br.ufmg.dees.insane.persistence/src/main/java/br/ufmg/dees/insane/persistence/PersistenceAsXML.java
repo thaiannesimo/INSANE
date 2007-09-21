@@ -962,6 +962,18 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.SHEAR_MODULUS, Double.parseDouble(text)); 
 						}
+						// Read "<ShearModulus ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ShearModulus13"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Material.SHEAR_MODULUS13, Double.parseDouble(text)); 
+						}
+						// Read "<ShearModulus ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ShearModulus23"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Material.SHEAR_MODULUS23, Double.parseDouble(text)); 
+						}
 						// Read "<ShearFactor ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ShearFactor"));
 						if (!(xmlElement==null)){
@@ -2187,7 +2199,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmShearModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.SHEAR_MODULUS))));
 					elmMaterial.addChild(elmShearModulus);										
 				}
-
+				
+				if (material.getMaterialValues().containsKey(Material.SHEAR_MODULUS13)) {
+					// Creating element "ShearModulus13"
+					OMElement elmShearModulus13 = fac.createOMElement("ShearModulus13", null);
+					elmShearModulus13.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.SHEAR_MODULUS13))));
+					elmMaterial.addChild(elmShearModulus13);										
+				}
+				
+				if (material.getMaterialValues().containsKey(Material.SHEAR_MODULUS23)) {
+					// Creating element "ShearModulus23"
+					OMElement elmShearModulus23 = fac.createOMElement("ShearModulus23", null);
+					elmShearModulus23.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.SHEAR_MODULUS23))));
+					elmMaterial.addChild(elmShearModulus23);										
+				}
+				
 				if (material.getMaterialValues().containsKey(Material.SHEAR_FACTOR)) {
 					// Creating element "ShearFactor"
 					OMElement elmShearFactor = fac.createOMElement("ShearFactor", null);

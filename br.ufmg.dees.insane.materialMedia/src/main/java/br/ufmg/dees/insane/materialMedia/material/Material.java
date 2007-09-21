@@ -78,6 +78,12 @@ public interface Material {
     /** The shear modulus of this Material.*/
 	public static final String SHEAR_MODULUS = "SHEAR_MODULUS";
 
+    /** The shear modulus G_13 of this Material.*/
+	public static final String SHEAR_MODULUS13 = "SHEAR_MODULUS13";
+
+    /** The shear modulus G_23 of this Material.*/
+	public static final String SHEAR_MODULUS23 = "SHEAR_MODULUS23";
+
 	/** The yielding stress of this Material.*/
 	public static final String YIELDING = "YIELDING";
 	

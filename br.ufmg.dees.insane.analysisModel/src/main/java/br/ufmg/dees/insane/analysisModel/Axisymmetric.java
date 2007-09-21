@@ -82,8 +82,8 @@ public class Axisymmetric extends Plane implements Serializable
 		
 		for(int i = 0; i < nNos; i++) 
 		{
-			b.setElement(0,(2*i),     dG.getElement(0,i));     // du/dx
-			b.setElement(1,((2*i)+1), dG.getElement(1,i));     // dv/dr
+			b.setElement(0,(2*i),     dG.getElement(0,i));     // du/dr
+			b.setElement(1,((2*i)+1), dG.getElement(1,i));     // dv/dy
 			b.setElement(2,(2*i),     dG.getElement(1,i));     // du/dy
 			b.setElement(2,((2*i)+1), dG.getElement(0,i));     // dv/dr
 			b.setElement(3,(2*i),     ((n.getElement(i))/r));  // u/r -> hoop strain
