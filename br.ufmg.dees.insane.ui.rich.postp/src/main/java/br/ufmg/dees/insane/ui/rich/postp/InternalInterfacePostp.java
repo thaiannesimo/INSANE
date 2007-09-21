@@ -107,6 +107,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GaussSelectionComman
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GeneralSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GraphicCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.InformationCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ListDataCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.MeshStateListCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.MoveCommand;
@@ -214,6 +215,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
     private Command moveLeftCmd = new MoveLeftCommand();
     private Command moveRightCmd = new MoveRightCommand();
     private Command moveDownCmd = new MoveDownCommand();
+    private Command listDataCmd = new ListDataCommand(this);
 
     // Menu View
     private static JMenu menuView = new JMenu("View");
@@ -267,6 +269,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
     private static CmdMenu itemPNG = new CmdMenu("PNG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
     private static CmdMenu itemPS = new CmdMenu("PostScript", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
     private static CmdMenu itemXML = new CmdMenu("XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
+    private static CmdMenu itemListData = new CmdMenu("List Data");
     // private CmdMenu itemNodalReport = new CmdMenu("Nodal Report");
     // private CmdMenu itemElementReport = new CmdMenu("Element Report");
     // private CmdMenu itemModelReport = new CmdMenu("Model Report");
@@ -322,7 +325,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
     private static CmdButton open = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
     private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
     private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
-
+    private static CmdButton listData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
+    
     /**
      * The Constructor: construct this internal inteface
      */
@@ -705,6 +709,14 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
         itemXML.setMnemonic(KeyEvent.VK_X);
         itemXML.removeListeners();
         itemXML.addActionListener(this);
+        
+        menuReport.addSeparator();
+        
+        menuReport.add(itemListData);
+        itemListData.setCommand(listDataCmd);
+        itemListData.setMnemonic(KeyEvent.VK_D);
+        itemListData.removeListeners();
+        itemListData.addActionListener(this);
 
         menus.add(menuView);
         menus.add(menuSettings);
@@ -910,7 +922,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
         stopButton.setCommand(stopAnimationStepCmd);
         stopButton.removeListeners();
         stopButton.addActionListener(this);
-
+        
         tbs.add(fileToolBar);
         tbs.add(planBar);
         tbs.add(stepModeBar);

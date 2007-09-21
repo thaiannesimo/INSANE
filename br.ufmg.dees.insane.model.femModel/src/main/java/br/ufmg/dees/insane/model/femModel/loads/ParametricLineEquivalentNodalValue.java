@@ -35,47 +35,46 @@ import br.ufmg.dees.insane.util.IVector;
  * A classe to obtain Equivalent Nodal Values associated with the line distributed values
  * @author Marcelo Lucas & Samuel Penna & Roque Pitangueira
  * @version 1.0
- * @since September 2007, las modifies September 2007
+ * @since September 2007, last modifies September 2007
  *
  */public class ParametricLineEquivalentNodalValue extends ParametricEquivalentNodalValue{
 
-	public ParametricLineEquivalentNodalValue(Shape shape) {
-		this.geometricShape = shape.getLineShape();
-		this.stateVariableShape = shape;
-	}
+     public ParametricLineEquivalentNodalValue(Shape shape) {
+	 this.geometricShape = shape.getLineShape();
+     }
 
-	/** Return the transformation factor to the natural system and cartesian system.
-	 *  @param ip The IntegrationPoint that will be used for the calculation of transformation factor.
-	 *  @return double The transformation factor to the natural system and cartesian system.
-	 */
-	protected double getTransformationFactor(double[] naturalCoords){
+     /** Return the transformation factor to the natural system and cartesian system.
+      *  @param ip The IntegrationPoint that will be used for the calculation of transformation factor.
+      *  @return double The transformation factor to the natural system and cartesian system.
+      */
+     protected double getTransformationFactor(double[] naturalCoords){
 
-		PointLoad pf;
-		double delX, delY, delZ;
-		IMatrix aux;
-		IVector n = new IVector(this.elmLoad.getPointLoadsList().size());
-		IVector x = new IVector(this.elmLoad.getPointLoadsList().size());
-		IVector y = new IVector(this.elmLoad.getPointLoadsList().size());
-		IVector z = new IVector(this.elmLoad.getPointLoadsList().size());
+	 PointLoad pf;
+	 double delX, delY, delZ;
+	 IMatrix aux;
+	 IVector n = new IVector(this.elmLoad.getPointLoadsList().size());
+	 IVector x = new IVector(this.elmLoad.getPointLoadsList().size());
+	 IVector y = new IVector(this.elmLoad.getPointLoadsList().size());
+	 IVector z = new IVector(this.elmLoad.getPointLoadsList().size());
 
-		n.zero();
-		aux = (this.getGeometricShape()).getDerivedShapeFunction(naturalCoords, null);
-		aux.getRow(0,n);
-		ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
-		int i = 0;
-		while(pfs.hasNext())
-		{
-			pf = (PointLoad) pfs.next();
-			x.setElement(i, ((pf.getCoord()).x));
-			y.setElement(i, ((pf.getCoord()).y));
-			z.setElement(i, ((pf.getCoord()).z));
-			i++;
-		}
-		delX = (double) n.dot(x);//n x x
-		delY = (double) n.dot(y);//n x y
-		delZ = (double) n.dot(z);//n x z
+	 n.zero();
+	 aux = (this.getGeometricShape()).getDerivedShapeFunction(naturalCoords, null);
+	 aux.getRow(0,n);
+	 ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
+	 int i = 0;
+	 while(pfs.hasNext())
+	 {
+	     pf = (PointLoad) pfs.next();
+	     x.setElement(i, ((pf.getCoord()).x));
+	     y.setElement(i, ((pf.getCoord()).y));
+	     z.setElement(i, ((pf.getCoord()).z));
+	     i++;
+	 }
+	 delX = (double) n.dot(x);//n x x
+	 delY = (double) n.dot(y);//n x y
+	 delZ = (double) n.dot(z);//n x z
 
-		return (Math.sqrt((delX*delX)+(delY*delY)+(delZ*delZ)));
-	}
+	 return (Math.sqrt((delX*delX)+(delY*delY)+(delZ*delZ)));
+     }
 
-}
+ }

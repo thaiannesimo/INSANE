@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ElementCompleteStiffnessDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ElementMassMatrixDialog;
 
 

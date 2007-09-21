@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.IVector;
 public abstract class ParametricEquivalentNodalValue {
 
 	protected Shape geometricShape;
-	protected Shape stateVariableShape;
+	//protected Shape stateVariableShape;
 	protected ElementLoad elmLoad;
 
 	/**
@@ -54,7 +54,6 @@ public abstract class ParametricEquivalentNodalValue {
 		int nNos = this.elmLoad.getPointLoadsList().size();
 		double L;
 		IVector gs;
-		IVector svs;
 		int ngdl = this.elmLoad.getPointLoadsList().get(0).getSize();
 		IMatrix ftip = new IMatrix(nNos,ngdl);
 		ftip.setZero();
@@ -69,11 +68,10 @@ public abstract class ParametricEquivalentNodalValue {
 
 			L = this.getTransformationFactor(naturalCoords);
 			gs = (this.getGeometricShape()).getShapeFunction(naturalCoords,null);
-			svs = (this.getStateVariableShape()).getShapeFunction(naturalCoords,null);
 			for(int i = 0; i < ngdl; i++) // for all degrees of freedom (DOF)
 			{
 				IVector tNi = new IVector(nNos);//for each DOF, storages the values of  all point loads
-				IVector fti = new IVector(svs);//storage N into fti
+				IVector fti = new IVector(gs);//storage N into fti
 
 				ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
 				int k = 0;
@@ -132,18 +130,5 @@ public abstract class ParametricEquivalentNodalValue {
 		this.elmLoad = elmLoad;
 	}
 
-	/**
-	 * @return The State variable shape function.
-	 */
-	public Shape getStateVariableShape() {
-		return stateVariableShape;
-	}
-
-	/**
-	 * @param stateVariableShape The State variable shape function to set.
-	 */
-	public void setStateVariableShape(Shape stateVariableShape) {
-		this.stateVariableShape = stateVariableShape;
-	}
 
 }

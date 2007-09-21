@@ -134,6 +134,7 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.CowperThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.MZCThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.problemDriver.RMThinPlateSubstituteShearStrain;
@@ -515,6 +516,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 				else if (text.equals("GeometricallyNonLinear")) {
 					probDriver = new GeometricallyNonLinear();
+				}
+				else if (text.equals("Parametric")) {
+					probDriver = new Parametric();
 				}
 				else throw new Exception("Invalid ProblemDriver");
 				model.setProblemDriver(probDriver);

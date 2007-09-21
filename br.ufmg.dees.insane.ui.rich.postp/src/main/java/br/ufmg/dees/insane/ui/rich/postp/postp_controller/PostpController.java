@@ -153,7 +153,6 @@ public class PostpController implements Controller{
     public PostpController(ArrayList<HalfEdgeDataStructure> heModelList, IView vs){
         this.modelFemMesh = (HalfEdgeDataStructure)heModelList.get(0);
         this.modelGaussMesh = (HalfEdgeDataStructure)heModelList.get(1);
-        // this.modelFemMeshState = ((HalfEdgeModel)heModelList.get(0));
         this.edges = modelFemMesh.getEdgesList();
         this.vertices = modelFemMesh.getVerticesList();
         this.gaussVertex = modelGaussMesh.getVerticesList();
@@ -1337,6 +1336,11 @@ public class PostpController implements Controller{
                     nLFx = true;
                 }
             }
+            if(vertex.getValues().containsKey("Force-Dy")){
+                if(((Double)vertex.getValue("Force-Dy")) != 0.0){
+                    nLFy = true;
+                }
+            }
             if(vertex.getValues().containsKey("Load-Dy")){
                 if(((Double)vertex.getValue("Load-Dy")) != 0.0){
                     nLFy = true;
@@ -1382,6 +1386,13 @@ public class PostpController implements Controller{
                 }else if(((Double)vertex.getValue("Load-Dy")) < 0){
                     draw.setAngle(Math.PI);
                 }
+                
+                if(((Double)vertex.getValue("Force-Dy")) > 0){
+                    draw.setAngle(0);
+                }else if(((Double)vertex.getValue("Force-Dy")) < 0){
+                    draw.setAngle(Math.PI);
+                }
+                
                 nodalLoadsDraw.add(draw);
             }
 

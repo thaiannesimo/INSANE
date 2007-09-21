@@ -62,7 +62,7 @@ public class SolverClass implements Runnable{
 			p.getSolution().execute();
 
 		}catch (Exception e){
-			System.out.println("Thread error 2");
+			System.out.println("Thread error Solver Class"+" "+e.getMessage());
 		}
 	}
 

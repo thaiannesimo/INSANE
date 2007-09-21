@@ -17,50 +17,50 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 public abstract class HexahedralC0 extends ShapeC0 {
 
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getIntegrationPointsNaturalCoords()
-	 */
-	public IMatrix getIntegrationPointsNaturalCoords(){
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.shape.Shape#getIntegrationPointsNaturalCoords()
+     */
+    public IMatrix getIntegrationPointsNaturalCoords(){
 
-		IntegrationPoint ip = new GaussPoint();
-		IMatrix ipMatrix = new IMatrix(3,this.getIntegrationOrder()*this.getIntegrationOrder()*this.getIntegrationOrder());
-		int cont = 0;
-		for(int m = 0; m < (this.getIntegrationOrder()); m++)
+	IntegrationPoint ip = new GaussPoint();
+	IMatrix ipMatrix = new IMatrix(3,this.getIntegrationOrder()*this.getIntegrationOrder()*this.getIntegrationOrder());
+	int cont = 0;
+	for(int m = 0; m < (this.getIntegrationOrder()); m++)
+	{
+	    for(int q = 0; q < (this.getIntegrationOrder()); q++)
+	    {
+		for(int r = 0; r < (this.getIntegrationOrder()); r++)
 		{
-			for(int q = 0; q < (this.getIntegrationOrder()); q++)
-			{
-				for(int r = 0; r < (this.getIntegrationOrder()); r++)
-				{
-					ipMatrix.setElement(0, cont,ip.getCoord(this.getIntegrationOrder()-1, m));
-					ipMatrix.setElement(1, cont,ip.getCoord(this.getIntegrationOrder()-1, q));
-					ipMatrix.setElement(2, cont,ip.getCoord(this.getIntegrationOrder()-1, r));
-				}
-				cont++;
-			}
+		    ipMatrix.setElement(0, cont,ip.getCoord(this.getIntegrationOrder()-1, m));
+		    ipMatrix.setElement(1, cont,ip.getCoord(this.getIntegrationOrder()-1, q));
+		    ipMatrix.setElement(2, cont,ip.getCoord(this.getIntegrationOrder()-1, r));
+		    cont++;
 		}
-		return ipMatrix;
+	    }
 	}
+	return ipMatrix;
+    }
 
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.shape.Shape#getIntegrationPointsWeights()
-	 */
-	public IVector getIntegrationPointsWeights(){
-		IntegrationPoint ip = new GaussPoint();
-		IVector weight = new IVector(this.getIntegrationOrder()*this.getIntegrationOrder()*this.getIntegrationOrder());
-		int cont = 0;
-		for(int m = 0; m < (this.getIntegrationOrder()); m++)
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.shape.Shape#getIntegrationPointsWeights()
+     */
+    public IVector getIntegrationPointsWeights(){
+	IntegrationPoint ip = new GaussPoint();
+	IVector weight = new IVector(this.getIntegrationOrder()*this.getIntegrationOrder()*this.getIntegrationOrder());
+	int cont = 0;
+	for(int m = 0; m < (this.getIntegrationOrder()); m++)
+	{
+	    for(int q = 0; q < (this.getIntegrationOrder()); q++)
+	    {
+		for(int r = 0; r < (this.getIntegrationOrder()); r++)
 		{
-			for(int q = 0; q < (this.getIntegrationOrder()); q++)
-			{
-				for(int r = 0; r < (this.getIntegrationOrder()); r++)
-				{
-					weight.setElement(cont, ip.getWeight(this.getIntegrationOrder()-1, m)*ip.getWeight(this.getIntegrationOrder()-1, q)*ip.getWeight(this.getIntegrationOrder()-1, r));
-				}
-			}
-			cont++;
+		    weight.setElement(cont, ip.getWeight(this.getIntegrationOrder()-1, m)*ip.getWeight(this.getIntegrationOrder()-1, q)*ip.getWeight(this.getIntegrationOrder()-1, r));
+		    cont++;
 		}
-		return weight;
+	    }
 	}
+	return weight;
+    }
 
 }

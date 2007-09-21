@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.problemDriver.FrameProblemDriver;
+import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
@@ -96,7 +96,7 @@ public class MeshToFramedMdlCommand implements Command, Cloneable {
         	femModel = new FemModel();
         	femModel.setGlobalAnalysisModel(dlg.getAnalysisModel());
         	femModel.add(dlg.getAnalysisModel());
-        	femModel.setProblemDriver(new FrameProblemDriver());
+        	femModel.setProblemDriver(new Frame());
         	
         	
         	//..................................................................
