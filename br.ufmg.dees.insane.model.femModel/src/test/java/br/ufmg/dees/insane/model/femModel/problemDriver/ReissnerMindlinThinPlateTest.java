@@ -270,7 +270,7 @@ public class ReissnerMindlinThinPlateTest extends TestCase {
     	IMatrix C = pd.getC(tpe);
     	assertEquals(c,C);
     	*/
-    	assertEquals(0,0);
+    	//assertEquals(0,0);
     }
 
 }
