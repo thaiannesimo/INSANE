@@ -35,7 +35,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -68,7 +68,7 @@ public class ElementReducedForcesDialog {
 		execute();
 	}
 	
-	private void execute() throws DialogException {
+	private void execute() {
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		
 		//Stiffness Matrix
@@ -136,7 +136,7 @@ public class ElementReducedForcesDialog {
 		for(int k=0; k<1; k++)
 			colNames[k] = "Forces";
 		
-		NewMatrixViewTableDialog feRedVectorDlg = new NewMatrixViewTableDialog("f red", feReducedVectorField);
+		MatrixPanel feRedVectorDlg = new MatrixPanel("f red", feReducedVectorField);
 		HypothesisPanel f = new HypothesisPanel(feRedVectorDlg, "f red", "=");
 		dlg.addTab(elm.getLabel(), f);
     }

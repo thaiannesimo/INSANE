@@ -61,7 +61,17 @@ public class ElementsComposer implements Composable{
 				Node node = incid.next();
 				points.add(transform(node.getPoint()));
 			}
-			elements.add(new FaceDraw(points, element));
+			
+			FaceDraw draw = new FaceDraw(points, element);
+			draw.setBoundaryOn((((LearnViewState)this.view.getViewState())).getFaceViewState().isBoundaryOn());
+			draw.setFillOn((((LearnViewState)this.view.getViewState())).getFaceViewState().isFillOn());
+			draw.setFillType((((LearnViewState)this.view.getViewState())).getFaceViewState().getFillType());
+			draw.setIntensity((((LearnViewState)this.view.getViewState())).getFaceViewState().getIntensity());
+			draw.setLineWidth((((LearnViewState)this.view.getViewState())).getFaceViewState().getLineWidth());
+			draw.setFaceColor((((LearnViewState)this.view.getViewState())).getFaceViewState().getFaceColor());
+			draw.setFillColor((((LearnViewState)this.view.getViewState())).getFaceViewState().getFillColor());
+			
+			elements.add(draw);
 		}
 		
 	}
@@ -87,8 +97,7 @@ public class ElementsComposer implements Composable{
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> elms = elements.listIterator();
 		while(elms.hasNext()) {
-			FaceDraw ed = (FaceDraw)elms.next();
-			ed.setFaceColor(((LearnViewState)view.getViewState()).elementColor);
+			Draw ed = elms.next();
 			ed.draw(g);
 		}
 		

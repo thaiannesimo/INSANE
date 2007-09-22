@@ -33,7 +33,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -62,7 +62,7 @@ public class ModelReducedForcesDialog {
 		execute();
 	}
 	
-	private void execute() throws DialogException {
+	private void execute() {
 		
 		IVector fe = null;
 		try {
@@ -86,7 +86,7 @@ public class ModelReducedForcesDialog {
 		for(int k=0; k<1; k++)
 			colNames[k] = "Forces";
 		
-		NewMatrixViewTableDialog feVector = new NewMatrixViewTableDialog("f red", feField);
+		MatrixPanel feVector = new MatrixPanel("f red", feField);
 		
 		HypothesisPanel f = new HypothesisPanel(feVector, "f red", "=");
 		

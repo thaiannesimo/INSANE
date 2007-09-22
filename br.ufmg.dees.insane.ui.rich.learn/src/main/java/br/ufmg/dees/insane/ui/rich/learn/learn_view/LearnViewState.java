@@ -54,6 +54,7 @@ public class LearnViewState extends ViewState implements Serializable {
 	private ElementsViewState faceViewState = new ElementsViewState();
 	private NodesViewState nodesViewState = new NodesViewState();
 	private GaussViewState gaussViewState = new GaussViewState();
+	private EquationsViewState equationsViewState = new EquationsViewState();
 	
 	public Color pointColor = Color.RED;
 	public Color equationsColor = Color.white;
@@ -94,6 +95,14 @@ public class LearnViewState extends ViewState implements Serializable {
 
 	public void setGaussViewState(GaussViewState gaussViewState) {
 		this.gaussViewState = gaussViewState;
+	}
+
+	public EquationsViewState getEquationsViewState() {
+		return equationsViewState;
+	}
+
+	public void setEquationsViewState(EquationsViewState equationsViewState) {
+		this.equationsViewState = equationsViewState;
 	}
 
 //********************************************************************************************************

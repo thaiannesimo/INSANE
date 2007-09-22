@@ -34,7 +34,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -66,7 +66,7 @@ public class ElementDampingMatrixDialog {
 	}
 		
 	/** Execute method. */
-	public void execute() throws DialogException {
+	public void execute() {
 
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		
@@ -82,7 +82,7 @@ public class ElementDampingMatrixDialog {
 			}
 		}
 		
-		NewMatrixViewTableDialog dampingMatrixDlg = new NewMatrixViewTableDialog("B", dampingMatrixField);
+		MatrixPanel dampingMatrixDlg = new MatrixPanel("B", dampingMatrixField);
 		HypothesisPanel f = new HypothesisPanel(dampingMatrixDlg, "B", "=");
 		dlg.addTab(elm.getLabel(), f);
     }

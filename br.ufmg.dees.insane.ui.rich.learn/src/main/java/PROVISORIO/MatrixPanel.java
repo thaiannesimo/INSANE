@@ -40,7 +40,7 @@ import javax.swing.JPanel;
 * @since August 2007
 */
 
-public final class NewMatrixViewTableDialog {
+public final class MatrixPanel {
 	
 	private String title;
 	private Component[][] cells;
@@ -51,7 +51,7 @@ public final class NewMatrixViewTableDialog {
 	 * @param title   a dialog title.
 	 * @see javax.swing
 	 */
-	public NewMatrixViewTableDialog(String title, Component[][] cells) {
+	public MatrixPanel(String title, Component[][] cells) {
 		this.title = title;
 		this.cells = cells;
 		}//End of OutputTableDialog
@@ -67,19 +67,29 @@ public final class NewMatrixViewTableDialog {
 		
 		for(int i=0; i < cells.length; i++){
 			for(int j=0; j < cells[0].length; j++){
-				cons.gridy = i;   
+				cons.gridy = i+1;   
 		        cons.gridx = j+1;  
 				cells[i][j].setPreferredSize(new Dimension(110,25));
 				tablePane.add(cells[i][j], cons);
 			}
 		}
 		
-		ImageIcon tmpImgEsquerdaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveEsquerda.gif"));
-		ImageIcon imgEsquerda = new ImageIcon(tmpImgEsquerdaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
-		
-		ImageIcon tmpImgDireitaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveDireita.gif"));
-		ImageIcon imgDireita = new ImageIcon(tmpImgDireitaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
-		
+		//Verify if it's a Matrix or a Vector and creates it's image
+		ImageIcon imgEsquerda;
+		ImageIcon imgDireita;
+		if(cells[0].length>1){
+			ImageIcon tmpImgEsquerdaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ColcheteEsquerda.png"));
+			imgEsquerda = new ImageIcon(tmpImgEsquerdaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
+			
+			ImageIcon tmpImgDireitaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ColcheteDireita.png"));
+			imgDireita = new ImageIcon(tmpImgDireitaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
+		} else {
+			ImageIcon tmpImgEsquerdaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveEsquerda.png"));
+			imgEsquerda = new ImageIcon(tmpImgEsquerdaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
+			
+			ImageIcon tmpImgDireitaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveDireita.png"));
+			imgDireita = new ImageIcon(tmpImgDireitaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
+		}
 		
 		cons.fill = GridBagConstraints.VERTICAL;
 		cons.gridheight = GridBagConstraints.REMAINDER;

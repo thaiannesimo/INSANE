@@ -30,6 +30,8 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 //********************************************************************************************************
@@ -59,12 +61,16 @@ public class EquationsCommand implements Command, Cloneable {
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
     	
+    	setVisibleComposers();
+    	
     	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
     	
     	parent.clearWestToolBarList();
     	parent.setWestToolBarList(parent.getToolBarEquations());
     	parent.updateOwner();
+    	parent.getView().getController().compose();
+		parent.getView().getDrawingArea().repaint();
     	
     	((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
@@ -94,7 +100,12 @@ public class EquationsCommand implements Command, Cloneable {
         catch (CloneNotSupportedException e) {
             throw new Error("Clonning ERROR - This should never happen!");
         }
-    }    
+    }
+	
+	public void setVisibleComposers(){
+		((LearnController)parent.getView().getController()).setDefault();
+		((LearnController)parent.getView().getController()).getComposer(EquationsComposer.EQUATIONS_COMPOSER).setIsOn(true);
+	}
 
 //********************************************************************************************************
 }

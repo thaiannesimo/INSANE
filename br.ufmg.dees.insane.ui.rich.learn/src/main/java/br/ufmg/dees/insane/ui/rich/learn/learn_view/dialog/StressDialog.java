@@ -37,7 +37,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -74,7 +74,7 @@ public class StressDialog {
 //*****************************************************************************
 	
 	/** Execute method. */
-	public void execute() throws DialogException {
+	public void execute() {
 		
 		dialog.removeAllTabs();
 		
@@ -140,10 +140,10 @@ public class StressDialog {
 				}
 			}
 
-			NewMatrixViewTableDialog DMatrixDlg = new NewMatrixViewTableDialog("D Matrix", dField );
-			NewMatrixViewTableDialog StressDlg = new NewMatrixViewTableDialog("Stress", stressField);
-			NewMatrixViewTableDialog displacementsDlg = new NewMatrixViewTableDialog("d", displacementField);
-			NewMatrixViewTableDialog BMatrixDlg = new NewMatrixViewTableDialog("B", bField);
+			MatrixPanel DMatrixDlg = new MatrixPanel("D Matrix", dField );
+			MatrixPanel StressDlg = new MatrixPanel("Stress", stressField);
+			MatrixPanel displacementsDlg = new MatrixPanel("d", displacementField);
+			MatrixPanel BMatrixDlg = new MatrixPanel("B", bField);
 			
 			HypothesisPanel f = new HypothesisPanel(StressDlg, "\u03c3", "=", DMatrixDlg, "D", "*", BMatrixDlg, "B", "*", displacementsDlg, "d");
 			dialog.addTab(elm.getLabel()+"->"+deg.getLabel(), f);

@@ -29,9 +29,9 @@ public class HypothesisPanel extends JPanel {
 	private JPanel panelOperator2;
 	private JPanel panelOperator3;
 	
-	public HypothesisPanel(NewMatrixViewTableDialog dlg1 ,String dlgName1, String operator1,
-			   NewMatrixViewTableDialog dlg2, String dlgName2, String operator2,
-			   NewMatrixViewTableDialog dlg3, String dlgName3){
+	public HypothesisPanel(MatrixPanel dlg1 ,String dlgName1, String operator1,
+			   MatrixPanel dlg2, String dlgName2, String operator2,
+			   MatrixPanel dlg3, String dlgName3){
 
 		//Creates a panel1 with dlg1
 		panel1 = mountPanel(dlg1, dlgName1);
@@ -58,7 +58,7 @@ public class HypothesisPanel extends JPanel {
 		setFinalPanel(panelCentral2);
 	}
 	
-	public HypothesisPanel(NewMatrixViewTableDialog dlg1, String dlgName1, String operator1){
+	public HypothesisPanel(MatrixPanel dlg1, String dlgName1, String operator1){
 		
 		//Creates a panel1 with dlg1
 		panel1 = mountPanel(dlg1, dlgName1);
@@ -76,10 +76,10 @@ public class HypothesisPanel extends JPanel {
 		setFinalPanel(panelCentral1);
 	}
 	
-	public HypothesisPanel(NewMatrixViewTableDialog dlg1, String dlgName1, String operator1,
-					       NewMatrixViewTableDialog dlg2, String dlgName2, String operator2,
-					       NewMatrixViewTableDialog dlg3, String dlgName3, String operator3,
-					       NewMatrixViewTableDialog dlg4, String dlgName4){
+	public HypothesisPanel(MatrixPanel dlg1, String dlgName1, String operator1,
+					       MatrixPanel dlg2, String dlgName2, String operator2,
+					       MatrixPanel dlg3, String dlgName3, String operator3,
+					       MatrixPanel dlg4, String dlgName4){
 
 		//Creates a panel1 with dlg1
 		panel1 = mountPanel(dlg1, dlgName1);
@@ -115,12 +115,8 @@ public class HypothesisPanel extends JPanel {
 		setFinalPanel(panelCentral3);
 	}
   
-  	private JPanel mountPanel(NewMatrixViewTableDialog dlg, String name){
+  	private JPanel mountPanel(MatrixPanel dlg, String name){
   		JPanel panel = new JPanel();
-  		//Border titled = BorderFactory.createEtchedBorder();
-  		//Border etched = BorderFactory.createEtchedBorder();
-		//titled = BorderFactory.createTitledBorder(etched, name);
-		//panel.setBorder(titled);
 		panel.setLayout(new BorderLayout());	
 		JPanel spane = new JPanel();
 		spane.setLayout(new BorderLayout());	
@@ -151,8 +147,6 @@ public class HypothesisPanel extends JPanel {
   	
   	private void setFinalPanel(JPanel panelCentral){
   		JScrollPane pane = new JScrollPane(panelCentral);
-  		//pane.setPreferredSize(new Dimension(900, 350));
-  		//pane.setMaximumSize(new Dimension(900, 350));
   	 	pane.createHorizontalScrollBar();
   	 	pane.createVerticalScrollBar();
   	 	pane.revalidate();
@@ -160,8 +154,6 @@ public class HypothesisPanel extends JPanel {
   		
   		setLayout(new BorderLayout());
   		add(pane, BorderLayout.CENTER);
-  		//setPreferredSize(new Dimension(900, 350));
-  		//setMaximumSize(new Dimension(900, 350));
   	}
 }
 

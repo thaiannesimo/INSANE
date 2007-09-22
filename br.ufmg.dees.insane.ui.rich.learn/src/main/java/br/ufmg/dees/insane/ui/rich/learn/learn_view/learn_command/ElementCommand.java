@@ -30,6 +30,8 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.GaussComposer;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 //********************************************************************************************************
@@ -59,6 +61,8 @@ public class ElementCommand implements Command, Cloneable {
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
     	
+    	setVisibleComposers();
+    	
     	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
     	
@@ -68,7 +72,8 @@ public class ElementCommand implements Command, Cloneable {
     	parent.setWestToolBarList(parent.getToolBarStressXStrain());
     	parent.setWestToolBarList(parent.getToolBarElementEquilibrium());
     	parent.updateOwner();
-    	
+    	parent.getView().getController().compose();
+		parent.getView().getDrawingArea().repaint();
     	((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
 
@@ -97,7 +102,12 @@ public class ElementCommand implements Command, Cloneable {
         catch (CloneNotSupportedException e) {
             throw new Error("Clonning ERROR - This should never happen!");
         }
-    }    
+    }
+	
+	public void setVisibleComposers(){
+		((LearnController)parent.getView().getController()).setDefault();
+		((LearnController)parent.getView().getController()).getComposer(GaussComposer.GAUSS_COMPOSER).setIsOn(true);
+	}
 
 //********************************************************************************************************
 }

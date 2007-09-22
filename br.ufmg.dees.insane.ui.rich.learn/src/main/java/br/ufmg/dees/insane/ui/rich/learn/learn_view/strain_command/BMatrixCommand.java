@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.BMatrixDialog;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ErrorDialog;
 
 /**
  *
@@ -62,8 +63,13 @@ public class BMatrixCommand implements Command {
     	if ( gPoints.size() > 0 ) {
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
-			BMatrixDialog dlg = new BMatrixDialog(parent);
-			dlg.showDialog();
+			try{
+				BMatrixDialog dlg = new BMatrixDialog(parent);
+				dlg.showDialog();
+			} catch (OutOfMemoryError e) {
+				ErrorDialog dlg = new ErrorDialog();
+				dlg.execute();
+			}
 		}
 		else{
 			parent.getView().getController().compose();

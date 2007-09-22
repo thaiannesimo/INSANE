@@ -33,7 +33,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -62,7 +62,7 @@ public class ModelCompleteNodalForcesDialog {
 		execute();
 	}
 	
-	private void execute() throws DialogException {
+	private void execute() {
 		
 		IVector p = null;
 		try {
@@ -85,7 +85,7 @@ public class ModelCompleteNodalForcesDialog {
 		for(int k=0; k<1; k++)
 			colNames[k] = "Forces";
 		
-		NewMatrixViewTableDialog feVector = new NewMatrixViewTableDialog("p", feField);
+		MatrixPanel feVector = new MatrixPanel("p", feField);
 		
 		HypothesisPanel f = new HypothesisPanel(feVector, "p", "=");
 		

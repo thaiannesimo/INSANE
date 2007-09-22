@@ -29,8 +29,6 @@ import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 /**
@@ -50,10 +48,6 @@ public class SetElementReducedForcesCommand implements Command{
 
 	/** Execute method. */
 	public void execute() {
-		((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
-		EquationsComposer equationsComposer = new EquationsComposer(parent.getView(),parent.getAssembler());
-		((LearnController)parent.getView().getController()).addComposer(equationsComposer);
-		
 		parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		parent.getView().getController().unSelectAll();
 		parent.getView().getDrawingArea().setRightClickedCommand(new ElementReducedForcesCommand(parent));

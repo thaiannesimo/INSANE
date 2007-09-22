@@ -64,13 +64,10 @@ public class LearnController implements Controller{
 	private ArrayList<Object> selections = new ArrayList<Object>();
 	
 	private Vertex barycenter; 
-	//private InternalInterfaceLearn intFrame;
-	//private GeometricTransformation geoTransform;
 
 //********************************************************************************************************
 	
 	public LearnController() {
-		//this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
 	
 //********************************************************************************************************
@@ -79,7 +76,6 @@ public class LearnController implements Controller{
 		this.view = view;
 		this.assembler = assembler;
 		this.assembler.init();
-		//this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 		computeBarycenter();
 	}
 	
@@ -87,9 +83,32 @@ public class LearnController implements Controller{
 	
 	public LearnController(IView view) {
 		this.view = view;
-		//this.geoTransform = (((LearnViewState)this.view.getViewState()).getGeoTransformViewState()).getGeoTransform();
 	}
-
+	
+	public void setDefault() {
+		this.clearComposers();
+		
+		RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,this.assembler);
+		restraintsComposer.setIsOn(true);
+		this.addComposer(restraintsComposer);
+		
+		ElementsComposer elementsComposer = new ElementsComposer(this.view,this.assembler);
+		elementsComposer.setIsOn(true);
+		this.addComposer(elementsComposer);
+		
+		NodesComposer nodesComposer = new NodesComposer(this.view,this.assembler);
+		nodesComposer.setIsOn(true);
+		this.addComposer(nodesComposer);
+		
+		GaussComposer gaussComposer = new GaussComposer(this.view,this.assembler);
+		gaussComposer.setIsOn(false);
+		this.addComposer(gaussComposer);
+		
+		EquationsComposer equationsComposer = new EquationsComposer(this.view,this.assembler);
+		equationsComposer.setIsOn(false);
+		this.addComposer(equationsComposer);
+	}
+	
 //********************************************************************************************************
 
 	public Vertex computeBarycenter(){
@@ -110,8 +129,6 @@ public class LearnController implements Controller{
 //********************************************************************************************************
 	
 	public void add(Object arg0) {
-		// TODO Auto-generated method stub
-
 	}
 
 //********************************************************************************************************
@@ -220,6 +237,7 @@ public class LearnController implements Controller{
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
 	public ArrayList<Object> getSelection() {
 		return this.selections;
 	}
@@ -297,13 +315,10 @@ public class LearnController implements Controller{
 
 	}
 	
-	public ArrayList<Composable> getComposers() {
-		return composers;
-	}
 //********************************************************************************************************
 	
-	public void setComposers(ArrayList<Composable> composers) {
-		this.composers = composers;
+	public void clearComposers(){
+		this.composers.clear();
 	}
 	
 //********************************************************************************************************

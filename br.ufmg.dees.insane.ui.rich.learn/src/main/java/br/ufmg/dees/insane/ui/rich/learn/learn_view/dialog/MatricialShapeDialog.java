@@ -38,7 +38,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -74,7 +74,7 @@ public class MatricialShapeDialog {
 		execute();
     }
 	
-	private void execute() throws DialogException {
+	private void execute() {
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
 		ArrayList<Element> sel = ((LearnController) parent.getView().getController()).getElementsSelection();
@@ -109,7 +109,7 @@ public class MatricialShapeDialog {
 					}
 				}
 				
-				NewMatrixViewTableDialog NMatrixDlg = new NewMatrixViewTableDialog("N", nMatrix);
+				MatrixPanel NMatrixDlg = new MatrixPanel("N", nMatrix);
 				HypothesisPanel f = new HypothesisPanel(NMatrixDlg, "N", "=");
 				dlg.addTab(bundle.getString("uiElement")+" "+elm.getLabel()+" -> "+deg.getLabel(), f);
 			}

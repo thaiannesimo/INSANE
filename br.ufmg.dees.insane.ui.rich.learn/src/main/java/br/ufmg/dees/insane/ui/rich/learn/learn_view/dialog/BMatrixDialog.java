@@ -37,7 +37,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -58,7 +58,7 @@ public class BMatrixDialog {
 	
 	private static final long serialVersionUID = 1L;
 	private InternalInterfaceLearn parent;
-	TabbedDialog dlg = new TabbedDialog();
+	private TabbedDialog dlg = new TabbedDialog();
 	
 	/**
 	 * Constructor method, calling super with the especific title.
@@ -72,7 +72,7 @@ public class BMatrixDialog {
 	}
 		
 	/** Execute method. */
-	public void execute() throws DialogException {
+	public void execute() {
 		
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		ArrayList<Degeneration> ip = elm.getDegenerations();
@@ -106,7 +106,7 @@ public class BMatrixDialog {
 				}
 			}
 			
-			NewMatrixViewTableDialog BMatrixDlg = new NewMatrixViewTableDialog("B", bMatrix);
+			MatrixPanel BMatrixDlg = new MatrixPanel("B", bMatrix);
 			
 			HypothesisPanel f = new HypothesisPanel(BMatrixDlg, "B", "=");
 			dlg.addTab(elm.getLabel()+"->"+deg.getLabel(), f);

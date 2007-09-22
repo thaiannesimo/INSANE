@@ -35,7 +35,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -68,7 +68,7 @@ public class ElementCompleteStiffnessDialog {
 		execute();
 	}
 	
-	private void execute() throws DialogException {
+	private void execute() {
 
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		
@@ -103,7 +103,7 @@ public class ElementCompleteStiffnessDialog {
 			}
 		}
 		
-		NewMatrixViewTableDialog kMatrixDlg = new NewMatrixViewTableDialog("k", kMatrixField);
+		MatrixPanel kMatrixDlg = new MatrixPanel("k", kMatrixField);
 		HypothesisPanel f = new HypothesisPanel(kMatrixDlg, "k", "=");
 		dlg.addTab(elm.getLabel(), f);
     }

@@ -12,7 +12,7 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.PointDraw;
+import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -51,7 +51,22 @@ public class NodesComposer implements Composable{
 		Iterator<Node> it = assembler.getModel().getNodesList().iterator();
 		while(it.hasNext()){
 			node = it.next();
-			nodes.add(new PointDraw(transform(node.getPoint()), node));	
+			
+			MarkDraw draw = new MarkDraw();
+			draw.setRepresents(node);
+			draw.setLocation(transform(node.getPoint()));
+			draw.setSize((((LearnViewState)this.view.getViewState())).getNodesViewState().getNodeSize());
+			draw.setMarkColor((((LearnViewState)this.view.getViewState())).getNodesViewState().getMarkColor());
+			draw.setType((((LearnViewState)this.view.getViewState())).getNodesViewState().getMarkType());
+			draw.setLabelOn((((LearnViewState)this.view.getViewState())).getNodesViewState().isLabelOn());
+			draw.setLabelPlace((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelPlace());
+			draw.setLabelSize((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelSize());
+			draw.setLabelStyle((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelStyle());
+			draw.setLabelFont((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelFont());
+			draw.setLabelColor((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelColor());
+			draw.setLabel(node.getLabel());
+			
+			nodes.add(draw);	
 		}
 	}
 	
@@ -78,7 +93,6 @@ public class NodesComposer implements Composable{
 		ListIterator<Draw> pts = nodes.listIterator();
 		while(pts.hasNext()) {
 			Draw pd = pts.next();
-			pd.setScale(((LearnViewState)view.getViewState()).nodeSize);
 			pd.draw(g);
 		}
 		

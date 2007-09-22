@@ -48,8 +48,11 @@ public class ErrorDialog {
 		
 	/** Execute method. */
 	public void execute() {
-		JOptionPane dlg = new JOptionPane("It's not possible to display this matrix.", JOptionPane.ERROR_MESSAGE);
-		dlg.setVisible(true);
+		JOptionPane.showMessageDialog(null,
+				"It's not possible to display this matrix.\n" +
+				"Try to generate report.", 
+				"Out Of Memory Error", 
+				JOptionPane.ERROR_MESSAGE);
     }
 	
 }

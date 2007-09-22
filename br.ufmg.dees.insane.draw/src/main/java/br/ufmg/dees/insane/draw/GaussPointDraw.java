@@ -26,6 +26,8 @@
 package br.ufmg.dees.insane.draw;
 
 import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -37,8 +39,17 @@ import java.util.Vector;
  * @since July 2005
  */
 public class GaussPointDraw extends Draw{
-    private Object owner;
-
+	
+    private Object	owner;
+    private boolean labelOn = false;
+	private String 	label;
+	private byte 	labelPlace;
+	private int 	labelSize;
+	private byte  	labelStyle;
+	private String 	labelFont;
+	private Color 	labelColor = Color.RED;
+	private Color 	gaussColor = Color.RED;
+	
 //*****************************************************************************
 	
     public GaussPointDraw() {
@@ -91,11 +102,35 @@ public class GaussPointDraw extends Draw{
         int H = (int)(height * scale); 
         
         g2.fill(new Ellipse2D.Double((x - W/2), (y - H/2), W, H));
-        if (!this.getLabel().equals("")) {
-            g2.drawString(this.getLabel(), (x + W), (y - H));
-        }
         
-        Color currentColor = g2.getColor();
+        //drawing the label
+		if(this.labelOn){
+			g2.setColor(labelColor);
+			g2.setFont(new Font(this.labelFont, this.labelStyle, this.labelSize));
+			FontMetrics metrics = g2.getFontMetrics();
+			int txtWidth = metrics.stringWidth(this.label);
+			int txtHeight = metrics.getHeight();
+			switch (this.labelPlace){
+			case 1:{
+				g2.drawString(label, x+txtWidth/2, y-3*height);
+				break;
+			}
+			case 2:{
+				g2.drawString(label, x-txtWidth/2, y+height+txtHeight);
+				break;
+			}
+			case 3:{
+				g2.drawString(label, x+width, y);
+				break;
+			}
+			case 4:{
+				g2.drawString(label, x-width-txtWidth, y);
+				break;
+			}
+			}
+		}
+        
+        Color currentColor = this.getGaussColor();
         
         if (isSelected()) {
             g2.setColor(new Color(255, 0, 0));
@@ -139,5 +174,69 @@ public class GaussPointDraw extends Draw{
     public void setOwner(Object owner) {
         this.owner = owner;
     }
+
+	public boolean isLabelOn() {
+		return labelOn;
+	}
+
+	public void setLabelOn(boolean labelOn) {
+		this.labelOn = labelOn;
+	}
+
+	public String getLabel() {
+		return label;
+	}
+
+	public void setLabel(String label) {
+		this.label = label;
+	}
+
+	public byte getLabelPlace() {
+		return labelPlace;
+	}
+
+	public void setLabelPlace(byte labelPlace) {
+		this.labelPlace = labelPlace;
+	}
+
+	public int getLabelSize() {
+		return labelSize;
+	}
+
+	public void setLabelSize(int labelSize) {
+		this.labelSize = labelSize;
+	}
+
+	public byte getLabelStyle() {
+		return labelStyle;
+	}
+
+	public void setLabelStyle(byte labelStyle) {
+		this.labelStyle = labelStyle;
+	}
+
+	public String getLabelFont() {
+		return labelFont;
+	}
+
+	public void setLabelFont(String labelFont) {
+		this.labelFont = labelFont;
+	}
+
+	public Color getLabelColor() {
+		return labelColor;
+	}
+
+	public void setLabelColor(Color labelColor) {
+		this.labelColor = labelColor;
+	}
+
+	public Color getGaussColor() {
+		return gaussColor;
+	}
+
+	public void setGaussColor(Color gaussColor) {
+		this.gaussColor = gaussColor;
+	}
 }
 

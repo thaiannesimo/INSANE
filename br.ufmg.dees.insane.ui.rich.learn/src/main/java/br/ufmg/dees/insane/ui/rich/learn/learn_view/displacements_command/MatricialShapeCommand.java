@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ErrorDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.MatricialShapeDialog;
 
 //********************************************************************************************************
@@ -69,18 +70,20 @@ public class MatricialShapeCommand implements Command {
 		if ( gPoints.size() > 0 ) {
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
-			MatricialShapeDialog dlg = new MatricialShapeDialog(parent);
-	        dlg.showDialog();
-	        ((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
+			try{
+				MatricialShapeDialog dlg = new MatricialShapeDialog(parent);
+		        dlg.showDialog();
+			} catch (OutOfMemoryError e) {
+				ErrorDialog dlg = new ErrorDialog();
+				dlg.execute();
+			}
 		}
 		else{
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
 			((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoSelectedElements"));
-			((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
-			return;
 		}
-		
+		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
 
 //********************************************************************************************************

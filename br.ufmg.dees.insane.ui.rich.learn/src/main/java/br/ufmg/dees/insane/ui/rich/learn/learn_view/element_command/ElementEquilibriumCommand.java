@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ElementEquilibriumDialog;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ErrorDialog;
 
 /**
  *
@@ -63,9 +64,14 @@ public class ElementEquilibriumCommand implements Command {
     	if ( gPoints.size() > 0 ) {
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
-			ElementEquilibriumDialog dlg = new ElementEquilibriumDialog(parent);
-			dlg.showDialog();
-		}
+			try{
+				ElementEquilibriumDialog dlg = new ElementEquilibriumDialog(parent);
+				dlg.showDialog();
+			} catch (OutOfMemoryError e) {
+				ErrorDialog dlg = new ErrorDialog();
+				dlg.execute();
+			}
+    	}
 		else{
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();

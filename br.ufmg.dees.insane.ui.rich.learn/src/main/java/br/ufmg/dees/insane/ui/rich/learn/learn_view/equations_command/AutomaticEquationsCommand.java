@@ -65,9 +65,6 @@ public class AutomaticEquationsCommand implements Command {
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
-		((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
-		EquationsComposer equationsComposer = new EquationsComposer(parent.getView(),parent.getAssembler());
-		((LearnController)parent.getView().getController()).addComposer(equationsComposer);
 		parent.getAssembler().numberEquations();
 		parent.getView().getController().selectAll();
 		parent.getView().getController().compose();

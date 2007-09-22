@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 /**
@@ -53,6 +54,9 @@ public class SolutionCommand implements Command {
 	/** Execute method. */
     public void execute() {
     	((InsaneInterface)parent.getOwner()).getStatusBar().addText("Processing... please wait.");
+    	
+    	setVisibleComposers();
+    	
     	long startTime = System.currentTimeMillis();
     	sol.execute();
     	long endTime = System.currentTimeMillis();
@@ -67,6 +71,8 @@ public class SolutionCommand implements Command {
     	parent.setWestToolBarList(parent.getToolBarModelSolution());
     	
     	parent.updateOwner();
+    	parent.getView().getController().compose();
+		parent.getView().getDrawingArea().repaint();
 	}
     
 //*****************************************************************************
@@ -89,6 +95,10 @@ public class SolutionCommand implements Command {
 
 	public void setSolution(SteadyState sol) {
 		this.sol = sol;
+	}
+	
+	public void setVisibleComposers(){
+		((LearnController)parent.getView().getController()).setDefault();
 	}
 	
 //*****************************************************************************

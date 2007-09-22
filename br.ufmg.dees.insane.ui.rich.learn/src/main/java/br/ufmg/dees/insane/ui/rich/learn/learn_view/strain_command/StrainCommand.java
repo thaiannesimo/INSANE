@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ErrorDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.StrainDialog;
 
 /**
@@ -63,8 +64,13 @@ public class StrainCommand implements Command {
     	if ( gPoints.size() > 0 ) {
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
-			StrainDialog dlg = new StrainDialog(parent);
-			dlg.showDialog();
+			try{
+				StrainDialog dlg = new StrainDialog(parent);
+				dlg.showDialog();
+			} catch (OutOfMemoryError e) {
+				ErrorDialog dlg = new ErrorDialog();
+				dlg.execute();
+			}
 		}
 		else{
 			parent.getView().getController().compose();

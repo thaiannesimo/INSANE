@@ -25,10 +25,8 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.model_command;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.GaussComposer;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ErrorDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ModelReducedForcesDialog;
 
 /**
@@ -51,13 +49,15 @@ public class ModelReducedForcesCommand implements Command {
 	
 	/** Execute method. */
     public void execute() {
-    	((LearnController)parent.getView().getController()).removeComposer(EquationsComposer.EQUATIONS_COMPOSER);
-		((LearnController)parent.getView().getController()).removeComposer(GaussComposer.GAUSS_COMPOSER);
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();
-    	
-		ModelReducedForcesDialog dlg = new ModelReducedForcesDialog(parent);
-		dlg.showDialog();
+		try{
+			ModelReducedForcesDialog dlg = new ModelReducedForcesDialog(parent);
+			dlg.showDialog();
+		} catch (OutOfMemoryError e) {
+			ErrorDialog dlg = new ErrorDialog();
+			dlg.execute();
+		}
 	}
     
 //*****************************************************************************

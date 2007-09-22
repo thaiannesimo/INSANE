@@ -64,7 +64,19 @@ public class GaussComposer implements Composable {
 				IMatrix N = el.getAnalysisModel().getGeometricOperator(shape);
 				IVector ipCoords = N.mul(coordsVector);
 				IPoint3d po = new IPoint3d(ipCoords.toDoubleArray());
-			    gaussMarks.add(new GaussPointDraw(transform(po), ip, el));
+				
+				GaussPointDraw draw = new GaussPointDraw(transform(po), ip, el);
+				draw.setGaussColor((((LearnViewState)this.view.getViewState())).getGaussViewState().getGaussColor());
+				draw.setLabel(ip.getLabel());
+				draw.setSize((((LearnViewState)this.view.getViewState())).getGaussViewState().getGaussSize());
+				draw.setLabelOn((((LearnViewState)this.view.getViewState())).getGaussViewState().isLabelOn());
+				draw.setLabelPlace((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelPlace());
+				draw.setLabelSize((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelSize());
+				draw.setLabelStyle((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelStyle());
+				draw.setLabelFont((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelFont());
+				draw.setLabelColor((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelColor());
+				
+			    gaussMarks.add(draw);
 			}
 		}	
 	}

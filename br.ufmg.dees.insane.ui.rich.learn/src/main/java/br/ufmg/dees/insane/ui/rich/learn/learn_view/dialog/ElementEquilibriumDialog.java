@@ -36,7 +36,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -71,7 +71,7 @@ public class ElementEquilibriumDialog {
 //*****************************************************************************
 	
 	/** Execute method. */
-	public void execute() throws DialogException {
+	public void execute() {
 		
 		dialog.removeAllTabs();
 		
@@ -156,10 +156,10 @@ public class ElementEquilibriumDialog {
 			pField[i][0].setEditable(false);
 		}
 		
-		NewMatrixViewTableDialog dlgK = new NewMatrixViewTableDialog("Element Global Stiffness Matrix", kField);
-		NewMatrixViewTableDialog dlgF = new NewMatrixViewTableDialog("Element Global Forces Vector", feField);
-		NewMatrixViewTableDialog dlgD = new NewMatrixViewTableDialog("Nodal Displacements", displacementField);
-		NewMatrixViewTableDialog dlgP = new NewMatrixViewTableDialog("End Forces Vector", pField);
+		MatrixPanel dlgK = new MatrixPanel("Element Global Stiffness Matrix", kField);
+		MatrixPanel dlgF = new MatrixPanel("Element Global Forces Vector", feField);
+		MatrixPanel dlgD = new MatrixPanel("Nodal Displacements", displacementField);
+		MatrixPanel dlgP = new MatrixPanel("End Forces Vector", pField);
 		
 		HypothesisPanel f = new HypothesisPanel(dlgP, "p", "=", dlgK, "k", "*", dlgD, "d", "-", dlgF, "fe");
 		dialog.addTab(elm.getLabel(), f);

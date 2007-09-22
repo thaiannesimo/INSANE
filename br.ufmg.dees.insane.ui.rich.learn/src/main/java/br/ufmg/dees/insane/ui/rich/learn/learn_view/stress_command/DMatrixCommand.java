@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.DMatrixDialog;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ErrorDialog;
 
 /**
  *
@@ -64,8 +65,13 @@ public class DMatrixCommand implements Command {
     	if ( gPoints.size() > 0 ) {
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
-			DMatrixDialog dlg = new DMatrixDialog(parent);
-			dlg.showDialog();
+			try{
+				DMatrixDialog dlg = new DMatrixDialog(parent);
+				dlg.showDialog();
+			} catch (OutOfMemoryError e) {
+				ErrorDialog dlg = new ErrorDialog();
+				dlg.execute();
+			}
 		}
 		else{
 			parent.getView().getController().compose();

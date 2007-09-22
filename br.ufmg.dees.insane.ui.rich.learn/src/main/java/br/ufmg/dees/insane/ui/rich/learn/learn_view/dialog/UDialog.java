@@ -37,7 +37,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -74,7 +74,7 @@ public class UDialog{
 //*****************************************************************************
 	
 	/** Execute method. */
-	private void execute() throws DialogException {
+	private void execute() {
 		
 		dialog.removeAllTabs();
         
@@ -128,9 +128,9 @@ public class UDialog{
 				}
 			}
 			
-			NewMatrixViewTableDialog shapeMatrixDlg = new NewMatrixViewTableDialog("Shape Matrix", nField );
-			NewMatrixViewTableDialog displacementsDlg = new NewMatrixViewTableDialog("Displacements", displacementField);
-			NewMatrixViewTableDialog UDlg = new NewMatrixViewTableDialog("U", uField);
+			MatrixPanel shapeMatrixDlg = new MatrixPanel("Shape Matrix", nField );
+			MatrixPanel displacementsDlg = new MatrixPanel("Displacements", displacementField);
+			MatrixPanel UDlg = new MatrixPanel("U", uField);
 			
 			HypothesisPanel f = new HypothesisPanel(UDlg, "u", "=", shapeMatrixDlg, "N", "*", displacementsDlg, "d");
 			

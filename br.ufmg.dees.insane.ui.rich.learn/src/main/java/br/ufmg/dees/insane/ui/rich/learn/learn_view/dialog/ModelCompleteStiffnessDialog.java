@@ -33,7 +33,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 public class ModelCompleteStiffnessDialog {
 
 	private InternalInterfaceLearn parent;
-	TabbedDialog dlg = new TabbedDialog();
+	private TabbedDialog dlg = new TabbedDialog();
 	
 	public ModelCompleteStiffnessDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
@@ -55,7 +55,7 @@ public class ModelCompleteStiffnessDialog {
 	}
 	
 	/** Execute method. */
-	public void execute() throws DialogException {
+	public void execute() {
 		
 		//Stiffness Matrix
 		IMatrix kredMatrix = null;
@@ -76,7 +76,7 @@ public class ModelCompleteStiffnessDialog {
 			}
 		}
 		
-		NewMatrixViewTableDialog kredMatrixDlg = new NewMatrixViewTableDialog("K", kredMatrixField);
+		MatrixPanel kredMatrixDlg = new MatrixPanel("K", kredMatrixField);
 		HypothesisPanel f = new HypothesisPanel(kredMatrixDlg, "K", "=");
 		dlg.addTab("Model", f);
 	}

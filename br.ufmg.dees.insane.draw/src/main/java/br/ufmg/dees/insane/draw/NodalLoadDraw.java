@@ -24,6 +24,9 @@ package br.ufmg.dees.insane.draw;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Polygon;
@@ -42,6 +45,15 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @since April 2004
  */
 public abstract class NodalLoadDraw extends Draw{
+
+	protected boolean 	labelOn = false;
+	protected String 	label;
+	protected byte 		labelPlace;
+	protected int 		labelSize;
+	protected byte  	labelStyle;
+	protected String 	labelFont;
+	protected Color 	labelColor = Color.RED;
+	protected Color 	loadColor = Color.GREEN;
 
 //  *******************************************************************************
 
@@ -184,15 +196,15 @@ public abstract class NodalLoadDraw extends Draw{
             Shape s5 = new Polygon(x5, y5, 4);
 
             Color temp = g2.getColor();
-            Color green = new Color(0.0f, 0.4f, 0.0f, 0.4f);
+            Color green = new Color(loadColor.getRed()/255f, loadColor.getGreen()/255f, loadColor.getBlue()/255f, 0.4f);
             g2.setColor(green);
             g2.fill(s1);
             g2.fill(s2);
             g2.fill(s3);
             g2.fill(s4);
             g2.fill(s5);
-            green = new Color(0.0f, 0.7f, 0.0f);
-            g2.setColor(green);
+            
+            g2.setColor(loadColor);
 
             Stroke stk = g2.getStroke();
 
@@ -215,6 +227,8 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
+            
+            drawLabel(g2, p0);
         }
 
         /**
@@ -370,15 +384,15 @@ public abstract class NodalLoadDraw extends Draw{
             Shape s5 = new Polygon(x5, y5, 4);
 
             Color temp = g2.getColor();
-            Color green = new Color(0.0f, 0.4f, 0.0f, 0.4f);
+            Color green = new Color(loadColor.getRed()/255f, loadColor.getGreen()/255f, loadColor.getBlue()/255f, 0.4f);
             g2.setColor(green);
             g2.fill(s1);
             g2.fill(s2);
             g2.fill(s3);
             g2.fill(s4);
             g2.fill(s5);
-            green = new Color(0.0f, 0.7f, 0.0f);
-            g2.setColor(green);
+            
+            g2.setColor(loadColor);
 
             Stroke stk = g2.getStroke();
 
@@ -401,6 +415,8 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
+            
+            drawLabel(g2, p0);
         }
 
         /**
@@ -556,15 +572,15 @@ public abstract class NodalLoadDraw extends Draw{
             Shape s5 = new Polygon(x5, y5, 4);
 
             Color temp = g2.getColor();
-            Color green = new Color(0.0f, 0.4f, 0.0f, 0.4f);
+            Color green = new Color(loadColor.getRed()/255f, loadColor.getGreen()/255f, loadColor.getBlue()/255f, 0.4f);
             g2.setColor(green);
             g2.fill(s1);
             g2.fill(s2);
             g2.fill(s3);
             g2.fill(s4);
             g2.fill(s5);
-            green = new Color(0.0f, 0.7f, 0.0f);
-            g2.setColor(green);
+            
+            g2.setColor(loadColor);
 
             Stroke stk = g2.getStroke();
 
@@ -587,6 +603,8 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
+            
+            drawLabel(g2, p0);
         }
 
         /**
@@ -813,7 +831,7 @@ public abstract class NodalLoadDraw extends Draw{
             Shape sb2 = new Polygon(xb2, yb2, 4);
 
             Color temp = g2.getColor();
-            Color green = new Color(0.0f, 0.4f, 0.0f, 0.4f);
+            Color green = new Color(loadColor.getRed()/255f, loadColor.getGreen()/255f, loadColor.getBlue()/255f, 0.4f);
             g2.setColor(green);
             g2.fill(s1);
             g2.fill(s2);
@@ -826,9 +844,10 @@ public abstract class NodalLoadDraw extends Draw{
             g2.fill(sb1);
             g2.fill(sb2);
 
-            green = new Color(0.0f, 0.7f, 0.0f);
-            g2.setColor(green);
+            g2.setColor(loadColor);
+            
             Stroke stk = g2.getStroke();
+            
             g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
             g2.drawLine(p0.x, p0.y, p11.x, p11.y);
@@ -856,6 +875,8 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
+            
+            drawLabel(g2, p0);
         }
 
         /**
@@ -1082,7 +1103,7 @@ public abstract class NodalLoadDraw extends Draw{
             Shape sb2 = new Polygon(xb2, yb2, 4);
 
             Color temp = g2.getColor();
-            Color green = new Color(0.0f, 0.4f, 0.0f, 0.4f);
+            Color green = new Color(loadColor.getRed()/255f, loadColor.getGreen()/255f, loadColor.getBlue()/255f, 0.4f);
             g2.setColor(green);
             g2.fill(s1);
             g2.fill(s2);
@@ -1095,8 +1116,8 @@ public abstract class NodalLoadDraw extends Draw{
             g2.fill(sb1);
             g2.fill(sb2);
 
-            green = new Color(0.0f, 0.7f, 0.0f);
-            g2.setColor(green);
+            g2.setColor(loadColor);
+            
             Stroke stk = g2.getStroke();
             g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
@@ -1125,6 +1146,8 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
+            
+            drawLabel(g2, p0);
         }
 
         /**
@@ -1351,7 +1374,7 @@ public abstract class NodalLoadDraw extends Draw{
             Shape sb2 = new Polygon(xb2, yb2, 4);
 
             Color temp = g2.getColor();
-            Color green = new Color(0.0f, 0.4f, 0.0f, 0.4f);
+            Color green = new Color(loadColor.getRed()/255f, loadColor.getGreen()/255f, loadColor.getBlue()/255f, 0.4f);
             g2.setColor(green);
             g2.fill(s1);
             g2.fill(s2);
@@ -1364,8 +1387,8 @@ public abstract class NodalLoadDraw extends Draw{
             g2.fill(sb1);
             g2.fill(sb2);
 
-            green = new Color(0.0f, 0.7f, 0.0f);
-            g2.setColor(green);
+            g2.setColor(loadColor);
+            
             Stroke stk = g2.getStroke();
             g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
@@ -1394,6 +1417,8 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
+            
+            drawLabel(g2, p0);
         }
 
         /**
@@ -1406,6 +1431,106 @@ public abstract class NodalLoadDraw extends Draw{
         }
 
     }//end of this class
+
+	public byte getLabelPlace() {
+		return labelPlace;
+	}
+
+	public void setLabelPlace(byte labelPlace) {
+		this.labelPlace = labelPlace;
+	}
+
+	public int getLabelSize() {
+		return labelSize;
+	}
+
+	public void setLabelSize(int labelSize) {
+		this.labelSize = labelSize;
+	}
+
+	public byte getLabelStyle() {
+		return labelStyle;
+	}
+
+	public void setLabelStyle(byte labelStyle) {
+		this.labelStyle = labelStyle;
+	}
+
+	public String getLabelFont() {
+		return labelFont;
+	}
+
+	public void setLabelFont(String labelFont) {
+		this.labelFont = labelFont;
+	}
+
+	public Color getLabelColor() {
+		return labelColor;
+	}
+
+	public void setLabelColor(Color labelColor) {
+		this.labelColor = labelColor;
+	}
+	
+	@Override
+	public String getLabel() {
+		return label;
+	}
+
+	@Override
+	public void setLabel(String label) {
+		this.label = label;
+	}
+
+	public boolean isLabelOn() {
+		return labelOn;
+	}
+
+	public void setLabelOn(boolean labelOn) {
+		this.labelOn = labelOn;
+	}
+	
+	public Color getLoadColor() {
+		return loadColor;
+	}
+
+	public void setLoadColor(Color loadColor) {
+		this.loadColor = loadColor;
+	}
+	
+	//drawing the label
+	protected void drawLabel(Graphics g2, Point p){
+		if(this.labelOn){
+			int x = p.x;
+			int y = p.y;
+			int width = this.getSize().width/2;
+			int height = this.getSize().height/2;
+			
+			g2.setColor(labelColor);
+			g2.setFont(new Font(this.labelFont, this.labelStyle, this.labelSize));
+			FontMetrics metrics = g2.getFontMetrics();
+			int txtWidth = metrics.stringWidth(this.label);
+			int txtHeight = metrics.getHeight();
+			switch (this.labelPlace){
+			case 1:{
+				g2.drawString(label, x+txtWidth/2, y-3*height);
+				break;
+			}
+			case 2:{
+				g2.drawString(label, x-txtWidth/2, y+height+txtHeight);
+				break;
+			}
+			case 3:{
+				g2.drawString(label, x+width, y);
+				break;
+			}
+			case 4:{
+				g2.drawString(label, x-width-txtWidth, y);
+				break;
+			}
+			}
+		}
+	}
 
 //  ****************************************************************************************************
 

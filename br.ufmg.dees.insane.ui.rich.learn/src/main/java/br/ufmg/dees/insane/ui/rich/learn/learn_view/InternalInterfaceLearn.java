@@ -53,10 +53,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.ElementsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.NodesComposer;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.RestraintsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationZCommand;
@@ -393,9 +390,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		setNorthToolBarList(getToolBarFile());
 		setNorthToolBarList(getToolBarLearn());
 		
-		//West ToolBars
-		setWestToolBarList(getToolBarEquations());
-		
 		//East ToolBars
 		setEastToolBarList(getToolBarZoom());
 		setEastToolBarList(getToolBarView());
@@ -419,17 +413,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		LearnController controller = (LearnController)this.view.getController();
 		controller.setAssembler(a);
 		controller.setView(this.view);
+		controller.setDefault();
 		
 		SteadyState sol = new SteadyState();
 		sol.setAssembler(a);
 		((SolutionCommand) solutionCmd).setSolution(sol);	
-		
-		RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,this.assembler);
-		controller.addComposer(restraintsComposer);
-		ElementsComposer elementsComposer = new ElementsComposer(this.view,this.assembler);
-		controller.addComposer(elementsComposer);
-		NodesComposer nodesComposer = new NodesComposer(this.view,this.assembler);
-		controller.addComposer(nodesComposer);
 		
 		((LearnView)this.view).getDrawingArea().setZoom(((LearnViewState)this.view.getViewState()).getLimits());
 		((LearnView)this.view).getDrawingArea().setPrecision(((LearnViewState)this.view.getViewState()).getPrecision());
@@ -448,6 +436,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		this.view.getController().fit();
+		
 	}
 
 // ****************************************************************************

@@ -232,7 +232,7 @@ public class MarkDraw extends Draw{
 			int txtHeight = metrics.getHeight();
 			switch (this.labelPlace){
 			case 1:{
-				g2.drawString(label, x-txtWidth/2, y-height);
+				g2.drawString(label, x+txtWidth/2, y-3*height);
 				break;
 			}
 			case 2:{

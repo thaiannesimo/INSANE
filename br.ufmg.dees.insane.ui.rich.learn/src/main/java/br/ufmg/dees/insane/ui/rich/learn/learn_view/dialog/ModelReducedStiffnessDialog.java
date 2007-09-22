@@ -33,7 +33,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.NewMatrixViewTableDialog;
+import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -55,7 +55,7 @@ public class ModelReducedStiffnessDialog {
 	}
 	
 	/** Execute method. */
-	public void execute() throws DialogException {
+	public void execute() {
 		
 		//Stiffness Matrix
 		IMatrix kredMatrix = null;
@@ -76,7 +76,7 @@ public class ModelReducedStiffnessDialog {
 			}
 		}
 		
-		NewMatrixViewTableDialog kredMatrixDlg = new NewMatrixViewTableDialog("Kred", kredMatrixField);
+		MatrixPanel kredMatrixDlg = new MatrixPanel("Kred", kredMatrixField);
 		HypothesisPanel f = new HypothesisPanel(kredMatrixDlg, "Kred", "=");
 		dlg.addTab("Model", f);
 	}
