@@ -13,7 +13,7 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.GaussPointDraw;
+import br.ufmg.dees.insane.draw.TESTE_GaussPointDraw;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -65,16 +65,16 @@ public class GaussComposer implements Composable {
 				IVector ipCoords = N.mul(coordsVector);
 				IPoint3d po = new IPoint3d(ipCoords.toDoubleArray());
 				
-				GaussPointDraw draw = new GaussPointDraw(transform(po), ip, el);
-				draw.setGaussColor((((LearnViewState)this.view.getViewState())).getGaussViewState().getGaussColor());
-				draw.setLabel(ip.getLabel());
-				draw.setSize((((LearnViewState)this.view.getViewState())).getGaussViewState().getGaussSize());
-				draw.setLabelOn((((LearnViewState)this.view.getViewState())).getGaussViewState().isLabelOn());
-				draw.setLabelPlace((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelPlace());
-				draw.setLabelSize((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelSize());
-				draw.setLabelStyle((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelStyle());
-				draw.setLabelFont((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelFont());
-				draw.setLabelColor((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelColor());
+				TESTE_GaussPointDraw draw = new TESTE_GaussPointDraw(po, ip, el, view, geoTransform );
+//				draw.setGaussColor((((LearnViewState)this.view.getViewState())).getGaussViewState().getGaussColor());
+//				draw.setLabel(ip.getLabel());
+//				draw.setSize((((LearnViewState)this.view.getViewState())).getGaussViewState().getGaussSize());
+//				draw.setLabelOn((((LearnViewState)this.view.getViewState())).getGaussViewState().isLabelOn());
+//				draw.setLabelPlace((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelPlace());
+//				draw.setLabelSize((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelSize());
+//				draw.setLabelStyle((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelStyle());
+//				draw.setLabelFont((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelFont());
+//				draw.setLabelColor((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelColor());
 				
 			    gaussMarks.add(draw);
 			}
@@ -83,19 +83,19 @@ public class GaussComposer implements Composable {
 	
 //********************************************************************************************************
 	
-	private Point transform (IPoint3d p3d) {
-		IMatrix m = geoTransform.getMatrix();
-		IMatrix pt = new IMatrix(1,4);
-		pt.setElement(0,0,p3d.x);
-		pt.setElement(0,1,p3d.y);
-		pt.setElement(0,2,p3d.z);
-		pt.setElement(0,3,1);
-		pt.mul(m);
-		double x = pt.getElement(0,0);
-		double y = pt.getElement(0,1);
-		//double z = pt.getElement(0,2);
-		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
-	}
+//	private Point transform (IPoint3d p3d) {
+//		IMatrix m = geoTransform.getMatrix();
+//		IMatrix pt = new IMatrix(1,4);
+//		pt.setElement(0,0,p3d.x);
+//		pt.setElement(0,1,p3d.y);
+//		pt.setElement(0,2,p3d.z);
+//		pt.setElement(0,3,1);
+//		pt.mul(m);
+//		double x = pt.getElement(0,0);
+//		double y = pt.getElement(0,1);
+//		//double z = pt.getElement(0,2);
+//		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
+//	}
 	
 //********************************************************************************************************
 	
