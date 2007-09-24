@@ -28,10 +28,12 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -59,6 +61,17 @@ public class Quadrilateral extends ParametricElement {
 			catch (CloneNotSupportedException e) {
 				e.printStackTrace();
 			}
+		}
+		if (dg instanceof MicroplaneDegeneration) {
+			for(int i = 0; i<dg.getNumberOfPoints()-1; i++){
+				try {
+					dg.add((MicroplaneMaterialPoint)((MicroplaneMaterialPoint)(dg.getMaterialPoint(i))).clone(dg.getNumberOfPoints(),i));
+				}
+				catch (CloneNotSupportedException e) {
+					e.printStackTrace();
+				}
+			}
+			this.degenerations.add(dg);
 		}
 		else {
 			Degeneration dgn = new Thickness();

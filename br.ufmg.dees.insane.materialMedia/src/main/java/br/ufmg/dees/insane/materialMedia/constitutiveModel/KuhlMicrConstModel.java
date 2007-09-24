@@ -25,13 +25,13 @@
 */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -77,11 +77,6 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
         cv.put(MicroplaneConstModel.VOL_ENERGY, new Double(0.0)); 
         cv.put(MicroplaneConstModel.DEV_ENERGY, new Double(0.0));
         cv.put(MicroplaneConstModel.SHEAR_ENERGY, new Double(0.0));
-        cv.put(MicroplaneConstModel.MICROPLANES, new ArrayList<Microplane>(this.numMaxMicroplanes));
-        for (int i = 0; i < this.numMaxMicroplanes; i++) {
-			Microplane mp = new Microplane(this.numMaxMicroplanes,i);
-			((ArrayList<Microplane>)cv.get(MicroplaneConstModel.MICROPLANES)).add(mp);
-		}
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
@@ -279,6 +274,40 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
     	Eto.setElement(1, 1, mat.getMaterialValues(Material.ELASTICITY).doubleValue()/(1.0 + mat.getMaterialValues(Material.POISSON).doubleValue()));
     	Eto.setElement(2, 2, mat.getMaterialValues(Material.ELASTICITY).doubleValue()/(1.0 + mat.getMaterialValues(Material.POISSON).doubleValue()));
     	return Eto;
+    }
+    
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#getVolDef(br.ufmg.dees.insane.util.IVector,br.ufmg.dees.insane.analysisModel.AnalysisModel,br.ufmg.dees.insane.materialMedia.material.Material)
+     */
+    public double getVolDef(IVector e, AnalysisModel am, Material mat ){
+    	IMatrix def = am.getInternalVariablesTensor(e, mat.getPs());
+    	return (def.getElement(0,0)+ def.getElement(1,1)+ def.getElement(2,2))/3.0;   	
+    }
+    
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#getDevDef(br.ufmg.dees.insane.util.IVector,br.ufmg.dees.insane.analysisModel.AnalysisModel,br.ufmg.dees.insane.materialMedia.material.Material)
+     */
+    public double getDevDef(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp ){
+    	IMatrix def = am.getInternalVariablesTensor(e, mat.getPs());
+    	double dn  =   def.getElement(0,0)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1  +   def.getElement(0,1)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2  +   def.getElement(0,2)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3  +
+    	def.getElement(1,0)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1  +   def.getElement(1,1)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2  +   def.getElement(1,2)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3  +
+        def.getElement(2,0)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1  + def.getElement(2,1)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2  + def.getElement(2,2)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3;
+    	return (dn - this.getVolDef(e, am, mat));    	
+    }
+    
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#getTanDef(br.ufmg.dees.insane.util.IVector,br.ufmg.dees.insane.analysisModel.AnalysisModel,br.ufmg.dees.insane.materialMedia.material.Material)
+     */
+    public IVector getTanDef(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp ){
+    	IVector TanDef = new IVector(3);
+    	IMatrix def = am.getInternalVariablesTensor(e, mat.getPs());
+    	double dn  =   def.getElement(0,0)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1  +   def.getElement(0,1)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2  +   def.getElement(0,2)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3  +
+    	def.getElement(1,0)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1  +   def.getElement(1,1)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2  +   def.getElement(1,2)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3  +
+        def.getElement(2,0)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1  + def.getElement(2,1)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2  + def.getElement(2,2)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3;
+    	TanDef.setElement(0, (def.getElement(0,0)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1  +   def.getElement(0,1)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2  +   def.getElement(0,2)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3)-dn*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1); 
+    	TanDef.setElement(1, (def.getElement(1,0)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1  +   def.getElement(1,1)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2  +   def.getElement(1,2)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3)-dn*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2);
+    	TanDef.setElement(2, (def.getElement(2,0)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n1  + def.getElement(2,1)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n2  + def.getElement(2,2)*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3)-dn*((MicroplaneMaterialPoint)(mp.get(MicroplaneConstModel.MICROPLANE))).n3);
+    	return TanDef;    	
     }
 
 }

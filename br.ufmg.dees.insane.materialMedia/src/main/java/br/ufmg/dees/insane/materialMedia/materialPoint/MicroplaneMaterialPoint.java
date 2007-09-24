@@ -23,24 +23,27 @@
 * along with this program; if not, write to the Free Software
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
-package br.ufmg.dees.insane.materialMedia.constitutiveModel;
+package br.ufmg.dees.insane.materialMedia.materialPoint;
+
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-public class Microplane {
+
+/**
+ * @author Jamile Fuina
+ *
+ */
+public class MicroplaneMaterialPoint extends MaterialPoint{
 	
-	// COLOCAR dv, dt, dd, kv, kd, kt como variáveis da classe microplane, pois cada microplano vai precisar guardar o seu
-	
-	
-	
+	private static final long serialVersionUID = 1L;
+
 	/** The components of normal vector to microplane and the weigth to numeric integration.*/
-	double n1,n2,n3, wgt;
-	
-	/** The label of this microplane.*/
-	private int label;
+	public double n1,n2,n3, wgt;
 	
 	double[][] mtrx21 = new double[21][4];{
 	mtrx21[0][0] = 1.000000000000;   mtrx21[0][1] =0.000000000000;  mtrx21[0][2] =0.000000000000;  mtrx21[0][3] =0.0265214244093;
@@ -100,19 +103,18 @@ public class Microplane {
     mtrx33[31][0] = 0.785875915868;  mtrx33[31][1] =-0.437263676092;mtrx33[31][2] =0.437263676092; mtrx33[31][3] =0.0175759912988;
     mtrx33[32][0] = 0.785875915868;  mtrx33[32][1] =-0.437263676092;mtrx33[32][2] =-0.437263676092;mtrx33[32][3] =0.0175759912988;}
 	
-	/**Constructs a Microplane Constitutive Model.*/ 
-	public Microplane(){
+	/**Constructs each microplane of Microplane Constitutive Model.*/ 
+	public MicroplaneMaterialPoint(){
 		
 	}
 	/** 
- 	 * Sets the label, the components of normal vector and the weigth to numeric integration of this microplane.
+ 	 * Sets the components of normal vector and the weigth to numeric integration of this microplane.
  	 * @param numMaxMicroplanes The maximum number of microplanes.
  	 * @param currentMicroplane The current microplane.
  	 */ 
-    public Microplane(int numMaxMicroplanes, int currentMicroplane) {
+    public MicroplaneMaterialPoint(int numMaxMicroplanes, int currentMicroplane) {
   	  if ( numMaxMicroplanes == 21 )
-      {
-  		this.setLabel(currentMicroplane);
+      { 
   		this.n1 = this.mtrx21[currentMicroplane][0];
   		this.n2 = this.mtrx21[currentMicroplane][1];
   		this.n3 = this.mtrx21[currentMicroplane][2];
@@ -120,71 +122,12 @@ public class Microplane {
       }
   	if ( numMaxMicroplanes == 33 )
       {
-  		this.setLabel(currentMicroplane);
   		this.n1 = this.mtrx33[currentMicroplane][0];
   		this.n2 = this.mtrx33[currentMicroplane][1];
   		this.n3 = this.mtrx33[currentMicroplane][2];
   		this.wgt =this.mtrx33[currentMicroplane][3];
       }
     	
-    }
-    
-    /** Returns the label of this microplane.
-	*@return The label of this microplane.
-	*/
-    public int getLabel() {
-    	return this.label;
-        }
-
-    /** 
-	 * Sets the label of this microplane.
-	 * @param lb  The label of this microplane.	 
-	 */  
-     public void setLabel(int lb) {
-    	 this.label = lb;
-        }
-	
-	/** Returns the volumetric strain this microplane.
-	 * @param e A vector representing the material point internal variable.
-	 * @param am The analysis model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner. 
-     * @return The volumetric strain this microplane.
-     */
-    public double getVolDef(IVector e, AnalysisModel am, Material mat ){
-    	IMatrix def = am.getInternalVariablesTensor(e, mat.getPs());
-    	return (def.getElement(0,0)+ def.getElement(1,1)+ def.getElement(2,2))/3.0;   	
-    }
-    
-    /** Returns the deviatoric strain this microplane.
-	 * @param e A vector representing the material point internal variable.
-	 * @param am The analysis model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner. 
-     * @return The deviatoric strain this microplane.
-     */
-    public double getDevDef(IVector e, AnalysisModel am, Material mat ){
-    	IMatrix def = am.getInternalVariablesTensor(e, mat.getPs());
-    	double dn  =   def.getElement(0,0)*this.n1*this.n1  +   def.getElement(0,1)*this.n1*this.n2  +   def.getElement(0,2)*this.n1*this.n3  +
-    	def.getElement(1,0)*this.n2*this.n1  +   def.getElement(1,1)*this.n2*this.n2  +   def.getElement(1,2)*this.n2*this.n3  +
-        def.getElement(2,0)*this.n3*this.n1  + def.getElement(2,1)*this.n3*this.n2  + def.getElement(2,2)*this.n3*this.n3;
-    	return (dn - this.getVolDef(e, am, mat));    	
-    }
-    
-    /** Returns the tangential strain vector this microplane.
-	 * @param e A vector representing the material point internal variable.
-	 * @param am The analysis model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner. 
-     * @return The tangential strain vector this microplane.
-     */
-    public IVector getTanDef(IVector e, AnalysisModel am, Material mat ){
-    	IVector TanDef = new IVector(3);
-    	IMatrix def = am.getInternalVariablesTensor(e, mat.getPs());
-    	double dn  =   def.getElement(0,0)*this.n1*this.n1  +   def.getElement(0,1)*this.n1*this.n2  +   def.getElement(0,2)*this.n1*this.n3  +
-    	def.getElement(1,0)*this.n2*this.n1  +   def.getElement(1,1)*this.n2*this.n2  +   def.getElement(1,2)*this.n2*this.n3  +
-        def.getElement(2,0)*this.n3*this.n1  + def.getElement(2,1)*this.n3*this.n2  + def.getElement(2,2)*this.n3*this.n3;
-    	TanDef.setElement(0, (def.getElement(0,0)*this.n1  +   def.getElement(0,1)*this.n2  +   def.getElement(0,2)*this.n3)-dn*this.n1); 
-    	TanDef.setElement(1, (def.getElement(1,0)*this.n1  +   def.getElement(1,1)*this.n2  +   def.getElement(1,2)*this.n3)-dn*this.n2);
-    	TanDef.setElement(2, (def.getElement(2,0)*this.n1  + def.getElement(2,1)*this.n2  + def.getElement(2,2)*this.n3)-dn*this.n3);
-    	return TanDef;    	
     }
     
     /** Returns the volumetric projection vector.
@@ -242,5 +185,33 @@ public class Microplane {
     	TSimMulStress.setElement(5, (-this.n2 * this.n1 * this.n3)* s.getElement(0) + 0.5*(this.n3 - 2.0*this.n2 * this.n2 * this.n3)* s.getElement(1) + 0.5*(this.n2 - 2.0*this.n2 * this.n3 * this.n3)* s.getElement(2));	//s23
     	return TSimMulStress;
     }
+    
+    
+    /* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint#init()
+	 */
+    public void init() {
+        this.constitutiveVariables = new HashMap<Object, Object>(this.cm.getNumberOfVariables());
+        this.previousVariables = new HashMap<Object, Object>(this.cm.getNumberOfPreviousVariables());
+        constitutiveVariables.put(MicroplaneConstModel.MICROPLANE, this);
+        this.cm.init(this.previousVariables, this.constitutiveVariables, this.continuousPointModel, this.material);
+    }
+    
+    
+	public Object clone(int numMaxMicroplanes, int currentMicroplane ) throws CloneNotSupportedException {
+        MaterialPoint mp = new MicroplaneMaterialPoint(numMaxMicroplanes,currentMicroplane);
+        mp.label = this.label;
+        mp.point = this.point;
+        mp.material = this.material;
+        mp.cm = this.cm;
+        mp.continuousPointModel=this.continuousPointModel;
+        mp.volume = this.volume;
+    	return mp;
+    }
+    
+
+
+    
+    
 
 }

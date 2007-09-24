@@ -48,21 +48,21 @@ public class MaterialPoint implements Cloneable, Serializable{
 	private static final long serialVersionUID = 1L;
 	
 	/** The label of this MaterialPoint. */
-	private String label;
+	protected String label;
     /** The IPoint3d of this MaterialPoint.*/
-    private IPoint3d point;
+	protected IPoint3d point;
     /** The Material of this MaterialPoint.*/
-    private Material material;
+	protected Material material;
     /** The ConstitutiveModel of this MaterialPoint.*/
-    private ConstitutiveModel cm;
+	protected ConstitutiveModel cm;
     /** The ContinuousPointModel of this MaterialPoint.*/
-    private ContinuousPointModel continuousPointModel;
+	protected ContinuousPointModel continuousPointModel;
     /** The Volume of this MaterialPoint.*/
-    private IVolume volume;
+	protected IVolume volume;
     /** The map with constitutive variables of this MaterialPoint.*/
-    private HashMap<Object, Object> constitutiveVariables;
+	protected HashMap<Object, Object> constitutiveVariables;
     /** The map with previous variables of this MaterialPoint used in nonlinear analysis.*/
-    private HashMap<Object, Object> previousVariables;
+	protected HashMap<Object, Object> previousVariables;
 
     /**Constructs a MaterialPoint and sets its Ipoint3d.
      * @param p The IPoint3d of this MaterialPoint.
