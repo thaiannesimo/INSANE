@@ -174,5 +174,11 @@ public class GaussComposer implements Composable {
 		this.isOn = isOn;
 	}
 
+	@Override
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
 //********************************************************************************************************
 }

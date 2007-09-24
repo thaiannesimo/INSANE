@@ -384,7 +384,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
         }
         ((PostpController)this.view.getController()).setIntFrame(this);
         ((PostpController)this.view.getController()).setView(this.view);
-        ((PostpController)this.view.getController()).setComposers();
+        ((PostpController)this.view.getController()).init();
         ((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
         ((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
         ((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));

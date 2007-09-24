@@ -2,8 +2,9 @@ package br.ufmg.dees.insane.commons.controller;
 
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.awt.geom.Point2D;
 import java.util.ArrayList;
+
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * An auxiliar interface for the controller classes of the insane system.
@@ -11,28 +12,28 @@ import java.util.ArrayList;
  * @since 12/07/07
  */
 public interface Composable {
-	
- /**
- * 
- */
-public void compose();
- 
- /**
- * @param g2
- */
 
-public String getLabel();
+	/**
+	 * 
+	 */
+	public void compose();
 
-public void draw(Graphics2D g2);
- 
-public void select(Point p, ArrayList<Object> selections);
+	/**
+	 * @param g2
+	 */
 
-public void selectAll(ArrayList<Object> selections);
+	public String getLabel();
 
-public boolean contains(Point2D p2d);
+	public void draw(Graphics2D g2);
 
-public boolean isOn();
+	public void select(Point p, ArrayList<Object> selections);
 
-public void setIsOn(boolean isOn);
+	public void selectAll(ArrayList<Object> selections);
+
+	public boolean contains(IPoint3d p3d);
+
+	public boolean isOn();
+
+	public void setIsOn(boolean isOn);
 
 }

@@ -289,4 +289,10 @@ public class ContoursNodalResultsComposer implements Composable{
         return ContoursNodalResultsComposer.CONTOURS_NODAL_RESULTS;
     }
 
+	@Override
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
 }// end of this class

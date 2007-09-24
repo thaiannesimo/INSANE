@@ -45,20 +45,17 @@ import java.util.Vector;
 
 /**
  * @author roque
- *
- * TODO To change the template for this generated type comment go to
- * Window - Preferences - Java - Code Style - Code Templates
  */
 public class MarkDraw extends Draw{
 	private boolean labelOn;
 	private String 	label;
 	private byte 	labelPlace;
-	private byte 	type;
 	private int 	labelSize;
 	private byte  	labelStyle;
 	private String 	labelFont;
 	private Color 	labelColor = Color.RED;
 	private Color 	markColor = Color.RED;
+	private byte type;
 
 	public static final byte VLINE 		= 1;
 	public static final byte HLINE 		= 2;

@@ -202,6 +202,12 @@ public class ElementsComposer implements Composable{
 		return ElementsComposer.ELEMENTS_COMPOSER;
 	}
 
+	@Override
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
 	
 	
 	

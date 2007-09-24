@@ -413,7 +413,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		LearnController controller = (LearnController)this.view.getController();
 		controller.setAssembler(a);
 		controller.setView(this.view);
-		controller.setDefault();
+		controller.init();
 		
 		SteadyState sol = new SteadyState();
 		sol.setAssembler(a);

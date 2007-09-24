@@ -45,32 +45,21 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnView;
 import br.ufmg.dees.insane.util.IPoint3d;
-
-//********************************************************************************************************
 
 /**
  * The learn processor controller for this application.
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since july 2007
  */
-public class LearnController implements Controller{
+public class LearnController extends Controller{
 	
 	private Assembler assembler;
-	private IView view;
 	
-	private ArrayList<Composable> composers = new ArrayList<Composable>();
-	private ArrayList<Object> selections = new ArrayList<Object>();
 	
-	private Vertex barycenter; 
-
-//********************************************************************************************************
+	public LearnController(){
 	
-	public LearnController() {
 	}
-	
-//********************************************************************************************************
 	
 	public LearnController(IView view,Assembler assembler) {
 		this.view = view;
@@ -79,13 +68,11 @@ public class LearnController implements Controller{
 		computeBarycenter();
 	}
 	
-//********************************************************************************************************
-	
 	public LearnController(IView view) {
 		this.view = view;
 	}
 	
-	public void setDefault() {
+	public void init(){
 		this.clearComposers();
 		
 		RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,this.assembler);
@@ -109,7 +96,6 @@ public class LearnController implements Controller{
 		this.addComposer(equationsComposer);
 	}
 	
-//********************************************************************************************************
 
 	public Vertex computeBarycenter(){
 		ArrayList<Node> nodes = this.getAssembler().getModel().getNodesList();
@@ -126,52 +112,14 @@ public class LearnController implements Controller{
 		return this.barycenter;
 	}
 	
-//********************************************************************************************************
-	
 	public void add(Object arg0) {
-	}
-
-//********************************************************************************************************
 	
-	public void compose() {
-		Iterator<Composable> it = composers.iterator();
-		while(it.hasNext()){
-			Composable composable = it.next();
-			if(composable.isOn()){
-				composable.compose();
-			}
-		}
 	}
-
-//********************************************************************************************************
-	
-	public boolean contains(Point2D p2d) {
-		boolean b = false; 
-		Iterator<Composable> it = composers.iterator();
-		while(it.hasNext()){
-			it.next().contains(p2d);
-		}
-		
-		return b;
-	}
-	
-//********************************************************************************************************	
 	
 	public boolean contains(IPoint3d p3d) {
-//		IPoint3d p;
-//        ListIterator itr = model.getNodesList().listIterator();
-//        while(itr.hasNext())
-//        {
-//            p = ((Node)itr.next()).getPoint();
-//            if ((p.x == p3d.x) & (p.y == p3d.y) & (p.z == p3d.z))
-//            {
-//            	return true;
-//            }
-//        }
+
 		return false;
 	}
-	
-//********************************************************************************************************
 	
 	public void draw(Graphics2D g) {
 		Composable composable;
@@ -183,21 +131,8 @@ public class LearnController implements Controller{
 			}
 		}
 	}
-
-//********************************************************************************************************
 	
-	public void fit() {
-		
-		Rectangle2D.Double limits = findMinMax();
-		limits.x = limits.x-0.15*limits.getWidth();
-		limits.y = limits.y-0.15*limits.getHeight();
-		limits.width =  1.15*limits.width;
-		limits.height = 1.15*limits.height;
-		((LearnView)this.view).getViewState().setLimits(limits);
-		((LearnView)this.view).getDrawingArea().setZoom(limits);
-	}
-	
-	public Rectangle2D.Double findMinMax(){
+	protected Rectangle2D.Double findMinMax(){
 		
 		ArrayList<Node> nodesList = this.assembler.getModel().getNodesList();
 		IPoint3d pI = nodesList.get(0).getPoint();
@@ -232,14 +167,9 @@ public class LearnController implements Controller{
 		return r;
 	}
 	
-	
 	public Object get(Point2D arg0) {
 		// TODO Auto-generated method stub
 		return null;
-	}
-	
-	public ArrayList<Object> getSelection() {
-		return this.selections;
 	}
 	
 	public ArrayList<Node> getNodesSelection() {
@@ -279,63 +209,29 @@ public class LearnController implements Controller{
 		// TODO Auto-generated method stub
 		return false;
 	}
+	
 	public Point pick(Point arg0) {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
 	public void remove(Object arg0) {
 		// TODO Auto-generated method stub
-
 	}
+	
 	public void removeAll() {
 		// TODO Auto-generated method stub
 
 	}
+	
 	public List<ArrayList<Object>> removeSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	public void select(Point p) {
-		Iterator<Composable> it = this.composers.iterator();
-		while(it.hasNext()) 
-		{
-			it.next().select(p, this.selections);
-		}
-	}
-	
-	public void selectAll() {
-		Iterator<Composable> it = this.composers.iterator();
-		while(it.hasNext()) 
-		{
-			it.next().selectAll(this.selections);
-		}
-	}
-	public void unSelectAll() {
-		selections.clear();
-
-	}
-	
-//********************************************************************************************************
-	
-	public void clearComposers(){
-		this.composers.clear();
-	}
-	
-//********************************************************************************************************
-	
-	public void addComposer(Composable c){
-		this.composers.add(c);
-	}
-	
-	
-//********************************************************************************************************
 	
 	public Assembler getAssembler() {
 		return assembler;
 	}
-	
-//********************************************************************************************************
-	
 
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
@@ -343,43 +239,4 @@ public class LearnController implements Controller{
 		computeBarycenter();
 	}
 
-	public IView getView() {
-		return view;
-	}
-
-	public void setView(IView view) {
-		this.view = view;
-	}
-
-	public Composable getComposer(String label){
-		Iterator<Composable> it = this.composers.iterator();
-		while(it.hasNext()){
-			Composable c = it.next();
-			if(c.getLabel().trim().equals(label)){
-				return c;
-			}
-		}
-		return null;
-	}
-	
-	public void removeComposer(String label){
-		Iterator<Composable> it = this.composers.iterator();
-		while(it.hasNext()){
-			Composable c = it.next();
-			if(c.getLabel().trim().equals(label)){
-				this.composers.remove(c);
-				break;
-			}
-		}
-	}
-
-	public Vertex getBarycenter() {
-		return barycenter;
-	}
-
-	public void setBarycenter(Vertex barycenter) {
-		this.barycenter = barycenter;
-	}
-	
-//************************************************************************************************************************************
-}
+}//End of this class

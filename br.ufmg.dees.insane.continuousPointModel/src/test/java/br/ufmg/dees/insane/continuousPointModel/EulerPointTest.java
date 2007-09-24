@@ -187,19 +187,19 @@ public class EulerPointTest extends TestCase {
     }
 
     public void testExpandTensor() {
-        assertEquals("error", 100.0, tp.expandTensor(v3).getElement(0,0),0);
-        assertEquals("error", 200.0, tp.expandTensor(v3).getElement(0,1),0);
-        assertEquals("error", 300.0, tp.expandTensor(v3).getElement(0,2),0);
-        assertEquals("error", 200.0, tp.expandTensor(v3).getElement(1,0),0);
-        assertEquals("error", 300.0, tp.expandTensor(v3).getElement(2,0),0);
+        assertEquals("error", 100.0, tp.toTensor(v3).getElement(0,0),0);
+        assertEquals("error", 200.0, tp.toTensor(v3).getElement(0,1),0);
+        assertEquals("error", 300.0, tp.toTensor(v3).getElement(0,2),0);
+        assertEquals("error", 200.0, tp.toTensor(v3).getElement(1,0),0);
+        assertEquals("error", 300.0, tp.toTensor(v3).getElement(2,0),0);
     }
 
     public void testReduceVector() {
-        assertEquals(v3,tp.reduceVector(v6));
+        assertEquals(v3,tp.reducedVector(v6));
     }
 
     public void testReduceTensor() {
-        assertEquals(v3,tp.reduceTensor(tensor));
+        assertEquals(v3,tp.toVector(tensor));
     }
 
 }

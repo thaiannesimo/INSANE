@@ -103,7 +103,7 @@ public class EquationsCommand implements Command, Cloneable {
     }
 	
 	public void setVisibleComposers(){
-		((LearnController)parent.getView().getController()).setDefault();
+		((LearnController)parent.getView().getController()).init();
 		((LearnController)parent.getView().getController()).getComposer(EquationsComposer.EQUATIONS_COMPOSER).setIsOn(true);
 	}
 

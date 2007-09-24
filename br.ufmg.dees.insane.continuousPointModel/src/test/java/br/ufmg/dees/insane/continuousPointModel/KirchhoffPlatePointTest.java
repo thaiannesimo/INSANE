@@ -186,7 +186,7 @@ public class KirchhoffPlatePointTest extends TestCase {
     	m.setElement(0,0,1);  m.setElement(0,1,3);
     	m.setElement(1,0,3);  m.setElement(1,1,2);
     	
-    	assertEquals(m, kPP.expandTensor(iV));
+    	assertEquals(m, kPP.toTensor(iV));
     }
     
     public void testReduceVector(){
@@ -194,7 +194,7 @@ public class KirchhoffPlatePointTest extends TestCase {
     	
     	v.setElement(0,1);  v.setElement(1,2);  v.setElement(2,3);
     
-    	assertEquals(v, kPP.reduceVector(a));
+    	assertEquals(v, kPP.reducedVector(a));
     }
     
     public void testReduceTensor(){
@@ -202,6 +202,6 @@ public class KirchhoffPlatePointTest extends TestCase {
     	
     	v.setElement(0,1);  v.setElement(1,2);  v.setElement(2,3);
     
-    	assertEquals(v, kPP.reduceTensor(A));
+    	assertEquals(v, kPP.toVector(A));
     }
 }

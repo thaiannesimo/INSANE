@@ -296,4 +296,10 @@ public class RestraintsComposer implements Composable{
         return RestraintsComposer.RESTRAINTS_COMPOSER;
     }
 
+	@Override
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
 }// end of this class

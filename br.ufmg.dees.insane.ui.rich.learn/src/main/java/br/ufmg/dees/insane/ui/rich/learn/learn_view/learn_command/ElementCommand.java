@@ -105,7 +105,7 @@ public class ElementCommand implements Command, Cloneable {
     }
 	
 	public void setVisibleComposers(){
-		((LearnController)parent.getView().getController()).setDefault();
+		((LearnController)parent.getView().getController()).init();
 		((LearnController)parent.getView().getController()).getComposer(GaussComposer.GAUSS_COMPOSER).setIsOn(true);
 	}
 

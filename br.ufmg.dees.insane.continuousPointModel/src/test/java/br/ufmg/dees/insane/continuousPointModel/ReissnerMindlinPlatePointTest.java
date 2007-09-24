@@ -186,7 +186,7 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
     	m.setElement(1,0,3);  m.setElement(1,1,2);  m.setElement(1,2,5);
     	m.setElement(2,0,4);  m.setElement(2,1,5);
     	
-    	assertEquals(m, rMPP.expandTensor(iV));
+    	assertEquals(m, rMPP.toTensor(iV));
     }
     
     public void testReduceVector(){
@@ -194,7 +194,7 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
     	
     	v.setElement(0,1);  v.setElement(1,2);  v.setElement(2,3);  v.setElement(3,4);  v.setElement(4,5);
     
-    	assertEquals(v, rMPP.reduceVector(a));
+    	assertEquals(v, rMPP.reducedVector(a));
     }
     
     public void testReduceTensor(){
@@ -202,6 +202,6 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
     	
     	v.setElement(0,1);  v.setElement(1,2);  v.setElement(2,3);  v.setElement(3,4);  v.setElement(4,5);
     
-    	assertEquals(v, rMPP.reduceTensor(A));
+    	assertEquals(v, rMPP.toVector(A));
     }
 }

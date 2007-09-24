@@ -115,23 +115,28 @@ public class BilinearDamage implements Concrete, Serializable {
 	 */
 	public IMatrix getPt(IMatrix e) {
 		IMatrix Pt = new IMatrix(6,6);
+		double Eo = this.getMaterialValues(Concrete.E0).doubleValue();
 		double E1 = this.getPt(e.getElement(0,0));
-		Pt.setElement(0,0,E1);
-		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON));
-		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON));
-		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON));
 		double E2 = this.getPt(e.getElement(1,1));
-		Pt.setElement(1,1,E2);
-		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON));
-		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON));
-		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON));
 		double E3 = this.getPt(e.getElement(2,2));
+		Pt.setElement(0,0,E1);
+		Pt.setElement(0,1,this.getMaterialValues(Material.POISSON)*(E2/Eo));
+		Pt.setElement(0,2,this.getMaterialValues(Material.POISSON)*(E3/Eo));
+
+		Pt.setElement(1,0,this.getMaterialValues(Material.POISSON)*(E1/Eo));
+		Pt.setElement(1,1,E2);
+		Pt.setElement(1,2,this.getMaterialValues(Material.POISSON)*(E3/Eo));
+
+		Pt.setElement(2,0,this.getMaterialValues(Material.POISSON)*(E1/Eo));
+		Pt.setElement(2,1,this.getMaterialValues(Material.POISSON)*(E2/Eo));
 		Pt.setElement(2,2,E3);
+
 		Pt.setElement(3,3,getG(E1, E2));
 		Pt.setElement(4,4,getG(E1, E3));
 		Pt.setElement(5,5,getG(E2, E3));
 		return Pt;
 	}
+
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
@@ -145,18 +150,22 @@ public class BilinearDamage implements Concrete, Serializable {
 	 */
 	public IMatrix getPs(IMatrix e) {
 		IMatrix Ps = new IMatrix(6,6);
+		double Eo = this.getMaterialValues(Concrete.E0).doubleValue();
 		double E1 = this.getPs(e.getElement(0,0));
-		Ps.setElement(0,0,E1);
-		Ps.setElement(0,1,this.getMaterialValues(Material.POISSON));
-		Ps.setElement(0,2,this.getMaterialValues(Material.POISSON));
-		Ps.setElement(1,0,this.getMaterialValues(Material.POISSON));
 		double E2 = this.getPs(e.getElement(1,1));
-		Ps.setElement(1,1,E2);
-		Ps.setElement(1,2,this.getMaterialValues(Material.POISSON));
-		Ps.setElement(2,0,this.getMaterialValues(Material.POISSON));
-		Ps.setElement(2,1,this.getMaterialValues(Material.POISSON));
 		double E3 = this.getPs(e.getElement(2,2));
+		Ps.setElement(0,0,E1);
+		Ps.setElement(0,1,this.getMaterialValues(Material.POISSON)*(E2/Eo));
+		Ps.setElement(0,2,this.getMaterialValues(Material.POISSON)*(E3/Eo));
+
+		Ps.setElement(1,0,this.getMaterialValues(Material.POISSON)*(E1/Eo));
+		Ps.setElement(1,1,E2);
+		Ps.setElement(1,2,this.getMaterialValues(Material.POISSON)*(E3/Eo));
+
+		Ps.setElement(2,0,this.getMaterialValues(Material.POISSON)*(E1/Eo));
+		Ps.setElement(2,1,this.getMaterialValues(Material.POISSON)*(E2/Eo));
 		Ps.setElement(2,2,E3);
+
 		Ps.setElement(3,3,getG(E1, E2));
 		Ps.setElement(4,4,getG(E1, E3));
 		Ps.setElement(5,5,getG(E2, E3));

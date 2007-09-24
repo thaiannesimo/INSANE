@@ -170,7 +170,7 @@ public class TimoPoint implements ContinuousPointModel, Serializable  {
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalDualVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
     public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-        return expandTensor(a); 
+        return toTensor(a); 
     }
 
     /* (non-Javadoc)
@@ -204,7 +204,7 @@ public class TimoPoint implements ContinuousPointModel, Serializable  {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
      */
-    public IMatrix expandTensor(IVector a) {
+    public IMatrix toTensor(IVector a) {
         IMatrix Tensor = new IMatrix(3,3);
         Tensor.setZero();
         Tensor.setElement(0,0,a.getElement(0));
@@ -218,7 +218,7 @@ public class TimoPoint implements ContinuousPointModel, Serializable  {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector reduceVector(IVector a) {
+    public IVector reducedVector(IVector a) {
         IVector Vector = new IVector(3);
         Vector.zero();
         Vector.setElement(0,a.getElement(0));
@@ -230,7 +230,7 @@ public class TimoPoint implements ContinuousPointModel, Serializable  {
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
      */
-    public IVector reduceTensor(IMatrix a) {
+    public IVector toVector(IMatrix a) {
         IVector Vector = new IVector(3);
         Vector.zero();
         Vector.setElement(0,a.getElement(0,0));

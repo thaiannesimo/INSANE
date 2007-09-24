@@ -377,4 +377,10 @@ public class NodalLoadsComposer implements Composable{
         return NodalLoadsComposer.NODAL_LOADS_COMPOSER;
     }
 
+	@Override
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
 }// end of this class

@@ -6,12 +6,15 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.continuousPointModel.PlaneStressPoint;
 import br.ufmg.dees.insane.materialMedia.material.BilinearDamage;
 import br.ufmg.dees.insane.materialMedia.material.CarreiraIngraffea;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.imodal.IIIModal;
@@ -22,16 +25,24 @@ import br.ufmg.dees.insane.util.imodal.IModal;
  *
  */
 public class SmearedCrackingConstModel implements ConstitutiveModel {
-	
+
 	private static final long serialVersionUID = 1L;
+
+	/** The values of the strains in the local coordinate system.*/
+	public static final String LOCAL_STRAINS = "LOCAL_STRAINS";
+
+	/** The directions of the local coordinate system.*/
+	public static final String LOCAL_DIRECTIONS = "LOCAL_DIRECTIONS";
 
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
 	 */
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		if (!(am instanceof PolarPlaneStrain ||
-				am instanceof PolarPlaneStress)	) {
+		if (!(am instanceof PlaneStrain ||
+				am instanceof PlaneStress ||
+				am instanceof Axisymmetric ||
+				am instanceof Solid)) {
 			throw new AnalysisModelNotValid(this.getLabel()+" and "+am.getLabel());
 		}
 
@@ -41,6 +52,12 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
 	 */
 	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
+		if (
+				!(am instanceof PlaneStressPoint)
+			) 
+		{
+				throw new ContinuousPointModelNotValid(this.getLabel()+" and "+am.getLabel());
+		}
 	}
 
 	/* (non-Javadoc)
@@ -52,7 +69,7 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 			throw new MaterialNotValid(this.getLabel()+" and "+mat.getClass());
 		}
 	}
-	
+
 	/**Constructs this Constitutive Model.*/
 	public SmearedCrackingConstModel()
 	{
@@ -65,19 +82,21 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 
 	@Override
 	public int getNumberOfPreviousVariables() {
-		// TODO Auto-generated method stub
-		return 0;
+		return 2;
 	}
 
 	@Override
 	public int getNumberOfVariables() {
-		// TODO Auto-generated method stub
-		return 0;
+		return 2;
 	}
 
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		// TODO Auto-generated method stub
+		cv.put(SmearedCrackingConstModel.LOCAL_STRAINS, new IVector(am.getNumberOfInternalVariables()));
+		cv.put(SmearedCrackingConstModel.LOCAL_DIRECTIONS, new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables()));
+		previous.put(SmearedCrackingConstModel.LOCAL_STRAINS, cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
+		previous.put(SmearedCrackingConstModel.LOCAL_DIRECTIONS, cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS));
+
 	}
 
 	/* (non-Javadoc)
@@ -88,48 +107,66 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		this.check(am,mat);
+		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs());
+		return Dlocal;
 	}
 
 	@Override
 	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs());
+		return Dlocal;
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
+	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am,mat);
-		return (am.getDualInternalVariableOperator(mat.getPs()));
+		IMatrix def = am.toTensor((IVector)cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
+		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs(def));
+		IMatrix Te = (IMatrix)cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS);
+		Dlocal.mulTransposeBoth(Dlocal, Te);
+		return Dlocal;
 	}
 
 	@Override
 	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		IMatrix def = am.toTensor((IVector)cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
+		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs(def));
+		IMatrix Te = (IMatrix)cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS);
+		Dlocal.mulTransposeBoth(Dlocal, Te);
+		return Dlocal;
 	}
 
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		this.check(am,mat);
+		IMatrix def = am.toTensor((IVector)cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
+		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPt(def));
+		IMatrix Te = (IMatrix)cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS);
+		Dlocal.mulTransposeBoth(Dlocal, Te);
+		return Dlocal;
 	}
 
 	@Override
 	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		this.check(am);
+		this.check(mat);
+		IMatrix def = am.toTensor((IVector)cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
+		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPt(def));
+		IMatrix Te = (IMatrix)cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS);
+		Dlocal.mulTransposeBoth(Dlocal, Te);
+		return Dlocal;
 	}
 
 	@Override
-	
+
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		this.check(am,mat);
 		//Transforms the deformation vector e into a tensor
 		IMatrix def = am.toTensor(e);
-				
+
 		//Calculates the eigen values and eigen vector associated to def
 		IModal im = new IIIModal();
 		im.setModalProblem(def, new IMatrix(def.getNumRow(),def.getNumCol()));
@@ -137,43 +174,39 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		im.setPrecision(0.00001);
 		im.modalSolver();
 		IVector eP = im.getEigenValues();
-    	IMatrix Te = im.getEigenVectors();
-		
-		IMatrix defP = new IMatrix(3,3);
-		defP.setElement(0, 0, eP.getElement(0));
-		defP.setElement(1, 1, eP.getElement(1));
-		defP.setElement(2, 2, eP.getElement(2));
-		
-		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs(defP));
+		IMatrix Te = im.getEigenVectors();
+
+		cv.put(SmearedCrackingConstModel.LOCAL_DIRECTIONS, Te);
+		cv.put(SmearedCrackingConstModel.LOCAL_STRAINS, eP);
+
+		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs(am.toTensor(eP)));
 		Dlocal.mulTransposeBoth(Dlocal, Te);
-		
+
 		return Dlocal.mul(e);
-		
-		
 	}
 
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		// TODO Auto-generated method stub
+		//TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
-		// TODO Auto-generated method stub
-		
+	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+		previous.put(SmearedCrackingConstModel.LOCAL_STRAINS, cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
+		previous.put(SmearedCrackingConstModel.LOCAL_DIRECTIONS, cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS));
 	}
-	
-	private void check(AnalysisModel am, Material mat) throws Exception{
+
+	private void check(AnalysisModel am , Material mat) throws Exception{
 		try {
 			this.check(am);
 			this.check(mat);
 		} catch (AnalysisModelNotValid e) {
 			e.printStackTrace();
-			throw new Exception("Error AnalysisModelNotValid: "+e.getLocalizedMessage());
+			throw new Exception("Error Analysis Model Not Valid: "+e.getLocalizedMessage());
 		}catch (MaterialNotValid e) {
 			e.printStackTrace();
-			throw new Exception("Error MaterialNotValid: "+e.getLocalizedMessage());
+			throw new Exception("Error Material Not Valid: "+e.getLocalizedMessage());
 		}
 	}
 

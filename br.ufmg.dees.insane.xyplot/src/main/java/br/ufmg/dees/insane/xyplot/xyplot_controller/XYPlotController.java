@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
  * @author  Penna, Samuel & Pitangueira, Roque
  * @since  april 2005
  */
-public class XYPlotController implements Controller {
+public class XYPlotController extends Controller {
 
 	private XYPlot model;
 	private IView view;
@@ -991,7 +991,7 @@ public class XYPlotController implements Controller {
 	 * The method find the max and minimum to x and y coordinates of the draw's points
 	 * @return limits the draw's limits
 	 */
-	private Rectangle2D.Double findMinMax() {
+	protected Rectangle2D.Double findMinMax() {
 		double xMin = this.model.getAxis(0).getP1().getX();
 		double yMin = this.model.getAxis(0).getP1().getY();
 		double xMax = 0;
@@ -1396,6 +1396,13 @@ public class XYPlotController implements Controller {
 		// TODO Auto-generated method stub
 		
 	}
+	
+	@Override
+	public void init() {
+		// TODO Auto-generated method stub
+		
+	}
+	
 	
 //	**************************************************************************************
 

@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 //********************************************************************************************************
@@ -229,6 +230,12 @@ public class EquationsComposer implements Composable{
 	
 	public String getLabel() {
 		return EquationsComposer.EQUATIONS_COMPOSER;
+	}
+
+	@Override
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
 	}
 	
 //********************************************************************************************************

@@ -189,11 +189,11 @@ public class TimoPointTest extends TestCase {
 	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.expandTensor(IVector)'
 	 */
 	public void testExpandTensor() {
-		assertEquals("error", 100.0, tp.expandTensor(v3).getElement(0,0),0);
-        assertEquals("error", 200.0, tp.expandTensor(v3).getElement(0,1),0);
-        assertEquals("error", 300.0, tp.expandTensor(v3).getElement(0,2),0);
-        assertEquals("error", 200.0, tp.expandTensor(v3).getElement(1,0),0);
-        assertEquals("error", 300.0, tp.expandTensor(v3).getElement(2,0),0);
+		assertEquals("error", 100.0, tp.toTensor(v3).getElement(0,0),0);
+        assertEquals("error", 200.0, tp.toTensor(v3).getElement(0,1),0);
+        assertEquals("error", 300.0, tp.toTensor(v3).getElement(0,2),0);
+        assertEquals("error", 200.0, tp.toTensor(v3).getElement(1,0),0);
+        assertEquals("error", 300.0, tp.toTensor(v3).getElement(2,0),0);
 
 	}
 
@@ -201,14 +201,14 @@ public class TimoPointTest extends TestCase {
 	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.reduceVector(IVector)'
 	 */
 	public void testReduceVector() {
-		assertEquals(v3,tp.reduceVector(v6));
+		assertEquals(v3,tp.reducedVector(v6));
 	}
 
 	/*
 	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.reduceTensor(IMatrix)'
 	 */
 	public void testReduceTensor() {
-		assertEquals(v3,tp.reduceTensor(tensor));
+		assertEquals(v3,tp.toVector(tensor));
 	}
 
 }

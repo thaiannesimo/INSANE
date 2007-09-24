@@ -36,6 +36,7 @@ import java.awt.Polygon;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
+import java.awt.geom.Rectangle2D.Double;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -96,7 +97,7 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
  * @version 13/09/2007
  */
 
-public class MeshPrepController implements Controller {
+public class MeshPrepController extends Controller {
     private IView view;
     private MeshPrepModel meshModel;
     private ArrayList<Composable> composers;
@@ -2010,7 +2011,19 @@ public class MeshPrepController implements Controller {
 					}
 				}
 		}// while
-    }  
+    }
+
+	@Override
+	protected Double findMinMax() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void init() {
+		// TODO Auto-generated method stub
+		
+	}  
     
 //  ****************************************************************************
 }// end of this class

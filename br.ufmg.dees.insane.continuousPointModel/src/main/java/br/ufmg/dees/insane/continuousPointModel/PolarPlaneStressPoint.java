@@ -178,7 +178,7 @@ public class PolarPlaneStressPoint implements ContinuousPointModel, Serializable
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
      */
-    public IMatrix expandTensor(IVector a) {
+    public IMatrix toTensor(IVector a) {
 		IMatrix Tensor = new IMatrix(6,6);
 		Tensor.setZero();
         Tensor.setElement(0,0,a.getElement(0));
@@ -193,7 +193,7 @@ public class PolarPlaneStressPoint implements ContinuousPointModel, Serializable
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
      */
-    public IVector reduceVector(IVector a) {
+    public IVector reducedVector(IVector a) {
 		IVector Vector = new IVector(6);
         Vector.setElement(0,a.getElement(0));
         Vector.setElement(1,a.getElement(1));
@@ -207,7 +207,7 @@ public class PolarPlaneStressPoint implements ContinuousPointModel, Serializable
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
      */
-    public IVector reduceTensor(IMatrix a) {
+    public IVector toVector(IMatrix a) {
 		IVector Vector = new IVector(6);
         Vector.setElement(0,a.getElement(0,0));
         Vector.setElement(1,a.getElement(0,1));

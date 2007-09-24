@@ -43,12 +43,6 @@ public interface ContinuousPointModel {
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
 
 	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
-	 */
-//	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
-	
-
-	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
 	 */
 	public IMatrix getDualInternalVariableOperator(IMatrix e);
@@ -57,11 +51,6 @@ public interface ContinuousPointModel {
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
 	 */
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p);
-//
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, java.util.ArrayList)
-//	 */
-//	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps);
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfInternalVariables()
@@ -72,26 +61,6 @@ public interface ContinuousPointModel {
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfDualInternalVariables()
 	 */
 	public int getNumberOfDualInternalVariables();
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-	 */
-//	public IVector getInternalVariablesVector(IVector a, IMatrix b);
-//
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-//	 */
-//	public IVector getDualInternalVariablesVector(IVector a, IMatrix b);
-//
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-//	 */
-//	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
-//
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-//	 */
-//	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b);
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
@@ -111,36 +80,22 @@ public interface ContinuousPointModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
 	 */
-	public IMatrix expandTensor(IVector a);
+	public IMatrix toTensor(IVector a);
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
 	 */
-	public IVector reduceVector(IVector a);
+	public IVector reducedVector(IVector a);
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
 	 */
-	public IVector reduceTensor(IMatrix a);
+	public IVector toVector(IMatrix a);
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getLabel()
 	 */
 	public String getLabel();
 
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDominion()
-//	 */
-//	public int getDominion();
-//
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getIntegrationFactor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix, java.util.ArrayList)
-//	 */
-//	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps);
-//
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels(int)
-//	 */
-//	public ArrayList getDOFLabels(int n);
 
 }

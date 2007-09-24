@@ -78,7 +78,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @author Penna, Samuel & Pitangueira, Roque
  * @since april 2005
  */
-public class PostpController implements Controller{
+public class PostpController extends Controller{
 
     private HalfEdgeDataStructure modelFemMesh;
     private HalfEdgeDataStructure modelFemMeshState;
@@ -180,7 +180,7 @@ public class PostpController implements Controller{
         this.geoTransform = ((PostpViewState)this.view.getViewState()).getGeoTransform();
     }
 
-    public void setComposers() {
+    public void init() {
         this.clearComposers();
 
         NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.view,this.vertices);
@@ -1306,7 +1306,7 @@ public class PostpController implements Controller{
      * 
      * @return limits the draw's limits
      */
-    private synchronized Rectangle2D.Double findMinMax(){
+    protected synchronized Rectangle2D.Double findMinMax(){
         IMatrix m = new IMatrix(4, 4);
         m = geoTransform.getMatrix();
         IMatrix pt = new IMatrix(1, 4);

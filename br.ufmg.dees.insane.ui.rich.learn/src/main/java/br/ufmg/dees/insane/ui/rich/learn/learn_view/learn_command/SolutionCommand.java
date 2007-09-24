@@ -98,7 +98,7 @@ public class SolutionCommand implements Command {
 	}
 	
 	public void setVisibleComposers(){
-		((LearnController)parent.getView().getController()).setDefault();
+		((LearnController)parent.getView().getController()).init();
 	}
 	
 //*****************************************************************************

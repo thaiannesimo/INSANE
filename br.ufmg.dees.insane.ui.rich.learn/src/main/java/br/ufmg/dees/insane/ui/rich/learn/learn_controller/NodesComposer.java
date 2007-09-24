@@ -197,6 +197,12 @@ public class NodesComposer implements Composable{
 		return NodesComposer.NODES_COMPOSER;
 	}
 
+	@Override
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
 
 //********************************************************************************************************
 }

@@ -81,7 +81,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 		pointCoords.setElement(0,0,((IPoint3d)cv.get(OnePointConstModel.COORDS)).x);
 		pointCoords.setElement(1,0,((IPoint3d)cv.get(OnePointConstModel.COORDS)).y);
 		pointCoords.setElement(2,0,((IPoint3d)cv.get(OnePointConstModel.COORDS)).z);
-		IMatrix matProps = mat.getPt(am.expandTensor((IVector)cv.get(OnePointConstModel.STRAINS)));
+		IMatrix matProps = mat.getPt(am.toTensor((IVector)cv.get(OnePointConstModel.STRAINS)));
 		IMatrix l = am.getInternalVariableOperator(null,null,null,pointCoords);
 		IMatrix Ct = new IMatrix(l.getNumCol(),l.getNumCol());
 		IMatrix aux = new IMatrix(l.getNumCol(),l.getNumRow());
@@ -100,7 +100,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 		pointCoords.setElement(0,0,((IPoint3d)cv.get(OnePointConstModel.COORDS)).x);
 		pointCoords.setElement(1,0,((IPoint3d)cv.get(OnePointConstModel.COORDS)).y);
 		pointCoords.setElement(2,0,((IPoint3d)cv.get(OnePointConstModel.COORDS)).z);
-		IMatrix matProps = mat.getPs(am.expandTensor((IVector)cv.get(OnePointConstModel.STRAINS)));
+		IMatrix matProps = mat.getPs(am.toTensor((IVector)cv.get(OnePointConstModel.STRAINS)));
 		IMatrix l = am.getInternalVariableOperator(null,null,null,pointCoords);
 		IMatrix Cs = new IMatrix(l.getNumCol(),l.getNumCol());
 		IMatrix aux = new IMatrix(l.getNumCol(),l.getNumRow());
@@ -115,7 +115,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 	 */
 	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am,mat);
-		IMatrix aux = am.getDualInternalVariableOperator(mat.getPs(am.expandTensor(e)));
+		IMatrix aux = am.getDualInternalVariableOperator(mat.getPs(am.toTensor(e)));
 		return aux.mul(e);
 	}
 
@@ -170,7 +170,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 		pointCoords.setElement(0,0,((IPoint3d)cv.get(OnePointConstModel.COORDS)).x);
 		pointCoords.setElement(1,0,((IPoint3d)cv.get(OnePointConstModel.COORDS)).y);
 		pointCoords.setElement(2,0,((IPoint3d)cv.get(OnePointConstModel.COORDS)).z);
-		IMatrix matProps = mat.getPs(am.expandTensor((IVector)cv.get(OnePointConstModel.STRAINS)));
+		IMatrix matProps = mat.getPs(am.toTensor((IVector)cv.get(OnePointConstModel.STRAINS)));
 		IMatrix l = am.getInternalVariableOperator(null,null,null,pointCoords);
 		IMatrix C = new IMatrix(l.getNumCol(),l.getNumCol());
 		IMatrix aux = new IMatrix(l.getNumCol(),l.getNumRow());
