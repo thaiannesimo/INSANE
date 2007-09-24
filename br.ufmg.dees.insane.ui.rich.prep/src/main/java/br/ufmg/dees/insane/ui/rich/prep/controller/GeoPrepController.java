@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.ArcDraw;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.AxisDraw3D;
-import br.ufmg.dees.insane.draw.AxisDrawPerspective;
+import br.ufmg.dees.insane.draw.AxisDrawGlobal;
 import br.ufmg.dees.insane.draw.CircleDraw;
 import br.ufmg.dees.insane.draw.CubicCurveDraw;
 import br.ufmg.dees.insane.draw.Draw;
@@ -150,11 +150,11 @@ public class GeoPrepController implements Controller {
     	//----------------------------------------------------------------------
     	// Draw the Axis
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-   	 	drawObj = new AxisDrawPerspective();
+   	 	drawObj = new AxisDrawGlobal();
    	 	drawObj.setAngle(0);
-   	 	((AxisDrawPerspective)drawObj).setLabel1("X");
-   	 	((AxisDrawPerspective)drawObj).setLabel2("Y");
-   	 	((AxisDrawPerspective)drawObj).setLabel3("Z");
+   	 	((AxisDrawGlobal)drawObj).setLabel1("X");
+   	 	((AxisDrawGlobal)drawObj).setLabel2("Y");
+   	 	((AxisDrawGlobal)drawObj).setLabel3("Z");
    	 	drawObj.setLocation(new Point(25,((GeoView)this.view).getDrawingArea().getHeight()-25));
 	 	drawObj.draw(g);
 	

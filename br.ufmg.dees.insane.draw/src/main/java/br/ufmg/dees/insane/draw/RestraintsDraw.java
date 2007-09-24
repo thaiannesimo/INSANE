@@ -41,17 +41,16 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public abstract class RestraintsDraw extends Draw{
 
-// *******************************************************************************
     public static class DX extends RestraintsDraw{
 
         IView view;
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public DX(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public DX(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public DX(Point loc){
@@ -187,18 +186,16 @@ public abstract class RestraintsDraw extends Draw{
         }
     }// end of this class
 
-// *******************************************************************************
-
     public static class DY extends RestraintsDraw{
 
         IView view;
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public DY(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public DY(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public DY(Point loc){
@@ -335,17 +332,16 @@ public abstract class RestraintsDraw extends Draw{
 
     }// end of this class
 
-// *****************************************************************************
     public static class DZ extends RestraintsDraw{
 
         IView view;
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public DZ(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public DZ(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public DZ(Point loc){
@@ -483,18 +479,16 @@ public abstract class RestraintsDraw extends Draw{
 
     }// end of this class
 
-// *****************************************************************************
-
     public static class RX extends RestraintsDraw{
 
         IView view;
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public RX(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public RX(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public RX(Point loc){
@@ -600,7 +594,6 @@ public abstract class RestraintsDraw extends Draw{
         }
 
     }// end of this class
-// *****************************************************************************
 
     public static class RY extends RestraintsDraw{
 
@@ -608,10 +601,10 @@ public abstract class RestraintsDraw extends Draw{
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public RY(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public RY(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public RY(Point loc){
@@ -717,7 +710,6 @@ public abstract class RestraintsDraw extends Draw{
             return null;
         }
     }// end of this class
-// *****************************************************************************
 
     public static class RZ extends RestraintsDraw{
 
@@ -725,10 +717,10 @@ public abstract class RestraintsDraw extends Draw{
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public RZ(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public RZ(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public RZ(Point loc){
@@ -834,5 +826,4 @@ public abstract class RestraintsDraw extends Draw{
         }
     }// end of this class
 
-// *****************************************************************************
-}
+}// end of the restraints class

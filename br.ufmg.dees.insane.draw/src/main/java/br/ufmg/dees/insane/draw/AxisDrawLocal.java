@@ -41,7 +41,7 @@ import java.util.Vector;
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since June 2004
  */
-public class AxisDrawPerspective extends Draw {
+public class AxisDrawLocal extends Draw {
     
     private String label1 = "";
 	private String label2 = "";
@@ -50,31 +50,31 @@ public class AxisDrawPerspective extends Draw {
     
 //*****************************************************************************
 	
-	public AxisDrawPerspective() {
+	public AxisDrawLocal() {
 		this(new Point(0, 0));
 	}
 	
 //*****************************************************************************
 	
-	public AxisDrawPerspective(Point loc) {
+	public AxisDrawLocal(Point loc) {
 		this(loc, 0);
 	}
 	
 //*****************************************************************************
 	
-	public AxisDrawPerspective(Point loc, double theta) {
+	public AxisDrawLocal(Point loc, double theta) {
 		this(loc, theta, " ", " ");
 	}
 	
 //*****************************************************************************
 	
-	public AxisDrawPerspective(Point loc, double theta, String label1, String label2) {
+	public AxisDrawLocal(Point loc, double theta, String label1, String label2) {
 		this(loc, theta, label1, label2, null);
 	}
 	
 //*****************************************************************************
 	
-	public AxisDrawPerspective(Point loc, double theta, String label1, String label2, Object represents) {
+	public AxisDrawLocal(Point loc, double theta, String label1, String label2, Object represents) {
 		this.setLocation(loc);
 		this.setAngle(theta);
 		this.setLabel1(label1);
@@ -123,7 +123,7 @@ public class AxisDrawPerspective extends Draw {
 	
 	@Override
 	public boolean equals(Object obj) {
-		if (super.equals(obj) && obj instanceof AxisDrawPerspective) {
+		if (super.equals(obj) && obj instanceof AxisDrawLocal) {
 			return true;
 		}
 		return false;

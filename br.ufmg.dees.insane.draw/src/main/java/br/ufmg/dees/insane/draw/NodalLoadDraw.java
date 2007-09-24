@@ -46,16 +46,14 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public abstract class NodalLoadDraw extends Draw{
 
-	protected boolean 	labelOn = false;
-	protected String 	label;
-	protected byte 		labelPlace;
-	protected int 		labelSize;
-	protected byte  	labelStyle;
-	protected String 	labelFont;
-	protected Color 	labelColor = Color.RED;
-	protected Color 	loadColor = Color.GREEN;
-
-//  *******************************************************************************
+    protected boolean 	labelOn = false;
+    protected String 	label;
+    protected byte 		labelPlace;
+    protected int 		labelSize;
+    protected byte  	labelStyle;
+    protected String 	labelFont;
+    protected Color 	labelColor = Color.RED;
+    protected Color 	loadColor = Color.GREEN;
 
     public static class FX extends NodalLoadDraw{
 
@@ -63,10 +61,10 @@ public abstract class NodalLoadDraw extends Draw{
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public FX(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public FX(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public FX(Point loc){
@@ -203,7 +201,7 @@ public abstract class NodalLoadDraw extends Draw{
             g2.fill(s3);
             g2.fill(s4);
             g2.fill(s5);
-            
+
             g2.setColor(loadColor);
 
             Stroke stk = g2.getStroke();
@@ -227,7 +225,7 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
-            
+
             drawLabel(g2, p0);
         }
 
@@ -243,18 +241,16 @@ public abstract class NodalLoadDraw extends Draw{
 
     }// end of this class
 
-//  *****************************************************************************
-
     public static class FY extends NodalLoadDraw{
 
         IView view;
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public FY(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public FY(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public FY(Point loc){
@@ -391,7 +387,7 @@ public abstract class NodalLoadDraw extends Draw{
             g2.fill(s3);
             g2.fill(s4);
             g2.fill(s5);
-            
+
             g2.setColor(loadColor);
 
             Stroke stk = g2.getStroke();
@@ -415,7 +411,7 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
-            
+
             drawLabel(g2, p0);
         }
 
@@ -431,18 +427,16 @@ public abstract class NodalLoadDraw extends Draw{
 
     }// end of this class
 
-//  *****************************************************************************
-
     public static class FZ extends NodalLoadDraw{
 
         IView view;
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public FZ(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public FZ(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public FZ(Point loc){
@@ -579,7 +573,7 @@ public abstract class NodalLoadDraw extends Draw{
             g2.fill(s3);
             g2.fill(s4);
             g2.fill(s5);
-            
+
             g2.setColor(loadColor);
 
             Stroke stk = g2.getStroke();
@@ -603,7 +597,7 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
-            
+
             drawLabel(g2, p0);
         }
 
@@ -619,18 +613,16 @@ public abstract class NodalLoadDraw extends Draw{
 
     }// end of this class
 
-//  *****************************************************************************
-
     public static class MX extends NodalLoadDraw{
 
         IView view;
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public MX(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public MX(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public MX(Point loc){
@@ -845,9 +837,9 @@ public abstract class NodalLoadDraw extends Draw{
             g2.fill(sb2);
 
             g2.setColor(loadColor);
-            
+
             Stroke stk = g2.getStroke();
-            
+
             g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
             g2.drawLine(p0.x, p0.y, p11.x, p11.y);
@@ -875,7 +867,7 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
-            
+
             drawLabel(g2, p0);
         }
 
@@ -891,18 +883,16 @@ public abstract class NodalLoadDraw extends Draw{
 
     }// end of this class
 
-//  ****************************************************************************************************
-
     public static class MY extends NodalLoadDraw{
 
         IView view;
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public MY(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public MY(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public MY(Point loc){
@@ -1117,7 +1107,7 @@ public abstract class NodalLoadDraw extends Draw{
             g2.fill(sb2);
 
             g2.setColor(loadColor);
-            
+
             Stroke stk = g2.getStroke();
             g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
@@ -1146,7 +1136,7 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
-            
+
             drawLabel(g2, p0);
         }
 
@@ -1162,18 +1152,16 @@ public abstract class NodalLoadDraw extends Draw{
 
     }// end of this class
 
-//  ****************************************************************************************************
-
     public static class MZ extends NodalLoadDraw{
 
         IView view;
         GeometricTransformation geoTransform;
         IPoint3d vo;
 
-        public MZ(IPoint3d vo, IView view, GeometricTransformation geoTransform){
+        public MZ(IPoint3d vo, IView view){
             this.vo = vo;
             this.view = view;
-            this.geoTransform = geoTransform;
+            this.geoTransform = view.getViewState().getGeoTransform();
         }
 
         public MZ(Point loc){
@@ -1388,7 +1376,7 @@ public abstract class NodalLoadDraw extends Draw{
             g2.fill(sb2);
 
             g2.setColor(loadColor);
-            
+
             Stroke stk = g2.getStroke();
             g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
@@ -1417,7 +1405,7 @@ public abstract class NodalLoadDraw extends Draw{
             g2.setColor(temp);
 
             g2.rotate(-this.getAngle(), p1.x, p1.y);
-            
+
             drawLabel(g2, p0);
         }
 
@@ -1432,106 +1420,104 @@ public abstract class NodalLoadDraw extends Draw{
 
     }//end of this class
 
-	public byte getLabelPlace() {
-		return labelPlace;
-	}
+    public byte getLabelPlace() {
+        return labelPlace;
+    }
 
-	public void setLabelPlace(byte labelPlace) {
-		this.labelPlace = labelPlace;
-	}
+    public void setLabelPlace(byte labelPlace) {
+        this.labelPlace = labelPlace;
+    }
 
-	public int getLabelSize() {
-		return labelSize;
-	}
+    public int getLabelSize() {
+        return labelSize;
+    }
 
-	public void setLabelSize(int labelSize) {
-		this.labelSize = labelSize;
-	}
+    public void setLabelSize(int labelSize) {
+        this.labelSize = labelSize;
+    }
 
-	public byte getLabelStyle() {
-		return labelStyle;
-	}
+    public byte getLabelStyle() {
+        return labelStyle;
+    }
 
-	public void setLabelStyle(byte labelStyle) {
-		this.labelStyle = labelStyle;
-	}
+    public void setLabelStyle(byte labelStyle) {
+        this.labelStyle = labelStyle;
+    }
 
-	public String getLabelFont() {
-		return labelFont;
-	}
+    public String getLabelFont() {
+        return labelFont;
+    }
 
-	public void setLabelFont(String labelFont) {
-		this.labelFont = labelFont;
-	}
+    public void setLabelFont(String labelFont) {
+        this.labelFont = labelFont;
+    }
 
-	public Color getLabelColor() {
-		return labelColor;
-	}
+    public Color getLabelColor() {
+        return labelColor;
+    }
 
-	public void setLabelColor(Color labelColor) {
-		this.labelColor = labelColor;
-	}
-	
-	@Override
-	public String getLabel() {
-		return label;
-	}
+    public void setLabelColor(Color labelColor) {
+        this.labelColor = labelColor;
+    }
 
-	@Override
-	public void setLabel(String label) {
-		this.label = label;
-	}
+    @Override
+    public String getLabel() {
+        return label;
+    }
 
-	public boolean isLabelOn() {
-		return labelOn;
-	}
+    @Override
+    public void setLabel(String label) {
+        this.label = label;
+    }
 
-	public void setLabelOn(boolean labelOn) {
-		this.labelOn = labelOn;
-	}
-	
-	public Color getLoadColor() {
-		return loadColor;
-	}
+    public boolean isLabelOn() {
+        return labelOn;
+    }
 
-	public void setLoadColor(Color loadColor) {
-		this.loadColor = loadColor;
-	}
-	
-	//drawing the label
-	protected void drawLabel(Graphics g2, Point p){
-		if(this.labelOn){
-			int x = p.x;
-			int y = p.y;
-			int width = this.getSize().width/2;
-			int height = this.getSize().height/2;
-			
-			g2.setColor(labelColor);
-			g2.setFont(new Font(this.labelFont, this.labelStyle, this.labelSize));
-			FontMetrics metrics = g2.getFontMetrics();
-			int txtWidth = metrics.stringWidth(this.label);
-			int txtHeight = metrics.getHeight();
-			switch (this.labelPlace){
-			case 1:{
-				g2.drawString(label, x+txtWidth/2, y-3*height);
-				break;
-			}
-			case 2:{
-				g2.drawString(label, x-txtWidth/2, y+height+txtHeight);
-				break;
-			}
-			case 3:{
-				g2.drawString(label, x+width, y);
-				break;
-			}
-			case 4:{
-				g2.drawString(label, x-width-txtWidth, y);
-				break;
-			}
-			}
-		}
-	}
+    public void setLabelOn(boolean labelOn) {
+        this.labelOn = labelOn;
+    }
 
-//  ****************************************************************************************************
+    public Color getLoadColor() {
+        return loadColor;
+    }
 
-}
+    public void setLoadColor(Color loadColor) {
+        this.loadColor = loadColor;
+    }
+
+    //drawing the label
+    protected void drawLabel(Graphics g2, Point p){
+        if(this.labelOn){
+            int x = p.x;
+            int y = p.y;
+            int width = this.getSize().width/2;
+            int height = this.getSize().height/2;
+
+            g2.setColor(labelColor);
+            g2.setFont(new Font(this.labelFont, this.labelStyle, this.labelSize));
+            FontMetrics metrics = g2.getFontMetrics();
+            int txtWidth = metrics.stringWidth(this.label);
+            int txtHeight = metrics.getHeight();
+            switch (this.labelPlace){
+                case 1:{
+                    g2.drawString(label, x+txtWidth/2, y-3*height);
+                    break;
+                }
+                case 2:{
+                    g2.drawString(label, x-txtWidth/2, y+height+txtHeight);
+                    break;
+                }
+                case 3:{
+                    g2.drawString(label, x+width, y);
+                    break;
+                }
+                case 4:{
+                    g2.drawString(label, x-width-txtWidth, y);
+                    break;
+                }
+            }
+        }
+    }
+
+}//end of the NodalLoadDraw class

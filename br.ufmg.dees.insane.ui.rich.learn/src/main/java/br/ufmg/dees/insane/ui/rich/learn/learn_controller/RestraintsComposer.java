@@ -11,12 +11,10 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.RestraintsDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
@@ -27,7 +25,6 @@ public class RestraintsComposer implements Composable{
 	private Assembler assembler;
 	private IView view;
 	private ArrayList<Draw> restraintsDraw  = new ArrayList<Draw>();
-	private GeometricTransformation geoTransform;
 	private boolean isOn = true;
 	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
 
@@ -42,7 +39,6 @@ public class RestraintsComposer implements Composable{
 	public RestraintsComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler; 
-		this.geoTransform = (((LearnViewState)this.view.getViewState())).getGeoTransform();
 	}
 
 //********************************************************************************************************
@@ -98,7 +94,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint DX
 	public void drawDX(Node node, double delta) {
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-		Draw draw = new RestraintsDraw.DX(p0,this.view,this.geoTransform);
+		Draw draw = new RestraintsDraw.DX(p0,this.view);
 		draw.setRepresents(node);
 		restraintsDraw.add(draw);
 	}
@@ -108,7 +104,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint DY
 	public void drawDY(Node node, double delta) {
 	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-        Draw draw = new RestraintsDraw.DY(p0,this.view,this.geoTransform);
+        Draw draw = new RestraintsDraw.DY(p0,this.view);
         draw.setRepresents(node);
         restraintsDraw.add(draw);
 	}
@@ -118,7 +114,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint DZ
 	public void drawDZ(Node node, double delta) {
 	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-        Draw draw = new RestraintsDraw.DZ(p0,this.view,this.geoTransform);
+        Draw draw = new RestraintsDraw.DZ(p0,this.view);
         draw.setRepresents(node);
         restraintsDraw.add(draw);
 	}
@@ -128,7 +124,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint RX
 	public void drawRX(Node node, double delta) {
 	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-        Draw draw = new RestraintsDraw.RX(p0,this.view,this.geoTransform);
+        Draw draw = new RestraintsDraw.RX(p0,this.view);
         draw.setRepresents(node);
         restraintsDraw.add(draw);
 	}
@@ -138,7 +134,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint RY
 	public void drawRY(Node node, double delta) {
 	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-        Draw draw = new RestraintsDraw.RY(p0,this.view,this.geoTransform);
+        Draw draw = new RestraintsDraw.RY(p0,this.view);
         draw.setRepresents(node);
         restraintsDraw.add(draw);
 	}
@@ -148,26 +144,10 @@ public class RestraintsComposer implements Composable{
 	//Restraint RZ
 	public void drawRZ(Node node, double delta) {
 	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-        Draw draw = new RestraintsDraw.RZ(p0,this.view,this.geoTransform);
+        Draw draw = new RestraintsDraw.RZ(p0,this.view);
         draw.setRepresents(node);
         restraintsDraw.add(draw);
 	}
-
-//********************************************************************************************************
-		
-//	private Point transform(IPoint3d p3d){
-//		IMatrix m = geoTransform.getMatrix();
-//		IMatrix pt = new IMatrix(1,4);
-//		pt.setElement(0,0,p3d.x);
-//		pt.setElement(0,1,p3d.y);
-//		pt.setElement(0,2,p3d.z);
-//		pt.setElement(0,3,1);
-//		pt.mul(m);
-//		double x = pt.getElement(0,0);
-//		double y = pt.getElement(0,1);
-//		//double z = pt.getElement(0,2);
-//		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
-//	}
 
 //********************************************************************************************************
 		

@@ -139,7 +139,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ViewLocalAxisCommand
 public class InternalInterfacePostp extends InsaneInternalInterface{
 
     /**
-     *
+     * 
      */
     private static final long serialVersionUID = 1L;
 
@@ -325,8 +325,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
     private static CmdButton open = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
     private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
     private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
-    private static CmdButton listData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
-    
+
     /**
      * The Constructor: construct this internal inteface
      */
@@ -373,6 +372,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 
     /**
      * Sets the Model.
+     * 
      * @param mdl The Model to be set.
      */
     public void setModel(StepPostp stepPostp){
@@ -384,6 +384,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
         }
         ((PostpController)this.view.getController()).setIntFrame(this);
         ((PostpController)this.view.getController()).setView(this.view);
+        ((PostpController)this.view.getController()).setComposers();
         ((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
         ((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
         ((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
@@ -419,6 +420,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 
     /**
      * Returns the properties.
+     * 
      * @return The properties.
      */
     public InsaneProperties getProperties(){
@@ -709,9 +711,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
         itemXML.setMnemonic(KeyEvent.VK_X);
         itemXML.removeListeners();
         itemXML.addActionListener(this);
-        
+
         menuReport.addSeparator();
-        
+
         menuReport.add(itemListData);
         itemListData.setCommand(listDataCmd);
         itemListData.setMnemonic(KeyEvent.VK_D);
@@ -922,7 +924,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
         stopButton.setCommand(stopAnimationStepCmd);
         stopButton.removeListeners();
         stopButton.addActionListener(this);
-        
+
         tbs.add(fileToolBar);
         tbs.add(planBar);
         tbs.add(stepModeBar);
@@ -1225,6 +1227,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 
     /**
      * Adds a Command to the undoList.
+     * 
      * @param cmd a the desired command
      */
     public void addToUndo(Command cmd){
@@ -1233,6 +1236,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 
     /**
      * Adds a Command to the redoList.
+     * 
      * @param cmd a the desired command
      */
     public void addToRedo(Command cmd){
@@ -1251,6 +1255,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 
     /**
      * Sets the Status Bar coord text.
+     * 
      * @param x The first "X" coordinate.
      * @param y The second "Y" coordinate.
      */
@@ -1261,6 +1266,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 
     /**
      * Sets the Status Bar message.
+     * 
      * @param str The text to be shown
      */
     public void setMessage(String str){
@@ -1289,6 +1295,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 
     /**
      * The method return the model.
+     * 
      * @return Returns The model.
      */
     public StepPostp getModel(){
@@ -1297,6 +1304,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 
     /**
      * The method return the postpModel.
+     * 
      * @return Returns The postpModel.
      */
     public PostpModel getPostpModel(){
@@ -1305,6 +1313,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 
     /**
      * The method set the field postpModel from the parameter postpModel.
+     * 
      * @param postpModel The postpModel to set.
      */
     public void setPostpModel(PostpModel postpModel){
@@ -1472,5 +1481,4 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 
     }
 
-//  *************************************************************************
 }// end of this class

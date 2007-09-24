@@ -39,16 +39,15 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Locale;
 
+import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.draw.AxisDrawPerspective;
+import br.ufmg.dees.insane.draw.AxisDrawGlobal;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.FaceDraw;
 import br.ufmg.dees.insane.draw.MarkDraw;
-import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.draw.PointDraw;
-import br.ufmg.dees.insane.draw.RestraintsDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.triangulation.Delaunay;
@@ -66,7 +65,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.ElementsPlotContoursViewStat
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.FaceViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.GaussVertexViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshStateViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.NodalsPlotContoursViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpView;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.ScaleColorsViewState;
@@ -87,6 +85,8 @@ public class PostpController implements Controller{
     private HalfEdgeDataStructure modelGaussMesh;
     private IView view;
 
+    private ArrayList<Composable> composers = new ArrayList<Composable>();
+
     private LinkedList<Face> faces;
     private LinkedList<Edge> edges;
     private LinkedList<Vertex> vertices;
@@ -100,15 +100,11 @@ public class PostpController implements Controller{
     private ArrayList<Draw> gaussVertexDraw;
     private ArrayList<Draw> deformedFacesDraw;
     private ArrayList<Draw> deformedVertexDraw;
-    private ArrayList<Draw> restraintsDraw;
-    private ArrayList<Draw> restraintsOnMeshStateDraw;
-    private ArrayList<Draw> nodalLoadsDraw;
-    private ArrayList<Draw> nodalLoadsOnMeshStateDraw;
     private ArrayList<Object> selections;
 
     private String key = "";
     private LinkedList<Contour> polygonsList = new LinkedList<Contour>();
-    private LinkedList<Contour> polygonsMeshStateList = new LinkedList<Contour>();
+    private ArrayList<LinkedList<Contour>> contours = new ArrayList<LinkedList<Contour>>();
     private LinkedList<Double> resLimits = new LinkedList<Double>();
 
     private MeshStateViewState meshState;
@@ -117,7 +113,6 @@ public class PostpController implements Controller{
     private VertexViewState vertexState;
     private GaussVertexViewState gaussVertexState;
     private ElementsPlotContoursViewState elementsPlotContoursState;
-    private NodalsPlotContoursViewState nodalsPlotContoursState;
     private ScaleColorsViewState scaleColorsState;
     private GeometricTransformation geoTransform;
     public int width = 0;
@@ -127,10 +122,8 @@ public class PostpController implements Controller{
     private InternalInterfacePostp intFrame;
 
     /**
-     * The constructor method xyplot_controller, inicializes xymodel
-     * 
-     * @param model a model
-     * @see XYPlotInterface
+     * The constructor method initialize the models of this controller.
+     * @param heModelList The list of half-edge models.
      */
     public PostpController(ArrayList<HalfEdgeDataStructure> heModelList){
         this.modelFemMesh = (HalfEdgeDataStructure)heModelList.get(0);
@@ -140,15 +133,13 @@ public class PostpController implements Controller{
         this.gaussVertex = modelGaussMesh.getVerticesList();
         this.faces = modelFemMesh.getFacesList();
         this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
-        setGeometricTransform();
+        this.setGeometricTransform();
     }
 
     /**
-     * The constructor method xyplot_controller, inicializes XYPlot, IView
-     * 
-     * @param model a XYPlot model
-     * @param vs a IView
-     * @see XYPlotInterface
+     * The constructor method initializes the models of this controller.
+     * @param heModelList The list of half-edge models.
+     * @param vs The view of this controller. 
      */
     public PostpController(ArrayList<HalfEdgeDataStructure> heModelList, IView vs){
         this.modelFemMesh = (HalfEdgeDataStructure)heModelList.get(0);
@@ -159,42 +150,55 @@ public class PostpController implements Controller{
         this.faces = modelFemMesh.getFacesList();
         this.view = vs;
         this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
-        setGeometricTransform();
+        this.setGeometricTransform();
     }
 
     /**
-     * The constructor method xyplot_controller, inicializes IView
-     * 
-     * @param vs a IView
-     * @see XYPlotInterface
+     * The constructor method initializes the models of this controller.
+     * @param vs The view of this controller. 
      */
     public PostpController(IView vs){
-        faces = new LinkedList<Face>();
-        edges = new LinkedList<Edge>();
-        vertices = new LinkedList<Vertex>();
-        gaussVertex = new LinkedList<Vertex>();
-        selections = new ArrayList<Object>();
+        this.faces = new LinkedList<Face>();
+        this.edges = new LinkedList<Edge>();
+        this.vertices = new LinkedList<Vertex>();
+        this.gaussVertex = new LinkedList<Vertex>();
+        this.selections = new ArrayList<Object>();
         this.view = vs;
         this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
-        setGeometricTransform();
+        this.setGeometricTransform();
     }
 
     /**
-     * The constructor default, inicializes geoTransform
+     * The constructor default, initializes geoTransform
      */
     public PostpController(){
         this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
-        setGeometricTransform();
+        this.setGeometricTransform();
     }
 
-    public void setGeometricTransform(){
-        geoTransform = ((PostpViewState)this.view.getViewState()).getGeoTransform();
+    private void setGeometricTransform(){
+        this.geoTransform = ((PostpViewState)this.view.getViewState()).getGeoTransform();
     }
 
+    public void setComposers() {
+        this.clearComposers();
+
+        NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.view,this.vertices);
+        nodalLoadsComposer.setIsOn(true);
+        this.addComposer(nodalLoadsComposer);
+        
+        RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,this.vertices);
+        restraintsComposer.setIsOn(true);
+        this.addComposer(restraintsComposer);
+        
+        ContoursNodalResultsComposer contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view,this.modelFemMesh);
+        contoursNodalResultsComposer.setIsOn(true);
+        this.addComposer(contoursNodalResultsComposer);
+    }
+    
     /**
-     * The method set XYPlot model
-     * 
-     * @param newModel a new XYPlot model
+     * The method set the half-edge models of this controller.
+     * @param heModelList The list of the models.
      */
     public synchronized void setModel(ArrayList<HalfEdgeDataStructure> heModelList){
         if(heModelList.size() == 2){
@@ -231,7 +235,6 @@ public class PostpController implements Controller{
         vertexState = ((PostpViewState)((PostpView)this.view).getViewState()).getVertexViewState();
         gaussVertexState = ((PostpViewState)((PostpView)this.view).getViewState()).getGaussVertexViewState();
         elementsPlotContoursState = ((PostpViewState)((PostpView)this.view).getViewState()).getElementsPlotContoursViewState();
-        nodalsPlotContoursState = ((PostpViewState)((PostpView)this.view).getViewState()).getNodalsPlotContoursViewState();
         scaleColorsState = ((PostpViewState)((PostpView)this.view).getViewState()).getScaleColorsViewState();
     }
 
@@ -251,20 +254,21 @@ public class PostpController implements Controller{
         double z = pt.getElement(0, 2);
         this.barycenter.setCoords(new IPoint3d(x, y, z));
 
+
+        Composable composable;
+        Iterator<Composable> it = composers.iterator();
+        while(it.hasNext()){
+            composable = it.next();
+            if(composable.isOn()){
+                composable.draw(g);
+            }
+        }
+
+
         if(((PostpViewState)this.view.getViewState()).isLocalAxisOn()){
             PointDraw bar = new PointDraw(this.view.getDrawingArea().getViewPoint(new Point2D.Double(x, y)));
             bar.setSize(new Dimension(5, 5));
             bar.draw(g);
-        }
-
-        // drawing the restraints
-        if(this.vertexState.isRestraintsOnOff() && this.meshState.isMeshOnOff() && !this.view.getViewState().isInAction()){
-            drawRestraints(g);
-        }
-
-        // drawing the restraints on the mesh State
-        if(this.vertexState.isRestraintsOnOff() && this.meshState.isMeshStateOnOff() && !this.view.getViewState().isInAction()){
-            drawRestraintsOnMeshState(g);
         }
 
         // drawing the elements plot contours
@@ -275,7 +279,7 @@ public class PostpController implements Controller{
             }else if(!this.elementsPlotContoursState.isTriangulateWithNodesOnOff() && !this.elementsPlotContoursState.isOnMesh()){
                 contourGaussDraw(g);
             }else if(this.elementsPlotContoursState.isOnMesh()){
-                contourNodeDraw(g);
+               // contourNodeDraw(g);
             }
         }
 
@@ -288,19 +292,7 @@ public class PostpController implements Controller{
         // drawing the elements plot contours
         if(this.elementsPlotContoursState.isDiscontinuosContourOnOff() && !this.view.getViewState().isInAction()){
             this.key = this.elementsPlotContoursState.getKeyValue();
-            contourNodalsDiscontinuosDraw(g);
-        }
-
-        // drawing the nodal plot contours
-        if(this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewState().isInAction()){
-            this.key = this.nodalsPlotContoursState.getKeyValue();
-            contourNodeDraw(g);
-        }
-
-        // drawing the nodal plot contours on deformed shape
-        if(this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewState().isInAction()){
-            this.key = this.nodalsPlotContoursState.getKeyValue();
-            contourNodeDrawOnMeshState(g);
+            contourElementsDiscontinuosDraw(g);
         }
 
         // drawing the triangulation
@@ -356,69 +348,9 @@ public class PostpController implements Controller{
             this.drawLocalAxis(g);
         }
 
-        // drawing the nodal loads
-        if(this.vertexState.isLoadOnOff() && this.meshState.isMeshOnOff() && !this.view.getViewState().isInAction()){
-            drawNodalLoads(g);
-        }
-
-        // drawing the nodal loads
-        if(this.vertexState.isLoadOnOff() && this.meshState.isMeshStateOnOff() && !this.view.getViewState().isInAction()){
-            drawNodalLoadsOnMeshState(g);
-        }
-
     }
 
-    public synchronized void drawRestraints(Graphics2D g){
-        // Draws supports
-        Draw draw;
-        g.setColor(Color.GREEN);
-        g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        ListIterator<Draw> sts = restraintsDraw.listIterator();
-        while(sts.hasNext()){
-            draw = (Draw)sts.next();
-            draw.draw(g);
-        }
-    }
-
-    public synchronized void drawNodalLoads(Graphics2D g){
-        // Draws loads
-        Draw draw;
-        g.setColor(Color.BLUE);
-        g.setStroke(new BasicStroke((float)1.5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        ListIterator<Draw> sts = nodalLoadsDraw.listIterator();
-        while(sts.hasNext()){
-            draw = (Draw)sts.next();
-            draw.setScale(1);
-            draw.draw(g);
-        }
-    }
-
-    public synchronized void drawRestraintsOnMeshState(Graphics2D g){
-        // Draws supports
-        Draw draw;
-        g.setColor(Color.GREEN);
-        g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        ListIterator<Draw> sts = restraintsOnMeshStateDraw.listIterator();
-        while(sts.hasNext()){
-            draw = (Draw)sts.next();
-            draw.draw(g);
-        }
-    }
-
-    public synchronized void drawNodalLoadsOnMeshState(Graphics2D g){
-        // Draws loads
-        Draw draw;
-        g.setColor(Color.GREEN);
-        g.setStroke(new BasicStroke((float)2.5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        ListIterator<Draw> sts = nodalLoadsOnMeshStateDraw.listIterator();
-        while(sts.hasNext()){
-            draw = (Draw)sts.next();
-            draw.setScale(1);
-            draw.draw(g);
-        }
-    }
-
-    public void drawScaleLeft(Graphics2D g){
+    private void drawScaleLeft(Graphics2D g){
         // Draw draw;
         view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
         nf = NumberFormat.getNumberInstance();
@@ -523,7 +455,7 @@ public class PostpController implements Controller{
         }
     }
 
-    public void drawScaleRight(Graphics2D g){
+    private void drawScaleRight(Graphics2D g){
         // Draw draw;
         view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
         nf = NumberFormat.getNumberInstance();
@@ -623,7 +555,7 @@ public class PostpController implements Controller{
         }
     }
 
-    public void drawScaleBottom(Graphics2D g){
+    private void drawScaleBottom(Graphics2D g){
         // Draw draw;
         view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
         nf = NumberFormat.getNumberInstance();
@@ -724,7 +656,7 @@ public class PostpController implements Controller{
         }
     }
 
-    public void drawScaleTop(Graphics2D g){
+    private void drawScaleTop(Graphics2D g){
         // Draw draw;
         view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
         nf = NumberFormat.getNumberInstance();
@@ -824,7 +756,7 @@ public class PostpController implements Controller{
         }
     }
 
-    public double[] center(Face f){
+    private double[] center(Face f){
         LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
         verticesList = this.modelFemMesh.getVerticesFace((Face)f);
         double x = 0;
@@ -849,7 +781,8 @@ public class PostpController implements Controller{
         return d;
     }
 
-    public double[] center(Edge e){
+    @SuppressWarnings("unused")
+    private double[] center(Edge e){
         LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
         verticesList.add(e.getVStart());
         verticesList.add(e.getVEnd());
@@ -874,8 +807,6 @@ public class PostpController implements Controller{
         d[1] = y / verticesList.size();
         return d;
     }
-
-// **************************************************************************************
 
     public void triangulate(){
         trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
@@ -994,8 +925,6 @@ public class PostpController implements Controller{
         }
     }
 
-// **************************************************************************************
-
     public void add(Object obj){
 
     }
@@ -1105,8 +1034,6 @@ public class PostpController implements Controller{
         return selections;
     }
 
-// **************************************************************************************
-
     public synchronized void compose(){
         meshState = ((PostpViewState)((PostpView)this.view).getViewState()).getMeshStateViewState();
         edgeState = ((PostpViewState)((PostpView)this.view).getViewState()).getEdgeViewState();
@@ -1114,16 +1041,16 @@ public class PostpController implements Controller{
         vertexState = ((PostpViewState)((PostpView)this.view).getViewState()).getVertexViewState();
         gaussVertexState = ((PostpViewState)((PostpView)this.view).getViewState()).getGaussVertexViewState();
 
+        Iterator<Composable> it = composers.iterator();
+        while(it.hasNext()){
+            Composable composable = it.next();
+            if(composable.isOn()){
+                composable.compose();
+            }
+        }
+        
         if(vertexState.isVertexOnOff()){
             composeVerticesDraw();
-        }
-
-        if(vertexState.isLoadOnOff()){
-            composeNodalLoadsDraw();
-        }
-
-        if(vertexState.isRestraintsOnOff() && meshState.isMeshOnOff()){
-            composeRestraintsDraw();
         }
 
         if(gaussVertexState.isGaussPointsOn()){
@@ -1134,430 +1061,11 @@ public class PostpController implements Controller{
             composeFacesDraw();
         }
 
-        if(vertexState.isLoadOnOff()){
-            composeNodalLoadsDrawOnMeshState();
-        }
-
-        if(vertexState.isRestraintsOnOff() && meshState.isMeshStateOnOff()){
-            composeRestraintsDrawOnMeshState();
-        }
-
         if(meshState.isMeshStateOnOff()){
             composeVerticesStateDraw();
             composeFacesStateDraw();
         }
-    }
-
-    private synchronized void composeRestraintsDraw(){
-        restraintsDraw = new ArrayList<Draw>();
-        Vertex vertex = new Vertex();
-
-        Iterator<Vertex> itr = this.vertices.iterator();
-        while(itr.hasNext()){
-            vertex = (Vertex)itr.next();
-            boolean Rdx = false;
-            boolean Rdy = false;
-            boolean Rdz = false;
-            boolean Rrx = false;
-            boolean Rry = false;
-            boolean Rrz = false;
-
-            // adding supports and springs
-            if(vertex.getValues().containsKey("RESTRAINTS-Dx")){
-                Rdx = (Boolean)vertex.getValue("RESTRAINTS-Dx");
-            }
-            if(vertex.getValues().containsKey("RESTRAINTS-Dy")){
-                Rdy = (Boolean)vertex.getValue("RESTRAINTS-Dy");
-            }
-            if(vertex.getValues().containsKey("RESTRAINTS-Dz")){
-                Rdz = (Boolean)vertex.getValue("RESTRAINTS-Dz");
-            }
-
-            if(vertex.getValues().containsKey("RESTRAINTS-Rx")){
-                Rrx = (Boolean)vertex.getValue("RESTRAINTS-Rx");
-            }
-
-            if(vertex.getValues().containsKey("RESTRAINTS-Ry")){
-                Rry = (Boolean)vertex.getValue("RESTRAINTS-Ry");
-            }
-            if(vertex.getValues().containsKey("RESTRAINTS-Rz")){
-                Rrz = (Boolean)vertex.getValue("RESTRAINTS-Rz");
-            }
-
-            // Restraints DX
-            if(Rdx){
-                Draw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-            // Restraints DY
-            if(Rdy){
-                Draw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-            // Restraints DZ
-            if(Rdz){
-                Draw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-            // Restraint RX
-            if(Rrx){
-                Draw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-            // Restraint RY
-            if(Rry){
-                Draw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-            // Restraint RZ
-            if(Rrz){
-                Draw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-        }// end loop of vertices
-
-    }
-
-    private synchronized void composeRestraintsDrawOnMeshState(){
-        restraintsOnMeshStateDraw = new ArrayList<Draw>();
-        Vertex vertex = new Vertex();
-
-        Iterator<Vertex> itr = this.vertices.iterator();
-        while(itr.hasNext()){
-            vertex = itr.next();
-            boolean Rdx = false;
-            boolean Rdy = false;
-            boolean Rdz = false;
-            boolean Rrx = false;
-            boolean Rry = false;
-            boolean Rrz = false;
-
-            // adding supports and springs
-            if(vertex.getValues().containsKey("RESTRAINTS-Dx")){
-                Rdx = (Boolean)vertex.getValue("RESTRAINTS-Dx");
-            }
-            if(vertex.getValues().containsKey("RESTRAINTS-Dy")){
-                Rdy = (Boolean)vertex.getValue("RESTRAINTS-Dy");
-            }
-            if(vertex.getValues().containsKey("RESTRAINTS-Dz")){
-                Rdz = (Boolean)vertex.getValue("RESTRAINTS-Dz");
-            }
-
-            if(vertex.getValues().containsKey("RESTRAINTS-Rx")){
-                Rrx = (Boolean)vertex.getValue("RESTRAINTS-Rx");
-            }
-
-            if(vertex.getValues().containsKey("RESTRAINTS-Ry")){
-                Rry = (Boolean)vertex.getValue("RESTRAINTS-Ry");
-            }
-            if(vertex.getValues().containsKey("RESTRAINTS-Rz")){
-                Rrz = (Boolean)vertex.getValue("RESTRAINTS-Rz");
-            }
-
-            double xv = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue() * meshState.getXScale();
-            double yv = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue() * meshState.getYScale();
-            double zv = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue() * meshState.getZScale();
-
-            // Restraints DX
-            if(Rdx){
-                Draw draw = new RestraintsDraw.DX(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-            // Restraints DY
-            if(Rdy){
-                Draw draw = new RestraintsDraw.DY(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-            // Restraints DZ
-            if(Rdz){
-                Draw draw = new RestraintsDraw.DZ(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-            // Restraint RX
-            if(Rrx){
-                Draw draw = new RestraintsDraw.RX(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-            // Restraint RY
-            if(Rry){
-                Draw draw = new RestraintsDraw.RY(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-            // Restraint RZ
-            if(Rrz){
-                Draw draw = new RestraintsDraw.RZ(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                restraintsDraw.add(draw);
-            }
-
-        }// end loop of vertices
-
-    }
-
-    private synchronized void composeNodalLoadsDraw(){
-        nodalLoadsDraw = new ArrayList<Draw>();
-
-        Vertex vertex = new Vertex();
-
-        Iterator<Vertex> itr = this.vertices.iterator();
-        while(itr.hasNext()){
-            vertex = itr.next();
-            boolean nLFx = false;
-            boolean nLFy = false;
-            boolean nLFz = false;
-            boolean nLMx = false;
-            boolean nLMy = false;
-            boolean nLMz = false;
-
-            if(vertex.getValues().containsKey("Load-Dx")){
-                if(((Double)vertex.getValue("Load-Dx")) != 0.0){
-                    nLFx = true;
-                }
-            }
-            if(vertex.getValues().containsKey("Force-Dy")){
-                if(((Double)vertex.getValue("Force-Dy")) != 0.0){
-                    nLFy = true;
-                }
-            }
-            if(vertex.getValues().containsKey("Load-Dy")){
-                if(((Double)vertex.getValue("Load-Dy")) != 0.0){
-                    nLFy = true;
-                }
-            }
-            if(vertex.getValues().containsKey("Load-Dz")){
-                if(((Double)vertex.getValue("Load-Dz")) != 0.0){
-                    nLFz = true;
-                }
-            }
-            if(vertex.getValues().containsKey("Load-Rx")){
-                if(((Double)vertex.getValue("Load-Rx")) != 0.0){
-                    nLMx = true;
-                }
-            }
-            if(vertex.getValues().containsKey("Load-Ry")){
-                if(((Double)vertex.getValue("Load-Ry")) != 0.0){
-                    nLMy = true;
-                }
-            }
-            if(vertex.getValues().containsKey("Load-Rz")){
-                if(((Double)vertex.getValue("Load-Rz")) != 0.0){
-                    nLMz = true;
-                }
-            }
-
-            if(nLFx){
-                Draw draw = new NodalLoadDraw.FX(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Dx")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Dx")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                nodalLoadsDraw.add(draw);
-            }
-
-            if(nLFy){
-                Draw draw = new NodalLoadDraw.FY(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Dy")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Dy")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                
-                if(((Double)vertex.getValue("Force-Dy")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Force-Dy")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                
-                nodalLoadsDraw.add(draw);
-            }
-
-            if(nLFz){
-                Draw draw = new NodalLoadDraw.FZ(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Dz")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Dz")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                nodalLoadsDraw.add(draw);
-            }
-
-            if(nLMx){
-                Draw draw = new NodalLoadDraw.MX(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Rx")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Rx")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                nodalLoadsDraw.add(draw);
-            }
-
-            if(nLMy){
-                Draw draw = new NodalLoadDraw.MY(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Ry")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Ry")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                nodalLoadsDraw.add(draw);
-            }
-
-            if(nLMz){
-                Draw draw = new NodalLoadDraw.MZ(vertex.getCoords(), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Rz")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Rz")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                nodalLoadsDraw.add(draw);
-            }
-        }// end loop vertices
-    }
-
-    private synchronized void composeNodalLoadsDrawOnMeshState(){
-        nodalLoadsOnMeshStateDraw = new ArrayList<Draw>();
-
-        Vertex vertex = new Vertex();
-
-        Iterator<Vertex> itr = this.vertices.iterator();
-        while(itr.hasNext()){
-            vertex = itr.next();
-            boolean nLFx = false;
-            boolean nLFy = false;
-            boolean nLFz = false;
-            boolean nLMx = false;
-            boolean nLMy = false;
-            boolean nLMz = false;
-
-            if(vertex.getValues().containsKey("Load-Dx")){
-                if(((Double)vertex.getValue("Load-Dx")) != 0.0){
-                    nLFx = true;
-                }
-            }
-            if(vertex.getValues().containsKey("Load-Dy")){
-                if(((Double)vertex.getValue("Load-Dy")) != 0.0){
-                    nLFy = true;
-                }
-            }
-            if(vertex.getValues().containsKey("Load-Dz")){
-                if(((Double)vertex.getValue("Load-Dz")) != 0.0){
-                    nLFz = true;
-                }
-            }
-            if(vertex.getValues().containsKey("Load-Rx")){
-                if(((Double)vertex.getValue("Load-Rx")) != 0.0){
-                    nLMx = true;
-                }
-            }
-            if(vertex.getValues().containsKey("Load-Ry")){
-                if(((Double)vertex.getValue("Load-Ry")) != 0.0){
-                    nLMy = true;
-                }
-            }
-            if(vertex.getValues().containsKey("Load-Rz")){
-                if(((Double)vertex.getValue("Load-Rz")) != 0.0){
-                    nLMz = true;
-                }
-            }
-
-            double xv = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue() * meshState.getXScale();
-            double yv = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue() * meshState.getYScale();
-            double zv = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue() * meshState.getZScale();
-
-            if(nLFx){
-                Draw draw = new NodalLoadDraw.FX(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Dx")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Dx")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                nodalLoadsOnMeshStateDraw.add(draw);
-            }
-
-            if(nLFy){
-                Draw draw = new NodalLoadDraw.FY(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Dy")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Dy")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                nodalLoadsOnMeshStateDraw.add(draw);
-            }
-
-            if(nLFz){
-                Draw draw = new NodalLoadDraw.FZ(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Dz")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Dz")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                nodalLoadsOnMeshStateDraw.add(draw);
-            }
-
-            if(nLMx){
-                Draw draw = new NodalLoadDraw.MX(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Rx")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Rx")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                nodalLoadsOnMeshStateDraw.add(draw);
-            }
-
-            if(nLMy){
-                Draw draw = new NodalLoadDraw.MY(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Ry")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Ry")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                nodalLoadsOnMeshStateDraw.add(draw);
-            }
-
-            if(nLMz){
-                Draw draw = new NodalLoadDraw.MZ(new IPoint3d(xv, yv, zv), this.view, this.geoTransform);
-                draw.setRepresents(vertex);
-                if(((Double)vertex.getValue("Load-Rz")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Load-Rz")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-                nodalLoadsOnMeshStateDraw.add(draw);
-            }
-        }// end loop vertices
+        
     }
 
     private synchronized void composeVerticesDraw(){
@@ -1734,25 +1242,18 @@ public class PostpController implements Controller{
         modelFemMeshState.initModel("");
     }
 
-// **************************************************************************************
-
     public Object get(Point2D po){
         return null;
     }
-
-// **************************************************************************************
 
     public String getPointData(Point po){
         return null;
     }
 
-// **************************************************************************************
-
     public Object get(){
         return null;
     }
 
-// **************************************************************************************
     /**
      * The method check if the draw is selected
      * 
@@ -1790,7 +1291,6 @@ public class PostpController implements Controller{
 
     }
 
-// ******************************************************************************************
     public synchronized void fit(){
         Rectangle2D.Double limits = findMinMax();
         limits.x = limits.x - 0.15 * limits.getWidth();
@@ -1801,14 +1301,12 @@ public class PostpController implements Controller{
         ((PostpView)this.view).getDrawingArea().setZoom(limits);
     }
 
-// **************************************************************************************
-
     /**
      * The method find the max and minimum to x and y coordinates of the draw's points
      * 
      * @return limits the draw's limits
      */
-    public synchronized Rectangle2D.Double findMinMax(){
+    private synchronized Rectangle2D.Double findMinMax(){
         IMatrix m = new IMatrix(4, 4);
         m = geoTransform.getMatrix();
         IMatrix pt = new IMatrix(1, 4);
@@ -1860,9 +1358,7 @@ public class PostpController implements Controller{
         this.modelGaussMesh = modelGaussMesh;
     }
 
-// **************************************************************************************
-
-    public double findMaxGaussValue(){
+    private double findMaxGaussValue(){
         double vMax = 0;
         if(((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValues().containsKey(key)){
             vMax = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValue(key);
@@ -1879,7 +1375,7 @@ public class PostpController implements Controller{
         return vMax;
     }
 
-    public double findMinGaussValue(){
+    private double findMinGaussValue(){
         double vMin = 0;
         if(((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValues().containsKey(key)){
             vMin = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValue(key);
@@ -1897,7 +1393,7 @@ public class PostpController implements Controller{
         return vMin;
     }
 
-    public double findMaxDiscontinuosValue(){
+    private double findMaxDiscontinuosValue(){
         double vMax = 0;
         for(int i = 0;i < this.modelFemMesh.getFacesList().size();i++){
             Face face = this.modelFemMesh.getFacesList().get(i);
@@ -1912,7 +1408,7 @@ public class PostpController implements Controller{
         return vMax;
     }
 
-    public double findMinDiscontinuosValue(){
+    private double findMinDiscontinuosValue(){
         double vMin = 0;
         for(int i = 0;i < this.modelFemMesh.getFacesList().size();i++){
             Face face = this.modelFemMesh.getFacesList().get(i);
@@ -1923,11 +1419,10 @@ public class PostpController implements Controller{
                 }
             }
         }
-
         return vMin;
     }
 
-    public double findMaxValue(){
+    private double findMaxValue(){
         double vMax = 0;
         if(((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValues().containsKey(key)){
             vMax = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValue(key);
@@ -1953,7 +1448,7 @@ public class PostpController implements Controller{
         return vMax;
     }
 
-    public double findMinValue(){
+    private double findMinValue(){
         double vMin = 0;
         if(((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValues().containsKey(key)){
             vMin = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValue(key);
@@ -1981,7 +1476,7 @@ public class PostpController implements Controller{
         return vMin;
     }
 
-    public void contourGaussDraw(Graphics2D g){
+    private void contourGaussDraw(Graphics2D g){
         resLimits = new LinkedList<Double>();
         // creating a polygon list
         this.triangulateGaussPoints();
@@ -2011,7 +1506,7 @@ public class PostpController implements Controller{
         }
     }
 
-    public void contourElementsDraw(Graphics2D g){
+    private void contourElementsDraw(Graphics2D g){
         resLimits = new LinkedList<Double>();
         // creating a polygon list
         this.triangulate();
@@ -2041,37 +1536,7 @@ public class PostpController implements Controller{
         }
     }
 
-    public void contourElementsDiscontinuosDraw(Graphics2D g){
-        resLimits = new LinkedList<Double>();
-        // creating a polygon list
-        this.triangulate();
-        LinkedList<Face> facesTriangle = new LinkedList<Face>();
-
-        double min = this.findMinDiscontinuosValue();
-        double max = this.findMaxDiscontinuosValue();
-
-        for(int i = 0;i < this.trianglesHalfEdgesList.size();i++){
-            HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)trianglesHalfEdgesList.get(i);
-            facesTriangle = triangulation.getFacesList();
-            for(int k = 0;k < facesTriangle.size();k++){
-                Face t = (Face)facesTriangle.get(k);
-                Loop loop = (Loop)t.getLoopList().get(0);
-                ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
-                ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
-                resLimits = calc.getRespLimits();
-                for(int j = 0;j < loop.getHalfEdgeList().size();j++){
-                    HalfEdge he = (HalfEdge)loop.getHalfEdgeList().get(j);
-                    calc.addVertex(he.getVertex().getCoords(), (Double)he.getVertex().getValue(key));
-                }
-                calc.end();
-                polygonsList = new LinkedList<Contour>();
-                polygonsList = calc.getContoursMap();
-                drawPlotContours(g);
-            }
-        }
-    }
-
-    public void contourNodalsDiscontinuosDraw(Graphics2D g){
+    private void contourElementsDiscontinuosDraw(Graphics2D g){
         LinkedList<Face> polygons = new LinkedList<Face>();
         HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)modelFemMesh;
         polygons = triangulation.getFacesList();
@@ -2096,160 +1561,36 @@ public class PostpController implements Controller{
         }
     }
 
-    public double findMaxNodeValue(){
-        double vMax = 0;
-        if(((Vertex)this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)){
-            vMax = (Double)((Vertex)this.modelFemMesh.getVerticesList().get(0)).getValue(key);
-        }else{
-            vMax = (Double)((Vertex)this.modelFemMesh.getVerticesList().get(1)).getValue(key);
-        }
-        for(int i = 0;i < this.modelFemMesh.getVerticesList().size();i++){
-            if(((Vertex)this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)){
-                double aux = (Double)((Vertex)this.modelFemMesh.getVerticesList().get(i)).getValue(key);
-                if(vMax < aux){
-                    vMax = aux;
-                }
-            }
-        }
-        return vMax;
-    }
-
-    public double findMinNodeValue(){
-        double vMin = 0;
-        if(((Vertex)this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)){
-            vMin = (Double)((Vertex)this.modelFemMesh.getVerticesList().get(0)).getValue(key);
-        }else{
-            vMin = (Double)((Vertex)this.modelFemMesh.getVerticesList().get(1)).getValue(key);
-        }
-        for(int i = 0;i < this.modelFemMesh.getVerticesList().size();i++){
-            if(((Vertex)this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)){
-                double aux = (Double)((Vertex)this.modelFemMesh.getVerticesList().get(i)).getValue(key);
-                if(vMin > aux){
-                    vMin = aux;
-                }
-            }
-        }
-        return vMin;
-    }
-
-    public void contourNodeDraw(Graphics2D g){
-        LinkedList<Face> polygons = new LinkedList<Face>();
-        HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)modelFemMesh;
-        polygons = triangulation.getFacesList();
-
-        double min = this.findMinNodeValue();
-        double max = this.findMaxNodeValue();
-
-        for(int k = 0;k < polygons.size();k++){
-            Face t = (Face)polygons.get(k);
-            Loop loop = (Loop)t.getLoopList().get(0);
-            ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
-            ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
-            resLimits = calc.getRespLimits();
-            for(int j = 0;j < loop.getHalfEdgeList().size();j++){
-                HalfEdge he = (HalfEdge)loop.getHalfEdgeList().get(j);
-                calc.addVertex(he.getVertex().getCoords(), (Double)he.getVertex().getValue(key));
-            }
-            calc.end();
-            this.polygonsList = new LinkedList<Contour>();
-            this.polygonsList = calc.getContoursMap();
-            drawPlotContours(g);
-        }
-    }
-
-    public void contourNodeDrawOnMeshState(Graphics2D g){
-        LinkedList<Face> polygons = new LinkedList<Face>();
-        HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)modelFemMeshState;
-        polygons = triangulation.getFacesList();
-
-        double min = this.findMinNodeValue();
-        double max = this.findMaxNodeValue();
-
-        for(int k = 0;k < polygons.size();k++){
-            Face t = (Face)polygons.get(k);
-            Loop loop = (Loop)t.getLoopList().get(0);
-            ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
-            ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
-            resLimits = calc.getRespLimits();
-            for(int j = 0;j < loop.getHalfEdgeList().size();j++){
-                HalfEdge he = (HalfEdge)loop.getHalfEdgeList().get(j);
-                Vertex v = he.getVertex();
-                if(((Double)v.getValue((String)meshState.getXKey())) == null){
-                    v.setValue((String)meshState.getXKey(), new Double(0));
-                }
-                if(((Double)v.getValue((String)meshState.getYKey())) == null){
-                    v.setValue((String)meshState.getYKey(), new Double(0));
-                }
-                if(((Double)v.getValue((String)meshState.getZKey())) == null){
-                    v.setValue((String)meshState.getZKey(), new Double(0));
-                }
-                double x = v.getCoords().x + ((Double)v.getValue((String)meshState.getXKey())).doubleValue() * meshState.getXScale();
-                double y = v.getCoords().y + ((Double)v.getValue((String)meshState.getYKey())).doubleValue() * meshState.getYScale();
-                double z = v.getCoords().z + ((Double)v.getValue((String)meshState.getZKey())).doubleValue() * meshState.getZScale();
-                IPoint3d p = new IPoint3d(x, y, z);
-                calc.addVertex(p, (Double)v.getValue(key));
-            }
-            calc.end();
-            this.polygonsMeshStateList = new LinkedList<Contour>();
-            this.polygonsMeshStateList = calc.getContoursMap();
-
-            drawPlotContourOnMeshState(g);
-        }
-    }
-
     private synchronized void drawPlotContours(Graphics2D g){
         IMatrix m = geoTransform.getMatrix();
-        for(int j = 0;j < this.polygonsList.size() - 2;j++){
-            int[] ax = new int[((Contour)this.polygonsList.get(j)).getContoursVertices().size()];
-            int[] ay = new int[((Contour)this.polygonsList.get(j)).getContoursVertices().size()];
-            for(int i = 0;i < ((Contour)this.polygonsList.get(j)).getContoursVertices().size();i++){
-                IMatrix pt = new IMatrix(1, 4);
-                IMatrix ptL = new IMatrix(1, 4);
-                pt.setElement(0, 0, ((IPoint3d)((Contour)this.polygonsList.get(j)).getContoursVertices().get(i)).x);
-                pt.setElement(0, 1, ((IPoint3d)((Contour)this.polygonsList.get(j)).getContoursVertices().get(i)).y);
-                pt.setElement(0, 2, ((IPoint3d)((Contour)this.polygonsList.get(j)).getContoursVertices().get(i)).z);
-                pt.setElement(0, 3, 1);
-                pt.mul(m);
-                ptL = pt;
-                ax[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
-                ay[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
+        for(int k = 0;k < this.contours.size();k++){
+            this.polygonsList = new LinkedList<Contour>();
+            this.polygonsList = this.contours.get(k);
+            
+            for(int j = 0;j < this.polygonsList.size() - 2;j++){
+                int[] ax = new int[((Contour)this.polygonsList.get(j)).getContoursVertices().size()];
+                int[] ay = new int[((Contour)this.polygonsList.get(j)).getContoursVertices().size()];
+                for(int i = 0;i < ((Contour)this.polygonsList.get(j)).getContoursVertices().size();i++){
+                    IMatrix pt = new IMatrix(1, 4);
+                    IMatrix ptL = new IMatrix(1, 4);
+                    pt.setElement(0, 0, ((IPoint3d)((Contour)this.polygonsList.get(j)).getContoursVertices().get(i)).x);
+                    pt.setElement(0, 1, ((IPoint3d)((Contour)this.polygonsList.get(j)).getContoursVertices().get(i)).y);
+                    pt.setElement(0, 2, ((IPoint3d)((Contour)this.polygonsList.get(j)).getContoursVertices().get(i)).z);
+                    pt.setElement(0, 3, 1);
+                    pt.mul(m);
+                    ptL = pt;
+                    ax[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
+                    ay[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
+                }
+                Polygon s = new Polygon(ax, ay, ((Contour)this.polygonsList.get(j)).getContoursVertices().size());
+                Color color = ((Color)this.scaleColorsState.getColorsPalette().get(j));
+                g.setColor(color);
+                g.setStroke(new BasicStroke((float)((PostpViewState)this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                if(!this.scaleColorsState.isTransparent()){
+                    g.draw(s);
+                }
+                g.fill(s);
             }
-            Polygon s = new Polygon(ax, ay, ((Contour)this.polygonsList.get(j)).getContoursVertices().size());
-            Color color = ((Color)this.scaleColorsState.getColorsPalette().get(j));
-            g.setColor(color);
-            g.setStroke(new BasicStroke((float)((PostpViewState)this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-            if(!this.scaleColorsState.isTransparent()){
-                g.draw(s);
-            }
-            g.fill(s);
-        }
-    }
-
-    private synchronized void drawPlotContourOnMeshState(Graphics2D g){
-        IMatrix m = geoTransform.getMatrix();
-        for(int j = 0;j < this.polygonsMeshStateList.size() - 2;j++){
-            int[] ax = new int[((Contour)this.polygonsMeshStateList.get(j)).getContoursVertices().size()];
-            int[] ay = new int[((Contour)this.polygonsMeshStateList.get(j)).getContoursVertices().size()];
-            for(int i = 0;i < ((Contour)this.polygonsMeshStateList.get(j)).getContoursVertices().size();i++){
-                IMatrix pt = new IMatrix(1, 4);
-                IMatrix ptL = new IMatrix(1, 4);
-                pt.setElement(0, 0, ((IPoint3d)((Contour)this.polygonsMeshStateList.get(j)).getContoursVertices().get(i)).x);
-                pt.setElement(0, 1, ((IPoint3d)((Contour)this.polygonsMeshStateList.get(j)).getContoursVertices().get(i)).y);
-                pt.setElement(0, 2, ((IPoint3d)((Contour)this.polygonsMeshStateList.get(j)).getContoursVertices().get(i)).z);
-                pt.setElement(0, 3, 1);
-                pt.mul(m);
-                ptL = pt;
-                ax[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
-                ay[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
-            }
-            Polygon s = new Polygon(ax, ay, ((Contour)this.polygonsMeshStateList.get(j)).getContoursVertices().size());
-            Color color = ((Color)this.scaleColorsState.getColorsPalette().get(j));
-            g.setColor(color);
-            g.setStroke(new BasicStroke((float)((PostpViewState)this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-            if(!this.scaleColorsState.isTransparent()){
-                g.draw(s);
-            }
-            g.fill(s);
         }
     }
 
@@ -2262,11 +1603,11 @@ public class PostpController implements Controller{
         }else{
             g.setColor(Color.BLACK);
         }
-        draw = new AxisDrawPerspective();
+        draw = new AxisDrawGlobal();
         draw.setAngle(0);
-        ((AxisDrawPerspective)draw).setLabel1("X");
-        ((AxisDrawPerspective)draw).setLabel2("Y");
-        ((AxisDrawPerspective)draw).setLabel3("Z");
+        ((AxisDrawGlobal)draw).setLabel1("X");
+        ((AxisDrawGlobal)draw).setLabel2("Y");
+        ((AxisDrawGlobal)draw).setLabel3("Z");
 
         draw.setLocation(new Point(25, ((PostpView)this.view).getDrawingArea().getHeight() - 25));
         draw.draw(g);
@@ -2278,7 +1619,7 @@ public class PostpController implements Controller{
         IPoint3d vb = barycenter.getCoords();
         // IPoint3d v = this.vertices.get(0).getCoords();
 
-// IPoint3d aux = new IPoint3d(v.x, v.y,v.z);
+//      IPoint3d aux = new IPoint3d(v.x, v.y,v.z);
         IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
         Point auxView = view.getDrawingArea().getViewPoint(aux.x, aux.y);
         Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
@@ -2667,5 +2008,39 @@ public class PostpController implements Controller{
         this.intFrame = intFrame;
     }
 
-// **************************************************************************************
-}// end of this class
+    public void clearComposers(){
+        this.composers.clear();
+    }
+
+    public void addComposer(Composable c){
+        this.composers.add(c);
+    }
+
+    public void removeComposer(String label){
+        Iterator<Composable> it = this.composers.iterator();
+        while(it.hasNext()){
+            Composable c = it.next();
+            if(c.getLabel().trim().equals(label)){
+                this.composers.remove(c);
+                break;
+            }
+        }
+    }
+
+    public LinkedList<Double> getResLimits(){
+        return resLimits;
+    }
+    
+    public void setResLimits(LinkedList<Double> resLimits){
+        this.resLimits = resLimits;
+    }
+    
+    public HalfEdgeDataStructure getModelFemMeshState(){
+        return modelFemMeshState;
+    }
+    
+    public void setModelFemMeshState(HalfEdgeDataStructure modelFemMeshState){
+        this.modelFemMeshState = modelFemMeshState;
+    }
+
+}// end of the controller class

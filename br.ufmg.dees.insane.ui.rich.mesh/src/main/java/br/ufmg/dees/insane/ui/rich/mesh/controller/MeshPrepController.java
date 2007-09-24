@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.ArcDraw;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.AxisDraw3D;
-import br.ufmg.dees.insane.draw.AxisDrawPerspective;
+import br.ufmg.dees.insane.draw.AxisDrawGlobal;
 import br.ufmg.dees.insane.draw.CircleDraw;
 import br.ufmg.dees.insane.draw.CubicCurveDraw;
 import br.ufmg.dees.insane.draw.Draw;
@@ -156,11 +156,11 @@ public class MeshPrepController implements Controller {
     	// Draw the Axis
     	Draw drawObj;
     	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-   	 	drawObj = new AxisDrawPerspective();
+   	 	drawObj = new AxisDrawGlobal();
    	 	drawObj.setAngle(0);
-   	 	((AxisDrawPerspective)drawObj).setLabel1("X");
-   	 	((AxisDrawPerspective)drawObj).setLabel2("Y");
-   	 	((AxisDrawPerspective)drawObj).setLabel3("Z");
+   	 	((AxisDrawGlobal)drawObj).setLabel1("X");
+   	 	((AxisDrawGlobal)drawObj).setLabel2("Y");
+   	 	((AxisDrawGlobal)drawObj).setLabel3("Z");
    	 	drawObj.setLocation(new Point(25,((MeshView)this.view).getDrawingArea().getHeight()-25));
 	 	drawObj.draw(g);
 	 	
@@ -1848,7 +1848,7 @@ public class MeshPrepController implements Controller {
 
                 if(nLFx)
                 {
-                	Draw draw = new NodalLoadDraw.FX(p3d, this.view, this.geoTransform);
+                	Draw draw = new NodalLoadDraw.FX(p3d, this.view);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(0) > 0)
                 		{ draw.setAngle(0); }
@@ -1858,7 +1858,7 @@ public class MeshPrepController implements Controller {
                 }
                 if(nLFy)
                 {
-                	Draw draw = new NodalLoadDraw.FY(p3d, this.view, this.geoTransform);
+                	Draw draw = new NodalLoadDraw.FY(p3d, this.view);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(1) > 0)
                 		{ draw.setAngle(0); }
@@ -1868,7 +1868,7 @@ public class MeshPrepController implements Controller {
                 }
                 if(nLFz)
                 {
-                	Draw draw = new NodalLoadDraw.FZ(p3d, this.view, this.geoTransform);
+                	Draw draw = new NodalLoadDraw.FZ(p3d, this.view);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(2) > 0)
                 		{ draw.setAngle(0); }
@@ -1878,7 +1878,7 @@ public class MeshPrepController implements Controller {
                 }
                 if(nLMx)
                 {
-                	Draw draw = new NodalLoadDraw.MX(p3d, this.view, this.geoTransform);
+                	Draw draw = new NodalLoadDraw.MX(p3d, this.view);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(3) > 0)
                 		{ draw.setAngle(0); }
@@ -1888,7 +1888,7 @@ public class MeshPrepController implements Controller {
                 }
                 if(nLMy)
                 {
-                	Draw draw = new NodalLoadDraw.MY(p3d, this.view, this.geoTransform);
+                	Draw draw = new NodalLoadDraw.MY(p3d, this.view);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(4) > 0)
                 		{ draw.setAngle(0); }
@@ -1898,7 +1898,7 @@ public class MeshPrepController implements Controller {
                 }
                 if(nLMz)
                 {
-                	Draw draw = new NodalLoadDraw.MZ(p3d, this.view, this.geoTransform);
+                	Draw draw = new NodalLoadDraw.MZ(p3d, this.view);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(5) > 0)
                 		{ draw.setAngle(0); }
@@ -1974,37 +1974,37 @@ public class MeshPrepController implements Controller {
 					
 					if(restraints.getBooleanPointValue(0))
 					{
-						draw = new RestraintsDraw.DX(p3d,this.view,this.geoTransform);
+						draw = new RestraintsDraw.DX(p3d,this.view);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
 					if(restraints.getBooleanPointValue(1))
 					{
-						draw = new RestraintsDraw.DY(p3d,this.view,this.geoTransform);
+						draw = new RestraintsDraw.DY(p3d,this.view);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
 					if(restraints.getBooleanPointValue(2))
 					{
-						draw = new RestraintsDraw.DZ(p3d,this.view,this.geoTransform);
+						draw = new RestraintsDraw.DZ(p3d,this.view);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
 					if(restraints.getBooleanPointValue(3))
 					{
-						draw = new RestraintsDraw.RX(p3d,this.view,this.geoTransform);
+						draw = new RestraintsDraw.RX(p3d,this.view);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
 					if(restraints.getBooleanPointValue(4))
 					{
-						draw = new RestraintsDraw.RY(p3d,this.view,this.geoTransform);
+						draw = new RestraintsDraw.RY(p3d,this.view);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
 					if(restraints.getBooleanPointValue(5))
 					{
-						draw = new RestraintsDraw.RZ(p3d,this.view,this.geoTransform);
+						draw = new RestraintsDraw.RZ(p3d,this.view);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}

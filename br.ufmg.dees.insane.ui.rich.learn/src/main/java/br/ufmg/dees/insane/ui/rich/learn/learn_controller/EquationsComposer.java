@@ -11,7 +11,6 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
@@ -26,7 +25,6 @@ public class EquationsComposer implements Composable{
 	private Assembler assembler;
 	private IView view;
 	private ArrayList<Draw> equationsDraw  = new ArrayList<Draw>();
-	private GeometricTransformation geoTransform;
 	private boolean isOn = true;
 	public static final String EQUATIONS_COMPOSER = "EQUATIONS_COMPOSER";
 	
@@ -40,7 +38,6 @@ public class EquationsComposer implements Composable{
 	public EquationsComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler; 
-		this.geoTransform = (((LearnViewState)this.view.getViewState())).getGeoTransform();
 	}
 	
 //********************************************************************************************************
@@ -65,7 +62,7 @@ public class EquationsComposer implements Composable{
 					//Equations	DX
 					if(labels.getStringPointValue(j).equals("Dx")){
 						if(pv.getIntPointValue(j) > 0){
-							NodalLoadDraw draw = new NodalLoadDraw.FX(node.getPoint(), this.view, this.geoTransform);
+							NodalLoadDraw draw = new NodalLoadDraw.FX(node.getPoint(), this.view);
 							draw.setRepresents(node);
 							draw.setAngle(0);
 							draw.setLabel(""+pv.getIntPointValue(j));
@@ -82,7 +79,7 @@ public class EquationsComposer implements Composable{
 					//Equations	DY
 					if(labels.getStringPointValue(j).equals("Dy")){
 						if (pv.getIntPointValue(j) > 0){
-							NodalLoadDraw draw = new NodalLoadDraw.FY(node.getPoint(), this.view, this.geoTransform);
+							NodalLoadDraw draw = new NodalLoadDraw.FY(node.getPoint(), this.view);
 							draw.setRepresents(node);
 							draw.setAngle(0);
 							draw.setLabel(""+pv.getIntPointValue(j));
@@ -99,7 +96,7 @@ public class EquationsComposer implements Composable{
 					//Equations	DZ
 					if(labels.getStringPointValue(j).equals("Dz")){
 						if(pv.getIntPointValue(j) > 0){
-							NodalLoadDraw draw = new NodalLoadDraw.FZ(node.getPoint(), this.view, this.geoTransform);
+							NodalLoadDraw draw = new NodalLoadDraw.FZ(node.getPoint(), this.view);
 							draw.setRepresents(node);
 							draw.setAngle(0);
 							draw.setLabel(""+pv.getIntPointValue(j));
@@ -116,7 +113,7 @@ public class EquationsComposer implements Composable{
 					//Equations	RX
 					if(labels.getStringPointValue(j).equals("Rx")){
 						if(pv.getIntPointValue(j) > 0){
-							NodalLoadDraw draw = new NodalLoadDraw.MX(node.getPoint(), this.view, this.geoTransform);
+							NodalLoadDraw draw = new NodalLoadDraw.MX(node.getPoint(), this.view);
 							draw.setRepresents(node);
 							draw.setAngle(0);
 							draw.setLabel(""+pv.getIntPointValue(j));
@@ -133,7 +130,7 @@ public class EquationsComposer implements Composable{
 					//Equations	RY
 					if(labels.getStringPointValue(j).equals("Ry")){
 						if(pv.getIntPointValue(j) > 0){
-							NodalLoadDraw draw = new NodalLoadDraw.MY(node.getPoint(), this.view, this.geoTransform);
+							NodalLoadDraw draw = new NodalLoadDraw.MY(node.getPoint(), this.view);
 							draw.setRepresents(node);
 							draw.setAngle(0);
 							draw.setLabel(""+pv.getIntPointValue(j));
@@ -150,7 +147,7 @@ public class EquationsComposer implements Composable{
 					//Equations	RZ
 					if(labels.getStringPointValue(j).equals("Rz")){
 						if(pv.getIntPointValue(j) > 0){
-							NodalLoadDraw draw = new NodalLoadDraw.MZ(node.getPoint(), this.view, this.geoTransform);
+							NodalLoadDraw draw = new NodalLoadDraw.MZ(node.getPoint(), this.view);
 							draw.setRepresents(node);
 							draw.setAngle(0);
 							draw.setLabel(""+pv.getIntPointValue(j));
