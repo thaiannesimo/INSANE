@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.langPack; 
 
  
-import java.util.ListResourceBundle;
+import java.util.ListResourceBundle; 
  
 /** 
 * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.learn 
@@ -160,17 +160,45 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiMsgNoSelectedNodes", "There are no selected nodes."},
 		{"uiMsgCommand", "Command: "},
 			
-			
+		{"uiMsgEquation", "Equation"},
+		{"uiMsgOfTheElement", "of the element"},
+		{"uiMsgStiffnessMatrix", "Stiffness Matrix"},
+		{"uiMsgForcesVector", "Forces Vector"},
+		{"uiMsgDisplacementsVector", "Displacements Vector"},
+		{"uiMsgModel", "Model"},
+		{"uiMsgError", "It's not possible to display this matrix.\nTry to generate report."}, 
+		{"uiMsgElement", "Element"},	
+		
+				
 // ****************************************************************************
 //								Dialogs
 // ****************************************************************************
-
 		
-		{"uiElement", "Element"},
-		{"uiIntegrationPoint", "Integration Point"},
 		
-		// Matricial Shape Dialog
-		{"uiMatricialShape", "Matricial Shape"},
+		{"uiBMatrixDialog", "B Matrix"},
+		{"uiDMatrixDialog", "D Matrix"},
+		{"uiStrainDialog", "\u03B5 = B * d"},
+		{"uiStressDialog", "\u03c3 = D * B * d"},
+		{"uiUDialog", "U = N * d "},
+		{"uiElementCompleteForcesDialog", "Element Complete Forces Vector"},
+		{"uiElementCompleteStiffnessDialog", "Element Complete Stiffness"},
+		{"uiElementEquilibriumDialog", "p = k * d - fe"},
+		{"uiElementReducedForcesDialog", "Element Reduced Forces Vector"},
+		{"uiElementReducedStiffnessDialog", "Element Reduced Stiffness Matrix"},
+		{"uiFrameElementLocalStiffnessDialog", "Element Local Stiffness"},
+		{"uiFrameElementTransformationMatrixDialog", "Element Transformation Matrix"},
+		{"uiMatricialShapeDialog", "Matricial Shape"},
+		{"uiModelCompleteForcesDialog", "Model Complete Forces Vector"},
+		{"uiErrorDialog", "Out Of Memory Error"},
+		{"uiModelCompleteStiffnessDialog", "Model Complete Stiffness Matrix"},
+		{"uiModelReducedForcesDialog", "Model Reduced Forces Vector"},
+		{"uiModelCompleteNodalForcesDialog", "Model Complete Nodal Forces Vector"},
+		{"uiModelEquilibriumDialog", "p = k * d - fe"},
+		{"uiModelReducedNodalForcesDialog", "Model Reduced Nodal Forces Vector"},
+		{"uiModelReducedStiffnessDialog", "Model Reduced Stiffness Matrix"},
+		
+		{"uiElementMassMatrixDialog", "Mass Matrix"},
+		{"uiElementDampingMatrixDialog", "Damping Matrix"},
 		
 
 	};

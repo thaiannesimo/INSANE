@@ -29,6 +29,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JTextField;
@@ -47,24 +48,19 @@ import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
+
 public class ElementReducedForcesDialog {
 	
-	private static final long serialVersionUID = 1L;
 	private InternalInterfaceLearn parent;
-	TabbedDialog dlg = new TabbedDialog();
+	private TabbedDialog dlg = new TabbedDialog();
+	private ResourceBundle bundle;
 	
-	/**
-	 * Constructor method, calling super with the especific title.
-	 *
-	 * @param parent The parent of the class.
-	 * @see gui.Interface
-	 */
 	public ElementReducedForcesDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 	
@@ -132,20 +128,15 @@ public class ElementReducedForcesDialog {
             }
 		}
 		
-		String[] colNames = new String[1];
-		for(int k=0; k<1; k++)
-			colNames[k] = "Forces";
-		
-		MatrixPanel feRedVectorDlg = new MatrixPanel("f red", feReducedVectorField);
+		MatrixPanel feRedVectorDlg = new MatrixPanel(feReducedVectorField);
 		HypothesisPanel f = new HypothesisPanel(feRedVectorDlg, "f red", "=");
-		dlg.addTab(elm.getLabel(), f);
+		dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
     }
 		
-    public int showDialog(){
-    	return dlg.showDialog(parent, "Element Reduced Forces Vector");
+    public void showDialog(){
+    	dlg.showDialog(parent, bundle.getString("uiElementReducedForcesDialog"));
     }
 
-    //Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();

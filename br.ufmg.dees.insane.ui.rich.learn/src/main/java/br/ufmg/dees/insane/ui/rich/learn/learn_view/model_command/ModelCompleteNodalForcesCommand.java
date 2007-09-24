@@ -55,7 +55,7 @@ public class ModelCompleteNodalForcesCommand implements Command {
 			ModelCompleteNodalForcesDialog dlg = new ModelCompleteNodalForcesDialog(parent);
 			dlg.showDialog();
 		} catch (OutOfMemoryError e) {
-			ErrorDialog dlg = new ErrorDialog();
+			ErrorDialog dlg = new ErrorDialog(parent);
 			dlg.execute();
 		}
 		

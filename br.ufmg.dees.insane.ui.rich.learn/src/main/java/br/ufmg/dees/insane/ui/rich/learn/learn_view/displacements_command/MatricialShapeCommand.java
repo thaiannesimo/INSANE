@@ -74,7 +74,7 @@ public class MatricialShapeCommand implements Command {
 				MatricialShapeDialog dlg = new MatricialShapeDialog(parent);
 		        dlg.showDialog();
 			} catch (OutOfMemoryError e) {
-				ErrorDialog dlg = new ErrorDialog();
+				ErrorDialog dlg = new ErrorDialog(parent);
 				dlg.execute();
 			}
 		}

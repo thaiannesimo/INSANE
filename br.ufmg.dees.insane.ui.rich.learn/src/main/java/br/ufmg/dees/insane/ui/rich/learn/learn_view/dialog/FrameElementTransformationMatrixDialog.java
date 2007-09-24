@@ -25,10 +25,10 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
-
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -46,29 +46,23 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
+
 public class FrameElementTransformationMatrixDialog {
 	
-	private static final long serialVersionUID = 1L;
-	private final InternalInterfaceLearn parent;
-	TabbedDialog dlg = new TabbedDialog();
+	private InternalInterfaceLearn parent;
+	private TabbedDialog dlg = new TabbedDialog();
+	private ResourceBundle bundle;
 	
-	/**
-	 * Constructor method, calling super with the especific title.
-	 *
-	 * @param parent The parent of the class.
-	 * 
-	 */
 	public FrameElementTransformationMatrixDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 	
 	private void execute() {
-
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		
 		IPoint3d point1 = ((Node)elm.getIncidence().get(0)).getPoint();
@@ -94,16 +88,15 @@ public class FrameElementTransformationMatrixDialog {
 			}
 		}
 		
-		MatrixPanel transformationMatrixDlg = new MatrixPanel("T", transformationMatrixField);
+		MatrixPanel transformationMatrixDlg = new MatrixPanel(transformationMatrixField);
 		HypothesisPanel f = new HypothesisPanel(transformationMatrixDlg, "T", "=");
-		dlg.addTab(elm.getLabel(), f);
+		dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
     }
 	
-    public int showDialog(){
-    	return dlg.showDialog(parent, "Element Transformation Matrix");
+    public void showDialog(){
+    	dlg.showDialog(parent, bundle.getString("uiFrameElementTransformationMatrixDialog"));
     }
     
-    //Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();

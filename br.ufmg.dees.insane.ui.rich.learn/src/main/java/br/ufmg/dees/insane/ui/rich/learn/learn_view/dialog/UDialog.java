@@ -23,6 +23,7 @@
 * along with this program; if not, write to the Free Software
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
+
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
 import java.awt.event.ActionEvent;
@@ -32,6 +33,7 @@ import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -49,33 +51,26 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
 
-public class UDialog{
+public class UDialog {
 	
 	private InternalInterfaceLearn parent;
 	private IMatrix displacementMatrix;
-	TabbedDialog dialog = new TabbedDialog();
+	private TabbedDialog dialog = new TabbedDialog();
+	private ResourceBundle bundle;
 	
-//*****************************************************************************
-	
-	/** Creates new SetElmAttributesCommand */
 	public UDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		initDisplacementMatrix();
 		execute();
 	}
 	
-//*****************************************************************************
-	
-	/** Execute method. */
 	private void execute() {
-		
 		dialog.removeAllTabs();
         
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
@@ -128,17 +123,13 @@ public class UDialog{
 				}
 			}
 			
-			MatrixPanel shapeMatrixDlg = new MatrixPanel("Shape Matrix", nField );
-			MatrixPanel displacementsDlg = new MatrixPanel("Displacements", displacementField);
-			MatrixPanel UDlg = new MatrixPanel("U", uField);
-			
+			MatrixPanel shapeMatrixDlg = new MatrixPanel(nField );
+			MatrixPanel displacementsDlg = new MatrixPanel(displacementField);
+			MatrixPanel UDlg = new MatrixPanel(uField);
 			HypothesisPanel f = new HypothesisPanel(UDlg, "u", "=", shapeMatrixDlg, "N", "*", displacementsDlg, "d");
-			
-			dialog.addTab(elm.getLabel()+"->"+deg.getLabel(), f);
+			dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +deg.getLabel(), f);
 		}
     }
-	
-//*****************************************************************************
 	
 	private void initDisplacementMatrix(){
 		this.displacementMatrix = new IMatrix(((LearnController)parent.getView().getController()).getElementsSelection().get(0).getNumberOfDegreesOfFreedom(), 1);
@@ -157,17 +148,12 @@ public class UDialog{
 		}
 	}
 	
-//*****************************************************************************
-	
-	public void setD(DecimalField[][] displacementField){
+	private void setD(DecimalField[][] displacementField){
 		for(int i = 0; i < displacementField.length; i++){
 			displacementMatrix.setElement(i, 0, displacementField[i][0].getValue());
 		}
 	}
 	
-//*****************************************************************************
-	
-	//Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -177,12 +163,8 @@ public class UDialog{
         return fmt;
 	}
 	
-//*****************************************************************************
-	
 	public void showDialog(){
-    	dialog.showDialog(parent, " U = N * d  ");
+    	dialog.showDialog(parent, bundle.getString("uiUDialog"));
     }
-	
-//*****************************************************************************
 }
 

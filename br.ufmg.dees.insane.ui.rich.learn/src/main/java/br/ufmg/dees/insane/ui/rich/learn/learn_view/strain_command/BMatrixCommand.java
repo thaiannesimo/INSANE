@@ -67,7 +67,7 @@ public class BMatrixCommand implements Command {
 				BMatrixDialog dlg = new BMatrixDialog(parent);
 				dlg.showDialog();
 			} catch (OutOfMemoryError e) {
-				ErrorDialog dlg = new ErrorDialog();
+				ErrorDialog dlg = new ErrorDialog(parent);
 				dlg.execute();
 			}
 		}

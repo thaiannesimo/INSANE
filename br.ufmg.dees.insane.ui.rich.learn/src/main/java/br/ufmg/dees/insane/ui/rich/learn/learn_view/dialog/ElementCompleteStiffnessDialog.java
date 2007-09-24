@@ -25,11 +25,11 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
-
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -47,29 +47,23 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
+
 public class ElementCompleteStiffnessDialog {
 	
-	private static final long serialVersionUID = 1L;
 	private InternalInterfaceLearn parent;
-	TabbedDialog dlg = new TabbedDialog();
-	
-	/**
-	 * Constructor method, calling super with the especific title.
-	 *
-	 * @param parent The parent of the class.
-	 * 
-	 */
+	private TabbedDialog dlg = new TabbedDialog();
+	private ResourceBundle bundle;
+
 	public ElementCompleteStiffnessDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 	
 	private void execute() {
-
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		
 		//Stiffness Matrix
@@ -96,23 +90,22 @@ public class ElementCompleteStiffnessDialog {
 		for(int i =0; i< kMatrix.getNumRow(); i++){
 			for(int j=0; j< kMatrix.getNumCol(); j++){
 				kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i,j), 7, formatNumber());
-				kMatrixField[i][j].setToolTipText("Equation ["+label[i]+"]["+label[j]+"] of the element "+elm.getLabel()+"  Stiffness Matrix");
+				kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[i]+"]["+label[j]+"] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgStiffnessMatrix"));
 				kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 				kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 				kMatrixField[i][j].setEditable(false);
 			}
 		}
 		
-		MatrixPanel kMatrixDlg = new MatrixPanel("k", kMatrixField);
+		MatrixPanel kMatrixDlg = new MatrixPanel(kMatrixField);
 		HypothesisPanel f = new HypothesisPanel(kMatrixDlg, "k", "=");
-		dlg.addTab(elm.getLabel(), f);
+		dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
     }
 	
-    public int showDialog(){
-    	return dlg.showDialog(parent, "Element Complete Stiffness");
+    public void showDialog(){
+    	dlg.showDialog(parent, bundle.getString("uiElementCompleteStiffnessDialog"));
     }
     
-    //Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();

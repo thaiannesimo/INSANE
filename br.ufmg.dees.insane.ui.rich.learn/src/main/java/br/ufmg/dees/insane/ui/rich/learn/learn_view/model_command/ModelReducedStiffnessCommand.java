@@ -50,7 +50,7 @@ public class ModelReducedStiffnessCommand implements Command {
 			ModelReducedStiffnessDialog dlg = new ModelReducedStiffnessDialog(parent);
 			dlg.showDialog();
 		} catch (OutOfMemoryError e) {
-			ErrorDialog dlg = new ErrorDialog();
+			ErrorDialog dlg = new ErrorDialog(parent);
 			dlg.execute();
 		}
 	}

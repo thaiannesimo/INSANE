@@ -68,7 +68,7 @@ public class ElementDampingCommand implements Command {
 				ElementDampingMatrixDialog dlg = new ElementDampingMatrixDialog(parent);
 				dlg.showDialog();	
 			} catch (OutOfMemoryError e) {
-				ErrorDialog dlg = new ErrorDialog();
+				ErrorDialog dlg = new ErrorDialog(parent);
 				dlg.execute();
 			}
 		}

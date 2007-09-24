@@ -55,7 +55,7 @@ public class ModelEquilibriumCommand implements Command {
 			ModelEquilibriumDialog dlg = new ModelEquilibriumDialog(parent);
 			dlg.showDialog();
 		} catch (OutOfMemoryError e) {
-			ErrorDialog dlg = new ErrorDialog();
+			ErrorDialog dlg = new ErrorDialog(parent);
 			dlg.execute();
 		}
 	}

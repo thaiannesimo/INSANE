@@ -42,7 +42,6 @@ import javax.swing.JPanel;
 
 public final class MatrixPanel {
 	
-	private String title;
 	private Component[][] cells;
 
 	/**
@@ -51,8 +50,7 @@ public final class MatrixPanel {
 	 * @param title   a dialog title.
 	 * @see javax.swing
 	 */
-	public MatrixPanel(String title, Component[][] cells) {
-		this.title = title;
+	public MatrixPanel(Component[][] cells) {
 		this.cells = cells;
 		}//End of OutputTableDialog
 
@@ -118,17 +116,4 @@ public final class MatrixPanel {
         this.cells = cells;
     }
     
-    /**
-     * @return Returns the title.
-     */
-    public String getTitle() {
-        return title;
-    }
-    
-    /**
-     * @param title The title to set.
-     */
-    public void setTitle(String title) {
-        this.title = title;
-    }
 }// End of class

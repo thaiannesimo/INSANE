@@ -50,7 +50,7 @@ public class ModelCompleteStiffnessCommand implements Command {
     		ModelCompleteStiffnessDialog dlg = new ModelCompleteStiffnessDialog(parent);
     		dlg.showDialog();
 		} catch (OutOfMemoryError e) {
-			ErrorDialog dlg = new ErrorDialog();
+			ErrorDialog dlg = new ErrorDialog(parent);
 			dlg.execute();
 		}
 		

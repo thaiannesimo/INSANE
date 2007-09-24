@@ -70,7 +70,7 @@ public class UCommand implements Command {
 				UDialog dlg = new UDialog(parent);
 				dlg.showDialog();
 			} catch (OutOfMemoryError e) {
-				ErrorDialog dlg = new ErrorDialog();
+				ErrorDialog dlg = new ErrorDialog(parent);
 				dlg.execute();
 			}
 		}

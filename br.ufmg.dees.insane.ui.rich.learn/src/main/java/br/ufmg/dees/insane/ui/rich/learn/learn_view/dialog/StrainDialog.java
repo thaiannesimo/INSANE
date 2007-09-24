@@ -32,6 +32,7 @@ import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -50,31 +51,25 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
 
 public class StrainDialog{
 	
 	private InternalInterfaceLearn parent;
 	private IMatrix displacementMatrix;
-	TabbedDialog dialog = new TabbedDialog();
+	private TabbedDialog dialog = new TabbedDialog();
+	private ResourceBundle bundle;
 	
-//*****************************************************************************
-	
-	/** Creates new SetElmAttributesCommand */
 	public StrainDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		initDisplacementMatrix();
 		execute();
 	}
 	
-//*****************************************************************************
-	
-	/** Execute method. */
-	public void execute() {
-		
+	private void execute() {
 		dialog.removeAllTabs();
 		
         Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
@@ -126,17 +121,13 @@ public class StrainDialog{
 				}
 			}
 			
-			MatrixPanel BMatrixDlg = new MatrixPanel("B Matrix", bField );
-			MatrixPanel DisplacementsDlg = new MatrixPanel("Displacements", displacementField);
-			MatrixPanel EDlg = new MatrixPanel("E", eField);
-			
-			HypothesisPanel f = new HypothesisPanel(EDlg, "E", "=", BMatrixDlg, "B", "*", DisplacementsDlg, "d");
-			
-			dialog.addTab(elm.getLabel()+"->"+deg.getLabel(), f);
+			MatrixPanel BMatrixDlg = new MatrixPanel(bField );
+			MatrixPanel DisplacementsDlg = new MatrixPanel(displacementField);
+			MatrixPanel EDlg = new MatrixPanel(eField);
+			HypothesisPanel f = new HypothesisPanel(EDlg, "\u03B5", "=", BMatrixDlg, "B", "*", DisplacementsDlg, "d");
+			dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +deg.getLabel(), f);
 		}
     }
-	
-//*****************************************************************************
 	
 	private void initDisplacementMatrix(){
 		this.displacementMatrix = new IMatrix(((LearnController)parent.getView().getController()).getElementsSelection().get(0).getNumberOfDegreesOfFreedom(), 1);
@@ -155,17 +146,12 @@ public class StrainDialog{
 		}
 	}
 	
-//*****************************************************************************
-	
-	public void setD(DecimalField[][] displacementsField){
+	private void setD(DecimalField[][] displacementsField){
 		for(int i = 0; i < displacementsField.length; i++){
 			displacementMatrix.setElement(i, 0, displacementsField[i][0].getValue());
 		}
 	}
 	
-//*****************************************************************************
-	
-	//Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -175,12 +161,8 @@ public class StrainDialog{
         return fmt;
 	}
 	
-//*****************************************************************************
-	
 	public void showDialog(){
-		dialog.showDialog(parent, " E = B * d  ");
+		dialog.showDialog(parent, bundle.getString("uiStrainDialog"));
     }
-	
-//*****************************************************************************
 }
 

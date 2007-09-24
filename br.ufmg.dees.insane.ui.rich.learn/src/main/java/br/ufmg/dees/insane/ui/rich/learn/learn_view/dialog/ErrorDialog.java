@@ -26,32 +26,31 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
+
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
 
 public class ErrorDialog {
 	
-	/**
-	 * Constructor method, calling super with the especific title.
-	 *
-	 * @param parent The parent of the class.
-	 * 
-	 */
-	public ErrorDialog() {
+	private InternalInterfaceLearn parent;
+	private ResourceBundle bundle;
+	
+	public ErrorDialog(InternalInterfaceLearn parent) {
+		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 	}
 		
-	/** Execute method. */
 	public void execute() {
-		JOptionPane.showMessageDialog(null,
-				"It's not possible to display this matrix.\n" +
-				"Try to generate report.", 
-				"Out Of Memory Error", 
+		JOptionPane.showMessageDialog(parent.getOwner(),
+				bundle.getString("uiMsgError"),
+				bundle.getString("uiErrorDialog"), 
 				JOptionPane.ERROR_MESSAGE);
     }
 	

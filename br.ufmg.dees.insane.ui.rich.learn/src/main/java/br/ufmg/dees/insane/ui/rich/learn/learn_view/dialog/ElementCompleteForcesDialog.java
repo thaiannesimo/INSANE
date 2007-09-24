@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -43,29 +44,23 @@ import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
+
 public class ElementCompleteForcesDialog {
 	
-	private static final long serialVersionUID = 1L;
 	private InternalInterfaceLearn parent;
-	TabbedDialog dlg = new TabbedDialog();
+	private TabbedDialog dlg = new TabbedDialog();
+	private ResourceBundle bundle;
 	
-	/**
-	 * Constructor method, calling super with the especific title.
-	 *
-	 * @param parent The parent of the class.
-	 * @see gui.Interface
-	 */
 	public ElementCompleteForcesDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 	
 	private void execute() {
-		
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		
 		IVector fe = null;
@@ -85,22 +80,15 @@ public class ElementCompleteForcesDialog {
 			feField[i][0].setEditable(false);
 		}
 		
-		String[] colNames = new String[1];
-		for(int k=0; k<1; k++)
-			colNames[k] = "Forces";
-		
-		MatrixPanel feVector = new MatrixPanel("f", feField);
-		
+		MatrixPanel feVector = new MatrixPanel(feField);
 		HypothesisPanel f = new HypothesisPanel(feVector, "f", "=");
-		
-		dlg.addTab(elm.getLabel(), f);
+		dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
     }
 		
-    public int showDialog(){
-    	return dlg.showDialog(parent, "Element Complete Forces Vector");
+    public void showDialog(){
+    	dlg.showDialog(parent, bundle.getString("uiElementCompleteForcesDialog"));
     }
     
-	//Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -109,5 +97,4 @@ public class ElementCompleteForcesDialog {
         fmt.applyPattern("0.000E00");
         return fmt;
 	}
-
 }

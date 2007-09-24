@@ -55,7 +55,7 @@ public class ModelReducedNodalForcesCommand implements Command {
 			ModelReducedNodalForcesDialog dlg = new ModelReducedNodalForcesDialog(parent);
 			dlg.showDialog();
 		} catch (OutOfMemoryError e) {
-			ErrorDialog dlg = new ErrorDialog();
+			ErrorDialog dlg = new ErrorDialog(parent);
 			dlg.execute();
 		}
 	}

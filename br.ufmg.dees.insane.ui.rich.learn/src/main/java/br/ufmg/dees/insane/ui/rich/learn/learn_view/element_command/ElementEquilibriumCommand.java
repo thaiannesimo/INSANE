@@ -68,7 +68,7 @@ public class ElementEquilibriumCommand implements Command {
 				ElementEquilibriumDialog dlg = new ElementEquilibriumDialog(parent);
 				dlg.showDialog();
 			} catch (OutOfMemoryError e) {
-				ErrorDialog dlg = new ErrorDialog();
+				ErrorDialog dlg = new ErrorDialog(parent);
 				dlg.execute();
 			}
     	}

@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
-
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
@@ -50,33 +49,23 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
 
 public class MatricialShapeDialog {
 	
 	private InternalInterfaceLearn parent;
-	TabbedDialog dlg = new TabbedDialog();
-	private int ngdl;
-	ResourceBundle bundle;
+	private TabbedDialog dlg = new TabbedDialog();
+	private ResourceBundle bundle;
 	
-	/**
-	 * Constructor method, calling super with the especific title.
-	 *
-	 * @param parent The parent of the class.
-	 * 
-	 */
 	public MatricialShapeDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
-		this.ngdl = (parent.getAssembler().getModel().getNodesList().get(0)).getNumberOfDegreesOfFreedom();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
     }
 	
 	private void execute() {
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
-		
 		ArrayList<Element> sel = ((LearnController) parent.getView().getController()).getElementsSelection();
 		ListIterator<Element> selLI = sel.listIterator();
 		while(selLI.hasNext()){
@@ -84,10 +73,10 @@ public class MatricialShapeDialog {
 			ArrayList<Degeneration> ip = elm.getDegenerations();
 			ListIterator<Degeneration> ipLI = ip.listIterator();
 			
-			String[] colNames = new String[ngdl*elm.getIncidence().size()];
+			String[] colNames = new String[parent.getAssembler().getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom()*elm.getIncidence().size()];
 			int count = 0;
 			for(int l=0; l<elm.getIncidence().size(); l++){
-				for(int i = 0;i<ngdl;i++){
+				for(int i = 0;i<parent.getAssembler().getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom();i++){
 				    colNames[count] = ((Node)elm.getIncidence().get(l)).getLabel();
 				    count++;
 				}
@@ -109,14 +98,13 @@ public class MatricialShapeDialog {
 					}
 				}
 				
-				MatrixPanel NMatrixDlg = new MatrixPanel("N", nMatrix);
+				MatrixPanel NMatrixDlg = new MatrixPanel(nMatrix);
 				HypothesisPanel f = new HypothesisPanel(NMatrixDlg, "N", "=");
-				dlg.addTab(bundle.getString("uiElement")+" "+elm.getLabel()+" -> "+deg.getLabel(), f);
+				dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +deg.getLabel(), f);
 			}
 		}
 	}
 	
-	//Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -126,8 +114,7 @@ public class MatricialShapeDialog {
         return fmt;
 	}
 	
-    public int showDialog(){
-    	return dlg.showDialog(parent, bundle.getString("uiMatricialShape"));
+    public void showDialog(){
+    	dlg.showDialog(parent, bundle.getString("uiMatricialShapeDialog"));
     }
-
 }

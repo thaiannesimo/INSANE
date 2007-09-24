@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
-
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -44,60 +44,41 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
 
 public class DMatrixDialog {
 	
-	private static final long serialVersionUID = 1L;
 	private InternalInterfaceLearn parent;
-	TabbedDialog dlg = new TabbedDialog();
+	private TabbedDialog dlg = new TabbedDialog();
+	private ResourceBundle bundle;
 	
-	/**
-	 * Constructor method, calling super with the especific title.
-	 *
-	 * @param parent The parent of the class.
-	 * 
-	 */
 	public DMatrixDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 		
-	/** Execute method. */
-	public void execute() {
-		
+	private void execute() {
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
-
 		IMatrix D = elm.getAnalysisModel().getDualInternalVariableOperator(elm.getDegenerations().get(0).getMaterial().getPs());
 		
-		DecimalField[][] dMatrix = new DecimalField[D.getNumRow()][D.getNumCol()];
+		DecimalField[][] dMatrixFiedl = new DecimalField[D.getNumRow()][D.getNumCol()];
 		for(int i =0; i< D.getNumRow(); i++){
 			for(int j=0; j<D.getNumCol(); j++){
-				dMatrix[i][j] = new DecimalField(D.getElement(i,j), 7, formatNumber());
-				dMatrix[i][j].setBorder(BorderFactory.createEmptyBorder());
-				dMatrix[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-				dMatrix[i][j].setEditable(false);	
+				dMatrixFiedl[i][j] = new DecimalField(D.getElement(i,j), 7, formatNumber());
+				dMatrixFiedl[i][j].setBorder(BorderFactory.createEmptyBorder());
+				dMatrixFiedl[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+				dMatrixFiedl[i][j].setEditable(false);	
 			}
 		}
 		
-		String[] colNames = new String[D.getNumCol()];
-		for(int l=0; l<D.getNumCol(); l++){
-		    colNames[l] = " ";
-		}			
-		
-		MatrixPanel DMatrixDlg = new MatrixPanel("D", dMatrix);
+		MatrixPanel DMatrixDlg = new MatrixPanel(dMatrixFiedl);
 		HypothesisPanel f = new HypothesisPanel(DMatrixDlg, "D", "=");
-		dlg.addTab(elm.getLabel(), f);
+		dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
 	}
-		
-    public int showDialog(){
-    	return dlg.showDialog(parent, "D Matrix");
-    }
     
-	//Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -106,4 +87,8 @@ public class DMatrixDialog {
         fmt.applyPattern("0.000E00");
         return fmt;
 	}
+	
+    public void showDialog(){
+    	dlg.showDialog(parent, bundle.getString("uiDMatrixDialog"));
+    }
 }

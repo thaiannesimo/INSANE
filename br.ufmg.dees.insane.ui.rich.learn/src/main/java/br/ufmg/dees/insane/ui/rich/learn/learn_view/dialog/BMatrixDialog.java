@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
-
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -42,50 +42,32 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
 
 public class BMatrixDialog {
 	
-	private static final long serialVersionUID = 1L;
 	private InternalInterfaceLearn parent;
 	private TabbedDialog dlg = new TabbedDialog();
+	private ResourceBundle bundle;
 	
-	/**
-	 * Constructor method, calling super with the especific title.
-	 *
-	 * @param parent The parent of the class.
-	 * 
-	 */
 	public BMatrixDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 		
-	/** Execute method. */
-	public void execute() {
-		
+	private void execute() {
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		ArrayList<Degeneration> ip = elm.getDegenerations();
 		ListIterator<Degeneration> ipLI = ip.listIterator();
-		
-		String[] colNames = new String[parent.getAssembler().getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom()*elm.getIncidence().size()];
-		int count = 0;
-		for(int l=0; l<elm.getIncidence().size(); l++){
-			for(int i = 0;i<parent.getAssembler().getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom();i++){
-			    colNames[count] = ((Node)elm.getIncidence().get(l)).getLabel();
-			    count++;
-			}
-		}
 		
 		while (ipLI.hasNext()){
 			IMatrix B;
@@ -96,24 +78,22 @@ public class BMatrixDialog {
 			IMatrix secondDerivedShape = elm.getShape().getSecondDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 			B = elm.getAnalysisModel().getInternalVariableOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
 			
-			DecimalField[][] bMatrix = new DecimalField[B.getNumRow()][B.getNumCol()];
+			DecimalField[][] bMatrixField = new DecimalField[B.getNumRow()][B.getNumCol()];
 			for(int i =0; i< B.getNumRow(); i++){
 				for(int j=0; j<B.getNumCol(); j++){
-					bMatrix[i][j] = new DecimalField(B.getElement(i,j), 7, formatNumber());
-					bMatrix[i][j].setBorder(BorderFactory.createEmptyBorder());
-					bMatrix[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-					bMatrix[i][j].setEditable(false);
+					bMatrixField[i][j] = new DecimalField(B.getElement(i,j), 7, formatNumber());
+					bMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
+					bMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+					bMatrixField[i][j].setEditable(false);
 				}
 			}
 			
-			MatrixPanel BMatrixDlg = new MatrixPanel("B", bMatrix);
-			
+			MatrixPanel BMatrixDlg = new MatrixPanel(bMatrixField);
 			HypothesisPanel f = new HypothesisPanel(BMatrixDlg, "B", "=");
-			dlg.addTab(elm.getLabel()+"->"+deg.getLabel(), f);
+			dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +deg.getLabel(), f);
 		}
     }
 	
-	//Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -123,8 +103,7 @@ public class BMatrixDialog {
         return fmt;
 	}
 	
-    public void showDialog(){
-    	dlg.showDialog(parent, "B Matrix");
-    }
-
+	public void showDialog(){
+	    dlg.showDialog(parent, bundle.getString("uiBMatrixDialog"));
+	}
 }

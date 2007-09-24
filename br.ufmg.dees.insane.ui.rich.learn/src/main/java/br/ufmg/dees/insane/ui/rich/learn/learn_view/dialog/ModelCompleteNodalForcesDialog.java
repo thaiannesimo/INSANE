@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -41,29 +42,23 @@ import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
+
 public class ModelCompleteNodalForcesDialog {
 	
-	private static final long serialVersionUID = 1L;
 	private InternalInterfaceLearn parent;
-	TabbedDialog dlg = new TabbedDialog();
+	private TabbedDialog dlg = new TabbedDialog();
+	private ResourceBundle bundle;
 	
-	/**
-	 * Constructor method, calling super with the especific title.
-	 *
-	 * @param parent The parent of the class.
-	 * @see gui.Interface
-	 */
 	public ModelCompleteNodalForcesDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 	
 	private void execute() {
-		
 		IVector p = null;
 		try {
 			p = parent.getAssembler().getN();
@@ -81,22 +76,15 @@ public class ModelCompleteNodalForcesDialog {
 			feField[i][0].setEditable(false);
 		}
 		
-		String[] colNames = new String[1];
-		for(int k=0; k<1; k++)
-			colNames[k] = "Forces";
-		
-		MatrixPanel feVector = new MatrixPanel("p", feField);
-		
+		MatrixPanel feVector = new MatrixPanel(feField);
 		HypothesisPanel f = new HypothesisPanel(feVector, "p", "=");
-		
-		dlg.addTab("Model", f);
+		dlg.addTab(bundle.getString("uiMsgModel"), f);
     }
 		
-    public int showDialog(){
-    	return dlg.showDialog(parent, "Model Complete Nodal Forces Vector");
+    public void showDialog(){
+    	dlg.showDialog(parent, bundle.getString("uiModelCompleteNodalForcesDialog"));
     }
     
-	//Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -105,5 +93,4 @@ public class ModelCompleteNodalForcesDialog {
         fmt.applyPattern("0.000E00");
         return fmt;
 	}
-
 }

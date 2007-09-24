@@ -7,7 +7,7 @@ import java.util.ListResourceBundle;
 * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.learn 
 * Default (english) version. 
 * 
-* @author Fern·ndez, Luiz 
+* @author Fern√°ndez, Luiz 
 * @since 06/03/2007 
 */ 
 public class UiRichLearn_pt extends ListResourceBundle { 
@@ -41,9 +41,9 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemWindow", "Janela"}, 
 		{"uiItemZoomIn", "Mais Zoom"}, 
 		{"uiItemZoomOut", "Menos Zoom"}, 
-		{"uiItemExtents", "Extens„o"}, 
+		{"uiItemExtents", "ExtensÔøΩo"}, 
 		{"uiItemAll", "Tudo"}, 
-		{"uiItemLastZoom", "⁄ltimo Zoom"}, 
+		{"uiItemLastZoom", "√öltimo Zoom"}, 
 		{"uiItemRedraw", "Redesenhar"}, 
 		 
 		// Menu Settings 
@@ -58,50 +58,50 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiMenuInteractiveProc", "Interativo"}, 
 		 
 		// Menu Equations 
-		{"uiMenuEquations", "EquaÁıes"}, 
-		{"uiItemAutoEquations", "EquaÁıes Autom·ticas"}, 
-		{"uiItemShowSelEquations", "Mostrar EquaÁıes Selecionadas"}, 
-		{"uiItemNBNEquations", "EquaÁıes NÛ a NÛ"}, 
+		{"uiMenuEquations", "Equa√ß√µes"}, 
+		{"uiItemAutoEquations", "Equa√ß√µes Autom√°ticas"}, 
+		{"uiItemShowSelEquations", "Mostrar Equa√ß√µes Selecionadas"}, 
+		{"uiItemNBNEquations", "Equa√ß√µes N√≥ a N√≥"}, 
 		 
 		// Menu Displacements 
 		{"uiMenuDisplacements", "Deslocamentos"}, 
-		{"uiItemMatricialShape", "Matriz FunÁ„o de Forma"}, 
+		{"uiItemMatricialShape", "Matriz Fun√ß√£o de Forma"}, 
 		{"uiItemGetU", "Matriz U"}, 
 		 
 		// Menu Strain X Displacements 
-		{"uiMenuStrainXDisplacements", "DeformaÁ„o X Deslocamentos"}, 
+		{"uiMenuStrainXDisplacements", "Deforma√ß√£o X Deslocamentos"}, 
 		{"uiItemBMatrix", "Matriz B"}, 
-		{"uiItemGetStrain", "Ver DeformaÁ„o"}, 
+		{"uiItemGetStrain", "Ver Deforma√ß√£o"}, 
 		 
 		// Menu Stress X Strain 
-		{"uiMenuStressXStrain", "Tens„o X DeformaÁ„o"}, 
+		{"uiMenuStressXStrain", "Tens√£o X Deforma√ß√£o"}, 
 		{"uiItemCMatrix", "Matriz C"}, 
-		{"uiItemGetStress", "Ver Tens„o"}, 
+		{"uiItemGetStress", "Ver Tens√£o"}, 
 		 
 		// Menu Element Equilibrium 
-		{"uiMenuElementEquilibrium", "EquilÌbrio do Elemento"}, 
-		{"uiItemElementEquilibrium", "EquilÌbrio do Elemento"}, 
+		{"uiMenuElementEquilibrium", "Equil√≠brio do Elemento"}, 
+		{"uiItemElementEquilibrium", "Equil√≠brio do Elemento"}, 
 		{"uiItemCompleteStiffness", "Matriz de Rididez"}, 
 		{"uiItemReducedStiffness", "Matriz de Rididez Reduzida"}, 
-		{"uiItemCompleteForces", "Vetor de ForÁas"}, 
-		{"uiItemReducedForces", "Vetor de ForÁas Reduzido"}, 
+		{"uiItemCompleteForces", "Vetor de For√ßas"}, 
+		{"uiItemReducedForces", "Vetor de For√ßas Reduzido"}, 
 		 
 		// Menu Model Equilibrium 
-		{"uiMenuModelEquilibrium", "EquilÌbrio do Modelo"}, 
-		{"uiItemModelEquilibrium", "EquilÌbrio do Modelo"}, 
+		{"uiMenuModelEquilibrium", "Equil√≠brio do Modelo"}, 
+		{"uiItemModelEquilibrium", "Equil√≠brio do Modelo"}, 
 		{"uiItemModelStiffness", "Matriz de Rigidez"}, 
 		{"uiItemModelReducedStiffness", "Matriz de Rigidez Reduzida"}, 
-		{"uiItemModelForces", "Vetor de ForÁas"}, 
-		{"uiItemModelReducedForces", "Vetor de ForÁas Reduzido"}, 
-		{"uiItemModelNodalForces", "ForÁas Nodais"}, 
-		{"uiItemModelReducedNodalForces", "Vetor de ForÁas Nodais Reduzido"}, 
+		{"uiItemModelForces", "Vetor de For√ßas"}, 
+		{"uiItemModelReducedForces", "Vetor de For√ßas Reduzido"}, 
+		{"uiItemModelNodalForces", "For√ßas Nodais"}, 
+		{"uiItemModelReducedNodalForces", "Vetor de For√ßas Nodais Reduzido"}, 
 		 
 		 // Menu Learn 
 		{"uiLearnToolBar", "Learn"}, 
-		{"uiBtnEquations", "EquaÁıes"}, 
+		{"uiBtnEquations", "Equa√ß√µes"}, 
 		{"uiBtnElement", "Elemento"}, 
 		{"uiBtnModel", "Modelo"}, 
-		{"uiBtnSolution", "SoluÁ„o"}, 
+		{"uiBtnSolution", "Solu√ß√£o"}, 
 		{"uiBtnHelp", "Ajuda"}, 
 		 
 // **************************************************************************** 
@@ -131,8 +131,8 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiBtnZoomIn", "Mais Zoom"}, 
 		{"uiBtnZoomOut", "Menos Zoom"}, 
 		{"uiBtnZoomAll", "Tudo"}, 
-		{"uiBtnFit", "Extens„o"}, 
-		{"uiBtnZoomPrevious", "⁄ltimo Zoom"}, 
+		{"uiBtnFit", "Extens√£o"}, 
+		{"uiBtnZoomPrevious", "√öltimo Zoom"}, 
 		{"uiBtnRedraw", "Redesenhar"}, 
 		 
 		
@@ -142,12 +142,12 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		
 		
 		// Equations Commands
-		{"uiCmdAutomaticEquations", "EquaÁıes automaticamente numeradas."},
-		{"uiCmdShowSelectedEquations", "Selecione as equaÁıes a serem mostradas e [ bot„o direito ] para executar."},
-		{"uiCmdNodeByNodeEquations", "Selecione as equaÁıes na ordem a serem numeradas e [ bot„o direito ] para executar."},
+		{"uiCmdAutomaticEquations", "Equa√ß√µes automaticamente numeradas."},
+		{"uiCmdShowSelectedEquations", "Selecione as equa√ß√µes a serem mostradas e [ bot√£o direito ] para executar."},
+		{"uiCmdNodeByNodeEquations", "Selecione as equa√ß√µes na ordem a serem numeradas e [ bot√£o direito ] para executar."},
 		
 		// Displacements Commands
-		{"uiCmdMatricialShape", "Selecione o elemento para exibir sua matriz de funÁ„o de forma e [ bot„o direito ] para executar."},
+		{"uiCmdMatricialShape", "Selecione o elemento para exibir sua matriz de fun√ß√£o de forma e [ bot√£o direito ] para executar."},
 			
 			
 // ****************************************************************************
@@ -156,20 +156,48 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		
 		
 		{"uiMsgNoSelectedElements", "Nenhum elemento foi selecionado."},
-		{"uiMsgNoSelectedNodes", "Nenhum nÛ foi selecionado."},
+		{"uiMsgNoSelectedNodes", "Nenhum n√≥ foi selecionado."},
 		{"uiMsgCommand", "Comando: "},
+		
+		{"uiMsgEquation", "Equa√ß√£o"},
+		{"uiMsgOfTheElement", "do elemento"},
+		{"uiMsgStiffnessMatrix", "Matriz de Rigidez"},
+		{"uiMsgForcesVector", "Vetor de For√ßa"},
+		{"uiMsgDisplacementsVector", "Vetor de Deslocamentos"},
+		{"uiMsgModel", "Modelo"},
+		{"uiMsgError", "N√£o √© poss√≠vel exibir a matriz.\nTente gerar o relat√≥rio."}, 
+		{"uiMsgElement", "Elemento"},	
 		
 		
 // ****************************************************************************
 //								Dialogs
 // ****************************************************************************
-
 		
-		{"uiElement", "Elemento"},
-		{"uiIntegrationPoint", "Ponto de IntegraÁ„o"},
 		
-		// Matricial Shape Dialog
-		{"uiMatricialShape", "Matriz FunÁ„o de Forma"},
+		{"uiBMatrixDialog", "Matriz B"},
+		{"uiDMatrixDialog", "Matriz D"},
+		{"uiStrainDialog", "\u03B5 = B * d"},
+		{"uiStressDialog", "\u03c3 = D * B * d"},
+		{"uiUDialog", "U = N * d "},
+		{"uiElementCompleteForcesDialog", "Vetor de For√ßas Completo do Elemento"},
+		{"uiElementCompleteStiffnessDialog", "Matriz de Rigidez Completa do Elemento"},
+		{"uiElementEquilibriumDialog", "p = k * d - fe"},
+		{"uiElementReducedForcesDialog", "Vetor de For√ßas Reduzido do Elemento"},
+		{"uiElementReducedStiffnessDialog", "Matriz de Rigidez Reduzida do Elemento"},
+		{"uiFrameElementLocalStiffnessDialog", "Matriz de Rigidez Local do Elemento"},
+		{"uiFrameElementTransformationMatrixDialog", "Matriz de Transforma√ß√£o do Elemento"},
+		{"uiMatricialShapeDialog", "Matriz das Fun√ß√µes de Forma"},
+		{"uiModelCompleteForcesDialog", "Vetor de For√ßas Completo do Modelo"},
+		{"uiErrorDialog", "Erro - Sem Mem√≥ria Dispon√≠vel"},
+		{"uiModelCompleteStiffnessDialog", "Matriz de Rigidez Completa do Modelo"},
+		{"uiModelReducedForcesDialog", "Vetor de For√ßas Reduzido do Modelo"},
+		{"uiModelCompleteNodalForcesDialog", "Vetor de For√ßas Nodais Completo do Modelo"},
+		{"uiModelEquilibriumDialog", "p = k * d - fe"},
+		{"uiModelReducedNodalForcesDialog", "Vetor de For√ßas Nodais Reduzido do Modelo"},
+		{"uiModelReducedStiffnessDialog", "Matriz de Rigidez Reduzida do Modelo"},
+		
+		{"uiElementMassMatrixDialog", "Matriz de Massa"},
+		{"uiElementDampingMatrixDialog", "Matriz de Amortecimento"},
 		
 		
 	};

@@ -68,7 +68,7 @@ public class FrameElementLocalStiffnessCommand implements Command {
 				FrameElementLocalStiffnessDialog dlg = new FrameElementLocalStiffnessDialog(parent);
 				dlg.showDialog();
 			} catch (OutOfMemoryError e) {
-				ErrorDialog dlg = new ErrorDialog();
+				ErrorDialog dlg = new ErrorDialog(parent);
 				dlg.execute();
 			}
 		}

@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -43,31 +44,23 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
 
 public class ElementDampingMatrixDialog {
 	
-	private static final long serialVersionUID = 1L;
 	private InternalInterfaceLearn parent;
-	TabbedDialog dlg = new TabbedDialog();
+	private TabbedDialog dlg = new TabbedDialog();
+	private ResourceBundle bundle;
 	
-	/**
-	 * Constructor method, calling super with the especific title.
-	 *
-	 * @param parent The parent of the class.
-	 * 
-	 */
 	public ElementDampingMatrixDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 		
-	/** Execute method. */
-	public void execute() {
-
+	private void execute() {
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
 		
 		IMatrix dampingMatrix = elm.getB();
@@ -82,12 +75,11 @@ public class ElementDampingMatrixDialog {
 			}
 		}
 		
-		MatrixPanel dampingMatrixDlg = new MatrixPanel("B", dampingMatrixField);
+		MatrixPanel dampingMatrixDlg = new MatrixPanel(dampingMatrixField);
 		HypothesisPanel f = new HypothesisPanel(dampingMatrixDlg, "B", "=");
-		dlg.addTab(elm.getLabel(), f);
+		dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
     }
 	
-	//Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -98,7 +90,6 @@ public class ElementDampingMatrixDialog {
 	}
 	
     public void showDialog(){
-    	dlg.showDialog(parent, "Damping Matrix");
+    	dlg.showDialog(parent, bundle.getString("uiElementDampingMatrixDialog"));
     }
-
 }

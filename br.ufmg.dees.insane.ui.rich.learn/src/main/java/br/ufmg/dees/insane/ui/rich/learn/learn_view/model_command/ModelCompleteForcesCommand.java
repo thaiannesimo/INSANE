@@ -56,7 +56,7 @@ public class ModelCompleteForcesCommand implements Command {
 			ModelCompleteForcesDialog dlg = new ModelCompleteForcesDialog(parent);
 			dlg.showDialog();
 		} catch (OutOfMemoryError e) {
-			ErrorDialog dlg = new ErrorDialog();
+			ErrorDialog dlg = new ErrorDialog(parent);
 			dlg.execute();
 		}
 	}

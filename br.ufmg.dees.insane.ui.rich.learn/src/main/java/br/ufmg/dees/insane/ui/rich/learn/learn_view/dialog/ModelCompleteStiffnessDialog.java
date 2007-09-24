@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -40,23 +41,23 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
+
 public class ModelCompleteStiffnessDialog {
 
 	private InternalInterfaceLearn parent;
 	private TabbedDialog dlg = new TabbedDialog();
+	private ResourceBundle bundle;
 	
 	public ModelCompleteStiffnessDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 	
-	/** Execute method. */
-	public void execute() {
-		
+	private void execute() {
 		//Stiffness Matrix
 		IMatrix kredMatrix = null;
 		try {
@@ -69,24 +70,21 @@ public class ModelCompleteStiffnessDialog {
 		for(int i =0; i< kredMatrix.getNumRow(); i++){
 			for(int j=0; j< kredMatrix.getNumCol(); j++){
 				kredMatrixField[i][j] = new DecimalField(kredMatrix.getElement(i,j), 7, formatNumber());
-				//kredMatrixField[i][j].setToolTipText("Equation ["+label[i]+"]["+label[j]+"] of the element "+elm.getLabel()+"  Stiffness Matrix");
 				kredMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 				kredMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 				kredMatrixField[i][j].setEditable(false);
 			}
 		}
 		
-		MatrixPanel kredMatrixDlg = new MatrixPanel("K", kredMatrixField);
+		MatrixPanel kredMatrixDlg = new MatrixPanel(kredMatrixField);
 		HypothesisPanel f = new HypothesisPanel(kredMatrixDlg, "K", "=");
-		dlg.addTab("Model", f);
+		dlg.addTab(bundle.getString("uiMsgModel"), f);
 	}
 	
-	
 	public void showDialog(){
-		dlg.showDialog(parent, "Model Complete Stiffness Matrix");
+		dlg.showDialog(parent, bundle.getString("uiModelCompleteStiffnessDialog"));
     }
 	
-	//Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -95,5 +93,4 @@ public class ModelCompleteStiffnessDialog {
         fmt.applyPattern("0.000E00");
         return fmt;
 	}
-
 }

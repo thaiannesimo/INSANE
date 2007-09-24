@@ -31,6 +31,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -49,30 +50,25 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /**
-*
-* @author Moreira, Renata & Pitangueira, Roque
-* @since May 2005
+* @author Fernández, Luiz
+* @since September 2007
 */
 
 public class ElementEquilibriumDialog {
 	
 	private InternalInterfaceLearn parent;
-	TabbedDialog dialog = new TabbedDialog();
+	private TabbedDialog dialog = new TabbedDialog();
 	private IMatrix displacementMatrix;
-	
-//*****************************************************************************
+	private ResourceBundle bundle;
 	
 	public ElementEquilibriumDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		initDisplacementMatrix();
 		execute();
 	}
 	
-//*****************************************************************************
-	
-	/** Execute method. */
-	public void execute() {
-		
+	private void execute() {
 		dialog.removeAllTabs();
 		
 		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
@@ -101,7 +97,7 @@ public class ElementEquilibriumDialog {
 		for(int i =0; i< kMatrix.getNumRow(); i++){
 			for(int j=0; j< kMatrix.getNumCol(); j++){
 				kField[i][j] = new DecimalField(kMatrix.getElement(i,j), 7, formatNumber());
-				kField[i][j].setToolTipText("Equation ["+label[i]+"]["+label[j]+"] of the element "+elm.getLabel()+"  Stiffness Matrix");
+				kField[i][j].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[i]+"]["+label[j]+"] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgStiffnessMatrix"));
 				kField[i][j].setBorder(BorderFactory.createEmptyBorder());
 				kField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 				kField[i][j].setEditable(false);
@@ -121,7 +117,7 @@ public class ElementEquilibriumDialog {
 		DecimalField[][] feField = new DecimalField[fVector.getNumRow()][fVector.getNumCol()];
 		for(int i =0; i< fVector.getNumRow(); i++){
 			feField[i][0] = new DecimalField(fVector.getElement(i,0), 7, formatNumber());
-			feField[i][0].setToolTipText("Equation ["+label[i]+"][1] of the element "+elm.getLabel()+"  forces Vector");
+			feField[i][0].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[i]+"][1] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgForcesVector"));
 			feField[i][0].setBorder(BorderFactory.createEmptyBorder());
 			feField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
 			feField[i][0].setEditable(false);
@@ -131,7 +127,7 @@ public class ElementEquilibriumDialog {
 		final DecimalField[][] displacementField = new DecimalField[displacementMatrix.getNumRow()][displacementMatrix.getNumCol()];
 		for (int k=0; k<displacementField.length; k++) {
 			displacementField[k][0] = new DecimalField(displacementMatrix.getElement(k, 0), 7, formatNumber());
-			displacementField[k][0].setToolTipText("Equation ["+label[k]+"][1] of the element "+elm.getLabel()+"  Displacements Vector");
+			displacementField[k][0].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[k]+"][1] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgDisplacementsVector"));
 			displacementField[k][0].setBorder(BorderFactory.createEmptyBorder());
 			displacementField[k][0].setHorizontalAlignment(SwingConstants.CENTER);
 			displacementField[k][0].setEditable(true);
@@ -150,22 +146,20 @@ public class ElementEquilibriumDialog {
 		DecimalField[][] pField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 		for(int i =0; i< kMatrix.getNumRow(); i++){
 			pField[i][0] = new DecimalField(kMatrix.getElement(i,0), 7, formatNumber());
-			pField[i][0].setToolTipText("Equation ["+label[i]+"][1] of the element "+elm.getLabel()+"  forces Vector");
+			pField[i][0].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[i]+"][1] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgForcesVector"));
 			pField[i][0].setBorder(BorderFactory.createEmptyBorder());
 			pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
 			pField[i][0].setEditable(false);
 		}
 		
-		MatrixPanel dlgK = new MatrixPanel("Element Global Stiffness Matrix", kField);
-		MatrixPanel dlgF = new MatrixPanel("Element Global Forces Vector", feField);
-		MatrixPanel dlgD = new MatrixPanel("Nodal Displacements", displacementField);
-		MatrixPanel dlgP = new MatrixPanel("End Forces Vector", pField);
+		MatrixPanel dlgK = new MatrixPanel(kField);
+		MatrixPanel dlgF = new MatrixPanel(feField);
+		MatrixPanel dlgD = new MatrixPanel(displacementField);
+		MatrixPanel dlgP = new MatrixPanel(pField);
 		
 		HypothesisPanel f = new HypothesisPanel(dlgP, "p", "=", dlgK, "k", "*", dlgD, "d", "-", dlgF, "fe");
-		dialog.addTab(elm.getLabel(), f);
+		dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
 	}
-	
-//*****************************************************************************
 	
 	private void initDisplacementMatrix(){
 		this.displacementMatrix = new IMatrix(((LearnController)parent.getView().getController()).getElementsSelection().get(0).getNumberOfDegreesOfFreedom(), 1);
@@ -184,17 +178,12 @@ public class ElementEquilibriumDialog {
 		}
 	}
 	
-//*****************************************************************************
-	
-	public void setD(DecimalField[][] displacementField){
+	private void setD(DecimalField[][] displacementField){
 		for(int i = 0; i < displacementField.length; i++){
 			displacementMatrix.setElement(i, 0, displacementField[i][0].getValue());
 		}
 	}
 	
-//*****************************************************************************
-	
-	//Number Format
 	private NumberFormat formatNumber(){
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -204,11 +193,7 @@ public class ElementEquilibriumDialog {
         return fmt;
 	}
 	
-//*****************************************************************************
-
 	public void showDialog(){
-    	dialog.showDialog(parent, " p = k * d - fe ");
+    	dialog.showDialog(parent, bundle.getString("uiElementEquilibriumDialog"));
 	}
-	
-//*****************************************************************************
 }
