@@ -224,8 +224,7 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 		aux.add(((MicroplaneMaterialPoint)(cv.get(MicroplaneConstModel.MICROPLANE))).getV(), ((MicroplaneMaterialPoint)(cv.get(MicroplaneConstModel.MICROPLANE))).getD());
 		aux.add(((MicroplaneMaterialPoint)(cv.get(MicroplaneConstModel.MICROPLANE))).getTSimMulStress(shearStress));
 		aux.scale((3.0/this.radius)*((MicroplaneMaterialPoint)(cv.get(MicroplaneConstModel.MICROPLANE))).wgt); //duvida
-		IVector aux2 = am.reducedVector(aux);
-		stress.add(aux2);
+		stress = am.reducedVector(aux);
 		return stress;
 	}
 

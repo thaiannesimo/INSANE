@@ -62,30 +62,32 @@ public class Quadrilateral extends ParametricElement {
 				e.printStackTrace();
 			}
 		}
-		if (dg instanceof MicroplaneDegeneration) {
-			for(int i = 0; i<dg.getNumberOfPoints(); i++){
-				try {
-					dg.add((MicroplaneMaterialPoint)((MicroplaneMaterialPoint)(dg.getMaterialPoint(i))).clone(dg.getNumberOfPoints(),i));
+		else{
+			if (dg instanceof MicroplaneDegeneration) {
+				for(int i = 0; i<dg.getNumberOfPoints(); i++){
+					try {
+						dg.add((MicroplaneMaterialPoint)((MicroplaneMaterialPoint)(dg.getMaterialPoint(i))).clone(dg.getNumberOfPoints(),i));
+					}
+					catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
 				}
-				catch (CloneNotSupportedException e) {
-					e.printStackTrace();
-				}
+				this.degenerations.add(dg);
 			}
-			this.degenerations.add(dg);
-		}
-		else {
-			Degeneration dgn = new Thickness();
-			dgn.setOriginalLabel(dg.getOriginalLabel());
+			else {
+				Degeneration dgn = new Thickness();
+				dgn.setOriginalLabel(dg.getOriginalLabel());
 
-			for(int i = 0; i<dg.getMaterialPoints().size(); i++){
-				try {
-					(dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+				for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+					try {
+						(dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+					}
+					catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
 				}
-				catch (CloneNotSupportedException e) {
-					e.printStackTrace();
-				}
+				this.degenerations.add(dgn);
 			}
-			this.degenerations.add(dgn);
 		}
 	}
 

@@ -32,6 +32,8 @@ package br.ufmg.dees.insane.materialMedia.degeneration;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IVector;
 
 
 public class MicroplaneDegeneration extends Degeneration {
@@ -41,11 +43,17 @@ public class MicroplaneDegeneration extends Degeneration {
 	/** The maximum number of microplanes.*/
 	protected int numMaxMicroplanes;
 	
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#getNumberOfPoints()
+	 */
 	@Override
 	public int getNumberOfPoints(){
 		return this.numMaxMicroplanes;
 	}
-	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#init()
+	 */
 	@Override
 	public void init() {
 		Representation repr = this.getRepresentation();
@@ -56,5 +64,39 @@ public class MicroplaneDegeneration extends Degeneration {
 			mp.init();
 		}
 	}
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#update()
+	 */
+	@Override
+	public void update(){
+		Representation repr = this.getRepresentation();
+		repr.update();
+		ListIterator<MaterialPoint> mps = materialPoints.listIterator();
+		while(mps.hasNext()) {
+			MaterialPoint mp = mps.next();
+			mp.update();
+		}
+	}
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#modifyInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
+	 */
+	@Override
+	public IMatrix internalVariableOperatorModifier(IMatrix B) {
+		return this.getRepresentation().getAnalysisModel().modifyInternalVariableOperator(B,this.getMaterial().getPt());
+	}
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector)
+	 */
+	@Override
+	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+		ListIterator<MaterialPoint> mps = materialPoints.listIterator();
+		while(mps.hasNext()) {
+			MaterialPoint mp = mps.next();
+			mp.init();
+		}
+		return null;
+	}
+
 	
 }
