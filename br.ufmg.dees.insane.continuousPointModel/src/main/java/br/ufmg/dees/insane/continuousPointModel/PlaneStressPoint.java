@@ -165,5 +165,16 @@ public class PlaneStressPoint implements ContinuousPointModel, Serializable {
 		return e;
 	}
 
+	@Override
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
+		IMatrix Tensor = new IMatrix(3,3);
+		Tensor.setElement(0,0,a.getElement(0));
+		Tensor.setElement(0,1,a.getElement(2));
+		Tensor.setElement(1,1,a.getElement(1));
+		Tensor.setElement(1,0,a.getElement(2));
+		Tensor.setElement(2,2,(-b.getElement(2,0)/(1.0 - b.getElement(2,0)))*(a.getElement(0)+a.getElement(1)));
+		return Tensor;
+	}
+
 
 }

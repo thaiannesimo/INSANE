@@ -186,7 +186,7 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 	}
 
 	@Override
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
 		//TODO Auto-generated method stub
 		return null;
 	}

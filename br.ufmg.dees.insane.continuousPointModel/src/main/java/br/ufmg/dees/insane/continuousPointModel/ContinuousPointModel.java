@@ -96,6 +96,11 @@ public interface ContinuousPointModel {
 	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getLabel()
 	 */
 	public String getLabel();
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.IVector,br.ufmg.dees.insane.util.IMatrix)
+	 */
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
 
 
 }

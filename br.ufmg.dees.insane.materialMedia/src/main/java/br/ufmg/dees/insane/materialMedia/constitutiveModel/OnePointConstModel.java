@@ -113,7 +113,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
 		this.check(am,mat);
 		IMatrix aux = am.getDualInternalVariableOperator(mat.getPs(am.toTensor(e)));
 		return aux.mul(e);

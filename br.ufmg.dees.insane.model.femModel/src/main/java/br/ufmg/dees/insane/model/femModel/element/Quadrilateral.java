@@ -63,7 +63,7 @@ public class Quadrilateral extends ParametricElement {
 			}
 		}
 		if (dg instanceof MicroplaneDegeneration) {
-			for(int i = 0; i<dg.getNumberOfPoints()-1; i++){
+			for(int i = 0; i<dg.getNumberOfPoints(); i++){
 				try {
 					dg.add((MicroplaneMaterialPoint)((MicroplaneMaterialPoint)(dg.getMaterialPoint(i))).clone(dg.getNumberOfPoints(),i));
 				}

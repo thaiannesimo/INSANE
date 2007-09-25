@@ -130,7 +130,7 @@ public interface ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public abstract IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+	public abstract IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
 
 	/** 
 	 * Checks the AnalysisModel of the constitutiveModel owner.

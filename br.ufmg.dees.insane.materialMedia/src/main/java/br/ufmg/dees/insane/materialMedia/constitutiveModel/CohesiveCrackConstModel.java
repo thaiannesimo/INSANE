@@ -146,7 +146,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
+	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) {
 		// TODO Auto-generated method stub
 		return null;
 	}

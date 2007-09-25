@@ -34,9 +34,9 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 
-/**
+/** A class representing a Microplane as a Material Point.
  * @author Jamile Fuina
- *
+ * @since 24/09/2007
  */
 public class MicroplaneMaterialPoint extends MaterialPoint{
 	
@@ -45,7 +45,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
 	/** The components of normal vector to microplane and the weigth to numeric integration.*/
 	public double n1,n2,n3, wgt;
 	
-	double[][] mtrx21 = new double[21][4];{
+	private static final double[][] mtrx21 = new double[21][4];{
 	mtrx21[0][0] = 1.000000000000;   mtrx21[0][1] =0.000000000000;  mtrx21[0][2] =0.000000000000;  mtrx21[0][3] =0.0265214244093;
 	mtrx21[1][0] = 0.000000000000;   mtrx21[1][1] =1.000000000000;  mtrx21[1][2] =0.000000000000;  mtrx21[1][3] =0.0265214244093;
 	mtrx21[2][0] = 0.000000000000;   mtrx21[2][1] =0.000000000000;  mtrx21[2][2] =1.000000000000;  mtrx21[2][3] =0.0265214244093;
@@ -68,7 +68,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
 	mtrx21[19][0] = 0.836095596749;  mtrx21[19][1] =-0.387907304067;mtrx21[19][2] =0.387907304067; mtrx21[19][3] =0.0250712367487;
 	mtrx21[20][0] = 0.836095596749;  mtrx21[20][1] =-0.387907304067;mtrx21[20][2] =-0.387907304067;mtrx21[20][3] =0.0250712367487;}
 	
-	double[][] mtrx33 = new double[33][4];{
+	private static final double[][] mtrx33 = new double[33][4];{
     mtrx33[0][0] = 1.000000000000;   mtrx33[0][1] =0.000000000000;  mtrx33[0][2] =0.000000000000;  mtrx33[0][3] =0.0098535399343;
     mtrx33[1][0] = 0.000000000000;   mtrx33[1][1] =1.000000000000;  mtrx33[1][2] =0.000000000000;  mtrx33[1][3] =0.0098535399343;
     mtrx33[2][0] = 0.000000000000;   mtrx33[2][1] =0.000000000000;  mtrx33[2][2] =1.000000000000;  mtrx33[2][3] =0.0098535399343;
@@ -103,7 +103,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
     mtrx33[31][0] = 0.785875915868;  mtrx33[31][1] =-0.437263676092;mtrx33[31][2] =0.437263676092; mtrx33[31][3] =0.0175759912988;
     mtrx33[32][0] = 0.785875915868;  mtrx33[32][1] =-0.437263676092;mtrx33[32][2] =-0.437263676092;mtrx33[32][3] =0.0175759912988;}
 	
-	/**Constructs each microplane of Microplane Constitutive Model.*/ 
+	/**Constructs each microplane to Microplane Constitutive Model.*/ 
 	public MicroplaneMaterialPoint(){
 		
 	}
@@ -115,17 +115,17 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
     public MicroplaneMaterialPoint(int numMaxMicroplanes, int currentMicroplane) {
   	  if ( numMaxMicroplanes == 21 )
       { 
-  		this.n1 = this.mtrx21[currentMicroplane][0];
-  		this.n2 = this.mtrx21[currentMicroplane][1];
-  		this.n3 = this.mtrx21[currentMicroplane][2];
-  		this.wgt =this.mtrx21[currentMicroplane][3];
+  		this.n1 = MicroplaneMaterialPoint.mtrx21[currentMicroplane][0];
+  		this.n2 = MicroplaneMaterialPoint.mtrx21[currentMicroplane][1];
+  		this.n3 = MicroplaneMaterialPoint.mtrx21[currentMicroplane][2];
+  		this.wgt =MicroplaneMaterialPoint.mtrx21[currentMicroplane][3];
       }
   	if ( numMaxMicroplanes == 33 )
       {
-  		this.n1 = this.mtrx33[currentMicroplane][0];
-  		this.n2 = this.mtrx33[currentMicroplane][1];
-  		this.n3 = this.mtrx33[currentMicroplane][2];
-  		this.wgt =this.mtrx33[currentMicroplane][3];
+  		this.n1 = MicroplaneMaterialPoint.mtrx33[currentMicroplane][0];
+  		this.n2 = MicroplaneMaterialPoint.mtrx33[currentMicroplane][1];
+  		this.n3 = MicroplaneMaterialPoint.mtrx33[currentMicroplane][2];
+  		this.wgt =MicroplaneMaterialPoint.mtrx33[currentMicroplane][3];
       }
     	
     }
@@ -186,19 +186,10 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
     	return TSimMulStress;
     }
     
-    
-    /* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint#init()
-	 */
-    public void init() {
-        this.constitutiveVariables = new HashMap<Object, Object>(this.cm.getNumberOfVariables());
-        this.previousVariables = new HashMap<Object, Object>(this.cm.getNumberOfPreviousVariables());
-        constitutiveVariables.put(MicroplaneConstModel.MICROPLANE, this);
-        this.cm.init(this.previousVariables, this.constitutiveVariables, this.continuousPointModel, this.material);
-    }
-    
-    
-	public Object clone(int numMaxMicroplanes, int currentMicroplane ) throws CloneNotSupportedException {
+    /** Returns the cloneable object.
+     * @return The cloneable object.
+     */
+    public Object clone(int numMaxMicroplanes, int currentMicroplane ) throws CloneNotSupportedException {
         MaterialPoint mp = new MicroplaneMaterialPoint(numMaxMicroplanes,currentMicroplane);
         mp.label = this.label;
         mp.point = this.point;
@@ -208,6 +199,20 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
         mp.volume = this.volume;
     	return mp;
     }
+    
+    
+    /* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint#init()
+	 */
+    public void init() {
+        this.constitutiveVariables = new HashMap<Object, Object>(this.cm.getNumberOfVariables());
+        this.previousVariables = new HashMap<Object, Object>(this.cm.getNumberOfPreviousVariables());
+        this.setConstitutiveVariables(MicroplaneConstModel.MICROPLANE, this);
+        this.cm.init(this.previousVariables, this.constitutiveVariables, this.continuousPointModel, this.material);
+    }
+    
+    
+	
     
 
 

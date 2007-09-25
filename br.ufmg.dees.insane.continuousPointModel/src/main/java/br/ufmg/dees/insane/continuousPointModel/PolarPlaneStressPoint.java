@@ -79,13 +79,6 @@ public class PolarPlaneStressPoint implements ContinuousPointModel, Serializable
          d.setElement(5,5,2.0*G);        
          return(d);
     }
-    
-//    /* (non-Javadoc)
-//     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, java.util.ArrayList)
-//     */
-//	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps)	{
-//		return e;
-//	}
 
 	/* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfInternalVariables()
@@ -101,49 +94,22 @@ public class PolarPlaneStressPoint implements ContinuousPointModel, Serializable
         return 6;
     }
 
-//    /* (non-Javadoc)
-//     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-//     */
-//    public IVector getInternalVariablesVector(IVector a, IMatrix b) {
-//    	IVector strainVector = new IVector(6);
-//		strainVector.setElement(0, a.getElement(0)); 
-//		strainVector.setElement(1, a.getElement(1));
-//		strainVector.setElement(2, a.getElement(2));
-//		strainVector.setElement(3, a.getElement(3));
-//		strainVector.setElement(4, (-b.getElement(2,0)/(1 - b.getElement(2,0)))*(a.getElement(0)+a.getElement(3)));
-//		strainVector.setElement(5, a.getElement(4));
-//		return strainVector;
-//    }
-//
-//    /* (non-Javadoc)
-//     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-//     */
-//    public IVector getDualInternalVariablesVector(IVector a, IMatrix b) {
-//        return a;
-//    }
-//
-//    /* (non-Javadoc)
-//     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-//     */
-//    public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-//		IMatrix Tensor = new IMatrix(6,6);
-//		Tensor.setZero();
-//        Tensor.setElement(0,0,a.getElement(0));
-//        Tensor.setElement(0,1,a.getElement(1));
-//        Tensor.setElement(1,0,a.getElement(2));
-//        Tensor.setElement(1,1,a.getElement(3));
-//        Tensor.setElement(2,2,(-b.getElement(2,0)/(1 - b.getElement(2,0)))*(a.getElement(0)+a.getElement(3)));
-//        Tensor.setElement(3,5,a.getElement(4));
-//        Tensor.setElement(4,5,a.getElement(5));        
-//        return Tensor;
-//    }
-//
-//    /* (non-Javadoc)
-//     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-//     */
-//    public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-//        return expandTensor(a);
-//    }
+
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
+     */
+    public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
+		IMatrix Tensor = new IMatrix(6,6);
+		Tensor.setZero();
+        Tensor.setElement(0,0,a.getElement(0));
+        Tensor.setElement(0,1,a.getElement(1));
+        Tensor.setElement(1,0,a.getElement(2));
+        Tensor.setElement(1,1,a.getElement(3));
+        Tensor.setElement(2,2,(-b.getElement(2,0)/(1 - b.getElement(2,0)))*(a.getElement(0)+a.getElement(3)));
+        Tensor.setElement(3,5,a.getElement(4));
+        Tensor.setElement(4,5,a.getElement(5));        
+        return Tensor;
+    }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
@@ -224,49 +190,5 @@ public class PolarPlaneStressPoint implements ContinuousPointModel, Serializable
     public String getLabel() {
         return "PolarPlaneStressPoint";
     }
-    
-//    /* (non-Javadoc)
-//     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels(int)
-//     */
-//    public ArrayList getDOFLabels(int n){
-//		ArrayList <PointValues> al = new ArrayList<PointValues>();
-//		PointValues spv = new StringPointValues();
-//	    spv.addPointValue("Dx");
-//	    spv.addPointValue("Dy");
-//	    spv.addPointValue("MRz");
-//		for(int i=0; i<n; i++) {
-//			al.add(i,spv);
-//		}
-//		return al;
-//	}
-//    
-//    /* (non-Javadoc)
-//     * @see br.ufmg.dees.insane.analysisModel.PolarPlane#getPMatrix()
-//     */
-//    public IMatrix getPMatrix(){
-//        IMatrix P = new IMatrix(6,6);
-//		P.setZero();
-//        P.setElement(0,0, 2.0/3.0);
-//        P.setElement(3,3, 2.0/3.0);
-//        P.setElement(0,3, -1.0/3.0);        
-//        P.setElement(3,0, -1.0/3.0);        
-//        P.setElement(1,1, 1.0/2.0);
-//        P.setElement(1,2, 1.0/2.0);
-//        P.setElement(2,1, 1.0/2.0);
-//        P.setElement(2,2, 1.0/2.0);
-//        P.setElement(4,4, 1.0);
-//        P.setElement(5,5, 1.0);
-//        return P;
-//    }
-//
-//	public int getDominion() {
-//		// TODO Auto-generated method stub
-//		return 0;
-//	}
-//
-//	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-//		// TODO Auto-generated method stub
-//		return 0;
-//	}   
 
 }

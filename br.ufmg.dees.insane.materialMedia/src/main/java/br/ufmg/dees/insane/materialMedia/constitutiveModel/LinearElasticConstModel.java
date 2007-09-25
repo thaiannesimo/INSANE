@@ -116,7 +116,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
 	}
 
 	@Override
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
 		this.check(am,mat);
 		IVector s = new IVector(e.getSize());
 		s.mul(this.mountCs(am, mat, cv), e);

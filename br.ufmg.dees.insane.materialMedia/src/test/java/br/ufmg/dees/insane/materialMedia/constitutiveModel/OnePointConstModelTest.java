@@ -47,6 +47,7 @@ public class OnePointConstModelTest extends TestCase {
     private IPoint3d p;
     private OnePointConstModel cm;
     private HashMap<Object, Object> ep;
+    private HashMap<Object, Object> pr;
     private IVector e;
         
     /*
@@ -149,9 +150,9 @@ public class OnePointConstModelTest extends TestCase {
         resp.setElement(0,10.0);
         resp.setElement(1,1.0);
         resp.setElement(2,1.0);
-        assertEquals("error", resp.getElement(0), cm.mountDualInternalVariableVector(e, am, mat,ep).getElement(0), 0.0001);
-        assertEquals("error", resp.getElement(1), cm.mountDualInternalVariableVector(e, am, mat,ep).getElement(1), 0.0001);
-        assertEquals("error", resp.getElement(2), cm.mountDualInternalVariableVector(e, am, mat,ep).getElement(2), 0.0001);
+        assertEquals("error", resp.getElement(0), cm.mountDualInternalVariableVector(e, am, mat,ep, pr).getElement(0), 0.0001);
+        assertEquals("error", resp.getElement(1), cm.mountDualInternalVariableVector(e, am, mat,ep,pr).getElement(1), 0.0001);
+        assertEquals("error", resp.getElement(2), cm.mountDualInternalVariableVector(e, am, mat,ep,pr).getElement(2), 0.0001);
     }
 
     /*
