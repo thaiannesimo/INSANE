@@ -134,16 +134,20 @@ public class LinearElasticIsotropic implements Material, Serializable {
 		if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
 			elasticity = this.getMaterialValues(Material.ELASTICITY);
 		}
+		
 		if (this.getMaterialValues().containsKey(Material.POISSON)) {
 			poisson = this.getMaterialValues(Material.POISSON);
 		}
+		
 		if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
 			shear_modulus = this.getMaterialValues(Material.SHEAR_MODULUS);
+		}else{
+			shear_modulus = elasticity/(2.0*(1.0+poisson));
 		}
+		
 		if (this.getMaterialValues().containsKey(Material.SHEAR_FACTOR)) {
 			shear_factor = this.getMaterialValues(Material.SHEAR_FACTOR);
 		}
-		
 		IMatrix Pt = new IMatrix(6,6);
 		Pt.setElement(0,0,elasticity);
 		Pt.setElement(0,1,poisson);
