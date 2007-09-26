@@ -50,11 +50,11 @@ public class SpaceTruss extends FrameElmAnalysis {
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3,6);
 		b.setElement(0,0, d.getElement(0,0));
-		b.setElement(0,3, d.getElement(1,0));
+		b.setElement(0,3, d.getElement(3,0));
 		b.setElement(1,1, d.getElement(0,0));
-		b.setElement(1,4, d.getElement(1,0));
+		b.setElement(1,4, d.getElement(3,0));
 		b.setElement(2,2, d.getElement(0,0));
-		b.setElement(2,5, d.getElement(1,0));
+		b.setElement(2,5, d.getElement(3,0));
 		return b;
 	}
 		
@@ -98,9 +98,9 @@ public class SpaceTruss extends FrameElmAnalysis {
 		n.setElement(0, 0, n1.getElement(0));
 		n.setElement(1, 1, n1.getElement(0));
 		n.setElement(2, 2, n1.getElement(0));
-		n.setElement(0, 3, n1.getElement(1));
-		n.setElement(1, 4, n1.getElement(1));
-		n.setElement(2, 5, n1.getElement(1));
+		n.setElement(0, 3, n1.getElement(3));
+		n.setElement(1, 4, n1.getElement(3));
+		n.setElement(2, 5, n1.getElement(3));
 		return (n);
 	}
 

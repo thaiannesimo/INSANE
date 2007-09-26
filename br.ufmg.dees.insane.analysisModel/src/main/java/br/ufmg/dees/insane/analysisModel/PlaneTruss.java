@@ -51,8 +51,8 @@ public class PlaneTruss extends FrameElmAnalysis {
 		IMatrix b = new IMatrix(2,4);
 		b.setElement(0,0, d.getElement(0,0));
 		b.setElement(1,1, d.getElement(0,0));
-		b.setElement(0,2, d.getElement(1,0));
-		b.setElement(1,3, d.getElement(1,0));
+		b.setElement(0,2, d.getElement(3,0));
+		b.setElement(1,3, d.getElement(3,0));
 		return b;
 	}
 		
@@ -93,8 +93,8 @@ public class PlaneTruss extends FrameElmAnalysis {
 		n.setZero();
 		n.setElement(0, 0, n1.getElement(0));
 		n.setElement(1, 1, n1.getElement(0));
-		n.setElement(0, 2, n1.getElement(1));
-		n.setElement(1, 3, n1.getElement(1));
+		n.setElement(0, 2, n1.getElement(3));
+		n.setElement(1, 3, n1.getElement(3));
 		return (n);
 	}
 
