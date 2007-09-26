@@ -202,8 +202,8 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.OrthogonalResidueControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.WorkControl;
-import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRapson;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRapson;
+import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
@@ -417,11 +417,11 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
 					// Read "<Step ...>"
 					else if ("Step".equals(qName)) {
-						if (attributes.getValue("class").equals("StandardNewtonRapson")) {
-							step = new StandardNewtonRapson();
+						if (attributes.getValue("class").equals("StandardNewtonRaphson")) {
+							step = new StandardNewtonRaphson();
 						}
-						else if (attributes.getValue("class").equals("OrthogonalResidueStandardNewtonRapson")) {
-							step = new OrthogonalResidueStandardNewtonRapson();
+						else if (attributes.getValue("class").equals("OrthogonalResidueStandardNewtonRaphson")) {
+							step = new OrthogonalResidueStandardNewtonRaphson();
 						}
 					}
 
@@ -1396,7 +1396,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
 					// Read "</DisplacementMax>"
 					else if ("DisplacementMax".equals(qName)) {
-						((OrthogonalResidueStandardNewtonRapson) step).setDXmax(Double.parseDouble(content.toString().trim()));
+						((OrthogonalResidueStandardNewtonRaphson) step).setDXmax(Double.parseDouble(content.toString().trim()));
 					}
 
 					// Read "</IterativeStrategyList>"

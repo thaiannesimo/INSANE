@@ -58,7 +58,6 @@ public class FrameElement extends Element {
 
 	@Override
 	public void update(){
-
 	}
 
 	@Override
@@ -66,6 +65,12 @@ public class FrameElement extends Element {
 		return 1;
 	}
 
+	@Override
+	public void init(){
+		this.addDegeneration(this.getDegenerations().get(0));
+		super.init();
+	}
+	
 	@Override
 	public void addDegeneration(Degeneration dg){
 		if (dg instanceof PrescribedDegeneration) {

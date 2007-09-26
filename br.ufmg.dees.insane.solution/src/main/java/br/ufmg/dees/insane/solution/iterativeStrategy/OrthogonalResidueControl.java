@@ -25,7 +25,7 @@
 */
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
-import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRapson;
+import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
 
 
@@ -67,7 +67,7 @@ public class OrthogonalResidueControl implements IterativeStrategy {
      * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
      */
     public double getCorrector(){
-    	lambda = ((OrthogonalResidueStandardNewtonRapson) this.step).getCsi() * ((OrthogonalResidueStandardNewtonRapson) this.step).getdIncFactor();
+    	lambda = ((OrthogonalResidueStandardNewtonRaphson) this.step).getCsi() * ((OrthogonalResidueStandardNewtonRaphson) this.step).getdIncFactor();
     	return lambda;    	
     }
     

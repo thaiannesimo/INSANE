@@ -50,17 +50,13 @@ public abstract class EquilibriumPath extends Observable implements Solution, Ob
 	protected int changeNumMaxIterations;
 	protected int currentStep;
 	protected String label;
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Solution#getLabel()
-	 */
+	
+	@Override
 	public String getLabel() {
 		return label;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Solution#setLabel(java.lang.String)
-	 */
+	@Override
 	public void setLabel(String label) {
 		this.label = label;
 	}
@@ -114,7 +110,6 @@ public abstract class EquilibriumPath extends Observable implements Solution, Ob
 	}	
 
 	public double getChangeLoadFactor(){
-
 		return changeLoadFactor;
 	}	
 
@@ -159,23 +154,17 @@ public abstract class EquilibriumPath extends Observable implements Solution, Ob
 
 	public abstract void execute() throws Exception;
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Solution#getAssembler()
-	 */
+	@Override
 	public Assembler getAssembler() {
 		return this.step.getAssembler();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Solution#setAssembler(br.ufmg.dees.insane.assembler.Assembler)
-	 */
+	@Override
 	public void setAssembler(Assembler assembler) {
 		this.step.setAssembler(assembler);
 	}
 
-	/* (non-Javadoc)
-	 * @see java.util.Observer#update(java.util.Observable, java.lang.Object)
-	 */
+	@Override
 	public void update(Observable o, Object arg) {
 		this.hasChanged();
 		this.setChanged();

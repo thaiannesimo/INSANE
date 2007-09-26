@@ -35,8 +35,7 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
  * A class defining a Step
- *
- * @author Fuina, Jamile & Pitangueira, Roque
+ * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
 public interface Step{
@@ -82,52 +81,50 @@ public interface Step{
 	/**
 	 * @return Load Factor 
 	 */
-	 public abstract double getLoadFactorTotal();
-	 
+	public abstract double getLoadFactorTotal();
+
 	/**
 	 * @return Load Factor 
 	 */
-	 public abstract void setLoadFactorTotal(double totalLoadFactor);
+	public abstract void setLoadFactorTotal(double totalLoadFactor);
 
-	 public LinearEquationSystems getSel( );
+	public LinearEquationSystems getSel( );
 
-	 /**
-	  * @param lb the label of the step
-	  */
-	 public void setLabel(int lb);
+	/**
+	 * @param lb the label of the step
+	 */
+	public void setLabel(int lb);
 
-	 /**
-	  * @return Returns the convType.
-	  */
-	 public byte getConvType();
+	/**
+	 * @return Returns the convType.
+	 */
+	public byte getConvType();
 
-	 /**
-	  * @param convType The convType to set.
-	  */
-	 public void setConvType(byte convType);
+	/**
+	 * @param convType The convType to set.
+	 */
+	public void setConvType(byte convType);
 
-	 /**
-	  * @return Returns the initialLoadFactor.
-	  */
-	 public double getInitialLoadFactor(); 
+	/**
+	 * @return Returns the initialLoadFactor.
+	 */
+	public double getInitialLoadFactor(); 
 
-	 /**
-	  * @param initialLoadFactor The initialLoadFactor to set.
-	  */
-	 public void setInitialLoadFactor(double initialLoadFactor);
+	/**
+	 * @param initialLoadFactor The initialLoadFactor to set.
+	 */
+	public void setInitialLoadFactor(double initialLoadFactor);
 
-	 /* (non-Javadoc)
-	  * @see java.util.Observable#addObserver(java.util.Observer)
-	  */
-	 public abstract void addObserver(Observer arg0);
+	public abstract void addObserver(Observer arg0);
 
-	 /**
-	  * @param proportionalLoad the proportionalLoad to set
-	  */
-	 public void setProportionalLoad(IVector proportionalLoad);
+	/**
+	 * @param proportionalLoad the proportionalLoad to set
+	 */
+	public void setProportionalLoad(IVector proportionalLoad);
 
-	 /**
-	  * @param constantLoad the constantLoad to set
-	  */
-	 public void setConstantLoad(IVector constantLoad);
+	/**
+	 * @param constantLoad the constantLoad to set
+	 */
+	public void setConstantLoad(IVector constantLoad);
+
 }

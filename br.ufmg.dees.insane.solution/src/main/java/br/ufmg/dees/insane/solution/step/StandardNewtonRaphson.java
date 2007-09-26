@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -37,11 +37,10 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
  * A class defining a Standard Newton-Rapson
- *
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
-public class StandardNewtonRapson extends Observable implements Step, Cloneable, Serializable{
+public class StandardNewtonRaphson extends Observable implements Step, Cloneable, Serializable{
 
 	private static final long serialVersionUID = 1L;
 
@@ -74,13 +73,13 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
 	public static final byte DISPLACEMENT = 2;
 	public static final byte BOTH = 3;
 
-	public StandardNewtonRapson() {
+	public StandardNewtonRaphson() {
 		this.loadFactorTotal = 0.0;
 		this.sel = new LinearEquationSystems();             
 		this.convResult = false;
 	}    
 
-	public StandardNewtonRapson(int numMaxIterations, double tolerance, byte convType ) {
+	public StandardNewtonRaphson(int numMaxIterations, double tolerance, byte convType ) {
 		this.numMaxIterations = numMaxIterations;
 		this.tolerance = tolerance;
 		this.convType = convType;
@@ -131,18 +130,18 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
 	public void setConvergence(){
 		Convergence conv = new Convergence(tolerance);
 		switch(convType){
-		case FORCE:	{
-			convResult = conv.checkConvergence(unbalancedForce,r);
-			break;
-		}
-		case DISPLACEMENT: {
-			convResult = conv.checkConvergence(dx,x);
-			break;
-		}
-		case BOTH: {
-			convResult = conv.checkConvergence(unbalancedForce,r) && conv.checkConvergence(dx,x);
-			break;
-		}
+			case FORCE:	{
+				convResult = conv.checkConvergence(unbalancedForce,r);
+				break;
+			}
+			case DISPLACEMENT: {
+				convResult = conv.checkConvergence(dx,x);
+				break;
+			}
+			case BOTH: {
+				convResult = conv.checkConvergence(unbalancedForce,r) && conv.checkConvergence(dx,x);
+				break;
+			}
 		}
 		this.currentError=conv.getError();
 	}
@@ -166,7 +165,7 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
 	public double getTolerance() {
 		return tolerance;
 	}
-	
+
 	public void setTolerance(double tol){
 		tolerance = tol;
 	}    
@@ -179,6 +178,7 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
 		return this.is;
 	}
 	
+	@Override
 	public void execute() throws Exception{
 		this.numEq = assembler.getSizeOfXu();
 		this.dxq = new IVector(numEq);
@@ -234,91 +234,69 @@ public class StandardNewtonRapson extends Observable implements Step, Cloneable,
 		this.f=assembler.getFp();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Step#getLabel()
-	 */
+	@Override
 	public int getLabel() {
 		return this.label;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Step#setLabel(int)
-	 */
+	@Override
 	public void setLabel(int lb) {
 		this.label = lb;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Step#getLoadFactorTotal()
-	 */
+	@Override
 	public double getLoadFactorTotal() {
 		return loadFactorTotal;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Step#getConvType()
-	 */
+	@Override
 	public byte getConvType() {
 		return convType;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Step#setConvType(byte)
-	 */
+	@Override
 	public void setConvType(byte convType) {
 		this.convType = convType;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Step#getCurrentError()
-	 */
+	@Override
 	public double getCurrentError() {
 		return currentError;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Step#getInitialLoadFactor()
-	 */
+	@Override
 	public double getInitialLoadFactor() {
 		return initialLoadFactor;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.Step#setInitialLoadFactor(double)
-	 */
+	@Override
 	public void setInitialLoadFactor(double initialLoadFactor) {
 		this.initialLoadFactor = initialLoadFactor;
 	}
-
+	
+	@Override
 	public void setLoadFactorTotal(double loadFactorTotal) {
 		this.loadFactorTotal = loadFactorTotal;
 	}
 
-	/**
-	 * @return the proportionalLoad
-	 */
+	@Override
 	public IVector getProportionalLoad() {
 		return proportionalLoad;
 	}
 
-	/**
-	 * @param proportionalLoad the proportionalLoad to set
-	 */
+	@Override
 	public void setProportionalLoad(IVector proportionalLoad) {
 		this.proportionalLoad = proportionalLoad;
 	}
 
-	/**
-	 * @return the constantLoad
-	 */
+	@Override
 	public IVector getConstantLoad() {
 		return constantLoad;
 	}
 
-	/**
-	 * @param constantLoad the constantLoad to set
-	 */
+	@Override
 	public void setConstantLoad(IVector constantLoad) {
 		this.constantLoad = constantLoad;
 	}
-}     
+	
+}  

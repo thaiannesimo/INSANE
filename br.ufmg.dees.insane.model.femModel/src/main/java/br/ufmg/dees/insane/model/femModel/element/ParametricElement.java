@@ -30,6 +30,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.shape.ShapeC0;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -39,7 +40,6 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca
  * @since June 2004, last modified September 2007
  */
-
 public abstract class ParametricElement extends Element {
 
 	/** The Integration Order of this Element. */
@@ -49,6 +49,7 @@ public abstract class ParametricElement extends Element {
 	 * Constructs a Parametric Element.
 	 */	
 	public ParametricElement(){
+		integrationOrder = new int[3];
 	}
 
 	/**
@@ -155,5 +156,36 @@ public abstract class ParametricElement extends Element {
 
 	@Override
 	public abstract void addDegeneration(Degeneration dg);
-
+	
+	@Override
+	public void init(){
+		//initializing integration order
+		this.initIntegrationOrder();
+		
+		//creating correct number of degenerations
+		int dgNumber = this.integrationOrder[0];
+		if (this.integrationOrder[1] !=0)
+			dgNumber = dgNumber * this.integrationOrder[1]; 
+		if (this.integrationOrder[2] !=0)
+			dgNumber = dgNumber * this.integrationOrder[2];
+		for(int i=1; i<dgNumber; i++) {
+			this.addDegeneration(this.getDegenerations().get(0));
+		}
+		
+		super.init();
+	}
+	
+	/**
+	 * Inits the integration order of this element with the default integration order
+	 * informed by the shape. If another integration order was previously informed,
+	 * as to reduce it, this method does nothing.
+	 */
+	private void initIntegrationOrder(){
+		if (integrationOrder[0] == 0) {
+			int[] defaultIO = ((ShapeC0)this.shape).getDerivedIntegrationOrder();
+			for (int i=0; i<defaultIO.length; i++) {
+				integrationOrder[i] = defaultIO[i];
+			}
+		}
+	}
 }
