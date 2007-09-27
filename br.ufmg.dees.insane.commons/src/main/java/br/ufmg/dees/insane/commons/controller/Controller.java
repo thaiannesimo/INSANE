@@ -89,7 +89,7 @@ public abstract class Controller {
 		Iterator<Composable> it = this.composers.iterator();
 		while(it.hasNext()) 
 		{
-			it.next().select(p, this.selections);
+			it.next().select(p);
 		}
 	}
 
@@ -100,7 +100,7 @@ public abstract class Controller {
 		Iterator<Composable> it = this.composers.iterator();
 		while(it.hasNext()) 
 		{
-			it.next().selectAll(this.selections);
+			it.next().selectAll();
 		}
 	}
 

@@ -130,7 +130,7 @@ public class VertexComposer implements Composable{
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#select(java.awt.Point, java.util.ArrayList)
 	 */
-	public void select(Point p,ArrayList<Object> selections) 
+	public void select(Point p) 
 	{
 	}
 
@@ -140,7 +140,7 @@ public class VertexComposer implements Composable{
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#selectAll(java.util.ArrayList)
 	 */
-	public void selectAll(ArrayList<Object> selections) 
+	public void selectAll() 
 	{ 
 	}
 

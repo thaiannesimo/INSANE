@@ -267,12 +267,12 @@ public class ContoursNodalResultsComposer implements Composable{
         return vMin;
     }
 
-    public void select(Point arg0, ArrayList<Object> arg1){
+    public void select(Point arg0){
         // TODO Auto-generated method stub
 
     }
 
-    public void selectAll(ArrayList<Object> selections){
+    public void selectAll(){
         // TODO Auto-generated method stub
 
     }

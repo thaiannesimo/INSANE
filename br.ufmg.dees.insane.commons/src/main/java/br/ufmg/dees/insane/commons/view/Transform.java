@@ -55,9 +55,9 @@ public class Transform {
      * The precison of the transformation. In number of zeros after coma.
      */
     private int precision = 2;
-    
+
     private boolean distort = false;
-    
+
     private AffineTransform transform = new AffineTransform();
 
     private AffineTransform inverse = new AffineTransform();
@@ -74,190 +74,140 @@ public class Transform {
 
     /** Constructor method */
     public Transform() {
-        setUpFormat();
+	setUpFormat();
     }
 
     // *****************************************************************************
 
     /** Constructor method */
     public Transform(Rectangle view, Rectangle2D limits) {
-        setUpFormat();
-        setTransform(view, limits);
+	setUpFormat();
+	setTransform(view, limits);
     }
 
     // *****************************************************************************
 
-    /**
-     * Sets the transform to new view and limits
-     */
-//    public void setTransform(Rectangle view, Rectangle2D limits) {
-//    	this.view = view;
-//		Rectangle2D.Double lim = (Rectangle2D.Double)limits.clone();
-//        xUnit = (view.width/(lim.width - lim.x));
-//        yUnit = (view.height/(lim.height - lim.y));
-//        
-//     
-////        if (xUnit > yUnit){
-////			xUnit = yUnit;
-////			lim.width = ((view.width/xUnit) + lim.x);
-////        }else{
-////			yUnit = xUnit;
-////			lim.height = ((view.height/yUnit) + lim.y);
-////        }
-//		
-//        if (!distort){
-//            if (xUnit > yUnit){
-//                xUnit = yUnit;
-//                lim.width = ((view.width/xUnit) + lim.x);
-//            }else{
-//                yUnit = xUnit;
-//                lim.height = ((view.height/yUnit) + lim.y);
-//            }
-//        }
-//        
-//        aux.setToIdentity();
-//        transform.setToIdentity();
-//        aux.translate(lim.x, lim.y);
-//        transform.concatenate(aux);
-//        aux.setToIdentity();
-//        aux.scale(1/xUnit, -1/yUnit);
-//        transform.concatenate(aux);
-//        aux.setToIdentity();
-//        aux.translate(0, (-1) * (view.height - 1));
-//        transform.concatenate(aux);
-//        try {
-//            inverse = transform.createInverse();
-//    	}catch (Exception e){
-//			System.out.println("Unable to create inverse trasform");
-//		}
-//		
-//        this.limits = limits;
-//
-//    }
 
     public void setTransform(Rectangle view, Rectangle2D limits) {
-    	this.view = view;
-		Rectangle2D.Double lim = (Rectangle2D.Double)limits.clone();
-        xUnit = (view.width/(lim.width - lim.x));
-        yUnit = (view.height/(lim.height - lim.y));
-        
-        
-        AffineTransform aux = new AffineTransform();
-        aux.setToIdentity();
-        transform.setToIdentity();
-        
-        if (!distort){
-            if (xUnit > yUnit){
-                xUnit = yUnit;
-                lim.width = ((view.width/xUnit) + lim.x);
-              
-            }else{
-                yUnit = xUnit;
-                lim.height = ((view.height/yUnit) + lim.y);
-                
-              //  aux.translate(lim.x,lim.y-(lim.height-lim.y)/2);
-              
-            }
-        }
-       
-        aux.translate(lim.getMinX(),lim.getMinY());
-        transform.concatenate(aux);
-        aux.setToIdentity();
-        aux.scale(1/xUnit, -1/yUnit);
-        transform.concatenate(aux);
-        aux.setToIdentity();
-        aux.translate(0, (-1) * (view.height - 1));
-        transform.concatenate(aux);
-        try {
-            inverse = transform.createInverse();
-    	}catch (Exception e){
-			System.out.println("Unable to create inverse trasform");
-		}
-		
-        this.limits = limits;
+	this.view = view;
+	Rectangle2D.Double lim = (Rectangle2D.Double)limits.clone();
+	xUnit = (view.width/(lim.width - lim.x));
+	yUnit = (view.height/(lim.height - lim.y));
+
+
+	AffineTransform aux = new AffineTransform();
+	aux.setToIdentity();
+	transform.setToIdentity();
+
+	if (!distort){
+	    if (xUnit > yUnit){
+		xUnit = yUnit;
+		lim.width = ((view.width/xUnit) + lim.x);
+
+	    }else{
+		yUnit = xUnit;
+		lim.height = ((view.height/yUnit) + lim.y);
+	    }
+	}
+
+	aux.translate(lim.getMinX(),lim.getMinY());
+	transform.concatenate(aux);
+	aux.setToIdentity();
+	aux.scale(1/xUnit, -1/yUnit);
+	transform.concatenate(aux);
+	aux.setToIdentity();
+	aux.translate(0, (-1) * (view.height - 1));
+	transform.concatenate(aux);
+	try {
+	    inverse = transform.createInverse();
+	}catch (Exception e){
+	    System.out.println("Unable to create inverse trasform");
+	}
+
+	this.limits = limits;
 
     }
-    
+
     // *****************************************************************************
 
     public Point toView(Point2D p) {
-        Point p2 = new Point();
-        p2 = (Point) inverse.transform(p, p2);
-        return p2;
+	Point p2 = new Point();
+	p2 = (Point) inverse.transform(p, p2);
+	return p2;
     }
 
     // *****************************************************************************
 
     public Point2D toWorld(Point p) {
-        Point2D p2 = new Point2D.Double();
-        p2 = transform.transform(p, p2);
-        try {
-            p2.setLocation(form.parse(form.format(p2.getX())).doubleValue(),
-                    form.parse(form.format(p2.getY())).doubleValue());
-        }
-        catch (ParseException e) {
-        }
+	Point2D p2 = new Point2D.Double();
+	p2 = transform.transform(p, p2);
+	try {
+	    p2.setLocation(form.parse(form.format(p2.getX())).doubleValue(),
+		    form.parse(form.format(p2.getY())).doubleValue());
+	}
+	catch (ParseException e) {
+	}
 
-        return p2;
+	return p2;
     }
 
     // *****************************************************************************
 
     public Rectangle2D getLimits() {
-        return limits;
+	return limits;
     }
 
     // *****************************************************************************
 
     public void setLimits(Rectangle2D rect) {
-        this.setTransform(view, rect);
+	this.setTransform(view, rect);
     }
 
     // *****************************************************************************
 
     public Rectangle getView() {
-        return view;
+	return view;
     }
 
     // *****************************************************************************
 
     public void setView(Rectangle rect) {
-        this.setTransform(rect, limits);
+	this.setTransform(rect, limits);
     }
 
     // *****************************************************************************
 
     public void setPrecision(int i) {
-        precision = i;
-        setUpFormat();
+	precision = i;
+	setUpFormat();
     }
 
     // *****************************************************************************
 
     public int getPrecision() {
-        return precision;
+	return precision;
     }
 
     // *****************************************************************************
 
     /** Sets the number formater */
     private void setUpFormat() {
-        form = NumberFormat.getNumberInstance();
-        form.setMaximumFractionDigits(precision);
+	form = NumberFormat.getNumberInstance();
+	form.setMaximumFractionDigits(precision);
     }
-    
+
     //*****************************************************************************
-    
+
     public void setDistort(boolean dist) {
-        distort = dist;
-		this.setTransform(view, limits);
+	distort = dist;
+	this.setTransform(view, limits);
     }
-	
+
     //*****************************************************************************
-	
-	public boolean isDistortOn() {
-		return distort;
-	}
-	
+
+    public boolean isDistortOn() {
+	return distort;
+    }
+
     // *****************************************************************************
 }

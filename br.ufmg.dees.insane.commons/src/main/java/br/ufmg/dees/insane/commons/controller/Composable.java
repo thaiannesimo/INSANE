@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.commons.controller;
 
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -13,27 +12,23 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public interface Composable {
 
-	/**
-	 * 
-	 */
-	public void compose();
+    /**
+     * 
+     */
+    public void compose();
 
-	/**
-	 * @param g2
-	 */
+    public String getLabel();
 
-	public String getLabel();
+    public void draw(Graphics2D g2);
 
-	public void draw(Graphics2D g2);
+    public void select(Point p);
 
-	public void select(Point p, ArrayList<Object> selections);
+    public void selectAll();
 
-	public void selectAll(ArrayList<Object> selections);
+    public boolean contains(IPoint3d p3d);
 
-	public boolean contains(IPoint3d p3d);
+    public boolean isOn();
 
-	public boolean isOn();
-
-	public void setIsOn(boolean isOn);
+    public void setIsOn(boolean isOn);
 
 }

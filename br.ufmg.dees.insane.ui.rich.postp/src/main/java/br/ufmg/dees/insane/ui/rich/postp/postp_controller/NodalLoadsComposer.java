@@ -97,11 +97,6 @@ public class NodalLoadsComposer implements Composable{
                     nLFx = true;
                 }
             }
-            if(vertex.getValues().containsKey("Force-Dy")){
-                if(((Double)vertex.getValue("Force-Dy")) != 0.0){
-                    nLFy = true;
-                }
-            }
             if(vertex.getValues().containsKey("Load-Dy")){
                 if(((Double)vertex.getValue("Load-Dy")) != 0.0){
                     nLFy = true;
@@ -133,8 +128,13 @@ public class NodalLoadsComposer implements Composable{
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dx")) > 0){
                     draw.setAngle(0);
+                    draw.setLabelOn(true);
+                    draw.setLabel(""+((Double)vertex.getValue("Load-Dx")));
+                    
                 }else if(((Double)vertex.getValue("Load-Dx")) < 0){
                     draw.setAngle(Math.PI);
+                    draw.setLabelOn(true);
+                    draw.setLabel(""+((Double)vertex.getValue("Load-Dx")));
                 }
                 nodalLoadsDraw.add(draw);
             }
@@ -144,16 +144,13 @@ public class NodalLoadsComposer implements Composable{
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dy")) > 0){
                     draw.setAngle(0);
+                    draw.setLabelOn(true);
+                    draw.setLabel(""+((Double)vertex.getValue("Load-Dy")));
                 }else if(((Double)vertex.getValue("Load-Dy")) < 0){
                     draw.setAngle(Math.PI);
+                    draw.setLabelOn(true);
+                    draw.setLabel(""+((Double)vertex.getValue("Load-Dy")));
                 }
-
-                if(((Double)vertex.getValue("Force-Dy")) > 0){
-                    draw.setAngle(0);
-                }else if(((Double)vertex.getValue("Force-Dy")) < 0){
-                    draw.setAngle(Math.PI);
-                }
-
                 nodalLoadsDraw.add(draw);
             }
 
@@ -162,8 +159,12 @@ public class NodalLoadsComposer implements Composable{
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dz")) > 0){
                     draw.setAngle(0);
+                    draw.setLabelOn(true);
+                    draw.setLabel(""+((Double)vertex.getValue("Load-Dz")));
                 }else if(((Double)vertex.getValue("Load-Dz")) < 0){
                     draw.setAngle(Math.PI);
+                    draw.setLabelOn(true);
+                    draw.setLabel(""+((Double)vertex.getValue("Load-Dz")));
                 }
                 nodalLoadsDraw.add(draw);
             }
@@ -355,12 +356,12 @@ public class NodalLoadsComposer implements Composable{
         }
     }
 
-    public void select(Point arg0, ArrayList<Object> arg1){
+    public void select(Point arg0){
         // TODO Auto-generated method stub
 
     }
 
-    public void selectAll(ArrayList<Object> selections){
+    public void selectAll(){
         // TODO Auto-generated method stub
 
     }
