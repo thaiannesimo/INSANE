@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2006
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br/
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -26,16 +26,13 @@
 package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
- * A class representing a line analysis model of a ParametricElement.
- *
+ * A class representing a line analysis model.
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca
  * @since September 2004, last modified September 2007
  */
@@ -205,27 +202,27 @@ public abstract class Line implements Serializable, AnalysisModel {
 
 		return (b);
 	}
-
+	
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+	public IMatrix expandTensor(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IVector expandVector(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
 	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+	public int getDominion() {
 		// TODO Auto-generated method stub
-		return null;
+		return 0;
 	}
 
 	@Override
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -237,55 +234,39 @@ public abstract class Line implements Serializable, AnalysisModel {
 	}
 
 	@Override
+	public double getI1(IVector s) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public double getI2(IVector s) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public double getI3(IVector s) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public double getIntegrationFactor(IVector n, IMatrix cn,
+			GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2,
+			IVector n, IMatrix c, IMatrix u) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IVector expandVector(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IMatrix toTensor(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IVector reducedVector(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IVector toVector(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public int getDominion() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -297,63 +278,9 @@ public abstract class Line implements Serializable, AnalysisModel {
 	}
 
 	@Override
-	public IVector getdJ2dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public double getJ3(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
-	}
-
-	@Override
-	public IVector getdJ3dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public double getI1(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public IVector getdI1dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public double getI2(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public IVector getdI2dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public double getI3(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public IVector getdI3dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	@Override
@@ -363,7 +290,57 @@ public abstract class Line implements Serializable, AnalysisModel {
 	}
 
 	@Override
-	public IMatrix expandTensor(IMatrix a) {
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getdI1dSIG(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getdI2dSIG(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getdI3dSIG(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getdJ2dSIG(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getdJ3dSIG(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix modifyDualInternalVariableOperator(IMatrix e,
+			GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector modifyDualInternalVariableVector(IVector s,
+			GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -373,5 +350,24 @@ public abstract class Line implements Serializable, AnalysisModel {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	@Override
+	public IVector reducedVector(IVector a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix toTensor(IVector a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector toVector(IMatrix a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 
 }

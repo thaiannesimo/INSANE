@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.solution.step.Step;
 public abstract class EquilibriumPath extends Observable implements Solution, Observer, Serializable {
 
 	protected static final long serialVersionUID = 1L;
-	protected int numMaxSteps;    
+	protected int numMaxSteps;
 	protected Step step;
 	protected IterativeStrategy[] iterativeStrategy;
 	protected double changeLoadFactor;

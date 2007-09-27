@@ -163,6 +163,7 @@ import br.ufmg.dees.insane.shape.T3;
 import br.ufmg.dees.insane.shape.T6;
 import br.ufmg.dees.insane.shape.Tetra4;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
+import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -182,6 +183,8 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.IVolume;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
+import br.ufmg.dees.insane.util.imodal.IIIModal;
+import br.ufmg.dees.insane.util.imodal.ISIModal;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -324,7 +327,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 			}
 			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("StaticEquilibriumPath")){
 				solution = new StaticEquilibriumPath();
-			}		
+			}
+			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("ModalVibration")){
+				solution = new ModalVibration();
+			}
 			else throw new Exception("Invalid Solution Class");
 			String text;
 			// Read "<NumMaxSteps ...>"
@@ -470,7 +476,27 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 				((EquilibriumPath) solution).setIterativeStrategy(isVector);
 			}// end of if (!(iterStragListElement==null)){
-
+			
+			// Read "<NumberOfModes ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns,"NumberOfModes"));
+			if (!(xmlElement==null)){
+				text = xmlElement.getText().trim();
+				((ModalVibration) solution).setNumberOfModes(Integer.parseInt(text));
+			}
+			
+			// Read "<IterationType ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns,"IterationType"));
+			if (!(xmlElement==null)){
+				text = xmlElement.getText().trim();
+				if (text.equals("InverseIteration")) {
+					((ModalVibration) solution).setModalSolver(new IIIModal());
+				}
+				else if (text.equals("SubspaceIteration")) {
+					((ModalVibration) solution).setModalSolver(new ISIModal());
+				}
+				else throw new Exception("Invalid IterationType Class");
+			}
+			
 			// ***TAGS FOR MODEL DATA INPUT***
 
 			// Read "<Model ...>"
@@ -2115,7 +2141,29 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elmFinalLoadFactor.addChild(fac.createOMText(String.valueOf(fmt.format(((EquilibriumPath) solution).getStep().getLoadFactorTotal()))));
 				elmSolution.addChild(elmFinalLoadFactor);					
 			}
-
+			
+			else if (solution instanceof ModalVibration) {
+				
+				// Creating element "NumberOfModes"
+				OMElement elmNumberOfModes = fac.createOMElement("NumberOfModes", null);
+				elmNumberOfModes.addChild(fac.createOMText(String.valueOf(((ModalVibration) solution).getNumberOfModes())));
+				elmSolution.addChild(elmNumberOfModes);
+				
+				// Creating element "IterationType"
+				OMElement elmIterationType = fac.createOMElement("IterationType", null);
+				elmIterationType.addChild(fac.createOMText(String.valueOf(((ModalVibration) solution).getModalSolver().getClass().getSimpleName())));
+				elmSolution.addChild(elmIterationType);
+				
+				// Creating elements "Mode"
+				for(int i=0; i<((ModalVibration)solution).getNumberOfModes(); i++){
+					OMElement elmMode = fac.createOMElement("Mode", null);
+					elmSolution.addAttribute("number", "" + i, null);
+					elmSolution.addAttribute("frequency", "" + ((ModalVibration)solution).getNaturalFrequencies().getElement(i), null);
+					elmSolution.addChild(elmMode);
+				}
+				
+			}
+			
 			// ***MODEL TREE***
 
 			// Creating element "Model"
