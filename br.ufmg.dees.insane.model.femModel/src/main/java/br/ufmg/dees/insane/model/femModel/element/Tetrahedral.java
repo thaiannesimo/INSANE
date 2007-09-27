@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.degeneration.Solid;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
@@ -47,19 +48,28 @@ public class Tetrahedral extends ParametricElement {
 	
     @Override
 	public void addDegeneration(Degeneration dg){
-        Degeneration dgn = new Solid();
-        dgn.setOriginalLabel(dg.getOriginalLabel());
-        
-        for(int i = 0; i<dg.getMaterialPoints().size(); i++){
-            try {
-                dgn.add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
-            }
-            catch (CloneNotSupportedException e) {
-                e.printStackTrace();
-            }
-        }
-        
-        this.degenerations.add(dgn);
+		if (dg instanceof PrescribedDegeneration) {
+			try {
+				this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
+			}
+			catch (CloneNotSupportedException e) {
+				e.printStackTrace();
+			}
+		}
+		else {
+			Degeneration dgn = new Solid();
+			dgn.setOriginalLabel(dg.getOriginalLabel());
+
+			for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+				try {
+					(dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+				}
+				catch (CloneNotSupportedException e) {
+					e.printStackTrace();
+				}
+			}
+			this.degenerations.add(dgn);
+		}
     }
     
 	@Override

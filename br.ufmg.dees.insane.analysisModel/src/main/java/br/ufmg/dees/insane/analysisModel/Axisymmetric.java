@@ -84,9 +84,9 @@ public class Axisymmetric extends Plane implements Serializable
 		{
 			b.setElement(0,(2*i),     dG.getElement(0,i));     // du/dr
 			b.setElement(1,((2*i)+1), dG.getElement(1,i));     // dv/dy
-			b.setElement(2,(2*i),     dG.getElement(1,i));     // du/dy
-			b.setElement(2,((2*i)+1), dG.getElement(0,i));     // dv/dr
-			b.setElement(3,(2*i),     ((n.getElement(i))/r));  // u/r -> hoop strain
+			b.setElement(2,(2*i),     ((n.getElement(i))/r));  // u/r -> hoop strain			
+			b.setElement(3,(2*i),     dG.getElement(1,i));     // du/dy
+			b.setElement(3,((2*i)+1), dG.getElement(0,i));     // dv/dr
 		}
 		
 		return(b);
@@ -129,21 +129,21 @@ public class Axisymmetric extends Plane implements Serializable
 				
 		D.setElement(0,0, ax*Ex);
 		D.setElement(0,1, ay*Ex);
-		D.setElement(0,2, 0.0);
-		D.setElement(0,3, az*Ex);
+		D.setElement(0,2, az*Ex);
+		D.setElement(0,3, 0.0);
 		D.setElement(1,0, bx*Ey);
 		D.setElement(1,1, by*Ey);
-		D.setElement(1,2, 0.0);
-		D.setElement(1,3, bz*Ey);
-		D.setElement(2,0, 0.0);
-		D.setElement(2,1, 0.0);
-		D.setElement(2,2, Gxy/k);
+		D.setElement(1,2, bz*Ey);
+		D.setElement(1,3, 0.0);
+		D.setElement(2,0, cx*Ez);
+		D.setElement(2,1, cy*Ez);
+		D.setElement(2,2, cz*Ez);
 		D.setElement(2,3, 0.0);
-		D.setElement(3,0, cx*Ez);
-		D.setElement(3,1, cy*Ez);
+		D.setElement(3,0, 0.0);
+		D.setElement(3,1, 0.0);
 		D.setElement(3,2, 0.0);
-		D.setElement(3,3, cz*Ez);
-		
+		D.setElement(3,3, Gxy/k);
+
 		D.setScale(k);
 		
 		return (D);
@@ -154,8 +154,8 @@ public class Axisymmetric extends Plane implements Serializable
      */
 	@Override
     public String[] getDualInternalVariablesLabels() {
-		// Sigma_rr, Sigma_yy, Sigma_ry, Sigma_theta_theta
-        String[] Dlabels = {"\u03c3rr", "\u03c3yy", "\u03c3ry", "\u03c3\u03b8\u03b8"};
+		// Sigma_rr, Sigma_yy, Sigma_theta_theta, Sigma_ry
+        String[] Dlabels = {"\u03c3rr", "\u03c3yy", "\u03c3\u03b8\u03b8", "\u03c3ry"};
         return Dlabels;
     }
     
@@ -164,8 +164,8 @@ public class Axisymmetric extends Plane implements Serializable
      */
 	@Override
     public String[] getInternalVariablesLabels() {
-    // Epsilon_rr, Epsilon_yy, 2*Epsilon_ry, Epsilon_theta_theta
-        String[] Dlabels = {"\u03b5rr", "\u03b5yy", "2\u03b5ry", "\u03b5\u03b8\u03b8"};
+    // Epsilon_rr, Epsilon_yy, Epsilon_theta_theta, 2*Epsilon_ry
+        String[] Dlabels = {"\u03b5rr", "\u03b5yy", "\u03b5\u03b8\u03b8", "2\u03b5ry"};
         return Dlabels;
     }
     
@@ -218,10 +218,12 @@ public class Axisymmetric extends Plane implements Serializable
     @Override
 	public IVector expandVector(IVector a){
     	IVector Vector = new IVector(6);
-        Vector.setElement(0,a.getElement(0));
-        Vector.setElement(1,a.getElement(1));
-        Vector.setElement(3,a.getElement(2));
-        Vector.setElement(2,a.getElement(3));
+        Vector.setElement(0, a.getElement(0));
+        Vector.setElement(1, a.getElement(1));
+        Vector.setElement(2, a.getElement(2));
+        Vector.setElement(3, a.getElement(3));
+        Vector.setElement(4, 0.0);
+        Vector.setElement(5, 0.0);
         return Vector;
     }
 
@@ -231,11 +233,12 @@ public class Axisymmetric extends Plane implements Serializable
     @Override
 	public IMatrix toTensor(IVector a){
     	IMatrix Tensor = new IMatrix(3,3);
-        Tensor.setElement(0,0,a.getElement(0));
-        Tensor.setElement(0,1,a.getElement(2));
-        Tensor.setElement(1,1,a.getElement(1));
-        Tensor.setElement(1,0,a.getElement(2));
-        Tensor.setElement(2,2,a.getElement(3));
+    	Tensor.setZero();
+        Tensor.setElement(0,0, a.getElement(0));
+        Tensor.setElement(1,1, a.getElement(1));
+        Tensor.setElement(2,2, a.getElement(2));
+        Tensor.setElement(0,1, a.getElement(3));
+        Tensor.setElement(1,0, a.getElement(3));
         return Tensor;
     }
 
@@ -245,10 +248,10 @@ public class Axisymmetric extends Plane implements Serializable
     @Override
 	public IVector reducedVector(IVector a){
     	IVector Vector = new IVector(4);
-        Vector.setElement(0,a.getElement(0));
-        Vector.setElement(1,a.getElement(1));
-        Vector.setElement(2,a.getElement(3));
-        Vector.setElement(3,a.getElement(2));
+        Vector.setElement(0, a.getElement(0));
+        Vector.setElement(1, a.getElement(1));
+        Vector.setElement(2, a.getElement(2));
+        Vector.setElement(3, a.getElement(3));
         return Vector;
     }
     
@@ -258,10 +261,10 @@ public class Axisymmetric extends Plane implements Serializable
     @Override
 	public IVector toVector(IMatrix a){
     	IVector Vector = new IVector(4);
-        Vector.setElement(0,a.getElement(0,0));
-        Vector.setElement(1,a.getElement(1,1));
-        Vector.setElement(2,a.getElement(0,1));
-        Vector.setElement(3,a.getElement(2,2));
+        Vector.setElement(0, a.getElement(0,0));
+        Vector.setElement(1, a.getElement(1,1));
+        Vector.setElement(2, a.getElement(2,2));
+        Vector.setElement(3, a.getElement(0,1));
         return Vector;
     }
     
@@ -271,11 +274,11 @@ public class Axisymmetric extends Plane implements Serializable
     @Override
 	public IVector getDeviatoricDualInternalVariable(IVector s){
         IVector deviatoric = new IVector(4);            
-        double p = (s.getElement(0) + s.getElement(1) + s.getElement(3))/3.0;
-        deviatoric.setElement(0,s.getElement(0)- p);
-        deviatoric.setElement(1,s.getElement(1)- p);
-        deviatoric.setElement(2,s.getElement(2));    
-        deviatoric.setElement(3,s.getElement(3)- p);
+        double p = (s.getElement(0) + s.getElement(1) + s.getElement(2))/3.0;
+        deviatoric.setElement(0, s.getElement(0)- p);
+        deviatoric.setElement(1, s.getElement(1)- p);
+        deviatoric.setElement(2, s.getElement(2)- p);
+        deviatoric.setElement(3, s.getElement(3));
         return deviatoric;
     }
     
@@ -283,13 +286,13 @@ public class Axisymmetric extends Plane implements Serializable
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDeviatoricInternalVariable(br.ufmg.dees.insane.util.IMatrix)
      */
     @Override
-	public IVector getDeviatoricInternalVariable(IVector e,IMatrix b){	
+	public IVector getDeviatoricInternalVariable(IVector e, IMatrix b){	
         IVector deviatoric = new IVector(4);
-        double p = (e.getElement(0) + e.getElement(1))/3.0;
-        deviatoric.setElement(0,e.getElement(0)- p);
-        deviatoric.setElement(1,e.getElement(1)- p);
-        deviatoric.setElement(2,e.getElement(2));
-        deviatoric.setElement(3,-p);
+        double p = (e.getElement(0) + e.getElement(1) + e.getElement(2))/3.0;
+        deviatoric.setElement(0, e.getElement(0)- p);
+        deviatoric.setElement(1, e.getElement(1)- p);
+        deviatoric.setElement(2, e.getElement(2)- p);
+        deviatoric.setElement(3, e.getElement(3));
         return deviatoric;
     }
     
@@ -299,8 +302,11 @@ public class Axisymmetric extends Plane implements Serializable
     @Override
 	public double getJ2(IVector s){
     	IVector dev = this.getDeviatoricDualInternalVariable(s);
-        double J2  = (dev.getElement(0)* dev.getElement(0)+ dev.getElement(1)* dev.getElement(1)+ dev.getElement(3)* dev.getElement(3))/2.0 + dev.getElement(2)* dev.getElement(2);
-        return(J2);
+    	double s0 = dev.getElement(0);
+    	double s1 = dev.getElement(1);
+    	double s2 = dev.getElement(2);
+    	double s3 = dev.getElement(3);
+		return (-s0*s1 - s0*s2 - s1*s2 + s3*s3);
     }
     
     /* (non-Javadoc)
@@ -309,10 +315,15 @@ public class Axisymmetric extends Plane implements Serializable
     @Override
 	public IVector getdJ2dSIG (IVector s){
     	IVector derivate = new IVector(4);
-        derivate.setElement(0,(2.0*s.getElement(0)-s.getElement(1)-s.getElement(3))/3.0);
-        derivate.setElement(1,(2.0*s.getElement(1)-s.getElement(0)-s.getElement(3))/3.0);        
-        derivate.setElement(2,(2.0*s.getElement(2)));
-        derivate.setElement(3,(2.0*s.getElement(3)-s.getElement(1)-s.getElement(0))/3.0);
+    	double s0 = s.getElement(0);
+    	double s1 = s.getElement(1);
+    	double s2 = s.getElement(2);
+    	double s3 = s.getElement(3);
+
+        derivate.setElement(0, (2.0*s0 - s1 - s2)/3.0);
+        derivate.setElement(1, (2.0*s1 - s0 - s2)/3.0);        
+        derivate.setElement(2, (2.0*s2 - s0 - s1)/3.0);
+        derivate.setElement(3, (2.0*s3));
         return derivate;
     }
     
@@ -322,8 +333,11 @@ public class Axisymmetric extends Plane implements Serializable
     @Override
 	public double getJ3(IVector s){
     	IVector dev = this.getDeviatoricDualInternalVariable(s);
-        double J3  = dev.getElement(0)* dev.getElement(1)* dev.getElement(2) - dev.getElement(3)* dev.getElement(3)* dev.getElement(2);
-        return(J3);
+    	double s0 = dev.getElement(0);
+    	double s1 = dev.getElement(1);
+    	double s2 = dev.getElement(2);
+    	double s3 = dev.getElement(3);
+    	return (s0*s1*s2 - s2*s3*s3);
     }
     
     /* (non-Javadoc)
@@ -332,14 +346,20 @@ public class Axisymmetric extends Plane implements Serializable
     @Override
 	public IVector getdJ3dSIG (IVector s){
     	IVector derivate = new IVector(4);
-    	double dJ3dsx = ((1.0/9.0) * (4.0*s.getElement(1)*s.getElement(2)-2.0*s.getElement(0)*s.getElement(2)-s.getElement(2)*s.getElement(2)-2.0*s.getElement(0)*s.getElement(1)-s.getElement(1)*s.getElement(1)+2.0*s.getElement(0)*s.getElement(0)))+ ((1.0/3.0) * (s.getElement(3)*s.getElement(3)));
-    	double dJ3dsy = ((1.0/9.0) * (4.0*s.getElement(0)*s.getElement(2)-2.0*s.getElement(1)*s.getElement(2)-s.getElement(2)*s.getElement(2)-2.0*s.getElement(0)*s.getElement(1)-s.getElement(0)*s.getElement(0)+2.0*s.getElement(1)*s.getElement(1)))+ ((1.0/3.0) * (s.getElement(3)*s.getElement(3)));
-    	double dJ3dsz = ((1.0/9.0) * (4.0*s.getElement(0)*s.getElement(1)-2.0*s.getElement(0)*s.getElement(2)-s.getElement(0)*s.getElement(0)-2.0*s.getElement(2)*s.getElement(1)-s.getElement(1)*s.getElement(1)+2.0*s.getElement(2)*s.getElement(2)))- ((1.0/3.0) * (2.0*s.getElement(3)*s.getElement(3)));
-        double dJ3dsxy = - ((1.0/3.0) * (4.0*s.getElement(3)*s.getElement(2)-2.0*s.getElement(3)*s.getElement(0)-2.0*s.getElement(3)*s.getElement(1)));
-        derivate.setElement(0,dJ3dsx);
-        derivate.setElement(1,dJ3dsy);
-        derivate.setElement(2,dJ3dsz);
-        derivate.setElement(3,dJ3dsxy);
+    	double s0 = s.getElement(0);
+    	double s1 = s.getElement(1);
+    	double s2 = s.getElement(2);
+    	double s3 = s.getElement(3);
+    	
+    	double dJ3dsx  = (4.0*s1*s2 + 2.0*s0*(s0 - s1 - s2) - s1*s1 - s2*s2 + 3.0*s3*s3) / 9.0;
+    	double dJ3dsy  = (4.0*s0*s2 + 2.0*s1*(s1 - s0 - s2) - s0*s0 - s2*s2 + 3.0*s3*s3) / 9.0;
+    	double dJ3dsz  = (4.0*s0*s1 + 2.0*s2*(s2 - s0 - s1) - s0*s0 - s1*s1 - 6.0*s3*s3) / 9.0;
+    	double dJ3dsxy = (s3*(s0 + s1 -2.0*s2)) *2.0/3.0;
+        
+        derivate.setElement(0, dJ3dsx);
+        derivate.setElement(1, dJ3dsy);
+        derivate.setElement(2, dJ3dsz);
+        derivate.setElement(3, dJ3dsxy);
         return derivate;
     }
     
@@ -348,7 +368,7 @@ public class Axisymmetric extends Plane implements Serializable
      */
     @Override
 	public double getI1(IVector s){
-    	return(s.getElement(0) + s.getElement(1)+ s.getElement(2));
+    	return (s.getElement(0) + s.getElement(1)+ s.getElement(2));
     }
     
     /* (non-Javadoc)
@@ -357,9 +377,9 @@ public class Axisymmetric extends Plane implements Serializable
     @Override
 	public IVector getdI1dSIG (IVector s){
     	IVector derivate = new IVector(3);
-        derivate.setElement(0,1.0);
-        derivate.setElement(1,1.0);
-        derivate.setElement(2,1.0);
+        derivate.setElement(0, 1.0);
+        derivate.setElement(1, 1.0);
+        derivate.setElement(2, 1.0);
         return derivate;
     }
     
@@ -368,7 +388,11 @@ public class Axisymmetric extends Plane implements Serializable
      */
     @Override
 	public double getI2(IVector s){
-    	return(s.getElement(0) * s.getElement(1)+ s.getElement(0) * s.getElement(2)+ s.getElement(1) * s.getElement(2) - s.getElement(3) * s.getElement(3));
+    	double s0 = s.getElement(0);
+    	double s1 = s.getElement(1);
+    	double s2 = s.getElement(2);
+    	double s3 = s.getElement(3);
+    	return (-s0*s1 - s0*s2 - s1*s2 + s3*s3);
     }
     
     /* (non-Javadoc)
@@ -377,10 +401,15 @@ public class Axisymmetric extends Plane implements Serializable
     @Override
 	public IVector getdI2dSIG (IVector s){
     	IVector derivate = new IVector(4);
-        derivate.setElement(0, s.getElement(1) + s.getElement(2));
-        derivate.setElement(1, s.getElement(0) + s.getElement(2));
-        derivate.setElement(2, s.getElement(0) + s.getElement(1));
-        derivate.setElement(3, -2.0*s.getElement(3));
+    	double s0 = s.getElement(0);
+    	double s1 = s.getElement(1);
+    	double s2 = s.getElement(2);
+    	double s3 = s.getElement(3);
+
+        derivate.setElement(0, -(s1 + s2));
+        derivate.setElement(1, -(s0 + s2));        
+        derivate.setElement(2, -(s0 + s1));
+        derivate.setElement(3, 2.0*s3);
         return derivate;
     }
     
@@ -389,7 +418,11 @@ public class Axisymmetric extends Plane implements Serializable
      */
     @Override
 	public double getI3(IVector s){
-    	return (s.getElement(0) * s.getElement(1)* s.getElement(2)- s.getElement(2) * s.getElement(3)* s.getElement(3));
+    	double s0 = s.getElement(0);
+    	double s1 = s.getElement(1);
+    	double s2 = s.getElement(2);
+    	double s3 = s.getElement(3);
+    	return (s0*s1*s2 - s2*s3*s3);
     }
     
     /* (non-Javadoc)
@@ -397,11 +430,16 @@ public class Axisymmetric extends Plane implements Serializable
      */
     @Override
 	public IVector getdI3dSIG (IVector s){
-        IVector derivate = new IVector(4);
-        derivate.setElement(0, s.getElement(1) * s.getElement(2));
-        derivate.setElement(1, s.getElement(0) * s.getElement(2));
-        derivate.setElement(2, s.getElement(0) * s.getElement(1)- s.getElement(3)* s.getElement(3));
-        derivate.setElement(3, -2.0*s.getElement(2)*s.getElement(3));
+    	IVector derivate = new IVector(4);
+    	double s0 = s.getElement(0);
+    	double s1 = s.getElement(1);
+    	double s2 = s.getElement(2);
+    	double s3 = s.getElement(3);
+
+        derivate.setElement(0, s1*s2);
+        derivate.setElement(1, s0*s2);
+        derivate.setElement(2, s0*s1 - s3*s3);
+        derivate.setElement(3, -2.0*s2*s3);
         return derivate;
     }
 
@@ -434,14 +472,26 @@ public class Axisymmetric extends Plane implements Serializable
 
 	@Override
 	public IMatrix expandTensor(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
+		IMatrix b = new IMatrix(6,6);
+		b.setZero();
+		b.setElement(0,0, a.getElement(0,0));
+		b.setElement(1,1, a.getElement(1,1));
+		b.setElement(2,2, a.getElement(2,2));
+		b.setElement(0,1, a.getElement(0,1));
+		b.setElement(1,0, a.getElement(1,0));
+		return b;
 	}
 
 	@Override
 	public IMatrix reducedTensor(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
+		IMatrix b = new IMatrix(3,3);
+		b.setZero();
+		b.setElement(0,0, a.getElement(0,0));
+		b.setElement(1,1, a.getElement(1,1));
+		b.setElement(2,2, a.getElement(2,2));
+		b.setElement(0,1, a.getElement(0,1));
+		b.setElement(1,0, a.getElement(1,0));
+		return b;	
 	}
     
 }
