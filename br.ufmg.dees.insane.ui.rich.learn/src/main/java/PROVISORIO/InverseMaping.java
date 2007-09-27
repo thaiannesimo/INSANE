@@ -3,7 +3,6 @@ package PROVISORIO;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 public class InverseMaping {
@@ -17,7 +16,8 @@ public class InverseMaping {
 	 * @param tolerance
 	 * @return
 	 */
-	public static IPoint3d getInversePoint ( Element elm, IPoint3d  inixyz, int step, double tolerance ){ 
+	public static IVector getInversePoint ( Element elm, IVector  inixyz, int step, double tolerance ){ 
+		
 		boolean cond;
 		double			TOL = 0.000;
 		double      				det_jac;         // Jacobian determinant
@@ -25,8 +25,8 @@ public class InverseMaping {
 		IVector  		xyzaux;          // Nodal coordinates
 		IVector   					mapfunc;         // Interpolation functions for map nodes
 		IMatrix   					derivmap_rst;    // Local derivs. of map functions
-		IPoint3d  		delta_rst;       // Gauss points natural coordinates
-		IPoint3d   		gauss_par;       // Gauss points natural coordinates in parent coordenates
+		IVector  		delta_rst;       // Gauss points natural coordinates
+		IVector   		gauss_par;       // Gauss points natural coordinates in parent coordenates
 
 		IMatrix invjac =  new IMatrix(3,3);    // Jacobian Inverse matrix
 
@@ -66,10 +66,12 @@ public class InverseMaping {
 
 		// Get element coordinates to Element parent
 
-		delta_rst = new IPoint3d(0,0,0);
+		delta_rst = new IVector(derivmap_rst.getNumRow());
+		delta_rst.zero();
 		
-		gauss_par = inixyz;  // gauss_par.s = gauss_par.t = 0.0;
-
+		gauss_par = new IVector(derivmap_rst.getNumRow());
+		gauss_par.zero();
+		
 		cond = false;
 
 		double FnZero = 0.0;
@@ -77,11 +79,11 @@ public class InverseMaping {
 
 		for(int j = 0; j < step; j++ ) { 
 			
-			derivmap_rst = shape.getDerivedShapeFunction(gauss_par.getCoords(), nodalCoord);
+			derivmap_rst = shape.getDerivedShapeFunction(gauss_par.toDoubleArray(), nodalCoord);
 			
-			IMatrix jacobian = new IMatrix(3,3);
-			jacobian.setZero();
-			jacobian.mul(derivmap_rst, nodalCoord);
+			derivmap_rst.mul(nodalCoord);
+			
+			IMatrix jacobian = derivmap_rst;
 			
 			det_jac = jacobian.determinantLU();
 			
@@ -90,35 +92,42 @@ public class InverseMaping {
 			if ( det_jac == 0.0 ){
 //				printf( "\n\n ELEMENT: %4d\n\n", GetLabel( ) );
 //				printf( "\t Determinant of Jacobian in the inverse mapping transformation is zero!!!\n\n" );
-				delta_rst = new IPoint3d(0,0,0);
+				delta_rst = new IVector(derivmap_rst.getNumRow());
+				delta_rst.zero();
 			}
 			else
 			{
-				mapfunc = shape.getShapeFunction(gauss_par.getCoords(), nodalCoord );
+				
+				xyzaux = elm.getCartesianPointCoords(gauss_par.toDoubleArray());
+				
+				IVector INITIALxyzaux =  new IVector(invjac.getNumRow());
+				
+				IVector initial = new IVector(invjac.getNumRow());
+				
+				for(int i = 0; i < initial.getSize(); i++){
+					initial.setElement(i, inixyz.getElement(i));
+					INITIALxyzaux.setElement(i, xyzaux.getElement(i));
+				}
+				
+				initial.sub(INITIALxyzaux);
+				
+				IVector delta = initial;
 
-				// Get the global coordinates
-				n = elm.getAnalysisModel().getGeometricOperator(mapfunc);
-				
-				n.mul(elm.getCartesianNodalCoordsVector());
-				
-				xyzaux = n.toVector();
-				
-				double dx = (inixyz.x - xyzaux.getElement(0));
-				double dy = (inixyz.y - xyzaux.getElement(1));
-				double dz = (inixyz.z - xyzaux.getElement(3));
-//
-				norm2 = dx * dx + dy * dy + dz * dz;
-//
-				delta_rst.x = ( invjac.getElement(0, 0) * dx + invjac.getElement(1, 0) * dy + invjac.getElement(2, 0) * dz );
-				delta_rst.y = ( invjac.getElement(0, 1) * dx + invjac.getElement(1, 1) * dy + invjac.getElement(2, 1) * dz );
-				delta_rst.z = ( invjac.getElement(0, 2) * dx + invjac.getElement(1, 2) * dy + invjac.getElement(2, 2) * dz );
+				norm2 = delta.norm();
 
-				gauss_par.x += delta_rst.x;
-				gauss_par.y += delta_rst.y;
-				gauss_par.z += delta_rst.z;
+				invjac.transpose();
 				
-				double wa = Math.abs(delta_rst.x) + Math.abs(delta_rst.y) + Math.abs(delta_rst.z);
-				double wb = Math.abs(gauss_par.x) + Math.abs(gauss_par.y) + Math.abs(gauss_par.z) + tolerance;
+				delta_rst = invjac.mul(delta);
+				
+				gauss_par.add(delta_rst);
+				
+				double wa = 0.0;
+				double wb = 0.0;
+				
+				for(int i = 0; i < derivmap_rst.getNumRow(); i++){
+					wa += Math.abs(delta_rst.getElement(i));
+					wb += Math.abs(gauss_par.getElement(i));
+				}
 				
 				double RelErr;
 				RelErr  = wa / wb;
@@ -132,38 +141,10 @@ public class InverseMaping {
 			}
 		}
 			
-			
-
-			  // else
-
-//			if ( ( gauss_par.r >  1.0  &&  delta_rst.r > 0 )  || ( gauss_par.r < -1.0  &&  delta_rst.r < 0 ) )
-//			gauss_par.r -= delta_rst.r;
-//			else gauss_par.r += delta_rst.r;
-
-//			if ( ( gauss_par.s >  1.0  &&  delta_rst.s > 0 )  || ( gauss_par.s < -1.0  &&  delta_rst.s < 0 ) )
-//			gauss_par.s -= delta_rst.s;
-//			else gauss_par.s += delta_rst.s;
-
-//			if ( ( gauss_par.t >  1.0  &&  delta_rst.t > 0 )  || ( gauss_par.t < -1.0  &&  delta_rst.t < 0 ) )
-//			gauss_par.t -= delta_rst.t;
-//			else gauss_par.t += delta_rst.t;
-
-			
-
-		if ( !cond  &&  FnZero > TOL )
-		{
-//			printf( "\n\n\t ELEMENT: %4d\n\n", GetLabel( ) );
-//			printf( "\t Solution in the inverse mapping transformation don't achieved!!!\n\n" );
-//			printf( "\t Tolerância = %E , Erro: %E, Ponto Gauss: %lf\n\n", TOL, FnZero, *&gauss_rst->r );
-//			exit(0);
+		for(int i = 0; i < derivmap_rst.getNumRow(); i++){
+			if ( Math.abs( gauss_par.getElement(i) ) < TOL  &&  gauss_par.getElement(i) != 0.0 )
+				gauss_par.setElement(i, 0.0);
 		}
-
-		if ( Math.abs( gauss_par.x ) < TOL  &&  gauss_par.x != 0.0 )
-			gauss_par.x = 0.0;
-		if ( Math.abs( gauss_par.y ) < TOL  &&  gauss_par.y != 0.0 )
-			gauss_par.y = 0.0;
-		if ( Math.abs( gauss_par.z ) < TOL  &&  gauss_par.z != 0.0 )
-			gauss_par.z = 0.0;
 
 		return( gauss_par );
 

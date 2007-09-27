@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.IVector;
 
 //********************************************************************************************************
 	
@@ -64,11 +65,14 @@ public class InverseMapingCommand implements Command {
 	/** Execute method. */
 	public void execute() {
 		Element elm = parent.getAssembler().getModel().getElementsList().get(3);
-		IPoint3d xyz = new IPoint3d(2.0, 2.0/3.0, 0.0);
-		IPoint3d xyzfinal = InverseMaping.getInversePoint(elm, xyz, 1, 0.01);
-		System.out.println("x = "+xyzfinal.x);
-		System.out.println("y = "+xyzfinal.y);
-		System.out.println("z = "+xyzfinal.z);
+		IVector xyz = new IVector(3);
+		xyz.setElement(0, 2.0);
+		xyz.setElement(1, 2.0/3.0);
+		xyz.setElement(2, 0.0);
+		IVector xyzfinal = InverseMaping.getInversePoint(elm, xyz, 50, 0.01);
+		for(int i = 0; i < xyzfinal.getSize(); i++){
+			System.out.println(xyzfinal.getElement(i));
+		}
 		
 	}
 
