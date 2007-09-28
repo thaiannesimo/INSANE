@@ -67,11 +67,11 @@ public class RestraintsComposer implements Composable{
     }
 
     public void compose(){
-        if(this.vertexViewState.isRestraintsOnOff() && !this.postpViewState.isInAction()){
+        if(this.vertexViewState.isRestraintsOn() && !this.postpViewState.isInAction()){
             restraintsCompose();
         }
 
-        if(this.vertexViewState.isRestraintsOnOff() && !this.postpViewState.isInAction()){
+        if(this.vertexViewState.isRestraintsOn() && !this.postpViewState.isInAction()){
             restraintsOnMeshStateCompose();
         }
 
@@ -249,7 +249,7 @@ public class RestraintsComposer implements Composable{
     }
 
     public void draw(Graphics2D g){
-        if(this.vertexViewState.isRestraintsOnOff() && !this.view.getViewState().isInAction()){
+        if(this.vertexViewState.isRestraintsOn() && !this.view.getViewState().isInAction()){
             // Draws supports
             Draw draw;
             g.setColor(Color.GREEN);
@@ -261,7 +261,7 @@ public class RestraintsComposer implements Composable{
             }
         }
 
-        if(this.vertexViewState.isRestraintsOnMeshStateOnOff() && !this.postpViewState.isInAction()){
+        if(this.vertexViewState.isRestraintsOnMeshStateOn() && !this.postpViewState.isInAction()){
             // Draws supports
             Draw draw;
             g.setColor(Color.GREEN);

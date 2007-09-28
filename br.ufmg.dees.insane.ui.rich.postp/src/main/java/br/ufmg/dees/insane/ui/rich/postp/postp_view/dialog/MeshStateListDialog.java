@@ -159,19 +159,19 @@ public class MeshStateListDialog extends JFrame{
 		// adicionando scroll
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(listPane, 0, 0, 4, 6);
-		// adicionando espaço vertical entre scroll e os buttons
+		// adicionando espaï¿½o vertical entre scroll e os buttons
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 0, 5, 1, 6);
 		// adicionando copyButton1
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(copyButton1, 0, 6, 1, 1);
-		// adicionando espaços
+		// adicionando espaï¿½os
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 1, 6, 1, 1);
 		// adicionando copyButton2
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(copyButton2, 2, 6, 1, 1);
-		// adicionando espaços
+		// adicionando espaï¿½os
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 3, 6, 1, 1);
 		// adicionando copyButton3
@@ -189,26 +189,26 @@ public class MeshStateListDialog extends JFrame{
 		// adicionando textField1
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(textField1, 0, 8, 3, 1);
-		// adicionando espaços
+		// adicionando espaï¿½os
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("  "), 1, 8, 1, 1);
 		// adicionando textField2
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(textField2, 2, 8, 3, 1);
-		// adicionando espaços
+		// adicionando espaï¿½os
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("  "), 3, 8, 1, 1);
 		// adicionando textField3
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(textField3, 4, 8, 3, 1);
-		// adicionando espaços
+		// adicionando espaï¿½os
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("  "), 7, 0, 1, 2);
 		
 		// adicionando checkBox
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(openNewWindowCheckBox, 8, 0, 2, 1);
-		// adicionando espaços
+		// adicionando espaï¿½os
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("  "), 9, 0, 1, 1);
 		// adicionando JLabel Scales Settings
@@ -217,23 +217,23 @@ public class MeshStateListDialog extends JFrame{
 		// adicionando setScalesButton
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(setScalesButton, 10, 1, 1, 1);
-		// adicionando espaços
+		// adicionando espaï¿½os
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("  View Mesh State: "), 10, 2, 1, 1);
 		// adicionando viewButton
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(viewButton, 10, 3, 1, 1);
-		// adicionando espaços
+		// adicionando espaï¿½os
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("  "), 10, 4, 1, 1);
 		
-		// adicionando espaços
+		// adicionando espaï¿½os
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("  "), 10, 5, 1, 1);
 		// adicionando okButton
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(okButton, 10, 8, 1, 1);
-		// adicionando espaços
+		// adicionando espaï¿½os
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 10, 8, 1, 1);
 		// adicionando cancelButton
@@ -331,6 +331,7 @@ public class MeshStateListDialog extends JFrame{
 	public void View(ActionEvent event){
 		this.state.setDeformedOn(true);
 		this.state.getMeshStateViewState().setMeshStateOnOff(true);
+		this.state.getEdgeViewState().setEdgeStateOn(true);
 		this.state.getMeshStateViewState().setXKey(this.textField1.getText());
 		this.state.getMeshStateViewState().setYKey(this.textField2.getText());
 		this.state.getMeshStateViewState().setZKey(this.textField3.getText());
@@ -355,6 +356,7 @@ public class MeshStateListDialog extends JFrame{
 			intFrame.toFront();
 			this.state = (PostpViewState)this.intFrame.getView().getViewState();
 			this.state.getMeshStateViewState().setMeshStateOnOff(true);
+			this.state.getEdgeViewState().setEdgeStateOn(true);
 			this.state.getMeshStateViewState().setXKey(this.textField1.getText());
 			this.state.getMeshStateViewState().setYKey(this.textField2.getText());
 			this.state.getMeshStateViewState().setZKey(this.textField3.getText());
@@ -362,6 +364,7 @@ public class MeshStateListDialog extends JFrame{
 			intFrame.getView().getDrawingArea().repaint();
 		}else{
 			this.state.getMeshStateViewState().setMeshStateOnOff(true);
+			this.state.getEdgeViewState().setEdgeStateOn(true);
 			this.state.getMeshStateViewState().setXKey(this.textField1.getText());
 			this.state.getMeshStateViewState().setYKey(this.textField2.getText());
 			this.state.getMeshStateViewState().setZKey(this.textField3.getText());

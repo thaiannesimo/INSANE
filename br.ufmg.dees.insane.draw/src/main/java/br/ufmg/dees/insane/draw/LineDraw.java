@@ -27,6 +27,7 @@
 
 package br.ufmg.dees.insane.draw;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -38,13 +39,15 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
+ * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel 
  * @since	April 2004
  */
 public class LineDraw extends Draw {
 
     private IPoint3d p1;
     private IPoint3d p2;
+    private Color color;
+    private float width;
 
     public LineDraw(){
         
@@ -59,45 +62,14 @@ public class LineDraw extends Draw {
 
     @Override
     public boolean equals(Object obj) {
-        if (super.equals(obj) && obj instanceof LineDraw) {
-            LineDraw d = (LineDraw)obj;
-            if (d.getP2().equals(getP2())){
-                return true;
-            }
-        }
         return false;
     }
 
-    public Point getP1() {
-        return this.getLocation();
-    }
-
-    public Point getP2() {
-        Point po = new Point(this.getSize().width, this.getSize().height);
-        return po;
-    }
-
     public double getLength() {
-        double dx = this.getX2() - this.getX1();
-        double dy = this.getY2() - this.getY1();
+        double dx = this.p2.getX() - this.p1.getX();
+        double dy = this.p2.getY() - this.p1.getY();
         double l = Math.sqrt(Math.pow(dx, 2) + Math.pow(dy, 2));
         return l;
-    }
-
-    public double getX1() {
-        return getLocation().x;
-    }
-
-    public double getY1() {
-        return getLocation().y;
-    }
-
-    public double getX2() {
-        return getSize().width;
-    }
-
-    public double getY2() {
-        return getSize().height;
     }
 
     @Override
@@ -108,8 +80,8 @@ public class LineDraw extends Draw {
     @Override
     public double getAngle() {
         double theta;
-        double dx = getX2() - getX1();
-        double dy = getY2() - getY1();
+        double dx = this.p2.getX() - this.p1.getX();
+        double dy = this.p2.getY() - this.p1.getY();
         theta = Math.atan2(dy, dx);
         return theta;
     }
@@ -129,8 +101,11 @@ public class LineDraw extends Draw {
         int x2 = pv2.x;
         int y2 = pv2.y;
 
+        g2.setStroke(new BasicStroke(this.width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g2.setColor(this.color);
         g2.draw(new Line2D.Double(x1, y1, x2, y2));
-        if (!this.getLabel().equals("")) {
+        
+        if (this.isLabelOn()) {
             double ang = this.getAngle();
             double ang2 = Math.atan2(15, (this.getLength()/2));
             double l = 15/Math.sin(ang2);
@@ -139,14 +114,11 @@ public class LineDraw extends Draw {
             g2.drawString(this.getLabel(), (int)x, (int)y);
         }
 
-
         Color currentColor = g2.getColor();
-
         if (isSelected()) {
             g2.setColor(new Color(255, 0, 0));
             g2.draw(new Line2D.Double(x1, y1, x2, y2));
         }
-
         g2.setColor(currentColor);
     } 
 
@@ -178,6 +150,46 @@ public class LineDraw extends Draw {
 
         Line2D.Double line = new Line2D.Double(x1, y1, x2, y2);
         return line.intersects(p.x - 3, p.y -3, 6, 6);
+    }
+    
+    public Point getP1(){
+	return this.getView().getDrawingArea().getViewPoint(p1.x, p1.y);
+    }
+    
+    public Point getP2(){
+	return this.getView().getDrawingArea().getViewPoint(p2.x, p2.y);
+    }
+    
+    public int getX1(){
+	return getP1().x;
+    }
+    
+    public int getY1(){
+	return getP1().y;
+    }
+    
+    public int getX2(){
+	return getP2().x;
+    }
+    
+    public int getY2(){
+	return getP2().x;
+    }
+    
+    public Color getColor() {
+        return color;
+    }
+
+    public void setColor(Color color) {
+        this.color = color;
+    }
+
+    public float getWidth() {
+        return width;
+    }
+
+    public void setWidth(float width) {
+        this.width = width;
     }
 
 }//End Of This Class

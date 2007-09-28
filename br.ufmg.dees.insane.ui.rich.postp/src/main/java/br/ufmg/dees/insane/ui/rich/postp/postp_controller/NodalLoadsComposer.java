@@ -67,11 +67,11 @@ public class NodalLoadsComposer implements Composable{
     }
 
     public void compose(){
-        if(this.vertexViewState.isLoadOnOff() && this.meshViewState.isMeshOnOff() && !this.postpViewState.isInAction()){
+        if(this.vertexViewState.isNodalLoadOn() && this.meshViewState.isMeshOnOff() && !this.postpViewState.isInAction()){
             nodalLoadsCompose();
         }
 
-        if(this.vertexViewState.isLoadOnMeshStateOnOff() && this.meshViewState.isMeshStateOnOff() && !this.postpViewState.isInAction()){
+        if(this.vertexViewState.isNodalLoadOnMeshStateOn() && this.meshViewState.isMeshStateOnOff() && !this.postpViewState.isInAction()){
             nodalLoadsOnMeshState();
         }
 
@@ -329,7 +329,7 @@ public class NodalLoadsComposer implements Composable{
     }
 
     public void draw(Graphics2D g){
-        if(this.vertexViewState.isLoadOnOff() && !this.postpViewState.isInAction()){
+        if(this.vertexViewState.isNodalLoadOn() && !this.postpViewState.isInAction()){
          // Draws loads
             Draw draw;
             g.setColor(Color.BLUE);
@@ -342,7 +342,7 @@ public class NodalLoadsComposer implements Composable{
             }
         }
 
-        if(this.vertexViewState.isLoadOnMeshStateOnOff() && !this.postpViewState.isInAction()){
+        if(this.vertexViewState.isNodalLoadOnMeshStateOn() && !this.postpViewState.isInAction()){
             // Draws loads
             Draw draw;
             g.setColor(Color.GREEN);

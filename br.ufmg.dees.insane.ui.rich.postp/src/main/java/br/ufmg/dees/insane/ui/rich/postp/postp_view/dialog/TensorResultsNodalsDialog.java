@@ -487,8 +487,8 @@ public class TensorResultsNodalsDialog extends JFrame{
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
 			this.state = (PostpViewState)(intFrame).getView().getViewState();
-			this.state.getEdgeViewState().setLineColor(Color.WHITE);
-			this.state.getEdgeViewState().setLineWindth(0.5f);
+			this.state.getEdgeViewState().setColor(Color.WHITE);
+			this.state.getEdgeViewState().setWidth(0.5f);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
@@ -499,8 +499,8 @@ public class TensorResultsNodalsDialog extends JFrame{
 			(intFrame).getView().getDrawingArea().repaint();
 		}else{
 			this.state = (PostpViewState)(intFrame).getView().getViewState();
-			this.state.getEdgeViewState().setLineColor(Color.WHITE);
-			this.state.getEdgeViewState().setLineWindth(0.5f);
+			this.state.getEdgeViewState().setColor(Color.WHITE);
+			this.state.getEdgeViewState().setWidth(0.5f);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);

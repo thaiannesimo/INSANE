@@ -44,117 +44,117 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
  * @author Penna, Samuel
  */
 public class CaptureResultImage{
-	
-	private File figure;
-	private String fileName;
-	private Object isnFile;
-	private String key;
-	
-	public CaptureResultImage(File figure, String fileName, Object isnFile, String key){
-		this.figure = figure;
-		this.fileName = fileName;
-		this.isnFile = isnFile;
-		this.key = key;
+
+    private File figure;
+    private String fileName;
+    private Object isnFile;
+    private String key;
+
+    public CaptureResultImage(File figure, String fileName, Object isnFile, String key){
+	this.figure = figure;
+	this.fileName = fileName;
+	this.isnFile = isnFile;
+	this.key = key;
+    }
+
+    public CaptureResultImage(){
+	figure = new File(fileName);
+    }
+
+    public void capture(){
+	FemModel femModel = (FemModel)((StepModel)isnFile).getModel();
+	FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
+
+	PostpModel postpModel = new PostpModel();
+	try{
+	    postpModel.addStep(parserPostpModel.getStepPostp());
+	}catch(Exception e1){
+	    // TODO Auto-generated catch block
+	    // do nothing!
 	}
-	
-	public CaptureResultImage(){
-		figure = new File(fileName);
+	postpModel.setLabel(figure.getName().replaceAll(".isn", ""));
+
+	InternalPostp intFrame = new InternalPostp();
+	intFrame.validate();
+	intFrame.setPostpModel(postpModel);
+	intFrame.setModel(postpModel.getStepList().get(0));
+	intFrame.setTitle(postpModel.getLabel());
+	intFrame.getView().getDrawingArea().setBackground(Color.WHITE);
+
+	PostpViewState state = (PostpViewState)(intFrame).getView().getViewState();
+	state.bgcolor = Color.WHITE;
+	state.getEdgeViewState().setColor(new Color(29, 72, 123));
+	state.getEdgeViewState().setWidth(0.5f);
+	state.getElementsPlotContoursViewState().setContourOnOff(false);
+	state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+	state.getNodalsPlotContoursViewState().setContourOnOff(true);
+	state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+	state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
+	state.getNodalsPlotContoursViewState().setKeyValue(this.key);
+	state.getScaleColorsViewState().setScaleContoursOnOff(true);
+	state.getScaleColorsViewState().setBackgroundOnOff(false);
+	state.getScaleColorsViewState().setPalette("Full32Colors");
+	state.getScaleColorsViewState().setInfoPosition("TR3");
+	((PostpController)(intFrame).getView().getController()).width = 2;
+	intFrame.getView().getDrawingArea().repaint();
+
+	Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("PNG");
+	ImageWriter writer = writers.next();
+
+	try{
+	    ImageOutputStream ios = ImageIO.createImageOutputStream(figure);
+	    writer.setOutput(ios);
+	    // getting and writing the buffered image in the output stream
+	    if(intFrame instanceof InternalPostp){
+		writer.write((intFrame).getView().getDrawingArea().getImage());
+	    }else{
+		System.out.println("No image to capture");
+	    }
+	    writer.reset();
+	}catch(IllegalArgumentException e){
+	    System.out.println("One of the arguments to write image is null");
+	    e.printStackTrace();
+	}catch(IOException ie){
+	    System.out.println("Exception occured in I/O");
+	    ie.printStackTrace();
 	}
-	
-	public void capture(){
-		FemModel femModel = (FemModel)((StepModel)isnFile).getModel();
-		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
-		
-		PostpModel postpModel = new PostpModel();
-		try{
-			postpModel.addStep(parserPostpModel.getStepPostp());
-		}catch(Exception e1){
-			// TODO Auto-generated catch block
-			// do nothing!
-		}
-		postpModel.setLabel(figure.getName().replaceAll(".isn", ""));
-		
-		InternalPostp intFrame = new InternalPostp();
-		intFrame.validate();
-		intFrame.setPostpModel(postpModel);
-		intFrame.setModel(postpModel.getStepList().get(0));
-		intFrame.setTitle(postpModel.getLabel());
-		intFrame.getView().getDrawingArea().setBackground(Color.WHITE);
-		
-		PostpViewState state = (PostpViewState)(intFrame).getView().getViewState();
-		state.bgcolor = Color.WHITE;
-		state.getEdgeViewState().setLineColor(new Color(29, 72, 123));
-		state.getEdgeViewState().setLineWindth(0.5f);
-		state.getElementsPlotContoursViewState().setContourOnOff(false);
-		state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
-		state.getNodalsPlotContoursViewState().setContourOnOff(true);
-		state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
-		state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
-		state.getNodalsPlotContoursViewState().setKeyValue(this.key);
-		state.getScaleColorsViewState().setScaleContoursOnOff(true);
-		state.getScaleColorsViewState().setBackgroundOnOff(false);
-		state.getScaleColorsViewState().setPalette("Full32Colors");
-		state.getScaleColorsViewState().setInfoPosition("TR3");
-		((PostpController)(intFrame).getView().getController()).width = 2;
-		intFrame.getView().getDrawingArea().repaint();
-		
-		Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("PNG");
-		ImageWriter writer = writers.next();
-		
-		try{
-			ImageOutputStream ios = ImageIO.createImageOutputStream(figure);
-			writer.setOutput(ios);
-			// getting and writing the buffered image in the output stream
-			if(intFrame instanceof InternalPostp){
-				writer.write((intFrame).getView().getDrawingArea().getImage());
-			}else{
-				System.out.println("No image to capture");
-			}
-			writer.reset();
-		}catch(IllegalArgumentException e){
-			System.out.println("One of the arguments to write image is null");
-			e.printStackTrace();
-		}catch(IOException ie){
-			System.out.println("Exception occured in I/O");
-			ie.printStackTrace();
-		}
-	}
-	
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo(){
-	}
-	
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo(){
-	}
-	
-	public String getFileName(){
-		return fileName;
-	}
-	
-	public void setFileName(String fileName){
-		this.fileName = fileName;
-	}
-	
-	public Object getIsnFile(){
-		return isnFile;
-	}
-	
-	public void setIsnFile(Object isnFile){
-		this.isnFile = isnFile;
-	}
-	
-	public File getFigure(){
-		return figure;
-	}
-	
-	public void setFigure(File figure){
-		this.figure = figure;
-	}
-	
-// *****************************************************************************
+    }
+
+    /**
+     * Impossible to undo - not implemented.
+     */
+    public void undo(){
+    }
+
+    /**
+     * Impossible to redo - not implemented.
+     */
+    public void redo(){
+    }
+
+    public String getFileName(){
+	return fileName;
+    }
+
+    public void setFileName(String fileName){
+	this.fileName = fileName;
+    }
+
+    public Object getIsnFile(){
+	return isnFile;
+    }
+
+    public void setIsnFile(Object isnFile){
+	this.isnFile = isnFile;
+    }
+
+    public File getFigure(){
+	return figure;
+    }
+
+    public void setFigure(File figure){
+	this.figure = figure;
+    }
+
+//  *****************************************************************************
 }

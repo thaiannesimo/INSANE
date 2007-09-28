@@ -553,24 +553,24 @@ public final class GeneralSettingsDialog extends JFrame{
 	}
 	
 	private void setUpDialogValues(){
-		this.edgesLabelsFontCombo.setSelectedItem(this.state.getEdgeViewState().getTextFont());
+		this.edgesLabelsFontCombo.setSelectedItem(this.state.getEdgeViewState().getLabelFont());
 		this.edgesLabelsColorField.setBackground(this.state.getEdgeViewState().getLabelColor());
-		this.edgesLabelsFontStyleCombo.setSelectedIndex(this.state.getEdgeViewState().getTextStyle());
-		this.edgesLabelsFontSizeDecimalField.setValue(this.state.getEdgeViewState().getTextSize());
+		this.edgesLabelsFontStyleCombo.setSelectedIndex(this.state.getEdgeViewState().getLabelStyle());
+		this.edgesLabelsFontSizeDecimalField.setValue(this.state.getEdgeViewState().getLabelSize());
 		this.edgesLabelsOnCheckBox.setSelected(this.state.getEdgeViewState().isLabelOn());
 		this.edgesLabelsOffCheckBox.setSelected(!this.state.getEdgeViewState().isLabelOn());
-		this.edgesLinesColorField.setBackground(this.state.getEdgeViewState().getLineColor());
-		this.edgesLinesWidthDecimalField.setValue(new Double(numberFormat.format(this.state.getEdgeViewState().getLineWindth())));
+		this.edgesLinesColorField.setBackground(this.state.getEdgeViewState().getColor());
+		this.edgesLinesWidthDecimalField.setValue(new Double(numberFormat.format(this.state.getEdgeViewState().getWidth())));
 		
-		this.verticesLabelsFontCombo.setSelectedItem(this.state.getVertexViewState().getTextFont());
-		this.verticesLabelsFontSizeDecimalField.setValue(this.state.getVertexViewState().getTextSize());
-		this.verticesLabelsFontStyleCombo.setSelectedIndex(this.state.getVertexViewState().getTextStyle());
+		this.verticesLabelsFontCombo.setSelectedItem(this.state.getVertexViewState().getLabelFont());
+		this.verticesLabelsFontSizeDecimalField.setValue(this.state.getVertexViewState().getLabelSize());
+		this.verticesLabelsFontStyleCombo.setSelectedIndex(this.state.getVertexViewState().getLabelStyle());
 		this.verticesLabelsColorField.setBackground(this.state.getVertexViewState().getLabelColor());
 		this.verticesLabelsOnCheckBox.setSelected(this.state.getVertexViewState().isLabelOn());
 		this.verticesLabelsOffCheckBox.setSelected(!this.state.getVertexViewState().isLabelOn());
 		this.verticesCoordsOnCheckBox.setSelected(this.state.getVertexViewState().isCoordsOn());
 		this.verticesCoordsOffCheckBox.setSelected(!this.state.getVertexViewState().isCoordsOn());
-		this.verticesMarksColorField.setBackground(this.state.getVertexViewState().getMarkColor());
+		this.verticesMarksColorField.setBackground(this.state.getVertexViewState().getColor());
 		this.verticesMarksSizeDecimalField.setValue(this.state.getVertexViewState().getMarkSize());
 		
 		this.facesLabelsFontCombo.setSelectedItem(this.state.getFaceViewState().getTextFont());
@@ -613,25 +613,25 @@ public final class GeneralSettingsDialog extends JFrame{
 			for(int i = 0;i < this.desktop.getDesktop().getAllFrames().length;i++){
 				if(this.desktop.getDesktop().getAllFrames()[i] instanceof InternalInterfacePostp){
 					EdgeViewState edgeState = ((PostpViewState)((InternalInterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getViewState()).getEdgeViewState();
-					edgeState.setTextFont((String)this.edgesLabelsFontCombo.getSelectedItem());
-					edgeState.setTextSize((int)this.edgesLabelsFontSizeDecimalField.getValue());
-					edgeState.setTextStyle((byte)this.edgesLabelsFontStyleCombo.getSelectedIndex());
+					edgeState.setLabelFont((String)this.edgesLabelsFontCombo.getSelectedItem());
+					edgeState.setLabelSize((int)this.edgesLabelsFontSizeDecimalField.getValue());
+					edgeState.setLabelStyle((byte)this.edgesLabelsFontStyleCombo.getSelectedIndex());
 					edgeState.setLabelColor(this.edgesLabelsColorField.getBackground());
-					edgeState.setIslabelOn(this.edgesLabelsOnCheckBox.isSelected());
-					edgeState.setIslabelOn(!this.edgesLabelsOffCheckBox.isSelected());
-					edgeState.setLineColor(this.edgesLinesColorField.getBackground());
-					edgeState.setLineWindth((float)this.edgesLinesWidthDecimalField.getValue());
+					edgeState.setLabelOn(this.edgesLabelsOnCheckBox.isSelected());
+					edgeState.setLabelOn(!this.edgesLabelsOffCheckBox.isSelected());
+					edgeState.setColor(this.edgesLinesColorField.getBackground());
+					edgeState.setWidth((float)this.edgesLinesWidthDecimalField.getValue());
 					
 					VertexViewState vertexState = ((PostpViewState)((InternalInterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getViewState()).getVertexViewState();
-					vertexState.setTextFont((String)this.verticesLabelsFontCombo.getSelectedItem());
-					vertexState.setTextSize((int)this.verticesLabelsFontSizeDecimalField.getValue());
-					vertexState.setTextStyle((byte)this.verticesLabelsFontStyleCombo.getSelectedIndex());
+					vertexState.setLabelFont((String)this.verticesLabelsFontCombo.getSelectedItem());
+					vertexState.setLabelSize((int)this.verticesLabelsFontSizeDecimalField.getValue());
+					vertexState.setLabelStyle((byte)this.verticesLabelsFontStyleCombo.getSelectedIndex());
 					vertexState.setLabelColor(this.verticesLabelsColorField.getBackground());
 					vertexState.setLabelOn(this.verticesLabelsOnCheckBox.isSelected());
 					vertexState.setLabelOn(!this.verticesLabelsOffCheckBox.isSelected());
 					vertexState.setCoordsOn(this.verticesCoordsOnCheckBox.isSelected());
 					vertexState.setCoordsOn(!this.verticesCoordsOffCheckBox.isSelected());
-					vertexState.setMarkColor(this.verticesMarksColorField.getBackground());
+					vertexState.setColor(this.verticesMarksColorField.getBackground());
 					vertexState.setMarkSize((int)this.verticesMarksSizeDecimalField.getValue());
 					
 					FaceViewState faceState = ((PostpViewState)((InternalInterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).getView().getViewState()).getFaceViewState();
@@ -657,24 +657,24 @@ public final class GeneralSettingsDialog extends JFrame{
 				}
 			}
 			
-			this.state.getEdgeViewState().setTextFont((String)this.edgesLabelsFontCombo.getSelectedItem());
-			this.state.getEdgeViewState().setTextSize((int)this.edgesLabelsFontSizeDecimalField.getValue());
-			this.state.getEdgeViewState().setTextStyle((byte)this.edgesLabelsFontStyleCombo.getSelectedIndex());
+			this.state.getEdgeViewState().setLabelFont((String)this.edgesLabelsFontCombo.getSelectedItem());
+			this.state.getEdgeViewState().setLabelSize((int)this.edgesLabelsFontSizeDecimalField.getValue());
+			this.state.getEdgeViewState().setLabelStyle((byte)this.edgesLabelsFontStyleCombo.getSelectedIndex());
 			this.state.getEdgeViewState().setLabelColor(this.edgesLabelsColorField.getBackground());
-			this.state.getEdgeViewState().setIslabelOn(this.edgesLabelsOnCheckBox.isSelected());
-			this.state.getEdgeViewState().setIslabelOn(!this.edgesLabelsOffCheckBox.isSelected());
-			this.state.getEdgeViewState().setLineColor(this.edgesLinesColorField.getBackground());
-			this.state.getEdgeViewState().setLineWindth((float)this.edgesLinesWidthDecimalField.getValue());
+			this.state.getEdgeViewState().setLabelOn(this.edgesLabelsOnCheckBox.isSelected());
+			this.state.getEdgeViewState().setLabelOn(!this.edgesLabelsOffCheckBox.isSelected());
+			this.state.getEdgeViewState().setColor(this.edgesLinesColorField.getBackground());
+			this.state.getEdgeViewState().setWidth((float)this.edgesLinesWidthDecimalField.getValue());
 			
-			this.state.getVertexViewState().setTextFont((String)this.verticesLabelsFontCombo.getSelectedItem());
-			this.state.getVertexViewState().setTextSize((int)this.verticesLabelsFontSizeDecimalField.getValue());
-			this.state.getVertexViewState().setTextStyle((byte)this.verticesLabelsFontStyleCombo.getSelectedIndex());
+			this.state.getVertexViewState().setLabelFont((String)this.verticesLabelsFontCombo.getSelectedItem());
+			this.state.getVertexViewState().setLabelSize((int)this.verticesLabelsFontSizeDecimalField.getValue());
+			this.state.getVertexViewState().setLabelStyle((byte)this.verticesLabelsFontStyleCombo.getSelectedIndex());
 			this.state.getVertexViewState().setLabelColor(this.verticesLabelsColorField.getBackground());
 			this.state.getVertexViewState().setLabelOn(this.verticesLabelsOnCheckBox.isSelected());
 			this.state.getVertexViewState().setLabelOn(!this.verticesLabelsOffCheckBox.isSelected());
 			this.state.getVertexViewState().setCoordsOn(this.verticesCoordsOnCheckBox.isSelected());
 			this.state.getVertexViewState().setCoordsOn(!this.verticesCoordsOffCheckBox.isSelected());
-			this.state.getVertexViewState().setMarkColor(this.verticesMarksColorField.getBackground());
+			this.state.getVertexViewState().setColor(this.verticesMarksColorField.getBackground());
 			this.state.getVertexViewState().setMarkSize((int)this.verticesMarksSizeDecimalField.getValue());
 			
 			this.state.getFaceViewState().setTextFont((String)this.facesLabelsFontCombo.getSelectedItem());
@@ -698,25 +698,25 @@ public final class GeneralSettingsDialog extends JFrame{
 			}
 		}else if(selectedFrame.isSelected()){
 			EdgeViewState edgeState = ((PostpViewState)((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getViewState()).getEdgeViewState();
-			edgeState.setTextFont((String)this.edgesLabelsFontCombo.getSelectedItem());
-			edgeState.setTextSize((int)this.edgesLabelsFontSizeDecimalField.getValue());
-			edgeState.setTextStyle((byte)this.edgesLabelsFontStyleCombo.getSelectedIndex());
+			edgeState.setLabelFont((String)this.edgesLabelsFontCombo.getSelectedItem());
+			edgeState.setLabelSize((int)this.edgesLabelsFontSizeDecimalField.getValue());
+			edgeState.setLabelStyle((byte)this.edgesLabelsFontStyleCombo.getSelectedIndex());
 			edgeState.setLabelColor(this.edgesLabelsColorField.getBackground());
-			edgeState.setIslabelOn(this.edgesLabelsOnCheckBox.isSelected());
-			edgeState.setIslabelOn(!this.edgesLabelsOffCheckBox.isSelected());
-			edgeState.setLineColor(this.edgesLinesColorField.getBackground());
-			edgeState.setLineWindth((float)this.edgesLinesWidthDecimalField.getValue());
+			edgeState.setLabelOn(this.edgesLabelsOnCheckBox.isSelected());
+			edgeState.setLabelOn(!this.edgesLabelsOffCheckBox.isSelected());
+			edgeState.setColor(this.edgesLinesColorField.getBackground());
+			edgeState.setWidth((float)this.edgesLinesWidthDecimalField.getValue());
 			
 			VertexViewState vertexState = ((PostpViewState)((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getViewState()).getVertexViewState();
-			vertexState.setTextFont((String)this.verticesLabelsFontCombo.getSelectedItem());
-			vertexState.setTextSize((int)this.verticesLabelsFontSizeDecimalField.getValue());
-			vertexState.setTextStyle((byte)this.verticesLabelsFontStyleCombo.getSelectedIndex());
+			vertexState.setLabelFont((String)this.verticesLabelsFontCombo.getSelectedItem());
+			vertexState.setLabelSize((int)this.verticesLabelsFontSizeDecimalField.getValue());
+			vertexState.setLabelStyle((byte)this.verticesLabelsFontStyleCombo.getSelectedIndex());
 			vertexState.setLabelColor(this.verticesLabelsColorField.getBackground());
 			vertexState.setLabelOn(this.verticesLabelsOnCheckBox.isSelected());
 			vertexState.setLabelOn(!this.verticesLabelsOffCheckBox.isSelected());
 			vertexState.setCoordsOn(this.verticesCoordsOnCheckBox.isSelected());
 			vertexState.setCoordsOn(!this.verticesCoordsOffCheckBox.isSelected());
-			vertexState.setMarkColor(this.verticesMarksColorField.getBackground());
+			vertexState.setColor(this.verticesMarksColorField.getBackground());
 			vertexState.setMarkSize((int)this.verticesMarksSizeDecimalField.getValue());
 			
 			FaceViewState faceState = ((PostpViewState)((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getViewState()).getFaceViewState();
@@ -738,24 +738,24 @@ public final class GeneralSettingsDialog extends JFrame{
 			((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().setGridIncs(this.gridwidthField.getValue(), this.gridheightField.getValue());
 			((InternalInterfacePostp)this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 			
-			this.state.getEdgeViewState().setTextFont((String)this.edgesLabelsFontCombo.getSelectedItem());
-			this.state.getEdgeViewState().setTextSize((int)this.edgesLabelsFontSizeDecimalField.getValue());
-			this.state.getEdgeViewState().setTextStyle((byte)this.edgesLabelsFontStyleCombo.getSelectedIndex());
+			this.state.getEdgeViewState().setLabelFont((String)this.edgesLabelsFontCombo.getSelectedItem());
+			this.state.getEdgeViewState().setLabelSize((int)this.edgesLabelsFontSizeDecimalField.getValue());
+			this.state.getEdgeViewState().setLabelStyle((byte)this.edgesLabelsFontStyleCombo.getSelectedIndex());
 			this.state.getEdgeViewState().setLabelColor(this.edgesLabelsColorField.getBackground());
-			this.state.getEdgeViewState().setIslabelOn(this.edgesLabelsOnCheckBox.isSelected());
-			this.state.getEdgeViewState().setIslabelOn(!this.edgesLabelsOffCheckBox.isSelected());
-			this.state.getEdgeViewState().setLineColor(this.edgesLinesColorField.getBackground());
-			this.state.getEdgeViewState().setLineWindth((float)this.edgesLinesWidthDecimalField.getValue());
+			this.state.getEdgeViewState().setLabelOn(this.edgesLabelsOnCheckBox.isSelected());
+			this.state.getEdgeViewState().setLabelOn(!this.edgesLabelsOffCheckBox.isSelected());
+			this.state.getEdgeViewState().setColor(this.edgesLinesColorField.getBackground());
+			this.state.getEdgeViewState().setWidth((float)this.edgesLinesWidthDecimalField.getValue());
 			
-			this.state.getVertexViewState().setTextFont((String)this.verticesLabelsFontCombo.getSelectedItem());
-			this.state.getVertexViewState().setTextSize((int)this.verticesLabelsFontSizeDecimalField.getValue());
-			this.state.getVertexViewState().setTextStyle((byte)this.verticesLabelsFontStyleCombo.getSelectedIndex());
+			this.state.getVertexViewState().setLabelFont((String)this.verticesLabelsFontCombo.getSelectedItem());
+			this.state.getVertexViewState().setLabelSize((int)this.verticesLabelsFontSizeDecimalField.getValue());
+			this.state.getVertexViewState().setLabelStyle((byte)this.verticesLabelsFontStyleCombo.getSelectedIndex());
 			this.state.getVertexViewState().setLabelColor(this.verticesLabelsColorField.getBackground());
 			this.state.getVertexViewState().setLabelOn(this.verticesLabelsOnCheckBox.isSelected());
 			this.state.getVertexViewState().setLabelOn(!this.verticesLabelsOffCheckBox.isSelected());
 			this.state.getVertexViewState().setCoordsOn(this.verticesCoordsOnCheckBox.isSelected());
 			this.state.getVertexViewState().setCoordsOn(!this.verticesCoordsOffCheckBox.isSelected());
-			this.state.getVertexViewState().setMarkColor(this.verticesMarksColorField.getBackground());
+			this.state.getVertexViewState().setLabelColor(this.verticesMarksColorField.getBackground());
 			this.state.getVertexViewState().setMarkSize((int)this.verticesMarksSizeDecimalField.getValue());
 			
 			this.state.getFaceViewState().setTextFont((String)this.facesLabelsFontCombo.getSelectedItem());

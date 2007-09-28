@@ -40,11 +40,11 @@ public class VertexCommand implements Command{
 	}
 	
 	public void execute(){
-		if(((PostpViewState)parent.getView().getViewState()).getVertexViewState().isVertexOnOff()){
-			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setVertexOnOff(false);
+		if(((PostpViewState)parent.getView().getViewState()).getVertexViewState().isVertexOn()){
+			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setVertexOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
 		}else{
-			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setVertexOnOff(true);
+			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setVertexOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}

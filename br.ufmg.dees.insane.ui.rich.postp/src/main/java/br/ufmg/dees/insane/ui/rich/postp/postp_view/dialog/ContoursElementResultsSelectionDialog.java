@@ -263,7 +263,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame{
             this.intFrame.getOwner().addInternalFrame(intFrame);
             intFrame.toFront();
             this.state = (PostpViewState)(intFrame).getView().getViewState();
-            this.state.getEdgeViewState().setLineColor(Color.WHITE);
+            this.state.getEdgeViewState().setColor(Color.WHITE);
             this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
             this.state.getElementsPlotContoursViewState().setContourOnOff(true);
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
@@ -292,7 +292,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame{
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
             this.state.getElementsPlotContoursViewState().setElementsContoursComputed(true);
             this.state = (PostpViewState)this.intFrame.getView().getViewState();
-            this.state.getEdgeViewState().setLineColor(Color.WHITE);
+            this.state.getEdgeViewState().setColor(Color.WHITE);
             this.state.setFracDigits(this.precision.getSelectedIndex());
             this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
             if(onGaussCheckBox.isSelected()){
@@ -332,7 +332,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame{
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
             this.state.getElementsPlotContoursViewState().setElementsContoursComputed(true);
             this.state = (PostpViewState)(intFrame).getView().getViewState();
-            this.state.getEdgeViewState().setLineColor(Color.WHITE);
+            this.state.getEdgeViewState().setColor(Color.WHITE);
             this.state.getElementsPlotContoursViewState().setContourOnOff(true);
             this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
             if(onGaussCheckBox.isSelected()){
@@ -358,7 +358,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame{
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
             this.state.getElementsPlotContoursViewState().setElementsContoursComputed(true);
             this.state = (PostpViewState)this.intFrame.getView().getViewState();
-            this.state.getEdgeViewState().setLineColor(Color.WHITE);
+            this.state.getEdgeViewState().setColor(Color.WHITE);
             this.state.getElementsPlotContoursViewState().setContourOnOff(true);
             this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
             if(onGaussCheckBox.isSelected()){
