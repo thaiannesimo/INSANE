@@ -36,7 +36,7 @@ public abstract class LineC0 extends ShapeC0 {
 		IVector weight = new IVector(this.getIntegrationOrder());
 		for(int m = 0; m < (this.getIntegrationOrder()); m++)
 		{
-			weight.setElement(m, ip.getWeight(this.getIntegrationOrder()-1, m)*ip.getWeight(this.getIntegrationOrder()-1, m));
+			weight.setElement(m, ip.getWeight(this.getIntegrationOrder()-1, m));
 		}
 		return weight;
 	}

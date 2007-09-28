@@ -1950,7 +1950,82 @@ public class PersistenceAsXML implements Persistence, Observer {
 								}
 								load.addLineLoad(elm, elmLoad);
 							}// end of Read each "<LineLoad ...>"
-
+							
+							
+							// Read each "<AreaLoad ...>"
+							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("AreaLoad"))){
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+								elmLoad = new ElementLoad();
+								Iterator elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
+									if (!(xmlElement2==null)&&(xmlElement2.getLocalName().trim().equals("PointLoad"))){
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns,"Point"));
+										if (!(coords==null)){
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns,"Load"));
+										if (!(loadValue==null)){
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										elmLoad.add(ptLoad);
+									}
+								}
+								load.addAreaLoad(elm, elmLoad);
+							}// end of Read each "<AreaLoad ...>"
+							
+							// Read each "<VolumeLoad ...>"
+							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("VolumeLoad"))){
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+								elmLoad = new ElementLoad();
+								Iterator elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
+									if (!(xmlElement2==null)&&(xmlElement2.getLocalName().trim().equals("PointLoad"))){
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns,"Point"));
+										if (!(coords==null)){
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns,"Load"));
+										if (!(loadValue==null)){
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										elmLoad.add(ptLoad);
+									}
+								}
+								load.addVolumeLoad(elm, elmLoad);
+							}// end of Read each "<AreaLoad ...>"
+							
 							// Read each "<ThermalLoad ...>"
 							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("ThermalLoad"))){
 								text = xmlElement.getText().trim();

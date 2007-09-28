@@ -258,17 +258,18 @@ public class Parametric extends SolidMech {
 			Iterator<ElementNode> it = inc.iterator();
 			while(it.hasNext()){
 				ElementNode n = it.next();
+				int ndof = n.getNumberOfDegreesOfFreedom();
 				IPoint3d p = n.getPoint();
 				PointLoad pl = elmLoad.getPointLoadsList().get(i);
 				if(pl.getCoord().x==p.x && pl.getCoord().y==p.y && pl.getCoord().z==p.z){
 					ArrayList<Double> temp = loads.getRow(i);
-					for(int j=0;j<temp.size();j++){
+					for(int j=0;j<ndof;j++){
 						feq.setElement(cont, temp.get(j).doubleValue());
 						cont++;
 					}
 					break;
 				}else{
-					cont = cont+elmLoad.getNumberOfLoads();
+					cont = cont+ndof;
 				}
 			}
 		}

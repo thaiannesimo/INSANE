@@ -178,6 +178,22 @@ public class Loading implements Serializable{
 		return this.elmLineLoads;
 	}
 	
+	/**
+	 * The method returns the nodalValues.
+	 * @return  Returns the nodalValues.
+	 */
+	public HashMap<Element, ArrayList<ElementLoad>> getElmAreaLoads() {
+		return this.elmAreaLoads;
+	}
+	
+	/**
+	 * The method returns the nodalValues.
+	 * @return  Returns the nodalValues.
+	 */
+	public HashMap<Element, ArrayList<ElementLoad>> getElmVolumeLoads() {
+		return this.elmVolumeLoads;
+	}
+	
     /**
 	 * The method set the field elmLineLoads from the parameter elmLineLoads.
 	 * @param elmPointLoads  The elmLineLoads to set.
