@@ -10,10 +10,8 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.TESTE_GaussPointDraw;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -29,7 +27,7 @@ public class GaussComposer implements Composable {
     private Assembler assembler;
     private IView view;
     private ArrayList<Draw> gaussMarks  = new ArrayList<Draw>();
-    private GeometricTransformation geoTransform;
+  //  private GeometricTransformation geoTransform;
     private boolean isOn = true;
     public static final String GAUSS_COMPOSER = "GAUSS_COMPOSER";
 
@@ -44,7 +42,7 @@ public class GaussComposer implements Composable {
     public GaussComposer(IView view, Assembler assembler){
 	this.view = view;
 	this.assembler = assembler;
-	this.geoTransform = (((LearnViewState)this.view.getViewState())).getGeoTransform();
+	//this.geoTransform = (((LearnViewState)this.view.getViewState())).getGeoTransform();
     }
 
 //  ********************************************************************************************************	
@@ -64,8 +62,8 @@ public class GaussComposer implements Composable {
 		IMatrix N = el.getAnalysisModel().getGeometricOperator(shape);
 		IVector ipCoords = N.mul(coordsVector);
 		IPoint3d po = new IPoint3d(ipCoords.toDoubleArray());
-
-		TESTE_GaussPointDraw draw = new TESTE_GaussPointDraw(po, ip, el, view, geoTransform );
+		po.getX();
+//		TESTE_GaussPointDraw draw = new TESTE_GaussPointDraw(po, ip, el, view, geoTransform );
 //		draw.setGaussColor((((LearnViewState)this.view.getViewState())).getGaussViewState().getGaussColor());
 //		draw.setLabel(ip.getLabel());
 //		draw.setSize((((LearnViewState)this.view.getViewState())).getGaussViewState().getGaussSize());
@@ -75,8 +73,8 @@ public class GaussComposer implements Composable {
 //		draw.setLabelStyle((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelStyle());
 //		draw.setLabelFont((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelFont());
 //		draw.setLabelColor((((LearnViewState)this.view.getViewState())).getGaussViewState().getLabelColor());
-
-		gaussMarks.add(draw);
+//
+//		gaussMarks.add(draw);
 	    }
 	}	
     }

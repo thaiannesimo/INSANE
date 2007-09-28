@@ -44,7 +44,6 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.draw.XYPlotAxisDraw;
@@ -180,9 +179,9 @@ public class XYPlotController extends Controller {
 			double x = xmin;
 			while (x < xmax)
 			{
-				LineDraw line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(x, ymin),
-						((XYPlotView)this.view).getDrawingArea().getViewPoint(x, ymax));
-				line.draw(g);
+				//LineDraw line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(x, ymin),
+				//		((XYPlotView)this.view).getDrawingArea().getViewPoint(x, ymax));
+				//line.draw(g);
 				x += stepX;
 			}
 
@@ -196,21 +195,21 @@ public class XYPlotController extends Controller {
 			double y = ymin;
 			while (y < ymax)
 			{
-				LineDraw line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, y), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, y));
-				line.draw(g);
+			//	LineDraw line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, y), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, y));
+			//	line.draw(g);
 				y += stepY;
 			}    
 
 			// Draws the plot grid boundary
-			LineDraw line;
-			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymax), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymax));
-			line.draw(g);
-			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymax), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymin));
-			line.draw(g);
-			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymin), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymin));
-			line.draw(g);
-			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymin), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymax));
-			line.draw(g);
+//			LineDraw line;
+//			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymax), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymax));
+//			line.draw(g);
+//			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymax), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymin));
+//			line.draw(g);
+//			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymin), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymin));
+//			line.draw(g);
+//			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymin), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymax));
+//			line.draw(g);
 
 		}
 
@@ -218,15 +217,15 @@ public class XYPlotController extends Controller {
 		if(((XYPlotViewState)this.view.getViewState()).isBoundaryOn()){
 			g.setStroke(new BasicStroke((float)((XYPlotViewState)this.view.getViewState()).boundaryLineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			g.setColor(((XYPlotViewState)this.view.getViewState()).boundaryColor);
-			LineDraw line;
-			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymax), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymax));
-			line.draw(g);
-			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymax), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymin));
-			line.draw(g);
-			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymin), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymin));
-			line.draw(g);
-			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymin), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymax));
-			line.draw(g);
+//			LineDraw line;
+//			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymax), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymax));
+//			line.draw(g);
+//			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymax), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymin));
+//			line.draw(g);
+//			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmax, ymin), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymin));
+//			line.draw(g);
+//			line = new LineDraw(((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymin), ((XYPlotView)this.view).getDrawingArea().getViewPoint(xmin, ymax));
+//			line.draw(g);
 		}      
 
 		//*********** Draws the plot X axis ***********************************************

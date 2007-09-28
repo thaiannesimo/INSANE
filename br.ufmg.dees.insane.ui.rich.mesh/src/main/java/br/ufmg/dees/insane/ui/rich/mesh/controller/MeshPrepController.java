@@ -745,7 +745,7 @@ public class MeshPrepController extends Controller {
 			  }
 			  else
 			  {
-				  linesDrawList.add(new LineDraw(p1, p2, edge));  
+				  linesDrawList.add(new LineDraw(edge.getVStart().getCoords(),edge.getVEnd().getCoords(),this.view, edge));  
 			  }  
 		  }
 	  }
@@ -1849,7 +1849,7 @@ public class MeshPrepController extends Controller {
 
                 if(nLFx)
                 {
-                	Draw draw = new NodalLoadDraw.FX(p3d, this.view);
+                	Draw draw = new NodalLoadDraw.FX(p3d, this.view,node);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(0) > 0)
                 		{ draw.setAngle(0); }
@@ -1859,7 +1859,7 @@ public class MeshPrepController extends Controller {
                 }
                 if(nLFy)
                 {
-                	Draw draw = new NodalLoadDraw.FY(p3d, this.view);
+                	Draw draw = new NodalLoadDraw.FY(p3d, this.view,node);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(1) > 0)
                 		{ draw.setAngle(0); }
@@ -1869,7 +1869,7 @@ public class MeshPrepController extends Controller {
                 }
                 if(nLFz)
                 {
-                	Draw draw = new NodalLoadDraw.FZ(p3d, this.view);
+                	Draw draw = new NodalLoadDraw.FZ(p3d, this.view,node);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(2) > 0)
                 		{ draw.setAngle(0); }
@@ -1879,7 +1879,7 @@ public class MeshPrepController extends Controller {
                 }
                 if(nLMx)
                 {
-                	Draw draw = new NodalLoadDraw.MX(p3d, this.view);
+                	Draw draw = new NodalLoadDraw.MX(p3d, this.view,node);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(3) > 0)
                 		{ draw.setAngle(0); }
@@ -1889,7 +1889,7 @@ public class MeshPrepController extends Controller {
                 }
                 if(nLMy)
                 {
-                	Draw draw = new NodalLoadDraw.MY(p3d, this.view);
+                	Draw draw = new NodalLoadDraw.MY(p3d, this.view,node);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(4) > 0)
                 		{ draw.setAngle(0); }
@@ -1899,7 +1899,7 @@ public class MeshPrepController extends Controller {
                 }
                 if(nLMz)
                 {
-                	Draw draw = new NodalLoadDraw.MZ(p3d, this.view);
+                	Draw draw = new NodalLoadDraw.MZ(p3d, this.view,node);
                 	draw.setRepresents(node);
                 	if(dpv.getDoublePointValue(5) > 0)
                 		{ draw.setAngle(0); }
@@ -1948,9 +1948,9 @@ public class MeshPrepController extends Controller {
         	Element elem = itr_edge.next();
         	if(!this.state.getElementViewState().getInvisibleList().contains(elem))
         	{
-        		Point p1 = InquiryView.getPointTransformed(this.view,elem.getNode(0).getPoint());
-        		Point p2 = InquiryView.getPointTransformed(this.view,elem.getNode(1).getPoint());
-        		linesDrawList.add(new LineDraw(p1, p2, elem));  
+        		//Point p1 = InquiryView.getPointTransformed(this.view,elem.getNode(0).getPoint());
+        		//Point p2 = InquiryView.getPointTransformed(this.view,elem.getNode(1).getPoint());
+        		linesDrawList.add(new LineDraw(elem.getNode(0).getPoint(),elem.getNode(1).getPoint(),this.view, elem));  
         	}
         }  
     }
@@ -1975,37 +1975,37 @@ public class MeshPrepController extends Controller {
 					
 					if(restraints.getBooleanPointValue(0))
 					{
-						draw = new RestraintsDraw.DX(p3d,this.view);
+						draw = new RestraintsDraw.DX(p3d,this.view,node);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
 					if(restraints.getBooleanPointValue(1))
 					{
-						draw = new RestraintsDraw.DY(p3d,this.view);
+						draw = new RestraintsDraw.DY(p3d,this.view,node);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
 					if(restraints.getBooleanPointValue(2))
 					{
-						draw = new RestraintsDraw.DZ(p3d,this.view);
+						draw = new RestraintsDraw.DZ(p3d,this.view,node);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
 					if(restraints.getBooleanPointValue(3))
 					{
-						draw = new RestraintsDraw.RX(p3d,this.view);
+						draw = new RestraintsDraw.RX(p3d,this.view,node);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
 					if(restraints.getBooleanPointValue(4))
 					{
-						draw = new RestraintsDraw.RY(p3d,this.view);
+						draw = new RestraintsDraw.RY(p3d,this.view,node);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}
 					if(restraints.getBooleanPointValue(5))
 					{
-						draw = new RestraintsDraw.RZ(p3d,this.view);
+						draw = new RestraintsDraw.RZ(p3d,this.view,node);
 						draw.setRepresents(node);
 						restraintsDrawList.add(draw);
 					}

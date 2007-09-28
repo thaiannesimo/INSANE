@@ -94,7 +94,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint DX
 	public void drawDX(Node node, double delta) {
 		IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-		Draw draw = new RestraintsDraw.DX(p0,this.view);
+		Draw draw = new RestraintsDraw.DX(p0,this.view,node);
 		draw.setRepresents(node);
 		restraintsDraw.add(draw);
 	}
@@ -104,7 +104,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint DY
 	public void drawDY(Node node, double delta) {
 	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-        Draw draw = new RestraintsDraw.DY(p0,this.view);
+        Draw draw = new RestraintsDraw.DY(p0,this.view,node);
         draw.setRepresents(node);
         restraintsDraw.add(draw);
 	}
@@ -114,7 +114,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint DZ
 	public void drawDZ(Node node, double delta) {
 	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-        Draw draw = new RestraintsDraw.DZ(p0,this.view);
+        Draw draw = new RestraintsDraw.DZ(p0,this.view,node);
         draw.setRepresents(node);
         restraintsDraw.add(draw);
 	}
@@ -124,7 +124,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint RX
 	public void drawRX(Node node, double delta) {
 	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-        Draw draw = new RestraintsDraw.RX(p0,this.view);
+        Draw draw = new RestraintsDraw.RX(p0,this.view,node);
         draw.setRepresents(node);
         restraintsDraw.add(draw);
 	}
@@ -134,7 +134,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint RY
 	public void drawRY(Node node, double delta) {
 	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-        Draw draw = new RestraintsDraw.RY(p0,this.view);
+        Draw draw = new RestraintsDraw.RY(p0,this.view,node);
         draw.setRepresents(node);
         restraintsDraw.add(draw);
 	}
@@ -144,7 +144,7 @@ public class RestraintsComposer implements Composable{
 	//Restraint RZ
 	public void drawRZ(Node node, double delta) {
 	    IPoint3d p0 = new IPoint3d(node.getPoint().x, node.getPoint().y,node.getPoint().z);
-        Draw draw = new RestraintsDraw.RZ(p0,this.view);
+        Draw draw = new RestraintsDraw.RZ(p0,this.view,node);
         draw.setRepresents(node);
         restraintsDraw.add(draw);
 	}

@@ -1,30 +1,23 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
- *
+ * INSANE - Interactive Structural Analysis Environment
+ * 
+ * Copyright (C) 2003-2004 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas
+ * 
+ * Author's email : insane@dees.ufmg.br Author's Website : http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation; either version 2 of the
+ * License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License along with this program; if
+ * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
+ * 
  */
 
 package br.ufmg.dees.insane.draw;
@@ -52,49 +45,33 @@ public class StringDraw extends Draw {
 	private int fontSize = 10;
 	private byte fontStyle = Font.PLAIN;
 	
-//*****************************************************************************
-	
     public void setCentre(Point a) {
 		centre = a;
 	}
-	
-//*****************************************************************************
 	
 	public Point getCentre() {
 		return centre;
 	}
 	
-//*****************************************************************************
-	
 	public void setString(String a) {
 		str = a;
 	}
-	
-//*****************************************************************************
 	
 	public String getString() {
 		return str;
 	}
 	
-//*****************************************************************************
-	
 	public StringDraw() {
 		this(new Point());
 	}
-	
-//*****************************************************************************
 	
 	public StringDraw(Point loc) {
 		this(loc, 0);
 	}
 	
-//*****************************************************************************
-	
 	public StringDraw(Point loc, double theta) {
 		this(loc, theta, null);
 	}
-	
-//*****************************************************************************
 	
 	public StringDraw(Point loc, double theta, Object represents) {
 		this.setLocation(loc);
@@ -103,14 +80,10 @@ public class StringDraw extends Draw {
 		this.setSize(new Dimension(4, 32));
 	}
 	
-//*****************************************************************************
-	
     @Override
 	public Vector<Object> getShapes() {
         return null;
     }
-	
-//*****************************************************************************
 	
     /**
      * Draws in a given Graphics.
@@ -149,8 +122,6 @@ public class StringDraw extends Draw {
 		
 	}
 	
-//*****************************************************************************
-	
     /**
      * Returns the draw bounds in device units.
      *
@@ -184,5 +155,4 @@ public class StringDraw extends Draw {
     public void setFontStyle(byte fs) {
         this.fontStyle = fs;
     }
-//*****************************************************************************
-}
+}//End Of This Class

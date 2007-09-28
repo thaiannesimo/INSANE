@@ -41,19 +41,13 @@ import java.util.Vector;
  */
 public class CubicCurveDraw extends Draw {
 	
-//*****************************************************************************
-	
     public CubicCurveDraw(int x1, int y1, int cx1, int cy1, int cx2, int cy2, int x2, int y2 ) {
         this(new Point(x1, y1), new Point(cx1, cy1), new Point(cx2, cy2), new Point(x2, y2));
     }
 	
-//*****************************************************************************
-	
     public CubicCurveDraw(Point p1, Point c1, Point c2, Point p2) {
         this(p1, c1, c2, p2, null);
     }
-	
-//*****************************************************************************
 	
     public CubicCurveDraw(Point p1, Point c1, Point c2, Point p2, Object represents) {
         this.setLocation(p1);
@@ -62,8 +56,6 @@ public class CubicCurveDraw extends Draw {
         this.setControl2(c2);
         this.setRepresents(represents);
     }
-	
-//*****************************************************************************
 	
     @Override
 	public boolean equals(Object obj) {
@@ -80,20 +72,14 @@ public class CubicCurveDraw extends Draw {
         return false;
     }
 	
-//*****************************************************************************
-	
     public Point getP1() {
         return this.getLocation();
     }
-	
-//*****************************************************************************
 	
 	public Point getP2() {
 		Point po = new Point(this.getSize().width, this.getSize().height);
 		return po;
 	}
-	
-//*****************************************************************************
 	
 	public double getLength() {
     	double dx = this.getX2() - this.getX1();
@@ -102,62 +88,42 @@ public class CubicCurveDraw extends Draw {
 		return l;
 	}
 	
-//*****************************************************************************
-	
     public double getX1() {
         return getLocation().x;
     }
-	
-//*****************************************************************************
 	
     public double getY1() {
         return getLocation().y;
     }
 	
-//*****************************************************************************
-	
     public double getX2() {
         return getSize().width;
     }
-	
-//*****************************************************************************
 	
     public double getY2() {
         return getSize().height;
     }
 	
-//*****************************************************************************
-	
 	public double getXCtrl1() {
 		return getControl().x;
 	}
-	
-//*****************************************************************************
 	
 	public double getYCtrl1() {
 		return getControl().y;
 	}
 	
-//*****************************************************************************
-	
 	public double getXCtrl2() {
 		return getControl2().x;
 	}
-	
-//*****************************************************************************
 	
 	public double getYCtrl2() {
 		return getControl2().y;
 	}
 	
-//*****************************************************************************
-	
     @Override
 	public Vector<Object> getShapes() {
         return null;
     }
-	
-//*****************************************************************************
 	
 	@Override
 	public double getAngle() {
@@ -167,8 +133,6 @@ public class CubicCurveDraw extends Draw {
 		theta = Math.atan2(-dy, dx);
 		return theta;
 	}
-    
-//*****************************************************************************
 	
     /**
      * Draws in a given Graphics.
@@ -206,8 +170,6 @@ public class CubicCurveDraw extends Draw {
         
         g2.setColor(currentColor);
     } 
-    
-//*****************************************************************************
 	
     /**
      * Returns the draw bounds in device units.
@@ -216,7 +178,6 @@ public class CubicCurveDraw extends Draw {
      */
     @Override
 	public Rectangle getBounds() {
-        
 		int x1 = this.getLocation().x;
 		int y1 = this.getLocation().y;
 		int cx1 = this.getControl().x;
@@ -225,15 +186,9 @@ public class CubicCurveDraw extends Draw {
 		int cy2 = this.getControl2().y;
 		int x2 = this.getSize().width;
 		int y2 = this.getSize().height;
-        
-//        Rectangle rect = new Rectangle(x1, y1, x2 - x1, y2 - y1);
-//        return rect;
-		
 		CubicCurve2D.Double cc = new CubicCurve2D.Double(x1, y1, cx1, cy1, cx2, cy2, x2, y2);
 		return cc.getBounds();
     }
-    
-//*****************************************************************************
 	
     @Override
 	public boolean contains(Point p) {
@@ -250,6 +205,5 @@ public class CubicCurveDraw extends Draw {
 		CubicCurve2D.Double cubic = new CubicCurve2D.Double(x1, y1, cx1, cy1, cx2, cy2, x2, y2);
         return cubic.intersects(p.x - 5, p.y -5, 10, 10);
     }
-    
-//*****************************************************************************
-}
+
+}//End Of This Class

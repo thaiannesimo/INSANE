@@ -45,11 +45,8 @@ public class CircleShapeDraw extends Draw {
 	private Point center;
 	private Point pStart;
 	
-//  ****************************************************************************
-	
 	/** The default constructor. */
 	public CircleShapeDraw() {}
-	
 	
 	/** This constructor receives three parameters:
 	 * @param c: the center of the circle;
@@ -63,16 +60,11 @@ public class CircleShapeDraw extends Draw {
         this.setRepresents(represents);
     }
 	
-
-//  ****************************************************************************
-	
     /** Returns the center of the circle. */
     public Point getCenter() 
     {
         return this.center;
     }
-	
-//*****************************************************************************
 	
     /** Returns the radius of the circle. */
 	public Point getPStart()
@@ -80,15 +72,11 @@ public class CircleShapeDraw extends Draw {
 		return this.pStart;
 	}
 	
-//  ****************************************************************************
-	
 	/** Returns the shape. */
     @Override
 	public Vector<Object> getShapes() {
         return null;
     }
-	
-//  ****************************************************************************
 	
     /**
      * Draws in a given Graphics.
@@ -125,9 +113,6 @@ public class CircleShapeDraw extends Draw {
         g2.setColor(currentColor);
     } 
     
-
-//  ****************************************************************************
-	
     /**
      * Returns the draw bounds in device units.
      * @return the draw bounds
@@ -144,8 +129,6 @@ public class CircleShapeDraw extends Draw {
 		
     	return rect.getBounds();
     }
-    
-//  ****************************************************************************
 	
     @Override
 	public boolean contains(Point p) 
@@ -168,5 +151,4 @@ public class CircleShapeDraw extends Draw {
         return shape.contains(p);
     }
     
-//  ****************************************************************************
-}
+}//End Of This Class

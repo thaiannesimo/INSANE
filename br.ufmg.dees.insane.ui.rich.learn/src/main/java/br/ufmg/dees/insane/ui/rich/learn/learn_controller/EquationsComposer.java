@@ -63,7 +63,7 @@ public class EquationsComposer implements Composable{
 		    //Equations	DX
 		    if(labels.getStringPointValue(j).equals("Dx")){
 			if(pv.getIntPointValue(j) > 0){
-			    NodalLoadDraw draw = new NodalLoadDraw.FX(node.getPoint(), this.view);
+			    NodalLoadDraw draw = new NodalLoadDraw.FX(node.getPoint(), this.view, node);
 			    draw.setRepresents(node);
 			    draw.setAngle(0);
 			    draw.setLabel(""+pv.getIntPointValue(j));
@@ -80,7 +80,7 @@ public class EquationsComposer implements Composable{
 		    //Equations	DY
 		    if(labels.getStringPointValue(j).equals("Dy")){
 			if (pv.getIntPointValue(j) > 0){
-			    NodalLoadDraw draw = new NodalLoadDraw.FY(node.getPoint(), this.view);
+			    NodalLoadDraw draw = new NodalLoadDraw.FY(node.getPoint(), this.view, node);
 			    draw.setRepresents(node);
 			    draw.setAngle(0);
 			    draw.setLabel(""+pv.getIntPointValue(j));
@@ -97,7 +97,7 @@ public class EquationsComposer implements Composable{
 		    //Equations	DZ
 		    if(labels.getStringPointValue(j).equals("Dz")){
 			if(pv.getIntPointValue(j) > 0){
-			    NodalLoadDraw draw = new NodalLoadDraw.FZ(node.getPoint(), this.view);
+			    NodalLoadDraw draw = new NodalLoadDraw.FZ(node.getPoint(), this.view, node);
 			    draw.setRepresents(node);
 			    draw.setAngle(0);
 			    draw.setLabel(""+pv.getIntPointValue(j));
@@ -114,7 +114,7 @@ public class EquationsComposer implements Composable{
 		    //Equations	RX
 		    if(labels.getStringPointValue(j).equals("Rx")){
 			if(pv.getIntPointValue(j) > 0){
-			    NodalLoadDraw draw = new NodalLoadDraw.MX(node.getPoint(), this.view);
+			    NodalLoadDraw draw = new NodalLoadDraw.MX(node.getPoint(), this.view, node);
 			    draw.setRepresents(node);
 			    draw.setAngle(0);
 			    draw.setLabel(""+pv.getIntPointValue(j));
@@ -131,7 +131,7 @@ public class EquationsComposer implements Composable{
 		    //Equations	RY
 		    if(labels.getStringPointValue(j).equals("Ry")){
 			if(pv.getIntPointValue(j) > 0){
-			    NodalLoadDraw draw = new NodalLoadDraw.MY(node.getPoint(), this.view);
+			    NodalLoadDraw draw = new NodalLoadDraw.MY(node.getPoint(), this.view, node);
 			    draw.setRepresents(node);
 			    draw.setAngle(0);
 			    draw.setLabel(""+pv.getIntPointValue(j));
@@ -148,7 +148,7 @@ public class EquationsComposer implements Composable{
 		    //Equations	RZ
 		    if(labels.getStringPointValue(j).equals("Rz")){
 			if(pv.getIntPointValue(j) > 0){
-			    NodalLoadDraw draw = new NodalLoadDraw.MZ(node.getPoint(), this.view);
+			    NodalLoadDraw draw = new NodalLoadDraw.MZ(node.getPoint(), this.view, node);
 			    draw.setRepresents(node);
 			    draw.setAngle(0);
 			    draw.setLabel(""+pv.getIntPointValue(j));

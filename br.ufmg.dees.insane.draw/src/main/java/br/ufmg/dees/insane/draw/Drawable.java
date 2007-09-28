@@ -41,16 +41,12 @@ import java.awt.Shape;
  */
 public interface Drawable {
 	
-//*****************************************************************************
-	
     /**
      * Draws in a given Graphics.
      *
      * @see   java.awt.Graphics
      */
     public void draw(Graphics2D g);
-	
-//*****************************************************************************
 	
     /**
      * Sets the orientation. The orientation can be HORIZONTAL or
@@ -60,8 +56,6 @@ public interface Drawable {
      */
     public void setOrientation(int orient);
     
-//*****************************************************************************
-	
 	/**
      * Returns the orientation.
      *
@@ -69,16 +63,12 @@ public interface Drawable {
      */
     public int getOrientation();
     
-//*****************************************************************************
-	
 	/**
      * Sets the draw position in device coordinates.
      *
      * @param loc draw position
      */
     public void setLocation(Point loc);
-    
-//*****************************************************************************
 	
 	/**
      * Returns the draw position in device coordinates.
@@ -87,8 +77,6 @@ public interface Drawable {
      */
     public Point getLocation();
     
-//*****************************************************************************
-	
 	/**
      * Sets the draw dimension in divice coordinates
      *
@@ -96,16 +84,12 @@ public interface Drawable {
      */
     public void setSize(Dimension dim);
     
-//*****************************************************************************
-	
 	/**
      * Returns the draw dimension
      *
      * @return The draw dimension
      */
     public Dimension getSize();
-    
-//*****************************************************************************
 	
 	/**
      * Returns the draw bounds in device units.
@@ -114,23 +98,17 @@ public interface Drawable {
      */
     public Rectangle getBounds();
     
-//*****************************************************************************
-	
 	/**
      * Returns the draw bounds in device units.
      *
      * @return the draw bounds
      */
     public Shape getRotatedBounds();
-    
-//*****************************************************************************
 	
 	/**
      * Draws at arbitrary rotation.
      */
     public void setAngle(double theta);
-    
-//*****************************************************************************
 	
 	/**
      * Returns draw angle.
@@ -138,16 +116,12 @@ public interface Drawable {
      * @return The angle of rotation.
      */
     public double getAngle();
-    
-//*****************************************************************************
 	
 	/**
      * Sets the draw scale.
      */
     public void setScale(double scale);
     
-//*****************************************************************************
-	
 	/**
      * Returns the draw scale.
      *
@@ -155,5 +129,4 @@ public interface Drawable {
      */
     public double getScale();
 	
-//*****************************************************************************
-}
+}//Endo Of This Class

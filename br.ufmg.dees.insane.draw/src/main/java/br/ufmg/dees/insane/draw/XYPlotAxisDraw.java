@@ -1,30 +1,23 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
- *
+ * INSANE - Interactive Structural Analysis Environment
+ * 
+ * Copyright (C) 2003-2004 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas
+ * 
+ * Author's email : insane@dees.ufmg.br Author's Website : http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation; either version 2 of the
+ * License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License along with this program; if
+ * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
+ * 
  */
 
 package br.ufmg.dees.insane.draw;
@@ -41,31 +34,23 @@ import java.util.Vector;
 
 /**
  * @author Penna, Samuel & Pitangueira, Roque
- * @since	April 2004
+ * @since	September 2004
  */
 public class XYPlotAxisDraw extends Draw {
-	
-//*****************************************************************************
 	
     public XYPlotAxisDraw(int x1, int y1, int x2, int y2 ) {
         this(new Point(x1, y1), new Point(x2, y2));
     }
 	
-//*****************************************************************************
-	
     public XYPlotAxisDraw(Point p1, Point p2) {
         this(p1, p2, null);
     }
 	
-//*****************************************************************************
-    
     public XYPlotAxisDraw(Point p1, Point p2, Object represents) {
         this.setLocation(p1);
         this.setSize(new Dimension(p2.x, p2.y));
         this.setRepresents(represents);
     }
-	
-//*****************************************************************************
 	
     @Override
 	public boolean equals(Object obj) {
@@ -78,20 +63,14 @@ public class XYPlotAxisDraw extends Draw {
         return false;
     }
 	
-//*****************************************************************************
-	
     public Point getP1() {
         return this.getLocation();
     }
-	
-//*****************************************************************************
 	
     public Point getP2() {
         Point po = new Point(this.getSize().width, this.getSize().height);
         return po;
     }
-	
-//*****************************************************************************
 	
 	public double getLength() {
     	double dx = this.getX2() - this.getX1();
@@ -100,38 +79,26 @@ public class XYPlotAxisDraw extends Draw {
 		return l;
 	}
 	
-//*****************************************************************************
-	
     public double getX1() {
         return getLocation().x;
     }
-	
-//*****************************************************************************
 	
     public double getY1() {
         return getLocation().y;
     }
 	
-//*****************************************************************************
-	
     public double getX2() {
         return getSize().width;
     }
-	
-//*****************************************************************************
 	
     public double getY2() {
         return getSize().height;
     }
 	
-//*****************************************************************************
-	
     @Override
 	public Vector<Object> getShapes() {
         return null;
     }
-	
-//*****************************************************************************
 	
 	@Override
 	public double getAngle() {
@@ -142,9 +109,6 @@ public class XYPlotAxisDraw extends Draw {
 		return theta;
 	}
     
-	
-//*****************************************************************************
-	
     /**
      * Draws in a given Graphics.
      * @see   java.awt.Graphics
@@ -180,8 +144,6 @@ public class XYPlotAxisDraw extends Draw {
         }
         g2.setColor(currentColor);
     } 
-    
-//*****************************************************************************
 	
     /**
      * Returns the draw bounds in device units.
@@ -199,8 +161,6 @@ public class XYPlotAxisDraw extends Draw {
         
         return rect;
     }
-    
-//*****************************************************************************
 	
     @Override
 	public boolean contains(Point p) {
@@ -214,5 +174,4 @@ public class XYPlotAxisDraw extends Draw {
         return line.intersects(p.x - 3, p.y -3, 6, 6);
     }
 	
-//*****************************************************************************
-}
+}//End of This Class

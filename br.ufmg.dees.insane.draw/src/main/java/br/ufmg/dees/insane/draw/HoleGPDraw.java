@@ -44,8 +44,6 @@ public class HoleGPDraw extends Draw{
 	
 	private GeneralPath faceGenPath;
 	private int loopNumber;
-    
-//  ****************************************************************************	
 	
 	public HoleGPDraw(Object represents, GeneralPath faceGenPath, int loopNumber) 
 	{
@@ -54,16 +52,11 @@ public class HoleGPDraw extends Draw{
 		this.setRepresents(represents);
 	}
 	
-
-//  *****************************************************************************
-	
     @Override
 	public Vector<Object> getShapes() 
     {
         return null;
     }
-    
-//  *****************************************************************************
 	
     /**
      * Draws in a given Graphics.
@@ -81,8 +74,6 @@ public class HoleGPDraw extends Draw{
 			g2.fill(shape);
 		}
     } 
-    
-//	****************************************************************************
 	
 	/** Verify if the area contains a point. */
 	@Override
@@ -91,8 +82,6 @@ public class HoleGPDraw extends Draw{
 		Point2D p2d = new Point2D.Double(p.getX(), p.getY());
 		return this.faceGenPath.contains(p2d);
 	}	
-    
-//  ****************************************************************************
 	
     /** Returns the draw bounds in device units. */
     @Override
@@ -100,14 +89,10 @@ public class HoleGPDraw extends Draw{
     {
         return null;
     }
-	
-//  ****************************************************************************
 	/**
 	 * @return the loopNumber
 	 */
 	public int getLoopNumber() {
 		return loopNumber;
 	}
-
-//*****************************************************************************
-}
+}//End Of This Class

@@ -39,8 +39,6 @@ import java.awt.Rectangle;
  */
 public interface Selectable {
 	
-//*****************************************************************************
-	
   /**
    * Sets the selected property.
    * 
@@ -48,16 +46,12 @@ public interface Selectable {
    */
   public void setSelected(boolean sel);
   
-//*****************************************************************************
-  
   /**
    * Returns true if the object's selected property is set.
    * 
    * @return true if selected, false if not.
    */
   public boolean isSelected();
-  
-//*****************************************************************************
   
   /**
    * Gets the bounding rectangle in device
@@ -67,16 +61,12 @@ public interface Selectable {
    */
   public Rectangle getBounds();
   
-//*****************************************************************************
-  
   /**
    * Returns true if the current state is selectable.
    *
    * @return true if selectable
    */
   public boolean isSelectable();
-  
-//*****************************************************************************
   
   /**
    * Set the Selectable property.
@@ -85,5 +75,4 @@ public interface Selectable {
    */
   public void setSelectable(boolean select);
   
-//*****************************************************************************
-}
+}//End Of This Class

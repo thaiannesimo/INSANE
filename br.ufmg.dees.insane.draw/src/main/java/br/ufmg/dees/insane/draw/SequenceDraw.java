@@ -1,30 +1,23 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
- *
+ * INSANE - Interactive Structural Analysis Environment
+ * 
+ * Copyright (C) 2003-2004 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas
+ * 
+ * Author's email : insane@dees.ufmg.br Author's Website : http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation; either version 2 of the
+ * License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License along with this program; if
+ * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
+ * 
  */
 
 package br.ufmg.dees.insane.draw;
@@ -35,16 +28,14 @@ import java.awt.geom.GeneralPath;
 import java.util.Vector;
 
 /**
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since	July 2004
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since September 2004
  */
 public class SequenceDraw extends Draw {
 	
 	private double factor;
 	private double[] x;
 	private double[] y;
-	
-//*****************************************************************************
 	
     public SequenceDraw(int n, double[] x, double[] y) {
 		this.x = new double[n];
@@ -59,39 +50,27 @@ public class SequenceDraw extends Draw {
 		this(n,x,y);
 		this.setRepresents(represents);
     }
-    
-//*****************************************************************************
 	
     public SequenceDraw() {
     }
-	
-//*****************************************************************************
 	
 	public void setFactor(double a) {
 		this.factor = a;
 	}
 	
-//*****************************************************************************
-	
 	public double getFactor() {
 		return factor;
 	}
-	
-//*****************************************************************************
 	
     @Override
 	public boolean equals(Object obj) {
         return false;
     }
 	
-//*****************************************************************************
-	
     @Override
 	public Vector<Object> getShapes() {
         return null;
     }
-	
-//*****************************************************************************
 	
     /**
      * Draws in a given Graphics.
@@ -100,7 +79,6 @@ public class SequenceDraw extends Draw {
      */
     @Override
 	public void draw(Graphics2D g2) {
-        
 		//int x1 = this.getLocation().x;
         //int y1 = this.getLocation().y;
 		//double scale = this.getScale();
@@ -122,8 +100,6 @@ public class SequenceDraw extends Draw {
 		}
 		g2.draw(gp);
     } 
-    
-//*****************************************************************************
 	
     /**
      * Returns the draw bounds in device units.
@@ -143,5 +119,4 @@ public class SequenceDraw extends Draw {
         return rect;
     }
     
-//*****************************************************************************
-}
+}//End Of This Class

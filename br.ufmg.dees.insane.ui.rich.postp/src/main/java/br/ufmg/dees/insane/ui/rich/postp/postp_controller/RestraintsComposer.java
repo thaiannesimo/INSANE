@@ -115,42 +115,42 @@ public class RestraintsComposer implements Composable{
 
             // Restraints DX
             if(Rdx){
-                Draw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view);
+                Draw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }
 
             // Restraints DY
             if(Rdy){
-                Draw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view);
+                Draw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }
 
             // Restraints DZ
             if(Rdz){
-                Draw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view);
+                Draw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }
 
             // Restraint RX
             if(Rrx){
-                Draw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view);
+                Draw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }
 
             // Restraint RY
             if(Rry){
-                Draw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view);
+                Draw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }
 
             // Restraint RZ
             if(Rrz){
-                Draw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view);
+                Draw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }
@@ -199,42 +199,42 @@ public class RestraintsComposer implements Composable{
 
             // Restraints DX
             if(Rdx){
-                Draw draw = new RestraintsDraw.DX(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new RestraintsDraw.DX(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }
 
             // Restraints DY
             if(Rdy){
-                Draw draw = new RestraintsDraw.DY(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new RestraintsDraw.DY(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }
 
             // Restraints DZ
             if(Rdz){
-                Draw draw = new RestraintsDraw.DZ(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new RestraintsDraw.DZ(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }
 
             // Restraint RX
             if(Rrx){
-                Draw draw = new RestraintsDraw.RX(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new RestraintsDraw.RX(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }
 
             // Restraint RY
             if(Rry){
-                Draw draw = new RestraintsDraw.RY(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new RestraintsDraw.RY(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }
 
             // Restraint RZ
             if(Rrz){
-                Draw draw = new RestraintsDraw.RZ(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new RestraintsDraw.RZ(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 restraintsDraw.add(draw);
             }

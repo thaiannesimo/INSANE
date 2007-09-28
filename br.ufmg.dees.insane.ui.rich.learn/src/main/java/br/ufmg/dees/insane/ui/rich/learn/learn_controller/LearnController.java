@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.draw.GaussPointDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
@@ -198,9 +197,9 @@ public class LearnController extends Controller{
 		ArrayList<Object> gaussSelection = new ArrayList<Object>();
 		for(int count = 0; count < selections.size(); count++) 
 		{
-			if (selections.get(count) instanceof GaussPointDraw){
-				gaussSelection.add(selections.get(count));
-			}
+//			if (selections.get(count) instanceof GaussPointDraw){
+//				gaussSelection.add(selections.get(count));
+//			}
 		}
 		return gaussSelection;
 	}

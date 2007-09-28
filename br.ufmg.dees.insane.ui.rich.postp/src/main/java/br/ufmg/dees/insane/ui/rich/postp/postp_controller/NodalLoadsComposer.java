@@ -124,7 +124,7 @@ public class NodalLoadsComposer implements Composable{
             }
 
             if(nLFx){
-                Draw draw = new NodalLoadDraw.FX(vertex.getCoords(), this.view);
+                Draw draw = new NodalLoadDraw.FX(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dx")) > 0){
                     draw.setAngle(0);
@@ -140,7 +140,7 @@ public class NodalLoadsComposer implements Composable{
             }
 
             if(nLFy){
-                Draw draw = new NodalLoadDraw.FY(vertex.getCoords(), this.view);
+                Draw draw = new NodalLoadDraw.FY(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dy")) > 0){
                     draw.setAngle(0);
@@ -155,7 +155,7 @@ public class NodalLoadsComposer implements Composable{
             }
 
             if(nLFz){
-                Draw draw = new NodalLoadDraw.FZ(vertex.getCoords(), this.view);
+                Draw draw = new NodalLoadDraw.FZ(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dz")) > 0){
                     draw.setAngle(0);
@@ -170,7 +170,7 @@ public class NodalLoadsComposer implements Composable{
             }
 
             if(nLMx){
-                Draw draw = new NodalLoadDraw.MX(vertex.getCoords(), this.view);
+                Draw draw = new NodalLoadDraw.MX(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Rx")) > 0){
                     draw.setAngle(0);
@@ -181,7 +181,7 @@ public class NodalLoadsComposer implements Composable{
             }
 
             if(nLMy){
-                Draw draw = new NodalLoadDraw.MY(vertex.getCoords(), this.view);
+                Draw draw = new NodalLoadDraw.MY(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Ry")) > 0){
                     draw.setAngle(0);
@@ -192,7 +192,7 @@ public class NodalLoadsComposer implements Composable{
             }
 
             if(nLMz){
-                Draw draw = new NodalLoadDraw.MZ(vertex.getCoords(), this.view);
+                Draw draw = new NodalLoadDraw.MZ(vertex.getCoords(), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Rz")) > 0){
                     draw.setAngle(0);
@@ -255,7 +255,7 @@ public class NodalLoadsComposer implements Composable{
             double zv = vertex.getCoords().z + ((Double)vertex.getValue((String)meshViewState.getZKey())).doubleValue() * meshViewState.getZScale();
 
             if(nLFx){
-                Draw draw = new NodalLoadDraw.FX(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new NodalLoadDraw.FX(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dx")) > 0){
                     draw.setAngle(0);
@@ -266,7 +266,7 @@ public class NodalLoadsComposer implements Composable{
             }
 
             if(nLFy){
-                Draw draw = new NodalLoadDraw.FY(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new NodalLoadDraw.FY(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dy")) > 0){
                     draw.setAngle(0);
@@ -277,7 +277,7 @@ public class NodalLoadsComposer implements Composable{
             }
 
             if(nLFz){
-                Draw draw = new NodalLoadDraw.FZ(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new NodalLoadDraw.FZ(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dz")) > 0){
                     draw.setAngle(0);
@@ -288,7 +288,7 @@ public class NodalLoadsComposer implements Composable{
             }
 
             if(nLMx){
-                Draw draw = new NodalLoadDraw.MX(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new NodalLoadDraw.MX(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Rx")) > 0){
                     draw.setAngle(0);
@@ -299,7 +299,7 @@ public class NodalLoadsComposer implements Composable{
             }
 
             if(nLMy){
-                Draw draw = new NodalLoadDraw.MY(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new NodalLoadDraw.MY(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Ry")) > 0){
                     draw.setAngle(0);
@@ -310,7 +310,7 @@ public class NodalLoadsComposer implements Composable{
             }
 
             if(nLMz){
-                Draw draw = new NodalLoadDraw.MZ(new IPoint3d(xv, yv, zv), this.view);
+                Draw draw = new NodalLoadDraw.MZ(new IPoint3d(xv, yv, zv), this.view, vertex);
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Rz")) > 0){
                     draw.setAngle(0);

@@ -44,7 +44,7 @@ import javax.swing.JComponent;
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004
  */
-public class ImageDA extends JComponent {
+public class ImageDA extends JComponent{
 
     /**
      * Comment for <code>serialVersionUID</code>
@@ -57,14 +57,14 @@ public class ImageDA extends JComponent {
     // *****************************************************************************
 
     /** The constructor method getting URL */
-    public ImageDA(URL url) {
+    public ImageDA(URL url){
         image = Toolkit.getDefaultToolkit().getImage(url);
     }
 
     // *****************************************************************************
 
     /** The constructor method getting a string */
-    public ImageDA(String s) {
+    public ImageDA(String s){
         image = Toolkit.getDefaultToolkit().getImage(s);
     }
 
@@ -77,7 +77,7 @@ public class ImageDA extends JComponent {
      *            the graphic element.
      */
     @Override
-	public void paintComponent(Graphics g) {
+    public void paintComponent(Graphics g){
         Rectangle me = new Rectangle();
         me = this.getBounds();
         Rectangle img = new Rectangle();
@@ -85,8 +85,7 @@ public class ImageDA extends JComponent {
         img.height = image.getHeight(this);
         g.setColor(Color.white);
         g.fillRect(me.x - 4, me.y - 4, me.width + 8, me.height + 8);
-        g.drawImage(image, me.width / 2 - img.width / 2, me.height / 2
-                - img.height / 2, this);
+        g.drawImage(image, me.width / 2 - img.width / 2, me.height / 2 - img.height / 2, this);
     }
 
     // *****************************************************************************
