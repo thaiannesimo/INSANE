@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -686,5 +687,71 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public PointValues getElementValues(String key) {
 		return (PointValues)elementValues.get(key);
+	}
+	
+	/** Returns the given point in natural coordinates.
+	 * @param cartCoord The cartesian coordinates of the point.
+	 * @return natCoord The natural coordinates of the point.
+	 */
+	public IPoint3d getNaturalCoords(IPoint3d cartCoord){
+		
+		IMatrix nodalCoord = this.getCartesianNodalCoordsMatrix();
+		double[] nc = new double[3];
+		IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(nc, nodalCoord);
+		
+		IVector cartCoordVector = new IVector(derivedShapeFunction.getNumRow());
+		for(int i = 0; i<derivedShapeFunction.getNumRow(); i++){
+			cartCoordVector.setElement(i, cartCoord.getCoords()[i]);
+		}
+		
+		IVector delta_rst = new IVector(derivedShapeFunction.getNumRow());
+		delta_rst.zero();
+		
+		IVector natCoord = new IVector(derivedShapeFunction.getNumRow());
+		natCoord.zero();
+		
+		double TOL = 0.000001;
+		for(int j = 0; j < 100; j++ ) { 
+			derivedShapeFunction = shape.getDerivedShapeFunction(natCoord.toDoubleArray(), nodalCoord);
+			derivedShapeFunction.mul(nodalCoord);
+			IMatrix jacobian = derivedShapeFunction;
+			double detJacobian = jacobian.determinantLU();
+			IMatrix invJacobian = jacobian.inverse();
+			if (detJacobian == 0.0){
+				delta_rst = new IVector(derivedShapeFunction.getNumRow());
+				delta_rst.zero();
+			} else {
+				IVector xyAaux = this.getCartesianPointCoords(natCoord.toDoubleArray());
+				xyAaux.setSize(derivedShapeFunction.getNumRow());
+				cartCoordVector.sub(xyAaux);
+				IVector delta = cartCoordVector;
+				double norm2 = delta.norm();
+				invJacobian.transpose();
+				delta_rst = invJacobian.mul(delta);
+				natCoord.add(delta_rst);
+				double wa = 0.0;
+				double wb = 0.0;
+				
+				for(int i = 0; i < derivedShapeFunction.getNumRow(); i++){
+					wa += Math.abs(delta_rst.getElement(i));
+					wb += Math.abs(natCoord.getElement(i));
+				}
+				double RelErr = wa / wb;
+				double FnZero  = Math.sqrt( norm2 );
+
+				if ((RelErr < TOL) || (FnZero < TOL)) {
+					break;
+				}
+			}
+		}
+			
+		for(int i = 0; i < derivedShapeFunction.getNumRow(); i++){
+			if ( Math.abs( natCoord.getElement(i) ) < TOL  &&  natCoord.getElement(i) != 0.0 )
+				natCoord.setElement(i, 0.0);
+		}
+		
+		natCoord.setSize(3);
+
+		return (new IPoint3d(natCoord.getElement(0),natCoord.getElement(1),natCoord.getElement(2))) ;
 	}
 }

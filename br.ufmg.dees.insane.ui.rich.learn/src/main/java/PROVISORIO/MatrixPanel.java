@@ -46,19 +46,20 @@ public final class MatrixPanel {
 
 	/**
 	 * Constructor method.
-	 *
-	 * @param title   a dialog title.
-	 * @see javax.swing
+	 * @param cells   The cells with data to create a matrix panel.
 	 */
 	public MatrixPanel(Component[][] cells) {
 		this.cells = cells;
-		}//End of OutputTableDialog
+		}
 
 	
+	/**
+	 * @return matrixPanel The matrix panel with data.
+	 */
 	public JPanel getMatrixPanel( ) {
 		
-		JPanel tablePane = new JPanel();
-		tablePane.setLayout(new GridBagLayout());
+		JPanel matrixPanel = new JPanel();
+		matrixPanel.setLayout(new GridBagLayout());
 		
 		GridBagConstraints cons = new GridBagConstraints();    
 		cons.fill = GridBagConstraints.NONE;
@@ -68,7 +69,7 @@ public final class MatrixPanel {
 				cons.gridy = i+1;   
 		        cons.gridx = j+1;  
 				cells[i][j].setPreferredSize(new Dimension(110,25));
-				tablePane.add(cells[i][j], cons);
+				matrixPanel.add(cells[i][j], cons);
 			}
 		}
 		
@@ -82,10 +83,10 @@ public final class MatrixPanel {
 			ImageIcon tmpImgDireitaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ColcheteDireita.png"));
 			imgDireita = new ImageIcon(tmpImgDireitaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
 		} else {
-			ImageIcon tmpImgEsquerdaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveEsquerda.png"));
+			ImageIcon tmpImgEsquerdaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveEsquerda.gif"));
 			imgEsquerda = new ImageIcon(tmpImgEsquerdaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
 			
-			ImageIcon tmpImgDireitaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveDireita.png"));
+			ImageIcon tmpImgDireitaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveDireita.gif"));
 			imgDireita = new ImageIcon(tmpImgDireitaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
 		}
 		
@@ -93,14 +94,14 @@ public final class MatrixPanel {
 		cons.gridheight = GridBagConstraints.REMAINDER;
 		cons.gridx = 0;
 		cons.gridy = 0;
-		tablePane.add(new JLabel(imgEsquerda), cons);
+		matrixPanel.add(new JLabel(imgEsquerda), cons);
 	        
 		cons.gridx = cells[0].length+1;
 		cons.gridy = 0;
-		tablePane.add(new JLabel(imgDireita), cons);
+		matrixPanel.add(new JLabel(imgDireita), cons);
 		
-		return tablePane;
-	} //End of addOutputTable
+		return matrixPanel;
+	}
     
     /**
      * @return Returns the cells.
@@ -115,5 +116,4 @@ public final class MatrixPanel {
     public void setCells(Component[][] cells) {
         this.cells = cells;
     }
-    
 }// End of class
