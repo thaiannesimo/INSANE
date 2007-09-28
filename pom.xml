@@ -175,7 +175,7 @@
     <repository>
     <id>agilejava</id>
     <name>AgileJava</name>
-    <url>http://agilejava.com/maven/</url>
+    <url>http://agilejava.com/maven</url>
   </repository>
   </repositories>
 

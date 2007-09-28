@@ -341,7 +341,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 		//Setting the value of factor = (rho*A*L/420)
 		double factor = rho * a * l / 420;
 		
-		//Setting the initial value of the upper triangular matrix
+		//Setting the initial value of the lower triangular matrix
 		mat.setElement(0, 0, 140);
 		
 		mat.setElement(1, 1, 156);
@@ -368,25 +368,25 @@ public class SpaceFrame extends FrameElmAnalysis {
 		mat.setElement(9, 3, 70*rg);
 		mat.setElement(9, 9, 140*rg);
 		
-		mat.setElement(10, 2, -13*l);
+		mat.setElement(10, 2, 13*l);
 		mat.setElement(10, 4, -3*l*l);
 		mat.setElement(10, 8, 22*l);
 		mat.setElement(10, 10, 4*l*l);
 		
 		mat.setElement(11, 1, -13*l);
 		mat.setElement(11, 5, -3*l*l);
-		mat.setElement(11, 7, 22*l);
+		mat.setElement(11, 7, -22*l);
 		mat.setElement(11, 11, 4*l*l);
 		
 		//Multiplying the matrix by the factor
 		for (int i=0; i<12; i++)
-			for (int j=i; j<12; j++)
+			for (int j=0; j<=i; j++)
 				mat.setElement(i, j, factor*mat.getElement(i, j));
 		
-		//Setting the value of the lower triangular part of the matrix (symmetry)
+		//Setting the value of the upper triangular part of the matrix (symmetry)
 		for (int i=0; i<12; i++)
 			for (int j=0; j<i; j++)
-				mat.setElement(i, j, mat.getElement(j, i));
+				mat.setElement(j, i, mat.getElement(i, j));
 		
 		return (mat);
 	}
@@ -406,7 +406,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 		//Setting the value of factor = (damp*A*L/420)
 		double factor = damp * a * l / 420;
 		
-		//Setting the initial value of the upper triangular matrix
+		//Setting the initial value of the lower triangular matrix
 		mat.setElement(0, 0, 140);
 		
 		mat.setElement(1, 1, 156);
@@ -433,25 +433,25 @@ public class SpaceFrame extends FrameElmAnalysis {
 		mat.setElement(9, 3, 70*rg);
 		mat.setElement(9, 9, 140*rg);
 		
-		mat.setElement(10, 2, -13*l);
+		mat.setElement(10, 2, 13*l);
 		mat.setElement(10, 4, -3*l*l);
 		mat.setElement(10, 8, 22*l);
 		mat.setElement(10, 10, 4*l*l);
 		
 		mat.setElement(11, 1, -13*l);
 		mat.setElement(11, 5, -3*l*l);
-		mat.setElement(11, 7, 22*l);
+		mat.setElement(11, 7, -22*l);
 		mat.setElement(11, 11, 4*l*l);
 		
 		//Multiplying the matrix by the factor
 		for (int i=0; i<12; i++)
-			for (int j=i; j<12; j++)
+			for (int j=0; j<=i; j++)
 				mat.setElement(i, j, factor*mat.getElement(i, j));
 		
-		//Setting the value of the lower triangular part of the matrix (symmetry)
+		//Setting the value of the upper triangular part of the matrix (symmetry)
 		for (int i=0; i<12; i++)
 			for (int j=0; j<i; j++)
-				mat.setElement(i, j, mat.getElement(j, i));
+				mat.setElement(j, i, mat.getElement(i, j));
 		
 		return (mat);
 	}

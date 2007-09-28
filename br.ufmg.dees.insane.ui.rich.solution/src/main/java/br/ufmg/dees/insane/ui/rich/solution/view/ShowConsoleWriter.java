@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2004
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  *
  * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.dees.ufmg.br/insane
+ * Author's Website :   http://www.insane.dees.ufmg.br
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -25,22 +25,22 @@
  * 1307, USA.
  *
  */
-
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
 import javax.swing.JFrame;
 
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
+import br.ufmg.dees.insane.solution.ModalVibration;
 
 /**
  * This Class starts the console writer in case of non-synchronized process
- * @author Penna, S. S., Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since 14/12/2006
  */
 public class ShowConsoleWriter implements Runnable{
-	private PersistenceAsXML p;
-	private JFrame parent;
+	private final PersistenceAsXML p;
+	private final JFrame parent;
 	private InsaneStepConsoleWriter console;
 
 	public ShowConsoleWriter(JFrame parent, PersistenceAsXML p){
@@ -51,13 +51,12 @@ public class ShowConsoleWriter implements Runnable{
 
 	public void run() {
 		try{
-			//Thread.sleep(100);
 			console.setLocationRelativeTo(parent);
 			console.validate();
 			console.setVisible(true);
-			if(this.p.getSolution() instanceof EquilibriumPath){
+			if((this.p.getSolution() instanceof EquilibriumPath) || (this.p.getSolution() instanceof ModalVibration)){
 				this.p.getSolution().addObserver(console);
-			}else{
+			} else {
 				this.p.getModel().addObserver(console);
 			}
 			console.toFront();
@@ -75,4 +74,4 @@ public class ShowConsoleWriter implements Runnable{
 		this.console = console;
 	}
 
-}//*************************** end class *************************
+}

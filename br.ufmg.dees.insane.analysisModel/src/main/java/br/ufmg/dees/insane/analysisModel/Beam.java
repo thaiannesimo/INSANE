@@ -197,7 +197,7 @@ public class Beam extends FrameElmAnalysis {
 		//Setting the value of factor = (rho*A*L/420)
 		double factor = rho * a * l / 420;
 		
-		//Setting the initial value of the upper triangular matrix
+		//Setting the initial value of the lower triangular matrix
 		mat.setElement(0, 0, 156);
 		
 		mat.setElement(1, 0, 22*l);
@@ -214,13 +214,13 @@ public class Beam extends FrameElmAnalysis {
 		
 		//Multiplying the matrix by the factor
 		for (int i=0; i<4; i++)
-			for (int j=i; j<4; j++)
+			for (int j=0; j<=i; j++)
 				mat.setElement(i, j, factor*mat.getElement(i, j));
 		
-		//Setting the value of the lower triangular part of the matrix (symmetry)
+		//Setting the value of the upper triangular part of the matrix (symmetry)
 		for (int i=0; i<4; i++)
 			for (int j=0; j<i; j++)
-				mat.setElement(i, j, mat.getElement(j, i));
+				mat.setElement(j, i, mat.getElement(i, j));
 		
 		return (mat);
 	}
@@ -237,7 +237,7 @@ public class Beam extends FrameElmAnalysis {
 		//Setting the value of factor = (damp*A*L/420)
 		double factor = damp * a * l / 420;
 		
-		//Setting the initial value of the upper triangular matrix
+		//Setting the initial value of the lower triangular matrix
 		mat.setElement(0, 0, 156);
 		
 		mat.setElement(1, 0, 22*l);
@@ -254,13 +254,13 @@ public class Beam extends FrameElmAnalysis {
 		
 		//Multiplying the matrix by the factor
 		for (int i=0; i<4; i++)
-			for (int j=i; j<4; j++)
+			for (int j=0; j<=i; j++)
 				mat.setElement(i, j, factor*mat.getElement(i, j));
 		
-		//Setting the value of the lower triangular part of the matrix (symmetry)
+		//Setting the value of the upper triangular part of the matrix (symmetry)
 		for (int i=0; i<4; i++)
 			for (int j=0; j<i; j++)
-				mat.setElement(i, j, mat.getElement(j, i));
+				mat.setElement(j, i, mat.getElement(i, j));
 		
 		return (mat);
 	}

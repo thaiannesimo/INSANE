@@ -47,8 +47,14 @@ public class ModalVibration extends Observable implements Solution, Observer, Se
 	private String label;
 	private IModal modalSolver;
 	
+	/**The current mode.*/
+	private int currentMode;
+	
 	/**The number of natural frequencies.*/
 	private int numberOfModes;
+	
+	/**The precision of this solution.*/
+	private double precision;
 	
 	/**The natural frequencies.*/
 	private IVector naturalFrequencies;
@@ -57,16 +63,29 @@ public class ModalVibration extends Observable implements Solution, Observer, Se
 	private IMatrix naturalVibrationModes;
 	
 	@Override
-	public void addObserver(Observer arg0) {
-	}
-
-	@Override
 	public void execute() throws Exception {
-		modalSolver.setModalProblem(assembler.getCuu(), assembler.getAuu());
+		IMatrix cuu = assembler.getCuu();
+		IMatrix auu = assembler.getAuu();
+		modalSolver.setModalProblem(cuu, auu);
+		modalSolver.setNumOfModes(numberOfModes);
+		modalSolver.setPrecision(precision);
 		modalSolver.modalSolver();
 		naturalFrequencies = new IVector(modalSolver.getEigenValues());
+		for (int i=0; i<numberOfModes; i++) {
+			naturalFrequencies.setElement(i, Math.sqrt(naturalFrequencies.getElement(i)));
+		}
 		naturalVibrationModes = modalSolver.getEigenVectors();
-		numberOfModes = modalSolver.getNumOfModes();
+		
+		//Setting mode displacements to each degree of freedom
+		//and persisting it in many files
+		for (int i=0; i<numberOfModes; i++) {
+			currentMode++;
+			assembler.setXu(naturalVibrationModes.getColumn(i));
+			assembler.update();
+			this.hasChanged();
+			this.setChanged();
+			this.notifyObservers(this);
+		}
 	}
 
 	@Override
@@ -138,19 +157,47 @@ public class ModalVibration extends Observable implements Solution, Observer, Se
 	public int getNumberOfModes() {
 		return numberOfModes;
 	}
-
+	
 	/**
 	 * @param numberOfModes the numberOfModes to set
 	 */
 	public void setNumberOfModes(int numberOfModes) {
 		this.numberOfModes = numberOfModes;
 	}
-
+	
 	@Override
 	public void update(Observable o, Object arg) {
 		this.hasChanged();
 		this.setChanged();
 		this.notifyObservers(this);
+	}
+
+	/**
+	 * @return the precision
+	 */
+	public double getPrecision() {
+		return precision;
+	}
+
+	/**
+	 * @param precision the precision to set
+	 */
+	public void setPrecision(double precision) {
+		this.precision = precision;
+	}
+
+	/**
+	 * @return the currentMode
+	 */
+	public int getCurrentMode() {
+		return currentMode;
+	}
+
+	/**
+	 * @param currentMode the currentMode to set
+	 */
+	public void setCurrentMode(int currentMode) {
+		this.currentMode = currentMode;
 	}
 
 }

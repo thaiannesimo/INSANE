@@ -37,6 +37,7 @@ import java.util.Observer;
 
 import br.ufmg.dees.insane.model.femModel.Model;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
+import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
 
@@ -92,9 +93,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 		solution = s;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.persistence.Persistence#fillInsaneFromFile(java.lang.String)
-	 */
+	@Override
 	public void fillInsaneFromFile(String file) {
 		try{
 			FileInputStream fin = new FileInputStream(file);
@@ -115,7 +114,6 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			}
 			stepModel = new StepModel(this.getModel(),loadFactor);
 			stepModel.setStepLabel(stepLabel);
-
 		}
 		catch (IOException e) {
 			e.printStackTrace();
@@ -125,9 +123,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 		}
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.persistence.Persistence#fillFileFromModel()
-	 */
+	@Override
 	public void fillFileFromModel() {
 		try{
 			FileOutputStream serialStream = new FileOutputStream(fileName);
@@ -150,24 +146,18 @@ public class PersistenceAsInsane implements Persistence, Observer {
 
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see java.util.Observer#update(java.util.Observable, java.lang.Object)
-	 */
+	@Override
 	public void update(Observable o, Object arg) {
 		if(path.equals("")){
 			File newdir0 = new File("RESULTS");
 			if (newdir0.mkdir());
 			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + solution.getLabel());
 			if (newdir1.mkdir());
-			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
-			if (newdir.mkdir());
 
 			if (solution instanceof EquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				fileName = newdir.getAbsolutePath()
+				fileName = newdir1.getAbsolutePath()
 				+ File.separator + solution.getLabel()
 				+ "-STEP-"
 				+ fmt.format(((EquilibriumPath) solution).getStep()
@@ -177,10 +167,18 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			if (solution instanceof SteadyState) {
 				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
 				if (newdir2.mkdir());
-				fileName = newdir.getAbsolutePath()
+				fileName = newdir1.getAbsolutePath()
 				+ File.separator + solution.getLabel()
 				+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
 				q++;
+			}
+
+			if (solution instanceof ModalVibration) {
+				DecimalFormat fmt = new DecimalFormat();
+				fmt.applyPattern("000");
+				fileName = newdir1.getAbsolutePath()
+				+ File.separator + simpleName + "-MODE-"
+				+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
 			}
 
 			this.fillFileFromModel();
@@ -213,12 +211,18 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			}
 
 			if (solution instanceof SteadyState) {
-				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
-				if (newdir2.mkdir());
 				fileName = newdir.getAbsolutePath()
 				+ File.separator + simpleName
 				+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
 				q++;
+			}
+
+			if (solution instanceof ModalVibration) {
+				DecimalFormat fmt = new DecimalFormat();
+				fmt.applyPattern("000");
+				fileName = newdir.getAbsolutePath()
+				+ File.separator + simpleName + "-MODE-"
+				+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
 			}
 
 			this.fillFileFromModel();

@@ -552,7 +552,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	public void update() throws Exception{
 		this.setChanged();
 		this.hasChanged();
-		this.notifyObservers();
+		this.notifyObservers(this);
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element elm = elements.next();
