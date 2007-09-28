@@ -27,9 +27,7 @@ package br.ufmg.dees.insane.materialMedia.materialPoint;
 
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
-import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -130,35 +128,12 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
     	
     }
     
-    /** Returns the volumetric projection vector.
-     * @return The volumetric projection vector.
-     */
-    public IVector getV(){
-    	IVector V = new IVector(6);
-    	V.setElement(0,1.0/3.0); //s11
-    	V.setElement(1,1.0/3.0); //s22
-    	V.setElement(2,1.0/3.0); //s33
-    	return V;
-    }
     
-    /** Returns the deviatoric projection vector.
-     * @return The deviatoric projection vector.
-     */
-    public IVector getD(){
-    	IVector D = new IVector(6);
-    	D.setElement(0, this.n1 * this.n1 - 1.0/3.0); //s11
-    	D.setElement(1, this.n2 * this.n2 - 1.0/3.0); //s22
-    	D.setElement(2, this.n3 * this.n3 - 1.0/3.0); //s33
-    	D.setElement(3, this.n1 * this.n2); //s12
-    	D.setElement(4, this.n1 * this.n3); //s13
-    	D.setElement(5, this.n2 * this.n3); //s23
-    	return D;
-    }
     
     /** Returns the result of multiplying the tangential projection tensor with stress vector.
      * @return The result of multiplying the tangential projection tensor with stress vector.
      */
-    public IMatrix getTmulStress(IVector s, AnalysisModel am, Material mat){
+    public IMatrix getTmulStress(IVector s){
     	IMatrix TmulStress = new IMatrix(3,3);         	
     	TmulStress.setElement(0, 0, (this.n1 - this.n1 * this.n1 * this.n1)* s.getElement(0) + (-this.n1 * this.n2 * this.n1)* s.getElement(1) + (-this.n1 * this.n3 * this.n1)* s.getElement(2));
     	TmulStress.setElement(1, 0, (-this.n2 * this.n1 * this.n1)* s.getElement(0) + (this.n1 - this.n2 * this.n2 * this.n1)* s.getElement(1) + (-this.n2 * this.n3 * this.n1)* s.getElement(2));

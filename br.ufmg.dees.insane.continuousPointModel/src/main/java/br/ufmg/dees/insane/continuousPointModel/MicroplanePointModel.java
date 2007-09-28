@@ -50,14 +50,7 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
     public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-        IMatrix le = new IMatrix(3,4);
-        le.setZero();
-        le.setElement(0,0,1.0);
-        le.setElement(0,2,c.getElement(2,0));
-        le.setElement(0,3,-c.getElement(1,0));
-        le.setElement(1,1,-c.getElement(2,0));
-        le.setElement(2,1,c.getElement(1,0));
-        return le;
+       return null;
     }
 
     /* (non-Javadoc)
@@ -65,14 +58,7 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
      */
     public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
             IMatrix u) {
-        IMatrix le = new IMatrix(3,4);
-        le.setZero();
-        le.setElement(0,0,1.0);
-        le.setElement(0,2,c.getElement(2,0));
-        le.setElement(0,3,-c.getElement(1,0));
-        le.setElement(1,1,-c.getElement(2,0));
-        le.setElement(2,1,c.getElement(1,0));
-        return le;
+       return null;
     }
     
     /* (non-Javadoc)
@@ -267,5 +253,43 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
 		}
 		return al;
 	}
+	/** Returns the volumetric projection vector.
+     * @return The volumetric projection vector.
+     */
+	 public IVector getVolInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		 	IVector V = new IVector(6);
+		 	V.setElement(0,1.0/3.0); //s11
+	    	V.setElement(1,1.0/3.0); //s22
+	    	V.setElement(2,1.0/3.0); //s33
+	        return V;
+	    }
+	 /** Returns the deviatoric projection vector.
+	     * @return The deviatoric projection vector.
+	     */
+	 public IVector getDevInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix normal) {
+		 	IVector D = new IVector(6);
+		 	D.setElement(0, normal.getElement(0,0) * normal.getElement(0,0) - 1.0/3.0); //s11
+	    	D.setElement(1, normal.getElement(1,0) * normal.getElement(1,0) - 1.0/3.0); //s22
+	    	D.setElement(2, normal.getElement(2,0) * normal.getElement(2,0) - 1.0/3.0); //s33
+	    	D.setElement(3, normal.getElement(0,0) * normal.getElement(1,0)); //s12
+	    	D.setElement(4, normal.getElement(0,0) * normal.getElement(2,0)); //s13
+	    	D.setElement(5, normal.getElement(1,0) * normal.getElement(2,0)); //s23
+	        return D;
+	    }
+	 /** Returns the tangential strain vector this microplane.
+		 * @param def A vector representing the material point internal variable.
+		 * @param normal A vector representing the normal to microplane.
+		 * @return The tangential strain vector this microplane.
+		 */
+	 public IVector getTanInternalVariableOperator(IMatrix d, IMatrix def, IVector n, IMatrix normal) {
+		 IVector TanDef = new IVector(3);
+		 double dn  = def.getElement(0,0) * normal.getElement(0,0)*normal.getElement(0,0)  +   def.getElement(0,1)*normal.getElement(0,0)*normal.getElement(1,0) + def.getElement(0,2)* normal.getElement(0,0)*normal.getElement(2,0)  +
+		 def.getElement(1,0)*normal.getElement(1,0)*normal.getElement(0,0) + def.getElement(1,1)*normal.getElement(1,0)*normal.getElement(1,0)  +   def.getElement(1,2)*normal.getElement(1,0)*normal.getElement(2,0)  +
+		 def.getElement(2,0)*normal.getElement(2,0)*normal.getElement(0,0) + def.getElement(2,1)*normal.getElement(2,0)*normal.getElement(1,0) + def.getElement(2,2)*normal.getElement(2,0)*normal.getElement(2,0);
+		 TanDef.setElement(0, (def.getElement(0,0)* normal.getElement(0,0) + def.getElement(0,1)*normal.getElement(1,0) + def.getElement(0,2)*normal.getElement(2,0)-dn*normal.getElement(0,0))); 
+		 TanDef.setElement(1, (def.getElement(1,0)* normal.getElement(0,0) + def.getElement(1,1)*normal.getElement(1,0) + def.getElement(1,2)*normal.getElement(2,0)-dn*normal.getElement(1,0)));
+		 TanDef.setElement(2, (def.getElement(2,0)* normal.getElement(0,0) + def.getElement(2,1)*normal.getElement(1,0) + def.getElement(2,2)*normal.getElement(2,0)-dn*normal.getElement(2,0)));  
+		 return TanDef;
+	 }
 
 }

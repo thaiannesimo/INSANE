@@ -31,7 +31,10 @@ package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -96,6 +99,35 @@ public class MicroplaneDegeneration extends Degeneration {
 			mp.init();
 		}
 		return null;
+	}
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#getMPInternalVariables(String,br.ufmg.dees.insane.util.IVector)
+	 */
+	@Override
+	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
+		IVector mpintvar = new IVector(3);
+		MicroplaneMaterialPoint mp=(MicroplaneMaterialPoint)this.getMaterialPoint(mplabel);
+		IMatrix normal = new IMatrix(3,1);
+		normal.setElement(0,0,mp.n1);
+		normal.setElement(1,0,mp.n2);
+		normal.setElement(2,0,mp.n3);
+		IVector V =((MicroplanePointModel)mp.getContinuousPointModel()).getVolInternalVariableOperator(null, null, null, null);
+		IVector aux = this.representation.getAnalysisModel().reducedVector(V);
+		double defVol= aux.dot(dgintvar);
+		mpintvar.setElement(0, defVol);
+		mp.setConstitutiveVariables(MicroplaneConstModel.VOLUMETRIC_STRAIN, defVol);
+		IVector D =((MicroplanePointModel)mp.getContinuousPointModel()).getDevInternalVariableOperator(null, null, null, normal);
+		IVector aux2 = this.representation.getAnalysisModel().reducedVector(D);
+		double defDev= aux2.dot(dgintvar);
+		mpintvar.setElement(1, defDev);
+		mp.setConstitutiveVariables(MicroplaneConstModel.DEVIATORIC_STRAIN, defDev);
+		IMatrix def = this.representation.getAnalysisModel().getInternalVariablesTensor(dgintvar, this.getMaterial().getPs());
+		IVector defTan =((MicroplanePointModel)mp.getContinuousPointModel()).getTanInternalVariableOperator(null, def, null, normal);
+		mpintvar.setElement(2, defTan.getElement(0));
+		mpintvar.setElement(3, defTan.getElement(1));
+		mpintvar.setElement(4, defTan.getElement(2));
+		mp.setConstitutiveVariables(MicroplaneConstModel.SHEAR_STRAIN, defTan);
+		return mpintvar;
 	}
 
 	

@@ -70,6 +70,9 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
         previous.put(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER, new Double(0.0));
         previous.put(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER, new Double(0.0));
         previous.put(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER, new Double(0.0));
+        cv.put(MicroplaneConstModel.VOLUMETRIC_STRAIN, new Double(0.0));
+        cv.put(MicroplaneConstModel.DEVIATORIC_STRAIN, new Double(0.0));
+        cv.put(MicroplaneConstModel.SHEAR_STRAIN, new IVector(3));
         cv.put(MicroplaneConstModel.VOLUMETRIC_DAMAGE, new Double(0.0));
         cv.put(MicroplaneConstModel.DEVIATORIC_DAMAGE, new Double(0.0));
         cv.put(MicroplaneConstModel.SHEAR_DAMAGE, new Double(0.0));
