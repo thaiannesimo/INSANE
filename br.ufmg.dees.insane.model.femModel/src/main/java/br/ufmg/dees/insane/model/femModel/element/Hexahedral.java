@@ -32,8 +32,11 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.degeneration.Solid;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation3D;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
@@ -109,9 +112,15 @@ public class Hexahedral extends ParametricElement {
 	}
 
 	@Override
-	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
-		// TODO Auto-generated method stub
-		return null;
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
+		LagrangeanExtrapolation3D extra = new LagrangeanExtrapolation3D(natCoords,value);
+		IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
+		IVector values = new IVector(nodeNatCoords.getNumCol());
+		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
+			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0,i),nodeNatCoords.getElement(1,i));
+			values.setElement(i,extra.extrapolateTo(p));
+		}
+		return values;
 	}
 
 }
