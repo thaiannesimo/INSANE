@@ -79,7 +79,7 @@ public class ShowMeshValue implements Runnable{
 			}
 			if(synchSettings.isViewOnMeshStateOnOff()){
 				((PostpViewState)intFrame.getView().getViewState()).getMeshStateViewState().setMeshOnOff(false);
-				((PostpViewState)intFrame.getView().getViewState()).getVertexViewState().setVertexOnOff(false);
+				((PostpViewState)intFrame.getView().getViewState()).getVertexViewState().setVertexOn(false);
 				((PostpViewState)intFrame.getView().getViewState()).getMeshStateViewState().setMeshStateOnOff(true);
 				((PostpViewState)intFrame.getView().getViewState()).getMeshStateViewState().setXKey(synchSettings.getMeshStateKeyX());
 				((PostpViewState)intFrame.getView().getViewState()).getMeshStateViewState().setYKey(synchSettings.getMeshStateKeyY());

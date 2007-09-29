@@ -1,0 +1,257 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ * 
+ * Copyright (C) 2003-2006 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas
+ * 
+ * Author's email : insane@dees.ufmg.br Author's Website : http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation; either version 2 of the
+ * License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License along with this program; if
+ * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
+ * 
+ */
+package br.ufmg.dees.insane.ui.rich.postp.postp_controller;
+
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics2D;
+import java.awt.Point;
+import java.awt.geom.Point2D;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.draw.MarkDraw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshStateViewState;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpView;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.VertexViewState;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
+
+public class VerticesComposer implements Composable{
+
+    private IView view;
+    private ArrayList<Draw> verticesDraw = new ArrayList<Draw>();
+    private ArrayList<Draw> verticesStateDraw = new ArrayList<Draw>();
+    private boolean isOn = true;
+    public static final String VERTICES_COMPOSER = "VERTICES_COMPOSER";
+    private LinkedList<Vertex> vertices;
+    private PostpViewState postpViewState;
+    private VertexViewState vertexViewState;
+    private NumberFormat nf;
+
+    public VerticesComposer(){
+
+    }
+
+    public VerticesComposer(IView view, LinkedList<Vertex> vertices){
+	this.view = view;
+	this.vertices = vertices;
+	this.postpViewState = ((PostpViewState)view.getViewState());
+	this.vertexViewState = ((PostpViewState)view.getViewState()).getVertexViewState();
+    }
+
+    public void compose(){
+	MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
+	if(this.vertexViewState.isVertexOn()){
+	    composeVerticesDraw();
+	}
+	if(this.vertexViewState.isVertexStateOn() && meshState.isMeshStateOnOff()){
+	    composeVerticesStateDraw();
+	}
+    }
+
+    private void composeVerticesDraw(){
+	verticesDraw = new ArrayList<Draw>();
+	IMatrix m = view.getViewState().getGeoTransform().getMatrix();
+	for(int i = 0;i < this.vertices.size();i++){
+	    Vertex vertex =  this.vertices.get(i);
+	    IMatrix pt = new IMatrix(1, 4);
+	    pt.setElement(0, 0, ((IPoint3d)vertex.getCoords()).x);
+	    pt.setElement(0, 1, ((IPoint3d)vertex.getCoords()).y);
+	    pt.setElement(0, 2, ((IPoint3d)vertex.getCoords()).z);
+	    pt.setElement(0, 3, 1);
+	    pt.mul(m);
+
+	    double x = pt.getElement(0, 0);
+	    double y = pt.getElement(0, 1);
+	    // double z = pt.getElement(0,2);
+	    MarkDraw point = new MarkDraw(((PostpView)this.view).getDrawingArea().getViewPoint(x, y), "POINT", 3, (byte)1, (byte)10, this.vertices.get(i));
+	    point.setRepresents(this.vertices.get(i));
+	    verticesDraw.add(point);
+	}
+    }
+
+    private void composeVerticesStateDraw(){
+	MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
+	String keyX = meshState.getXKey();
+	String keyY = meshState.getYKey();
+	String keyZ = meshState.getZKey();
+	verticesStateDraw = new ArrayList<Draw>();
+	IMatrix m = view.getViewState().getGeoTransform().getMatrix();
+	// Creating the deformed vertices draws
+	for(int i = 0;i < this.vertices.size();i++){
+	    Vertex vertex =  this.vertices.get(i);
+	    if((Double)vertex.getValue(keyX) == null){
+		vertex.setValue(keyX, new Double(0));
+	    }
+	    if((Double)vertex.getValue(keyY) == null){
+		vertex.setValue(keyY, new Double(0));
+	    }
+	    if((Double)vertex.getValue(keyZ) == null){
+		vertex.setValue(keyZ, new Double(0));
+	    }
+
+	    double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue() * meshState.getXScale();
+	    double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue() * meshState.getYScale();
+	    double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue() * meshState.getZScale();
+
+	    IMatrix pt = new IMatrix(1, 4);
+	    pt.setElement(0, 0, x);
+	    pt.setElement(0, 1, y);
+	    pt.setElement(0, 2, z);
+	    pt.setElement(0, 3, 1);
+	    pt.mul(m);
+	    MarkDraw point = new MarkDraw(((PostpView)this.view).getDrawingArea().getViewPoint(pt.getElement(0, 0), pt.getElement(0, 1)), "POINT", 3, (byte)1, (byte)10);
+	    verticesStateDraw.add(point);
+	}
+
+    }
+
+    public boolean contains(Point2D arg0){
+	// TODO Auto-generated method stub
+	return false;
+    }
+
+    public void draw(Graphics2D g){
+	MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
+	if(this.vertexViewState.isVertexOn() && !this.view.getViewState().isInAction()){
+	    verticesDraw(g);
+	}
+	if(this.vertexViewState.isVertexStateOn() && meshState.isMeshStateOnOff() && !this.view.getViewState().isInAction()){
+	    verticesStateDraw(g);
+	}
+    }
+
+    private void verticesDraw(Graphics2D g){
+	g.setStroke(new BasicStroke(3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+	nf = NumberFormat.getNumberInstance();
+	for(int i = 0;i < this.vertices.size();i++){
+	    MarkDraw point = ((MarkDraw)verticesDraw.get(i));
+	    point.setMarkColor(vertexViewState.getColor());
+	    point.setSize(new Dimension(vertexViewState.getMarkSize(), vertexViewState.getMarkSize()));
+	    point.setType(vertexViewState.getMarkType());
+	    if(vertexViewState.isLabelOn() && !vertexViewState.isCoordsOn()){
+		point.setLabelColor(vertexViewState.getLabelColor());
+		String lb = ((Vertex)this.vertices.get(i)).getId();
+		point.setLabelOn(true);
+		point.setLabel(lb);
+	    }
+	    if(!vertexViewState.isLabelOn() && vertexViewState.isCoordsOn()){
+		point.setLabelColor(vertexViewState.getLabelColor());
+		String lb = ("(" + nf.format(((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).x) + ";" + nf.format(((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).y) + ")");
+		point.setLabelOn(true);
+		point.setLabel(lb);
+	    }
+	    if(vertexViewState.isLabelOn() && vertexViewState.isCoordsOn()){
+		point.setLabelColor(vertexViewState.getLabelColor());
+		String lb = ((Vertex)this.vertices.get(i)).getId() + " - " + "(" + nf.format(((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).x) + ";" + nf.format(((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).y) + ")";
+		point.setLabelOn(true);
+		point.setLabel(lb);
+	    }
+	    if(!vertexViewState.isLabelOn() && !vertexViewState.isCoordsOn()){
+		point.setLabelOn(false);
+	    }
+	    point.setLabelFont(vertexViewState.getLabelFont());
+	    point.setLabelSize(vertexViewState.getLabelSize());
+	    point.setLabelStyle(vertexViewState.getLabelStyle());
+	    
+	    point.draw(g);
+	}
+    }
+
+    private void verticesStateDraw(Graphics2D g){
+	g.setStroke(new BasicStroke(3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+	// Drawing the vertices
+	for(int i = 0;i < this.verticesStateDraw.size();i++){
+	    MarkDraw point = ((MarkDraw)verticesStateDraw.get(i));
+	    point.setMarkColor(vertexViewState.getColor());
+	    point.setSize(new Dimension(vertexViewState.getMarkSize(), vertexViewState.getMarkSize()));
+	    Point2D pointLoc = ((PostpView)this.view).getDrawingArea().getWorldPoint(point.getLocation());
+	    String lb = ((Vertex)this.vertices.get(i)).getId() + " - (" + nf.format(pointLoc.getX()) + ";" + nf.format(pointLoc.getY()) + ")";
+	    point.setLabelOn(false);
+	    point.setLabel(lb);
+	    point.setLabelSize(15);
+	    g.setStroke(new BasicStroke(3.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+	    g.setColor(Color.DARK_GRAY);
+	    point.setType(vertexViewState.getMarkType());
+	    point.draw(g);
+	}
+    }
+
+    public void select(Point p){
+	ArrayList<Object> selections = this.view.getController().getSelection();
+	Draw draw;
+	int index;
+	if(((PostpViewState)view.getViewState()).getSelectionViewState().isNodesSelected()){
+	    ListIterator<Draw> vtx = verticesDraw.listIterator();
+	    while(vtx.hasNext()){
+		draw = vtx.next();
+		if(draw.contains(p)){
+		    if(draw.isSelected()){
+			draw.setSelected(false);
+			index = selections.indexOf(draw.getRepresents());
+			selections.remove(index);
+			return;
+		    }else{
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+			return;
+		    }
+		}
+	    }
+	    this.view.getDrawingArea().repaint();
+	}
+
+    }
+
+    public void selectAll(){
+	// TODO Auto-generated method stub
+
+    }
+
+    public boolean isOn(){
+	return isOn;
+    }
+
+    public void setIsOn(boolean isOn){
+	this.isOn = isOn;
+    }
+
+    public String getLabel(){
+	return VerticesComposer.VERTICES_COMPOSER;
+    }
+
+    @Override
+    public boolean contains(IPoint3d arg0) {
+	// TODO Auto-generated method stub
+	return false;
+    }
+
+}// end of this class
