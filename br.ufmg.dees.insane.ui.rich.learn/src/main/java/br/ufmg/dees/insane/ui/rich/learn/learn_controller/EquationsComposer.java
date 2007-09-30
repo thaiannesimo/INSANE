@@ -1,7 +1,5 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_controller;
 
-import java.awt.BasicStroke;
-import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
@@ -177,15 +175,12 @@ public class EquationsComposer implements Composable{
 //  ********************************************************************************************************
 
     public void draw(Graphics2D g) {
-	//Draws supports
-	Draw draw;
-	g.setColor(Color.RED);
-	g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	ListIterator<Draw> sts = equationsDraw.listIterator();
-	while(sts.hasNext()) {
-	    draw = sts.next();
-	    draw.draw(g);
-	}
+    	//g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+    	ListIterator<Draw> sts = equationsDraw.listIterator();
+    	while(sts.hasNext()) {
+    		Draw draw = sts.next();
+    		draw.draw(g);
+    	}
     }
 
 //  ********************************************************************************************************
@@ -237,6 +232,10 @@ public class EquationsComposer implements Composable{
 	// TODO Auto-generated method stub
 	return false;
     }
+
+	@Override
+	public void unSelectAll() {
+	}
 
 //  ********************************************************************************************************
 }

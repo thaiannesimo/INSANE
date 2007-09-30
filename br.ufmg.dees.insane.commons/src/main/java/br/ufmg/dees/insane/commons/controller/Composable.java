@@ -24,6 +24,8 @@ public interface Composable {
     public void select(Point p);
 
     public void selectAll();
+    
+    public void unSelectAll();
 
     public boolean contains(IPoint3d p3d);
 

@@ -26,7 +26,6 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
@@ -54,10 +53,11 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.DrawPointCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationZCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetMatricialShapeCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.MatricialShapeCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetUCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementCompleteForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementCompleteStiffnessCommand;
@@ -119,7 +119,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setFrameElementLocalStiffnessCmd = new SetFrameElementLocalStiffnessCommand(this);
 	private Command setFrameElementTransformationMatrixCmd = new SetFrameElementTransformationMatrixCommand(this);
 	
-	private Command setMatricialShapeCmd = new SetMatricialShapeCommand(this);
+	private Command setMatricialShapeCmd = new MatricialShapeCommand(this);
 	private Command setUCmd = new SetUCommand(this);
 	
 	private Command setBMatrixCmd = new SetBMatrixCommand(this);
@@ -367,7 +367,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		drawArea.removeAll();
 		drawArea.add(((LearnView)this.view).getDrawingArea(), BorderLayout.CENTER);
 		((LearnView)this.view).getDrawingArea().removeAllCommands();
-		((LearnView)this.view).getDrawingArea().setCursor();
 		drawArea.repaint();
 		drawArea.updateUI(); 
 		this.repaint();
@@ -414,7 +413,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		((LearnView)this.view).getDrawingArea().setPrecision(((LearnViewState)this.view.getViewState()).getPrecision());
 		((LearnView)this.view).getDrawingArea().setSnap(false);
 		
-		((LearnView)this.view).getDrawingArea().setClickedCommand(new DoesNothingCommand());
+		((LearnView)this.view).getDrawingArea().setClickedCommand(new DrawPointCommand(this));
 		((LearnView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
 		((LearnView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
 		

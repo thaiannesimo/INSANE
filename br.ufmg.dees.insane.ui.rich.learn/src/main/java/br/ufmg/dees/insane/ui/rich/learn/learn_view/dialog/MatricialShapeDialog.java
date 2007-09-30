@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
+import java.awt.Point;
+import java.awt.geom.Point2D;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
@@ -40,11 +42,11 @@ import PROVISORIO.HypothesisPanel;
 import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
@@ -55,7 +57,7 @@ import br.ufmg.dees.insane.util.IVector;
 public class MatricialShapeDialog {
 	
 	private InternalInterfaceLearn parent;
-	private TabbedDialog dlg = new TabbedDialog();
+	private TabbedDialog dialog = new TabbedDialog();
 	private ResourceBundle bundle;
 	
 	public MatricialShapeDialog(InternalInterfaceLearn parent) {
@@ -65,29 +67,33 @@ public class MatricialShapeDialog {
     }
 	
 	private void execute() {
-		Element elm = ((LearnController) parent.getView().getController()).getElementsSelection().get(0);
-		ArrayList<Degeneration> ip = elm.getDegenerations();
-		ListIterator<Degeneration> ipLI = ip.listIterator();
-		
-		while (ipLI.hasNext()){
-			Degeneration deg = ipLI.next();
-			double[] nc = deg.getRepresentation().getNaturalcoords().toDouble();
-			IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-			IMatrix N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
-		    
-			DecimalField[][] nMatrix = new DecimalField[N.getNumRow()][N.getNumCol()];
-			for(int i =0; i< N.getNumRow(); i++){
-				for(int j=0; j<N.getNumCol(); j++){
-					nMatrix[i][j] = new DecimalField(N.getElement(i,j), 7, formatNumber());
-					nMatrix[i][j].setBorder(BorderFactory.createEmptyBorder());
-					nMatrix[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-					nMatrix[i][j].setEditable(false);
+		ListIterator<Point2D> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		while (it.hasNext()){
+			Point2D point = it.next();
+			parent.getView().getController().unSelectAll();
+			Point p = parent.getView().getDrawingArea().getViewPoint(point);
+			parent.getView().getController().select(p);
+			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
+			if(!(elmList.size()==0)){
+				Element elm = elmList.get(0);
+				double[] nc = elm.getNaturalCoords(new IPoint3d(point.getX(),point.getY(),0.0)).getCoords();
+				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
+				IMatrix N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
+			    
+				DecimalField[][] nMatrix = new DecimalField[N.getNumRow()][N.getNumCol()];
+				for(int i =0; i< N.getNumRow(); i++){
+					for(int j=0; j<N.getNumCol(); j++){
+						nMatrix[i][j] = new DecimalField(N.getElement(i,j), 7, formatNumber());
+						nMatrix[i][j].setBorder(BorderFactory.createEmptyBorder());
+						nMatrix[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+						nMatrix[i][j].setEditable(false);
+					}
 				}
+				
+				MatrixPanel NMatrixDlg = new MatrixPanel(nMatrix);
+				HypothesisPanel f = new HypothesisPanel(NMatrixDlg, "N", "=");
+				dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +"TESTANDO", f);
 			}
-			
-			MatrixPanel NMatrixDlg = new MatrixPanel(nMatrix);
-			HypothesisPanel f = new HypothesisPanel(NMatrixDlg, "N", "=");
-			dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +deg.getLabel(), f);
 		}
 	}
 	
@@ -101,6 +107,11 @@ public class MatricialShapeDialog {
 	}
 	
     public void showDialog(){
-    	dlg.showDialog(parent, bundle.getString("uiMatricialShapeDialog"));
+    	dialog.showDialog(parent, bundle.getString("uiMatricialShapeDialog"));
     }
+
+	public int getNumberOfTabs() {
+		return dialog.getTablePane().getTabCount();
+	}
+		
 }

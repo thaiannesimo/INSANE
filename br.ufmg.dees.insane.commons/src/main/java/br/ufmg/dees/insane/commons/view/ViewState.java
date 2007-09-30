@@ -47,8 +47,6 @@ public class ViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 
-	private GaussViewState gaussViewState = new GaussViewState();
-	
 	private String name = new String("untitled.isn");
 	//the model file path
     private transient String path = new String();
@@ -344,15 +342,5 @@ public class ViewState implements Serializable {
 	public void setLimitsInitial(Rectangle2D.Double limitsInitial) {
 		this.limitsInitial = limitsInitial;
 	}
-
-	public GaussViewState getGaussViewState() {
-		return gaussViewState;
-	}
-
-	public void setGaussViewState(GaussViewState gaussViewState) {
-		this.gaussViewState = gaussViewState;
-	}
-	
-	
 //**************************************************************************************************
 }

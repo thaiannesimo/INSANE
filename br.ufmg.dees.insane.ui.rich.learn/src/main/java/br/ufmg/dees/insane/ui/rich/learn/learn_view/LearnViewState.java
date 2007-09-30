@@ -53,7 +53,7 @@ public class LearnViewState extends ViewState implements Serializable {
 	
 	private ElementsViewState faceViewState = new ElementsViewState();
 	private NodesViewState nodesViewState = new NodesViewState();
-	//private GaussViewState gaussViewState = new GaussViewState();
+	private GaussViewState gaussViewState = new GaussViewState();
 	private EquationsViewState equationsViewState = new EquationsViewState();
 	
 	public Color pointColor = Color.RED;
@@ -73,10 +73,6 @@ public class LearnViewState extends ViewState implements Serializable {
         super.setLimitsInitial(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
 	}
 	
-	public void setInitialGaussViewState(){
-		this.getGaussViewState().setLabelOn(true);
-	}
-
 	public ElementsViewState getFaceViewState() {
 		return faceViewState;
 	}
@@ -93,13 +89,13 @@ public class LearnViewState extends ViewState implements Serializable {
 		this.nodesViewState = nodesViewState;
 	}
 
-//	public GaussViewState getGaussViewState() {
-//		return gaussViewState;
-//	}
-//
-//	public void setGaussViewState(GaussViewState gaussViewState) {
-//		this.gaussViewState = gaussViewState;
-//	}
+	public GaussViewState getGaussViewState() {
+		return gaussViewState;
+	}
+
+	public void setGaussViewState(GaussViewState gaussViewState) {
+		this.gaussViewState = gaussViewState;
+	}
 	
 	public EquationsViewState getEquationsViewState() {
 		return equationsViewState;

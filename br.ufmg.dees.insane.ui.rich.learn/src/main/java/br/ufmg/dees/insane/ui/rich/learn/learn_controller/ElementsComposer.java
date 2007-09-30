@@ -25,7 +25,6 @@ public class ElementsComposer implements Composable{
     private Assembler assembler;
     private IView view;
     private ArrayList<Draw> elements  = new ArrayList<Draw>();
-    //private GeometricTransformation geoTransform;
     private boolean isOn = true;
     public static final String ELEMENTS_COMPOSER = "ELEMENTS_COMPOSER";
 
@@ -40,7 +39,6 @@ public class ElementsComposer implements Composable{
     public ElementsComposer(IView view, Assembler assembler){
         this.view = view;
         this.assembler = assembler; 
-        //this.geoTransform = (((LearnViewState)this.view.getViewState())).getGeoTransform();
     }
 
 //  ********************************************************************************************************	
@@ -128,28 +126,23 @@ public class ElementsComposer implements Composable{
 //  ********************************************************************************************************
 
     public void select(Point p) {
-        ArrayList<Object> selections = this.view.getController().getSelection();
-        ListIterator<Draw> elms = elements.listIterator();
-        while(elms.hasNext()) 
-        {
-            Draw draw = elms.next();
-            if (draw.contains(p))
-            { 
-                if (draw.isSelected())
-                {
-                    draw.setSelected(false);
-                    int index = selections.indexOf(draw.getRepresents());
-                    selections.remove(index);
-                    return;
-                }
-                else
-                {
-                    draw.setSelected(true);
-                    selections.add(draw.getRepresents());
-                    return;
-                }
-            }
-        }
+    	ArrayList<Object> selections = this.view.getController().getSelection();
+    	ListIterator<Draw> elms = elements.listIterator();
+    	while(elms.hasNext()) {
+    		Draw draw = elms.next();
+    		if (draw.contains(p)) { 
+    			if (draw.isSelected()) {
+    				draw.setSelected(false);
+    				int index = selections.indexOf(draw.getRepresents());
+    				selections.remove(index);
+    				return;
+    			} else{
+    				draw.setSelected(true);
+    				selections.add(draw.getRepresents());
+    				return;
+    			}
+    		}
+    	}
     }
 
 //  ********************************************************************************************************
@@ -175,7 +168,7 @@ public class ElementsComposer implements Composable{
 
         ListIterator<Draw> pts = elements.listIterator();
         while(pts.hasNext()) {
-            Draw draw = pts.next();
+        	ElementDraw draw = (ElementDraw) pts.next();
             if (draw.contains(p))
             {
                 return true;
@@ -207,6 +200,20 @@ public class ElementsComposer implements Composable{
         // TODO Auto-generated method stub
         return false;
     }
+
+	@Override
+	public void unSelectAll() {
+		ArrayList<Object> selections = this.view.getController().getSelection();
+        Draw draw;
+
+        ListIterator<Draw> pts = elements.listIterator();
+        while(pts.hasNext()) 
+        {
+            draw = pts.next();
+            draw.setSelected(false);
+            selections.remove(draw.getRepresents());
+        }
+	}
 
 
 

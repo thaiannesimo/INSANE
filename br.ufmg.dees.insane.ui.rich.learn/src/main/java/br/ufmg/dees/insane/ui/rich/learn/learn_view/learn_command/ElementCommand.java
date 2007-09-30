@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.learn_command;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.GaussComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
@@ -63,8 +62,8 @@ public class ElementCommand implements Command, Cloneable {
     	
     	setVisibleComposers();
     	
-    	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
-    	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+//    	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
+//    	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
     	
     	parent.clearWestToolBarList();
     	parent.setWestToolBarList(parent.getToolBarDisplacements());

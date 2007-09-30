@@ -1,7 +1,5 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_controller;
 
-import java.awt.BasicStroke;
-import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
@@ -159,13 +157,9 @@ public class RestraintsComposer implements Composable{
 //********************************************************************************************************
 		
 	public void draw(Graphics2D g) {
-		//Draws supports
-		Draw draw;
-		g.setColor(Color.GREEN);
-		g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		ListIterator<Draw> sts = restraintsDraw.listIterator();
 		while(sts.hasNext()) {
-			draw = sts.next();
+			Draw draw = sts.next();
 			draw.draw(g);
 		}
 	}
@@ -180,8 +174,15 @@ public class RestraintsComposer implements Composable{
 //********************************************************************************************************
 		
 	public void selectAll() {
-		// TODO Auto-generated method stub
-
+		ArrayList<Object> selections = this.view.getController().getSelection();
+		Draw draw;
+		ListIterator<Draw> pts = restraintsDraw.listIterator();
+		while(pts.hasNext()) 
+		{
+			draw = pts.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}
 	}
 
 //********************************************************************************************************
@@ -218,6 +219,19 @@ public class RestraintsComposer implements Composable{
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
+	}
+
+	@Override
+	public void unSelectAll() {
+		ArrayList<Object> selections = this.view.getController().getSelection();
+		Draw draw;
+		ListIterator<Draw> pts = restraintsDraw.listIterator();
+		while(pts.hasNext()) 
+		{
+			draw = pts.next();
+			draw.setSelected(false);
+			selections.remove(draw.getRepresents());
+		}
 	}
 
 //***********************************************************************************************************************

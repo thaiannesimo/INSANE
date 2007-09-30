@@ -192,5 +192,11 @@ public class VertexComposer implements Composable{
 		return false;
 	}
 
+	@Override
+	public void unSelectAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
 //  ****************************************************************************
 }

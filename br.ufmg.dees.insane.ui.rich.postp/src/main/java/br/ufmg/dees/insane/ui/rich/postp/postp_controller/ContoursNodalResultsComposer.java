@@ -295,4 +295,10 @@ public class ContoursNodalResultsComposer implements Composable{
 		return false;
 	}
 
+	@Override
+	public void unSelectAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }// end of this class

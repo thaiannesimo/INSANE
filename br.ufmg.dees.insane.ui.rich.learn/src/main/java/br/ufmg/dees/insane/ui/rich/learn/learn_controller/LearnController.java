@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
@@ -54,6 +55,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class LearnController extends Controller{
 	
 	private Assembler assembler;
+	private ArrayList<Point2D> points = new ArrayList<Point2D>();
 	
 	public LearnController(){
 	
@@ -92,6 +94,10 @@ public class LearnController extends Controller{
 		EquationsComposer equationsComposer = new EquationsComposer(this.view,this.assembler);
 		equationsComposer.setIsOn(false);
 		this.addComposer(equationsComposer);
+		
+		PointsComposer pointsComposer = new PointsComposer(this.view,this.assembler);
+		pointsComposer.setIsOn(true);
+		this.addComposer(pointsComposer);
 	}
 	
 
@@ -192,13 +198,13 @@ public class LearnController extends Controller{
 		return elementsSelection;
 	}
 	
-	public ArrayList<Object> getGaussSelection() {
-		ArrayList<Object> gaussSelection = new ArrayList<Object>();
+	public ArrayList<Degeneration> getGaussSelection() {
+		ArrayList<Degeneration> gaussSelection = new ArrayList<Degeneration>();
 		for(int count = 0; count < selections.size(); count++) 
 		{
-//			if (selections.get(count) instanceof GaussPointDraw){
-//				gaussSelection.add(selections.get(count));
-//			}
+			if (selections.get(count) instanceof Degeneration){
+				gaussSelection.add((Degeneration) selections.get(count));
+			}
 		}
 		return gaussSelection;
 	}
@@ -237,4 +243,11 @@ public class LearnController extends Controller{
 		computeBarycenter();
 	}
 
+	public ArrayList<Point2D> getPoints() {
+		return points;
+	}
+
+	public void addPoint(Point2D point) {
+		points.add(point);
+	}
 }//End of this class
