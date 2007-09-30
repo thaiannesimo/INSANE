@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -66,42 +65,29 @@ public class MatricialShapeDialog {
     }
 	
 	private void execute() {
-		ArrayList<Element> sel = ((LearnController) parent.getView().getController()).getElementsSelection();
-		ListIterator<Element> selLI = sel.listIterator();
-		while(selLI.hasNext()){
-			Element elm = selLI.next();
-			ArrayList<Degeneration> ip = elm.getDegenerations();
-			ListIterator<Degeneration> ipLI = ip.listIterator();
-			
-			String[] colNames = new String[parent.getAssembler().getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom()*elm.getIncidence().size()];
-			int count = 0;
-			for(int l=0; l<elm.getIncidence().size(); l++){
-				for(int i = 0;i<parent.getAssembler().getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom();i++){
-				    colNames[count] = ((Node)elm.getIncidence().get(l)).getLabel();
-				    count++;
+		Element elm = ((LearnController) parent.getView().getController()).getElementsSelection().get(0);
+		ArrayList<Degeneration> ip = elm.getDegenerations();
+		ListIterator<Degeneration> ipLI = ip.listIterator();
+		
+		while (ipLI.hasNext()){
+			Degeneration deg = ipLI.next();
+			double[] nc = deg.getRepresentation().getNaturalcoords().toDouble();
+			IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
+			IMatrix N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
+		    
+			DecimalField[][] nMatrix = new DecimalField[N.getNumRow()][N.getNumCol()];
+			for(int i =0; i< N.getNumRow(); i++){
+				for(int j=0; j<N.getNumCol(); j++){
+					nMatrix[i][j] = new DecimalField(N.getElement(i,j), 7, formatNumber());
+					nMatrix[i][j].setBorder(BorderFactory.createEmptyBorder());
+					nMatrix[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+					nMatrix[i][j].setEditable(false);
 				}
 			}
 			
-			while (ipLI.hasNext()){
-				Degeneration deg = ipLI.next();
-				double[] nc = deg.getRepresentation().getNaturalcoords().toDouble();
-				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-				IMatrix N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
-			    
-				DecimalField[][] nMatrix = new DecimalField[N.getNumRow()][N.getNumCol()];
-				for(int i =0; i< N.getNumRow(); i++){
-					for(int j=0; j<N.getNumCol(); j++){
-						nMatrix[i][j] = new DecimalField(N.getElement(i,j), 7, formatNumber());
-						nMatrix[i][j].setBorder(BorderFactory.createEmptyBorder());
-						nMatrix[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-						nMatrix[i][j].setEditable(false);
-					}
-				}
-				
-				MatrixPanel NMatrixDlg = new MatrixPanel(nMatrix);
-				HypothesisPanel f = new HypothesisPanel(NMatrixDlg, "N", "=");
-				dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +deg.getLabel(), f);
-			}
+			MatrixPanel NMatrixDlg = new MatrixPanel(nMatrix);
+			HypothesisPanel f = new HypothesisPanel(NMatrixDlg, "N", "=");
+			dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +deg.getLabel(), f);
 		}
 	}
 	

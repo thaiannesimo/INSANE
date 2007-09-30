@@ -90,8 +90,8 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_command.SetStressComm
 // ****************************************************************************
 /**
  * This class makes an Intenalframe for a Desktop
- * @author Fernï¿½ndez, Luiz
- * @since june 2007
+ * @author Fernández, Luiz
+ * @since June 2007
  */
 public class InternalInterfaceLearn extends InsaneInternalInterface {
 
@@ -175,15 +175,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 //  								Menus
 // ****************************************************************************	
 	
-	
-	private static JMenu menuEdit = new JMenu();
-		private static CmdMenu itemUndo = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
-		private static CmdMenu itemRedo = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
-		private static CmdMenu itemCut = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
-		private static CmdMenu itemCopy = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
-		private static CmdMenu itemPaste = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
-	    private static CmdMenu itemSelectAll = new CmdMenu();
-	    private static CmdMenu itemDelete = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 
 	private static JMenu menuView = new JMenu();
 	    private static CmdMenu itemWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
@@ -296,23 +287,23 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnGetStrain = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stress.gif")));
 	
 	private static JToolBar toolBarStressXStrain = new JToolBar();
-		private static CmdButton btnCMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stress2.gif")));
+		private static CmdButton btnCMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
 		private static CmdButton btnGetStress = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stress2.gif")));
 	
 	private static JToolBar toolBarElementEquilibrium = new JToolBar();
 		private static CmdButton btnCompleteStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stifiness.gif")));
-		private static CmdButton btnReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessRed.gif")));
-		private static CmdButton btnCompleteForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Forc.gif")));
-		private static CmdButton btnReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRed.gif")));
-		private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
-		private static CmdButton btnGetTransformationMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
+		private static CmdButton btnReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessRedM1.gif")));
+		private static CmdButton btnCompleteForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcM1.gif")));
+		private static CmdButton btnReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRedM1.gif")));
+		private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessLocal.gif")));
+		private static CmdButton btnGetTransformationMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/T16.gif")));
 		private static CmdButton btnElementMassMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
 		private static CmdButton btnElementDampingMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CheckData16.gif")));
 		private static CmdButton btnElementEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Equil.gif")));
 		
 	private static JToolBar toolBarModelEquilibrium = new JToolBar();
 		private static CmdButton btnModelEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EquilM1.gif")));
-		private static CmdButton btnModelStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessM1.gif")));
+		private static CmdButton btnModelStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stifiness.gif")));
 		private static CmdButton btnModelReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessRedM1.gif")));
 		private static CmdButton btnModelForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcM1.gif")));
 		private static CmdButton btnModelReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRedM1.gif")));
@@ -443,15 +434,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	public void setAllLabels(Locale currentLocale) {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", currentLocale);
-		
-		menuEdit.setText(bundle.getString("uiMenuEdit"));
-		itemUndo.setText(bundle.getString("uiItemUndo"));
-		itemRedo.setText(bundle.getString("uiItemRedo"));
-		itemCut.setText(bundle.getString("uiItemCut"));
-		itemCopy.setText(bundle.getString("uiItemCopy"));
-		itemPaste.setText(bundle.getString("uiItemPaste"));
-		itemSelectAll.setText(bundle.getString("uiItemSelectAll"));
-		itemDelete.setText(bundle.getString("uiItemDelete"));
 		
 	    menuView.setText(bundle.getString("uiMenuView"));
 	    itemWindow.setText(bundle.getString("uiItemWindow"));
@@ -658,7 +640,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-		menus.add(getMenuEdit());
 		menus.add(getMenuView());	
 		menus.add(getMenuSettings());
 		menus.add(getMenuInteractiveProc());
@@ -676,57 +657,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	}
 
-// ****************************************************************************
-
-	/** Makes the Edit menu with its components. 
-	 * @return menuEdit Menu Edit
-	 */
-	private JMenu getMenuEdit() {  
-		menuEdit.removeAll();
-	    menuEdit.setMnemonic(KeyEvent.VK_E);
-	    
-	    menuEdit.add(itemUndo);
-		    itemUndo.addActionListener(this);
-		    itemUndo.setMnemonic(KeyEvent.VK_U);
-		    itemUndo.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Z, ActionEvent.CTRL_MASK));
-	    
-	    menuEdit.add(itemRedo);
-		    itemRedo.addActionListener(this);
-		    itemRedo.setMnemonic(KeyEvent.VK_R);
-		    itemRedo.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Y, ActionEvent.CTRL_MASK));
-	    
-	    menuEdit.addSeparator();
-	    
-	    menuEdit.add(itemCut);
-		    itemCut.addActionListener(this);
-		    itemCut.setMnemonic(KeyEvent.VK_C);
-		    itemCut.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_X, ActionEvent.CTRL_MASK));
-	    
-	    menuEdit.add(itemCopy);
-		    itemDelete.addActionListener(this);
-		    itemCopy.setMnemonic(KeyEvent.VK_O);
-		    itemCopy.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, ActionEvent.CTRL_MASK));
-	    
-	    menuEdit.add(itemPaste);
-		    itemPaste.addActionListener(this);
-		    itemPaste.setMnemonic(KeyEvent.VK_P);
-		    itemPaste.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_V, ActionEvent.CTRL_MASK));
-	    
-	    menuEdit.addSeparator();
-	    
-	    menuEdit.add(itemSelectAll);
-		    itemSelectAll.addActionListener(this);
-		    itemSelectAll.setMnemonic(KeyEvent.VK_A);
-		    itemSelectAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.CTRL_MASK));
-	    
-	    menuEdit.add(itemDelete);
-		    itemDelete.addActionListener(this);
-		    itemDelete.setMnemonic(KeyEvent.VK_D);
-		    itemDelete.setAccelerator(KeyStroke.getKeyStroke("DELETE"));
-		
-	return menuEdit;
-	
-	}
 	
 // ****************************************************************************
 

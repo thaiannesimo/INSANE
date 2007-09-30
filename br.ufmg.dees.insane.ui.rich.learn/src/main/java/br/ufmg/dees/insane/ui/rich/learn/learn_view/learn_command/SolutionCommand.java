@@ -53,15 +53,16 @@ public class SolutionCommand implements Command {
 	
 	/** Execute method. */
     public void execute() {
-    	((InsaneInterface)parent.getOwner()).getStatusBar().addText("Processing... please wait.");
+    	if(!parent.isSolved()){
+    		((InsaneInterface)parent.getOwner()).getStatusBar().addText("Processing... please wait.");
+        	long startTime = System.currentTimeMillis();
+        	sol.execute();
+        	long endTime = System.currentTimeMillis();
+        	parent.setSolved(true);
+        	((InsaneInterface)parent.getOwner()).getStatusBar().addText("It took "+(endTime-startTime)+" milliseconds to process.");
+    	}
     	
     	setVisibleComposers();
-    	
-    	long startTime = System.currentTimeMillis();
-    	sol.execute();
-    	long endTime = System.currentTimeMillis();
-    	parent.setSolved(true);
-    	((InsaneInterface)parent.getOwner()).getStatusBar().addText("It took "+(endTime-startTime)+" milliseconds to process.");
     	
     	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());

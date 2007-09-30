@@ -55,7 +55,6 @@ public class LearnController extends Controller{
 	
 	private Assembler assembler;
 	
-	
 	public LearnController(){
 	
 	}

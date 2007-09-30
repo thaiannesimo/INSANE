@@ -154,32 +154,43 @@ public class FaceDraw extends Draw{
         return shape.getBounds();
     }
 
-    @Override
     public boolean contains(Point p){
-        double xCenter = shape.getBounds().getCenterX();
-        double yCenter = shape.getBounds().getCenterY();
-        double w = shape.getBounds().getWidth();
-        double h = shape.getBounds().getHeight();
+        return pointInPolygon(p);
+     }
+    
+    /**
+     * Stolen from http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
+     */
+    private boolean pointInPolygon(Point p) {
+    	int number = 0;
+    	int i = shape.npoints - 1;	// "previously" Index
+    	int j;						// "actual" Index
 
-        if(w == 0){
-            w = h;
-        }
-        if(h == 0){
-            h = w;
-        }
-        if(w == 0 && h == 0){
-            w = 1;
-            h = 1;
-        }
+    	for(j=0; j < shape.npoints; j++) {
+    		if(Steigungs(p.x, p.y, shape.xpoints[i], shape.ypoints[i],
+    				shape.xpoints[j], shape.ypoints[j]))
+    			++number;
 
-        Polygon shape = new Polygon();
+    		i = j;
+    	}
 
-        shape.addPoint((int)(xCenter - w * 0.25), (int)(yCenter - h * 0.25));
-        shape.addPoint((int)(xCenter + w * 0.25), (int)(yCenter - h * 0.25));
-        shape.addPoint((int)(xCenter + w * 0.25), (int)(yCenter + h * 0.25));
-        shape.addPoint((int)(xCenter - w * 0.25), (int)(yCenter + h * 0.25));
+    	return (number % 2) == 1;	// liegt drin wenn ungerade Anzahl von Schnitten 
+    }
+     
+    /**
+     * Stolen from http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
+     */
+    private boolean Steigungs(int x, int y, int xa, int ya, int xe, int ye) {
+    	double schnitt_x;
+    	xa -= x; ya -= y;
+    	xe -= x; ye -= y;
 
-        return shape.contains(p);
+    	if ((ye>0 && ya<=0) || (ye<=0 && ya>0)) {
+    		schnitt_x = (xe * ya - xa * ye) / (double)(ya - ye);
+    		return schnitt_x > 0;
+    	}
+
+    	return false;
     }
 
     public Color getFillColor(){
