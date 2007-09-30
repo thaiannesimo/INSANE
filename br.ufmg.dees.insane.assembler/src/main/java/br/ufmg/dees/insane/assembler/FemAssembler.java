@@ -910,7 +910,7 @@ public class FemAssembler implements Assembler, Serializable {
 			
 			//Setting element area loads
 			HashMap<Element, ArrayList<ElementLoad>> evmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeLoads();
-			Set<Element> elmVolumeKeys = eamap.keySet();
+			Set<Element> elmVolumeKeys = evmap.keySet();
 			Iterator<Element> elmVolumeIter = elmVolumeKeys.iterator();
 			while (elmVolumeIter.hasNext()) {
 				Element elm = elmVolumeIter.next();
