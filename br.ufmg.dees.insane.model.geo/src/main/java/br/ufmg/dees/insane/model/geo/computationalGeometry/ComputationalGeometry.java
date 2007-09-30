@@ -1,5 +1,7 @@
 package br.ufmg.dees.insane.model.geo.computationalGeometry;
 
+import java.awt.Point;
+import java.awt.Polygon;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -531,7 +533,46 @@ public final class ComputationalGeometry{
 //		
 //	}
 	
-	
+	/** 
+	 * Stolen from http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
+	 * 
+	 * Returns a boolean according if the point is in or out of the polygon
+	 * 
+	 * @param p The point to be analyzed
+	 * @param shape The polygon that may contain the poing
+	 * @return A boolean according if the point is in or out of the polygon
+	 */
+    public static boolean pointInPolygon(Point p, Polygon shape) {
+    	int number = 0;
+    	int i = shape.npoints-1;	// "previously" Index
+    	int j;						// "actual" Index
+
+    	for(j=0; j < shape.npoints; j++) {
+    		if(Steigungs(p.x, p.y, shape.xpoints[i], shape.ypoints[i],
+    				shape.xpoints[j], shape.ypoints[j]))
+    			++number;
+
+    		i = j;
+    	}
+    	
+		return (number % 2) == 1;	// liegt drin wenn ungerade Anzahl von Schnitten 
+    }
+    
+    /**
+     * Stolen from http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
+     */
+    private static boolean Steigungs(int x, int y, int xa, int ya, int xe, int ye) {
+    	double schnitt_x;
+    	xa -= x; ya -= y;
+    	xe -= x; ye -= y;
+
+    	if ((ye>0 && ya<=0) || (ye<=0 && ya>0)) {
+    		schnitt_x = (xe * ya - xa * ye) / (double)(ya - ye);
+    		return schnitt_x > 0;
+    	}
+
+    	return false;
+    }
 	
 //******************************************************************	
 }

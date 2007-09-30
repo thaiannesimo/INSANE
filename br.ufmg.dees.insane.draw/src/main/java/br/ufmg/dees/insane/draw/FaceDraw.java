@@ -32,6 +32,7 @@ import java.util.ArrayList;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -155,44 +156,28 @@ public class FaceDraw extends Draw{
     }
 
     public boolean contains(Point p){
-        return pointInPolygon(p);
+    	if(shape.npoints<3){
+    		double xCenter = shape.getBounds().getCenterX(); 
+    		double yCenter = shape.getBounds().getCenterY(); 
+    		double w = shape.getBounds().getWidth(); 
+    		double h = shape.getBounds().getHeight(); 
+    		if(w == 0){ 
+    			w = 4; 
+    		} 
+    		if(h == 0){ 
+    			h = 4; 
+    		} 
+    		Polygon shape = new Polygon(); 
+    		shape.addPoint((int)(xCenter - w/2 ), (int)(yCenter - h/2 )); 
+    		shape.addPoint((int)(xCenter + w/2 ), (int)(yCenter - h/2 )); 
+    		shape.addPoint((int)(xCenter + w/2 ), (int)(yCenter + h/2 )); 
+    		shape.addPoint((int)(xCenter - w/2 ), (int)(yCenter + h/2 )); 
+    		return ComputationalGeometry.pointInPolygon(p, shape);
+    	} else {
+    		return ComputationalGeometry.pointInPolygon(p, shape);
+    	}
      }
     
-    /**
-     * Stolen from http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
-     */
-    private boolean pointInPolygon(Point p) {
-    	int number = 0;
-    	int i = shape.npoints - 1;	// "previously" Index
-    	int j;						// "actual" Index
-
-    	for(j=0; j < shape.npoints; j++) {
-    		if(Steigungs(p.x, p.y, shape.xpoints[i], shape.ypoints[i],
-    				shape.xpoints[j], shape.ypoints[j]))
-    			++number;
-
-    		i = j;
-    	}
-
-    	return (number % 2) == 1;	// liegt drin wenn ungerade Anzahl von Schnitten 
-    }
-     
-    /**
-     * Stolen from http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
-     */
-    private boolean Steigungs(int x, int y, int xa, int ya, int xe, int ye) {
-    	double schnitt_x;
-    	xa -= x; ya -= y;
-    	xe -= x; ye -= y;
-
-    	if ((ye>0 && ya<=0) || (ye<=0 && ya>0)) {
-    		schnitt_x = (xe * ya - xa * ye) / (double)(ya - ye);
-    		return schnitt_x > 0;
-    	}
-
-    	return false;
-    }
-
     public Color getFillColor(){
         return fillColor;
     }
