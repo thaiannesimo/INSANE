@@ -89,146 +89,146 @@ public class DrawingArea extends PrintableGridCanvas{
      * The constructor method
      */
     public DrawingArea(IView v){
-	view = v;
+        view = v;
     }
 
     public void setRepainting(boolean on){
-	repainting = on;
+        repainting = on;
     }
 
     public boolean isRepainting(){
-	return repainting;
+        return repainting;
     }
 
     public void setShape(Shape s){
-	shp = s;
+        shp = s;
     }
 
     public Shape getShape(){
-	return shp;
+        return shp;
     }
 
     public void setWheelCommand(Command cmd){
-	mouseWheelMovedCmd = cmd;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        mouseWheelMovedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void setMovedCommand(Command cmd){
-	mouseMovedCmd = cmd;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        mouseMovedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void setDraggedCommand(Command cmd){
-	mouseDraggedCmd = cmd;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        mouseDraggedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void setClickedCommand(Command cmd){
-	mouseClickedCmd = cmd;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        mouseClickedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public Command getClickedCommand(){
-	return mouseClickedCmd;
+        return mouseClickedCmd;
     };
 
     public void setRightClickedCommand(Command cmd){
-	rigthMouseClickedCmd = cmd;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        rigthMouseClickedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void setWheelClickedCommand(Command cmd){
-	wheelMouseClickedCmd = cmd;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        wheelMouseClickedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void setEnteredCommand(Command cmd){
-	mouseEnteredCmd = cmd;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        mouseEnteredCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void setExitedCommand(Command cmd){
-	mouseExitedCmd = cmd;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        mouseExitedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void setPressedCommand(Command cmd){
-	mousePressedCmd = cmd;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        mousePressedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void setWheelMousePressedCommand(Command cmd){
-	wheelMousePressedCmd = cmd;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        wheelMousePressedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void setReleasedCommand(Command cmd){
-	mouseReleasedCmd = cmd;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        mouseReleasedCmd = cmd;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void removeAllCommands(){
-	mouseMovedCmd = null;
-	mouseDraggedCmd = null;
-	mouseRightDraggedCmd = null;
-	mouseRightReleasedCmd = null;
-	rigthMousePressedCmd = null;
-	rigthMouseClickedCmd = null;
-	mouseClickedCmd = null;
-	mouseEnteredCmd = null;
-	mouseExitedCmd = null;
-	mousePressedCmd = null;
-	mouseReleasedCmd = null;
-	setRepainting(false);
-	setShape(null);
-	this.repaint();
+        mouseMovedCmd = null;
+        mouseDraggedCmd = null;
+        mouseRightDraggedCmd = null;
+        mouseRightReleasedCmd = null;
+        rigthMousePressedCmd = null;
+        rigthMouseClickedCmd = null;
+        mouseClickedCmd = null;
+        mouseEnteredCmd = null;
+        mouseExitedCmd = null;
+        mousePressedCmd = null;
+        mouseReleasedCmd = null;
+        setRepainting(false);
+        setShape(null);
+        this.repaint();
     }
 
     public void setCursor(){
-	this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
+        this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
     }
 
     @Override
     public void recompose(){
-	try{
-	    view.getController().compose();
-	}catch(NullPointerException e){
+        try{
+            view.getController().compose();
+        }catch(NullPointerException e){
 
-	}
-	this.repaint();
+        }
+        this.repaint();
     }
 
     @Override
     public synchronized void paintComponent(Graphics g){
-	super.paintComponent(g);
-	Graphics2D g2 = (Graphics2D)g;
-	if(shp != null){
-	    g2.setStroke(new BasicStroke(0.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	    g2.draw(shp);
-	}
-	view.getController().draw(g2);
+        super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D)g;
+        if(shp != null){
+            g2.setStroke(new BasicStroke(0.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g2.draw(shp);
+        }
+        view.getController().draw(g2);
     }
 
     /**
@@ -238,18 +238,18 @@ public class DrawingArea extends PrintableGridCanvas{
      */
     @Override
     public void mouseMoved(MouseEvent e){
-	super.mouseMoved(e);
-	if(isRepainting()){
-	    repaint();
-	}
-	if(mouseMovedCmd != null){
-	    mouseMovedCmd.execute();
-	}
-	NumberFormat nf = NumberFormat.getNumberInstance();
-	nf.setMinimumFractionDigits((this.view.getViewState()).getPrecision());
-	nf.setMaximumFractionDigits((this.view.getViewState()).getPrecision());
+        super.mouseMoved(e);
+        if(isRepainting()){
+            repaint();
+        }
+        if(mouseMovedCmd != null){
+            mouseMovedCmd.execute();
+        }
+        NumberFormat nf = NumberFormat.getNumberInstance();
+        nf.setMinimumFractionDigits((this.view.getViewState()).getPrecision());
+        nf.setMaximumFractionDigits((this.view.getViewState()).getPrecision());
 
-	view.setCoord("" + nf.format(getWorldPoint().getX()), "" + nf.format(getWorldPoint().getY()));
+        view.setCoord("" + nf.format(getWorldPoint().getX()), "" + nf.format(getWorldPoint().getY()));
     }
 
     /**
@@ -258,9 +258,9 @@ public class DrawingArea extends PrintableGridCanvas{
      * @param e The mouse event.
      */
     public void mouseEntered(MouseEvent e){
-	if(mouseEnteredCmd != null){
-	    mouseEnteredCmd.execute();
-	}
+        if(mouseEnteredCmd != null){
+            mouseEnteredCmd.execute();
+        }
     }
 
     /**
@@ -269,9 +269,9 @@ public class DrawingArea extends PrintableGridCanvas{
      * @param e The mouse event.
      */
     public void mouseExited(MouseEvent e){
-	if(mouseExitedCmd != null){
-	    mouseExitedCmd.execute();
-	}
+        if(mouseExitedCmd != null){
+            mouseExitedCmd.execute();
+        }
     }
 
 
@@ -281,23 +281,23 @@ public class DrawingArea extends PrintableGridCanvas{
      * @param e The mouse event.
      */
     public void mouseDragged(MouseEvent e){
-	dCX = e.getX();
-	dCY = e.getY();
-	if(e.getModifiers()==16){
-	    if(mouseDraggedCmd != null){
-		mouseDraggedCmd.execute();
-	    }
-	}
-	if(e.getModifiers()==8){
-	    if(mouseWheelDraggedCmd != null){
-		mouseWheelDraggedCmd.execute();
-	    }
-	}
-	if(e.getModifiers()==4){
-	    if(mouseRightDraggedCmd != null){
-		mouseRightDraggedCmd.execute();
-	    }
-	}
+        dCX = e.getX();
+        dCY = e.getY();
+        if(e.getModifiers()==16){
+            if(mouseDraggedCmd != null){
+                mouseDraggedCmd.execute();
+            }
+        }
+        if(e.getModifiers()==8){
+            if(mouseWheelDraggedCmd != null){
+                mouseWheelDraggedCmd.execute();
+            }
+        }
+        if(e.getModifiers()==4){
+            if(mouseRightDraggedCmd != null){
+                mouseRightDraggedCmd.execute();
+            }
+        }
     }
 
     /**
@@ -306,21 +306,21 @@ public class DrawingArea extends PrintableGridCanvas{
      * @param e The mouse event.
      */
     public void mouseClicked(MouseEvent e){
-	if(e.getButton()==MouseEvent.BUTTON1){
-	    if(mouseClickedCmd != null){
-		mouseClickedCmd.execute();
-	    }
-	}
-	if(e.getButton()==MouseEvent.BUTTON2){
-	    if(wheelMouseClickedCmd != null){
-		wheelMouseClickedCmd.execute();
-	    }
-	}
-	if(e.getButton()==MouseEvent.BUTTON3){
-	    if(rigthMouseClickedCmd != null){
-		rigthMouseClickedCmd.execute();
-	    }
-	}
+        if(e.getButton()==MouseEvent.BUTTON1){
+            if(mouseClickedCmd != null){
+                mouseClickedCmd.execute();
+            }
+        }
+        if(e.getButton()==MouseEvent.BUTTON2){
+            if(wheelMouseClickedCmd != null){
+                wheelMouseClickedCmd.execute();
+            }
+        }
+        if(e.getButton()==MouseEvent.BUTTON3){
+            if(rigthMouseClickedCmd != null){
+                rigthMouseClickedCmd.execute();
+            }
+        }
     }
 
     /**
@@ -329,23 +329,23 @@ public class DrawingArea extends PrintableGridCanvas{
      * @param e The mouse event.
      */
     public void mousePressed(MouseEvent e){
-	pCX = e.getX();
-	pCY = e.getY();
-	if(e.getButton()==MouseEvent.BUTTON1){
-	    if(mousePressedCmd != null){
-		mousePressedCmd.execute();
-	    }
-	}
-	if(e.getButton()==MouseEvent.BUTTON2){
-	    if(wheelMousePressedCmd != null){
-		wheelMousePressedCmd.execute();
-	    }
-	}
-	if(e.getButton()==MouseEvent.BUTTON3){
-	    if(rigthMousePressedCmd != null){
-		rigthMousePressedCmd.execute();
-	    }
-	}
+        pCX = e.getX();
+        pCY = e.getY();
+        if(e.getButton()==MouseEvent.BUTTON1){
+            if(mousePressedCmd != null){
+                mousePressedCmd.execute();
+            }
+        }
+        if(e.getButton()==MouseEvent.BUTTON2){
+            if(wheelMousePressedCmd != null){
+                wheelMousePressedCmd.execute();
+            }
+        }
+        if(e.getButton()==MouseEvent.BUTTON3){
+            if(rigthMousePressedCmd != null){
+                rigthMousePressedCmd.execute();
+            }
+        }
     }
 
     /**
@@ -354,23 +354,23 @@ public class DrawingArea extends PrintableGridCanvas{
      * @param e The mouse event.
      */
     public void mouseReleased(MouseEvent e){
-	rCX = e.getX();
-	rCY = e.getY();
-	if(e.getButton()==MouseEvent.BUTTON1){
-	    if(mouseReleasedCmd != null){
-		mouseReleasedCmd.execute();
-	    }
-	}
-	if(e.getButton()==MouseEvent.BUTTON2){
-	    if(mouseWheelReleasedCmd != null){
-		mouseWheelReleasedCmd.execute();
-	    }
-	}
-	if(e.getButton()==MouseEvent.BUTTON3){
-	    if(mouseRightReleasedCmd != null){
-		mouseRightReleasedCmd.execute();
-	    }
-	}
+        rCX = e.getX();
+        rCY = e.getY();
+        if(e.getButton()==MouseEvent.BUTTON1){
+            if(mouseReleasedCmd != null){
+                mouseReleasedCmd.execute();
+            }
+        }
+        if(e.getButton()==MouseEvent.BUTTON2){
+            if(mouseWheelReleasedCmd != null){
+                mouseWheelReleasedCmd.execute();
+            }
+        }
+        if(e.getButton()==MouseEvent.BUTTON3){
+            if(mouseRightReleasedCmd != null){
+                mouseRightReleasedCmd.execute();
+            }
+        }
     }
 
     /**
@@ -379,122 +379,122 @@ public class DrawingArea extends PrintableGridCanvas{
      * @param e The mouse event.
      */
     public void mouseWheelMoved(MouseWheelEvent e){
-	wheelRotantion = e.getWheelRotation();
-	if(mouseWheelMovedCmd != null){
-	    mouseWheelMovedCmd.execute();
-	}
+        wheelRotantion = e.getWheelRotation();
+        if(mouseWheelMovedCmd != null){
+            mouseWheelMovedCmd.execute();
+        }
     }
 
     public Command getMouseDraggedCmd(){
-	return mouseDraggedCmd;
+        return mouseDraggedCmd;
     }
 
     public void setMouseWheelMovedCmd(Command mouseWheelMovedCmd){
-	this.mouseWheelMovedCmd = mouseWheelMovedCmd;
+        this.mouseWheelMovedCmd = mouseWheelMovedCmd;
     }
 
     public Command getMouseWheelMovedCmd(){
-	return mouseWheelMovedCmd;
+        return mouseWheelMovedCmd;
     }
 
     public void setMouseDraggedCmd(Command mouseDraggedCmd){
-	this.mouseDraggedCmd = mouseDraggedCmd;
+        this.mouseDraggedCmd = mouseDraggedCmd;
     }
 
     public Command getMouseReleasedCmd(){
-	return mouseReleasedCmd;
+        return mouseReleasedCmd;
     }
 
     public void setMouseReleasedCmd(Command mouseReleasedCmd){
-	this.mouseReleasedCmd = mouseReleasedCmd;
+        this.mouseReleasedCmd = mouseReleasedCmd;
     }
 
     public int getDCX(){
-	return dCX;
+        return dCX;
     }
 
     public int getDCY(){
-	return dCY;
+        return dCY;
     }
 
     public int getPCX(){
-	return pCX;
+        return pCX;
     }
 
     public int getPCY(){
-	return pCY;
+        return pCY;
     }
 
     public int getRCX(){
-	return rCX;
+        return rCX;
     }
 
     public int getRCY(){
-	return rCY;
+        return rCY;
     }
 
     public int getWheelRotantion(){
-	return wheelRotantion;
+        return wheelRotantion;
     }
 
     public Command getMouseWheelDraggedCmd(){
-	return mouseWheelDraggedCmd;
+        return mouseWheelDraggedCmd;
     }
 
     public void setMouseWheelDraggedCmd(Command mouseWheelDraggedCmd){
-	this.mouseWheelDraggedCmd = mouseWheelDraggedCmd;
+        this.mouseWheelDraggedCmd = mouseWheelDraggedCmd;
     }
 
     public Command getMouseRightDraggedCmd(){
-	return mouseRightDraggedCmd;
+        return mouseRightDraggedCmd;
     }
 
     public void setMouseRightDraggedCmd(Command mouseRightDraggedCmd){
-	this.mouseRightDraggedCmd = mouseRightDraggedCmd;
+        this.mouseRightDraggedCmd = mouseRightDraggedCmd;
     }
 
     public Command getMouseWheelReleasedCmd(){
-	return mouseWheelReleasedCmd;
+        return mouseWheelReleasedCmd;
     }
 
     public void setMouseWheelReleasedCmd(Command mouseWheelReleasedCmd){
-	this.mouseWheelReleasedCmd = mouseWheelReleasedCmd;
+        this.mouseWheelReleasedCmd = mouseWheelReleasedCmd;
     }
 
     public Command getMouseRightReleasedCmd(){
-	return mouseRightReleasedCmd;
+        return mouseRightReleasedCmd;
     }
 
     public void setMouseRightReleasedCmd(Command mouseRightReleasedCmd){
-	this.mouseRightReleasedCmd = mouseRightReleasedCmd;
+        this.mouseRightReleasedCmd = mouseRightReleasedCmd;
     }
 
     /**
      * @return the fixedCoord
      */
     public double getFixedCoord(){
-	return fixedCoord;
+        return fixedCoord;
     }
 
     /**
      * @param fixedCoord the fixedCoord to set
      */
     public void setFixedCoord(double fixedCoord){
-	this.fixedCoord = fixedCoord;
+        this.fixedCoord = fixedCoord;
     }
 
     /**
      * @return the workPlane
      */
     public int getWorkPlane(){
-	return workPlane;
+        return workPlane;
     }
 
     /**
      * @param workPlane the workPlane to set
      */
     public void setWorkPlane(int workPlane){
-	this.workPlane = workPlane;
+        this.workPlane = workPlane;
     }
 
     /**
@@ -502,28 +502,28 @@ public class DrawingArea extends PrintableGridCanvas{
      * @return: an IPoint3d
      */
     public IPoint3d getSpacePoint(){
-	IPoint3d wP3d = null;
-	Point2D p2d = this.getWorldPoint();
+        IPoint3d wP3d = null;
+        Point2D p2d = this.getWorldPoint();
 
-	switch(this.getWorkPlane()){
-	case 1: // work plane = XY / Z = constant
-	{
-	    wP3d = new IPoint3d(p2d.getX(), p2d.getY(), this.fixedCoord);
-	    break;
-	}
-	case 2: // work plane = XZ / Y = constant
-	{
-	    wP3d = new IPoint3d(p2d.getX(), this.fixedCoord, p2d.getY());
-	    break;
-	}
-	case 3: // work plane = YZ / X = constant
-	{
-	    wP3d = new IPoint3d(this.fixedCoord, p2d.getY(), -1 * p2d.getX());
-	    break;
-	}
-	}
+        switch(this.getWorkPlane()){
+            case 1: // work plane = XY / Z = constant
+            {
+                wP3d = new IPoint3d(p2d.getX(), p2d.getY(), this.fixedCoord);
+                break;
+            }
+            case 2: // work plane = XZ / Y = constant
+            {
+                wP3d = new IPoint3d(p2d.getX(), this.fixedCoord, p2d.getY());
+                break;
+            }
+            case 3: // work plane = YZ / X = constant
+            {
+                wP3d = new IPoint3d(this.fixedCoord, p2d.getY(), -1 * p2d.getX());
+                break;
+            }
+        }
 
-	return wP3d;
+        return wP3d;
     }
 
 //  ****************************************************************************************

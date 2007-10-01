@@ -53,8 +53,8 @@ public class VertexViewState implements Serializable{
     private boolean isNodalLoadOnMeshStateOn = false;
     private boolean isVertexOn = true;
     private boolean isVertexStateOn = true;
-    private int markSize = 2;
-    private int markStateSize = 2;
+    private int markSize = 5;
+    private int markStateSize = 5;
     private byte markType = MarkDraw.POINT;
     private double labelXCenter = 2.0;
     private double labelYCenter = 2.0;

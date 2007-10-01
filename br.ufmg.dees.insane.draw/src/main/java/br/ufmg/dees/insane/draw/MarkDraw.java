@@ -152,6 +152,8 @@ public class MarkDraw extends Draw{
         int width = this.getSize().width / 2;
         int height = this.getSize().height / 2;
 
+        g2.setColor(markColor);
+        
         // drawing the mark
         switch(this.type){
             case VLINE: {
@@ -203,7 +205,7 @@ public class MarkDraw extends Draw{
             case POINT: {
 
                 g2.fill(new Ellipse2D.Double(x - width, y - height, 2 * width, 2 * height));
-                g2.drawArc(x - width, y - height, 2 * width, 2 * height, 0, 360);
+               // g2.drawArc(x - width, y - height, 2 * width, 2 * height, 0, 360);
                 break;
             }
 

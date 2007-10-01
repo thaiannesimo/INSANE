@@ -268,6 +268,7 @@ public class DisplayDialog extends JFrame{
     public void view(ActionEvent event){
 	this.state.getMeshStateViewState().setMeshOnOff(this.meshOnOffCheckBox.isSelected());
 	this.state.getMeshStateViewState().setMeshStateOnOff(this.meshStateOnOffCheckBox.isSelected());
+	this.state.getEdgeViewState().setEdgeOn(this.meshOnOffCheckBox.isSelected());
 	this.state.getEdgeViewState().setEdgeStateOn(this.meshStateOnOffCheckBox.isSelected());
 	this.state.getVertexViewState().setVertexOn(this.nodesOnOffCheckBox.isSelected());
 	this.state.getVertexViewState().setLabelOn(this.nodeLabelsCheckBox.isSelected());
