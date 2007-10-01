@@ -1,0 +1,150 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.solution;
+
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IVector;
+
+/** 
+ * A class defining a Dynamic Equilibrium Path
+ *
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since October 2007
+ */
+public abstract class DynamicEquilibriumPath extends EquilibriumPath {
+	
+	protected static final long serialVersionUID = 1L;
+	
+	/** The assembler for this solution.*/
+	protected Assembler assembler;
+	
+	/** The time step lenght of this solution.*/
+	protected double timeStepLength;
+	
+	/** The current time step lenght of this solution.*/
+	protected double actualDeltaTime;
+	
+	/** The time vector of this solution.*/
+	protected IVector timeVector;
+	
+	/** The initial time of this solution.*/
+	protected double initialTime;
+	
+	/** The end time of this solution.*/
+	protected double endTime;
+
+	/* The matrices and vectors used */
+	protected IMatrix auu;
+	protected IMatrix buu;
+	protected IMatrix cuu;
+	protected IVector x;
+	protected IVector derivedX;
+	protected IVector secondDerivedX;
+	protected IMatrix forces;
+	protected IVector f;
+	
+	/**
+	 * @return the actualDeltaTime
+	 */
+	public double getActualDeltaTime() {
+		return actualDeltaTime;
+	}
+
+	/**
+	 * @param actualDeltaTime the actualDeltaTime to set
+	 */
+	public void setActualDeltaTime(double actualDeltaTime) {
+		this.actualDeltaTime = actualDeltaTime;
+	}
+
+	/**
+	 * @return the timeVector
+	 */
+	public IVector getTimeVector() {
+		return timeVector;
+	}
+
+	/**
+	 * @param timeVector the timeVector to set
+	 */
+	public void setTimeVector(IVector timeVector) {
+		this.timeVector = timeVector;
+	}
+
+	@Override
+	public Assembler getAssembler() {
+		return assembler;
+	}
+
+	@Override
+	public void setAssembler(Assembler assembler) {
+		this.assembler = assembler;
+	}
+
+	/**
+	 * @return the timeStepLength
+	 */
+	public double getTimeStepLength() {
+		return timeStepLength;
+	}
+
+	/**
+	 * @param timeStepLength the timeStepLength to set
+	 */
+	public void setTimeStepLength(double timeStepLength) {
+		this.timeStepLength = timeStepLength;
+	}
+
+	/**
+	 * @return the endTime
+	 */
+	public double getEndTime() {
+		return endTime;
+	}
+
+	/**
+	 * @param endTime the endTime to set
+	 */
+	public void setEndTime(double endTime) {
+		this.endTime = endTime;
+	}
+
+	/**
+	 * @return the initialTime
+	 */
+	public double getInitialTime() {
+		return initialTime;
+	}
+
+	/**
+	 * @param initialTime the initialTime to set
+	 */
+	public void setInitialTime(double initialTime) {
+		this.initialTime = initialTime;
+	}
+	
+}
