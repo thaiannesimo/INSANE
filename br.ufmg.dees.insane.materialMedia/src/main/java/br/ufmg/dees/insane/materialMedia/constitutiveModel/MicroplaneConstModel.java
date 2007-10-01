@@ -32,9 +32,11 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModel;
 import br.ufmg.dees.insane.continuousPointModel.PlaneStressPoint;
 import br.ufmg.dees.insane.materialMedia.material.Kuhl;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.MicroplaneDamageMaterial;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -48,21 +50,15 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 
 	/** The tolerance used to verify damage.*/ 
 	private final double MD_TOL = 1.0e-6; 
-
-	/** The radius of the sphere.*/
-	double radius;
-
+	
 	/** Represents one microplane this constitutive model.*/
 	public static final String MICROPLANE = "MICROPLANE";
 	
-	/** The volumetric damage this microplane constitutive model.*/
-	public static final String VOLUMETRIC_STRAIN = "VOLUMETRIC_STRAIN";
-
-	/** The deviatoric damage this microplane constitutive model.*/
-	public static final String DEVIATORIC_STRAIN = "DEVIATORIC_STRAIN";   
-
-	/** The shear damage this microplane constitutive model.*/
-	public static final String SHEAR_STRAIN = "SHEAR_STRAIN";  
+	/** The strain vector of a microplane.*/
+	public static final String STRAINS = "STRAINS";
+	
+	/** The normal vector of a microplane.*/
+	public static final String NORMAL = "NORMAL";
 
 	/** The volumetric damage this microplane constitutive model.*/
 	public static final String VOLUMETRIC_DAMAGE = "VOLUMETRIC_DAMAGE";
@@ -119,16 +115,7 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
-		this.check(am,mat);
-		IMatrix Ct = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
-		Ct.setZero();
-//		IMatrix aux = new IMatrix(6,6);
-//		IMatrix aux2 = ((MicroplaneMaterialPoint)(hm.get(MicroplaneConstModel.MICROPLANE))).getV().toMatrix().kroneckerProduct(((MicroplaneMaterialPoint)(hm.get(MicroplaneConstModel.MICROPLANE))).getV().toMatrix());
-//		IMatrix aux3 = ((MicroplaneMaterialPoint)(hm.get(MicroplaneConstModel.MICROPLANE))).getD().toMatrix().kroneckerProduct(((MicroplaneMaterialPoint)(hm.get(MicroplaneConstModel.MICROPLANE))).getD().toMatrix());
-//		aux2.scale((1.0 - (Double)hm.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE) * this.getEvo(mat)));
-//		aux3.scale((1.0 - (Double)hm.get(MicroplaneConstModel.DEVIATORIC_DAMAGE) * this.getEdo(mat)));
-//		aux.add(aux2,aux3);
-		return Ct;
+		return null;
 	}
 
 	/* (non-Javadoc)
@@ -185,6 +172,8 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	 */
 	public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am,mat);
+		IMatrix m = new IMatrix(3,4);
+		m.setZero();
 		IVector stressMicroplane = new IVector(5);
 		double dv = ((Double)previous.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE));	// verificar no debug se o valor está correto
 		double dd = ((Double)previous.get(MicroplaneConstModel.DEVIATORIC_DAMAGE));	// estou em duvidas se utilizo o mapa do previous ou o do cv
@@ -192,59 +181,66 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 		double kv = ((Double)previous.get(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER));
 		double kd = ((Double)previous.get(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER));	
 		double kt = ((Double)previous.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER));	
-		this.volEnergy(((Double)cv.get(MicroplaneConstModel.VOLUMETRIC_STRAIN)), mat, cv);
-		this.devEnergy(((Double)cv.get(MicroplaneConstModel.DEVIATORIC_STRAIN)), mat, cv);
-		this.tanEnergy(((IVector)cv.get(MicroplaneConstModel.SHEAR_STRAIN)), mat, cv);
-		double fv = this.volLoadFunction(((Double)cv.get(MicroplaneConstModel.VOL_ENERGY)),((Double)cv.get(MicroplaneConstModel.VOLUMETRIC_STRAIN)), mat, dv);
-		double fd = this.devLoadFunction(((Double)cv.get(MicroplaneConstModel.DEV_ENERGY)), ((Double)cv.get(MicroplaneConstModel.DEVIATORIC_STRAIN)), mat, dd);
+		((MicroplaneDamageMaterial)mat).volEnergy(((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0), cv);
+		((MicroplaneDamageMaterial)mat).devEnergy(((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(1), cv);
+		((MicroplaneDamageMaterial)mat).tanEnergy(((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(2),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(3),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(4), cv);
+		double fv = this.volLoadFunction(((Double)cv.get(MicroplaneConstModel.VOL_ENERGY)),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0), mat, dv);
+		double fd = this.devLoadFunction(((Double)cv.get(MicroplaneConstModel.DEV_ENERGY)), ((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(1), mat, dd);
 		double fs = this.shearLoadFunction(((Double)cv.get(MicroplaneConstModel.SHEAR_ENERGY)), mat, dt);
 		if(fv > this.MD_TOL){
 			if (((Double)cv.get(MicroplaneConstModel.VOL_ENERGY)) > kv) 
 				cv.put(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER, ((Double)cv.get(MicroplaneConstModel.VOL_ENERGY)));
 			else cv.put(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER,kv);
-			dv = this.volDamage(((Double)cv.get(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER)), ((Double)cv.get(MicroplaneConstModel.VOLUMETRIC_STRAIN)), mat);        		
 		}
-		double volStress = (1.0 - dv) * this.getEvo(mat) * ((Double)cv.get(MicroplaneConstModel.VOLUMETRIC_STRAIN));
-		cv.put(MicroplaneConstModel.VOLUMETRIC_DAMAGE, dv);
+		
 		if(fd > this.MD_TOL){ 
 			if (((Double)cv.get(MicroplaneConstModel.DEV_ENERGY)) > kd) 
 				cv.put(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER, ((Double)cv.get(MicroplaneConstModel.DEV_ENERGY)));
 			else cv.put(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER,kd);
-			dd = this.devDamage(((Double)cv.get(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER)), ((Double)cv.get(MicroplaneConstModel.DEVIATORIC_STRAIN)), mat);        		
 		}
-		double devStress = (1.0 - dd) * this.getEdo(mat) * ((Double)cv.get(MicroplaneConstModel.DEVIATORIC_STRAIN));
-		cv.put(MicroplaneConstModel.DEVIATORIC_DAMAGE, dd);
+		
 		if(fs > this.MD_TOL){
 			if (((Double)cv.get(MicroplaneConstModel.SHEAR_ENERGY)) > kt) 
 				cv.put(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER, ((Double)cv.get(MicroplaneConstModel.SHEAR_ENERGY)));
 			else cv.put(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER,kt);
-			dt = this.tanDamage(((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER)), mat);
-		}	
-		IVector shearStress = this.getEto(mat).mul(((IVector)cv.get(MicroplaneConstModel.SHEAR_STRAIN)));
-		shearStress.scale(1.0 - dt);        	
-		cv.put(MicroplaneConstModel.SHEAR_DAMAGE, dt);
-		stressMicroplane.setElement(0, volStress);
-		stressMicroplane.setElement(1, devStress);
-		stressMicroplane.setElement(2, shearStress.getElement(0));
-		stressMicroplane.setElement(3, shearStress.getElement(1));
-		stressMicroplane.setElement(4, shearStress.getElement(2));
+		}
+		m.setElement(0,0,((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0));
+		m.setElement(1,0,((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(1));
+		m.setElement(2,0,((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(2));
+		m.setElement(2,1,((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(3));
+		m.setElement(2,2,((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(4));
+		m.setElement(0,1,((Double)cv.get(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER)));
+		m.setElement(1,1,((Double)cv.get(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER)));
+		m.setElement(2,3,((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER)));
+		cv.put(MicroplaneConstModel.VOLUMETRIC_DAMAGE, mat.getPs(m).getElement(0,0));
+		cv.put(MicroplaneConstModel.DEVIATORIC_DAMAGE, mat.getPs(m).getElement(1,0));
+		cv.put(MicroplaneConstModel.SHEAR_DAMAGE, mat.getPs(m).getElement(2,0));
+		stressMicroplane = am.getDualInternalVariableOperator(mat.getPs(m)).mul(((IVector)cv.get(MicroplaneConstModel.STRAINS)));
 		return stressMicroplane;
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
+	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv)throws Exception {
 		return null;
 	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
-		return null;
+	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv)throws Exception {
+		this.check(am,mat);
+		IMatrix Cs = new IMatrix(6,6);
+		Cs.setZero();
+		IMatrix aux2 = ((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix().kroneckerProduct(((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix());
+		aux2.scale((1.0 - (Double)cv.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEvo()));
+		IMatrix aux3 = ((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix().kroneckerProduct(((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix());
+		aux3.scale((1.0 - (Double)cv.get(MicroplaneConstModel.DEVIATORIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEdo()));
+		Cs.add(aux2,aux3);
+		IMatrix aux4 = this.mulTEtT(am, mat, cv);
+		Cs.add(aux4);
+		return Cs;
 	}
 
 	/* (non-Javadoc)
@@ -289,43 +285,27 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 			throw new Exception("Error MaterialNotValid: "+e.getLocalizedMessage());
 		}
 	}
+	
+	/** Returns the result of multiplying the tangential projection tranposed tensor with tangential elasticity tensor modified due to damage with tangential projection tensor(T(transposed).Et.T).
+     * @return The result of multiplying the tangential projection tranposed tensor with tangential elasticity tensor modified due to damage with tangential projection tensor(T(transposed).Et.T).
+     */
+	private IMatrix mulTEtT(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
+		IMatrix TET = new IMatrix(6,6);
+		TET.setZero();
+		IMatrix H = ((MicroplaneDamageMaterial)mat).getEto();
+		H.scale(1.0 - ((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE)));
+		TET.setElement(0,0, (H.getElement(0,0)/4.0) * (2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0) - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)) * (2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0) - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)) +
+			   	 (H.getElement(1,1)/4.0) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(1)) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(1)) +
+		    	 (H.getElement(2,2)/4.0) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(2)) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(2)) +
+			    (H.getElement(0,1)/2.0) * (2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0) - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(1)) +
+		   	 (H.getElement(0,2)/2.0) * (2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0) - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(2)) +
+		    	 (H.getElement(1,2)/2.0) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(1)) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(2)));
+		// SETAR TODOS OS ELEMENTOS DA MATRIZ TET 
+		
+		return TET;
+	}
 
-	/** 
-	 * Returns the initial volumetric elasticity module.
-	 * @return the initial volumetric elasticity module.
-	 */
-	public abstract double getEvo(Material mat);
-
-	/** 
-	 * Returns the initial deviatoric elasticity module.
-	 * @return the initial deviatoric elasticity module.
-	 */
-	public abstract double getEdo(Material mat);
-
-	/** 
-	 * Returns the initial tangential elasticity module.
-	 * @return the initial tangential elasticity module.
-	 */
-	public abstract IMatrix getEto(Material mat);
-
-	/** 
-	 * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters. 
-	 * @return The partial derivative of the volumetric damage loading function w.r.t. their history parameters.
-	 */
-	public abstract double volDamageGrad(double ev, Material mat);
-
-	/** 
-	 * Returns the partial derivative of the deviatoric damage loading function w.r.t. their history parameters. 
-	 * @return The partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
-	 */
-	public abstract double devDamageGrad(double ed, Material mat);
-
-	/** 
-	 * Returns the partial derivative of the shear damage loading function w.r.t. their history parameters. 
-	 * @return The partial derivative of the shear damage loading function w.r.t. their history parameters.
-	 */
-	public abstract double shearDamageGrad(double es, Material mat);
-
+	
 	/** 
 	 * Returns the volumetric damage loading function value. 
 	 * @return The volumetric damage loading function value.
@@ -344,36 +324,6 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	 */
 	protected abstract double shearLoadFunction(double var, Material mat, double dt);
 
-	/** 
-	 * Returns the volumetric damage. 
-	 * @return The volumetric damage.
-	 */
-	public abstract double volDamage(double var, double ev, Material mat);
-	/** 
-	 * Returns the deviatoric damage. 
-	 * @return The deviatoric damage.
-	 */
-	public abstract double devDamage(double var, double ed, Material mat);
-	/** 
-	 * Returns the shear damage. 
-	 * @return The shear damage.
-	 */
-	public abstract double tanDamage(double var, Material mat);
-	/** 
-	 * Returns the volumetric strain energy. 
-	 * @return The volumetric strain energy.
-	 */
-	public abstract void volEnergy(double ev, Material mat, HashMap<Object, Object> cv);
-	/** 
-	 * Returns the deviatoric strain energy. 
-	 * @return The deviatoric strain energy.
-	 */
-	public abstract void devEnergy(double ed, Material mat, HashMap<Object, Object> mp);
-	/** 
-	 * Returns the shear strain energy. 
-	 * @return The shear strain energy.
-	 */
-	public abstract void tanEnergy(IVector es, Material mat, HashMap<Object, Object> mp);
-
+	
 
 }

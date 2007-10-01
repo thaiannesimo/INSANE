@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.materialMedia.materialPoint;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
 
 
 /** A class representing a Microplane as a Material Point.
@@ -127,40 +125,6 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
       }
     	
     }
-    
-    
-    
-    /** Returns the result of multiplying the tangential projection tensor with stress vector.
-     * @return The result of multiplying the tangential projection tensor with stress vector.
-     */
-    public IMatrix getTmulStress(IVector s){
-    	IMatrix TmulStress = new IMatrix(3,3);         	
-    	TmulStress.setElement(0, 0, (this.n1 - this.n1 * this.n1 * this.n1)* s.getElement(0) + (-this.n1 * this.n2 * this.n1)* s.getElement(1) + (-this.n1 * this.n3 * this.n1)* s.getElement(2));
-    	TmulStress.setElement(1, 0, (-this.n2 * this.n1 * this.n1)* s.getElement(0) + (this.n1 - this.n2 * this.n2 * this.n1)* s.getElement(1) + (-this.n2 * this.n3 * this.n1)* s.getElement(2));
-    	TmulStress.setElement(2, 0, (-this.n3 * this.n1 * this.n1)* s.getElement(0) +  (-this.n3 * this.n2 * this.n1)* s.getElement(1) + (this.n1 - this.n3 * this.n3 * this.n1)* s.getElement(2));    	
-    	TmulStress.setElement(0, 1, (this.n2 - this.n1 * this.n1 * this.n2)* s.getElement(0) + (-this.n1 * this.n2 * this.n2)* s.getElement(1) + (-this.n1 * this.n3 * this.n2)* s.getElement(2));
-    	TmulStress.setElement(1, 1, (-this.n2 * this.n1 * this.n2)* s.getElement(0) + (this.n2 - this.n2 * this.n2 * this.n2)* s.getElement(1) + (-this.n2 * this.n3 * this.n2)* s.getElement(2));
-    	TmulStress.setElement(2, 1, (-this.n3 * this.n1 * this.n2)* s.getElement(0) + (-this.n3 * this.n2 * this.n2)* s.getElement(1) + (this.n2 - this.n3 * this.n3 * this.n2)* s.getElement(2));    	
-    	TmulStress.setElement(0, 2, (this.n3 - this.n1 * this.n1 * this.n3)* s.getElement(0) + (-this.n1 * this.n2 * this.n3)* s.getElement(1) + (- this.n1 * this.n3 * this.n3)* s.getElement(2));
-    	TmulStress.setElement(1, 2, (-this.n2 * this.n1 * this.n3)* s.getElement(0) + (this.n3 - this.n2 * this.n2 * this.n3)* s.getElement(1) + (- this.n2 * this.n3 * this.n3)* s.getElement(2));
-    	TmulStress.setElement(2, 2, (-this.n3 * this.n1 * this.n3)* s.getElement(0) + (-this.n3 * this.n2 * this.n3)* s.getElement(1) + (this.n3 - this.n3 * this.n3 * this.n3)* s.getElement(2));
-    	return TmulStress;
-    }
-    
-    /** Returns the result of multiplying the tangential projection symmetric tensor with stress vector.
-     * @return The result of multiplying the tangential projection symmetric tensor with stress vector.
-     */
-    public IVector getTSimMulStress(IVector s){
-    	IVector TSimMulStress = new IVector(6);         	
-    	TSimMulStress.setElement(0, (this.n1 - this.n1 * this.n1 * this.n1)* s.getElement(0) + (-this.n1 * this.n2 * this.n1)* s.getElement(1) + (-this.n1 * this.n3 * this.n1)* s.getElement(2));	//s11
-    	TSimMulStress.setElement(1, (-this.n2 * this.n1 * this.n2)* s.getElement(0) + (this.n2 - this.n2 * this.n2 * this.n2)* s.getElement(1) + (-this.n2 * this.n3 * this.n2)* s.getElement(2));	//s22
-    	TSimMulStress.setElement(2, (-this.n3 * this.n1 * this.n3)* s.getElement(0) + (-this.n3 * this.n2 * this.n3)* s.getElement(1) + (this.n3 - this.n3 * this.n3 * this.n3)* s.getElement(2));	//s33
-    	TSimMulStress.setElement(3, 0.5*(this.n2 - 2.0*this.n2 * this.n1 * this.n1)* s.getElement(0) + 0.5*(this.n1 - 2.0*this.n2 * this.n2 * this.n1)* s.getElement(1) + (-this.n2 * this.n3 * this.n1)* s.getElement(2));	//s12
-    	TSimMulStress.setElement(4, 0.5*(this.n3 - 2.0*this.n3 * this.n1 * this.n1)* s.getElement(0) +  (-this.n3 * this.n2 * this.n1)* s.getElement(1) + 0.5*(this.n1 - 2.0*this.n3 * this.n3 * this.n1)* s.getElement(2));	//s13
-    	TSimMulStress.setElement(5, (-this.n2 * this.n1 * this.n3)* s.getElement(0) + 0.5*(this.n3 - 2.0*this.n2 * this.n2 * this.n3)* s.getElement(1) + 0.5*(this.n2 - 2.0*this.n2 * this.n3 * this.n3)* s.getElement(2));	//s23
-    	return TSimMulStress;
-    }
-    
     /** Returns the cloneable object.
      * @return The cloneable object.
      */

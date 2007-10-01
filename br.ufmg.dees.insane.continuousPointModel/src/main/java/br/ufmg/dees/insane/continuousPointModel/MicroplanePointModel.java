@@ -26,12 +26,9 @@
 package br.ufmg.dees.insane.continuousPointModel;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing MicroplanePointModel.
  * @author Jamile Fuina
@@ -54,11 +51,17 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
     }
 
     /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
      */
-    public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-            IMatrix u) {
-       return null;
+    public IMatrix getDualInternalVariableOperator(IMatrix e) {
+    	IMatrix D = new IMatrix(5,5);
+        D.setZero();
+        D.setElement(0,0,(1.0 - e.getElement(0,0))*e.getElement(0,1));
+        D.setElement(1,1,(1.0 - e.getElement(1,0))*e.getElement(1,1));
+        D.setElement(2,2,(1.0 - e.getElement(2,0))*e.getElement(2,1));
+        D.setElement(3,3,(1.0 - e.getElement(2,0))*e.getElement(2,1));
+        D.setElement(4,4,(1.0 - e.getElement(2,0))*e.getElement(2,1));
+    	return D;
     }
     
     /* (non-Javadoc)
@@ -67,96 +70,33 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
     public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
         return e;
     }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
-     */
-    public IMatrix getDualInternalVariableOperator(IMatrix e) {
-        IMatrix D = new IMatrix (3,3);
-        D.setZero();
-        D.setElement(0,0,e.getElement(0,0));
-        D.setElement(1,1,e.getElement(3,3));
-        D.setElement(2,2,e.getElement(4,4));
-        return D;
-    }
-    
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, java.util.ArrayList)
-     */
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps)	{
-		return e;
-	}
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getStateVariableOperator(br.ufmg.dees.insane.util.IVector)
-     */
-    public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
-    	IMatrix lu = new IMatrix(3,6);
-        lu.setZero();
-        lu.setElement(0,0,1);
-        lu.setElement(1,1,1);
-        lu.setElement(2,2,1);
-        lu.setElement(0,4,c.getElement(2,0));
-        lu.setElement(0,5,-c.getElement(1,0));
-        lu.setElement(1,3,-c.getElement(2,0));
-        lu.setElement(2,3,c.getElement(1,0));
-        return lu;
-    }
     
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfInternalVariables()
      */
     public int getNumberOfInternalVariables() {
-        return 3;
+        return 5;
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfDualInternalVariables()
      */
     public int getNumberOfDualInternalVariables() {
-        return 3;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-     */
-    public IVector getInternalVariablesVector(IVector a, IMatrix b) {
-        return a;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-     */
-    public IVector getDualInternalVariablesVector(IVector a, IMatrix b) {
-        return a;
+        return 5;
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
      */
     public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-        IMatrix epsilonTensor = new IMatrix(3,3);
-        epsilonTensor.setZero();
-        epsilonTensor.setElement(0,0,a.getElement(0));
-        epsilonTensor.setElement(0,1,a.getElement(1));
-        epsilonTensor.setElement(0,2,a.getElement(2));
-        epsilonTensor.setElement(1,0,a.getElement(1));
-        epsilonTensor.setElement(2,0,a.getElement(2));
-        return epsilonTensor;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-     */
-    public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-        return toTensor(a); 
+       return this.toTensor(a); 
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
      */
     public String[] getInternalVariablesLabels() {
-        String[] Dlabels = {"EPSILONvol", "EPSILONdev", "EPSILONtan"};
+        String[] Dlabels = {"EPSILONvol", "EPSILONdev", "EPSILONtan1", "EPSILONtan2", "EPSILONtan3"};
         return Dlabels;
     }
 
@@ -164,7 +104,7 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariablesDirLabels()
      */
     public String[] getDualInternalVariablesLabels() {
-        String[] Tlabels =  {"SIGMAvol", "SIGMAdev", "SIGMAtan"};
+        String[] Tlabels =  {"SIGMAvol", "SIGMAdev", "SIGMAtan1", "SIGMAtan2", "SIGMAtan3"};
         return Tlabels;
     }
 
@@ -172,25 +112,20 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandVector(br.ufmg.dees.insane.util.IVector)
      */
     public IVector expandVector(IVector a) {
-        IVector Vector = new IVector(6);
-        Vector.zero();
-        Vector.setElement(0,a.getElement(0));
-        Vector.setElement(3,a.getElement(1));
-        Vector.setElement(4,a.getElement(2));
-        return Vector;
+        return a;
     }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
      */
     public IMatrix toTensor(IVector a) {
-        IMatrix Tensor = new IMatrix(3,3);
-        Tensor.setZero();
-        Tensor.setElement(0,0,a.getElement(0));
-        Tensor.setElement(0,1,a.getElement(1));
-        Tensor.setElement(0,2,a.getElement(2));
-        Tensor.setElement(1,0,a.getElement(1));
-        Tensor.setElement(2,0,a.getElement(2));
+    	IMatrix Tensor = new IMatrix(3,3);
+    	Tensor.setZero();
+    	Tensor.setElement(0,0,a.getElement(0));
+    	Tensor.setElement(1,0,a.getElement(1));
+    	Tensor.setElement(2,0,a.getElement(2));
+    	Tensor.setElement(2,1,a.getElement(3));
+    	Tensor.setElement(2,2,a.getElement(4));
         return Tensor;
     }
 
@@ -198,12 +133,7 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
      */
     public IVector reducedVector(IVector a) {
-        IVector Vector = new IVector(3);
-        Vector.zero();
-        Vector.setElement(0,a.getElement(0));
-        Vector.setElement(1,a.getElement(3));
-        Vector.setElement(2,a.getElement(4));
-        return Vector;
+        return a;
     }
 
     /* (non-Javadoc)
@@ -213,8 +143,10 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
         IVector Vector = new IVector(3);
         Vector.zero();
         Vector.setElement(0,a.getElement(0,0));
-        Vector.setElement(1,a.getElement(0,1));
-        Vector.setElement(2,a.getElement(0,2));
+        Vector.setElement(1,a.getElement(1,0));
+        Vector.setElement(2,a.getElement(2,0));
+        Vector.setElement(3,a.getElement(2,1));
+        Vector.setElement(4,a.getElement(2,2));
         return Vector;
     }
 
@@ -224,39 +156,11 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
     public String getLabel() {
         return "MicroplanePointModel";
     }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDominion()
-     */
-    public int getDominion() {
-        return 3;
-    }
-
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getIntegrationFactor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix, java.util.ArrayList)
-     */
-    public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-        return 1.0;
-    }
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels(int)
-	 */
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-		StringPointValues spv = new StringPointValues();
-	    spv.addPointValue("Wx");
-	    spv.addPointValue("Wy");
-	    spv.addPointValue("Wz");
-		for(int i=0; i<n; i++) {
-			al.add(i,spv);
-		}
-		return al;
-	}
+	
 	/** Returns the volumetric projection vector.
      * @return The volumetric projection vector.
      */
-	 public IVector getVolInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	 public IVector getVolInternalVariableOperator() {
 		 	IVector V = new IVector(6);
 		 	V.setElement(0,1.0/3.0); //s11
 	    	V.setElement(1,1.0/3.0); //s22
@@ -266,14 +170,14 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
 	 /** Returns the deviatoric projection vector.
 	     * @return The deviatoric projection vector.
 	     */
-	 public IVector getDevInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix normal) {
+	 public IVector getDevInternalVariableOperator(IVector normal) {
 		 	IVector D = new IVector(6);
-		 	D.setElement(0, normal.getElement(0,0) * normal.getElement(0,0) - 1.0/3.0); //s11
-	    	D.setElement(1, normal.getElement(1,0) * normal.getElement(1,0) - 1.0/3.0); //s22
-	    	D.setElement(2, normal.getElement(2,0) * normal.getElement(2,0) - 1.0/3.0); //s33
-	    	D.setElement(3, normal.getElement(0,0) * normal.getElement(1,0)); //s12
-	    	D.setElement(4, normal.getElement(0,0) * normal.getElement(2,0)); //s13
-	    	D.setElement(5, normal.getElement(1,0) * normal.getElement(2,0)); //s23
+		 	D.setElement(0, normal.getElement(0) * normal.getElement(0) - 1.0/3.0); //s11
+	    	D.setElement(1, normal.getElement(1) * normal.getElement(1) - 1.0/3.0); //s22
+	    	D.setElement(2, normal.getElement(2) * normal.getElement(2) - 1.0/3.0); //s33
+	    	D.setElement(3, normal.getElement(0) * normal.getElement(1)); //s12
+	    	D.setElement(4, normal.getElement(0) * normal.getElement(2)); //s13
+	    	D.setElement(5, normal.getElement(1) * normal.getElement(2)); //s23
 	        return D;
 	    }
 	 /** Returns the tangential strain vector this microplane.
@@ -281,15 +185,46 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
 		 * @param normal A vector representing the normal to microplane.
 		 * @return The tangential strain vector this microplane.
 		 */
-	 public IVector getTanInternalVariableOperator(IMatrix d, IMatrix def, IVector n, IMatrix normal) {
+	 public IVector getTanInternalVariable(IMatrix def, IVector normal) {
 		 IVector TanDef = new IVector(3);
-		 double dn  = def.getElement(0,0) * normal.getElement(0,0)*normal.getElement(0,0)  +   def.getElement(0,1)*normal.getElement(0,0)*normal.getElement(1,0) + def.getElement(0,2)* normal.getElement(0,0)*normal.getElement(2,0)  +
-		 def.getElement(1,0)*normal.getElement(1,0)*normal.getElement(0,0) + def.getElement(1,1)*normal.getElement(1,0)*normal.getElement(1,0)  +   def.getElement(1,2)*normal.getElement(1,0)*normal.getElement(2,0)  +
-		 def.getElement(2,0)*normal.getElement(2,0)*normal.getElement(0,0) + def.getElement(2,1)*normal.getElement(2,0)*normal.getElement(1,0) + def.getElement(2,2)*normal.getElement(2,0)*normal.getElement(2,0);
-		 TanDef.setElement(0, (def.getElement(0,0)* normal.getElement(0,0) + def.getElement(0,1)*normal.getElement(1,0) + def.getElement(0,2)*normal.getElement(2,0)-dn*normal.getElement(0,0))); 
-		 TanDef.setElement(1, (def.getElement(1,0)* normal.getElement(0,0) + def.getElement(1,1)*normal.getElement(1,0) + def.getElement(1,2)*normal.getElement(2,0)-dn*normal.getElement(1,0)));
-		 TanDef.setElement(2, (def.getElement(2,0)* normal.getElement(0,0) + def.getElement(2,1)*normal.getElement(1,0) + def.getElement(2,2)*normal.getElement(2,0)-dn*normal.getElement(2,0)));  
+		 double dn  = def.getElement(0,0) * normal.getElement(0)*normal.getElement(0)  +   def.getElement(0,1)*normal.getElement(0)*normal.getElement(1) + def.getElement(0,2)* normal.getElement(0)*normal.getElement(2)  +
+		 def.getElement(1,0)*normal.getElement(1)*normal.getElement(0) + def.getElement(1,1)*normal.getElement(1)*normal.getElement(1)  +   def.getElement(1,2)*normal.getElement(1)*normal.getElement(2)  +
+		 def.getElement(2,0)*normal.getElement(2)*normal.getElement(0) + def.getElement(2,1)*normal.getElement(2)*normal.getElement(1) + def.getElement(2,2)*normal.getElement(2)*normal.getElement(2);
+		 TanDef.setElement(0, (def.getElement(0,0)* normal.getElement(0) + def.getElement(0,1)*normal.getElement(1) + def.getElement(0,2)*normal.getElement(2)-dn*normal.getElement(0))); 
+		 TanDef.setElement(1, (def.getElement(1,0)* normal.getElement(0) + def.getElement(1,1)*normal.getElement(1) + def.getElement(1,2)*normal.getElement(2)-dn*normal.getElement(1)));
+		 TanDef.setElement(2, (def.getElement(2,0)* normal.getElement(0) + def.getElement(2,1)*normal.getElement(1) + def.getElement(2,2)*normal.getElement(2)-dn*normal.getElement(2)));  
 		 return TanDef;
 	 }
+	 
+	    /** Returns the result of multiplying the tangential projection tranposed tensor with stress vector.
+	     * @return The result of multiplying the tangential projection tensor with stress vector.
+	     */
+	    public IMatrix getTmulStress(IVector s,IVector normal){
+	    	IMatrix TmulStress = new IMatrix(3,3);         	
+	    	TmulStress.setElement(0, 0, (normal.getElement(0) - normal.getElement(0) * normal.getElement(0) * normal.getElement(0))* s.getElement(0) + (-normal.getElement(0) * normal.getElement(1) * normal.getElement(0))* s.getElement(1) + (-normal.getElement(0) * normal.getElement(2) * normal.getElement(0))* s.getElement(2));
+	    	TmulStress.setElement(1, 0, (-normal.getElement(1) * normal.getElement(0) * normal.getElement(0))* s.getElement(0) + (normal.getElement(0) - normal.getElement(1) * normal.getElement(1) * normal.getElement(0))* s.getElement(1) + (-normal.getElement(1) * normal.getElement(2) * normal.getElement(0))* s.getElement(2));
+	    	TmulStress.setElement(2, 0, (-normal.getElement(2) * normal.getElement(0) * normal.getElement(0))* s.getElement(0) +  (-normal.getElement(2) * normal.getElement(1) * normal.getElement(0))* s.getElement(1) + (normal.getElement(0) - normal.getElement(2) * normal.getElement(2) * normal.getElement(0))* s.getElement(2));    	
+	    	TmulStress.setElement(0, 1, (normal.getElement(1) - normal.getElement(0) * normal.getElement(0) * normal.getElement(1))* s.getElement(0) + (-normal.getElement(0) * normal.getElement(1) * normal.getElement(1))* s.getElement(1) + (-normal.getElement(0) * normal.getElement(2) * normal.getElement(1))* s.getElement(2));
+	    	TmulStress.setElement(1, 1, (-normal.getElement(1) * normal.getElement(0) * normal.getElement(1))* s.getElement(0) + (normal.getElement(1) - normal.getElement(1) * normal.getElement(1) * normal.getElement(1))* s.getElement(1) + (-normal.getElement(1) * normal.getElement(2) * normal.getElement(1))* s.getElement(2));
+	    	TmulStress.setElement(2, 1, (-normal.getElement(2) * normal.getElement(0) * normal.getElement(1))* s.getElement(0) + (-normal.getElement(2) * normal.getElement(1) * normal.getElement(1))* s.getElement(1) + (normal.getElement(1) - normal.getElement(2) * normal.getElement(2) * normal.getElement(1))* s.getElement(2));    	
+	    	TmulStress.setElement(0, 2, (normal.getElement(2) - normal.getElement(0) * normal.getElement(0) * normal.getElement(2))* s.getElement(0) + (-normal.getElement(0) * normal.getElement(1) * normal.getElement(2))* s.getElement(1) + (- normal.getElement(0) * normal.getElement(2) * normal.getElement(2))* s.getElement(2));
+	    	TmulStress.setElement(1, 2, (-normal.getElement(1) * normal.getElement(0) * normal.getElement(2))* s.getElement(0) + (normal.getElement(2) - normal.getElement(1) * normal.getElement(1) * normal.getElement(2))* s.getElement(1) + (- normal.getElement(1) * normal.getElement(2) * normal.getElement(2))* s.getElement(2));
+	    	TmulStress.setElement(2, 2, (-normal.getElement(2) * normal.getElement(0) * normal.getElement(2))* s.getElement(0) + (-normal.getElement(2) * normal.getElement(1) * normal.getElement(2))* s.getElement(1) + (normal.getElement(2) - normal.getElement(2) * normal.getElement(2) * normal.getElement(2))* s.getElement(2));
+	    	return TmulStress;
+	    }
+	    
+	    /** Returns the result of multiplying the tangential projection symmetric tensor with stress vector.
+	     * @return The result of multiplying the tangential projection symmetric tensor with stress vector.
+	     */
+	    public IVector getTSimMulStress(IVector s, IVector normal){
+	    	IVector TSimMulStress = new IVector(6);         	
+	    	TSimMulStress.setElement(0, (normal.getElement(0) - normal.getElement(0) * normal.getElement(0) * normal.getElement(0))* s.getElement(0) + (-normal.getElement(0) * normal.getElement(1) * normal.getElement(0))* s.getElement(1) + (-normal.getElement(0) * normal.getElement(2) * normal.getElement(0))* s.getElement(2));	//s11
+	    	TSimMulStress.setElement(1, (-normal.getElement(1) * normal.getElement(0) * normal.getElement(1))* s.getElement(0) + (normal.getElement(1) - normal.getElement(1) * normal.getElement(1) * normal.getElement(1))* s.getElement(1) + (-normal.getElement(1) * normal.getElement(2) * normal.getElement(1))* s.getElement(2));	//s22
+	    	TSimMulStress.setElement(2, (-normal.getElement(2) * normal.getElement(0) * normal.getElement(2))* s.getElement(0) + (-normal.getElement(2) * normal.getElement(1) * normal.getElement(2))* s.getElement(1) + (normal.getElement(2) - normal.getElement(2) * normal.getElement(2) * normal.getElement(2))* s.getElement(2));	//s33
+	    	TSimMulStress.setElement(3, 0.5*(normal.getElement(1) - 2.0*normal.getElement(1) * normal.getElement(0) * normal.getElement(0))* s.getElement(0) + 0.5*(normal.getElement(0) - 2.0*normal.getElement(1) * normal.getElement(1) * normal.getElement(0))* s.getElement(1) + (-normal.getElement(1) * normal.getElement(2) * normal.getElement(0))* s.getElement(2));	//s12
+	    	TSimMulStress.setElement(4, 0.5*(normal.getElement(2) - 2.0*normal.getElement(2) * normal.getElement(0) * normal.getElement(0))* s.getElement(0) +  (-normal.getElement(2) * normal.getElement(1) * normal.getElement(0))* s.getElement(1) + 0.5*(normal.getElement(0) - 2.0*normal.getElement(2) * normal.getElement(2) * normal.getElement(0))* s.getElement(2));	//s13
+	    	TSimMulStress.setElement(5, (-normal.getElement(1) * normal.getElement(0) * normal.getElement(2))* s.getElement(0) + 0.5*(normal.getElement(2) - 2.0*normal.getElement(1) * normal.getElement(1) * normal.getElement(2))* s.getElement(1) + 0.5*(normal.getElement(1) - 2.0*normal.getElement(1) * normal.getElement(2) * normal.getElement(2))* s.getElement(2));	//s23
+	    	return TSimMulStress;
+	    }
 
 }

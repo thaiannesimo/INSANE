@@ -25,28 +25,23 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IVector;
 
 /** 
- * A class representing Kuhl's material
+ * A class representing Kuhl's material.
  * @author Jamile Fuina, Flavio Fonseca
  * @since 01/08/2007, last modified September 2007
  */
-public class Kuhl implements MicroplaneMaterial, Serializable {
+public class Kuhl extends MicroplaneDamageMaterial {
 
 	private static final long serialVersionUID = 1L;
-
-	/** The label of this Material.*/
-	protected String label;
-
-	/** The values of this Material. */
-	protected HashMap<String, Double> materialValues;
-
+	
 	/**
-	 * Constructs a material used in the microplane constitutive model and sets its type to "MicroplaneDamage".
+	 * Constructs a material used in the microplane constitutive model and sets its type to "Kuhl".
 	 */
 	public Kuhl() {
 		label = "Kuhl";
@@ -73,36 +68,6 @@ public class Kuhl implements MicroplaneMaterial, Serializable {
 		this.setMaterialValues(MicroplaneMaterial.p3, p3);
 		this.setMaterialValues(MicroplaneMaterial.No, no);
 
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues(java.lang.String)
-	 */
-	public Double getMaterialValues(String key) {
-		return materialValues.get(key);
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#materialValuesContainsKey(java.lang.String)
-	 */
-	public boolean materialValuesContainsKey(String key) {
-		return materialValues.containsKey(key);
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setMaterialValues(java.lang.String, double)
-	 */
-	public void setMaterialValues(String key, double d) {
-		Double od = new Double(d);
-		materialValues.put(key, od);
-	}
-
-	/** Returns the shear modulus of this Material.
-	 * @return The shear modulus.
-	 */
-	protected double getShearModulus(double E,double nu){
-		double shearModulus = E / (2.0 *(1.0 + nu));
-		return shearModulus;
 	}
 
 	/* (non-Javadoc)
@@ -148,13 +113,6 @@ public class Kuhl implements MicroplaneMaterial, Serializable {
 	}
 
 	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getPt(IMatrix e) {
-		return this.getPt();        
-	}
-
-	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
 	 */
 	public IMatrix getPs() {
@@ -195,55 +153,147 @@ public class Kuhl implements MicroplaneMaterial, Serializable {
 		Pt.setElement(5,5,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
 		return Pt;
 	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getPs(IMatrix e) {
-		return this.getPs();
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload()
-	 */
-	public IMatrix getUnload() {
-		IMatrix Unload = new IMatrix(6,6);
-		Unload.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Unload.setElement(1,1,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Unload.setElement(2,2,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Unload.setElement(3,3,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
-		Unload.setElement(4,4,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
-		Unload.setElement(5,5,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));        
-		return Unload;
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload(br.ufmg.dees.insane.util.IMatrix)
-	 */
-	public IMatrix getUnload(IMatrix e) {
-		return this.getUnload();
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getLabel()
-	 */
-	public String getLabel() {
-		return label;
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setLabel(java.lang.String)
-	 */
-	public void setLabel(String m) {
-		this.label = m;
-	}
-
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
-	 */
-	public HashMap<String, Double> getMaterialValues() {
-		return this.materialValues;
-	}
-
+	
+	@Override
+	public double volDamage(double var, double ev){
+    	double dv = 0.0;
+    	// tension
+    	if ( ev >= 0 )
+    	{
+    		double A = Math.pow(var/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1));
+    		dv = 1.0 -  Math.exp(-A); 
+    	} 
+    	// compression
+    	if ( ev < 0 )
+    	{
+    		double A1 = Math.pow(1-var/this.getMaterialValues(MicroplaneMaterial.a),-this.getMaterialValues(MicroplaneMaterial.p));
+    		double B1 = Math.pow(-var/this.getMaterialValues(MicroplaneMaterial.b),this.getMaterialValues(MicroplaneMaterial.q));
+    		dv = 1.0 - (A1 - B1); 
+    	}
+    	return dv;
+    }
+    
+    
+    @Override
+	public double devDamage(double var, double ed){
+    	double dd = 0.0;
+    	// tension
+    	if ( ed >= 0 )
+    	{
+    		double A = Math.pow(var/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1));
+    		dd = 1.0 -  Math.exp(-A); 
+    	} 
+    	// compression
+    	if ( ed < 0 )
+    	{
+    		double A = Math.pow(var/this.getMaterialValues(MicroplaneMaterial.a2),this.getMaterialValues(MicroplaneMaterial.p2));
+    		dd = 1.0 -  Math.exp(-A); 
+    	}
+    	return dd;
+    }
+    
+    
+    @Override
+	public double tanDamage(double var){
+    	double dt = 0.0;
+    	double A = Math.pow(var/this.getMaterialValues(MicroplaneMaterial.a3),this.getMaterialValues(MicroplaneMaterial.p3));
+    	dt = 1.0 -  Math.exp(-A); 
+    	return dt;
+    }
+    
+    @Override
+	public void volEnergy(double ev, HashMap<Object, Object> mp){
+    	double Yv = 0.5 * ev * this.getEvo() * ev;
+    	mp.put(MicroplaneConstModel.VOL_ENERGY, Yv);
+    }
+    @Override
+	public void devEnergy(double ed, HashMap<Object, Object> mp){
+    	double Yd = 0.5 * ed * this.getEdo() * ed;
+    	mp.put(MicroplaneConstModel.DEV_ENERGY, Yd);
+    }
+    @Override
+	public void tanEnergy(double et1, double et2,double et3, HashMap<Object, Object> mp){
+    	IVector aux = new IVector(3);
+    	aux.setElement(0,et1 * this.getEto().getElement(0, 0) + et2 * this.getEto().getElement(0, 1) + et3 * this.getEto().getElement(0, 2));
+    	aux.setElement(1,et1 * this.getEto().getElement(1, 0) + et2 * this.getEto().getElement(1, 1) + et3 * this.getEto().getElement(1, 2));
+    	aux.setElement(2,et1 * this.getEto().getElement(2, 0) + et2 * this.getEto().getElement(2, 1) + et3 * this.getEto().getElement(2, 2));
+    	double Yt = 0.5 * (aux.getElement(0)*et1 + aux.getElement(1)*et2 + aux.getElement(2)*et3);
+    	mp.put(MicroplaneConstModel.SHEAR_ENERGY, Yt);
+    }
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#volDamageGrad(double, br.ufmg.dees.insane.materialMedia.material.Material)
+     */
+    @Override
+	public double volDamageGrad(double ev) {
+        double volGrad=0.0;        
+    	// tension
+    	if ( ev >= 0 )
+    	{
+    		double A = Math.pow(ev/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1));
+    		volGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1)) * Math.pow(ev,this.getMaterialValues(MicroplaneMaterial.p1)-1.0) * this.getMaterialValues(MicroplaneMaterial.p1); 
+    	} 
+    	// compression
+    	if ( ev < 0 )
+    	{
+    		double A2 = Math.pow(1-ev/this.getMaterialValues(MicroplaneMaterial.a),-this.getMaterialValues(MicroplaneMaterial.p)-1.0);
+    		double B2 = Math.pow(-ev/this.getMaterialValues(MicroplaneMaterial.b),this.getMaterialValues(MicroplaneMaterial.q)-1.0);
+    		volGrad = (A2 * this.getMaterialValues(MicroplaneMaterial.p)/this.getMaterialValues(MicroplaneMaterial.a)) - (B2 * this.getMaterialValues(MicroplaneMaterial.q)/this.getMaterialValues(MicroplaneMaterial.b));
+    	} 
+    return volGrad;
+}
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#devDamageGrad(double, br.ufmg.dees.insane.materialMedia.material.Material)
+     */
+    @Override
+	public double devDamageGrad(double ed) {
+    	double devGrad=0.0;        
+    	// tension
+    	if ( ed >= 0 )
+    	{
+    		double A = Math.pow(ed/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1));
+    		devGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1)) * Math.pow(ed,this.getMaterialValues(MicroplaneMaterial.p1)-1.0) * this.getMaterialValues(MicroplaneMaterial.p1); 
+    	} 
+    	// compression
+    	if ( ed < 0 )
+    	{
+    		double A = Math.pow(ed/this.getMaterialValues(MicroplaneMaterial.a2),this.getMaterialValues(MicroplaneMaterial.p2));
+    		devGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a2),this.getMaterialValues(MicroplaneMaterial.p2)) * Math.pow(ed,this.getMaterialValues(MicroplaneMaterial.p2)-1.0) * this.getMaterialValues(MicroplaneMaterial.p2); 
+    	} 
+    	return devGrad;
+    }
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#shearDamageGrad(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material)
+     */
+    @Override
+	public double shearDamageGrad(double es) {
+    	double shearGrad = 0.0;
+    	double A = Math.pow(es/this.getMaterialValues(MicroplaneMaterial.a3),this.getMaterialValues(MicroplaneMaterial.p3));
+    	shearGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a3),this.getMaterialValues(MicroplaneMaterial.p3)) * Math.pow(es,this.getMaterialValues(MicroplaneMaterial.p3)-1.0) * this.getMaterialValues(MicroplaneMaterial.p3);		return shearGrad;
+    }
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#getEvo(br.ufmg.dees.insane.materialMedia.material.Material)
+     */
+    @Override
+	public double getEvo(){
+    	return (this.getMaterialValues(Material.ELASTICITY)/(1.0 - 2.0 * this.getMaterialValues(Material.POISSON)));
+    }
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#getEdo(br.ufmg.dees.insane.materialMedia.material.Material)
+     */
+    @Override
+	public double getEdo(){
+    	return (this.getMaterialValues(Material.ELASTICITY)/(1.0 + this.getMaterialValues(Material.POISSON)));
+    }
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#getEto(br.ufmg.dees.insane.materialMedia.material.Material)
+     */
+    @Override
+	public IMatrix getEto(){
+    	IMatrix Eto = new IMatrix(3,3);
+    	Eto.setZero();
+    	Eto.setElement(0, 0, this.getMaterialValues(Material.ELASTICITY)/(1.0 + this.getMaterialValues(Material.POISSON)));
+    	Eto.setElement(1, 1, this.getMaterialValues(Material.ELASTICITY)/(1.0 + this.getMaterialValues(Material.POISSON)));
+    	Eto.setElement(2, 2, this.getMaterialValues(Material.ELASTICITY)/(1.0 + this.getMaterialValues(Material.POISSON)));
+    	return Eto;
+    }
 }
