@@ -39,64 +39,64 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXML;
  * @since 14/12/2006
  */
 public class SolverClass implements Runnable{
-	private final PersistenceAsXML p;
-	private final PersistenceAsInsane o;
-	private boolean isXML = true;
-	private boolean isBinObj = true;
+    private final PersistenceAsXML p;
+    private final PersistenceAsInsane o;
+    private boolean isXML = true;
+    private boolean isBinObj = true;
 
-	public SolverClass(PersistenceAsXML p,  PersistenceAsInsane o){
-		this.p = p;
-		this.o = o;
+    public SolverClass(PersistenceAsXML p,  PersistenceAsInsane o){
+	this.p = p;
+	this.o = o;
+    }
+
+    public void run() {
+	try{
+	    Thread.sleep(500);
+	    Assembler a = new FemAssembler();
+	    a.setModel(p.getModel());
+	    p.getModel().addObserver(p);
+	    p.getModel().addObserver(o);
+	    p.getSolution().setAssembler(a);
+	    o.setModel(p.getModel());
+	    o.setSolution(p.getSolution());
+	    p.getSolution().execute();
+
+	}catch (Exception e){
+	    System.out.println("Thread error Solver Class"+" "+e.getMessage());
 	}
+    }
 
-	public void run() {
-		try{
-			Thread.sleep(500);
-			Assembler a = new FemAssembler();
-			a.setModel(p.getModel());
-			p.getModel().addObserver(p);
-			p.getModel().addObserver(o);
-			p.getSolution().setAssembler(a);
-			o.setModel(p.getModel());
-			o.setSolution(p.getSolution());
-			p.getSolution().execute();
+    /**
+     * The method return the isBinObj.
+     * @return Returns The isBinObj.
+     */
+    public boolean isBinObj() {
+	return isBinObj;
+    }
 
-		}catch (Exception e){
-			System.out.println("Thread error Solver Class"+" "+e.getMessage());
-		}
-	}
+    /**
+     * The method set the field isBinObj from the parameter isBinObj.
+     * @param isBinObj The isBinObj to set.
+     */
+    public void setBinObj(boolean isBinObj) {
+	this.isBinObj = isBinObj;
+    }
 
-	/**
-	 * The method return the isBinObj.
-	 * @return Returns The isBinObj.
-	 */
-	public boolean isBinObj() {
-		return isBinObj;
-	}
+    /**
+     * The method return the isXML.
+     * @return Returns The isXML.
+     */
+    public boolean isXML() {
+	return isXML;
+    }
 
-	/**
-	 * The method set the field isBinObj from the parameter isBinObj.
-	 * @param isBinObj The isBinObj to set.
-	 */
-	public void setBinObj(boolean isBinObj) {
-		this.isBinObj = isBinObj;
-	}
+    /**
+     * The method set the field isXML from the parameter isXML.
+     * @param isXML The isXML to set.
+     */
+    public void setXML(boolean isXML) {
+	this.isXML = isXML;
+    }
 
-	/**
-	 * The method return the isXML.
-	 * @return Returns The isXML.
-	 */
-	public boolean isXML() {
-		return isXML;
-	}
-
-	/**
-	 * The method set the field isXML from the parameter isXML.
-	 * @param isXML The isXML to set.
-	 */
-	public void setXML(boolean isXML) {
-		this.isXML = isXML;
-	}
-
-//	***********************************************************************************************	
+//  ***********************************************************************************************	
 }//end of this class 

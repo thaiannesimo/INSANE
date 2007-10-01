@@ -32,6 +32,7 @@ package br.ufmg.dees.insane.persistence;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.model.femModel.Model;
+import br.ufmg.dees.insane.solution.Solution;
 
 public class StepModel implements Serializable{
 
@@ -39,48 +40,62 @@ public class StepModel implements Serializable{
      * 
      */
     private static final long serialVersionUID = 1L;
-    
+
     private double finalLoadFactor;
+    private Solution solution;
     private int StepLabel;
     private Model model;
-    
-    
-    public StepModel(Model model, double lf){
-        this.model = model;
-        this.finalLoadFactor = lf;
+
+
+    public StepModel(Model model, Solution solution, double lf){
+	this.model = model;
+	this.solution = solution;
+	this.finalLoadFactor = lf;
     }
 
 
     public double getFinalLoadFactor() {
-        return finalLoadFactor;
+	return finalLoadFactor;
     }
 
 
     public void setFinalLoadFactor(double finalLoadFactor) {
-        this.finalLoadFactor = finalLoadFactor;
+	this.finalLoadFactor = finalLoadFactor;
     }
 
 
     public Model getModel() {
-        return model;
+	return model;
     }
 
 
     public void setModel(Model model) {
-        this.model = model;
+	this.model = model;
     }
 
 
-	public int getStepLabel() {
-		return StepLabel;
-	}
+    public int getStepLabel() {
+	return StepLabel;
+    }
 
 
-	public void setStepLabel(int stepLabel) {
-		StepLabel = stepLabel;
-	}
-    
-    
-    
-//************************************************************	
+    public void setStepLabel(int stepLabel) {
+	StepLabel = stepLabel;
+    }
+
+
+    public Solution getSolution() {
+        return solution;
+    }
+
+
+    public void setSolution(Solution solution) {
+        this.solution = solution;
+    }
+
+
+
+
+
+//  ************************************************************	
 }//end of this class

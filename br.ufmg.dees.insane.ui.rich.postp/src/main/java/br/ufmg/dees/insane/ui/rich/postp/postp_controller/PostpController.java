@@ -194,6 +194,10 @@ public class PostpController extends Controller{
 	VerticesComposer verticesComposer = new VerticesComposer(this.view,this.vertices);
 	verticesComposer.setIsOn(true);
 	this.addComposer(verticesComposer);
+	
+	ModalAnalysisComposer modalAnalysisComposer = new ModalAnalysisComposer(this.view,this.modelFemMesh);
+	modalAnalysisComposer.setIsOn(true);
+	this.addComposer(modalAnalysisComposer);
     }
 
     /**
@@ -237,6 +241,9 @@ public class PostpController extends Controller{
     }
 
     public synchronized void draw(Graphics2D g){
+	
+	//System.out.println("redesenhou");
+	
 	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
 	nf = NumberFormat.getNumberInstance();
 

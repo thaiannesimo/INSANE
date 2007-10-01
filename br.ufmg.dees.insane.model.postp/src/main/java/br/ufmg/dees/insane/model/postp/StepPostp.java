@@ -50,8 +50,10 @@ public class StepPostp implements Serializable{
     /** The patches list of this PostpModel */
     private ArrayList<GeoPostpModel> geoPostpModelList;
     /** The values of this Step  */
-    private HashMap<String, Double> stepValues ;
+    private HashMap<String, Object> stepValues ;
 
+    public static String SOLUTION_TYPE = "SOLUTION_TYPE";  
+    
     private ArrayList<String> keys;
 
     /** 
@@ -59,7 +61,7 @@ public class StepPostp implements Serializable{
      */
     public StepPostp() {
 	this.geoPostpModelList = new ArrayList<GeoPostpModel>();
-	this.stepValues = new HashMap<String, Double>();
+	this.stepValues = new HashMap<String, Object>();
 	this.keys = new ArrayList<String>();
     }
 
@@ -136,7 +138,7 @@ public class StepPostp implements Serializable{
      * @param key The key of the value.
      * @param value The respective value.
      */
-    public void putStepValue(String key, Double value){
+    public void putStepValue(String key, Object value){
 	this.stepValues.put(key,value);
 	this.keys.add(key);
     }
@@ -146,7 +148,7 @@ public class StepPostp implements Serializable{
      * @param key The key of the value that will be the return. 
      * @return The respective value of the Key.
      */
-    public Double getStepValue(String key){
+    public Object getStepValue(String key){
 	return this.stepValues.get(key);
     }
 
@@ -169,7 +171,7 @@ public class StepPostp implements Serializable{
      * The method return the values.
      * @return Returns The values.
      */
-    public HashMap<String, Double> getStepValues() {
+    public HashMap<String, Object> getStepValues() {
 	return this.stepValues;
     }
 
@@ -177,7 +179,7 @@ public class StepPostp implements Serializable{
      * The method set the field values from the parameter values.
      * @param values The values to set.
      */
-    public void setStepValues(HashMap<String, Double> values) {
+    public void setStepValues(HashMap<String, Object> values) {
 	this.stepValues = values;
     }
 

@@ -30,7 +30,6 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.persistence.PostpPersistence.PostpPersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
@@ -39,213 +38,257 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  * @since January 2004
  */
 public class AnimationStartStepCommand implements Command{
-	
-	private InternalInterfacePostp parent;
-	private Thread thread;
-	
-	/** Creates new GridCommand */
-	public AnimationStartStepCommand(JInternalFrame parent){
-		this.parent = (InternalInterfacePostp)parent;
+
+    private InternalInterfacePostp parent;
+    private Thread thread;
+
+    /** Creates new GridCommand */
+    public AnimationStartStepCommand(JInternalFrame parent){
+	this.parent = (InternalInterfacePostp)parent;
+    }
+
+    /** Creates new GridCommand */
+    public AnimationStartStepCommand(){
+
+    }
+
+    public synchronized void execute(){
+	if(((PostpViewState)this.parent.getView().getViewState()).isDeformedOn()){
+	    if(this.parent.getModel().getStepValue(StepPostp.SOLUTION_TYPE).equals("StaticEquilibriumPath")){
+		StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
+		thread = new Thread(start);
+		thread.start();
+	    }
+	    if(this.parent.getModel().getStepValue(StepPostp.SOLUTION_TYPE).equals("ModalVibration")){
+		((PostpViewState)this.parent.getView().getViewState()).getStepState().setAnimationActiveted(true);
+		StartModalVibration start = new StartModalVibration(this.parent);
+		thread = new Thread(start);
+		thread.start();
+	    }
+	}else{
+	    String message = "You must set Deformed shape!";
+	    JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 	}
-	
-	/** Creates new GridCommand */
-	public AnimationStartStepCommand(){
-		
-	}
-	
-	public synchronized void execute(){
-		if(((PostpViewState)this.parent.getView().getViewState()).isDeformedOn()){
-			Start start = new Start(this.parent);
-			thread = new Thread(start);
-			thread.start();
-		}else{
-			String message = "You must set Deformed shape!";
-			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
-	}
-	
-	public void undo(){
-	}
-	
-	public void redo(){
-	}
-	
-	public InternalInterfacePostp getParent(){
-		return parent;
-	}
-	
-	public void setParent(InternalInterfacePostp parent){
-		this.parent = parent;
-	}
-	
-// *****************************************************************************
+    }
+
+    public void undo(){
+    }
+
+    public void redo(){
+    }
+
+    public InternalInterfacePostp getParent(){
+	return parent;
+    }
+
+    public void setParent(InternalInterfacePostp parent){
+	this.parent = parent;
+    }
+
+//  *****************************************************************************
 }
 
 
-class Start implements Runnable{
-	
-	InternalInterfacePostp parent;
-	PostpModel postpModel = new PostpModel();
-	StepPostp stepPostp = new StepPostp();
-	DecimalFormat fmt = new DecimalFormat();
-	ArrayList<String> steps;
-	StepPostp current;
-	
-	public Start(InternalInterfacePostp parent){
-		this.parent = parent;
+class StartStaticEquilibriumPath implements Runnable{
+
+    InternalInterfacePostp parent;
+    PostpModel postpModel = new PostpModel();
+    StepPostp stepPostp = new StepPostp();
+    DecimalFormat fmt = new DecimalFormat();
+    ArrayList<String> steps;
+    StepPostp current;
+
+    public StartStaticEquilibriumPath(InternalInterfacePostp parent){
+	this.parent = parent;
+    }
+
+    public synchronized void run(){
+	int index = 0;
+	int cont = 0;
+
+	if(((PostpViewState)parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
+	    ((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(true);
+	    while(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+		current = (this.parent.getModel());
+		index = this.parent.getPostpModel().getStepList().indexOf(current);
+		cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
+		while(index < this.parent.getPostpModel().getStepList().size() - 1){
+		    if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+
+			InternalInterfacePostp.getCurrentStepField().setValue(cont);
+			this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
+			try{
+			    Thread.sleep(100);
+			}catch(Exception e){
+
+			}
+			index++;
+			cont++;
+		    }else{
+			InternalInterfacePostp.getCurrentStepField().setValue(1);
+			this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+			break;
+		    }
+		}
+		InternalInterfacePostp.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
+		this.parent.setStep((this.parent.getPostpModel().getStepList().get(this.parent.getPostpModel().getStepList().size() - 1)));
+		current = (this.parent.getModel());
+		index = this.parent.getPostpModel().getStepList().indexOf(current);
+		cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
+		while(index != 0){
+		    if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+			InternalInterfacePostp.getCurrentStepField().setValue(cont);
+			this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
+			try{
+			    Thread.sleep(100);
+			}catch(Exception e){
+
+			}
+			index--;
+			cont--;
+		    }else{
+			InternalInterfacePostp.getCurrentStepField().setValue(1);
+			this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+			break;
+		    }
+		}
+		InternalInterfacePostp.getCurrentStepField().setValue(1);
+		this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+	    }
 	}
-	
-	public synchronized void run(){
-		int index = 0;
-		int cont = 0;
+//	else if(((PostpViewState)parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
+//	((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(true);
+//	while(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+
+//	steps = ((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
+//	PostpPersistenceAsXML p = new PostpPersistenceAsXML();
+//	int currentStep = (int)InternalInterfacePostp.getCurrentStepField().getValue();
+
+//	while(currentStep < steps.size()){
+//	if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+//	p = new PostpPersistenceAsXML();
+//	p.fillInsaneFromFile(steps.get(currentStep - 1));
+//	stepPostp = new StepPostp();
+//	stepPostp = p.getStep();
+//	postpModel = new PostpModel();
+//	postpModel.addStep(stepPostp);
+//	parent.setStep(postpModel.getStepList().get(0));
+//	parent.setPostpModel(postpModel);
+//	currentStep++;
+//	try{
+//	Thread.sleep(100);
+//	}catch(Exception e){
+
+//	}
+//	}else{
+//	currentStep = 1;
+//	p = new PostpPersistenceAsXML();
+//	p.fillInsaneFromFile(steps.get(currentStep - 1));
+//	stepPostp = new StepPostp();
+//	stepPostp = p.getStep();
+//	postpModel = new PostpModel();
+//	postpModel.addStep(stepPostp);
+//	parent.setStep(postpModel.getStepList().get(0));
+//	parent.setPostpModel(postpModel);
+//	InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
+//	break;
+//	}
+//	}
+
+//	currentStep = steps.size();
+//	InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
+//	p = new PostpPersistenceAsXML();
+//	p.fillInsaneFromFile(steps.get(currentStep - 1));
+//	stepPostp = new StepPostp();
+//	stepPostp = p.getStep();
+//	postpModel = new PostpModel();
+//	postpModel.addStep(stepPostp);
+//	parent.setStep(postpModel.getStepList().get(0));
+//	parent.setPostpModel(postpModel);
+//	currentStep--;
+
+//	while(currentStep != 0){
+//	if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+//	p = new PostpPersistenceAsXML();
+//	p.fillInsaneFromFile(steps.get(currentStep - 1));
+//	stepPostp = new StepPostp();
+//	stepPostp = p.getStep();
+//	postpModel = new PostpModel();
+//	postpModel.addStep(stepPostp);
+//	parent.setStep(postpModel.getStepList().get(0));
+//	parent.setPostpModel(postpModel);
+//	InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
+//	currentStep--;
+//	try{
+//	Thread.sleep(100);
+//	}catch(Exception e){
+
+//	}
+//	}else{
+//	currentStep = 1;
+//	p = new PostpPersistenceAsXML();
+//	p.fillInsaneFromFile(steps.get(currentStep - 1));
+//	stepPostp = new StepPostp();
+//	stepPostp = p.getStep();
+//	postpModel = new PostpModel();
+//	postpModel.addStep(stepPostp);
+//	parent.setStep(postpModel.getStepList().get(0));
+//	parent.setPostpModel(postpModel);
+//	InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
+//	break;
+//	}
+
+//	}
+//	currentStep = 1;
+//	p = new PostpPersistenceAsXML();
+//	p.fillInsaneFromFile(steps.get(currentStep - 1));
+//	stepPostp = new StepPostp();
+//	stepPostp = p.getStep();
+//	postpModel = new PostpModel();
+//	postpModel.addStep(stepPostp);
+//	parent.setStep(postpModel.getStepList().get(0));
+//	parent.setPostpModel(postpModel);
+//	InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
+//	}
+
+//	}
+
+    }
+}
+
+class StartModalVibration extends Thread{
+
+    InternalInterfacePostp parent;
+    PostpModel postpModel = new PostpModel();
+    StepPostp stepPostp = new StepPostp();
+    DecimalFormat fmt = new DecimalFormat();
+    ArrayList<String> steps;
+    StepPostp current;
+
+    public StartModalVibration(InternalInterfacePostp parent){
+	this.parent = parent;
+	this.stepPostp = this.parent.getModel();
+    }
+    
+    @SuppressWarnings("deprecation")
+    public synchronized void run(){
+	while(((PostpViewState)this.parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+	    parent.getView().getDrawingArea().repaint();
+		try {
+		    Thread.sleep(100);
+		} catch (InterruptedException e) {
+		    // TODO Auto-generated catch block
+		    e.printStackTrace();
+		}
 		
-		if(((PostpViewState)parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
-			((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(true);
-			while(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
-				current = (this.parent.getModel());
-				index = this.parent.getPostpModel().getStepList().indexOf(current);
-				cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
-				while(index < this.parent.getPostpModel().getStepList().size() - 1){
-					if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
-						
-						InternalInterfacePostp.getCurrentStepField().setValue(cont);
-						this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
-						try{
-							Thread.sleep(100);
-						}catch(Exception e){
-							
-						}
-						index++;
-						cont++;
-					}else{
-						InternalInterfacePostp.getCurrentStepField().setValue(1);
-						this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
-						break;
-					}
-				}
-				InternalInterfacePostp.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
-				this.parent.setStep((this.parent.getPostpModel().getStepList().get(this.parent.getPostpModel().getStepList().size() - 1)));
-				current = (this.parent.getModel());
-				index = this.parent.getPostpModel().getStepList().indexOf(current);
-				cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
-				while(index != 0){
-					if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
-						InternalInterfacePostp.getCurrentStepField().setValue(cont);
-						this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
-						try{
-							Thread.sleep(100);
-						}catch(Exception e){
-							
-						}
-						index--;
-						cont--;
-					}else{
-						InternalInterfacePostp.getCurrentStepField().setValue(1);
-						this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
-						break;
-					}
-				}
-				InternalInterfacePostp.getCurrentStepField().setValue(1);
-				this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
-			}
-		}else if(((PostpViewState)parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
-			((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(true);
-			while(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
-				
-				steps = ((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
-				PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-				int currentStep = (int)InternalInterfacePostp.getCurrentStepField().getValue();
-				
-				while(currentStep < steps.size()){
-					if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
-						p = new PostpPersistenceAsXML();
-						p.fillInsaneFromFile(steps.get(currentStep - 1));
-						stepPostp = new StepPostp();
-						stepPostp = p.getStep();
-						postpModel = new PostpModel();
-						postpModel.addStep(stepPostp);
-						parent.setStep(postpModel.getStepList().get(0));
-						parent.setPostpModel(postpModel);
-						currentStep++;
-						try{
-							Thread.sleep(100);
-						}catch(Exception e){
-							
-						}
-					}else{
-						currentStep = 1;
-						p = new PostpPersistenceAsXML();
-						p.fillInsaneFromFile(steps.get(currentStep - 1));
-						stepPostp = new StepPostp();
-						stepPostp = p.getStep();
-						postpModel = new PostpModel();
-						postpModel.addStep(stepPostp);
-						parent.setStep(postpModel.getStepList().get(0));
-						parent.setPostpModel(postpModel);
-						InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-						break;
-					}
-				}
-				
-				currentStep = steps.size();
-				InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-				p = new PostpPersistenceAsXML();
-				p.fillInsaneFromFile(steps.get(currentStep - 1));
-				stepPostp = new StepPostp();
-				stepPostp = p.getStep();
-				postpModel = new PostpModel();
-				postpModel.addStep(stepPostp);
-				parent.setStep(postpModel.getStepList().get(0));
-				parent.setPostpModel(postpModel);
-				currentStep--;
-				
-				while(currentStep != 0){
-					if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
-						p = new PostpPersistenceAsXML();
-						p.fillInsaneFromFile(steps.get(currentStep - 1));
-						stepPostp = new StepPostp();
-						stepPostp = p.getStep();
-						postpModel = new PostpModel();
-						postpModel.addStep(stepPostp);
-						parent.setStep(postpModel.getStepList().get(0));
-						parent.setPostpModel(postpModel);
-						InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-						currentStep--;
-						try{
-							Thread.sleep(100);
-						}catch(Exception e){
-							
-						}
-					}else{
-						currentStep = 1;
-						p = new PostpPersistenceAsXML();
-						p.fillInsaneFromFile(steps.get(currentStep - 1));
-						stepPostp = new StepPostp();
-						stepPostp = p.getStep();
-						postpModel = new PostpModel();
-						postpModel.addStep(stepPostp);
-						parent.setStep(postpModel.getStepList().get(0));
-						parent.setPostpModel(postpModel);
-						InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-						break;
-					}
-					
-				}
-				currentStep = 1;
-				p = new PostpPersistenceAsXML();
-				p.fillInsaneFromFile(steps.get(currentStep - 1));
-				stepPostp = new StepPostp();
-				stepPostp = p.getStep();
-				postpModel = new PostpModel();
-				postpModel.addStep(stepPostp);
-				parent.setStep(postpModel.getStepList().get(0));
-				parent.setPostpModel(postpModel);
-				InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-			}
-			
+		if(!((PostpViewState)this.parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+		    this.stop();
 		}
 		
 	}
-	
-// **************************************************************************************************
+    }
+    
+   
 }
+
+//**************************************************************************************************

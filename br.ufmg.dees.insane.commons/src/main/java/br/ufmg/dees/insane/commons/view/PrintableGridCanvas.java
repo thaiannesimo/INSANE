@@ -46,6 +46,7 @@ import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.awt.print.PageFormat;
 import java.awt.print.Printable;
+import java.util.TimerTask;
 
 import javax.swing.JComponent;
 
@@ -249,10 +250,8 @@ Printable, MouseListener, MouseMotionListener, MouseWheelListener {
     }
 
     // *****************************************************************************
-
     @Override
     public void paintComponent(Graphics g) {
-
 	Graphics2D g2 = (Graphics2D) g;
 
 	if (set) {
@@ -297,14 +296,14 @@ Printable, MouseListener, MouseMotionListener, MouseWheelListener {
 
 
 //		IMatrix mg = geoTransform.getMatrix();
-//
-//
-//
+
+
+
 //		IMatrix gpt = new IMatrix(1, 4);
 //		gpt.setElement(0, 0, new Point2D.Double(gridIncX * i, r2
-//			.getY()).x);
+//		.getY()).x);
 //		gpt.setElement(0, 1, new Point2D.Double(gridIncX * i, r2
-//			.getY()).y);
+//		.getY()).y);
 //		gpt.setElement(0, 2, 0);
 //		gpt.setElement(0, 3, 1);
 //		gpt.mul(mg);
@@ -312,13 +311,13 @@ Printable, MouseListener, MouseMotionListener, MouseWheelListener {
 //		double ygp = gpt.getElement(0, 1);
 //		double zgp = gpt.getElement(0, 2);
 //		IPoint3d aux1 = new IPoint3d(xgp,ygp,zgp);
-//
-//
+
+
 //		gpt = new IMatrix(1, 4);
 //		gpt.setElement(0, 0, new Point2D.Double(gridIncX * i, r2
-//			.getHeight()).x);
+//		.getHeight()).x);
 //		gpt.setElement(0, 1, new Point2D.Double(gridIncX * i, r2
-//			.getHeight()).y);
+//		.getHeight()).y);
 //		gpt.setElement(0, 2, 0);
 //		gpt.setElement(0, 3, 1);
 //		gpt.mul(mg);
@@ -326,15 +325,15 @@ Printable, MouseListener, MouseMotionListener, MouseWheelListener {
 //		ygp = gpt.getElement(0, 1);
 //		zgp = gpt.getElement(0, 2);
 //		IPoint3d aux2 = new IPoint3d(xgp,ygp,zgp);
-//
+
 //		Point p1 = getViewPoint(new Point2D.Double(aux1.x,aux1.y));
 //		Point p2 = getViewPoint(new Point2D.Double(aux2.x,aux2.y));
 
 
 		Point p1 = getViewPoint(new Point2D.Double(gridIncX * i, r2
-		.getY()));
+			.getY()));
 		Point p2 = getViewPoint(new Point2D.Double(gridIncX * i, r2
-		.getHeight()));
+			.getHeight()));
 		g2.drawLine(p1.x, p1.y, p2.x, p2.y);
 
 	    }
@@ -342,18 +341,18 @@ Printable, MouseListener, MouseMotionListener, MouseWheelListener {
 	    for (int i = (int) (r2.getHeight() / gridIncY); i <= (int) (r2
 		    .getY() / gridIncY); i++) {
 
-		
-//		
-//		
+
+
+
 //		IMatrix mg = geoTransform.getMatrix();
-//
-//
-//
+
+
+
 //		IMatrix gpt = new IMatrix(1, 4);
 //		gpt.setElement(0, 0,new Point2D.Double(r2.getX(), gridIncY
-//			* i).x);
+//		* i).x);
 //		gpt.setElement(0, 1,new Point2D.Double(r2.getX(), gridIncY
-//			* i).y);
+//		* i).y);
 //		gpt.setElement(0, 2, 0);
 //		gpt.setElement(0, 3, 1);
 //		gpt.mul(mg);
@@ -361,13 +360,13 @@ Printable, MouseListener, MouseMotionListener, MouseWheelListener {
 //		double ygp = gpt.getElement(0, 1);
 //		double zgp = gpt.getElement(0, 2);
 //		IPoint3d aux1 = new IPoint3d(xgp,ygp,zgp);
-//
-//
+
+
 //		gpt = new IMatrix(1, 4);
 //		gpt.setElement(0, 0, new Point2D.Double(r2.getWidth(),
-//			gridIncY * i).x);
+//		gridIncY * i).x);
 //		gpt.setElement(0, 1,new Point2D.Double(r2.getWidth(),
-//			gridIncY * i).y);
+//		gridIncY * i).y);
 //		gpt.setElement(0, 2, 0);
 //		gpt.setElement(0, 3, 1);
 //		gpt.mul(mg);
@@ -375,15 +374,15 @@ Printable, MouseListener, MouseMotionListener, MouseWheelListener {
 //		ygp = gpt.getElement(0, 1);
 //		zgp = gpt.getElement(0, 2);
 //		IPoint3d aux2 = new IPoint3d(xgp,ygp,zgp);
-//
+
 //		Point p1 = getViewPoint(new Point2D.Double(aux1.x,aux1.y));
 //		Point p2 = getViewPoint(new Point2D.Double(aux2.x,aux2.y));
-		
-		
-		
-		
-		
-		
+
+
+
+
+
+
 		Point p1 = getViewPoint(new Point2D.Double(r2.getX(), gridIncY
 			* i));
 		Point p2 = getViewPoint(new Point2D.Double(r2.getWidth(),

@@ -105,7 +105,7 @@ public class XYPlotPathPostp extends Observable implements Observer {
 		double xp = 0.0;
 		
 		if(yValueLabel=="FinalLoadFactor"){
-			yp = (postpModelMesh.getStepList().get(0)).getStepValue("FinalLoadFactor");
+			yp = (Double)(postpModelMesh.getStepList().get(0)).getStepValue("FinalLoadFactor");
 		}else{
 			if((postpModelMesh.getStepList().get(0)).getGeoPostpModelList().get(0)
 					.getPointModel(nodeLabel).getValues().containsKey(yValueLabel)){
@@ -117,7 +117,7 @@ public class XYPlotPathPostp extends Observable implements Observer {
 		}
 		
 		if(xValueLabel=="FinalLoadFactor"){
-			xp = (postpModelMesh.getStepList().get(0)).getStepValue("FinalLoadFactor");
+			xp = (Double)(postpModelMesh.getStepList().get(0)).getStepValue("FinalLoadFactor");
 		}else{
 			if((postpModelMesh.getStepList().get(0)).getGeoPostpModelList().get(0)
 					.getPointModel(nodeLabel).getValues().containsKey(xValueLabel)){

@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.femModel.Model;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 
 /**
@@ -49,192 +50,196 @@ import br.ufmg.dees.insane.solution.SteadyState;
  */
 public class PersistenceAsInsane implements Persistence, Observer {
 
-	public static String path = "";
-	public static String fileName = "model";
-	public static String simpleName = "model";
-	private StepModel stepModel;
-	private int q = 0;
+    public static String path = "";
+    public static String fileName = "model";
+    public static String simpleName = "model";
+    private StepModel stepModel;
+    private int q = 0;
 
-	/** The Model of this persistence. */
-	protected Model model;
+    /** The Model of this persistence. */
+    protected Model model;
 
-	/** The Solution of this persistence. */
-	protected Solution solution;
+    /** The Solution of this persistence. */
+    protected Solution solution;
 
-	/**
-	 * Returns the Model of this application.
-	 * @return The Model of this application.
-	 */
-	public Model getModel() {
-		return (model);
+    /**
+     * Returns the Model of this application.
+     * @return The Model of this application.
+     */
+    public Model getModel() {
+	return (model);
+    }
+
+    /**
+     * Sets the Model of this application.
+     * @param a The Model of this application.
+     */
+    public void setModel(Model m) {
+	model = m;
+    }
+
+    /**
+     * Returns the Solution of this application.
+     * @return The Solution of this application.
+     */
+    public Solution getSolution() {
+	return (solution);
+    }
+
+    /**
+     * Sets the Solution of this application.
+     * @param a The Solution of this application.
+     */
+    public void setSolution(Solution s) {
+	solution = s;
+    }
+
+    @Override
+    public void fillInsaneFromFile(String file) {
+	try{
+	    FileInputStream fin = new FileInputStream(file);
+	    ObjectInputStream ois = new ObjectInputStream(fin);
+	    Solution s = (Solution) ois.readObject();
+	    ois.close();
+	    fin.close();
+	    this.setSolution(s);
+	    this.setModel(this.getSolution().getAssembler().getModel());
+	    double loadFactor=0;
+	    int stepLabel = 0;
+	    if(s instanceof StaticEquilibriumPath){
+		loadFactor  = ((EquilibriumPath)s).getStep().getLoadFactorTotal();
+		stepLabel = ((EquilibriumPath)s).getStep().getLabel();
+	    }else if (s instanceof ModalVibration){
+		
+		
+		
+	    }else{
+		loadFactor =0;
+		stepLabel = 0;
+	    }
+	    stepModel = new StepModel(this.getModel(),solution,loadFactor);
+	    stepModel.setStepLabel(stepLabel);
+	}
+	catch (IOException e) {
+	    e.printStackTrace();
+	}
+	catch (ClassNotFoundException e) {
+	    e.printStackTrace();
+	}
+    }
+
+    @Override
+    public void fillFileFromModel() {
+	try{
+	    FileOutputStream serialStream = new FileOutputStream(fileName);
+	    ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+	    double loadFactor=0;
+	    if(this.getSolution() instanceof EquilibriumPath){
+		loadFactor  = ((EquilibriumPath)this.getSolution()).getStep().getLoadFactorTotal();
+	    }else{
+		loadFactor =0;
+	    }
+	    this.setStepModel(new StepModel(this.getModel(),solution,loadFactor));
+	    stream.writeObject(this.getStepModel());
+	    serialStream.flush();
+	    DecimalFormat fmt = new DecimalFormat();
+	    fmt.applyPattern("000");
+	    System.out.println("File \"" + fileName + "\" successfully saved.\n");
+	}catch (IOException e){
+	    e.printStackTrace();
 	}
 
-	/**
-	 * Sets the Model of this application.
-	 * @param a The Model of this application.
-	 */
-	public void setModel(Model m) {
-		model = m;
+    }
+
+    @Override
+    public void update(Observable o, Object arg) {
+	if(path.equals("")){
+	    File newdir0 = new File("RESULTS");
+	    if (newdir0.mkdir());
+	    File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + solution.getLabel());
+	    if (newdir1.mkdir());
+
+	    if (solution instanceof EquilibriumPath) {
+		DecimalFormat fmt = new DecimalFormat();
+		fmt.applyPattern("000");
+		fileName = newdir1.getAbsolutePath()
+		+ File.separator + solution.getLabel()
+		+ "-STEP-"
+		+ fmt.format(((EquilibriumPath) solution).getStep()
+			.getLabel()) + ".isn";
+	    }
+
+	    if (solution instanceof SteadyState) {
+		File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
+		if (newdir2.mkdir());
+		fileName = newdir1.getAbsolutePath()
+		+ File.separator + solution.getLabel()
+		+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
+		q++;
+	    }
+
+	    if (solution instanceof ModalVibration) {
+		DecimalFormat fmt = new DecimalFormat();
+		fmt.applyPattern("000");
+		fileName = newdir1.getAbsolutePath()
+		+ File.separator + simpleName + "-MODE-"
+		+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
+	    }
+
+	    this.fillFileFromModel();
+	}else{
+	    File newdirPath = new File(path);
+	    if (newdirPath.mkdir()) {
+		;
+	    }
+
+	    File newdir0 = new File(newdirPath.getAbsolutePath()+ File.separator+"RESULTS");
+	    if (newdir0.mkdir()) {
+		;
+	    }
+	    File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + simpleName);
+	    if (newdir1.mkdir()) {
+		;
+	    }
+	    File newdir = new File(newdir1.getAbsolutePath() + File.separator + "InsaneBinObj");
+	    if (newdir.mkdir()) {
+		;
+	    }
+	    if (solution instanceof EquilibriumPath) {
+		DecimalFormat fmt = new DecimalFormat();
+		fmt.applyPattern("000");
+		fileName = newdir.getAbsolutePath()
+		+ File.separator + simpleName
+		+ "-STEP-"
+		+ fmt.format(((EquilibriumPath) solution).getStep()
+			.getLabel()) + ".isn";
+	    }
+
+	    if (solution instanceof SteadyState) {
+		fileName = newdir.getAbsolutePath()
+		+ File.separator + simpleName
+		+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
+		q++;
+	    }
+
+	    if (solution instanceof ModalVibration) {
+		DecimalFormat fmt = new DecimalFormat();
+		fmt.applyPattern("000");
+		fileName = newdir.getAbsolutePath()
+		+ File.separator + simpleName + "-MODE-"
+		+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
+	    }
+
+	    this.fillFileFromModel();
 	}
+    }
 
-	/**
-	 * Returns the Solution of this application.
-	 * @return The Solution of this application.
-	 */
-	public Solution getSolution() {
-		return (solution);
-	}
+    public StepModel getStepModel() {
+	return stepModel;
+    }
 
-	/**
-	 * Sets the Solution of this application.
-	 * @param a The Solution of this application.
-	 */
-	public void setSolution(Solution s) {
-		solution = s;
-	}
-
-	@Override
-	public void fillInsaneFromFile(String file) {
-		try{
-			FileInputStream fin = new FileInputStream(file);
-			ObjectInputStream ois = new ObjectInputStream(fin);
-			Solution s = (Solution) ois.readObject();
-			ois.close();
-			fin.close();
-			this.setSolution(s);
-			this.setModel(this.getSolution().getAssembler().getModel());
-			double loadFactor=0;
-			int stepLabel = 0;
-			if(s instanceof EquilibriumPath){
-				loadFactor  = ((EquilibriumPath)s).getStep().getLoadFactorTotal();
-				stepLabel = ((EquilibriumPath)s).getStep().getLabel();
-			}else{
-				loadFactor =0;
-				stepLabel = 0;
-			}
-			stepModel = new StepModel(this.getModel(),loadFactor);
-			stepModel.setStepLabel(stepLabel);
-		}
-		catch (IOException e) {
-			e.printStackTrace();
-		}
-		catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
-	}
-
-	@Override
-	public void fillFileFromModel() {
-		try{
-			FileOutputStream serialStream = new FileOutputStream(fileName);
-			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-			double loadFactor=0;
-			if(this.getSolution() instanceof EquilibriumPath){
-				loadFactor  = ((EquilibriumPath)this.getSolution()).getStep().getLoadFactorTotal();
-			}else{
-				loadFactor =0;
-			}
-			this.setStepModel(new StepModel(this.getModel(),loadFactor));
-			stream.writeObject(this.getStepModel());
-			serialStream.flush();
-			DecimalFormat fmt = new DecimalFormat();
-			fmt.applyPattern("000");
-			System.out.println("File \"" + fileName + "\" successfully saved.\n");
-		}catch (IOException e){
-			e.printStackTrace();
-		}
-
-	}
-
-	@Override
-	public void update(Observable o, Object arg) {
-		if(path.equals("")){
-			File newdir0 = new File("RESULTS");
-			if (newdir0.mkdir());
-			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + solution.getLabel());
-			if (newdir1.mkdir());
-
-			if (solution instanceof EquilibriumPath) {
-				DecimalFormat fmt = new DecimalFormat();
-				fmt.applyPattern("000");
-				fileName = newdir1.getAbsolutePath()
-				+ File.separator + solution.getLabel()
-				+ "-STEP-"
-				+ fmt.format(((EquilibriumPath) solution).getStep()
-						.getLabel()) + ".isn";
-			}
-
-			if (solution instanceof SteadyState) {
-				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
-				if (newdir2.mkdir());
-				fileName = newdir1.getAbsolutePath()
-				+ File.separator + solution.getLabel()
-				+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
-				q++;
-			}
-
-			if (solution instanceof ModalVibration) {
-				DecimalFormat fmt = new DecimalFormat();
-				fmt.applyPattern("000");
-				fileName = newdir1.getAbsolutePath()
-				+ File.separator + simpleName + "-MODE-"
-				+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
-			}
-
-			this.fillFileFromModel();
-		}else{
-			File newdirPath = new File(path);
-			if (newdirPath.mkdir()) {
-				;
-			}
-
-			File newdir0 = new File(newdirPath.getAbsolutePath()+ File.separator+"RESULTS");
-			if (newdir0.mkdir()) {
-				;
-			}
-			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + simpleName);
-			if (newdir1.mkdir()) {
-				;
-			}
-			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "InsaneBinObj");
-			if (newdir.mkdir()) {
-				;
-			}
-			if (solution instanceof EquilibriumPath) {
-				DecimalFormat fmt = new DecimalFormat();
-				fmt.applyPattern("000");
-				fileName = newdir.getAbsolutePath()
-				+ File.separator + simpleName
-				+ "-STEP-"
-				+ fmt.format(((EquilibriumPath) solution).getStep()
-						.getLabel()) + ".isn";
-			}
-
-			if (solution instanceof SteadyState) {
-				fileName = newdir.getAbsolutePath()
-				+ File.separator + simpleName
-				+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
-				q++;
-			}
-
-			if (solution instanceof ModalVibration) {
-				DecimalFormat fmt = new DecimalFormat();
-				fmt.applyPattern("000");
-				fileName = newdir.getAbsolutePath()
-				+ File.separator + simpleName + "-MODE-"
-				+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
-			}
-
-			this.fillFileFromModel();
-		}
-	}
-
-	public StepModel getStepModel() {
-		return stepModel;
-	}
-
-	public void setStepModel(StepModel stepModel) {
-		this.stepModel = stepModel;
-	}
+    public void setStepModel(StepModel stepModel) {
+	this.stepModel = stepModel;
+    }
 
 }
