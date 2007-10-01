@@ -68,7 +68,15 @@ public class ThinPlateElement extends Element {
 	public double getElmCoefficient(){
 		return 1;
 	}
-
+	
+	@Override
+	public void init(){
+		//Thin plate elements contains only 1 degeneration
+		// and it is already when creating the element.
+		// So, there is no need to add another one.   
+		super.init();
+	}
+	
 	@Override
 	public void addDegeneration(Degeneration dg){
 		try {

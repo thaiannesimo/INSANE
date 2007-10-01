@@ -28,49 +28,46 @@ package br.ufmg.dees.insane.util.imodal;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-/**A class for modal analysis.
-* @author Leibnitz Germanio, Roque Pitangueira
-* @since February 2005
-*/
+/**
+ * A class for modal analysis.
+ * @author Leibnitz Germanio, Roque Pitangueira, Flavio Fonseca
+ * @since February 2005, last September 2007
+ */
 public class ISIModal extends IModal implements java.io.Serializable {
-	
+
 	private static final long serialVersionUID = 1L;
 
 	/** The Inverse Iteration problem of this Subspace problem. */
-	private IIIModal myIIIModal = new IIIModal();
-	
+	private final IIIModal myIIIModal = new IIIModal();
+
 	/** The extended subspace number of modes. */
 	private int extendedNumOfModes;
-	
-	/**
-	 * Solves the eigenproblem <i>A*phi=B*phi</i><br> using the Modal Sub-Space Iteration.<br>
-	 * PHI is started with randomic values.
-	 */
 
+	@Override
 	public void modalSolver() {		
 		IMatrix LU = new IMatrix(a.getNumRow(), a.getNumCol());
 		IVector p = new IVector(a.getNumRow());
 		a.LUD(LU,p);
-				
+
 		if(numOfModes<3 && 2*numOfModes<=a.getNumRow())
 			extendedNumOfModes = 2*numOfModes;
 		else if(numOfModes+3<=a.getNumRow())
 			extendedNumOfModes = 3+numOfModes;
 		else
 			extendedNumOfModes = numOfModes;
-		
+
 		lambda = new IVector(extendedNumOfModes);
-		
+
 		IMatrix q = new IMatrix(extendedNumOfModes, extendedNumOfModes);	//subspace eigenvector
 		IMatrix aux;
-		IVector phii = new IVector(a.getNumRow()); 	//current phi column being calculated
+		IVector phii = new IVector(a.getNumRow()); 							//current phi column being calculated
 		IMatrix psl = new IMatrix(a.getNumRow(), extendedNumOfModes);		//pseudo static load
 		IMatrix sa = new IMatrix(extendedNumOfModes, extendedNumOfModes);	//subspace a matrix
 		IMatrix sb = new IMatrix(extendedNumOfModes, extendedNumOfModes);	//subspace b matrix
 		double calculatedPrecision = 1;
 		lambda.setElement(0, 1);
-		this.randomFiGenerator();
-	
+		this.randomPhiGenerator();
+
 		while (calculatedPrecision>precision) {
 			psl.mul(b, phi);
 			for (int i=0; i<extendedNumOfModes; i++) {		
@@ -82,38 +79,36 @@ public class ISIModal extends IModal implements java.io.Serializable {
 			sa.mulTransposeLeft(phi, aux); 
 			aux.mul(b, phi);
 			sb.mulTransposeLeft(phi, aux);
-			
+
 			//Creates an instance of the Inverse Iteration Modal to obtain the inverse iteration solution
 			this.myIIIModal.setModalProblem(sa, sb);
 			this.myIIIModal.setNumOfModes(extendedNumOfModes);
 			this.myIIIModal.setPrecision(precision);
-									
+
 			myIIIModal.modalSolver();
 			aux = new IMatrix(myIIIModal.getEigenVectors());
 			q.set(myIIIModal.getEigenVectors());
-			
+
 			calculatedPrecision = Math.abs((lambda.getElement(0)-myIIIModal.getEigenValues().getElement(0))/lambda.getElement(0));
 			for(int i=1; i<extendedNumOfModes; i++)
 				if(calculatedPrecision<Math.abs((lambda.getElement(i)-myIIIModal.getEigenValues().getElement(i))/lambda.getElement(i)))
 					calculatedPrecision = Math.abs((lambda.getElement(i)-myIIIModal.getEigenValues().getElement(i))/lambda.getElement(i));
-			
+
 			lambda.set(myIIIModal.getEigenValues());		
 			aux = new IMatrix(phi);
 			phi.mul(aux, q);
 		}
-		
+
 		for(int i=0; i<extendedNumOfModes; i++)
 			lambda.setElement(i, myIIIModal.getEigenValues().getElement(i)+spectralShift);
-		
+
 		phi.trim(a.getNumRow(), numOfModes);
 		lambda.setSize(numOfModes);
 		this.numOfNullEigenValues();
 	}
 
-	/**
-	 * Randomicaly generates the matrix phi.
-	 */
-	public void randomPHiGenerator()	{
+	@Override
+	public void randomPhiGenerator()	{
 		phi = new IMatrix(a.getNumRow(), extendedNumOfModes);
 		for(int i=0; i<a.getNumRow(); i++)
 			for(int j=0; j<extendedNumOfModes; j++)

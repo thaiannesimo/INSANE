@@ -28,37 +28,32 @@ package br.ufmg.dees.insane.util.imodal;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-/**A class for inverse iteration modal analysis.
- * @author Leibnitz Germanio, Roque Pitangueira
- * @since February 2005
+/**
+ * A class for inverse iteration modal analysis.
+ * @author Leibnitz Germanio, Roque Pitangueira, Flavio Fonseca
+ * @since February 2005, last modified September 2007
  */
-
 public class IIIModal extends IModal implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/**
-	 * The Modal Inverse Iteration Solver solves the eigenvalue problem A*PHI = Lambda*B*PHI.<br>
-	 * PHI is started with randomic values.
-	 * */
+	@Override
 	public void modalSolver(){
 		lambda = new IVector(numOfModes);
-		randomFiGenerator();
+		randomPhiGenerator();
 		IMatrix LU = new IMatrix(a.getNumRow(), a.getNumCol());
 		IVector p = new IVector(a.getNumRow());
 		a.LUD(LU, p);
 
 		double dv1 = 0, dv2 = 1;	//deviations
 
-		IVector psl = new IVector(a.getNumRow()); 	//Pseudo Static Load
+		IVector psl = new IVector(a.getNumRow()); 		//Pseudo Static Load
 		IVector phii = new IVector(phi.getNumRow());	//phi(i) vector
-		IVector phisa = new IVector(a.getNumRow());	//phi(i) vector one step ahead
+		IVector phisa = new IVector(a.getNumRow());		//phi(i) vector one step ahead
 
-		for (int i=0; i<phi.getNumCol(); i++)
-		{
+		for (int i=0; i<phi.getNumCol(); i++) {
 			phii.set(phi.getColumn(i));
-			while (Math.abs((dv2-dv1)/dv2)>precision)
-			{
+			while (Math.abs((dv2-dv1)/dv2)>precision) {
 				psl.mul(dynamicMatrix, phii);
 				phisa.LUDBackSolve(LU, psl, p);
 				dv1 = dv2;
@@ -68,8 +63,7 @@ public class IIIModal extends IModal implements java.io.Serializable {
 
 			lambda.setElement(i, dv2+spectralShift);
 			phi.setColumn(i, phii);
-			if(i!=numOfModes-1)
-			{
+			if(i!=numOfModes-1)	{
 				this.dynamicMatrix.set(matrixDeflator(phii, dynamicMatrix));
 				dv1 = 0;
 				dv2 = 1;

@@ -193,7 +193,7 @@ public abstract class IModal implements Serializable, Cloneable
 	/**
 	 * Randomicaly generates the matrix phi.
 	 */
-	public void randomFiGenerator()	{
+	public void randomPhiGenerator()	{
 		phi = new IMatrix(a.getNumRow(), numOfModes);
 		for(int i=0; i<a.getNumRow(); i++)
 			for(int j=0; j<numOfModes; j++)

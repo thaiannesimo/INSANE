@@ -173,10 +173,10 @@
        <url>http://www.insane.dees.ufmg.br/maven-repo</url>
     </repository>
     <repository>
-    <id>agilejava</id>
-    <name>AgileJava</name>
-    <url>http://agilejava.com/maven</url>
-  </repository>
+    	<id>agilejava</id>
+    	<name>AgileJava</name>
+    	<url>http://agilejava.com/maven</url>
+  	</repository>
   </repositories>
 
   <!-- Plugin repositories -->
@@ -194,16 +194,16 @@
       </releases>
     </pluginRepository>
     <pluginRepository>
-    <id>agilejava</id>
-    <name>AgileJava</name>
-    <url>http://agilejava.com/maven/</url>
-  </pluginRepository>
+    	<id>agilejava</id>
+    	<name>AgileJava</name>
+    	<url>http://agilejava.com/maven/</url>
+  	</pluginRepository>
   </pluginRepositories>
   
   <!-- Other project properties-->
   <name>Insane - Interactive Structural Analysis Environment</name>
   <description>The complete Insane, with all modules</description>
-  <url>http://www.dees.ufmg.br/insane</url>
+  <url>http://www.insane.dees.ufmg.br</url>
   <inceptionYear>2004</inceptionYear>
   <licenses>
   	<license>
