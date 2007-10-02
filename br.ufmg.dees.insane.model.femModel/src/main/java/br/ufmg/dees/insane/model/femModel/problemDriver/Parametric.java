@@ -183,8 +183,8 @@ public class Parametric extends SolidMech {
 
 		for(int i=0; i<weights.getSize(); i++) {
 			double weight = weights.getElement(i);
-			double[] naturalCoords = new double[3];
-			points.getRow(i, naturalCoords);
+			double[] naturalCoords = new double[points.getNumRow()];
+			points.getColumn(i, naturalCoords);
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix matrixN = analysisModel.getStateVariableOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);

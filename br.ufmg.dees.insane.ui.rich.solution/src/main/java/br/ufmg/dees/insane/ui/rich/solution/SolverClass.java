@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2004
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  *
  * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.dees.ufmg.br/insane
+ * Author's Website :   http://www.insane.dees.ufmg.br
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -35,68 +35,67 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 
 /**
  * This Class starts the solver in case of non-synchronized process
- * @author Penna, S. S., Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since 14/12/2006
  */
 public class SolverClass implements Runnable{
-    private final PersistenceAsXML p;
-    private final PersistenceAsInsane o;
-    private boolean isXML = true;
-    private boolean isBinObj = true;
+	private final PersistenceAsXML p;
+	private final PersistenceAsInsane o;
+	private boolean isXML = true;
+	private boolean isBinObj = true;
 
-    public SolverClass(PersistenceAsXML p,  PersistenceAsInsane o){
-	this.p = p;
-	this.o = o;
-    }
-
-    public void run() {
-	try{
-	    Thread.sleep(500);
-	    Assembler a = new FemAssembler();
-	    a.setModel(p.getModel());
-	    p.getModel().addObserver(p);
-	    p.getModel().addObserver(o);
-	    p.getSolution().setAssembler(a);
-	    o.setModel(p.getModel());
-	    o.setSolution(p.getSolution());
-	    p.getSolution().execute();
-
-	}catch (Exception e){
-	    System.out.println("Thread error Solver Class"+" "+e.getMessage());
+	public SolverClass(PersistenceAsXML p,  PersistenceAsInsane o){
+		this.p = p;
+		this.o = o;
 	}
-    }
 
-    /**
-     * The method return the isBinObj.
-     * @return Returns The isBinObj.
-     */
-    public boolean isBinObj() {
-	return isBinObj;
-    }
+	public void run() {
+		try{
+			Thread.sleep(500);
+			Assembler a = new FemAssembler();
+			a.setModel(p.getModel());
+			p.getModel().addObserver(p);
+			p.getModel().addObserver(o);
+			p.getSolution().setAssembler(a);
+			o.setModel(p.getModel());
+			o.setSolution(p.getSolution());
+			p.getSolution().execute();
 
-    /**
-     * The method set the field isBinObj from the parameter isBinObj.
-     * @param isBinObj The isBinObj to set.
-     */
-    public void setBinObj(boolean isBinObj) {
-	this.isBinObj = isBinObj;
-    }
+		}catch (Exception e){
+			System.out.println("Thread error Solver Class"+" "+e.getMessage());
+		}
+	}
 
-    /**
-     * The method return the isXML.
-     * @return Returns The isXML.
-     */
-    public boolean isXML() {
-	return isXML;
-    }
+	/**
+	 * The method return the isBinObj.
+	 * @return Returns The isBinObj.
+	 */
+	public boolean isBinObj() {
+		return isBinObj;
+	}
 
-    /**
-     * The method set the field isXML from the parameter isXML.
-     * @param isXML The isXML to set.
-     */
-    public void setXML(boolean isXML) {
-	this.isXML = isXML;
-    }
+	/**
+	 * The method set the field isBinObj from the parameter isBinObj.
+	 * @param isBinObj The isBinObj to set.
+	 */
+	public void setBinObj(boolean isBinObj) {
+		this.isBinObj = isBinObj;
+	}
 
-//  ***********************************************************************************************	
-}//end of this class 
+	/**
+	 * The method return the isXML.
+	 * @return Returns The isXML.
+	 */
+	public boolean isXML() {
+		return isXML;
+	}
+
+	/**
+	 * The method set the field isXML from the parameter isXML.
+	 * @param isXML The isXML to set.
+	 */
+	public void setXML(boolean isXML) {
+		this.isXML = isXML;
+	}
+	
+}
