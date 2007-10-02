@@ -25,6 +25,7 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -37,7 +38,7 @@ public class AnimationStopStepCommand implements Command{
 
     /** Creates new GridCommand */
     public AnimationStopStepCommand(JInternalFrame parent){
-	this.parent = (InternalInterfacePostp)parent;
+        this.parent = (InternalInterfacePostp)parent;
     }
 
     /** Creates new GridCommand */
@@ -46,7 +47,11 @@ public class AnimationStopStepCommand implements Command{
     }
 
     public void execute(){
-	((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(false);
+        ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().reset();
+        ((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(false);
+        ((PostpViewState)this.parent.getView().getViewState()).getMeshStateViewState().setMeshStateOnOff(true);
+        this.parent.getView().getController().compose();
+        this.parent.getView().getDrawingArea().repaint();
     }
 
     public void undo(){
@@ -56,12 +61,12 @@ public class AnimationStopStepCommand implements Command{
     }
 
     public InternalInterfacePostp getParent(){
-	return parent;
+        return parent;
     }
 
     public void setParent(InternalInterfacePostp parent){
-	this.parent = parent;
+        this.parent = parent;
     }
 
-//  *****************************************************************************
+// *****************************************************************************
 }

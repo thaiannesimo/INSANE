@@ -27,9 +27,12 @@ import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ListIterator;
+import java.util.Locale;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
@@ -43,7 +46,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.EdgeViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshStateViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpView;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.StepViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.VertexViewState;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -58,251 +60,202 @@ public class ModalAnalysisComposer implements Composable{
     private LinkedList<Edge> edges;
     private LinkedList<Vertex> vertices;
     private PostpViewState postpViewState;
-    private StepViewState stepViewState;
+
+    private double param = 1.0;
+    private double delta = -0.1;
+    private int cont = 0;
 
     public ModalAnalysisComposer(){
 
     }
 
     public ModalAnalysisComposer(IView view, HalfEdgeDataStructure model){
-	this.view = view;
-	this.edges = model.getEdgesList();
-	this.vertices = model.getVerticesList();
-	this.postpViewState = ((PostpViewState)view.getViewState());
-	this.stepViewState = ((PostpViewState)view.getViewState()).getStepState();
+        this.view = view;
+        this.edges = model.getEdgesList();
+        this.vertices = model.getVerticesList();
+        this.postpViewState = ((PostpViewState)view.getViewState());
     }
 
     public void compose(){
-	//if(this.stepViewState.isAnimationActiveted()){
-	//    ((PostpViewState)this.view.getViewState()).getMeshStateViewState().setMeshStateOnOff(true);
-	// modalCompose();
-	//}
-
+        
     }
 
     private void composeVertices(double param){
-	MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
-	String keyX = meshState.getXKey();
-	String keyY = meshState.getYKey();
-	String keyZ = meshState.getZKey();
-	verticesStateDraw = new ArrayList<Draw>();
-	IMatrix m = view.getViewState().getGeoTransform().getMatrix();
-	for(int i = 0;i < this.vertices.size();i++){
-	    Vertex vertex =  this.vertices.get(i);
-	    if((Double)vertex.getValue(keyX) == null){
-		vertex.setValue(keyX, new Double(0));
-	    }
-	    if((Double)vertex.getValue(keyY) == null){
-		vertex.setValue(keyY, new Double(0));
-	    }
-	    if((Double)vertex.getValue(keyZ) == null){
-		vertex.setValue(keyZ, new Double(0));
-	    }
+        NumberFormat f;
+        f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+        f.setMaximumFractionDigits(2);
+        param = Double.parseDouble(f.format(param));
+        
+        MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
+        String keyX = meshState.getXKey();
+        String keyY = meshState.getYKey();
+        String keyZ = meshState.getZKey();
+        verticesStateDraw = new ArrayList<Draw>();
+        IMatrix m = view.getViewState().getGeoTransform().getMatrix();
+        for(int i = 0;i < this.vertices.size();i++){
+            Vertex vertex = this.vertices.get(i);
+            
+            if((Double)vertex.getValue(keyX) == null){
+                vertex.setValue(keyX, new Double(0));
+            }
+            if((Double)vertex.getValue(keyY) == null){
+                vertex.setValue(keyY, new Double(0));
+            }
+            if((Double)vertex.getValue(keyZ) == null){
+                vertex.setValue(keyZ, new Double(0));
+            }
 
-	    double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshState.getXKey())).doubleValue() * meshState.getXScale()*param;
-	    double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshState.getYKey())).doubleValue() * meshState.getYScale()*param;
-	    double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshState.getZKey())).doubleValue() * meshState.getZScale()*param;
-
-	    IMatrix pt = new IMatrix(1, 4);
-	    pt.setElement(0, 0, x);
-	    pt.setElement(0, 1, y);
-	    pt.setElement(0, 2, z);
-	    pt.setElement(0, 3, 1);
-	    pt.mul(m);
-	    MarkDraw point = new MarkDraw(((PostpView)this.view).getDrawingArea().getViewPoint(pt.getElement(0, 0), pt.getElement(0, 1)), "POINT", 3, (byte)1, (byte)10);
-	    verticesStateDraw.add(point);
-	}
+            double x = vertex.getCoords().x + (((Double)vertex.getValue(keyX)).doubleValue() * meshState.getXScale() * param);
+            double y = vertex.getCoords().y + (((Double)vertex.getValue(keyY)).doubleValue() * meshState.getYScale() * param);
+            double z = vertex.getCoords().z + (((Double)vertex.getValue(keyZ)).doubleValue() * meshState.getZScale() * param);
+           
+            IMatrix pt = new IMatrix(1, 4);
+            pt.setElement(0, 0, x);
+            pt.setElement(0, 1, y);
+            pt.setElement(0, 2, z);
+            pt.setElement(0, 3, 1);
+            pt.mul(m);
+            Point p = ((PostpView)this.view).getDrawingArea().getViewPoint(pt.getElement(0, 0), pt.getElement(0, 1));
+            
+            MarkDraw point = new MarkDraw(p, "POINT", 2, (byte)1, (byte)10);
+            verticesStateDraw.add(point);
+        }
     }
 
     private void composeEdges(double param){
-	edgesOnMeshStateDraw = new ArrayList<Draw>();
-	MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
-	String keyX = meshState.getXKey();
-	String keyY = meshState.getYKey();
-	String keyZ = meshState.getZKey();
-	for(int i=0;i<this.edges.size();i++){
-	    Edge edge = this.edges.get(i);
-	    Vertex v1 = edge.getVStart();
-	    Vertex v2 = edge.getVEnd();
+        NumberFormat f;
+        f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+        f.setMaximumFractionDigits(2);
+        param = Double.parseDouble(f.format(param));
+        
+        edgesOnMeshStateDraw = new ArrayList<Draw>();
+        MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
+        String keyX = meshState.getXKey();
+        String keyY = meshState.getYKey();
+        String keyZ = meshState.getZKey();
+        for(int i = 0;i < this.edges.size();i++){
+            Edge edge = this.edges.get(i);
+            Vertex v1 = edge.getVStart();
+            Vertex v2 = edge.getVEnd();
 
-	    if(v1.getValue(keyX) == null){
-		v1.setValue(keyX, new Double(0));
-	    }
-	    if(v1.getValue(keyY) == null){
-		v1.setValue(keyY, new Double(0));
-	    }
-	    if(v1.getValue(keyZ) == null){
-		v1.setValue(keyZ, new Double(0));
-	    }
+            if(v1.getValue(keyX) == null){
+                v1.setValue(keyX, new Double(0));
+            }
+            if(v1.getValue(keyY) == null){
+                v1.setValue(keyY, new Double(0));
+            }
+            if(v1.getValue(keyZ) == null){
+                v1.setValue(keyZ, new Double(0));
+            }
 
-	    if(v2.getValue(keyX) == null){
-		v2.setValue(keyX, new Double(0));
-	    }
-	    if(v2.getValue(keyY) == null){
-		v2.setValue(keyY, new Double(0));
-	    }
-	    if(v2.getValue(keyZ) == null){
-		v2.setValue(keyZ, new Double(0));
-	    }
+            if(v2.getValue(keyX) == null){
+                v2.setValue(keyX, new Double(0));
+            }
+            if(v2.getValue(keyY) == null){
+                v2.setValue(keyY, new Double(0));
+            }
+            if(v2.getValue(keyZ) == null){
+                v2.setValue(keyZ, new Double(0));
+            }
 
-	    double x1 = v1.getCoords().x + ((Double)v1.getValue(keyX)).doubleValue()*meshState.getXScale()*param;
-	    double y1 = v1.getCoords().y + ((Double)v1.getValue(keyY)).doubleValue()*meshState.getYScale()*param;
-	    double z1 = v1.getCoords().z + ((Double)v1.getValue(keyZ)).doubleValue()*meshState.getZScale()*param;
+            double x1 = v1.getCoords().x + ((Double)v1.getValue(keyX)).doubleValue() * meshState.getXScale() * param;
+            double y1 = v1.getCoords().y + ((Double)v1.getValue(keyY)).doubleValue() * meshState.getYScale() * param;
+            double z1 = v1.getCoords().z + ((Double)v1.getValue(keyZ)).doubleValue() * meshState.getZScale() * param;
 
-	    double x2 = v2.getCoords().x + ((Double)v2.getValue(keyX)).doubleValue()*meshState.getXScale()*param;
-	    double y2 = v2.getCoords().y + ((Double)v2.getValue(keyY)).doubleValue()*meshState.getYScale()*param;
-	    double z2 = v2.getCoords().z + ((Double)v2.getValue(keyZ)).doubleValue()*meshState.getZScale()*param;
-
-	    LineDraw line = new LineDraw(new IPoint3d(x1,y1,z1),new IPoint3d(x2,y2,z2),this.view,edge);
-	    edgesOnMeshStateDraw.add(line);
-	}
-
+            double x2 = v2.getCoords().x + ((Double)v2.getValue(keyX)).doubleValue() * meshState.getXScale() * param;
+            double y2 = v2.getCoords().y + ((Double)v2.getValue(keyY)).doubleValue() * meshState.getYScale() * param;
+            double z2 = v2.getCoords().z + ((Double)v2.getValue(keyZ)).doubleValue() * meshState.getZScale() * param;
+            
+            LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view, edge);
+            edgesOnMeshStateDraw.add(line);
+        }
     }
 
     public boolean contains(Point2D arg0){
-	// TODO Auto-generated method stub
-	return false;
+        // TODO Auto-generated method stub
+        return false;
     }
-
-     double param = 1.0;
-     double delta = -0.1;
-     int cont=0;
 
     public void draw(Graphics2D g){
-	//g2 = g;
-	//new Thread(new Runnable(){
-	//    public void run(){
-	//	while(stepViewState.isAnimationActiveted()){
-
-	composeVertices(param);
-	composeEdges(param);
-	drawVertices(g);
-	drawEdges(g);
-	param+=delta;
-	if(cont==20){
-	    delta=delta*-1;
-	    cont=0;
-	}
-	cont++;
-	System.out.println(cont);
-	System.out.println(delta);
-
-
-//	while(stepViewState.isAnimationActiveted()){
-
-//	double param = 1.0;
-//	double delta = 0.1;
-//	int cont=0;
-//	try {
-//	composeVertices(param);
-//	composeEdges(param);
-//	drawVertices(g);
-//	drawEdges(g);
-//	Thread.sleep(1000);
-//	param+=delta;
-//	if(cont==20){
-//	delta=delta*-1;
-//	cont=0;
-//	}
-//	} catch (InterruptedException e) {
-//	// TODO Auto-generated catch block
-//	e.printStackTrace();
-//	}
-//	}
+        if(((PostpViewState)this.view.getViewState()).getStepState().isAnimationActiveted()){
+            composeVertices(param);
+            composeEdges(param);
+            drawEdges(g);
+            drawVertices(g);
+            param += delta;
+            if(cont == 20){
+                delta = delta * -1;
+                cont = 0;
+            }
+            cont++;
+        }else{
+            param=1.0;
+            composeVertices(param);
+            composeEdges(param);
+            drawEdges(g);
+            drawVertices(g);
+        }
     }
 
-
     private void drawVertices(Graphics2D g){
-	VertexViewState vertexViewState = this.postpViewState.getVertexViewState();
-	for(int i = 0;i < this.verticesStateDraw.size();i++){
-	    MarkDraw point = ((MarkDraw)verticesStateDraw.get(i));
-	    point.setMarkColor(vertexViewState.getStateColor());
-	    point.setSize(new Dimension(vertexViewState.getMarkStateSize(), vertexViewState.getMarkStateSize()));
-	    g.setStroke(new BasicStroke(3.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	    point.setType(vertexViewState.getMarkType());
-	    point.draw(g);
-	}
+        VertexViewState vertexViewState = this.postpViewState.getVertexViewState();
+        for(int i = 0;i < this.verticesStateDraw.size();i++){
+            MarkDraw point = ((MarkDraw)verticesStateDraw.get(i));
+            point.setMarkColor(vertexViewState.getStateColor());
+            point.setSize(new Dimension(vertexViewState.getMarkStateSize(), vertexViewState.getMarkStateSize()));
+            g.setStroke(new BasicStroke(3.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            point.setType(vertexViewState.getMarkType());
+            point.draw(g);
+        }
     }
 
     private void drawEdges(Graphics2D g){
-	EdgeViewState edgeViewState = this.postpViewState.getEdgeViewState();
-	Draw draw;
-	g.setColor(Color.GREEN);
-	g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	ListIterator<Draw> sts = edgesOnMeshStateDraw.listIterator();
-	while(sts.hasNext()){
-	    draw = sts.next();
-	    ((LineDraw)draw).setColor(edgeViewState.getStateColor());
-	    ((LineDraw)draw).setWidth(edgeViewState.getStateWidth());
-	    draw.draw(g);
-	}
+        EdgeViewState edgeViewState = this.postpViewState.getEdgeViewState();
+        Draw draw;
+        g.setColor(Color.GREEN);
+        g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        ListIterator<Draw> sts = edgesOnMeshStateDraw.listIterator();
+        while(sts.hasNext()){
+            draw = sts.next();
+            ((LineDraw)draw).setColor(edgeViewState.getStateColor());
+            ((LineDraw)draw).setWidth(edgeViewState.getStateWidth());
+            draw.draw(g);
+        }
+    }
+
+    public void reset(){
+        param = 1.0;
     }
 
     public void select(Point arg0){
-	// TODO Auto-generated method stub
-
+        // TODO Auto-generated method stub
     }
 
     public void selectAll(){
-	// TODO Auto-generated method stub
-
+        // TODO Auto-generated method stub
     }
 
     public boolean isOn(){
-	return isOn;
+        return isOn;
     }
 
     public void setIsOn(boolean isOn){
-	this.isOn = isOn;
+        this.isOn = isOn;
     }
 
     public String getLabel(){
-	return ModalAnalysisComposer.EDGES_COMPOSER;
+        return ModalAnalysisComposer.EDGES_COMPOSER;
     }
 
     @Override
-    public boolean contains(IPoint3d arg0) {
-	// TODO Auto-generated method stub
-	return false;
+    public boolean contains(IPoint3d arg0){
+        // TODO Auto-generated method stub
+        return false;
     }
 
     @Override
-    public void unSelectAll() {
-	// TODO Auto-generated method stub
-
+    public void unSelectAll(){
+        // TODO Auto-generated method stub
     }
-
-    class Drawing extends Thread{
-
-	Graphics2D g;
-
-	Drawing(Graphics2D g){
-	    this.g = g;
-	}
-
-	public void run() {
-	    while(stepViewState.isAnimationActiveted()){
-		double param = 1.0;
-		double delta = 0.1;
-		int cont=0;
-		try {
-		    composeVertices(param);
-		    composeEdges(param);
-		    drawVertices(g);
-		    drawEdges(g);
-		    param+=delta;
-		    if(cont==20){
-			delta=delta*-1;
-			cont=0;
-		    }
-		    Thread.sleep(10000);
-		} catch (InterruptedException e) {
-		    // TODO Auto-generated catch block
-		    e.printStackTrace();
-		}
-	    }
-	}
-    }
-
 
 }// end of this class

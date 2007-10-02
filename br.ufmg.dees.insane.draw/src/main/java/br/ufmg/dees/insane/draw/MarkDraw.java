@@ -205,7 +205,7 @@ public class MarkDraw extends Draw{
             case POINT: {
 
                 g2.fill(new Ellipse2D.Double(x - width, y - height, 2 * width, 2 * height));
-               // g2.drawArc(x - width, y - height, 2 * width, 2 * height, 0, 360);
+                g2.drawArc(x - width, y - height, 2 * width, 2 * height, 0, 360);
                 break;
             }
 

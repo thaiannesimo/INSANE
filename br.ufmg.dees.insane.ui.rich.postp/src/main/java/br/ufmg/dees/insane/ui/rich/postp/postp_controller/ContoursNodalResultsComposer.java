@@ -55,7 +55,7 @@ public class ContoursNodalResultsComposer implements Composable{
     public static final String CONTOURS_NODAL_RESULTS = "CONTOURS_NODAL_RESULTS";
 
     private HalfEdgeDataStructure modelFemMesh;
-    private HalfEdgeDataStructure modelFemMeshState;
+   // private HalfEdgeDataStructure modelFemMeshState;
     private String key = "";
     private LinkedList<Double> resLimits = new LinkedList<Double>();
     private ArrayList<LinkedList<Contour>> contours = new ArrayList<LinkedList<Contour>>();
@@ -77,7 +77,7 @@ public class ContoursNodalResultsComposer implements Composable{
         this.nodalsPlotContoursState = ((PostpViewState)view.getViewState()).getNodalsPlotContoursViewState();
         this.meshViewState = ((PostpViewState)view.getViewState()).getMeshStateViewState();
         this.modelFemMesh = modelFemMesh;
-        this.modelFemMeshState = ((PostpController)view.getController()).getModelFemMeshState();
+        //this.modelFemMeshState = ((PostpController)view.getController()).getModelFemMeshState();
         this.geoTransform = view.getViewState().getGeoTransform();
     }
 
@@ -121,7 +121,7 @@ public class ContoursNodalResultsComposer implements Composable{
     private void contoursNodalResultsOnMeshStateCompose(){
         contoursOnMeshState = new ArrayList<LinkedList<Contour>>();
         LinkedList<Face> faces = new LinkedList<Face>();
-        faces = modelFemMeshState.getFacesList();
+        faces = modelFemMesh.getFacesList();
 
         double min = this.findMinNodeValue();
         double max = this.findMaxNodeValue();

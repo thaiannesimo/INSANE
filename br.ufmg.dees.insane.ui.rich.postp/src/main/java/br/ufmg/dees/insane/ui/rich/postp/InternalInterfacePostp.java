@@ -89,7 +89,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpView;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.AnimationStartStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.AnimationStopStepCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.BackwardStepCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.StepBackwardCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DiscontinuosElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DisplayCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.EdgesSettingsCommand;
@@ -102,7 +102,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportPNGCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportPSCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.FaceSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ForwardStepCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.StepForwardCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GaussSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GeneralSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GraphicCommand;
@@ -206,8 +206,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
     private Command setRotationXCmd = new SetRotationXCommand(this);
     private Command setRotationYCmd = new SetRotationYCommand();
     private Command setRotationZCmd = new SetRotationZCommand();
-    private Command forwardStepCmd = new ForwardStepCommand();
-    private Command backwardStepCmd = new BackwardStepCommand();
+    private Command forwardStepCmd = new StepForwardCommand();
+    private Command backwardStepCmd = new StepBackwardCommand();
     private Command setStepCmd = new SetStepCommand();
     private Command startAnimationStepCmd = new AnimationStartStepCommand();
     private Command stopAnimationStepCmd = new AnimationStopStepCommand();
@@ -404,10 +404,15 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
     }
 
     public synchronized void setStep(StepPostp stepPostp){
-        parser = new ParserHalfEdge((StepPostp)stepPostp);
-        this.stepPostp = (StepPostp)stepPostp;
+        this.stepPostp = stepPostp;
+        parser = new ParserHalfEdge(stepPostp);
         this.halfEdgeModelList = parser.getHalfEdgeList();
-        ((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);
+        if(this.halfEdgeModelList != null){
+            ((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);
+        }
+        ((PostpController)this.view.getController()).setIntFrame(this);
+        ((PostpController)this.view.getController()).setView(this.view);
+        ((PostpController)this.view.getController()).init();
         ((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
         ((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
         ((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
@@ -1203,8 +1208,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
         ((SetRotationYCommand)this.setRotationYCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
         ((SetRotationZCommand)this.setRotationZCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
 
-        ((ForwardStepCommand)this.forwardStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((BackwardStepCommand)this.backwardStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+        ((StepForwardCommand)this.forwardStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+        ((StepBackwardCommand)this.backwardStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
         ((SetStepCommand)this.setStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
         ((AnimationStartStepCommand)this.startAnimationStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
         ((AnimationStopStepCommand)this.stopAnimationStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
