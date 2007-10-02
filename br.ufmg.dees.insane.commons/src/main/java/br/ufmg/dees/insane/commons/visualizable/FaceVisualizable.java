@@ -19,48 +19,43 @@
  * 1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.postp.postp_view;
+package br.ufmg.dees.insane.commons.visualizable;
 
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
 
 /**
- * A class representing the state of the model.
+ * A class representing the visualization properties
  * @author Penna, Samuel & Pitangueira, Roque
- * @since april 2005
+ * @since October 2007
  */
-public class EdgeViewState implements Serializable{
+public class FaceVisualizable implements Visualizable, Serializable{
 
     /**
      * Comment for <code>serialVersionUID</code>
      */
     private static final long serialVersionUID = 1L;
 
-    private Color color = Color.WHITE;
-    private Color stateColor = Color.RED;
-
+    private Color color = Color.YELLOW;
     private String label = "";
     private Color labelColor = Color.RED;
-    private boolean isLabelOn = false;
-    private boolean isEdgeOn = true;
-    private boolean isEdgeStateOn = true;
+    private String labelFontType = "Arial";
     private int labelSize = 10;
-    private String labelFont = "Arial";
     private byte labelStyle = Font.PLAIN;
+    private boolean isLabelOn = false;
+    private boolean isOn = true;
+    private String fillType = "NONE";
+    private float intensity = 0.5f;
     
-    private float width = 1.0f;
-    private float stateWidth = 1.0f;
-
-    private double labelXCenter = 2.0;
-    private double labelYCenter = 2.0;
-    private double labelTextAngle = Math.PI / 4;
+    private boolean isStateOn = true;
+    private String fillStateType = "NONE";
+    private Color stateColor = Color.GRAY;
 
     /**
      * The class constructor
      */
-    public EdgeViewState(){
-   
+    public FaceVisualizable(){
     }
 
     public Color getColor() {
@@ -69,14 +64,6 @@ public class EdgeViewState implements Serializable{
 
     public void setColor(Color color) {
         this.color = color;
-    }
-
-    public Color getStateColor() {
-        return stateColor;
-    }
-
-    public void setStateColor(Color stateColor) {
-        this.stateColor = stateColor;
     }
 
     public String getLabel() {
@@ -95,28 +82,12 @@ public class EdgeViewState implements Serializable{
         this.labelColor = labelColor;
     }
 
-    public boolean isLabelOn() {
-        return isLabelOn;
+    public String getLabelFontType() {
+        return labelFontType;
     }
 
-    public void setLabelOn(boolean isLabelOn) {
-        this.isLabelOn = isLabelOn;
-    }
-
-    public boolean isEdgeOn() {
-        return isEdgeOn;
-    }
-
-    public void setEdgeOn(boolean isEdgeOn) {
-        this.isEdgeOn = isEdgeOn;
-    }
-
-    public boolean isEdgeStateOn() {
-        return isEdgeStateOn;
-    }
-
-    public void setEdgeStateOn(boolean isEdgeStateOn) {
-        this.isEdgeStateOn = isEdgeStateOn;
+    public void setLabelFontType(String labelFontType) {
+        this.labelFontType = labelFontType;
     }
 
     public int getLabelSize() {
@@ -127,14 +98,6 @@ public class EdgeViewState implements Serializable{
         this.labelSize = labelSize;
     }
 
-    public String getLabelFont() {
-        return labelFont;
-    }
-
-    public void setLabelFont(String labelFont) {
-        this.labelFont = labelFont;
-    }
-
     public byte getLabelStyle() {
         return labelStyle;
     }
@@ -143,44 +106,60 @@ public class EdgeViewState implements Serializable{
         this.labelStyle = labelStyle;
     }
 
-    public float getWidth() {
-        return width;
+    public boolean isLabelOn() {
+        return isLabelOn;
     }
 
-    public void setWidth(float width) {
-        this.width = width;
+    public void setLabelOn(boolean isLabelOn) {
+        this.isLabelOn = isLabelOn;
     }
 
-    public float getStateWidth() {
-        return stateWidth;
+    public boolean isOn() {
+        return isOn;
     }
 
-    public void setStateWidth(float stateWidth) {
-        this.stateWidth = stateWidth;
+    public void setOn(boolean isOn) {
+        this.isOn = isOn;
     }
 
-    public double getLabelXCenter() {
-        return labelXCenter;
+    public String getFillType() {
+        return fillType;
     }
 
-    public void setLabelXCenter(double labelXCenter) {
-        this.labelXCenter = labelXCenter;
+    public void setFillType(String fillType) {
+        this.fillType = fillType;
     }
 
-    public double getLabelYCenter() {
-        return labelYCenter;
+    public float getIntensity() {
+        return intensity;
     }
 
-    public void setLabelYCenter(double labelYCenter) {
-        this.labelYCenter = labelYCenter;
+    public void setIntensity(float intensity) {
+        this.intensity = intensity;
     }
 
-    public double getLabelTextAngle() {
-        return labelTextAngle;
+    public String getFillStateType() {
+        return fillStateType;
     }
 
-    public void setLabelTextAngle(double labelTextAngle) {
-        this.labelTextAngle = labelTextAngle;
+    public void setFillStateType(String fillStateType) {
+        this.fillStateType = fillStateType;
+    }
+
+    public Color getStateColor() {
+        return stateColor;
+    }
+
+    public void setStateColor(Color stateColor) {
+        this.stateColor = stateColor;
+    }
+
+    public boolean isStateOn() {
+        return isStateOn;
+    }
+
+    public void setStateOn(boolean isStateOn) {
+        this.isStateOn = isStateOn;
     }
 
 

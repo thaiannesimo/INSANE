@@ -57,7 +57,7 @@ public class StepForwardCommand implements Command{
 
     public void execute(){
         if(((PostpViewState)this.parent.getView().getViewState()).isDeformedOn()){
-            if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
+            if(((PostpViewState)this.parent.getView().getViewState()).isOnMemoryOpt()){
                 StepPostp current = (this.parent.getModel());
                 int index = this.parent.getPostpModel().getStepList().indexOf(current);
                 int cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
@@ -72,9 +72,9 @@ public class StepForwardCommand implements Command{
                     InternalInterfacePostp.getCurrentStepField().setValue(cont);
                     this.parent.setStep((this.parent.getPostpModel().getStepList().get(index + 1)));
                 }
-            }else if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
+            }else if(((PostpViewState)this.parent.getView().getViewState()).isOnDiskOpt()){
                 // Funcionando somente para postpXML
-                steps = ((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
+                steps = ((PostpViewState)this.parent.getView().getViewState()).getStepLoaded();
                 int currentStep = (int)InternalInterfacePostp.getCurrentStepField().getValue();
                 if(InternalInterfacePostp.getCurrentStepField().getValue() >= steps.size()){
                     currentStep = 1;
@@ -106,6 +106,9 @@ public class StepForwardCommand implements Command{
             String message = "You must set Deformed shape!";
             JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
         }
+        ((PostpViewState)this.parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(true);
+        this.parent.getView().getController().compose();
+        this.parent.getView().getDrawingArea().repaint();
     }
 
     public void undo(){

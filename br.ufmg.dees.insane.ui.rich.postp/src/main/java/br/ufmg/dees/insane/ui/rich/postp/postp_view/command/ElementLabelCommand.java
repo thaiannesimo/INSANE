@@ -40,11 +40,11 @@ public class ElementLabelCommand implements Command{
 	
 	public void execute(){
 		
-		if(((PostpViewState)parent.getView().getViewState()).getFaceViewState().isLabelOn()){
-			((PostpViewState)parent.getView().getViewState()).getFaceViewState().setLabelOn(false);
+		if(((PostpViewState)parent.getView().getViewState()).getFaceVisualizable().isLabelOn()){
+			((PostpViewState)parent.getView().getViewState()).getFaceVisualizable().setLabelOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
 		}else{
-			((PostpViewState)parent.getView().getViewState()).getFaceViewState().setLabelOn(true);
+			((PostpViewState)parent.getView().getViewState()).getFaceVisualizable().setLabelOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}

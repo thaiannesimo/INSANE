@@ -40,11 +40,11 @@ public class GaussMarksCommand implements Command{
 	
 	public void execute(){
 		
-		if(((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().isGaussPointsOn()){
-			((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussPointsOn(false);
+		if(((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().isOn()){
+			((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().setOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
 		}else{
-			((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussPointsOn(true);
+			((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().setOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}

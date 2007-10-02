@@ -266,22 +266,22 @@ public class DisplayDialog extends JFrame{
     }
 
     public void view(ActionEvent event){
-	this.state.getMeshStateViewState().setMeshOnOff(this.meshOnOffCheckBox.isSelected());
-	this.state.getMeshStateViewState().setMeshStateOnOff(this.meshStateOnOffCheckBox.isSelected());
-	this.state.getEdgeViewState().setEdgeOn(this.meshOnOffCheckBox.isSelected());
-	this.state.getEdgeViewState().setEdgeStateOn(this.meshStateOnOffCheckBox.isSelected());
-	this.state.getVertexViewState().setVertexOn(this.nodesOnOffCheckBox.isSelected());
-	this.state.getVertexViewState().setLabelOn(this.nodeLabelsCheckBox.isSelected());
-	this.state.getVertexViewState().setCoordsOn(this.nodesCoordsCheckBox.isSelected());
-	this.state.getVertexViewState().setRestraintsOn(this.restraintsCheckBox.isSelected());
-	this.state.getVertexViewState().setNodalLoadOn(this.nodalsLoadsCheckBox.isSelected());
-	this.state.getGaussVertexViewState().setGaussPointsOn(this.gaussMarksOnOffCheckBox.isSelected());
-	this.state.getGaussVertexViewState().setGaussMeshOn(this.gaussMeshOnOffCheckBox.isSelected());
-	this.state.getFaceViewState().setLabelOn(this.elementsLabelsCheckBox.isSelected());
+	this.state.getMeshVisualizable().setMeshOnOff(this.meshOnOffCheckBox.isSelected());
+	this.state.getMeshVisualizable().setMeshStateOnOff(this.meshStateOnOffCheckBox.isSelected());
+	this.state.getEdgeVisualizable().setOn(this.meshOnOffCheckBox.isSelected());
+	this.state.getEdgeVisualizable().setStateOn(this.meshStateOnOffCheckBox.isSelected());
+	this.state.getVertexVisualizable().setOn(this.nodesOnOffCheckBox.isSelected());
+	this.state.getVertexVisualizable().setLabelOn(this.nodeLabelsCheckBox.isSelected());
+	this.state.getVertexVisualizable().setCoordsOn(this.nodesCoordsCheckBox.isSelected());
+	this.state.getRestraintsVisualizable().setOn(this.restraintsCheckBox.isSelected());
+	this.state.getNodalLoadVisualizable().setOn(this.nodalsLoadsCheckBox.isSelected());
+	this.state.getDegenerationVisualizable().setOn(this.gaussMarksOnOffCheckBox.isSelected());
+	this.state.getDegenerationVisualizable().setMeshOn(this.gaussMeshOnOffCheckBox.isSelected());
+	this.state.getFaceVisualizable().setLabelOn(this.elementsLabelsCheckBox.isSelected());
 	if(this.materialOnOffCheckBox.isSelected()){
-	    this.state.getFaceViewState().setFillType("Transparent");
+	    this.state.getFaceVisualizable().setFillType("Transparent");
 	}else{
-	    this.state.getFaceViewState().setFillType("NONE");
+	    this.state.getFaceVisualizable().setFillType("NONE");
 	}
 
 	if(this.meshContoursCheckBox.isSelected() || this.meshContoursStateCheckBox.isSelected() || this.rangeScaleCheckBox.isSelected()){
@@ -319,17 +319,17 @@ public class DisplayDialog extends JFrame{
     }
 
     public void setUp(){
-	this.meshOnOffCheckBox.setSelected(this.state.getMeshStateViewState().isMeshOnOff());
-	this.meshStateOnOffCheckBox.setSelected(this.state.getMeshStateViewState().isMeshStateOnOff());
-	this.nodesOnOffCheckBox.setSelected(this.state.getVertexViewState().isVertexOn());
-	this.nodeLabelsCheckBox.setSelected(this.state.getVertexViewState().isLabelOn());
-	this.nodesCoordsCheckBox.setSelected(this.state.getVertexViewState().isCoordsOn());
-	this.restraintsCheckBox.setSelected(this.state.getVertexViewState().isRestraintsOn());
-	this.nodalsLoadsCheckBox.setSelected(this.state.getVertexViewState().isNodalLoadOn());
-	this.gaussMarksOnOffCheckBox.setSelected(this.state.getGaussVertexViewState().isGaussPointsOn());
-	this.gaussMeshOnOffCheckBox.setSelected(this.state.getGaussVertexViewState().isGaussMeshOn());
-	this.elementsLabelsCheckBox.setSelected(this.state.getFaceViewState().isLabelOn());
-	if(this.state.getFaceViewState().getFillType() == "Transparent" || this.state.getFaceViewState().getFillType() == "Opaque"){
+	this.meshOnOffCheckBox.setSelected(this.state.getMeshVisualizable().isMeshOnOff());
+	this.meshStateOnOffCheckBox.setSelected(this.state.getMeshVisualizable().isMeshStateOnOff());
+	this.nodesOnOffCheckBox.setSelected(this.state.getVertexVisualizable().isOn());
+	this.nodeLabelsCheckBox.setSelected(this.state.getVertexVisualizable().isLabelOn());
+	this.nodesCoordsCheckBox.setSelected(this.state.getVertexVisualizable().isCoordsOn());
+	this.restraintsCheckBox.setSelected(this.state.getRestraintsVisualizable().isOn());
+	this.nodalsLoadsCheckBox.setSelected(this.state.getNodalLoadVisualizable().isOn());
+	this.gaussMarksOnOffCheckBox.setSelected(this.state.getDegenerationVisualizable().isOn());
+	this.gaussMeshOnOffCheckBox.setSelected(this.state.getDegenerationVisualizable().isMeshOn());
+	this.elementsLabelsCheckBox.setSelected(this.state.getFaceVisualizable().isLabelOn());
+	if(this.state.getFaceVisualizable().getFillType() == "Transparent" || this.state.getFaceVisualizable().getFillType() == "Opaque"){
 	    this.materialOnOffCheckBox.setSelected(true);
 	}
 	if(this.state.getElementsPlotContoursViewState().isElementsContoursComputed()){

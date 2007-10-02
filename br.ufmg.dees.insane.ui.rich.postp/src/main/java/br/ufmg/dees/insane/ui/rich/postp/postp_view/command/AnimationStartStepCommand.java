@@ -62,8 +62,8 @@ public class AnimationStartStepCommand implements Command{
             }else if(this.parent.getModel().getStepValue(StepPostp.SOLUTION_TYPE).equals("ModalVibration")){
                // ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().reset();
                 ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().setIsOn(true);
-                ((PostpViewState)this.parent.getView().getViewState()).getMeshStateViewState().setMeshStateOnOff(false);
-                ((PostpViewState)this.parent.getView().getViewState()).getStepState().setAnimationActiveted(true);
+                ((PostpViewState)this.parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(false);
+                ((PostpViewState)this.parent.getView().getViewState()).setAnimationActiveted(true);
                 StartModalVibration start = new StartModalVibration(this.parent);
                 thread = new Thread(start);
                 thread.start();
@@ -111,14 +111,14 @@ class StartStaticEquilibriumPath implements Runnable{
         int index = 0;
         int cont = 0;
 
-        if(((PostpViewState)parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
-            ((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(true);
-            while(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+        if(((PostpViewState)parent.getView().getViewState()).isOnMemoryOpt()){
+            ((PostpViewState)parent.getView().getViewState()).setAnimationActiveted(true);
+            while(((PostpViewState)parent.getView().getViewState()).isAnimationActiveted()){
                 current = (this.parent.getModel());
                 index = this.parent.getPostpModel().getStepList().indexOf(current);
                 cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
                 while(index < this.parent.getPostpModel().getStepList().size() - 1){
-                    if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+                    if(((PostpViewState)parent.getView().getViewState()).isAnimationActiveted()){
 
                         InternalInterfacePostp.getCurrentStepField().setValue(cont);
                         this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
@@ -141,7 +141,7 @@ class StartStaticEquilibriumPath implements Runnable{
                 index = this.parent.getPostpModel().getStepList().indexOf(current);
                 cont = (int)InternalInterfacePostp.getCurrentStepField().getValue();
                 while(index != 0){
-                    if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+                    if(((PostpViewState)parent.getView().getViewState()).isAnimationActiveted()){
                         InternalInterfacePostp.getCurrentStepField().setValue(cont);
                         this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
                         try{
@@ -271,7 +271,7 @@ class StartModalVibration extends Thread{
 
     @SuppressWarnings("deprecation")
     public synchronized void run(){
-        while(((PostpViewState)this.parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+        while(((PostpViewState)this.parent.getView().getViewState()).isAnimationActiveted()){
             parent.getView().getController().compose();
             parent.getView().getDrawingArea().repaint();
             try{
@@ -279,7 +279,7 @@ class StartModalVibration extends Thread{
             }catch(InterruptedException e){
                 e.printStackTrace();
             }
-            if(!((PostpViewState)this.parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+            if(!((PostpViewState)this.parent.getView().getViewState()).isAnimationActiveted()){
                 this.stop();
             }
         }

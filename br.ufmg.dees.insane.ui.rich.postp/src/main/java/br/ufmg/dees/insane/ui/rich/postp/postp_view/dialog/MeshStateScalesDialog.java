@@ -41,7 +41,7 @@ import javax.swing.JPanel;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshStateViewState;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_view.dialog.DecimalField;
 
@@ -67,9 +67,8 @@ public final class MeshStateScalesDialog extends JFrame{
 	private JButton resetButton;
 	private JButton okButton;
 	private JButton cancelButton;
-	
+	private MeshVisualizable meshVisualizable;
 	private NumberFormat numberFormat;
-	private ViewState state;
 	
 // *****************************************************************************
 	
@@ -83,7 +82,7 @@ public final class MeshStateScalesDialog extends JFrame{
 		this.setIconImage(ico);
 		
 		this.parent = parent;
-		this.state = (((PostpViewState)vs).getMeshStateViewState());
+		meshVisualizable = ((PostpViewState)vs).getMeshVisualizable();
 		
 		this.setSize(new Dimension(175, 225));
 		this.setResizable(false);
@@ -102,7 +101,7 @@ public final class MeshStateScalesDialog extends JFrame{
 		mainPane.setLayout(new GridLayout(4, 2, 2, 2));
 		mainPane.setMaximumSize(new Dimension(175, 150));
 		mainPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Scales"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		xScaleField = new DecimalField(((MeshStateViewState)this.state).getXScale(), 10, numberFormat);
+		xScaleField = new DecimalField(meshVisualizable.getXScale(), 10, numberFormat);
 		xScaleField.setCaretColor(Color.GREEN);
 		xScaleField.setMaximumSize(new Dimension(75, 25));
 		xScaleField.setPreferredSize(new Dimension(75, 25));
@@ -113,7 +112,7 @@ public final class MeshStateScalesDialog extends JFrame{
 		xScaleField.setEditable(true);
 		mainPane.add(new JLabel(" X scale:"));
 		mainPane.add(xScaleField);
-		yScaleField = new DecimalField(((MeshStateViewState)this.state).getYScale(), 10, numberFormat);
+		yScaleField = new DecimalField(meshVisualizable.getYScale(), 10, numberFormat);
 		yScaleField.setCaretColor(Color.GREEN);
 		yScaleField.setMaximumSize(new Dimension(75, 25));
 		yScaleField.setPreferredSize(new Dimension(75, 25));
@@ -124,7 +123,7 @@ public final class MeshStateScalesDialog extends JFrame{
 		yScaleField.setEditable(true);
 		mainPane.add(new JLabel(" Y scale:"));
 		mainPane.add(yScaleField);
-		zScaleField = new DecimalField(((MeshStateViewState)this.state).getZScale(), 10, numberFormat);
+		zScaleField = new DecimalField(meshVisualizable.getZScale(), 10, numberFormat);
 		zScaleField.setCaretColor(Color.GREEN);
 		zScaleField.setMaximumSize(new Dimension(75, 25));
 		zScaleField.setPreferredSize(new Dimension(75, 25));
@@ -190,9 +189,9 @@ public final class MeshStateScalesDialog extends JFrame{
 	}
 	
 	public void View(ActionEvent event){
-		((MeshStateViewState)state).setXScale(this.xScaleField.getValue());
-		((MeshStateViewState)state).setYScale(this.yScaleField.getValue());
-		((MeshStateViewState)state).setZScale(this.zScaleField.getValue());
+		meshVisualizable.setXScale(this.xScaleField.getValue());
+		meshVisualizable.setYScale(this.yScaleField.getValue());
+		meshVisualizable.setZScale(this.zScaleField.getValue());
 		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getController().compose();
 		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 	}
@@ -201,9 +200,9 @@ public final class MeshStateScalesDialog extends JFrame{
 		this.xScaleField.setValue(1);
 		this.yScaleField.setValue(1);
 		this.zScaleField.setValue(1);
-		((MeshStateViewState)state).setXScale(1);
-		((MeshStateViewState)state).setYScale(1);
-		((MeshStateViewState)state).setZScale(1);
+		meshVisualizable.setXScale(1);
+		meshVisualizable.setYScale(1);
+		meshVisualizable.setZScale(1);
 		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getController().compose();
 		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 	}
@@ -213,9 +212,9 @@ public final class MeshStateScalesDialog extends JFrame{
 	 */
 	public void approvedPerform(){
 		try{
-			((MeshStateViewState)state).setXScale(this.xScaleField.getValue());
-			((MeshStateViewState)state).setYScale(this.yScaleField.getValue());
-			((MeshStateViewState)state).setZScale(this.zScaleField.getValue());
+			meshVisualizable.setXScale(this.xScaleField.getValue());
+			meshVisualizable.setYScale(this.yScaleField.getValue());
+			meshVisualizable.setZScale(this.zScaleField.getValue());
 			((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 		}catch(Exception err){
 			Toolkit.getDefaultToolkit().beep();

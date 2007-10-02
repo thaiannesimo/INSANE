@@ -40,11 +40,11 @@ public class GaussMeshCommand implements Command{
 	}
 	
 	public void execute(){
-		if(((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().isGaussMeshOn()){
-			((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussMeshOn(false);
+		if(((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().isMeshOn()){
+			((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().setMeshOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
 		}else{
-			((PostpViewState)parent.getView().getViewState()).getGaussVertexViewState().setGaussMeshOn(true);
+			((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().setMeshOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}

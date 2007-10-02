@@ -40,13 +40,13 @@ public class VertexCoordsCommand implements Command{
 	}
 	
 	public void execute(){
-		if(((PostpViewState)parent.getView().getViewState()).getVertexViewState().isCoordsOn()){
-			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setCoordsOn(false);
+		if(((PostpViewState)parent.getView().getViewState()).getVertexVisualizable().isCoordsOn()){
+			((PostpViewState)parent.getView().getViewState()).getVertexVisualizable().setCoordsOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
 		}else{
-			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setCoordsOn(true);
+			((PostpViewState)parent.getView().getViewState()).getVertexVisualizable().setCoordsOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();

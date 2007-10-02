@@ -40,8 +40,8 @@ import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.EdgeViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -170,14 +170,14 @@ public class EdgesSettingsDialog extends JDialog{
 		jLabel2.setBounds(200, 20, 30, 20);
 		
 		fontComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[]{"Arial", "Monospaced", "SansSerif", "Time"}));
-		fontComboBox.setSelectedItem(this.state.getEdgeViewState().getLabelFont());
+		fontComboBox.setSelectedItem(this.state.getEdgeVisualizable().getLabelFontType());
 		fontComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelSettingsPanel.add(fontComboBox);
 		fontComboBox.setBounds(40, 20, 140, 20);
 		
 		fontSizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[]{"2", "4", "6", "8", "10", "12", "16", "18"}));
 		fontSizeComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
-		fontSizeComboBox.setSelectedItem(this.state.getEdgeViewState().getLabelSize() + "");
+		fontSizeComboBox.setSelectedItem(this.state.getEdgeVisualizable().getLabelSize() + "");
 		fontSizeComboBox.setEditable(true);
 		labelSettingsPanel.add(fontSizeComboBox);
 		fontSizeComboBox.setBounds(230, 20, 80, 20);
@@ -223,22 +223,22 @@ public class EdgesSettingsDialog extends JDialog{
 		labelSettingsPanel.add(boldRadioButton);
 		boldRadioButton.setBounds(120, 60, 40, 15);
 		
-		if(this.state.getEdgeViewState().getLabelStyle() == 0){
+		if(this.state.getEdgeVisualizable().getLabelStyle() == 0){
 			plainRadioButton.setSelected(true);
 			boldRadioButton.setSelected(false);
 			italicRadioButton.setSelected(false);
 		}
-		if(this.state.getEdgeViewState().getLabelStyle() == 1){
+		if(this.state.getEdgeVisualizable().getLabelStyle() == 1){
 			plainRadioButton.setSelected(false);
 			boldRadioButton.setSelected(true);
 			italicRadioButton.setSelected(false);
 		}
-		if(this.state.getEdgeViewState().getLabelStyle() == 2){
+		if(this.state.getEdgeVisualizable().getLabelStyle() == 2){
 			plainRadioButton.setSelected(true);
 			boldRadioButton.setSelected(false);
 			italicRadioButton.setSelected(true);
 		}
-		if(this.state.getEdgeViewState().getLabelStyle() == 3){
+		if(this.state.getEdgeVisualizable().getLabelStyle() == 3){
 			plainRadioButton.setSelected(false);
 			boldRadioButton.setSelected(true);
 			italicRadioButton.setSelected(true);
@@ -281,7 +281,7 @@ public class EdgesSettingsDialog extends JDialog{
 		labelSettingsColorField.setText("");
 		labelSettingsColorField.setEditable(false);
 		labelSettingsColorField.setFont(new Font("Arial", Font.PLAIN, 11));
-		labelSettingsColorField.setBackground(this.state.getEdgeViewState().getLabelColor());
+		labelSettingsColorField.setBackground(this.state.getEdgeVisualizable().getLabelColor());
 		labelSettingsPanel.add(labelSettingsColorField);
 		labelSettingsColorField.setBounds(350, 50, 80, 30);
 		
@@ -318,7 +318,7 @@ public class EdgesSettingsDialog extends JDialog{
 		edgesSettingsPanel.add(jLabel5);
 		jLabel5.setBounds(10, 20, 50, 25);
 		
-		edgeLineWidthTextField.setText(this.state.getEdgeViewState().getWidth() + "");
+		edgeLineWidthTextField.setText(this.state.getEdgeVisualizable().getWidth() + "");
 		edgeLineWidthTextField.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesSettingsPanel.add(edgeLineWidthTextField);
 		edgeLineWidthTextField.setBounds(70, 20, 80, 25);
@@ -337,7 +337,7 @@ public class EdgesSettingsDialog extends JDialog{
 		edgeColorField.setText("");
 		edgeColorField.setEditable(false);
 		edgeColorField.setFont(new Font("Arial", Font.PLAIN, 11));
-		edgeColorField.setBackground(this.state.getEdgeViewState().getColor());
+		edgeColorField.setBackground(this.state.getEdgeVisualizable().getColor());
 		edgesSettingsPanel.add(edgeColorField);
 		edgeColorField.setBounds(150, 60, 80, 30);
 		
@@ -358,7 +358,7 @@ public class EdgesSettingsDialog extends JDialog{
 		stateEdgesSettingsPanel.add(jLabel8);
 		jLabel8.setBounds(10, 20, 55, 25);
 		
-		stateEdgeLineWidthTextField.setText(this.state.getEdgeViewState().getStateWidth() + "");
+		stateEdgeLineWidthTextField.setText(this.state.getEdgeVisualizable().getWidth() + "");
 		stateEdgeLineWidthTextField.setFont(new Font("Arial", Font.PLAIN, 11));
 		stateEdgesSettingsPanel.add(stateEdgeLineWidthTextField);
 		stateEdgeLineWidthTextField.setBounds(70, 20, 80, 25);
@@ -377,7 +377,7 @@ public class EdgesSettingsDialog extends JDialog{
 		stateEdgeColorField.setText("");
 		stateEdgeColorField.setEditable(false);
 		stateEdgeColorField.setFont(new Font("Arial", Font.PLAIN, 11));
-		stateEdgeColorField.setBackground(this.state.getEdgeViewState().getStateColor());
+		stateEdgeColorField.setBackground(this.state.getEdgeVisualizable().getStateColor());
 		stateEdgesSettingsPanel.add(stateEdgeColorField);
 		stateEdgeColorField.setBounds(150, 60, 80, 30);
 		
@@ -446,8 +446,8 @@ public class EdgesSettingsDialog extends JDialog{
 		if(allWindowsCheckBox.isSelected()){
 			for(int i = 0;i < this.intFrame.getOwner().getDesktop().getAllFrames().length;i++){
 				if(this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof InternalInterfacePostp){
-					EdgeViewState edgeState = ((PostpViewState)((InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getViewState()).getEdgeViewState();
-					edgeState.setLabelFont((String)this.fontComboBox.getSelectedItem());
+					EdgeVisualizable edgeState = ((PostpViewState)((InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getViewState()).getEdgeVisualizable();
+					edgeState.setLabelFontType((String)this.fontComboBox.getSelectedItem());
 					edgeState.setLabelSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 					if(plainRadioButton.isSelected()){
 						edgeState.setLabelStyle((byte)(Font.PLAIN));
@@ -468,7 +468,7 @@ public class EdgesSettingsDialog extends JDialog{
 					float aux = Float.parseFloat(edgeLineWidthTextField.getText());
 					edgeState.setWidth(aux);
 					aux = Float.parseFloat(stateEdgeLineWidthTextField.getText());
-					edgeState.setStateWidth(aux);
+					edgeState.setWidth(aux);
 					
 					edgeState.setColor(this.edgeColorField.getBackground());
 					edgeState.setStateColor(this.stateEdgeColorField.getBackground());
@@ -477,8 +477,8 @@ public class EdgesSettingsDialog extends JDialog{
 				}
 			}
 		}else if(selectedWindowsCheckBox.isSelected()){
-			EdgeViewState edgeState = ((PostpViewState)this.intFrame.getView().getViewState()).getEdgeViewState();
-			edgeState.setLabelFont((String)this.fontComboBox.getSelectedItem());
+		    EdgeVisualizable edgeState = ((PostpViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable();
+			edgeState.setLabelFontType((String)this.fontComboBox.getSelectedItem());
 			edgeState.setLabelSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 			if(plainRadioButton.isSelected()){
 				edgeState.setLabelStyle((byte)(Font.PLAIN));
@@ -499,7 +499,7 @@ public class EdgesSettingsDialog extends JDialog{
 			float aux = Float.parseFloat(edgeLineWidthTextField.getText());
 			edgeState.setWidth(aux);
 			aux = Float.parseFloat(stateEdgeLineWidthTextField.getText());
-			edgeState.setStateWidth(aux);
+			edgeState.setWidth(aux);
 			
 			edgeState.setColor(this.edgeColorField.getBackground());
 			edgeState.setStateColor(this.stateEdgeColorField.getBackground());

@@ -55,7 +55,7 @@ public class SetStepCommand implements Command{
 	}
 	
 	public void execute(){
-		if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
+		if(((PostpViewState)this.parent.getView().getViewState()).isOnMemoryOpt()){
 			if(InternalInterfacePostp.getSetStepField().getValue() <= 0){
 				StepPostp current = ((this.parent.getPostpModel().getStepList().get(0)));
 				this.parent.setStep(current);
@@ -71,8 +71,8 @@ public class SetStepCommand implements Command{
 				InternalInterfacePostp.getSetStepField().setValue(this.parent.getPostpModel().getStepList().size());
 				InternalInterfacePostp.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
 			}
-		}else if(((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
-			steps = ((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
+		}else if(((PostpViewState)this.parent.getView().getViewState()).isOnDiskOpt()){
+			steps = ((PostpViewState)this.parent.getView().getViewState()).getStepLoaded();
 			int currentStep = (int)InternalInterfacePostp.getSetStepField().getValue();
 			if(currentStep <= 0){
 				currentStep = 1;

@@ -59,7 +59,6 @@ import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadingSplashScreen;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.xyplot.xyplot_view.dialog.DecimalField;
@@ -103,7 +102,7 @@ public final class LoadFemModelBinFileDialog extends JFrame{
     private String contName;
 
     private NumberFormat numberFormat;
-    private LoadViewState viewState;
+    private PostpViewState viewState;
 
     private int step;
 
@@ -111,7 +110,7 @@ public final class LoadFemModelBinFileDialog extends JFrame{
 
     public LoadFemModelBinFileDialog(InsaneInterface parent){
         this.owner = parent;
-        viewState = new LoadViewState();
+        viewState = new PostpViewState();
         fileChooser.setFileFilter(filter);
         this.init();
     }
@@ -395,7 +394,7 @@ public final class LoadFemModelBinFileDialog extends JFrame{
      * 
      * @param state The state to set.
      */
-    public void setViewState(LoadViewState state){
+    public void setViewState(PostpViewState state){
         this.viewState = state;
     }
 
@@ -480,10 +479,10 @@ public final class LoadFemModelBinFileDialog extends JFrame{
                     intFrame.toFront();
 
                     loadDialog.dispose();
-                    ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setPath(fileChooser.getSelectedFile().getPath());
-                    ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setOnDiskOpt(false);
-                    ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setOnMemoryOpt(true);
-                    ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setAllStepsOpt(allStepsCheckBox.isSelected());
+                    ((PostpViewState)intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
+                    ((PostpViewState)intFrame.getView().getViewState()).setOnDiskOpt(false);
+                    ((PostpViewState)intFrame.getView().getViewState()).setOnMemoryOpt(true);
+                    ((PostpViewState)intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
                     
                     //check if exists a model with the same name
                     if(ModelList.modelList.containsKey(postpModel.getLabel())){
@@ -501,7 +500,7 @@ public final class LoadFemModelBinFileDialog extends JFrame{
                     file = fileChooser.getSelectedFile();
                     // loadFile = fileChooser.getSelectedFile();
                     while(file.exists()){
-                        ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getStepLoaded().add(contPath + File.separator + aux);
+                        ((PostpViewState)intFrame.getView().getViewState()).getStepLoaded().add(contPath + File.separator + aux);
                         if(allStepsCheckBox.isSelected()){
                             contFiles++;
                             cont++;
@@ -606,10 +605,10 @@ public final class LoadFemModelBinFileDialog extends JFrame{
                 intFrame.toFront();
 
                 loadDialog.dispose();
-                ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setPath(fileChooser.getSelectedFile().getPath());
-                ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setOnDiskOpt(false);
-                ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setOnMemoryOpt(true);
-                ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setAllStepsOpt(allStepsCheckBox.isSelected());
+                ((PostpViewState)intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
+                ((PostpViewState)intFrame.getView().getViewState()).setOnDiskOpt(false);
+                ((PostpViewState)intFrame.getView().getViewState()).setOnMemoryOpt(true);
+                ((PostpViewState)intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
                 
                 //check if exists a model with the same name
                 if(ModelList.modelList.containsKey(postpModel.getLabel())){
@@ -627,7 +626,7 @@ public final class LoadFemModelBinFileDialog extends JFrame{
                 file = fileChooser.getSelectedFile();
                 // loadFile = fileChooser.getSelectedFile();
                 while(file.exists()){
-                    ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getStepLoaded().add(contPath + File.separator + aux);
+                    ((PostpViewState)intFrame.getView().getViewState()).getStepLoaded().add(contPath + File.separator + aux);
                     if(allStepsCheckBox.isSelected()){
                         contFiles++;
                         cont++;

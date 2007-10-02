@@ -55,7 +55,6 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.persistence.PostpPersistence.PostpPersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.LoadingSplashScreen;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
@@ -97,7 +96,7 @@ public final class LoadPostpXMLFileDialog extends JFrame{
 	private String contName;
 	
 	private NumberFormat numberFormat;
-	private LoadViewState viewState;
+	private PostpViewState viewState;
 	
 	private int step;
 	
@@ -107,7 +106,7 @@ public final class LoadPostpXMLFileDialog extends JFrame{
 	 */
 	public LoadPostpXMLFileDialog(InsaneInterface parent){
 		this.owner = parent;
-		viewState = new LoadViewState();
+		viewState = new PostpViewState();
 		fileChooser.setFileFilter(filter);
 		this.init();
 	}
@@ -381,7 +380,7 @@ public final class LoadPostpXMLFileDialog extends JFrame{
 	 * The method set the field state from the parameter state.
 	 * @param state The state to set.
 	 */
-	public void setViewState(LoadViewState state){
+	public void setViewState(PostpViewState state){
 		this.viewState = state;
 	}
 	
@@ -518,10 +517,10 @@ public final class LoadPostpXMLFileDialog extends JFrame{
 					loadDialog.dispose();
 				}
 				
-				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setPath(fileChooser.getSelectedFile().getPath());
-				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setOnDiskOpt(false);
-				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setOnMemoryOpt(true);
-				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setStepGap((int)stepField.getValue());
+				((PostpViewState)intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
+				((PostpViewState)intFrame.getView().getViewState()).setOnDiskOpt(false);
+				((PostpViewState)intFrame.getView().getViewState()).setOnMemoryOpt(true);
+				((PostpViewState)intFrame.getView().getViewState()).setStepGap((int)stepField.getValue());
 				
 			}else{
 				InternalInterfacePostp intFrame = new InternalInterfacePostp();
@@ -530,7 +529,7 @@ public final class LoadPostpXMLFileDialog extends JFrame{
 				file = fileChooser.getSelectedFile();
 				loadFile = fileChooser.getSelectedFile();
 				while(file.exists()){
-					((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getStepLoaded().add(contPath + File.separator + aux);
+					((PostpViewState)intFrame.getView().getViewState()).getStepLoaded().add(contPath + File.separator + aux);
 					if(allStepsCheckBox.isSelected()){
 						contFiles++;
 						cont++;
@@ -575,12 +574,12 @@ public final class LoadPostpXMLFileDialog extends JFrame{
 					ModelList.modelList.put(postpModel.getLabel(), postpModel);
 				}
 				
-				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setPath(name);
-				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setPath(fileChooser.getSelectedFile().getAbsolutePath());
-				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setOnDiskOpt(true);
-				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setOnMemoryOpt(false);
-				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setAllStepsOpt(allStepsCheckBox.isSelected());
-				((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().setStepGap((int)stepField.getValue());
+				((PostpViewState)intFrame.getView().getViewState()).setPath(name);
+				((PostpViewState)intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getAbsolutePath());
+				((PostpViewState)intFrame.getView().getViewState()).setOnDiskOpt(true);
+				((PostpViewState)intFrame.getView().getViewState()).setOnMemoryOpt(false);
+				((PostpViewState)intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
+				((PostpViewState)intFrame.getView().getViewState()).setStepGap((int)stepField.getValue());
 			}
 		}
 		

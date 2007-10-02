@@ -48,8 +48,8 @@ public class AnimationStopStepCommand implements Command{
 
     public void execute(){
         ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().reset();
-        ((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(false);
-        ((PostpViewState)this.parent.getView().getViewState()).getMeshStateViewState().setMeshStateOnOff(true);
+        ((PostpViewState)parent.getView().getViewState()).setAnimationActiveted(false);
+        ((PostpViewState)this.parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(true);
         this.parent.getView().getController().compose();
         this.parent.getView().getDrawingArea().repaint();
     }

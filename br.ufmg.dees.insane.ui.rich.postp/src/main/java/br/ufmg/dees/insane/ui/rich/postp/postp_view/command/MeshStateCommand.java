@@ -40,11 +40,11 @@ public class MeshStateCommand implements Command{
 	
 	public synchronized void execute(){
 		
-		if(((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().isMeshStateOnOff()){
-			((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().setMeshStateOnOff(false);
+		if(((PostpViewState)parent.getView().getViewState()).getMeshVisualizable().isMeshStateOnOff()){
+			((PostpViewState)parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(false);
 			parent.getView().getDrawingArea().setRepainting(false);
 		}else{
-			((PostpViewState)parent.getView().getViewState()).getMeshStateViewState().setMeshStateOnOff(true);
+			((PostpViewState)parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}

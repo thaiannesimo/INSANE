@@ -338,7 +338,7 @@ public class AddGraphicDialog extends JFrame{
 
 	boolean pointExist = true;
 
-	if(((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().isOnMemoryOpt()){
+	if(((PostpViewState)intFrame.getView().getViewState()).isOnMemoryOpt()){
 
 	    this.postpModel = this.intFrame.getPostpModel();
 	    for(int i = 0;i < this.postpModel.getStepList().size();i++){
@@ -398,10 +398,10 @@ public class AddGraphicDialog extends JFrame{
 		sequence = new ISequence(sequenceTitleField.getText(), pointList, inf, sup);
 	    }
 
-	}else if(((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
+	}else if(((PostpViewState)intFrame.getView().getViewState()).isOnDiskOpt()){
 
-	    File file = new File(((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getPath());
-	    File loadFile = new File(((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getPath());
+	    File file = new File(((PostpViewState)intFrame.getView().getViewState()).getPath());
+	    File loadFile = new File(((PostpViewState)intFrame.getView().getViewState()).getPath());
 	    String aux = loadFile.getName();
 	    String contPath = loadFile.getParent();
 	    String name = loadFile.getName();
@@ -423,13 +423,13 @@ public class AddGraphicDialog extends JFrame{
 	    this.postpModel = this.intFrame.getPostpModel();
 
 	    while(file.exists()){
-		((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getStepLoaded().add(contPath + File.separator + aux);
-		if(((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getStepGap() == 1){
+		((PostpViewState)intFrame.getView().getViewState()).getStepLoaded().add(contPath + File.separator + aux);
+		if(((PostpViewState)intFrame.getView().getViewState()).getStepGap() == 1){
 		    contFiles++;
 		    cont++;
 		}else{
 		    contFiles++;
-		    cont += ((PostpViewState)intFrame.getView().getViewState()).getLoadViewState().getStepGap();
+		    cont += ((PostpViewState)intFrame.getView().getViewState()).getStepGap();
 		}
 		p.fillInsaneFromFile(file.getPath());
 

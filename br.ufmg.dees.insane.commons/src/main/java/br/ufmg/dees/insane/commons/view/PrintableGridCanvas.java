@@ -46,7 +46,6 @@ import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.awt.print.PageFormat;
 import java.awt.print.Printable;
-import java.util.TimerTask;
 
 import javax.swing.JComponent;
 

@@ -238,8 +238,8 @@ public class ContoursNodalResultsSelectionDialog extends JFrame{
             ((InsaneInterface)this.intFrame.getOwner()).addInternalFrame(intFrame);
             intFrame.toFront();
             this.state = (PostpViewState)(intFrame).getView().getViewState();
-            this.state.getEdgeViewState().setColor(Color.WHITE);
-            this.state.getEdgeViewState().setWidth(0.5f);
+            this.state.getEdgeVisualizable().setColor(Color.WHITE);
+            this.state.getEdgeVisualizable().setWidth(0.5f);
             this.state.getElementsPlotContoursViewState().setContourOnOff(false);
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
             if(this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()){
@@ -258,8 +258,8 @@ public class ContoursNodalResultsSelectionDialog extends JFrame{
             (intFrame).getView().getDrawingArea().repaint();
         }else{
             this.state = (PostpViewState)(intFrame).getView().getViewState();
-            this.state.getEdgeViewState().setColor(Color.WHITE);
-            this.state.getEdgeViewState().setWidth(0.5f);
+            this.state.getEdgeVisualizable().setColor(Color.WHITE);
+            this.state.getEdgeVisualizable().setWidth(0.5f);
             this.state.getElementsPlotContoursViewState().setContourOnOff(false);
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
             if(this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()){
@@ -294,8 +294,8 @@ public class ContoursNodalResultsSelectionDialog extends JFrame{
             ((InsaneInterface)this.intFrame.getOwner()).addInternalFrame(intFrame);
             intFrame.toFront();
             this.state = (PostpViewState)(intFrame).getView().getViewState();
-            this.state.getEdgeViewState().setColor(Color.WHITE);
-            this.state.getEdgeViewState().setWidth(0.5f);
+            this.state.getEdgeVisualizable().setColor(Color.WHITE);
+            this.state.getEdgeVisualizable().setWidth(0.5f);
             this.state.getElementsPlotContoursViewState().setContourOnOff(false);
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
             if(this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()){
@@ -314,8 +314,8 @@ public class ContoursNodalResultsSelectionDialog extends JFrame{
             this.intFrame.getView().getDrawingArea().repaint();
         }else{
             this.state = (PostpViewState)(intFrame).getView().getViewState();
-            this.state.getEdgeViewState().setColor(Color.WHITE);
-            this.state.getEdgeViewState().setWidth(0.5f);
+            this.state.getEdgeVisualizable().setColor(Color.WHITE);
+            this.state.getEdgeVisualizable().setWidth(0.5f);
             this.state.getElementsPlotContoursViewState().setContourOnOff(false);
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
             if(this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()){

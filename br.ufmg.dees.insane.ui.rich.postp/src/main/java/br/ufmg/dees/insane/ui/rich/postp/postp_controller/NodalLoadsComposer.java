@@ -33,12 +33,12 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshStateViewState;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.VertexViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 public class NodalLoadsComposer implements Composable{
@@ -51,8 +51,8 @@ public class NodalLoadsComposer implements Composable{
     private LinkedList<Vertex> vertices;
 
     private PostpViewState postpViewState;
-    private VertexViewState vertexViewState;
-    private MeshStateViewState meshViewState;
+    private NodalLoadVisualizable nodalLoadVisualizable;
+    private MeshVisualizable meshVisualizable;
 
     public NodalLoadsComposer(){
 
@@ -61,17 +61,17 @@ public class NodalLoadsComposer implements Composable{
     public NodalLoadsComposer(IView view, LinkedList<Vertex> vertices){
         this.view = view;
         this.postpViewState = ((PostpViewState)view.getViewState());
-        this.vertexViewState = ((PostpViewState)view.getViewState()).getVertexViewState();
-        this.meshViewState = ((PostpViewState)view.getViewState()).getMeshStateViewState();
+        this.nodalLoadVisualizable = ((PostpViewState)view.getViewState()).getNodalLoadVisualizable();
+        this.meshVisualizable = ((PostpViewState)view.getViewState()).getMeshVisualizable();
         this.vertices = vertices;
     }
 
     public void compose(){
-        if(this.vertexViewState.isNodalLoadOn() && this.meshViewState.isMeshOnOff() && !this.postpViewState.isInAction()){
+        if(this.nodalLoadVisualizable.isOn() && this.meshVisualizable.isMeshOnOff() && !this.postpViewState.isInAction()){
             nodalLoadsCompose();
         }
 
-        if(this.vertexViewState.isNodalLoadOnMeshStateOn() && this.meshViewState.isMeshStateOnOff() && !this.postpViewState.isInAction()){
+        if(this.nodalLoadVisualizable.isStateOn() && this.meshVisualizable.isMeshStateOnOff() && !this.postpViewState.isInAction()){
             nodalLoadsOnMeshState();
         }
 
@@ -250,9 +250,9 @@ public class NodalLoadsComposer implements Composable{
                 }
             }
 
-            double xv = vertex.getCoords().x + ((Double)vertex.getValue((String)meshViewState.getXKey())).doubleValue() * meshViewState.getXScale();
-            double yv = vertex.getCoords().y + ((Double)vertex.getValue((String)meshViewState.getYKey())).doubleValue() * meshViewState.getYScale();
-            double zv = vertex.getCoords().z + ((Double)vertex.getValue((String)meshViewState.getZKey())).doubleValue() * meshViewState.getZScale();
+            double xv = vertex.getCoords().x + ((Double)vertex.getValue((String)meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+            double yv = vertex.getCoords().y + ((Double)vertex.getValue((String)meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+            double zv = vertex.getCoords().z + ((Double)vertex.getValue((String)meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
 
             if(nLFx){
                 Draw draw = new NodalLoadDraw.FX(new IPoint3d(xv, yv, zv), this.view, vertex);
@@ -329,7 +329,7 @@ public class NodalLoadsComposer implements Composable{
     }
 
     public void draw(Graphics2D g){
-        if(this.vertexViewState.isNodalLoadOn() && !this.postpViewState.isInAction()){
+        if(this.nodalLoadVisualizable.isOn() && !this.postpViewState.isInAction()){
          // Draws loads
             Draw draw;
             g.setColor(Color.BLUE);
@@ -342,7 +342,7 @@ public class NodalLoadsComposer implements Composable{
             }
         }
 
-        if(this.vertexViewState.isNodalLoadOnMeshStateOn() && !this.postpViewState.isInAction()){
+        if(this.nodalLoadVisualizable.isStateOn() && !this.postpViewState.isInAction()){
             // Draws loads
             Draw draw;
             g.setColor(Color.GREEN);

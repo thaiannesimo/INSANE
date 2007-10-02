@@ -45,69 +45,69 @@ import br.ufmg.dees.insane.ui.rich.solution.view.SynchronizedSettings;
  * @since 14/12/2006
  */
 public class ShowMeshState implements Runnable{
-	private FemModelToPostpModel parser;
-	private StepPostp postpStep;
-	private InsaneInterface parent;
-	private PersistenceAsXML p;
-	private SynchronizedSettings synchSettings;
-	private String modelLabel;
-	
-	public ShowMeshState(InsaneInterface parent, PersistenceAsXML p,PersistenceAsInsane o){
-		this.parent = parent;
-		this.p = p;
+    private FemModelToPostpModel parser;
+    private StepPostp postpStep;
+    private InsaneInterface parent;
+    private PersistenceAsXML p;
+    private SynchronizedSettings synchSettings;
+    private String modelLabel;
+
+    public ShowMeshState(InsaneInterface parent, PersistenceAsXML p,PersistenceAsInsane o){
+	this.parent = parent;
+	this.p = p;
+    }
+
+    public void run() {
+	try{
+	    Thread.sleep(75);
+	    parser = new FemModelToPostpModel((FemModel)p.getModel());
+	    parser.setSolution(p.getSolution());
+	    (p.getModel()).addObserver(parser);
+	    postpStep = parser.getStepPostp(); 
+	    postpStep.setLabel("Model");
+	    InternalInterfacePostp intFrame = new InternalInterfacePostp();
+	    intFrame.setTitle("Model");
+	    intFrame.validate();
+
+	    ((PostpViewState)intFrame.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(true);
+	    ((PostpViewState)intFrame.getView().getViewState()).getMeshVisualizable().setXKey(synchSettings.getMeshStateKeyX());
+	    ((PostpViewState)intFrame.getView().getViewState()).getMeshVisualizable().setYKey(synchSettings.getMeshStateKeyY());
+	    ((PostpViewState)intFrame.getView().getViewState()).getMeshVisualizable().setZKey(synchSettings.getMeshStateKeyZ());
+	    ((PostpViewState)intFrame.getView().getViewState()).getMeshVisualizable().setXScale(synchSettings.getScaleX());
+	    ((PostpViewState)intFrame.getView().getViewState()).getMeshVisualizable().setYScale(synchSettings.getScaleY());
+	    ((PostpViewState)intFrame.getView().getViewState()).getMeshVisualizable().setZScale(synchSettings.getScaleZ());
+
+	    postpStep = parser.getStepPostp();
+	    intFrame.setModel(postpStep);
+	    PostpModel postpModel = new PostpModel();
+	    postpModel.addStep(postpStep);
+	    intFrame.setPostpModel(postpModel);
+	    (this.parent).addInternalFrame(intFrame);
+	    intFrame.toFront();	
+
+	    //this.parent.setInterface();
+	    parser.addObserver(intFrame);
+
+	}catch (Exception e){
+	    System.out.println("Thread error Mesh State");
 	}
-	
-	public void run() {
-		try{
-			Thread.sleep(75);
-			parser = new FemModelToPostpModel((FemModel)p.getModel());
-			parser.setSolution(p.getSolution());
-			(p.getModel()).addObserver(parser);
-			postpStep = parser.getStepPostp(); 
-			postpStep.setLabel("Model");
-			InternalInterfacePostp intFrame = new InternalInterfacePostp();
-			intFrame.setTitle("Model");
-			intFrame.validate();
-			
-			((PostpViewState)intFrame.getView().getViewState()).getMeshStateViewState().setMeshStateOnOff(true);
-			((PostpViewState)intFrame.getView().getViewState()).getMeshStateViewState().setXKey(synchSettings.getMeshStateKeyX());
-			((PostpViewState)intFrame.getView().getViewState()).getMeshStateViewState().setYKey(synchSettings.getMeshStateKeyY());
-			((PostpViewState)intFrame.getView().getViewState()).getMeshStateViewState().setZKey(synchSettings.getMeshStateKeyZ());
-			((PostpViewState)intFrame.getView().getViewState()).getMeshStateViewState().setXScale(synchSettings.getScaleX());
-			((PostpViewState)intFrame.getView().getViewState()).getMeshStateViewState().setYScale(synchSettings.getScaleY());
-			((PostpViewState)intFrame.getView().getViewState()).getMeshStateViewState().setZScale(synchSettings.getScaleZ());
-			
-			postpStep = parser.getStepPostp();
-			intFrame.setModel(postpStep);
-			PostpModel postpModel = new PostpModel();
-			postpModel.addStep(postpStep);
-			intFrame.setPostpModel(postpModel);
-			(this.parent).addInternalFrame(intFrame);
-			intFrame.toFront();	
-			
-			//this.parent.setInterface();
-			parser.addObserver(intFrame);
-			
-		}catch (Exception e){
-			System.out.println("Thread error Mesh State");
-		}
-	}
-	
-	public SynchronizedSettings getSynchSettings() {
-		return synchSettings;
-	}
-	
-	public void setSynchSettings(SynchronizedSettings synchSettings) {
-		this.synchSettings = synchSettings;
-	}
-	
-	public String getModelLabel() {
-		return modelLabel;
-	}
-	
-	public void setModelLabel(String modelLabel) {
-		this.modelLabel = modelLabel;
-	}
-	
-//	*****************************************************************************************************************************	
+    }
+
+    public SynchronizedSettings getSynchSettings() {
+	return synchSettings;
+    }
+
+    public void setSynchSettings(SynchronizedSettings synchSettings) {
+	this.synchSettings = synchSettings;
+    }
+
+    public String getModelLabel() {
+	return modelLabel;
+    }
+
+    public void setModelLabel(String modelLabel) {
+	this.modelLabel = modelLabel;
+    }
+
+//  *****************************************************************************************************************************	
 }//end of this class

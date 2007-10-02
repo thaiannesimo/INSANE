@@ -30,14 +30,14 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.FaceDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.FaceViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshStateViewState;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpView;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -51,9 +51,9 @@ public class FacesComposer implements Composable{
     private boolean isOn = true;
 
     private HalfEdgeDataStructure modelFemMesh;
-    private PostpViewState postpViewState;
-    private FaceViewState faceViewState;
-
+    private FaceVisualizable faceVisualizable;
+    private MeshVisualizable meshVisualizable;
+    
     public static final String FACES_COMPOSER = "FACES_COMPOSER";
 
     public FacesComposer(){
@@ -63,16 +63,15 @@ public class FacesComposer implements Composable{
     public FacesComposer(IView view, HalfEdgeDataStructure model){
 	this.view = view;
 	this.modelFemMesh = model;
-	this.postpViewState = ((PostpViewState)view.getViewState());
-	this.faceViewState = ((PostpViewState)view.getViewState()).getFaceViewState();
+	this.faceVisualizable = ((PostpViewState)view.getViewState()).getFaceVisualizable();
+	this.meshVisualizable = ((PostpViewState)view.getViewState()).getMeshVisualizable();
     }
 
     public void compose(){
-	MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
-	if(meshState.isMeshOnOff()){
+	if(meshVisualizable.isMeshOnOff()){
 	    facesCompose();
 	}
-	if(this.postpViewState.getMeshStateViewState().isMeshStateOnOff()&& !this.view.getViewState().isInAction()){
+	if(meshVisualizable.isMeshStateOnOff()&& !this.view.getViewState().isInAction()){
 	    facesOnMeshStateCompose();
 	}
     }
@@ -94,10 +93,9 @@ public class FacesComposer implements Composable{
     }
 
     private void facesOnMeshStateCompose(){
-	MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
-	String keyX = meshState.getXKey();
-	String keyY = meshState.getYKey();
-	String keyZ = meshState.getZKey();
+	String keyX = meshVisualizable.getXKey();
+	String keyY = meshVisualizable.getYKey();
+	String keyZ = meshVisualizable.getZKey();
 	this.faceOnMeshStateDraw= new ArrayList<Draw>();
 
 	LinkedList<Face> faces = this.modelFemMesh.getFacesList();
@@ -117,9 +115,9 @@ public class FacesComposer implements Composable{
 		    v.setValue(keyZ, new Double(0));
 		}
 
-		double x = (v.getCoords().x + ((Double)v.getValue(keyX)).doubleValue()) * meshState.getXScale();
-		double y = (v.getCoords().y + ((Double)v.getValue(keyY)).doubleValue()) * meshState.getYScale();
-		double z = (v.getCoords().z + ((Double)v.getValue(keyZ)).doubleValue()) * meshState.getZScale();
+		double x = (v.getCoords().x + ((Double)v.getValue(keyX)).doubleValue()) * meshVisualizable.getXScale();
+		double y = (v.getCoords().y + ((Double)v.getValue(keyY)).doubleValue()) * meshVisualizable.getYScale();
+		double z = (v.getCoords().z + ((Double)v.getValue(keyZ)).doubleValue()) * meshVisualizable.getZScale();
 
 		deformedFacePoints.add(new IPoint3d(x,y,z));
 	    }
@@ -134,11 +132,10 @@ public class FacesComposer implements Composable{
     }
 
     public void draw(Graphics2D g){
-	MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
-	if(meshState.isMeshOnOff()){
+	if(meshVisualizable.isMeshOnOff()){
 	    facesDraw(g);
 	}
-	if(this.postpViewState.getMeshStateViewState().isMeshStateOnOff()&& !this.view.getViewState().isInAction()){
+	if(meshVisualizable.isMeshStateOnOff()&& !this.view.getViewState().isInAction()){
 	    facesStateDraw(g);
 	}
     }
@@ -157,16 +154,16 @@ public class FacesComposer implements Composable{
 		selectedFacesDraw.add(face);
 	    }else if(!face.isSelected()){
 		// drawing the unselected faces
-		face.setFillColor(faceViewState.getFillColor());
+		face.setFillColor(faceVisualizable.getColor());
 
-		if(faceViewState.getFillType().equals("NONE")){
+		if(faceVisualizable.getFillType().equals("NONE")){
 		    face.setFillType((byte)1);
 		}
-		if(faceViewState.getFillType().equals("Transparent")){
+		if(faceVisualizable.getFillType().equals("Transparent")){
 		    face.setFillType((byte)2);
-		    face.setIntensity(faceViewState.getIntensity());
+		    face.setIntensity(faceVisualizable.getIntensity());
 		}
-		if(faceViewState.getFillType().equals("Opaque")){
+		if(faceVisualizable.getFillType().equals("Opaque")){
 		    face.setFillType((byte)3);
 		}
 		face.draw(g);
@@ -177,15 +174,15 @@ public class FacesComposer implements Composable{
 	if(this.view.getController().getSelection().size() != 0){
 	    for(int k = 0;k < selectedFaces.size();k++){
 		FaceDraw face = ((FaceDraw)selectedFacesDraw.get(k));
-		face.setFillColor(faceViewState.getFillColor());
-		if(faceViewState.getFillType().equals("NONE")){
+		face.setFillColor(faceVisualizable.getColor());
+		if(faceVisualizable.getFillType().equals("NONE")){
 		    face.setFillType((byte)1);
 		}
-		if(faceViewState.getFillType().equals("Transparent")){
+		if(faceVisualizable.getFillType().equals("Transparent")){
 		    face.setFillType((byte)2);
-		    face.setIntensity(faceViewState.getIntensity());
+		    face.setIntensity(faceVisualizable.getIntensity());
 		}
-		if(faceViewState.getFillType().equals("Opaque")){
+		if(faceVisualizable.getFillType().equals("Opaque")){
 		    face.setFillType((byte)3);
 		}
 		face.draw(g);
@@ -193,20 +190,20 @@ public class FacesComposer implements Composable{
 	}
 
 	// drawing the faces labels
-	if(this.faceViewState.isLabelOn()){
+	if(this.faceVisualizable.isLabelOn()){
 	    for(int k = 0;k < faces.size();k++){
-		if(faceViewState.isLabelOn()){
+		if(faceVisualizable.isLabelOn()){
 		    Face face = faces.get(k);
 		    StringDraw label = new StringDraw();
 		    Point locT = ((PostpView)this.view).getDrawingArea().getViewPoint(center(face)[0], center(face)[1]);
 		    label.setString(face.getId());
 		    label.setCentre(locT);
 		    label.setLocation(locT);
-		    label.setFontType(faceViewState.getTextFont());
-		    label.setFontSize(faceViewState.getTextSize());
-		    label.setFontStyle(faceViewState.getTextStyle());
+		    label.setFontType(faceVisualizable.getLabelFontType());
+		    label.setFontSize(faceVisualizable.getLabelSize());
+		    label.setFontStyle(faceVisualizable.getLabelStyle());
 		    draw = (Draw)label;
-		    g.setColor(faceViewState.getLabelColor());
+		    g.setColor(faceVisualizable.getLabelColor());
 		    draw.draw(g);
 		}
 	    }
@@ -215,22 +212,20 @@ public class FacesComposer implements Composable{
 
     private void facesStateDraw(Graphics2D g){
 	Draw draw;
-	MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
 	LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 	// Drawing the faces state
-	if(meshState.isMeshStateOnOff()){
+	if(meshVisualizable.isMeshStateOnOff()){
 	    for(int k = 0;k < this.faceOnMeshStateDraw.size();k++){
 		FaceDraw face = ((FaceDraw)this.faceOnMeshStateDraw.get(k));
-		face.setFillColor(this.faceViewState.getFillStateColor());
-		// deformedFace.setLineWidth(this.edgeState.getLineWindth());
-		if(this.faceViewState.getFillStateType().equals("NONE")){
+		face.setFillColor(this.faceVisualizable.getStateColor());
+		if(this.faceVisualizable.getFillStateType().equals("NONE")){
 		    face.setFillType((byte)1);
 		}
-		if(this.faceViewState.getFillStateType().equals("Transparent")){
+		if(this.faceVisualizable.getFillStateType().equals("Transparent")){
 		    face.setFillType((byte)2);
-		    face.setIntensity(this.faceViewState.getIntensityState());
+		    face.setIntensity(this.faceVisualizable.getIntensity());
 		}
-		if(this.faceViewState.getFillStateType().equals("Opaque")){
+		if(this.faceVisualizable.getFillStateType().equals("Opaque")){
 		    face.setFillType((byte)3);
 		}
 
@@ -239,20 +234,20 @@ public class FacesComposer implements Composable{
 	    }
 
 	    // drawing the faces labels
-	    if(this.faceViewState.isLabelOn()){
+	    if(this.faceVisualizable.isLabelOn()){
 		for(int k = 0;k < faces.size();k++){
-		    if(faceViewState.isLabelOn()){
+		    if(faceVisualizable.isLabelOn()){
 			Face face = faces.get(k);
 			StringDraw label = new StringDraw();
 			Point locT = ((PostpView)this.view).getDrawingArea().getViewPoint(center(face)[0], center(face)[1]);
 			label.setString(face.getId());
 			label.setCentre(locT);
 			label.setLocation(locT);
-			label.setFontType(faceViewState.getTextFont());
-			label.setFontSize(faceViewState.getTextSize());
-			label.setFontStyle(faceViewState.getTextStyle());
+			label.setFontType(faceVisualizable.getLabelFontType());
+			label.setFontSize(faceVisualizable.getLabelSize());
+			label.setFontStyle(faceVisualizable.getLabelStyle());
 			draw = (Draw)label;
-			g.setColor(faceViewState.getLabelColor());
+			g.setColor(faceVisualizable.getLabelColor());
 			draw.draw(g);
 		    }
 		}
@@ -260,7 +255,6 @@ public class FacesComposer implements Composable{
 
 	}
     }
-
 
     private double[] center(Face f){
 	LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
@@ -291,7 +285,7 @@ public class FacesComposer implements Composable{
 	ArrayList<Object> selections = this.view.getController().getSelection();
 	Draw draw;
 	int index;
-	if(((PostpViewState)view.getViewState()).getSelectionViewState().isElementsSelected()){
+	if(((PostpViewState)view.getViewState()).isElementsSelected()){
 	    ListIterator<Draw> fcs = facesDraw.listIterator();
 	    while(fcs.hasNext()){
 		draw = fcs.next();

@@ -40,9 +40,9 @@ import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.VertexViewState;
 
 /**
  * @author Samuel Silva Penna
@@ -168,7 +168,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		jLabel1.setBounds(10, 20, 22, 25);
 		
 		fontComboBox.setModel(new DefaultComboBoxModel(new String[]{"Arial", "Monospaced", "SansSerif", "Time"}));
-		fontComboBox.setSelectedItem(this.state.getVertexViewState().getLabelFont());
+		fontComboBox.setSelectedItem(this.state.getVertexVisualizable().getLabelFontType());
 		fontComboBox.setFont(new Font("Arial", 0, 12));
 		labelSettingsPanel.add(fontComboBox);
 		fontComboBox.setBounds(40, 20, 140, 25);
@@ -179,7 +179,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		jLabel2.setBounds(210, 20, 40, 25);
 		
 		fontSizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[]{"2", "4", "6", "8", "10", "12", "16", "18"}));
-		fontSizeComboBox.setSelectedItem(this.state.getVertexViewState().getLabelSize() + "");
+		fontSizeComboBox.setSelectedItem(this.state.getVertexVisualizable().getLabelSize() + "");
 		fontSizeComboBox.setFont(new Font("Arial", Font.PLAIN, 12));
 		fontSizeComboBox.setEditable(true);
 		labelSettingsPanel.add(fontSizeComboBox);
@@ -226,22 +226,22 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		labelSettingsPanel.add(boldRadioButton);
 		boldRadioButton.setBounds(140, 60, 40, 20);
 		
-		if(this.state.getVertexViewState().getLabelStyle() == 0){
+		if(this.state.getVertexVisualizable().getLabelStyle() == 0){
 			plainRadioButton.setSelected(true);
 			boldRadioButton.setSelected(false);
 			italicRadioButton.setSelected(false);
 		}
-		if(this.state.getVertexViewState().getLabelStyle() == 1){
+		if(this.state.getVertexVisualizable().getLabelStyle() == 1){
 			plainRadioButton.setSelected(false);
 			boldRadioButton.setSelected(true);
 			italicRadioButton.setSelected(false);
 		}
-		if(this.state.getVertexViewState().getLabelStyle() == 2){
+		if(this.state.getVertexVisualizable().getLabelStyle() == 2){
 			plainRadioButton.setSelected(true);
 			boldRadioButton.setSelected(false);
 			italicRadioButton.setSelected(true);
 		}
-		if(this.state.getVertexViewState().getLabelStyle() == 3){
+		if(this.state.getVertexVisualizable().getLabelStyle() == 3){
 			plainRadioButton.setSelected(false);
 			boldRadioButton.setSelected(true);
 			italicRadioButton.setSelected(true);
@@ -251,7 +251,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		labelOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelOnCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		labelOnCheckBox.setMargin(new Insets(0, 0, 0, 0));
-		labelOnCheckBox.setSelected(this.state.getVertexViewState().isLabelOn());
+		labelOnCheckBox.setSelected(this.state.getVertexVisualizable().isLabelOn());
 		labelOnCheckBox.addActionListener(new ActionListener(){
 			
 			public void actionPerformed(ActionEvent e){
@@ -269,7 +269,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		labelOffCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelOffCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		labelOffCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		labelOffCheckBox.setSelected(!this.state.getVertexViewState().isLabelOn());
+		labelOffCheckBox.setSelected(!this.state.getVertexVisualizable().isLabelOn());
 		labelOffCheckBox.addActionListener(new ActionListener(){
 			
 			public void actionPerformed(ActionEvent e){
@@ -287,7 +287,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		coordsOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		coordsOnCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		coordsOnCheckBox.setMargin(new Insets(0, 0, 0, 0));
-		coordsOnCheckBox.setSelected(this.state.getVertexViewState().isCoordsOn());
+		coordsOnCheckBox.setSelected(this.state.getVertexVisualizable().isCoordsOn());
 		coordsOnCheckBox.addActionListener(new ActionListener(){
 			
 			public void actionPerformed(ActionEvent e){
@@ -305,7 +305,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		coordsOffCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		coordsOffCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		coordsOffCheckBox.setMargin(new Insets(0, 0, 0, 0));
-		coordsOffCheckBox.setSelected(!this.state.getVertexViewState().isCoordsOn());
+		coordsOffCheckBox.setSelected(!this.state.getVertexVisualizable().isCoordsOn());
 		coordsOffCheckBox.addActionListener(new ActionListener(){
 			
 			public void actionPerformed(ActionEvent e){
@@ -321,7 +321,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		
 		fontColorField.setText("");
 		fontColorField.setEditable(false);
-		fontColorField.setBackground(this.state.getVertexViewState().getLabelColor());
+		fontColorField.setBackground(this.state.getVertexVisualizable().getLabelColor());
 		labelSettingsPanel.add(fontColorField);
 		fontColorField.setBounds(150, 90, 80, 25);
 		
@@ -353,7 +353,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		verticesPanel.add(jLabel5);
 		jLabel5.setBounds(10, 20, 50, 25);
 		
-		markSizeTextField.setText(this.state.getVertexViewState().getMarkSize() + "");
+		markSizeTextField.setText(this.state.getVertexVisualizable().getMarkSize() + "");
 		markSizeTextField.setFont(new Font("Arial", 0, 12));
 		verticesPanel.add(markSizeTextField);
 		markSizeTextField.setBounds(70, 20, 80, 25);
@@ -376,7 +376,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		
 		verticesColorField.setText("");
 		verticesColorField.setEditable(false);
-		verticesColorField.setBackground(this.state.getVertexViewState().getColor());
+		verticesColorField.setBackground(this.state.getVertexVisualizable().getColor());
 		verticesPanel.add(verticesColorField);
 		verticesColorField.setBounds(340, 20, 80, 25);
 		
@@ -392,7 +392,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		verticesStatePanel.add(jLabel7);
 		jLabel7.setBounds(10, 20, 50, 30);
 		
-		markStateSizeTextField.setText(this.state.getVertexViewState().getMarkStateSize() + "");
+		markStateSizeTextField.setText(this.state.getVertexVisualizable().getMarkSize() + "");
 		markStateSizeTextField.setFont(new Font("Arial", Font.PLAIN, 12));
 		verticesStatePanel.add(markStateSizeTextField);
 		markStateSizeTextField.setBounds(70, 20, 80, 25);
@@ -415,7 +415,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		
 		verticesStateColorField.setText("");
 		verticesStateColorField.setEditable(false);
-		verticesStateColorField.setBackground(this.state.getVertexViewState().getStateColor());
+		verticesStateColorField.setBackground(this.state.getVertexVisualizable().getStateColor());
 		verticesStatePanel.add(verticesStateColorField);
 		verticesStateColorField.setBounds(340, 20, 80, 25);
 		
@@ -505,8 +505,8 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 		if(allWindowsCheckBox.isSelected()){
 			for(int i = 0;i < (this.intFrame.getOwner().getDesktop()).getAllFrames().length;i++){
 				if((this.intFrame.getOwner().getDesktop()).getAllFrames()[i] instanceof InternalInterfacePostp){
-					VertexViewState vertexState = ((PostpViewState)((InternalInterfacePostp)(this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView().getViewState()).getVertexViewState();
-					vertexState.setLabelFont((String)this.fontComboBox.getSelectedItem());
+					VertexVisualizable vertexState = ((PostpViewState)((InternalInterfacePostp)(this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView().getViewState()).getVertexVisualizable();
+					vertexState.setLabelFontType((String)this.fontComboBox.getSelectedItem());
 					vertexState.setLabelSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 					if(plainRadioButton.isSelected()){
 						vertexState.setLabelStyle((byte)(Font.PLAIN));
@@ -529,7 +529,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 					
 					vertexState.setMarkSize(Integer.parseInt(this.markSizeTextField.getText()));
 					vertexState.setColor(this.verticesColorField.getBackground());
-					vertexState.setMarkStateSize(Integer.parseInt(this.markStateSizeTextField.getText()));
+					vertexState.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
 					vertexState.setStateColor(this.verticesStateColorField.getBackground());
 					
 					((InternalInterfacePostp)(this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView().getDrawingArea().repaint();
@@ -539,8 +539,8 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 			}
 			
 		}else if(selectedWindowCheckBox.isSelected()){
-			VertexViewState vertexState = ((PostpViewState)this.intFrame.getView().getViewState()).getVertexViewState();
-			vertexState.setLabelFont((String)this.fontComboBox.getSelectedItem());
+			VertexVisualizable vertexState = ((PostpViewState)this.intFrame.getView().getViewState()).getVertexVisualizable();
+			vertexState.setLabelFontType((String)this.fontComboBox.getSelectedItem());
 			vertexState.setLabelSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 			if(plainRadioButton.isSelected()){
 				vertexState.setLabelStyle((byte)(Font.PLAIN));
@@ -563,7 +563,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog{
 			
 			vertexState.setMarkSize(Integer.parseInt(this.markSizeTextField.getText()));
 			vertexState.setColor(this.verticesColorField.getBackground());
-			vertexState.setMarkStateSize(Integer.parseInt(this.markStateSizeTextField.getText()));
+			vertexState.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
 			vertexState.setStateColor(this.verticesStateColorField.getBackground());
 			
 			this.intFrame.getView().getDrawingArea().repaint();

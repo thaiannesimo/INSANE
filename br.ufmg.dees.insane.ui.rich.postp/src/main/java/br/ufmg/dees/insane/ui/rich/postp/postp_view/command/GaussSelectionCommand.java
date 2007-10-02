@@ -49,11 +49,11 @@ public class GaussSelectionCommand implements Command{
 	public void execute(){
 		Color c = new Color(238, 238, 238);
 		this.state = (PostpViewState)(parent.getView().getViewState());
-		if(this.state.getSelectionViewState().isGaussSelected()){
-			this.state.getSelectionViewState().setGaussSelected(false);
+		if(this.state.isGaussSelected()){
+			this.state.setGaussSelected(false);
 			InternalInterfacePostp.getGaussSelectionButton().setBackground(c);
 		}else{
-			this.state.getSelectionViewState().setGaussSelected(true);
+			this.state.setGaussSelected(true);
 			InternalInterfacePostp.getGaussSelectionButton().setBackground(Color.cyan);
 		}
 		

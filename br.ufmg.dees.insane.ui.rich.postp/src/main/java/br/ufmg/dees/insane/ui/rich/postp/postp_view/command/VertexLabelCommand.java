@@ -40,13 +40,13 @@ public class VertexLabelCommand implements Command{
 	}
 	
 	public void execute(){
-		if(((PostpViewState)parent.getView().getViewState()).getVertexViewState().isLabelOn()){
-			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setLabelOn(false);
+		if(((PostpViewState)parent.getView().getViewState()).getVertexVisualizable().isLabelOn()){
+			((PostpViewState)parent.getView().getViewState()).getVertexVisualizable().setLabelOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
 		}else{
-			((PostpViewState)parent.getView().getViewState()).getVertexViewState().setLabelOn(true);
+			((PostpViewState)parent.getView().getViewState()).getVertexVisualizable().setLabelOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();

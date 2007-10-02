@@ -89,7 +89,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpView;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.AnimationStartStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.AnimationStopStepCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.StepBackwardCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DiscontinuosElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DisplayCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.EdgesSettingsCommand;
@@ -102,7 +101,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportPNGCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportPSCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.FaceSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.StepForwardCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GaussSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GeneralSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GraphicCommand;
@@ -126,6 +124,8 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SetRotationZCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SetStepCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.StepBackwardCommand;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.StepForwardCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsElementsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsNodalsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VerticesSettingsCommand;
@@ -330,11 +330,11 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
      * The Constructor: construct this internal inteface
      */
     public InternalInterfacePostp(){
-        try{
-            init();
-        }catch(Exception e){
-            e.printStackTrace();
-        }
+	try{
+	    init();
+	}catch(Exception e){
+	    e.printStackTrace();
+	}
     }
 
     /**
@@ -342,32 +342,32 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
      * Sets Panels, components and provides a window listener.
      */
     private void init() throws Exception{
-        setUpFormat();
-        this.setTitle("INSANE POSTP " + this.getProperties().getVersion());
-        this.setFonts();
-        this.setSize(new Dimension(800, 640));
-        this.setMaximizable(true);
-        this.setClosable(true);
-        this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        this.getContentPane().setLayout(new BorderLayout());
+	setUpFormat();
+	this.setTitle("INSANE POSTP " + this.getProperties().getVersion());
+	this.setFonts();
+	this.setSize(new Dimension(800, 640));
+	this.setMaximizable(true);
+	this.setClosable(true);
+	this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+	this.getContentPane().setLayout(new BorderLayout());
 
-        this.getView().getDrawingArea().setSize(this.getSize());
-        this.getView().getDrawingArea().setPreferredSize(this.getSize());
-        this.getView().getDrawingArea().setMaximumSize(this.getSize());
-        this.getView().getDrawingArea().setMinimumSize(this.getSize());
-        this.getView().getDrawingArea().setSize(this.getSize());
+	this.getView().getDrawingArea().setSize(this.getSize());
+	this.getView().getDrawingArea().setPreferredSize(this.getSize());
+	this.getView().getDrawingArea().setMaximumSize(this.getSize());
+	this.getView().getDrawingArea().setMinimumSize(this.getSize());
+	this.getView().getDrawingArea().setSize(this.getSize());
 
-        this.drawArea.setLayout(new BorderLayout());
-        this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        this.drawArea.add(this.view.getDrawingArea(), BorderLayout.CENTER);
-        this.getContentPane().add(drawArea, BorderLayout.CENTER);
-        this.addInternalFrameListener(new IntFrameListner());
-        this.setInitialInterface();
+	this.drawArea.setLayout(new BorderLayout());
+	this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+	this.drawArea.add(this.view.getDrawingArea(), BorderLayout.CENTER);
+	this.getContentPane().add(drawArea, BorderLayout.CENTER);
+	this.addInternalFrameListener(new IntFrameListner());
+	this.setInitialInterface();
     }
 
     @Override
     public int getModule(){
-        return InsaneConstants.MODULE_POSTPROCESSOR;
+	return InsaneConstants.MODULE_POSTPROCESSOR;
     }
 
     /**
@@ -376,51 +376,51 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
      * @param mdl The Model to be set.
      */
     public void setModel(StepPostp stepPostp){
-        this.stepPostp = stepPostp;
-        parser = new ParserHalfEdge(stepPostp);
-        this.halfEdgeModelList = parser.getHalfEdgeList();
-        if(this.halfEdgeModelList != null){
-            ((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);
-        }
-        ((PostpController)this.view.getController()).setIntFrame(this);
-        ((PostpController)this.view.getController()).setView(this.view);
-        ((PostpController)this.view.getController()).init();
-        ((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
-        ((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
-        ((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-        ((PostpView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
-        ((PostpView)this.view).getDrawingArea().setZoom(((PostpViewState)this.view.getViewState()).getLimits());
-        ((PostpView)this.view).getDrawingArea().setPrecision(((PostpViewState)this.view.getViewState()).getPrecision());
-        ((PostpView)this.view).getDrawingArea().setSnap(false);
-        ((PostpView)this.view).getDrawingArea().setGridColor(((PostpViewState)this.view.getViewState()).gridColor);
-        ((PostpView)this.view).getDrawingArea().setGrid(((ViewState)this.view.getViewState()).isGridOn());
-        ((PostpView)this.view).getDrawingArea().setGrid(false);
-        ((PostpView)this.view).getDrawingArea().setGridIncs(((PostpViewState)this.view.getViewState()).getGridXInc(), ((PostpViewState)this.view.getViewState()).getGridYInc());
-        ((PostpView)this.view).getDrawingArea().setBackground(((PostpViewState)this.view.getViewState()).bgcolor);
-        this.getView().getViewState().setDistort(false);
-        this.getView().getDrawingArea().setDistort(false);
-        this.view.getController().compose();
-        this.view.getController().fit();
+	this.stepPostp = stepPostp;
+	parser = new ParserHalfEdge(stepPostp);
+	this.halfEdgeModelList = parser.getHalfEdgeList();
+	if(this.halfEdgeModelList != null){
+	    ((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);
+	}
+	((PostpController)this.view.getController()).setIntFrame(this);
+	((PostpController)this.view.getController()).setView(this.view);
+	((PostpController)this.view.getController()).init();
+	((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
+	((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+	((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+	((PostpView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
+	((PostpView)this.view).getDrawingArea().setZoom(((PostpViewState)this.view.getViewState()).getLimits());
+	((PostpView)this.view).getDrawingArea().setPrecision(((PostpViewState)this.view.getViewState()).getPrecision());
+	((PostpView)this.view).getDrawingArea().setSnap(false);
+	((PostpView)this.view).getDrawingArea().setGridColor(((PostpViewState)this.view.getViewState()).gridColor);
+	((PostpView)this.view).getDrawingArea().setGrid(((ViewState)this.view.getViewState()).isGridOn());
+	((PostpView)this.view).getDrawingArea().setGrid(false);
+	((PostpView)this.view).getDrawingArea().setGridIncs(((PostpViewState)this.view.getViewState()).getGridXInc(), ((PostpViewState)this.view.getViewState()).getGridYInc());
+	((PostpView)this.view).getDrawingArea().setBackground(((PostpViewState)this.view.getViewState()).bgcolor);
+	this.getView().getViewState().setDistort(false);
+	this.getView().getDrawingArea().setDistort(false);
+	this.view.getController().compose();
+	this.view.getController().fit();
     }
 
     public synchronized void setStep(StepPostp stepPostp){
-        this.stepPostp = stepPostp;
-        parser = new ParserHalfEdge(stepPostp);
-        this.halfEdgeModelList = parser.getHalfEdgeList();
-        if(this.halfEdgeModelList != null){
-            ((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);
-        }
-        ((PostpController)this.view.getController()).setIntFrame(this);
-        ((PostpController)this.view.getController()).setView(this.view);
-        ((PostpController)this.view.getController()).init();
-        ((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
-        ((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
-        ((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-        ((PostpView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
-        this.getView().getViewState().setDistort(false);
-        this.getView().getDrawingArea().setDistort(false);
-        this.view.getController().compose();
-        this.view.getDrawingArea().repaint();
+	this.stepPostp = stepPostp;
+	parser = new ParserHalfEdge(stepPostp);
+	this.halfEdgeModelList = parser.getHalfEdgeList();
+	if(this.halfEdgeModelList != null){
+	    ((PostpController)this.view.getController()).setModel(this.halfEdgeModelList);
+	}
+	((PostpController)this.view.getController()).setIntFrame(this);
+	((PostpController)this.view.getController()).setView(this.view);
+	((PostpController)this.view.getController()).init();
+	((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+	((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
+	((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+	((PostpView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
+	this.getView().getViewState().setDistort(false);
+	this.getView().getDrawingArea().setDistort(false);
+	this.view.getController().compose();
+	this.view.getDrawingArea().repaint();
     }
 
     /**
@@ -428,1062 +428,1062 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
      * 
      * @return The properties.
      */
-    public InsaneProperties getProperties(){
-        return properties;
-    }
-
-    /** Makes the File menu with its components. */
-    private void setMenuFile(){
-        InsaneInterface owner = (InsaneInterface)this.getOwner();
-        owner.getItemSave().setCommand(saveFileCmd);
-        owner.getItemSaveAs().setCommand(saveFileAsCmd);
-        owner.getItemClose().setCommand(closeCmd);
-    }
-
-    @Override
-    public ArrayList<JMenu> getMenuList(){
-        // Setting Menus
-        ArrayList<JMenu> menus = new ArrayList<JMenu>();
-        setMenuFile();
-        // Setting menu View
-        menuView.removeAll();
-        menuView.setMnemonic(KeyEvent.VK_M);
-
-        menuView.add(itemModelsSelection);
-        itemModelsSelection.setCommand(modelSelectionCmd);
-        itemModelsSelection.setMnemonic(KeyEvent.VK_S);
-        itemModelsSelection.removeListeners();
-        itemModelsSelection.addActionListener(this);
-
-        menuView.addSeparator();
-
-        menuView.add(itemDisplay);
-        itemDisplay.setCommand(displayCmd);
-        itemDisplay.setMnemonic(KeyEvent.VK_S);
-        itemDisplay.removeListeners();
-        itemDisplay.addActionListener(this);
-
-        menuView.addSeparator();
-
-        menuZoom.add(itemWindow);
-        itemWindow.setToolTipText("Window");
-        itemWindow.setText("Window");
-        itemWindow.setCommand(zoomCmd);
-        itemWindow.removeListeners();
-        itemWindow.addActionListener(this);
-        itemWindow.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Z, ActionEvent.SHIFT_MASK));
-
-        menuZoom.add(itemZoomIn);
-        itemZoomIn.setToolTipText("In");
-        itemZoomIn.setText("In");
-        itemZoomIn.setCommand(zoomInCmd);
-        itemZoomIn.removeListeners();
-        itemZoomIn.addActionListener(this);
-        itemZoomIn.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_EQUALS, ActionEvent.SHIFT_MASK));
-
-        menuZoom.add(itemZoomOut);
-        itemZoomOut.setToolTipText("Out");
-        itemZoomOut.setText("Out");
-        itemZoomOut.setCommand(zoomOutCmd);
-        itemZoomOut.removeListeners();
-        itemZoomOut.addActionListener(this);
-        itemZoomOut.setAccelerator(KeyStroke.getKeyStroke("MINUS"));
-
-        menuZoom.add(itemAll);
-        itemAll.setToolTipText("All");
-        itemAll.setText("All");
-        itemAll.setCommand(zoomAllCmd);
-        itemAll.removeListeners();
-        itemAll.addActionListener(this);
-        itemAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.SHIFT_MASK));
-
-        menuZoom.add(itemExtents);
-        itemExtents.setToolTipText("Extends");
-        itemExtents.setText("Extends");
-        itemExtents.setCommand(fitCmd);
-        itemExtents.removeListeners();
-        itemExtents.addActionListener(this);
-        itemExtents.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, ActionEvent.SHIFT_MASK));
-
-        menuZoom.add(itemLastZoom);
-        itemLastZoom.setToolTipText("Last");
-        itemLastZoom.setText("Last");
-        itemLastZoom.setCommand(lastZoomCmd);
-        itemLastZoom.removeListeners();
-        itemLastZoom.addActionListener(this);
-        itemLastZoom.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.SHIFT_MASK));
-
-        menuZoom.add(itemRedraw);
-        itemRedraw.setToolTipText("Redraw");
-        itemRedraw.setText("Redraw");
-        itemRedraw.setCommand(redrawCmd);
-        itemRedraw.removeListeners();
-        itemRedraw.addActionListener(this);
-        itemRedraw.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.SHIFT_MASK));
-
-        menuView.add(menuZoom);
-
-//      menuView.add(itemProjections);
-//      itemProjections.setCommand(projectionsCmd);
-//      itemProjections.setMnemonic(KeyEvent.VK_M);
-//      itemProjections.addActionListener(this);
-
-//      menuView.add(itemRotation);
-//      itemRotation.setCommand(rotationCmd);
-//      itemRotation.setMnemonic(KeyEvent.VK_M);
-//      itemRotation.addActionListener(this);
-
-        menuView.addSeparator();
-
-        menuView.add(itemMove);
-        itemMove.setCommand(moveCmd);
-        itemMove.setMnemonic(KeyEvent.VK_M);
-        itemMove.removeListeners();
-        itemMove.addActionListener(this);
-
-        menuView.addSeparator();
-
-        menuView.add(itemViewLocalAxis);
-        itemViewLocalAxis.setCommand(viewLocalAxisCmd);
-        itemViewLocalAxis.setMnemonic(KeyEvent.VK_M);
-        itemViewLocalAxis.removeListeners();
-        itemViewLocalAxis.addActionListener(this);
-
-        menuView.add(itemViewGlobalAxis);
-        itemViewGlobalAxis.setCommand(viewGlobalAxisCmd);
-        itemViewGlobalAxis.setMnemonic(KeyEvent.VK_M);
-        itemViewGlobalAxis.removeListeners();
-        itemViewGlobalAxis.addActionListener(this);
-
-        // Setting menu Settings
-        menuSettings.removeAll();
-        menuSettings.setMnemonic(KeyEvent.VK_S);
-
-        menuSettings.add(itemGenSettings);
-        itemGenSettings.setCommand(genSettingsCmd);
-        itemGenSettings.setMnemonic(KeyEvent.VK_G);
-        itemGenSettings.removeListeners();
-        itemGenSettings.addActionListener(this);
-
-        menuSettings.addSeparator();
-
-        menuSettings.add(itemFaceSettings);
-        itemFaceSettings.setCommand(faceSettingsCmd);
-        itemFaceSettings.setMnemonic(KeyEvent.VK_F);
-        itemFaceSettings.removeListeners();
-        itemFaceSettings.addActionListener(this);
-
-        menuSettings.add(itemEdgesSettings);
-        itemEdgesSettings.setCommand(edgeSettingsCmd);
-        itemEdgesSettings.setMnemonic(KeyEvent.VK_G);
-        itemEdgesSettings.removeListeners();
-        itemEdgesSettings.addActionListener(this);
-
-        menuSettings.add(itemVertexSettings);
-        itemVertexSettings.setCommand(verticesSettingsCmd);
-        itemVertexSettings.setMnemonic(KeyEvent.VK_G);
-        itemVertexSettings.removeListeners();
-        itemVertexSettings.addActionListener(this);
-
-        menuSettings.addSeparator();
-
-//      menuSettings.add(itemViewAttributesSettings);
-//      itemViewAttributesSettings.setCommand(viewSettingsCmd);
-//      itemViewAttributesSettings.setMnemonic(KeyEvent.VK_G);
-//      itemViewAttributesSettings.addActionListener(this);
-
-//      menuSettings.add(itemRestraints);
-//      itemRestraints.setCommand(restraintsSettingsCmd);
-//      itemRestraints.setMnemonic(KeyEvent.VK_H);
-//      itemRestraints.addActionListener(this);
-
-//      menuSettings.add(itemLoads);
-//      itemLoads.setCommand(loadsSettingsCmd);
-//      itemLoads.setMnemonic(KeyEvent.VK_H);
-//      itemLoads.addActionListener(this);
-
-        menuSettings.addSeparator();
-
-        menuSettings.add(itemScaleColorsSettings);
-        itemScaleColorsSettings.setCommand(scaleColorsSettingsCmd);
-        itemScaleColorsSettings.setMnemonic(KeyEvent.VK_H);
-        itemScaleColorsSettings.removeListeners();
-        itemScaleColorsSettings.addActionListener(this);
-
-//      menuSettings.add(itemGraphicsSettings);
-//      itemGraphicsSettings.setCommand(graphicSettingsCmd);
-//      itemGraphicsSettings.setMnemonic(KeyEvent.VK_H);
-//      itemGraphicsSettings.addActionListener(this);
-
-        // Setting menu ViewResults
-        menuResults.removeAll();
-        menuResults.setMnemonic(KeyEvent.VK_T);
-
-        menuNodalResults.add(itemNodalPlotContours);
-        itemNodalPlotContours.setMnemonic(KeyEvent.VK_L);
-        itemNodalPlotContours.setCommand(nodalPlotContoursCmd);
-        itemNodalPlotContours.removeListeners();
-        itemNodalPlotContours.addActionListener(this);
-
-        menuNodalResults.add(itemNodalVector);
-        itemNodalVector.setCommand(vectorsResultsNodalsCmd);
-        itemNodalVector.setMnemonic(KeyEvent.VK_I);
-        itemNodalVector.removeListeners();
-        itemNodalVector.addActionListener(this);
-
-        menuNodalResults.add(itemNodalEigenvalues);
-        itemNodalEigenvalues.setCommand(eigevaluesNodalsCmd);
-        itemNodalEigenvalues.setMnemonic(KeyEvent.VK_I);
-        itemNodalEigenvalues.removeListeners();
-        itemNodalEigenvalues.addActionListener(this);
-
-        menuResults.add(menuNodalResults);
-
-        menuElementResults.add(itemElementsPlotContours);
-        itemElementsPlotContours.setCommand(elementsPlotContoursCmd);
-        itemElementsPlotContours.setMnemonic(KeyEvent.VK_R);
-        itemElementsPlotContours.removeListeners();
-        itemElementsPlotContours.addActionListener(this);
-
-        menuElementResults.add(itemDiscontinuosElementsPlotContours);
-        itemDiscontinuosElementsPlotContours.setCommand(discontinuosElementsPlotContoursCmd);
-        itemDiscontinuosElementsPlotContours.setMnemonic(KeyEvent.VK_R);
-        itemDiscontinuosElementsPlotContours.removeListeners();
-        itemDiscontinuosElementsPlotContours.addActionListener(this);
-
-        menuElementResults.add(itemElementEigenvalues);
-        itemElementEigenvalues.setCommand(eigevaluesElementsCmd);
-        itemElementEigenvalues.setMnemonic(KeyEvent.VK_R);
-        itemElementEigenvalues.removeListeners();
-        itemElementEigenvalues.addActionListener(this);
-
-        menuElementResults.add(itemElementVector);
-        itemElementVector.setCommand(vectorsResultsElementssCmd);
-        itemElementVector.setMnemonic(KeyEvent.VK_R);
-        itemElementVector.removeListeners();
-        itemElementVector.addActionListener(this);
-
-        menuResults.add(menuElementResults);
-
-        menuResults.add(itemGraph);
-        itemGraph.setCommand(graphicCmd);
-        itemGraph.setMnemonic(KeyEvent.VK_G);
-        itemGraph.removeListeners();
-        itemGraph.addActionListener(this);
-
-        menuResults.add(itemMeshState);
-        itemMeshState.setCommand(meshStateListCmd);
-        itemMeshState.setMnemonic(KeyEvent.VK_D);
-        itemMeshState.removeListeners();
-        itemMeshState.addActionListener(this);
-
-        menuResults.add(itemInformation);
-        itemInformation.setCommand(informationCmd);
-        itemInformation.setMnemonic(KeyEvent.VK_D);
-        itemInformation.removeListeners();
-        itemInformation.addActionListener(this);
-
-        // Setting menu Report
-        menuReport.removeAll();
-        menuReport.setMnemonic(KeyEvent.VK_R);
-
-        menuReport.add(itemPNG);
-        itemPNG.setCommand(exportPNGCmd);
-        itemPNG.setMnemonic(KeyEvent.VK_J);
-        itemPNG.removeListeners();
-        itemPNG.addActionListener(this);
-
-        menuReport.add(itemJPEG);
-        itemJPEG.setCommand(exportJPEGCmd);
-        itemJPEG.setMnemonic(KeyEvent.VK_J);
-        itemJPEG.removeListeners();
-        itemJPEG.addActionListener(this);
-
-        /*
-         * menuExport.add(itemPDF); itemPDF.setCommand(exportPDFCmd);
-         * itemPDF.setMnemonic(KeyEvent.VK_P); itemPDF.addActionListener(this);
-         */
-        menuReport.add(itemPS);
-        itemPS.setCommand(exportPSCmd);
-        itemPS.setMnemonic(KeyEvent.VK_P);
-        itemPS.removeListeners();
-        itemPS.addActionListener(this);
-
-        menuReport.addSeparator();
-
-        menuReport.add(itemXML);
-        itemXML.setCommand(exportXMLCmd);
-        itemXML.setMnemonic(KeyEvent.VK_X);
-        itemXML.removeListeners();
-        itemXML.addActionListener(this);
-
-        menuReport.addSeparator();
-
-        menuReport.add(itemListData);
-        itemListData.setCommand(listDataCmd);
-        itemListData.setMnemonic(KeyEvent.VK_D);
-        itemListData.removeListeners();
-        itemListData.addActionListener(this);
-
-        menus.add(menuView);
-        menus.add(menuSettings);
-        menus.add(menuResults);
-        menus.add(menuReport);
-
-        return menus;
-    }
-
-    public ArrayList<JToolBar> getNorthToolBarList(){
-        // Setting tools
-        ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-
-        // Setting file tool bar
-        fileToolBar.removeAll();
-        fileToolBar.setFloatable(true);
-        fileToolBar.setRollover(true);
-        fileToolBar.setSize(100, 30);
-        fileToolBar.setMinimumSize(new Dimension(100, 30));
-        fileToolBar.setMaximumSize(new Dimension(100, 30));
-        fileToolBar.setPreferredSize(new Dimension(100, 30));
-
-        fileToolBar.add(open);
-        setDimensionButtons(open);
-        open.setToolTipText("Open Model");
-        open.setCommand(openCmd);
-        open.removeListeners();
-        open.addActionListener(this);
-
-        fileToolBar.add(save);
-        setDimensionButtons(save);
-        save.setToolTipText("Save Model");
-        save.setCommand(saveFileCmd);
-        save.removeListeners();
-        save.addActionListener(this);
-
-        fileToolBar.add(saveAs);
-        setDimensionButtons(saveAs);
-        saveAs.setToolTipText("Save Model As");
-        saveAs.setCommand(saveFileAsCmd);
-        saveAs.removeListeners();
-        saveAs.addActionListener(this);
-
-        // Setting the PlanBar
-        planBar.removeAll();
-        planBar.setFloatable(true);
-        planBar.setRollover(true);
-        planBar.setSize(new Dimension(385, 35));
-        planBar.setMaximumSize(new Dimension(385, 35));
-        planBar.setMinimumSize(new Dimension(385, 35));
-        planBar.setPreferredSize(new Dimension(385, 35));
-
-        planBar.add(xyPlanButton);
-        setDimensionButtons(xyPlanButton);
-        xyPlanButton.setToolTipText("XY");
-        xyPlanButton.setCommand(setPlanXYCmd);
-        xyPlanButton.removeListeners();
-        xyPlanButton.addActionListener(this);
-
-        planBar.add(xzPlanButton);
-        setDimensionButtons(xzPlanButton);
-        xzPlanButton.setToolTipText("XZ");
-        xzPlanButton.setCommand(setPlanXZCmd);
-        xzPlanButton.removeListeners();
-        xzPlanButton.addActionListener(this);
-
-        planBar.add(yzPlanButton);
-        setDimensionButtons(yzPlanButton);
-        yzPlanButton.setToolTipText("YZ");
-        yzPlanButton.setCommand(setPlanYZCmd);
-        yzPlanButton.removeListeners();
-        yzPlanButton.addActionListener(this);
-
-        planBar.add(perspectiveButton);
-        setDimensionButtons(perspectiveButton);
-        perspectiveButton.setToolTipText("Perspective");
-        perspectiveButton.setCommand(setPerspectiveCmd);
-        perspectiveButton.removeListeners();
-        perspectiveButton.addActionListener(this);
-
-        planBar.add(new JLabel(" "));
-
-        planBar.add(xRotationButton);
-        setDimensionButtons(xRotationButton);
-        xRotationButton.setToolTipText("Rotation in X");
-        xRotationButton.setCommand(setRotationXCmd);
-        xRotationButton.removeListeners();
-        xRotationButton.addActionListener(this);
-
-        planBar.add(yRotationButton);
-        setDimensionButtons(yRotationButton);
-        yRotationButton.setToolTipText("Rotation in Y");
-        yRotationButton.setCommand(setRotationYCmd);
-        yRotationButton.removeListeners();
-        yRotationButton.addActionListener(this);
-
-        planBar.add(zRotationButton);
-        setDimensionButtons(zRotationButton);
-        zRotationButton.setToolTipText("Rotation in Z");
-        zRotationButton.setCommand(setRotationZCmd);
-        zRotationButton.removeListeners();
-        zRotationButton.addActionListener(this);
-
-        planBar.add(new JLabel("  "));
-
-        JLabel angle = new JLabel("Angle: ");
-        angle.setSize(40, 30);
-        angle.setMinimumSize(new Dimension(40, 30));
-        angle.setMaximumSize(new Dimension(40, 30));
-        angle.setPreferredSize(new Dimension(40, 30));
-
-        planBar.add(angle);
-        setAngleStepField.setFormat(numberFormat);
-        setAngleStepField.setColumns(10);
-        setAngleStepField.setValue(((PostpViewState)this.view.getViewState()).getAngleStep());
-        setAngleStepField.setSize(35, 27);
-        setAngleStepField.setMinimumSize(new Dimension(35, 27));
-        setAngleStepField.setMaximumSize(new Dimension(35, 27));
-        setAngleStepField.setPreferredSize(new Dimension(35, 27));
-        setAngleStepField.setEditable(true);
-        setAngleStepField.setBackground(Color.WHITE);
-        setAngleStepField.setHorizontalAlignment(JTextField.CENTER);
-        planBar.add(setAngleStepField);
-        setAngleStepField.setToolTipText("Angle Step");
-        setAngleStepField.removeListeners();
-        setAngleStepField.addActionListener(this);
-
-        // Setting stepModeBar tool bar
-        stepModeBar.removeAll();
-        stepModeBar.setFloatable(true);
-        stepModeBar.setSize(new Dimension(525, 35));
-        stepModeBar.setMaximumSize(new Dimension(525, 35));
-        stepModeBar.setMinimumSize(new Dimension(525, 35));
-        stepModeBar.setPreferredSize(new Dimension(525, 35));
-
-        stepModeBar.add(backwardButton);
-        setDimensionButtons(backwardButton);
-        backwardButton.setToolTipText("Previous Step");
-        backwardButton.setCommand(backwardStepCmd);
-        backwardButton.setMnemonic(KeyEvent.VK_B);
-        backwardButton.removeListeners();
-        backwardButton.addActionListener(this);
-
-        // currentStepField.setColumns(10);
-        currentStepField.setFormat(numberFormat);
-        currentStepField.setValue(((PostpViewState)this.view.getViewState()).getStepState().currentStep);
-        currentStepField.setSize(35, 27);
-        currentStepField.setMinimumSize(new Dimension(35, 27));
-        currentStepField.setMaximumSize(new Dimension(35, 27));
-        currentStepField.setPreferredSize(new Dimension(35, 27));
-        currentStepField.setEditable(false);
-        currentStepField.setBackground(Color.WHITE);
-        currentStepField.setHorizontalAlignment(JTextField.CENTER);
-        currentStepField.setToolTipText("Current Step");
-        currentStepField.removeListeners();
-        currentStepField.addActionListener(this);
-        stepModeBar.add(currentStepField);
-
-        stepModeBar.add(forwardButton);
-        setDimensionButtons(forwardButton);
-        forwardButton.setToolTipText("Next Step");
-        forwardButton.setCommand(forwardStepCmd);
-        forwardButton.setMnemonic(KeyEvent.VK_F);
-        forwardButton.removeListeners();
-        forwardButton.addActionListener(this);
-
-        stepModeBar.add(new JLabel("   "));
-
-        stepModeBar.add(goToStepButton);
-        setDimensionButtons(goToStepButton);
-        goToStepButton.setToolTipText("Set Step");
-        goToStepButton.setCommand(setStepCmd);
-        goToStepButton.removeListeners();
-        goToStepButton.addActionListener(this);
-
-        setStepField.setFormat(numberFormat);
-        setStepField.setColumns(10);
-        setStepField.setValue(((PostpViewState)this.view.getViewState()).getStepState().currentStep);
-        setStepField.setSize(35, 27);
-        setStepField.setMinimumSize(new Dimension(35, 27));
-        setStepField.setMaximumSize(new Dimension(35, 27));
-        setStepField.setPreferredSize(new Dimension(35, 27));
-        setStepField.setEditable(true);
-        setStepField.setBackground(Color.WHITE);
-        setStepField.setHorizontalAlignment(JTextField.CENTER);
-        stepModeBar.add(setStepField);
-        setStepField.setToolTipText("Set Step");
-        setStepField.removeListeners();
-        setStepField.addActionListener(this);
-
-        stepModeBar.add(new JLabel("   "));
-
-        stepModeBar.add(startButton);
-        setDimensionButtons(startButton);
-        startButton.setToolTipText("Start");
-        startButton.setCommand(startAnimationStepCmd);
-        startButton.removeListeners();
-        startButton.addActionListener(this);
-
-        stepModeBar.add(stopButton);
-        setDimensionButtons(stopButton);
-        stopButton.setToolTipText("Stop");
-        stopButton.setCommand(stopAnimationStepCmd);
-        stopButton.removeListeners();
-        stopButton.addActionListener(this);
-
-        tbs.add(fileToolBar);
-        tbs.add(planBar);
-        tbs.add(stepModeBar);
-
-        return tbs;
-    }
-
-    @Override
-    public ArrayList<JToolBar> getEastToolBarList(){
-        ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-
-        // Setting tool bar
-        vToolBar.removeAll();
-        vToolBar.setFloatable(false);
-        vToolBar.setSize(new Dimension(35, 800));
-        vToolBar.setPreferredSize(new Dimension(35, 800));
-        vToolBar.setMinimumSize(new Dimension(35, 800));
-        vToolBar.setMaximumSize(new Dimension(35, 800));
-
-        vToolBar.addSeparator();
-
-        vToolBar.add(upButton);
-        setDimensionButtons(upButton);
-        upButton.setToolTipText("Up");
-        upButton.setCommand(moveUpCmd);
-        upButton.removeListeners();
-        upButton.addActionListener(this);
-
-        vToolBar.add(leftButton);
-        setDimensionButtons(leftButton);
-        leftButton.setToolTipText("Left");
-        leftButton.setCommand(moveLeftCmd);
-        leftButton.removeListeners();
-        leftButton.addActionListener(this);
-
-        vToolBar.add(rightButton);
-        setDimensionButtons(rightButton);
-        rightButton.setToolTipText("Right");
-        rightButton.setCommand(moveRightCmd);
-        rightButton.removeListeners();
-        rightButton.addActionListener(this);
-
-        vToolBar.add(downButton);
-        setDimensionButtons(downButton);
-        downButton.setToolTipText("Down");
-        downButton.setCommand(moveDownCmd);
-        downButton.removeListeners();
-        downButton.addActionListener(this);
-
-        JLabel label = new JLabel("Factor");
-        label.setFont(new Font("Arial", Font.PLAIN, 8));
-        vToolBar.add(label);
-
-        setMoveStepField.setFormat(numberFormat);
-        setMoveStepField.setColumns(10);
-        setMoveStepField.setValue(1);
-        setMoveStepField.setSize(35, 30);
-        setMoveStepField.setMinimumSize(new Dimension(35, 30));
-        setMoveStepField.setMaximumSize(new Dimension(35, 30));
-        setMoveStepField.setPreferredSize(new Dimension(35, 30));
-        setMoveStepField.setAlignmentX(0.0F);
-        setMoveStepField.setAlignmentY(0.0F);
-        setMoveStepField.setEditable(true);
-        setMoveStepField.setBackground(Color.WHITE);
-        setMoveStepField.setHorizontalAlignment(JTextField.CENTER);
-        setMoveStepField.setToolTipText("Translation Factor");
-        setMoveStepField.removeListeners();
-        setMoveStepField.addActionListener(this);
-        vToolBar.add(setMoveStepField);
-
-        vToolBar.addSeparator();
-
-        vToolBar.add(nodalResultsButton);
-        setDimensionButtons(nodalResultsButton);
-        nodalResultsButton.setToolTipText("Nodal Contours");
-        nodalResultsButton.setCommand(nodalPlotContoursCmd);
-        nodalResultsButton.removeListeners();
-        nodalResultsButton.addActionListener(this);
-
-        vToolBar.addSeparator();
-
-        vToolBar.add(elementsResultsButton);
-        setDimensionButtons(elementsResultsButton);
-        elementsResultsButton.setToolTipText("Element Contours");
-        elementsResultsButton.setCommand(elementsPlotContoursCmd);
-        elementsResultsButton.removeListeners();
-        elementsResultsButton.addActionListener(this);
-
-        vToolBar.addSeparator();
-
-        vToolBar.add(meshStateButton);
-        setDimensionButtons(meshStateButton);
-        meshStateButton.setToolTipText("Mesh State");
-        meshStateButton.setCommand(meshStateListCmd);
-        meshStateButton.removeListeners();
-        meshStateButton.addActionListener(this);
-
-        vToolBar.add(graphButton);
-        setDimensionButtons(meshStateButton);
-        graphButton.setToolTipText("Add Graph");
-        graphButton.setCommand(graphicCmd);
-        graphButton.removeListeners();
-        graphButton.addActionListener(this);
-
-        vToolBar.add(infoButton);
-        setDimensionButtons(infoButton);
-        infoButton.setToolTipText("Add Graph");
-        infoButton.setCommand(informationCmd);
-        infoButton.removeListeners();
-        infoButton.addActionListener(this);
-
-        vToolBar.addSeparator();
-
-        vToolBar.add(scaleButton);
-        setDimensionButtons(scaleButton);
-        scaleButton.setToolTipText("Scale");
-        scaleButton.setCommand(setScaleMouseCmd);
-        scaleButton.removeListeners();
-        scaleButton.addActionListener(this);
-
-        vToolBar.add(spinButton);
-        setDimensionButtons(spinButton);
-        spinButton.setToolTipText("Spin");
-        spinButton.setCommand(setSpinMouseCmd);
-        spinButton.removeListeners();
-        spinButton.addActionListener(this);
-
-        vToolBar.add(rotationButton);
-        setDimensionButtons(rotationButton);
-        rotationButton.setToolTipText("Rotate");
-        rotationButton.setCommand(setRotationMouseCmd);
-        rotationButton.removeListeners();
-        rotationButton.addActionListener(this);
-
-        vToolBar.add(moveButton);
-        setDimensionButtons(moveButton);
-        moveButton.setToolTipText("Move");
-        moveButton.setCommand(setMoveMouseCmd);
-        moveButton.removeListeners();
-        moveButton.addActionListener(this);
-
-        vToolBar.addSeparator();
-
-        vToolBar.add(elementSelectionButton);
-        setDimensionButtons(elementSelectionButton);
-        elementSelectionButton.setToolTipText("Select Elements");
-        elementSelectionButton.setCommand(elementsSelectionCmd);
-        elementSelectionButton.removeListeners();
-        elementSelectionButton.addActionListener(this);
-
-        vToolBar.add(nodalSelectionButton);
-        setDimensionButtons(nodalSelectionButton);
-        nodalSelectionButton.setToolTipText("Select Nodes");
-        nodalSelectionButton.setCommand(nodesSelectionCmd);
-        nodalSelectionButton.removeListeners();
-        nodalSelectionButton.addActionListener(this);
-
-        vToolBar.add(gaussSelectionButton);
-        setDimensionButtons(gaussSelectionButton);
-        gaussSelectionButton.setToolTipText("Selecte Gauss Point");
-        gaussSelectionButton.setCommand(gaussSelectionCmd);
-        gaussSelectionButton.removeListeners();
-        gaussSelectionButton.addActionListener(this);
-
-        tbs.add(vToolBar);
-
-        return tbs;
-    }
-
-    public ArrayList<JToolBar> getWestToolBarList(){
-        ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-
-        modifyToolBar.removeAll();
-        modifyToolBar.setFloatable(false);
-
-        modifyToolBar.add(selectButton);
-        setDimensionButtons(selectButton);
-        selectButton.setToolTipText("Select");
-        selectButton.setCommand(selectCmd);
-        selectButton.removeListeners();
-        selectButton.addActionListener(this);
-
-        // Setting Zoom bar
-        zoomToolBar.removeAll();
-        zoomToolBar.setFloatable(false);
-
-        zoomToolBar.add(zoom);
-        setDimensionButtons(zoom);
-        zoom.setToolTipText("Zoom Window");
-        zoom.setCommand(zoomCmd);
-        zoom.removeListeners();
-        zoom.addActionListener(this);
-
-        zoomToolBar.add(zoomIn);
-        setDimensionButtons(zoomIn);
-        zoomIn.setToolTipText("Zoom In");
-        zoomIn.setCommand(zoomInCmd);
-        zoomIn.removeListeners();
-        zoomIn.addActionListener(this);
-
-        zoomToolBar.add(zoomOut);
-        setDimensionButtons(zoomOut);
-        zoomOut.setToolTipText("Zoom Out");
-        zoomOut.setCommand(zoomOutCmd);
-        zoomOut.removeListeners();
-        zoomOut.addActionListener(this);
-
-        zoomToolBar.add(zoomAll);
-        setDimensionButtons(zoomAll);
-        zoomAll.setToolTipText("Zoom All");
-        zoomAll.setCommand(zoomAllCmd);
-        zoomAll.removeListeners();
-        zoomAll.addActionListener(this);
-
-        zoomToolBar.add(fit);
-        setDimensionButtons(fit);
-        fit.setToolTipText("Zoom Extents");
-        fit.setCommand(fitCmd);
-        fit.removeListeners();
-        fit.addActionListener(this);
-
-        zoomToolBar.add(zoomPrevious);
-        setDimensionButtons(zoomPrevious);
-        zoomPrevious.setToolTipText("Zoom Last");
-        zoomPrevious.setCommand(lastZoomCmd);
-        zoomPrevious.removeListeners();
-        zoomPrevious.addActionListener(this);
-
-        zoomToolBar.add(redraw);
-        setDimensionButtons(redraw);
-        redraw.setToolTipText("Redraw");
-        redraw.setCommand(redrawCmd);
-        redraw.removeListeners();
-        redraw.addActionListener(this);
-
-        tbs.add(modifyToolBar);
-        tbs.add(zoomToolBar);
-
-        return tbs;
-    }
-
-    @Override
-    public void setInitialInterface(){
-        ((PostpViewState)this.view.getViewState()).setDistort(true);
-        (this.view).getDrawingArea().setDistort(true);
-        ((PostpView)this.view).getDrawingArea().setRepainting(true);
-        ((PostpView)this.view).getDrawingArea().repaint();
-        drawArea.removeAll();
-        drawArea.add(((PostpView)this.view).getDrawingArea(), BorderLayout.CENTER);
-        ((PostpView)this.view).getDrawingArea().removeAllCommands();
-        ((PostpView)this.view).getDrawingArea().setCursor();
-        ((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
-        drawArea.repaint();
-        drawArea.updateUI();
-        this.repaint();
-    }
-
-    /**
-     * The method sets the Interface in use
-     */
-    public void setInterfaceCommands(){
-        // ((SetZoomAutoCommand)this.zoomAutoCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((ZoomCommand)this.zoomCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((ZoomInCommand)this.zoomInCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame());
-        ((ZoomOutCommand)this.zoomOutCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame());
-        ((FitCommand)this.fitCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((ZoomAllCommand)this.zoomAllCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame());
-        ((LastZoomCommand)this.lastZoomCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((RedrawCommand)this.redrawCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-
-        ((SetPlanXYCommand)this.setPlanXYCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((SetPlanXZCommand)this.setPlanXZCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((SetPlanYZCommand)this.setPlanYZCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((SetPerspectiveCommand)this.setPerspectiveCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        // ((SetRotationXCommand)this.setRotationXCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((SetRotationYCommand)this.setRotationYCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((SetRotationZCommand)this.setRotationZCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-
-        ((StepForwardCommand)this.forwardStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((StepBackwardCommand)this.backwardStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((SetStepCommand)this.setStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((AnimationStartStepCommand)this.startAnimationStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((AnimationStopStepCommand)this.stopAnimationStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-
-        ((MoveUpCommand)this.moveUpCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((MoveLeftCommand)this.moveLeftCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((MoveRightCommand)this.moveRightCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((MoveDownCommand)this.moveDownCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-
-        ((ElementsSelectionCommand)this.elementsSelectionCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((NodesSelectionCommand)this.nodesSelectionCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((GaussSelectionCommand)this.gaussSelectionCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-        ((DistortCommand)this.distortCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
-
-    }
-
-    public void setAllLabels(Locale arg0){
-        // TODO Auto-generated method stub
-    }
-
-    /**
-     * Adds a Command to the undoList.
-     * 
-     * @param cmd a the desired command
-     */
-    public void addToUndo(Command cmd){
-
-    }
-
-    /**
-     * Adds a Command to the redoList.
-     * 
-     * @param cmd a the desired command
-     */
-    public void addToRedo(Command cmd){
-
-    }
-
-    /** Disables the redo command. */
-    public void nothingToRedo(){
-
-    }
-
-    /** Disables the undo command. */
-    public void nothingToUndo(){
-
-    }
-
-    /**
-     * Sets the Status Bar coord text.
-     * 
-     * @param x The first "X" coordinate.
-     * @param y The second "Y" coordinate.
-     */
-    public void setCoord(String x, String y){
-        InsaneInterface owner = ((InsaneInterface)this.getOwner());
-        owner.setCoord("", "", "");
-    }
-
-    /**
-     * Sets the Status Bar message.
-     * 
-     * @param str The text to be shown
-     */
-    public void setMessage(String str){
-        // this.messageField.setText(str);
-    }
-
-    /**
-     * Sets the number formater
-     */
-    private void setUpFormat(){
-        numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
-        numberFormat.setMaximumFractionDigits(0);
-    }
-
-    /** Method which executes the desired action to each command. */
-    public void actionPerformed(ActionEvent evt){
-        this.setInterfaceCommands();
-        CommandHolder obj = (CommandHolder)evt.getSource();
-        obj.getCommand().execute();
-    }
-
-    /** Sets the StateButtons of this Interface. */
-    public void setStateButtons(){
-
-    }
-
-    /**
-     * The method return the model.
-     * 
-     * @return Returns The model.
-     */
-    public StepPostp getModel(){
-        return this.stepPostp;
-    }
-
-    /**
-     * The method return the postpModel.
-     * 
-     * @return Returns The postpModel.
-     */
-    public PostpModel getPostpModel(){
-        return postpModel;
-    }
-
-    /**
-     * The method set the field postpModel from the parameter postpModel.
-     * 
-     * @param postpModel The postpModel to set.
-     */
-    public void setPostpModel(PostpModel postpModel){
-        this.postpModel = postpModel;
-    }
-
-    /** Sets the AxisCheckBoxes of this Interface. */
-    public void setAxisCheckBoxes(){
-        itemViewGlobalAxis.setSelected(((PostpViewState)view.getViewState()).isGlobalAxisOn());
-        itemViewLocalAxis.setSelected(((PostpViewState)view.getViewState()).isLocalAxisOn());
-    }
-
-    private void setDimensionButtons(CmdButton btn){
-        Dimension dim = new Dimension(27, 27);
-        btn.setSize(dim);
-        btn.setPreferredSize(dim);
-        btn.setMinimumSize(dim);
-        btn.setMaximumSize(dim);
-    }
-
-    public void update(Observable arg0, Object arg1){
-        try{
-            StepPostp step = (StepPostp)((FemModelToPostpModel)arg0).getStepPostp();
-            this.setStep(step);
-            this.postpModel.addStep(step);
-            Thread.sleep(100);
-        }catch(Exception e){
-            System.out.println("InterfacePostp update error thread");
-        }
-    }
-
-    class IntFrameListner implements InternalFrameListener{
-
-        public void internalFrameOpened(InternalFrameEvent e){
-
-        }
-
-        public void internalFrameClosing(InternalFrameEvent e){
-
-        }
-
-        public void internalFrameClosed(InternalFrameEvent e){
-
-        }
-
-        public void internalFrameIconified(InternalFrameEvent e){
-
-        }
-
-        public void internalFrameDeiconified(InternalFrameEvent e){
-
-        }
-
-        public void internalFrameActivated(InternalFrameEvent e){
-            intFrame.setAxisCheckBoxes();
-            Color c = new Color(238, 238, 238);
-            getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
-            if(((PostpViewState)view.getViewState()).getSelectionViewState().isElementsSelected()){
-                InternalInterfacePostp.getElementSelectionButton().setBackground(Color.cyan);
-            }else{
-                InternalInterfacePostp.getElementSelectionButton().setBackground(c);
-            }
-
-            if(((PostpViewState)view.getViewState()).getSelectionViewState().isGaussSelected()){
-                InternalInterfacePostp.getGaussSelectionButton().setBackground(Color.cyan);
-            }else{
-                InternalInterfacePostp.getGaussSelectionButton().setBackground(c);
-            }
-
-            if(((PostpViewState)view.getViewState()).getSelectionViewState().isNodesSelected()){
-                InternalInterfacePostp.getNodalSelectionButton().setBackground(Color.cyan);
-            }else{
-                InternalInterfacePostp.getNodalSelectionButton().setBackground(c);
-            }
-
-            if(((PostpViewState)view.getViewState()).isDistort()){
-                InternalInterfacePostp.getDistortButton().setBackground(Color.cyan);
-            }else{
-                InternalInterfacePostp.getDistortButton().setBackground(c);
-            }
-
-        }
-
-        public void internalFrameDeactivated(InternalFrameEvent e){
-
-        }
-
-    }
-
-    public PostpView getView(){
-        return view;
-    }
-
-    public void setView(PostpView view){
-        this.view = view;
-    }
-
-    public static DecimalField getSetAngleStepField(){
-        return setAngleStepField;
-    }
-
-    public static void setSetAngleStepField(DecimalField setAngleStepField){
-        InternalInterfacePostp.setAngleStepField = setAngleStepField;
-    }
-
-    public static DecimalField getSetMoveStepField(){
-        return setMoveStepField;
-    }
-
-    public static void setSetMoveStepField(DecimalField setMoveStepField){
-        InternalInterfacePostp.setMoveStepField = setMoveStepField;
-    }
-
-    public static DecimalField getSetStepField(){
-        return setStepField;
-    }
-
-    public static void setSetStepField(DecimalField setStepField){
-        InternalInterfacePostp.setStepField = setStepField;
-    }
-
-    public static DecimalField getCurrentStepField(){
-        return currentStepField;
-    }
-
-    public static void setCurrentStepField(DecimalField currentStepField){
-        InternalInterfacePostp.currentStepField = currentStepField;
-    }
-
-    public static CmdButton getElementSelectionButton(){
-        return elementSelectionButton;
-    }
-
-    public static void setElementSelctionButton(CmdButton elementSelctionButton){
-        InternalInterfacePostp.elementSelectionButton = elementSelctionButton;
-    }
-
-    public static CmdButton getGaussSelectionButton(){
-        return gaussSelectionButton;
-    }
-
-    public static void setGaussSelectionButton(CmdButton gaussSelectionButton){
-        InternalInterfacePostp.gaussSelectionButton = gaussSelectionButton;
-    }
-
-    public static CmdButton getNodalSelectionButton(){
-        return nodalSelectionButton;
-    }
-
-    public static void setNodalSelectionButton(CmdButton nodalSelectionButton){
-        InternalInterfacePostp.nodalSelectionButton = nodalSelectionButton;
-    }
-
-    public static CmdButton getDistortButton(){
-        return distortButton;
-    }
-
-    public static void setDistortButton(CmdButton distortButton){
-        InternalInterfacePostp.distortButton = distortButton;
-    }
-
-    @Override
-    public void setStateUndoRedo(){
-        // TODO Auto-generated method stub
-
-    }
+     public InsaneProperties getProperties(){
+	 return properties;
+     }
+
+     /** Makes the File menu with its components. */
+     private void setMenuFile(){
+	 InsaneInterface owner = (InsaneInterface)this.getOwner();
+	 owner.getItemSave().setCommand(saveFileCmd);
+	 owner.getItemSaveAs().setCommand(saveFileAsCmd);
+	 owner.getItemClose().setCommand(closeCmd);
+     }
+
+     @Override
+     public ArrayList<JMenu> getMenuList(){
+	 // Setting Menus
+	 ArrayList<JMenu> menus = new ArrayList<JMenu>();
+	 setMenuFile();
+	 // Setting menu View
+	 menuView.removeAll();
+	 menuView.setMnemonic(KeyEvent.VK_M);
+
+	 menuView.add(itemModelsSelection);
+	 itemModelsSelection.setCommand(modelSelectionCmd);
+	 itemModelsSelection.setMnemonic(KeyEvent.VK_S);
+	 itemModelsSelection.removeListeners();
+	 itemModelsSelection.addActionListener(this);
+
+	 menuView.addSeparator();
+
+	 menuView.add(itemDisplay);
+	 itemDisplay.setCommand(displayCmd);
+	 itemDisplay.setMnemonic(KeyEvent.VK_S);
+	 itemDisplay.removeListeners();
+	 itemDisplay.addActionListener(this);
+
+	 menuView.addSeparator();
+
+	 menuZoom.add(itemWindow);
+	 itemWindow.setToolTipText("Window");
+	 itemWindow.setText("Window");
+	 itemWindow.setCommand(zoomCmd);
+	 itemWindow.removeListeners();
+	 itemWindow.addActionListener(this);
+	 itemWindow.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Z, ActionEvent.SHIFT_MASK));
+
+	 menuZoom.add(itemZoomIn);
+	 itemZoomIn.setToolTipText("In");
+	 itemZoomIn.setText("In");
+	 itemZoomIn.setCommand(zoomInCmd);
+	 itemZoomIn.removeListeners();
+	 itemZoomIn.addActionListener(this);
+	 itemZoomIn.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_EQUALS, ActionEvent.SHIFT_MASK));
+
+	 menuZoom.add(itemZoomOut);
+	 itemZoomOut.setToolTipText("Out");
+	 itemZoomOut.setText("Out");
+	 itemZoomOut.setCommand(zoomOutCmd);
+	 itemZoomOut.removeListeners();
+	 itemZoomOut.addActionListener(this);
+	 itemZoomOut.setAccelerator(KeyStroke.getKeyStroke("MINUS"));
+
+	 menuZoom.add(itemAll);
+	 itemAll.setToolTipText("All");
+	 itemAll.setText("All");
+	 itemAll.setCommand(zoomAllCmd);
+	 itemAll.removeListeners();
+	 itemAll.addActionListener(this);
+	 itemAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.SHIFT_MASK));
+
+	 menuZoom.add(itemExtents);
+	 itemExtents.setToolTipText("Extends");
+	 itemExtents.setText("Extends");
+	 itemExtents.setCommand(fitCmd);
+	 itemExtents.removeListeners();
+	 itemExtents.addActionListener(this);
+	 itemExtents.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, ActionEvent.SHIFT_MASK));
+
+	 menuZoom.add(itemLastZoom);
+	 itemLastZoom.setToolTipText("Last");
+	 itemLastZoom.setText("Last");
+	 itemLastZoom.setCommand(lastZoomCmd);
+	 itemLastZoom.removeListeners();
+	 itemLastZoom.addActionListener(this);
+	 itemLastZoom.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.SHIFT_MASK));
+
+	 menuZoom.add(itemRedraw);
+	 itemRedraw.setToolTipText("Redraw");
+	 itemRedraw.setText("Redraw");
+	 itemRedraw.setCommand(redrawCmd);
+	 itemRedraw.removeListeners();
+	 itemRedraw.addActionListener(this);
+	 itemRedraw.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.SHIFT_MASK));
+
+	 menuView.add(menuZoom);
+
+//	 menuView.add(itemProjections);
+//	 itemProjections.setCommand(projectionsCmd);
+//	 itemProjections.setMnemonic(KeyEvent.VK_M);
+//	 itemProjections.addActionListener(this);
+
+//	 menuView.add(itemRotation);
+//	 itemRotation.setCommand(rotationCmd);
+//	 itemRotation.setMnemonic(KeyEvent.VK_M);
+//	 itemRotation.addActionListener(this);
+
+	 menuView.addSeparator();
+
+	 menuView.add(itemMove);
+	 itemMove.setCommand(moveCmd);
+	 itemMove.setMnemonic(KeyEvent.VK_M);
+	 itemMove.removeListeners();
+	 itemMove.addActionListener(this);
+
+	 menuView.addSeparator();
+
+	 menuView.add(itemViewLocalAxis);
+	 itemViewLocalAxis.setCommand(viewLocalAxisCmd);
+	 itemViewLocalAxis.setMnemonic(KeyEvent.VK_M);
+	 itemViewLocalAxis.removeListeners();
+	 itemViewLocalAxis.addActionListener(this);
+
+	 menuView.add(itemViewGlobalAxis);
+	 itemViewGlobalAxis.setCommand(viewGlobalAxisCmd);
+	 itemViewGlobalAxis.setMnemonic(KeyEvent.VK_M);
+	 itemViewGlobalAxis.removeListeners();
+	 itemViewGlobalAxis.addActionListener(this);
+
+	 // Setting menu Settings
+	 menuSettings.removeAll();
+	 menuSettings.setMnemonic(KeyEvent.VK_S);
+
+	 menuSettings.add(itemGenSettings);
+	 itemGenSettings.setCommand(genSettingsCmd);
+	 itemGenSettings.setMnemonic(KeyEvent.VK_G);
+	 itemGenSettings.removeListeners();
+	 itemGenSettings.addActionListener(this);
+
+	 menuSettings.addSeparator();
+
+	 menuSettings.add(itemFaceSettings);
+	 itemFaceSettings.setCommand(faceSettingsCmd);
+	 itemFaceSettings.setMnemonic(KeyEvent.VK_F);
+	 itemFaceSettings.removeListeners();
+	 itemFaceSettings.addActionListener(this);
+
+	 menuSettings.add(itemEdgesSettings);
+	 itemEdgesSettings.setCommand(edgeSettingsCmd);
+	 itemEdgesSettings.setMnemonic(KeyEvent.VK_G);
+	 itemEdgesSettings.removeListeners();
+	 itemEdgesSettings.addActionListener(this);
+
+	 menuSettings.add(itemVertexSettings);
+	 itemVertexSettings.setCommand(verticesSettingsCmd);
+	 itemVertexSettings.setMnemonic(KeyEvent.VK_G);
+	 itemVertexSettings.removeListeners();
+	 itemVertexSettings.addActionListener(this);
+
+	 menuSettings.addSeparator();
+
+//	 menuSettings.add(itemViewAttributesSettings);
+//itemViewAttributesSettings.setCommand(viewSettingsCmd);
+//itemViewAttributesSettings.setMnemonic(KeyEvent.VK_G);
+//	 itemViewAttributesSettings.addActionListener(this);
+
+//	 menuSettings.add(itemRestraints);
+//	 itemRestraints.setCommand(restraintsSettingsCmd);
+//	 itemRestraints.setMnemonic(KeyEvent.VK_H);
+//	 itemRestraints.addActionListener(this);
+
+//	 menuSettings.add(itemLoads);
+//	 itemLoads.setCommand(loadsSettingsCmd);
+//	 itemLoads.setMnemonic(KeyEvent.VK_H);
+//	 itemLoads.addActionListener(this);
+
+	 menuSettings.addSeparator();
+
+	 menuSettings.add(itemScaleColorsSettings);
+	 itemScaleColorsSettings.setCommand(scaleColorsSettingsCmd);
+	 itemScaleColorsSettings.setMnemonic(KeyEvent.VK_H);
+	 itemScaleColorsSettings.removeListeners();
+	 itemScaleColorsSettings.addActionListener(this);
+
+//	 menuSettings.add(itemGraphicsSettings);
+//	 itemGraphicsSettings.setCommand(graphicSettingsCmd);
+//	 itemGraphicsSettings.setMnemonic(KeyEvent.VK_H);
+//	 itemGraphicsSettings.addActionListener(this);
+
+	 // Setting menu ViewResults
+	 menuResults.removeAll();
+	 menuResults.setMnemonic(KeyEvent.VK_T);
+
+	 menuNodalResults.add(itemNodalPlotContours);
+	 itemNodalPlotContours.setMnemonic(KeyEvent.VK_L);
+	 itemNodalPlotContours.setCommand(nodalPlotContoursCmd);
+	 itemNodalPlotContours.removeListeners();
+	 itemNodalPlotContours.addActionListener(this);
+
+	 menuNodalResults.add(itemNodalVector);
+	 itemNodalVector.setCommand(vectorsResultsNodalsCmd);
+	 itemNodalVector.setMnemonic(KeyEvent.VK_I);
+	 itemNodalVector.removeListeners();
+	 itemNodalVector.addActionListener(this);
+
+	 menuNodalResults.add(itemNodalEigenvalues);
+	 itemNodalEigenvalues.setCommand(eigevaluesNodalsCmd);
+	 itemNodalEigenvalues.setMnemonic(KeyEvent.VK_I);
+	 itemNodalEigenvalues.removeListeners();
+	 itemNodalEigenvalues.addActionListener(this);
+
+	 menuResults.add(menuNodalResults);
+
+	 menuElementResults.add(itemElementsPlotContours);
+	 itemElementsPlotContours.setCommand(elementsPlotContoursCmd);
+	 itemElementsPlotContours.setMnemonic(KeyEvent.VK_R);
+	 itemElementsPlotContours.removeListeners();
+	 itemElementsPlotContours.addActionListener(this);
+
+	 menuElementResults.add(itemDiscontinuosElementsPlotContours);
+	 itemDiscontinuosElementsPlotContours.setCommand(discontinuosElementsPlotContoursCmd);
+	 itemDiscontinuosElementsPlotContours.setMnemonic(KeyEvent.VK_R);
+	 itemDiscontinuosElementsPlotContours.removeListeners();
+	 itemDiscontinuosElementsPlotContours.addActionListener(this);
+
+	 menuElementResults.add(itemElementEigenvalues);
+	 itemElementEigenvalues.setCommand(eigevaluesElementsCmd);
+	 itemElementEigenvalues.setMnemonic(KeyEvent.VK_R);
+	 itemElementEigenvalues.removeListeners();
+	 itemElementEigenvalues.addActionListener(this);
+
+	 menuElementResults.add(itemElementVector);
+	 itemElementVector.setCommand(vectorsResultsElementssCmd);
+	 itemElementVector.setMnemonic(KeyEvent.VK_R);
+	 itemElementVector.removeListeners();
+	 itemElementVector.addActionListener(this);
+
+	 menuResults.add(menuElementResults);
+
+	 menuResults.add(itemGraph);
+	 itemGraph.setCommand(graphicCmd);
+	 itemGraph.setMnemonic(KeyEvent.VK_G);
+	 itemGraph.removeListeners();
+	 itemGraph.addActionListener(this);
+
+	 menuResults.add(itemMeshState);
+	 itemMeshState.setCommand(meshStateListCmd);
+	 itemMeshState.setMnemonic(KeyEvent.VK_D);
+	 itemMeshState.removeListeners();
+	 itemMeshState.addActionListener(this);
+
+	 menuResults.add(itemInformation);
+	 itemInformation.setCommand(informationCmd);
+	 itemInformation.setMnemonic(KeyEvent.VK_D);
+	 itemInformation.removeListeners();
+	 itemInformation.addActionListener(this);
+
+	 // Setting menu Report
+	 menuReport.removeAll();
+	 menuReport.setMnemonic(KeyEvent.VK_R);
+
+	 menuReport.add(itemPNG);
+	 itemPNG.setCommand(exportPNGCmd);
+	 itemPNG.setMnemonic(KeyEvent.VK_J);
+	 itemPNG.removeListeners();
+	 itemPNG.addActionListener(this);
+
+	 menuReport.add(itemJPEG);
+	 itemJPEG.setCommand(exportJPEGCmd);
+	 itemJPEG.setMnemonic(KeyEvent.VK_J);
+	 itemJPEG.removeListeners();
+	 itemJPEG.addActionListener(this);
+
+	 /*
+	  * menuExport.add(itemPDF); itemPDF.setCommand(exportPDFCmd);
+	  * itemPDF.setMnemonic(KeyEvent.VK_P); itemPDF.addActionListener(this);
+	  */
+	 menuReport.add(itemPS);
+	 itemPS.setCommand(exportPSCmd);
+	 itemPS.setMnemonic(KeyEvent.VK_P);
+	 itemPS.removeListeners();
+	 itemPS.addActionListener(this);
+
+	 menuReport.addSeparator();
+
+	 menuReport.add(itemXML);
+	 itemXML.setCommand(exportXMLCmd);
+	 itemXML.setMnemonic(KeyEvent.VK_X);
+	 itemXML.removeListeners();
+	 itemXML.addActionListener(this);
+
+	 menuReport.addSeparator();
+
+	 menuReport.add(itemListData);
+	 itemListData.setCommand(listDataCmd);
+	 itemListData.setMnemonic(KeyEvent.VK_D);
+	 itemListData.removeListeners();
+	 itemListData.addActionListener(this);
+
+	 menus.add(menuView);
+	 menus.add(menuSettings);
+	 menus.add(menuResults);
+	 menus.add(menuReport);
+
+	 return menus;
+     }
+
+     public ArrayList<JToolBar> getNorthToolBarList(){
+	 // Setting tools
+	 ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+
+	 // Setting file tool bar
+	 fileToolBar.removeAll();
+	 fileToolBar.setFloatable(true);
+	 fileToolBar.setRollover(true);
+	 fileToolBar.setSize(100, 30);
+	 fileToolBar.setMinimumSize(new Dimension(100, 30));
+	 fileToolBar.setMaximumSize(new Dimension(100, 30));
+	 fileToolBar.setPreferredSize(new Dimension(100, 30));
+
+	 fileToolBar.add(open);
+	 setDimensionButtons(open);
+	 open.setToolTipText("Open Model");
+	 open.setCommand(openCmd);
+	 open.removeListeners();
+	 open.addActionListener(this);
+
+	 fileToolBar.add(save);
+	 setDimensionButtons(save);
+	 save.setToolTipText("Save Model");
+	 save.setCommand(saveFileCmd);
+	 save.removeListeners();
+	 save.addActionListener(this);
+
+	 fileToolBar.add(saveAs);
+	 setDimensionButtons(saveAs);
+	 saveAs.setToolTipText("Save Model As");
+	 saveAs.setCommand(saveFileAsCmd);
+	 saveAs.removeListeners();
+	 saveAs.addActionListener(this);
+
+	 // Setting the PlanBar
+	 planBar.removeAll();
+	 planBar.setFloatable(true);
+	 planBar.setRollover(true);
+	 planBar.setSize(new Dimension(385, 35));
+	 planBar.setMaximumSize(new Dimension(385, 35));
+	 planBar.setMinimumSize(new Dimension(385, 35));
+	 planBar.setPreferredSize(new Dimension(385, 35));
+
+	 planBar.add(xyPlanButton);
+	 setDimensionButtons(xyPlanButton);
+	 xyPlanButton.setToolTipText("XY");
+	 xyPlanButton.setCommand(setPlanXYCmd);
+	 xyPlanButton.removeListeners();
+	 xyPlanButton.addActionListener(this);
+
+	 planBar.add(xzPlanButton);
+	 setDimensionButtons(xzPlanButton);
+	 xzPlanButton.setToolTipText("XZ");
+	 xzPlanButton.setCommand(setPlanXZCmd);
+	 xzPlanButton.removeListeners();
+	 xzPlanButton.addActionListener(this);
+
+	 planBar.add(yzPlanButton);
+	 setDimensionButtons(yzPlanButton);
+	 yzPlanButton.setToolTipText("YZ");
+	 yzPlanButton.setCommand(setPlanYZCmd);
+	 yzPlanButton.removeListeners();
+	 yzPlanButton.addActionListener(this);
+
+	 planBar.add(perspectiveButton);
+	 setDimensionButtons(perspectiveButton);
+	 perspectiveButton.setToolTipText("Perspective");
+	 perspectiveButton.setCommand(setPerspectiveCmd);
+	 perspectiveButton.removeListeners();
+	 perspectiveButton.addActionListener(this);
+
+	 planBar.add(new JLabel(" "));
+
+	 planBar.add(xRotationButton);
+	 setDimensionButtons(xRotationButton);
+	 xRotationButton.setToolTipText("Rotation in X");
+	 xRotationButton.setCommand(setRotationXCmd);
+	 xRotationButton.removeListeners();
+	 xRotationButton.addActionListener(this);
+
+	 planBar.add(yRotationButton);
+	 setDimensionButtons(yRotationButton);
+	 yRotationButton.setToolTipText("Rotation in Y");
+	 yRotationButton.setCommand(setRotationYCmd);
+	 yRotationButton.removeListeners();
+	 yRotationButton.addActionListener(this);
+
+	 planBar.add(zRotationButton);
+	 setDimensionButtons(zRotationButton);
+	 zRotationButton.setToolTipText("Rotation in Z");
+	 zRotationButton.setCommand(setRotationZCmd);
+	 zRotationButton.removeListeners();
+	 zRotationButton.addActionListener(this);
+
+	 planBar.add(new JLabel("  "));
+
+	 JLabel angle = new JLabel("Angle: ");
+	 angle.setSize(40, 30);
+	 angle.setMinimumSize(new Dimension(40, 30));
+	 angle.setMaximumSize(new Dimension(40, 30));
+	 angle.setPreferredSize(new Dimension(40, 30));
+
+	 planBar.add(angle);
+	 setAngleStepField.setFormat(numberFormat);
+	 setAngleStepField.setColumns(10);
+	 setAngleStepField.setValue(((PostpViewState)this.view.getViewState()).getAngleStep());
+	 setAngleStepField.setSize(35, 27);
+	 setAngleStepField.setMinimumSize(new Dimension(35, 27));
+	 setAngleStepField.setMaximumSize(new Dimension(35, 27));
+	 setAngleStepField.setPreferredSize(new Dimension(35, 27));
+	 setAngleStepField.setEditable(true);
+	 setAngleStepField.setBackground(Color.WHITE);
+	 setAngleStepField.setHorizontalAlignment(JTextField.CENTER);
+	 planBar.add(setAngleStepField);
+	 setAngleStepField.setToolTipText("Angle Step");
+	 setAngleStepField.removeListeners();
+	 setAngleStepField.addActionListener(this);
+
+	 // Setting stepModeBar tool bar
+	 stepModeBar.removeAll();
+	 stepModeBar.setFloatable(true);
+	 stepModeBar.setSize(new Dimension(525, 35));
+	 stepModeBar.setMaximumSize(new Dimension(525, 35));
+	 stepModeBar.setMinimumSize(new Dimension(525, 35));
+	 stepModeBar.setPreferredSize(new Dimension(525, 35));
+
+	 stepModeBar.add(backwardButton);
+	 setDimensionButtons(backwardButton);
+	 backwardButton.setToolTipText("Previous Step");
+	 backwardButton.setCommand(backwardStepCmd);
+	 backwardButton.setMnemonic(KeyEvent.VK_B);
+	 backwardButton.removeListeners();
+	 backwardButton.addActionListener(this);
+
+	 // currentStepField.setColumns(10);
+	 currentStepField.setFormat(numberFormat);
+	 currentStepField.setValue(((PostpViewState)this.view.getViewState()).currentStep);
+	 currentStepField.setSize(35, 27);
+	 currentStepField.setMinimumSize(new Dimension(35, 27));
+	 currentStepField.setMaximumSize(new Dimension(35, 27));
+	 currentStepField.setPreferredSize(new Dimension(35, 27));
+	 currentStepField.setEditable(false);
+	 currentStepField.setBackground(Color.WHITE);
+	 currentStepField.setHorizontalAlignment(JTextField.CENTER);
+	 currentStepField.setToolTipText("Current Step");
+	 currentStepField.removeListeners();
+	 currentStepField.addActionListener(this);
+	 stepModeBar.add(currentStepField);
+
+	 stepModeBar.add(forwardButton);
+	 setDimensionButtons(forwardButton);
+	 forwardButton.setToolTipText("Next Step");
+	 forwardButton.setCommand(forwardStepCmd);
+	 forwardButton.setMnemonic(KeyEvent.VK_F);
+	 forwardButton.removeListeners();
+	 forwardButton.addActionListener(this);
+
+	 stepModeBar.add(new JLabel("   "));
+
+	 stepModeBar.add(goToStepButton);
+	 setDimensionButtons(goToStepButton);
+	 goToStepButton.setToolTipText("Set Step");
+	 goToStepButton.setCommand(setStepCmd);
+	 goToStepButton.removeListeners();
+	 goToStepButton.addActionListener(this);
+
+	 setStepField.setFormat(numberFormat);
+	 setStepField.setColumns(10);
+	 setStepField.setValue(((PostpViewState)this.view.getViewState()).currentStep);
+	 setStepField.setSize(35, 27);
+	 setStepField.setMinimumSize(new Dimension(35, 27));
+	 setStepField.setMaximumSize(new Dimension(35, 27));
+	 setStepField.setPreferredSize(new Dimension(35, 27));
+	 setStepField.setEditable(true);
+	 setStepField.setBackground(Color.WHITE);
+	 setStepField.setHorizontalAlignment(JTextField.CENTER);
+	 stepModeBar.add(setStepField);
+	 setStepField.setToolTipText("Set Step");
+	 setStepField.removeListeners();
+	 setStepField.addActionListener(this);
+
+	 stepModeBar.add(new JLabel("   "));
+
+	 stepModeBar.add(startButton);
+	 setDimensionButtons(startButton);
+	 startButton.setToolTipText("Start");
+	 startButton.setCommand(startAnimationStepCmd);
+	 startButton.removeListeners();
+	 startButton.addActionListener(this);
+
+	 stepModeBar.add(stopButton);
+	 setDimensionButtons(stopButton);
+	 stopButton.setToolTipText("Stop");
+	 stopButton.setCommand(stopAnimationStepCmd);
+	 stopButton.removeListeners();
+	 stopButton.addActionListener(this);
+
+	 tbs.add(fileToolBar);
+	 tbs.add(planBar);
+	 tbs.add(stepModeBar);
+
+	 return tbs;
+     }
+
+     @Override
+     public ArrayList<JToolBar> getEastToolBarList(){
+	 ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+
+	 // Setting tool bar
+	 vToolBar.removeAll();
+	 vToolBar.setFloatable(false);
+	 vToolBar.setSize(new Dimension(35, 800));
+	 vToolBar.setPreferredSize(new Dimension(35, 800));
+	 vToolBar.setMinimumSize(new Dimension(35, 800));
+	 vToolBar.setMaximumSize(new Dimension(35, 800));
+
+	 vToolBar.addSeparator();
+
+	 vToolBar.add(upButton);
+	 setDimensionButtons(upButton);
+	 upButton.setToolTipText("Up");
+	 upButton.setCommand(moveUpCmd);
+	 upButton.removeListeners();
+	 upButton.addActionListener(this);
+
+	 vToolBar.add(leftButton);
+	 setDimensionButtons(leftButton);
+	 leftButton.setToolTipText("Left");
+	 leftButton.setCommand(moveLeftCmd);
+	 leftButton.removeListeners();
+	 leftButton.addActionListener(this);
+
+	 vToolBar.add(rightButton);
+	 setDimensionButtons(rightButton);
+	 rightButton.setToolTipText("Right");
+	 rightButton.setCommand(moveRightCmd);
+	 rightButton.removeListeners();
+	 rightButton.addActionListener(this);
+
+	 vToolBar.add(downButton);
+	 setDimensionButtons(downButton);
+	 downButton.setToolTipText("Down");
+	 downButton.setCommand(moveDownCmd);
+	 downButton.removeListeners();
+	 downButton.addActionListener(this);
+
+	 JLabel label = new JLabel("Factor");
+	 label.setFont(new Font("Arial", Font.PLAIN, 8));
+	 vToolBar.add(label);
+
+	 setMoveStepField.setFormat(numberFormat);
+	 setMoveStepField.setColumns(10);
+	 setMoveStepField.setValue(1);
+	 setMoveStepField.setSize(35, 30);
+	 setMoveStepField.setMinimumSize(new Dimension(35, 30));
+	 setMoveStepField.setMaximumSize(new Dimension(35, 30));
+	 setMoveStepField.setPreferredSize(new Dimension(35, 30));
+	 setMoveStepField.setAlignmentX(0.0F);
+	 setMoveStepField.setAlignmentY(0.0F);
+	 setMoveStepField.setEditable(true);
+	 setMoveStepField.setBackground(Color.WHITE);
+	 setMoveStepField.setHorizontalAlignment(JTextField.CENTER);
+	 setMoveStepField.setToolTipText("Translation Factor");
+	 setMoveStepField.removeListeners();
+	 setMoveStepField.addActionListener(this);
+	 vToolBar.add(setMoveStepField);
+
+	 vToolBar.addSeparator();
+
+	 vToolBar.add(nodalResultsButton);
+	 setDimensionButtons(nodalResultsButton);
+	 nodalResultsButton.setToolTipText("Nodal Contours");
+	 nodalResultsButton.setCommand(nodalPlotContoursCmd);
+	 nodalResultsButton.removeListeners();
+	 nodalResultsButton.addActionListener(this);
+
+	 vToolBar.addSeparator();
+
+	 vToolBar.add(elementsResultsButton);
+	 setDimensionButtons(elementsResultsButton);
+	 elementsResultsButton.setToolTipText("Element Contours");
+	 elementsResultsButton.setCommand(elementsPlotContoursCmd);
+	 elementsResultsButton.removeListeners();
+	 elementsResultsButton.addActionListener(this);
+
+	 vToolBar.addSeparator();
+
+	 vToolBar.add(meshStateButton);
+	 setDimensionButtons(meshStateButton);
+	 meshStateButton.setToolTipText("Mesh State");
+	 meshStateButton.setCommand(meshStateListCmd);
+	 meshStateButton.removeListeners();
+	 meshStateButton.addActionListener(this);
+
+	 vToolBar.add(graphButton);
+	 setDimensionButtons(meshStateButton);
+	 graphButton.setToolTipText("Add Graph");
+	 graphButton.setCommand(graphicCmd);
+	 graphButton.removeListeners();
+	 graphButton.addActionListener(this);
+
+	 vToolBar.add(infoButton);
+	 setDimensionButtons(infoButton);
+	 infoButton.setToolTipText("Add Graph");
+	 infoButton.setCommand(informationCmd);
+	 infoButton.removeListeners();
+	 infoButton.addActionListener(this);
+
+	 vToolBar.addSeparator();
+
+	 vToolBar.add(scaleButton);
+	 setDimensionButtons(scaleButton);
+	 scaleButton.setToolTipText("Scale");
+	 scaleButton.setCommand(setScaleMouseCmd);
+	 scaleButton.removeListeners();
+	 scaleButton.addActionListener(this);
+
+	 vToolBar.add(spinButton);
+	 setDimensionButtons(spinButton);
+	 spinButton.setToolTipText("Spin");
+	 spinButton.setCommand(setSpinMouseCmd);
+	 spinButton.removeListeners();
+	 spinButton.addActionListener(this);
+
+	 vToolBar.add(rotationButton);
+	 setDimensionButtons(rotationButton);
+	 rotationButton.setToolTipText("Rotate");
+	 rotationButton.setCommand(setRotationMouseCmd);
+	 rotationButton.removeListeners();
+	 rotationButton.addActionListener(this);
+
+	 vToolBar.add(moveButton);
+	 setDimensionButtons(moveButton);
+	 moveButton.setToolTipText("Move");
+	 moveButton.setCommand(setMoveMouseCmd);
+	 moveButton.removeListeners();
+	 moveButton.addActionListener(this);
+
+	 vToolBar.addSeparator();
+
+	 vToolBar.add(elementSelectionButton);
+	 setDimensionButtons(elementSelectionButton);
+	 elementSelectionButton.setToolTipText("Select Elements");
+	 elementSelectionButton.setCommand(elementsSelectionCmd);
+	 elementSelectionButton.removeListeners();
+	 elementSelectionButton.addActionListener(this);
+
+	 vToolBar.add(nodalSelectionButton);
+	 setDimensionButtons(nodalSelectionButton);
+	 nodalSelectionButton.setToolTipText("Select Nodes");
+	 nodalSelectionButton.setCommand(nodesSelectionCmd);
+	 nodalSelectionButton.removeListeners();
+	 nodalSelectionButton.addActionListener(this);
+
+	 vToolBar.add(gaussSelectionButton);
+	 setDimensionButtons(gaussSelectionButton);
+	 gaussSelectionButton.setToolTipText("Selecte Gauss Point");
+	 gaussSelectionButton.setCommand(gaussSelectionCmd);
+	 gaussSelectionButton.removeListeners();
+	 gaussSelectionButton.addActionListener(this);
+
+	 tbs.add(vToolBar);
+
+	 return tbs;
+     }
+
+     public ArrayList<JToolBar> getWestToolBarList(){
+	 ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+
+	 modifyToolBar.removeAll();
+	 modifyToolBar.setFloatable(false);
+
+	 modifyToolBar.add(selectButton);
+	 setDimensionButtons(selectButton);
+	 selectButton.setToolTipText("Select");
+	 selectButton.setCommand(selectCmd);
+	 selectButton.removeListeners();
+	 selectButton.addActionListener(this);
+
+	 // Setting Zoom bar
+	 zoomToolBar.removeAll();
+	 zoomToolBar.setFloatable(false);
+
+	 zoomToolBar.add(zoom);
+	 setDimensionButtons(zoom);
+	 zoom.setToolTipText("Zoom Window");
+	 zoom.setCommand(zoomCmd);
+	 zoom.removeListeners();
+	 zoom.addActionListener(this);
+
+	 zoomToolBar.add(zoomIn);
+	 setDimensionButtons(zoomIn);
+	 zoomIn.setToolTipText("Zoom In");
+	 zoomIn.setCommand(zoomInCmd);
+	 zoomIn.removeListeners();
+	 zoomIn.addActionListener(this);
+
+	 zoomToolBar.add(zoomOut);
+	 setDimensionButtons(zoomOut);
+	 zoomOut.setToolTipText("Zoom Out");
+	 zoomOut.setCommand(zoomOutCmd);
+	 zoomOut.removeListeners();
+	 zoomOut.addActionListener(this);
+
+	 zoomToolBar.add(zoomAll);
+	 setDimensionButtons(zoomAll);
+	 zoomAll.setToolTipText("Zoom All");
+	 zoomAll.setCommand(zoomAllCmd);
+	 zoomAll.removeListeners();
+	 zoomAll.addActionListener(this);
+
+	 zoomToolBar.add(fit);
+	 setDimensionButtons(fit);
+	 fit.setToolTipText("Zoom Extents");
+	 fit.setCommand(fitCmd);
+	 fit.removeListeners();
+	 fit.addActionListener(this);
+
+	 zoomToolBar.add(zoomPrevious);
+	 setDimensionButtons(zoomPrevious);
+	 zoomPrevious.setToolTipText("Zoom Last");
+	 zoomPrevious.setCommand(lastZoomCmd);
+	 zoomPrevious.removeListeners();
+	 zoomPrevious.addActionListener(this);
+
+	 zoomToolBar.add(redraw);
+	 setDimensionButtons(redraw);
+	 redraw.setToolTipText("Redraw");
+	 redraw.setCommand(redrawCmd);
+	 redraw.removeListeners();
+	 redraw.addActionListener(this);
+
+	 tbs.add(modifyToolBar);
+	 tbs.add(zoomToolBar);
+
+	 return tbs;
+     }
+
+     @Override
+     public void setInitialInterface(){
+	 ((PostpViewState)this.view.getViewState()).setDistort(true);
+	 (this.view).getDrawingArea().setDistort(true);
+	 ((PostpView)this.view).getDrawingArea().setRepainting(true);
+	 ((PostpView)this.view).getDrawingArea().repaint();
+	 drawArea.removeAll();
+	 drawArea.add(((PostpView)this.view).getDrawingArea(), BorderLayout.CENTER);
+	 ((PostpView)this.view).getDrawingArea().removeAllCommands();
+	 ((PostpView)this.view).getDrawingArea().setCursor();
+	 ((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+	 drawArea.repaint();
+	 drawArea.updateUI();
+	 this.repaint();
+     }
+
+     /**
+      * The method sets the Interface in use
+      */
+     public void setInterfaceCommands(){
+	 // ((SetZoomAutoCommand)this.zoomAutoCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((ZoomCommand)this.zoomCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((ZoomInCommand)this.zoomInCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame());
+	 ((ZoomOutCommand)this.zoomOutCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame());
+	 ((FitCommand)this.fitCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((ZoomAllCommand)this.zoomAllCmd).setParent((InternalInterface)this.getOwner().getDesktop().getSelectedFrame());
+	 ((LastZoomCommand)this.lastZoomCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((RedrawCommand)this.redrawCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+
+	 ((SetPlanXYCommand)this.setPlanXYCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((SetPlanXZCommand)this.setPlanXZCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((SetPlanYZCommand)this.setPlanYZCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((SetPerspectiveCommand)this.setPerspectiveCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 // ((SetRotationXCommand)this.setRotationXCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((SetRotationYCommand)this.setRotationYCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((SetRotationZCommand)this.setRotationZCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+
+	 ((StepForwardCommand)this.forwardStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((StepBackwardCommand)this.backwardStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((SetStepCommand)this.setStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((AnimationStartStepCommand)this.startAnimationStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((AnimationStopStepCommand)this.stopAnimationStepCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+
+	 ((MoveUpCommand)this.moveUpCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((MoveLeftCommand)this.moveLeftCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((MoveRightCommand)this.moveRightCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((MoveDownCommand)this.moveDownCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+
+	 ((ElementsSelectionCommand)this.elementsSelectionCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((NodesSelectionCommand)this.nodesSelectionCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((GaussSelectionCommand)this.gaussSelectionCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+	 ((DistortCommand)this.distortCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+
+     }
+
+     public void setAllLabels(Locale arg0){
+	 // TODO Auto-generated method stub
+     }
+
+     /**
+      * Adds a Command to the undoList.
+      * 
+      * @param cmd a the desired command
+      */
+     public void addToUndo(Command cmd){
+
+     }
+
+     /**
+      * Adds a Command to the redoList.
+      * 
+      * @param cmd a the desired command
+      */
+     public void addToRedo(Command cmd){
+
+     }
+
+     /** Disables the redo command. */
+     public void nothingToRedo(){
+
+     }
+
+     /** Disables the undo command. */
+     public void nothingToUndo(){
+
+     }
+
+     /**
+      * Sets the Status Bar coord text.
+      * 
+      * @param x The first "X" coordinate.
+      * @param y The second "Y" coordinate.
+      */
+     public void setCoord(String x, String y){
+	 InsaneInterface owner = ((InsaneInterface)this.getOwner());
+	 owner.setCoord("", "", "");
+     }
+
+     /**
+      * Sets the Status Bar message.
+      * 
+      * @param str The text to be shown
+      */
+     public void setMessage(String str){
+	 // this.messageField.setText(str);
+     }
+
+     /**
+      * Sets the number formater
+      */
+     private void setUpFormat(){
+	 numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+	 numberFormat.setMaximumFractionDigits(0);
+     }
+
+     /** Method which executes the desired action to each command. */
+     public void actionPerformed(ActionEvent evt){
+	 this.setInterfaceCommands();
+	 CommandHolder obj = (CommandHolder)evt.getSource();
+	 obj.getCommand().execute();
+     }
+
+     /** Sets the StateButtons of this Interface. */
+     public void setStateButtons(){
+
+     }
+
+     /**
+      * The method return the model.
+      * 
+      * @return Returns The model.
+      */
+     public StepPostp getModel(){
+	 return this.stepPostp;
+     }
+
+     /**
+      * The method return the postpModel.
+      * 
+      * @return Returns The postpModel.
+      */
+     public PostpModel getPostpModel(){
+	 return postpModel;
+     }
+
+     /**
+      * The method set the field postpModel from the parameter postpModel.
+      * 
+      * @param postpModel The postpModel to set.
+      */
+     public void setPostpModel(PostpModel postpModel){
+	 this.postpModel = postpModel;
+     }
+
+     /** Sets the AxisCheckBoxes of this Interface. */
+     public void setAxisCheckBoxes(){
+	 itemViewGlobalAxis.setSelected(((PostpViewState)view.getViewState()).isGlobalAxisOn());
+	 itemViewLocalAxis.setSelected(((PostpViewState)view.getViewState()).isLocalAxisOn());
+     }
+
+     private void setDimensionButtons(CmdButton btn){
+	 Dimension dim = new Dimension(27, 27);
+	 btn.setSize(dim);
+	 btn.setPreferredSize(dim);
+	 btn.setMinimumSize(dim);
+	 btn.setMaximumSize(dim);
+     }
+
+     public void update(Observable arg0, Object arg1){
+	 try{
+	     StepPostp step = (StepPostp)((FemModelToPostpModel)arg0).getStepPostp();
+	     this.setStep(step);
+	     this.postpModel.addStep(step);
+	     Thread.sleep(100);
+	 }catch(Exception e){
+	     System.out.println("InterfacePostp update error thread");
+	 }
+     }
+
+     class IntFrameListner implements InternalFrameListener{
+
+	 public void internalFrameOpened(InternalFrameEvent e){
+
+	 }
+
+	 public void internalFrameClosing(InternalFrameEvent e){
+
+	 }
+
+	 public void internalFrameClosed(InternalFrameEvent e){
+
+	 }
+
+	 public void internalFrameIconified(InternalFrameEvent e){
+
+	 }
+
+	 public void internalFrameDeiconified(InternalFrameEvent e){
+
+	 }
+
+	 public void internalFrameActivated(InternalFrameEvent e){
+	     intFrame.setAxisCheckBoxes();
+	     Color c = new Color(238, 238, 238);
+	     getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
+	     if(((PostpViewState)view.getViewState()).isElementsSelected()){
+		 InternalInterfacePostp.getElementSelectionButton().setBackground(Color.cyan);
+	     }else{
+		 InternalInterfacePostp.getElementSelectionButton().setBackground(c);
+	     }
+
+	     if(((PostpViewState)view.getViewState()).isGaussSelected()){
+		 InternalInterfacePostp.getGaussSelectionButton().setBackground(Color.cyan);
+	     }else{
+		 InternalInterfacePostp.getGaussSelectionButton().setBackground(c);
+	     }
+
+	     if(((PostpViewState)view.getViewState()).isNodesSelected()){
+		 InternalInterfacePostp.getNodalSelectionButton().setBackground(Color.cyan);
+	     }else{
+		 InternalInterfacePostp.getNodalSelectionButton().setBackground(c);
+	     }
+
+	     if(((PostpViewState)view.getViewState()).isDistort()){
+		 InternalInterfacePostp.getDistortButton().setBackground(Color.cyan);
+	     }else{
+		 InternalInterfacePostp.getDistortButton().setBackground(c);
+	     }
+
+	 }
+
+	 public void internalFrameDeactivated(InternalFrameEvent e){
+
+	 }
+
+     }
+
+     public PostpView getView(){
+	 return view;
+     }
+
+     public void setView(PostpView view){
+	 this.view = view;
+     }
+
+     public static DecimalField getSetAngleStepField(){
+	 return setAngleStepField;
+     }
+
+     public static void setSetAngleStepField(DecimalField setAngleStepField){
+	 InternalInterfacePostp.setAngleStepField = setAngleStepField;
+     }
+
+     public static DecimalField getSetMoveStepField(){
+	 return setMoveStepField;
+     }
+
+     public static void setSetMoveStepField(DecimalField setMoveStepField){
+	 InternalInterfacePostp.setMoveStepField = setMoveStepField;
+     }
+
+     public static DecimalField getSetStepField(){
+	 return setStepField;
+     }
+
+     public static void setSetStepField(DecimalField setStepField){
+	 InternalInterfacePostp.setStepField = setStepField;
+     }
+
+     public static DecimalField getCurrentStepField(){
+	 return currentStepField;
+     }
+
+     public static void setCurrentStepField(DecimalField currentStepField){
+	 InternalInterfacePostp.currentStepField = currentStepField;
+     }
+
+     public static CmdButton getElementSelectionButton(){
+	 return elementSelectionButton;
+     }
+
+     public static void setElementSelctionButton(CmdButton elementSelctionButton){
+	 InternalInterfacePostp.elementSelectionButton = elementSelctionButton;
+     }
+
+     public static CmdButton getGaussSelectionButton(){
+	 return gaussSelectionButton;
+     }
+
+     public static void setGaussSelectionButton(CmdButton gaussSelectionButton){
+	 InternalInterfacePostp.gaussSelectionButton = gaussSelectionButton;
+     }
+
+     public static CmdButton getNodalSelectionButton(){
+	 return nodalSelectionButton;
+     }
+
+     public static void setNodalSelectionButton(CmdButton nodalSelectionButton){
+	 InternalInterfacePostp.nodalSelectionButton = nodalSelectionButton;
+     }
+
+     public static CmdButton getDistortButton(){
+	 return distortButton;
+     }
+
+     public static void setDistortButton(CmdButton distortButton){
+	 InternalInterfacePostp.distortButton = distortButton;
+     }
+
+     @Override
+     public void setStateUndoRedo(){
+	 // TODO Auto-generated method stub
+
+     }
 
 }// end of this class

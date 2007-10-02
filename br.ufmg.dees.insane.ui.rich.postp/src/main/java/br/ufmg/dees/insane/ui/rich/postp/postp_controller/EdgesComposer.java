@@ -32,12 +32,12 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.EdgeViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshStateViewState;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -46,11 +46,12 @@ public class EdgesComposer implements Composable{
     private IView view;
     private ArrayList<Draw> edgesDraw = new ArrayList<Draw>();
     private ArrayList<Draw> edgesOnMeshStateDraw = new ArrayList<Draw>();
+    private LinkedList<Edge> edges;
+    private EdgeVisualizable edgeVisualizable;
+    private MeshVisualizable meshVisualizable;
+
     private boolean isOn = true;
     public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
-    private LinkedList<Edge> edges;
-    private PostpViewState postpViewState;
-    private EdgeViewState edgeViewState;
 
     public EdgesComposer(){
 
@@ -59,16 +60,16 @@ public class EdgesComposer implements Composable{
     public EdgesComposer(IView view, LinkedList<Edge> edges){
 	this.view = view;
 	this.edges = edges;
-	this.postpViewState = ((PostpViewState)view.getViewState());
-	this.edgeViewState = ((PostpViewState)view.getViewState()).getEdgeViewState();
+	this.edgeVisualizable =  view.getViewState().getEdgeVisualizable();
+	this.meshVisualizable = ((PostpViewState)view.getViewState()).getMeshVisualizable();
     }
 
     public void compose(){
-	if(this.edgeViewState.isEdgeOn()){
+	if(this.edgeVisualizable.isOn()){
 	    edgesCompose();
 	}
 
-	if(this.edgeViewState.isEdgeStateOn() && this.postpViewState.getMeshStateViewState().isMeshStateOnOff()&& !this.view.getViewState().isInAction()){
+	if(this.edgeVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff()&& !this.view.getViewState().isInAction()){
 	    edgesOnMeshStateCompose();
 	}
 
@@ -84,12 +85,11 @@ public class EdgesComposer implements Composable{
     }
 
     private void edgesOnMeshStateCompose(){
-	MeshStateViewState meshState = this.postpViewState.getMeshStateViewState();
-	String keyX = meshState.getXKey();
-	String keyY = meshState.getYKey();
-	String keyZ = meshState.getZKey();
+	String keyX = meshVisualizable.getXKey();
+	String keyY = meshVisualizable.getYKey();
+	String keyZ = meshVisualizable.getZKey();
 	edgesOnMeshStateDraw = new ArrayList<Draw>();
-	
+
 	for(int i=0;i<this.edges.size();i++){
 	    Edge edge = this.edges.get(i);
 	    Vertex v1 = edge.getVStart();
@@ -115,13 +115,13 @@ public class EdgesComposer implements Composable{
 		v2.setValue(keyZ, new Double(0));
 	    }
 
-	    double x1 = v1.getCoords().x + ((Double)v1.getValue(keyX)).doubleValue()*meshState.getXScale();
-	    double y1 = v1.getCoords().y + ((Double)v1.getValue(keyY)).doubleValue()*meshState.getYScale();
-	    double z1 = v1.getCoords().z + ((Double)v1.getValue(keyZ)).doubleValue()*meshState.getZScale();
+	    double x1 = v1.getCoords().x + ((Double)v1.getValue(keyX)).doubleValue()*meshVisualizable.getXScale();
+	    double y1 = v1.getCoords().y + ((Double)v1.getValue(keyY)).doubleValue()*meshVisualizable.getYScale();
+	    double z1 = v1.getCoords().z + ((Double)v1.getValue(keyZ)).doubleValue()*meshVisualizable.getZScale();
 
-	    double x2 = v2.getCoords().x + ((Double)v2.getValue(keyX)).doubleValue()*meshState.getXScale();
-	    double y2 = v2.getCoords().y + ((Double)v2.getValue(keyY)).doubleValue()*meshState.getYScale();
-	    double z2 = v2.getCoords().z + ((Double)v2.getValue(keyZ)).doubleValue()*meshState.getZScale();
+	    double x2 = v2.getCoords().x + ((Double)v2.getValue(keyX)).doubleValue()*meshVisualizable.getXScale();
+	    double y2 = v2.getCoords().y + ((Double)v2.getValue(keyY)).doubleValue()*meshVisualizable.getYScale();
+	    double z2 = v2.getCoords().z + ((Double)v2.getValue(keyZ)).doubleValue()*meshVisualizable.getZScale();
 
 	    LineDraw line = new LineDraw(new IPoint3d(x1,y1,z1),new IPoint3d(x2,y2,z2),this.view,edge);
 	    edgesOnMeshStateDraw.add(line);
@@ -135,28 +135,28 @@ public class EdgesComposer implements Composable{
     }
 
     public void draw(Graphics2D g){
-	if(this.edgeViewState.isEdgeOn()){
+	if(this.edgeVisualizable.isOn()){
 	    Draw draw;
 	    g.setColor(Color.GREEN);
 	    g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 	    ListIterator<Draw> sts = edgesDraw.listIterator();
 	    while(sts.hasNext()){
 		draw = sts.next();
-		((LineDraw)draw).setColor(this.edgeViewState.getColor());
-		((LineDraw)draw).setWidth(this.edgeViewState.getWidth());
+		((LineDraw)draw).setColor(this.edgeVisualizable.getColor());
+		((LineDraw)draw).setWidth(this.edgeVisualizable.getWidth());
 		draw.draw(g);
 	    }
 	}
 
-	if(this.edgeViewState.isEdgeStateOn() && this.postpViewState.getMeshStateViewState().isMeshStateOnOff() && !this.view.getViewState().isInAction()){
+	if(this.edgeVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()){
 	    Draw draw;
 	    g.setColor(Color.GREEN);
 	    g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 	    ListIterator<Draw> sts = edgesOnMeshStateDraw.listIterator();
 	    while(sts.hasNext()){
 		draw = sts.next();
-		((LineDraw)draw).setColor(this.edgeViewState.getStateColor());
-		((LineDraw)draw).setWidth(this.edgeViewState.getStateWidth());
+		((LineDraw)draw).setColor(this.edgeVisualizable.getStateColor());
+		((LineDraw)draw).setWidth(this.edgeVisualizable.getWidth());
 		draw.draw(g);
 	    }
 	}
@@ -193,7 +193,7 @@ public class EdgesComposer implements Composable{
     @Override
     public void unSelectAll() {
 	// TODO Auto-generated method stub
-	
+
     }
 
 }// end of this class

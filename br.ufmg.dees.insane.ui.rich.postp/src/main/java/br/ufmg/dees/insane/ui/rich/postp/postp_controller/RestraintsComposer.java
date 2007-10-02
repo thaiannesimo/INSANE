@@ -33,12 +33,12 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.RestraintsDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshStateViewState;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.VertexViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 public class RestraintsComposer implements Composable{
@@ -51,8 +51,8 @@ public class RestraintsComposer implements Composable{
     private LinkedList<Vertex> vertices;
 
     private PostpViewState postpViewState;
-    private VertexViewState vertexViewState;
-    private MeshStateViewState meshViewState;
+    private RestraintsVisualizable restraintsVisualizable;
+    private MeshVisualizable meshVisualizable;
 
     public RestraintsComposer(){
 
@@ -61,17 +61,17 @@ public class RestraintsComposer implements Composable{
     public RestraintsComposer(IView view, LinkedList<Vertex> vertices){
         this.view = view;
         this.postpViewState = ((PostpViewState)view.getViewState());
-        this.vertexViewState = ((PostpViewState)view.getViewState()).getVertexViewState();
-        this.meshViewState = ((PostpViewState)view.getViewState()).getMeshStateViewState();
+        this.restraintsVisualizable = ((PostpViewState)view.getViewState()).getRestraintsVisualizable();
+        this.meshVisualizable = ((PostpViewState)view.getViewState()).getMeshVisualizable();
         this.vertices = vertices;
     }
 
     public void compose(){
-        if(this.vertexViewState.isRestraintsOn() && !this.postpViewState.isInAction()){
+        if(this.restraintsVisualizable.isOn() && !this.postpViewState.isInAction()){
             restraintsCompose();
         }
 
-        if(this.vertexViewState.isRestraintsOn() && !this.postpViewState.isInAction()){
+        if(this.restraintsVisualizable.isStateOn() && !this.postpViewState.isInAction()){
             restraintsOnMeshStateCompose();
         }
 
@@ -193,9 +193,9 @@ public class RestraintsComposer implements Composable{
                 Rrz = (Boolean)vertex.getValue("RESTRAINTS-Rz");
             }
 
-            double xv = vertex.getCoords().x + ((Double)vertex.getValue((String)meshViewState.getXKey())).doubleValue() * meshViewState.getXScale();
-            double yv = vertex.getCoords().y + ((Double)vertex.getValue((String)meshViewState.getYKey())).doubleValue() * meshViewState.getYScale();
-            double zv = vertex.getCoords().z + ((Double)vertex.getValue((String)meshViewState.getZKey())).doubleValue() * meshViewState.getZScale();
+            double xv = vertex.getCoords().x + ((Double)vertex.getValue((String)meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+            double yv = vertex.getCoords().y + ((Double)vertex.getValue((String)meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+            double zv = vertex.getCoords().z + ((Double)vertex.getValue((String)meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
 
             // Restraints DX
             if(Rdx){
@@ -249,7 +249,7 @@ public class RestraintsComposer implements Composable{
     }
 
     public void draw(Graphics2D g){
-        if(this.vertexViewState.isRestraintsOn() && !this.view.getViewState().isInAction()){
+        if(this.restraintsVisualizable.isOn() && !this.view.getViewState().isInAction()){
             // Draws supports
             Draw draw;
             g.setColor(Color.GREEN);
@@ -261,7 +261,7 @@ public class RestraintsComposer implements Composable{
             }
         }
 
-        if(this.vertexViewState.isRestraintsOnMeshStateOn() && !this.postpViewState.isInAction()){
+        if(this.restraintsVisualizable.isStateOn() && !this.postpViewState.isInAction()){
             // Draws supports
             Draw draw;
             g.setColor(Color.GREEN);

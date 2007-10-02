@@ -83,8 +83,8 @@ public class CaptureResultImage{
 
 	PostpViewState state = (PostpViewState)(intFrame).getView().getViewState();
 	state.bgcolor = Color.WHITE;
-	state.getEdgeViewState().setColor(new Color(29, 72, 123));
-	state.getEdgeViewState().setWidth(0.5f);
+	state.getEdgeVisualizable().setColor(new Color(29, 72, 123));
+	state.getEdgeVisualizable().setWidth(0.5f);
 	state.getElementsPlotContoursViewState().setContourOnOff(false);
 	state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 	state.getNodalsPlotContoursViewState().setContourOnOff(true);

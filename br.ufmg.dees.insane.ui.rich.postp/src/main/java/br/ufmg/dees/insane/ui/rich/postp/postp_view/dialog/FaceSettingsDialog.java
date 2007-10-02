@@ -40,8 +40,8 @@ import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.FaceViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -171,7 +171,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		jLabel1.setBounds(10, 20, 22, 25);
 		
 		fontComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[]{"Arial", "Monospaced", "SansSerif", "Time"}));
-		fontComboBox.setSelectedItem(this.state.getFaceViewState().getTextFont());
+		fontComboBox.setSelectedItem(this.state.getFaceVisualizable().getLabelFontType());
 		fontComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelPanel.add(fontComboBox);
 		fontComboBox.setBounds(50, 20, 140, 25);
@@ -182,7 +182,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		jLabel2.setBounds(210, 20, 80, 25);
 		
 		fontSizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[]{"2", "4", "6", "8", "10", "12", "16", "18"}));
-		fontSizeComboBox.setSelectedItem(this.state.getFaceViewState().getTextSize() + "");
+		fontSizeComboBox.setSelectedItem(this.state.getFaceVisualizable().getLabelSize() + "");
 		fontSizeComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		fontSizeComboBox.setEditable(true);
 		labelPanel.add(fontSizeComboBox);
@@ -229,22 +229,22 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		labelPanel.add(boldRadioButton);
 		boldRadioButton.setBounds(120, 60, 50, 20);
 		
-		if(this.state.getFaceViewState().getTextStyle() == 0){
+		if(this.state.getFaceVisualizable().getLabelStyle() == 0){
 			plainRadioButton.setSelected(true);
 			boldRadioButton.setSelected(false);
 			italicRadioButton.setSelected(false);
 		}
-		if(this.state.getFaceViewState().getTextStyle() == 1){
+		if(this.state.getFaceVisualizable().getLabelStyle() == 1){
 			plainRadioButton.setSelected(false);
 			boldRadioButton.setSelected(true);
 			italicRadioButton.setSelected(false);
 		}
-		if(this.state.getFaceViewState().getTextStyle() == 2){
+		if(this.state.getFaceVisualizable().getLabelStyle() == 2){
 			plainRadioButton.setSelected(true);
 			boldRadioButton.setSelected(false);
 			italicRadioButton.setSelected(true);
 		}
-		if(this.state.getFaceViewState().getTextStyle() == 3){
+		if(this.state.getFaceVisualizable().getLabelStyle() == 3){
 			plainRadioButton.setSelected(false);
 			boldRadioButton.setSelected(true);
 			italicRadioButton.setSelected(true);
@@ -254,7 +254,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		labelOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelOnCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		labelOnCheckBox.setMargin(new Insets(0, 0, 0, 0));
-		labelOnCheckBox.setSelected(this.state.getFaceViewState().isLabelOn());
+		labelOnCheckBox.setSelected(this.state.getFaceVisualizable().isLabelOn());
 		labelOnCheckBox.addActionListener(new ActionListener(){
 			
 			public void actionPerformed(ActionEvent e){
@@ -272,7 +272,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		labelOffCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelOffCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		labelOffCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		labelOffCheckBox.setSelected(!this.state.getFaceViewState().isLabelOn());
+		labelOffCheckBox.setSelected(!this.state.getFaceVisualizable().isLabelOn());
 		labelOffCheckBox.addActionListener(new ActionListener(){
 			
 			public void actionPerformed(ActionEvent e){
@@ -288,7 +288,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		
 		labelColorTextField.setText("");
 		labelColorTextField.setEditable(false);
-		labelColorTextField.setBackground(this.state.getFaceViewState().getLabelColor());
+		labelColorTextField.setBackground(this.state.getFaceVisualizable().getLabelColor());
 		labelPanel.add(labelColorTextField);
 		labelColorTextField.setBounds(250, 90, 80, 25);
 		
@@ -322,7 +322,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		
 		fillTypeFaceComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[]{"NONE", "Transparent", "Opaque"}));
 		fillTypeFaceComboBox.setFont(new Font("Arial", 0, 11));
-		fillTypeFaceComboBox.setSelectedItem(this.state.getFaceViewState().getFillType());
+		fillTypeFaceComboBox.setSelectedItem(this.state.getFaceVisualizable().getFillType());
 		faceSettingsPanel.add(fillTypeFaceComboBox);
 		fillTypeFaceComboBox.addActionListener(new ActionListener(){
 			
@@ -341,7 +341,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		faceSettingsPanel.add(jLabel5);
 		jLabel5.setBounds(195, 20, 50, 25);
 		
-		intensityFillFaceTextField.setText(this.state.getFaceViewState().getIntensity() + "");
+		intensityFillFaceTextField.setText(this.state.getFaceVisualizable().getIntensity() + "");
 		if(fillTypeFaceComboBox.getSelectedItem() == "Transparent"){
 			intensityFillFaceTextField.setEnabled(true);
 		}else{
@@ -358,7 +358,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		
 		faceColorTextField.setText("");
 		faceColorTextField.setEditable(false);
-		faceColorTextField.setBackground(this.state.getFaceViewState().getFillColor());
+		faceColorTextField.setBackground(this.state.getFaceVisualizable().getColor());
 		faceColorChooseButton.setFont(new Font("Arial", 0, 11));
 		faceSettingsPanel.add(faceColorTextField);
 		faceColorTextField.setBounds(250, 60, 80, 25);
@@ -387,7 +387,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		jLabel6.setBounds(10, 20, 50, 25);
 		
 		fillTypeStateFaceComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[]{"NONE", "Transparent", "Opaque"}));
-		fillTypeStateFaceComboBox.setSelectedItem(this.state.getFaceViewState().getFillStateType());
+		fillTypeStateFaceComboBox.setSelectedItem(this.state.getFaceVisualizable().getFillStateType());
 		fillTypeStateFaceComboBox.setFont(new Font("Arial", 0, 11));
 		stateFacePanel.add(fillTypeStateFaceComboBox);
 		fillTypeStateFaceComboBox.addActionListener(new ActionListener(){
@@ -412,7 +412,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		stateFacePanel.add(jLabel7);
 		jLabel7.setBounds(110, 60, 60, 25);
 		
-		intensityFillStateFaceTextField.setText(this.state.getFaceViewState().getIntensityState() + "");
+		intensityFillStateFaceTextField.setText(this.state.getFaceVisualizable().getIntensity() + "");
 		if(fillTypeStateFaceComboBox.getSelectedItem() == "Transparent"){
 			intensityFillStateFaceTextField.setEnabled(true);
 		}else{
@@ -435,7 +435,7 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		
 		faceStateColorTextField.setText("");
 		faceStateColorTextField.setEditable(false);
-		faceStateColorTextField.setBackground(this.state.getFaceViewState().getFillStateColor());
+		faceStateColorTextField.setBackground(this.state.getFaceVisualizable().getStateColor());
 		faceStateColorTextField.setFont(new Font("Arial", 0, 11));
 		stateFacePanel.add(faceStateColorTextField);
 		faceStateColorTextField.setBounds(250, 60, 80, 25);
@@ -526,27 +526,27 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 		if(modifyAllCheckBox.isSelected()){
 			for(int i = 0;i < this.intFrame.getOwner().getDesktop().getAllFrames().length;i++){
 				if(this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof InternalInterfacePostp){
-					FaceViewState faceState = ((PostpViewState)((InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getViewState()).getFaceViewState();
-					faceState.setTextFont((String)this.fontComboBox.getSelectedItem());
-					faceState.setTextSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
+					FaceVisualizable faceState = ((PostpViewState)((InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getViewState()).getFaceVisualizable();
+					faceState.setLabelFontType((String)this.fontComboBox.getSelectedItem());
+					faceState.setLabelSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 					if(plainRadioButton.isSelected()){
-						faceState.setTextStyle((byte)(Font.PLAIN));
+						faceState.setLabelStyle((byte)(Font.PLAIN));
 					}
 					if(boldRadioButton.isSelected()){
-						faceState.setTextStyle((byte)(Font.BOLD));
+						faceState.setLabelStyle((byte)(Font.BOLD));
 					}
 					if(italicRadioButton.isSelected()){
-						faceState.setTextStyle((byte)(Font.ITALIC));
+						faceState.setLabelStyle((byte)(Font.ITALIC));
 					}
 					if(boldRadioButton.isSelected() && italicRadioButton.isSelected()){
-						faceState.setTextStyle((byte)(Font.BOLD + Font.ITALIC));
+						faceState.setLabelStyle((byte)(Font.BOLD + Font.ITALIC));
 					}
 					faceState.setLabelColor(this.labelColorTextField.getBackground());
 					faceState.setLabelOn(this.labelOnCheckBox.isSelected());
 					faceState.setLabelOn(!this.labelOffCheckBox.isSelected());
 					
 					faceState.setFillType((String)this.fillTypeFaceComboBox.getSelectedItem());
-					faceState.setFillColor(this.faceColorTextField.getBackground());
+					faceState.setColor(this.faceColorTextField.getBackground());
 					float aux = Float.parseFloat(intensityFillFaceTextField.getText());
 					if(aux > 1.0f){
 						aux = 1.0f;
@@ -555,41 +555,41 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 					}
 					faceState.setIntensity(aux);
 					faceState.setFillStateType((String)this.fillTypeStateFaceComboBox.getSelectedItem());
-					faceState.setFillStateColor(this.faceStateColorTextField.getBackground());
+					faceState.setStateColor(this.faceStateColorTextField.getBackground());
 					aux = Float.parseFloat(intensityFillStateFaceTextField.getText());
 					if(aux > 1.0f){
 						aux = 1.0f;
 					}else if(aux < 0){
 						aux = 0f;
 					}
-					faceState.setIntensityState(aux);
+					faceState.setIntensity(aux);
 					
 					((InternalInterfacePostp)this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getDrawingArea().repaint();
 				}
 			}
 			
 		}else if(modifySelectedCheckBox.isSelected()){
-			FaceViewState faceState = ((PostpViewState)this.intFrame.getView().getViewState()).getFaceViewState();
-			faceState.setTextFont((String)this.fontComboBox.getSelectedItem());
-			faceState.setTextSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
+			FaceVisualizable faceState = ((PostpViewState)this.intFrame.getView().getViewState()).getFaceVisualizable();
+			faceState.setLabelFontType((String)this.fontComboBox.getSelectedItem());
+			faceState.setLabelSize(Integer.parseInt((String)this.fontSizeComboBox.getSelectedItem()));
 			if(plainRadioButton.isSelected()){
-				faceState.setTextStyle((byte)(Font.PLAIN));
+				faceState.setLabelStyle((byte)(Font.PLAIN));
 			}
 			if(boldRadioButton.isSelected()){
-				faceState.setTextStyle((byte)(Font.BOLD));
+				faceState.setLabelStyle((byte)(Font.BOLD));
 			}
 			if(italicRadioButton.isSelected()){
-				faceState.setTextStyle((byte)(Font.ITALIC));
+				faceState.setLabelStyle((byte)(Font.ITALIC));
 			}
 			if(boldRadioButton.isSelected() && italicRadioButton.isSelected()){
-				faceState.setTextStyle((byte)(Font.BOLD + Font.ITALIC));
+				faceState.setLabelStyle((byte)(Font.BOLD + Font.ITALIC));
 			}
 			faceState.setLabelColor(this.labelColorTextField.getBackground());
 			faceState.setLabelOn(this.labelOnCheckBox.isSelected());
 			faceState.setLabelOn(!this.labelOffCheckBox.isSelected());
 			
 			faceState.setFillType((String)this.fillTypeFaceComboBox.getSelectedItem());
-			faceState.setFillColor(this.faceColorTextField.getBackground());
+			faceState.setColor(this.faceColorTextField.getBackground());
 			float aux = Float.parseFloat(intensityFillFaceTextField.getText());
 			if(aux > 1.0f){
 				aux = 1.0f;
@@ -598,14 +598,14 @@ public class FaceSettingsDialog extends javax.swing.JDialog{
 			}
 			faceState.setIntensity(aux);
 			faceState.setFillStateType((String)this.fillTypeStateFaceComboBox.getSelectedItem());
-			faceState.setFillStateColor(this.faceStateColorTextField.getBackground());
+			faceState.setStateColor(this.faceStateColorTextField.getBackground());
 			aux = Float.parseFloat(intensityFillStateFaceTextField.getText());
 			if(aux > 1.0f){
 				aux = 1.0f;
 			}else if(aux < 0){
 				aux = 0f;
 			}
-			faceState.setIntensityState(aux);
+			faceState.setIntensity(aux);
 			
 			this.intFrame.repaint();
 			this.intFrame.getView().getDrawingArea().repaint();
