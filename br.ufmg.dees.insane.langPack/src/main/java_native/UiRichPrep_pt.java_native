@@ -119,6 +119,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Menu Node
 		{"uiFem_Node", "Nó"},
+		{"uiFem_NodeAtt", "Atributos dos nós..."},
 		{"uiFem_Restraints", "Restrições..."},
 		{"uiFem_PreDisplac", "Deslocamentos pré-definidos..."},
 		{"uiFem_Spring", "Molas..."},
@@ -263,6 +264,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnClose", "Fechar"},
 		{"btnExample", "Exemplo"},
 		{"btnChangeColor", "Alterar..."},
+		{"btnNew", "Novo(a)..."},
+		{"btnModify", "Modificar..."},
+		{"btnRemove", "Remover..."},
+		{"btnAdd", "Adicionar..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometria"},
@@ -482,13 +487,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Analisys Model Dialog
-		{"dlgAnalysis_msg1", "Modelo de Análise Global"},
-		{"dlgAnalysis_Beam", "Viga"},
-		{"dlgAnalysis_PlaneFrame", "Pórtico Plano"},
-		{"dlgAnalysis_PlaneTruss", "Treliça Plana"},
-		{"dlgAnalysis_Grid", "Grelha"},
-		{"dlgAnalysis_SpaceFrame", "Pórtico Espacial"},
-		{"dlgAnalysis_SpaceTruss", "Treliça Espacial"},
+		{"dlgAnalysis_msg0", "Modelo de Análise Global"},
+		{"dlgAnalysis_msg1", "Viga"},
+		{"dlgAnalysis_msg2", "Pórtico Plano"},
+		{"dlgAnalysis_msg3", "Treliça Plana"},
+		{"dlgAnalysis_msg4", "Grelha"},
+		{"dlgAnalysis_msg5", "Pórtico Espacial"},
+		{"dlgAnalysis_msg6", "Treliça Espacial"},
 		
 		
 		// Vertex, Edge, Face Dialog
@@ -510,6 +515,42 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgVEF_msg15", "Cor das Arestas / Barras"},
 		{"dlgVEF_msg16", "Cor das Faces / Elementos"},
 		{"dlgVEF_msg17", "Algum tamanho de fonte não é válido. Verifique."},
+		
+		// Node Attributes Dialog
+		{"dlgNodeAttr_msg0", "Atributos dos Nós"},
+		{"dlgNodeAttr_msg1", "Restrições"},
+		{"dlgNodeAttr_msg2", "Ângulo"},
+		{"dlgNodeAttr_msg3", "Mola"},
+		{"dlgNodeAttr_msg4", "Desloc Prescritos"},
+		{"dlgNodeAttr_msg5", "Massa"},
+		{"dlgNodeAttr_msg6", "Amortecimento"},
+		
+		
+		// Cross Section Dialog
+		{"dlgCrossSec_msg0", "Seção Transversal"},
+		{"dlgCrossSec_msg1", "Lista de Seções"},
+		{"dlgCrossSec_msg2", "Propriedades"},
+		{"dlgCrossSec_msg3", "Opções"},
+		{"dlgCrossSec_msg4", "Nome"},
+		{"dlgCrossSec_msg5", "Seção "},
+		{"dlgCrossSec_msg6", "Remover a seção:  "},
+		{"dlgCrossSec_msg7", "Nova seção"},
+		{"dlgCrossSec_msg8", "Já existe uma seção com este nome."},
+		
+		
+		// Material Dialog
+		{"dlgMaterial_msg0", "Material"},
+		{"dlgMaterial_msg1", "Meio material"},
+		{"dlgMaterial_msg2", "Incluído no modelo"},
+		{"dlgMaterial_msg3", "Propriedades"},
+		{"dlgMaterial_msg4", "Opções"},
+		{"dlgMaterial_msg5", "Descrição"},
+		{"dlgMaterial_msg6", "Valor"},
+		{"dlgMaterial_msg7", "Remover o material:  "},
+		{"dlgMaterial_msg8", "Novo material"},
+		{"dlgMaterial_msg9", "Nome"},
+		{"dlgCrossSec_msg10", "Já existe um material com este nome."},
+
 		
 		
 //------------------------------------------------------------------------------

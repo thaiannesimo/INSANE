@@ -28,7 +28,7 @@ public class TableNosDialog extends DesktopSimpleDialog {
     	
         // makes the table
         JTable table = new JTable(new TableNode());
-        table.setRowHeight(20);
+        table.setRowHeight(25);
         table.setColumnSelectionAllowed(true);
         table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         for (int i=0; i<20; i++)
@@ -53,8 +53,16 @@ public class TableNosDialog extends DesktopSimpleDialog {
     	this.setSize(340, 320);
         this.setLocationRelativeTo(parent);
         this.setVisible(true);  
-        this.setResizable(false);
+        this.setResizable(false);  
     }
+    
+    
+    public static void main(String[] args)
+    {
+    	new TableNosDialog(null);
+    }
+    
+    
     
 //	****************************************************************************  
     
@@ -62,7 +70,7 @@ public class TableNosDialog extends DesktopSimpleDialog {
 	   
 	   	private static final long serialVersionUID = 1L;
 
-		private String[] columnNames = {"N�"," X "," Y "," Z "};
+		private String[] columnNames = {"No"," X "," Y "," Z "};
         
         private Object[][] linesName = new Object[20][4];
 

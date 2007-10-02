@@ -188,7 +188,6 @@ public class VertexComposer implements Composable{
 
 	@Override
 	public boolean contains(IPoint3d arg0) {
-		// TODO Auto-generated method stub
 		return false;
 	}
 

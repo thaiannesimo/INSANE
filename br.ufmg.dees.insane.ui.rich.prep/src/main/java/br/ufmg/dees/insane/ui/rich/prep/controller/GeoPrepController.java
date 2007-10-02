@@ -214,7 +214,7 @@ public class GeoPrepController extends Controller {
 
         //----------------------------------------------------------------------
         //Draw the Lines
-        g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        //g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         Edge edge;
         LineDraw drawLine;
         ListIterator<Draw> lns = linesDrawList.listIterator();
@@ -223,7 +223,7 @@ public class GeoPrepController extends Controller {
             drawLine = (LineDraw)lns.next();
             obj = drawLine.getRepresents();
             edge = (Edge)obj;
-            g.setColor(this.state.getEdgeViewState().getLineColor());
+            //g.setColor(this.state.getEdgeViewState().getLineColor());
             drawLine.draw(g);
             if (this.state.getEdgeViewState().isLabelOn())
             {
@@ -559,7 +559,11 @@ public class GeoPrepController extends Controller {
                     ctrlptDrawList.add(new MarkDraw (pc,"",size,(byte)1,type,arcCurve.getCenter()));			  }
                 else
                 {
-                    linesDrawList.add(new LineDraw(edge.getVStart().getCoords(),edge.getVEnd().getCoords(),this.view,edge));  
+                	LineDraw lnDraw = new LineDraw(edge.getVStart().getCoords(),edge.getVEnd().getCoords(),this.view,edge);
+                	lnDraw.setColor(this.state.getEdgeViewState().getLineColor());
+                	lnDraw.setWidth(1f);
+                    linesDrawList.add(lnDraw);
+                    
                 }  
             }
         }

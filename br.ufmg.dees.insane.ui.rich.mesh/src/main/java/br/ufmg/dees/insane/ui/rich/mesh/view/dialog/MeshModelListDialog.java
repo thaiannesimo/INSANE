@@ -157,7 +157,6 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
     	panelModelList.setFixedCellHeight(20);
     	panelModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     	panelModelList.setAutoscrolls(true);
-    	panelModelList.setAutoscrolls(true);
         panelModelList.addListSelectionListener(
                new ListSelectionListener() {
             	   public void valueChanged(ListSelectionEvent e) {

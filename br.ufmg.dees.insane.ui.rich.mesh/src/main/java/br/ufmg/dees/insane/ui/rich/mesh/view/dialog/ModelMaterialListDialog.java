@@ -1,0 +1,667 @@
+package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.ResourceBundle;
+
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import javax.swing.table.AbstractTableModel;
+import javax.swing.table.TableColumn;
+import javax.swing.table.TableModel;
+
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
+import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
+import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
+import br.ufmg.dees.insane.materialMedia.material.VonMises;
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+
+/** This class represents a dialog to set a material in a FEM Model.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 01/10/2007
+ * @version 01/10/2007
+ */
+public class ModelMaterialListDialog extends JDialog implements ActionListener {    
+	
+	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
+    public static final int CANCEL_OPTION = 1;
+    private JButton Btn_Close;
+    private JButton btn_Add, btn_Remove, btn_Modify, btn_Apply;
+    
+    private JPanel propertiesPanel;
+    
+    private JList listPanel;
+    private JTable tableMat;
+    private InternalInterfaceMesh intFrame;
+    private InsaneInterface frame;
+    private int w;
+    private Container container;
+	private NumberFormat nf;
+    private ResourceBundle bundle;
+	private FemModel femModel;
+
+	private int newMatIndex;
+		
+	private String[] columnName;
+    private Object[][] tabLines;
+    
+    private JComboBox cmb_matMedia;
+        
+//	****************************************************************************  	
+    
+    public ModelMaterialListDialog(InternalInterfaceMesh parent)
+	{
+    	this.intFrame = parent;
+    	this.frame = (InsaneInterface)intFrame.getOwner();
+    	this.femModel = intFrame.getController().getMeshModel().getFemModel();
+    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	this.w = 500;
+  		columnName  = new String[2]; 
+  		columnName[0] = bundle.getString("dlgMaterial_msg5");
+  		columnName[1] = bundle.getString("dlgMaterial_msg6");
+    	init();
+    	this.setTitle(bundle.getString("dlgMaterial_msg0"));
+    	this.setDimensionComponent(this, new Dimension(w,405)); 
+        this.setLocationRelativeTo(frame); 
+        this.setResizable(false);
+        this.setModal(true);
+        this.validate();
+        this.setVisible(true);
+	}
+    
+//	****************************************************************************     
+    
+    /** Initializes the components of the dialog. */
+    public void init()
+    {    	
+        nf = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+  		nf.setMaximumFractionDigits(3);
+  		nf.setMinimumFractionDigits(3);
+
+    	//......................................................................
+        
+        container = getContentPane();
+        container.add(BorderLayout.NORTH,  getMaterialPanel());
+        container.add(BorderLayout.SOUTH,  getButtonsPanel());
+	} 
+
+//  ****************************************************************************  
+    
+    /** Return the tab Restraints. */
+    private JPanel getMaterialPanel()
+    {
+        JPanel sectionPanel = new JPanel();
+	    this.setDimensionComponent(sectionPanel, new Dimension(w,270));
+	    sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
+        sectionPanel.add(getMaterialListPanel());
+        sectionPanel.add(getPropertiesPanel());
+
+    	return sectionPanel;
+    }    
+    
+//  ****************************************************************************
+    
+    private JPanel getMaterialListPanel()
+    {
+    	Dimension dimMaterialPanel = new Dimension(200, 270);
+    	
+    	Dimension dimPanelCombo    = new Dimension(200, 60);
+    	Dimension dimComboBox      = new Dimension(180, 25);
+    	
+    	Dimension dimPanelList     = new Dimension(200, 210);
+    	Dimension dimScrollPanel   = new Dimension(180, 170);
+
+    	// ---------------------------------------------------------------------
+    	
+    	JPanel panel1 = new JPanel();
+    	panel1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg1")));
+    	panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0 , 5));
+  		this.setDimensionComponent(panel1, dimPanelCombo);
+  		
+  		// ComboBox
+  		cmb_matMedia = new JComboBox();
+    	cmb_matMedia.addItem("LinearElasticIsotropic");
+    	cmb_matMedia.addItem("PolarLinearElasticIsotropic");
+    	cmb_matMedia.addItem("LinearElasticOrthotropic"); 
+    	cmb_matMedia.addItem("LinearPlasticIsotropic");		
+    	cmb_matMedia.addItem("BilinearPlasticIsotropic");
+    	cmb_matMedia.addItem("ConcreteNB1");
+    	cmb_matMedia.addItem("ConcreteEC2");
+    	cmb_matMedia.addItem("ConcreteCarreira");
+    	cmb_matMedia.addItem("ConcreteIzzudin2002");
+    	cmb_matMedia.addItem("ConcreteSun1993");
+    	cmb_matMedia.addItem("VonMises");
+    	cmb_matMedia.addItem("PolarVonMises");
+    	cmb_matMedia.setPreferredSize(dimComboBox);
+    	cmb_matMedia.setSelectedIndex(0);
+  		
+  		panel1.add(cmb_matMedia);
+    	
+  		//----------------------------------------------------------------------
+    	
+    	JPanel panel2 = new JPanel();
+    	panel2.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg2")));
+    	panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0 , 5));
+  		this.setDimensionComponent(panel2, dimPanelList);
+
+    	listPanel = new JList(updatesMaterialNames());
+    	listPanel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    	listPanel.setSelectedIndex(0);
+    	listPanel.setVisibleRowCount(10);
+    	listPanel.setFixedCellHeight(20);
+    	listPanel.setAutoscrolls(true);
+    	listPanel.addListSelectionListener(
+                new ListSelectionListener() {
+             	   public void valueChanged(ListSelectionEvent e) {
+
+ 						if(listPanel.getSelectedValues().length!=0)
+ 					    {
+ 							btn_Apply.setEnabled(false);
+ 						    btn_Add.setEnabled(true);
+ 						    btn_Remove.setEnabled(true);
+ 						    btn_Modify.setEnabled(true);
+ 							
+ 							int i = listPanel.getSelectedIndex();
+ 							
+ 							ArrayList<Material> matList = femModel.getMaterialsList();
+ 							Material mat = matList.get(i);
+ 							updateMatPropertiesPanel(mat);
+ 						}
+ 					}
+ 				});
+  		
+  		JScrollPane scrollPanel = new JScrollPane(listPanel);
+  		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+  		
+  		panel2.add(scrollPanel);
+  		
+  		//----------------------------------------------------------------------
+  		
+  		JPanel materialPanel = new JPanel();
+    	materialPanel.setLayout(new BoxLayout(materialPanel, BoxLayout.Y_AXIS));
+  		this.setDimensionComponent(materialPanel, dimMaterialPanel);
+  		
+  		materialPanel.add(panel1);
+  		materialPanel.add(panel2);
+    	
+  		return materialPanel;
+    }
+        
+//  ****************************************************************************
+    
+    private JPanel getPropertiesPanel()
+    {
+    	Dimension dimPanelC2     = new Dimension(290, 270);
+    	Dimension dimScrollPanel = new Dimension(270, 245);
+    	Dimension dimTable       = new Dimension(260, 245);
+    	
+    	propertiesPanel = new JPanel();
+    	propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
+    	propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
+  		this.setDimensionComponent(propertiesPanel, dimPanelC2);
+  	
+				
+		//----------------------------------------------------------------------
+
+  	    tabLines = new Object[11][2];
+  	    
+  	    TableModel tblModel = new TableMaterial(tabLines, columnName);
+  		
+  	    tableMat = new JTable(tblModel);
+  		tableMat.setVisible(true);
+  		tableMat.setRowHeight(20);
+  		tableMat.setAutoCreateColumnsFromModel(true);
+  		tableMat.setShowGrid(true);
+  		tableMat.setColumnSelectionAllowed(true);
+  		tableMat.setRowSelectionAllowed(true);
+  		tableMat.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+  		
+  		this.setDimensionComponent(tableMat, dimTable);
+
+  		JScrollPane scrollPanel = new JScrollPane(tableMat);
+  		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+        
+        propertiesPanel.add(scrollPanel);
+        
+		ArrayList<Material> matList = femModel.getMaterialsList();
+		if (!matList.isEmpty())
+		{
+			Material mat = matList.get(0);
+			this.updateMatPropertiesPanel(mat);
+		}
+
+  		return propertiesPanel;
+    }   
+        
+
+//  ****************************************************************************    
+    
+    private JPanel getButtonsPanel()
+    {
+        JPanel panelButtons = new JPanel();
+        panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
+        this.setDimensionComponent(panelButtons, new Dimension(w,100));
+  
+        //----------------------------------------------------------------------
+    	Dimension dimButtons  = new Dimension(100, 25);
+
+    	btn_Add = new JButton(bundle.getString("btnAdd"));
+        this.setDimensionComponent(btn_Add, dimButtons);
+        btn_Add.addActionListener(this);
+        
+    	btn_Remove = new JButton(bundle.getString("btnRemove"));
+        this.setDimensionComponent(btn_Remove, dimButtons);
+        btn_Remove.addActionListener(this);
+        
+    	btn_Modify = new JButton(bundle.getString("btnModify"));
+        this.setDimensionComponent(btn_Modify, dimButtons);
+        btn_Modify.addActionListener(this);
+        
+    	JPanel panelButtons1 = new JPanel();
+    	panelButtons1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg4")));
+    	panelButtons1.setLayout(new FlowLayout(FlowLayout.CENTER, 15 , 0));
+	    this.setDimensionComponent(panelButtons1, new Dimension(w, 60));
+	    
+    	btn_Apply = new JButton(bundle.getString("btnApply"));
+        this.setDimensionComponent(btn_Apply, dimButtons);
+        btn_Apply.addActionListener(this);
+        getRootPane().setDefaultButton(btn_Apply);
+        
+	    panelButtons1.add(btn_Add);
+	    panelButtons1.add(btn_Remove);
+	    panelButtons1.add(btn_Modify);
+	    panelButtons1.add(btn_Apply);
+	    
+	    btn_Apply.setEnabled(false);
+	    btn_Add.setEnabled(true);
+	    btn_Remove.setEnabled(true);
+	    btn_Modify.setEnabled(true);
+	    
+    	//----------------------------------------------------------------------
+
+        Btn_Close = new JButton(bundle.getString("btnClose"));
+        this.setDimensionComponent(Btn_Close, dimButtons);
+        Btn_Close.addActionListener(this);
+        getRootPane().setDefaultButton(Btn_Close);
+    	        
+        JPanel panelButtons2 = new JPanel();
+	    this.setDimensionComponent(panelButtons2, new Dimension(w, 35));
+        panelButtons2.setLayout(new FlowLayout(FlowLayout.CENTER, 15 , 5));
+
+        panelButtons2.add(Btn_Close);
+        
+        //----------------------------------------------------------------------
+        
+        panelButtons.add(panelButtons1);
+        panelButtons.add(panelButtons2);
+        
+    	return panelButtons;
+    }  
+    
+//  ****************************************************************************  
+    
+    /** Updates the material names. */
+    private String[] updatesMaterialNames()
+    {    	      	
+    	ArrayList<Material> materialList = femModel.getMaterialsList();
+           
+    	int nMat = materialList.size();
+    	String[] materialNames = new String[nMat];
+
+    	for(int i=0; i<nMat; i++)
+    	{ 
+    		materialNames[i] = materialList.get(i).getLabel();
+    	}
+           
+         return materialNames;
+   }    
+    
+//  ****************************************************************************  
+    
+    /** Updates the names CrossSections. */
+    private void updateMatPropertiesPanel(Material mat)
+    {    	    
+    	HashMap<String, Double> matValues = mat.getMaterialValues();
+
+        ArrayList<String> keys = new ArrayList<String>();
+        
+//        String[] chaves = (String[])matValues.keySet().toArray();
+//    	
+//        for (int i=0; i<chaves.length; i++)
+//    	{
+//        	keys.add(chaves[i]);
+//        	System.out.println("Adding key: " + chaves[i]);
+//    	}
+        
+        
+        //System.out.println("--------------------------------------------------");
+        Iterator<String> itr = matValues.keySet().iterator();
+        while(itr.hasNext())
+        {
+        	String st = itr.next();
+            keys.add(st);
+            //System.out.println("Adding key: " + st);
+        }
+    	
+    	tabLines = new Object[keys.size()][2];
+    	
+    	TableModel tblModel = new TableMaterial(tabLines, columnName);
+    	tableMat.setModel(tblModel);
+    	
+    	for (int i=0; i<keys.size(); i++)
+    	{
+            tableMat.setValueAt(keys.get(i), i, 0);
+            tableMat.setValueAt(matValues.get(keys.get(i)), i, 1);
+    	}
+    	
+		tableMat.setEnabled(false);
+		tableMat.setBackground(new Color(255,255,204));
+        TableColumn column0 = tableMat.getColumnModel().getColumn(0);
+        TableColumn column1 = tableMat.getColumnModel().getColumn(1);
+        
+        column0.setPreferredWidth(140);
+        column1.setPreferredWidth(30);
+    	tableMat.repaint();
+    }    
+    
+//	****************************************************************************
+    
+    /** Adds a new material media to a FEM Model*/
+    private void addMaterial()
+    {
+//    	ArrayList<Material> matList = femModel.getMaterialsList();
+//    	
+//    	ArrayList<String> labelList = new ArrayList<String>();
+//    	for (int i=0; i<matList.size(); i++)
+//    	{
+//    		labelList.add(matList.get(i).getLabel());
+//    	}
+    		
+    	String matMedia = (String)cmb_matMedia.getSelectedItem();
+    	//MaterialNameDialog dlg = new MaterialNameDialog(frame, this, labelList, matMedia);
+
+    	Material mat = null;
+
+    	if (matMedia.equals("LinearElasticIsotropic"))
+    	{
+    		// ( elast, shearmod, ni, shearfactor, thermalcoeff )
+    		mat = new LinearElasticIsotropic(0, 0, 0.2, 0, 0);
+    		femModel.getMaterialsList().add(mat);
+    	}    	
+    	else if (matMedia.equals("PolarLinearElasticIsotropic"))
+    	{
+    		// elast, shearmod, ni, thermalcoeff, alpha, eta, lf, lt
+    		mat = new PolarLinearElasticIsotropic(0, 0, 0.2, 0, 0, 0, 0, 0);
+    		femModel.getMaterialsList().add(mat);
+    	}
+    	else if (matMedia.equals("LinearElasticOrthotropic")) 
+    	{
+    		//( E1, E2, E3, nu12, nu13, nu23, G12, G13, G23, thermalcoeff, shearfactor ) 
+    		mat = new LinearElasticOrthotropic(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    		femModel.getMaterialsList().add(mat);
+    	}
+    	else if (matMedia.equals("LinearPlasticIsotropic"))
+    	{
+    		mat = new LinearPlasticIsotropic();
+    		femModel.getMaterialsList().add(mat);
+    	}
+    	else if (matMedia.equals("BilinearPlasticIsotropic"))
+    	{
+    		mat = new BilinearPlasticIsotropic();
+    		femModel.getMaterialsList().add(mat);
+    	}
+    	else if (matMedia.equals("ConcreteNB1"))
+    	{
+    		mat = new ConcreteNB1();
+    		femModel.getMaterialsList().add(mat);
+    	}
+    	else if (matMedia.equals("ConcreteEC2"))
+    	{
+    		mat = new ConcreteEC2();
+    		femModel.getMaterialsList().add(mat);
+    	}
+    	else if (matMedia.equals("ConcreteCarreira"))
+    	{
+    		mat = new ConcreteCarreira();
+    		femModel.getMaterialsList().add(mat);
+    	}
+    	else if (matMedia.equals("ConcreteIzzudin2002"))
+    	{
+    		mat = new ConcreteIzzudin2002();
+    		femModel.getMaterialsList().add(mat);
+    	}
+    	else if (matMedia.equals("ConcreteSun1993"))
+    	{
+    		mat = new ConcreteSun1993();
+    		femModel.getMaterialsList().add(mat);
+    	}
+    	else if (matMedia.equals("VonMises"))
+    	{
+    		mat = new VonMises();
+    		femModel.getMaterialsList().add(mat);
+    	}
+    	else if (matMedia.equals("PolarVonMises"))
+    	{
+    		mat = new PolarVonMises();
+    		femModel.getMaterialsList().add(mat);
+    	}
+
+    	listPanel.setListData(this.updatesMaterialNames());
+    	listPanel.repaint();
+    	listPanel.setSelectedValue(matMedia, true);
+    	newMatIndex = listPanel.getSelectedIndex();
+
+    	btn_Apply.setEnabled(true);
+    	btn_Add.setEnabled(false);
+    	btn_Remove.setEnabled(false);
+    	btn_Modify.setEnabled(false);
+
+    }
+    
+//	****************************************************************************
+    
+    /** Removes a cross section from a FEM Model*/
+    private void removeMaterial()
+    {
+		if(listPanel.getSelectedValues().length != 0)
+		{
+			int i = listPanel.getSelectedIndex();
+			String matName = femModel.getMaterialsList().get(i).getLabel();
+			
+			int value;
+			value = JOptionPane.showConfirmDialog(this,
+				bundle.getString("dlgMaterial_msg7") + matName,
+				bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+			if (value == JOptionPane.YES_OPTION)
+			{
+				femModel.getMaterialsList().remove(i);
+				listPanel.setListData(this.updatesMaterialNames());
+				listPanel.repaint();
+				listPanel.setSelectedIndex(0);
+			}
+		}
+		if(listPanel.getSelectedValues().length == 0)
+		{
+	    	tabLines = new Object[11][2];
+	    	TableModel tblModel = new TableMaterial(tabLines, columnName);
+	    	tableMat.setModel(tblModel);
+	    	tableMat.repaint();
+		}
+    }
+    
+//	****************************************************************************
+    
+    /** Modifies a cross section from a FEM Model*/
+    private void modifyMaterial()
+    {
+		if(listPanel.getSelectedValues().length != 0)
+		{
+			newMatIndex = listPanel.getSelectedIndex();
+			
+	    	tableMat.setEnabled(true);
+	    	tableMat.setBackground(Color.WHITE);
+		    btn_Apply.setEnabled(true);
+		    btn_Add.setEnabled(false);
+		    btn_Remove.setEnabled(false);
+		    btn_Modify.setEnabled(false);
+		}
+
+    }
+     
+//  ****************************************************************************
+    	
+    /** Sets the dimensions for the components. */
+    private void setDimensionComponent(Component comp, Dimension dim)
+    {
+    	comp.setSize(dim);
+    	comp.setPreferredSize(dim);
+    	comp.setMinimumSize(dim);
+    	comp.setMaximumSize(dim);
+    }       
+    	
+//  ****************************************************************************
+
+    /** The actionPerformed method. */
+    public void actionPerformed(ActionEvent e) {
+
+    	if (e.getSource() == btn_Apply)
+    	{
+    		try {
+//    			ArrayList<Material> materialList = femModel.getMaterialsList();
+//   			Material mat = materialList.get(this.newMatIndex);
+    			
+//    	    	if (mat instanceof LinearElasticIsotropic)
+//    	    	{
+//    	    		mat.setMaterialValues(Material.ELASTICITY, (Double)tableMat.getValueAt(5, 1));
+//    	    		mat.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
+//    	    		mat.setMaterialValues(Material.POISSON, ni);
+//    	    		mat.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
+//    	    		mat.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
+//    	    	}
+    	    	
+    			tableMat.setEnabled(false);
+    			tableMat.setBackground(new Color(255,255,204));
+    			
+			    btn_Apply.setEnabled(false);
+			    btn_Add.setEnabled(true);
+			    btn_Remove.setEnabled(true);
+			    btn_Modify.setEnabled(true);
+			    
+        		this.setVisible(true);
+    		} 
+    		catch (Exception ex) 
+    		{
+    			Toolkit.getDefaultToolkit().beep();
+    			String msg = bundle.getString("dlgAlertMsg2");
+    			JOptionPane.showMessageDialog(this, msg,
+    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+    			this.setVisible(true);
+    		}
+    	}
+    	else if (e.getSource() == btn_Add)    { this.addMaterial(); }
+    	else if (e.getSource() == btn_Remove) { this.removeMaterial(); }
+    	else if (e.getSource() == btn_Modify) { this.modifyMaterial(); }
+    	else { this.setVisible(false); }  
+    } 
+    
+    
+//	****************************************************************************  
+    
+private class TableMaterial extends AbstractTableModel {
+ 	   
+ 	private static final long serialVersionUID = 1L;
+ 	private String[] columnNames;
+ 	private Object[][] cell;
+
+	public TableMaterial(Object[][] cell, String[] columnNames) 
+	{
+		this.cell = cell;
+		this.columnNames = columnNames;
+	}
+
+	public int getColumnCount() {
+ 		return columnNames.length;
+ 	}
+
+ 	public int getRowCount() {
+ 		return cell.length;
+ 	}
+
+ 	public Object getValueAt(int row, int col) {
+ 		return cell[row][col];
+ 	}
+
+ 	@Override
+ 	public String getColumnName(int col) {
+ 		return columnNames[col];
+ 	}
+
+// 	@Override
+// 	public Class<?> getColumnClass(int c) {
+// 		return getValueAt(0, c).getClass();
+// 	} 
+
+ 	@Override
+ 	public boolean isCellEditable(int row, int col) {
+ 		if (col < 1) {
+ 			return false;
+ 		} else {
+ 			return true;
+ 		}
+ 	}
+
+ 	@Override
+ 	public void setValueAt(Object value, int row, int col)
+ 	{
+ 		cell[row][col] = value;
+ 		fireTableCellUpdated(row, col);
+ 	}
+
+}    
+    
+//	****************************************************************************
+    
+    /** The main method to test this dialog. */
+    public static void main(String[]args)
+    {
+    	new ModelMaterialListDialog(null);
+    }   
+    
+//  ****************************************************************************
+}

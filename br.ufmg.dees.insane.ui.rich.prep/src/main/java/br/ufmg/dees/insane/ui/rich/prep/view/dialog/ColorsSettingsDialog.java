@@ -129,6 +129,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
             	btn_ColorE.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btn_ColorE.getBackground()));
             	state.getEdgeViewState().setLineColor(btn_ColorE.getBackground());
             	state.getEdgeViewState().setLabelColor(btn_ColorE.getBackground());
+            	intFrame.getController().compose();
             	intFrame.getView().getDrawingArea().repaint();
             	setVisible(true);
             }

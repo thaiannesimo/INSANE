@@ -118,6 +118,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		// Menu Node
 		{"uiFem_Node", "Node"},
+		{"uiFem_NodeAtt", "Node Attributes..."},
 		{"uiFem_Restraints", "Restraints"},
 		{"uiFem_PreDisplac", "Pre-Displacements"},
 		{"uiFem_Spring", "Springs"},
@@ -260,6 +261,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"btnClose", "Close"},
 		{"btnExample", "Example"},
 		{"btnChangeColor", "Change..."},
+		{"btnNew", "New..."},
+		{"btnModify", "Modify..."},
+		{"btnRemove", "Remove..."},
+		{"btnAdd", "Add..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometry"},
@@ -483,13 +488,13 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// Analisys Model Dialog
-		{"dlgAnalysis_msg1", "Global Analysis Model"},
-		{"dlgAnalysis_Beam", "Beam"},
-		{"dlgAnalysis_PlaneFrame", "Plane Frame"},
-		{"dlgAnalysis_PlaneTruss", "Plane Truss"},
-		{"dlgAnalysis_Grid", "Grid"},
-		{"dlgAnalysis_SpaceFrame", "Space Frame"},
-		{"dlgAnalysis_SpaceTruss", "Space Truss"},
+		{"dlgAnalysis_msg0", "Global Analysis Mode"},
+		{"dlgAnalysis_msg1", "Beam"},
+		{"dlgAnalysis_msg2", "Plane Frame"},
+		{"dlgAnalysis_msg3", "Plane Truss"},
+		{"dlgAnalysis_msg4", "Grid"},
+		{"dlgAnalysis_msg5", "Space Frame"},
+		{"dlgAnalysis_msg6", "Space Truss"},
 		
 		
 		// Vertex, Edge, Face Dialog
@@ -512,6 +517,41 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgVEF_msg16", "Color of the Faces / Elements"},
 		{"dlgVEF_msg17", "Any font size is not valid. Verify."},
 		
+		// Node Attributes Dialog
+		{"dlgNodeAttr_msg0", "Node Attributes"},
+		{"dlgNodeAttr_msg1", "Restraints"},
+		{"dlgNodeAttr_msg2", "Angle"},
+		{"dlgNodeAttr_msg3", "Spring"},
+		{"dlgNodeAttr_msg4", "Pre Displacements"},
+		{"dlgNodeAttr_msg5", "Mass"},
+		{"dlgNodeAttr_msg6", "Constraints"},
+		
+		
+		// Cross Section Dialog
+		{"dlgCrossSec_msg0", "Cross Section"},
+		{"dlgCrossSec_msg1", "Section List"},
+		{"dlgCrossSec_msg2", "Properties"},
+		{"dlgCrossSec_msg3", "Options"},
+		{"dlgCrossSec_msg4", "Name"},
+		{"dlgCrossSec_msg5", "Section "},
+		{"dlgCrossSec_msg6", "Remove the section:  "},
+		{"dlgCrossSec_msg7", "New section"},
+		{"dlgCrossSec_msg8", "Already exist a section with this name."},
+		
+		
+		// Material Dialog
+		{"dlgMaterial_msg0", "Material"},
+		{"dlgMaterial_msg1", "Material Media"},
+		{"dlgMaterial_msg2", "Included in Model"},
+		{"dlgMaterial_msg3", "Properties"},
+		{"dlgMaterial_msg4", "Options"},
+		{"dlgMaterial_msg5", "Description"},
+		{"dlgMaterial_msg6", "Value"},
+		{"dlgMaterial_msg7", "Remove the material:  "},
+		{"dlgMaterial_msg8", "New material"},
+		{"dlgMaterial_msg9", "Name"},
+		{"dlgCrossSec_msg10", "Already exist a material with this name."},
+
 		
 //------------------------------------------------------------------------------
 //                          Commands

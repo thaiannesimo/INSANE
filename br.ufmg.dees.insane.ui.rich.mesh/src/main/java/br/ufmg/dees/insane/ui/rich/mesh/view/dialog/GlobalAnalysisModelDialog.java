@@ -70,12 +70,12 @@ public class GlobalAnalysisModelDialog extends SimpleDialog {
 		mainPane.setSize(new Dimension(200,35));
 		mainPane.setLayout(new GridLayout(1,1,2,2));
 		
-		analysisType.addItem(bundle.getString("dlgAnalysis_Beam"));
-		analysisType.addItem(bundle.getString("dlgAnalysis_PlaneFrame"));
-		analysisType.addItem(bundle.getString("dlgAnalysis_PlaneTruss"));
-		analysisType.addItem(bundle.getString("dlgAnalysis_Grid"));
-		analysisType.addItem(bundle.getString("dlgAnalysis_SpaceFrame"));
-		analysisType.addItem(bundle.getString("dlgAnalysis_SpaceTruss"));
+		analysisType.addItem(bundle.getString("dlgAnalysis_msg1"));
+		analysisType.addItem(bundle.getString("dlgAnalysis_msg2"));
+		analysisType.addItem(bundle.getString("dlgAnalysis_msg3"));
+		analysisType.addItem(bundle.getString("dlgAnalysis_msg4"));
+		analysisType.addItem(bundle.getString("dlgAnalysis_msg5"));
+		analysisType.addItem(bundle.getString("dlgAnalysis_msg6"));
 		
 		analysisType.setPreferredSize(new Dimension (180,26));
 		analysisType.setSelectedIndex(1);
@@ -90,7 +90,7 @@ public class GlobalAnalysisModelDialog extends SimpleDialog {
 //  ****************************************************************************
 	
     public int showDialog() {
-        return super.showDialog(frame, bundle.getString("dlgAnalysis_msg1"));
+        return super.showDialog(frame, bundle.getString("dlgAnalysis_msg0"));
     }
 	
 //  ****************************************************************************

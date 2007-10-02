@@ -119,6 +119,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Menu Node
 		{"uiFem_Node", "N\u00f3"},
+		{"uiFem_NodeAtt", "Atributos dos n\u00f3s..."},
 		{"uiFem_Restraints", "Restri\u00e7\u00f5es..."},
 		{"uiFem_PreDisplac", "Deslocamentos pr\u00e9-definidos..."},
 		{"uiFem_Spring", "Molas..."},
@@ -263,6 +264,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnClose", "Fechar"},
 		{"btnExample", "Exemplo"},
 		{"btnChangeColor", "Alterar..."},
+		{"btnNew", "Novo(a)..."},
+		{"btnModify", "Modificar..."},
+		{"btnRemove", "Remover..."},
+		{"btnAdd", "Adicionar..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometria"},
@@ -482,13 +487,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Analisys Model Dialog
-		{"dlgAnalysis_msg1", "Modelo de An\u00e1lise Global"},
-		{"dlgAnalysis_Beam", "Viga"},
-		{"dlgAnalysis_PlaneFrame", "P\u00f3rtico Plano"},
-		{"dlgAnalysis_PlaneTruss", "Treli\u00e7a Plana"},
-		{"dlgAnalysis_Grid", "Grelha"},
-		{"dlgAnalysis_SpaceFrame", "P\u00f3rtico Espacial"},
-		{"dlgAnalysis_SpaceTruss", "Treli\u00e7a Espacial"},
+		{"dlgAnalysis_msg0", "Modelo de An\u00e1lise Global"},
+		{"dlgAnalysis_msg1", "Viga"},
+		{"dlgAnalysis_msg2", "P\u00f3rtico Plano"},
+		{"dlgAnalysis_msg3", "Treli\u00e7a Plana"},
+		{"dlgAnalysis_msg4", "Grelha"},
+		{"dlgAnalysis_msg5", "P\u00f3rtico Espacial"},
+		{"dlgAnalysis_msg6", "Treli\u00e7a Espacial"},
 		
 		
 		// Vertex, Edge, Face Dialog
@@ -510,6 +515,42 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgVEF_msg15", "Cor das Arestas / Barras"},
 		{"dlgVEF_msg16", "Cor das Faces / Elementos"},
 		{"dlgVEF_msg17", "Algum tamanho de fonte n\u00e3o \u00e9 v\u00e1lido. Verifique."},
+		
+		// Node Attributes Dialog
+		{"dlgNodeAttr_msg0", "Atributos dos N\u00f3s"},
+		{"dlgNodeAttr_msg1", "Restri\u00e7\u00f5es"},
+		{"dlgNodeAttr_msg2", "\u00c2ngulo"},
+		{"dlgNodeAttr_msg3", "Mola"},
+		{"dlgNodeAttr_msg4", "Desloc Prescritos"},
+		{"dlgNodeAttr_msg5", "Massa"},
+		{"dlgNodeAttr_msg6", "Amortecimento"},
+		
+		
+		// Cross Section Dialog
+		{"dlgCrossSec_msg0", "Se\u00e7\u00e3o Transversal"},
+		{"dlgCrossSec_msg1", "Lista de Se\u00e7\u00f5es"},
+		{"dlgCrossSec_msg2", "Propriedades"},
+		{"dlgCrossSec_msg3", "Op\u00e7\u00f5es"},
+		{"dlgCrossSec_msg4", "Nome"},
+		{"dlgCrossSec_msg5", "Se\u00e7\u00e3o "},
+		{"dlgCrossSec_msg6", "Remover a se\u00e7\u00e3o:  "},
+		{"dlgCrossSec_msg7", "Nova se\u00e7\u00e3o"},
+		{"dlgCrossSec_msg8", "J\u00e1 existe uma se\u00e7\u00e3o com este nome."},
+		
+		
+		// Material Dialog
+		{"dlgMaterial_msg0", "Material"},
+		{"dlgMaterial_msg1", "Meio material"},
+		{"dlgMaterial_msg2", "Inclu\u00eddo no modelo"},
+		{"dlgMaterial_msg3", "Propriedades"},
+		{"dlgMaterial_msg4", "Op\u00e7\u00f5es"},
+		{"dlgMaterial_msg5", "Descri\u00e7\u00e3o"},
+		{"dlgMaterial_msg6", "Valor"},
+		{"dlgMaterial_msg7", "Remover o material:  "},
+		{"dlgMaterial_msg8", "Novo material"},
+		{"dlgMaterial_msg9", "Nome"},
+		{"dlgCrossSec_msg10", "J\u00e1 existe um material com este nome."},
+
 		
 		
 //------------------------------------------------------------------------------
