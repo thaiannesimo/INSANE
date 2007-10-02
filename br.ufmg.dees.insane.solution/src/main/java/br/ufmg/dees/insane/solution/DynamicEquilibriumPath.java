@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.IVector;
 
 /** 
  * A class defining a Dynamic Equilibrium Path
- *
  * @author Flavio Fonseca, Roque Pitangueira
  * @since October 2007
  */
@@ -57,6 +56,9 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	/** The end time of this solution.*/
 	protected double endTime;
 
+	/** The global end time of this solution.*/
+	protected double globalEndTime;
+	
 	/* The matrices and vectors used */
 	protected IMatrix auu;
 	protected IMatrix buu;
@@ -145,6 +147,20 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	 */
 	public void setInitialTime(double initialTime) {
 		this.initialTime = initialTime;
+	}
+
+	/**
+	 * @return the globalEndTime
+	 */
+	public double getGlobalEndTime() {
+		return globalEndTime;
+	}
+
+	/**
+	 * @param globalEndTime the globalEndTime to set
+	 */
+	public void setGlobalEndTime(double globalEndTime) {
+		this.globalEndTime = globalEndTime;
 	}
 	
 }

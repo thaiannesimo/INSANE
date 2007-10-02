@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.IVector;
 
 /** 
  * A class defining a Direct Integration Dynamic Solution
- *
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
  * @since January 2005, last modified October 2007
  */

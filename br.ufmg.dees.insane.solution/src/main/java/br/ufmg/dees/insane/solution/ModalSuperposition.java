@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.util.IMatrix;
@@ -41,7 +66,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 
 	/**The time integration order of this solution.*/
 	protected byte integrationOrder;
-	
+
 	/**The Jacobian of this solution.*/
 	protected IVector jacobianVector;
 
@@ -50,6 +75,40 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 
 	/**The status of the modal solution of a time integration.*/
 	protected boolean solveModalProblem = true;
+	
+	/**The number of integration steps.*/
+	protected int integrationSteps;
+	
+	/**This FemModel's number of integration points.*/
+	protected int numOfIntegrationPoints;
+	
+	/**
+	 * @return the numOfIntegrationPoints
+	 */
+	public int getNumOfIntegrationPoints() {
+		return numOfIntegrationPoints;
+	}
+
+	/**
+	 * @param numOfIntegrationPoints the numOfIntegrationPoints to set
+	 */
+	public void setNumOfIntegrationPoints(int numOfIntegrationPoints) {
+		this.numOfIntegrationPoints = numOfIntegrationPoints;
+	}
+
+	/**
+	 * @return the integrationSteps
+	 */
+	public int getIntegrationSteps() {
+		return integrationSteps;
+	}
+
+	/**
+	 * @param integrationSteps the integrationSteps to set
+	 */
+	public void setIntegrationSteps(int integrationSteps) {
+		this.integrationSteps = integrationSteps;
+	}
 
 	/** 
 	 * Solves the static problems of the driver.
@@ -359,7 +418,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	public void updateTimeVectors(double tes, double dt) {
 		timeVector = new IVector(integrationOrder);
 		jacobianVector = new IVector(integrationOrder);
-		
+
 		IntegrationPoint aux4 = new GaussPoint();
 
 		double a=dt/2;
@@ -369,6 +428,59 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 			timeVector.setElement(i, a*aux4.getCoord(integrationOrder, i)+b);
 			jacobianVector.setElement(i, a);
 		}	
+	}
+
+	/**
+	 * Calculates the number of integration steps of this driver.
+	 */
+	public void timeIntegrationSteps() {
+		integrationSteps = Math.round(this.getNumOfIntegrationPoints()/this.getIntegrationOrder());
+		if(Math.IEEEremainder(this.getNumOfIntegrationPoints()-1, this.getIntegrationOrder()-1)<this.getIntegrationOrder()/2)
+			integrationSteps++;
+	}
+	
+
+	/**
+	 * Calculates the number of integration steps of this driver.
+	 * @param get the global end time.
+	 */
+	public void timeIntegrationSteps(double get) {
+		integrationSteps = (int)Math.round(get/this.getTimeStepLength());
+		if(Math.IEEEremainder(get, this.getTimeStepLength())>1e-6)
+			integrationSteps++;
+
+		actualDeltaTime = get/integrationSteps;		
+	}
+
+	/**
+	 * Calculates the time vector for the current integration step.
+	 * @return time this step time vector.
+	 */
+	public IVector stepTimeVector() {
+		double io = this.getIntegrationOrder();
+		IVector time = new IVector(this.getIntegrationOrder());
+
+		for(int i=0; i<this.getIntegrationOrder(); i++)
+			time.setElement(i, actualDeltaTime*(currentStep-1+i/(io-1)));
+
+		return time;
+	}
+
+	/**
+	 * Returns the time vector of the current integration step.
+	 * @return the time vector of the current integration step.
+	 */
+	public IVector integrationTimeVector() {
+		IVector aux1 = new IVector(this.getIntegrationOrder());
+
+		for(int i=0; i<this.getIntegrationOrder(); i++) {
+			if(currentStep==integrationSteps)
+				aux1.setElement(this.getIntegrationOrder()-i, this.getTimeVector().getElement(this.getNumOfIntegrationPoints()-1-i));
+			else
+				aux1.setElement(i, this.getTimeVector().getElement((currentStep-1)*(this.getIntegrationOrder()-1)+i));
+		}
+		
+		return aux1;
 	}
 
 	/**
