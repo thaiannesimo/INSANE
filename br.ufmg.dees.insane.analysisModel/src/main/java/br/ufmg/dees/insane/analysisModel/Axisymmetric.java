@@ -189,7 +189,7 @@ public class Axisymmetric extends Plane implements Serializable
     public ArrayList<StringPointValues> getDOFLabels(int n){
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
-		spv.addPointValue("Dr");
+		spv.addPointValue("Dx");
 		spv.addPointValue("Dy");
 		for(int i=0; i<n; i++) {
 			al.add(i,spv);

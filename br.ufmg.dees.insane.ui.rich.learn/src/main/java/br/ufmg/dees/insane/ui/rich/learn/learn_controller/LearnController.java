@@ -64,7 +64,6 @@ public class LearnController extends Controller{
 	public LearnController(IView view,Assembler assembler) {
 		this.view = view;
 		this.assembler = assembler;
-		this.assembler.init();
 		computeBarycenter();
 	}
 	
@@ -239,7 +238,6 @@ public class LearnController extends Controller{
 
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
-		this.assembler.init();
 		computeBarycenter();
 	}
 

@@ -90,7 +90,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_command.SetStressComm
 // ****************************************************************************
 /**
  * This class makes an Intenalframe for a Desktop
- * @author Fernández, Luiz
+ * @author Fernï¿½ndez, Luiz
  * @since June 2007
  */
 public class InternalInterfaceLearn extends InsaneInternalInterface {

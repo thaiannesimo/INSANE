@@ -450,4 +450,20 @@ public class FrameElement extends Element {
 		pointCoords.setElement(2, node.getZ());
 		return pointCoords;
 	}
+	
+	/** Returns the given point in natural coordinates.
+	 * @param cartCoord The cartesian coordinates of the point.
+	 * @return natCoord The natural coordinates of the point.
+	 */
+	public IPoint3d getNaturalCoords(IPoint3d cartCoord){
+		IPoint3d p1 = this.getIncidence().get(0).getPoint();
+		IPoint3d p2 = this.getIncidence().get(1).getPoint();
+		
+		double x = p1.distance(cartCoord);
+		double L = p1.distance(p2);
+		
+		double ksi = (2*x-L)/L;
+		
+		return (new IPoint3d(ksi,0.0,0.0));
+	}
 }
