@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.draw;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -95,6 +96,9 @@ public class LineDraw extends Draw {
     public void draw(Graphics2D g2) {
         Point pv1 = this.transform(this.p1);
         Point pv2 = this.transform(this.p2);
+        
+        this.setLocation(pv1);
+        this.setSize(new Dimension(pv2.x, pv2.y));
         
         int x1 = pv1.x;
         int y1 = pv1.y;

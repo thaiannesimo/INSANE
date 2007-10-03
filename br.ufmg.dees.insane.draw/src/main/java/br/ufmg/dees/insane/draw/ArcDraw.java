@@ -27,6 +27,7 @@
  
 package br.ufmg.dees.insane.draw;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -38,7 +39,7 @@ import java.util.Vector;
  * This class represents a draw of an arc.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 04/07/2007
- * @version 11/07/2007
+ * @version 03/10/2007
  */
 public class ArcDraw extends Draw {
 	
@@ -47,6 +48,8 @@ public class ArcDraw extends Draw {
 	private Point pEnd;
 	private Point[] drawPoints;
 	private GeneralPath gPath;
+    private Color color;
+    private float width;	
 
 	
 //  ****************************************************************************
@@ -138,7 +141,7 @@ public class ArcDraw extends Draw {
         
         if (isSelected()) 
         {
-            g2.setColor(new Color(255, 0, 0));
+            this.setColor(new Color(255, 0, 0));
             this.drawArc(g2);
         }
         
@@ -159,6 +162,8 @@ public class ArcDraw extends Draw {
     		if(i != drawPoints.length-1)
     		{ gPath.lineTo(drawPoints[i+1].x, drawPoints[i+1].y); }
     	}
+        g2.setStroke(new BasicStroke(this.width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g2.setColor(color);
     	g2.draw(gPath);
     }   
 	
@@ -191,6 +196,24 @@ public class ArcDraw extends Draw {
     {
     	return gPath.intersects(p.x - 10, p.y -10, 20, 20);
         
+    }
+    
+//  ****************************************************************************	
+    
+	public Color getColor() {
+        return color;
+    }
+
+    public void setColor(Color color) {
+        this.color = color;
+    }
+
+    public float getWidth() {
+        return width;
+    }
+
+    public void setWidth(float width) {
+        this.width = width;
     }
     
 //  ****************************************************************************

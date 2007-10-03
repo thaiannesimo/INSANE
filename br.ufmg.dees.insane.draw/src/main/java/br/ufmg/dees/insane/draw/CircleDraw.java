@@ -22,6 +22,7 @@
 
 package br.ufmg.dees.insane.draw;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -35,13 +36,15 @@ import java.util.Vector;
  * 
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 04/07/2007
- * @version 24/07/2007
+ * @version 03/10/2007
  */
 public class CircleDraw extends Draw{
 
     private Point center;
     private Point pStart;
     private Point[] drawPoints;
+    private Color color;
+    private float width;	
 
     /** The default constructor. */
     public CircleDraw(){
@@ -111,7 +114,7 @@ public class CircleDraw extends Draw{
         Color currentColor = g2.getColor();
 
         if(isSelected()){
-            g2.setColor(new Color(255, 0, 0));
+            this.setColor(new Color(255, 0, 0));
             this.drawCircle(g2);
         }
 
@@ -130,6 +133,8 @@ public class CircleDraw extends Draw{
                 gPath.closePath();
             }
         }
+        g2.setStroke(new BasicStroke(this.width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g2.setColor(color);
         g2.draw(gPath);
     }
 
@@ -268,5 +273,24 @@ public class CircleDraw extends Draw{
         Ellipse2D shape = new Ellipse2D.Double(x, y, w, h);
         return shape.contains(p);
     }
+    
+//  ****************************************************************************	
+    
+	public Color getColor() {
+        return color;
+    }
 
+    public void setColor(Color color) {
+        this.color = color;
+    }
+
+    public float getWidth() {
+        return width;
+    }
+
+    public void setWidth(float width) {
+        this.width = width;
+    }
+    
+//  ****************************************************************************    
 }//End Of This Class

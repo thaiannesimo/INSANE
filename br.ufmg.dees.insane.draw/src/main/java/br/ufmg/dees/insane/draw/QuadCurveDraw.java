@@ -27,6 +27,7 @@
  
 package br.ufmg.dees.insane.draw;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
@@ -38,8 +39,12 @@ import java.util.Vector;
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since	April 2004
+ * @version 03/10/2007 (Reginaldo)
  */
 public class QuadCurveDraw extends Draw {
+	
+    private Color color;
+    private float width;	
 	
 //*****************************************************************************
 	
@@ -170,7 +175,10 @@ public class QuadCurveDraw extends Draw {
 		int x2 = (int)getX2();
 		int y2 = (int)getY2();
 		
+        g2.setStroke(new BasicStroke(this.width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g2.setColor(this.color);
 		g2.draw(new QuadCurve2D.Double(x1, y1, cx, cy, x2, y2));
+		
 		if (!this.getLabel().equals("")) {
 			double ang = this.getAngle();
 			double ang2 = Math.atan2(15, (this.getLength()/2));
@@ -229,6 +237,24 @@ public class QuadCurveDraw extends Draw {
 		QuadCurve2D.Double quadc = new QuadCurve2D.Double(x1, y1, cx, cy, x2, y2);
 		return quadc.intersects(p.x - 5, p.y -5, 10, 10);
 	}
+
+//  ****************************************************************************	
+    
+	public Color getColor() {
+        return color;
+    }
+
+    public void setColor(Color color) {
+        this.color = color;
+    }
+
+    public float getWidth() {
+        return width;
+    }
+
+    public void setWidth(float width) {
+        this.width = width;
+    }	
 	
 //*****************************************************************************
 }

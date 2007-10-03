@@ -27,6 +27,7 @@
  
 package br.ufmg.dees.insane.draw;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
@@ -38,8 +39,12 @@ import java.util.Vector;
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since	April 2004
+ * @version 03/10/2007 (Reginaldo)
  */
 public class CubicCurveDraw extends Draw {
+	
+    private Color color;
+    private float width;	
 	
     public CubicCurveDraw(int x1, int y1, int cx1, int cy1, int cx2, int cy2, int x2, int y2 ) {
         this(new Point(x1, y1), new Point(cx1, cy1), new Point(cx2, cy2), new Point(x2, y2));
@@ -151,7 +156,10 @@ public class CubicCurveDraw extends Draw {
 		int x2 = this.getSize().width;
 		int y2 = this.getSize().height;
         
+        g2.setStroke(new BasicStroke(this.width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g2.setColor(this.color);
         g2.draw(new CubicCurve2D.Double(x1, y1, cx1, cy1, cx2, cy2, x2, y2));
+        
         if (!this.getLabel().equals("")) {
             double ang = this.getAngle();
             double ang2 = Math.atan2(15, (this.getLength()/2));
@@ -205,5 +213,24 @@ public class CubicCurveDraw extends Draw {
 		CubicCurve2D.Double cubic = new CubicCurve2D.Double(x1, y1, cx1, cy1, cx2, cy2, x2, y2);
         return cubic.intersects(p.x - 5, p.y -5, 10, 10);
     }
+    
+//  ****************************************************************************	
+    
+	public Color getColor() {
+        return color;
+    }
 
+    public void setColor(Color color) {
+        this.color = color;
+    }
+
+    public float getWidth() {
+        return width;
+    }
+
+    public void setWidth(float width) {
+        this.width = width;
+    }
+    
+//  ****************************************************************************
 }//End Of This Class
