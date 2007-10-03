@@ -25,6 +25,8 @@
 */
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.solution.step.Step;
 
 
@@ -34,7 +36,7 @@ import br.ufmg.dees.insane.solution.step.Step;
  * @author Fuina, Jamile & Pitangueira, Roque
  * @since March 2005
  */
-public interface IterativeStrategy{
+public interface IterativeStrategy extends Serializable {
     
     /**
      * @return the first iteractive load factor

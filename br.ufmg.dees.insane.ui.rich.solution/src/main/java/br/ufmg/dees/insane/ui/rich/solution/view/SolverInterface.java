@@ -384,6 +384,7 @@ public class SolverInterface extends JFrame{
 
 						@Override
 						public void run() {
+							long startTime = System.currentTimeMillis();
 							String str = "Start solve";
 							console.getConsole().getTextArea().append(str+"\n\n");
 							while(t2.isAlive()){
@@ -393,9 +394,11 @@ public class SolverInterface extends JFrame{
 									e.printStackTrace();
 								}
 							}
+							long endTime = System.currentTimeMillis();
+							long dif = (endTime - startTime);
+							console.getConsole().getTextArea().append("\nSolved in " + dif + " miliseconds.");
 							console.getConsole().getTextArea().append("\nEnd solve");
-							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
-									console.getConsole().getTextArea().getHeight()+50);
+							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
 						}
 					};
 					n.start();
@@ -414,8 +417,9 @@ public class SolverInterface extends JFrame{
 
 						@Override
 						public void run() {
+							long startTime = System.currentTimeMillis();
 							String str = "Start solve";
-							console.getConsole().getTextArea().append(str+"\n");
+							console.getConsole().getTextArea().append(str+"\n\n");
 							while(t2.isAlive()){
 								try {
 									sleep(100);
@@ -423,9 +427,11 @@ public class SolverInterface extends JFrame{
 									e.printStackTrace();
 								}
 							}
-							console.getConsole().getTextArea().append("\nEnd solve \n");
-							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
-									console.getConsole().getTextArea().getHeight()+50);
+							long endTime = System.currentTimeMillis();
+							long dif = (endTime - startTime);
+							console.getConsole().getTextArea().append("\nSolved in " + dif + " miliseconds.");
+							console.getConsole().getTextArea().append("\nEnd solve\n\n\n");
+							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
 						}
 					};
 					n.start();
@@ -444,8 +450,9 @@ public class SolverInterface extends JFrame{
 
 						@Override
 						public void run() {
+							long startTime = System.currentTimeMillis();
 							String str = "Start solve";
-							console.getConsole().getTextArea().append(str+"\n");
+							console.getConsole().getTextArea().append(str+"\n\n");
 							while(t2.isAlive()){
 								try {
 									sleep(100);
@@ -453,9 +460,11 @@ public class SolverInterface extends JFrame{
 									e.printStackTrace();
 								}
 							}
-							console.getConsole().getTextArea().append("\nEnd solve \n");
-							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
-									console.getConsole().getTextArea().getHeight()+50);
+							long endTime = System.currentTimeMillis();
+							long dif = (endTime - startTime);
+							console.getConsole().getTextArea().append("\nSolved in " + dif + " miliseconds.");
+							console.getConsole().getTextArea().append("\nEnd solve\n\n\n");
+							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
 						}
 					};
 					n.start();

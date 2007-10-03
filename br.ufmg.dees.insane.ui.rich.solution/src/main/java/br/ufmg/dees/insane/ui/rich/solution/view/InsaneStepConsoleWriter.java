@@ -171,7 +171,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 
 			if(((EquilibriumPath)arg).getStep().getConvergence()) {
 				s+="*** CONVERGENCE ***\n";
-				s+= "File \"" + PersistenceAsXML.fileName + "-STEP-" + nbStep + "\" successfully saved.\n";
+				s+= "File \"" + PersistenceAsXML.fileName + "-STEP-" + nbStep + "\" successfully saved.\n\n";
 			}
 			
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
@@ -183,7 +183,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			s = "";
 			if (cont == 0) {
 				s += "Modal Vibration \n";
-				s += "Solved for "+ ((ModalVibration)arg).getNumberOfModes() +" vibration modes.\n";
+				s += "Solving for "+ ((ModalVibration)arg).getNumberOfModes() +" vibration modes.\n";
 			}
 			
 			s+= "File \"" + PersistenceAsXML.fileName + "-MODE-"+ fmt2.format(((ModalVibration)arg).getCurrentMode()) + "\" successfully saved.\n";
@@ -195,8 +195,8 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 
 		else{
 			s = "Steady State \n";
-			s+= "Solved for load Case no. "+((FemModel)o).getLoadCombinationsList().get(cont).getLabel()+"\n";
-			s+= "File \"" + PersistenceAsXML.fileName + "\" successfully saved.\n";
+			s+= "Solving for Load Case N\u00ba "+((FemModel)o).getLoadCombinationsList().get(cont).getLabel()+"\n";
+			s+= "File \"" + PersistenceAsXML.fileName + "-LoadComb"+ ((FemModel)o).getLoadCombinationsList().get(cont).getLabel() + "\" successfully saved.\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
 			this.textArea.append(s);
