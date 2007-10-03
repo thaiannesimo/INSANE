@@ -30,6 +30,7 @@ import java.util.Iterator;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -39,6 +40,7 @@ import br.ufmg.dees.insane.model.femModel.loads.ParametricAreaEquivalentNodalVal
 import br.ufmg.dees.insane.model.femModel.loads.ParametricEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.loads.ParametricLineEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.loads.ParametricVolumeEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.loads.ParametricAxisymmetricAreaEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.loads.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.shape.Shape;
@@ -116,7 +118,12 @@ public class Parametric extends SolidMech {
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();
 			while (it.hasNext()){
-				ParametricEquivalentNodalValue equivalenteNodalValues = new ParametricAreaEquivalentNodalValue(e.getShape());
+				ParametricEquivalentNodalValue equivalenteNodalValues;
+				if (e.getAnalysisModel() instanceof Axisymmetric) {
+					equivalenteNodalValues = new  ParametricAxisymmetricAreaEquivalentNodalValue(e.getShape());
+				}else{
+					equivalenteNodalValues = new ParametricAreaEquivalentNodalValue(e.getShape());	
+				}
 				ElementLoad el = it.next();
 				equivalenteNodalValues.setElmLoads(el);
 				E.add(this.putEquivalentNodalValueIntoE(e,equivalenteNodalValues.getEquivalentNodalValues(), el));
