@@ -27,7 +27,7 @@ import java.io.Serializable;
 
 /**
  * A class representing the visualization properties
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
  * @since October 2007
  */
 public class FaceVisualizable implements Visualizable, Serializable{
@@ -37,25 +37,43 @@ public class FaceVisualizable implements Visualizable, Serializable{
      */
     private static final long serialVersionUID = 1L;
 
-    private Color color = Color.YELLOW;
-    private String label = "";
-    private Color labelColor = Color.RED;
-    private String labelFontType = "Arial";
-    private int labelSize = 10;
-    private byte labelStyle = Font.PLAIN;
-    private boolean isLabelOn = false;
-    private boolean isOn = true;
-    private String fillType = "NONE";
-    private float intensity = 0.5f;
+    private Color color;
+    private String label;
+    private Color labelColor;
+    private String labelFontType;
+    private int labelSize;
+    private byte labelStyle;
+    private boolean isLabelOn;
+    private boolean isOn;
+    private String fillType;
+    private float intensity;
     
-    private boolean isStateOn = true;
-    private String fillStateType = "NONE";
-    private Color stateColor = Color.GRAY;
+    private boolean isStateOn;
+    private String fillStateType;
+    private Color stateColor;
 
     /**
      * The class constructor
      */
     public FaceVisualizable(){
+    	setDefault();
+    }
+    
+    public void setDefault() {
+    	color = Color.YELLOW;
+    	label = "";
+    	labelColor = Color.RED;
+    	labelFontType = "Arial";
+    	labelSize = 10;
+    	labelStyle = Font.PLAIN;
+    	isLabelOn = false;
+    	isOn = true;
+    	fillType = "NONE";
+    	intensity = 0.5f;
+
+    	isStateOn = true;
+    	fillStateType = "NONE";
+    	stateColor = Color.GRAY;
     }
 
     public Color getColor() {

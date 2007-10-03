@@ -27,7 +27,7 @@ import java.io.Serializable;
 
 /**
  * A class representing the visualization properties
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
  * @since October 2007
  */
 public class RestraintsVisualizable implements Visualizable, Serializable{
@@ -37,22 +37,34 @@ public class RestraintsVisualizable implements Visualizable, Serializable{
      */
     private static final long serialVersionUID = 1L;
 
-    private Color color = Color.WHITE;
-    private String label = "";
-    private Color labelColor = Color.RED;
-    private String labelFontType = "Arial";
-    private int labelSize = 10;
-    private byte labelStyle = Font.PLAIN;
-    private boolean isLabelOn = false;
-    private boolean isOn = true;
-    private boolean isStateOn = false;
+    private Color color;
+    private String label;
+    private Color labelColor;
+    private String labelFontType;
+    private int labelSize;
+    private byte labelStyle;
+    private boolean isLabelOn;
+    private boolean isOn;
+    private boolean isStateOn;
 
     
     /**
      * The class constructor
      */
     public RestraintsVisualizable(){
+    	setDefault();
+    }
     
+    public void setDefault() {
+    	color = Color.WHITE;
+    	label = "";
+    	labelColor = Color.RED;
+    	labelFontType = "Arial";
+    	labelSize = 10;
+    	labelStyle = Font.PLAIN;
+    	isLabelOn = false;
+    	isOn = true;
+    	isStateOn = false;
     }
 
     public Color getColor() {

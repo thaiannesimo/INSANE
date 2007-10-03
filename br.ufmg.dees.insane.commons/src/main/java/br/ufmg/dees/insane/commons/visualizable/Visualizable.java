@@ -25,12 +25,14 @@ package br.ufmg.dees.insane.commons.visualizable;
 import java.awt.Color;
 
 /**
- * @author spenna
+ * @author spenna & Fernández, Luiz
  *
  */
 public interface Visualizable{
 
-    public String getLabel();
+	public void setDefault();
+	
+	public String getLabel();
 
     public void setLabel(String label);
     

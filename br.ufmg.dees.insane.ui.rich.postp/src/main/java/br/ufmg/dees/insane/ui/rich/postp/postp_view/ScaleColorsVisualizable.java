@@ -295,6 +295,12 @@ public class ScaleColorsVisualizable  implements Visualizable, Serializable{
         this.infoLocationY = infoLocationY;
     }
 
+	@Override
+	public void setDefault() {
+		// TODO Auto-generated method stub
+		
+	}
+
 
 
 }// end of this class

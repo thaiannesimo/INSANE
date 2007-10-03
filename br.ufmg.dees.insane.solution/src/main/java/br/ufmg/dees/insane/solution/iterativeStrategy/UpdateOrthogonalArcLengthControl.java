@@ -36,7 +36,9 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
  */
 public class UpdateOrthogonalArcLengthControl extends ArcLengthControl {
     
-    public UpdateOrthogonalArcLengthControl() {
+	private static final long serialVersionUID = 1L;
+
+	public UpdateOrthogonalArcLengthControl() {
     }
 		
 	/**

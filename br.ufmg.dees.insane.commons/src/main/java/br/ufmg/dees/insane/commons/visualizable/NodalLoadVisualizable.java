@@ -27,7 +27,7 @@ import java.io.Serializable;
 
 /**
  * A class representing the visualization properties
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
  * @since October 2007
  */
 public class NodalLoadVisualizable implements Visualizable, Serializable{
@@ -37,22 +37,35 @@ public class NodalLoadVisualizable implements Visualizable, Serializable{
      */
     private static final long serialVersionUID = 1L;
 
-    private Color color = Color.BLUE;
-    private String label = "";
-    private Color labelColor = Color.RED;
-    private String labelFontType = "Arial";
-    private int labelSize = 10;
-    private byte labelStyle = Font.PLAIN;
-    private boolean isLabelOn = false;
-    private boolean isOn = false;
-    private boolean isStateOn = false;
-    private Color stateColor = Color.GREEN;
+    private Color color;
+    private String label;
+    private Color labelColor;
+    private String labelFontType;
+    private int labelSize;
+    private byte labelStyle;
+    private boolean isLabelOn;
+    private boolean isOn;
+    private boolean isStateOn;
+    private Color stateColor;
     
     /**
      * The class constructor
      */
     public NodalLoadVisualizable(){
+    	setDefault();
+    }
     
+    public void setDefault() {
+    	color = Color.BLUE;
+    	label = "";
+    	labelColor = Color.RED;
+    	labelFontType = "Arial";
+    	labelSize = 10;
+    	labelStyle = Font.PLAIN;
+    	isLabelOn = false;
+    	isOn = false;
+    	isStateOn = false;
+    	stateColor = Color.GREEN;
     }
 
     public Color getColor() {

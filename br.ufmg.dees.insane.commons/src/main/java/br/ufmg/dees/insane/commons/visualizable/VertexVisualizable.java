@@ -27,7 +27,7 @@ import java.io.Serializable;
 
 /**
  * A class representing the visualization properties
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
  * @since October 2007
  */
 public class VertexVisualizable implements Visualizable, Serializable{
@@ -37,28 +37,47 @@ public class VertexVisualizable implements Visualizable, Serializable{
      */
     private static final long serialVersionUID = 1L;
 
-    private Color color = Color.RED;
-    private String label = "";
-    private Color labelColor = Color.RED;
-    private String labelFontType = "Arial";
-    private int labelSize = 10;
-    private byte labelStyle = Font.PLAIN;
-    private boolean isLabelOn = false;
-    private boolean isOn = true;
-    private boolean isStateOn = false;
+    private Color color;
+    private String label;
+    private Color labelColor;
+    private String labelFontType;
+    private int labelSize;
+    private byte labelStyle;
+    private boolean isLabelOn;
+    private boolean isOn;
+    private boolean isStateOn;
 
-    private boolean isCoordsOn = false;
+    private boolean isCoordsOn;
 
-    private byte markType = (byte)10;
-    private int markSize = 2;
+    private byte markType;
+    private int markSize;
     
-    private Color stateColor = Color.GRAY;
+    private Color stateColor;
     
     /**
      * The class constructor
      */
     public VertexVisualizable(){
+    	setDefault();
+    }
     
+    public void setDefault() {
+    	color = Color.RED;
+    	label = "";
+    	labelColor = Color.RED;
+    	labelFontType = "Arial";
+    	labelSize = 10;
+    	labelStyle = Font.PLAIN;
+    	isLabelOn = false;
+    	isOn = true;
+    	isStateOn = false;
+
+    	isCoordsOn = false;
+
+    	markType = (byte)10;
+    	markSize = 2;
+
+    	stateColor = Color.GRAY;
     }
 
     public Color getColor() {

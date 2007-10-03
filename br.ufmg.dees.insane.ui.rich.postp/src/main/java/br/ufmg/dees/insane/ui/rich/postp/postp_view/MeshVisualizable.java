@@ -272,4 +272,10 @@ public class MeshVisualizable implements Visualizable, Serializable{
         this.isOn = isOn;
     }
 
+	@Override
+	public void setDefault() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

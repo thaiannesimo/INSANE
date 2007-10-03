@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.solution.step.Step;
  */
 public class OrthogonalResidueControl implements IterativeStrategy {
     
+	private static final long serialVersionUID = 1L;
 	private Step step;
     private double loadFactor;
     private double lambda;

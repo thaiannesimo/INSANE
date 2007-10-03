@@ -197,4 +197,10 @@ public class ContoursElementsResultsVisualizable implements Visualizable, Serial
         this.isElementsDiscontinuosContoursComputed = isElementsDiscontinuosContoursComputed;
     }
 
+	@Override
+	public void setDefault() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }// end of this class

@@ -157,4 +157,10 @@ public class ContoursNodalResultsVisualizable implements Visualizable, Serializa
         this.isNodalsContoursComputed = isNodalsContoursComputed;
     }
 
+	@Override
+	public void setDefault() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }// end of this class

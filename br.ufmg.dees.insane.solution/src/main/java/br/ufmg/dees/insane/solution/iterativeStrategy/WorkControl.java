@@ -41,7 +41,9 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
  */
 public class WorkControl implements IterativeStrategy {
     
-    private Step step;
+	private static final long serialVersionUID = 1L;
+
+	private Step step;
     
     private double loadFactor;
     private double workValue;

@@ -459,10 +459,10 @@ public class FrameElement extends Element {
 		IPoint3d p1 = this.getIncidence().get(0).getPoint();
 		IPoint3d p2 = this.getIncidence().get(1).getPoint();
 		
-		double x = p1.distance(cartCoord);
 		double L = p1.distance(p2);
+		double d = p1.distance(cartCoord)-L/2;
 		
-		double ksi = (2*x-L)/L;
+		double ksi = (2/L)*d;
 		
 		return (new IPoint3d(ksi,0.0,0.0));
 	}

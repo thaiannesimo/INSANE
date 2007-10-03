@@ -27,7 +27,7 @@ import java.io.Serializable;
 
 /**
  * A class representing the visualization properties
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
  * @since October 2007
  */
 public class DegenerationVisualizable implements Visualizable, Serializable{
@@ -37,25 +37,43 @@ public class DegenerationVisualizable implements Visualizable, Serializable{
      */
     private static final long serialVersionUID = 1L;
    
-    private Color color = Color.YELLOW;
-    private String label = "";
-    private Color labelColor = Color.RED;
-    private String labelFontType = "Arial";
-    private int labelSize = 10;
-    private byte labelStyle = Font.PLAIN;
-    private boolean isLabelOn = false;
-    private boolean isOn = false;
+    private Color color;
+    private String label;
+    private Color labelColor;
+    private String labelFontType;
+    private int labelSize;
+    private byte labelStyle;
+    private boolean isLabelOn;
+    private boolean isOn;
 
-    private boolean isCoordsOn = false;
-    private boolean isMeshOn = false;
+    private boolean isCoordsOn;
+    private boolean isMeshOn;
 
-    private byte markType = (byte)1;
-    private int markSize = 10;
+    private byte markType;
+    private int markSize;
 
     /**
      * The class constructor
      */
     public DegenerationVisualizable(){
+    	setDefault();
+    }
+    
+    public void setDefault() {
+    	color = Color.YELLOW;
+    	label = "";
+    	labelColor = Color.RED;
+    	labelFontType = "Arial";
+    	labelSize = 10;
+    	labelStyle = Font.PLAIN;
+    	isLabelOn = false;
+    	isOn = false;
+
+    	isCoordsOn = false;
+    	isMeshOn = false;
+
+    	markType = (byte)1;
+    	markSize = 10;
     }
 
     public Color getColor() {

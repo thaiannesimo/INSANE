@@ -35,7 +35,9 @@ import br.ufmg.dees.insane.util.IVector;
  */
 public class CilindricalArcLengthControl extends ArcLengthControl {
     
-    public CilindricalArcLengthControl() {
+	private static final long serialVersionUID = 1L;
+
+	public CilindricalArcLengthControl() {
     }
 	
 	/**
