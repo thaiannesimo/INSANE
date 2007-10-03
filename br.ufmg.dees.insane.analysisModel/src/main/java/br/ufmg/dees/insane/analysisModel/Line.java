@@ -84,22 +84,44 @@ public abstract class Line implements Serializable, AnalysisModel {
 
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix d = new IMatrix(1,1);
+		IMatrix d = new IMatrix(this.getNdf(),this.getNdf());
 		d.setZero();
-		d.setElement(0, 0, e.getElement(0, 0));
-
+		for (int i=0; i<this.getNdf(); i++) {
+			d.setElement(i, i, e.getElement(0, 0));
+		}
+		
 		return d;
 	}
+	
+	@Override
+	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+		for (int i=0; i<this.getNdf(); i++) {
+			e.setElement(i,i,e.getElement(i,i)*gps.getArea());
+		}
+		return e;
+	}
+	
 
+	@Override
+	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+		for (int i=0; i<this.getNdf(); i++) {
+			s.setElement(i,s.getElement(i)*gps.getArea());
+		}
+		return s;
+	}
+	
+	@Override
+	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+		return e;
+	}
+	
 	@Override
 	public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(this.getNdf(),(this.getNdf()*n.getSize()));
 		matrixN.setZero();
 
-		for(int i = 0; i < (n.getSize()); i++)
-		{
-			for(int j = 0; j < (this.getNdf()); j++)
-			{
+		for(int i = 0; i < (n.getSize()); i++) {
+			for(int j = 0; j < (this.getNdf()); j++) {
 				matrixN.setElement(j, (((this.getNdf())*i)+j), (n.getElement(i)));
 			}
 		}
@@ -118,13 +140,15 @@ public abstract class Line implements Serializable, AnalysisModel {
 
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] Dlabels = {"sigmaXX"};
+		//SIGMAxx
+		String[] Dlabels = {"\u03c3XX"};
 		return Dlabels;
 	}
 
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] Dlabels = {"epsilonXX"};
+		//EPSILONxx
+		String[] Dlabels = {"\u03b5xx"};
 		return Dlabels;
 	}
 
@@ -179,10 +203,10 @@ public abstract class Line implements Serializable, AnalysisModel {
 		aux.mul((this.getStateVariableOperator(null, n_Xi, null)),cN);
 
 		j1 = (normalVector.getElement(0)*aux.getElement(0,0));
-		//if(this.getValidEquation(1))
-		j2 = (normalVector.getElement(1)*aux.getElement(1,0));
-		//if(this.getValidEquation(2))
-		j3 = (normalVector.getElement(2)*aux.getElement(2,0));
+		if(this.getNdf()>1)
+			j2 = (normalVector.getElement(1)*aux.getElement(1,0));
+		if(this.getNdf()==3)
+			j3 = (normalVector.getElement(2)*aux.getElement(2,0));
 
 		jacobian.setElement(0,0,(j1+j2+j3));
 
@@ -204,6 +228,24 @@ public abstract class Line implements Serializable, AnalysisModel {
 	}
 	
 	@Override
+	public IMatrix getGeometricOperator(IVector n1) {
+		IMatrix geoOp = new IMatrix(3, 3*n1.getSize());
+		geoOp.setZero();
+		for(int i = 0; i < (n1.getSize()); i++) {
+            for(int j = 0; j < 3; j++) {
+                geoOp.setElement( j, ((3*i)+j), (n1.getElement(i)));
+            }
+        }
+        
+		return geoOp;
+	}
+	
+	@Override
+	public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
+		return 1;
+	}
+	
+	@Override
 	public IMatrix expandTensor(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
@@ -216,19 +258,7 @@ public abstract class Line implements Serializable, AnalysisModel {
 	}
 	
 	@Override
-	public int getDominion() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IMatrix getGeometricOperator(IVector n1) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -252,15 +282,7 @@ public abstract class Line implements Serializable, AnalysisModel {
 	}
 
 	@Override
-	public double getIntegrationFactor(IVector n, IMatrix cn,
-			GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c, IMatrix u) {
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -288,13 +310,7 @@ public abstract class Line implements Serializable, AnalysisModel {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-	@Override
-	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	
 	@Override
 	public IVector getdI1dSIG(IVector s) {
 		// TODO Auto-generated method stub
@@ -324,27 +340,7 @@ public abstract class Line implements Serializable, AnalysisModel {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e,
-			GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IVector modifyDualInternalVariableVector(IVector s,
-			GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	
 	@Override
 	public IMatrix reducedTensor(IMatrix a) {
 		// TODO Auto-generated method stub
@@ -368,6 +364,5 @@ public abstract class Line implements Serializable, AnalysisModel {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
 
 }

@@ -38,47 +38,6 @@ public class AccelerationSuperposition extends ModalSuperposition {
 	private static final long serialVersionUID = 1L;
 	
 	@Override
-	public void execute() throws Exception{
-		
-		this.timeIntegrationSteps(this.getGlobalEndTime());
-		
-		IMatrix aux = new IMatrix(assembler.getSizeOfXu(), this.getIntegrationOrder());
-		IVector aux1 = new IVector(assembler.getSizeOfXu());
-		
-		cuu = assembler.getCuu();
-		auu = assembler.getAuu();
-		
-		//initializes the displacements
-		this.x = assembler.getXp();
-		//initializes the velocities
-		this.derivedX = assembler.getDerivedXp();
-						
-		assembler.update();
-
-		for(currentStep=1; currentStep<=numMaxSteps; currentStep++) {
-			
-			this.updateTimeVectors(this.stepTimeVector());
-			//aux.set(this.reducedNodalForceMatrix(this.getTimeVector()));
-			//aux.add(this.reducedEquivalentForceMatrix(this.getTimeVector()));
-			//aux.add(this.reducedPreDisplacementEquivalentForceMatrix(this.getTimeVector()));
-			this.forces = aux;
-			
-			//aux1.set(this.reducedNodalForceVector(this.getEndTime()));
-			//aux1.add(this.reducedEquivalentForceVector(this.getEndTime()));
-			//aux1.add(this.reducedPreDisplacementEquivalentForceVector(this.getEndTime()));
-			this.setEndForce(aux1);
-			
-			this.kinematicSolver();
-			
-			assembler.setXu(x);
-			assembler.setDerivedXu(derivedX);
-			assembler.setSecondDerivedXu(secondDerivedX);
-
-			assembler.update();
-		}
-	}	
-	
-	@Override
 	public void kinematicSolver() {
 		if(solveModalProblem) {
 			super.kinematicSolver();

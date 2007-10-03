@@ -31,8 +31,8 @@ package br.ufmg.dees.insane.util.scalarFunction;
  * @author Leibnitz Germanio, Roque Pitangueira
  * @since April 2005
  */
-
 public abstract class ScalarFunction implements java.io.Serializable {
+	
 	/** The label of this function */
 	protected String label;
 
@@ -45,7 +45,9 @@ public abstract class ScalarFunction implements java.io.Serializable {
 	/** The period of this function */
 	protected double period = 0;
 
-	/** Gets the label of this function. */
+	/** 
+	 * Gets the label of this function. 
+	 */
 	public String getLabel() {
 		return label;
 	}
@@ -58,7 +60,9 @@ public abstract class ScalarFunction implements java.io.Serializable {
 		label = aux;
 	}
 
-	/** Gets the phaseAngle of this function. */
+	/** 
+	 * Gets the phaseAngle of this function. 
+	 */
 	public double getPhaseAngle() {
 		return phaseAngle;
 	}
@@ -71,7 +75,9 @@ public abstract class ScalarFunction implements java.io.Serializable {
 		phaseAngle = aux;
 	}
 
-	/** Gets the Amplitude of this function. */
+	/** 
+	 * Gets the Amplitude of this function. 
+	 */
 	public double getAmplitude() {
 		return amplitude;
 	}
@@ -84,7 +90,9 @@ public abstract class ScalarFunction implements java.io.Serializable {
 		amplitude = aux;
 	}
 
-	/** Gets the period of this function. */
+	/** 
+	 * Gets the period of this function. 
+	 */
 	public double getPeriod() {
 		return period;
 	}
@@ -97,7 +105,9 @@ public abstract class ScalarFunction implements java.io.Serializable {
 		period = aux;
 	}
 
-	/** Calculates the function at the given point. */
+	/** 
+	 * Calculates the function at the given point. 
+	 */
 	public abstract double getValue(double aux); 
 
 }

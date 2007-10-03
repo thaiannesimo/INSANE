@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.util.scalarFunction;
 
-import java.lang.Math;
 
 /**
  * A class representing a harmonic scalar function for dynamic loads.<br>
@@ -33,20 +32,21 @@ import java.lang.Math;
  * @author Leibnitz Germanio, Roque Pitangueira
  * @since April 2005
  */
-
 public class HarmonicFunction extends ScalarFunction implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	/** The frequency of this function */
 	protected double frequency;
-
-	/** Calculates the function at the given point. */
+	
+	@Override
 	public double getValue(double aux) {
 		return amplitude*Math.sin(frequency*aux+phaseAngle);
 	}
 
-	/** Gets the Frequency of this function.  */
+	/** 
+	 * Gets the Frequency of this function.  
+	 */
 	public double getFrequency() {
 		return frequency;
 	}

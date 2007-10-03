@@ -269,7 +269,7 @@ public class Grid extends FrameElmAnalysis {
 		double l = properties [0];
 		double ix = properties[4];
 		double a = properties[7];
-		double damp = properties[14];
+		double damp = properties[12];
 		
 		double rg = ix/a;
 		

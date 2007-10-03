@@ -25,9 +25,8 @@
  */
 package br.ufmg.dees.insane.util.scalarFunction;
 
-import java.util.ListIterator;
 import java.util.ArrayList;
-import java.lang.Math;
+import java.util.ListIterator;
 
 /**
  * A class representing a composite scalar function for dynamic loads.<br>
@@ -35,7 +34,6 @@ import java.lang.Math;
  * @author Leibnitz Germanio, Roque Pitangueira
  * @since April 2005
  */
-
 public class CompositeFunction extends ScalarFunction implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -56,12 +54,14 @@ public class CompositeFunction extends ScalarFunction implements java.io.Seriali
 		functions = aux;
 	}
 
-	/** Adds a function to the function list. */
+	/** 
+	 * Adds a function to the function list.
+	 */
 	public void addFunction(ScalarFunction aux)	{
 		functions.add(aux);
 	}
 
-	/** Calculates the function at the given point. */
+	@Override
 	public double getValue(double aux1) {
 		ListIterator<ScalarFunction> aux2 = functions.listIterator();
 		ScalarFunction aux3;

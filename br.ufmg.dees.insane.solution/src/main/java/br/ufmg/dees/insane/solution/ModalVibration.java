@@ -64,6 +64,7 @@ public class ModalVibration extends Observable implements Solution, Observer, Se
 	
 	@Override
 	public void execute() throws Exception {
+		currentMode = 0;
 		IMatrix cuu = assembler.getCuu();
 		IMatrix auu = assembler.getAuu();
 		modalSolver.setModalProblem(cuu, auu);

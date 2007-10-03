@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.IMatrix;
  * @author Jamile Fuina, Flavio Fonseca
  * @since 15/11/2005, last modified September 2007
  */
-public class PolarVonMises extends VonMises {
+public class PolarVonMises extends VonMises implements PolarMaterial{
 
 	private static final long serialVersionUID = 1L;
 

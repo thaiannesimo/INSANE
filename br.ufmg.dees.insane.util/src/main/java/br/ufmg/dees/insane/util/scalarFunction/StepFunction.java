@@ -32,12 +32,11 @@ package br.ufmg.dees.insane.util.scalarFunction;
  * @author Leibnitz Germanio, Roque Pitangueira
  * @since April 2005
  */
-
 public class StepFunction extends ScalarFunction implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** Calculates the function at the given point. */
+	@Override
 	public double getValue(double aux) {
 		if(aux>=phaseAngle) {
 			return amplitude;

@@ -395,8 +395,8 @@ public class SolverInterface extends JFrame{
 								}
 							}
 							long endTime = System.currentTimeMillis();
-							long dif = (endTime - startTime);
-							console.getConsole().getTextArea().append("\nSolved in " + dif + " miliseconds.");
+							double dif = (endTime - startTime)/1000.0;
+							console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
 							console.getConsole().getTextArea().append("\nEnd solve");
 							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
 						}
@@ -428,8 +428,8 @@ public class SolverInterface extends JFrame{
 								}
 							}
 							long endTime = System.currentTimeMillis();
-							long dif = (endTime - startTime);
-							console.getConsole().getTextArea().append("\nSolved in " + dif + " miliseconds.");
+							double dif = (endTime - startTime)/1000.0;
+							console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
 							console.getConsole().getTextArea().append("\nEnd solve\n\n\n");
 							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
 						}
@@ -461,8 +461,8 @@ public class SolverInterface extends JFrame{
 								}
 							}
 							long endTime = System.currentTimeMillis();
-							long dif = (endTime - startTime);
-							console.getConsole().getTextArea().append("\nSolved in " + dif + " miliseconds.");
+							double dif = (endTime - startTime)/1000.0;
+							console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
 							console.getConsole().getTextArea().append("\nEnd solve\n\n\n");
 							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
 						}

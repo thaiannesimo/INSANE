@@ -133,8 +133,6 @@
 				<xs:element minOccurs="0" ref="ThermalCoeff"/>
 				<xs:element minOccurs="0" ref="Density"/>
 				<xs:element minOccurs="0" ref="DampingFactor"/>
-				<xs:element minOccurs="0" ref="Rayleigh1"/>
-				<xs:element minOccurs="0" ref="Rayleigh2"/>
 				<xs:element minOccurs="0" ref="Yielding"/>
 				<xs:element minOccurs="0" ref="HardeningModulus"/>
 				<xs:element minOccurs="0" ref="Fck"/>
@@ -171,8 +169,6 @@
     <xs:element name="ThermalCoeff" type="xs:double"/>
     <xs:element name="Density" type="xs:double"/>
     <xs:element name="DampingFactor" type="xs:double"/>
-    <xs:element name="Rayleigh1" type="xs:double"/>
-    <xs:element name="Rayleigh2" type="xs:double"/>
 	<xs:element name="Yielding" type="xs:double"/>
 	<xs:element name="HardeningModulus" type="xs:double"/>
 	<xs:element name="Fck" type="xs:double"/>

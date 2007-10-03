@@ -239,30 +239,6 @@ public class FrameElement extends Element {
 	}
 	
 	/**
-	 * Returns this FrameElement's PrescribedDegeneration's Material's first Rayleigh factor
-	 * @return This FrameElement's PrescribedDegeneration's Material's first Rayleigh factor
-	 */
-	public double getRayleigh1(){
-		if (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.RAYLEIGH1) != null) {
-			return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.RAYLEIGH1));
-		}else {
-			return 0;
-		}
-	}
-	
-	/**
-	 * Returns this FrameElement's PrescribedDegeneration's Material's second Rayleigh factor
-	 * @return This FrameElement's PrescribedDegeneration's Material's second Rayleigh factor
-	 */
-	public double getRayleigh2(){
-		if (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.RAYLEIGH2) != null) {
-			return (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.RAYLEIGH2));
-		}else {
-			return 0;
-		}
-	}
-	
-	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Material's damping factor
 	 * @return This FrameElement's PrescribedDegeneration's Material's damping factor
 	 */
@@ -418,9 +394,7 @@ public class FrameElement extends Element {
 		prop[9] = this.getFormFactorY();
 		prop[10] = this.getFormFactorZ();
 		prop[11] = this.getDensity();
-		prop[12] = this.getRayleigh1();
-		prop[13] = this.getRayleigh2();
-		prop[14] = this.getDampingFactor();
+		prop[12] = this.getDampingFactor();
 		return prop;
 	}
 
@@ -455,6 +429,7 @@ public class FrameElement extends Element {
 	 * @param cartCoord The cartesian coordinates of the point.
 	 * @return natCoord The natural coordinates of the point.
 	 */
+	@Override
 	public IPoint3d getNaturalCoords(IPoint3d cartCoord){
 		IPoint3d p1 = this.getIncidence().get(0).getPoint();
 		IPoint3d p2 = this.getIncidence().get(1).getPoint();

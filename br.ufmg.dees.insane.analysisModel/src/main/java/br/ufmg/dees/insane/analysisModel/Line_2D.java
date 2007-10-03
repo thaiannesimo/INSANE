@@ -92,5 +92,16 @@ public class Line_2D extends Line {
 		}
 		return al;
 	}
+	
+	@Override
+	public int getDominion() {
+		return 2;
+	}
+
+	@Override
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }

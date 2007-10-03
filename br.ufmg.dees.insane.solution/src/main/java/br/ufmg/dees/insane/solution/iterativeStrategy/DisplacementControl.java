@@ -39,10 +39,6 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
  * @author Fuina, Jamile & Pitangueira, Roque
  * @since July 2005
  */
-/**
- * @author jamile
- *
- */
 public class DisplacementControl implements IterativeStrategy, Serializable{
     
 	private static final long serialVersionUID = 1L;    
@@ -67,70 +63,32 @@ public class DisplacementControl implements IterativeStrategy, Serializable{
 		
 	}  
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getPredictor()
-     */
+    @Override
     public double getPredictor(){
         eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl-1);
-//        int sizeOfXu = this.step.getAssembler().getSizeOfXu();
-//        IVector x_i_1 = new IVector (sizeOfXu);
-//        IVector correct = new IVector (sizeOfXu);
         IVector xp = this.step.getXP();
-//    	if(this.step.getLabel() != 1){
-//    		IVector x_i = new IVector (sizeOfXu);
-//    		IVector aux1 = new IVector (sizeOfXu);
-//    		int eqMax = 1;
-//       		x_i = this.step.getAssembler().getXu(); 
-//        	aux1.sub(x_i, x_i_1);
-//        	for ( int j = 0; j < sizeOfXu; j++ )
-//        		aux1.setElement(j,Math.abs(aux1.getElement(j)));
-//        	correct.add(correct, aux1);
-//        	x_i_1 = x_i; 
-//            
-//    		for (int i=1; i< sizeOfXu; i++) {
-//				if (Math.abs(xp.getElement(i)) > Math.abs(xp.getElement(eqMax-1)))
-//					eqMax = i+1; 
-//    		}
-//    		
-//    		if(eqMax != eqCtrl){
-//    			double dir = xp.getElement(eqMax-1) * xp.getElement(eqCtrl-1);
-//    			if (dir > 0.0) dir = 1.0;
-//    			else dir = -1.0;
-//    			loadFactor *= dir * correct.getElement(eqMax-1) / correct.getElement(eqCtrl-1);
-//    			eqCtrl = eqMax;
-//    		}
-//    			
-//    	}
     	lambda = loadFactor / xp.getElement(eqCtrl-1);
     	return lambda;			
     }	
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getCorrector()
-     */
+    @Override
     public double getCorrector() throws MismatchedSizeException, Exception{
         eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl-1);
     	lambda = - this.step.getUnbalancedX().getElement(eqCtrl-1) / this.step.getXP().getElement(eqCtrl-1);
     	return lambda;
     }
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getLoadFactor()
-     */
+    @Override
     public double getLoadFactor() {
         return loadFactor;
     }
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setLoadFactor(double)
-     */
+    @Override
     public void setLoadFactor(double lf){
     	this.loadFactor = lf;
     }
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getLambda()
-     */
+    @Override
     public double getLambda() {
         return lambda;
     }
@@ -142,10 +100,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable{
 		return nodeControl;
 	}
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setNodeControl(String)
-     */
-    public void setNodeControl(String no){
+	public void setNodeControl(String no){
     	this.nodeControl = no;
     }
     
@@ -156,24 +111,17 @@ public class DisplacementControl implements IterativeStrategy, Serializable{
 		return directionControl;
 	}
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setDirectionControl(int)
-     */
     public void setDirectionControl(int dir){
     	this.directionControl = dir;
     }
     
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IterativeStrategy#setStep(Step)
-     */
+    @Override
     public void setStep(Step sp){
     	this.step = sp;
     }
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.solution.IterativeStrategy#getStep()
-     */
+    @Override
     public Step getStep(){
     	return step;
     }

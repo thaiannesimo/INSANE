@@ -31,7 +31,6 @@ package br.ufmg.dees.insane.util.scalarFunction;
  * @author Leibnitz Germanio, Roque Pitangueira
  * @since April 2005
  */
-
 public class RampFunction extends ScalarFunction implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -42,7 +41,7 @@ public class RampFunction extends ScalarFunction implements java.io.Serializable
 	/** The amplitude of this function */
 	protected double duration;
 
-	/** Calculates the function at the given point. */
+	@Override
 	public double getValue(double aux) {
 		if(aux>=phaseAngle && aux<phaseAngle+duration) {
 			return (endAmplitude-amplitude)/duration*(aux-phaseAngle)+amplitude;
@@ -51,7 +50,9 @@ public class RampFunction extends ScalarFunction implements java.io.Serializable
 		}
 	}
 
-	/** Gets the duration of this function. */
+	/** 
+	 * Gets the duration of this function. 
+	 */
 	public double getDuration()	{
 		return duration;
 	}
@@ -64,7 +65,9 @@ public class RampFunction extends ScalarFunction implements java.io.Serializable
 		duration = aux;
 	}
 
-	/** Gets the end amplitude of this function. */
+	/** 
+	 * Gets the end amplitude of this function. 
+	 */
 	public double getEndAmplitude() {
 		return endAmplitude;
 	}

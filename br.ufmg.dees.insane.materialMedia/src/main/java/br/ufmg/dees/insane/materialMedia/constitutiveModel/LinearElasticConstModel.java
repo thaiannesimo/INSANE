@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.Line;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
@@ -135,6 +136,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
 				am instanceof PolarPlaneStrain ||
 				am instanceof PolarPlaneStress ||
 				am instanceof FrameElmAnalysis ||
+				am instanceof Line ||
 				am instanceof TimoSpaceFrame ||
 				am instanceof EulerSpaceFrame )) {
 			throw new AnalysisModelNotValid(this.getLabel()+" and "+am.getLabel());

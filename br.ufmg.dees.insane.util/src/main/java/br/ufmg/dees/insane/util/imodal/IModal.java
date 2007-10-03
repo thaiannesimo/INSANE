@@ -35,8 +35,8 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Leibnitz Germanio, Roque Pitangueira
  * @since February 2005
  */
-public abstract class IModal implements Serializable, Cloneable 
-{
+public abstract class IModal implements Serializable, Cloneable {
+	
 	/** A vector to store the eigenvalues. */
 	protected IVector lambda;
 
@@ -62,7 +62,7 @@ public abstract class IModal implements Serializable, Cloneable
 	protected IMatrix dynamicMatrix;
 
 	/** The truncation value below which the matrix A will be assumed singular. */
-	private double truncationValue = 1e-06;
+	private final double truncationValue = 1e-06;
 
 	/** The standart spectral shift for symetric matrixes. */
 	protected byte spectralShift = 0;
@@ -153,7 +153,6 @@ public abstract class IModal implements Serializable, Cloneable
 		if(Math.abs(aux1.determinantLU())<truncationValue) {
 			a.add(b);
 			spectralShift = -1;
-			System.out.println("SingularOrNearSingularMatrix");
 		}
 		dynamicMatrix = new IMatrix(b);		
 	}

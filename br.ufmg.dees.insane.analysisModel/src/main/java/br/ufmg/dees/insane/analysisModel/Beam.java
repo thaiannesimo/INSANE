@@ -232,7 +232,7 @@ public class Beam extends FrameElmAnalysis {
 		
 		double l = properties [0];
 		double a = properties[7];
-		double damp = properties[14];
+		double damp = properties[12];
 				
 		//Setting the value of factor = (damp*A*L/420)
 		double factor = damp * a * l / 420;

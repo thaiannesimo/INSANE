@@ -93,12 +93,6 @@ public interface Material {
 	/** The damping factor of this Material.*/
 	public static final String DAMPING_FACTOR = "DAMPING_FACTOR";
 	
-	/** The First Rayleigh Coefficient of this Material.*/
-	public static final String RAYLEIGH1 = "RAYLEIGH1";
-	
-	/** The Second Rayleigh Coefficient of this Material.*/
-	public static final String RAYLEIGH2 = "RAYLEIGH2";
-	
 	/** Returns the label of this Material.
 	 * @return a The label of this Material.
 	 */

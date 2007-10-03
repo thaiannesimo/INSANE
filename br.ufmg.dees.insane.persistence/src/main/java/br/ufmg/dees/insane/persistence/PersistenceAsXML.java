@@ -972,18 +972,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.DAMPING_FACTOR, Double.parseDouble(text));
 						}
-						// Read "<Rayleigh1 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Rayleigh1"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Material.RAYLEIGH1, Double.parseDouble(text));
-						}
-						// Read "<Rayleigh2 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Rayleigh2"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Material.RAYLEIGH2, Double.parseDouble(text));
-						}
 						// Read "<Ec0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Ec0"));
 						if (!(xmlElement==null)){
@@ -2411,21 +2399,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmDamping.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.DAMPING_FACTOR))));
 					elmMaterial.addChild(elmDamping);										
 				}
-
-				if (material.getMaterialValues().containsKey(Material.RAYLEIGH1)) {
-					// Creating element "Rayleigh1"
-					OMElement elmRayleigh = fac.createOMElement("Rayleigh1", null);
-					elmRayleigh.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.RAYLEIGH1))));
-					elmMaterial.addChild(elmRayleigh);										
-				}
-
-				if (material.getMaterialValues().containsKey(Material.RAYLEIGH2)) {
-					// Creating element "Rayleigh2"
-					OMElement elmRayleigh = fac.createOMElement("Rayleigh2", null);
-					elmRayleigh.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.RAYLEIGH2))));
-					elmMaterial.addChild(elmRayleigh);										
-				}
-
+				
 				if (material.getMaterialValues().containsKey(Material.YIELDING)) {
 					// Creating element "Yielding"
 					OMElement elmYielding = fac.createOMElement("Yielding", null);

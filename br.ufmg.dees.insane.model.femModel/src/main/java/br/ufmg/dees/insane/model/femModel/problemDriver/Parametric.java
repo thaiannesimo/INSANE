@@ -214,8 +214,37 @@ public class Parametric extends SolidMech {
 
 	@Override
 	public IMatrix getB(Element e) {
-		// TODO Auto-generated method stub
-		return null;
+		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+		IMatrix finalDampMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
+		finalDampMatrix.setZero();
+		AnalysisModel analysisModel = e.getAnalysisModel();
+		ShapeC0 shape = (ShapeC0)e.getShape();    
+		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix ();
+		IMatrix points = shape.getIntegrationPointsNaturalCoords();
+		IVector weights = shape.getIntegrationPointsWeights();
+
+		for(int i=0; i<weights.getSize(); i++) {
+			double weight = weights.getElement(i);
+			double[] naturalCoords = new double[points.getNumRow()];
+			points.getColumn(i, naturalCoords);
+			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix matrixN = analysisModel.getStateVariableOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+			//calculating the {N.transpose() * N} product
+			IMatrix dampMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
+			dampMatrix.mulTransposeLeft(matrixN, matrixN);
+			//rotating from local axis to global axis
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,cartesianNodalCoordsMatrix);
+			dampMatrix.mul(matrixT);
+			matrixT.transpose();
+			matrixT.mul (dampMatrix);
+			//scaling by rho and weight
+			double dampFactor = e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DAMPING_FACTOR);
+			matrixT.scale(dampFactor*weight);
+			//adding to element's matrix
+			finalDampMatrix.add(matrixT);
+		}
+		return(finalDampMatrix);
 	}
 
 	@Override
