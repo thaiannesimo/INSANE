@@ -97,7 +97,6 @@ public class BreakAtCommand implements Command, Cloneable {
     				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
     	controller.renumElements();
-    	controller.compose();
 		controller.getModel().update();
 		selected.clear();
     }

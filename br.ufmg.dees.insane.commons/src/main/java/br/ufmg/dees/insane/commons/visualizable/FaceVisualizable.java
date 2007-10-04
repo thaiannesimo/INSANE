@@ -24,11 +24,15 @@ package br.ufmg.dees.insane.commons.visualizable;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 
 /**
  * A class representing the visualization properties
  * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
  * @since October 2007
+ * @version 03/10/2007 (RLF)
  */
 public class FaceVisualizable implements Visualizable, Serializable{
 
@@ -47,11 +51,12 @@ public class FaceVisualizable implements Visualizable, Serializable{
     private boolean isOn;
     private String fillType;
     private float intensity;
-    
     private boolean isStateOn;
     private String fillStateType;
     private Color stateColor;
-
+	private boolean isSelectable;
+	private ArrayList<Face> invisibleList = new ArrayList<Face>();
+	
     /**
      * The class constructor
      */
@@ -70,10 +75,10 @@ public class FaceVisualizable implements Visualizable, Serializable{
     	isOn = true;
     	fillType = "NONE";
     	intensity = 0.5f;
-
     	isStateOn = true;
     	fillStateType = "NONE";
     	stateColor = Color.GRAY;
+    	isSelectable = true;
     }
 
     public Color getColor() {
@@ -179,6 +184,22 @@ public class FaceVisualizable implements Visualizable, Serializable{
     public void setStateOn(boolean isStateOn) {
         this.isStateOn = isStateOn;
     }
+    
+	public boolean isSelectable() {
+		return isSelectable;
+	}
+
+	public void setSelectable(boolean isSelectable) {
+		this.isSelectable = isSelectable;
+	} 
+	
+	public ArrayList<Face> getInvisibleList() {
+		return invisibleList;
+	}
+
+	public void setInvisibleList(ArrayList<Face> visibility) {
+		this.invisibleList = visibility;
+	}
 
 
 }//End Of This Class

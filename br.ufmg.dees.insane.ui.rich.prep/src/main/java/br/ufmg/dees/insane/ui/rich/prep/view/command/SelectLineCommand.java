@@ -75,7 +75,7 @@ public class SelectLineCommand implements Command {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (GeoPrepController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
-    	this.linesDrawList = this.controller.getLinesDrawList();
+    	this.linesDrawList = this.controller.getLinesDraw();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
 	

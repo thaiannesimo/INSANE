@@ -86,9 +86,9 @@ public class SelectWindowCommand implements Command {
 	public void execute()
     {
 		this.selection      = this.controller.getSelection();
-    	this.pointsDrawList = this.controller.getPointsDrawList();
-    	this.linesDrawList  = this.controller.getLinesDrawList();
-    	this.facesDrawList  = this.controller.getFacesDrawList();
+    	this.pointsDrawList = this.controller.getPointsDraw();
+    	this.linesDrawList  = this.controller.getLinesDraw();
+    	this.facesDrawList  = this.controller.getFacesDraw();
     	clicks++;
     	Point pView = new Point();
     	pView = da.getViewPoint();

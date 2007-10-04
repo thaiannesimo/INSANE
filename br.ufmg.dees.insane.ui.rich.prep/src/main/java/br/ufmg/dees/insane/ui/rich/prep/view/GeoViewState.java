@@ -34,6 +34,9 @@ import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
 /**
  * This class defines the ViewState.
@@ -48,9 +51,9 @@ public class GeoViewState extends ViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 
-    private VertexViewState vertexViewState = new VertexViewState(); 
-    private EdgeViewState edgeViewState = new EdgeViewState();
-    private FaceViewState faceViewState = new FaceViewState();
+    private VertexVisualizable vertexViewState = new VertexVisualizable(); 
+    private EdgeVisualizable edgeViewState = new EdgeVisualizable();
+    private FaceVisualizable faceViewState = new FaceVisualizable();
     private String lastTransform = "";
     private double axisMarkSize;
     private Boolean axisVisible;
@@ -84,6 +87,30 @@ public class GeoViewState extends ViewState implements Serializable {
         axisXPosition = 0.0;
         axisYPosition = 0.0;
         axisZPosition = 0.0;
+        this.initVisualizables();
+    }
+    
+//  ****************************************************************************
+    
+    /** Initializes the state of the elements. */
+    public void initVisualizables()
+    {
+    	vertexViewState.setColor(Color.YELLOW);
+    	vertexViewState.setLabelColor(Color.YELLOW);
+    	vertexViewState.setCtrlPointsColor(Color.MAGENTA);
+    	vertexViewState.setLabelOn(true);
+    	vertexViewState.setMarkSize(7);
+    	vertexViewState.setMarkType((byte)7);
+    	
+    	edgeViewState.setColor(Color.WHITE);
+    	edgeViewState.setLabelColor(Color.WHITE);
+    	edgeViewState.setLabelOn(true);
+    	
+    	faceViewState.setColor(new Color(153,255,153));
+    	faceViewState.setLabelColor(Color.GREEN);
+    	faceViewState.setLabelSize(12);
+    	faceViewState.setLabelOn(true);
+    	faceViewState.setFillType("TRANSPARENT");
     }
     
 //  ****************************************************************************
@@ -103,7 +130,7 @@ public class GeoViewState extends ViewState implements Serializable {
 //  ****************************************************************************
 	
 	/** Return the Vertex View State.  */
-    public VertexViewState getVertexViewState()
+    public VertexVisualizable getVertexViewState()
     {
         return vertexViewState;
     }
@@ -111,7 +138,7 @@ public class GeoViewState extends ViewState implements Serializable {
 //  ****************************************************************************   
     
     /** Sets the Vertex View State. */
-    public void setVertexViewState(VertexViewState vertexViewState)
+    public void setVertexViewState(VertexVisualizable vertexViewState)
     {
         this.vertexViewState = vertexViewState;
     }
@@ -119,7 +146,7 @@ public class GeoViewState extends ViewState implements Serializable {
 //  ****************************************************************************
 	
     /** Return the Edge View State.  */
-    public EdgeViewState getEdgeViewState()
+    public EdgeVisualizable getEdgeViewState()
     {
         return this.edgeViewState;
     } 
@@ -127,7 +154,7 @@ public class GeoViewState extends ViewState implements Serializable {
 //  ****************************************************************************   
     
     /** Sets the Edge View State. */
-    public void setEdgeViewState(EdgeViewState edgeViewState)
+    public void setEdgeViewState(EdgeVisualizable edgeViewState)
     {
         this.edgeViewState = edgeViewState;
     } 
@@ -135,7 +162,7 @@ public class GeoViewState extends ViewState implements Serializable {
 //  ****************************************************************************
 	
     /** Return the Face View State.  */
-    public FaceViewState getFaceViewState()
+    public FaceVisualizable getFaceViewState()
     {
         return this.faceViewState;
     } 
@@ -143,7 +170,7 @@ public class GeoViewState extends ViewState implements Serializable {
 //  ****************************************************************************   
     
     /** Sets the Face View State. */
-    public void setFaceViewState(FaceViewState faceViewState)
+    public void setFaceViewState(FaceVisualizable faceViewState)
     {
         this.faceViewState = faceViewState;
     }     

@@ -24,11 +24,15 @@ package br.ufmg.dees.insane.commons.visualizable;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 
 /**
  * A class representing the visualization properties
  * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
  * @since October 2007
+ * @version 03/10/2007 (RLF)
  */
 public class EdgeVisualizable implements Visualizable, Serializable{
     /**
@@ -44,10 +48,11 @@ public class EdgeVisualizable implements Visualizable, Serializable{
     private byte labelStyle;
     private boolean isLabelOn;
     private boolean isOn;
-    
     private float width;
     private boolean isStateOn;
     private Color stateColor;
+	private boolean isSelectable;
+	private ArrayList<Edge> invisibleList;
 
     public EdgeVisualizable(){
     	setDefault();
@@ -62,10 +67,11 @@ public class EdgeVisualizable implements Visualizable, Serializable{
     	labelStyle = Font.PLAIN;
     	isLabelOn = false;
     	isOn = true;
-
     	width = 1.0f;
     	isStateOn = false;
     	stateColor = Color.RED;
+    	isSelectable = true;
+    	invisibleList = new ArrayList<Edge>();
     }
     
     public Color getColor() {
@@ -135,6 +141,20 @@ public class EdgeVisualizable implements Visualizable, Serializable{
         this.stateColor = stateColor;
     }
     
-   
+	public boolean isSelectable() {
+		return isSelectable;
+	}
+
+	public void setSelectable(boolean isSelectable) {
+		this.isSelectable = isSelectable;
+	} 
+	
+	public ArrayList<Edge> getInvisibleList() {
+		return invisibleList;
+	}
+
+	public void setInvisibleList(ArrayList<Edge> visibility) {
+		this.invisibleList = visibility;
+	}	
 
 }//End Of This Class

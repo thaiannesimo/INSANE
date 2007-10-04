@@ -37,12 +37,10 @@ import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
 import java.util.Vector;
 
-import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
-
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since	13/06/2007
- * @version 27/06/2007
+ * @version 03/10/2007
  */
 public class AreaGPDraw extends Draw {
 	
@@ -50,7 +48,7 @@ public class AreaGPDraw extends Draw {
 	private ArrayList<Point> points;
 	private ArrayList<GeneralPath> faceGenPaths;
 	private ArrayList<Polygon> facePolygons;
-	private boolean isBoundaryOn = true;
+	private boolean isBoundaryOn = false;
 	private boolean isFillOn = false;
 	public static final byte NONE = 1;
 	public static final byte TRANSPARENT = 2;
@@ -59,7 +57,7 @@ public class AreaGPDraw extends Draw {
 	private float intensity = 0.5f;
 	private Float lineWidth = 2.0f;
 	private Color faceColor = Color.GREEN;
-	private Color fillColor = Color.WHITE;
+	private Color fillColor = Color.GREEN;
 	
 //	****************************************************************************
 	
@@ -103,7 +101,18 @@ public class AreaGPDraw extends Draw {
 
 		switch (this.fillType)
 		{
-		case NONE: { break; }
+		case NONE:
+		{ 
+			g2.setStroke(new BasicStroke(lineWidth+2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g2.setColor(faceColor);
+			
+			for (int k=0; k<faceGenPaths.size(); k++)
+			{
+				GeneralPath gPath = (faceGenPaths.get(k));
+				g2.draw(gPath);
+			}
+			break; 
+		}
 		case TRANSPARENT:
 		{
 			Color color = this.fillColor;
@@ -124,21 +133,7 @@ public class AreaGPDraw extends Draw {
 			break;
 		}
 		}
-		
-		GeneralPath gPath;
-		
-		if(isBoundaryOn)
-		{
-			g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g2.setColor(faceColor);
-			
-			for (int k=0; k<faceGenPaths.size(); k++)
-			{
-				gPath = (faceGenPaths.get(k));
-				g2.draw(gPath);
-			}
-		}
-		
+
 		Stroke currentStroke = g2.getStroke();
 
 		if (isSelected()) { selectedDraw(g2); }
@@ -191,28 +186,48 @@ public class AreaGPDraw extends Draw {
 //	****************************************************************************
 	
 	/** Verify if the area contains a point. */
-	public boolean contains(Point p){
+	public boolean contains(Point p)
+	{
 		Polygon shape = this.facePolygons.get(0);
-		if(shape.npoints<3){
-    		double xCenter = shape.getBounds().getCenterX(); 
-    		double yCenter = shape.getBounds().getCenterY(); 
-    		double w = shape.getBounds().getWidth(); 
-    		double h = shape.getBounds().getHeight(); 
-    		if(w == 0){ 
-    			w = 4; 
-    		} 
-    		if(h == 0){ 
-    			h = 4; 
-    		} 
-    		shape = new Polygon(); 
-    		shape.addPoint((int)(xCenter - w/2 ), (int)(yCenter - h/2 )); 
-    		shape.addPoint((int)(xCenter + w/2 ), (int)(yCenter - h/2 )); 
-    		shape.addPoint((int)(xCenter + w/2 ), (int)(yCenter + h/2 )); 
-    		shape.addPoint((int)(xCenter - w/2 ), (int)(yCenter + h/2 )); 
-    		return ComputationalGeometry.pointInPolygon(p, shape);
-    	} else {
-    		return ComputationalGeometry.pointInPolygon(p, shape);
-    	}
+		double xCenter = shape.getBounds().getCenterX();
+		double yCenter = shape.getBounds().getCenterY();
+		
+		double w = shape.getBounds().getWidth();
+		double h = shape.getBounds().getHeight();
+		
+		if(w==0) { w=h; }
+		if(h==0) { h=w; }
+		if(w==0 && h==0) { w=1; h=1; }
+		
+		Polygon shape2 = new Polygon();
+		
+		shape2.addPoint((int)(xCenter-w*0.15),(int)(yCenter-h*0.15));
+		shape2.addPoint((int)(xCenter+w*0.15),(int)(yCenter-h*0.15));
+		shape2.addPoint((int)(xCenter+w*0.15),(int)(yCenter+h*0.15));
+		shape2.addPoint((int)(xCenter-w*0.15),(int)(yCenter+h*0.15));
+		return shape2.contains(p);
+				
+//		Polygon shape = this.facePolygons.get(0);
+//		if(shape.npoints<3){
+//    		double xCenter = shape.getBounds().getCenterX(); 
+//    		double yCenter = shape.getBounds().getCenterY(); 
+//    		double w = shape.getBounds().getWidth(); 
+//    		double h = shape.getBounds().getHeight(); 
+//    		if(w == 0){ 
+//    			w = 4; 
+//    		} 
+//    		if(h == 0){ 
+//    			h = 4; 
+//    		} 
+//    		shape = new Polygon(); 
+//    		shape.addPoint((int)(xCenter - w/2 ), (int)(yCenter - h/2 )); 
+//    		shape.addPoint((int)(xCenter + w/2 ), (int)(yCenter - h/2 )); 
+//    		shape.addPoint((int)(xCenter + w/2 ), (int)(yCenter + h/2 )); 
+//    		shape.addPoint((int)(xCenter - w/2 ), (int)(yCenter + h/2 )); 
+//    		return ComputationalGeometry.pointInPolygon(p, shape);
+//    	} else {
+//    		return ComputationalGeometry.pointInPolygon(p, shape);
+//    	}
 	}
 
 	

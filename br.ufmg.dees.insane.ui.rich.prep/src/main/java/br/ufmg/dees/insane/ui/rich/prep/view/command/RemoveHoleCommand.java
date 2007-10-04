@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view.command;
 
 import java.awt.Point;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -49,7 +50,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/05/2007
- * @version 11/09/2007
+ * @version 03/10/2007
  */
 public class RemoveHoleCommand implements Command, Cloneable {
     
@@ -93,15 +94,18 @@ public class RemoveHoleCommand implements Command, Cloneable {
 	    if ((controller.getSelection().size() >= 1) && (controller.getSelection().get(0) instanceof HoleGPDraw))
 		{
 	    	Object obj = controller.getSelection().get(0);
-	    	face1 = (Face)((HoleGPDraw)obj).getRepresents();
-	    	Loop loop1 = face1.getLoopList().get(((HoleGPDraw)obj).getLoopNumber());
-	    		    	
+	    	HoleGPDraw hole = (HoleGPDraw)obj;
+	    	
+	    	face1 = (Face)hole.getRepresents();
+	    	
+	    	LinkedList<Loop> loopList = face1.getLoopList();
+	    	Loop loop1 = loopList.get(hole.getLoopNumber());
+    	
 	    	// remove o furo
 	    	OpEulerMFKRH opMFKRH = new OpEulerMFKRH(dataStructure);
 	    	opMFKRH.removeHole(face1, loop1);
 	    	
-	    	controller.compose();
-	    	da.repaint();
+	    	controller.getModel().update();
 	    	frame.addToUndo((Command)this.clone());
 	    	
 	    	// {"cmdRemoveHole_msg1", "Furo Removido "},

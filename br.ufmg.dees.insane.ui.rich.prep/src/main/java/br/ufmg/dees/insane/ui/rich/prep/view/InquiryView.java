@@ -12,7 +12,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -140,10 +139,11 @@ public class InquiryView {
 	{
     	double x, y;
     	GeoView view = (GeoView)vs;
-		GeoPrepController controller = (GeoPrepController)view.getController();
 		DrawingArea da = view.getDrawingArea();
 		IMatrix matPt = new IMatrix(1,4);
-		IMatrix matTransf = controller.getCurrentTransform().getMatrix();
+		
+		IMatrix matTransf = ((GeoViewState)view.getViewState()).getGeoTransform().getMatrix();
+		
         matPt.setElement(0,0,p3d.x);
         matPt.setElement(0,1,p3d.y);
         matPt.setElement(0,2,p3d.z);
@@ -163,9 +163,8 @@ public class InquiryView {
 	{
     	double x, y, z;
     	GeoView view = (GeoView)vs;
-		GeoPrepController controller = (GeoPrepController)view.getController();
 		IMatrix matPt = new IMatrix(1,4);
-		IMatrix matTransf = controller.getCurrentTransform().getMatrix();
+		IMatrix matTransf = ((GeoViewState)view.getViewState()).getGeoTransform().getMatrix();
         matPt.setElement(0,0,p3d.x);
         matPt.setElement(0,1,p3d.y);
         matPt.setElement(0,2,p3d.z);

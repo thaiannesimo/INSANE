@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.ui.rich.prep.view;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
@@ -520,9 +519,12 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
         this.drawArea.repaint();
         this.drawArea.updateUI(); 
         	
+        
 		// Updates the DrawingArea
         DrawingArea da = ((GeoView)this.view).getDrawingArea();
-		da.setBackground(Color.black);
+
+        da.setBackground(this.view.getViewState().bgcolor);
+        da.setGridColor(this.view.getViewState().gridColor);
         da.removeAllCommands();
         da.setWheelCommand(cmdZoomWheel);
         da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
@@ -566,7 +568,8 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	*/
 	public void setModel(PrepModel mdl)
 	{
-        ((GeoPrepController)this.view.getController()).setModel(mdl); 
+        this.getController().setModel(mdl);
+        this.getController().init();
 	}
 	
 //	****************************************************************************

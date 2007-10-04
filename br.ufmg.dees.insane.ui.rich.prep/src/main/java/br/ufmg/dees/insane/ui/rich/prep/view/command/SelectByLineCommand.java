@@ -77,10 +77,10 @@ public class SelectByLineCommand implements Command {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (GeoPrepController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
-    	this.linesDrawList = this.controller.getLinesDrawList();
-    	this.arcDrawList   = this.controller.getArcDrawList();
-    	this.quadDrawList  = this.controller.getQuadsDrawList();
-    	this.cubicDrawList = this.controller.getCubicsDrawList();
+    	this.linesDrawList = this.controller.getLinesDraw();
+    	this.arcDrawList   = this.controller.getArcDraw();
+    	this.quadDrawList  = this.controller.getQuadsDraw();
+    	this.cubicDrawList = this.controller.getCubicsDraw();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
 	

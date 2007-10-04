@@ -88,13 +88,13 @@ public class SelectByWindowCommand implements Command {
     	this.controller = (GeoPrepController)this.intFrame.getView().getController();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.selection       = this.controller.getSelection();
-    	this.pointsDrawList  = this.controller.getPointsDrawList();
-    	this.linesDrawList   = this.controller.getLinesDrawList();
-    	this.quadsDrawList   = this.controller.getQuadsDrawList();
-    	this.cubicsDrawList  = this.controller.getCubicsDrawList();
-    	this.circleDrawList  = this.controller.getCircleDrawList();
-    	this.arcDrawList     = this.controller.getArcDrawList();
-    	this.facesDrawList   = this.controller.getFacesDrawList();
+    	this.pointsDrawList  = this.controller.getPointsDraw();
+    	this.linesDrawList   = this.controller.getLinesDraw();
+    	this.quadsDrawList   = this.controller.getQuadsDraw();
+    	this.cubicsDrawList  = this.controller.getCubicsDraw();
+    	this.circleDrawList  = this.controller.getCircleDraw();
+    	this.arcDrawList     = this.controller.getArcDraw();
+    	this.facesDrawList   = this.controller.getFacesDraw();
     }
 	
 //  ****************************************************************************

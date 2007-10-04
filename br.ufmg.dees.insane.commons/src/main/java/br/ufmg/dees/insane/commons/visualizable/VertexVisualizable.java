@@ -24,11 +24,15 @@ package br.ufmg.dees.insane.commons.visualizable;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 
 /**
  * A class representing the visualization properties
  * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
  * @since October 2007
+ * @version 03/10/2007 (RLF)
  */
 public class VertexVisualizable implements Visualizable, Serializable{
 
@@ -46,13 +50,15 @@ public class VertexVisualizable implements Visualizable, Serializable{
     private boolean isLabelOn;
     private boolean isOn;
     private boolean isStateOn;
-
     private boolean isCoordsOn;
-
     private byte markType;
     private int markSize;
-    
     private Color stateColor;
+	private boolean isSelectable;
+	private ArrayList<Vertex> invisibleList;
+	private Color ctrlPtsColor;
+	private byte ctrlPtsType;
+	private boolean isCtrlPtsOn;
     
     /**
      * The class constructor
@@ -71,13 +77,15 @@ public class VertexVisualizable implements Visualizable, Serializable{
     	isLabelOn = false;
     	isOn = true;
     	isStateOn = false;
-
     	isCoordsOn = false;
-
     	markType = (byte)10;
     	markSize = 2;
-
     	stateColor = Color.GRAY;
+    	isSelectable = true;
+    	invisibleList = new ArrayList<Vertex>();
+    	ctrlPtsColor = Color.MAGENTA;
+    	ctrlPtsType = (byte)4;
+    	isCtrlPtsOn = true;
     }
 
     public Color getColor() {
@@ -183,5 +191,52 @@ public class VertexVisualizable implements Visualizable, Serializable{
     public void setStateOn(boolean isStateOn) {
         this.isStateOn = isStateOn;
     }
+
+
+	public boolean isSelectable() {
+		return isSelectable;
+	}
+
+
+	public void setSelectable(boolean isSelectable) {
+		this.isSelectable = isSelectable;
+	}    
+	
+	
+	public ArrayList<Vertex> getInvisibleList() {
+		return invisibleList;
+	}
+	
+	
+	public void setInvisibleList(ArrayList<Vertex> visibility) {
+		this.invisibleList = visibility;
+	}
+	
+
+	public Color getCtrlPointsColor() {
+		return ctrlPtsColor;
+	}
+	
+	public void setCtrlPointsColor(Color ctrlColor) {
+		this.ctrlPtsColor = ctrlColor;
+	}	
+	
+	public boolean isCtrlPtsOn() {
+		return isCtrlPtsOn;
+	}
+
+	public void setCtrlPtsOn(boolean isCtrlPtsOn) {
+		this.isCtrlPtsOn = isCtrlPtsOn;
+	}
+
+	public byte getCtrlPtsType() {
+		return ctrlPtsType;
+	}
+
+	public void setCtrlPtsType(byte ctrlPtsType) {
+		this.ctrlPtsType = ctrlPtsType;
+	}
+	
+	
 
 }//End Of This Class
