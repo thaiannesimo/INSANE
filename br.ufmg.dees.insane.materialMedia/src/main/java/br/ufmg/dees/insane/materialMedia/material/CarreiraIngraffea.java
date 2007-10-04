@@ -7,14 +7,10 @@ import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
  * A class representing material CarreiraIngraffea
-<<<<<<< .mine
  * @author Carvalho,Alda Carolina 
  * @since 01/05/2007
-=======
- * @author Alda Carolina Carvalho, Flavio Fonseca
- * @since 01/05/2007, last modified September 2007
->>>>>>> .r446
  */
+
 public class CarreiraIngraffea implements Concrete, Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -33,7 +29,7 @@ public class CarreiraIngraffea implements Concrete, Serializable {
 	 */
 	public CarreiraIngraffea() {
 		label = "CarreiraIngraffea";
-		this.materialValues = new HashMap<String, Double>(7);
+		this.materialValues = new HashMap<String, Double>(6);
 	}
 
 	/**
@@ -42,7 +38,7 @@ public class CarreiraIngraffea implements Concrete, Serializable {
 	 */
 	public CarreiraIngraffea(double E0,double Es, double nu, double fc,double ec, double ft,double gf,double b) {
 		label = "CarreiraIngraffea";
-		this.materialValues = new HashMap<String, Double>(7);
+		this.materialValues = new HashMap<String, Double>(6);
 		this.setMaterialValues(Concrete.E0, E0);
 		this.setMaterialValues(Material.POISSON, nu);
 		this.setMaterialValues(Concrete.Fc,fc);
@@ -221,7 +217,6 @@ public class CarreiraIngraffea implements Concrete, Serializable {
 		double gf = this.getMaterialValues(Concrete.gf).doubleValue();
 
 		double Etan = this.zero;
-		//Tension
 		if(e > 0){
 			double epsilon = ft/E0;
 			if(e < epsilon){
@@ -231,7 +226,6 @@ public class CarreiraIngraffea implements Concrete, Serializable {
 				Etan = ft/gf;
 			}
 		}
-		//compression
 
 		else{
 
@@ -256,7 +250,6 @@ public class CarreiraIngraffea implements Concrete, Serializable {
 		double gf = this.getMaterialValues(Concrete.gf).doubleValue();
 		double Esec = this.zero;
 
-		//Tension
 		if(e > 0){
 			double epsilon = ft/E0;
 			if(e < epsilon){
@@ -267,8 +260,7 @@ public class CarreiraIngraffea implements Concrete, Serializable {
 				Esec = (ft/(E0*e))*Math.exp(k*(epsilon-e));
 			}
 		}
-
-		//Compression
+		
 		else{
 
 			if(Math.abs(e) <= EpsilonC){

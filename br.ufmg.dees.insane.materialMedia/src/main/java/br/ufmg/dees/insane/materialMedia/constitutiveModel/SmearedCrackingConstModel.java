@@ -22,7 +22,7 @@ import br.ufmg.dees.insane.util.imodal.IModal;
 
 /**
  * @author Carvalho, Alda Carolina
- *
+ * 20/10/2007.
  */
 public class SmearedCrackingConstModel implements ConstitutiveModel {
 
@@ -166,7 +166,6 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		this.check(am,mat);
 		//Transforms the deformation vector e into a tensor
 		IMatrix def = am.toTensor(e);
-
 		//Calculates the eigen values and eigen vector associated to def
 		IModal im = new IIIModal();
 		im.setModalProblem(def, new IMatrix(def.getNumRow(),def.getNumCol()));
@@ -175,7 +174,7 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		im.modalSolver();
 		IVector eP = im.getEigenValues();
 		IMatrix Te = im.getEigenVectors();
-
+		
 		cv.put(SmearedCrackingConstModel.LOCAL_DIRECTIONS, Te);
 		cv.put(SmearedCrackingConstModel.LOCAL_STRAINS, eP);
 

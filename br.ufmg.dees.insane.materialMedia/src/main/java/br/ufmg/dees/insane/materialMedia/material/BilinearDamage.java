@@ -7,14 +7,10 @@ import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
  * A class representing material BilinearDamage
-<<<<<<< .mine
  * @author Carvalho, Alda Carolina
  * @since 01/05/2007
-=======
- * @author Alda Carolina Carvalho, Flavio Fonseca
- * @since 01/05/2007, September 2007
->>>>>>> .r446
  */
+
 public class BilinearDamage implements Concrete, Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -137,7 +133,6 @@ public class BilinearDamage implements Concrete, Serializable {
 		return Pt;
 	}
 
-
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
 	 */
@@ -192,8 +187,6 @@ public class BilinearDamage implements Concrete, Serializable {
 	public HashMap<String, Double> getMaterialValues() {
 		return this.materialValues;
 	}
-
-
 	/**
 	 * @param Ei The longitudinal modulus in i direction
 	 * @param Ej The longitudinal modulus in j direction
@@ -213,8 +206,6 @@ public class BilinearDamage implements Concrete, Serializable {
 			return Go;
 		}
 	}
-
-
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt11(double)
 	 */
