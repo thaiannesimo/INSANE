@@ -203,9 +203,10 @@ public class Parametric extends SolidMech {
 			massMatrix.mul(matrixT);
 			matrixT.transpose();
 			matrixT.mul (massMatrix);
-			//scaling by rho and weight
+			//scaling by jacobian, rho and weight
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,cartesianNodalCoordsMatrix);
 			double rho = e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DENSITY);
-			matrixT.scale(rho*weight);
+			matrixT.scale(jac*rho*weight);
 			//adding to element's matrix
 			finalMassMatrix.add(matrixT);
 		}
@@ -238,9 +239,10 @@ public class Parametric extends SolidMech {
 			dampMatrix.mul(matrixT);
 			matrixT.transpose();
 			matrixT.mul (dampMatrix);
-			//scaling by rho and weight
+			//scaling by jacobian, damp factor and weight
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,cartesianNodalCoordsMatrix);
 			double dampFactor = e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DAMPING_FACTOR);
-			matrixT.scale(dampFactor*weight);
+			matrixT.scale(jac*dampFactor*weight);
 			//adding to element's matrix
 			finalDampMatrix.add(matrixT);
 		}

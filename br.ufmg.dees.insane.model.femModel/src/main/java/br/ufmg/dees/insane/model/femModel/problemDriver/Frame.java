@@ -415,9 +415,9 @@ public class Frame extends SolidMech {
 		IMatrix aux1 = new IMatrix(t.getNumCol(), m.getNumRow());
 		IMatrix aux2 = new IMatrix(aux1.getNumCol(), t.getNumCol());
 		
-		aux1.mul(t, m);
-		aux2.mulTransposeRight(aux1, t);
-
+		aux1.mulTransposeLeft(t, m);
+		aux2.mul(aux1, t);
+		
 		return (aux2);
 	}
 
@@ -443,8 +443,8 @@ public class Frame extends SolidMech {
 		IMatrix aux1 = new IMatrix(t.getNumCol(), c.getNumRow());
 		IMatrix aux2 = new IMatrix(aux1.getNumCol(), t.getNumCol());
 		
-		aux1.mul(t, c);
-		aux2.mulTransposeRight(aux1, t);
+		aux1.mulTransposeLeft(t, c);
+		aux2.mul(aux1, t);
 
 		return (aux2);
 	}

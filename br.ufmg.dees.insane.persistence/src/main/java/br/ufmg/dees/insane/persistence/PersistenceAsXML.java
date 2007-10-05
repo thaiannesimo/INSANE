@@ -146,6 +146,7 @@ import br.ufmg.dees.insane.shape.H20;
 import br.ufmg.dees.insane.shape.H8;
 import br.ufmg.dees.insane.shape.HermiteL2;
 import br.ufmg.dees.insane.shape.L2;
+import br.ufmg.dees.insane.shape.L3;
 import br.ufmg.dees.insane.shape.L4;
 import br.ufmg.dees.insane.shape.LinearCubic1DCart;
 import br.ufmg.dees.insane.shape.MZC;
@@ -1500,6 +1501,26 @@ public class PersistenceAsXML implements Persistence, Observer {
 								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("L2")) {
 							if (model.getShape("L2") == null) {
 								shp = new L2();
+								model.add(shp);
+							}
+							elm = new Bar();
+							elm.setShape(model.getShape("L2"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Bar.L3")
+								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("L3")) {
+							if (model.getShape("L3") == null) {
+								shp = new L3();
+								model.add(shp);
+							}
+							elm = new Bar();
+							elm.setShape(model.getShape("L3"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						}
+						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Bar.L4")
+								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("L4")) {
+							if (model.getShape("L4") == null) {
+								shp = new L4();
 								model.add(shp);
 							}
 							elm = new Bar();
