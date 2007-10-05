@@ -26,7 +26,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
  * A dialog to set the colors.  <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 01/06/2007
- * @version 22/08/2007
+ * @version 04/10/2007
  */
 public class ColorsSettingsDialog extends JDialog implements ActionListener{    
         
@@ -161,6 +161,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
             {
             	btn_ColorDA.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btn_ColorDA.getBackground()));
             	state.setBackGroundColor(btn_ColorDA.getBackground());
+            	intFrame.getView().getDrawingArea().setBackground(btn_ColorDA.getBackground());
             	intFrame.getView().getDrawingArea().repaint();
             	setVisible(true);
             }
@@ -175,6 +176,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
             {
             	btn_ColorGrid.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btn_ColorGrid.getBackground()));
             	state.setGridColor(btn_ColorGrid.getBackground());
+            	intFrame.getView().getDrawingArea().setGridColor(btn_ColorGrid.getBackground());
             	intFrame.getView().getDrawingArea().repaint();
             	setVisible(true);
             }

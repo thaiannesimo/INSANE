@@ -21,7 +21,12 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.VertexViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
-//	****************************************************************************
+/**
+ * This class represents a composer to vertex.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 02/10/2007
+ * @version 02/10/2007
+ */
 
 public class VertexComposer implements Composable{
 	

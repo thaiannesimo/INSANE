@@ -98,7 +98,7 @@ public class ShowOnlyCommand implements Command {
         		if (obj instanceof Face)
         		{
         			face = (Face)obj;
-        			((GeoViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().remove(face);
+        			((GeoViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().remove(face);
         			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(dataStructure.getHalfEdgesFace(face));
         			for (int j=0; j<halfEdgesFace.size(); j++)
         			{
@@ -109,14 +109,14 @@ public class ShowOnlyCommand implements Command {
         		if (obj instanceof Edge)
         		{
         			edge = (Edge)obj;
-        			((GeoViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().remove(edge);
+        			((GeoViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(edge);
         			this.vertexFilter(edge);
         		}
         		
         		if (obj instanceof Vertex)
         		{
         			v = (Vertex)obj;
-        			((GeoViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().remove(v);
+        			((GeoViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(v);
         		}
         	}// end for i
         	
@@ -128,7 +128,7 @@ public class ShowOnlyCommand implements Command {
         	for (int k=0; k<edgeList.size(); k++)
         	{
         		edge = edgeList.get(k);
-        		((GeoViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().remove(edge);
+        		((GeoViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(edge);
         	}
         	
         	
@@ -137,7 +137,7 @@ public class ShowOnlyCommand implements Command {
         	for (int l=0; l<vertexList.size(); l++)
         	{
         		v = vertexList.get(l);
-        		((GeoViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().remove(v);
+        		((GeoViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(v);
         	}
         	
         	//------------------------------------------------------------------
@@ -194,7 +194,7 @@ public class ShowOnlyCommand implements Command {
 		while (itrf.hasNext())
 		{
 			face = itrf.next();
-			((GeoViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
+			((GeoViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(face);
 		}
     	
     	
@@ -203,7 +203,7 @@ public class ShowOnlyCommand implements Command {
 		while (itre.hasNext())
 		{
 			edge = itre.next();
-			((GeoViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
+			((GeoViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(edge);
 		}
     	
 		
@@ -212,7 +212,7 @@ public class ShowOnlyCommand implements Command {
 		while (itrv.hasNext())
 		{
 			v = itrv.next();
-			((GeoViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().add(v);
+			((GeoViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(v);
 		}
 		da.repaint();
     }

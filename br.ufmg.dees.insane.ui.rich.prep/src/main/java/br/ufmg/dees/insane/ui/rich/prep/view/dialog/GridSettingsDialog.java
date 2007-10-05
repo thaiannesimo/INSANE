@@ -111,7 +111,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener{
         
         btn_GridColor = new JButton();
         this.setDimensionComponent(btn_GridColor, new Dimension(190,25));
-        btn_GridColor.setBackground(state.getGridColor());
+        btn_GridColor.setBackground(state.gridColor);
         btn_GridColor.addActionListener(this);
         
            
@@ -197,7 +197,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener{
         else if (e.getSource() == btn_GridColor)
         {
         	btn_GridColor.setBackground(JColorChooser.showDialog(this, "Color", btn_GridColor.getBackground()));
-			state.setGridColor(btn_GridColor.getBackground());
+			state.gridColor = btn_GridColor.getBackground();
 			intFrame.getView().getDrawingArea().setGridColor(btn_GridColor.getBackground());
 			intFrame.getView().getDrawingArea().repaint();
         }

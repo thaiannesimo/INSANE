@@ -34,15 +34,12 @@ import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
 /**
  * This class defines the ViewState.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 16/08/2007
+ * @version 05/10/2007
  */
 public class GeoViewState extends ViewState implements Serializable {
     
@@ -51,9 +48,6 @@ public class GeoViewState extends ViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 
-    private VertexVisualizable vertexViewState = new VertexVisualizable(); 
-    private EdgeVisualizable edgeViewState = new EdgeVisualizable();
-    private FaceVisualizable faceViewState = new FaceVisualizable();
     private String lastTransform = "";
     private double axisMarkSize;
     private Boolean axisVisible;
@@ -61,7 +55,6 @@ public class GeoViewState extends ViewState implements Serializable {
     private double axisXPosition;
     private double axisYPosition;
     private double axisZPosition;
-    private Rectangle2D.Double limitsIni = new Rectangle2D.Double();
 
 //  ****************************************************************************	
     /**
@@ -75,10 +68,7 @@ public class GeoViewState extends ViewState implements Serializable {
         super.setSnap(true);
         super.setGrid(true);
         super.setDistort(false);
-        limitsIni.x = 0.0;
-        limitsIni.y = 0.0;
-        limitsIni.width = 15.0;
-        limitsIni.height = 15.0;
+        Rectangle2D.Double limitsIni = new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0);
         super.setLimits(limitsIni);
         super.setLimitsInitial(limitsIni);
         axisMarkSize = 0.5;
@@ -95,22 +85,22 @@ public class GeoViewState extends ViewState implements Serializable {
     /** Initializes the state of the elements. */
     public void initVisualizables()
     {
-    	vertexViewState.setColor(Color.YELLOW);
-    	vertexViewState.setLabelColor(Color.YELLOW);
-    	vertexViewState.setCtrlPointsColor(Color.MAGENTA);
-    	vertexViewState.setLabelOn(true);
-    	vertexViewState.setMarkSize(7);
-    	vertexViewState.setMarkType((byte)7);
+    	this.getVertexVisualizable().setColor(Color.YELLOW);
+    	this.getVertexVisualizable().setLabelColor(Color.YELLOW);
+    	this.getVertexVisualizable().setCtrlPointsColor(Color.MAGENTA);
+    	this.getVertexVisualizable().setLabelOn(true);
+    	this.getVertexVisualizable().setMarkSize(7);
+    	this.getVertexVisualizable().setMarkType((byte)7);
     	
-    	edgeViewState.setColor(Color.WHITE);
-    	edgeViewState.setLabelColor(Color.WHITE);
-    	edgeViewState.setLabelOn(true);
+    	this.getEdgeVisualizable().setColor(Color.WHITE);
+    	this.getEdgeVisualizable().setLabelColor(Color.WHITE);
+    	this.getEdgeVisualizable().setLabelOn(true);
     	
-    	faceViewState.setColor(new Color(153,255,153));
-    	faceViewState.setLabelColor(Color.GREEN);
-    	faceViewState.setLabelSize(12);
-    	faceViewState.setLabelOn(true);
-    	faceViewState.setFillType("TRANSPARENT");
+    	this.getFaceVisualizable().setColor(new Color(153,255,153));
+    	this.getFaceVisualizable().setLabelColor(Color.GREEN);
+    	this.getFaceVisualizable().setLabelSize(12);
+    	this.getFaceVisualizable().setLabelOn(true);
+    	this.getFaceVisualizable().setFillType("TRANSPARENT");
     }
     
 //  ****************************************************************************
@@ -127,86 +117,6 @@ public class GeoViewState extends ViewState implements Serializable {
 		return this.lastTransform;
 	}	
     
-//  ****************************************************************************
-	
-	/** Return the Vertex View State.  */
-    public VertexVisualizable getVertexViewState()
-    {
-        return vertexViewState;
-    }
-    
-//  ****************************************************************************   
-    
-    /** Sets the Vertex View State. */
-    public void setVertexViewState(VertexVisualizable vertexViewState)
-    {
-        this.vertexViewState = vertexViewState;
-    }
-    
-//  ****************************************************************************
-	
-    /** Return the Edge View State.  */
-    public EdgeVisualizable getEdgeViewState()
-    {
-        return this.edgeViewState;
-    } 
-    
-//  ****************************************************************************   
-    
-    /** Sets the Edge View State. */
-    public void setEdgeViewState(EdgeVisualizable edgeViewState)
-    {
-        this.edgeViewState = edgeViewState;
-    } 
-    
-//  ****************************************************************************
-	
-    /** Return the Face View State.  */
-    public FaceVisualizable getFaceViewState()
-    {
-        return this.faceViewState;
-    } 
-    
-//  ****************************************************************************   
-    
-    /** Sets the Face View State. */
-    public void setFaceViewState(FaceVisualizable faceViewState)
-    {
-        this.faceViewState = faceViewState;
-    }     
-    
-//  ****************************************************************************
-    
-    /** Return the background color. */
-    public Color getBackGroundColor()
-    {
-    	return this.bgcolor;
-    }
-    
-//  ****************************************************************************
-    
-    /** Sets the background color. */
-    public void setBackGroundColor(Color c)
-    {
-    	this.bgcolor = c;
-    }
-    
-//  ****************************************************************************
-    
-    /** Return the grid's color. */
-    public Color getGridColor()
-    {
-    	return this.gridColor;
-    }    
-    
-//  ****************************************************************************
-    
-    /** Sets the grid's color. */
-    public void setGridColor(Color c)
-    {
-    	this.gridColor = c;
-    }
-
 //  ****************************************************************************    
 	/** Return the axisMarkSize. */
 	public double getAxisMarkSize() {
@@ -248,6 +158,8 @@ public class GeoViewState extends ViewState implements Serializable {
 	public void setAxisXPosition(double axisXPosition) {
 		this.axisXPosition = axisXPosition;
 	}
+	
+//  ****************************************************************************	
 
 	/**
 	 * @return the axisYPosition
@@ -262,6 +174,8 @@ public class GeoViewState extends ViewState implements Serializable {
 	public void setAxisYPosition(double axisYPosition) {
 		this.axisYPosition = axisYPosition;
 	}
+	
+//  ****************************************************************************	
 
 	/**
 	 * @return the axisZPosition
@@ -276,6 +190,8 @@ public class GeoViewState extends ViewState implements Serializable {
 	public void setAxisZPosition(double axisZPosition) {
 		this.axisZPosition = axisZPosition;
 	}
+	
+//  ****************************************************************************	
 
 	/**
 	 * @return the axisAtBaricenter
@@ -291,12 +207,14 @@ public class GeoViewState extends ViewState implements Serializable {
 		this.axisAtBaricenter = axisAtBaricenter;
 	}
 	
+//  ****************************************************************************	
+	
 	/** Sets the variable isSelectable to Vertex, Edges and Faces. */
 	public void setElementsSelectable(boolean value)
 	{
-		this.getVertexViewState().setSelectable(value);
-		this.getEdgeViewState().setSelectable(value);
-		this.getFaceViewState().setSelectable(value);
+		this.getVertexVisualizable().setSelectable(value);
+		this.getEdgeVisualizable().setSelectable(value);
+		this.getFaceVisualizable().setSelectable(value);
 	}	
 
 //  ****************************************************************************    

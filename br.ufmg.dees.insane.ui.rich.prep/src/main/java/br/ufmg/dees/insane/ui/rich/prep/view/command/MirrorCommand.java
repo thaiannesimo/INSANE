@@ -112,7 +112,7 @@ public class MirrorCommand implements Command, Cloneable {
 		
 		if (!selected.isEmpty())
 		{
-			state.getVertexViewState().setCoordsOn(true);
+			state.getVertexVisualizable().setCoordsOn(true);
 			da.repaint();
 			
 			dlg = new MirrorDialog(frame);
@@ -133,7 +133,7 @@ public class MirrorCommand implements Command, Cloneable {
 				selected.clear();
 				controller.renumElements();
 				controller.getModel().update();
-				state.getVertexViewState().setCoordsOn(false);
+				state.getVertexVisualizable().setCoordsOn(false);
 				da.removeAllCommands();
 				frame.addToUndo((Command)this.clone());	
 				
@@ -142,7 +142,7 @@ public class MirrorCommand implements Command, Cloneable {
 			}
 			else
 			{
-				state.getVertexViewState().setCoordsOn(false);
+				state.getVertexVisualizable().setCoordsOn(false);
 				da.repaint();
 			}
 		}

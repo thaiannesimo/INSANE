@@ -77,9 +77,9 @@ public class MakeHoleStage1Command implements Command, Cloneable {
 
     	controller.unSelectAll();
     	
-    	state.getVertexViewState().setSelectable(false);
-    	state.getEdgeViewState().setSelectable(false);
-    	state.getFaceViewState().setSelectable(true);
+    	state.getVertexVisualizable().setSelectable(false);
+    	state.getEdgeVisualizable().setSelectable(false);
+    	state.getFaceVisualizable().setSelectable(true);
     	
     	Point p = da.getViewPoint();
     	controller.select(p);
@@ -91,9 +91,9 @@ public class MakeHoleStage1Command implements Command, Cloneable {
     		cmd.setMainFace(face1);
     		//controller.unSelectAll();
     		
-        	state.getVertexViewState().setSelectable(false);
-        	state.getEdgeViewState().setSelectable(true);
-        	state.getFaceViewState().setSelectable(false);
+        	state.getVertexVisualizable().setSelectable(false);
+        	state.getEdgeVisualizable().setSelectable(true);
+        	state.getFaceVisualizable().setSelectable(false);
 
     		// {"cmdMakeHole_msg2", "Selecione as arestas de definem o contorno do furo..."},
     		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg2"));
@@ -107,17 +107,17 @@ public class MakeHoleStage1Command implements Command, Cloneable {
     		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);
         	JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
     		
-        	state.getVertexViewState().setSelectable(true);
-        	state.getEdgeViewState().setSelectable(true);
-        	state.getFaceViewState().setSelectable(true);
+        	state.getVertexVisualizable().setSelectable(true);
+        	state.getEdgeVisualizable().setSelectable(true);
+        	state.getFaceVisualizable().setSelectable(true);
         	
             CancelCommand cmd = new CancelCommand(intFrame);
             cmd.execute();
     	}
     	
-    	state.getVertexViewState().setSelectable(true);
-    	state.getEdgeViewState().setSelectable(true);
-    	state.getFaceViewState().setSelectable(true);
+    	state.getVertexVisualizable().setSelectable(true);
+    	state.getEdgeVisualizable().setSelectable(true);
+    	state.getFaceVisualizable().setSelectable(true);
 
     }
 	

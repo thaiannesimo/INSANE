@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  * A dialog to Grid Commanad  <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 22/06/2007
- * @version 16/08/2007
+ * @version 05/10/2007
  */
 public class LimitsSettingsDialog extends JDialog implements ActionListener{    
         
@@ -155,12 +155,12 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
         
         btn_Background = new JButton();
         this.setDimensionComponent(btn_Background, new Dimension(100,25));
-        btn_Background.setBackground(state.getBackGroundColor());
+        btn_Background.setBackground(state.bgcolor);
         btn_Background.addActionListener(this);
         
         btn_GridColor = new JButton();
         this.setDimensionComponent(btn_GridColor, new Dimension(100,25));
-        btn_GridColor.setBackground(state.getGridColor());
+        btn_GridColor.setBackground(state.gridColor);
         btn_GridColor.addActionListener(this);
         
 
@@ -371,10 +371,10 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
 			
 			if (intF instanceof InternalInterfacePrep)
 			{
-				((GeoViewState)intF.getView().getViewState()).setGridColor(btn_GridColor.getBackground());
+				((GeoViewState)intF.getView().getViewState()).gridColor = btn_GridColor.getBackground();
 				intF.getView().getDrawingArea().setGridColor(btn_GridColor.getBackground());
 				
-				((GeoViewState)intF.getView().getViewState()).setBackGroundColor(btn_Background.getBackground());
+				((GeoViewState)intF.getView().getViewState()).bgcolor = btn_Background.getBackground();
 				intF.getView().getDrawingArea().setBackground(btn_Background.getBackground());
 				
 				intF.getView().getDrawingArea().repaint();

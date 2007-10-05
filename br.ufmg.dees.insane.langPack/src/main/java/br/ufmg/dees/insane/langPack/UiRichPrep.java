@@ -550,7 +550,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMaterial_msg7", "Remove the material:  "},
 		{"dlgMaterial_msg8", "New material"},
 		{"dlgMaterial_msg9", "Name"},
-		{"dlgCrossSec_msg10", "Already exist a material with this name."},
+		{"dlgMaterial_msg10", "Already exist a material with this name."},
+		{"dlgMaterial_msg11", "This field needs a real number."},
 
 		
 //------------------------------------------------------------------------------

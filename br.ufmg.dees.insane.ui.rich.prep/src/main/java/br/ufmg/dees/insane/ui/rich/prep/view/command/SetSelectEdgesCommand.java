@@ -62,7 +62,7 @@ public class SetSelectEdgesCommand implements Command {
     			                    "   " + bundle.getString("cmdSelect_msg0"));
     
         ((GeoViewState)intFrame.getView().getViewState()).setElementsSelectable(false);
-    	((GeoViewState)intFrame.getView().getViewState()).getEdgeViewState().setSelectable(true);
+    	((GeoViewState)intFrame.getView().getViewState()).getEdgeVisualizable().setSelectable(true);
     	InternalInterfacePrep.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
     	InternalInterfacePrep.getBtnSelectEdge().setBackground(new Color(204,255,204));
     	InternalInterfacePrep.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);

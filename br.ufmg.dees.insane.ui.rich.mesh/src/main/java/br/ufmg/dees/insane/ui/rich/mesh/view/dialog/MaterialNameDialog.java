@@ -7,7 +7,6 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
@@ -22,7 +21,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 /** A dialog to read a cross section name. <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/09/2007
- * @version 29/09/2007
+ * @version 04/10/2007
  */
 public class MaterialNameDialog extends JDialog implements ActionListener{    
         
@@ -39,8 +38,8 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
     private JTextField txtf_Name;
     private Container container;
     private ResourceBundle bundle;
-    private ArrayList<String> listNames;
-    private String matType;
+    private String[] materialNames;
+    private String currentMatMedia;
     
 //-----------------------------------------------------------------------------
 // Constructor
@@ -48,15 +47,15 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
     
 	/** The default Constructor. */
     public MaterialNameDialog(InsaneInterface frame, JDialog dlg, 
-    		                  ArrayList<String> listNames, String matType)
+    		                  String[] materialNames, String matType)
     {
         super(dlg, null, true);
-        this.listNames = listNames;
-        this.matType = matType;
+        this.materialNames = materialNames;
+        this.currentMatMedia = matType;
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         this.setTitle(bundle.getString("dlgMaterial_msg8"));
         initialize();
-        this.setDimensionComponent(this, new Dimension(240,100));
+        this.setDimensionComponent(this, new Dimension(290,100));
       	this.setLocationRelativeTo(dlg);
       	this.setVisible(true);
     }
@@ -66,9 +65,9 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
     /** Initializes the components of the dialog. */
     public void initialize()
     {   
-        Dimension dimPanel 		= new Dimension(240,35);
+        Dimension dimPanel 		= new Dimension(290,35);
         Dimension dimButtons 	= new Dimension(85,25);
-        Dimension dimTxtFields 	= new Dimension(150,20);
+        Dimension dimTxtFields 	= new Dimension(200,20);
         Dimension dimLabels 	= new Dimension(50,20);
         
         //----------------------------------------------------------------------
@@ -78,7 +77,8 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
         
         //----------------------------------------------------------------------
         // TextFields
-        txtf_Name = new JTextField(matType + "_" + (listNames.size() + 1));
+        int next = (materialNames.length + 1);
+        txtf_Name = new JTextField("M" + next + "-" + currentMatMedia);
         this.setDimensionComponent(txtf_Name, dimTxtFields);
         
         //----------------------------------------------------------------------
@@ -171,16 +171,16 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
     {
     	this.existName = false;
     	
-    	if (listNames.size() != 0)
+    	if (materialNames.length != 0)
     	{
-    		for (int i=0; i<listNames.size(); i++)
+    		for (int i=0; i<materialNames.length; i++)
     		{
-    			String name = listNames.get(i);
+    			String name = materialNames[i];
     			
     			if ( name.equalsIgnoreCase(txtf_Name.getText()) )
     			{
     				
-    				String message = bundle.getString("dlgCrossSec_msg8");
+    				String message = bundle.getString("dlgMaterial_msg10");
     				JOptionPane.showMessageDialog(this, message, 
     						bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
     				existName = true;

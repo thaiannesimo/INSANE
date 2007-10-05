@@ -62,7 +62,7 @@ public class SetSelectFacesCommand implements Command {
     			                    "   " + bundle.getString("cmdSelect_msg0"));
     
         ((GeoViewState)intFrame.getView().getViewState()).setElementsSelectable(false);
-    	((GeoViewState)intFrame.getView().getViewState()).getFaceViewState().setSelectable(true);
+    	((GeoViewState)intFrame.getView().getViewState()).getFaceVisualizable().setSelectable(true);
     	InternalInterfacePrep.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
     	InternalInterfacePrep.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
     	InternalInterfacePrep.getBtnSelectFace().setBackground(new Color(204,255,204));

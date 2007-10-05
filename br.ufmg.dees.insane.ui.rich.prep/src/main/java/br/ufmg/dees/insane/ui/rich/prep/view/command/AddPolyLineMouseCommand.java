@@ -162,9 +162,9 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     		double py = deltaY / length;
     		double pz = deltaZ / length;
 
-    		if (!state.getVertexViewState().isLabelOn())
+    		if (!state.getVertexVisualizable().isLabelOn())
     		{
-    			state.getVertexViewState().setLabelOn(true);
+    			state.getVertexVisualizable().setLabelOn(true);
     			da.repaint();
     		}
 

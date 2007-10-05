@@ -105,7 +105,7 @@ public class RotateCommand implements Command, Cloneable {
 
 		if (!selected.isEmpty())
 		{
-			state.getVertexViewState().setCoordsOn(true);
+			state.getVertexVisualizable().setCoordsOn(true);
 			da.repaint();
 			dlg = new RotateDialog(frame);
 			dlg.setVisible(true);
@@ -123,7 +123,7 @@ public class RotateCommand implements Command, Cloneable {
 				}
 				selected.clear();
 				controller.compose();
-				state.getVertexViewState().setCoordsOn(false);
+				state.getVertexVisualizable().setCoordsOn(false);
 				da.repaint();
 				controller.getModel().update();
 				frame.addToUndo((Command)this.clone());
@@ -133,7 +133,7 @@ public class RotateCommand implements Command, Cloneable {
 			}
 			else
 			{
-				state.getVertexViewState().setCoordsOn(false);
+				state.getVertexVisualizable().setCoordsOn(false);
 				da.repaint();
 			}
 		}

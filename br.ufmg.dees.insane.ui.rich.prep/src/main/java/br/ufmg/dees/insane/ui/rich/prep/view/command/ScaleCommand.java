@@ -105,7 +105,7 @@ public class ScaleCommand implements Command, Cloneable {
 	
 		if (!selected.isEmpty())
 		{	
-			state.getVertexViewState().setCoordsOn(true);
+			state.getVertexVisualizable().setCoordsOn(true);
 			da.repaint();
 			dlg = new ScaleDialog(frame);
 			dlg.setVisible(true);
@@ -127,7 +127,7 @@ public class ScaleCommand implements Command, Cloneable {
 				
 				this.selected.clear();
 				controller.compose();
-				state.getVertexViewState().setCoordsOn(false);
+				state.getVertexVisualizable().setCoordsOn(false);
 				da.repaint();
 				controller.getModel().update();
 				frame.addToUndo((Command)this.clone());
@@ -137,7 +137,7 @@ public class ScaleCommand implements Command, Cloneable {
 			}
 			else
 			{
-				state.getVertexViewState().setCoordsOn(false);
+				state.getVertexVisualizable().setCoordsOn(false);
 				da.repaint();
 			}
 		}

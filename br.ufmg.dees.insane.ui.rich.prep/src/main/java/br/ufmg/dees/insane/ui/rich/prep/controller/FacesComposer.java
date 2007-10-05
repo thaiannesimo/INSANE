@@ -29,7 +29,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * The edges composer for the geometric model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 03/10/2007
- * @version 03/10/2007
+ * @version 05/10/2007
  */
 
 //  ****************************************************************************
@@ -59,8 +59,8 @@ public class FacesComposer implements Composable{
 		this.geoModel = mdl;
         this.facesDrawList  = new ArrayList<Draw>();
         this.holesDrawList  = new ArrayList<Draw>();
-        this.edgeViewState = ((GeoViewState)view.getViewState()).getEdgeViewState();
-        this.faceViewState = ((GeoViewState)view.getViewState()).getFaceViewState();
+        this.edgeViewState = ((GeoViewState)view.getViewState()).getEdgeVisualizable();
+        this.faceViewState = ((GeoViewState)view.getViewState()).getFaceVisualizable();
 	}
 	
 //	****************************************************************************

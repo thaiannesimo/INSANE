@@ -125,7 +125,7 @@ public class SelectLineCommand implements Command {
 
     	ArrayList<Line2D> lines2dList = new ArrayList<Line2D>();
     	
-    	if (state.getEdgeViewState().isSelectable())
+    	if (state.getEdgeVisualizable().isSelectable())
     	{
     		ListIterator<Draw> itr = linesDrawList.listIterator();
     		while (itr.hasNext())

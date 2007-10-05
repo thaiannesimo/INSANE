@@ -62,7 +62,7 @@ public class SetSelectVertexCommand implements Command {
     			                    "   " + bundle.getString("cmdSelect_msg0"));
     
         ((GeoViewState)intFrame.getView().getViewState()).setElementsSelectable(false);
-    	((GeoViewState)intFrame.getView().getViewState()).getVertexViewState().setSelectable(true);
+    	((GeoViewState)intFrame.getView().getViewState()).getVertexVisualizable().setSelectable(true);
     	InternalInterfacePrep.getBtnSelectVertex().setBackground(new Color(204,255,204));
     	InternalInterfacePrep.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
     	InternalInterfacePrep.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);

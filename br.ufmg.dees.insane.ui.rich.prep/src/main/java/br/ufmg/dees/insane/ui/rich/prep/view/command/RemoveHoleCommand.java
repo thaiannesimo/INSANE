@@ -84,9 +84,9 @@ public class RemoveHoleCommand implements Command, Cloneable {
 
     	controller.unSelectAll();
     	
-    	state.getVertexViewState().setSelectable(false);
-    	state.getEdgeViewState().setSelectable(false);
-    	state.getFaceViewState().setSelectable(false);
+    	state.getVertexVisualizable().setSelectable(false);
+    	state.getEdgeVisualizable().setSelectable(false);
+    	state.getFaceVisualizable().setSelectable(false);
     	
     	Point p = da.getViewPoint();
     	controller.select(p);
@@ -121,9 +121,9 @@ public class RemoveHoleCommand implements Command, Cloneable {
         		bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		}
 	    
-    	state.getVertexViewState().setSelectable(true);
-    	state.getEdgeViewState().setSelectable(true);
-    	state.getFaceViewState().setSelectable(true);
+    	state.getVertexVisualizable().setSelectable(true);
+    	state.getEdgeVisualizable().setSelectable(true);
+    	state.getFaceVisualizable().setSelectable(true);
     }
 	
 //  ****************************************************************************

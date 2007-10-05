@@ -26,7 +26,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * The vertex composer for the geometric model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 02/10/2007
- * @version 02/10/2007
+ * @version 05/10/2007
  */
 
 //  ****************************************************************************
@@ -52,7 +52,7 @@ public class VertexComposer implements Composable{
 	{
 		this.view = view;
 		this.geoModel = mdl;
-        this.vertexViewState = ((GeoViewState)view.getViewState()).getVertexViewState();
+        this.vertexViewState = ((GeoViewState)view.getViewState()).getVertexVisualizable();
 	}
 	
 //	****************************************************************************

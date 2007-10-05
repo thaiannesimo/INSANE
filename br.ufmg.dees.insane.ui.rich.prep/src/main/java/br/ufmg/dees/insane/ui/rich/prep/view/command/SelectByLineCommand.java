@@ -124,7 +124,7 @@ public class SelectByLineCommand implements Command {
     {
     	GeoViewState state = (GeoViewState)intFrame.getView().getViewState();
     	
-    	if (state.getEdgeViewState().isSelectable())
+    	if (state.getEdgeVisualizable().isSelectable())
     	{
     		ListIterator<Draw> itr;
 

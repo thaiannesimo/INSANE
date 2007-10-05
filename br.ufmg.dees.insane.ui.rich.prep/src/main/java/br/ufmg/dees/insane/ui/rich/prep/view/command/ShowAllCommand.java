@@ -67,9 +67,9 @@ public class ShowAllCommand implements Command {
         this.da = this.intFrame.getView().getDrawingArea();
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         
-        ((GeoViewState)this.intFrame.getView().getViewState()).getVertexViewState().setInvisibleList(new ArrayList<Vertex>());
-        ((GeoViewState)this.intFrame.getView().getViewState()).getEdgeViewState().setInvisibleList(new ArrayList<Edge>());
-        ((GeoViewState)this.intFrame.getView().getViewState()).getFaceViewState().setInvisibleList(new ArrayList<Face>());
+        ((GeoViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().setInvisibleList(new ArrayList<Vertex>());
+        ((GeoViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().setInvisibleList(new ArrayList<Edge>());
+        ((GeoViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().setInvisibleList(new ArrayList<Face>());
 		
 		controller.getModel().update();
 		da.repaint();

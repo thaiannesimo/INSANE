@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * The edges composer for the geometric model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 03/10/2007
- * @version 03/10/2007
+ * @version 05/10/2007
  */
 
 //  ****************************************************************************
@@ -67,8 +67,8 @@ public class EdgesComposer implements Composable{
 	{
 		this.view = view;
 		this.geoModel = mdl;
-        this.vertexViewState = ((GeoViewState)view.getViewState()).getVertexViewState();
-        this.edgeViewState = ((GeoViewState)view.getViewState()).getEdgeViewState();
+        this.vertexViewState = ((GeoViewState)view.getViewState()).getVertexVisualizable();
+        this.edgeViewState = ((GeoViewState)view.getViewState()).getEdgeVisualizable();
 	}
 	
 //	****************************************************************************
