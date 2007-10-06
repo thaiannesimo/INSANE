@@ -1,0 +1,216 @@
+package br.ufmg.dees.insane.ui.rich.mesh.controller;
+
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.Point;
+import java.awt.geom.Point2D;
+import java.util.ArrayList;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.draw.RestraintsDraw;
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
+
+/**
+ * The vertex composer for the Mesh/FEM model.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 02/10/2007
+ * @version 06/10/2007
+ */
+
+//  ****************************************************************************
+
+public class RestraintsComposer implements Composable{
+	
+	private IView view;
+	private FemModel femModel;
+	private ArrayList<Draw> restraintsDrawList;
+	private boolean isOn = true;
+	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
+	
+//	****************************************************************************	
+	
+    /** The default constructor. */
+	public RestraintsComposer() {}
+	
+//	****************************************************************************
+	
+	/** This constructor receives the view and the meshModel. */ 
+	public RestraintsComposer(IView view, FemModel mdl)
+	{
+		this.view = view;
+		this.femModel = mdl;
+	}
+	
+//	****************************************************************************
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#compose()
+	 */
+	public void compose() 
+	{
+		restraintsDrawList = new ArrayList<Draw>(); 
+		
+		Draw draw;
+        ListIterator<Node> itr_node = femModel.getNodesList().listIterator();
+		while(itr_node.hasNext())
+		{
+			Node node = itr_node.next();
+			PointValues restraints = node.getNodeValues(Node.RESTRAINTS);
+			if(restraints!=null)
+			{
+					IPoint3d p3d = node.getPoint();
+					
+					if(restraints.getBooleanPointValue(0))
+					{
+						draw = new RestraintsDraw.DX(p3d,this.view,node);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+					if(restraints.getBooleanPointValue(1))
+					{
+						draw = new RestraintsDraw.DY(p3d,this.view,node);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+					if(restraints.getBooleanPointValue(2))
+					{
+						draw = new RestraintsDraw.DZ(p3d,this.view,node);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+					if(restraints.getBooleanPointValue(3))
+					{
+						draw = new RestraintsDraw.RX(p3d,this.view,node);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+					if(restraints.getBooleanPointValue(4))
+					{
+						draw = new RestraintsDraw.RY(p3d,this.view,node);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+					if(restraints.getBooleanPointValue(5))
+					{
+						draw = new RestraintsDraw.RZ(p3d,this.view,node);
+						draw.setRepresents(node);
+						restraintsDrawList.add(draw);
+					}
+				}
+		}// while		
+		
+	}
+	
+//	****************************************************************************
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#draw(java.awt.Graphics2D)
+	 */
+	public void draw(Graphics2D g) 
+	{
+		g.setColor(Color.GREEN);
+		g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		ListIterator<Draw> rts = restraintsDrawList.listIterator();
+		while(rts.hasNext()) 
+		{
+			Draw restraintsDraw = rts.next();
+			restraintsDraw.draw(g);
+		}
+	}
+
+//	****************************************************************************
+	
+	/** */
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#select(java.awt.Point, java.util.ArrayList)
+	 */
+	public void select(Point p) 
+	{
+	}
+
+//	****************************************************************************
+		
+	/** */
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#selectAll(java.util.ArrayList)
+	 */
+	public void selectAll() 
+	{ 
+	}
+	
+//	****************************************************************************	
+
+	@Override
+	public void unSelectAll() 
+	{
+	}	
+
+//	****************************************************************************
+		
+	/** */
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
+	 */
+	public boolean isOn() 
+	{
+		return isOn;
+	}
+
+//	****************************************************************************
+		
+	/** */
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
+	 */
+	public void setIsOn(boolean isOn)
+	{
+		this.isOn = isOn;
+	}
+
+//	****************************************************************************
+		
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
+	 */
+	public String getLabel() 
+	{
+		return RestraintsComposer.RESTRAINTS_COMPOSER;
+	}
+	
+//	****************************************************************************
+	
+	/** */
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#contains(java.awt.geom.Point2D)
+	 */
+	public boolean contains(Point2D p2d)
+	{
+		return false;
+	}	
+	
+//	****************************************************************************	
+
+	@Override
+	public boolean contains(IPoint3d p3d) 
+	{
+		return false;
+	}
+
+//	****************************************************************************	
+	
+	/**
+	 * @return the restraintsDrawList
+	 */
+	public ArrayList<Draw> getRestraintsDrawList() {
+		return restraintsDrawList;
+	}
+	
+//  ****************************************************************************
+}

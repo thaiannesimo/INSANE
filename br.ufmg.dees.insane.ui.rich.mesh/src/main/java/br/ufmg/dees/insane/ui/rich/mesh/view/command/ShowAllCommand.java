@@ -30,9 +30,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
@@ -66,9 +63,9 @@ public class ShowAllCommand implements Command {
         this.da = this.intFrame.getView().getDrawingArea();
         this.controller = (MeshPrepController)this.intFrame.getView().getController();
         
-        ((MeshViewState)this.intFrame.getView().getViewState()).getVertexViewState().setInvisibleList(new ArrayList<Vertex>());
-        ((MeshViewState)this.intFrame.getView().getViewState()).getEdgeViewState().setInvisibleList(new ArrayList<Edge>());
-        ((MeshViewState)this.intFrame.getView().getViewState()).getFaceViewState().setInvisibleList(new ArrayList<Face>());
+        ((MeshViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().setInvisibleList(new ArrayList<Object>());
+        ((MeshViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().setInvisibleList(new ArrayList<Object>());
+        ((MeshViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().setInvisibleList(new ArrayList<Object>());
 		
 		controller.getMeshModel().update();
 		da.repaint();

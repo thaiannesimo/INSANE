@@ -95,7 +95,7 @@ public class HideSelectedCommand implements Command {
         		{
         			face = (Face)obj;
         			//face.getState().setVisibility(false);
-        			((MeshViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
+        			((MeshViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(face);
         			
         		}
         		
@@ -103,7 +103,7 @@ public class HideSelectedCommand implements Command {
         		{
         			edge = (Edge)obj;
         			//edge.getState().setVisibility(false);
-        			((MeshViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
+        			((MeshViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(edge);
         			this.facesToHidden(edge);
         		}
         		
@@ -111,7 +111,7 @@ public class HideSelectedCommand implements Command {
         		{
         			v = (Vertex)obj;
         			//v.getState().setVisibility(false);
-        			((MeshViewState)this.intFrame.getView().getViewState()).getVertexViewState().getInvisibleList().add(v);
+        			((MeshViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(v);
         			this.edgesToHidden(v);
         		}
         	}// end for i
@@ -123,7 +123,7 @@ public class HideSelectedCommand implements Command {
         	{
         		face = faceList.get(k);
         		//face.getState().setVisibility(false);
-        		((MeshViewState)this.intFrame.getView().getViewState()).getFaceViewState().getInvisibleList().add(face);
+        		((MeshViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(face);
         	}
         	
         	
@@ -133,7 +133,7 @@ public class HideSelectedCommand implements Command {
         	{
         		edge = edgeList.get(l);
         		//edge.getState().setVisibility(false);
-        		((MeshViewState)this.intFrame.getView().getViewState()).getEdgeViewState().getInvisibleList().add(edge);
+        		((MeshViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(edge);
         	}
         	
         	//------------------------------------------------------------------

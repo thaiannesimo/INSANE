@@ -366,7 +366,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// FrameGenerator Dialog
-		{"dlgFrameGen_msg1", "Desenha um p\u00f3rtico 2D / 3D"},
+		{"dlgFrameGen_msg1", "Gerador de P\u00f3rtico"},
 		{"dlgFrameGen_msg2", "N\u00famero de Colunas"},
 		{"dlgFrameGen_msg3", "N\u00famero de N\u00edveis"},
 		{"dlgFrameGen_msg4", "N\u00famero de planos Z"},
@@ -375,6 +375,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgFrameGen_msg7", "Profundidade"},
 		{"dlgFrameGen_msg8", "Caracter\u00edsticas"},
 		{"dlgFrameGen_msg9", "Posicionar em"},
+		{"dlgFrameGen_msg10", "P\u00f3rtico Plano"},
+		{"dlgFrameGen_msg11", "P\u00f3rtico Espacial"},
+		{"dlgFrameGen_msg12", "Exemplo"},
 		
 		
 		// GridGenerator Dialog

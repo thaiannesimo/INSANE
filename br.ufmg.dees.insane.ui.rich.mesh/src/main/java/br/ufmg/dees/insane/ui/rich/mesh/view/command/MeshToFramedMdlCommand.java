@@ -190,14 +190,16 @@ public class MeshToFramedMdlCommand implements Command, Cloneable {
         	//..................................................................			
         	// Finalizing this command.
         	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
-        	state.getVertexViewState().setLabelOn(true);
+        	state.getVertexVisualizable().setLabelOn(true);
+        	controller.init();
         	controller.getMeshModel().update();
-
+        	
         	InternalInterfaceMesh.itemSelAllVertex.setText(bundle.getString("uiSelectAllNodes"));
         	InternalInterfaceMesh.itemSelAllEdges.setText(bundle.getString("uiSelectAllBarElem"));
         	InternalInterfaceMesh.itemSelAllFaces.setText(bundle.getString("uiSelectAllParElem"));
         	intFrame.updateOwner();
-
+        	
+        	
         	String msg = bundle.getString("cmdTransfTo_msg1") + "\n" +
         	             bundle.getString("cmdTransfTo_msg2");
         	frame.getStatusBar().setText(msg);
@@ -225,7 +227,7 @@ public class MeshToFramedMdlCommand implements Command, Cloneable {
     	InternalInterfaceMesh.itemSelAllFaces.setText(bundle.getString("uiSelectAllFaces"));
 
     	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
-    	state.getVertexViewState().setLabelOn(false);
+    	state.getVertexVisualizable().setLabelOn(false);
     	da.repaint();
     	
     	String msg = bundle.getString("cmdTransfTo_msg3") + "\n" +

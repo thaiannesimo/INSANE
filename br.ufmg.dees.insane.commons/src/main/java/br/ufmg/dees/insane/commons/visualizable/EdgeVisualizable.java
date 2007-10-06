@@ -26,8 +26,6 @@ import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-
 /**
  * A class representing the visualization properties
  * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
@@ -52,7 +50,7 @@ public class EdgeVisualizable implements Visualizable, Serializable{
     private boolean isStateOn;
     private Color stateColor;
 	private boolean isSelectable;
-	private ArrayList<Edge> invisibleList;
+	private ArrayList<Object> invisibleList;
 
     public EdgeVisualizable(){
     	setDefault();
@@ -71,7 +69,7 @@ public class EdgeVisualizable implements Visualizable, Serializable{
     	isStateOn = false;
     	stateColor = Color.RED;
     	isSelectable = true;
-    	invisibleList = new ArrayList<Edge>();
+    	invisibleList = new ArrayList<Object>();
     }
     
     public Color getColor() {
@@ -149,11 +147,11 @@ public class EdgeVisualizable implements Visualizable, Serializable{
 		this.isSelectable = isSelectable;
 	} 
 	
-	public ArrayList<Edge> getInvisibleList() {
+	public ArrayList<Object> getInvisibleList() {
 		return invisibleList;
 	}
 
-	public void setInvisibleList(ArrayList<Edge> visibility) {
+	public void setInvisibleList(ArrayList<Object> visibility) {
 		this.invisibleList = visibility;
 	}	
 

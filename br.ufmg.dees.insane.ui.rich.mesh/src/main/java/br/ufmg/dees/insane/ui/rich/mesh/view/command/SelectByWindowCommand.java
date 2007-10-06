@@ -87,14 +87,28 @@ public class SelectByWindowCommand implements Command {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.selection       = this.controller.getSelection();
-    	this.pointsDrawList  = this.controller.getPointsDrawList();
-    	this.linesDrawList   = this.controller.getLinesDrawList();
-    	this.quadsDrawList   = this.controller.getQuadsDrawList();
-    	this.cubicsDrawList  = this.controller.getCubicsDrawList();
-    	this.circleDrawList  = this.controller.getCircleDrawList();
-    	this.arcDrawList     = this.controller.getArcDrawList();
-    	this.facesDrawList   = this.controller.getFacesDrawList();
+		this.selection = this.controller.getSelection();
+		
+		if (intFrame.getController().getMeshModel().getFemModel() == null)
+		{
+	    	this.pointsDrawList  = this.controller.getPointsDraw();
+	    	this.linesDrawList   = this.controller.getLinesDraw();
+	    	this.quadsDrawList   = this.controller.getQuadsDraw();
+	    	this.cubicsDrawList  = this.controller.getCubicsDraw();
+	    	this.circleDrawList  = this.controller.getCircleDraw();
+	    	this.arcDrawList     = this.controller.getArcDraw();
+	    	this.facesDrawList   = this.controller.getFacesDraw();
+		}
+		else
+		{
+	    	this.pointsDrawList  = this.controller.getPointsDraw();
+	    	this.linesDrawList   = this.controller.getLinesDraw();
+	    	this.quadsDrawList   = new ArrayList<Draw>();
+	    	this.cubicsDrawList  = new ArrayList<Draw>();
+	    	this.circleDrawList  = new ArrayList<Draw>();
+	    	this.arcDrawList     = new ArrayList<Draw>();
+	    	this.facesDrawList   = new ArrayList<Draw>();
+		}
     }
 	
 //  ****************************************************************************
@@ -109,7 +123,7 @@ public class SelectByWindowCommand implements Command {
     	{
         	pV1 = pView;
             PreviewZoomCommand pz = new PreviewZoomCommand(intFrame);
-            pz.setInitialPoint(intFrame.getView().getDrawingArea().getViewPoint());
+            pz.setInitialPoint(pView);
     		da.setMovedCommand(pz);
     		da.setRepainting(true);
     		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg7"));
@@ -143,7 +157,7 @@ public class SelectByWindowCommand implements Command {
 
 
     	// verifica os vertices dentro da janela.
-    	if (state.getVertexViewState().isSelectable())
+    	if (state.getVertexVisualizable().isSelectable())
     	{
     		ListIterator<Draw> itrP = pointsDrawList.listIterator();
     		while (itrP.hasNext())
@@ -161,7 +175,7 @@ public class SelectByWindowCommand implements Command {
     	}
     	
     	// verifica as arestas dentro da janela.
-    	if (state.getEdgeViewState().isSelectable())
+    	if (state.getEdgeVisualizable().isSelectable())
     	{
     		Line2D ln2d;
     		
@@ -252,7 +266,7 @@ public class SelectByWindowCommand implements Command {
     	
     	
     	// verifica os vertices das faces.
-    	if (state.getFaceViewState().isSelectable())
+    	if (state.getFaceVisualizable().isSelectable())
     	{
     		Point p;
     		int nPoints;

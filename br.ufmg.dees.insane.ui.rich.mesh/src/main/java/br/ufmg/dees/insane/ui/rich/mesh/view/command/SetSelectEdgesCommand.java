@@ -62,7 +62,7 @@ public class SetSelectEdgesCommand implements Command {
     			                    "   " + bundle.getString("cmdSelect_msg0"));
     
         ((MeshViewState)intFrame.getView().getViewState()).setElementsSelectable(false);
-    	((MeshViewState)intFrame.getView().getViewState()).getEdgeViewState().setSelectable(true);
+    	((MeshViewState)intFrame.getView().getViewState()).getEdgeVisualizable().setSelectable(true);
     	InternalInterfaceMesh.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
     	InternalInterfaceMesh.getBtnSelectEdge().setBackground(new Color(204,255,204));
     	InternalInterfaceMesh.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);

@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.view.ViewState;
  * This class defines the ViewState.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 16/08/2007
+ * @version 05/10/2007
  */
 public class MeshViewState extends ViewState implements Serializable {
     
@@ -48,11 +48,6 @@ public class MeshViewState extends ViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 
-    private VertexViewState vertexViewState = new VertexViewState(); 
-    private EdgeViewState edgeViewState = new EdgeViewState();
-    private FaceViewState faceViewState = new FaceViewState();
-    private NodeViewState nodeViewState = new NodeViewState();
-    private ElementViewState elemViewState = new ElementViewState();
     private String lastTransform = "";
     private double axisMarkSize;
     private Boolean axisVisible;
@@ -60,7 +55,6 @@ public class MeshViewState extends ViewState implements Serializable {
     private double axisXPosition;
     private double axisYPosition;
     private double axisZPosition;
-    private Rectangle2D.Double limitsIni = new Rectangle2D.Double();
 
 //  ****************************************************************************	
     /**
@@ -71,23 +65,44 @@ public class MeshViewState extends ViewState implements Serializable {
         super.bgcolor = Color.BLACK;
         super.gridColor = Color.WHITE;
         super.setGridIncrements(1.0,1.0);
-        super.setSnap(false);
-        super.setGrid(false);
+        super.setSnap(true);
+        super.setGrid(true);
         super.setDistort(false);
-        limitsIni.x = 0.0;
-        limitsIni.y = 0.0;
-        limitsIni.width = 15.0;
-        limitsIni.height = 15.0;
+        Rectangle2D.Double limitsIni = new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0);
         super.setLimits(limitsIni);
         super.setLimitsInitial(limitsIni);
         axisMarkSize = 0.5;
-        axisVisible = false;
+        axisVisible = true;
         axisAtBaricenter = true;
         axisXPosition = 0.0;
         axisYPosition = 0.0;
         axisZPosition = 0.0;
+        this.initVisualizables();
     }
-	
+    
+//  ****************************************************************************
+    
+    /** Initializes the state of the elements. */
+    public void initVisualizables()
+    {
+    	this.getVertexVisualizable().setColor(Color.WHITE);
+    	this.getVertexVisualizable().setLabelColor(Color.WHITE);
+    	this.getVertexVisualizable().setCtrlPointsColor(Color.MAGENTA);
+    	this.getVertexVisualizable().setLabelOn(true);
+    	this.getVertexVisualizable().setMarkSize(6);
+    	this.getVertexVisualizable().setMarkType((byte)10);
+    	
+    	this.getEdgeVisualizable().setColor(Color.YELLOW);
+    	this.getEdgeVisualizable().setLabelColor(Color.YELLOW);
+    	this.getEdgeVisualizable().setLabelOn(true);
+    	
+    	this.getFaceVisualizable().setColor(new Color(150,0,0));
+    	this.getFaceVisualizable().setLabelColor(Color.GREEN);
+    	this.getFaceVisualizable().setLabelSize(12);
+    	this.getFaceVisualizable().setLabelOn(true);
+    	this.getFaceVisualizable().setFillType("TRANSPARENT");
+    }
+    
 //  ****************************************************************************
 	
 	public void setIdLastTransform(String msg)
@@ -102,118 +117,6 @@ public class MeshViewState extends ViewState implements Serializable {
 		return this.lastTransform;
 	}	
     
-//  ****************************************************************************
-	
-	/** Return the Vertex View State.  */
-    public VertexViewState getVertexViewState()
-    {
-        return vertexViewState;
-    }
-    
-//  ****************************************************************************   
-    
-    /** Sets the Vertex View State. */
-    public void setVertexViewState(VertexViewState vertexViewState)
-    {
-        this.vertexViewState = vertexViewState;
-    }
-    
-//  ****************************************************************************
-	
-    /** Return the Edge View State.  */
-    public EdgeViewState getEdgeViewState()
-    {
-        return this.edgeViewState;
-    } 
-    
-//  ****************************************************************************   
-    
-    /** Sets the Edge View State. */
-    public void setEdgeViewState(EdgeViewState edgeViewState)
-    {
-        this.edgeViewState = edgeViewState;
-    } 
-    
-//  ****************************************************************************
-	
-    /** Return the Face View State.  */
-    public FaceViewState getFaceViewState()
-    {
-        return this.faceViewState;
-    } 
-    
-//  ****************************************************************************   
-    
-    /** Sets the Node View State. */
-    public void setNodeViewState(NodeViewState nodeViewState)
-    {
-        this.nodeViewState = nodeViewState;
-    }
-    
-//  ****************************************************************************
-	
-    /** Return the Node View State.  */
-    public NodeViewState getNodeViewState()
-    {
-        return this.nodeViewState;
-    } 
-    
-//  ****************************************************************************   
-    
-    /** Sets the Element View State. */
-    public void setElementViewState(ElementViewState elemViewState)
-    {
-        this.elemViewState = elemViewState;
-    }
-    
-//  ****************************************************************************
-	
-    /** Return the Element View State.  */
-    public ElementViewState getElementViewState()
-    {
-        return this.elemViewState;
-    }     
-    
-//  ****************************************************************************   
-    
-    /** Sets the Face View State. */
-    public void setFaceViewState(FaceViewState faceViewState)
-    {
-        this.faceViewState = faceViewState;
-    }    
-    
-//  ****************************************************************************
-    
-    /** Return the background color. */
-    public Color getBackGroundColor()
-    {
-    	return this.bgcolor;
-    }
-    
-//  ****************************************************************************
-    
-    /** Sets the background color. */
-    public void setBackGroundColor(Color c)
-    {
-    	this.bgcolor = c;
-    }
-    
-//  ****************************************************************************
-    
-    /** Return the grid's color. */
-    public Color getGridColor()
-    {
-    	return this.gridColor;
-    }    
-    
-//  ****************************************************************************
-    
-    /** Sets the grid's color. */
-    public void setGridColor(Color c)
-    {
-    	this.gridColor = c;
-    }
-
 //  ****************************************************************************    
 	/** Return the axisMarkSize. */
 	public double getAxisMarkSize() {
@@ -255,6 +158,8 @@ public class MeshViewState extends ViewState implements Serializable {
 	public void setAxisXPosition(double axisXPosition) {
 		this.axisXPosition = axisXPosition;
 	}
+	
+//  ****************************************************************************	
 
 	/**
 	 * @return the axisYPosition
@@ -269,6 +174,8 @@ public class MeshViewState extends ViewState implements Serializable {
 	public void setAxisYPosition(double axisYPosition) {
 		this.axisYPosition = axisYPosition;
 	}
+	
+//  ****************************************************************************	
 
 	/**
 	 * @return the axisZPosition
@@ -283,6 +190,8 @@ public class MeshViewState extends ViewState implements Serializable {
 	public void setAxisZPosition(double axisZPosition) {
 		this.axisZPosition = axisZPosition;
 	}
+	
+//  ****************************************************************************	
 
 	/**
 	 * @return the axisAtBaricenter
@@ -298,13 +207,15 @@ public class MeshViewState extends ViewState implements Serializable {
 		this.axisAtBaricenter = axisAtBaricenter;
 	}
 	
+//  ****************************************************************************	
+	
 	/** Sets the variable isSelectable to Vertex, Edges and Faces. */
 	public void setElementsSelectable(boolean value)
 	{
-		this.getVertexViewState().setSelectable(value);
-		this.getEdgeViewState().setSelectable(value);
-		this.getFaceViewState().setSelectable(value);
-	}
+		this.getVertexVisualizable().setSelectable(value);
+		this.getEdgeVisualizable().setSelectable(value);
+		this.getFaceVisualizable().setSelectable(value);
+	}	
 
 //  ****************************************************************************    
 }   // end of this class

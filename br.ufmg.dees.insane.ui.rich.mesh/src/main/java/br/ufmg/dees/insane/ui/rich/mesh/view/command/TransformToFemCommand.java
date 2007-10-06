@@ -180,7 +180,7 @@ public class TransformToFemCommand implements Command, Cloneable {
         	//..................................................................			
         	// Finalizing this command.
         	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
-        	state.getVertexViewState().setLabelOn(true);
+        	state.getVertexVisualizable().setLabelOn(true);
         	da.repaint();
         	
         	InternalInterfaceMesh.itemSelAllVertex.setText(bundle.getString("uiSelectAllNodes"));
@@ -215,7 +215,7 @@ public class TransformToFemCommand implements Command, Cloneable {
     	InternalInterfaceMesh.itemSelAllFaces.setText(bundle.getString("uiSelectAllFaces"));
 
     	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
-    	state.getVertexViewState().setLabelOn(false);
+    	state.getVertexVisualizable().setLabelOn(false);
     	da.repaint();
     	
     	String msg = bundle.getString("cmdTransfTo_msg3") + "\n" +

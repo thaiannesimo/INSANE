@@ -26,8 +26,6 @@ import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-
 /**
  * A class representing the visualization properties
  * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
@@ -55,7 +53,7 @@ public class VertexVisualizable implements Visualizable, Serializable{
     private int markSize;
     private Color stateColor;
 	private boolean isSelectable;
-	private ArrayList<Vertex> invisibleList;
+	private ArrayList<Object> invisibleList;
 	private Color ctrlPtsColor;
 	private byte ctrlPtsType;
 	private boolean isCtrlPtsOn;
@@ -82,7 +80,7 @@ public class VertexVisualizable implements Visualizable, Serializable{
     	markSize = 2;
     	stateColor = Color.GRAY;
     	isSelectable = true;
-    	invisibleList = new ArrayList<Vertex>();
+    	invisibleList = new ArrayList<Object>();
     	ctrlPtsColor = Color.MAGENTA;
     	ctrlPtsType = (byte)4;
     	isCtrlPtsOn = true;
@@ -203,12 +201,12 @@ public class VertexVisualizable implements Visualizable, Serializable{
 	}    
 	
 	
-	public ArrayList<Vertex> getInvisibleList() {
+	public ArrayList<Object> getInvisibleList() {
 		return invisibleList;
 	}
 	
 	
-	public void setInvisibleList(ArrayList<Vertex> visibility) {
+	public void setInvisibleList(ArrayList<Object> visibility) {
 		this.invisibleList = visibility;
 	}
 	

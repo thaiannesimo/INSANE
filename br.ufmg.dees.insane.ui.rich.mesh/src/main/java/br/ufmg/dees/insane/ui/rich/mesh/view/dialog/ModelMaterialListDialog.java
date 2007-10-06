@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /** This class represents a dialog to set a material in a FEM Model.
@@ -596,9 +597,12 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     		btn_Add.setEnabled(true);
     		btn_Remove.setEnabled(true);
     		btn_Modify.setEnabled(true);
+    		
+    		MeshPrepModel meshModel = intFrame.getController().getMeshModel();
+    		meshModel.setIsModified(true);
+    		intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
 
     		this.setVisible(true);
-
     	}
     	else if (e.getSource() == btn_Add)    { this.addMaterial(); }
     	else if (e.getSource() == btn_Remove) { this.removeMaterial(); }

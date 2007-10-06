@@ -11,30 +11,35 @@ import java.util.Locale;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
-import br.ufmg.dees.insane.ui.rich.mesh.view.VertexViewState;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- * This class represents a composer to vertex.
+ * The vertex composer for the Mesh/FEM model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 02/10/2007
- * @version 02/10/2007
+ * @version 05/10/2007
  */
+
+//  ****************************************************************************
 
 public class VertexComposer implements Composable{
 	
 	private IView view;
-	private PrepModel meshModel;
+	private MeshPrepModel meshModel;
 	private ArrayList<Draw> pointsDrawList;
 	private boolean isOn = true;
-	private VertexViewState vertexState;
+	private VertexVisualizable vertexViewState;
+	public static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
 	
 //	****************************************************************************	
 	
@@ -47,86 +52,84 @@ public class VertexComposer implements Composable{
 	public VertexComposer(IView view, PrepModel mdl)
 	{
 		this.view = view;
-		this.meshModel = mdl;
-        this.pointsDrawList  = new ArrayList<Draw>();
+		this.meshModel = (MeshPrepModel)mdl;
+        this.vertexViewState = ((MeshViewState)view.getViewState()).getVertexVisualizable();
 	}
 	
 //	****************************************************************************
 	
-	/** */
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#compose()
 	 */
 	public void compose() 
 	{
-		PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
-		Vertex vert;
-		
 		pointsDrawList = new ArrayList<Draw>(); 
+		
+		PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
+
 		ListIterator<Vertex> itr_vert = plnSub.getVertexList().listIterator();
 		while (itr_vert.hasNext())
 		{
-			vert = itr_vert.next();
-			if(!this.vertexState.getInvisibleList().contains(vert))
+			Vertex vert = itr_vert.next();
+			if(!this.vertexViewState.getInvisibleList().contains(vert))
 			{
 				Point p = InquiryView.getPointTransformed(this.view,vert.getCoords());
-				int size =  this.vertexState.getMarkSize();
-				byte type = this.vertexState.getMarkType();
-				pointsDrawList.add(new MarkDraw (p,"",size,(byte)1,type,vert));
+				int size =  this.vertexViewState.getMarkSize();
+				byte type = this.vertexViewState.getMarkType();
+				MarkDraw mark = new MarkDraw (p,"",size,(byte)1,type,vert);
+				pointsDrawList.add(mark);
 			}
 		}
 	}
 	
 //	****************************************************************************
 
-	/** */
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#draw(java.awt.Graphics2D)
 	 */
 	public void draw(Graphics2D g) 
 	{
-    	Draw drawLbl;
-        StringDraw label;
-        Object obj;
-        IPoint3d p3d;
-        
 	   	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		NumberFormat nf; 
 		nf = NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(2);
 		nf.setMinimumFractionDigits(2);
 		
-        MarkDraw markVertex = null;
-        Vertex vert; 
-        ListIterator<Draw> pts = pointsDrawList.listIterator();
-        while(pts.hasNext())
-        {
-        	markVertex = (MarkDraw)pts.next();
-            obj = markVertex.getRepresents();
-            vert = (Vertex)obj;
-            g.setColor(this.vertexState.getMarkColor());
-            markVertex.draw(g);
-            if (this.vertexState.isLabelOn())
-            {
-            	g.setColor(this.vertexState.getLabelColor());
-            	label = new StringDraw();
-            	if (this.vertexState.isCoordsOn())
-            	{
-            		p3d = vert.getCoords();
-            		label.setString(vert.getId() + " (" + nf.format(p3d.x) 
-            				+ "," + nf.format(p3d.y)  + "," + nf.format(p3d.z) + ")");
-            	}
-            	else
-            	{
-            		label.setString(vert.getId());
-            	}
-            	label.setFontSize(vertexState.getTextSize());
-            	label.setCentre(markVertex.getLocation());
-            	label.setLocation(new Point(markVertex.getLocation().x+7, markVertex.getLocation().y-7));
-            	drawLbl = label;
-            	drawLbl.draw(g);
-            }
-        }	
+		ListIterator<Draw> pts = pointsDrawList.listIterator();
+		while(pts.hasNext())
+		{
+			MarkDraw mark = (MarkDraw)pts.next();
+			Vertex vert = (Vertex)mark.getRepresents();
+
+			if (this.vertexViewState.isLabelOn())
+			{
+				mark.setLabelOn(true);
+				mark.setLabel(vert.getId());
+				mark.setLabelSize(vertexViewState.getLabelSize());
+				mark.setLabelFont(vertexViewState.getLabelFontType());
+				mark.setLabelStyle(vertexViewState.getLabelStyle());
+				mark.setLabelColor(vertexViewState.getLabelColor());
+			}
+			else
+			{
+				mark.setLabelOn(false);
+			}
+			mark.setMarkColor(vertexViewState.getColor());
+			mark.draw(g);
+
+			if (this.vertexViewState.isLabelOn() && this.vertexViewState.isCoordsOn())
+			{
+				StringDraw label = new StringDraw();
+				IPoint3d p3d = vert.getCoords();
+
+				label.setString(" (" + nf.format(p3d.x) + "," + nf.format(p3d.y) + "," + nf.format(p3d.z) + ")");
+				label.setFontSize(vertexViewState.getLabelSize());
+				label.setCentre(mark.getLocation());
+				label.setLocation(new Point(mark.getLocation().x, mark.getLocation().y+20));
+				Draw drawLbl = label;
+				drawLbl.draw(g);
+			}
+		}
 	}
 
 //	****************************************************************************
@@ -137,6 +140,32 @@ public class VertexComposer implements Composable{
 	 */
 	public void select(Point p) 
 	{
+        ArrayList<Object> selections = this.view.getController().getSelection();
+
+        if (vertexViewState.isSelectable())
+        {
+            ListIterator<Draw> pts = pointsDrawList.listIterator();
+            while(pts.hasNext()) 
+            {
+            	Draw draw = pts.next();
+                if (draw.contains(p))
+                { 
+                    if (draw.isSelected())
+                    {
+                        draw.setSelected(false);
+                        int index = selections.indexOf(draw.getRepresents());
+                        selections.remove(index);
+                        return;
+                    }
+                    else
+                    {
+                        draw.setSelected(true);
+                        selections.add(draw.getRepresents());
+                        return;
+                    }
+                }
+            }
+        }
 	}
 
 //	****************************************************************************
@@ -147,18 +176,33 @@ public class VertexComposer implements Composable{
 	 */
 	public void selectAll() 
 	{ 
+        ArrayList<Object> selections = this.view.getController().getSelection();
+        
+        ListIterator<Draw> it_pts = pointsDrawList.listIterator();
+        while(it_pts.hasNext())
+        {
+        	Draw draw = it_pts.next();
+            draw.setSelected(true);
+            selections.add(draw.getRepresents());
+        }
 	}
+	
+//	****************************************************************************	
 
-//	****************************************************************************
-		
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#contains(java.awt.geom.Point2D)
-	 */
-	public boolean contains(Point2D p2d)
+	@Override
+	public void unSelectAll() 
 	{
-		return false;
-	}
+		ArrayList<Object> selections = this.view.getController().getSelection();
+        
+		ListIterator<Draw> pts = pointsDrawList.listIterator();
+        while(pts.hasNext())
+        {
+        	Draw draw = pts.next();
+            draw.setSelected(false);
+        } 
+        
+        selections.clear();
+	}	
 
 //	****************************************************************************
 		
@@ -187,20 +231,49 @@ public class VertexComposer implements Composable{
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
 	 */
-	public String getLabel() {
-		return null;
+	public String getLabel() 
+	{
+		return VertexComposer.VERTEX_COMPOSER;
 	}
+	
+//	****************************************************************************
+	
+	/** */
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#contains(java.awt.geom.Point2D)
+	 */
+	public boolean contains(Point2D p2d)
+	{
+		return false;
+	}	
+	
+//	****************************************************************************	
 
 	@Override
-	public boolean contains(IPoint3d arg0) {
+	public boolean contains(IPoint3d p3d) 
+	{
+        IPoint3d pt;
+        PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
+        ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
+        while(itr.hasNext())
+        {
+            pt = (itr.next()).getCoords();
+            if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
+            {
+                return true;
+            }
+        }
 		return false;
 	}
 
-	@Override
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
-		
+//	****************************************************************************	
+	
+	/**
+	 * @return the pointsDrawList
+	 */
+	public ArrayList<Draw> getPointsDrawList() {
+		return pointsDrawList;
 	}
-
+	
 //  ****************************************************************************
 }

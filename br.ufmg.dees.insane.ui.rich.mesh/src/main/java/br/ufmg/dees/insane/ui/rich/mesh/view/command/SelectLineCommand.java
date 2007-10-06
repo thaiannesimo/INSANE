@@ -76,7 +76,7 @@ public class SelectLineCommand implements Command {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
-    	this.linesDrawList = this.controller.getLinesDrawList();
+    	this.linesDrawList = this.controller.getLinesDraw();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
 	
@@ -126,7 +126,7 @@ public class SelectLineCommand implements Command {
 
     	ArrayList<Line2D> lines2dList = new ArrayList<Line2D>();
     	
-    	if (state.getEdgeViewState().isSelectable())
+    	if (state.getEdgeVisualizable().isSelectable())
     	{
     		ListIterator<Draw> itr = linesDrawList.listIterator();
     		while (itr.hasNext())

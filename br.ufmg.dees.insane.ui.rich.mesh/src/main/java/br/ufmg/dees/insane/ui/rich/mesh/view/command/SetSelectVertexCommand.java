@@ -62,7 +62,7 @@ public class SetSelectVertexCommand implements Command {
     			                    "   " + bundle.getString("cmdSelect_msg0"));
     
         ((MeshViewState)intFrame.getView().getViewState()).setElementsSelectable(false);
-    	((MeshViewState)intFrame.getView().getViewState()).getVertexViewState().setSelectable(true);
+    	((MeshViewState)intFrame.getView().getViewState()).getVertexVisualizable().setSelectable(true);
     	InternalInterfaceMesh.getBtnSelectVertex().setBackground(new Color(204,255,204));
     	InternalInterfaceMesh.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
     	InternalInterfaceMesh.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);

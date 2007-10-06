@@ -366,7 +366,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// FrameGenerator Dialog
-		{"dlgFrameGen_msg1", "Draw a frame 2D / 3D"},
+		{"dlgFrameGen_msg1", "Frame Generator"},
 		{"dlgFrameGen_msg2", "Number of Columns"},
 		{"dlgFrameGen_msg3", "Number of Levels"},
 		{"dlgFrameGen_msg4", "Number of Z Planes"},
@@ -375,6 +375,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgFrameGen_msg7", "Deep"},
 		{"dlgFrameGen_msg8", "Features"},
 		{"dlgFrameGen_msg9", "Start At"},
+		{"dlgFrameGen_msg10", "Plane Frame"},
+		{"dlgFrameGen_msg11", "Space Frame"},
+		{"dlgFrameGen_msg12", "Example"},
 		
 		
 		// GridGenerator Dialog

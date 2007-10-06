@@ -43,11 +43,10 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 public class SetSelectByWindowCommand implements Command {
     
     private InternalInterfaceMesh intFrame;
-    private SelectByWindowCommand ClickCmd;
     
 //  *****************************************************************************
     
-    /** The empty contructor */
+    /** The empty constructor */
     public SetSelectByWindowCommand() {}
     
     /** This constructor receives an internal frame. */
@@ -64,21 +63,12 @@ public class SetSelectByWindowCommand implements Command {
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg6"));
     	
     	intFrame.getView().getDrawingArea().removeAllCommands();
-    	ClickCmd = new SelectByWindowCommand(intFrame);
-    	intFrame.getView().getDrawingArea().setClickedCommand(ClickCmd);
+    	intFrame.getView().getDrawingArea().setClickedCommand(new SelectByWindowCommand(intFrame));
     	intFrame.getView().getDrawingArea().setRightClickedCommand(new SetSelectCommand(intFrame));
 		intFrame.getView().getDrawingArea().setCursor();
-    	//intFrame.getView().getDrawingArea().setShape(null);
+    	intFrame.getView().getDrawingArea().setShape(null);
     }
-    
-// ***************************************************************************** 
-    
-    /** Return the command sets to the ClickedCommand. */
-    public SelectByWindowCommand getClickCommand()
-    {
-    	return this.ClickCmd;
-    }
-    
+     
 // *****************************************************************************
 	
     /**

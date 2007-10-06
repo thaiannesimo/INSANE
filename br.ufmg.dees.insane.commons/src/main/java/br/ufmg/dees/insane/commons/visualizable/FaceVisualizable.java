@@ -26,8 +26,6 @@ import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-
 /**
  * A class representing the visualization properties
  * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
@@ -55,7 +53,7 @@ public class FaceVisualizable implements Visualizable, Serializable{
     private String fillStateType;
     private Color stateColor;
 	private boolean isSelectable;
-	private ArrayList<Face> invisibleList = new ArrayList<Face>();
+	private ArrayList<Object> invisibleList;
 	
     /**
      * The class constructor
@@ -79,6 +77,7 @@ public class FaceVisualizable implements Visualizable, Serializable{
     	fillStateType = "NONE";
     	stateColor = Color.GRAY;
     	isSelectable = true;
+    	invisibleList = new ArrayList<Object>();
     }
 
     public Color getColor() {
@@ -193,11 +192,11 @@ public class FaceVisualizable implements Visualizable, Serializable{
 		this.isSelectable = isSelectable;
 	} 
 	
-	public ArrayList<Face> getInvisibleList() {
+	public ArrayList<Object> getInvisibleList() {
 		return invisibleList;
 	}
 
-	public void setInvisibleList(ArrayList<Face> visibility) {
+	public void setInvisibleList(ArrayList<Object> visibility) {
 		this.invisibleList = visibility;
 	}
 

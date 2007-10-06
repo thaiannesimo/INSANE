@@ -99,18 +99,17 @@ public class GeoPrepController extends Controller {
     {
     	this.clearComposers();
     	
-		VertexComposer vertexComposer = new VertexComposer(this.view,this.model);
-		vertexComposer.setIsOn(true);
-		this.addComposer(vertexComposer);
-		
+		FacesComposer facesComposer = new FacesComposer(this.view,this.model);
+		facesComposer.setIsOn(true);
+		this.addComposer(facesComposer);
+    	
 		EdgesComposer edgesComposer = new EdgesComposer(this.view,this.model);
 		edgesComposer.setIsOn(true);
 		this.addComposer(edgesComposer);
 		
-		FacesComposer facesComposer = new FacesComposer(this.view,this.model);
-		facesComposer.setIsOn(true);
-		this.addComposer(facesComposer);
-		
+		VertexComposer vertexComposer = new VertexComposer(this.view,this.model);
+		vertexComposer.setIsOn(true);
+		this.addComposer(vertexComposer);
     }    
 
 //  ****************************************************************************
@@ -676,8 +675,8 @@ public class GeoPrepController extends Controller {
     /** Return the pointsDrawList. */
     public ArrayList<Draw> getPointsDraw()
     {
-    	VertexComposer vertexComposer = (VertexComposer)this.getComposer(VertexComposer.VERTEX_COMPOSER);
-        return vertexComposer.getPointsDrawList();
+    	VertexComposer composer = (VertexComposer)this.getComposer(VertexComposer.VERTEX_COMPOSER);
+        return composer.getPointsDrawList();
     } 
     
 //  ****************************************************************************
@@ -685,8 +684,8 @@ public class GeoPrepController extends Controller {
     /** Return the linesDrawList. */
     public ArrayList<Draw> getLinesDraw()
     {
-    	EdgesComposer edgesComposer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
-        return edgesComposer.getLinesDrawList();
+    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
+        return composer.getLinesDrawList();
     }  
     
     
@@ -695,8 +694,8 @@ public class GeoPrepController extends Controller {
     /** Return the linesDrawList. */
     public ArrayList<Draw> getFacesDraw()
     {
-    	FacesComposer facesComposer = (FacesComposer)this.getComposer(FacesComposer.FACES_COMPOSER);
-        return facesComposer.getFacesDrawList();
+    	FacesComposer composer = (FacesComposer)this.getComposer(FacesComposer.FACES_COMPOSER);
+        return composer.getFacesDrawList();
     }       
     
 //  ****************************************************************************
@@ -704,8 +703,8 @@ public class GeoPrepController extends Controller {
     /** Return the quadsDrawList. */
     public ArrayList<Draw> getQuadsDraw()
     {
-    	EdgesComposer edgesComposer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
-        return edgesComposer.getQuadsDrawList();
+    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
+        return composer.getQuadsDrawList();
     } 
 
 //  ****************************************************************************
@@ -713,8 +712,8 @@ public class GeoPrepController extends Controller {
     /** Return the cubicsDrawList. */
     public ArrayList<Draw> getCubicsDraw()
     {
-    	EdgesComposer edgesComposer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
-        return edgesComposer.getCubicsDrawList();
+    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
+        return composer.getCubicsDrawList();
     }
 
 //  ****************************************************************************
@@ -722,8 +721,8 @@ public class GeoPrepController extends Controller {
     /** Return the circleDrawList. */
     public ArrayList<Draw> getCircleDraw()
     {
-    	EdgesComposer edgesComposer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
-        return edgesComposer.getCircleDrawList();
+    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
+        return composer.getCircleDrawList();
     }   
 
 //  ****************************************************************************
@@ -731,8 +730,8 @@ public class GeoPrepController extends Controller {
     /** Return the arcDrawList. */
     public ArrayList<Draw> getArcDraw()
     {
-    	EdgesComposer edgesComposer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
-        return edgesComposer.getArcDrawList();
+    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
+        return composer.getArcDrawList();
     }      
     
 //  ****************************************************************************

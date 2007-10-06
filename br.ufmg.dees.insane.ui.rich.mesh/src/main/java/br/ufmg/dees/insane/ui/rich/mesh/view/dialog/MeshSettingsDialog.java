@@ -93,49 +93,57 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
     	cmb_fillType.addItem(bundle.getString("dlgVEF_msg8"));
     	cmb_fillType.addItem(bundle.getString("dlgVEF_msg9"));
     	cmb_fillType.addItem(bundle.getString("dlgVEF_msg10"));
-    	cmb_fillType.setSelectedIndex(state.getFaceViewState().getFillType());
+    	
+    	int selIndex = 1;
+    	String fillType = state.getFaceVisualizable().getFillType();
+    	if (fillType.equals("NONE"))        { selIndex = 0; }
+    	if (fillType.equals("TRANSPARENT")) { selIndex = 1; }
+    	if (fillType.equals("OPAQUE"))      { selIndex = 2; }
+    	
+    	cmb_fillType.setSelectedIndex(selIndex);
+    	
     	cmb_fillType.setPreferredSize(new Dimension(75,20));
     	cmb_fillType.add(new Container());
 
         //----------------------------------------------------------------------
     	// CheckBox
     	chkVertexId = new JCheckBox();
-    	chkVertexId.setSelected(state.getVertexViewState().isLabelOn());
+    	chkVertexId.setSelected(state.getVertexVisualizable().isLabelOn());
     	chkVertexId.setPreferredSize(new Dimension(80, 20));
     	chkVertexId.setText(bundle.getString("dlgVEF_msg4"));
     	
     	chkCoords = new JCheckBox();
-    	chkCoords.setSelected(state.getVertexViewState().isCoordsOn());
+    	chkCoords.setSelected(state.getVertexVisualizable().isCoordsOn());
     	chkCoords.setPreferredSize(new Dimension(150, 20));
     	chkCoords.setText(bundle.getString("dlgVEF_msg5"));
     	
     	chkEdgeId = new JCheckBox();
-    	chkEdgeId.setSelected(state.getEdgeViewState().isLabelOn());
+    	chkEdgeId.setSelected(state.getEdgeVisualizable().isLabelOn());
     	chkEdgeId.setPreferredSize(new Dimension(80, 20));
     	chkEdgeId.setText(bundle.getString("dlgVEF_msg4"));
     	
     	chkFaceId = new JCheckBox();
-    	chkFaceId.setSelected(state.getFaceViewState().isLabelOn());
+    	chkFaceId.setSelected(state.getFaceVisualizable().isLabelOn());
     	chkFaceId.setPreferredSize(new Dimension(80, 20));
     	chkFaceId.setText(bundle.getString("dlgVEF_msg4"));
     	
     	chkVertexSel = new JCheckBox();
-    	chkVertexSel.setSelected(state.getVertexViewState().isSelectable());
+    	chkVertexSel.setSelected(state.getVertexVisualizable().isSelectable());
     	chkVertexSel.setPreferredSize(new Dimension(100, 20));
     	chkVertexSel.setText(bundle.getString("dlgVEF_msg6"));
     	
     	chkEdgeSel = new JCheckBox();
-    	chkEdgeSel.setSelected(state.getEdgeViewState().isSelectable());
+    	chkEdgeSel.setSelected(state.getEdgeVisualizable().isSelectable());
     	chkEdgeSel.setPreferredSize(new Dimension(100, 20));
     	chkEdgeSel.setText(bundle.getString("dlgVEF_msg6"));
     	
       	chkFaceSel = new JCheckBox();
-    	chkFaceSel.setSelected(state.getFaceViewState().isSelectable());
+    	chkFaceSel.setSelected(state.getFaceVisualizable().isSelectable());
     	chkFaceSel.setPreferredSize(new Dimension(100, 20));
     	chkFaceSel.setText(bundle.getString("dlgVEF_msg6"));
     	
     	chkCtrlPt = new JCheckBox();
-    	chkCtrlPt.setSelected(state.getVertexViewState().isCtrlPttOn());
+    	chkCtrlPt.setSelected(state.getVertexVisualizable().isCtrlPtsOn());
     	chkCtrlPt.setPreferredSize(new Dimension(170, 20));
     	chkCtrlPt.setText(bundle.getString("dlgVEF_msg7"));
 
@@ -156,17 +164,17 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
         
         btnColorV = new JButton();
         btnColorV.setPreferredSize(new Dimension(70, 20));
-        btnColorV.setBackground(state.getVertexViewState().getLabelColor());
+        btnColorV.setBackground(state.getVertexVisualizable().getLabelColor());
         btnColorV.addActionListener(this);
         
         btnColorE = new JButton();
         btnColorE.setPreferredSize(new Dimension(70, 20));
-        btnColorE.setBackground(state.getEdgeViewState().getLabelColor());
+        btnColorE.setBackground(state.getEdgeVisualizable().getLabelColor());
         btnColorE.addActionListener(this);
         
         btnColorF = new JButton();
         btnColorF.setPreferredSize(new Dimension(70, 20));
-        btnColorF.setBackground(state.getFaceViewState().getFillColor());
+        btnColorF.setBackground(state.getFaceVisualizable().getColor());
         btnColorF.addActionListener(this);
         
         
@@ -175,25 +183,25 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
         int w1 = 30;
         int h1 = 20;
 		
-        txtfFontV = new JTextField("" + state.getVertexViewState().getTextSize());
+        txtfFontV = new JTextField("" + state.getVertexVisualizable().getLabelSize());
         txtfFontV.setMinimumSize(new Dimension(w1, h1));
         txtfFontV.setPreferredSize(new Dimension(w1, h1));
         txtfFontV.setHorizontalAlignment(SwingConstants.LEFT);
         txtfFontV.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT); 
         
-        txtfSizeV = new JTextField("" + state.getVertexViewState().getMarkSize());
+        txtfSizeV = new JTextField("" + state.getVertexVisualizable().getMarkSize());
         txtfSizeV.setMinimumSize(new Dimension(w1, h1));
         txtfSizeV.setPreferredSize(new Dimension(w1, h1));
         txtfSizeV.setHorizontalAlignment(SwingConstants.LEFT);
         txtfSizeV.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
-        txtfFontE = new JTextField("" + state.getEdgeViewState().getTextSize());
+        txtfFontE = new JTextField("" + state.getEdgeVisualizable().getLabelSize());
         txtfFontE.setMinimumSize(new Dimension(w1, h1));
         txtfFontE.setPreferredSize(new Dimension(w1, h1));
         txtfFontE.setHorizontalAlignment(SwingConstants.LEFT);
         txtfFontE.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         
-        txtfFontF = new JTextField("" + state.getFaceViewState().getTextSize());
+        txtfFontF = new JTextField("" + state.getFaceVisualizable().getLabelSize());
         txtfFontF.setMinimumSize(new Dimension(w1, h1));
         txtfFontF.setPreferredSize(new Dimension(w1, h1));
         txtfFontF.setHorizontalAlignment(SwingConstants.LEFT);
@@ -447,25 +455,29 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
     {
 		try 
 		{
-			state.getVertexViewState().setSelectable(chkVertexSel.isSelected());
-			state.getVertexViewState().setCtrlPttOn(chkCtrlPt.isSelected());
-			state.getVertexViewState().setLabelOn(chkVertexId.isSelected());
-			state.getVertexViewState().setCoordsOn(chkCoords.isSelected());
-			state.getVertexViewState().setLabelColor(btnColorV.getBackground());
-			state.getVertexViewState().setMarkColor(btnColorV.getBackground());
-			state.getVertexViewState().setTextSize(Integer.valueOf(txtfFontV.getText()));
-			state.getVertexViewState().setMarkSize(Integer.valueOf(txtfSizeV.getText()));
+			state.getVertexVisualizable().setSelectable(chkVertexSel.isSelected());
+			state.getVertexVisualizable().setCtrlPtsOn(chkCtrlPt.isSelected());
+			state.getVertexVisualizable().setLabelOn(chkVertexId.isSelected());
+			state.getVertexVisualizable().setCoordsOn(chkCoords.isSelected());
+			state.getVertexVisualizable().setLabelColor(btnColorV.getBackground());
+			state.getVertexVisualizable().setColor(btnColorV.getBackground());
+			state.getVertexVisualizable().setLabelSize(Integer.valueOf(txtfFontV.getText()));
+			state.getVertexVisualizable().setMarkSize(Integer.valueOf(txtfSizeV.getText()));
 
-			state.getEdgeViewState().setSelectable(chkEdgeSel.isSelected());
-			state.getEdgeViewState().setLabelOn(chkEdgeId.isSelected());
-			state.getEdgeViewState().setLabelColor(btnColorE.getBackground());
-			state.getEdgeViewState().setLineColor(btnColorE.getBackground());
-			state.getEdgeViewState().setTextSize(Integer.valueOf(txtfFontE.getText()));
+			state.getEdgeVisualizable().setSelectable(chkEdgeSel.isSelected());
+			state.getEdgeVisualizable().setLabelOn(chkEdgeId.isSelected());
+			state.getEdgeVisualizable().setLabelColor(btnColorE.getBackground());
+			state.getEdgeVisualizable().setColor(btnColorE.getBackground());
+			state.getEdgeVisualizable().setLabelSize(Integer.valueOf(txtfFontE.getText()));
 
-			state.getFaceViewState().setSelectable(chkFaceSel.isSelected());
-			state.getFaceViewState().setFillColor(btnColorF.getBackground());
-			state.getFaceViewState().setTextSize(Integer.valueOf(txtfFontF.getText()));
-			state.getFaceViewState().setFillType(cmb_fillType.getSelectedIndex());
+			state.getFaceVisualizable().setSelectable(chkFaceSel.isSelected());
+			state.getFaceVisualizable().setColor(btnColorF.getBackground());
+			state.getFaceVisualizable().setLabelSize(Integer.valueOf(txtfFontF.getText()));
+			
+	    	int selIndex = cmb_fillType.getSelectedIndex();
+	    	if (selIndex == 0) { state.getFaceVisualizable().setFillType("NONE"); }
+	    	if (selIndex == 1) { state.getFaceVisualizable().setFillType("TRANSPARENT"); }
+	    	if (selIndex == 2) { state.getFaceVisualizable().setFillType("OPAQUE"); }
 
 			intFrame.getView().getController().compose();
 			intFrame.getView().getDrawingArea().repaint();

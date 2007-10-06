@@ -109,7 +109,7 @@ public class SelectByWindowCommand implements Command {
     	{
         	pV1 = pView;
             PreviewZoomCommand pz = new PreviewZoomCommand(intFrame);
-            pz.setInitialPoint(intFrame.getView().getDrawingArea().getViewPoint());
+            pz.setInitialPoint(pView);
     		da.setMovedCommand(pz);
     		da.setRepainting(true);
     		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg7"));

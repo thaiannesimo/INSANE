@@ -79,10 +79,22 @@ public class SelectByLineCommand implements Command {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
-    	this.linesDrawList = this.controller.getLinesDrawList();
-    	this.arcDrawList   = this.controller.getArcDrawList();
-    	this.quadDrawList  = this.controller.getQuadsDrawList();
-    	this.cubicDrawList = this.controller.getCubicsDrawList();
+    	
+		if (intFrame.getController().getMeshModel().getFemModel() == null)
+		{
+	    	this.linesDrawList = this.controller.getLinesDraw();
+	    	this.quadDrawList  = this.controller.getQuadsDraw();
+	    	this.cubicDrawList = this.controller.getCubicsDraw();
+	    	this.arcDrawList   = this.controller.getArcDraw();
+		}
+		else
+		{
+	    	this.linesDrawList = this.controller.getLinesDraw();
+	    	this.quadDrawList  = new ArrayList<Draw>();
+	    	this.cubicDrawList = new ArrayList<Draw>();
+	    	this.arcDrawList   = new ArrayList<Draw>();
+		}
+
     	this.cont = 0;
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
@@ -127,7 +139,7 @@ public class SelectByLineCommand implements Command {
     {
     	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
     	
-    	if (state.getEdgeViewState().isSelectable())
+    	if (state.getEdgeVisualizable().isSelectable())
     	{
     		ListIterator<Draw> itr;
 

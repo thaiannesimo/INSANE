@@ -229,7 +229,6 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 			panelRadioButtons.setLayout(gridLayout);
 	        ButtonGroup btn_grupo = new ButtonGroup();
             btn_grupo.add(getRbtnDivide());
-            btn_grupo.add(getRbtnDivide());
             btn_grupo.add(getRbtnBreak());
 			panelRadioButtons.add(getRbtnDivide(), null);
 			panelRadioButtons.add(getRbtnBreak(), null);

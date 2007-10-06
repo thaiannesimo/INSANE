@@ -489,8 +489,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	/** Sets the Mesh Model to this Internal Interface. */
 	public void setMeshModel(PrepModel mdl)
 	{
-		MeshPrepController controller = (MeshPrepController)this.view.getController();
-		controller.setMeshModel(mdl); 
+		this.getController().setMeshModel(mdl); 
+		this.getController().init();
 	}
 	
 //  ****************************************************************************
