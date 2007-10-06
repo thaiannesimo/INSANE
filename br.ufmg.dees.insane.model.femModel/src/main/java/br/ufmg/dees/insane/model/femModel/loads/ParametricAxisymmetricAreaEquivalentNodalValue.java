@@ -47,8 +47,8 @@ public class ParametricAxisymmetricAreaEquivalentNodalValue extends ParametricAr
 	}
 
 	/** Return the ArrayList containing the parametric integration due to area axisymetric loads.
-	*@return parIn The ArrayList containing some PointForce according the number of nodes. Each PointForce holds one parametric integration.
-	*/
+	 *@return parIn The ArrayList containing some PointForce according the number of nodes. Each PointForce holds one parametric integration.
+	 */
 	public IMatrix getEquivalentNodalValues()
 	{
 		PointLoad pf;
@@ -61,39 +61,39 @@ public class ParametricAxisymmetricAreaEquivalentNodalValue extends ParametricAr
 		ftip.setZero();
 		IMatrix ft = new IMatrix(nNos,ngdl);
 		ft.setZero();
-				
+
 		IMatrix integrationPointsNaturalCoords = this.geometricShape.getIntegrationPointsNaturalCoords(); 
 		IVector integrationPointsWeights = this.geometricShape.getIntegrationPointsWeights(); 
 
-		
+
 		this.fillVectorX(vectorX);
-		
+
 		for(int c = 0; c <integrationPointsNaturalCoords.getNumCol();c++){
-		    double[] naturalCoords = integrationPointsNaturalCoords.getColumn(c).toDoubleArray();
+			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(c).toDoubleArray();
 
-		    L = this.getTransformationFactor(naturalCoords);
-		    gs = (this.getGeometricShape()).getShapeFunction(naturalCoords,null);
-		    
-		    for(int i = 0; i < ngdl; i++) // for all degrees of freedom (DOF)
-		    {
-			IVector tNi = new IVector(nNos);//for each DOF, stores the values of  all point loads
-			IVector fti = new IVector(gs);//stores N into fti
+			L = this.getTransformationFactor(naturalCoords);
+			gs = (this.getGeometricShape()).getShapeFunction(naturalCoords,null);
 
-			ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
-			int k = 0;
-			while(pfs.hasNext())
+			for(int i = 0; i < ngdl; i++) // for all degrees of freedom (DOF)
 			{
-			    pf = pfs.next();
-			    tNi.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));// for all point loads, puts in k position of tNi the values associated with DOF i
-			    k++;
+				IVector tNi = new IVector(nNos);//for each DOF, stores the values of  all point loads
+				IVector fti = new IVector(gs);//stores N into fti
+
+				ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
+				int k = 0;
+				while(pfs.hasNext())
+				{
+					pf = pfs.next();
+					tNi.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));// for all point loads, puts in k position of tNi the values associated with DOF i
+					k++;
+				}
+				double nTNi = gs.dot(tNi);//dot product n*tNi
+				double nx = gs.dot(vectorX);
+				fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)*(nx)));// (fti = n) * nTNi * Gauss point weight * L
+				ftip.setColumn(i, fti);//each column of ftip represents the contribution of DOF i of one  Gauss point
 			}
-			double nTNi = gs.dot(tNi);//dot product n*tNi
-			double nx = gs.dot(vectorX);
-			fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)*(nx*2*Math.PI)));// (fti = n) * nTNi * Gauss point weight * L
-			ftip.setColumn(i, fti);//each column of ftip represents the contribution of DOF i of one  Gauss point
-		    }
-		    //each line of ft represents a pointLoad
-		    ft.add(ftip);//adds the contribution of each Gauss point
+			//each line of ft represents a pointLoad
+			ft.add(ftip);//adds the contribution of each Gauss point
 		}	
 		return ft;
 	}
@@ -111,6 +111,6 @@ public class ParametricAxisymmetricAreaEquivalentNodalValue extends ParametricAr
 		}
 		return x;
 	}
-	
-	
+
+
 }

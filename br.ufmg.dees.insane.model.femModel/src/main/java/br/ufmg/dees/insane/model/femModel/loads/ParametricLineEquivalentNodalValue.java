@@ -40,39 +40,39 @@ import br.ufmg.dees.insane.util.IVector;
  */
 public class ParametricLineEquivalentNodalValue extends ParametricEquivalentNodalValue{
 
-	 public ParametricLineEquivalentNodalValue(Shape shape) {
-		 this.geometricShape = (ShapeC0)shape.getLineShape();
-	 }
+	public ParametricLineEquivalentNodalValue(Shape shape) {
+		this.geometricShape = (ShapeC0)shape.getLineShape();
+	}
 
-	 @Override
-	 protected double getTransformationFactor(double[] naturalCoords){
+	@Override
+	protected double getTransformationFactor(double[] naturalCoords){
 
-		 PointLoad pf;
-		 double delX, delY, delZ;
-		 IMatrix aux;
-		 IVector n = new IVector(this.elmLoad.getPointLoadsList().size());
-		 IVector x = new IVector(this.elmLoad.getPointLoadsList().size());
-		 IVector y = new IVector(this.elmLoad.getPointLoadsList().size());
-		 IVector z = new IVector(this.elmLoad.getPointLoadsList().size());
+		PointLoad pf;
+		double delX, delY, delZ;
+		IMatrix aux;
+		IVector n = new IVector(this.elmLoad.getPointLoadsList().size());
+		IVector x = new IVector(this.elmLoad.getPointLoadsList().size());
+		IVector y = new IVector(this.elmLoad.getPointLoadsList().size());
+		IVector z = new IVector(this.elmLoad.getPointLoadsList().size());
 
-		 n.zero();
-		 aux = (this.getGeometricShape()).getDerivedShapeFunction(naturalCoords, null);
-		 aux.getRow(0,n);
-		 ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
-		 int i = 0;
-		 while(pfs.hasNext())
-		 {
-			 pf = pfs.next();
-			 x.setElement(i, ((pf.getCoord()).x));
-			 y.setElement(i, ((pf.getCoord()).y));
-			 z.setElement(i, ((pf.getCoord()).z));
-			 i++;
-		 }
-		 delX = n.dot(x);//n x x
-		 delY = n.dot(y);//n x y
-		 delZ = n.dot(z);//n x z
+		n.zero();
+		aux = (this.getGeometricShape()).getDerivedShapeFunction(naturalCoords, null);
+		aux.getRow(0,n);
+		ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
+		int i = 0;
+		while(pfs.hasNext())
+		{
+			pf = pfs.next();
+			x.setElement(i, ((pf.getCoord()).x));
+			y.setElement(i, ((pf.getCoord()).y));
+			z.setElement(i, ((pf.getCoord()).z));
+			i++;
+		}
+		delX = n.dot(x);//n x x
+		delY = n.dot(y);//n x y
+		delZ = n.dot(z);//n x z
 
-		 return (Math.sqrt((delX*delX)+(delY*delY)+(delZ*delZ)));
-	 }
+		return (Math.sqrt((delX*delX)+(delY*delY)+(delZ*delZ)));
+	}
 
- }
+}

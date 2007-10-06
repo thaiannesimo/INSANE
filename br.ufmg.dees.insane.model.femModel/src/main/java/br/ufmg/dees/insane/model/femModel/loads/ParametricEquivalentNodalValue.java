@@ -39,94 +39,94 @@ import br.ufmg.dees.insane.util.IVector;
  */
 public abstract class ParametricEquivalentNodalValue {
 
-    protected ShapeC0 geometricShape;
-    protected ElementLoad elmLoad;
+	protected ShapeC0 geometricShape;
+	protected ElementLoad elmLoad;
 
-    /**
-     * Obtains the equivalente nodal values based on the integration of the state variable Shape function Matrix times the geometry shape function matrix
-     * @return A matrix with the Equivalente Nodal value per row.
-     */
-    public IMatrix getEquivalentNodalValues() {
+	/**
+	 * Obtains the equivalente nodal values based on the integration of the state variable Shape function Matrix times the geometry shape function matrix
+	 * @return A matrix with the Equivalente Nodal value per row.
+	 */
+	public IMatrix getEquivalentNodalValues() {
 
-	PointLoad pf;
-	int nNos = this.elmLoad.getPointLoadsList().size();
-	double L;
-	IVector gs;
-	int ngdl = this.elmLoad.getPointLoadsList().get(0).getSize();
-	IMatrix ftip = new IMatrix(nNos,ngdl);
-	ftip.setZero();
-	IMatrix ft = new IMatrix(nNos,ngdl);
-	ft.setZero();
+		PointLoad pf;
+		int nNos = this.elmLoad.getPointLoadsList().size();
+		double L;
+		IVector gs;
+		int ngdl = this.elmLoad.getPointLoadsList().get(0).getSize();
+		IMatrix ftip = new IMatrix(nNos,ngdl);
+		ftip.setZero();
+		IMatrix ft = new IMatrix(nNos,ngdl);
+		ft.setZero();
 
-	IMatrix integrationPointsNaturalCoords = this.geometricShape.getIntegrationPointsNaturalCoords(); 
-	IVector integrationPointsWeights = this.geometricShape.getIntegrationPointsWeights(); 
+		IMatrix integrationPointsNaturalCoords = this.geometricShape.getIntegrationPointsNaturalCoords(); 
+		IVector integrationPointsWeights = this.geometricShape.getIntegrationPointsWeights(); 
 
-	for(int c = 0; c <integrationPointsNaturalCoords.getNumCol();c++){
-	    double[] naturalCoords = integrationPointsNaturalCoords.getColumn(c).toDoubleArray();
+		for(int c = 0; c <integrationPointsNaturalCoords.getNumCol();c++){
+			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(c).toDoubleArray();
 
-	    L = this.getTransformationFactor(naturalCoords);
-	    gs = (this.getGeometricShape()).getShapeFunction(naturalCoords,null);
-	    for(int i = 0; i < ngdl; i++) // for all degrees of freedom (DOF)
-	    {
-		IVector tNi = new IVector(nNos);//for each DOF, stores the values of  all point loads
-		IVector fti = new IVector(gs);//stores N into fti
+			L = this.getTransformationFactor(naturalCoords);
+			gs = (this.getGeometricShape()).getShapeFunction(naturalCoords,null);
+			for(int i = 0; i < ngdl; i++) // for all degrees of freedom (DOF)
+			{
+				IVector tNi = new IVector(nNos);//for each DOF, stores the values of  all point loads
+				IVector fti = new IVector(gs);//stores N into fti
 
-		ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
-		int k = 0;
-		while(pfs.hasNext())
-		{
-		    pf = pfs.next();
-		    tNi.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));// for all point loads, puts in k position of tNi the values associated with DOF i
-		    k++;
+				ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
+				int k = 0;
+				while(pfs.hasNext())
+				{
+					pf = pfs.next();
+					tNi.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));// for all point loads, puts in k position of tNi the values associated with DOF i
+					k++;
+				}
+				double nTNi = gs.dot(tNi);//dot product n*tNi
+				fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)));// (fti = n) * nTNi * Gauss point weight * L
+				ftip.setColumn(i, fti);//each column of ftip represents the contribution of DOF i of one  Gauss point
+			}
+			//each line of ft represents a pointLoad
+			ft.add(ftip);//adds the contribution of each Gauss point
 		}
-		double nTNi = gs.dot(tNi);//dot product n*tNi
-		fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)));// (fti = n) * nTNi * Gauss point weight * L
-		ftip.setColumn(i, fti);//each column of ftip represents the contribution of DOF i of one  Gauss point
-	    }
-	    //each line of ft represents a pointLoad
-	    ft.add(ftip);//adds the contribution of each Gauss point
+
+		return ft;
 	}
 
-	return ft;
-    }
+	/** 
+	 * Returns the transformation factor to the natural system and cartesian system.
+	 * @param ip The IntegrationPoint that will be used for the calculation of transformation factor.
+	 * @return The transformation factor to the natural system and cartesian system.
+	 */
+	protected double getTransformationFactor(double[] naturalCoords){
+		return 0.0;
+	}
 
-    /** 
-     * Returns the transformation factor to the natural system and cartesian system.
-     * @param ip The IntegrationPoint that will be used for the calculation of transformation factor.
-     * @return The transformation factor to the natural system and cartesian system.
-     */
-    protected double getTransformationFactor(double[] naturalCoords){
-	return 0.0;
-    }
+	/**
+	 * The method returns the shape function of this parametric equivalent node value.
+	 * @return The shape function of this parametric equivalent node value.
+	 */
+	public ShapeC0 getGeometricShape() {
+		return geometricShape;
+	}
 
-    /**
-     * The method returns the shape function of this parametric equivalent node value.
-     * @return The shape function of this parametric equivalent node value.
-     */
-    public ShapeC0 getGeometricShape() {
-	return geometricShape;
-    }
+	/**
+	 * @param shape The Geometry shape to set.
+	 */
+	public void setGeometricShape(ShapeC0 shape) {
+		this.geometricShape = shape;
+	}
 
-    /**
-     * @param shape The Geometry shape to set.
-     */
-    public void setGeometricShape(ShapeC0 shape) {
-	this.geometricShape = shape;
-    }
+	/**
+	 * The method returns the element loads of this parametric equivalent node value.
+	 * @return The list of element loads of this parametric equivalent node value.
+	 */
+	public ElementLoad getElmLoads() {
+		return elmLoad;
+	}
 
-    /**
-     * The method returns the element loads of this parametric equivalent node value.
-     * @return The list of element loads of this parametric equivalent node value.
-     */
-    public ElementLoad getElmLoads() {
-	return elmLoad;
-    }
-
-    /**
-     * @param elmLoads The array of nodal points values to set.
-     */
-    public void setElmLoads(ElementLoad elmLoad) {
-	this.elmLoad = elmLoad;
-    }
+	/**
+	 * @param elmLoads The array of nodal points values to set.
+	 */
+	public void setElmLoads(ElementLoad elmLoad) {
+		this.elmLoad = elmLoad;
+	}
 
 }
