@@ -24,44 +24,180 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
-
 import junit.framework.TestCase;
+
+import java.util.HashMap;
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.materialMedia.material.BilinearDamage;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstModel;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IVector;
+
 
 /** A class representing SmearedCrackingConstModelTest
  * @author Carvalho, Alda Carolina
- * @since 02/09/2007
+ * @since 01/10/2007
  */
+
 public class SmearedCrackingConstModelTest extends TestCase {
 
-	//private IVector e;
-	//private final SmearedCrackingConstModel cm = new SmearedCrackingConstModel();
+
+	private IVector e;
+	private IMatrix t;
+	private Material mat; 
+	private AnalysisModel am;
+	private SmearedCrackingConstModel cm;
+	private HashMap<Object, Object> ep; //cv
+	private HashMap<Object, Object> pr; //previous
+
+
 	/*
 	 * @see TestCase#setUp()
 	 */
-	// @Override
+
+	//@Override
 	protected void setUp() throws Exception {
 
-//		e = new IVector (6);
-//		e.setElement(0,5);
-//		e.setElement(1,3);
-//		e.setElement(2,3);
-//		e.setElement(3,-1);
-//		e.setElement(4,-1);
-//		e.setElement(5,1);*/
+		am = new PlaneStress();
+
+		mat = new BilinearDamage();
+		mat.setMaterialValues("E0",20000.0);
+		mat.setMaterialValues("Es",-5000.0);
+		mat.setMaterialValues("POISSON",0.2);
+		mat.setMaterialValues("BETA",0.05);
+		mat.setMaterialValues("Fc",20.0);
+		mat.setMaterialValues("Ft",2.0);
+		mat.setMaterialValues("gf",0.04);
+
+		cm = new SmearedCrackingConstModel();
+         
+		ep = new HashMap<Object, Object>(2);
+		ep.put("LOCAL_STRAINS", e);
+		ep.put("LOCAL_DIRECTIONS", t);
+
+		pr = new HashMap<Object, Object>(2);
+		pr.put("LOCAL_STRAINS", e);
+		pr.put("LOCAL_DIRECTIONS", t);
+
+		e = new IVector (3);
+		e.setElement(0,-0.002);
+		e.setElement(1,0.01);
+		e.setElement(2,0.4);
+		
+
+		t = new IMatrix (3,3);
+		t.setElement(0,0,-0.002);  t.setElement(1,0,0);      t.setElement(2,0,0);
+		t.setElement(0,1,0);       t.setElement(1,1,0.001);  t.setElement(2,1,0);
+		t.setElement(0,2,0);       t.setElement(1,2,0);      t.setElement(2,2,0.4);
+
+	}
+	
+	
+	/*
+	
+	 * Class under test for IMatrix mountC()
+	*/
+
+	public void testMountC() throws Exception {
+		IMatrix resp = new IMatrix(3,3);
+		resp.setZero();
+		resp.setElement(0,0,20833.3333);
+		resp.setElement(0,1,4166.6666);
+		resp.setElement(0,2,0.00);
+		resp.setElement(1,0,4166.6666);
+		resp.setElement(1,1,20833.3333);
+		resp.setElement(1,2,0.00);
+		resp.setElement(2,0,0.00);
+		resp.setElement(2,1,0.00);
+		resp.setElement(2,2,8333.3333);
+		for(int i=0; i<3; i++) {
+			for(int j=0; j<3; j++) {
+				assertEquals("error", resp.getElement(i,j), cm.mountC(am, mat,ep).getElement(i,j), 0.0001);
+			}
+		}
 	}
 
 	/*
 	 * Class under test for IVector mountDualInternalVariableVector()
-	 */
+	*/
+
 	public void testMountDualInternalVariableVector() throws Exception {
-//        IVector resp = new IVector(3);
-//        resp.setElement(0,2.0);
-//        resp.setElement(1,3.0);
-//        resp.setElement(2,6.0);
-//        assertEquals("error", resp.getElement(0), cm.mountDualInternalVariableVector(e, null, null,null, null).getElement(0), 0.0001);
-//        assertEquals("error", resp.getElement(1), cm.mountDualInternalVariableVector(e, null, null,null, null).getElement(1), 0.0001);
-//        assertEquals("error", resp.getElement(2), cm.mountDualInternalVariableVector(e, null, null,null, null).getElement(2), 0.0001);
-    }
+        
+		
+		IMatrix resp = new IMatrix(3,3);
+		resp.setElement(0,0,0.00);
+		resp.setElement(0,1,-1.5e-8);
+		resp.setElement(0,2,0);
+		resp.setElement(1,0,-1.5e-8);
+		resp.setElement(1,1,1e-7);
+		resp.setElement(1,2,0);
+		resp.setElement(2,0,0);
+		resp.setElement(2,1,0);
+		resp.setElement(2,2,0.00);
+		for(int i=0; i<3; i++) {
+			for(int j=0; j<3; j++) {
+				assertEquals("error", resp.getElement(i,j), cm.mountDualInternalVariableVector(e,am,mat,ep,pr).getElement(i), 0.0001);
+			}
+		}
+	}
 
 
+	/**
+	/ * Class under test for IMatrix mountCs()
+
+
+	public void testMountCs() throws Exception {
+		IMatrix resp = new IMatrix(3,3);
+		resp.setZero();
+		resp.setElement(0,0,0.03);
+		resp.setElement(0,1,-1.5e-8);
+		resp.setElement(0,2,0.00);
+		resp.setElement(1,0,1.5e-8);
+		resp.setElement(1,1,1e-7);
+		resp.setElement(1,2,0.00);
+		resp.setElement(2,0,0.00);
+		resp.setElement(2,1,0.00);
+		resp.setElement(2,2,1333.3328);
+		for(int i=0; i<3; i++) {
+			for(int j=0; j<3; j++) {
+				assertEquals("error", resp.getElement(i,j), cm.mountCs(am, mat,ep).getElement(i,j), 0.0001);
+			}
+		}
+
+	}
+
+
+	/*
+	 * Clas under test for IMatrix mountCt()
+	 
+
+	public void testMountCt() throws Exception {
+		IMatrix resp = new IMatrix(3,3);
+		resp.setZero();
+		resp.setElement(0,0,100.0);
+		resp.setElement(0,1,2000.0);
+		resp.setElement(0,2,-1000.0);
+		resp.setElement(1,0,10.0);
+		resp.setElement(1,1,-200.0);
+		resp.setElement(1,2,10.0);
+		resp.setElement(2,0,100.0);
+		resp.setElement(2,1,-200.0);
+		resp.setElement(2,2,100.0);
+	
+		for(int i=0; i<3; i++) {
+			for(int j=0; j<3; j++) {
+				assertEquals("error", resp.getElement(i,j), cm.mountCt(am, mat,ep).getElement(i,j), 0.0001);
+			}
+		}
+
+	}
+
+*/
 }
+
+
+	
+
+
