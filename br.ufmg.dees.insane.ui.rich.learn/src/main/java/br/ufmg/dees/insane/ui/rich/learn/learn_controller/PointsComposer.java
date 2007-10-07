@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -42,13 +43,13 @@ public class PointsComposer implements Composable{
 
 	public void compose() {
 		points = new ArrayList<Draw>();
-		ListIterator<Point2D> it = ((LearnController)view.getController()).getPoints().listIterator();
+		ListIterator<Node> it = ((LearnController)view.getController()).getPoints().listIterator();
 		int count = 0;
 		while(it.hasNext()){
-			Point2D point = it.next();
+			Node point = it.next();
 			
 			MarkDraw draw = new MarkDraw();
-			draw.setLocation(transform(new IPoint3d(point.getX(), point.getY(), 0.0)));
+			draw.setLocation(transform(point.getPoint()));
 			draw.setSize((((LearnViewState)this.view.getViewState())).getNodesViewState().getNodeSize());
 			draw.setMarkColor(Color.GREEN);
 			draw.setType((((LearnViewState)this.view.getViewState())).getNodesViewState().getMarkType());
@@ -58,7 +59,7 @@ public class PointsComposer implements Composable{
 		    draw.setLabelStyle((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelStyle());
 		    draw.setLabelFont((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelFont());
 		    draw.setLabelColor((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelColor());
-		    draw.setLabel(""+count);
+		    draw.setLabel(point.getLabel());
 
 			points.add(draw);	
 			count++;

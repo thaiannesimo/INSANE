@@ -58,16 +58,16 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationZCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.MatricialShapeCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.SetUCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementCompleteForcesCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementCompleteStiffnessCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementDampingCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementEquilibriumCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementMassCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementReducedForcesCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetElementReducedStiffnessCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetFrameElementLocalStiffnessCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.SetFrameElementTransformationMatrixCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.UCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.ElementCompleteForcesCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.ElementCompleteStiffnessCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.ElementDampingCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.ElementEquilibriumCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.ElementMassCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.ElementReducedForcesCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.ElementReducedStiffnessCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.FrameElementLocalStiffnessCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.FrameElementTransformationMatrixCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetNodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.equations_command.SetShowSelectedEquationsCommand;
@@ -82,10 +82,10 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.model_command.ModelEquilibri
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.model_command.ModelReducedForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.model_command.ModelReducedNodalForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.model_command.ModelReducedStiffnessCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetBMatrixCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.SetStrainCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_command.SetDMatrixCommand;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_command.SetStressCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.BMatrixCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.strain_command.StrainCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_command.DMatrixCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.stress_command.StressCommand;
 
 // ****************************************************************************
 /**
@@ -116,25 +116,25 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setShowSelectedEquationsCmd = new SetShowSelectedEquationsCommand(this);
 	private Command setNodeByNodeEquationsCmd = new SetNodeByNodeEquationsCommand(this);
 	
-	private Command setFrameElementLocalStiffnessCmd = new SetFrameElementLocalStiffnessCommand(this);
-	private Command setFrameElementTransformationMatrixCmd = new SetFrameElementTransformationMatrixCommand(this);
+	private Command frameElementLocalStiffnessCmd = new FrameElementLocalStiffnessCommand(this);
+	private Command frameElementTransformationMatrixCmd = new FrameElementTransformationMatrixCommand(this);
 	
-	private Command setMatricialShapeCmd = new MatricialShapeCommand(this);
-	private Command setUCmd = new SetUCommand(this);
+	private Command matricialShapeCmd = new MatricialShapeCommand(this);
+	private Command uCmd = new UCommand(this);
 	
-	private Command setBMatrixCmd = new SetBMatrixCommand(this);
-	private Command setStrainCmd = new SetStrainCommand(this);
+	private Command bMatrixCmd = new BMatrixCommand(this);
+	private Command strainCmd = new StrainCommand(this);
 	
-	private Command setDMatrixCmd = new SetDMatrixCommand(this);
-	private Command setStressCmd = new SetStressCommand(this);
+	private Command dMatrixCmd = new DMatrixCommand(this);
+	private Command stressCmd = new StressCommand(this);
 	
-	private Command setElementEquilibriumCmd = new SetElementEquilibriumCommand(this);
-	private Command setElementCompleteStiffnessCmd = new SetElementCompleteStiffnessCommand(this);
-	private Command setElementReducedStiffnessCmd = new SetElementReducedStiffnessCommand(this);
-	private Command setElementCompleteForcesCmd = new SetElementCompleteForcesCommand(this);
-	private Command setElementReducedForcesCmd = new SetElementReducedForcesCommand(this);
-	private Command setElementMassCmd = new SetElementMassCommand(this);
-	private Command setElementDampingCmd = new SetElementDampingCommand(this);
+	private Command elementEquilibriumCmd = new ElementEquilibriumCommand(this);
+	private Command elementCompleteStiffnessCmd = new ElementCompleteStiffnessCommand(this);
+	private Command elementReducedStiffnessCmd = new ElementReducedStiffnessCommand(this);
+	private Command elementCompleteForcesCmd = new ElementCompleteForcesCommand(this);
+	private Command elementReducedForcesCmd = new ElementReducedForcesCommand(this);
+	private Command elementMassCmd = new ElementMassCommand(this);
+	private Command elementDampingCmd = new ElementDampingCommand(this);
 	
 	private Command modelEquilibriumCmd = new ModelEquilibriumCommand(this);
 	private Command modelCompleteStiffnessCmd = new ModelCompleteStiffnessCommand(this);
@@ -1229,12 +1229,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarDisplacements.setFloatable(true);
   		
   		toolBarDisplacements.add(btnMatricialShape);
-  			btnMatricialShape.setCommand(setMatricialShapeCmd);
+  			btnMatricialShape.setCommand(matricialShapeCmd);
 	  		btnMatricialShape.removeListeners();
 	  		btnMatricialShape.addActionListener(this);
   
 	  	toolBarDisplacements.add(btnGetU);
-	  		btnGetU.setCommand(setUCmd);
+	  		btnGetU.setCommand(uCmd);
 	  		btnGetU.removeListeners();
 	  		btnGetU.addActionListener(this);
   
@@ -1252,12 +1252,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarStrainXDisplacements.setFloatable(true);
   		
 	  	toolBarStrainXDisplacements.add(btnBMatrix);
-	  		btnBMatrix.setCommand(setBMatrixCmd);
+	  		btnBMatrix.setCommand(bMatrixCmd);
 	  		btnBMatrix.removeListeners();
 	  		btnBMatrix.addActionListener(this);
   
   		toolBarStrainXDisplacements.add(btnGetStrain);
-  			btnGetStrain.setCommand(setStrainCmd);
+  			btnGetStrain.setCommand(strainCmd);
   			btnGetStrain.removeListeners();
   			btnGetStrain.addActionListener(this);
   
@@ -1275,12 +1275,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarStressXStrain.setFloatable(true);
   		
   		toolBarStressXStrain.add(btnCMatrix);
-  			btnCMatrix.setCommand(setDMatrixCmd);
+  			btnCMatrix.setCommand(dMatrixCmd);
 	  		btnCMatrix.removeListeners();
 	  		btnCMatrix.addActionListener(this);
   
 	  	toolBarStressXStrain.add(btnGetStress);
-	  		btnGetStress.setCommand(setStressCmd);
+	  		btnGetStress.setCommand(stressCmd);
 	  		btnGetStress.removeListeners();
 	  		btnGetStress.addActionListener(this);
   
@@ -1298,32 +1298,32 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
   		toolBarElementEquilibrium.setFloatable(true);
   		
 	  	toolBarElementEquilibrium.add(btnCompleteStiffness);
-	  		btnCompleteStiffness.setCommand(setElementCompleteStiffnessCmd);
+	  		btnCompleteStiffness.setCommand(elementCompleteStiffnessCmd);
 	  		btnCompleteStiffness.removeListeners();
 	  		btnCompleteStiffness.addActionListener(this);
   
   		toolBarElementEquilibrium.add(btnReducedStiffness);
-  			btnReducedStiffness.setCommand(setElementReducedStiffnessCmd);
+  			btnReducedStiffness.setCommand(elementReducedStiffnessCmd);
   			btnReducedStiffness.removeListeners();
   			btnReducedStiffness.addActionListener(this);
   
 	  	toolBarElementEquilibrium.add(btnCompleteForces);
-	  		btnCompleteForces.setCommand(setElementCompleteForcesCmd);
+	  		btnCompleteForces.setCommand(elementCompleteForcesCmd);
 	  		btnCompleteForces.removeListeners();
 	  		btnCompleteForces.addActionListener(this);
 	  	  
 	  	toolBarElementEquilibrium.add(btnReducedForces);
-	  		btnReducedForces.setCommand(setElementReducedForcesCmd);
+	  		btnReducedForces.setCommand(elementReducedForcesCmd);
 	  		btnReducedForces.removeListeners();
 	  		btnReducedForces.addActionListener(this);
 	  	
   		toolBarElementEquilibrium.add(btnGetTransformationMatrix);
-		  	btnGetTransformationMatrix.setCommand(setFrameElementTransformationMatrixCmd);
+		  	btnGetTransformationMatrix.setCommand(frameElementTransformationMatrixCmd);
 		  	btnGetTransformationMatrix.removeListeners();
 		  	btnGetTransformationMatrix.addActionListener(this);
 		
 		toolBarElementEquilibrium.add(btnLocalStiffness);
-			btnLocalStiffness.setCommand(setFrameElementLocalStiffnessCmd);
+			btnLocalStiffness.setCommand(frameElementLocalStiffnessCmd);
 			btnLocalStiffness.removeListeners();
 			btnLocalStiffness.addActionListener(this);
 			
@@ -1333,17 +1333,17 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		}
   		
   		toolBarElementEquilibrium.add(btnElementMassMatrix);
-	  		btnElementMassMatrix.setCommand(setElementMassCmd);
+	  		btnElementMassMatrix.setCommand(elementMassCmd);
 	  		btnElementMassMatrix.removeListeners();
 	  		btnElementMassMatrix.addActionListener(this);
 	  	
 	  	toolBarElementEquilibrium.add(btnElementDampingMatrix);
-		  	btnElementDampingMatrix.setCommand(setElementDampingCmd);
+		  	btnElementDampingMatrix.setCommand(elementDampingCmd);
 		  	btnElementDampingMatrix.removeListeners();
 		  	btnElementDampingMatrix.addActionListener(this);
 		
 	  	toolBarElementEquilibrium.add(btnElementEquilibrium);
-  			btnElementEquilibrium.setCommand(setElementEquilibriumCmd);
+  			btnElementEquilibrium.setCommand(elementEquilibriumCmd);
 	  		btnElementEquilibrium.removeListeners();
 	  		btnElementEquilibrium.addActionListener(this);
 	  

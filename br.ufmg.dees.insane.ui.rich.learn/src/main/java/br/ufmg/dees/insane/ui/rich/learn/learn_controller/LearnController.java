@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class LearnController extends Controller{
 	
 	private Assembler assembler;
-	private ArrayList<Point2D> points = new ArrayList<Point2D>();
+	private ArrayList<Node> points = new ArrayList<Node>();
 	
 	public LearnController(){
 	
@@ -241,11 +241,11 @@ public class LearnController extends Controller{
 		computeBarycenter();
 	}
 
-	public ArrayList<Point2D> getPoints() {
+	public ArrayList<Node> getPoints() {
 		return points;
 	}
 
-	public void addPoint(Point2D point) {
+	public void addPoint(Node point) {
 		points.add(point);
 	}
 }//End of this class

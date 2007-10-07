@@ -28,8 +28,10 @@ package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 import java.awt.geom.Point2D;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /** Command which prepares the Interface to receive data to add points.
  *
@@ -53,7 +55,10 @@ public class DrawPointCommand implements Command {
     public void execute()
     {
     	Point2D p = parent.getView().getDrawingArea().getWorldPoint();
-    	((LearnController)parent.getView().getController()).addPoint(p);
+    	Node point = new Node();
+    	point.setPoint(new IPoint3d(p));
+    	point.setLabel("("+p.getX()+","+p.getY()+")");
+    	((LearnController)parent.getView().getController()).addPoint(point);
     	
     	parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();

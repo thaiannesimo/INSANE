@@ -26,9 +26,12 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
+import java.awt.Point;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -39,6 +42,7 @@ import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -51,7 +55,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 public class ElementMassMatrixDialog {
 	
 	private InternalInterfaceLearn parent;
-	private TabbedDialog dlg = new TabbedDialog();
+	private TabbedDialog dialog = new TabbedDialog();
 	private ResourceBundle bundle;
 	
 	public ElementMassMatrixDialog(InternalInterfaceLearn parent) {
@@ -61,23 +65,33 @@ public class ElementMassMatrixDialog {
 	}
 		
 	private void execute() {
-		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
-		
-		IMatrix massMatrix = elm.getA();
-		
-		DecimalField[][] massMatrixField = new DecimalField[massMatrix.getNumRow()][massMatrix.getNumCol()];
-		for(int i =0; i< massMatrix.getNumRow(); i++){
-			for(int j=0; j< massMatrix.getNumCol(); j++){
-				massMatrixField[i][j] = new DecimalField(massMatrix.getElement(i,j), 7, formatNumber());
-				massMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
-				massMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-				massMatrixField[i][j].setEditable(false);
-			}
+		ListIterator<Node> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		while (it.hasNext()){
+			Node point = it.next();
+			Point p = parent.getView().getDrawingArea().getViewPoint(point.getX(), point.getY());
+			parent.getView().getController().select(p);
 		}
-		
-		MatrixPanel massMatrixDlg = new MatrixPanel(massMatrixField);
-		HypothesisPanel f = new HypothesisPanel(massMatrixDlg, "A", "=");
-		dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
+
+		ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
+		ListIterator<Element> elmIt = elmList.listIterator();
+		while(elmIt.hasNext()){
+			Element elm = elmIt.next();
+			IMatrix massMatrix = elm.getA();
+			
+			DecimalField[][] massMatrixField = new DecimalField[massMatrix.getNumRow()][massMatrix.getNumCol()];
+			for(int i =0; i< massMatrix.getNumRow(); i++){
+				for(int j=0; j< massMatrix.getNumCol(); j++){
+					massMatrixField[i][j] = new DecimalField(massMatrix.getElement(i,j), 7, formatNumber());
+					massMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
+					massMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+					massMatrixField[i][j].setEditable(false);
+				}
+			}
+			
+			MatrixPanel massMatrixDlg = new MatrixPanel(massMatrixField);
+			HypothesisPanel f = new HypothesisPanel(massMatrixDlg, "A", "=");
+			dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
+		}
     }
 	
 	private NumberFormat formatNumber(){
@@ -90,7 +104,10 @@ public class ElementMassMatrixDialog {
 	}
 	
     public void showDialog(){
-    	dlg.showDialog(parent, bundle.getString("uiElementMassMatrixDialog"));
+    	dialog.showDialog(parent, bundle.getString("uiElementMassMatrixDialog"));
     }
-
+    
+	public int getNumberOfTabs() {
+		return dialog.getTablePane().getTabCount();
+	}
 }

@@ -25,9 +25,11 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
+import java.awt.Point;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
 
@@ -55,7 +57,7 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 public class ElementReducedForcesDialog {
 	
 	private InternalInterfaceLearn parent;
-	private TabbedDialog dlg = new TabbedDialog();
+	private TabbedDialog dialog = new TabbedDialog();
 	private ResourceBundle bundle;
 	
 	public ElementReducedForcesDialog(InternalInterfaceLearn parent) {
@@ -65,76 +67,86 @@ public class ElementReducedForcesDialog {
 	}
 	
 	private void execute() {
-		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
-		
-		//Stiffness Matrix
-		IVector feReducedVector = null;
-		try {
-			feReducedVector = elm.getE(); 
-		} catch (Exception e) {
-			e.printStackTrace();
-		} 
-		
-		ListIterator<ElementNode> nodsList = elm.getIncidence().listIterator();
-		nodsList = elm.getIncidence().listIterator();
-		boolean[] restraints = new boolean[feReducedVector.getSize()];
-		int cont = 0;
-		while(nodsList.hasNext()){
-			Node node = nodsList.next();
-			PointValues pv = node.getNodeValues(Node.RESTRAINTS);
-			if(pv!=null){
-				PointValues labels = node.getNodeValues(Node.DOF_LABELS);
-				
-				for(int j=0;j<labels.getSize();j++){
-					if(labels.getStringPointValue(j).equals("Dx") && pv.getBooleanPointValue(j)){
-						restraints[cont]=true;
+		ListIterator<Node> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		while (it.hasNext()){
+			Node point = it.next();
+			Point p = parent.getView().getDrawingArea().getViewPoint(point.getX(), point.getY());
+			parent.getView().getController().select(p);
+		}
+
+		ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
+		ListIterator<Element> elmIt = elmList.listIterator();
+		while(elmIt.hasNext()){
+			Element elm = elmIt.next();
+			//Stiffness Matrix
+			IVector feReducedVector = null;
+			try {
+				feReducedVector = elm.getE(); 
+			} catch (Exception e) {
+				e.printStackTrace();
+			} 
+
+			ListIterator<ElementNode> nodsList = elm.getIncidence().listIterator();
+			nodsList = elm.getIncidence().listIterator();
+			boolean[] restraints = new boolean[feReducedVector.getSize()];
+			int cont = 0;
+			while(nodsList.hasNext()){
+				Node node = nodsList.next();
+				PointValues pv = node.getNodeValues(Node.RESTRAINTS);
+				if(pv!=null){
+					PointValues labels = node.getNodeValues(Node.DOF_LABELS);
+
+					for(int j=0;j<labels.getSize();j++){
+						if(labels.getStringPointValue(j).equals("Dx") && pv.getBooleanPointValue(j)){
+							restraints[cont]=true;
+						}
+						if(labels.getStringPointValue(j).equals("Dy") && pv.getBooleanPointValue(j)){
+							restraints[cont]=true;
+						}
+						if(labels.getStringPointValue(j).equals("Dz") && pv.getBooleanPointValue(j)){
+							restraints[cont]=true;
+						}
+						if(labels.getStringPointValue(j).equals("Rx") && pv.getBooleanPointValue(j)){
+							restraints[cont]=true;
+						}
+						if(labels.getStringPointValue(j).equals("Ry") && pv.getBooleanPointValue(j)){
+							restraints[cont]=true;
+						}
+						if(labels.getStringPointValue(j).equals("Rz") && pv.getBooleanPointValue(j)){
+							restraints[cont]=true;
+						}
+						cont++;
 					}
-					if(labels.getStringPointValue(j).equals("Dy") && pv.getBooleanPointValue(j)){
-						restraints[cont]=true;
-					}
-					if(labels.getStringPointValue(j).equals("Dz") && pv.getBooleanPointValue(j)){
-						restraints[cont]=true;
-					}
-					if(labels.getStringPointValue(j).equals("Rx") && pv.getBooleanPointValue(j)){
-						restraints[cont]=true;
-					}
-					if(labels.getStringPointValue(j).equals("Ry") && pv.getBooleanPointValue(j)){
-						restraints[cont]=true;
-					}
-					if(labels.getStringPointValue(j).equals("Rz") && pv.getBooleanPointValue(j)){
-						restraints[cont]=true;
-					}
-					cont++;
+				} else {
+					cont += node.getNodeValues(Node.DOF_LABELS).getSize();
 				}
-			} else {
-				cont += node.getNodeValues(Node.DOF_LABELS).getSize();
 			}
+
+			JTextField[][] feReducedVectorField= new JTextField[feReducedVector.getSize()][1];
+			for(int i =0; i< feReducedVector.getSize(); i++){
+				if(restraints[i]){
+					feReducedVectorField[i][0] = new JTextField("-");
+					feReducedVectorField[i][0].setColumns(7);
+					feReducedVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
+					feReducedVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+					feReducedVectorField[i][0].setEditable(false);
+				}
+				else{
+					feReducedVectorField[i][0] = new DecimalField(feReducedVector.getElement(i), 7, formatNumber());
+					feReducedVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
+					feReducedVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+					feReducedVectorField[i][0].setEditable(false);
+				}
+			}
+
+			MatrixPanel feRedVectorDlg = new MatrixPanel(feReducedVectorField);
+			HypothesisPanel f = new HypothesisPanel(feRedVectorDlg, "f red", "=");
+			dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
 		}
-		
-		JTextField[][] feReducedVectorField= new JTextField[feReducedVector.getSize()][1];
-		for(int i =0; i< feReducedVector.getSize(); i++){
-			if(restraints[i]){
-				feReducedVectorField[i][0] = new JTextField("-");
-				feReducedVectorField[i][0].setColumns(7);
-				feReducedVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
-				feReducedVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-				feReducedVectorField[i][0].setEditable(false);
-            }
-            else{
-            	feReducedVectorField[i][0] = new DecimalField(feReducedVector.getElement(i), 7, formatNumber());
-				feReducedVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
-				feReducedVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-				feReducedVectorField[i][0].setEditable(false);
-            }
-		}
-		
-		MatrixPanel feRedVectorDlg = new MatrixPanel(feReducedVectorField);
-		HypothesisPanel f = new HypothesisPanel(feRedVectorDlg, "f red", "=");
-		dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
-    }
+	}
 		
     public void showDialog(){
-    	dlg.showDialog(parent, bundle.getString("uiElementReducedForcesDialog"));
+    	dialog.showDialog(parent, bundle.getString("uiElementReducedForcesDialog"));
     }
 
 	private NumberFormat formatNumber(){
@@ -144,5 +156,9 @@ public class ElementReducedForcesDialog {
         fmt.setDecimalFormatSymbols(fsym);
         fmt.applyPattern("0.000E00");
         return fmt;
+	}
+	
+	public int getNumberOfTabs() {
+		return dialog.getTablePane().getTabCount();
 	}
 }

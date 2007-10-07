@@ -24,8 +24,6 @@
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command;
-import java.awt.geom.Point2D;
-import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -60,9 +58,7 @@ public class MatricialShapeCommand implements Command {
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
-    	ArrayList<Point2D> points = ((LearnController)parent.getView().getController()).getPoints();
-		
-		if ( points.size() > 0 ) {
+		if ( ((LearnController)parent.getView().getController()).getPoints().size() > 0 ) {
 			try{
 				MatricialShapeDialog dlg = new MatricialShapeDialog(parent);
 				if (dlg.getNumberOfTabs()>0){
@@ -80,6 +76,8 @@ public class MatricialShapeCommand implements Command {
 			parent.getView().getDrawingArea().repaint();
 			((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoSelectedElements"));
 		}
+		
+		parent.getView().getController().unSelectAll();
 		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
 

@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
 import java.awt.Point;
-import java.awt.geom.Point2D;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
@@ -43,6 +42,7 @@ import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -67,16 +67,20 @@ public class MatricialShapeDialog {
     }
 	
 	private void execute() {
-		ListIterator<Point2D> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		ListIterator<Node> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
 		while (it.hasNext()){
-			Point2D point = it.next();
+			Node point = it.next();
 			parent.getView().getController().unSelectAll();
-			Point p = parent.getView().getDrawingArea().getViewPoint(point);
+			Point p = parent.getView().getDrawingArea().getViewPoint(point.getX(), point.getY());
 			parent.getView().getController().select(p);
 			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
-			if(!(elmList.size()==0)){
-				Element elm = elmList.get(0);
-				double[] nc = elm.getNaturalCoords(new IPoint3d(point.getX(),point.getY(),0.0)).getCoords();
+			ListIterator<Element> elmIt = elmList.listIterator();
+			while(elmIt.hasNext()){
+				Element elm = elmIt.next();
+				double[] nc = elm.getNaturalCoords(new IPoint3d(point.getCoords())).getCoords();
+				for (int i = 0; i < nc.length; i++) {
+					System.out.println(nc[i]);
+				}
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
 			    
@@ -92,7 +96,7 @@ public class MatricialShapeDialog {
 				
 				MatrixPanel NMatrixDlg = new MatrixPanel(nMatrix);
 				HypothesisPanel f = new HypothesisPanel(NMatrixDlg, "N", "=");
-				dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +"X = "+point.getX()+"; Y = "+point.getY(), f);
+				dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +point.getLabel(), f);
 			}
 		}
 	}

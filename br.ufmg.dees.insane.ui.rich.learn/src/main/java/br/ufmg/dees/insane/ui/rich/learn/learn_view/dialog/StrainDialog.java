@@ -25,6 +25,7 @@
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
+import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
@@ -41,13 +42,13 @@ import PROVISORIO.HypothesisPanel;
 import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
@@ -58,97 +59,124 @@ import br.ufmg.dees.insane.util.IVector;
 public class StrainDialog{
 	
 	private InternalInterfaceLearn parent;
-	private IMatrix displacementMatrix;
 	private TabbedDialog dialog = new TabbedDialog();
 	private ResourceBundle bundle;
+	private ArrayList<IMatrix> displacementMatrix = new ArrayList<IMatrix>();
+	private ArrayList<DecimalField[][]> displacementField = new ArrayList<DecimalField[][]>();
 	
 	public StrainDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		initDisplacementMatrix();
+		initDisplacementField();
 		execute();
 	}
 	
 	private void execute() {
+		int count = 0;
 		dialog.removeAllTabs();
-		
-        Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
-		ArrayList<Degeneration> ip = elm.getDegenerations();
-		ListIterator<Degeneration> ipLI = ip.listIterator();
-		
-		while (ipLI.hasNext()){
-			IMatrix B;
-			Degeneration deg = ipLI.next();
-			double[] nc = deg.getRepresentation().getNaturalcoords().toDouble();
-			IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-			IMatrix derivedShape = elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-			IMatrix secondDerivedShape = elm.getShape().getSecondDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-			B = elm.getAnalysisModel().getInternalVariableOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
-			
-			DecimalField[][] bField = new DecimalField[B.getNumRow()][B.getNumCol()];
-			for(int i =0; i< B.getNumRow(); i++)
-				for(int j=0; j<B.getNumCol(); j++){
-					bField[i][j] = new DecimalField(B.getElement(i,j), 7, formatNumber());
-					bField[i][j].setBorder(BorderFactory.createEmptyBorder());
-					bField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-					bField[i][j].setEditable(false);
-				}
-			
-			//D
-			final DecimalField[][] displacementField = new DecimalField[displacementMatrix.getNumRow()][displacementMatrix.getNumCol()];
-			for (int k=0; k<displacementField.length; k++) {
-				displacementField[k][0] = new DecimalField(displacementMatrix.getElement(k, 0), 7, formatNumber());
-				displacementField[k][0].setBorder(BorderFactory.createEmptyBorder());
-				displacementField[k][0].setHorizontalAlignment(SwingConstants.CENTER);
-				displacementField[k][0].setEditable(true);
-				displacementField[k][0].addActionListener(new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						setD(displacementField);
-						execute();
+		ListIterator<Node> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		while (it.hasNext()){
+			Node point = it.next();
+			parent.getView().getController().unSelectAll();
+			Point p = parent.getView().getDrawingArea().getViewPoint(point.getX(), point.getY());
+			parent.getView().getController().select(p);
+			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
+			ListIterator<Element> elmIt = elmList.listIterator();
+			while(elmIt.hasNext()){
+				Element elm = elmIt.next();
+				double[] nc = elm.getNaturalCoords(new IPoint3d(point.getCoords())).getCoords();
+				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
+				IMatrix derivedShape = elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
+				IMatrix secondDerivedShape = elm.getShape().getSecondDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
+				IMatrix B = elm.getAnalysisModel().getInternalVariableOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
+
+				DecimalField[][] bField = new DecimalField[B.getNumRow()][B.getNumCol()];
+				for(int i =0; i< B.getNumRow(); i++)
+					for(int j=0; j<B.getNumCol(); j++){
+						bField[i][j] = new DecimalField(B.getElement(i,j), 7, formatNumber());
+						bField[i][j].setBorder(BorderFactory.createEmptyBorder());
+						bField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+						bField[i][j].setEditable(false);
 					}
-				});
-			}
-			
-			B.mul(displacementMatrix);
-			
-			DecimalField[][] eField = new DecimalField[B.getNumRow()][B.getNumCol()];
-			for(int i =0; i< B.getNumRow(); i++){
-				for(int j=0; j<B.getNumCol(); j++){
-					eField[i][j] = new DecimalField(B.getElement(i,j), 7, formatNumber());
-					eField[i][j].setBorder(BorderFactory.createEmptyBorder());
-					eField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-					eField[i][j].setEditable(false);
+
+				B.mul(displacementMatrix.get(count));
+
+				DecimalField[][] eField = new DecimalField[B.getNumRow()][B.getNumCol()];
+				for(int i =0; i< B.getNumRow(); i++){
+					for(int j=0; j<B.getNumCol(); j++){
+						eField[i][j] = new DecimalField(B.getElement(i,j), 7, formatNumber());
+						eField[i][j].setBorder(BorderFactory.createEmptyBorder());
+						eField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+						eField[i][j].setEditable(false);
+					}
 				}
-			}
-			
-			MatrixPanel BMatrixDlg = new MatrixPanel(bField );
-			MatrixPanel DisplacementsDlg = new MatrixPanel(displacementField);
-			MatrixPanel EDlg = new MatrixPanel(eField);
-			HypothesisPanel f = new HypothesisPanel(EDlg, "\u03B5", "=", BMatrixDlg, "B", "*", DisplacementsDlg, "d");
-			dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +deg.getLabel(), f);
-		}
-    }
-	
-	private void initDisplacementMatrix(){
-		this.displacementMatrix = new IMatrix(((LearnController)parent.getView().getController()).getElementsSelection().get(0).getNumberOfDegreesOfFreedom(), 1);
-		displacementMatrix.setZero();
-		if (parent.isSolved()){
-			Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
-			ListIterator<ElementNode> nodeList = elm.getIncidence().listIterator();
-			int cont = 0;
-			while(nodeList.hasNext()){
-				Node node = nodeList.next();
-				for(int i = 0; i<node.getNumberOfDegreesOfFreedom(); i++){
-					displacementMatrix.setElement(cont, 0, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
-					cont++;
-				}
+
+				MatrixPanel BMatrixDlg = new MatrixPanel(bField );
+				MatrixPanel DisplacementsDlg = new MatrixPanel(displacementField.get(count));
+				MatrixPanel EDlg = new MatrixPanel(eField);
+				HypothesisPanel f = new HypothesisPanel(EDlg, "\u03B5", "=", BMatrixDlg, "B", "*", DisplacementsDlg, "d");
+				dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +point.getLabel(), f);
+				
+				count++;
 			}
 		}
 	}
 	
-	private void setD(DecimalField[][] displacementsField){
-		for(int i = 0; i < displacementsField.length; i++){
-			displacementMatrix.setElement(i, 0, displacementsField[i][0].getValue());
+	private void initDisplacementMatrix(){
+		ListIterator<Node> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		while (it.hasNext()){
+			Node point = it.next();
+			parent.getView().getController().unSelectAll();
+			Point p = parent.getView().getDrawingArea().getViewPoint(point.getX(), point.getY());
+			parent.getView().getController().select(p);
+			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
+			ListIterator<Element> elmIt = elmList.listIterator();
+			while(elmIt.hasNext()){
+				Element elm = elmIt.next();
+				IMatrix displacement = new IMatrix(elm.getNumberOfDegreesOfFreedom(), 1);
+				displacement.setZero();
+				if (parent.isSolved()){
+					ListIterator<ElementNode> nodeList = elm.getIncidence().listIterator();
+					int cont = 0;
+					while(nodeList.hasNext()){
+						Node node = nodeList.next();
+						for(int j = 0; j<node.getNumberOfDegreesOfFreedom(); j++){
+							displacement.setElement(cont, 0, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+							cont++;
+						}
+					}
+				}
+				displacementMatrix.add(displacement);
+			}
+		}
+	}
+	
+	private void initDisplacementField(){
+		for (int i = 0; i < displacementMatrix.size(); i++) {
+			final DecimalField[][] displacement = new DecimalField[displacementMatrix.get(i).getNumRow()][displacementMatrix.get(i).getNumCol()];
+			for (int k=0; k<displacement.length; k++) {
+				displacement[k][0] = new DecimalField(displacementMatrix.get(i).getElement(k, 0), 7, formatNumber());
+				displacement[k][0].setBorder(BorderFactory.createEmptyBorder());
+				displacement[k][0].setHorizontalAlignment(SwingConstants.CENTER);
+				displacement[k][0].setEditable(true);
+				displacement[k][0].addActionListener(new ActionListener(){
+					public void actionPerformed(ActionEvent event){
+						setD();
+						execute();
+					}
+				});
+			}
+			displacementField.add(displacement);
+		}
+	}
+	
+	private void setD(){
+		for(int i = 0; i < displacementField.size(); i++){
+			for (int j = 0; j < displacementField.get(i).length; j++) {
+				displacementMatrix.get(i).setElement(j, 0, displacementField.get(i)[j][0].getValue());
+				displacementField.get(i)[j][0].setValue(displacementField.get(i)[j][0].getValue());
+			}
 		}
 	}
 	
@@ -164,5 +192,9 @@ public class StrainDialog{
 	public void showDialog(){
 		dialog.showDialog(parent, bundle.getString("uiStrainDialog"));
     }
+	
+	public int getNumberOfTabs() {
+		return dialog.getTablePane().getTabCount();
+	}
 }
 

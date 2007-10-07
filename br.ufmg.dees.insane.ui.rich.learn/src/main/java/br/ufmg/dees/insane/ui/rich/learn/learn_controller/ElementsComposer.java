@@ -131,17 +131,15 @@ public class ElementsComposer implements Composable{
     	while(elms.hasNext()) {
     		Draw draw = elms.next();
     		if (draw.contains(p)) { 
-    			if (draw.isSelected()) {
-    				draw.setSelected(false);
-    				int index = selections.indexOf(draw.getRepresents());
-    				selections.remove(index);
-    				return;
-    			} else{
-    				draw.setSelected(true);
-    				selections.add(draw.getRepresents());
-    				return;
-    			}
-    		}
+                    if (draw.isSelected()) {
+                        draw.setSelected(false);
+                        int index = selections.indexOf(draw.getRepresents());
+                        selections.remove(index);
+                    } else {
+                        draw.setSelected(true);
+                        selections.add(draw.getRepresents());
+                    }
+			}
     	}
     }
 

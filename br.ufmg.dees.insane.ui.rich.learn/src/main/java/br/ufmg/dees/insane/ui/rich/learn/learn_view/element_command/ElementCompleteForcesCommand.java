@@ -24,12 +24,10 @@
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command;
-import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog.ElementCompleteForcesDialog;
@@ -55,17 +53,16 @@ public class ElementCompleteForcesCommand implements Command {
 	
 	/** Execute method. */
     public void execute() {
-    	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
-		parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
-		parent.getView().getDrawingArea().setCursor();
-    	
-    	ArrayList<Element> gPoints = ((LearnController)parent.getView().getController()).getElementsSelection();
-    	if ( gPoints.size() > 0 ) {
-			parent.getView().getController().compose();
-			parent.getView().getDrawingArea().repaint();
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		
+		if ( ((LearnController)parent.getView().getController()).getPoints().size() > 0 ) {
 			try{
 				ElementCompleteForcesDialog dlg = new ElementCompleteForcesDialog(parent);
-				dlg.showDialog();
+				if (dlg.getNumberOfTabs()>0){
+					dlg.showDialog();
+				} else {
+					((InsaneInterface)parent.getOwner()).getStatusBar().addText("There where no points on any element.");
+				}
 			} catch (OutOfMemoryError e) {
 				ErrorDialog dlg = new ErrorDialog(parent);
 				dlg.execute();
@@ -74,9 +71,11 @@ public class ElementCompleteForcesCommand implements Command {
 		else{
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
-			((InsaneInterface)parent.getOwner()).getStatusBar().addText("There are no elements selected.");
-			return;
+			((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoSelectedElements"));
 		}
+		
+		parent.getView().getController().unSelectAll();
+		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
     
 //*****************************************************************************

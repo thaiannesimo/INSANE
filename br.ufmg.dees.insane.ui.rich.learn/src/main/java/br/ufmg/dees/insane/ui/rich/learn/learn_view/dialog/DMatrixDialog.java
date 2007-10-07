@@ -26,9 +26,12 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.dialog;
 
+import java.awt.Point;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -39,6 +42,7 @@ import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -51,7 +55,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 public class DMatrixDialog {
 	
 	private InternalInterfaceLearn parent;
-	private TabbedDialog dlg = new TabbedDialog();
+	private TabbedDialog dialog = new TabbedDialog();
 	private ResourceBundle bundle;
 	
 	public DMatrixDialog(InternalInterfaceLearn parent) {
@@ -61,22 +65,33 @@ public class DMatrixDialog {
 	}
 		
 	private void execute() {
-		Element elm = ((LearnController)parent.getView().getController()).getElementsSelection().get(0);
-		IMatrix D = elm.getAnalysisModel().getDualInternalVariableOperator(elm.getDegenerations().get(0).getMaterial().getPs());
-		
-		DecimalField[][] dMatrixFiedl = new DecimalField[D.getNumRow()][D.getNumCol()];
-		for(int i =0; i< D.getNumRow(); i++){
-			for(int j=0; j<D.getNumCol(); j++){
-				dMatrixFiedl[i][j] = new DecimalField(D.getElement(i,j), 7, formatNumber());
-				dMatrixFiedl[i][j].setBorder(BorderFactory.createEmptyBorder());
-				dMatrixFiedl[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-				dMatrixFiedl[i][j].setEditable(false);	
-			}
+		ListIterator<Node> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		while (it.hasNext()){
+			Node point = it.next();
+			Point p = parent.getView().getDrawingArea().getViewPoint(point.getX(), point.getY());
+			parent.getView().getController().select(p);
 		}
-		
-		MatrixPanel DMatrixDlg = new MatrixPanel(dMatrixFiedl);
-		HypothesisPanel f = new HypothesisPanel(DMatrixDlg, "D", "=");
-		dlg.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
+
+		ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
+		ListIterator<Element> elmIt = elmList.listIterator();
+		while(elmIt.hasNext()){
+			Element elm = elmIt.next();
+			IMatrix D = elm.getAnalysisModel().getDualInternalVariableOperator(elm.getDegenerations().get(0).getMaterial().getPs());
+
+			DecimalField[][] dMatrixFiedl = new DecimalField[D.getNumRow()][D.getNumCol()];
+			for(int i =0; i< D.getNumRow(); i++){
+				for(int j=0; j<D.getNumCol(); j++){
+					dMatrixFiedl[i][j] = new DecimalField(D.getElement(i,j), 7, formatNumber());
+					dMatrixFiedl[i][j].setBorder(BorderFactory.createEmptyBorder());
+					dMatrixFiedl[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+					dMatrixFiedl[i][j].setEditable(false);	
+				}
+			}
+
+			MatrixPanel DMatrixDlg = new MatrixPanel(dMatrixFiedl);
+			HypothesisPanel f = new HypothesisPanel(DMatrixDlg, "D", "=");
+			dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
+		}
 	}
     
 	private NumberFormat formatNumber(){
@@ -89,6 +104,10 @@ public class DMatrixDialog {
 	}
 	
     public void showDialog(){
-    	dlg.showDialog(parent, bundle.getString("uiDMatrixDialog"));
+    	dialog.showDialog(parent, bundle.getString("uiDMatrixDialog"));
     }
+    
+	public int getNumberOfTabs() {
+		return dialog.getTablePane().getTabCount();
+	}
 }
