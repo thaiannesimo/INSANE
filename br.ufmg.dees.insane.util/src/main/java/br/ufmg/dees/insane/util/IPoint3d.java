@@ -40,172 +40,178 @@ import java.io.Serializable;
  */
 public class IPoint3d implements Serializable, Cloneable {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
-    private static final long serialVersionUID = 1L;
+	/**
+	 * Comment for <code>serialVersionUID</code>
+	 */
+	private static final long serialVersionUID = 1L;
 
-    /**The x coordinate.*/
-    public double x = 0;
+	/**The x coordinate.*/
+	public double x = 0;
 
-    /**The y coordinate.*/
-    public double y = 0;
+	/**The y coordinate.*/
+	public double y = 0;
 
-    /**The z coordinate.*/
-    public double z = 0;
+	/**The z coordinate.*/
+	public double z = 0;
 
-    /**Constructs and initializes a IPoint3d to (0,0,0).*/
-    public IPoint3d() {
-	x = 0;
-	y = 0;
-	z = 0;
-    }
-
-    /**Constructs and initializes a IPoint3d to (0,0,0).*/
-    public IPoint3d(Point2D p) {
-	x = p.getX();
-	y = p.getY();
-	z = 0;
-    }
-
-    /**Constructs and initializes a IPoint3d to (0,0,0).*/
-    public IPoint3d(Point p) {
-	x = p.getX();
-	y = p.getY();
-	z = 0;
-    }
-
-    /**Constructs and initializes a IPoint3d from the array of length 3.
-     * @param p the array of length 3 containing xyz in order
-     */
-    public IPoint3d(double[] p) {
-	x = p[0];
-	y = p[1];
-	z = p[2];
-    }
-
-    /**Constructs and initializes a IPoint3d from the specified xyz coordinates.
-     *@param x the x coordinate
-     *@param y the y coordinate
-     *@param z the z coordinate
-     */
-    public IPoint3d(double x, double y, double z) {
-	this.x = x;
-	this.y = y;
-	this.z = z;
-    }
-
-    /**Constructs and initializes a IPoint3d from the specified xy coordinates.
-     *@param x the x coordinate
-     *@param y the y coordinate
-     */
-    public IPoint3d(double x, double y) {
-	this.x = x;
-	this.y = y;
-	this.z = 0;
-    }	
-
-    /**Constructs and initializes a IPoint3d from the specified x coordinates.
-     *@param x the x coordinate
-     */
-    public IPoint3d(double x) {
-	this.x = x;
-	this.y = 0;
-	this.z = 0;
-    }	
-
-    /**Constructs and initializes a IPoint3d from the specified IPoint3d.
-     *@param p1 the IPoint3d containing the initialization x y z data
-     */
-    public IPoint3d(IPoint3d p1) {
-	this.x = p1.x;
-	this.y = p1.y;
-	this.z = p1.z;
-    }
-
-    /** Returns the coord x of this point.
-     *  @return The coord x of this point.
-     */
-    public double getX(){
-
-	return x;
-
-    }
-
-    /** Returns the coord y of this point.
-     *  @return The coord y of this point.
-     */
-    public double getY(){
-
-	return y;
-
-    }
-
-    /** Returns the coord z of this point.
-     *  @return The coord z of this point.
-     */
-    public double getZ(){
-
-	return z;
-
-    }
-
-    /** Returns the coords of this point.
-     *  @return The coords x, y, z of this point.
-     */
-    public double[] getCoords(){
-	double[] coords = {this.getX(), this.getY(), this.getZ()};
-	return coords;
-    }
-
-    /**Returns the distance between this point and point p1.
-     * @param p1 the other point
-     * @return the distance
-     */
-    public final double distance(IPoint3d p1) {
-	double x2 = Math.pow(this.x - p1.x, 2);
-	double y2 = Math.pow(this.y - p1.y, 2);
-	double z2 = Math.pow(this.z - p1.z, 2);
-	double sum = x2 + y2 + z2;
-	return Math.sqrt(sum);
-    }
-
-    /**Returns the square of the distance between this point and point p1.
-     * @param p1 the other point
-     * @return the square of the distance
-     */
-    public final double distanceSquared(IPoint3d p1) {
-	double x2 = Math.pow(this.x - p1.x, 2);
-	double y2 = Math.pow(this.y - p1.y, 2);
-	double z2 = Math.pow(this.z - p1.z, 2);
-	double sum = x2 + y2 + z2;
-	return sum;
-    }
-
-    /**
-     * The method compare two points by their coordinates.
-     * @param p The point to be compared.
-     * @return true or false
-     */
-    public final boolean equals(IPoint3d p){
-	if(this.x==p.x && this.y==p.y && this.z==p.z){
-	    return true;
-	}else{
-	    return false;
+	/**Constructs and initializes a IPoint3d to (0,0,0).*/
+	public IPoint3d() {
+		x = 0;
+		y = 0;
+		z = 0;
 	}
-    }
 
-    /** Clone method.*/
-    @Override
-    public Object clone() {
-	try 
-	{
-	    IPoint3d newP3d = (IPoint3d)super.clone();
-	    return newP3d;
+	/**Constructs and initializes a IPoint3d to (0,0,0).*/
+	public IPoint3d(Point2D p) {
+		x = p.getX();
+		y = p.getY();
+		z = 0;
 	}
-	catch (CloneNotSupportedException e) 
-	{
-	    throw new Error("Clonning ERROR - This should never happen!");
+
+	/**Constructs and initializes a IPoint3d to (0,0,0).*/
+	public IPoint3d(Point p) {
+		x = p.getX();
+		y = p.getY();
+		z = 0;
 	}
-    }	
+
+	/**Constructs and initializes a IPoint3d from the array of length 3.
+	 * @param p the array of length 3 containing xyz in order
+	 */
+	public IPoint3d(double[] p) {
+		x = p[0];
+		y = p[1];
+		z = p[2];
+	}
+
+	/**Constructs and initializes a IPoint3d from the specified xyz coordinates.
+	 *@param x the x coordinate
+	 *@param y the y coordinate
+	 *@param z the z coordinate
+	 */
+	public IPoint3d(double x, double y, double z) {
+		this.x = x;
+		this.y = y;
+		this.z = z;
+	}
+
+	/**Constructs and initializes a IPoint3d from the specified xy coordinates.
+	 *@param x the x coordinate
+	 *@param y the y coordinate
+	 */
+	public IPoint3d(double x, double y) {
+		this.x = x;
+		this.y = y;
+		this.z = 0;
+	}	
+
+	/**Constructs and initializes a IPoint3d from the specified x coordinates.
+	 *@param x the x coordinate
+	 */
+	public IPoint3d(double x) {
+		this.x = x;
+		this.y = 0;
+		this.z = 0;
+	}	
+
+	/**Constructs and initializes a IPoint3d from the specified IPoint3d.
+	 *@param p1 the IPoint3d containing the initialization x y z data
+	 */
+	public IPoint3d(IPoint3d p1) {
+		this.x = p1.x;
+		this.y = p1.y;
+		this.z = p1.z;
+	}
+
+	/** Returns the coord x of this point.
+	 *  @return The coord x of this point.
+	 */
+	public double getX(){
+
+		return x;
+
+	}
+
+	/** Returns the coord y of this point.
+	 *  @return The coord y of this point.
+	 */
+	public double getY(){
+
+		return y;
+
+	}
+
+	/** Returns the coord z of this point.
+	 *  @return The coord z of this point.
+	 */
+	public double getZ(){
+
+		return z;
+
+	}
+
+	/** Returns the coords of this point.
+	 *  @return The coords x, y, z of this point.
+	 */
+	public double[] getCoords(){
+		double[] coords = {this.getX(), this.getY(), this.getZ()};
+		return coords;
+	}
+
+	/** Returns the coords of this point.
+	 *  @return The coords x, y, z of this point.
+	 */
+	public IVector toVector(){
+		return new IVector(this.getCoords());
+	}
+	/**Returns the distance between this point and point p1.
+	 * @param p1 the other point
+	 * @return the distance
+	 */
+	public final double distance(IPoint3d p1) {
+		double x2 = Math.pow(this.x - p1.x, 2);
+		double y2 = Math.pow(this.y - p1.y, 2);
+		double z2 = Math.pow(this.z - p1.z, 2);
+		double sum = x2 + y2 + z2;
+		return Math.sqrt(sum);
+	}
+
+	/**Returns the square of the distance between this point and point p1.
+	 * @param p1 the other point
+	 * @return the square of the distance
+	 */
+	public final double distanceSquared(IPoint3d p1) {
+		double x2 = Math.pow(this.x - p1.x, 2);
+		double y2 = Math.pow(this.y - p1.y, 2);
+		double z2 = Math.pow(this.z - p1.z, 2);
+		double sum = x2 + y2 + z2;
+		return sum;
+	}
+
+	/**
+	 * The method compare two points by their coordinates.
+	 * @param p The point to be compared.
+	 * @return true or false
+	 */
+	public final boolean equals(IPoint3d p){
+		if(this.x==p.x && this.y==p.y && this.z==p.z){
+			return true;
+		}else{
+			return false;
+		}
+	}
+
+	/** Clone method.*/
+	@Override
+	public Object clone() {
+		try 
+		{
+			IPoint3d newP3d = (IPoint3d)super.clone();
+			return newP3d;
+		}
+		catch (CloneNotSupportedException e) 
+		{
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}	
 }//end of this class

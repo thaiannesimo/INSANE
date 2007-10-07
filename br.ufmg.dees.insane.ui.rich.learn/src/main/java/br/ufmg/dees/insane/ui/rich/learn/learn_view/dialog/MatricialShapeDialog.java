@@ -92,7 +92,7 @@ public class MatricialShapeDialog {
 				
 				MatrixPanel NMatrixDlg = new MatrixPanel(nMatrix);
 				HypothesisPanel f = new HypothesisPanel(NMatrixDlg, "N", "=");
-				dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +"TESTANDO", f);
+				dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +"X = "+point.getX()+"; Y = "+point.getY(), f);
 			}
 		}
 	}

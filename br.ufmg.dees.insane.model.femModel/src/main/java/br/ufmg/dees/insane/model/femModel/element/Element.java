@@ -76,22 +76,22 @@ public abstract class Element implements java.io.Serializable {
 
 	/** The values of this Element. */
 	protected HashMap<String, Object> elementValues = new HashMap<String, Object>(10);
-	
+
 	/** The key for point dual variable (Ex.: Concentrated loads on structural analysis) of this Element.*/
 	public static final String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";
-	
+
 	/** The key for line dual variable (Ex.: line loads on structural analysis) of this Element.*/
 	public static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
-	
+
 	/** The key for area dual variable (Ex.: surface loads on structural analysis) of this Element.*/
 	public static final String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
-	
+
 	/** The key for volume dual variable (Ex.: body loads on structural analysis) of this Element.*/
 	public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
-	
+
 	/** The key for temperature variation of this Element.*/
 	public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";
-	
+
 	/** 
 	 * Returns the label of this Element.
 	 * @return  The label of this Element.
@@ -664,7 +664,7 @@ public abstract class Element implements java.io.Serializable {
 	public void setElementValues(HashMap<String, Object> elementValues) {
 		this.elementValues = elementValues;
 	}
-	
+
 	/** Sets an object at a key of Element Values.
 	 * @param key The key to set the object.
 	 * @param obj The object to set.
@@ -672,7 +672,7 @@ public abstract class Element implements java.io.Serializable {
 	public void setElementValues(String key, Object obj) {
 		this.elementValues.put(key, obj);
 	}
-	
+
 	/** Returns true if the element has the values for the key.
 	 * @param key The key of the values.
 	 * @return True if the element has the values for the key.
@@ -680,7 +680,7 @@ public abstract class Element implements java.io.Serializable {
 	public boolean elementValuesContainsKey(String key) {
 		return elementValues.containsKey(key);
 	}
-	
+
 	/** Returns the element point values.
 	 * @param key The key of the point values.
 	 * @return The node point values.
@@ -688,70 +688,45 @@ public abstract class Element implements java.io.Serializable {
 	public PointValues getElementValues(String key) {
 		return (PointValues)elementValues.get(key);
 	}
-	
+
 	/** Returns the given point in natural coordinates.
-	 * @param cartCoord The cartesian coordinates of the point.
+	 * @param aPoint The XYZ coordinates of the point.
 	 * @return natCoord The natural coordinates of the point.
 	 */
-	public IPoint3d getNaturalCoords(IPoint3d cartCoord){
-		
-		IMatrix nodalCoord = this.getCartesianNodalCoordsMatrix();
-		double[] nc = new double[3];
-		IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(nc, nodalCoord);
-		
-		IVector cartCoordVector = new IVector(derivedShapeFunction.getNumRow());
-		for(int i = 0; i<derivedShapeFunction.getNumRow(); i++){
-			cartCoordVector.setElement(i, cartCoord.getCoords()[i]);
-		}
-		
-		IVector delta_rst = new IVector(derivedShapeFunction.getNumRow());
-		delta_rst.zero();
-		
-		IVector natCoord = new IVector(derivedShapeFunction.getNumRow());
-		natCoord.zero();
-		
-		double TOL = 0.000001;
-		for(int j = 0; j < 100; j++ ) { 
-			derivedShapeFunction = shape.getDerivedShapeFunction(natCoord.toDoubleArray(), nodalCoord);
-			derivedShapeFunction.mul(nodalCoord);
-			IMatrix jacobian = derivedShapeFunction;
-			double detJacobian = jacobian.determinantLU();
-			IMatrix invJacobian = jacobian.inverse();
-			if (detJacobian == 0.0){
-				delta_rst = new IVector(derivedShapeFunction.getNumRow());
-				delta_rst.zero();
-			} else {
-				IVector xyAaux = this.getCartesianPointCoords(natCoord.toDoubleArray());
-				xyAaux.setSize(derivedShapeFunction.getNumRow());
-				cartCoordVector.sub(xyAaux);
-				IVector delta = cartCoordVector;
-				double norm2 = delta.norm();
-				invJacobian.transpose();
-				delta_rst = invJacobian.mul(delta);
-				natCoord.add(delta_rst);
-				double wa = 0.0;
-				double wb = 0.0;
-				
-				for(int i = 0; i < derivedShapeFunction.getNumRow(); i++){
-					wa += Math.abs(delta_rst.getElement(i));
-					wb += Math.abs(natCoord.getElement(i));
-				}
-				double RelErr = wa / wb;
-				double FnZero  = Math.sqrt( norm2 );
+	public IPoint3d getNaturalCoords(IPoint3d aPoint){
+		IMatrix Cn = this.getCartesianNodalCoordsMatrix();//Nodes Coordinates
+		IMatrix Dl = shape.getDerivedShapeFunction(new double[3], Cn);//Local derivatives
+		int numberOfComponents = Dl.getNumRow();
+		IVector stepXYZ = aPoint.toVector(); //Cartesian coordinates
+		stepXYZ.setSize(numberOfComponents);
+		IVector stepRST = new IVector(numberOfComponents);//Natural coordinates
+		IVector rstInc = new IVector(numberOfComponents);// Natural coordinates increment
 
-				if ((RelErr < TOL) || (FnZero < TOL)) {
-					break;
-				}
+		double TOL = 1.0e-8; //Tolerance for convergence
+		int numberOfIterations = 100;
+		for(int j = 0; j < numberOfIterations; j++ ) { 
+			IMatrix tangent = shape.getDerivedShapeFunction(stepRST.toDoubleArray(), Cn);
+			tangent.mul(Cn);
+			double detOfTangent = tangent.determinantLU();
+			IMatrix inverseOfTangent = tangent.pseudoInverse();
+			if (detOfTangent == 0.0){
+				rstInc.zero();
+			} else {
+				IVector iterationXYZ = this.getCartesianPointCoords(stepRST.toDoubleArray());
+				iterationXYZ.setSize(numberOfComponents);
+				IVector xyzInc = new IVector(numberOfComponents);
+				xyzInc.sub(stepXYZ, iterationXYZ);
+				inverseOfTangent.transpose();
+				rstInc = inverseOfTangent.mul(xyzInc);
+				stepRST.add(rstInc);
+				if(convergence(rstInc, stepRST, TOL) && convergence(xyzInc,stepXYZ, TOL)) break;
 			}
 		}
-			
-		for(int i = 0; i < derivedShapeFunction.getNumRow(); i++){
-			if ( Math.abs( natCoord.getElement(i) ) < TOL  &&  natCoord.getElement(i) != 0.0 )
-				natCoord.setElement(i, 0.0);
-		}
-		
-		natCoord.setSize(3);
+		stepRST.setSize(3);
+		return (new IPoint3d(stepRST.getElement(0),stepRST.getElement(1),stepRST.getElement(2))) ;
+	}
 
-		return (new IPoint3d(natCoord.getElement(0),natCoord.getElement(1),natCoord.getElement(2))) ;
+	private boolean convergence(IVector dV, IVector V, double tol){
+		return dV.norm()/V.norm() < tol;
 	}
 }
