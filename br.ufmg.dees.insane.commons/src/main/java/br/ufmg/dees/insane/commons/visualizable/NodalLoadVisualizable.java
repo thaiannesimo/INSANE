@@ -38,6 +38,12 @@ public class NodalLoadVisualizable implements Visualizable, Serializable{
     private static final long serialVersionUID = 1L;
 
     private Color color;
+    private Color colorRX;
+    private Color colorRY;
+    private Color colorRZ;
+    private Color colorMX;
+    private Color colorMY;
+    private Color colorMZ;
     private String label;
     private Color labelColor;
     private String labelFontType;
@@ -47,8 +53,17 @@ public class NodalLoadVisualizable implements Visualizable, Serializable{
     private boolean isOn;
     private boolean isStateOn;
     private Color stateColor;
+    private byte labelPlace;
     
-    /**
+    public byte getLabelPlace() {
+		return labelPlace;
+	}
+
+	public void setLabelPlace(byte labelPlace) {
+		this.labelPlace = labelPlace;
+	}
+
+	/**
      * The class constructor
      */
     public NodalLoadVisualizable(){
@@ -66,6 +81,13 @@ public class NodalLoadVisualizable implements Visualizable, Serializable{
     	isOn = false;
     	isStateOn = false;
     	stateColor = Color.GREEN;
+        colorRX = Color.BLUE;
+        colorRY = Color.RED;
+        colorRZ = Color.GREEN;
+        colorMX = Color.BLUE;
+        colorMY = Color.RED;
+        colorMZ = Color.GREEN;
+        labelPlace = (byte)1;
     }
 
     public Color getColor() {
@@ -147,5 +169,53 @@ public class NodalLoadVisualizable implements Visualizable, Serializable{
     public void setStateOn(boolean isStateOn) {
         this.isStateOn = isStateOn;
     }
+
+	public Color getColorRX() {
+		return colorRX;
+	}
+
+	public void setColorRX(Color colorRX) {
+		this.colorRX = colorRX;
+	}
+
+	public Color getColorRY() {
+		return colorRY;
+	}
+
+	public void setColorRY(Color colorRY) {
+		this.colorRY = colorRY;
+	}
+
+	public Color getColorRZ() {
+		return colorRZ;
+	}
+
+	public void setColorRZ(Color colorRZ) {
+		this.colorRZ = colorRZ;
+	}
+
+	public Color getColorMX() {
+		return colorMX;
+	}
+
+	public void setColorMX(Color colorMX) {
+		this.colorMX = colorMX;
+	}
+
+	public Color getColorMY() {
+		return colorMY;
+	}
+
+	public void setColorMY(Color colorMY) {
+		this.colorMY = colorMY;
+	}
+
+	public Color getColorMZ() {
+		return colorMZ;
+	}
+
+	public void setColorMZ(Color colorMZ) {
+		this.colorMZ = colorMZ;
+	}
 
 }//End Of This Class

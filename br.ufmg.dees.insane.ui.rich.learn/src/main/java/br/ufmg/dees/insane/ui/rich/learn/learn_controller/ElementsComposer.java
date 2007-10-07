@@ -10,12 +10,12 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 //********************************************************************************************************
@@ -26,12 +26,12 @@ public class ElementsComposer implements Composable{
     private IView view;
     private ArrayList<Draw> elements  = new ArrayList<Draw>();
     private boolean isOn = true;
+    private FaceVisualizable faceVisualizable;
     public static final String ELEMENTS_COMPOSER = "ELEMENTS_COMPOSER";
 
 //  ********************************************************************************************************	
 
     public ElementsComposer(){
-
     }
 
 //  ********************************************************************************************************	
@@ -39,6 +39,7 @@ public class ElementsComposer implements Composable{
     public ElementsComposer(IView view, Assembler assembler){
         this.view = view;
         this.assembler = assembler; 
+        this.faceVisualizable = view.getViewState().getFaceVisualizable();
     }
 
 //  ********************************************************************************************************	
@@ -59,14 +60,7 @@ public class ElementsComposer implements Composable{
             }
 
             ElementDraw draw = new ElementDraw(points,this.view ,element);
-            draw.setBoundaryOn((((LearnViewState)this.view.getViewState())).getFaceViewState().isBoundaryOn());
-            draw.setFillOn((((LearnViewState)this.view.getViewState())).getFaceViewState().isFillOn());
-            draw.setFillType((((LearnViewState)this.view.getViewState())).getFaceViewState().getFillType());
-            draw.setIntensity((((LearnViewState)this.view.getViewState())).getFaceViewState().getIntensity());
-            // draw.setLineWidth((((LearnViewState)this.view.getViewState())).getFaceViewState().getLineWidth());
-            // draw.setFaceColor((((LearnViewState)this.view.getViewState())).getFaceViewState().getFaceColor());
-            draw.setFillColor((((LearnViewState)this.view.getViewState())).getFaceViewState().getFillColor());
-
+            draw.setLabel(element.getLabel());
             elements.add(draw);
         }
 
@@ -74,26 +68,22 @@ public class ElementsComposer implements Composable{
 
 //  ********************************************************************************************************	
 
-//  private Point transform(IPoint3d p3d){
-//  IMatrix m = geoTransform.getMatrix();
-//  IMatrix pt = new IMatrix(1,4);
-//  pt.setElement(0,0,p3d.x);
-//  pt.setElement(0,1,p3d.y);
-//  pt.setElement(0,2,p3d.z);
-//  pt.setElement(0,3,1);
-//  pt.mul(m);
-//  double x = pt.getElement(0,0);
-//  double y = pt.getElement(0,1);
-//  //double z = pt.getElement(0,2);
-//  return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x,y));
-//  }
-
-//  ********************************************************************************************************	
-
     public void draw(Graphics2D g) {
         ListIterator<Draw> elms = elements.listIterator();
         while(elms.hasNext()) {
-            Draw ed = elms.next();
+        	ElementDraw ed = (ElementDraw) elms.next();
+            ed.setFillColor(faceVisualizable.getColor());
+
+			if(faceVisualizable.getFillType().equals("NONE")){
+				ed.setFillType((byte)1);
+			}
+			if(faceVisualizable.getFillType().equals("Transparent")){
+				ed.setFillType((byte)2);
+				ed.setIntensity(faceVisualizable.getIntensity());
+			}
+			if(faceVisualizable.getFillType().equals("Opaque")){
+				ed.setFillType((byte)3);
+			}
             ed.draw(g);
         }
 

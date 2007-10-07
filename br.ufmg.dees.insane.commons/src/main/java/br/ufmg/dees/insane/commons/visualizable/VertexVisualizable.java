@@ -51,6 +51,7 @@ public class VertexVisualizable implements Visualizable, Serializable{
     private boolean isCoordsOn;
     private byte markType;
     private int markSize;
+    private byte labelPlace;
     private Color stateColor;
 	private boolean isSelectable;
 	private ArrayList<Object> invisibleList;
@@ -84,6 +85,7 @@ public class VertexVisualizable implements Visualizable, Serializable{
     	ctrlPtsColor = Color.MAGENTA;
     	ctrlPtsType = (byte)4;
     	isCtrlPtsOn = true;
+    	labelPlace = (byte)1;
     }
 
     public Color getColor() {
@@ -233,6 +235,14 @@ public class VertexVisualizable implements Visualizable, Serializable{
 
 	public void setCtrlPtsType(byte ctrlPtsType) {
 		this.ctrlPtsType = ctrlPtsType;
+	}
+
+	public byte getLabelPlace() {
+		return labelPlace;
+	}
+
+	public void setLabelPlace(byte labelPlace) {
+		this.labelPlace = labelPlace;
 	}
 	
 	

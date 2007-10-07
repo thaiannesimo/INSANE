@@ -78,11 +78,10 @@ public class BMatrixDialog {
 			while(elmIt.hasNext()){
 				Element elm = elmIt.next();
 				double[] nc = elm.getNaturalCoords(new IPoint3d(point.getCoords())).getCoords();
-				IMatrix B;
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix derivedShape = elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix secondDerivedShape = elm.getShape().getSecondDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-				B = elm.getAnalysisModel().getInternalVariableOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
+				IMatrix B = elm.getAnalysisModel().getInternalVariableOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
 
 				DecimalField[][] bMatrixField = new DecimalField[B.getNumRow()][B.getNumCol()];
 				for(int i =0; i< B.getNumRow(); i++){

@@ -33,112 +33,118 @@ import java.util.ArrayList;
  * @version 03/10/2007 (RLF)
  */
 public class EdgeVisualizable implements Visualizable, Serializable{
-    /**
-     * 
-     */
-    private static final long serialVersionUID = 1L;
-   
-    private Color color;
-    private String label;
-    private Color labelColor;
-    private String labelFontType;
-    private int labelSize;
-    private byte labelStyle;
-    private boolean isLabelOn;
-    private boolean isOn;
-    private float width;
-    private boolean isStateOn;
-    private Color stateColor;
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
+	private Color color;
+	private String label;
+	private Color labelColor;
+	private String labelFontType;
+	private int labelSize;
+	private byte labelStyle;
+	private boolean isLabelOn;
+	private boolean isOn;
+	private float width;
+	private boolean isStateOn;
+	private byte labelPlace;
+	private Color stateColor;
 	private boolean isSelectable;
+	private byte markType;
+	private int markSize;
 	private ArrayList<Object> invisibleList;
 
-    public EdgeVisualizable(){
-    	setDefault();
-    }
-    
-    public void setDefault() {
-    	color = Color.YELLOW;
-    	label = "";
-    	labelColor = Color.RED;
-    	labelFontType = "Arial";
-    	labelSize = 10;
-    	labelStyle = Font.PLAIN;
-    	isLabelOn = false;
-    	isOn = true;
-    	width = 1.0f;
-    	isStateOn = false;
-    	stateColor = Color.RED;
-    	isSelectable = true;
-    	invisibleList = new ArrayList<Object>();
-    }
-    
-    public Color getColor() {
-        return color;
-    }
-    public void setColor(Color color) {
-        this.color = color;
-    }
-    public String getLabel() {
-        return label;
-    }
-    public void setLabel(String label) {
-        this.label = label;
-    }
-    public Color getLabelColor() {
-        return labelColor;
-    }
-    public void setLabelColor(Color labelColor) {
-        this.labelColor = labelColor;
-    }
-    public String getLabelFontType() {
-        return labelFontType;
-    }
-    public void setLabelFontType(String labelFontType) {
-        this.labelFontType = labelFontType;
-    }
-    public int getLabelSize() {
-        return labelSize;
-    }
-    public void setLabelSize(int labelSize) {
-        this.labelSize = labelSize;
-    }
-    public byte getLabelStyle() {
-        return labelStyle;
-    }
-    public void setLabelStyle(byte labelStyle) {
-        this.labelStyle = labelStyle;
-    }
-    public boolean isLabelOn() {
-        return isLabelOn;
-    }
-    public void setLabelOn(boolean isLabelOn) {
-        this.isLabelOn = isLabelOn;
-    }
-    public boolean isOn() {
-        return isOn;
-    }
-    public void setOn(boolean isOn) {
-        this.isOn = isOn;
-    }
-    public float getWidth() {
-        return width;
-    }
-    public void setWidth(float width) {
-        this.width = width;
-    }
-    public boolean isStateOn() {
-        return isStateOn;
-    }
-    public void setStateOn(boolean isStateOn) {
-        this.isStateOn = isStateOn;
-    }
-    public Color getStateColor() {
-        return stateColor;
-    }
-    public void setStateColor(Color stateColor) {
-        this.stateColor = stateColor;
-    }
-    
+	public EdgeVisualizable(){
+		setDefault();
+	}
+
+	public void setDefault() {
+		color = Color.YELLOW;
+		label = "";
+		labelColor = Color.RED;
+		labelFontType = "Arial";
+		labelSize = 10;
+		labelStyle = Font.PLAIN;
+		isLabelOn = false;
+		isOn = true;
+		width = 1.0f;
+		isStateOn = false;
+		stateColor = Color.RED;
+		isSelectable = true;
+		invisibleList = new ArrayList<Object>();
+		labelPlace = (byte)1;
+		markType = (byte)10;
+    	markSize = 5;
+	}
+
+	public Color getColor() {
+		return color;
+	}
+	public void setColor(Color color) {
+		this.color = color;
+	}
+	public String getLabel() {
+		return label;
+	}
+	public void setLabel(String label) {
+		this.label = label;
+	}
+	public Color getLabelColor() {
+		return labelColor;
+	}
+	public void setLabelColor(Color labelColor) {
+		this.labelColor = labelColor;
+	}
+	public String getLabelFontType() {
+		return labelFontType;
+	}
+	public void setLabelFontType(String labelFontType) {
+		this.labelFontType = labelFontType;
+	}
+	public int getLabelSize() {
+		return labelSize;
+	}
+	public void setLabelSize(int labelSize) {
+		this.labelSize = labelSize;
+	}
+	public byte getLabelStyle() {
+		return labelStyle;
+	}
+	public void setLabelStyle(byte labelStyle) {
+		this.labelStyle = labelStyle;
+	}
+	public boolean isLabelOn() {
+		return isLabelOn;
+	}
+	public void setLabelOn(boolean isLabelOn) {
+		this.isLabelOn = isLabelOn;
+	}
+	public boolean isOn() {
+		return isOn;
+	}
+	public void setOn(boolean isOn) {
+		this.isOn = isOn;
+	}
+	public float getWidth() {
+		return width;
+	}
+	public void setWidth(float width) {
+		this.width = width;
+	}
+	public boolean isStateOn() {
+		return isStateOn;
+	}
+	public void setStateOn(boolean isStateOn) {
+		this.isStateOn = isStateOn;
+	}
+	public Color getStateColor() {
+		return stateColor;
+	}
+	public void setStateColor(Color stateColor) {
+		this.stateColor = stateColor;
+	}
+
 	public boolean isSelectable() {
 		return isSelectable;
 	}
@@ -146,13 +152,37 @@ public class EdgeVisualizable implements Visualizable, Serializable{
 	public void setSelectable(boolean isSelectable) {
 		this.isSelectable = isSelectable;
 	} 
-	
+
 	public ArrayList<Object> getInvisibleList() {
 		return invisibleList;
 	}
 
 	public void setInvisibleList(ArrayList<Object> visibility) {
 		this.invisibleList = visibility;
+	}
+
+	public byte getLabelPlace() {
+		return labelPlace;
+	}
+
+	public void setLabelPlace(byte labelPlace) {
+		this.labelPlace = labelPlace;
+	}
+
+	public byte getMarkType() {
+		return markType;
+	}
+
+	public void setMarkType(byte markType) {
+		this.markType = markType;
+	}
+
+	public int getMarkSize() {
+		return markSize;
+	}
+
+	public void setMarkSize(int markSize) {
+		this.markSize = markSize;
 	}	
 
 }//End Of This Class

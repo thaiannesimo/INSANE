@@ -1,6 +1,6 @@
 package br.ufmg.dees.insane.ui.rich.learn.learn_controller;
 
-import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
@@ -10,10 +10,10 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -26,6 +26,7 @@ public class PointsComposer implements Composable{
 	private ArrayList<Draw> points  = new ArrayList<Draw>();
 	private boolean isOn = true;
 	public static final String POINTS_COMPOSER = "POINTS_COMPOSER";
+	private EdgeVisualizable edgeVisualizable;
 
 //	********************************************************************************************************	
 
@@ -37,6 +38,7 @@ public class PointsComposer implements Composable{
 	public PointsComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler;
+		this.edgeVisualizable = view.getViewState().getEdgeVisualizable();
 	}
 
 //	********************************************************************************************************
@@ -44,32 +46,32 @@ public class PointsComposer implements Composable{
 	public void compose() {
 		points = new ArrayList<Draw>();
 		ListIterator<Node> it = ((LearnController)view.getController()).getPoints().listIterator();
-		int count = 0;
 		while(it.hasNext()){
 			Node point = it.next();
 			
 			MarkDraw draw = new MarkDraw();
 			draw.setLocation(transform(point.getPoint()));
-			draw.setSize((((LearnViewState)this.view.getViewState())).getNodesViewState().getNodeSize());
-			draw.setMarkColor(Color.GREEN);
-			draw.setType((((LearnViewState)this.view.getViewState())).getNodesViewState().getMarkType());
-			draw.setLabelOn((((LearnViewState)this.view.getViewState())).getNodesViewState().isLabelOn());
-		    draw.setLabelPlace((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelPlace());
-		    draw.setLabelSize((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelSize());
-		    draw.setLabelStyle((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelStyle());
-		    draw.setLabelFont((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelFont());
-		    draw.setLabelColor((((LearnViewState)this.view.getViewState())).getNodesViewState().getLabelColor());
 		    draw.setLabel(point.getLabel());
 
 			points.add(draw);	
-			count++;
 		}
 	}
 
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> pts = points.listIterator();
 		while(pts.hasNext()) {
-			Draw pd = pts.next();
+			MarkDraw pd = (MarkDraw) pts.next();
+			
+			pd.setSize(new Dimension(edgeVisualizable.getMarkSize(),edgeVisualizable.getMarkSize()));
+			pd.setMarkColor(edgeVisualizable.getColor());
+			pd.setType(edgeVisualizable.getMarkType());
+			pd.setLabelOn(edgeVisualizable.isLabelOn());
+			pd.setLabelPlace(edgeVisualizable.getLabelPlace());
+			pd.setLabelSize(edgeVisualizable.getLabelSize());
+		    pd.setLabelStyle(edgeVisualizable.getLabelStyle());
+		    pd.setLabelFont(edgeVisualizable.getLabelFontType());
+		    pd.setLabelColor(edgeVisualizable.getLabelColor());
+		    
 			pd.draw(g);
 		}
 

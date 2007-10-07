@@ -45,6 +45,7 @@ public class DegenerationVisualizable implements Visualizable, Serializable{
     private byte labelStyle;
     private boolean isLabelOn;
     private boolean isOn;
+    private byte labelPlace;
 
     private boolean isCoordsOn;
     private boolean isMeshOn;
@@ -68,7 +69,7 @@ public class DegenerationVisualizable implements Visualizable, Serializable{
     	labelStyle = Font.PLAIN;
     	isLabelOn = false;
     	isOn = false;
-
+    	labelPlace = (byte)1;
     	isCoordsOn = false;
     	isMeshOn = false;
 
@@ -171,6 +172,14 @@ public class DegenerationVisualizable implements Visualizable, Serializable{
     public void setMarkSize(int markSize) {
         this.markSize = markSize;
     }
+
+	public byte getLabelPlace() {
+		return labelPlace;
+	}
+
+	public void setLabelPlace(byte labelPlace) {
+		this.labelPlace = labelPlace;
+	}
 
 
 }//End Of This Class

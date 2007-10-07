@@ -51,15 +51,6 @@ public class LearnViewState extends ViewState implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private ElementsViewState faceViewState = new ElementsViewState();
-	private NodesViewState nodesViewState = new NodesViewState();
-	private GaussViewState gaussViewState = new GaussViewState();
-	private EquationsViewState equationsViewState = new EquationsViewState();
-	
-	public Color pointColor = Color.RED;
-	public Color equationsColor = Color.white;
-	public int nodeSize = 5;
-
 //********************************************************************************************************
 		
 	public LearnViewState(){
@@ -71,39 +62,34 @@ public class LearnViewState extends ViewState implements Serializable {
         super.setDistort(false);
         super.setLimits(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
         super.setLimitsInitial(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
+        
+        initVisualizables();
 	}
 	
-	public ElementsViewState getFaceViewState() {
-		return faceViewState;
-	}
-
-	public void setFaceViewState(ElementsViewState faceViewState) {
-		this.faceViewState = faceViewState;
-	}
-
-	public NodesViewState getNodesViewState() {
-		return nodesViewState;
-	}
-
-	public void setNodesViewState(NodesViewState nodesViewState) {
-		this.nodesViewState = nodesViewState;
-	}
-
-	public GaussViewState getGaussViewState() {
-		return gaussViewState;
-	}
-
-	public void setGaussViewState(GaussViewState gaussViewState) {
-		this.gaussViewState = gaussViewState;
-	}
-	
-	public EquationsViewState getEquationsViewState() {
-		return equationsViewState;
-	}
-
-	public void setEquationsViewState(EquationsViewState equationsViewState) {
-		this.equationsViewState = equationsViewState;
-	}
+    /** Initializes the state of the elements. */
+    public void initVisualizables(){
+    	this.getFaceVisualizable().setFillType("Transparent");
+    	this.getFaceVisualizable().setColor(Color.RED);
+    	
+    	this.getDegenerationVisualizable().setColor(Color.WHITE);
+    	this.getDegenerationVisualizable().setMarkType((byte)10);
+    	this.getDegenerationVisualizable().setMarkSize(5);
+    	this.getDegenerationVisualizable().setLabelOn(true);
+    	this.getDegenerationVisualizable().setLabelColor(Color.WHITE);
+    	
+    	this.getVertexVisualizable().setColor(Color.RED);
+    	this.getVertexVisualizable().setMarkType((byte)10);
+    	this.getVertexVisualizable().setMarkSize(5);
+    	this.getVertexVisualizable().setLabelOn(true);
+    	this.getVertexVisualizable().setLabelColor(Color.RED);
+    	
+    	this.getNodalLoadVisualizable().setLabelOn(true);
+    	this.getNodalLoadVisualizable().setLabelSize(10);
+    	
+    	this.getEdgeVisualizable().setLabelOn(true);
+    	this.getEdgeVisualizable().setColor(Color.GREEN);
+    	this.getEdgeVisualizable().setLabelColor(Color.GREEN);
+    }
 
 //********************************************************************************************************
 }
