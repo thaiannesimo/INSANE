@@ -34,9 +34,10 @@ import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
 //********************************************************************************************************
-	
+
 /**
  * A class representing the state of the model.
  * @author Penna, Samuel & Pitangueira, Roque
@@ -45,51 +46,61 @@ import br.ufmg.dees.insane.commons.view.ViewState;
  * @since april 2005
  */
 public class LearnViewState extends ViewState implements Serializable {
-    
+
 	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	
-//********************************************************************************************************
-		
-	public LearnViewState(){
-	    super.bgcolor = Color.BLACK;
-        super.gridColor = Color.WHITE;
-        super.setGridIncrements(1.0,1.0);
-        super.setSnap(true);
-        super.setGrid(true);
-        super.setDistort(false);
-        super.setLimits(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
-        super.setLimitsInitial(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
-        
-        initVisualizables();
-	}
-	
-    /** Initializes the state of the elements. */
-    public void initVisualizables(){
-    	this.getFaceVisualizable().setFillType("Transparent");
-    	this.getFaceVisualizable().setColor(Color.RED);
-    	
-    	this.getDegenerationVisualizable().setColor(Color.WHITE);
-    	this.getDegenerationVisualizable().setMarkType((byte)10);
-    	this.getDegenerationVisualizable().setMarkSize(5);
-    	this.getDegenerationVisualizable().setLabelOn(true);
-    	this.getDegenerationVisualizable().setLabelColor(Color.WHITE);
-    	
-    	this.getVertexVisualizable().setColor(Color.RED);
-    	this.getVertexVisualizable().setMarkType((byte)10);
-    	this.getVertexVisualizable().setMarkSize(5);
-    	this.getVertexVisualizable().setLabelOn(true);
-    	this.getVertexVisualizable().setLabelColor(Color.RED);
-    	
-    	this.getNodalLoadVisualizable().setLabelOn(true);
-    	this.getNodalLoadVisualizable().setLabelSize(10);
-    	
-    	this.getEdgeVisualizable().setLabelOn(true);
-    	this.getEdgeVisualizable().setColor(Color.GREEN);
-    	this.getEdgeVisualizable().setLabelColor(Color.GREEN);
-    }
 
-//********************************************************************************************************
+	private VertexVisualizable pointVisualizable = new VertexVisualizable();
+
+//	********************************************************************************************************
+
+	public LearnViewState(){
+		super.bgcolor = Color.BLACK;
+		super.gridColor = Color.WHITE;
+		super.setGridIncrements(1.0,1.0);
+		super.setSnap(true);
+		super.setGrid(true);
+		super.setDistort(false);
+		super.setLimits(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
+		super.setLimitsInitial(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
+
+		initVisualizables();
+	}
+
+	/** Initializes the state of the elements. */
+	public void initVisualizables(){
+		this.getFaceVisualizable().setFillType("Transparent");
+		this.getFaceVisualizable().setColor(Color.RED);
+
+		this.getDegenerationVisualizable().setColor(Color.WHITE);
+		this.getDegenerationVisualizable().setMarkType((byte)10);
+		this.getDegenerationVisualizable().setMarkSize(5);
+		this.getDegenerationVisualizable().setLabelOn(true);
+		this.getDegenerationVisualizable().setLabelColor(Color.WHITE);
+
+		this.getVertexVisualizable().setColor(Color.RED);
+		this.getVertexVisualizable().setMarkType((byte)10);
+		this.getVertexVisualizable().setMarkSize(5);
+		this.getVertexVisualizable().setLabelOn(true);
+		this.getVertexVisualizable().setLabelColor(Color.RED);
+
+		this.getNodalLoadVisualizable().setLabelOn(true);
+		this.getNodalLoadVisualizable().setLabelSize(10);
+
+		this.pointVisualizable.setLabelOn(true);
+		this.pointVisualizable.setColor(Color.GREEN);
+		this.pointVisualizable.setLabelColor(Color.GREEN);
+	}
+
+	public VertexVisualizable getPointVisualizable() {
+		return pointVisualizable;
+	}
+
+	public void setPointVisualizable(VertexVisualizable pointVisualizable) {
+		this.pointVisualizable = pointVisualizable;
+	}
+
+//	********************************************************************************************************
 }

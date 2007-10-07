@@ -51,8 +51,6 @@ public class EdgeVisualizable implements Visualizable, Serializable{
 	private byte labelPlace;
 	private Color stateColor;
 	private boolean isSelectable;
-	private byte markType;
-	private int markSize;
 	private ArrayList<Object> invisibleList;
 
 	public EdgeVisualizable(){
@@ -74,8 +72,6 @@ public class EdgeVisualizable implements Visualizable, Serializable{
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();
 		labelPlace = (byte)1;
-		markType = (byte)10;
-    	markSize = 5;
 	}
 
 	public Color getColor() {
@@ -168,21 +164,5 @@ public class EdgeVisualizable implements Visualizable, Serializable{
 	public void setLabelPlace(byte labelPlace) {
 		this.labelPlace = labelPlace;
 	}
-
-	public byte getMarkType() {
-		return markType;
-	}
-
-	public void setMarkType(byte markType) {
-		this.markType = markType;
-	}
-
-	public int getMarkSize() {
-		return markSize;
-	}
-
-	public void setMarkSize(int markSize) {
-		this.markSize = markSize;
-	}	
 
 }//End Of This Class
