@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.model.postp.Patch;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.DiscontinuosElementsContourDialog;
+import br.ufmg.dees.insane.ui.rich.postp.postp_view.dialog.ContoursDiscontinuosElementResultsDialog;
 
 public class DiscontinuosElementsContourSelectionCommand implements Command{
 	
@@ -64,7 +64,7 @@ public class DiscontinuosElementsContourSelectionCommand implements Command{
 			for(int k = 0;k < keys.size();k++){
 				keysString[k] = keys.get(k);
 			}
-			DiscontinuosElementsContourDialog dlg = new DiscontinuosElementsContourDialog(parent, keysString);
+			ContoursDiscontinuosElementResultsDialog dlg = new ContoursDiscontinuosElementResultsDialog(parent, keysString);
 			dlg.setPostpModel(this.postpModel);
 			dlg.setStePostp(this.model);
 		}else{

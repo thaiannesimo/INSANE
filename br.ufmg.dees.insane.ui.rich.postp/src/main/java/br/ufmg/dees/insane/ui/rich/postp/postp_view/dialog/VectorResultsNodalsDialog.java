@@ -270,10 +270,9 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame{
 	getContentPane().add(viewButton);
 	viewButton.setBounds(360, 200, 80, 23);
 	viewButton.addActionListener(new ActionListener(){
-
 	    public void actionPerformed(ActionEvent event){
 		if(vectorValuesList.getSelectedValue() != null){
-		    view(event);
+		    view();
 		}else{
 		    String message = "Select a value!";
 		    JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
@@ -298,7 +297,6 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame{
 	getContentPane().add(addButton);
 	addButton.setBounds(360, 120, 80, 23);
 	addButton.addActionListener(new ActionListener(){
-
 	    public void actionPerformed(ActionEvent event){
 		if(!vectoV1TextField.getText().equals("") || !vectoV2TextField.getText().equals("")){
 		    addValues();
@@ -313,7 +311,6 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame{
 	getContentPane().add(closeButton);
 	closeButton.setBounds(540, 250, 100, 23);
 	closeButton.addActionListener(new ActionListener(){
-
 	    public void actionPerformed(ActionEvent event){
 		close(event);
 	    }
@@ -363,16 +360,8 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame{
 	this.intFrame.setStep(postp.getStepList().get(0));
     }
 
-    public void view(ActionEvent event){
-	this.state.setDeformedOn(true);
+    public void view(){
 	if(this.openInANewWindowCheckBox.isSelected()){
-	    InternalInterfacePostp intFrame = new InternalInterfacePostp();
-	    intFrame.validate();
-	    intFrame.setPostpModel(this.postpModel);
-	    intFrame.setModel(this.postpModel.getStepList().get(0));
-	    intFrame.setTitle(this.postpModel.getLabel());
-	    this.intFrame.getOwner().addInternalFrame(intFrame);
-	    intFrame.toFront();
 	    this.state = (PostpViewState)(intFrame).getView().getViewState();
 	    this.state.getEdgeVisualizable().setColor(Color.WHITE);
 	    this.state.getEdgeVisualizable().setWidth(0.5f);
@@ -382,9 +371,25 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame{
 	    this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 	    this.state.getNodalsPlotContoursViewState().setKeyValue((String)this.vectorValuesList.getSelectedValue());
 	    this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
+	    
+	    InternalInterfacePostp intFrame = new InternalInterfacePostp();
+            intFrame.validate();
+            intFrame.setPostpModel(this.postpModel);
+            intFrame.setModel(this.postpModel.getStepList().get(0));
+            intFrame.setTitle(this.postpModel.getLabel());
+            this.intFrame.getOwner().addInternalFrame(intFrame);
+            intFrame.toFront();
+	    
 	    ((PostpController)(this.intFrame).getView().getController()).width = 2;
+	    
+	    
+	    
 	    (intFrame).getView().getDrawingArea().repaint();
 	}else{
+	    
+	    System.out.print("teste");
+	    
+	    
 	    this.state = (PostpViewState)(intFrame).getView().getViewState();
 	    this.state.getEdgeVisualizable().setColor(Color.WHITE);
 	    this.state.getEdgeVisualizable().setWidth(0.5f);

@@ -25,48 +25,44 @@ package br.ufmg.dees.insane.commons.visualizable;
 import java.awt.Color;
 
 /**
- * @author spenna & Fernández, Luiz
- *
+ * A class representing the visualization properties
+ * @author Penna, Samuel & Pitangueira, Roque & Fernandez, Luiz
+ * @since October 2007
  */
 public interface Visualizable{
 
-	public void setDefault();
-	
-	public String getLabel();
+    public void setDefault();
+
+    public String getLabel();
 
     public void setLabel(String label);
-    
+
     public Color getLabelColor();
-    
+
     public void setLabelColor(Color color);
-    
+
     public String getLabelFontType();
-    
+
     public void setLabelFontType(String font);
-    
+
     public byte getLabelStyle();
-    
+
     public void setLabelStyle(byte style);
-    
+
     public int getLabelSize();
-    
+
     public void setLabelSize(int size);
-    
+
     public boolean isLabelOn();
-    
+
     public void setLabelOn(boolean isOn);
-    
+
     public Color getColor();
 
     public void setColor(Color color);
-    
+
     public boolean isOn();
-    
+
     public void setOn(boolean isOn);
-    
-    
-    
-    
-    
-    
-}
+
+}//End of This Interface

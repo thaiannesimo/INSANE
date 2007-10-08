@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class GaussMeshCommand implements Command{
 	
-	private InternalInterfacePostp parent;
+	private final InternalInterfacePostp parent;
 	
 	/** Creates new GridCommand */
 	public GaussMeshCommand(InternalInterfacePostp parent){
@@ -48,7 +48,7 @@ public class GaussMeshCommand implements Command{
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}
-		((PostpController)parent.getView().getController()).triangulate();
+		((PostpController)parent.getView().getController()).getContoursElementResultsComposer().triangulate();
 		parent.getView().getDrawingArea().repaint();
 	}
 	

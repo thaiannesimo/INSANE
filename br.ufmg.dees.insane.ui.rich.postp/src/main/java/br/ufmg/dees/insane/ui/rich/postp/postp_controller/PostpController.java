@@ -26,10 +26,8 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.awt.Polygon;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -42,23 +40,15 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
 import br.ufmg.dees.insane.draw.AxisDrawGlobal;
+import br.ufmg.dees.insane.draw.AxisDrawLocal;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.FaceDraw;
-import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.model.geo.computationalGeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.Contour;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.ContourCalculator;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.ContoursElementsResultsVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpView;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.ScaleColorsVisualizable;
@@ -74,45 +64,39 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class PostpController extends Controller{
 
     private HalfEdgeDataStructure modelFemMesh;
-    // private HalfEdgeDataStructure modelFemMeshState;
-    private HalfEdgeDataStructure modelGaussMesh;
+    private HalfEdgeDataStructure modelDegenerationMesh;
     private IView view;
 
-    private ArrayList<Composable> composers = new ArrayList<Composable>();
+    private final ArrayList<Composable> composers = new ArrayList<Composable>();
 
+    @SuppressWarnings("unused")
     private LinkedList<Face> faces;
     private LinkedList<Edge> edges;
     private LinkedList<Vertex> vertices;
     private LinkedList<Vertex> gaussVertex;
 
-    private LinkedList<HalfEdgeDataStructure> trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
-    private LinkedList<Face> tfaces;
-
     private ArrayList<Draw> vertexDraw;
-    private ArrayList<Draw> gaussVertexDraw;
     private ArrayList<Draw> deformedVertexDraw;
     private ArrayList<Object> selections;
 
-    private String key = "";
-    private LinkedList<Contour> polygonsList = new LinkedList<Contour>();
+    private final String key = "";
     private LinkedList<Double> resLimits = new LinkedList<Double>();
 
-    private DegenerationVisualizable degenerationVisualizable;
-    private ContoursElementsResultsVisualizable elementsPlotContoursVisualizable;
     private ScaleColorsVisualizable scaleColorsVisualizable;
     private GeometricTransformation geoTransform;
     public int width = 0;
     public int height = 0;
-    private NumberFormat nf;
     private Vertex barycenter;
     private InternalInterfacePostp intFrame;
 
     private RestraintsComposer restraintsComposer;
     private FacesComposer facesComposer;
     private ContoursNodalResultsComposer contoursNodalResultsComposer;
+    private ContoursElementResultsComposer contoursElementResultsComposer;
     private NodalLoadsComposer nodalLoadsComposer;
     private EdgesComposer edgesComposer;
     private VerticesComposer verticesComposer;
+    private DegenerationComposer degenerationComposer;
     private ModalAnalysisComposer modalAnalysisComposer;
 
     /**
@@ -126,7 +110,7 @@ public class PostpController extends Controller{
 	this.gaussVertex = new LinkedList<Vertex>();
 	this.selections = new ArrayList<Object>();
 	this.view = vs;
-	this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+	this.barycenter = ComputationalGeometry.barycentre(this.vertices);
 	this.setGeometricTransform();
     }
 
@@ -134,7 +118,7 @@ public class PostpController extends Controller{
      * The constructor default, initializes geoTransform
      */
     public PostpController(){
-	this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+	this.barycenter = ComputationalGeometry.barycentre(this.vertices);
 	this.setGeometricTransform();
     }
 
@@ -142,6 +126,7 @@ public class PostpController extends Controller{
 	this.geoTransform = ((PostpViewState)this.view.getViewState()).getGeoTransform();
     }
 
+    @Override
     public void init() {
 	this.clearComposers();
 
@@ -156,6 +141,10 @@ public class PostpController extends Controller{
 	contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view,this.modelFemMesh);
 	contoursNodalResultsComposer.setIsOn(true);
 	this.addComposer(contoursNodalResultsComposer);
+	
+	contoursElementResultsComposer = new ContoursElementResultsComposer(this.view,this.modelFemMesh, this.modelDegenerationMesh);
+	contoursElementResultsComposer.setIsOn(true);
+        this.addComposer(contoursElementResultsComposer);
 
 	nodalLoadsComposer = new NodalLoadsComposer(this.view,this.vertices);
 	nodalLoadsComposer.setIsOn(true);
@@ -169,11 +158,14 @@ public class PostpController extends Controller{
 	verticesComposer.setIsOn(true);
 	this.addComposer(verticesComposer);
 
-	//modalAnalysisComposer = new ModalAnalysisComposer(this.view,this.vertices,this.edges,this.modelFemMesh);
 	modalAnalysisComposer = new ModalAnalysisComposer(this.view,this.modelFemMesh);
 	modalAnalysisComposer.reset();
 	modalAnalysisComposer.setIsOn(false);
 	this.addComposer(modalAnalysisComposer);
+	
+	degenerationComposer = new DegenerationComposer(this.view,this.gaussVertex);
+	degenerationComposer.setIsOn(true);
+        this.addComposer(degenerationComposer);
 
     }
 
@@ -183,23 +175,21 @@ public class PostpController extends Controller{
      */
     public synchronized void setModel(ArrayList<HalfEdgeDataStructure> heModelList){
 	if(heModelList.size() == 2){
-	    this.modelFemMesh = (HalfEdgeDataStructure)heModelList.get(0);
-	    this.modelGaussMesh = (HalfEdgeDataStructure)heModelList.get(1);
-	    this.gaussVertex = modelGaussMesh.getVerticesList();
+	    this.modelFemMesh = heModelList.get(0);
+	    this.modelDegenerationMesh = heModelList.get(1);
+	    this.gaussVertex = modelDegenerationMesh.getVerticesList();
 	    this.edges = modelFemMesh.getEdgesList();
 	    this.vertices = modelFemMesh.getVerticesList();
 	    this.faces = modelFemMesh.getFacesList();
-	    this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
-	    //this.computeDeformedHalfEdge();
+	    this.barycenter = ComputationalGeometry.barycentre(this.vertices);
 	}else{
-	    this.modelFemMesh = (HalfEdgeDataStructure)heModelList.get(0);
-	    this.modelGaussMesh = (HalfEdgeDataStructure)heModelList.get(0);
-	    this.gaussVertex = modelGaussMesh.getVerticesList();
+	    this.modelFemMesh = heModelList.get(0);
+	    this.modelDegenerationMesh = heModelList.get(0);
+	    this.gaussVertex = modelDegenerationMesh.getVerticesList();
 	    this.edges = modelFemMesh.getEdgesList();
 	    this.vertices = modelFemMesh.getVerticesList();
 	    this.faces = modelFemMesh.getFacesList();
-	    this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
-	    //  this.computeDeformedHalfEdge();
+	    this.barycenter = ComputationalGeometry.barycentre(this.vertices);
 	}
     }
 
@@ -210,14 +200,12 @@ public class PostpController extends Controller{
      */
     public void setView(PostpView newView){
 	this.view = newView;
-	degenerationVisualizable = ((PostpViewState)((PostpView)this.view).getViewState()).getDegenerationVisualizable();
-	elementsPlotContoursVisualizable = ((PostpViewState)((PostpView)this.view).getViewState()).getElementsPlotContoursViewState();
 	scaleColorsVisualizable = ((PostpViewState)((PostpView)this.view).getViewState()).getScaleColorsViewState();
     }
 
+    @Override
     public synchronized void draw(Graphics2D g){
 	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
-	nf = NumberFormat.getNumberInstance();
 
 	IMatrix m = geoTransform.getMatrix();
 	IMatrix pt = new IMatrix(1, 4);
@@ -231,7 +219,6 @@ public class PostpController extends Controller{
 	double z = pt.getElement(0, 2);
 	this.barycenter.setCoords(new IPoint3d(x, y, z));
 
-
 	Composable composable;
 	Iterator<Composable> it = composers.iterator();
 	while(it.hasNext()){
@@ -240,48 +227,7 @@ public class PostpController extends Controller{
 		composable.draw(g);
 	    }
 	}
-
-
-	if(((PostpViewState)this.view.getViewState()).isLocalAxisOn()){
-	    //  PointDraw bar = new PointDraw(this.view.getDrawingArea().getViewPoint(new Point2D.Double(x, y)));
-	    //  bar.setSize(new Dimension(5, 5));
-	    //  bar.draw(g);
-	}
-
-	// drawing the elements plot contours
-	if(this.elementsPlotContoursVisualizable.isContourOnOff() && !this.view.getViewState().isInAction()){
-	    this.key = this.elementsPlotContoursVisualizable.getKeyValue();
-	    if(this.elementsPlotContoursVisualizable.isTriangulateWithNodesOnOff()){
-		contourElementsDraw(g);
-	    }else if(!this.elementsPlotContoursVisualizable.isTriangulateWithNodesOnOff() && !this.elementsPlotContoursVisualizable.isOnMesh()){
-		contourGaussDraw(g);
-	    }else if(this.elementsPlotContoursVisualizable.isOnMesh()){
-		// contourNodeDraw(g);
-	    }
-	}
-
-	// drawing the elements plot contours on deformed shape
-	if(this.elementsPlotContoursVisualizable.isContourMeshStateOnOff() && !this.view.getViewState().isInAction()){
-	    this.key = this.elementsPlotContoursVisualizable.getKeyValue();
-	    contourElementsDraw(g);
-	}
-
-	// drawing the elements plot contours
-	if(this.elementsPlotContoursVisualizable.isDiscontinuosContourOnOff() && !this.view.getViewState().isInAction()){
-	    this.key = this.elementsPlotContoursVisualizable.getKeyValue();
-	    contourElementsDiscontinuosDraw(g);
-	}
-
-	// drawing the triangulation
-	if(this.degenerationVisualizable.isMeshOn() && !this.view.getViewState().isInAction()){
-	    drawTriangulation(g);
-	}
-
-	// Drawing the the gauss vertex
-	if(this.degenerationVisualizable.isOn() && !this.view.getViewState().isInAction()){
-	    this.drawGaussMeshVertex(g);
-	}
-
+	
 	if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
 	    if(this.scaleColorsVisualizable.getScalePosition().equals("Left")){
 		drawScaleLeft(g);
@@ -308,9 +254,7 @@ public class PostpController extends Controller{
     }
 
     private void drawScaleLeft(Graphics2D g){
-	// Draw draw;
 	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
-	nf = NumberFormat.getNumberInstance();
 
 	if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
 
@@ -326,7 +270,7 @@ public class PostpController extends Controller{
 	    int deltaY = 25;
 	    int factor = 12;
 	    for(int i = 0;i < palette.size();i++){
-		g.setColor((Color)palette.get(i));
+		g.setColor(palette.get(i));
 		if(palette.size() == 32){
 		    g.fillRect(5, 10 + deltaY, 15, factor);
 		    deltaY = deltaY + factor;
@@ -349,7 +293,7 @@ public class PostpController extends Controller{
 	    }
 	    // drawing the values of contour range scale
 	    NumberFormat f;
-	    f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+	    f = NumberFormat.getNumberInstance(Locale.UK);
 	    f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
 
 	    deltaY = 25;
@@ -362,14 +306,14 @@ public class PostpController extends Controller{
 		if(palette.size() == 32){
 		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 			g.drawLine(20, 10 + deltaY, 25, 10 + deltaY);
-			g.drawString(f.format((Double)resLimits.get(i)), 27, 10 + deltaY);
+			g.drawString(f.format(resLimits.get(i)), 27, 10 + deltaY);
 		    }
 		    deltaY += 12 * 8;
 		    i += 7;
 		}else if(palette.size() == 8){
 		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 			g.drawLine(20, 10 + deltaY, 25, 10 + deltaY);
-			g.drawString(f.format((Double)resLimits.get(i)), 27, 10 + deltaY);
+			g.drawString(f.format(resLimits.get(i)), 27, 10 + deltaY);
 		    }
 		    deltaY += 12 * 8;
 		    i += 1;
@@ -379,43 +323,41 @@ public class PostpController extends Controller{
 	    if(palette.size() == 32){
 		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 		    g.drawLine(20, 10 + deltaY, 25, 10 + deltaY);
-		    g.drawString(f.format((Double)resLimits.get(resLimits.size() - 1)), 27, 10 + deltaY);
+		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), 27, 10 + deltaY);
 		}
 	    }else if(palette.size() == 8){
 		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 		    g.drawLine(20, 10 + 384, 25, 10 + deltaY);
 		}
-		g.drawString(f.format((Double)resLimits.get(resLimits.size() - 1)), 27, 10 + deltaY);
+		g.drawString(f.format(resLimits.get(resLimits.size() - 1)), 27, 10 + deltaY);
 	    }
 
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
 		g.drawString("Value: " + this.key, 5, 35);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), 5, 55);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), 5, 75);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
 		g.drawString("Value: " + this.key, 5, 430);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), 5, 450);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), 5, 10 + 470);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 10 + 470);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
 		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 75);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
 		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 450);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 470);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 490);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 470);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 490);
 	    }
 	    g.setFont(temp);
 	}
     }
 
     private void drawScaleRight(Graphics2D g){
-	// Draw draw;
 	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
-	nf = NumberFormat.getNumberInstance();
 
 	if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
 	    if(this.scaleColorsVisualizable.isBackgroundOnOff()){
@@ -429,7 +371,7 @@ public class PostpController extends Controller{
 	    int deltaY = 25;
 	    int factor = 12;
 	    for(int i = 0;i < palette.size();i++){
-		g.setColor((Color)palette.get(i));
+		g.setColor(palette.get(i));
 		if(palette.size() == 32){
 		    g.fillRect(this.view.getDrawingArea().getWidth() - 20, deltaY, 15, factor);
 		    deltaY = deltaY + factor;
@@ -453,7 +395,7 @@ public class PostpController extends Controller{
 
 	    // drawing the values of contour range scale
 	    NumberFormat f;
-	    f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+	    f = NumberFormat.getNumberInstance(Locale.UK);
 	    f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
 	    deltaY = 25;
 
@@ -464,14 +406,14 @@ public class PostpController extends Controller{
 		if(palette.size() == 32){
 		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 			g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
-			g.drawString(f.format((Double)resLimits.get(i)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
+			g.drawString(f.format(resLimits.get(i)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
 		    }
 		    deltaY += 12 * 8;
 		    i += 7;
 		}else if(palette.size() == 8){
 		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 			g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
-			g.drawString(f.format((Double)resLimits.get(i)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
+			g.drawString(f.format(resLimits.get(i)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
 		    }
 		    deltaY += 12 * 8;
 		    i += 1;
@@ -480,42 +422,40 @@ public class PostpController extends Controller{
 	    if(palette.size() == 32){
 		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 		    g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
-		    g.drawString(f.format((Double)resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
+		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
 		}
 	    }else if(palette.size() == 8){
 		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 		    g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
-		    g.drawString(f.format((Double)resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
+		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
 		}
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
 		g.drawString("Value: " + this.key, 5, 35);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), 5, 55);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), 5, 75);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
 		g.drawString("Value: " + this.key, 5, 430);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), 5, 450);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), 5, 10 + 470);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 10 + 470);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
 		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 35);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 75);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 75);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
 		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 450);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 470);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 490);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 470);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 490);
 	    }
 	    g.setFont(temp);
 	}
     }
 
     private void drawScaleBottom(Graphics2D g){
-	// Draw draw;
 	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
-	nf = NumberFormat.getNumberInstance();
 
 	if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
 	    if(this.scaleColorsVisualizable.isBackgroundOnOff()){
@@ -530,7 +470,7 @@ public class PostpController extends Controller{
 	    int deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
 	    int factor = 15;
 	    for(int i = 0;i < palette.size();i++){
-		g.setColor((Color)palette.get(i));
+		g.setColor(palette.get(i));
 		if(palette.size() == 32){
 		    g.fillRect(deltaX, this.view.getDrawingArea().getHeight() - 40, factor, 15);
 		    deltaX += factor;
@@ -554,7 +494,7 @@ public class PostpController extends Controller{
 
 	    // drawing the values of contour range scale
 	    NumberFormat f;
-	    f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+	    f = NumberFormat.getNumberInstance(Locale.UK);
 	    f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
 	    deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
 
@@ -565,14 +505,14 @@ public class PostpController extends Controller{
 		if(palette.size() == 32){
 		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 			g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
-			g.drawString(f.format((Double)resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
+			g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
 		    }
 		    deltaX += 15 * 8;
 		    i += 7;
 		}else if(palette.size() == 8){
 		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 			g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
-			g.drawString(f.format((Double)resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
+			g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
 		    }
 		    deltaX += 15 * 8;
 		    i += 1;
@@ -581,33 +521,33 @@ public class PostpController extends Controller{
 	    if(palette.size() == 32){
 		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 		    g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
-		    g.drawString(f.format((Double)resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
+		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
 		}
 	    }else if(palette.size() == 8){
 		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 		    g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
-		    g.drawString(f.format((Double)resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
+		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
 		}
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
 		g.drawString("Value: " + this.key, 5, 35);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), 5, 55);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), 5, 75);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
 		g.drawString("Value: " + this.key, 5, 430);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), 5, 450);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), 5, 470);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 470);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
 		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 75);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
 		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 50);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 30);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 10);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 30);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 10);
 	    }
 	    g.setFont(temp);
 	}
@@ -616,7 +556,7 @@ public class PostpController extends Controller{
     private void drawScaleTop(Graphics2D g){
 	// Draw draw;
 	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
-	nf = NumberFormat.getNumberInstance();
+	//nf = NumberFormat.getNumberInstance();
 
 	if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
 	    if(this.scaleColorsVisualizable.isBackgroundOnOff()){
@@ -631,7 +571,7 @@ public class PostpController extends Controller{
 	    int deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
 	    int factor = 15;
 	    for(int i = 0;i < palette.size();i++){
-		g.setColor((Color)palette.get(i));
+		g.setColor(palette.get(i));
 		if(palette.size() == 32){
 		    g.fillRect(deltaX, 5, factor, 15);
 		    deltaX += factor;
@@ -654,7 +594,7 @@ public class PostpController extends Controller{
 
 	    // drawing the values of contour range scale
 	    NumberFormat f;
-	    f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+	    f = NumberFormat.getNumberInstance(Locale.UK);
 	    f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
 	    deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
 
@@ -665,14 +605,14 @@ public class PostpController extends Controller{
 		if(palette.size() == 32){
 		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 			g.drawLine(deltaX, 20, deltaX, 23);
-			g.drawString(f.format((Double)resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
+			g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
 		    }
 		    deltaX += 15 * 8;
 		    i += 7;
 		}else if(palette.size() == 8){
 		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 			g.drawLine(deltaX, 20, deltaX, 23);
-			g.drawString(f.format((Double)resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
+			g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
 		    }
 		    deltaX += 15 * 8;
 		    i += 1;
@@ -681,33 +621,33 @@ public class PostpController extends Controller{
 	    if(palette.size() == 32){
 		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 		    g.drawLine(deltaX, 20, deltaX, 23);
-		    g.drawString(f.format((Double)resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
+		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
 		}
 	    }else if(palette.size() == 8){
 		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
 		    g.drawLine(deltaX, 20, deltaX, 23);
-		    g.drawString(f.format((Double)resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
+		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
 		}
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
 		g.drawString("Value: " + this.key, 5, 35);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), 5, 55);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), 5, 75);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
 		g.drawString("Value: " + this.key, 5, 430);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), 5, 450);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), 5, 470);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 470);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
 		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 75);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
 	    }
 	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
 		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 50);
-		g.drawString("Min.: " + f.format((Double)resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 30);
-		g.drawString("Max.: " + f.format((Double)resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 10);
+		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 30);
+		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 10);
 	    }
 	    g.setFont(temp);
 	}
@@ -725,9 +665,9 @@ public class PostpController extends Controller{
 	    IMatrix m = new IMatrix(4, 4);
 	    m = geoTransform.getMatrix();
 	    IMatrix pt = new IMatrix(1, 4);
-	    pt.setElement(0, 0, ((Vertex)verticesList.get(i)).getCoords().x);
-	    pt.setElement(0, 1, ((Vertex)verticesList.get(i)).getCoords().y);
-	    pt.setElement(0, 2, ((Vertex)verticesList.get(i)).getCoords().z);
+	    pt.setElement(0, 0, (verticesList.get(i)).getCoords().x);
+	    pt.setElement(0, 1, (verticesList.get(i)).getCoords().y);
+	    pt.setElement(0, 2, (verticesList.get(i)).getCoords().z);
 	    pt.setElement(0, 3, 1);
 	    pt.mul(m);
 	    x += pt.getElement(0, 0);
@@ -740,123 +680,7 @@ public class PostpController extends Controller{
 	return d;
     }
 
-    public void triangulate(){
-	trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
-	NumberFormat f;
-	f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
-	f.setMaximumFractionDigits(5);
-	HalfEdgeDataStructure fem = modelFemMesh;
-	HalfEdgeDataStructure gauss = modelGaussMesh;
-	for(int i = 0;i < this.faces.size();i++){
-	    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-	    // adding the first vertex of fem mesh of this face i.
-	    Face faceFem = new Face(((Face)fem.getFacesList().get(i)).getId(), (Loop)((Face)fem.getFacesList().get(i)).getLoopList().get(0));
-	    Vertex vertexAuxFem = (Vertex)fem.getVerticesFace(faceFem).get(0);
-	    IPoint3d pfem = new IPoint3d(new Double(f.format(((Vertex)vertexAuxFem).getCoords().x)), new Double(f.format(((Vertex)vertexAuxFem).getCoords().y)), new Double(f.format(((Vertex)vertexAuxFem).getCoords().z)));
-	    Vertex vfem = new Vertex(vertexAuxFem.getId(), pfem);
-	    vfem.setValues(((Vertex)vertexAuxFem).getValues());
-	    vertices.add(vfem);
-
-	    // adding the first vertex of gauss mesh of this face i.
-	    Face faceGauss = new Face(((Face)gauss.getFacesList().get(i)).getId(), (Loop)((Face)gauss.getFacesList().get(i)).getLoopList().get(0));
-	    Vertex vertexAuxGauss = (Vertex)gauss.getVerticesFace(faceGauss).get(gauss.getVerticesFace(faceGauss).size() - 1);
-	    IPoint3d pGauss = new IPoint3d(new Double(f.format(((Vertex)vertexAuxGauss).getCoords().x)), new Double(f.format(((Vertex)vertexAuxGauss).getCoords().y)), new Double(f.format(((Vertex)vertexAuxGauss).getCoords().z)));
-	    Vertex vgauss = new Vertex(vertexAuxGauss.getId(), pGauss);
-	    vgauss.setValues(((Vertex)vertexAuxGauss).getValues());
-	    vertices.add(vgauss);
-
-	    // adding the others vertices of the fem mesh
-	    Face face = (Face)fem.getFacesList().get(i);
-	    for(int j = 1;j < fem.getVerticesFace(face).size();j++){
-		LinkedList<Vertex> aux = new LinkedList<Vertex>();
-		aux = fem.getVerticesFace(face);
-		IPoint3d p = new IPoint3d(new Double(f.format(((Vertex)aux.get(j)).getCoords().x)), new Double(f.format(((Vertex)aux.get(j)).getCoords().y)), new Double(f.format(((Vertex)aux.get(j)).getCoords().z)));
-		Vertex v = new Vertex(((Vertex)aux.get(j)).getId(), p);
-		v.setValues(((Vertex)aux.get(j)).getValues());
-		vertices.add(v);
-	    }
-
-	    // adding the others vertices of the gauss mesh
-	    face = (Face)gauss.getFacesList().get(i);
-	    for(int j = 0;j < gauss.getVerticesFace(face).size() - 1;j++){
-		LinkedList<Vertex> aux = new LinkedList<Vertex>();
-		aux = fem.getVerticesFace(face);
-		IPoint3d p = new IPoint3d(new Double(f.format(((Vertex)aux.get(j)).getCoords().x)), new Double(f.format(((Vertex)aux.get(j)).getCoords().y)), new Double(f.format(((Vertex)aux.get(j)).getCoords().z)));
-		Vertex v = new Vertex(((Vertex)aux.get(j)).getId(), p);
-		v.setValues(((Vertex)aux.get(j)).getValues());
-		vertices.add(v);
-	    }
-	    Delaunay del = new Delaunay(vertices);
-	    del.compute();
-	    trianglesHalfEdgesList.add(del.fillHalfEdge());
-	}
-    }
-
-    public void triangulateNodalPoints(){
-	trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
-	NumberFormat f;
-	f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
-	f.setMaximumFractionDigits(5);
-	HalfEdgeDataStructure fem = modelFemMesh;
-	for(int i = 0;i < this.faces.size();i++){
-	    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-	    // adding the first vertex of fem mesh of this face i.
-	    Face faceFem = new Face(((Face)fem.getFacesList().get(i)).getId(), (Loop)((Face)fem.getFacesList().get(i)).getLoopList().get(0));
-	    Vertex vertexAuxFem = (Vertex)fem.getVerticesFace(faceFem).get(fem.getVerticesFace(faceFem).size() - 1);
-	    IPoint3d pfem = new IPoint3d(new Double(f.format(((Vertex)vertexAuxFem).getCoords().x)), new Double(f.format(((Vertex)vertexAuxFem).getCoords().y)), new Double(f.format(((Vertex)vertexAuxFem).getCoords().z)));
-	    Vertex vfem = new Vertex(vertexAuxFem.getId(), pfem);
-	    vfem.setValues(((Vertex)vertexAuxFem).getValues());
-	    vertices.add(vfem);
-
-	    // adding the others vertices of the fem mesh
-	    Face face = (Face)fem.getFacesList().get(i);
-	    for(int j = 0;j < fem.getVerticesFace(face).size() - 1;j++){
-		LinkedList<Vertex> aux = new LinkedList<Vertex>();
-		aux = fem.getVerticesFace(face);
-		IPoint3d p = new IPoint3d(new Double(f.format(((Vertex)aux.get(j)).getCoords().x)), new Double(f.format(((Vertex)aux.get(j)).getCoords().y)), new Double(f.format(((Vertex)aux.get(j)).getCoords().z)));
-		Vertex v = new Vertex(((Vertex)aux.get(j)).getId(), p);
-		v.setValues(((Vertex)aux.get(j)).getValues());
-		vertices.add(v);
-	    }
-	    Delaunay del = new Delaunay(vertices);
-	    del.compute();
-	    trianglesHalfEdgesList.add(del.fillHalfEdge());
-	}
-    }
-
-    public void triangulateGaussPoints(){
-	trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
-	NumberFormat f;
-	f = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
-	f.setMaximumFractionDigits(5);
-	HalfEdgeDataStructure fem = modelFemMesh;
-	HalfEdgeDataStructure gauss = modelGaussMesh;
-	for(int i = 0;i < this.faces.size();i++){
-	    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-	    // adding the first vertex of gauss mesh of this face i.
-	    Face faceGauss = new Face(((Face)gauss.getFacesList().get(i)).getId(), (Loop)((Face)gauss.getFacesList().get(i)).getLoopList().get(0));
-	    Vertex vertexAuxGauss = (Vertex)gauss.getVerticesFace(faceGauss).get(gauss.getVerticesFace(faceGauss).size() - 1);
-	    IPoint3d pGauss = new IPoint3d(new Double(f.format(((Vertex)vertexAuxGauss).getCoords().x)), new Double(f.format(((Vertex)vertexAuxGauss).getCoords().y)), new Double(f.format(((Vertex)vertexAuxGauss).getCoords().z)));
-	    Vertex vgauss = new Vertex(vertexAuxGauss.getId(), pGauss);
-	    vgauss.setValues(((Vertex)vertexAuxGauss).getValues());
-	    vertices.add(vgauss);
-
-	    // adding the others vertices of the gauss mesh
-	    Face face = (Face)gauss.getFacesList().get(i);
-	    for(int j = 0;j < gauss.getVerticesFace(face).size() - 1;j++){
-		LinkedList<Vertex> aux = new LinkedList<Vertex>();
-		aux = fem.getVerticesFace(face);
-		IPoint3d p = new IPoint3d(new Double(f.format(((Vertex)aux.get(j)).getCoords().x)), new Double(f.format(((Vertex)aux.get(j)).getCoords().y)), new Double(f.format(((Vertex)aux.get(j)).getCoords().z)));
-		Vertex v = new Vertex(((Vertex)aux.get(j)).getId(), p);
-		v.setValues(((Vertex)aux.get(j)).getValues());
-		vertices.add(v);
-	    }
-	    Delaunay del = new Delaunay(vertices);
-	    del.compute();
-	    trianglesHalfEdgesList.add(del.fillHalfEdge());
-	}
-    }
-
+    @Override
     public void add(Object obj){
 
     }
@@ -865,13 +689,16 @@ public class PostpController extends Controller{
 	return false;
     }
 
+    @Override
     public void remove(Object obj){
     }
 
+    @Override
     public List<ArrayList<Object>> removeSelection(){
 	return null;
     }
 
+    @Override
     public void removeAll(){
     }
 
@@ -883,57 +710,39 @@ public class PostpController extends Controller{
 	return false;
     }
 
+    @Override
     public boolean contains(IPoint3d po){
 	return false;
     }
 
+    @Override
     public Point pick(Point p){
 	return p;
     }
 
+    @Override
     public void select(Point p){
-	Draw draw;
-	int index;
-
 	Iterator<Composable> it = this.composers.iterator();
 	while(it.hasNext()) {
 	    it.next().select(p);
 	}
-
-	if(((PostpViewState)view.getViewState()).isGaussSelected()){
-	    ListIterator<Draw> gvtx = gaussVertexDraw.listIterator();
-	    while(gvtx.hasNext()){
-		draw = gvtx.next();
-		if(draw.contains(p)){
-		    if(draw.isSelected()){
-			draw.setSelected(false);
-			index = selections.indexOf(draw.getRepresents());
-			selections.remove(index);
-			return;
-		    }else{
-			draw.setSelected(true);
-			selections.add(draw.getRepresents());
-			return;
-		    }
-		}
-	    }
-	    this.view.getDrawingArea().repaint();
-	}
     }
 
+    @Override
     public void selectAll(){
     }
 
+    @Override
     public void unSelectAll(){
     }
 
+    @Override
     public ArrayList<Object> getSelection(){
 	return selections;
     }
 
+    @Override
     public synchronized void compose(){
-	//meshState = ((PostpViewState)((PostpView)this.view).getViewState()).getMeshStateViewState();
-	degenerationVisualizable = ((PostpViewState)((PostpView)this.view).getViewState()).getDegenerationVisualizable();
 
 	Iterator<Composable> it = composers.iterator();
 	while(it.hasNext()){
@@ -942,72 +751,9 @@ public class PostpController extends Controller{
 		composable.compose();
 	    }
 	}
-
-	if(degenerationVisualizable.isOn()){
-	    composeGaussDraw();
-	}
-
     }
 
-    private synchronized void composeGaussDraw(){
-	gaussVertexDraw = new ArrayList<Draw>();
-	IMatrix m = geoTransform.getMatrix();
-	// Creating the Gauss vertices draws
-	for(int i = 0;i < this.gaussVertex.size();i++){
-	    double x = ((Vertex)this.gaussVertex.get(i)).getCoords().x;
-	    double y = ((Vertex)this.gaussVertex.get(i)).getCoords().y;
-	    double z = ((Vertex)this.gaussVertex.get(i)).getCoords().z;
-	    IMatrix pt = new IMatrix(1, 4);
-	    pt.setElement(0, 0, x);
-	    pt.setElement(0, 1, y);
-	    pt.setElement(0, 2, z);
-	    pt.setElement(0, 3, 1);
-	    pt.mul(m);
-
-	    MarkDraw gaussMark = new MarkDraw(((PostpView)this.view).getDrawingArea().getViewPoint(pt.getElement(0, 0), pt.getElement(0, 1)), "TIMES", 7, (byte)1, (byte)degenerationVisualizable.getMarkType(), this.gaussVertex.get(i));
-	    gaussMark.setRepresents(this.gaussVertex.get(i));
-	    gaussVertexDraw.add(gaussMark);
-	}
-    }
-
-//  private synchronized void computeDeformedHalfEdge(){
-//  // modelFemMeshState = this.modelFemMesh;
-//  LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-
-//  for(int i = 0;i < this.vertices.size();i++){
-//  Vertex v = (Vertex)this.vertices.get(i);
-
-//  if(((Double)(((Vertex)this.vertices.get(i))).getValue((String)meshState.getXKey())) == null){
-//  (((Vertex)this.vertices.get(i))).setValue((String)meshState.getXKey(), new Double(0));
-//  }
-//  if(((Double)(((Vertex)this.vertices.get(i))).getValue((String)meshState.getYKey())) == null){
-//  (((Vertex)this.vertices.get(i))).setValue((String)meshState.getYKey(), new Double(0));
-//  }
-//  if(((Double)(((Vertex)this.vertices.get(i))).getValue((String)meshState.getZKey())) == null){
-//  (((Vertex)this.vertices.get(i))).setValue((String)meshState.getZKey(), new Double(0));
-//  }
-
-//  double x = ((Vertex)this.vertices.get(i)).getCoords().x + ((Double)((Vertex)this.vertices.get(i)).getValue((String)meshState.getXKey())).doubleValue() * meshState.getXScale();
-//  double y = ((Vertex)this.vertices.get(i)).getCoords().y + ((Double)((Vertex)this.vertices.get(i)).getValue((String)meshState.getYKey())).doubleValue() * meshState.getYScale();
-//  double z = ((Vertex)this.vertices.get(i)).getCoords().z + ((Double)((Vertex)this.vertices.get(i)).getValue((String)meshState.getZKey())).doubleValue() * meshState.getZScale();
-
-//  IPoint3d p = new IPoint3d(x, y, z);
-
-//  Vertex newVertex = new Vertex(v.getId(), p);
-
-//  for(int j = 0;j < v.getKeys().size();j++){
-//  String key = (String)v.getKeys().get(j);
-//  newVertex.setValue(key, v.getValue(key));
-//  }
-//  vertices.add(newVertex);
-//  }
-
-//  modelFemMeshState.setVerticesList(vertices);
-//  modelFemMeshState.setFacesList(this.faces);
-//  modelFemMeshState.setEdgesList(this.edges);
-//  modelFemMeshState.initModel("");
-//  }
-
+    @Override
     public Object get(Point2D po){
 	return null;
     }
@@ -1026,20 +772,13 @@ public class PostpController extends Controller{
      * @return true if there is any selected draw in the list.
      * @return false if there is no selected draw in the list.
      */
+    @Override
     public boolean isSelected(){
 	Draw draw;
 
 	ListIterator<Draw> vtx = vertexDraw.listIterator();
 	while(vtx.hasNext()){
-	    draw = (MarkDraw)vtx.next();
-	    if(draw.isSelected()){
-		return true;
-	    }
-	}
-
-	ListIterator<Draw> gvtx = gaussVertexDraw.listIterator();
-	while(gvtx.hasNext()){
-	    draw = (MarkDraw)gvtx.next();
+	    draw = vtx.next();
 	    if(draw.isSelected()){
 		return true;
 	    }
@@ -1047,7 +786,7 @@ public class PostpController extends Controller{
 
 	ListIterator<Draw> vtxD = deformedVertexDraw.listIterator();
 	while(vtxD.hasNext()){
-	    draw = (MarkDraw)vtxD.next();
+	    draw = vtxD.next();
 	    if(draw.isSelected()){
 		return true;
 	    }
@@ -1057,6 +796,7 @@ public class PostpController extends Controller{
 
     }
 
+    @Override
     public synchronized void fit(){
 	Rectangle2D.Double limits = findMinMax();
 	limits.x = limits.x - 0.15 * limits.getWidth();
@@ -1072,20 +812,21 @@ public class PostpController extends Controller{
      * 
      * @return limits the draw's limits
      */
+    @Override
     protected synchronized Rectangle2D.Double findMinMax(){
 	IMatrix m = new IMatrix(4, 4);
 	m = geoTransform.getMatrix();
 	IMatrix pt = new IMatrix(1, 4);
 
-	double xMin = ((IPoint3d)((Vertex)this.vertices.get(0)).getCoords()).x;
-	double yMin = ((IPoint3d)((Vertex)this.vertices.get(0)).getCoords()).y;
-	double xMax = ((IPoint3d)((Vertex)this.vertices.get(0)).getCoords()).x;
-	double yMax = ((IPoint3d)((Vertex)this.vertices.get(0)).getCoords()).y;
+	double xMin = ((this.vertices.get(0)).getCoords()).x;
+	double yMin = ((this.vertices.get(0)).getCoords()).y;
+	double xMax = ((this.vertices.get(0)).getCoords()).x;
+	double yMax = ((this.vertices.get(0)).getCoords()).y;
 
 	for(int i = 0;i < this.vertices.size();i++){
-	    pt.setElement(0, 0, ((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).x);
-	    pt.setElement(0, 1, ((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).y);
-	    pt.setElement(0, 2, ((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).z);
+	    pt.setElement(0, 0, ((this.vertices.get(i)).getCoords()).x);
+	    pt.setElement(0, 1, ((this.vertices.get(i)).getCoords()).y);
+	    pt.setElement(0, 2, ((this.vertices.get(i)).getCoords()).z);
 	    pt.setElement(0, 3, 1);
 	    pt.mul(m);
 
@@ -1117,244 +858,11 @@ public class PostpController extends Controller{
     }
 
     public synchronized HalfEdgeDataStructure getModelGaussMesh(){
-	return modelGaussMesh;
+	return modelDegenerationMesh;
     }
 
     public synchronized void setModelGaussMesh(HalfEdgeDataStructure modelGaussMesh){
-	this.modelGaussMesh = modelGaussMesh;
-    }
-
-    private double findMaxGaussValue(){
-	double vMax = 0;
-	if(((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValues().containsKey(key)){
-	    vMax = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValue(key);
-	}else{
-	    vMax = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(1)).getValue(key);
-	}
-	for(int i = 0;i < this.modelGaussMesh.getVerticesList().size();i++){
-	    if(((Vertex)this.modelGaussMesh.getVerticesList().get(i)).getValues().containsKey(key)){
-		if(vMax < (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(i)).getValue(key)){
-		    vMax = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(i)).getValue(key);
-		}
-	    }
-	}
-	return vMax;
-    }
-
-    private double findMinGaussValue(){
-	double vMin = 0;
-	if(((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValues().containsKey(key)){
-	    vMin = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValue(key);
-	}else{
-	    vMin = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(1)).getValue(key);
-	}
-	for(int i = 0;i < this.modelGaussMesh.getVerticesList().size();i++){
-	    if(((Vertex)this.modelGaussMesh.getVerticesList().get(i)).valuesContainsKey(key)){
-		double aux = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(i)).getValue(key);
-		if(vMin > aux){
-		    vMin = aux;
-		}
-	    }
-	}
-	return vMin;
-    }
-
-    private double findMaxDiscontinuosValue(){
-	double vMax = 0;
-	for(int i = 0;i < this.modelFemMesh.getFacesList().size();i++){
-	    Face face = this.modelFemMesh.getFacesList().get(i);
-	    for(int j = 0;j < ((ArrayList<?>)face.getValue(key)).size();j++){
-		double value = (Double)((ArrayList<?>)face.getValue(key)).get(j);
-		if(vMax < value){
-		    vMax = value;
-		}
-	    }
-	}
-
-	return vMax;
-    }
-
-    private double findMinDiscontinuosValue(){
-	double vMin = 0;
-	for(int i = 0;i < this.modelFemMesh.getFacesList().size();i++){
-	    Face face = this.modelFemMesh.getFacesList().get(i);
-	    for(int j = 0;j < ((ArrayList<?>)face.getValue(key)).size();j++){
-		double value = (Double)((ArrayList<?>)face.getValue(key)).get(j);
-		if(vMin > value){
-		    vMin = value;
-		}
-	    }
-	}
-	return vMin;
-    }
-
-    private double findMaxValue(){
-	double vMax = 0;
-	if(((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValues().containsKey(key)){
-	    vMax = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValue(key);
-	}else{
-	    vMax = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(1)).getValue(key);
-	}
-	for(int i = 0;i < this.modelGaussMesh.getVerticesList().size();i++){
-	    if(((Vertex)this.modelGaussMesh.getVerticesList().get(i)).getValues().containsKey(key)){
-		if(vMax < (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(i)).getValue(key)){
-		    vMax = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(i)).getValue(key);
-		}
-	    }
-	}
-
-	for(int i = 0;i < this.modelFemMesh.getVerticesList().size();i++){
-	    if(((Vertex)this.modelFemMesh.getVerticesList().get(i)).getValues().containsKey(key)){
-		if(vMax < (Double)((Vertex)this.modelFemMesh.getVerticesList().get(i)).getValue(key)){
-		    vMax = (Double)((Vertex)this.modelFemMesh.getVerticesList().get(i)).getValue(key);
-		}
-	    }
-	}
-
-	return vMax;
-    }
-
-    private double findMinValue(){
-	double vMin = 0;
-	if(((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValues().containsKey(key)){
-	    vMin = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(0)).getValue(key);
-	}else{
-	    vMin = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(1)).getValue(key);
-	}
-	for(int i = 0;i < this.modelGaussMesh.getVerticesList().size();i++){
-	    if(((Vertex)this.modelGaussMesh.getVerticesList().get(i)).valuesContainsKey(key)){
-		double aux = (Double)((Vertex)this.modelGaussMesh.getVerticesList().get(i)).getValue(key);
-		if(vMin > aux){
-		    vMin = aux;
-		}
-	    }
-	}
-
-	for(int i = 0;i < this.modelFemMesh.getVerticesList().size();i++){
-	    if(((Vertex)this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)){
-		double aux = (Double)((Vertex)this.modelFemMesh.getVerticesList().get(i)).getValue(key);
-		if(vMin > aux){
-		    vMin = aux;
-		}
-	    }
-	}
-
-	return vMin;
-    }
-
-    private void contourGaussDraw(Graphics2D g){
-	resLimits = new LinkedList<Double>();
-	// creating a polygon list
-	this.triangulateGaussPoints();
-	LinkedList<Face> facesTriangle = new LinkedList<Face>();
-
-	double min = this.findMinGaussValue();
-	double max = this.findMaxGaussValue();
-	for(int i = 0;i < this.trianglesHalfEdgesList.size();i++){
-	    HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)trianglesHalfEdgesList.get(i);
-	    facesTriangle = triangulation.getFacesList();
-	    for(int k = 0;k < facesTriangle.size();k++){
-		Face t = (Face)facesTriangle.get(k);
-		Loop loop = (Loop)t.getLoopList().get(0);
-		ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
-		ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min);
-		resLimits = calc.getRespLimits();
-		for(int j = 0;j < loop.getHalfEdgeList().size();j++){
-		    HalfEdge he = (HalfEdge)loop.getHalfEdgeList().get(j);
-		    calc.addVertex(he.getVertex().getCoords(), (Double)he.getVertex().getValue(key));
-		}
-		calc.end();
-		polygonsList = new LinkedList<Contour>();
-		polygonsList = calc.getContoursMap();
-		drawPlotContours(g);
-	    }
-	}
-    }
-
-    private void contourElementsDraw(Graphics2D g){
-	resLimits = new LinkedList<Double>();
-	// creating a polygon list
-	this.triangulate();
-	LinkedList<Face> facesTriangle = new LinkedList<Face>();
-
-	double min = this.findMinValue();
-	double max = this.findMaxValue();
-	for(int i = 0;i < this.trianglesHalfEdgesList.size();i++){
-	    HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)trianglesHalfEdgesList.get(i);
-	    facesTriangle = triangulation.getFacesList();
-	    for(int k = 0;k < facesTriangle.size();k++){
-		Face t = (Face)facesTriangle.get(k);
-		Loop loop = (Loop)t.getLoopList().get(0);
-		ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
-		ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min);
-		resLimits = calc.getRespLimits();
-		for(int j = 0;j < loop.getHalfEdgeList().size();j++){
-		    HalfEdge he = (HalfEdge)loop.getHalfEdgeList().get(j);
-		    calc.addVertex(he.getVertex().getCoords(), (Double)he.getVertex().getValue(key));
-		}
-		calc.end();
-		polygonsList = new LinkedList<Contour>();
-		polygonsList = calc.getContoursMap();
-		drawPlotContours(g);
-	    }
-	}
-    }
-
-    private void contourElementsDiscontinuosDraw(Graphics2D g){
-	LinkedList<Face> polygons = new LinkedList<Face>();
-	HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)modelFemMesh;
-	polygons = triangulation.getFacesList();
-
-	double min = this.findMinDiscontinuosValue();
-	double max = this.findMaxDiscontinuosValue();
-
-	for(int k = 0;k < polygons.size();k++){
-	    Face t = (Face)polygons.get(k);
-	    Loop loop = (Loop)t.getLoopList().get(0);
-	    ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
-	    ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min);
-	    resLimits = calc.getRespLimits();
-	    for(int j = 0;j < loop.getHalfEdgeList().size();j++){
-		HalfEdge he = (HalfEdge)loop.getHalfEdgeList().get(j);
-		calc.addVertex(he.getVertex().getCoords(), (Double)((ArrayList<?>)t.getValue(key)).get(j));
-	    }
-	    calc.end();
-	    this.polygonsList = new LinkedList<Contour>();
-	    this.polygonsList = calc.getContoursMap();
-	    drawPlotContours(g);
-	}
-    }
-
-    private synchronized void drawPlotContours(Graphics2D g){
-	IMatrix m = geoTransform.getMatrix();
-	// for(int k = 0;k < this.contours.size();k++){
-	//     this.polygonsList = new LinkedList<Contour>();
-	//     this.polygonsList = this.contours.get(k);
-	for(int j = 0;j < this.polygonsList.size() - 2;j++){
-	    int[] ax = new int[((Contour)this.polygonsList.get(j)).getContoursVertices().size()];
-	    int[] ay = new int[((Contour)this.polygonsList.get(j)).getContoursVertices().size()];
-	    for(int i = 0;i < ((Contour)this.polygonsList.get(j)).getContoursVertices().size();i++){
-		IMatrix pt = new IMatrix(1, 4);
-		IMatrix ptL = new IMatrix(1, 4);
-		pt.setElement(0, 0, ((IPoint3d)((Contour)this.polygonsList.get(j)).getContoursVertices().get(i)).x);
-		pt.setElement(0, 1, ((IPoint3d)((Contour)this.polygonsList.get(j)).getContoursVertices().get(i)).y);
-		pt.setElement(0, 2, ((IPoint3d)((Contour)this.polygonsList.get(j)).getContoursVertices().get(i)).z);
-		pt.setElement(0, 3, 1);
-		pt.mul(m);
-		ptL = pt;
-		ax[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
-		ay[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
-	    }
-	    Polygon s = new Polygon(ax, ay, ((Contour)this.polygonsList.get(j)).getContoursVertices().size());
-	    Color color = ((Color)this.scaleColorsVisualizable.getColorsPalette().get(j));
-	    g.setColor(color);
-	    g.setStroke(new BasicStroke((float)((PostpViewState)this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	    if(!this.scaleColorsVisualizable.isTransparent()){
-		g.draw(s);
-	    }
-	    g.fill(s);
-	}
-	//   }
+	this.modelDegenerationMesh = modelGaussMesh;
     }
 
     private synchronized void drawGlobalAxis(Graphics2D g){
@@ -1377,219 +885,23 @@ public class PostpController extends Controller{
     }
 
     private synchronized void drawLocalAxis(Graphics2D g){
-	IMatrix m = geoTransform.getMatrix();
-
-	IPoint3d vb = barycenter.getCoords();
-	// IPoint3d v = this.vertices.get(0).getCoords();
-
-//	IPoint3d aux = new IPoint3d(v.x, v.y,v.z);
-	IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-	Point auxView = view.getDrawingArea().getViewPoint(aux.x, aux.y);
-	Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-	IPoint3d aux2 = new IPoint3d(view.getDrawingArea().getWorldPoint(auxView2));
-	double delta = aux2.distance(aux);
-
-	ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-	ArrayList<Point> viewPoints = new ArrayList<Point>(6);
-
-	// Drawing Local X axis
-	IPoint3d p0 = new IPoint3d(vb.x, vb.y, vb.z);
-	points.add(p0);
-	IPoint3d p1 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y - delta / 10, vb.z);
-	points.add(p1);
-	IPoint3d p2 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y + delta / 10, vb.z);
-	points.add(p2);
-	IPoint3d p3 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y, vb.z - delta / 10);
-	points.add(p3);
-	IPoint3d p4 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y, vb.z + delta / 10);
-	points.add(p4);
-	IPoint3d p5 = new IPoint3d(vb.x + 2 * delta, vb.y, vb.z);
-	points.add(p5);
-
-	Iterator<IPoint3d> it = points.iterator();
-	while(it.hasNext()){
-	    IPoint3d p3d = it.next();
-	    IMatrix pt = new IMatrix(1, 4);
-	    pt.setElement(0, 0, p3d.x);
-	    pt.setElement(0, 1, p3d.y);
-	    pt.setElement(0, 2, p3d.z);
-	    pt.setElement(0, 3, 1);
-	    pt.mul(m);
-	    double x = pt.getElement(0, 0);
-	    double y = pt.getElement(0, 1);
-	    // double z = pt.getElement(0,2);
-	    Point pd = new Point(view.getDrawingArea().getViewPoint(x, y));
-	    viewPoints.add(pd);
-	}
-	g.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	g.setColor(new Color(0, 0, 255));
-	g.drawLine(viewPoints.get(0).x, viewPoints.get(0).y, viewPoints.get(5).x, viewPoints.get(5).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(4).x, viewPoints.get(4).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(3).x, viewPoints.get(3).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(2).x, viewPoints.get(2).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(1).x, viewPoints.get(1).y);
-
-	// Drawing local Y Axis
-	points.clear();
-	viewPoints.clear();
-	p0 = new IPoint3d(vb.x, vb.y, vb.z);
-	points.add(p0);
-	p1 = new IPoint3d(vb.x - delta / 10, vb.y + 2 * delta - delta / 3, vb.z);
-	points.add(p1);
-	p2 = new IPoint3d(vb.x + delta / 10, vb.y + 2 * delta - delta / 3, vb.z);
-	points.add(p2);
-	p3 = new IPoint3d(vb.x, vb.y + 2 * delta - delta / 3, vb.z - delta / 10);
-	points.add(p3);
-	p4 = new IPoint3d(vb.x, vb.y + 2 * delta - delta / 3, vb.z + delta / 10);
-	points.add(p4);
-	p5 = new IPoint3d(vb.x, vb.y + 2 * delta, vb.z);
-	points.add(p5);
-
-	it = points.iterator();
-	while(it.hasNext()){
-	    IPoint3d p3d = it.next();
-	    IMatrix pt = new IMatrix(1, 4);
-	    pt.setElement(0, 0, p3d.x);
-	    pt.setElement(0, 1, p3d.y);
-	    pt.setElement(0, 2, p3d.z);
-	    pt.setElement(0, 3, 1);
-	    pt.mul(m);
-	    double x = pt.getElement(0, 0);
-	    double y = pt.getElement(0, 1);
-	    // double z = pt.getElement(0,2);
-	    Point pd = new Point(view.getDrawingArea().getViewPoint(x, y));
-	    viewPoints.add(pd);
-	}
-	g.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	g.setColor(new Color(255, 0, 0));
-	g.drawLine(viewPoints.get(0).x, viewPoints.get(0).y, viewPoints.get(5).x, viewPoints.get(5).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(4).x, viewPoints.get(4).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(3).x, viewPoints.get(3).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(2).x, viewPoints.get(2).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(1).x, viewPoints.get(1).y);
-
-	// Drawing Local z axis
-	points.clear();
-	viewPoints.clear();
-	p0 = new IPoint3d(vb.x, vb.y, vb.z);
-	points.add(p0);
-	p1 = new IPoint3d(vb.x - delta / 10, vb.y, vb.z + 2 * delta - delta / 3);
-	points.add(p1);
-	p2 = new IPoint3d(vb.x + delta / 10, vb.y, vb.z + 2 * delta - delta / 3);
-	points.add(p2);
-	p3 = new IPoint3d(vb.x, vb.y + delta / 10, vb.z + 2 * delta - delta / 3);
-	points.add(p3);
-	p4 = new IPoint3d(vb.x, vb.y - delta / 10, vb.z + 2 * delta - delta / 3);
-	points.add(p4);
-	p5 = new IPoint3d(vb.x, vb.y, vb.z + 2 * delta);
-	points.add(p5);
-
-	it = points.iterator();
-	while(it.hasNext()){
-	    IPoint3d p3d = it.next();
-	    IMatrix pt = new IMatrix(1, 4);
-	    pt.setElement(0, 0, p3d.x);
-	    pt.setElement(0, 1, p3d.y);
-	    pt.setElement(0, 2, p3d.z);
-	    pt.setElement(0, 3, 1);
-	    pt.mul(m);
-	    double x = pt.getElement(0, 0);
-	    double y = pt.getElement(0, 1);
-	    // double z = pt.getElement(0,2);
-	    Point pd = new Point(view.getDrawingArea().getViewPoint(x, y));
-	    viewPoints.add(pd);
-	}
-	g.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	g.setColor(new Color(0, 255, 0));
-	g.drawLine(viewPoints.get(0).x, viewPoints.get(0).y, viewPoints.get(5).x, viewPoints.get(5).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(4).x, viewPoints.get(4).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(3).x, viewPoints.get(3).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(2).x, viewPoints.get(2).y);
-	g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(1).x, viewPoints.get(1).y);
+        IPoint3d vb = barycenter.getCoords();
+        AxisDrawLocal axisDrawLocal = new AxisDrawLocal(vb,this.view,vb);
+        axisDrawLocal.draw(g);
     }
 
-    private synchronized void drawTriangulation(Graphics2D g){
-	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
-	nf = NumberFormat.getNumberInstance();
-	// IMatrix m = geoTransform.getMatrix();
-	LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-	// Drawing the faces
-	ArrayList<IPoint3d> facePoints = new ArrayList<IPoint3d>();
-	int cont = 0;
-	for(int i = 0;i < trianglesHalfEdgesList.size();i++){
-	    HalfEdgeDataStructure triangulation = (HalfEdgeDataStructure)trianglesHalfEdgesList.get(i);
-	    this.tfaces = triangulation.getFacesList();
-	    for(int k = 0;k < this.tfaces.size();k++){
-		verticesList = new LinkedList<Vertex>();
-		verticesList = triangulation.getVerticesFace((Face)this.tfaces.get(k));
-		facePoints = new ArrayList<IPoint3d>();
-		for(int j = 0;j < verticesList.size();j++){
-		    facePoints.add(verticesList.get(j).getCoords());
-		}
-		FaceDraw face = new FaceDraw(facePoints,this.view, tfaces.get(k));
-		face.setFillType((byte)1);
-		face.setFillOn(false);
-		face.setBoundaryOn(true);
-		g.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		face.draw(g);
-		cont++;
-		if(cont == 36){
-		    cont = 0;
-		}
-	    }
-	}
-    }
-
-    private synchronized void drawGaussMeshVertex(Graphics2D g){
-	nf = NumberFormat.getNumberInstance();
-	// Drawing the gaussMarks
-	g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	g.setColor(Color.CYAN);
-	for(int i = 0;i < this.gaussVertex.size();i++){
-	    MarkDraw gaussMark = ((MarkDraw)gaussVertexDraw.get(i));
-	    gaussMark.setMarkColor(Color.CYAN);
-	    gaussMark.setType(MarkDraw.TIMES);
-
-	    if(degenerationVisualizable.isLabelOn() & !degenerationVisualizable.isCoordsOn()){
-		gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
-		String lb = ((Vertex)this.vertices.get(i)).getId();
-		gaussMark.setLabelOn(true);
-		gaussMark.setLabel(lb);
-		gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
-		gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
-		gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
-	    }
-	    if(!degenerationVisualizable.isLabelOn() & degenerationVisualizable.isCoordsOn()){
-		gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
-		String lb = ("(" + nf.format(((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).x) + ";" + nf.format(((IPoint3d)((Vertex)this.gaussVertex.get(i)).getCoords()).y) + ")");
-		gaussMark.setLabelOn(true);
-		gaussMark.setLabel(lb);
-		gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
-		gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
-		gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
-	    }
-	    if(degenerationVisualizable.isLabelOn() & degenerationVisualizable.isCoordsOn()){
-		gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
-		String lb = ((Vertex)this.gaussVertex.get(i)).getId() + " - " + "(" + nf.format(((IPoint3d)((Vertex)this.gaussVertex.get(i)).getCoords()).x) + ";" + nf.format(((IPoint3d)((Vertex)this.gaussVertex.get(i)).getCoords()).y) + ")";
-		gaussMark.setLabelOn(true);
-		gaussMark.setLabel(lb);
-		gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
-		gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
-		gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
-	    }
-	    gaussMark.draw(g);
-	}
-    }
-
+    @Override
     public Vertex getBarycenter(){
 	return barycenter;
     }
 
+    @Override
     public Vertex computeBarycenter(){
-	this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)this.vertices);
+	this.barycenter = ComputationalGeometry.barycentre(this.vertices);
 	return this.barycenter;
     }
 
+    @Override
     public void setBarycenter(Vertex baricenter){
 	this.barycenter = baricenter;
     }
@@ -1602,14 +914,17 @@ public class PostpController extends Controller{
 	this.intFrame = intFrame;
     }
 
+    @Override
     public void clearComposers(){
 	this.composers.clear();
     }
 
+    @Override
     public void addComposer(Composable c){
 	this.composers.add(c);
     }
 
+    @Override
     public void removeComposer(String label){
 	Iterator<Composable> it = this.composers.iterator();
 	while(it.hasNext()){
@@ -1629,82 +944,77 @@ public class PostpController extends Controller{
 	this.resLimits = resLimits;
     }
 
-//  public HalfEdgeDataStructure getModelFemMeshState(){
-//  return modelFemMeshState;
-//}
-
-//public void setModelFemMeshState(HalfEdgeDataStructure modelFemMeshState){
-//  this.modelFemMeshState = modelFemMeshState;
-//  }
-
-
     public RestraintsComposer getRestraintsComposer(){
 	return restraintsComposer;
     }
-
 
     public void setRestraintsComposer(RestraintsComposer restraintsComposer){
 	this.restraintsComposer = restraintsComposer;
     }
 
-
     public ContoursNodalResultsComposer getContoursNodalResultsComposer(){
 	return contoursNodalResultsComposer;
     }
-
 
     public void setContoursNodalResultsComposer(ContoursNodalResultsComposer contoursNodalResultsComposer){
 	this.contoursNodalResultsComposer = contoursNodalResultsComposer;
     }
 
-
     public NodalLoadsComposer getNodalLoadsComposer(){
 	return nodalLoadsComposer;
     }
-
 
     public void setNodalLoadsComposer(NodalLoadsComposer nodalLoadsComposer){
 	this.nodalLoadsComposer = nodalLoadsComposer;
     }
 
-
     public VerticesComposer getVerticesComposer(){
 	return verticesComposer;
     }
-
 
     public void setVerticesComposer(VerticesComposer verticesComposer){
 	this.verticesComposer = verticesComposer;
     }
 
-
     public ModalAnalysisComposer getModalAnalysisComposer(){
 	return modalAnalysisComposer;
     }
-
 
     public void setModalAnalysisComposer(ModalAnalysisComposer modalAnalysisComposer){
 	this.modalAnalysisComposer = modalAnalysisComposer;
     }
 
-
     public FacesComposer getFacesComposer(){
 	return facesComposer;
     }
-
 
     public void setFacesComposer(FacesComposer facesComposer){
 	this.facesComposer = facesComposer;
     }
 
-
     public EdgesComposer getEdgesComposer(){
 	return edgesComposer;
     }
 
-
     public void setEdgesComposer(EdgesComposer edgesComposer){
 	this.edgesComposer = edgesComposer;
+    }
+
+    public DegenerationComposer getDegenerationComposer() {
+        return degenerationComposer;
+    }
+
+    public void setDegenerationComposer(DegenerationComposer degenerationComposer) {
+        this.degenerationComposer = degenerationComposer;
+    }
+
+    public ContoursElementResultsComposer getContoursElementResultsComposer() {
+        return contoursElementResultsComposer;
+    }
+
+    public void setContoursElementResultsComposer(
+            ContoursElementResultsComposer contoursElementResultsComposer) {
+        this.contoursElementResultsComposer = contoursElementResultsComposer;
     }
 
 }// end of the controller class

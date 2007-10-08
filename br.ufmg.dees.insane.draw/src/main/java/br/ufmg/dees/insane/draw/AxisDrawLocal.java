@@ -24,199 +24,188 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  *
  */
- 
+
 package br.ufmg.dees.insane.draw;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.geom.AffineTransform;
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Vector;
+
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since June 2004
  */
 public class AxisDrawLocal extends Draw {
-    
+
     private String label1 = "";
-	private String label2 = "";
-	private String label3 = "";
-	private double position = 0;
-    
-//*****************************************************************************
-	
-	public AxisDrawLocal() {
-		this(new Point(0, 0));
-	}
-	
-//*****************************************************************************
-	
-	public AxisDrawLocal(Point loc) {
-		this(loc, 0);
-	}
-	
-//*****************************************************************************
-	
-	public AxisDrawLocal(Point loc, double theta) {
-		this(loc, theta, " ", " ");
-	}
-	
-//*****************************************************************************
-	
-	public AxisDrawLocal(Point loc, double theta, String label1, String label2) {
-		this(loc, theta, label1, label2, null);
-	}
-	
-//*****************************************************************************
-	
-	public AxisDrawLocal(Point loc, double theta, String label1, String label2, Object represents) {
-		this.setLocation(loc);
-		this.setAngle(theta);
-		this.setLabel1(label1);
-		this.setLabel2(label2);
-		this.setRepresents(represents);
-		this.setSize(new Dimension(18, 4));
-	}
-	
-//*****************************************************************************
-	
+    private String label2 = "";
+    private String label3 = "";
+    private final IPoint3d vo;
+
+
+    public AxisDrawLocal(IPoint3d vo, IView view, Object represents) {
+        this.vo = vo;
+        this.setView(view);
+        this.setRepresents(represents);
+    }
+
+
     public void setLabel1(String label) {
         this.label1 = label;
     }
-    
-//*****************************************************************************
-	
+
     public String getLabel1() {
         return label1;
     }
-	
-//*****************************************************************************
-	
+
     public void setLabel2(String label) {
         this.label2 = label;
     }
-    
-//*****************************************************************************
-	
+
     public String getLabel2() {
         return label2;
     }
-	
-//*****************************************************************************
-	
-	public void setPosition(double position) {
-		this.position = position;
-	}
-	
-//*****************************************************************************
-	
-	public double getPosition() {
-		return this.position;
-	}
-    
-//*****************************************************************************
-	
-	@Override
-	public boolean equals(Object obj) {
-		if (super.equals(obj) && obj instanceof AxisDrawLocal) {
-			return true;
-		}
-		return false;
-	}
-	
-//*****************************************************************************
-	
-	@Override
-	public Vector<Object> getShapes() {return null;}
-	
-//*****************************************************************************
-	
-	@Override
-	public void draw(Graphics2D g2) {
-		
-		int x = this.getLocation().x;
-		int y = this.getLocation().y;
-		
-		int MOD = 20;
-		int ARROW = 6;
-		
-		g2.setFont(new Font("Arial", Font.BOLD, 10));
-		FontMetrics metrics = g2.getFontMetrics();
-		AffineTransform saved = g2.getTransform();
-		AffineTransform rotate = AffineTransform.getRotateInstance(this.getAngle()*-1, x, y);
-		g2.transform(rotate);
-		
-       
+
+    @Override
+    public boolean equals(Object obj) {
+        if (super.equals(obj) && obj instanceof AxisDrawLocal) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public Vector<Object> getShapes() {
+        return null;
+    }
+
+    @Override
+    public void draw(Graphics2D g) {
+        // computing delta value;
+        IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+        Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
+        Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+        IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
+        double delta = aux2.distance(aux);
         
-		//"X" axis
-		g2.setColor(new Color(0,100,255));
-        g2.drawLine(x+MOD, y, x+MOD-ARROW, y+(ARROW/2));
-		g2.drawLine(x+MOD, y, x+MOD-ARROW, y-(ARROW/2));
-		g2.drawLine(x, y, x+MOD, y);
-		int txtWidth = metrics.stringWidth(label1);
-		int txtHeight = metrics.getHeight();
-		int centreX = x+MOD - txtWidth / 2;
-		int centreY = y + 4;
-		g2.drawString(label1, x+MOD+5, centreY);
-		
-		//"Y" axis
-        g2.setColor(Color.red);
-		g2.drawLine(x, y-MOD, x-(ARROW/2), y-MOD+ARROW);
-		g2.drawLine(x, y-MOD, x+(ARROW/2), y-MOD+ARROW);
-		g2.drawLine(x, y, x, y-MOD);
-		txtWidth = metrics.stringWidth(label2);
-		txtHeight = metrics.getHeight();
-		centreX = x - txtWidth / 2;
-		centreY = y-MOD - (txtHeight/2);
-		g2.drawString(label2, centreX, y-MOD-5);
-		
-		//"Z" axis
-        g2.setColor(Color.green);
-		g2.drawLine(x-MOD+10, y+MOD-10,x-MOD+10+ARROW, y+MOD-10-(ARROW/3));
-		g2.drawLine(x-MOD+10, y+MOD-10,x-MOD+10+(ARROW/3), y+MOD-10-ARROW);
-		g2.drawLine(x, y, x-MOD+10, y+MOD-10);
-		txtWidth = metrics.stringWidth(label3);
-		txtHeight = metrics.getHeight();
-		centreX = x - txtWidth / 2;
-		centreY = y-MOD - (txtHeight/2);
-		g2.drawString(label3, x-MOD+3, y+MOD-3);
-         
-        g2.setColor(Color.GRAY);
-        g2.fillOval(x-1,y-2,4,4);
-		
-		g2.setTransform(saved);
-	}
-	
-//*****************************************************************************
-	
-	/**
-	* Returns the draw bounds in device units.
-	*
-	* @return the draw bounds
-	*/
-	@Override
-	public Rectangle getBounds() {
-		
-		int x = this.getLocation().x;
-		int y = this.getLocation().y;
-		
-		int W = 10;
-		int H = (W/7);
-		return new Rectangle(x, (y - H/2), W, H);
-	}
+        IPoint3d vb = vo;
+        ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
+        ArrayList<Point> viewPoints = new ArrayList<Point>(6);
 
-	public String getLabel3() {
-		return label3;
-	}
+        // Drawing Local X axis
+        IPoint3d p0 = new IPoint3d(vb.x, vb.y, vb.z);
+        points.add(p0);
+        IPoint3d p1 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y - delta / 10, vb.z);
+        points.add(p1);
+        IPoint3d p2 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y + delta / 10, vb.z);
+        points.add(p2);
+        IPoint3d p3 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y, vb.z - delta / 10);
+        points.add(p3);
+        IPoint3d p4 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y, vb.z + delta / 10);
+        points.add(p4);
+        IPoint3d p5 = new IPoint3d(vb.x + 2 * delta, vb.y, vb.z);
+        points.add(p5);
 
-	public void setLabel3(String label3) {
-		this.label3 = label3;
-	}
-	
-//*****************************************************************************
-}
+        Iterator<IPoint3d> it = points.iterator();
+        while(it.hasNext()){
+            IPoint3d p3d = it.next();
+            Point pd = this.transform(p3d);
+            viewPoints.add(pd);
+        }
+        g.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.setColor(new Color(0, 0, 255));
+        g.drawLine(viewPoints.get(0).x, viewPoints.get(0).y, viewPoints.get(5).x, viewPoints.get(5).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(4).x, viewPoints.get(4).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(3).x, viewPoints.get(3).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(2).x, viewPoints.get(2).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(1).x, viewPoints.get(1).y);
+
+        // Drawing local Y Axis
+        points.clear();
+        viewPoints.clear();
+        p0 = new IPoint3d(vb.x, vb.y, vb.z);
+        points.add(p0);
+        p1 = new IPoint3d(vb.x - delta / 10, vb.y + 2 * delta - delta / 3, vb.z);
+        points.add(p1);
+        p2 = new IPoint3d(vb.x + delta / 10, vb.y + 2 * delta - delta / 3, vb.z);
+        points.add(p2);
+        p3 = new IPoint3d(vb.x, vb.y + 2 * delta - delta / 3, vb.z - delta / 10);
+        points.add(p3);
+        p4 = new IPoint3d(vb.x, vb.y + 2 * delta - delta / 3, vb.z + delta / 10);
+        points.add(p4);
+        p5 = new IPoint3d(vb.x, vb.y + 2 * delta, vb.z);
+        points.add(p5);
+
+        it = points.iterator();
+        while(it.hasNext()){
+            IPoint3d p3d = it.next();
+            Point pd = this.transform(p3d);
+            viewPoints.add(pd);
+        }
+        g.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.setColor(new Color(255, 0, 0));
+        g.drawLine(viewPoints.get(0).x, viewPoints.get(0).y, viewPoints.get(5).x, viewPoints.get(5).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(4).x, viewPoints.get(4).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(3).x, viewPoints.get(3).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(2).x, viewPoints.get(2).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(1).x, viewPoints.get(1).y);
+
+        // Drawing Local z axis
+        points.clear();
+        viewPoints.clear();
+        p0 = new IPoint3d(vb.x, vb.y, vb.z);
+        points.add(p0);
+        p1 = new IPoint3d(vb.x - delta / 10, vb.y, vb.z + 2 * delta - delta / 3);
+        points.add(p1);
+        p2 = new IPoint3d(vb.x + delta / 10, vb.y, vb.z + 2 * delta - delta / 3);
+        points.add(p2);
+        p3 = new IPoint3d(vb.x, vb.y + delta / 10, vb.z + 2 * delta - delta / 3);
+        points.add(p3);
+        p4 = new IPoint3d(vb.x, vb.y - delta / 10, vb.z + 2 * delta - delta / 3);
+        points.add(p4);
+        p5 = new IPoint3d(vb.x, vb.y, vb.z + 2 * delta);
+        points.add(p5);
+
+        it = points.iterator();
+        while(it.hasNext()){
+            IPoint3d p3d = it.next();
+            Point pd = this.transform(p3d);
+            viewPoints.add(pd);
+        }
+        g.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.setColor(new Color(0, 255, 0));
+        g.drawLine(viewPoints.get(0).x, viewPoints.get(0).y, viewPoints.get(5).x, viewPoints.get(5).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(4).x, viewPoints.get(4).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(3).x, viewPoints.get(3).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(2).x, viewPoints.get(2).y);
+        g.drawLine(viewPoints.get(5).x, viewPoints.get(5).y, viewPoints.get(1).x, viewPoints.get(1).y);
+    }
+
+
+    /**
+     * Returns the draw bounds in device units.
+     *
+     * @return the draw bounds
+     */
+    @Override
+    public Rectangle getBounds() {
+        return null;
+    }
+
+    public String getLabel3() {
+        return label3;
+    }
+
+    public void setLabel3(String label3) {
+        this.label3 = label3;
+    }
+    
+}//End OF this Class
