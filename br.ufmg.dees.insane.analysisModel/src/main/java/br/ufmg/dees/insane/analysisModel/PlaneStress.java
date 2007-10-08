@@ -123,6 +123,7 @@ public class PlaneStress extends Plane implements Serializable{
 	@Override
 	public IMatrix toTensor(IVector a){
 		IMatrix Tensor = new IMatrix(3,3);
+		Tensor.setZero();
 		Tensor.setElement(0,0,a.getElement(0));
 		Tensor.setElement(0,1,a.getElement(2));
 		Tensor.setElement(1,1,a.getElement(1));
