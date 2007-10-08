@@ -58,6 +58,17 @@ public class ConcreteNB1 implements Concrete, Serializable {
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
+	
+	/**
+	 * Constructs a Concrete NB1 Material and sets its keys.
+	 */	
+	public ConcreteNB1(double fck, double ni, double shearfactor) {
+		this.label="ConcreteNB1";
+		this.materialValues = new HashMap<String, Double>(4,1);
+		this.setMaterialValues(Concrete.Fck, fck);
+		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
+	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues(java.lang.String)

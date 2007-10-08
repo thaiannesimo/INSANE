@@ -41,9 +41,9 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.prep.view.InquiryView;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -121,7 +121,7 @@ public class SelectLineCommand implements Command {
     	int cont = 0;
     	Draw draw;
     	Edge edge;
-    	GeoViewState state = (GeoViewState)intFrame.getView().getViewState();
+    	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
 
     	ArrayList<Line2D> lines2dList = new ArrayList<Line2D>();
     	

@@ -49,8 +49,8 @@ public class ConcreteIzzudin2002 implements Concrete, Serializable {
 	protected HashMap<String, Double> materialValues;
 
 	/**
-	 * Constructs a ConcreteIzzudin2002 Material and sets its Fc value and 
-	 * its poisson to 0.2 and its shear factor to 1.
+	 * Constructs a ConcreteIzzudin2002 Material and sets its poisson to 0.2 
+	 * and its shear factor to 1.
 	 */
 	public ConcreteIzzudin2002() {
 		this.label="ConcreteIzzudin2002";
@@ -58,6 +58,18 @@ public class ConcreteIzzudin2002 implements Concrete, Serializable {
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
+	
+	/**
+	 * Constructs a ConcreteIzzudin2002 Material and sets its Keys. 
+	 */
+	public ConcreteIzzudin2002(double Fc, double Ec0, double ni, double shearfactor ) {
+		this.label="ConcreteIzzudin2002";
+		this.materialValues = new HashMap<String, Double>(4);
+		this.setMaterialValues(Concrete.Fc, Fc);
+		this.setMaterialValues(Concrete.Ec0, Ec0);
+		this.setMaterialValues(Material.POISSON, 0.2);
+		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
+	}	
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues(java.lang.String)

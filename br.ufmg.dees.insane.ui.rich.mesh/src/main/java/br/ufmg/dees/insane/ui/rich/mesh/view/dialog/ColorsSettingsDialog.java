@@ -19,8 +19,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
 /**
  * A dialog to set the colors.  <br>
@@ -40,7 +40,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
     private InsaneInterface frame;
     private InternalInterfaceMesh intFrame;
     private ResourceBundle bundle;
-    private MeshViewState state;
+    private PrepViewState state;
     private String dlgColorTitle;
     private JButton btn_ColorV, btn_ColorE, btn_ColorF, btn_ColorFid, btn_ColorGrid, 
                     btn_ColorDA, btn_ColorCtrl ;
@@ -54,7 +54,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
     {
     	this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.state = (MeshViewState)this.intFrame.getView().getViewState();
+    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         this.setTitle(bundle.getString("dlgColors_msg1"));
         dlgColorTitle = bundle.getString("dlgColors_msg2");

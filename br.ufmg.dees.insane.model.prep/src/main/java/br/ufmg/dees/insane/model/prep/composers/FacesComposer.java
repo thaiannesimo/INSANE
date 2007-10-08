@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.ui.rich.prep.controller;
+package br.ufmg.dees.insane.model.prep.composers;
 
 import java.awt.BasicStroke;
 import java.awt.Graphics2D;
@@ -20,16 +20,15 @@ import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoView;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
+import br.ufmg.dees.insane.model.prep.view.FaceTools;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * The edges composer for the geometric model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 03/10/2007
- * @version 05/10/2007
+ * @version 08/10/2007
  */
 
 //  ****************************************************************************
@@ -37,7 +36,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class FacesComposer implements Composable{
 	
 	private IView view;
-	private PrepModel geoModel;
+	private PrepModel prepModel;
 	private ArrayList<Draw> facesDrawList;
     private ArrayList<Draw> holesDrawList;
 	private boolean isOn = true;
@@ -52,15 +51,15 @@ public class FacesComposer implements Composable{
 	
 //	****************************************************************************
 	
-	/** This constructor receives the view and the GeoModel. */ 
+	/** This constructor receives the view and the prepModel. */ 
 	public FacesComposer(IView view, PrepModel mdl)
 	{
 		this.view = view;
-		this.geoModel = mdl;
+		this.prepModel = mdl;
         this.facesDrawList  = new ArrayList<Draw>();
         this.holesDrawList  = new ArrayList<Draw>();
-        this.edgeViewState = ((GeoViewState)view.getViewState()).getEdgeVisualizable();
-        this.faceViewState = ((GeoViewState)view.getViewState()).getFaceVisualizable();
+        this.edgeViewState = ((PrepViewState)view.getViewState()).getEdgeVisualizable();
+        this.faceViewState = ((PrepViewState)view.getViewState()).getFaceVisualizable();
 	}
 	
 //	****************************************************************************
@@ -70,7 +69,7 @@ public class FacesComposer implements Composable{
 	 */
 	public void compose() 
 	{
-		PlanarSubdivision plnSub = geoModel.getDataStructure().getPlanarSubdivision();
+		PlanarSubdivision plnSub = prepModel.getDataStructure().getPlanarSubdivision();
 		
 		facesDrawList = new ArrayList<Draw>();
 		holesDrawList = new ArrayList<Draw>();
@@ -84,10 +83,10 @@ public class FacesComposer implements Composable{
 			if(!this.faceViewState.getInvisibleList().contains(face))
 			{
 				ArrayList<GeneralPath> facePaths = new ArrayList<GeneralPath>();
-				facePaths = FaceTools.getFacePaths((GeoView)view, face);
+				facePaths = FaceTools.getFacePaths(view, face);
 
 				ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
-				facePolygons = FaceTools.getFacePolygons((GeoView)view, face);
+				facePolygons = FaceTools.getFacePolygons(view, face, prepModel);
 
 				facesDrawList.add(new AreaGPDraw(facePolygons, facePaths, face));
 
@@ -144,7 +143,7 @@ public class FacesComposer implements Composable{
                 StringDraw label = new StringDraw();
                 label.setString(face.getId());
                 label.setFontSize(faceViewState.getLabelSize());
-                Point pc = FaceTools.getCenterFace(view, face);
+                Point pc = FaceTools.getCenterFace(view, face, prepModel);
                 label.setCentre(pc);
                 label.setLocation(new Point(pc.x, pc.y));
                 Draw drawLbl = label;

@@ -46,8 +46,8 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ScaleDialog;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -70,7 +70,7 @@ public class ScaleCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private GeoPrepController controller;
     private HalfEdgeDataStructure dataStructure;
-    private GeoViewState state;
+    private PrepViewState state;
     private DrawingArea da;
     private ArrayList<Object> selected;
     private ScaleDialog dlg;
@@ -97,7 +97,7 @@ public class ScaleCommand implements Command, Cloneable {
     	this.dataStructure = (this.intFrame.getModel()).getDataStructure();
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (GeoPrepController)this.intFrame.getView().getController();
-    	this.state = (GeoViewState)this.intFrame.getView().getViewState();
+    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
 		this.selected = new ArrayList<Object>();
 		this.selected = controller.getSelection();
 		this.edgeList = new ArrayList<Edge>();

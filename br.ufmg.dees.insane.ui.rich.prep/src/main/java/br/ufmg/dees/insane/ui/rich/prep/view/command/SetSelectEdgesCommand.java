@@ -31,7 +31,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** Command which prepares the Interface to select only Edges / Frame Elements.
@@ -61,8 +61,8 @@ public class SetSelectEdgesCommand implements Command {
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg21") +
     			                    "   " + bundle.getString("cmdSelect_msg0"));
     
-        ((GeoViewState)intFrame.getView().getViewState()).setElementsSelectable(false);
-    	((GeoViewState)intFrame.getView().getViewState()).getEdgeVisualizable().setSelectable(true);
+        ((PrepViewState)intFrame.getView().getViewState()).setElementsSelectable(false);
+    	((PrepViewState)intFrame.getView().getViewState()).getEdgeVisualizable().setSelectable(true);
     	InternalInterfacePrep.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
     	InternalInterfacePrep.getBtnSelectEdge().setBackground(new Color(204,255,204));
     	InternalInterfacePrep.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);

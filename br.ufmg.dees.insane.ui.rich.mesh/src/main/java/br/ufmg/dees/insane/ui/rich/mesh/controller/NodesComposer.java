@@ -17,8 +17,8 @@ import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
+import br.ufmg.dees.insane.model.prep.view.InquiryView;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -51,7 +51,7 @@ public class NodesComposer implements Composable{
 	{
 		this.view = view;
 		this.femModel = mdl;
-        this.vertexViewState = ((MeshViewState)view.getViewState()).getVertexVisualizable();
+        this.vertexViewState = ((PrepViewState)view.getViewState()).getVertexVisualizable();
 	}
 	
 //	****************************************************************************

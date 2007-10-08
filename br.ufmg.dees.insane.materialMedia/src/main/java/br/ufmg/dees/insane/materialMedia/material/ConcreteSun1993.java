@@ -58,6 +58,17 @@ public class ConcreteSun1993 implements Concrete, Serializable {
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
+	
+	/**
+	 * Constructs a ConcreteSun1993 Material and sets its keys.
+	 */
+	public ConcreteSun1993(double Fc, double ni, double shearfactor) {
+		this.label="ConcreteSun1993";
+		this.materialValues = new HashMap<String, Double>(4,1);
+		this.setMaterialValues(Concrete.Fc, Fc);
+		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
+	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues(java.lang.String)

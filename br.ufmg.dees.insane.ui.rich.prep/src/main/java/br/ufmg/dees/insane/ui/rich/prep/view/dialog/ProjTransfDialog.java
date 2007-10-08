@@ -26,7 +26,7 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonom
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -643,7 +643,7 @@ public class ProjTransfDialog extends JFrame {
 		geoTransform.clearTransformation();
 		geoTransform.addTransformation(new Axonometric(0,0));
 		message = " Last transform: Projection [ XY ].";
-    	((GeoViewState)intFrame.getView().getViewState()).setIdLastTransform(message);
+    	((PrepViewState)intFrame.getView().getViewState()).setIdLastTransform(message);
 		intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
     	intFrame.getView().getDrawingArea().repaint();
@@ -830,14 +830,14 @@ public class ProjTransfDialog extends JFrame {
 	{
     	intFrame.getView().getController().compose();
     	intFrame.getView().getController().fit();
-    	((GeoViewState)intFrame.getView().getViewState()).setIdLastTransform(message);
+    	((PrepViewState)intFrame.getView().getViewState()).setIdLastTransform(message);
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(message);
 	}	
 	
 	
 	private InternalInterface getCurrentFrame()
 	{
-		geoTransform = ((GeoViewState)intFrame.getView().getViewState()).getGeoTransform();
+		geoTransform = ((PrepViewState)intFrame.getView().getViewState()).getGeoTransform();
 		
 		if (this.transfType == 0)
 		{

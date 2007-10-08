@@ -24,7 +24,7 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /** A dialog to set the local axis.  <br>
@@ -47,7 +47,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     private InsaneInterface frame;
     private InternalInterface intFrame;
     private ResourceBundle bundle;
-    private MeshViewState state;
+    private PrepViewState state;
     private JCheckBox chk_Visible, chk_Baricenter;
     private JTextField txtf_CoordX, txtf_CoordY, txtf_CoordZ, txtf_Size;
     private JLabel lbl_size;
@@ -63,7 +63,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     {
     	this.intFrame = (InternalInterface)parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.state = (MeshViewState)this.intFrame.getView().getViewState();
+    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         this.setTitle(bundle.getString("dlgAxis_msg1"));
 		NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);

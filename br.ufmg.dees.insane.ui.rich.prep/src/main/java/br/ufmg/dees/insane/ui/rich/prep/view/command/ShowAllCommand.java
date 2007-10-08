@@ -30,8 +30,8 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** This command turns to true the state of visibility of all faces, edges and vertex.
@@ -64,9 +64,9 @@ public class ShowAllCommand implements Command {
         this.da = this.intFrame.getView().getDrawingArea();
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         
-        ((GeoViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().setInvisibleList(new ArrayList<Object>());
-        ((GeoViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().setInvisibleList(new ArrayList<Object>());
-        ((GeoViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().setInvisibleList(new ArrayList<Object>());
+        ((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().setInvisibleList(new ArrayList<Object>());
+        ((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().setInvisibleList(new ArrayList<Object>());
+        ((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().setInvisibleList(new ArrayList<Object>());
 		
 		controller.getModel().update();
 		da.repaint();

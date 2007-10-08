@@ -27,7 +27,7 @@
  *
  */
 
-package br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar;
+package br.ufmg.dees.insane.model.prep.view;
 
 import java.awt.Point;
 import java.awt.Polygon;
@@ -45,11 +45,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoView;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
+import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -87,7 +83,7 @@ public class FaceTools {
 			for (int j=0; j<edgeList.size(); j++) 
 			{
 				Edge ed = edgeList.get(j);
-
+				
 				if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast)))
 				{
 					if (ed.getVStart().equals(vLast))
@@ -182,14 +178,13 @@ public class FaceTools {
 //	**************************************************************************** 
     
     /** Return the point of the face's center. */
-	public static Point getCenterFace(IView view, Face face)
+	public static Point getCenterFace(IView view, Face face, PrepModel model)
 	{
 		Point centerFace = null;
 		Loop loop = new Loop();
 		loop = face.getLoopList().get(0);
 		DrawingArea da = view.getDrawingArea();
-		GeoPrepModel model = ((GeoPrepController)view.getController()).getModel();
-		GeometricTransformation transform = ((GeoViewState)view.getViewState()).getGeoTransform();
+		GeometricTransformation transform = ((PrepViewState)view.getViewState()).getGeoTransform();
 		
 		if (model.getDataStructure().getHalfEdgesFace(face).size() > 1)
 		{
@@ -228,15 +223,15 @@ public class FaceTools {
 //  ****************************************************************************    
 	
     /** Returns the list of polygons of a face. */
-    public static ArrayList<Polygon> getFacePolygons(GeoView view, Face face)
+    public static ArrayList<Polygon> getFacePolygons(IView view, Face face, PrepModel mdl)
 	{
     	ArrayList<Polygon> polygonList = new ArrayList<Polygon>();
 		LinkedList<Vertex> verticesLoop;
-		GeoPrepModel model = ((GeoPrepController)view.getController()).getModel(); 
 		Point p;
 		Vertex v;
 		Loop loop;
 		Polygon shape;
+		PrepModel model = mdl;
 		
 		Iterator<Loop> itr1 = face.getLoopList().iterator();
 		while(itr1.hasNext())
@@ -282,7 +277,7 @@ public class FaceTools {
 //  ****************************************************************************    
 	
     /** Returns the list of paths that forms a face. */
-    public static ArrayList<GeneralPath> getFacePaths(GeoView view, Face face)
+    public static ArrayList<GeneralPath> getFacePaths(IView view, Face face)
 	{
     	ArrayList<GeneralPath> pathsList = new ArrayList<GeneralPath>();
 		LinkedList<HalfEdge> halfEdgesLoop = new LinkedList<HalfEdge>();

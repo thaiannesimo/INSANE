@@ -59,9 +59,12 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
+import br.ufmg.dees.insane.model.prep.composers.EdgesComposer;
+import br.ufmg.dees.insane.model.prep.composers.FacesComposer;
+import br.ufmg.dees.insane.model.prep.composers.VertexComposer;
+import br.ufmg.dees.insane.model.prep.view.InquiryView;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.GeoView;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -74,13 +77,13 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class GeoPrepController extends Controller {
 
     private GeoPrepModel model;
-    private GeoViewState state;
+    private PrepViewState viewState;
 
 
 //  ****************************************************************************
 
     /**
-     * The constructor method xyplot_controller, inicializes IView 
+     * The constructor method xyplot_controller, initializes IView 
      * @param vs a IView
      * @see XYPlotInterface
      */
@@ -89,7 +92,8 @@ public class GeoPrepController extends Controller {
         this.view = vs;
         this.selections  = new ArrayList<Object>();
         this.barycenter = new Vertex("", new IPoint3d(0,0,0));
-        this.state = (GeoViewState)this.view.getViewState();
+        this.viewState = (PrepViewState)this.view.getViewState();
+    	viewState.initGeoVisualizables();
     }
 
 //  ****************************************************************************
@@ -98,7 +102,7 @@ public class GeoPrepController extends Controller {
     public void init() 
     {
     	this.clearComposers();
-    	
+
 		FacesComposer facesComposer = new FacesComposer(this.view,this.model);
 		facesComposer.setIsOn(true);
 		this.addComposer(facesComposer);
@@ -140,12 +144,12 @@ public class GeoPrepController extends Controller {
 
         //----------------------------------------------------------------------
         // Draw the Axis3D at baricenter
-        if (state.getAxisVisible())
+        if (viewState.getAxisVisible())
         {
             double x, y, z;
-            double inc = state.getAxisMarkSize();
+            double inc = viewState.getAxisMarkSize();
 
-            if (state.getAxisAtBaricenter())
+            if (viewState.getAxisAtBaricenter())
             {
                 x = this.barycenter.getCoords().x;
                 y = this.barycenter.getCoords().y;
@@ -153,9 +157,9 @@ public class GeoPrepController extends Controller {
             }
             else
             {
-                x = state.getAxisXPosition();
-                y = state.getAxisYPosition();
-                z = state.getAxisZPosition();
+                x = viewState.getAxisXPosition();
+                y = viewState.getAxisYPosition();
+                z = viewState.getAxisZPosition();
             }
 
             IPoint3d cen = new IPoint3d(x, y, z);

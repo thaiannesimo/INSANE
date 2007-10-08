@@ -24,7 +24,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 
 /** A class representing a dialog to settings.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -58,7 +58,7 @@ public class GeoSettingsDialog extends JDialog implements ActionListener {
     private JComboBox cmb_fillType;
     private Container container;
     private InternalInterface intFrame;
-    private GeoViewState state;
+    private PrepViewState state;
     private static final Dimension DimPanel = new Dimension(170, 70);
     private ResourceBundle bundle;
 
@@ -68,7 +68,7 @@ public class GeoSettingsDialog extends JDialog implements ActionListener {
 	{
     	this.intFrame = (InternalInterface)parent;
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.state = (GeoViewState)this.intFrame.getView().getViewState();
+    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
     	initialize();
     	this.setTitle(bundle.getString("dlgVEF_msg0"));
         int w = 510;

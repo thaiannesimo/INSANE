@@ -46,9 +46,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMRH;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMFKRH;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.view.FaceTools;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.geometry.Circle;
 
 /**

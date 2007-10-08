@@ -25,7 +25,7 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -53,7 +53,7 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
     private JLabel lbl_x0, lbl_y0, lbl_w, lbl_h, lbl_gw, lbl_gh, 
                    lbl_Color1, lbl_Color2;
     private double gridw, gridh;
-    private GeoViewState state;
+    private PrepViewState state;
     private Rectangle2D.Double limits = new Rectangle2D.Double();
     
 //-----------------------------------------------------------------------------
@@ -65,7 +65,7 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
     {
     	this.intFrame = (InternalInterface)parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.state = (GeoViewState)this.intFrame.getView().getViewState();
+    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         this.setTitle(bundle.getString("dlgLimDialog_msg0"));
         
@@ -371,10 +371,10 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
 			
 			if (intF instanceof InternalInterfacePrep)
 			{
-				((GeoViewState)intF.getView().getViewState()).gridColor = btn_GridColor.getBackground();
+				((PrepViewState)intF.getView().getViewState()).gridColor = btn_GridColor.getBackground();
 				intF.getView().getDrawingArea().setGridColor(btn_GridColor.getBackground());
 				
-				((GeoViewState)intF.getView().getViewState()).bgcolor = btn_Background.getBackground();
+				((PrepViewState)intF.getView().getViewState()).bgcolor = btn_Background.getBackground();
 				intF.getView().getDrawingArea().setBackground(btn_Background.getBackground());
 				
 				intF.getView().getDrawingArea().repaint();

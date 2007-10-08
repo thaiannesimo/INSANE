@@ -15,8 +15,8 @@ import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
+import br.ufmg.dees.insane.model.prep.view.InquiryView;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -49,7 +49,7 @@ public class ElementsComposer implements Composable{
 	{
 		this.view = view;
 		this.femModel = mdl;
-        this.edgeViewState = ((MeshViewState)view.getViewState()).getEdgeVisualizable();
+        this.edgeViewState = ((PrepViewState)view.getViewState()).getEdgeVisualizable();
 	}
 	
 //	****************************************************************************

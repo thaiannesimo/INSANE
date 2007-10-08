@@ -1,6 +1,7 @@
-package br.ufmg.dees.insane.ui.rich.prep.controller;
+package br.ufmg.dees.insane.model.prep.composers;
 
 import java.awt.BasicStroke;
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
@@ -22,8 +23,8 @@ import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
+import br.ufmg.dees.insane.model.prep.view.InquiryView;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -35,7 +36,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * The edges composer for the geometric model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 03/10/2007
- * @version 05/10/2007
+ * @version 08/10/2007
  */
 
 //  ****************************************************************************
@@ -43,13 +44,14 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 public class EdgesComposer implements Composable{
 	
 	private IView view;
-	private PrepModel geoModel;
+	private PrepModel prepModel;
 	private ArrayList<Draw> linesDrawList;
     private ArrayList<Draw> quadsDrawList;
     private ArrayList<Draw> cubicsDrawList;
     private ArrayList<Draw> circleDrawList;
     private ArrayList<Draw> arcDrawList;
     private ArrayList<Draw> ctrlptDrawList;
+    private ArrayList<Draw> curveDrawList;
 	private boolean isOn = true;
 	private VertexVisualizable vertexViewState;
 	private EdgeVisualizable edgeViewState;
@@ -62,13 +64,13 @@ public class EdgesComposer implements Composable{
 	
 //	****************************************************************************
 	
-	/** This constructor receives the view and the GeoModel. */ 
+	/** This constructor receives the view and the prepModel. */ 
 	public EdgesComposer(IView view, PrepModel mdl)
 	{
 		this.view = view;
-		this.geoModel = mdl;
-        this.vertexViewState = ((GeoViewState)view.getViewState()).getVertexVisualizable();
-        this.edgeViewState = ((GeoViewState)view.getViewState()).getEdgeVisualizable();
+		this.prepModel = mdl;
+        this.vertexViewState = ((PrepViewState)view.getViewState()).getVertexVisualizable();
+        this.edgeViewState =   ((PrepViewState)view.getViewState()).getEdgeVisualizable();
 	}
 	
 //	****************************************************************************
@@ -78,8 +80,6 @@ public class EdgesComposer implements Composable{
 	 */
 	public void compose() 
 	{
-		PlanarSubdivision plnSub = geoModel.getDataStructure().getPlanarSubdivision();
-		
         linesDrawList   = new ArrayList<Draw>();
         quadsDrawList   = new ArrayList<Draw>();
         cubicsDrawList  = new ArrayList<Draw>();
@@ -87,86 +87,154 @@ public class EdgesComposer implements Composable{
         arcDrawList     = new ArrayList<Draw>();
         ctrlptDrawList  = new ArrayList<Draw>();
         
-        Edge edge;
+
+        PlanarSubdivision plnSub = prepModel.getDataStructure().getPlanarSubdivision();
         ListIterator<Edge> itr_edge = plnSub.getEdgeList().listIterator();
         while (itr_edge.hasNext())
         {
-            edge = itr_edge.next();
-            if(!this.edgeViewState.getInvisibleList().contains(edge))
-            {
-                Point p1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
-                Point p2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
+        	Edge edge = itr_edge.next();
+        	if(!this.edgeViewState.getInvisibleList().contains(edge))
+        	{
+        		Point p1 = InquiryView.getPointTransformed(this.view,edge.getVStart().getCoords());
+        		Point p2 = InquiryView.getPointTransformed(this.view,edge.getVEnd().getCoords());
 
-                Curve shapeCurve = edge.getShapeCurve();
+        		Curve shapeCurve = edge.getShapeCurve();
 
-                if (shapeCurve instanceof QuadraticCurve) 
-                { 
-                    QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
-                    Point pCrtl1 = InquiryView.getPointTransformed(this.view,quadCurve.getControlPoint());
-                    quadsDrawList.add(new QuadCurveDraw(p1, pCrtl1, p2, edge));
+        		if (shapeCurve instanceof QuadraticCurve) 
+        		{ 
+        			QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
+        			Point pCrtl1 = InquiryView.getPointTransformed(this.view,quadCurve.getControlPoint());
+        			quadsDrawList.add(new QuadCurveDraw(p1, pCrtl1, p2, edge));
 
-                    int size =  this.vertexViewState.getMarkSize();
-                    byte type = this.vertexViewState.getCtrlPtsType();
-                    ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,quadCurve.getControlPoint()));
+        			int size =  this.vertexViewState.getMarkSize();
+        			byte type = this.vertexViewState.getCtrlPtsType();
+        			ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,quadCurve.getControlPoint()));
 
-                }
-                else if (shapeCurve instanceof CubicCurve)
-                {
-                    CubicCurve cubicCurve = (CubicCurve)shapeCurve;
-                    Point pCrtl1 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint1());
-                    Point pCrtl2 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint2());
-                    cubicsDrawList.add(new CubicCurveDraw(p1, pCrtl1, pCrtl2, p2, edge));
+        		}
+        		else if (shapeCurve instanceof CubicCurve)
+        		{
+        			CubicCurve cubicCurve = (CubicCurve)shapeCurve;
+        			Point pCrtl1 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint1());
+        			Point pCrtl2 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint2());
+        			cubicsDrawList.add(new CubicCurveDraw(p1, pCrtl1, pCrtl2, p2, edge));
 
-                    int size =  this.vertexViewState.getMarkSize();
-                    byte type = this.vertexViewState.getCtrlPtsType();
-                    ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,cubicCurve.getControlPoint1()));
-                    ctrlptDrawList.add(new MarkDraw (pCrtl2,"",size,(byte)1,type,cubicCurve.getControlPoint2()));
-                }
-                else if (shapeCurve instanceof Circle)
-                {
-                    Circle circleCurve = (Circle)shapeCurve;
-                    int np = circleCurve.getAuxiliarPoints().length;
-                    Point[] auxPoints = new Point[np];
-                    for (int i=0; i<np; i++)
-                    {
-                        IPoint3d pCir = circleCurve.getAuxiliarPoints()[i];
-                        Point p = InquiryView.getPointTransformed(this.view,pCir);
-                        auxPoints[i] = p;
-                    }
-                    Point p0 = InquiryView.getPointTransformed(this.view, circleCurve.getCenter());
-                    circleDrawList.add(new CircleDraw(p0, p1, auxPoints, edge));
+        			int size =  this.vertexViewState.getMarkSize();
+        			byte type = this.vertexViewState.getCtrlPtsType();
+        			ctrlptDrawList.add(new MarkDraw (pCrtl1,"",size,(byte)1,type,cubicCurve.getControlPoint1()));
+        			ctrlptDrawList.add(new MarkDraw (pCrtl2,"",size,(byte)1,type,cubicCurve.getControlPoint2()));
+        		}
+        		else if (shapeCurve instanceof Circle)
+        		{
+        			Circle circleCurve = (Circle)shapeCurve;
+        			int np = circleCurve.getAuxiliarPoints().length;
+        			Point[] auxPoints = new Point[np];
+        			for (int i=0; i<np; i++)
+        			{
+        				IPoint3d pCir = circleCurve.getAuxiliarPoints()[i];
+        				Point p = InquiryView.getPointTransformed(this.view,pCir);
+        				auxPoints[i] = p;
+        			}
+        			Point p0 = InquiryView.getPointTransformed(this.view, circleCurve.getCenter());
+        			circleDrawList.add(new CircleDraw(p0, p1, auxPoints, edge));
 
-                    int size =  this.vertexViewState.getMarkSize();
-                    byte type = this.vertexViewState.getCtrlPtsType();
-                    ctrlptDrawList.add(new MarkDraw (p0,"",size,(byte)1,type,circleCurve.getCenter()));
-                }
-                else if (shapeCurve instanceof Arc)
-                {
-                    Arc arcCurve = (Arc)shapeCurve;
-                    int np = arcCurve.getAuxiliarPoints().length;
-                    Point[] auxPoints = new Point[np];
-                    for (int i=0; i<np; i++)
-                    {
-                        IPoint3d pCir = arcCurve.getAuxiliarPoints()[i];
-                        Point p = InquiryView.getPointTransformed(this.view,pCir);
-                        auxPoints[i] = p;
-                    }
-                    Point pc  = InquiryView.getPointTransformed(this.view, arcCurve.getCenter());
-                    arcDrawList.add(new ArcDraw(pc, p1, p2, auxPoints, edge));
+        			int size =  this.vertexViewState.getMarkSize();
+        			byte type = this.vertexViewState.getCtrlPtsType();
+        			ctrlptDrawList.add(new MarkDraw (p0,"",size,(byte)1,type,circleCurve.getCenter()));
+        		}
+        		else if (shapeCurve instanceof Arc)
+        		{
+        			Arc arcCurve = (Arc)shapeCurve;
+        			int np = arcCurve.getAuxiliarPoints().length;
+        			Point[] auxPoints = new Point[np];
+        			for (int i=0; i<np; i++)
+        			{
+        				IPoint3d pCir = arcCurve.getAuxiliarPoints()[i];
+        				Point p = InquiryView.getPointTransformed(this.view,pCir);
+        				auxPoints[i] = p;
+        			}
+        			Point pc  = InquiryView.getPointTransformed(this.view, arcCurve.getCenter());
+        			arcDrawList.add(new ArcDraw(pc, p1, p2, auxPoints, edge));
 
-                    int size =  this.vertexViewState.getMarkSize();
-                    byte type = this.vertexViewState.getCtrlPtsType();
-                    ctrlptDrawList.add(new MarkDraw (pc,"",size,(byte)1,type,arcCurve.getCenter()));			  }
-                else
-                {
-                	LineDraw lnDraw = new LineDraw(edge.getVStart().getCoords(),edge.getVEnd().getCoords(),this.view,edge);
-                	lnDraw.setColor(this.edgeViewState.getColor());
-                	lnDraw.setWidth(1f);
-                    linesDrawList.add(lnDraw);
-                }  
-            }
+        			int size =  this.vertexViewState.getMarkSize();
+        			byte type = this.vertexViewState.getCtrlPtsType();
+        			ctrlptDrawList.add(new MarkDraw (pc,"",size,(byte)1,type,arcCurve.getCenter()));			  }
+        		else
+        		{
+        			LineDraw lnDraw = new LineDraw(edge.getVStart().getCoords(),edge.getVEnd().getCoords(),this.view,edge);
+        			lnDraw.setColor(this.edgeViewState.getColor());
+        			lnDraw.setWidth(1f);
+        			linesDrawList.add(lnDraw);
+        		}  
+        	}
         }
+
+  	   if (!prepModel.getTempCurveList().isEmpty()); { this.composeOldCurves(); }
 	}
+	
+//  ****************************************************************************
+	
+	   /** Composes only the original curves that were in the edges before
+     * the divided command. */
+    private void composeOldCurves()
+    {
+    	curveDrawList = new ArrayList<Draw>();
+        Curve shapeCurve;
+  	  
+        ListIterator<Curve> itr = prepModel.getTempCurveList().listIterator();
+        while (itr.hasNext())
+        {
+        	shapeCurve = itr.next();
+
+        	if (shapeCurve instanceof QuadraticCurve) 
+        	{ 
+        		QuadraticCurve quadCurve = (QuadraticCurve)shapeCurve;
+        		Point p1 = InquiryView.getPointTransformed(this.view,quadCurve.getPIni());
+        		Point pCrtl1 = InquiryView.getPointTransformed(this.view,quadCurve.getControlPoint());
+        		Point p2 = InquiryView.getPointTransformed(this.view,quadCurve.getPEnd());
+        		curveDrawList.add(new QuadCurveDraw(p1, pCrtl1, p2, shapeCurve));
+        	}
+        	else if (shapeCurve instanceof CubicCurve)
+        	{
+        		CubicCurve cubicCurve = (CubicCurve)shapeCurve;
+        		Point p1 = InquiryView.getPointTransformed(this.view,cubicCurve.getPIni());
+        		Point pCrtl1 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint1());
+        		Point pCrtl2 = InquiryView.getPointTransformed(this.view,cubicCurve.getControlPoint2());
+        		Point p2 = InquiryView.getPointTransformed(this.view,cubicCurve.getPEnd());
+        		curveDrawList.add(new CubicCurveDraw(p1, pCrtl1, pCrtl2, p2, shapeCurve));
+        	}
+        	else if (shapeCurve instanceof Circle)
+        	{
+        		Circle circleCurve = (Circle)shapeCurve;
+        		int np = circleCurve.getAuxiliarPoints().length;
+        		Point[] auxPoints = new Point[np];
+        		for (int i=0; i<np; i++)
+        		{
+        			IPoint3d pCir = circleCurve.getAuxiliarPoints()[i];
+        			Point p = InquiryView.getPointTransformed(this.view,pCir);
+        			auxPoints[i] = p;
+        		}
+        		Point p0 = InquiryView.getPointTransformed(this.view, circleCurve.getCenter());
+        		Point p1 = InquiryView.getPointTransformed(this.view, circleCurve.getPStart());
+        		curveDrawList.add(new CircleDraw(p0, p1, auxPoints, shapeCurve));
+        	}
+        	else if (shapeCurve instanceof Arc)
+        	{
+        		Arc arcCurve = (Arc)shapeCurve;
+        		int np = arcCurve.getAuxiliarPoints().length;
+        		Point[] auxPoints = new Point[np];
+        		for (int i=0; i<np; i++)
+        		{
+        			IPoint3d pCir = arcCurve.getAuxiliarPoints()[i];
+        			Point p = InquiryView.getPointTransformed(this.view,pCir);
+        			auxPoints[i] = p;
+        		}
+        		Point pc  = InquiryView.getPointTransformed(this.view, arcCurve.getCenter());
+        		Point p1  = InquiryView.getPointTransformed(this.view, arcCurve.getStart());
+        		Point p2  = InquiryView.getPointTransformed(this.view, arcCurve.getEnd());
+        		curveDrawList.add(new ArcDraw(pc, p1, p2, auxPoints, shapeCurve));
+        	} 
+        }
+    }    	
 	
 //	****************************************************************************
 
@@ -218,6 +286,10 @@ public class EdgesComposer implements Composable{
         
         // Draw control points
         if ( ! this.ctrlptDrawList.isEmpty()) {this.drawControlPoint(g); }
+        
+        
+        // Draw the curves that was divided.
+  	  	if (!this.prepModel.getTempCurveList().isEmpty()); { this.drawOldCurves(g); }
 	}
 	
 //	****************************************************************************
@@ -387,9 +459,53 @@ public class EdgesComposer implements Composable{
                 markCtrl.draw(g);
             }
         } 
-	}	
+	}
 	
+//  ****************************************************************************
+    
+    /** Draw the old curves. */
+    private void drawOldCurves(Graphics2D g) 
+    {
 
+	 	//Draw the QuadCurves
+        ListIterator<Draw> itr = curveDrawList.listIterator();
+        while(itr.hasNext())
+        {
+        	Draw curveDraw = itr.next();
+        	Color color = Color.LIGHT_GRAY;
+        	float width = 0.70f;
+        	
+        	if (curveDraw instanceof QuadCurveDraw)
+        	{ 
+        		QuadCurveDraw cdr = (QuadCurveDraw)curveDraw;
+            	cdr.setColor(color);
+            	cdr.setWidth(width);
+            	cdr.draw(g);
+        	}
+        	else if (curveDraw instanceof CubicCurveDraw)
+        	{ 
+        		CubicCurveDraw cdr = (CubicCurveDraw)curveDraw;
+            	cdr.setColor(color);
+            	cdr.setWidth(width);
+            	cdr.draw(g);
+        	}	
+        	else if (curveDraw instanceof CircleDraw)
+        	{ 
+        		CircleDraw cdr = (CircleDraw)curveDraw;
+            	cdr.setColor(color);
+            	cdr.setWidth(width);
+            	cdr.draw(g);
+        	}	
+        	else if (curveDraw instanceof ArcDraw)
+        	{ 
+        		ArcDraw cdr = (ArcDraw)curveDraw;
+            	cdr.setColor(color);
+            	cdr.setWidth(width);
+            	cdr.draw(g);
+        	}	
+        } 
+    }  	
+	
 //	****************************************************************************
 	
 	/** */

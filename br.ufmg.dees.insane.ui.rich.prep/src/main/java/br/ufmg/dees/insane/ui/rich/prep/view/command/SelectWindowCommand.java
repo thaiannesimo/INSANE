@@ -45,8 +45,8 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -127,7 +127,7 @@ public class SelectWindowCommand implements Command {
     {
     	int cont = 0;
     	Draw draw;
-    	GeoViewState state = (GeoViewState)intFrame.getView().getViewState();
+    	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
 
 
     	// verifica os vertices dentro da janela.

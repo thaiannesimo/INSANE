@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.BreakAtCommand;
@@ -530,7 +531,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
         da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
         da.setCursor();
         da.setClickedCommand(null);
-        da.setZoom(((GeoViewState)this.view.getViewState()).getLimits());
+        da.setZoom(((PrepViewState)this.view.getViewState()).getLimits());
 		da.setRepainting(true);
 		da.setGrid(true);
 		da.setSnap(true);

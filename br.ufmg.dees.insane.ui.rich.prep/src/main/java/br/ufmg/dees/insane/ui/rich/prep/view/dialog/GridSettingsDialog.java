@@ -21,7 +21,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 
 /**
  * A dialog to Grid Commanad  <br>
@@ -46,7 +46,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener{
     private JTextField txtf_gw, txtf_gh;
     private JLabel lbl_gw, lbl_gh;
     private double gridw, gridh;
-    private GeoViewState state;
+    private PrepViewState state;
     
 //-----------------------------------------------------------------------------
 //  Construtor
@@ -56,7 +56,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener{
     public GridSettingsDialog(JInternalFrame parent)
     {
     	this.intFrame = (InternalInterface)parent;
-    	this.state = (GeoViewState)this.intFrame.getView().getViewState();
+    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.setTitle(bundle.getString("dlgGrid_msg1"));
         

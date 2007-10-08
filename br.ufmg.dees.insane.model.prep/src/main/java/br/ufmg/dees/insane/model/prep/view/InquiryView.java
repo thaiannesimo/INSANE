@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.ui.rich.mesh.view;
+package br.ufmg.dees.insane.model.prep.view;
 
 import java.awt.Point;
 import java.util.LinkedList;
@@ -135,14 +135,13 @@ public class InquiryView {
 	/** Transform a point 3d with the current transformation and returns 
 	  * a point in the view.
 	  */
-	public static Point getPointTransformed(IView vs, IPoint3d p3d)
+	public static Point getPointTransformed(IView view, IPoint3d p3d)
 	{
     	double x, y;
-    	MeshView view = (MeshView)vs;
 		DrawingArea da = view.getDrawingArea();
 		IMatrix matPt = new IMatrix(1,4);
 		
-		IMatrix matTransf = ((MeshViewState)view.getViewState()).getGeoTransform().getMatrix();
+		IMatrix matTransf = ((PrepViewState)view.getViewState()).getGeoTransform().getMatrix();
 		
         matPt.setElement(0,0,p3d.x);
         matPt.setElement(0,1,p3d.y);
@@ -159,13 +158,12 @@ public class InquiryView {
 	/** Transform a Point3d with the current transformation.
 	 * @return Point3d.  
 	  */
-	public static IPoint3d getPoint3dTransformed(IView vs, IPoint3d p3d)
+	public static IPoint3d getPoint3dTransformed(IView view, IPoint3d p3d)
 	{
     	double x, y, z;
-    	MeshView view = (MeshView)vs;
 		IMatrix matPt = new IMatrix(1,4);
 		
-		IMatrix matTransf = ((MeshViewState)view.getViewState()).getGeoTransform().getMatrix();
+		IMatrix matTransf = ((PrepViewState)view.getViewState()).getGeoTransform().getMatrix();
 
         matPt.setElement(0,0,p3d.x);
         matPt.setElement(0,1,p3d.y);

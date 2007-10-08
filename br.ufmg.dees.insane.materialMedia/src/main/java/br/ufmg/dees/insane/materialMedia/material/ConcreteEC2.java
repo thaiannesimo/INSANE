@@ -56,6 +56,20 @@ public class ConcreteEC2 implements Concrete, Serializable {
 		this.materialValues = new HashMap<String, Double>(6,1);
 		this.setMaterialValues(Material.POISSON, 0.2);
 	}
+	
+	/**
+	 * Constructs a Concrete NB1 Material and sets its keys.
+	 */
+	public ConcreteEC2(double Ecm, double Fcm, double Dc1, double Dcu, double ni, double shearfactor ) {
+		this.label="ConcreteEC2";
+		this.materialValues = new HashMap<String, Double>(6,1);
+		this.setMaterialValues(Concrete.Ecm, Ecm);
+		this.setMaterialValues(Concrete.Fcm, Fcm);
+		this.setMaterialValues(Concrete.Dc1, Dc1);
+		this.setMaterialValues(Concrete.Dcu, Dcu);
+		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
+	}	
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues(java.lang.String)

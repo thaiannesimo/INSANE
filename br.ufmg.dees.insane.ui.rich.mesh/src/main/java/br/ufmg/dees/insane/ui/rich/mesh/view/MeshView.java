@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 
 /**
@@ -19,7 +20,7 @@ public class MeshView extends IView{
 	public MeshView(InternalInterfaceMesh parent)
 	{
 	    this.parent = parent;
-		super.setViewState(new MeshViewState());
+		super.setViewState(new PrepViewState());
 		super.setDrawingArea(new DrawingArea(this));
 		super.setController(new MeshPrepController(this));
 	}

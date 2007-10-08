@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakRelativeCommand;
@@ -458,7 +459,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
         da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
         da.setCursor();
         da.setClickedCommand(null);
-        da.setZoom(((MeshViewState)this.view.getViewState()).getLimits());
+        da.setZoom(((PrepViewState)this.view.getViewState()).getLimits());
 		da.setRepainting(true);
 		da.setGrid(false);
 		da.setSnap(false);

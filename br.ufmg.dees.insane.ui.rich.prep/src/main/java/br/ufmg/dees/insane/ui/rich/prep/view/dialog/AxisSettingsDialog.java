@@ -29,7 +29,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -54,7 +54,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     private InsaneInterface frame;
     private InternalInterfacePrep intFrame;
     private ResourceBundle bundle;
-    private GeoViewState state;
+    private PrepViewState state;
     private JCheckBox chk_Visible, chk_Baricenter;
     private JTextField txtf_CoordX, txtf_CoordY, txtf_CoordZ, txtf_Size;
     private JLabel lbl_size;
@@ -70,7 +70,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     {
     	this.intFrame = (InternalInterfacePrep)parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.state = (GeoViewState)this.intFrame.getView().getViewState();
+    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         this.setTitle(bundle.getString("dlgAxis_msg1"));
 		NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);

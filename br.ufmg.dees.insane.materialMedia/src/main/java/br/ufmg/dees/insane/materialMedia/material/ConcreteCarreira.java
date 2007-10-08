@@ -58,6 +58,21 @@ public class ConcreteCarreira implements Concrete, Serializable {
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
+	
+	/**
+	 * Constructs a Concrete Carreira Material and sets its keys.
+	 */
+	public ConcreteCarreira(double E0, double Fc, double ec, double Ft, double et, double ni, double shearfactor) {
+		this.label="ConcreteCarreira";
+		this.materialValues = new HashMap<String, Double>(7,1);
+		this.setMaterialValues(Concrete.E0, E0);
+		this.setMaterialValues(Concrete.Fc, Fc);
+		this.setMaterialValues(Concrete.ec, ec);
+		this.setMaterialValues(Concrete.Ft, Ft);
+		this.setMaterialValues(Concrete.et, et);
+		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
+	}	
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getLabel()

@@ -27,7 +27,7 @@
  *
  */
 
-package br.ufmg.dees.insane.ui.rich.prep.view;
+package br.ufmg.dees.insane.model.prep.view;
 
 import java.awt.Color;
 import java.awt.geom.Rectangle2D;
@@ -38,10 +38,10 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 /**
  * This class defines the ViewState.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since october 2006
- * @version 05/10/2007
+ * @since 08/10/2007
+ * @version 08/10/2007
  */
-public class GeoViewState extends ViewState implements Serializable {
+public class PrepViewState extends ViewState implements Serializable {
     
 	/**
 	 * Comment for <code>serialVersionUID</code>
@@ -60,7 +60,7 @@ public class GeoViewState extends ViewState implements Serializable {
     /**
      * The class constructor 
      */
-    public GeoViewState()
+    public PrepViewState()
     {   
         super.bgcolor = Color.BLACK;
         super.gridColor = Color.WHITE;
@@ -77,13 +77,35 @@ public class GeoViewState extends ViewState implements Serializable {
         axisXPosition = 0.0;
         axisYPosition = 0.0;
         axisZPosition = 0.0;
-        this.initVisualizables();
     }
     
 //  ****************************************************************************
     
-    /** Initializes the state of the elements. */
-    public void initVisualizables()
+    /** Initializes the state of the MeshPrepModel elements. */
+    public void initMeshVisualizables()
+    {
+    	this.getVertexVisualizable().setColor(Color.WHITE);
+    	this.getVertexVisualizable().setLabelColor(Color.WHITE);
+    	this.getVertexVisualizable().setCtrlPointsColor(Color.MAGENTA);
+    	this.getVertexVisualizable().setLabelOn(true);
+    	this.getVertexVisualizable().setMarkSize(6);
+    	this.getVertexVisualizable().setMarkType((byte)10);
+    	
+    	this.getEdgeVisualizable().setColor(Color.YELLOW);
+    	this.getEdgeVisualizable().setLabelColor(Color.YELLOW);
+    	this.getEdgeVisualizable().setLabelOn(true);
+    	
+    	this.getFaceVisualizable().setColor(new Color(150,0,0));
+    	this.getFaceVisualizable().setLabelColor(Color.GREEN);
+    	this.getFaceVisualizable().setLabelSize(12);
+    	this.getFaceVisualizable().setLabelOn(true);
+    	this.getFaceVisualizable().setFillType("TRANSPARENT");
+    }
+    
+//  ****************************************************************************
+    
+    /** Initializes the state of the GeoPrepModel elements. */
+    public void initGeoVisualizables()
     {
     	this.getVertexVisualizable().setColor(Color.YELLOW);
     	this.getVertexVisualizable().setLabelColor(Color.YELLOW);
@@ -101,7 +123,7 @@ public class GeoViewState extends ViewState implements Serializable {
     	this.getFaceVisualizable().setLabelSize(12);
     	this.getFaceVisualizable().setLabelOn(true);
     	this.getFaceVisualizable().setFillType("TRANSPARENT");
-    }
+    }    
     
 //  ****************************************************************************
 	

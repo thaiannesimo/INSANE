@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.ui.rich.prep.view;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.controller.GeoPrepController;
 
 /**
@@ -19,7 +20,7 @@ public class GeoView extends IView{
 	public GeoView(InternalInterfacePrep parent)
 	{
 	    this.parent = parent;
-		super.setViewState(new GeoViewState());
+		super.setViewState(new PrepViewState());
 		super.setDrawingArea(new DrawingArea(this));
 		super.setController(new GeoPrepController(this));
 	}

@@ -26,7 +26,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /**
@@ -47,7 +47,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
     private InsaneInterface frame;
     private InternalInterfacePrep intFrame;
     private ResourceBundle bundle;
-    private GeoViewState state;
+    private PrepViewState state;
     private String dlgColorTitle;
     private JButton btn_ColorV, btn_ColorE, btn_ColorF, btn_ColorFid, btn_ColorGrid, 
                     btn_ColorDA, btn_ColorCtrl ;
@@ -61,7 +61,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
     {
     	this.intFrame = (InternalInterfacePrep)parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.state = (GeoViewState)this.intFrame.getView().getViewState();
+    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         this.setTitle(bundle.getString("dlgColors_msg1"));
         dlgColorTitle = bundle.getString("dlgColors_msg2");

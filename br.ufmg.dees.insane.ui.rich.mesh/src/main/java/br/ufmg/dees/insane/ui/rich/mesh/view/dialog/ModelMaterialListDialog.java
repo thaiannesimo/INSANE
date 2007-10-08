@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
@@ -158,18 +159,18 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   		
   		// ComboBox
   		cmb_matMedia = new JComboBox();
+    	cmb_matMedia.addItem("BilinearPlasticIsotropic");
+    	cmb_matMedia.addItem("ConcreteCarreira");
+    	cmb_matMedia.addItem("ConcreteEC2");
+    	cmb_matMedia.addItem("ConcreteIzzudin2002");
+    	cmb_matMedia.addItem("ConcreteNB1");
+    	cmb_matMedia.addItem("ConcreteSun1993");
     	cmb_matMedia.addItem("LinearElasticIsotropic");
-    	cmb_matMedia.addItem("PolarLinearElasticIsotropic");
     	cmb_matMedia.addItem("LinearElasticOrthotropic"); 
     	cmb_matMedia.addItem("LinearPlasticIsotropic");		
-    	cmb_matMedia.addItem("BilinearPlasticIsotropic");
-    	//cmb_matMedia.addItem("ConcreteNB1");
-    	//cmb_matMedia.addItem("ConcreteEC2");
-    	//cmb_matMedia.addItem("ConcreteCarreira");
-    	//cmb_matMedia.addItem("ConcreteIzzudin2002");
-    	//cmb_matMedia.addItem("ConcreteSun1993");
-    	cmb_matMedia.addItem("VonMises");
+    	cmb_matMedia.addItem("PolarLinearElasticIsotropic");
     	cmb_matMedia.addItem("PolarVonMises");
+    	cmb_matMedia.addItem("VonMises");
     	cmb_matMedia.setPreferredSize(dimComboBox);
     	cmb_matMedia.setSelectedIndex(0);
   		
@@ -410,7 +411,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     		if (currentMatMedia.equals("LinearElasticIsotropic"))
     		{
     			// ( elast, shearmod, ni, shearfactor, thermalcoeff )
-    			mat = new LinearElasticIsotropic(0, 0, 0.2, 0, 0);
+    			mat = new LinearElasticIsotropic(0, 0, 0.2, 1, 0);
     			mat.setLabel(newName);
     			femModel.getMaterialsList().add(mat);
     		}    	
@@ -424,70 +425,70 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     		else if (currentMatMedia.equals("LinearElasticOrthotropic")) 
     		{
     			// ( E1, E2, E3, nu12, nu13, nu23, G12, G13, G23, thermalcoeff, shearfactor ) 
-    			mat = new LinearElasticOrthotropic(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    			mat = new LinearElasticOrthotropic(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
     			mat.setLabel(newName);
     			femModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("LinearPlasticIsotropic"))
     		{
     			// ( elast, shearmod, ni, fy, thermalcoeff, shearfactor )
-    			mat = new LinearPlasticIsotropic(0, 0, 0, 0, 0, 0);
+    			mat = new LinearPlasticIsotropic(0, 0, 0.2, 0, 0, 1);
     			mat.setLabel(newName);
     			femModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("BilinearPlasticIsotropic"))
     		{
     			// ( elast, shearmod, ni, fy, thermalcoeff )
-    			mat = new BilinearPlasticIsotropic(0, 0, 0, 0, 0);
+    			mat = new BilinearPlasticIsotropic(0, 0, 0.2, 0, 0);
     			mat.setLabel(newName);
     			femModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("ConcreteNB1"))
     		{
-    			// ( fck, ni, shearfactor ) >>> INCLUIR CONSTRUTOR <<<
-    			//mat = new ConcreteNB1();
-    			//mat.setLabel(newName);
-    			//femModel.getMaterialsList().add(mat);
+    			// ( fck, ni, shearfactor )
+    			mat = new ConcreteNB1(20.0, 0.2, 1);
+    			mat.setLabel(newName);
+    			femModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("ConcreteEC2"))
     		{
-    			// ( ni, Ecm, Fcm, Dc1, Dcu, shearfactor ) >>> INCLUIR CONSTRUTOR <<<
-    			mat = new ConcreteEC2();
+    			// ( Ecm, Fcm, Dc1, Dcu, ni, shearfactor )
+    			mat = new ConcreteEC2(0, 0, 0, 0, 0.2, 1);
     			mat.setLabel(newName);
     			femModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("ConcreteCarreira"))
     		{
-    			// ( E0, ni, shearfactor, Fc, ec, Ft, et) >>> INCLUIR CONSTRUTOR <<<
-    			mat = new ConcreteCarreira();
+    			// ( E0, Fc, ec, Ft, et, ni, shearfactor)
+    			mat = new ConcreteCarreira(0, 0, 0, 0, 0, 0.2, 1);
     			mat.setLabel(newName);
     			femModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("ConcreteIzzudin2002"))
     		{
-    			// ( Fc, ni, shearfactor, Ec0 ) >>> INCLUIR CONSTRUTOR <<<
-    			mat = new ConcreteIzzudin2002();
+    			// ( Fc, Ec0, ni, shearfactor )
+    			mat = new ConcreteIzzudin2002(0, 0, 0.2, 1);
     			mat.setLabel(newName);
     			femModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("ConcreteSun1993"))
     		{
-    			// ( Fc, ni, shearfactor ) >>> INCLUIR CONSTRUTOR <<<
-    			mat = new ConcreteSun1993();
+    			// ( Fc, ni, shearfactor )
+    			mat = new ConcreteSun1993(0, 0.2, 1);
     			mat.setLabel(newName);
     			femModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("VonMises"))
     		{
     			// (elast, hardening, ni, fy )
-    			mat = new VonMises(0, 0, 0, 0);
+    			mat = new VonMises(0, 0, 0.2, 0);
     			mat.setLabel(newName);
     			femModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("PolarVonMises"))
     		{
     			// (elast, hardening, ni, fy, alpha, eta, lf, lt)
-    			mat = new PolarVonMises(0, 0, 0, 0, 0, 0, 0, 0);
+    			mat = new PolarVonMises(0, 0, 0.2, 0, 0, 0, 0, 0);
     			mat.setLabel(newName);
     			femModel.getMaterialsList().add(mat);
     		}

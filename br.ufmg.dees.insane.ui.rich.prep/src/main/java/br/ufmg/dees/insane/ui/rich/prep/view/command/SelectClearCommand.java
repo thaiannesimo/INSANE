@@ -30,7 +30,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.prep.view.GeoViewState;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
 
 /** This command calls the controller to unselect all elements.
@@ -61,7 +61,7 @@ public class SelectClearCommand implements Command {
     	intFrame.getView().getController().unSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
     	
-        ((GeoViewState)intFrame.getView().getViewState()).setElementsSelectable(true);
+        ((PrepViewState)intFrame.getView().getViewState()).setElementsSelectable(true);
 	   	InternalInterfacePrep.getBtnSelectVertex().setBackground(new Color(238,238,238));
 		InternalInterfacePrep.getBtnSelectEdge().setBackground(new Color(238,238,238));
 		InternalInterfacePrep.getBtnSelectFace().setBackground(new Color(238,238,238));
