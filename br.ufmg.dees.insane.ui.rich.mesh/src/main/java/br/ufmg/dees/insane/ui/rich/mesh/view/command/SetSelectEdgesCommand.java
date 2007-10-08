@@ -31,8 +31,8 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
 /** Command which prepares the Interface to select only Edges / Frame Elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -61,8 +61,8 @@ public class SetSelectEdgesCommand implements Command {
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg21") +
     			                    "   " + bundle.getString("cmdSelect_msg0"));
     
-        ((MeshViewState)intFrame.getView().getViewState()).setElementsSelectable(false);
-    	((MeshViewState)intFrame.getView().getViewState()).getEdgeVisualizable().setSelectable(true);
+        ((PrepViewState)intFrame.getView().getViewState()).setElementsSelectable(false);
+    	((PrepViewState)intFrame.getView().getViewState()).getEdgeVisualizable().setSelectable(true);
     	InternalInterfaceMesh.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
     	InternalInterfaceMesh.getBtnSelectEdge().setBackground(new Color(204,255,204));
     	InternalInterfaceMesh.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);

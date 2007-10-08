@@ -40,8 +40,8 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GlobalAnalysisModelDialog;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -179,7 +179,7 @@ public class TransformToFemCommand implements Command, Cloneable {
 			
         	//..................................................................			
         	// Finalizing this command.
-        	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
+        	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
         	state.getVertexVisualizable().setLabelOn(true);
         	da.repaint();
         	
@@ -214,7 +214,7 @@ public class TransformToFemCommand implements Command, Cloneable {
     	InternalInterfaceMesh.itemSelAllEdges.setText(bundle.getString("uiSelectAllEdges"));
     	InternalInterfaceMesh.itemSelAllFaces.setText(bundle.getString("uiSelectAllFaces"));
 
-    	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
+    	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
     	state.getVertexVisualizable().setLabelOn(false);
     	da.repaint();
     	

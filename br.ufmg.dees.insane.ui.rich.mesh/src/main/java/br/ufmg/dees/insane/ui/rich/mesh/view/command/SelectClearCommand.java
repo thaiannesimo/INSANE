@@ -30,8 +30,8 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
 /** This command calls the controller to unselect all elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -61,7 +61,7 @@ public class SelectClearCommand implements Command {
     	intFrame.getView().getController().unSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
 
-        ((MeshViewState)intFrame.getView().getViewState()).setElementsSelectable(true);
+        ((PrepViewState)intFrame.getView().getViewState()).setElementsSelectable(true);
 	   	InternalInterfaceMesh.getBtnSelectVertex().setBackground(new Color(238,238,238));
 		InternalInterfaceMesh.getBtnSelectEdge().setBackground(new Color(238,238,238));
 		InternalInterfaceMesh.getBtnSelectFace().setBackground(new Color(238,238,238));

@@ -42,10 +42,10 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.prep.view.InquiryView;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
-import br.ufmg.dees.insane.ui.rich.mesh.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /** This command is used to select objects by a line.
@@ -122,7 +122,7 @@ public class SelectLineCommand implements Command {
     	int cont = 0;
     	Draw draw;
     	Edge edge;
-    	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
+    	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
 
     	ArrayList<Line2D> lines2dList = new ArrayList<Line2D>();
     	

@@ -31,8 +31,8 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Ro
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
 /** 
  * This class is used to aplly a rotation over the view elements.
@@ -72,9 +72,9 @@ public class SetRotationXCommand implements Command {
     	Transformation	rotation = new RotationInX(intFrame.getAngIncr());
     	Translation	translation2 = new Translation(T1,T2,T3);
         
-    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation1);
-    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(rotation);
-    	((MeshViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation2);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation1);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(rotation);
+    	((PrepViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(translation2);
     	
     	intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().repaint();

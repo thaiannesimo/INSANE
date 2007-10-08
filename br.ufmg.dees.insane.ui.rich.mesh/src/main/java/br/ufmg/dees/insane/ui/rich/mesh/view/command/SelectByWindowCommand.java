@@ -49,9 +49,9 @@ import br.ufmg.dees.insane.draw.CubicCurveDraw;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.QuadCurveDraw;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
 /** This command is used to select elements by window.
  * @author Ferreira, Reginaldo & Pitangueira, Roque & Penna, Samuel
@@ -153,7 +153,7 @@ public class SelectByWindowCommand implements Command {
     {
     	int cont = 0;
     	Draw draw;
-    	MeshViewState state = (MeshViewState)intFrame.getView().getViewState();
+    	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
 
 
     	// verifica os vertices dentro da janela.

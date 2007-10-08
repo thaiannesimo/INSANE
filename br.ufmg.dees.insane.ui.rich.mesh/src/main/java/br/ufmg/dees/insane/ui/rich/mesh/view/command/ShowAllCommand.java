@@ -30,9 +30,9 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
 /** This command turns to true the state of visibility of all faces, edges and vertex.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -63,9 +63,9 @@ public class ShowAllCommand implements Command {
         this.da = this.intFrame.getView().getDrawingArea();
         this.controller = (MeshPrepController)this.intFrame.getView().getController();
         
-        ((MeshViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().setInvisibleList(new ArrayList<Object>());
-        ((MeshViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().setInvisibleList(new ArrayList<Object>());
-        ((MeshViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().setInvisibleList(new ArrayList<Object>());
+        ((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().setInvisibleList(new ArrayList<Object>());
+        ((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().setInvisibleList(new ArrayList<Object>());
+        ((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().setInvisibleList(new ArrayList<Object>());
 		
 		controller.getMeshModel().update();
 		da.repaint();

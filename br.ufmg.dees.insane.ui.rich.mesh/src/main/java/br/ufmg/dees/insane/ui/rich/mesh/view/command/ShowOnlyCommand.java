@@ -37,9 +37,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshViewState;
 
 /** This command turns to true the state of visibility of the selected elements.
  *
@@ -98,7 +98,7 @@ public class ShowOnlyCommand implements Command {
         		if (obj instanceof Face)
         		{
         			face = (Face)obj;
-        			((MeshViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().remove(face);
+        			((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().remove(face);
         			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(dataStructure.getHalfEdgesFace(face));
         			for (int j=0; j<halfEdgesFace.size(); j++)
         			{
@@ -109,14 +109,14 @@ public class ShowOnlyCommand implements Command {
         		if (obj instanceof Edge)
         		{
         			edge = (Edge)obj;
-        			((MeshViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(edge);
+        			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(edge);
         			this.vertexFilter(edge);
         		}
         		
         		if (obj instanceof Vertex)
         		{
         			v = (Vertex)obj;
-        			((MeshViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(v);
+        			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(v);
         		}
         	}// end for i
         	
@@ -128,7 +128,7 @@ public class ShowOnlyCommand implements Command {
         	for (int k=0; k<edgeList.size(); k++)
         	{
         		edge = edgeList.get(k);
-        		((MeshViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(edge);
+        		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(edge);
         	}
         	
         	
@@ -137,7 +137,7 @@ public class ShowOnlyCommand implements Command {
         	for (int l=0; l<vertexList.size(); l++)
         	{
         		v = vertexList.get(l);
-        		((MeshViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(v);
+        		((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(v);
         	}
         	
         	//------------------------------------------------------------------
@@ -194,7 +194,7 @@ public class ShowOnlyCommand implements Command {
 		while (itrf.hasNext())
 		{
 			face = itrf.next();
-			((MeshViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(face);
+			((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(face);
 		}
     	
     	
@@ -203,7 +203,7 @@ public class ShowOnlyCommand implements Command {
 		while (itre.hasNext())
 		{
 			edge = itre.next();
-			((MeshViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(edge);
+			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(edge);
 		}
     	
 		
@@ -212,7 +212,7 @@ public class ShowOnlyCommand implements Command {
 		while (itrv.hasNext())
 		{
 			v = itrv.next();
-			((MeshViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(v);
+			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(v);
 		}
 		da.repaint();
     }
