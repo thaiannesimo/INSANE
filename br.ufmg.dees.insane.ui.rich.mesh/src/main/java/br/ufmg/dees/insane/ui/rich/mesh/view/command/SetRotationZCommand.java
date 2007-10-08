@@ -31,8 +31,8 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Ro
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /** 
  * This class is used to aplly a rotation over the view elements.

@@ -6,7 +6,5 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/util/1.0-SNAPSHOT/util-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.geo/1.0-SNAPSHOT/model.geo-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.femModel/1.0-SNAPSHOT/model.femModel-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SOURCE/br.ufmg.dees.insane.model.femModel"/>
-	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/commons/1.0-SNAPSHOT/commons-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SOURCE"/>
-	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/draw/1.0-SNAPSHOT/draw-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="output" path="target"/>
 </classpath>

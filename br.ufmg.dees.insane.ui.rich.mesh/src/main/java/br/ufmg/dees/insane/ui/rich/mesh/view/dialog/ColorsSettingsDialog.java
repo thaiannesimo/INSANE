@@ -19,8 +19,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
  * A dialog to set the colors.  <br>

@@ -24,7 +24,7 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.model.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /** A dialog to set the local axis.  <br>

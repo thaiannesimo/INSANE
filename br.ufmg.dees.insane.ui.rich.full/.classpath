@@ -23,7 +23,6 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/continuousPointModel/1.0-SNAPSHOT/continuousPointModel-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/materialMedia/1.0-SNAPSHOT/materialMedia-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/shape/1.0-SNAPSHOT/shape-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.prep/1.0-SNAPSHOT/ui.rich.prep-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.solution/1.0-SNAPSHOT/ui.rich.solution-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SOURCE/br.ufmg.dees.insane.ui.rich.solution"/>
 	<classpathentry kind="var" path="M2_REPO/com/bea/xml/jsr173-ri/1.0/jsr173-ri-1.0.jar"/>
 	<classpathentry kind="var" path="M2_REPO/org/apache/axis2/axis2/1.2/axis2-1.2.jar"/>
@@ -43,5 +42,7 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.learn/1.0-SNAPSHOT/ui.rich.learn-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.mesh/1.0-SNAPSHOT/ui.rich.mesh-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/net/java/dev/stax-utils/stax-utils/20060502/stax-utils-20060502.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.geo/1.0-SNAPSHOT/ui.rich.geo-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.prep/1.0-SNAPSHOT/ui.rich.prep-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

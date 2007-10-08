@@ -1,0 +1,11 @@
+#EclipseHTMLEditor configuration file
+#Mon Oct 08 16:24:06 BRT 2007
+validateDTD=true
+useDTD=true
+validateJSP=true
+validateXML=true
+validateJS=true
+removeMarkers=false
+root=/
+validateHTML=true
+javaScripts=

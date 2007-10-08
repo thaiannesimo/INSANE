@@ -24,7 +24,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.model.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /** A class representing a dialog to settings.
  * @author Ferreira, Reginaldo & Pitangueira, Roque

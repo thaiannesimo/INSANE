@@ -48,7 +48,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakRelativeCommand;
@@ -87,6 +86,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowAllCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowOnlyCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DecimalField;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 //  ****************************************************************************
 /**

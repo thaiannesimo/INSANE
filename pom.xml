@@ -31,9 +31,10 @@
 	<module>br.ufmg.dees.insane.ui.rich.full</module>
 	<module>br.ufmg.dees.insane.ui.rich.solution</module>
 	<module>br.ufmg.dees.insane.ui.rich.learn</module>
-	<module>br.ufmg.dees.insane.ui.rich.mesh</module>
-	<module>br.ufmg.dees.insane.ui.rich.postp</module>
 	<module>br.ufmg.dees.insane.ui.rich.prep</module>
+	<module>br.ufmg.dees.insane.ui.rich.mesh</module>
+	<module>br.ufmg.dees.insane.ui.rich.geo</module>
+	<module>br.ufmg.dees.insane.ui.rich.postp</module>
 	<!-- Ui.Web commented until Luciana tests all the dependencies -->
 	<!-- <module>br.ufmg.dees.insane.ui.web</module>-->
 	<module>br.ufmg.dees.insane.util</module>

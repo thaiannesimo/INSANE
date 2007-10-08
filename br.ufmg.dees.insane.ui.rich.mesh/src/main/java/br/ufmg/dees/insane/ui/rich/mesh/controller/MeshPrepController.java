@@ -60,12 +60,12 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.model.prep.composers.EdgesComposer;
-import br.ufmg.dees.insane.model.prep.composers.FacesComposer;
-import br.ufmg.dees.insane.model.prep.composers.VertexComposer;
-import br.ufmg.dees.insane.model.prep.view.InquiryView;
-import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshView;
+import br.ufmg.dees.insane.ui.rich.prep.controller.EdgesComposer;
+import br.ufmg.dees.insane.ui.rich.prep.controller.FacesComposer;
+import br.ufmg.dees.insane.ui.rich.prep.controller.VertexComposer;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**

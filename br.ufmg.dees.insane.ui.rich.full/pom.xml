@@ -85,16 +85,22 @@
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>ui.rich.prep</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
       <artifactId>ui.rich.mesh</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>    
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>ui.rich.geo</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>   
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>ui.rich.prep</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>   
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
       <artifactId>ui.rich.learn</artifactId>

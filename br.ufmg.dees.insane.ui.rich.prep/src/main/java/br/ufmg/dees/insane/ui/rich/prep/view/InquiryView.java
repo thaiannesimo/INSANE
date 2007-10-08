@@ -1,0 +1,181 @@
+package br.ufmg.dees.insane.ui.rich.prep.view;
+
+import java.awt.Point;
+import java.util.LinkedList;
+import java.util.ResourceBundle;
+
+import br.ufmg.dees.insane.commons.view.DrawingArea;
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+
+public class InquiryView {
+		
+//  ****************************************************************************	
+	
+	/** Returns a string with the vertex coordinates. */
+	public static String getVertexInfo(Vertex v, ResourceBundle bundle)
+	{
+		String strP3d = bundle.getString("cmdInquiry_msg1") + v.getId() + " ( " + v.getCoords().x + " , "
+      		  + v.getCoords().y + " , " + v.getCoords().z + " )";
+		return strP3d;
+	}
+	
+//  ****************************************************************************	
+	
+	/** Returns a string with the coordinates of a 3d point. */
+	public static String getCoordsStr(IPoint3d p3d)
+	{
+		String strP3d = "(" + p3d.x + " , " + p3d.y + " , " + p3d.z + ")";
+		return strP3d;
+	}	
+	
+//  ****************************************************************************	
+	
+	/** Returns a string with the edge's vertex coordinates. */
+	public static String getEdgeInfo(Edge edge, ResourceBundle bundle)
+	{
+		String vS, vF;
+		String strEdge = "";
+		String details = "";
+		double length;
+		
+		Vertex v1 = edge.getVStart();
+		Vertex v2 = edge.getVEnd();
+		vS = InquiryView.getVertexInfo(v1, bundle);
+		vF = InquiryView.getVertexInfo(v2, bundle);
+		
+		if (edge.getShapeCurve() instanceof QuadraticCurve)
+		{
+			//QuadraticCurve quadCurve = (QuadraticCurve)edge.getShapeCurve();
+			details = bundle.getString("cmdInquiry_msg10");
+
+		}
+		else if (edge.getShapeCurve() instanceof CubicCurve)
+		{
+			//CubicCurve cubCurve = (CubicCurve)edge.getShapeCurve();
+			details = bundle.getString("cmdInquiry_msg11");
+
+		}
+		else if (edge.getShapeCurve() instanceof Arc)
+		{
+			Arc arcCurve = (Arc)edge.getShapeCurve();
+			details = bundle.getString("cmdInquiry_msg13") + 
+			          bundle.getString("cmdInquiry_msg15") + InquiryView.getCoordsStr(arcCurve.getCenter()) + 
+				      bundle.getString("cmdInquiry_msg7") + arcCurve.getRadius() + 
+				      bundle.getString("cmdInquiry_msg8") + arcCurve.getAngStart() +
+			          bundle.getString("cmdInquiry_msg9") + (arcCurve.getAngStart() + arcCurve.getAngArc());
+
+		}
+		else if (edge.getShapeCurve() instanceof Circle)
+		{
+			Circle circle = (Circle)edge.getShapeCurve();
+			details =  bundle.getString("cmdInquiry_msg12") +
+	                   bundle.getString("cmdInquiry_msg15") + InquiryView.getCoordsStr(circle.getCenter()) + 
+				       bundle.getString("cmdInquiry_msg7") + circle.getRadius();
+
+		}
+		else
+		{
+			length = v1.getCoords().distance(v2.getCoords());
+			details = bundle.getString("cmdInquiry_msg14") + bundle.getString("cmdInquiry_msg4") + length;
+
+		}
+		strEdge = bundle.getString("cmdInquiry_msg2") + edge.getId() +  
+        " [  " + vS + "  ,  " + vF + "  ]   " + details;
+		
+		return strEdge;
+	}
+	
+//  ****************************************************************************	
+	
+	/** Returns a string with the face information. */
+	public static String getFaceInfo(Face face, HalfEdgeDataStructure dataStructure, ResourceBundle bundle)
+	{
+		String msg;
+		HalfEdge he;
+		LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesFace(face);
+		LinkedList<Loop> loopList = face.getLoopList();
+		
+		msg = bundle.getString("cmdInquiry_msg3") + face.getId();
+		
+    	for (int i=0; i<loopList.size(); i++)
+    	{
+    		msg += "  [  ";
+        	for (int j=0; j<heList.size(); j++)
+        	{
+        		he = heList.get(j);
+        		msg += "e" + he.getEdge().getId() + "  ";
+        	}
+        	msg += " |  ";
+        	for (int j=0; j<heList.size(); j++)
+        	{
+        		he = heList.get(j);
+        		msg += "v" + he.getVertex().getId() + "  ";
+        	}
+        	msg += "]";
+    	}
+    	
+		return msg;
+	}	
+	
+	
+//  ****************************************************************************
+	
+	/** Transform a point 3d with the current transformation and returns 
+	  * a point in the view.
+	  */
+	public static Point getPointTransformed(IView view, IPoint3d p3d)
+	{
+    	double x, y;
+		DrawingArea da = view.getDrawingArea();
+		IMatrix matPt = new IMatrix(1,4);
+		
+		IMatrix matTransf = ((PrepViewState)view.getViewState()).getGeoTransform().getMatrix();
+		
+        matPt.setElement(0,0,p3d.x);
+        matPt.setElement(0,1,p3d.y);
+        matPt.setElement(0,2,p3d.z);
+        matPt.setElement(0,3,1);
+        matPt.mul(matTransf);  
+        x = matPt.getElement(0,0);
+        y = matPt.getElement(0,1);
+        return da.getViewPoint(x,y); 
+	}
+	
+//  ****************************************************************************
+	
+	/** Transform a Point3d with the current transformation.
+	 * @return Point3d.  
+	  */
+	public static IPoint3d getPoint3dTransformed(IView view, IPoint3d p3d)
+	{
+    	double x, y, z;
+		IMatrix matPt = new IMatrix(1,4);
+		
+		IMatrix matTransf = ((PrepViewState)view.getViewState()).getGeoTransform().getMatrix();
+
+        matPt.setElement(0,0,p3d.x);
+        matPt.setElement(0,1,p3d.y);
+        matPt.setElement(0,2,p3d.z);
+        matPt.setElement(0,3,1);
+        matPt.mul(matTransf);  
+        x = matPt.getElement(0,0);
+        y = matPt.getElement(0,1);
+        z = matPt.getElement(0,2);
+
+        return  new IPoint3d(x,y,z); 
+	}	
+	
+//  ****************************************************************************	
+}// end of the class

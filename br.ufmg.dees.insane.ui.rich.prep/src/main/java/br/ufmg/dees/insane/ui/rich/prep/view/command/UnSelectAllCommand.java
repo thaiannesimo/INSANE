@@ -29,7 +29,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -37,12 +37,12 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InternalInterfacePrep;
  */
 public class UnSelectAllCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterface intFrame;
     
 //*****************************************************************************
 	
     /** This constructor receives an internal frame. */
-    public UnSelectAllCommand(InternalInterfacePrep parent) {
+    public UnSelectAllCommand(InternalInterface parent) {
         this.intFrame = parent;
     }
     

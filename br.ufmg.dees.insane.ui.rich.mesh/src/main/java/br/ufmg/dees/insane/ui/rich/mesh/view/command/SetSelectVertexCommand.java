@@ -31,8 +31,8 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /** Command which prepares the Interface to select only vertex / nodes.
  * @author Ferreira, Reginaldo & Pitangueira, Roque

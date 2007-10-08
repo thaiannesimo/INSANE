@@ -2,8 +2,8 @@ package br.ufmg.dees.insane.ui.rich.mesh.view;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.model.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
  * This class makes the view for the pre-processor.

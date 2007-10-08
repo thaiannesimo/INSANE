@@ -38,6 +38,8 @@ import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
+import br.ufmg.dees.insane.ui.rich.geo.view.command.NewGeoModelCommand;
+import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeometryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshModuleCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportFemBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportPostpXMLCommand;
@@ -45,8 +47,6 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadFemModelBinComma
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.OpenResultsCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.NewGeoModelCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.OpenGeometryCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
 
 /**
