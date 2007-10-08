@@ -68,7 +68,7 @@ public class ThinPlateElement extends Element {
 	public double getElmCoefficient(){
 		return 1;
 	}
-	
+
 	@Override
 	public void init(){
 		//Thin plate elements contains only 1 degeneration
@@ -76,7 +76,7 @@ public class ThinPlateElement extends Element {
 		// So, there is no need to add another one.   
 		super.init();
 	}
-	
+
 	@Override
 	public void addDegeneration(Degeneration dg){
 		try {
@@ -123,7 +123,13 @@ public class ThinPlateElement extends Element {
 
 	public double getPoissonsRatio(){
 		Material mat = (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial());
-		return mat.getPs().getElement(0,1);	}
+		return mat.getPs().getElement(0,1);	
+	}
+
+	public double getDensity(){
+		Material mat = (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial());
+		return mat.getMaterialValues(Material.DENSITY);
+	}
 
 	@Override
 	public IVector getCartesianPointCoords(double[] point) {
