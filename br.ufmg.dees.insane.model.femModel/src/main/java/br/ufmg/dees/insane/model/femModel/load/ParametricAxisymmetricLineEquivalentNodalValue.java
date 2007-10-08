@@ -23,35 +23,36 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.model.femModel.loads;
+package br.ufmg.dees.insane.model.femModel.load;
 
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.shape.ShapeC0;
+import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * A class to obtain Equivalent Nodal Values based on the integration of the state variable Shape function Matrix times the geometry shape function matrix
+ * A class to obtain Equivalent Nodal Values associated with the line distributed values
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since September 2007, last modified September 2007
- * @see Shape, ElementLoad
+ *
  */
-public abstract class ParametricEquivalentNodalValue {
+public class ParametricAxisymmetricLineEquivalentNodalValue extends ParametricLineEquivalentNodalValue{
 
-	protected ShapeC0 geometricShape;
-	protected ElementLoad elmLoad;
+	public ParametricAxisymmetricLineEquivalentNodalValue(Shape shape) {
+		super(shape);
+	}
 
-	/**
-	 * Obtains the equivalente nodal values based on the integration of the state variable Shape function Matrix times the geometry shape function matrix
-	 * @return A matrix with the Equivalente Nodal value per row.
+	/** Return the ArrayList containing the parametric integration due to line axisymetric loads.
+	 *@return parIn The ArrayList containing some PointForce according the number of nodes. Each PointForce holds one parametric integration.
 	 */
-	public IMatrix getEquivalentNodalValues() {
-
+	public IMatrix getEquivalentNodalValues()
+	{
 		PointLoad pf;
 		int nNos = this.elmLoad.getPointLoadsList().size();
 		double L;
 		IVector gs;
+		IVector vectorX = new IVector(nNos);
 		int ngdl = this.elmLoad.getPointLoadsList().get(0).getSize();
 		IMatrix ftip = new IMatrix(nNos,ngdl);
 		ftip.setZero();
@@ -61,11 +62,15 @@ public abstract class ParametricEquivalentNodalValue {
 		IMatrix integrationPointsNaturalCoords = this.geometricShape.getIntegrationPointsNaturalCoords(); 
 		IVector integrationPointsWeights = this.geometricShape.getIntegrationPointsWeights(); 
 
+
+		this.fillVectorX(vectorX);
+
 		for(int c = 0; c <integrationPointsNaturalCoords.getNumCol();c++){
 			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(c).toDoubleArray();
 
 			L = this.getTransformationFactor(naturalCoords);
 			gs = (this.getGeometricShape()).getShapeFunction(naturalCoords,null);
+
 			for(int i = 0; i < ngdl; i++) // for all degrees of freedom (DOF)
 			{
 				IVector tNi = new IVector(nNos);//for each DOF, stores the values of  all point loads
@@ -80,53 +85,27 @@ public abstract class ParametricEquivalentNodalValue {
 					k++;
 				}
 				double nTNi = gs.dot(tNi);//dot product n*tNi
-				fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)));// (fti = n) * nTNi * Gauss point weight * L
+				double nx = gs.dot(vectorX);
+				fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)*nx));
 				ftip.setColumn(i, fti);//each column of ftip represents the contribution of DOF i of one  Gauss point
 			}
 			//each line of ft represents a pointLoad
 			ft.add(ftip);//adds the contribution of each Gauss point
-		}
-
+		}	
 		return ft;
 	}
 
-	/** 
-	 * Returns the transformation factor to the natural system and cartesian system.
-	 * @param ip The IntegrationPoint that will be used for the calculation of transformation factor.
-	 * @return The transformation factor to the natural system and cartesian system.
-	 */
-	protected double getTransformationFactor(double[] naturalCoords){
-		return 0.0;
+	private IVector fillVectorX(IVector x)
+	{
+		PointLoad pf;
+		ListIterator<PointLoad> pointforces = this.elmLoad.getPointLoadsList().listIterator();
+		int a = 0;
+		while(pointforces.hasNext())
+		{
+			pf = (PointLoad) pointforces.next();
+			x.setElement(a, pf.getCoord().x);
+			a++;
+		}
+		return x;
 	}
-
-	/**
-	 * The method returns the shape function of this parametric equivalent node value.
-	 * @return The shape function of this parametric equivalent node value.
-	 */
-	public ShapeC0 getGeometricShape() {
-		return geometricShape;
-	}
-
-	/**
-	 * @param shape The Geometry shape to set.
-	 */
-	public void setGeometricShape(ShapeC0 shape) {
-		this.geometricShape = shape;
-	}
-
-	/**
-	 * The method returns the element loads of this parametric equivalent node value.
-	 * @return The list of element loads of this parametric equivalent node value.
-	 */
-	public ElementLoad getElmLoads() {
-		return elmLoad;
-	}
-
-	/**
-	 * @param elmLoads The array of nodal points values to set.
-	 */
-	public void setElmLoads(ElementLoad elmLoad) {
-		this.elmLoad = elmLoad;
-	}
-
 }

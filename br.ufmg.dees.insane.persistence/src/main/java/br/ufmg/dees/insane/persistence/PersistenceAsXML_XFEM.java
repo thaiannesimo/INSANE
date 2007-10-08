@@ -125,9 +125,9 @@ import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
 import br.ufmg.dees.insane.model.femModel.element.TriangularThinPlate;
-import br.ufmg.dees.insane.model.femModel.loads.LoadCase;
-import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.loads.Loading;
+import br.ufmg.dees.insane.model.femModel.load.LoadCase;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.BFSThinPlate;
@@ -1329,7 +1329,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						loadCas = new LoadCase();
 						loadCas.setLabel(attributes.getValue("loading"));
 						loadCas.setIsIncremental(Boolean.parseBoolean(attributes.getValue("inc")));
-						loadCas.setFactor(Double.parseDouble(attributes.getValue("factor")));
+						//loadCas.setFactor(Double.parseDouble(attributes.getValue("factor")));
 					}
 				}
 //				END OF START ELEMENT*********************************************
@@ -3687,7 +3687,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 					fmt.applyPattern("0.000E00");
 					// Creating DOM element "LoadCase"
 					org.w3c.dom.Element elmLoadCase = doc.createElement("LoadCase");
-					elmLoadCase.setAttribute("factor", "" + (String.valueOf(fmt.format(loadcase.getFactor()))));
+					//elmLoadCase.setAttribute("factor", "" + (String.valueOf(fmt.format(loadcase.getFactor()))));
 					elmLoadCase.setAttribute("inc", "" + loadcase.isIncremental());
 					elmLoadCase.setAttribute("loading", "" + loadcase.getLabel());
 					elmLoadCombination.appendChild(elmLoadCase);

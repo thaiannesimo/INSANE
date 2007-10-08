@@ -31,7 +31,7 @@ import java.util.Observable;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.LinearEquationSystems;
@@ -74,7 +74,7 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 	}
 
 	public void execute() throws SingularMatrixException {
-		try	{	
+		try	{
 			if (assembler.getSizeOfXu()!=0)	{
 				IMatrix cuu = assembler.getCuu();
 				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();

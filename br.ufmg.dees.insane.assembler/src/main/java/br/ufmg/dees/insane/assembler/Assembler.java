@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.assembler;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.Model;
-import br.ufmg.dees.insane.model.femModel.loads.LoadCase;
-import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
+import br.ufmg.dees.insane.model.femModel.load.LoadCase;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;

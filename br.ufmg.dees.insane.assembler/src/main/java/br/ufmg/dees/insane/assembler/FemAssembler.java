@@ -34,10 +34,10 @@ import java.util.Set;
 
 import br.ufmg.dees.insane.model.femModel.Model;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.loads.ElementLoad;
-import br.ufmg.dees.insane.model.femModel.loads.LoadCase;
-import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.loads.PointLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.LoadCase;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -859,7 +859,7 @@ public class FemAssembler implements Assembler, Serializable {
 			while (iter.hasNext()) {
 				Node node = iter.next();
 				DoublePointValues dpv = (DoublePointValues)lmap.get(node);
-				dpv.scale(lcase.getFactor());
+				dpv.scale(lcase.getValue());
 				node.addNodeValues(Node.DUAL_VARIABLE, dpv);
 			}
 
@@ -873,7 +873,7 @@ public class FemAssembler implements Assembler, Serializable {
 				ListIterator<PointLoad> plIter = plList.listIterator();
 				while (plIter.hasNext()) {
 					PointLoad pl = plIter.next();
-					pl.scale(lcase.getFactor());
+					pl.scale(lcase.getValue());
 				}
 				elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
 			}
@@ -888,7 +888,7 @@ public class FemAssembler implements Assembler, Serializable {
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				while (elIter.hasNext()) {
 					ElementLoad el = elIter.next();
-					el.scale(lcase.getFactor());
+					el.scale(lcase.getValue());
 				}
 				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elList);
 			}
@@ -903,7 +903,7 @@ public class FemAssembler implements Assembler, Serializable {
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				while (elIter.hasNext()) {
 					ElementLoad el = elIter.next();
-					el.scale(lcase.getFactor());
+					el.scale(lcase.getValue());
 				}
 				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elList);
 			}
@@ -918,7 +918,7 @@ public class FemAssembler implements Assembler, Serializable {
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				while (elIter.hasNext()) {
 					ElementLoad el = elIter.next();
-					el.scale(lcase.getFactor());
+					el.scale(lcase.getValue());
 				}
 				elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elList);
 			}
@@ -930,7 +930,7 @@ public class FemAssembler implements Assembler, Serializable {
 			while (tlIter.hasNext()) {
 				Element elm = tlIter.next();
 				DoublePointValues dpv = tlmap.get(elm);
-				dpv.scale(lcase.getFactor());
+				dpv.scale(lcase.getValue());
 				elm.getElementValues().put(Element.TEMPERATURE_VARIATION, dpv);
 			}
 
@@ -945,7 +945,7 @@ public class FemAssembler implements Assembler, Serializable {
 		while (iter.hasNext()) {
 			Node node = iter.next();
 			DoublePointValues dpv = (DoublePointValues)lmap.get(node);
-			dpv.scale(lcase.getFactor());
+			dpv.scale(lcase.getValue());
 			node.initNodeValues(Node.DUAL_VARIABLE, dpv);
 		}
 
@@ -959,7 +959,7 @@ public class FemAssembler implements Assembler, Serializable {
 			ListIterator<PointLoad> plIter = plList.listIterator();
 			while (plIter.hasNext()) {
 				PointLoad pl = plIter.next();
-				pl.scale(lcase.getFactor());
+				pl.scale(lcase.getValue());
 			}
 			elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
 		}
@@ -974,7 +974,7 @@ public class FemAssembler implements Assembler, Serializable {
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			while (elIter.hasNext()) {
 				ElementLoad el = elIter.next();
-				el.scale(lcase.getFactor());
+				el.scale(lcase.getValue());
 			}
 			elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elList);
 		}
@@ -986,7 +986,7 @@ public class FemAssembler implements Assembler, Serializable {
 		while (tlIter.hasNext()) {
 			Element elm = tlIter.next();
 			DoublePointValues dpv = tlmap.get(elm);
-			dpv.scale(lcase.getFactor());
+			dpv.scale(lcase.getValue());
 			elm.getElementValues().put(Element.TEMPERATURE_VARIATION, dpv);
 		}
 

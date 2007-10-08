@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.solution;
 
-import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 
 /** 
  * A class defining a Static Equilibrium Path

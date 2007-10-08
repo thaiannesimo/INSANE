@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.model.femModel.loads;
+package br.ufmg.dees.insane.model.femModel.load;
 
 import java.util.ListIterator;
 
@@ -32,18 +32,21 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * A class to obtain Equivalent Nodal Values associated with the line distributed values
+ * A class to obtain Equivalent Nodal Values associated with the area distributed values
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since September 2007, last modified September 2007
- *
  */
-public class ParametricAxisymmetricLineEquivalentNodalValue extends ParametricLineEquivalentNodalValue{
+public class ParametricAxisymmetricAreaEquivalentNodalValue extends ParametricAreaEquivalentNodalValue{
 
-	public ParametricAxisymmetricLineEquivalentNodalValue(Shape shape) {
+	/**
+	 * The constructor
+	 * @param shape The shape function associated with the State Variable
+	 */
+	public ParametricAxisymmetricAreaEquivalentNodalValue(Shape shape) {
 		super(shape);
 	}
 
-	/** Return the ArrayList containing the parametric integration due to line axisymetric loads.
+	/** Return the ArrayList containing the parametric integration due to area axisymetric loads.
 	 *@return parIn The ArrayList containing some PointForce according the number of nodes. Each PointForce holds one parametric integration.
 	 */
 	public IMatrix getEquivalentNodalValues()
@@ -86,7 +89,7 @@ public class ParametricAxisymmetricLineEquivalentNodalValue extends ParametricLi
 				}
 				double nTNi = gs.dot(tNi);//dot product n*tNi
 				double nx = gs.dot(vectorX);
-				fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)*nx));
+				fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)*(nx)));// (fti = n) * nTNi * Gauss point weight * L
 				ftip.setColumn(i, fti);//each column of ftip represents the contribution of DOF i of one  Gauss point
 			}
 			//each line of ft represents a pointLoad
@@ -108,4 +111,6 @@ public class ParametricAxisymmetricLineEquivalentNodalValue extends ParametricLi
 		}
 		return x;
 	}
+
+
 }

@@ -7,6 +7,7 @@
                 <xs:element ref="Solution"/>
                 <xs:element ref="Model"/>
                 <xs:element ref="LoadingList"/>
+                <xs:element ref="ScalarFunctions"/>
                 <xs:element ref="LoadCombinations"/>
             </xs:all>
         </xs:complexType>
@@ -448,6 +449,36 @@
         </xs:complexType>
     </xs:element>
     
+<!-- XML Schema for SCALAR_FUNCTION -->
+	
+	<xs:element name="ScalarFunctions">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="ScalarFunction"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ScalarFunction">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" ref="Amplitude"/>
+                <xs:element minOccurs="0" ref="PhaseAngle"/>
+                <xs:element minOccurs="0" ref="Period"/>
+                <xs:element minOccurs="0" ref="Frequency"/>
+                <xs:element minOccurs="0" ref="EndAmplitude"/>
+                <xs:element minOccurs="0" ref="Duration"/>
+            </xs:sequence>
+            <xs:attribute name="type" type="xs:string" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Amplitude" type="xs:double"/>
+    <xs:element name="PhaseAngle" type="xs:double"/>
+    <xs:element name="Period" type="xs:double"/>
+    <xs:element name="Frequency" type="xs:double"/>
+    <xs:element name="EndAmplitude" type="xs:double"/>
+    <xs:element name="Duration" type="xs:double"/>
+        
 <!-- XML Schema for LOAD_COMBINATION -->
 	
 	<xs:element name="LoadCombinations">
@@ -467,10 +498,10 @@
     </xs:element>
     <xs:element name="LoadCase">
         <xs:complexType>
-            <xs:attribute name="factor" type="xs:double" use="required"/>
-            <xs:attribute name="inc" type="xs:boolean" use="required"/>
             <xs:attribute name="loading" type="xs:double" use="required"/>
+            <xs:attribute name="inc" type="xs:boolean" use="required"/>
+            <xs:attribute name="scalarFunction" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
-    
+	
 </xs:schema>

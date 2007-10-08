@@ -36,12 +36,13 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.loads.Loading;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.shape.Shape;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
  * A class representing a FEM model.
@@ -83,6 +84,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	/** This FemModel's loading list. */
 	protected ArrayList<Loading> loadings = new ArrayList<Loading>();
 
+	/** This FemModel's scalarFunction list. */
+	protected ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
+	
 	/** This FemModel's ProblemDriver. */
 	protected ProblemDriver probDriver;
 
@@ -135,6 +139,46 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 			lc = lcs.next();
 			if (lc.getLabel().equals(a.getLabel())) {
 				loadCombinations.remove(lc);
+			}
+		}
+	}
+
+	@Override
+	public int getNumberOfScalarFunctions(){
+		return (scalarFunctions.size());
+	}
+
+	@Override
+	public ArrayList<ScalarFunction> getScalarFunctionsList(){
+		return (scalarFunctions);
+	}
+
+	@Override
+	public ScalarFunction getScalarFunction(String a) {
+		ScalarFunction sf;
+		ListIterator<ScalarFunction> sfs = scalarFunctions.listIterator();
+		while (sfs.hasNext()) {
+			sf = sfs.next();
+			if (sf.getLabel().equals(a)) {
+				return (sf);
+			}
+		}
+		return (null);
+	}
+
+	@Override
+	public void add(ScalarFunction a) {
+		scalarFunctions.add(a);
+	}
+
+	@Override
+	public void remove(ScalarFunction a) {
+		ScalarFunction sf;
+		ListIterator<ScalarFunction> sfs = scalarFunctions.listIterator();
+		while (sfs.hasNext()) {
+			sf = sfs.next();
+			if (sf.getLabel().equals(a.getLabel())) {
+				loadCombinations.remove(sf);
 			}
 		}
 	}

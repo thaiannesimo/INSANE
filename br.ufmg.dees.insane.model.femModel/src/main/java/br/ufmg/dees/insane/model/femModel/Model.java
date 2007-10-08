@@ -34,11 +34,12 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.loads.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.loads.Loading;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.shape.Shape;
+import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
  * Class representing Model
@@ -77,7 +78,38 @@ public interface Model {
 	 * @param a The LoadCombination to be removed.
 	 */
 	public abstract void remove(LoadCombination a);
+	
+	/** 
+	 * Returns the number of ScalarFunctions of this Model.
+	 * @return The number of ScalarFunctions of this Model.
+	 */
+	public abstract int getNumberOfScalarFunctions();
 
+	/** 
+	 * Returns this Model's ScalarFunctions list.
+	 * @return This Model's ScalarFunctions list.
+	 */
+	public abstract ArrayList<ScalarFunction> getScalarFunctionsList();
+
+	/** 
+	 * Returns the ScalarFunction with the specified label.
+	 * @param a The label of the desired ScalarFunction.
+	 * @return The ScalarFunction with the specified label.
+	 */
+	public abstract ScalarFunction getScalarFunction(String a);
+
+	/** 
+	 * Adds the specified ScalarFunction to the ScalarFunctions list.
+	 * @param a The ScalarFunction to be added to the ScalarFunctions list.
+	 */
+	public abstract void add(ScalarFunction a);
+
+	/** 
+	 * Removes the specified ScalarFunctions.
+	 * @param a The ScalarFunctions to be removed.
+	 */
+	public abstract void remove(ScalarFunction a);
+	
 	/** 
 	 * Returns the number of Loading of this Model.
 	 * @return The number of Loading of this Model.
