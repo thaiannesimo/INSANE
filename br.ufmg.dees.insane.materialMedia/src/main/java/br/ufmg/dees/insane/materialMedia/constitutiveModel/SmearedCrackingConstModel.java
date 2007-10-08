@@ -126,8 +126,9 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		IMatrix def = am.toTensor((IVector)cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
 		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs(def));
 		IMatrix Te = (IMatrix)cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS);
-		Dlocal.mulTransposeBoth(Dlocal, Te);
-		return Dlocal;
+		IMatrix Dglobal = new IMatrix(Dlocal);
+		Dglobal.mulTransposeBoth(Dlocal, Te);
+		return Dglobal;
 	}
 
 	@Override

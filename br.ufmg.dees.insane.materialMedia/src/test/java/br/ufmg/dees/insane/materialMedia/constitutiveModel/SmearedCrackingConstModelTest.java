@@ -72,26 +72,23 @@ public class SmearedCrackingConstModelTest extends TestCase {
 		mat.setMaterialValues("gf",0.04);
 
 		cm = new SmearedCrackingConstModel();
-         
 		ep = new HashMap<Object, Object>(2);
-		ep.put("LOCAL_STRAINS", e);
-		ep.put("LOCAL_DIRECTIONS", t);
-
 		pr = new HashMap<Object, Object>(2);
-		pr.put("LOCAL_STRAINS", e);
-		pr.put("LOCAL_DIRECTIONS", t);
-
+		
+		cm.init(pr, ep, am, mat);
 		e = new IVector (3);
 		e.setElement(0,-0.002);
-		e.setElement(1,0.01);
-		e.setElement(2,0.4);
-		
+		e.setElement(1,0.001);
+		e.setElement(2,0.000);
+		ep.put("LOCAL_STRAINS", e);
+		pr.put("LOCAL_STRAINS", e);
 
 		t = new IMatrix (3,3);
-		t.setElement(0,0,-0.002);  t.setElement(1,0,0);      t.setElement(2,0,0);
-		t.setElement(0,1,0);       t.setElement(1,1,0.001);  t.setElement(2,1,0);
-		t.setElement(0,2,0);       t.setElement(1,2,0);      t.setElement(2,2,0.4);
-
+		t.setElement(0,0,1.0);  t.setElement(1,0,0);      t.setElement(2,0,0);
+		t.setElement(0,1,0);       t.setElement(1,1,1.0);  t.setElement(2,1,0);
+		t.setElement(0,2,0);       t.setElement(1,2,0);      t.setElement(2,2,1.0);
+		ep.put("LOCAL_DIRECTIONS", t);
+		pr.put("LOCAL_DIRECTIONS", t);
 	}
 	
 	
@@ -123,46 +120,37 @@ public class SmearedCrackingConstModelTest extends TestCase {
 	 * Class under test for IVector mountDualInternalVariableVector()
 	*/
 
-	public void testMountDualInternalVariableVector() throws Exception {
-        
-		
-		IMatrix resp = new IMatrix(3,3);
-		resp.setElement(0,0,0.00);
-		resp.setElement(0,1,-1.5e-8);
-		resp.setElement(0,2,0);
-		resp.setElement(1,0,-1.5e-8);
-		resp.setElement(1,1,1e-7);
-		resp.setElement(1,2,0);
-		resp.setElement(2,0,0);
-		resp.setElement(2,1,0);
-		resp.setElement(2,2,0.00);
-		for(int i=0; i<3; i++) {
-			for(int j=0; j<3; j++) {
-				assertEquals("error", resp.getElement(i,j), cm.mountDualInternalVariableVector(e,am,mat,ep,pr).getElement(i), 0.0001);
-			}
-		}
-	}
+//	public void testMountDualInternalVariableVector() throws Exception {
+//		IVector resp = new IVector(3);
+//		resp.setElement(0, -0.00006);
+//		resp.setElement(1, -1.8e-11);
+//		resp.setElement(2, 5333.3333);
+//		
+//		for(int i=0; i<3; i++) {
+//				assertEquals("error", resp.getElement(i), cm.mountDualInternalVariableVector(e,am,mat,ep,pr).getElement(i), 0.00001);
+//		}
+//	}
 
 
 	/**
-	/ * Class under test for IMatrix mountCs()
-
+	 Class under test for IMatrix mountCs()
+	*/
 
 	public void testMountCs() throws Exception {
 		IMatrix resp = new IMatrix(3,3);
 		resp.setZero();
-		resp.setElement(0,0,0.03);
-		resp.setElement(0,1,-1.5e-8);
+		resp.setElement(0,0,7500.0000);
+		resp.setElement(0,1,0.0075);
 		resp.setElement(0,2,0.00);
-		resp.setElement(1,0,1.5e-8);
-		resp.setElement(1,1,1e-7);
+		resp.setElement(1,0,0.0075);
+		resp.setElement(1,1,0.1);
 		resp.setElement(1,2,0.00);
 		resp.setElement(2,0,0.00);
 		resp.setElement(2,1,0.00);
-		resp.setElement(2,2,1333.3328);
+		resp.setElement(2,2,8333.3333);
 		for(int i=0; i<3; i++) {
 			for(int j=0; j<3; j++) {
-				assertEquals("error", resp.getElement(i,j), cm.mountCs(am, mat,ep).getElement(i,j), 0.0001);
+				assertEquals("error", resp.getElement(i,j), cm.mountCs(am, mat,ep).getElement(i,j), 0.001);
 			}
 		}
 
@@ -171,30 +159,33 @@ public class SmearedCrackingConstModelTest extends TestCase {
 
 	/*
 	 * Clas under test for IMatrix mountCt()
-	 
+	 /*
+	  * 
+	  * @throws Exception
+	  */
 
-	public void testMountCt() throws Exception {
-		IMatrix resp = new IMatrix(3,3);
-		resp.setZero();
-		resp.setElement(0,0,100.0);
-		resp.setElement(0,1,2000.0);
-		resp.setElement(0,2,-1000.0);
-		resp.setElement(1,0,10.0);
-		resp.setElement(1,1,-200.0);
-		resp.setElement(1,2,10.0);
-		resp.setElement(2,0,100.0);
-		resp.setElement(2,1,-200.0);
-		resp.setElement(2,2,100.0);
-	
-		for(int i=0; i<3; i++) {
-			for(int j=0; j<3; j++) {
-				assertEquals("error", resp.getElement(i,j), cm.mountCt(am, mat,ep).getElement(i,j), 0.0001);
-			}
-		}
+//	public void testMountCt() throws Exception {
+//		IMatrix resp = new IMatrix(3,3);
+//		resp.setZero();
+//		resp.setElement(0,0,100.0);
+//		resp.setElement(0,1,2000.0);
+//		resp.setElement(0,2,-1000.0);
+//		resp.setElement(1,0,10.0);
+//		resp.setElement(1,1,-200.0);
+//		resp.setElement(1,2,10.0);
+//		resp.setElement(2,0,100.0);
+//		resp.setElement(2,1,-200.0);
+//		resp.setElement(2,2,100.0);
+//	
+//		for(int i=0; i<3; i++) {
+//			for(int j=0; j<3; j++) {
+//				assertEquals("error", resp.getElement(i,j), cm.mountCt(am, mat,ep).getElement(i,j), 0.0001);
+//			}
+//		}
+//
+//	}
 
-	}
 
-*/
 }
 
 
