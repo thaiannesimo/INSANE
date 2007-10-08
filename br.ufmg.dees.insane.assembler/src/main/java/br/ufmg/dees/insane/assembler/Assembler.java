@@ -638,15 +638,23 @@ public interface Assembler {
 	 */
 	public abstract void numberEquations(ArrayList<Node> nodesList);
 
+	public abstract void initLoading();
+	
 	public abstract void addLoading(LoadCombination lc);
 
 	public abstract void setLoading(LoadCase lcase);
 
-	public abstract void initLoading();
-
 	public abstract IVector setProportionalLoad() throws MismatchedSizeException, Exception;
 
 	public abstract IVector setConstantLoad() throws MismatchedSizeException, Exception;
+
+	public abstract void addLoading(LoadCombination lc, double time);
+
+	public abstract void setLoading(LoadCase lcase, double time);
+
+	public abstract IVector setProportionalLoad(double time) throws MismatchedSizeException, Exception;
+
+	public abstract IVector setConstantLoad(double time) throws MismatchedSizeException, Exception;
 
 	/** 
 	 * Updates all variables of Model of this Assembler.

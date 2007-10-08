@@ -92,13 +92,5 @@ public class LoadCase implements Serializable{
 	public double getValue(double time) {
 		return function.getValue(time);
 	}
-
-	/**
-	 * Returns the value of the scalar function in the time 0. 
-	 * @return The value of the scalar function in the time 0.
-	 */
-	public double getValue() {
-		return function.getValue(0.0);
-	}
-
+	
 }

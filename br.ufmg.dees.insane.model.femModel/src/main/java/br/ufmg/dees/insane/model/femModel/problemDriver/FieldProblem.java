@@ -158,4 +158,22 @@ public class FieldProblem implements ProblemDriver {
 		return null;
 	}
 	
+	@Override
+	public String getCoefficientALabel() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String getCoefficientBLabel() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String getCoefficientCLabel() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }

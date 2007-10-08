@@ -164,8 +164,26 @@ public interface ProblemDriver {
 
 	/** 
 	 * A method to obtain a descritive text for the unknown dual variable
-	 * @return a String with the State Variable
+	 * @return a String with the unknown dual state variable
 	 */
 	public String getUnknownDualVariableLabel();
-
+	
+	/** 
+	 * A method to obtain a descritive text for the coefficient A
+	 * @return a String with the coefficient A
+	 */
+	public String getCoefficientALabel();
+	
+	/** 
+	 * A method to obtain a descritive text for the coefficient B
+	 * @return a String with the coefficient B
+	 */
+	public String getCoefficientBLabel();
+	
+	/** 
+	 * A method to obtain a descritive text for the coefficient C
+	 * @return a String with the coefficient C
+	 */
+	public String getCoefficientCLabel();
+	
 }

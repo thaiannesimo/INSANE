@@ -78,5 +78,20 @@ public abstract class SolidMech implements ProblemDriver, Serializable {
 	public String getMPInternalDualVariableLabel() {
 		return "Stress";
 	}
+	
+	@Override
+	public String getCoefficientALabel() {
+		return "Nodal Mass";
+	}
+
+	@Override
+	public String getCoefficientBLabel() {
+		return "Nodal Damping";
+	}
+
+	@Override
+	public String getCoefficientCLabel() {
+		return "Nodal Stiffness";
+	}
 
 }

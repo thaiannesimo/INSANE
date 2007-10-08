@@ -669,6 +669,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		Node.setNodeLabels(Node.PRE_SECOND_DERIVED_STATE_VARIABLE, "Prescribed "+this.getProblemDriver().getSecondDerivedStateVariableLabel());
 		Node.setNodeLabels(Node.PRE_DUAL_VARIABLE, "Prescribed "+this.getProblemDriver().getDualVariableLabel());
 		Node.setNodeLabels(Node.UNKNOWN_DUAL_VARIABLE, "Unknown "+this.getProblemDriver().getDualVariableLabel());
+		Node.setNodeLabels(Node.COEFFICIENTS_A, this.getProblemDriver().getCoefficientALabel());
+		Node.setNodeLabels(Node.COEFFICIENTS_B, this.getProblemDriver().getCoefficientBLabel());
+		Node.setNodeLabels(Node.COEFFICIENTS_C, this.getProblemDriver().getCoefficientCLabel());
 	}
 
 	@Override
