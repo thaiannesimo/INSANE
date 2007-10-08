@@ -27,6 +27,12 @@
                 	<xs:element minOccurs="0" ref="StepNumber"/>
                 	<xs:element minOccurs="0" ref="FinalLoadFactor"/>
                 	<xs:element minOccurs="0" ref="ModalProblem"/>
+                	<xs:element minOccurs="0" ref="EndTime"/>
+                	<xs:element minOccurs="0" ref="TimeStepLength"/>
+                	<xs:element minOccurs="0" ref="HilberFactor"/>
+                	<xs:element minOccurs="0" ref="NewmarkFactor"/>
+                	<xs:element minOccurs="0" ref="NumericalDampingFactor"/>
+                	
 	            </xs:all>
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
 	        </xs:complexType>
@@ -84,6 +90,12 @@
 		<xs:element name="NumberOfModes" type="xs:integer"/>
 		<xs:element name="NaturalFrequencies" type="xs:string"/>
 	    
+	    <xs:element name="EndTime" type="xs:double"/>
+	    <xs:element name="TimeStepLength" type="xs:double"/>
+	    <xs:element name="HilberFactor" type="xs:double"/>
+	    <xs:element name="NewmarkFactor" type="xs:double"/>
+	    <xs:element name="NumericalDampingFactor" type="xs:double"/>
+	            	
 <!-- XML Schema for MODEL -->
 
     <xs:element name="Model">

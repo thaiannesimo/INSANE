@@ -255,5 +255,16 @@ public class MZC extends ShapeC1 {
 	public Shape getVolumeShape() {
 		return new Q4();
 	}
-}
+	
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		int[] a = {3, 3};
+		return a;
+	}
 
+	@Override
+	public int getIntegrationOrder() {
+		return 3;
+	}
+	
+}

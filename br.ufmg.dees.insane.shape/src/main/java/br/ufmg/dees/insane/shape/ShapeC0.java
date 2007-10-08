@@ -42,12 +42,6 @@ public abstract class ShapeC0 implements Shape, Serializable {
 		return null;
 	}
 
-	/**
-	 * Returns the number of points in one direction to exact integration of this shape function times itself.
-	 * @return The number of points to exact integration
-	 */
-	public abstract int getIntegrationOrder();
-	
 	/** 
 	 * Returns the natural coordinates of the points to exact integration of this shape function times itself.
 	 * @return The matrix with the natural coordinates per column.
@@ -60,10 +54,16 @@ public abstract class ShapeC0 implements Shape, Serializable {
 	 */
 	public abstract IVector getIntegrationPointsWeights();
 	
+	/**
+	 * Returns the number of points in one direction to exact integration of this shape function times itself.
+	 * @return The number of points to exact integration
+	 */
+//	public abstract int getIntegrationOrder();
+	
 	/** 
 	 * Returns the integration order to exact integration of the derived of this shape function times itself.
 	 * @return An array of 3 positions with the integration orders.
 	 */
-	public abstract int[] getDerivedIntegrationOrder();
+//	public abstract int[] getDerivedIntegrationOrder();
 
 }

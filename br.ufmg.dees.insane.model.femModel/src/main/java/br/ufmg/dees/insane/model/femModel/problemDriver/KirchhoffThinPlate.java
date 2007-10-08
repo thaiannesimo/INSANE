@@ -52,7 +52,7 @@ public abstract class KirchhoffThinPlate extends SolidMech {
 	@Override
 	public IVector getE(Element e) {
 		// TODO Auto-generated method stub
-		return null;
+		return new IVector(e.getNumberOfDegreesOfFreedom());
 	}
 
 	@Override

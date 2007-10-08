@@ -295,4 +295,15 @@ public class BFS extends ShapeC1 {
 	public Shape getVolumeShape() {
 		return new Q4();
 	}
+
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		int[] a = {4, 4};
+		return a;
+	}
+
+	@Override
+	public int getIntegrationOrder() {
+		return 4;
+	}
 }

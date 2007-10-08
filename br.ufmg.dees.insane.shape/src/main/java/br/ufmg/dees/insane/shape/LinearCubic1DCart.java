@@ -189,5 +189,5 @@ public class LinearCubic1DCart extends Shape1DCart {
 	public Shape getVolumeShape() {
 		return new L2();
 	}
-
+	
 }

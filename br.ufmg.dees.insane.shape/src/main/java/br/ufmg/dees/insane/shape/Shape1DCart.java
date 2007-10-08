@@ -89,4 +89,15 @@ public abstract class Shape1DCart implements ShapeCart, Serializable {
 		return this.getSecondDerivedShapeFunction(pt, cn);
 	}
 	
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		int[] a = {2};
+		return a;
+	}
+
+	@Override
+	public int getIntegrationOrder() {
+		return 2;
+	}
+	
 }

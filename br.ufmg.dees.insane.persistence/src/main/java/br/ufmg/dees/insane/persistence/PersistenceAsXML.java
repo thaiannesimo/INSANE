@@ -163,6 +163,8 @@ import br.ufmg.dees.insane.shape.T10;
 import br.ufmg.dees.insane.shape.T3;
 import br.ufmg.dees.insane.shape.T6;
 import br.ufmg.dees.insane.shape.Tetra4;
+import br.ufmg.dees.insane.solution.DirectIntegration;
+import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.Solution;
@@ -339,6 +341,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("ModalVibration")){
 				solution = new ModalVibration();
 			}
+			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("DirectIntegration")){
+				solution = new DirectIntegration();
+			}
 			else throw new Exception("Invalid Solution Class");
 			String text;
 			// Read "<NumMaxSteps ...>"
@@ -496,22 +501,55 @@ public class PersistenceAsXML implements Persistence, Observer {
 					((ModalVibration) solution).setModalSolver(new ISIModal());
 				}
 				else throw new Exception("Invalid IterationType Class");
-				
 				// Read "<NumberOfModes ...>"
 				OMElement xmlNumberOfModes = xmlElement.getFirstChildWithName(new QName(ns,"NumberOfModes"));
 				if (!(xmlNumberOfModes==null)){
 					text = xmlNumberOfModes.getText().trim();
 					((ModalVibration) solution).setNumberOfModes(Integer.parseInt(text));
 				}
-				
 				// Read "<Precision ...>"
 				xmlNumberOfModes = xmlElement.getFirstChildWithName(new QName(ns,"Precision"));
 				if (!(xmlNumberOfModes==null)){
 					text = xmlNumberOfModes.getText().trim();
 					((ModalVibration) solution).setPrecision(Double.parseDouble(text));
 				}
-
 			}
+			
+			// Read "<EndTime ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns,"EndTime"));
+			if (!(xmlElement == null)){
+				text = xmlElement.getText().trim();
+				((DynamicEquilibriumPath) solution).setEndTime(Double.parseDouble(text));
+			}
+			
+			// Read "<TimeStepLength ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns,"TimeStepLength"));
+			if (!(xmlElement == null)){
+				text = xmlElement.getText().trim();
+				((DynamicEquilibriumPath) solution).setTimeStepLength(Double.parseDouble(text));
+			}
+			
+			// Read "<HilberFactor ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns,"HilberFactor"));
+			if (!(xmlElement == null)){
+				text = xmlElement.getText().trim();
+				((DirectIntegration) solution).setHilberFactor(Double.parseDouble(text));
+			}
+			
+			// Read "<NewmarkFactor ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns,"NewmarkFactor"));
+			if (!(xmlElement == null)){
+				text = xmlElement.getText().trim();
+				((DirectIntegration) solution).setNewmarkFactor(Double.parseDouble(text));
+			}
+			
+			// Read "<NumericalDampingFactor ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns,"NumericalDampingFactor"));
+			if (!(xmlElement == null)){
+				text = xmlElement.getText().trim();
+				((DirectIntegration) solution).setNumericalDampingFactor(Double.parseDouble(text));
+			}
+			
 			// ***TAGS FOR MODEL DATA INPUT***
 
 			// Read "<Model ...>"
@@ -2236,7 +2274,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			elmSolution.addAttribute("class", "" + solution.getClass().getSimpleName(), null);
 			root.addChild(elmSolution);
 
-			if (solution instanceof EquilibriumPath) {
+			if (solution instanceof StaticEquilibriumPath) {
 
 				// Creating element "NumMaxSteps"
 				OMElement elmNumberMaxOfSteps = fac.createOMElement("NumMaxSteps", null);
@@ -2314,6 +2352,39 @@ public class PersistenceAsXML implements Persistence, Observer {
 				fmt.applyPattern("0.000E00");
 				elmFinalLoadFactor.addChild(fac.createOMText(String.valueOf(fmt.format(((EquilibriumPath) solution).getStep().getLoadFactorTotal()))));
 				elmSolution.addChild(elmFinalLoadFactor);					
+			}
+			
+			else if (solution instanceof DynamicEquilibriumPath) {
+				
+				// Creating element "EndTime"
+				OMElement elmEndTime = fac.createOMElement("EndTime", null);
+				elmEndTime.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getEndTime())));
+				elmSolution.addChild(elmEndTime);
+				
+				// Creating element "TimeStepLength"
+				OMElement elmTimeStepLength = fac.createOMElement("TimeStepLength", null);
+				elmTimeStepLength.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getTimeStepLength())));
+				elmSolution.addChild(elmTimeStepLength);
+				
+				if (solution instanceof DirectIntegration) {
+					
+					// Creating element "HilberFactor"
+					OMElement elmHilberFactor = fac.createOMElement("HilberFactor", null);
+					elmHilberFactor.addChild(fac.createOMText(String.valueOf(((DirectIntegration) solution).getHilberFactor())));
+					elmSolution.addChild(elmHilberFactor);
+					
+					// Creating element "NewmarkFactor"
+					OMElement elmNewmarkFactor = fac.createOMElement("NewmarkFactor", null);
+					elmNewmarkFactor.addChild(fac.createOMText(String.valueOf(((DirectIntegration) solution).getNewmarkFactor())));
+					elmSolution.addChild(elmNewmarkFactor);
+					
+					// Creating element "NumericalDampingFactor"
+					OMElement elmNumericalDampingFactor = fac.createOMElement("NumericalDampingFactor", null);
+					elmNumericalDampingFactor.addChild(fac.createOMText(String.valueOf(((DirectIntegration) solution).getNumericalDampingFactor())));
+					elmSolution.addChild(elmNumericalDampingFactor);
+					
+				}
+				
 			}
 			
 			else if (solution instanceof ModalVibration) {
@@ -3546,17 +3617,17 @@ public class PersistenceAsXML implements Persistence, Observer {
 			}
 
 			this.fillFileFromModel();
-			if (solution instanceof EquilibriumPath) {
+			if (solution instanceof StaticEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((EquilibriumPath) solution).getStep().getLabel()) + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+			}
+			else if (solution instanceof DynamicEquilibriumPath) {
+				DecimalFormat fmt = new DecimalFormat();
+				fmt.applyPattern("000");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			}
 			else if (solution instanceof SteadyState) {
-				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
-				if (newdir2.mkdir()) {
-					;
-				}
-				this.fillFileFromModel();
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			}
@@ -3584,17 +3655,17 @@ public class PersistenceAsXML implements Persistence, Observer {
 				;
 			}
 			this.fillFileFromModel();
-			if (solution instanceof EquilibriumPath) {
+			if (solution instanceof StaticEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((EquilibriumPath) solution).getStep().getLabel()) + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+			}
+			else if (solution instanceof DynamicEquilibriumPath) {
+				DecimalFormat fmt = new DecimalFormat();
+				fmt.applyPattern("000");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			}
 			else if (solution instanceof SteadyState) {
-				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
-				if (newdir2.mkdir()) {
-					;
-				}
-				this.fillFileFromModel();
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			}

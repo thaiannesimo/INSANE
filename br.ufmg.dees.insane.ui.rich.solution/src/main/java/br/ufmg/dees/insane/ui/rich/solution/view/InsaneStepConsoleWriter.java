@@ -50,8 +50,10 @@ import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
 /**
  * A class representing InsaneStepConsoleWriter
@@ -155,12 +157,12 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 
 		String s = "";
 
-		if(arg instanceof EquilibriumPath){
+		if(arg instanceof StaticEquilibriumPath){
 			String nbStep = String.valueOf(fmt2.format(((EquilibriumPath)arg).getStep().getLabel()));
 			
 			s = "";
 			if (cont == 0) {
-				s += "Equilibrium Path \n\n";
+				s += "Static Equilibrium Path \n\n";
 			}
 			
 			s += "STEP-"+nbStep;
@@ -169,7 +171,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			s += "\tERROR="+String.valueOf(fmt.format(((EquilibriumPath)arg).getStep().getCurrentError()));
 			s += "\n";
 
-			if(((EquilibriumPath)arg).getStep().getConvergence()) {
+			if(((StaticEquilibriumPath)arg).getStep().getConvergence()) {
 				s+="*** CONVERGENCE ***\n";
 				s+= "File \"" + PersistenceAsXML.fileName + "-STEP-" + nbStep + "\" successfully saved.\n\n";
 			}
@@ -178,7 +180,24 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			this.textArea.append(s);
 			cont++;
 		} 
-
+		
+		else if(arg instanceof DynamicEquilibriumPath){
+			String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath)arg).getCurrentStep()));
+			
+			s = "";
+			if (cont == 0) {
+				s += "Dynamic Equilibrium Path \n\n";
+			}
+			
+			s += "STEP-"+nbStep;
+			s += "\n";
+			s+= "File \"" + PersistenceAsXML.fileName + "-STEP-" + nbStep + "\" successfully saved.\n\n";
+			
+			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
+			this.textArea.append(s);
+			cont++;
+		} 
+		
 		else if (arg instanceof ModalVibration) {
 			s = "";
 			if (cont == 0) {
@@ -196,7 +215,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		else{
 			s = "Steady State \n";
 			s+= "Solving for Load Case N\u00ba "+((FemModel)o).getLoadCombinationsList().get(cont).getLabel()+"\n";
-			s+= "File \"" + PersistenceAsXML.fileName + "-LoadComb"+ ((FemModel)o).getLoadCombinationsList().get(cont).getLabel() + "\" successfully saved.\n";
+			s+= "File \"" + PersistenceAsXML.fileName + "-LoadComb"+ ((FemModel)o).getLoadCombinationsList().get(cont).getLabel() + "\" successfully saved.\n\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
 			this.textArea.append(s);

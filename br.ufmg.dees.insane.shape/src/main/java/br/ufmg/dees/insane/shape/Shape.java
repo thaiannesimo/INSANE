@@ -91,5 +91,16 @@ public interface Shape {
 	 */
 	public abstract Shape getLineShape();
 	
-
+	/**
+	 * Returns the number of points in one direction to exact integration of this shape function times itself.
+	 * @return The number of points to exact integration
+	 */
+	public abstract int getIntegrationOrder();
+	
+	/** 
+	 * Returns the integration order to exact integration of the derived of this shape function times itself.
+	 * @return An array of 3 positions with the integration orders.
+	 */
+	public abstract int[] getDerivedIntegrationOrder();
+	
 }

@@ -25,8 +25,12 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.util.Iterator;
+
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.SingularMatrixException;
 
 /** 
  * A class defining a Direct Integration Dynamic Solution
@@ -41,7 +45,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 	private double newmarkFactor;
 	
 	/**The Numerical damping of this solution.*/
-	private double numericalDampFactor;
+	private double numericalDampingFactor;
 	
 	/**The Hilber correction factor of this solution.*/
 	private double hilberFactor;
@@ -57,64 +61,112 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 	
 	@Override
 	public void execute() throws Exception {
+		
+		try	{
+			if (assembler.getSizeOfXu()!=0)	{
+				
+				cuu = assembler.getCuu();
+				buu = assembler.getBuu();
+				auu = assembler.getAuu();
+				
+				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
+				while (it.hasNext()){
+					LoadCombination lcomb = it.next();
+					System.out.println("Solving for Load Combination "+lcomb.getLabel());
+					
+					IVector time = new IVector(2);
+					IVector aux = new IVector(assembler.getSizeOfXu());
+					forces = new IMatrix(assembler.getSizeOfXu(),2);
+					deltaX = new IVector(assembler.getSizeOfXu());
+					numMaxSteps=(int)(this.getEndTime()/this.getTimeStepLength());
+					
+					//The first step is performed out of the "for" loop in orther to initialize the acceleration
+					time.setElement(0,currentStep*this.getTimeStepLength());
+					time.setElement(1,(currentStep+1)*this.getTimeStepLength());
+					this.setEndTime(time.getElement(1));
+					this.setInitialTime(time.getElement(0));
+					
+					assembler.addLoading(lcomb, time.getElement(0));
+					aux = assembler.getNp();
+					aux.add(assembler.getEp());
+					//TODO adicionar forcas nodais equivalente a
+					//aceleracoes, velocidades e deslocamentos iniciais 
+					this.forces.setColumn(0, aux);
+					assembler.addLoading(lcomb, time.getElement(1));
+					aux = assembler.getNp();
+					aux.add(assembler.getEp());
+					//TODO adicionar forcas nodais equivalente a
+					//aceleracoes, velocidades e deslocamentos iniciais
+					this.forces.setColumn(1, assembler.getEu());
+					
+					this.x = assembler.getXp();
+					this.derivedX = assembler.getDerivedXp();
+					//initializes the acceleration in the first step only
+					this.initialAcceleration();	
+					
+					assembler.setXu(x);
+					assembler.setDerivedXu(derivedX);
+					assembler.setSecondDerivedXu(secondDerivedX);
+					
+					this.kinematicSolver();
+					
+					assembler.setXu(x);
+					assembler.setDerivedXu(derivedX);
+					assembler.setSecondDerivedXu(secondDerivedX);
+					
+					currentStep++;
+					assembler.update();
+					this.hasChanged();
+					this.setChanged();
+					this.notifyObservers(this);
+					//End of the first integration step
 
-		cuu = assembler.getCuu();
-		buu = assembler.getBuu();
-		auu = assembler.getAuu();
-		
-		IVector time = new IVector(2);
-		IMatrix aux = new IMatrix(assembler.getSizeOfXu(),2);
+					for(currentStep=2; currentStep<=numMaxSteps; currentStep++)	{
+						time.setElement(0,time.getElement(1));
+						time.setElement(1,currentStep*this.getTimeStepLength());
+						this.setEndTime(time.getElement(1));
+						this.setInitialTime(time.getElement(0));
+						
+						assembler.addLoading(lcomb, time.getElement(0));
+						aux = assembler.getNp();
+						aux.add(assembler.getEp());
+						//TODO adicionar forcas nodais equivalente a
+						//aceleracoes, velocidades e deslocamentos iniciais 
+						this.forces.setColumn(0, aux);
+						assembler.addLoading(lcomb, time.getElement(1));
+						aux = assembler.getNp();
+						aux.add(assembler.getEp());
+						//TODO adicionar forcas nodais equivalente a
+						//aceleracoes, velocidades e deslocamentos iniciais
+						this.forces.setColumn(1, assembler.getEu());
 
-		numMaxSteps=(int)(this.getEndTime()/this.getTimeStepLength());
-		
-		//The first step is performed out of the "for" loop in orther to initialize the acceleration
-		time.setElement(0,currentStep*this.getTimeStepLength());
-		time.setElement(1,(currentStep+1)*this.getTimeStepLength());
-		this.setEndTime(time.getElement(1));
-		this.setInitialTime(time.getElement(0));
-		
-//		aux.set(reducedNodalForceMatrix(time));
-//		aux.add(reducedEquivalentForceMatrix(time));
-//		aux.add(reducedPreDisplacementEquivalentForceMatrix(time));
-		
-		this.forces = aux;
-		
-		this.x = assembler.getXp();
-		this.derivedX = assembler.getDerivedXp();
-		//initializes the acceleration in the first step only
-		this.initialAcceleration();	
-		
-		assembler.setXu(x);
-		assembler.setDerivedXu(derivedX);
-		assembler.setSecondDerivedXu(secondDerivedX);
-		
-		this.kinematicSolver();
-		
-		assembler.setXu(x);
-		assembler.setDerivedXu(derivedX);
-		assembler.setSecondDerivedXu(secondDerivedX);
-		
-		currentStep++;
-		assembler.update();
-		//End of the first integration step
+						this.kinematicSolver();
+						
+						assembler.setXu(x);
+						assembler.setDerivedXu(derivedX);
+						assembler.setSecondDerivedXu(secondDerivedX);
 
-		for(currentStep=2; currentStep<=numMaxSteps; currentStep++)	{
-			time.setElement(0,time.getElement(1));
-			time.setElement(1,currentStep*this.getTimeStepLength());
-			this.setEndTime(time.getElement(1));
-			this.setInitialTime(time.getElement(0));
-//			aux.set(reducedNodalForceMatrix(time));
-//			aux.add(reducedEquivalentForceMatrix(time));
-//			aux.add(reducedPreDisplacementEquivalentForceMatrix(time));
-			this.forces = aux;
+						assembler.update();
+						this.hasChanged();
+						this.setChanged();
+						this.notifyObservers(this);
+					}
+				}
+			}
+			else {
+				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
+				while (it.hasNext()){
+					//TODO
+				}
+			}
 
-			this.kinematicSolver();
-			
-			assembler.setXu(x);
-			assembler.setDerivedXu(derivedX);
-			assembler.setSecondDerivedXu(secondDerivedX);
-
-			assembler.update();
+		} 
+		catch (SingularMatrixException e) {
+			throw (e);
+		} 
+		catch (Exception e1) {
+			System.out.println("An exception occured during model analysis.");
+			System.out.println(e1.getClass());
 		}
 	}
 
@@ -129,14 +181,14 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		this.rVector(deltaT);		//initializes the R vector
 
 		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
-		IVector deltaFTilde = new IVector(this.deltaFTilde(deltaF, deltaT));
+		IVector deltaFTilde = this.deltaFTilde(deltaF, deltaT);
 		IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
 		IVector p = new IVector(kTilde.getNumRow());
 		kTilde.LUD(lu, p);
 		deltaX.LUDBackSolve(lu, deltaFTilde, p);
 
 		IVector deltaVelocities = new IVector(deltaX);
-		deltaVelocities.scale(numericalDampFactor/newmarkFactor/deltaT);
+		deltaVelocities.scale(numericalDampingFactor/newmarkFactor/deltaT);
 		deltaVelocities.sub(rVector);
 
 		IVector deltaAccelerations = new IVector(deltaX);
@@ -166,9 +218,9 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 	 */
 	private void rVector(double deltaT) {
 		rVector = new IVector(derivedX);
-		rVector.scale(numericalDampFactor/newmarkFactor);
+		rVector.scale(numericalDampingFactor/newmarkFactor);
 		IVector aux = new IVector(secondDerivedX);
-		aux.scale((0.5*numericalDampFactor/newmarkFactor-1)*deltaT);
+		aux.scale((0.5*numericalDampingFactor/newmarkFactor-1)*deltaT);
 		rVector.add(aux);		
 	}
 	
@@ -201,7 +253,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		aux.scale(1/newmarkFactor/deltaT/deltaT);
 		kTilde.add(aux);
 		aux =new IMatrix(buu);
-		aux.scale(numericalDampFactor/newmarkFactor/deltaT);
+		aux.scale(numericalDampingFactor/newmarkFactor/deltaT);
 		kTilde.add(aux);
 		return kTilde;
 	}
@@ -223,7 +275,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		aux.LUDBackSolve(lu, f, p);
 		secondDerivedX = new IVector(aux);
 	}
-
+		
 	/**
 	 * @return the newmarkFactor
 	 */
@@ -239,17 +291,17 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 	}
 
 	/**
-	 * @return the numericalDampFactor
+	 * @return the numericalDampingFactor
 	 */
-	public double getNumericalDampFactor() {
-		return numericalDampFactor;
+	public double getNumericalDampingFactor() {
+		return numericalDampingFactor;
 	}
 
 	/**
-	 * @param numericalDampFactor the numericalDampFactor to set
+	 * @param numericalDampingFactor the numericalDampingFactor to set
 	 */
-	public void setNumericalDampFactor(double numericalDampFactor) {
-		this.numericalDampFactor = numericalDampFactor;
+	public void setNumericalDampingFactor(double numericalDampingFactor) {
+		this.numericalDampingFactor = numericalDampingFactor;
 	}
 
 	/**

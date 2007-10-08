@@ -105,6 +105,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	@Override
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
+		assembler.init();
 	}
 
 	/**

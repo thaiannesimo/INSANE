@@ -369,4 +369,16 @@ public class Cowper extends ShapeC1 {
 	public Shape getVolumeShape() {
 		return new T3();
 	}
+	
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		int[] a = {6};
+		return a;
+	}
+
+	@Override
+	public int getIntegrationOrder() {
+		return 6;
+	}
+	
 }

@@ -138,5 +138,16 @@ public class HermiteL2 extends ShapeC1 {
 	public Shape getVolumeShape() {
 		return new L2();
 	}
+	
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		int[] a = {2};
+		return a;
+	}
 
+	@Override
+	public int getIntegrationOrder() {
+		return 2;
+	}
+	
 }
