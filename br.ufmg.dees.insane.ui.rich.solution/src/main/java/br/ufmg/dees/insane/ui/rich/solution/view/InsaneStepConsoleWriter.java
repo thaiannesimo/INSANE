@@ -51,7 +51,6 @@ import javax.swing.WindowConstants;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
-import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
@@ -158,7 +157,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		String s = "";
 
 		if(arg instanceof StaticEquilibriumPath){
-			String nbStep = String.valueOf(fmt2.format(((EquilibriumPath)arg).getStep().getLabel()));
+			String nbStep = String.valueOf(fmt2.format(((StaticEquilibriumPath)arg).getStep().getLabel()));
 			
 			s = "";
 			if (cont == 0) {
@@ -166,9 +165,9 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			}
 			
 			s += "STEP-"+nbStep;
-			s += "\tLOAD FACTOR="+String.valueOf(fmt.format(((EquilibriumPath)arg).getStep().getLoadFactorTotal()));
-			s += "\tITERACTION-"+String.valueOf(fmt2.format(((EquilibriumPath)arg).getStep().getCurrentIteration()));
-			s += "\tERROR="+String.valueOf(fmt.format(((EquilibriumPath)arg).getStep().getCurrentError()));
+			s += "\tLOAD FACTOR="+String.valueOf(fmt.format(((StaticEquilibriumPath)arg).getStep().getLoadFactorTotal()));
+			s += "\tITERACTION-"+String.valueOf(fmt2.format(((StaticEquilibriumPath)arg).getStep().getCurrentIteration()));
+			s += "\tERROR="+String.valueOf(fmt.format(((StaticEquilibriumPath)arg).getStep().getCurrentError()));
 			s += "\n";
 
 			if(((StaticEquilibriumPath)arg).getStep().getConvergence()) {

@@ -219,7 +219,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  *
  * @author Flavio Fonseca, Marcos Fonseca, Roque Pitangueira, Kelson Wolff
  * @created December 4, 2006
- * @since 21/07/2006, last modified September 2007
+ * @since 21/07/2006, last modified October 2007
  */
 public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
@@ -1356,27 +1356,27 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
 					// Read "</FinalLoadFactor>"
 					else if ("FinalLoadFactor".equals(qName)) {
-						((EquilibriumPath) solution).getStep().setLoadFactorTotal(Double.parseDouble(content.toString()));
+						((StaticEquilibriumPath) solution).getStep().setLoadFactorTotal(Double.parseDouble(content.toString()));
 					}
 
 					// Read "</ChangeLoadFactor>"
 					else if ("ChangeLoadFactor".equals(qName)) {
-						((EquilibriumPath) solution).setChangeLoadFactor(Double.parseDouble(content.toString()));
+						((StaticEquilibriumPath) solution).setChangeLoadFactor(Double.parseDouble(content.toString()));
 					}
 
 					// Read "</ChangeTolerance>"
 					else if ("ChangeTolerance".equals(qName)) {
-						((EquilibriumPath) solution).setChangeTolerance(Double.parseDouble(content.toString()));
+						((StaticEquilibriumPath) solution).setChangeTolerance(Double.parseDouble(content.toString()));
 					}
 
 					// Read "</ChangeNumMaxIterations>"
 					else if ("ChangeNumMaxIterations".equals(qName)) {
-						((EquilibriumPath) solution).setChangeNumMaxIterations(Integer.parseInt(content.toString().trim()));
+						((StaticEquilibriumPath) solution).setChangeNumMaxIterations(Integer.parseInt(content.toString().trim()));
 					}
 
 					// Read "</Step>"
 					else if ("Step".equals(qName)) {
-						((EquilibriumPath) solution).setStep(step);
+						((StaticEquilibriumPath) solution).setStep(step);
 					}
 
 					// Read "</NumMaxIterations>"
@@ -1405,7 +1405,7 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 						for (int i = 0; i < isList.size(); i++) {
 							isVector[i] = isList.get(i);
 						}
-						((EquilibriumPath) solution).setIterativeStrategy(isVector);
+						((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
 					}
 
 					// Read "</IterativeStrategy>"
@@ -2614,22 +2614,22 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 
 				// Creating DOM element "Step"
 				org.w3c.dom.Element elmStep = doc.createElement("Step");
-				elmStep.setAttribute("class", "" + ((EquilibriumPath) solution).getStep().getClass().getSimpleName());
+				elmStep.setAttribute("class", "" + ((StaticEquilibriumPath) solution).getStep().getClass().getSimpleName());
 				elmSolution.appendChild(elmStep);
 
 				// Creating DOM element "NumMaxIterations"
 				org.w3c.dom.Element elmNumberMaxIterations = doc.createElement("NumMaxIterations");
-				elmNumberMaxIterations.appendChild(doc.createTextNode(String.valueOf(((EquilibriumPath) solution).getStep().getNumMaxIterations())));
+				elmNumberMaxIterations.appendChild(doc.createTextNode(String.valueOf(((StaticEquilibriumPath) solution).getStep().getNumMaxIterations())));
 				elmStep.appendChild(elmNumberMaxIterations);
 
 				// Creating DOM element "Tolerance"
 				org.w3c.dom.Element elmTolerance = doc.createElement("Tolerance");
-				elmTolerance.appendChild(doc.createTextNode(String.valueOf(((EquilibriumPath) solution).getStep().getTolerance())));
+				elmTolerance.appendChild(doc.createTextNode(String.valueOf(((StaticEquilibriumPath) solution).getStep().getTolerance())));
 				elmStep.appendChild(elmTolerance);
 
 				// Creating DOM element "ConvergenceType"
 				org.w3c.dom.Element elmConvergenceType = doc.createElement("ConvergenceType");
-				elmConvergenceType.appendChild(doc.createTextNode(String.valueOf(((EquilibriumPath) solution).getStep().getConvType())));
+				elmConvergenceType.appendChild(doc.createTextNode(String.valueOf(((StaticEquilibriumPath) solution).getStep().getConvType())));
 				elmStep.appendChild(elmConvergenceType);
 
 				// Creating DOM element "IterativeStrategyList"
@@ -2637,22 +2637,22 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				elmSolution.appendChild(elmIterativeStrategyList);
 
 				// Creating DOM elements "IterativeStrategy"
-				for (int i = 0; i < ((EquilibriumPath) solution).getIterativeStrategy().length; i++) {
+				for (int i = 0; i < ((StaticEquilibriumPath) solution).getIterativeStrategy().length; i++) {
 					org.w3c.dom.Element elmIterativeStrategy = doc.createElement("IterativeStrategy");
-					elmIterativeStrategy.setAttribute("class", "" + ((EquilibriumPath) solution).getIterativeStrategy()[i].getClass().getSimpleName());
-					elmIterativeStrategy.setAttribute("LoadFactor", "" + ((EquilibriumPath) solution).getIterativeStrategy()[i].getLoadFactor());
+					elmIterativeStrategy.setAttribute("class", "" + ((StaticEquilibriumPath) solution).getIterativeStrategy()[i].getClass().getSimpleName());
+					elmIterativeStrategy.setAttribute("LoadFactor", "" + ((StaticEquilibriumPath) solution).getIterativeStrategy()[i].getLoadFactor());
 					elmIterativeStrategyList.appendChild(elmIterativeStrategy);
 
-					if (((EquilibriumPath) solution).getIterativeStrategy()[i].getClass().getSimpleName().equals("DisplacementControl")) {
+					if (((StaticEquilibriumPath) solution).getIterativeStrategy()[i].getClass().getSimpleName().equals("DisplacementControl")) {
 
 						// Creating DOM element "NodeControl"
 						org.w3c.dom.Element elmNodeControl = doc.createElement("NodeControl");
-						elmNodeControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((EquilibriumPath) solution).getIterativeStrategy()[i]).getNodeControl())));
+						elmNodeControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((StaticEquilibriumPath) solution).getIterativeStrategy()[i]).getNodeControl())));
 						elmIterativeStrategy.appendChild(elmNodeControl);
 
 						// Creating DOM element "DirectionControl"
 						org.w3c.dom.Element elmDirectionControl = doc.createElement("DirectionControl");
-						elmDirectionControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((EquilibriumPath) solution).getIterativeStrategy()[i]).getDirectionControl())));
+						elmDirectionControl.appendChild(doc.createTextNode(String.valueOf(((DisplacementControl) ((StaticEquilibriumPath) solution).getIterativeStrategy()[i]).getDirectionControl())));
 						elmIterativeStrategy.appendChild(elmDirectionControl);
 
 					}
@@ -2661,29 +2661,29 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 				// Creating DOM element "ChangeLoadFactor"
 				org.w3c.dom.Element elmChangeLoadFactor = doc.createElement("ChangeLoadFactor");
 				fmt.applyPattern("0.000E00");
-				elmChangeLoadFactor.appendChild(doc.createTextNode(String.valueOf(fmt.format(((EquilibriumPath) solution).getChangeLoadFactor()))));
+				elmChangeLoadFactor.appendChild(doc.createTextNode(String.valueOf(fmt.format(((StaticEquilibriumPath) solution).getChangeLoadFactor()))));
 				elmSolution.appendChild(elmChangeLoadFactor);
 
 				// Creating DOM element "ChangeTolerance"
 				org.w3c.dom.Element elmChangeTolerance = doc.createElement("ChangeTolerance");
 				fmt.applyPattern("0.000E00");
-				elmChangeTolerance.appendChild(doc.createTextNode(String.valueOf(fmt.format(((EquilibriumPath) solution).getChangeTolerance()))));
+				elmChangeTolerance.appendChild(doc.createTextNode(String.valueOf(fmt.format(((StaticEquilibriumPath) solution).getChangeTolerance()))));
 				elmSolution.appendChild(elmChangeTolerance);
 
 				// Creating DOM element "ChangeNumMaxIterations"
 				org.w3c.dom.Element elmChangeNumMaxIterations = doc.createElement("ChangeNumMaxIterations");
-				elmChangeNumMaxIterations.appendChild(doc.createTextNode(String.valueOf(((EquilibriumPath) solution).getChangeNumMaxIterations())));
+				elmChangeNumMaxIterations.appendChild(doc.createTextNode(String.valueOf(((StaticEquilibriumPath) solution).getChangeNumMaxIterations())));
 				elmSolution.appendChild(elmChangeNumMaxIterations);
 
 				// Creating DOM element "StepNumber"
 				org.w3c.dom.Element elmStepNumber = doc.createElement("StepNumber");
-				elmStepNumber.appendChild(doc.createTextNode(String.valueOf(((EquilibriumPath) solution).getStep().getLabel())));
+				elmStepNumber.appendChild(doc.createTextNode(String.valueOf(((StaticEquilibriumPath) solution).getStep().getLabel())));
 				elmSolution.appendChild(elmStepNumber);
 
 				// Creating DOM element "FinalLoadFactor"
 				org.w3c.dom.Element elmFinalLoadFactor = doc.createElement("FinalLoadFactor");
 				fmt.applyPattern("0.000E00");
-				elmFinalLoadFactor.appendChild(doc.createTextNode(String.valueOf(fmt.format(((EquilibriumPath) solution).getStep().getLoadFactorTotal()))));
+				elmFinalLoadFactor.appendChild(doc.createTextNode(String.valueOf(fmt.format(((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal()))));
 				elmSolution.appendChild(elmFinalLoadFactor);
 			}
 
@@ -3757,10 +3757,10 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
-			if (solution instanceof EquilibriumPath) {
+			if (solution instanceof StaticEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((EquilibriumPath) solution).getStep().getLabel()) + ".xml");
+				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
 			}
 			if (solution instanceof SteadyState) {
 				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
@@ -3798,10 +3798,10 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
-			if (solution instanceof EquilibriumPath) {
+			if (solution instanceof StaticEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((EquilibriumPath) solution).getStep().getLabel()) + ".xml");
+				this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
 			}
 			if (solution instanceof SteadyState) {
 				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");

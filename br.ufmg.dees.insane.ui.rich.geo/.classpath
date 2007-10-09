@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <classpath>
-	<classpathentry kind="src" path="scr/main/java"/>
+	<classpathentry kind="src" path=""/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/commons/1.0-SNAPSHOT/commons-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SOURCE"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/draw/1.0-SNAPSHOT/draw-1.0-SNAPSHOT.jar"/>

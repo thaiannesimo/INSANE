@@ -32,7 +32,7 @@ import javax.swing.JInternalFrame;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
-import br.ufmg.dees.insane.solution.EquilibriumPath;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
 public class ConsolePostp extends JInternalFrame implements Observer{
 	
@@ -73,9 +73,9 @@ public class ConsolePostp extends JInternalFrame implements Observer{
 		DecimalFormat fmt2 = new DecimalFormat();
 		fmt2.applyPattern("000");
 		
-		String s = "\nSTEP-" + String.valueOf(fmt2.format(((EquilibriumPath)arg).getStep().getLabel())) + "\tLOAD_FACTOR=" + String.valueOf(fmt.format(((EquilibriumPath)arg).getStep().getLoadFactorTotal())) + "\tINTERACTION-" + String.valueOf(fmt2.format(((EquilibriumPath)arg).getStep().getCurrentIteration())) + "\tERROR=" + String.valueOf(fmt.format(((EquilibriumPath)arg).getStep().getCurrentError()));
+		String s = "\nSTEP-" + String.valueOf(fmt2.format(((StaticEquilibriumPath)arg).getStep().getLabel())) + "\tLOAD_FACTOR=" + String.valueOf(fmt.format(((StaticEquilibriumPath)arg).getStep().getLoadFactorTotal())) + "\tINTERACTION-" + String.valueOf(fmt2.format(((StaticEquilibriumPath)arg).getStep().getCurrentIteration())) + "\tERROR=" + String.valueOf(fmt.format(((StaticEquilibriumPath)arg).getStep().getCurrentError()));
 		
-		if(((EquilibriumPath)arg).getStep().getConvergence()){
+		if(((StaticEquilibriumPath)arg).getStep().getConvergence()){
 			s += "\t***CONVERGENCE***\n";
 		}
 		this.scrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);

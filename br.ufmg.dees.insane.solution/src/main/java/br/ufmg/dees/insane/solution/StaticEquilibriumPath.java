@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -25,7 +25,10 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.step.Step;
 
 /** 
  * A class defining a Static Equilibrium Path
@@ -35,7 +38,12 @@ import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
  */
 public class StaticEquilibriumPath extends EquilibriumPath {
 	
-	protected static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
+	private Step step;
+	private IterativeStrategy[] iterativeStrategy;
+	private double changeLoadFactor;
+	private double changeTolerance;
+	private int changeNumMaxIterations;
 	
 	@Override
 	public void execute() throws Exception{
@@ -69,5 +77,68 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 		}
 		while(currentStep <= numMaxSteps);	
 	}
+	
+	/**
+	 * @param changeNMI the new umber of maximum iteration
+	 */
+	public void setChangeNumMaxIterations(int changeNMI){
+		changeNumMaxIterations = changeNMI;
+	}
 
+	/**
+	 * @return the current maximum number of iterations
+	 */
+	public int getChangeNumMaxIterations(){
+		return changeNumMaxIterations;
+	}
+
+	public void setChangeTolerance(double changeTol){
+		changeTolerance = changeTol;
+	}
+
+	public double getChangeTolerance(){
+		return changeTolerance;
+	}
+
+	public void setChangeLoadFactor(double changeLF){
+		changeLoadFactor = changeLF;
+	}
+
+	public double getChangeLoadFactor(){
+		return changeLoadFactor;
+	}
+	
+	public IterativeStrategy[] getIterativeStrategy() {
+		return iterativeStrategy;
+	}
+
+	public void setIterativeStrategy(IterativeStrategy[] itestr){
+		iterativeStrategy = itestr;
+	}
+
+	public void setNumMaxInterations(int nmi){
+		this.step.setNumMaxIterations(nmi);
+	}
+
+	public void setTolerance(double tol){
+		this.step.setTolerance(tol);
+	}
+
+	public Step getStep(){
+		return step;
+	}
+
+	public void setStep(Step sp){
+		this.step = sp;
+	}
+	
+	@Override
+	public Assembler getAssembler() {
+		return this.step.getAssembler();
+	}
+
+	@Override
+	public void setAssembler(Assembler assembler) {
+		this.step.setAssembler(assembler);
+	}
 }
