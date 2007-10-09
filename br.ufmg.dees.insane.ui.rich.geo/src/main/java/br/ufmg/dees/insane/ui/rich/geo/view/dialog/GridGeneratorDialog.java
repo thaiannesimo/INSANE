@@ -59,7 +59,7 @@ public class GridGeneratorDialog extends JDialog implements ActionListener {
     	this.intFrame = (InternalInterface)parent;
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.setTitle(bundle.getString("dlgGridGen_msg1"));
-        w = 355;
+        w = 390;
     	initialize();
     	this.setDimensionComponent(this, new Dimension(w,210));
         this.setLocationRelativeTo(this.intFrame); 
@@ -84,7 +84,7 @@ public class GridGeneratorDialog extends JDialog implements ActionListener {
     	
         btnOk = new JButton(bundle.getString("btnOk"));
         this.setDimensionComponent(btnOk, new Dimension(dimButtons));
-        btnOk.setPreferredSize(new Dimension(75, 25));
+        btnOk.setPreferredSize(dimButtons);
         btnOk.addActionListener(this);
         getRootPane().setDefaultButton(btnOk);
         
@@ -111,7 +111,7 @@ public class GridGeneratorDialog extends JDialog implements ActionListener {
 		lblDimZ.setHorizontalAlignment(SwingConstants.LEFT);
 
 		
-        Dimension dimLabels2 = new Dimension(55,25);
+        Dimension dimLabels2 = new Dimension(60,25);
 		
 		lblNumEspX = new JLabel();
 		lblNumEspX.setText(bundle.getString("dlgGridGen_msg2"));
@@ -124,7 +124,7 @@ public class GridGeneratorDialog extends JDialog implements ActionListener {
 		lblNumEspZ.setHorizontalAlignment(SwingConstants.LEFT);
 		
 		
-        Dimension dimLabels3 = new Dimension(90,25);
+        Dimension dimLabels3 = new Dimension(100,25);
 		
 		lblEspX = new JLabel();
 		lblEspX.setText(bundle.getString("dlgGridGen_msg8"));
@@ -158,6 +158,7 @@ public class GridGeneratorDialog extends JDialog implements ActionListener {
         //----------------------------------------------------------------------
         // TextFields
         Dimension dimTxtf = new Dimension(35,25);
+        Dimension dimTxtf2 = new Dimension(55,25);
 
         txtfLx = new JTextField("3.0");
 	    this.setDimensionComponent(txtfLx, new Dimension(dimTxtf));
@@ -184,13 +185,13 @@ public class GridGeneratorDialog extends JDialog implements ActionListener {
         txtfNumEspZ.addActionListener(this);
         
         txtfEspX = new JTextField("0.600");
-	    this.setDimensionComponent(txtfEspX, new Dimension(dimTxtf));
+	    this.setDimensionComponent(txtfEspX, new Dimension(dimTxtf2));
         txtfEspX.setHorizontalAlignment(SwingConstants.LEFT);
         txtfEspX.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         txtfEspX.setEditable(false);
         
         txtfEspZ = new JTextField("0.600");
-	    this.setDimensionComponent(txtfEspZ, new Dimension(dimTxtf));
+	    this.setDimensionComponent(txtfEspZ, new Dimension(dimTxtf2));
         txtfEspZ.setHorizontalAlignment(SwingConstants.LEFT);
         txtfEspZ.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         txtfEspZ.setEditable(false);
