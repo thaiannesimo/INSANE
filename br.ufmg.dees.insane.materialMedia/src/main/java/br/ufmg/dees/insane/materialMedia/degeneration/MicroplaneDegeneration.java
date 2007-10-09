@@ -44,11 +44,41 @@ public class MicroplaneDegeneration extends Degeneration {
 	private static final long serialVersionUID = 1L;
 	
 	/** The maximum number of microplanes.*/
-	public int numMaxMicroplanes;
+	private int numMaxMicroplanes;
 
 	/** The radius of the sphere of microplanes.*/
-	public double radius;
+	private double radius;
 	
+	/** Returns the maximum number of microplanes of the Degeneration.
+	 *@return The maximum number of microplanes of the Degeneration.
+	 */
+	public int getNumMaxMicroplanes()
+	{
+		return (numMaxMicroplanes);
+	}
+
+	/** Sets the maximum number of microplanes of the Degeneration.
+	 *@param a The maximum number of microplanes of the Degeneration.
+	 */
+	public void setNumMaxMicroplanes(int a)
+	{
+		numMaxMicroplanes = a;
+	}
+	/** Returns the sphere radius of microplanes of the Degeneration.
+	 *@return The sphere radius of microplanes of the Degeneration.
+	 */
+	public double getRadius()
+	{
+		return (radius);
+	}
+
+	/** Sets the sphere radius of microplanes of the Degeneration.
+	 *@param a The sphere radius of microplanes of the Degeneration.
+	 */
+	public void setRadius(double a)
+	{
+		radius = a;
+	}
 	
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#getNumberOfPoints()
@@ -173,7 +203,6 @@ public class MicroplaneDegeneration extends Degeneration {
 			Ct.add(aux);
 		}
 		Ct.scale(factor);
-		Ct.sub(this.mountCs(),Ct);
 		return Ct;
 	}
 	

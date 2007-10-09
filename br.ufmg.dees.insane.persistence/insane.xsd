@@ -167,6 +167,16 @@
                 <xs:element minOccurs="0" ref="LengthTorsion"/>
 				<xs:element minOccurs="0" ref="Alpha"/>
 				<xs:element minOccurs="0" ref="Eta"/>
+				<xs:element minOccurs="0" ref="a1"/>
+				<xs:element minOccurs="0" ref="p1"/>
+				<xs:element minOccurs="0" ref="a"/>
+				<xs:element minOccurs="0" ref="b"/>
+				<xs:element minOccurs="0" ref="p"/>
+				<xs:element minOccurs="0" ref="q"/>
+				<xs:element minOccurs="0" ref="a2"/>
+				<xs:element minOccurs="0" ref="p2"/>
+				<xs:element minOccurs="0" ref="a3"/>
+				<xs:element minOccurs="0" ref="p3"/>
             </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -203,6 +213,16 @@
 	<xs:element name="Alpha" type="xs:double"/>
     <xs:element name="LengthTorsion" type="xs:double"/>
 	<xs:element name="Eta" type="xs:double"/>
+	<xs:element name="a1" type="xs:double"/>
+	<xs:element name="p1" type="xs:double"/>
+	<xs:element name="a" type="xs:double"/>
+	<xs:element name="b" type="xs:double"/>
+	<xs:element name="p" type="xs:double"/>
+	<xs:element name="q" type="xs:double"/>
+	<xs:element name="a2" type="xs:double"/>
+	<xs:element name="p2" type="xs:double"/>
+	<xs:element name="a3" type="xs:double"/>
+	<xs:element name="p3" type="xs:double"/>
     
 <!-- XML Schema for DEGENERATION_LIST -->
 	
@@ -225,6 +245,8 @@
                 <xs:element minOccurs="0" ref="Thickness"/>
                 <xs:element minOccurs="0" ref="FormFactorY"/>
                 <xs:element minOccurs="0" ref="FormFactorZ"/>
+                <xs:element minOccurs="0" ref="numMaxMicroplanes"/>
+                <xs:element minOccurs="0" ref="radius"/>
                 <xs:element maxOccurs="unbounded" minOccurs="0" ref="DegenerationPoint"/>
                 <xs:element minOccurs="0" ref="GeometricProperties"/>
             </xs:choice>
@@ -241,6 +263,8 @@
     <xs:element name="Thickness" type="xs:double"/>
     <xs:element name="FormFactorY" type="xs:double"/>
     <xs:element name="FormFactorZ" type="xs:double"/>
+    <xs:element name="numMaxMicroplanes" type="xs:int"/>
+    <xs:element name="radius" type="xs:double"/>
 	<xs:element name="DegenerationPoint">
         <xs:complexType>
             <xs:all>

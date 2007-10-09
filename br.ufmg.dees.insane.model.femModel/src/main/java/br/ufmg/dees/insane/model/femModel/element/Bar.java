@@ -29,9 +29,11 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IVector;
@@ -55,24 +57,37 @@ public class Bar extends ParametricElement {
 				this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
 			}
 			catch (CloneNotSupportedException e) {
-                e.printStackTrace();
-            }
+				e.printStackTrace();
+			}
 		}
-		else {
-		Degeneration dgn = new CrossSection();
-        dgn.setOriginalLabel(dg.getOriginalLabel());
-        
-        for(int i = 0; i<dg.getMaterialPoints().size(); i++){
-            try {
-                dgn.add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
-            }
-            catch (CloneNotSupportedException e) {
-                e.printStackTrace();
-            }
-        }
-        this.degenerations.add(dgn);
+		else{
+			if (dg instanceof MicroplaneDegeneration) {
+				for(int i = 0; i<dg.getNumberOfPoints(); i++){
+					try {
+						dg.add((MicroplaneMaterialPoint)((MicroplaneMaterialPoint)(dg.getMaterialPoint(i))).clone(dg.getNumberOfPoints(),i));
+					}
+					catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
+				}
+				this.degenerations.add(dg);
+			}
+			else {
+				Degeneration dgn = new CrossSection();
+				dgn.setOriginalLabel(dg.getOriginalLabel());
+
+				for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+					try {
+						dgn.add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+					}
+					catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
+				}
+				this.degenerations.add(dgn);
+			}
 		}
-    }
+	}
     
 	@Override
 	public void initDegenerations()	{

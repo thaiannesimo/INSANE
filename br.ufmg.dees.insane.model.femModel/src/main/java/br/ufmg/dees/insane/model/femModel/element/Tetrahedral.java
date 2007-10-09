@@ -28,10 +28,12 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.degeneration.Solid;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
@@ -46,7 +48,7 @@ public class Tetrahedral extends ParametricElement {
 	
 	private final static long serialVersionUID = 1L;
 	
-    @Override
+	@Override
 	public void addDegeneration(Degeneration dg){
 		if (dg instanceof PrescribedDegeneration) {
 			try {
@@ -56,21 +58,34 @@ public class Tetrahedral extends ParametricElement {
 				e.printStackTrace();
 			}
 		}
-		else {
-			Degeneration dgn = new Solid();
-			dgn.setOriginalLabel(dg.getOriginalLabel());
-
-			for(int i = 0; i<dg.getMaterialPoints().size(); i++){
-				try {
-					(dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+		else{
+			if (dg instanceof MicroplaneDegeneration) {
+				for(int i = 0; i<dg.getNumberOfPoints(); i++){
+					try {
+						dg.add((MicroplaneMaterialPoint)((MicroplaneMaterialPoint)(dg.getMaterialPoint(i))).clone(dg.getNumberOfPoints(),i));
+					}
+					catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
 				}
-				catch (CloneNotSupportedException e) {
-					e.printStackTrace();
-				}
+				this.degenerations.add(dg);
 			}
-			this.degenerations.add(dgn);
+			else {
+				Degeneration dgn = new Solid();
+				dgn.setOriginalLabel(dg.getOriginalLabel());
+
+				for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+					try {
+						(dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+					}
+					catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
+				}
+				this.degenerations.add(dgn);
+			}
 		}
-    }
+	}
     
 	@Override
 	public void initDegenerations() {

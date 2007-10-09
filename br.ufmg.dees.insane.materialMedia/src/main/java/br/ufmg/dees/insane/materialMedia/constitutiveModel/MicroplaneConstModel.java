@@ -57,6 +57,9 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	/** The strain vector of a microplane.*/
 	public static final String STRAINS = "STRAINS";
 	
+	/** The stress vector of a microplane.*/
+	public static final String STRESS = "STRESS";
+	
 	/** The normal vector of a microplane.*/
 	public static final String NORMAL = "NORMAL";
 
@@ -77,27 +80,6 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 
 	/** The shear damage multiplier that represents the history parameter of the damage loading function.*/
 	public static final String SHEAR_DAMAGE_MULTIPLIER = "SHEAR_DAMAGE_MULTIPLIER"; 
-
-	// VER SE AS VARIÁVEIS ABAIXO PRECISAM ESTAR NO MAPA OU SE PODEM SER VARIÁVEIS LOCAIS DO MÉTODO
-
-	/** The partial derivative of the volumetric damage loading function w.r.t. their history parameters.*/
-	public static final String dFdkv = "dFdkv";
-
-	/** The partial derivative of the deviatoric damage loading function w.r.t. their history parameters.*/
-	public static final String dFdkd = "dFdkd";
-
-	/** The partial derivative of the shear damage loading function w.r.t. their history parameters.*/
-	public static final String dFdkt = "dFdkt";
-
-	/** The volumetric strain energy .*/
-	public static final String VOL_ENERGY = "VOL_ENERGY";  
-
-	/** The deviatoric strain energy .*/
-	public static final String DEV_ENERGY = "DEV_ENERGY";
-
-	/** The shear strain energy .*/
-	public static final String SHEAR_ENERGY = "SHEAR_ENERGY";
-
 
 	/**Constructs this Constitutive Model.*/    
 	public MicroplaneConstModel()
@@ -122,21 +104,13 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
-		this.check(am,mat);
-//		if (Math.abs(((Double)hm.get(this.INC_DAMAGE_MULTIPLIER)).doubleValue()) < this.MD_TOL){
-//		return (am.getDualInternalVariableOperator(mat.getPs()));
-//		}
-		IMatrix Cs = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
-		Cs.setZero();
-
-		return Cs;
+		return null;
 	}
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
-		this.check(am,mat);
-		return (am.getDualInternalVariableOperator(mat.getPs()));
+		return null;
 	}
 
 	/* (non-Javadoc)
@@ -181,27 +155,27 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 		double kv = ((Double)previous.get(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER));
 		double kd = ((Double)previous.get(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER));	
 		double kt = ((Double)previous.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER));	
-		((MicroplaneDamageMaterial)mat).volEnergy(((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0), cv);
-		((MicroplaneDamageMaterial)mat).devEnergy(((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(1), cv);
-		((MicroplaneDamageMaterial)mat).tanEnergy(((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(2),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(3),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(4), cv);
-		double fv = this.volLoadFunction(((Double)cv.get(MicroplaneConstModel.VOL_ENERGY)),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0), mat, dv);
-		double fd = this.devLoadFunction(((Double)cv.get(MicroplaneConstModel.DEV_ENERGY)), ((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(1), mat, dd);
-		double fs = this.shearLoadFunction(((Double)cv.get(MicroplaneConstModel.SHEAR_ENERGY)), mat, dt);
+		double volEnergy = ((MicroplaneDamageMaterial)mat).volEnergy(((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0), cv);
+		double devEnergy = ((MicroplaneDamageMaterial)mat).devEnergy(((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(1), cv);
+		double tanEnergy = ((MicroplaneDamageMaterial)mat).tanEnergy(((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(2),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(3),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(4), cv);
+		double fv = this.volLoadFunction(volEnergy,((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0), mat, dv);
+		double fd = this.devLoadFunction(devEnergy, ((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(1), mat, dd);
+		double fs = this.shearLoadFunction(tanEnergy, mat, dt);
 		if(fv > this.MD_TOL){
-			if (((Double)cv.get(MicroplaneConstModel.VOL_ENERGY)) > kv) 
-				cv.put(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER, ((Double)cv.get(MicroplaneConstModel.VOL_ENERGY)));
+			if (volEnergy > kv) 
+				cv.put(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER, volEnergy);
 			else cv.put(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER,kv);
 		}
 		
 		if(fd > this.MD_TOL){ 
-			if (((Double)cv.get(MicroplaneConstModel.DEV_ENERGY)) > kd) 
-				cv.put(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER, ((Double)cv.get(MicroplaneConstModel.DEV_ENERGY)));
+			if (devEnergy > kd) 
+				cv.put(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER, devEnergy);
 			else cv.put(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER,kd);
 		}
 		
 		if(fs > this.MD_TOL){
-			if (((Double)cv.get(MicroplaneConstModel.SHEAR_ENERGY)) > kt) 
-				cv.put(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER, ((Double)cv.get(MicroplaneConstModel.SHEAR_ENERGY)));
+			if (tanEnergy > kt) 
+				cv.put(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER, tanEnergy);
 			else cv.put(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER,kt);
 		}
 		m.setElement(0,0,((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0));
@@ -216,6 +190,7 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 		cv.put(MicroplaneConstModel.DEVIATORIC_DAMAGE, mat.getPs(m).getElement(1,0));
 		cv.put(MicroplaneConstModel.SHEAR_DAMAGE, mat.getPs(m).getElement(2,0));
 		stressMicroplane = am.getDualInternalVariableOperator(mat.getPs(m)).mul(((IVector)cv.get(MicroplaneConstModel.STRAINS)));
+		cv.put(MicroplaneConstModel.STRESS, stressMicroplane);
 		return stressMicroplane;
 	}
 
@@ -223,7 +198,30 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
 	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv)throws Exception {
-		return null;
+		this.check(am,mat);
+		IMatrix Ct = new IMatrix(6,6);
+		Ct.setZero();
+		double dfdkv = ((MicroplaneDamageMaterial)mat).volDamageGrad(((Double)cv.get(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER)),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0));
+		double frac1 = (((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(0))/((1.0 - ((Double)cv.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE)))*(1.0 - ((Double)cv.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE))));
+		IMatrix aux1 = ((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix().kroneckerProduct(((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix());
+		aux1.scale(dfdkv*frac1);
+		double dfdkd = ((MicroplaneDamageMaterial)mat).devDamageGrad(((Double)cv.get(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER)),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(1));
+		double frac2 = (((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(1)*((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(1))/((1.0 - ((Double)cv.get(MicroplaneConstModel.DEVIATORIC_DAMAGE)))*(1.0 - ((Double)cv.get(MicroplaneConstModel.DEVIATORIC_DAMAGE))));
+		IMatrix aux2 = ((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix().kroneckerProduct(((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix());
+		aux2.scale(dfdkd*frac2);
+		Ct.add(aux1,aux2);
+		double dfdkt = ((MicroplaneDamageMaterial)mat).shearDamageGrad(((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER)));
+		IVector shearStress = new IVector(3);
+		shearStress.setElement(0,((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(2));
+		shearStress.setElement(1,((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(3));
+		shearStress.setElement(2,((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(4));
+		IMatrix H = shearStress.toMatrix().kroneckerProduct(shearStress.toMatrix());
+		H.scale(1.0/((1.0 - ((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE)))*(1.0 - ((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE)))));
+		IMatrix aux3 = this.mulTEtT(H,am, mat, cv);
+		aux3.scale(dfdkt);
+		Ct.add(aux3);
+		Ct.sub(this.mountCs(am, mat, cv), Ct);
+		return Ct;
 	}
 
 	/* (non-Javadoc)
@@ -233,13 +231,15 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 		this.check(am,mat);
 		IMatrix Cs = new IMatrix(6,6);
 		Cs.setZero();
-		IMatrix aux2 = ((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix().kroneckerProduct(((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix());
-		aux2.scale((1.0 - (Double)cv.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEvo()));
-		IMatrix aux3 = ((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix().kroneckerProduct(((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix());
-		aux3.scale((1.0 - (Double)cv.get(MicroplaneConstModel.DEVIATORIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEdo()));
-		Cs.add(aux2,aux3);
-		IMatrix aux4 = this.mulTEtT(am, mat, cv);
-		Cs.add(aux4);
+		IMatrix aux1 = ((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix().kroneckerProduct(((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix());
+		aux1.scale((1.0 - (Double)cv.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEvo()));
+		IMatrix aux2 = ((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix().kroneckerProduct(((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix());
+		aux2.scale((1.0 - (Double)cv.get(MicroplaneConstModel.DEVIATORIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEdo()));
+		Cs.add(aux1,aux2);
+		IMatrix H = ((MicroplaneDamageMaterial)mat).getEto();
+		H.scale(1.0 - ((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE)));
+		IMatrix aux3 = this.mulTEtT(H,am, mat, cv);
+		Cs.add(aux3);
 		return Cs;
 	}
 
@@ -249,23 +249,6 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
-	}
-	/** 
-	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
-	 * @param am The AnalysisModel to check.
-	 * @param mat The Material to check.
-	 */
-	private void check(AnalysisModel am, Material mat) throws Exception{
-		try {
-			this.check(am);
-			this.check(mat);
-		} catch (AnalysisModelNotValid e) {
-			e.printStackTrace();
-			throw new Exception("Error AnalysisModelNotValid: "+e.getLocalizedMessage());
-		}catch (MaterialNotValid e) {
-			e.printStackTrace();
-			throw new Exception("Error MaterialNotValid: "+e.getLocalizedMessage());
-		}
 	}
 
 	/** 
@@ -286,22 +269,201 @@ public abstract class MicroplaneConstModel implements ConstitutiveModel ,Seriali
 		}
 	}
 	
-	/** Returns the result of multiplying the tangential projection tranposed tensor with tangential elasticity tensor modified due to damage with tangential projection tensor(T(transposed).Et.T).
-     * @return The result of multiplying the tangential projection tranposed tensor with tangential elasticity tensor modified due to damage with tangential projection tensor(T(transposed).Et.T).
+	/** Returns the result of multiplying the third-order transposed tensor with a second-order tensor with a third-order tensor. 
+     * @return The result of multiplying the third-order transposed tensor with a second-order tensor with a third-order tensor.
      */
-	private IMatrix mulTEtT(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
+	private IMatrix mulTEtT(IMatrix H, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix TET = new IMatrix(6,6);
 		TET.setZero();
-		IMatrix H = ((MicroplaneDamageMaterial)mat).getEto();
-		H.scale(1.0 - ((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE)));
-		TET.setElement(0,0, (H.getElement(0,0)/4.0) * (2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0) - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)) * (2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0) - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)) +
-			   	 (H.getElement(1,1)/4.0) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(1)) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(1)) +
-		    	 (H.getElement(2,2)/4.0) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(2)) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(2)) +
-			    (H.getElement(0,1)/2.0) * (2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0) - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(1)) +
-		   	 (H.getElement(0,2)/2.0) * (2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0) - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(2)) +
-		    	 (H.getElement(1,2)/2.0) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(1)) * (     - 2.0*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(2)));
-		// SETAR TODOS OS ELEMENTOS DA MATRIZ TET 
-		
+		double n1 = ((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0);
+		double n2 = ((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(1);
+		double n3 = ((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(2);
+		TET.setElement(0,0,(H.getElement(0,0)/4.0) * (2.0*n1 - 2.0*n1*n1*n1) * (2.0*n1 - 2.0*n1*n1*n1) +
+			   	 (H.getElement(1,1)/4.0) * (     - 2.0*n1*n1*n2) * (     - 2.0*n1*n1*n2) +
+		    	 (H.getElement(2,2)/4.0) * (     - 2.0*n1*n1*n3) * (     - 2.0*n1*n1*n3) +
+			    (H.getElement(0,1)/2.0) * (2.0*n1 - 2.0*n1*n1*n1) * (     - 2.0*n1*n1*n2) +
+		   	 (H.getElement(0,2)/2.0) * (2.0*n1 - 2.0*n1*n1*n1) * (     - 2.0*n1*n1*n3) +
+		    	 (H.getElement(1,2)/2.0) * (     - 2.0*n1*n1*n2) * (     - 2.0*n1*n1*n3) );
+		TET.setElement(1,1,(H.getElement(0,0)/4.0) * (     - 2.0*n2*n2*n1) * (     - 2.0*n2*n2*n1) +
+			   	 (H.getElement(1,1)/4.0) * (2.0*n2 - 2.0*n2*n2*n2) * (2.0*n2 - 2.0*n2*n2*n2) +
+				    (H.getElement(2,2)/4.0) * (     - 2.0*n2*n2*n3) * (     - 2.0*n2*n2*n3) +
+				    (H.getElement(0,1)/2.0) * (2.0*n2 - 2.0*n2*n2*n2) * (     - 2.0*n2*n2*n1) +
+			  		 (H.getElement(0,2)/2.0) * (     - 2.0*n2*n2*n1) * (     - 2.0*n2*n2*n3) +
+				    (H.getElement(1,2)/2.0) * (2.0*n2 - 2.0*n2*n2*n2) * (     - 2.0*n2*n2*n3) ); 
+		TET.setElement(2,2,(H.getElement(0,0)/4.0) * (     - 2.0*n3*n3*n1) * (     - 2.0*n3*n3*n1) +
+			       (H.getElement(1,1)/4.0) * (     - 2.0*n3*n3*n2) * (     - 2.0*n3*n3*n2) +
+			    	 (H.getElement(2,2)/4.0) * (2.0*n3 - 2.0*n3*n3*n3) * (2.0*n3 - 2.0*n3*n3*n3) +
+			    	 (H.getElement(0,1)/2.0) * (     - 2.0*n3*n3*n1) * (     - 2.0*n3*n3*n2) +
+			    	 (H.getElement(0,2)/2.0) * (     - 2.0*n3*n3*n1) * (2.0*n3 - 2.0*n3*n3*n3) +
+			    	 (H.getElement(1,2)/2.0) * (     - 2.0*n3*n3*n2) * (2.0*n3 - 2.0*n3*n3*n3) );
+		TET.setElement(3,3,(H.getElement(0,0)/4.0) * (n2 - 2.0*n1*n1*n2) * (n2 - 2.0*n1*n1*n2) +
+		    	 (H.getElement(1,1)/4.0) * (n1 - 2.0*n2*n2*n1) * (n1 - 2.0*n2*n2*n1) +
+		    	 (H.getElement(2,2)/4.0) * (   - 2.0*n1*n2*n3) * (   - 2.0*n1*n2*n3) +
+		       (H.getElement(0,1)/2.0) * (n2 - 2.0*n1*n1*n2) * (n1 - 2.0*n2*n2*n1) +
+		    	 (H.getElement(0,2)/2.0) * (n2 - 2.0*n1*n1*n2) * (   - 2.0*n1*n2*n3) +
+		    	 (H.getElement(1,2)/2.0) * (   - 2.0*n1*n2*n3) * (n1 - 2.0*n2*n2*n1) );
+		TET.setElement(4,4,(H.getElement(0,0)/4.0)*(n3 - 2.0*n1*n1*n3) * (n3 - 2.0*n1*n1*n3) +
+		    	 (H.getElement(1,1)/4.0)*(   - 2.0*n1*n2*n3) * (   - 2.0*n1*n2*n3) +
+		       	 (H.getElement(2,2)/4.0)*(n1 - 2.0*n3*n3*n1) * (n1 - 2.0*n3*n3*n1) +
+		       	 (H.getElement(0,1)/2.0)*(n3 - 2.0*n1*n1*n3) * (   - 2.0*n1*n2*n3) +
+		       	 (H.getElement(0,2)/2.0)*(n3 - 2.0*n1*n1*n3) * (n1 - 2.0*n3*n3*n1) +
+		       	 (H.getElement(1,2)/2.0)*(   - 2.0*n1*n2*n3) * (n1 - 2.0*n3*n3*n1) );
+		TET.setElement(5,5,(H.getElement(0,0)/4.0)*(   - 2.0*n1*n2*n3) * (   - 2.0*n1*n2*n3) +
+			   	 (H.getElement(1,1)/4.0)*(n3 - 2.0*n2*n2*n3) * (n3 - 2.0*n2*n2*n3) +
+			   	 (H.getElement(2,2)/4.0)*(n2 - 2.0*n3*n3*n2) * (n2 - 2.0*n3*n3*n2) +
+			   	 (H.getElement(0,1)/2.0)*(   - 2.0*n1*n2*n3) * (n3 - 2.0*n2*n2*n3) +
+			   	 (H.getElement(0,2)/2.0)*(   - 2.0*n1*n2*n3) * (n2 - 2.0*n3*n3*n2) +
+			   	 (H.getElement(1,2)/2.0)*(n3 - 2.0*n2*n2*n3) * (n2 - 2.0*n3*n3*n2) );
+		TET.setElement(1,0,(H.getElement(0,0)/4.0) * (2.0*n1 - 2.0*n1*n1*n1) * (     - 2.0*n1*n2*n2) +
+			       (H.getElement(1,1)/4.0) * (     - 2.0*n1*n1*n2) * (2.0*n2 - 2.0*n2*n2*n2) +
+			       (H.getElement(2,2)/4.0) * (     - 2.0*n1*n1*n3) * (     - 2.0*n2*n2*n3) +
+			       (H.getElement(0,1)/4.0) * (2.0*n1 - 2.0*n1*n1*n1) * (2.0*n2 - 2.0*n2*n2*n2) +
+			       (H.getElement(0,1)/4.0) * (     - 2.0*n1*n1*n2) * (     - 2.0*n2*n2*n1) +
+			       (H.getElement(0,2)/4.0) * (2.0*n1 - 2.0*n1*n1*n1) * (     - 2.0*n2*n2*n3) +
+			       (H.getElement(0,2)/4.0) * (     - 2.0*n1*n1*n3) * (     - 2.0*n2*n2*n1) +
+			       (H.getElement(1,2)/4.0) * (     - 2.0*n1*n1*n2) * (     - 2.0*n2*n2*n3) +
+			       (H.getElement(1,2)/4.0) * (     - 2.0*n1*n1*n3) * (2.0*n2 - 2.0*n2*n2*n2) );
+		TET.setElement(0,1,TET.getElement(1,0));
+		TET.setElement(2,0,(H.getElement(0,0)/4.0) * (     - 2.0*n3*n3*n1) * (2.0*n1 - 2.0*n1*n1*n1) +
+			      (H.getElement(1,1)/4.0) * (     - 2.0*n3*n3*n2) * (     - 2.0*n1*n1*n2) +
+			      (H.getElement(2,2)/4.0) * (2.0*n3 - 2.0*n3*n3*n3) * (     - 2.0*n1*n1*n3) +
+			      (H.getElement(0,1)/4.0) * (     - 2.0*n3*n3*n1) * (     - 2.0*n1*n1*n2) +
+			      (H.getElement(0,1)/4.0) * (     - 2.0*n3*n3*n2) * (2.0*n1 - 2.0*n1*n1*n1) +
+			      (H.getElement(0,2)/4.0) * (     - 2.0*n3*n3*n1) * (     - 2.0*n1*n1*n3) +
+			      (H.getElement(0,2)/4.0) * (2.0*n3 - 2.0*n3*n3*n3) * (2.0*n1 - 2.0*n1*n1*n1) +
+			      (H.getElement(1,2)/4.0) * (     - 2.0*n3*n3*n2) * (     - 2.0*n1*n1*n3) +
+			      (H.getElement(1,2)/4.0) * (2.0*n3 - 2.0*n3*n3*n3) * (     - 2.0*n1*n1*n2) );
+		TET.setElement(0,2,TET.getElement(2,0));
+		TET.setElement(3,0,(H.getElement(0,0)/4.0) * (n2 - 2.0*n1*n1*n2) * (2.0*n1 - 2.0*n1*n1*n1) +
+			      (H.getElement(1,1)/4.0) * (n1 - 2.0*n2*n2*n1) * (     - 2.0*n1*n1*n2) +
+			      (H.getElement(2,2)/4.0) * (   - 2.0*n1*n2*n3) * (     - 2.0*n1*n1*n3) +
+			      (H.getElement(0,1)/4.0) * (n2 - 2.0*n1*n1*n2) * (     - 2.0*n1*n1*n2) +
+			      (H.getElement(0,1)/4.0) * (n1 - 2.0*n2*n2*n1) * (2.0*n1 - 2.0*n1*n1*n1) +
+			      (H.getElement(0,2)/4.0) * (n2 - 2.0*n1*n1*n2) * (     - 2.0*n1*n1*n3) +
+			      (H.getElement(0,2)/4.0) * (   - 2.0*n1*n2*n3) * (2.0*n1 - 2.0*n1*n1*n1) +
+			      (H.getElement(1,2)/4.0) * (n1 - 2.0*n2*n2*n1) * (     - 2.0*n1*n1*n3) +
+			      (H.getElement(1,2)/4.0) * (   - 2.0*n1*n2*n3) * (     - 2.0*n1*n1*n2) );
+		TET.setElement(0,3,TET.getElement(3,0));
+		TET.setElement(4,0,(H.getElement(0,0)/4.0)*(n3 - 2.0*n1*n1*n3)*(2.0*n1 - 2.0*n1*n1*n1) +
+			    (H.getElement(1,1)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n1*n1*n2) +
+			    (H.getElement(2,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(-2.0*n1*n1*n3) +
+			    (H.getElement(0,1)/4.0)*(n3 - 2.0*n1*n1*n3)*(-2.0*n1*n1*n2)+
+			    (H.getElement(0,1)/4.0)*(-2.0*n1*n2*n3)*(2.0*n1 - 2.0*n1*n1*n1) +
+			    (H.getElement(0,2)/4.0)*(n3 - 2.0*n1*n1*n3)*(-2.0*n1*n1*n3) +
+			    (H.getElement(0,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(2.0*n1 - 2.0*n1*n1*n1) +
+			    (H.getElement(1,2)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n1*n1*n3) +
+			    (H.getElement(1,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(-2.0*n1*n1*n2) );
+		TET.setElement(0,4,TET.getElement(4,0));
+		TET.setElement(5,0,(H.getElement(0,0)/4.0)*(-2.0*n1*n2*n3)*(2.0*n1 - 2.0*n1*n1*n1) +
+			    (H.getElement(1,1)/4.0)*(n3 - 2.0*n2*n2*n3)*(-2.0*n1*n1*n2) +
+			    (H.getElement(2,2)/4.0)*(n2 - 2.0*n3*n3*n2)*(-2.0*n1*n1*n3) +
+			    (H.getElement(0,1)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n1*n1*n2)+
+			    (H.getElement(0,1)/4.0)*(n3 - 2.0*n2*n2*n3)*(2.0*n1 - 2.0*n1*n1*n1) +
+			    (H.getElement(0,2)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n1*n1*n3) +
+			    (H.getElement(0,2)/4.0)*(n2 - 2.0*n3*n3*n2)*(2.0*n1 - 2.0*n1*n1*n1) +
+			    (H.getElement(1,2)/4.0)*(n3 - 2.0*n2*n2*n3)*(-2.0*n1*n1*n3) +
+			    (H.getElement(1,2)/4.0)*(n2 - 2.0*n3*n3*n2)*(-2.0*n1*n1*n2) );
+		TET.setElement(0,5,TET.getElement(5,0));
+		TET.setElement(2,1,(H.getElement(0,0)/4.0) * (     - 2.0*n3*n3*n1) * (     - 2.0*n2*n2*n1) +
+		        (H.getElement(1,1)/4.0) * (     - 2.0*n3*n3*n2) * (2.0*n2 - 2.0*n2*n2*n2) +
+		        (H.getElement(2,2)/4.0) * (2.0*n3 - 2.0*n3*n3*n3) * (     - 2.0*n2*n2*n3) +
+		        (H.getElement(0,1)/4.0) * (     - 2.0*n3*n3*n1) * (2.0*n2 - 2.0*n2*n2*n2) +
+		        (H.getElement(0,1)/4.0) * (     - 2.0*n3*n3*n2) * (     - 2.0*n2*n2*n1) +
+		        (H.getElement(0,2)/4.0) * (     - 2.0*n3*n3*n1) * (     - 2.0*n2*n2*n3) +
+		        (H.getElement(0,2)/4.0) * (2.0*n3 - 2.0*n3*n3*n3) * (     - 2.0*n2*n2*n1) +
+		        (H.getElement(1,2)/4.0) * (     - 2.0*n3*n3*n2) * (     - 2.0*n2*n2*n3) +
+		        (H.getElement(1,2)/4.0) * (2.0*n3 - 2.0*n3*n3*n3) * (2.0*n2 - 2.0*n2*n2*n2) );
+		TET.setElement(1,2,TET.getElement(2,1));
+		TET.setElement(3,1, (H.getElement(0,0)/4.0) * (n2 - 2.0*n1*n1*n2) * (     - 2.0*n2*n2*n1) +
+			       (H.getElement(1,1)/4.0) * (n1 - 2.0*n2*n2*n1) * (2.0*n2 - 2.0*n2*n2*n2) +
+			       (H.getElement(2,2)/4.0) * (   - 2.0*n1*n2*n3) * (     - 2.0*n2*n2*n3) +
+			       (H.getElement(0,1)/4.0) * (n2 - 2.0*n1*n1*n2) * (2.0*n2 - 2.0*n2*n2*n2) +
+			       (H.getElement(0,1)/4.0) * (n1 - 2.0*n2*n2*n1) * (     - 2.0*n2*n2*n1) +
+			       (H.getElement(0,2)/4.0) * (n2 - 2.0*n1*n1*n2) * (     - 2.0*n2*n2*n3) +
+			       (H.getElement(0,2)/4.0) * (   - 2.0*n1*n2*n3) * (     - 2.0*n2*n2*n1) +
+			       (H.getElement(1,2)/4.0) * (n1 - 2.0*n2*n2*n1) * (     - 2.0*n2*n2*n3) +
+			       (H.getElement(1,2)/4.0) * (   - 2.0*n1*n2*n3) * (2.0*n2 - 2.0*n2*n2*n2) );
+		TET.setElement(1,3,TET.getElement(3,1));
+		TET.setElement(4,1,  (H.getElement(0,0)/4.0)*(n3 - 2.0*n1*n1*n3)*(-2.0*n2*n2*n1) +
+			    (H.getElement(1,1)/4.0)*(-2.0*n1*n2*n3)*(2.0*n2 - 2.0*n2*n2*n2) +
+			    (H.getElement(2,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(-2.0*n2*n2*n3) +
+			    (H.getElement(0,1)/4.0)*(n3 - 2.0*n1*n1*n3)*(2.0*n2 - 2.0*n2*n2*n2)+
+			    (H.getElement(0,1)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n2*n2*n1) +
+			    (H.getElement(0,2)/4.0)*(n3 - 2.0*n1*n1*n3)*(-2.0*n2*n2*n3) +
+			    (H.getElement(0,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(-2.0*n2*n2*n1) +
+			    (H.getElement(1,2)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n2*n2*n3) +
+			    (H.getElement(1,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(2.0*n2 - 2.0*n2*n2*n2) );
+		TET.setElement(1,4,TET.getElement(4,1));
+		TET.setElement(5,1, (H.getElement(0,0)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n2*n2*n1) +
+			    (H.getElement(1,1)/4.0)*(n3 - 2.0*n2*n2*n3)*(2.0*n2 - 2.0*n2*n2*n2) +
+			    (H.getElement(2,2)/4.0)*(n2 - 2.0*n3*n3*n2)*(-2.0*n2*n2*n3) +
+			    (H.getElement(0,1)/4.0)*(-2.0*n1*n2*n3)*(2.0*n2 - 2.0*n2*n2*n2)+
+			    (H.getElement(0,1)/4.0)*(n3 - 2.0*n2*n2*n3)*(-2.0*n2*n2*n1) +
+			    (H.getElement(0,2)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n2*n2*n3) +
+			    (H.getElement(0,2)/4.0)*(n2 - 2.0*n3*n3*n2)*(-2.0*n2*n2*n1) +
+			    (H.getElement(1,2)/4.0)*(n3 - 2.0*n2*n2*n3)*(-2.0*n2*n2*n3) +
+			    (H.getElement(1,2)/4.0)*(n2 - 2.0*n3*n3*n2)*(2.0*n2 - 2.0*n2*n2*n2) );
+		TET.setElement(1,5,TET.getElement(5,1));
+		TET.setElement(2,3, (H.getElement(0,0)/4.0) * (n2 - 2.0*n1*n1*n2) * (     - 2.0*n3*n3*n1) +
+			       (H.getElement(1,1)/4.0) * (n1 - 2.0*n2*n2*n1) * (     - 2.0*n3*n3*n2) +
+			    	 (H.getElement(2,2)/4.0) * (   - 2.0*n1*n2*n3) * (2.0*n3 - 2.0*n3*n3*n3) +
+			       (H.getElement(0,1)/4.0) * (n2 - 2.0*n1*n1*n2) * (     - 2.0*n3*n3*n2) +
+			       (H.getElement(0,1)/4.0) * (n1 - 2.0*n2*n2*n1) * (     - 2.0*n3*n3*n1) +
+			       (H.getElement(0,2)/4.0) * (n2 - 2.0*n1*n1*n2) * (2.0*n3 - 2.0*n3*n3*n3) +
+			       (H.getElement(0,2)/4.0) * (   - 2.0*n1*n2*n3) * (     - 2.0*n3*n3*n1) +
+			       (H.getElement(1,2)/4.0) * (n1 - 2.0*n2*n2*n1) * (2.0*n3 - 2.0*n3*n3*n3) +
+			       (H.getElement(1,2)/4.0) * (   - 2.0*n1*n2*n3) * (     - 2.0*n3*n3*n2) );
+		TET.setElement(3,2,TET.getElement(2,3));
+		TET.setElement(2,4,(H.getElement(0,0)/4.0)*(n3 - 2.0*n1*n1*n3)*(-2.0*n3*n3*n1) +
+			    (H.getElement(1,1)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n3*n3*n2) +
+			    (H.getElement(2,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(2.0*n3 - 2.0*n3*n3*n3) +
+			    (H.getElement(0,1)/4.0)*(n3 - 2.0*n1*n1*n3)*(-2.0*n3*n3*n2)+
+			    (H.getElement(0,1)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n3*n3*n1) +
+			    (H.getElement(0,2)/4.0)*(n3 - 2.0*n1*n1*n3)*(2.0*n3 - 2.0*n3*n3*n3) +
+			    (H.getElement(0,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(-2.0*n3*n3*n1) +
+			    (H.getElement(1,2)/4.0)*(-2.0*n1*n2*n3)*(2.0*n3 - 2.0*n3*n3*n3) +
+			    (H.getElement(1,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(-2.0*n3*n3*n2) );
+		TET.setElement(4,2,TET.getElement(2,4));
+		TET.setElement(2,5,(H.getElement(0,0)/4.0)*(n3 - 2.0*n1*n1*n3)*(-2.0*n3*n3*n1) +
+			    (H.getElement(1,1)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n3*n3*n2) +
+			    (H.getElement(2,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(2.0*n3 - 2.0*n3*n3*n3) +
+			    (H.getElement(0,1)/4.0)*(n3 - 2.0*n1*n1*n3)*(-2.0*n3*n3*n2)+
+			    (H.getElement(0,1)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n3*n3*n1) +
+			    (H.getElement(0,2)/4.0)*(n3 - 2.0*n1*n1*n3)*(2.0*n3 - 2.0*n3*n3*n3) +
+			    (H.getElement(0,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(-2.0*n3*n3*n1) +
+			    (H.getElement(1,2)/4.0)*(-2.0*n1*n2*n3)*(2.0*n3 - 2.0*n3*n3*n3) +
+			    (H.getElement(1,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(-2.0*n3*n3*n2) );
+		TET.setElement(5,2,TET.getElement(2,5));
+		TET.setElement(3,4,(H.getElement(0,0)/4.0)*(n3 - 2.0*n1*n1*n3)*(n2 - 2.0*n1*n1*n2) +
+			    (H.getElement(1,1)/4.0)*(-2.0*n1*n2*n3)*(n1 - 2.0*n2*n2*n1) +
+			    (H.getElement(2,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(-2.0*n1*n2*n3) +
+			    (H.getElement(0,1)/4.0)*(n3 - 2.0*n1*n1*n3)*(n1 - 2.0*n2*n2*n1)+
+			    (H.getElement(0,1)/4.0)*(-2.0*n1*n2*n3)*(n2 - 2.0*n1*n1*n2) +
+			    (H.getElement(0,2)/4.0)*(n3 - 2.0*n1*n1*n3)*(-2.0*n1*n2*n3) +
+			    (H.getElement(0,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(n2 - 2.0*n1*n1*n2) +
+			    (H.getElement(1,2)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n1*n2*n3) +
+			    (H.getElement(1,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(n1 - 2.0*n2*n2*n1) );
+		TET.setElement(4,3,TET.getElement(3,4));
+		TET.setElement(3,5, (H.getElement(0,0)/4.0)*(-2.0*n1*n2*n3)*(n2 - 2.0*n1*n1*n2) +
+			    (H.getElement(1,1)/4.0)*(n3 - 2.0*n2*n2*n3)*(n1 - 2.0*n2*n2*n1) +
+			    (H.getElement(2,2)/4.0)*(n2 - 2.0*n3*n3*n2)*(-2.0*n1*n2*n3) +
+			    (H.getElement(0,1)/4.0)*(-2.0*n1*n2*n3)*(n1 - 2.0*n2*n2*n1)+
+			    (H.getElement(0,1)/4.0)*(n3 - 2.0*n2*n2*n3)*(n2 - 2.0*n1*n1*n2) +
+			    (H.getElement(0,2)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n1*n2*n3) +
+			    (H.getElement(0,2)/4.0)*(n2 - 2.0*n3*n3*n2)*(n2 - 2.0*n1*n1*n2) +
+			    (H.getElement(1,2)/4.0)*(n3 - 2.0*n2*n2*n3)*(-2.0*n1*n2*n3) +
+			    (H.getElement(1,2)/4.0)*(n2 - 2.0*n3*n3*n2)*(n1 - 2.0*n2*n2*n1) );
+		TET.setElement(5,3,TET.getElement(3,5));
+		TET.setElement(4,5,(H.getElement(0,0)/4.0)*(n3 - 2.0*n1*n1*n3)*(-2.0*n1*n2*n3) +
+			    (H.getElement(1,1)/4.0)*(-2.0*n1*n2*n3)*(n3 - 2.0*n2*n2*n3) +
+			    (H.getElement(2,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(n2 - 2.0*n3*n3*n2) +
+			    (H.getElement(0,1)/4.0)*(n3 - 2.0*n1*n1*n3)*(n3 - 2.0*n2*n2*n3)+
+			    (H.getElement(0,1)/4.0)*(-2.0*n1*n2*n3)*(-2.0*n1*n2*n3) +
+			    (H.getElement(0,2)/4.0)*(n3 - 2.0*n1*n1*n3)*(n2 - 2.0*n3*n3*n2) +
+			    (H.getElement(0,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(-2.0*n1*n2*n3) +
+			    (H.getElement(1,2)/4.0)*(-2.0*n1*n2*n3)*(n2 - 2.0*n3*n3*n2) +
+			    (H.getElement(1,2)/4.0)*(n1 - 2.0*n3*n3*n1)*(n3 - 2.0*n2*n2*n3) );
+		TET.setElement(5,4,TET.getElement(4,5));
 		return TET;
 	}
 

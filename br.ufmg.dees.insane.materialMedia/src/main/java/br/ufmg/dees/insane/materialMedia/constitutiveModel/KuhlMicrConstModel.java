@@ -70,6 +70,7 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
         previous.put(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER, new Double(0.0));
         previous.put(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER, new Double(0.0));
         cv.put(MicroplaneConstModel.STRAINS, new IVector(5));
+        cv.put(MicroplaneConstModel.STRESS, new IVector(5));
         cv.put(MicroplaneConstModel.NORMAL, new IVector(3));
         cv.put(MicroplaneConstModel.VOLUMETRIC_DAMAGE, new Double(0.0));
         cv.put(MicroplaneConstModel.DEVIATORIC_DAMAGE, new Double(0.0));
@@ -77,12 +78,6 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
         cv.put(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER, new Double(0.0));
         cv.put(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER, new Double(0.0));
         cv.put(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER, new Double(0.0));
-        cv.put(MicroplaneConstModel.dFdkv, new Double(0.0));	
-        cv.put(MicroplaneConstModel.dFdkd, new Double(0.0));
-        cv.put(MicroplaneConstModel.dFdkt, new Double(0.0));
-        cv.put(MicroplaneConstModel.VOL_ENERGY, new Double(0.0)); 
-        cv.put(MicroplaneConstModel.DEV_ENERGY, new Double(0.0));
-        cv.put(MicroplaneConstModel.SHEAR_ENERGY, new Double(0.0));
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
@@ -99,7 +94,7 @@ public class KuhlMicrConstModel extends MicroplaneConstModel {
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfVariables()
      */
     public int getNumberOfVariables() {
-        return 13;
+        return 9;
     }
     
     /* (non-Javadoc)

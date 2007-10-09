@@ -30,10 +30,12 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.INaturalCoords;
@@ -78,23 +80,36 @@ public class FrameElement extends Element {
 				this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
 			}
 			catch (CloneNotSupportedException e) {
-                e.printStackTrace();
-            }
+				e.printStackTrace();
+			}
 		}
-		//It must be tested for CrossSection Degeneration
-		else {
-		Degeneration dgn = new CrossSection();
-        dgn.setOriginalLabel(dg.getOriginalLabel());
-        
-        for(int i = 0; i<dg.getMaterialPoints().size(); i++){
-            try {
-                dgn.add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
-            }
-            catch (CloneNotSupportedException e) {
-                e.printStackTrace();
-            }
-        }
-        this.degenerations.add(dgn);
+		else{
+			if (dg instanceof MicroplaneDegeneration) {
+				for(int i = 0; i<dg.getNumberOfPoints(); i++){
+					try {
+						dg.add((MicroplaneMaterialPoint)((MicroplaneMaterialPoint)(dg.getMaterialPoint(i))).clone(dg.getNumberOfPoints(),i));
+					}
+					catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
+				}
+				this.degenerations.add(dg);
+			}
+			//It must be tested for CrossSection Degeneration
+			else {
+				Degeneration dgn = new CrossSection();
+				dgn.setOriginalLabel(dg.getOriginalLabel());
+
+				for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+					try {
+						dgn.add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+					}
+					catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
+				}
+				this.degenerations.add(dgn);
+			}
 		}
 	}
 

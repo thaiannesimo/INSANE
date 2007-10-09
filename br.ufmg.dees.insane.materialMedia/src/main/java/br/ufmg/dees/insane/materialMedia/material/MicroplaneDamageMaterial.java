@@ -164,19 +164,19 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	 * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters. 
 	 * @return The partial derivative of the volumetric damage loading function w.r.t. their history parameters.
 	 */
-	public abstract double volDamageGrad(double ev);
+	public abstract double volDamageGrad(double var,double ev);
 
 	/** 
 	 * Returns the partial derivative of the deviatoric damage loading function w.r.t. their history parameters. 
 	 * @return The partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
 	 */
-	public abstract double devDamageGrad(double ed);
+	public abstract double devDamageGrad(double var,double ed);
 
 	/** 
 	 * Returns the partial derivative of the shear damage loading function w.r.t. their history parameters. 
 	 * @return The partial derivative of the shear damage loading function w.r.t. their history parameters.
 	 */
-	public abstract double shearDamageGrad(double es);
+	public abstract double shearDamageGrad(double var);
 	
 	/** 
 	 * Returns the volumetric damage. 
@@ -197,17 +197,17 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	 * Returns the volumetric strain energy. 
 	 * @return The volumetric strain energy.
 	 */
-	public abstract void volEnergy(double ev, HashMap<Object, Object> cv);
+	public abstract double volEnergy(double ev, HashMap<Object, Object> cv);
 	/** 
 	 * Returns the deviatoric strain energy. 
 	 * @return The deviatoric strain energy.
 	 */
-	public abstract void devEnergy(double ed, HashMap<Object, Object> mp);
+	public abstract double devEnergy(double ed, HashMap<Object, Object> mp);
 	/** 
 	 * Returns the shear strain energy. 
 	 * @return The shear strain energy.
 	 */
-	public abstract void tanEnergy(double et1, double et2,double et3, HashMap<Object, Object> mp);
+	public abstract double tanEnergy(double et1, double et2,double et3, HashMap<Object, Object> mp);
 
 
 

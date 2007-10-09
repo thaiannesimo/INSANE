@@ -64,8 +64,5 @@ public interface MicroplaneMaterial extends Material {
 
 	/** Parameter of the tangential law in tension and compression, that depends of the used material.*/
 	public static final String p3 = "p3";
-
-	/** Material parameter that defines the deviatoric and tangential elasticity modules.*/
-	public static final String No = "No";
 	
 }
